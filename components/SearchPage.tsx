@@ -155,13 +155,15 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 
   return (
     <div className="container-page pb-16">
-      <div className="sticky top-14 z-20 -mx-4 border-b border-line bg-white/95 px-4 py-3 md:-mx-6 md:px-6">
+      <div className="sticky top-16 z-20 -mx-4 border-b border-line/70 bg-white/85 px-4 py-3.5 backdrop-blur-md md:-mx-6 md:px-6">
         <SearchBox size="md" defaultValue={q} version={version} onSubmitQuery={(v) => setParams({ q: v || null, sort: null })} />
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-[240px_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-[260px_1fr]">
         <aside className="hidden md:block" aria-label="Filter">
-          {facetPanel ?? <FacetSkeleton />}
+          <div className="sticky top-36 max-h-[calc(100dvh-10rem)] overflow-y-auto rounded-2xl border border-line/80 bg-surface/50 p-5">
+            {facetPanel ?? <FacetSkeleton />}
+          </div>
         </aside>
 
         <section aria-labelledby="hasil" className="min-w-0">
@@ -169,11 +171,11 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             <h1 id="hasil" className="flex flex-wrap items-baseline gap-x-2 text-sm text-muted" aria-live="polite">
               {result ? (
                 <>
-                  <span className="num text-2xl font-semibold text-ink">{num(result.total)}</span> formasi
+                  <span className="num text-2xl font-semibold tracking-[-0.02em] text-ink">{num(result.total)}</span> formasi
                   <span className="num ml-2 font-semibold text-ink">{num(result.kuota)}</span> kuota
                   {q && (
                     <span className="w-full text-xs sm:ml-2 sm:w-auto">
-                      untuk &ldquo;<span className="text-ink">{q}</span>&rdquo;
+                      untuk &ldquo;<span className="font-medium text-ink">{q}</span>&rdquo;
                     </span>
                   )}
                 </>
@@ -181,9 +183,13 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 <>Memuat {totalRows ? `${num(totalRows)} formasi` : "data"}…</>
               )}
             </h1>
-            <div className="flex items-center gap-4 text-sm">
-              <button type="button" onClick={() => setSheet(true)} className="inline-flex items-center gap-1.5 font-medium text-ink md:hidden">
-                <SlidersHorizontal aria-hidden className="size-4" /> Filter
+            <div className="flex items-center gap-2 text-xs sm:text-sm">
+              <button
+                type="button"
+                onClick={() => setSheet(true)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 font-medium text-ink md:hidden"
+              >
+                <SlidersHorizontal aria-hidden className="size-3.5" /> Filter
                 {hasFilters && <span className="size-1.5 rounded-full bg-[#B91C1C]" />}
               </button>
               <label className="sr-only" htmlFor="sort">
@@ -193,7 +199,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 id="sort"
                 value={sort}
                 onChange={(e) => setParams({ sort: e.target.value })}
-                className="cursor-pointer bg-transparent py-1 font-medium text-ink focus:outline-none"
+                className="h-9 cursor-pointer rounded-full border border-line bg-white px-3.5 text-xs font-medium text-ink focus:border-ink/40 focus:outline-none sm:text-sm"
               >
                 {SORTS.filter((s) => q || s.v !== "relevan").map((s) => (
                   <option key={s.v} value={s.v}>
@@ -201,21 +207,25 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                   </option>
                 ))}
               </select>
-              <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-[#B91C1C]">
-                {copied ? <Check aria-hidden className="size-4 text-success" /> : <Link2 aria-hidden className="size-4" />}
+              <button
+                type="button"
+                onClick={copyLink}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-xs font-medium text-ink transition-colors hover:border-ink/40 sm:text-sm"
+              >
+                {copied ? <Check aria-hidden className="size-3.5 text-success" /> : <Link2 aria-hidden className="size-3.5" />}
                 <span className="sr-only sm:not-sr-only">{copied ? "Tersalin" : "Salin link"}</span>
               </button>
             </div>
           </div>
 
           {activeChips.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+            <ul className="mt-3 flex flex-wrap gap-2">
               {activeChips.map((c) => (
                 <li key={c.key}>
                   <button
                     type="button"
                     onClick={() => setParams({ [c.key]: null })}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#B91C1C] hover:underline"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#B91C1C]/25 bg-red-50/70 px-3 py-1 text-xs font-medium text-[#B91C1C] transition-colors hover:bg-red-100/70"
                     aria-label={`Hapus filter ${c.label}`}
                   >
                     {c.label} <X aria-hidden className="size-3" />
@@ -226,7 +236,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           )}
 
           {result?.outcome.partial && (
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 rounded-xl border border-amber-200/70 bg-amber-50/60 px-3.5 py-2 text-xs text-amber-900">
               Tidak ada formasi yang cocok dengan semua kata. Menampilkan hasil yang cocok sebagian.
             </p>
           )}
@@ -234,9 +244,9 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           {err && <p className="mt-6 text-sm text-accent">Gagal memuat data: {err}</p>}
 
           {!result && !err && (
-            <div className="mt-4 border-t border-line">
+            <div className="mt-5 rounded-3xl border border-line/80 bg-white px-5 py-2">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="flex gap-4 border-b border-line py-4">
+                <div key={i} className="flex gap-4 border-b border-line/70 py-4 last:border-b-0">
                   <div className="skeleton size-8 rounded-full" />
                   <div className="flex-1 space-y-2">
                     <div className="skeleton h-4 w-1/2" />
@@ -249,24 +259,25 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 
           {result && eng && (
             <>
-              <div className="mt-4 border-t border-line">
-                {result.direct.slice(0, limit).map((m) => (
-                  <FormasiCard key={m.idx} f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} highlight={highlight} viaJobdesc={m.viaJobdesc} />
-                ))}
-              </div>
+              {result.direct.length > 0 && (
+                <div className="mt-5 rounded-3xl border border-line/80 bg-white px-5 sm:px-6 [&>article:last-child]:border-b-0">
+                  {result.direct.slice(0, limit).map((m) => (
+                    <FormasiCard key={m.idx} f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} highlight={highlight} viaJobdesc={m.viaJobdesc} />
+                  ))}
+                </div>
+              )}
               {result.direct.length > limit && (
                 <button
                   type="button"
                   onClick={() => setLimit((l) => l + PAGE)}
-                  className="mt-2 w-full py-3 text-sm font-medium text-ink hover:text-[#B91C1C]"
+                  className="mt-4 h-11 w-full rounded-full border border-line bg-white text-sm font-medium text-ink transition-colors hover:border-ink/40"
                 >
                   Tampilkan {Math.min(PAGE, result.direct.length - limit)} lagi dari {num(result.direct.length - limit)}
                 </button>
               )}
               {result.total === 0 && (
-                <div className="mt-6 text-sm text-muted">
-                  Tidak ada formasi yang cocok. Coba kata lain (mis. &ldquo;akuntansi&rdquo;, &ldquo;pranata komputer&rdquo;, &ldquo;jaksa&rdquo;) atau
-                  hapus filter.
+                <div className="mt-6 rounded-2xl border border-dashed border-line bg-surface/50 p-8 text-center text-sm text-muted">
+                  Tidak ada formasi yang cocok. Coba kata lain (mis. &ldquo;akuntansi&rdquo;, &ldquo;pranata komputer&rdquo;, &ldquo;jaksa&rdquo;) atau hapus filter.
                 </div>
               )}
 

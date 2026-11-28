@@ -141,20 +141,22 @@ export function RekomendasiPage({ version }: { version: string | null }) {
   const totalKuotaEligible = result ? result.eligible.reduce((a, x) => a + x.formasi.n, 0) : 0;
 
   return (
-    <div className="container-page pb-16 pt-6">
+    <div className="container-page pb-16 pt-8">
       <header className="max-w-2xl">
         <p className="text-xs font-medium uppercase tracking-wider text-muted">Rekomendasi berbasis data SSCASN</p>
-        <h1 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[32px]">Cari formasi paling cocok untukmu</h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
+        <h1 className="mt-2 text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[40px]">
+          Cari formasi paling cocok untukmu
+        </h1>
+        <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
           Pilih jurusan persis sesuai ijazah. Pertanyaan syarat khusus (seperti STR, TOEFL, tinggi badan, atau jalur khusus) hanya akan muncul jika memang disyaratkan pada formasi jurusanmu.
         </p>
       </header>
 
       {err && <p className="mt-6 text-sm text-accent">Gagal memuat data: {err}</p>}
 
-      <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[340px_1fr]">
+      <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[350px_1fr]">
         {/* Panel Profil & Pertanyaan Adaptif */}
-        <aside className="rounded-xl border border-line bg-white p-5 lg:sticky lg:top-20">
+        <aside className="rounded-3xl border border-line/80 bg-surface/50 p-6 lg:sticky lg:top-20">
           <div className="space-y-5">
             {/* 1. Pilih Jurusan */}
             <div className="relative">
@@ -488,17 +490,20 @@ export function RekomendasiPage({ version }: { version: string | null }) {
               </div>
 
               {result.eligible.length === 0 ? (
-                <div className="mt-6 rounded-lg border border-line bg-surface/60 p-6 text-sm text-muted">
+                <div className="mt-6 rounded-2xl border border-dashed border-line bg-surface/60 p-8 text-center text-sm text-muted">
                   Tidak ada formasi yang memenuhi semua filter profil Anda saat ini. Coba longgarkan pilihan penempatan/provinsi atau cek daftar formasi yang tersaring di bawah.
                 </div>
               ) : (
-                <ol className="divide-y divide-line">
+                <ol className="mt-5 space-y-3">
                   {result.eligible.slice(0, limit).map((item, idx) => (
-                    <li key={item.formasi.id} className="pt-4">
+                    <li
+                      key={item.formasi.id}
+                      className="rounded-2xl border border-line/80 bg-white px-5 pt-4 pb-1 transition-all duration-150 hover:border-ink/25"
+                    >
                       <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
                         <span
-                          className={`num rounded-md px-2 py-0.5 font-semibold ${
-                            idx === 0 ? "bg-[#B91C1C] text-white" : "bg-surface text-ink border border-line"
+                          className={`num rounded-full px-2.5 py-0.5 font-semibold ${
+                            idx === 0 ? "bg-ink text-white" : "border border-line bg-surface text-ink"
                           }`}
                         >
                           #{idx + 1} · {item.score}% cocok
@@ -526,7 +531,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                 <button
                   type="button"
                   onClick={() => setLimit((l) => l + 20)}
-                  className="mt-3 w-full rounded-lg border border-line py-2.5 text-sm font-medium text-ink hover:border-[#B91C1C] hover:text-[#B91C1C]"
+                  className="mt-4 h-11 w-full rounded-full border border-line bg-white text-sm font-medium text-ink transition-colors hover:border-ink/40"
                 >
                   Tampilkan {Math.min(20, result.eligible.length - limit)} rekomendasi lagi
                 </button>

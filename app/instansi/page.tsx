@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { Breadcrumbs, SectionTitle, Stat, StatStrip } from "@/components/ui";
+import { Breadcrumbs, PageHeader, SectionTitle, Stat, StatStrip } from "@/components/ui";
 import { getDataset, sumKuota } from "@/lib/data";
 import { gajiRange, num } from "@/lib/format";
 import { getUpcomingInstansi, TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
@@ -34,22 +34,26 @@ export default async function InstansiDirectoryPage() {
   const upcoming = getUpcomingInstansi(ds.instansi);
 
   return (
-    <div className="container-page pb-16 pt-6">
+    <div className="container-page pb-16 pt-8">
       <Breadcrumbs items={[{ label: "Instansi" }]} />
-      <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[32px]">Direktori instansi</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">
-        Daftar {TOTAL_INSTANSI_TARGET} instansi {SELEKSI_LABEL}. Saat ini <strong className="font-medium text-ink">{num(ds.instansi.length)} instansi</strong>{" "}
-        sudah merilis formasi di SSCASN, sementara <strong className="font-medium text-ink">{num(upcoming.length)} instansi</strong> lainnya masih menunggu update BKN.
-      </p>
+      <PageHeader
+        title="Direktori instansi"
+        desc={
+          <>
+            Daftar {TOTAL_INSTANSI_TARGET} instansi {SELEKSI_LABEL}. Saat ini <strong className="font-medium text-ink">{num(ds.instansi.length)} instansi</strong>{" "}
+            sudah merilis formasi di SSCASN, sementara <strong className="font-medium text-ink">{num(upcoming.length)} instansi</strong> lainnya masih menunggu update BKN.
+          </>
+        }
+      />
 
-      <StatStrip className="mt-6">
+      <StatStrip className="mt-7">
         <Stat label="Sudah rilis" value={`${num(ds.instansi.length)} / ${TOTAL_INSTANSI_TARGET}`} sub={upcoming.length ? `${num(upcoming.length)} belum update` : "Lengkap"} />
         <Stat label="Total kuota" value={<span className="text-[#B91C1C]">{num(totalKuota)}</span>} />
         <Stat label="Total formasi" value={num(ds.list.length)} />
         <Stat label="Jabatan unik" value={num(ds.jabatan.length)} />
       </StatStrip>
 
-      <div className="mt-8 overflow-x-auto">
+      <div className="mt-8 overflow-x-auto rounded-3xl border border-line/80 bg-white p-6 sm:p-8">
         <table className="w-full min-w-[680px] text-sm">
           <thead>
             <tr className="border-b border-line text-left text-xs text-muted">
@@ -103,14 +107,14 @@ export default async function InstansiDirectoryPage() {
       </div>
 
       {upcoming.length > 0 && (
-        <section className="mt-14">
+        <section className="mt-10 rounded-3xl border border-dashed border-line bg-surface/40 p-6 sm:p-8">
           <SectionTitle aside={`${num(upcoming.length)} instansi`}>Belum update di SSCASN</SectionTitle>
-          <p className="-mt-1 mb-4 text-xs text-muted">
+          <p className="-mt-2 mb-5 text-xs leading-relaxed text-muted">
             Instansi berikut termasuk dalam daftar {TOTAL_INSTANSI_TARGET} instansi {SELEKSI_LABEL}, namun formasinya belum dipublikasikan di API SSCASN BKN. Data akan muncul otomatis maksimal 1 jam setelah BKN merilisnya.
           </p>
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {upcoming.map((u) => (
-              <li key={u.slug} className="flex items-center justify-between gap-3 rounded-lg border border-dashed border-line bg-surface/50 px-3.5 py-3">
+              <li key={u.slug} className="flex items-center justify-between gap-3 rounded-2xl border border-line/70 bg-white px-3.5 py-3">
                 <div className="flex min-w-0 items-center gap-3">
                   <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={32} className="opacity-80" />
                   <div className="min-w-0">

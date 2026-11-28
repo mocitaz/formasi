@@ -35,35 +35,42 @@ export function JurusanDirectory({ rows }: { rows: DirRow[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Jenjang" className="flex gap-6 overflow-x-auto border-b border-line">
+      <div role="tablist" aria-label="Jenjang" className="flex flex-wrap gap-1.5">
         {tabs.map((t) => (
           <button
             key={t.v}
             role="tab"
             aria-selected={tab === t.v}
             onClick={() => setTab(t.v)}
-            className={`-mb-px shrink-0 border-b-2 pb-2.5 text-sm ${tab === t.v ? "border-[#B91C1C] font-semibold text-ink" : "border-transparent text-muted hover:text-ink"}`}
+            className={`inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-medium transition-colors ${
+              tab === t.v ? "bg-ink text-white" : "bg-surface text-muted hover:text-ink"
+            }`}
           >
-            {t.label} <span className={`num ml-0.5 text-xs ${tab === t.v ? "text-[#B91C1C]" : "text-muted"}`}>{t.n}</span>
+            {t.label}
+            <span className={`num text-[11px] ${tab === t.v ? "text-white/75" : "text-muted"}`}>{t.n}</span>
           </button>
         ))}
       </div>
 
-      <label className="mt-5 flex h-10 items-center gap-2 border-b border-line focus-within:border-[#B91C1C]">
+      <label className="mt-5 flex h-11 items-center gap-2.5 rounded-xl border border-line bg-surface/40 px-3.5 transition-colors focus-within:border-ink/40 focus-within:bg-white">
         <Search aria-hidden className="size-4 text-muted" />
         <span className="sr-only">Saring jurusan</span>
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Saring nama jurusan, mis. akuntansi"
+          placeholder="Saring nama jurusan, mis. S-1 Informatika"
           className="min-w-0 flex-1 bg-transparent text-sm focus:outline-none"
         />
       </label>
 
       {groups.length > 1 && (
-        <nav aria-label="Indeks huruf" className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+        <nav aria-label="Indeks huruf" className="mt-4 flex flex-wrap gap-1">
           {groups.map(([ch]) => (
-            <a key={ch} href={`#huruf-${ch}`} className="num font-medium text-muted hover:text-[#B91C1C]">
+            <a
+              key={ch}
+              href={`#huruf-${ch}`}
+              className="num inline-flex size-7 items-center justify-center rounded-lg text-xs font-medium text-muted transition-colors hover:bg-surface hover:text-ink"
+            >
               {ch}
             </a>
           ))}

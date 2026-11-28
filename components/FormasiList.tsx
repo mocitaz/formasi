@@ -17,15 +17,20 @@ export function FormasiList({ list, limit = 40, moreHref, highlight, wildcardHit
   const shown = sorted.slice(0, limit);
   return (
     <div>
-      <div className="border-t border-line">
+      <div className="rounded-3xl border border-line/80 bg-white px-5 py-1 sm:px-6">
         {shown.map((f) => (
           <FormasiCard key={f.id} f={toCard(f)} highlight={highlight} wildcardHit={wildcardHit} />
         ))}
       </div>
       {list.length > shown.length && moreHref && (
-        <Link href={moreHref} className="mt-4 inline-flex text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-[#B91C1C]">
-          Lihat semua {num(list.length)} formasi dengan filter →
-        </Link>
+        <div className="mt-5">
+          <Link
+            href={moreHref}
+            className="inline-flex h-10 items-center rounded-full border border-line/80 bg-white px-5 text-xs font-medium text-ink transition-colors hover:border-ink/40"
+          >
+            Lihat semua {num(list.length)} formasi dengan filter →
+          </Link>
+        </div>
       )}
     </div>
   );
@@ -41,25 +46,25 @@ export function BreakdownTable({
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="text-left text-xs text-muted">
-          <tr className="border-b border-line">
-            <th scope="col" className="py-2 pr-3 font-normal">
+        <thead className="text-left text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
+          <tr className="border-b border-line/80">
+            <th scope="col" className="pb-2.5 pr-3 font-medium">
               {head}
             </th>
-            <th scope="col" className="py-2 pl-3 text-right font-normal">
+            <th scope="col" className="pb-2.5 pl-3 text-right font-medium">
               Formasi
             </th>
-            <th scope="col" className="py-2 pl-3 text-right font-normal">
+            <th scope="col" className="pb-2.5 pl-3 text-right font-medium">
               Kuota
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-line/60">
           {rows.map((r) => (
-            <tr key={r.key} className="border-b border-line">
-              <td className="max-w-0 py-2.5 pr-3 text-ink [&_a]:hover:text-[#B91C1C] w-full truncate">{r.label}</td>
-              <td className="num py-2.5 pl-3 text-right text-muted">{num(r.formasi)}</td>
-              <td className="num py-2.5 pl-3 text-right font-semibold">{num(r.kuota)}</td>
+            <tr key={r.key} className="transition-colors hover:bg-white/60">
+              <td className="w-full max-w-0 truncate py-2.5 pr-3 text-ink [&_a]:transition-colors [&_a]:hover:text-[#B91C1C]">{r.label}</td>
+              <td className="num py-2.5 pl-3 text-right text-xs text-muted">{num(r.formasi)}</td>
+              <td className="num py-2.5 pl-3 text-right font-semibold text-ink">{num(r.kuota)}</td>
             </tr>
           ))}
         </tbody>

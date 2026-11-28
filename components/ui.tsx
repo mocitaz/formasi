@@ -41,26 +41,26 @@ export function JsonLd({ data }: { data: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
-/** Satu angka dalam strip statistik (tanpa kotak). Bungkus dengan <StatStrip>. */
+/** Satu angka dalam kartu statistik modern. Bungkus dengan <StatStrip>. */
 export function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
-    <div className="flex min-w-0 flex-col-reverse md:flex-1 md:border-l md:border-line md:px-6 md:first:border-l-0 md:first:pl-0">
-      {sub && <dd className="mt-0.5 truncate text-xs text-muted">{sub}</dd>}
-      <dd className="num text-2xl font-semibold leading-tight text-ink">{value}</dd>
-      <dt className="mb-1 text-xs text-muted">{label}</dt>
+    <div className="flex min-w-0 flex-col-reverse rounded-2xl border border-line/80 bg-surface/60 p-4 sm:p-5">
+      {sub && <dd className="mt-1 truncate text-xs text-muted">{sub}</dd>}
+      <dd className="num text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[28px]">{value}</dd>
+      <dt className="mb-1.5 text-xs font-medium text-muted">{label}</dt>
     </div>
   );
 }
 
 export function StatStrip({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <dl className={`grid grid-cols-2 gap-y-5 border-y border-line py-5 md:flex md:gap-y-0 ${className}`}>{children}</dl>;
+  return <dl className={`grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 ${className}`}>{children}</dl>;
 }
 
 export function SectionTitle({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <div className="mb-3 flex items-baseline justify-between gap-4">
-      <h2 className="text-lg font-semibold tracking-[-0.01em] text-ink">{children}</h2>
-      {aside && <div className="text-sm text-muted">{aside}</div>}
+    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+      <h2 className="text-lg font-semibold tracking-[-0.015em] text-ink">{children}</h2>
+      {aside && <div className="text-xs text-muted">{aside}</div>}
     </div>
   );
 }
@@ -68,8 +68,8 @@ export function SectionTitle({ children, aside }: { children: React.ReactNode; a
 export function PageHeader({ title, desc, children }: { title: React.ReactNode; desc?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="mt-5">
-      <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[34px]">{title}</h1>
-      {desc && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{desc}</p>}
+      <h1 className="text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[40px]">{title}</h1>
+      {desc && <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{desc}</p>}
       {children}
     </header>
   );
@@ -95,7 +95,7 @@ export function SscasnButton({ className = "" }: { className?: string }) {
       href="https://sscasn.bkn.go.id/"
       target="_blank"
       rel="noopener"
-      className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#B91C1C] px-5 text-sm font-semibold text-white hover:bg-[#991B1B] ${className}`}
+      className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-[#B91C1C] ${className}`}
     >
       Daftar di SSCASN
       <span aria-hidden>↗</span>

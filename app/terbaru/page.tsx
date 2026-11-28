@@ -17,22 +17,22 @@ export default async function TerbaruPage() {
   const [changes, meta] = await Promise.all([getChanges(), getMeta()]);
   const count = (t: string) => changes.filter((c) => c.type === t).length;
   return (
-    <div className="container-page pb-16 pt-6">
+    <div className="container-page pb-16 pt-8">
       <Breadcrumbs items={[{ label: "Terbaru" }]} />
-      <PageHeader title="Perubahan terbaru" desc="Dicatat otomatis setiap sinkronisasi per jam. Terbaru di atas." />
+      <PageHeader title="Perubahan terbaru" desc="Dicatat otomatis setiap sinkronisasi per jam dari API SSCASN BKN. Terbaru di atas." />
 
-      <StatStrip className="mt-6">
+      <StatStrip className="mt-7">
         <Stat label="Formasi baru" value={<span className="text-success">{num(count("baru"))}</span>} />
         <Stat label="Kuota berubah" value={<span className="text-[#B91C1C]">{num(count("kuota"))}</span>} />
         <Stat label="Dihapus" value={num(count("dihapus"))} />
-        <Stat label="Data terakhir berubah" value={<RelativeTime iso={meta?.syncedAt ?? null} className="text-xl" />} />
+        <Stat label="Data terakhir berubah" value={<RelativeTime iso={meta?.syncedAt ?? null} className="text-lg sm:text-xl" />} />
       </StatStrip>
 
-      <div className="mt-10">
+      <div className="mt-8 rounded-3xl border border-line/80 bg-white px-5 py-3 sm:px-7">
         {changes.length ? (
           <ChangeList changes={changes} />
         ) : (
-          <div className="border-b border-line pb-6">
+          <div className="py-10 text-center">
             <p className="text-base font-medium text-ink">Belum ada perubahan.</p>
             <p className="mt-1 text-sm text-muted">Formasi baru, kuota yang berubah, dan formasi yang dihapus akan muncul di sini setelah sinkronisasi berikutnya.</p>
           </div>
