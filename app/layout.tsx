@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { PasswordGate } from "@/components/PasswordGate";
 import { SITE_NAME, SITE_URL, SELEKSI_LABEL } from "@/lib/site";
 import "./globals.css";
 
@@ -26,7 +25,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="min-h-dvh flex flex-col antialiased">
-        <PasswordGate />
         <a
           href="#konten"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-white"
