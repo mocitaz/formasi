@@ -50,6 +50,7 @@ export type FormasiLite = {
   m: string | null; // mapel
   s: 0 | 1; // butuh STR
   d: 0 | 1; // ramah disabilitas
+  rq: string[]; // tag syarat kritis (toefl/bahasa, tinggi-badan, belum-menikah, buta-warna, bela-diri, dll.)
   jd: string; // ringkasan uraian tugas lowercase untuk pencarian
   fs: string; // firstSeen
 };

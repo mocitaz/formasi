@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
   return [
     u("/", 1, "hourly"),
+    u("/rekomendasi", 0.9, "hourly"),
     u("/cari", 0.9, "hourly"),
     u("/jurusan", 0.9),
     u("/instansi", 0.8),

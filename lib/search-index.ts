@@ -2,6 +2,7 @@ import MiniSearch from "minisearch";
 import { aggregateInstansi, aggregateJabatan, aggregateLokasi, aggregateProdi, provinsiSlug } from "./aggregate";
 import { PROVINSI, titleCase } from "./normalize";
 import { MINISEARCH_OPTIONS, type EntityDoc, type FormasiLite, type PenempatanTipe, type SearchIndexFile } from "./search-config";
+import { extractSyaratKritis } from "./syarat";
 import type { Formasi } from "./types";
 
 export function buildEntityDocs(list: Formasi[]): EntityDoc[] {
@@ -104,6 +105,7 @@ export function buildSearchIndex(list: Formasi[], hash: string, generatedAt: str
     m: f.mapel,
     s: f.butuhStr ? 1 : 0,
     d: f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS" ? 1 : 0,
+    rq: extractSyaratKritis(f.persyaratan).map((t) => t.id),
     jd: compactJobdesc(f.jobdesc),
     fs: f.firstSeen,
   }));

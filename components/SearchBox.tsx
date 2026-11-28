@@ -134,8 +134,10 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
           Cari jurusan, jabatan, instansi, atau lokasi
         </label>
         <div
-          className={`flex items-center gap-2 rounded-lg border bg-white ${
-            big ? "h-14 border-ink/15 px-4 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20" : "h-11 border-line px-3 focus-within:border-primary"
+          className={`flex items-center gap-2.5 border bg-white transition-all duration-150 ${
+            big
+              ? "h-14 rounded-2xl border-black/10 pl-4 pr-2 shadow-[0_14px_40px_-14px_rgba(15,23,42,0.3)] focus-within:border-ink/30 focus-within:ring-4 focus-within:ring-white/40"
+              : "h-11 rounded-xl border-line px-3 focus-within:border-ink/40"
           }`}
         >
           <Search aria-hidden className={big ? "size-5 text-muted" : "size-4 text-muted"} />
@@ -165,14 +167,17 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
             onBlur={() => setTimeout(() => setOpen(false), 120)}
             onKeyDown={onKeyDown}
             className={`min-w-0 flex-1 bg-transparent text-ink placeholder:text-muted focus:outline-none [&::-webkit-search-cancel-button]:hidden ${
-              big ? "text-base" : "text-sm"
+              big ? "text-[15px] sm:text-base" : "text-sm"
             }`}
           />
-          <kbd aria-hidden className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-muted sm:inline-block">
+          <kbd aria-hidden className="hidden rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-muted sm:inline-block">
             /
           </kbd>
           {big && (
-            <button type="submit" className="hidden h-9 rounded-md bg-ink px-4 text-sm font-medium text-white hover:bg-ink/90 sm:block">
+            <button
+              type="submit"
+              className="h-10 shrink-0 rounded-xl bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-ink/85 sm:px-5"
+            >
               Cari
             </button>
           )}
@@ -183,7 +188,7 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
         <div
           id={`${listId}-list`}
           role="listbox"
-          className="absolute inset-x-0 top-full z-40 mt-1 max-h-[70vh] overflow-y-auto rounded-lg border border-line bg-white py-1 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)] animate-fade"
+          className="absolute inset-x-0 top-full z-40 mt-2 max-h-[65vh] overflow-y-auto rounded-2xl border border-line bg-white py-1.5 text-left shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] animate-fade"
         >
           {flat.length === 0 && <div className="px-4 py-3 text-sm text-muted">Tidak ada saran. Tekan Enter untuk mencari &ldquo;{q}&rdquo;.</div>}
           {GROUPS.map((g) =>

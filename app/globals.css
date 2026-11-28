@@ -42,6 +42,7 @@
   html {
     color: var(--color-ink);
     background: var(--color-bg);
+    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
   }
@@ -122,4 +123,22 @@
 @utility kenburns {
   animation: kenburns 24s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@utility float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@utility float-slow-delayed {
+  animation: floatSlow 7s ease-in-out 1.5s infinite;
 }
