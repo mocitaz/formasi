@@ -23,6 +23,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm exec next typegen
       - run: pnpm lint
       - run: pnpm test
 
@@ -30,7 +31,6 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: ${{ secrets.VPS_SSH_KEY != '' }}
     steps:
       - name: Deploy ke VPS via SSH
         env:
@@ -38,6 +38,10 @@ jobs:
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
+          if [ -z "$VPS_SSH_KEY" ]; then
+            echo "VPS_SSH_KEY kosong, deploy dilewati."
+            exit 0
+          fi
           mkdir -p ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
