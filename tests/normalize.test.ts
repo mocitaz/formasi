@@ -206,3 +206,13 @@ describe("normalizeFormasi", () => {
     expect(f.terbukaSemuaJurusan).toEqual(["S-1"]);
   });
 });
+
+describe("lokasiLabel", () => {
+  it("meringkas lokasi unit kerja", async () => {
+    const { lokasiLabel } = await import("@/lib/card");
+    expect(lokasiLabel("PTP - MAHKAMAH AGUNG RI", "Mahkamah Agung RI")).toBe("Unit PTP");
+    expect(lokasiLabel("Kementerian Hukum - Unit Utama", "Kementerian Hukum")).toBe("Unit Utama");
+    expect(lokasiLabel("Badan Siber dan Sandi Negara (BSSN)", "Badan Siber dan Sandi Negara")).toBe("Kantor pusat");
+    expect(lokasiLabel("Regional Jawa", "Badan Pemeriksa Keuangan")).toBe("Regional Jawa");
+  });
+});

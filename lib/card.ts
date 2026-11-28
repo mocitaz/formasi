@@ -23,6 +23,11 @@ export function lokasiLabel(lokasi: string, instansi: string): string {
   let s = lokasi.trim();
   if (s.toLowerCase() === instansi.toLowerCase() || s.toLowerCase().startsWith(instansi.toLowerCase() + " (")) return "Kantor pusat";
   if (s.toLowerCase().startsWith(instansi.toLowerCase() + " | ")) s = s.slice(instansi.length + 3);
+  // "Kementerian Hukum - Unit Utama" -> "Unit Utama"
+  else if (s.toLowerCase().startsWith(instansi.toLowerCase() + " - ")) s = s.slice(instansi.length + 3);
+  // "PTP - MAHKAMAH AGUNG RI": kode unit kerja + nama instansi -> "Unit PTP" (arti kode tidak ada di data)
+  const kode = s.match(/^([A-Z]{2,6})\s+-\s+(.+)$/);
+  if (kode && kode[2].toLowerCase() === instansi.toLowerCase()) return `Unit ${kode[1]}`;
   const parts = s.split(" | ").map((x) => x.trim()).filter(Boolean);
   return parts.length > 1 ? parts.slice(-2).join(" · ") : s;
 }

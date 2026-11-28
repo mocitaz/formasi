@@ -45,7 +45,7 @@ pnpm sync                    # ambil data pertama ke .data/
 pnpm dev                     # http://localhost:3000
 ```
 
-Skrip lain: `pnpm test` (Vitest), `pnpm lint` (ESLint + tsc), `pnpm build`, `pnpm sync --force` (tulis ulang walau data tidak berubah).
+Skrip lain: `pnpm test` (Vitest), `pnpm lint` (ESLint + tsc), `pnpm build`, `pnpm sync --force` (tulis ulang walau data tidak berubah), `pnpm verify` (bandingkan situs dengan sumber BKN: jumlah baris, total kuota, ID, kuota per formasi, event lain).
 
 ## Environment
 

@@ -32,3 +32,10 @@ jobs:
           SOURCE_URL: ${{ vars.SOURCE_URL || 'https://api-rekrutmen.bkn.go.id/portal/api/spf' }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
           EVENT_FILTER: ${{ vars.EVENT_FILTER || 'Seleksi CASN Nasional 2026' }}
+      - name: Verifikasi situs = sumber
+        if: ${{ vars.NEXT_PUBLIC_SITE_URL != '' }}
+        run: sleep 20 && pnpm verify
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          SOURCE_URL: ${{ vars.SOURCE_URL || 'https://api-rekrutmen.bkn.go.id/portal/api/spf' }}
+          EVENT_FILTER: ${{ vars.EVENT_FILTER || 'Seleksi CASN Nasional 2026' }}

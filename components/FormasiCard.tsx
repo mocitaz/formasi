@@ -15,8 +15,10 @@ const jenisLabel = (s: string) => (s === "UMUM" ? null : titleCase(s));
 /** Satu baris formasi bergaya tabel dashboard (tanpa kotak). Dipakai di semua daftar. */
 export function FormasiCard({ f, highlight }: Props) {
   const hl = highlight instanceof Set ? highlight : new Set(highlight ?? []);
-  const matched = f.prodi.filter((p) => hl.has(p.slug)).slice(0, 2);
-  const rest = f.prodi.length - matched.length;
+  // "SLTA Sederajat" sudah tercakup label "Semua jurusan SMA/SLTA"
+  const prodi = f.terbuka.includes("SLTA") ? f.prodi.filter((p) => !/sederajat/.test(p.slug)) : f.prodi;
+  const matched = prodi.filter((p) => hl.has(p.slug)).slice(0, 2);
+  const rest = prodi.length - matched.length;
   const usia = usiaRange(...f.usia);
   const gaji = gajiRange(...f.gaji);
   const jenis = jenisLabel(f.jenis);
@@ -44,7 +46,7 @@ export function FormasiCard({ f, highlight }: Props) {
               {p.label}
             </span>
           ))}
-          {f.prodi.length > 0 && (!matched.length || rest > 0) && <span>{matched.length ? `+${rest} prodi` : `${f.prodi.length} prodi`}</span>}
+          {prodi.length > 0 && (!matched.length || rest > 0) && <span>{matched.length ? `+${rest} prodi` : `${prodi.length} prodi`}</span>}
           {f.mapel && <span>Mapel {titleCase(f.mapel).replace(/^Guru\s+/i, "")}</span>}
         </p>
       </div>

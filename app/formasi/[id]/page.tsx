@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { FormasiCard } from "@/components/FormasiCard";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
+import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { lokasiLabel, toCard } from "@/lib/card";
 import { getDataset } from "@/lib/data";
 import { gajiRange, jenjangLabel, num, tanggal, usiaRange } from "@/lib/format";
@@ -95,12 +96,15 @@ export default async function FormasiPage({ params }: Props) {
   const docs = [...wajib, ...opsional];
   const PRODI_SHOWN = 12;
   const lokasi = lokasiLabel(f.lokasi.nama, f.instansi.nama);
+  // "SLTA Sederajat" sudah tercakup kalimat "semua jurusan SMA/SLTA"; jangan ditulis dua kali.
+  const prodiShown = f.terbukaSemuaJurusan.includes("SLTA") ? f.prodi.filter((p) => !/sederajat/.test(p.slug)) : f.prodi;
+  const JOBDESC_MAX = 360;
   const facts: { label: string; value: React.ReactNode }[] = [
     {
       label: "Lokasi",
       value:
         f.lokasi.tipe === "unit" ? (
-          lokasi
+          <span title={f.lokasi.nama}>{lokasi}</span>
         ) : (
           <Link href={`/lokasi/${f.lokasi.slug}`} className="hover:text-[#B91C1C]">
             {lokasi}
@@ -137,7 +141,8 @@ export default async function FormasiPage({ params }: Props) {
               <div className="num text-[40px] font-semibold leading-none text-[#B91C1C]">{num(f.jumlah)}</div>
               <div className="mt-1 text-xs text-muted">kuota</div>
             </div>
-            <div className="hidden sm:block">
+            <div className="hidden items-center gap-5 sm:flex">
+              <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} />
               <SscasnButton />
             </div>
           </div>
@@ -155,7 +160,7 @@ export default async function FormasiPage({ params }: Props) {
         <div className="mt-10 grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[1fr_280px]">
           <div className="min-w-0 space-y-12">
             <section>
-              <Heading count={f.prodi.length ? `${f.prodi.length} prodi` : undefined}>Kualifikasi pendidikan</Heading>
+              <Heading count={prodiShown.length ? `${prodiShown.length} prodi` : undefined}>Kualifikasi pendidikan</Heading>
               {f.terbukaSemuaJurusan.length > 0 && (
                 <p className="mt-3 text-sm font-medium text-[#B91C1C]">Terbuka untuk semua jurusan {f.terbukaSemuaJurusan.map(jenjangLabel).join(", ")}</p>
               )}
@@ -165,14 +170,14 @@ export default async function FormasiPage({ params }: Props) {
                   <span className="block text-muted">Kualifikasi pendidikan lihat pengumuman resmi.</span>
                 </p>
               ) : (
-                <ProdiList prodi={f.prodi.slice(0, PRODI_SHOWN)} />
+                prodiShown.length > 0 && <ProdiList prodi={prodiShown.slice(0, PRODI_SHOWN)} />
               )}
-              {f.prodi.length > PRODI_SHOWN && (
+              {prodiShown.length > PRODI_SHOWN && (
                 <details className="group">
                   <summary className="mt-3 cursor-pointer list-none text-sm font-medium text-ink hover:text-[#B91C1C] group-open:hidden">
-                    Tampilkan {f.prodi.length - PRODI_SHOWN} prodi lainnya
+                    Tampilkan {prodiShown.length - PRODI_SHOWN} prodi lainnya
                   </summary>
-                  <ProdiList prodi={f.prodi.slice(PRODI_SHOWN)} />
+                  <ProdiList prodi={prodiShown.slice(PRODI_SHOWN)} />
                 </details>
               )}
               {f.pendidikanRaw && (
@@ -210,27 +215,44 @@ export default async function FormasiPage({ params }: Props) {
             {f.jobdesc && (
               <section>
                 <Heading>Uraian tugas</Heading>
-                <details className="group mt-3">
-                  <summary className="cursor-pointer list-none text-sm leading-relaxed text-ink">
-                    <span className="line-clamp-3 group-open:line-clamp-none">{f.jobdesc}</span>
-                    <span className="mt-1 inline-block text-sm font-medium text-muted hover:text-[#B91C1C] group-open:hidden">Baca selengkapnya</span>
-                  </summary>
-                </details>
+                {f.jobdesc.length <= JOBDESC_MAX ? (
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink">{f.jobdesc}</p>
+                ) : (
+                  <details className="group mt-3 max-w-2xl text-sm leading-relaxed text-ink">
+                    <summary className="cursor-pointer list-none group-open:hidden">
+                      {f.jobdesc.slice(0, JOBDESC_MAX).replace(/\s+\S*$/, "")}…{" "}
+                      <span className="font-medium text-muted hover:text-[#B91C1C]">Baca selengkapnya</span>
+                    </summary>
+                    <p>{f.jobdesc}</p>
+                  </details>
+                )}
               </section>
             )}
           </div>
 
           <aside className="min-w-0">
             <dl className="border-t border-line text-sm">
-              {[
+              {(
+                [
                 ["Butuh STR", f.butuhStr ? "Ya" : "Tidak dicantumkan"],
                 ["Pertama terlihat", tanggal(f.firstSeen)],
                 [
                   "Riwayat kuota",
                   f.riwayatKuota.length ? f.riwayatKuota.map((r) => `${num(r.from)} → ${num(r.to)} (${tanggal(r.at)})`).join(", ") : "Belum berubah",
                 ],
-                ["Lokasi lengkap", f.lokasi.nama],
-              ].map(([k, v]) => (
+                [
+                  "Lokasi di SSCASN",
+                  f.lokasi.tipe === "unit" ? (
+                    <>
+                      {f.lokasi.nama}
+                      <span className="mt-1 block text-xs text-muted">Kode unit kerja dari SSCASN. Lokasi penempatan lihat pengumuman resmi instansi.</span>
+                    </>
+                  ) : (
+                    f.lokasi.nama
+                  ),
+                ],
+                ] as [string, React.ReactNode][]
+              ).map(([k, v]) => (
                 <div key={k} className="border-b border-line py-3">
                   <dt className="text-xs text-muted">{k}</dt>
                   <dd className="mt-1 text-ink">{v}</dd>
@@ -264,8 +286,9 @@ export default async function FormasiPage({ params }: Props) {
         )}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white p-3 sm:hidden">
-        <SscasnButton className="w-full" />
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-4 border-t border-line bg-white p-3 sm:hidden">
+        <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} className="shrink-0 px-1" />
+        <SscasnButton className="flex-1" />
       </div>
     </div>
   );
