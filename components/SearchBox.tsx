@@ -15,7 +15,7 @@ const GROUPS: { key: EntityType; label: string; base: string }[] = [
   { key: "lokasi", label: "Lokasi", base: "/lokasi/" },
 ];
 
-const PLACEHOLDERS = ["S-1 Akuntansi", "Pranata Komputer", "Kab. Bandung", "hukum s1", "Guru Matematika", "D-III Manajemen Informatika"];
+const PLACEHOLDERS = ["S-1 Akuntansi", "Pranata Komputer", "Jaksa", "hukum s1", "Mahkamah Agung", "D-III Manajemen Informatika"];
 
 type Props = {
   size?: "lg" | "md";

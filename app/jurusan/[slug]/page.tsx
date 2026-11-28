@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SELEKSI_LABEL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreakdownTable, FormasiList } from "@/components/FormasiList";
@@ -37,14 +38,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return { title: "Jurusan tidak ditemukan" };
   if (r.kind === "wildcard") {
     return {
-      title: `Formasi CASN 2026 untuk Semua Jurusan ${jenjangLabel(r.jenjang)}: ${num(r.list.length)} formasi, ${num(sumKuota(r.list))} kuota`,
-      description: `Formasi CPNS & PPPK 2026 yang terbuka untuk lulusan ${jenjangLabel(r.jenjang)} jurusan apa pun.`,
+      title: `Formasi ${SELEKSI_LABEL} untuk Semua Jurusan ${jenjangLabel(r.jenjang)}: ${num(r.list.length)} formasi, ${num(sumKuota(r.list))} kuota`,
+      description: `Formasi ${SELEKSI_LABEL} yang terbuka untuk lulusan ${jenjangLabel(r.jenjang)} jurusan apa pun.`,
       alternates: { canonical: `/jurusan/${slug}` },
     };
   }
   const name = titleCase(r.prodi.label);
   return {
-    title: `Formasi CPNS 2026 ${name}: ${num(r.direct.length)} formasi, ${num(sumKuota(r.direct))} kuota`,
+    title: `Formasi ${SELEKSI_LABEL} ${name}: ${num(r.direct.length)} formasi, ${num(sumKuota(r.direct))} kuota`,
     description: `Lulusan ${name} bisa melamar ${num(r.direct.length)} formasi di ${num(r.prodi.instansi.length)} instansi (total ${num(
       sumKuota(r.direct),
     )} kuota), plus ${num(r.wildcard.length)} formasi terbuka semua jurusan ${jenjangLabel(r.prodi.jenjang)}.`,

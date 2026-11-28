@@ -110,6 +110,10 @@ export type Meta = {
   rows: number;
   totalKuota: number;
   counts: { instansi: number; jabatan: number; lokasi: number; prodi: number; prodiRaw: number; event: number };
+  /** Event seleksi yang disertakan (allowlist). Data event lain tidak pernah disimpan. */
+  eventFilter?: string[];
+  /** Nama event yang benar-benar ada di data tersimpan. */
+  events?: string[];
 };
 
 export type SyncLogEntry = {

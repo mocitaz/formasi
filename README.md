@@ -1,6 +1,6 @@
 # Formasi
 
-Mirror publik data formasi CASN 2026 (CPNS & PPPK) dari [SSCASN BKN](https://sscasn.bkn.go.id/daftar-formasi/), dipecah per jurusan dan bisa dicari langsung dari jurusan, jabatan, instansi, atau lokasi. Data disinkronkan otomatis setiap jam.
+Mirror publik data formasi **Seleksi CASN Nasional 2026** dari [SSCASN BKN](https://sscasn.bkn.go.id/daftar-formasi/), dipecah per jurusan dan bisa dicari langsung dari jurusan, jabatan, instansi, atau lokasi. Data disinkronkan otomatis setiap jam.
 
 > Situs independen, bukan milik BKN. Data: SSCASN BKN. Pendaftaran resmi hanya di sscasn.bkn.go.id.
 
@@ -59,6 +59,12 @@ Skrip lain: `pnpm test` (Vitest), `pnpm lint` (ESLint + tsc), `pnpm build`, `pnp
 | `ALERT_WEBHOOK_URL` | tidak | Webhook Discord/Telegram, dikirim saat 3 sync gagal berturut-turut |
 | `NEXT_PUBLIC_SITE_URL` | ya | Domain produksi, mis. `https://formasi.id` |
 | `NEXT_PUBLIC_CONTACT_URL` | tidak | Tautan kontak untuk permintaan koreksi di `/tentang` |
+| `EVENT_FILTER` | tidak | Event yang disimpan, pisahkan koma (nama persis atau `event_id`). Default `Seleksi CASN Nasional 2026` |
+| `NEXT_PUBLIC_SELEKSI_LABEL` | tidak | Label seleksi di judul & meta halaman. Default `CASN Nasional 2026` |
+
+### Fokus satu event
+
+API SSCASN memuat beberapa event sekaligus (mis. CASN Nasional, CASN Sekolah Rakyat, Guru Agama Sekolah Rakyat, Sekolah Kedinasan). Sync memakai **allowlist** `EVENT_FILTER`: baris dari event lain dibuang sebelum apa pun ditulis (termasuk arsip mentah per jam), jadi tidak pernah tampil di situs, pencarian, API, maupun sitemap. Event baru yang muncul di API tidak ikut sampai ditambahkan ke `EVENT_FILTER`. Saat filter diubah, sync berikutnya membangun ulang data dari nol (tanpa diff ke data lama).
 
 ## Deploy ke Vercel
 

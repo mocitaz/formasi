@@ -10,12 +10,12 @@ const STYLE: Record<Change["type"], { label: string; dot: string; text: string }
 
 export function ChangeList({ changes }: { changes: Change[] }) {
   return (
-    <ol className="divide-y divide-line rounded-lg border border-line">
+    <ol className="divide-y divide-line border-y border-line">
       {changes.map((c, i) => {
         const s = STYLE[c.type];
         const removed = c.type === "dihapus";
         return (
-          <li key={`${c.formasiId}-${c.at}-${i}`} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-3 text-sm">
+          <li key={`${c.formasiId}-${c.at}-${i}`} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3 text-sm">
             <span className={`inline-flex w-28 shrink-0 items-center gap-2 text-xs font-medium ${s.text}`}>
               <span aria-hidden className={`size-1.5 rounded-full ${s.dot}`} />
               {s.label}

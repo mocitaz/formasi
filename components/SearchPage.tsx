@@ -23,7 +23,7 @@ const SORTS: { v: SortKey; label: string }[] = [
 const FACET_TITLES: { key: keyof Facets; title: string; fmt?: (v: string) => string }[] = [
   { key: "jenjang", title: "Jenjang", fmt: jenjangLabel },
   { key: "pengadaan", title: "Jenis pengadaan" },
-  { key: "jenis", title: "Jenis formasi" },
+  { key: "jenis", title: "Jenis formasi", fmt: (v) => (v === v.toUpperCase() ? v.charAt(0) + v.slice(1).toLowerCase().replace("/putri papua", "/Putri Papua") : v) },
   { key: "instansi", title: "Instansi" },
   { key: "lokasi", title: "Provinsi" },
 ];
@@ -150,30 +150,25 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 
         <section aria-labelledby="hasil" className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 id="hasil" className="text-sm text-muted" aria-live="polite">
+            <h1 id="hasil" className="flex flex-wrap items-baseline gap-x-2 text-sm text-muted" aria-live="polite">
               {result ? (
                 <>
-                  <span className="num font-semibold text-ink">{num(result.total)}</span> formasi ·{" "}
-                  <span className="num font-semibold text-ink">{num(result.kuota)}</span> kuota
+                  <span className="num text-2xl font-semibold text-ink">{num(result.total)}</span> formasi
+                  <span className="num ml-2 font-semibold text-ink">{num(result.kuota)}</span> kuota
                   {q && (
-                    <>
-                      {" "}
+                    <span className="w-full text-xs sm:ml-2 sm:w-auto">
                       untuk &ldquo;<span className="text-ink">{q}</span>&rdquo;
-                    </>
+                    </span>
                   )}
                 </>
               ) : (
                 <>Memuat {totalRows ? `${num(totalRows)} formasi` : "data"}…</>
               )}
             </h1>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setSheet(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-3 text-sm md:hidden"
-              >
+            <div className="flex items-center gap-4 text-sm">
+              <button type="button" onClick={() => setSheet(true)} className="inline-flex items-center gap-1.5 font-medium text-ink md:hidden">
                 <SlidersHorizontal aria-hidden className="size-4" /> Filter
-                {hasFilters && <span className="size-1.5 rounded-full bg-primary" />}
+                {hasFilters && <span className="size-1.5 rounded-full bg-[#B91C1C]" />}
               </button>
               <label className="sr-only" htmlFor="sort">
                 Urutkan
@@ -182,7 +177,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 id="sort"
                 value={sort}
                 onChange={(e) => setParams({ sort: e.target.value })}
-                className="h-9 rounded-md border border-line bg-white px-2 text-sm"
+                className="cursor-pointer bg-transparent py-1 font-medium text-ink focus:outline-none"
               >
                 {SORTS.filter((s) => q || s.v !== "relevan").map((s) => (
                   <option key={s.v} value={s.v}>
@@ -190,7 +185,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                   </option>
                 ))}
               </select>
-              <button type="button" onClick={copyLink} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-3 text-sm hover:border-ink/30">
+              <button type="button" onClick={copyLink} className="inline-flex items-center gap-1.5 font-medium text-ink hover:text-[#B91C1C]">
                 {copied ? <Check aria-hidden className="size-4 text-success" /> : <Link2 aria-hidden className="size-4" />}
                 <span className="sr-only sm:not-sr-only">{copied ? "Tersalin" : "Salin link"}</span>
               </button>
@@ -198,13 +193,13 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           </div>
 
           {activeChips.length > 0 && (
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
               {activeChips.map((c) => (
                 <li key={c.key}>
                   <button
                     type="button"
                     onClick={() => setParams({ [c.key]: null })}
-                    className="inline-flex items-center gap-1 rounded-md bg-ink px-2 py-1 text-xs text-white"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#B91C1C] hover:underline"
                     aria-label={`Hapus filter ${c.label}`}
                   >
                     {c.label} <X aria-hidden className="size-3" />
@@ -215,7 +210,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           )}
 
           {result?.outcome.partial && (
-            <p className="mt-3 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-muted">
+            <p className="mt-3 text-sm text-muted">
               Tidak ada formasi yang cocok dengan semua kata. Menampilkan hasil yang cocok sebagian.
             </p>
           )}
@@ -223,16 +218,22 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           {err && <p className="mt-6 text-sm text-accent">Gagal memuat data: {err}</p>}
 
           {!result && !err && (
-            <div className="mt-4 space-y-3">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="skeleton h-28" />
+            <div className="mt-4 border-t border-line">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="flex gap-4 border-b border-line py-4">
+                  <div className="skeleton size-8 rounded-full" />
+                  <div className="flex-1 space-y-2">
+                    <div className="skeleton h-4 w-1/2" />
+                    <div className="skeleton h-3 w-3/4" />
+                  </div>
+                </div>
               ))}
             </div>
           )}
 
           {result && eng && (
             <>
-              <div className="mt-4 grid grid-cols-1 gap-3">
+              <div className="mt-4 border-t border-line">
                 {result.direct.slice(0, limit).map((m) => (
                   <FormasiCard key={m.idx} f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} highlight={highlight} />
                 ))}
@@ -241,27 +242,25 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 <button
                   type="button"
                   onClick={() => setLimit((l) => l + PAGE)}
-                  className="mt-4 h-10 w-full rounded-lg border border-line text-sm font-medium hover:border-ink/30"
+                  className="mt-2 w-full py-3 text-sm font-medium text-ink hover:text-[#B91C1C]"
                 >
                   Tampilkan {Math.min(PAGE, result.direct.length - limit)} lagi dari {num(result.direct.length - limit)}
                 </button>
               )}
               {result.total === 0 && (
-                <div className="card mt-4 p-6 text-sm text-muted">
-                  Tidak ada formasi yang cocok. Coba kata lain (mis. &ldquo;akuntansi&rdquo;, &ldquo;pranata komputer&rdquo;, &ldquo;bandung&rdquo;) atau
+                <div className="mt-6 text-sm text-muted">
+                  Tidak ada formasi yang cocok. Coba kata lain (mis. &ldquo;akuntansi&rdquo;, &ldquo;pranata komputer&rdquo;, &ldquo;jaksa&rdquo;) atau
                   hapus filter.
                 </div>
               )}
 
               {result.wild.length > 0 && (limit >= result.direct.length || result.direct.length === 0) && (
-                <div className="mt-10">
-                  <h2 className="text-xl font-semibold tracking-[-0.01em]">
-                    Juga terbuka: Semua Jurusan {result.wildJenjang.map(jenjangLabel).join(", ")}
+                <div className="mt-12">
+                  <h2 className="text-base font-semibold text-ink">
+                    Juga terbuka untuk semua jurusan {result.wildJenjang.map(jenjangLabel).join(", ")}
+                    <span className="num ml-2 text-sm font-normal text-muted">{num(result.wild.length)} formasi</span>
                   </h2>
-                  <p className="mt-1 text-sm text-muted">
-                    <span className="num">{num(result.wild.length)}</span> formasi ini menerima lulusan jurusan apa pun di jenjang tersebut.
-                  </p>
-                  <div className="mt-4 grid grid-cols-1 gap-3">
+                  <div className="mt-3 border-t border-line">
                     {result.wild.slice(0, Math.max(PAGE, limit - result.direct.length)).map((m) => (
                       <FormasiCard key={m.idx} f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} wildcardHit />
                     ))}
@@ -270,7 +269,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                     <button
                       type="button"
                       onClick={() => setLimit((l) => l + PAGE)}
-                      className="mt-4 h-10 w-full rounded-lg border border-line text-sm font-medium hover:border-ink/30"
+                      className="mt-2 w-full py-3 text-sm font-medium text-ink hover:text-[#B91C1C]"
                     >
                       Tampilkan lebih banyak
                     </button>
@@ -299,7 +298,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
               </button>
             </div>
             {facetPanel}
-            <button type="button" onClick={() => setSheet(false)} className="mt-4 h-11 w-full rounded-lg bg-ink text-sm font-semibold text-white">
+            <button type="button" onClick={() => setSheet(false)} className="mt-4 h-11 w-full rounded-lg bg-[#B91C1C] text-sm font-semibold text-white">
               Lihat {result ? num(result.total) : ""} formasi
             </button>
           </div>
@@ -327,9 +326,9 @@ function FacetPanel({
   const [usia, setUsia] = useState(filters.usia ? String(filters.usia) : "");
   useEffect(() => setUsia(filters.usia ? String(filters.usia) : ""), [filters.usia]);
   return (
-    <div className="space-y-6 text-sm">
+    <div className="divide-y divide-line text-sm [&>*]:py-5 [&>*:first-child]:pt-0">
       {hasFilters && (
-        <button type="button" onClick={onReset} className="text-primary hover:underline">
+        <button type="button" onClick={onReset} className="block text-left text-xs font-medium text-[#B91C1C] hover:underline">
           Hapus semua filter
         </button>
       )}
@@ -342,7 +341,7 @@ function FacetPanel({
           onUsia(usia || null);
         }}
       >
-        <label htmlFor="usia" className="mb-2 block text-xs font-medium uppercase tracking-wide text-muted">
+        <label htmlFor="usia" className="mb-2 block text-xs text-muted">
           Umur saya
         </label>
         <div className="flex gap-2">
@@ -353,13 +352,13 @@ function FacetPanel({
             value={usia}
             onChange={(e) => setUsia(e.target.value.replace(/\D/g, "").slice(0, 2))}
             placeholder="mis. 30"
-            className="num h-9 w-20 rounded-md border border-line px-2"
+            className="num h-8 w-16 border-b border-line bg-transparent px-1 focus:border-[#B91C1C] focus:outline-none"
           />
-          <button type="submit" className="h-9 rounded-md border border-line px-3 hover:border-ink/30">
+          <button type="submit" className="text-sm font-medium text-ink hover:text-[#B91C1C]">
             Terapkan
           </button>
         </div>
-        <p className="mt-1 text-xs text-muted">Sembunyikan formasi yang batas usianya tidak sesuai.</p>
+
       </form>
     </div>
   );
@@ -379,12 +378,13 @@ function FacetGroup({
   onPick: (v: string) => void;
 }) {
   const [all, setAll] = useState(false);
-  if (!options.length && !active) return null;
+  // Faset dengan satu pilihan saja (mis. pengadaan hanya CPNS) tidak berguna sebagai filter.
+  if (options.length <= 1 && !active) return null;
   const shown = all ? options : options.slice(0, 8);
   return (
-    <fieldset>
-      <legend className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">{title}</legend>
-      <ul className="space-y-0.5">
+    <div role="group" aria-label={title}>
+      <p className="mb-2 text-xs text-muted">{title}</p>
+      <ul>
         {shown.map((o) => {
           const on = active === o.value;
           return (
@@ -393,21 +393,25 @@ function FacetGroup({
                 type="button"
                 aria-pressed={on}
                 onClick={() => onPick(o.value)}
-                className={`flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left ${on ? "bg-ink text-white" : "hover:bg-surface"}`}
+                title={fmt ? fmt(o.label) : o.label}
+                className={`group flex w-full min-w-0 items-center justify-between gap-2 py-1 text-left ${on ? "font-semibold text-[#B91C1C]" : "text-ink hover:text-[#B91C1C]"}`}
               >
-                <span className="min-w-0 truncate">{fmt ? fmt(o.label) : o.label}</span>
-                <span className={`num shrink-0 text-xs ${on ? "text-white/80" : "text-muted"}`}>{num(o.count)}</span>
+                <span className="flex min-w-0 items-center gap-2">
+                  <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${on ? "bg-[#B91C1C]" : "bg-line group-hover:bg-[#B91C1C]/40"}`} />
+                  <span className="min-w-0 truncate">{fmt ? fmt(o.label) : o.label}</span>
+                </span>
+                <span className={`num shrink-0 text-xs ${on ? "text-[#B91C1C]" : "text-muted"}`}>{num(o.count)}</span>
               </button>
             </li>
           );
         })}
       </ul>
       {options.length > 8 && (
-        <button type="button" onClick={() => setAll((a) => !a)} className="mt-1 px-2 text-xs text-primary hover:underline">
+        <button type="button" onClick={() => setAll((a) => !a)} className="mt-1 text-xs font-medium text-muted hover:text-[#B91C1C]">
           {all ? "Lebih sedikit" : `Tampilkan semua (${options.length})`}
         </button>
       )}
-    </fieldset>
+    </div>
   );
 }
 

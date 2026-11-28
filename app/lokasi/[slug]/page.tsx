@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SELEKSI_LABEL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreakdownTable, FormasiList } from "@/components/FormasiList";
-import { Breadcrumbs, SectionTitle, Stat } from "@/components/ui";
+import { Breadcrumbs, SectionTitle, Stat, StatStrip } from "@/components/ui";
 import { formasiForLokasi, getDataset, groupCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { provinsiSlug } from "@/lib/aggregate";
@@ -24,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const l = ds.lokasiBySlug.get(slug);
   if (!l) return { title: "Lokasi tidak ditemukan" };
   return {
-    title: `Formasi CASN 2026 di ${judul(l)}: ${num(l.totalFormasi)} formasi, ${num(l.totalKuota)} kuota`,
-    description: `Daftar formasi CPNS & PPPK 2026 dengan lokasi ${judul(l)}. Data SSCASN BKN diperbarui tiap jam.`,
+    title: `Formasi ${SELEKSI_LABEL} di ${judul(l)}: ${num(l.totalFormasi)} formasi, ${num(l.totalKuota)} kuota`,
+    description: `Daftar formasi ${SELEKSI_LABEL} dengan lokasi ${judul(l)}. Data SSCASN BKN diperbarui tiap jam.`,
     alternates: { canonical: `/lokasi/${l.slug}` },
   };
 }
@@ -53,11 +54,11 @@ export default async function LokasiPage({ params }: Props) {
       {l.tipe === "regional" && <p className="mt-1 text-sm text-muted">Formasi regional: penempatan di salah satu provinsi wilayah ini.</p>}
       {isProv && <p className="mt-1 text-sm text-muted">Termasuk formasi kab/kota di provinsi ini dan formasi regional yang mencakupnya.</p>}
 
-      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+      <StatStrip className="mt-6">
         <Stat label="Total kuota" value={num(sumKuota(list))} />
         <Stat label="Formasi" value={num(list.length)} />
         <Stat label="Instansi" value={num(new Set(list.map((f) => f.instansi.slug)).size)} />
-      </div>
+      </StatStrip>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[2fr_1fr]">
         <section>

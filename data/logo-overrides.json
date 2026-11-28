@@ -1,4 +1,9 @@
 {
   "_catatan": "Nama instansi -> URL logo pengganti (https, webp/png). Menimpa logo-map.json.",
-  "instansi": {}
+  "_sumber": {
+    "Kementerian Sosial": "Wikimedia Commons, File:Logo of the Ministry of Social Affairs of the Republic of Indonesia.svg (public domain). Logo di SSCASN (logo_kemensos.webp) 404."
+  },
+  "instansi": {
+    "Kementerian Sosial": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Logo_of_the_Ministry_of_Social_Affairs_of_the_Republic_of_Indonesia.svg/330px-Logo_of_the_Ministry_of_Social_Affairs_of_the_Republic_of_Indonesia.svg.png"
+  }
 }

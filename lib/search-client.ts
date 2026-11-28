@@ -11,7 +11,7 @@ export function loadEngine(version?: string | null) {
     enginePromise = (async () => {
       const [lib, res] = await Promise.all([
         import("./search-engine"),
-        fetch(`/data/search.json${version ? `?v=${version.slice(0, 12)}` : ""}`),
+        fetch(`/data/search.json${version ? `?v=${encodeURIComponent(version)}` : ""}`),
       ]);
       if (!res.ok) throw new Error(`Index pencarian gagal dimuat (HTTP ${res.status})`);
       const data = (await res.json()) as SearchIndexFile;

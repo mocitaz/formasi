@@ -35,21 +35,21 @@ export function JurusanDirectory({ rows }: { rows: DirRow[] }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Jenjang" className="-mx-1 flex gap-1 overflow-x-auto pb-1">
+      <div role="tablist" aria-label="Jenjang" className="flex gap-6 overflow-x-auto border-b border-line">
         {tabs.map((t) => (
           <button
             key={t.v}
             role="tab"
             aria-selected={tab === t.v}
             onClick={() => setTab(t.v)}
-            className={`shrink-0 rounded-md px-3 py-1.5 text-sm ${tab === t.v ? "bg-ink text-white" : "text-muted hover:bg-surface hover:text-ink"}`}
+            className={`-mb-px shrink-0 border-b-2 pb-2.5 text-sm ${tab === t.v ? "border-[#B91C1C] font-semibold text-ink" : "border-transparent text-muted hover:text-ink"}`}
           >
-            {t.label} <span className="num text-xs opacity-70">{t.n}</span>
+            {t.label} <span className={`num ml-0.5 text-xs ${tab === t.v ? "text-[#B91C1C]" : "text-muted"}`}>{t.n}</span>
           </button>
         ))}
       </div>
 
-      <label className="mt-3 flex h-10 items-center gap-2 rounded-lg border border-line px-3 focus-within:border-primary">
+      <label className="mt-5 flex h-10 items-center gap-2 border-b border-line focus-within:border-[#B91C1C]">
         <Search aria-hidden className="size-4 text-muted" />
         <span className="sr-only">Saring jurusan</span>
         <input
@@ -61,28 +61,28 @@ export function JurusanDirectory({ rows }: { rows: DirRow[] }) {
       </label>
 
       {groups.length > 1 && (
-        <nav aria-label="Indeks huruf" className="mt-3 flex flex-wrap gap-1 text-xs">
+        <nav aria-label="Indeks huruf" className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs">
           {groups.map(([ch]) => (
-            <a key={ch} href={`#huruf-${ch}`} className="num rounded px-1.5 py-0.5 text-muted hover:bg-surface hover:text-ink">
+            <a key={ch} href={`#huruf-${ch}`} className="num font-medium text-muted hover:text-[#B91C1C]">
               {ch}
             </a>
           ))}
         </nav>
       )}
 
-      <p className="mt-3 text-xs text-muted" aria-live="polite">
+      <p className="mt-4 text-xs text-muted" aria-live="polite">
         {num(filtered.length)} jurusan
       </p>
 
-      <div className="mt-2 space-y-6">
+      <div className="mt-4 space-y-8">
         {groups.map(([ch, list]) => (
           <section key={ch} id={`huruf-${ch}`} className="scroll-mt-20">
-            <h2 className="num mb-1 text-sm font-semibold text-muted">{ch}</h2>
-            <ul className="divide-y divide-line rounded-lg border border-line">
+            <h2 className="num mb-1 text-sm font-semibold text-[#B91C1C]">{ch}</h2>
+            <ul className="border-t border-line">
               {list.map((r) => (
-                <li key={r.slug}>
-                  <Link href={`/jurusan/${r.slug}`} className="flex items-baseline gap-3 px-3 py-2 text-sm hover:bg-surface">
-                    <span className="min-w-0 flex-1 text-ink">{r.label}</span>
+                <li key={r.slug} className="border-b border-line">
+                  <Link href={`/jurusan/${r.slug}`} className="group flex items-baseline gap-3 py-2.5 text-sm">
+                    <span className="min-w-0 flex-1 text-ink group-hover:text-[#B91C1C]">{r.label}</span>
                     <span className="num w-20 shrink-0 text-right text-xs text-muted">{num(r.formasi)} formasi</span>
                     <span className="num w-20 shrink-0 text-right text-xs font-medium text-ink">{num(r.kuota)} kuota</span>
                   </Link>

@@ -76,12 +76,14 @@ let memo: { hash: string | null; promise: Promise<Dataset> } | null = null;
 export async function getDataset(): Promise<Dataset> {
   const meta = await getMeta();
   const hash = meta?.hash ?? null;
-  if (memo && memo.hash === hash) return memo.promise;
+  // Kunci memo = hash + waktu sync: `sync --force` (mis. logo baru) menulis ulang data walau hash sumber sama.
+  const key = hash ? `${hash}|${meta?.syncedAt ?? ""}` : null;
+  if (memo && memo.hash === key) return memo.promise;
   const promise = (async () => {
     const snap = hash ? await readJSON<SnapshotFile>("snapshot/latest.json") : null;
     return build(snap ? unpackSnapshot(snap) : [], snap?.hash ?? null);
   })();
-  memo = { hash, promise };
+  memo = { hash: key, promise };
   promise.catch(() => {
     if (memo?.promise === promise) memo = null;
   });
@@ -127,4 +129,10 @@ export function prodiCount(list: Formasi[]) {
       m.set(p.slug, v);
     }
   return [...m.values()].sort((a, b) => b.kuota - a.kuota);
+}
+
+/** Penanda versi untuk URL index pencarian di klien (berubah saat data atau sync --force berubah). */
+export function dataVersion(meta: Meta | null): string | null {
+  if (!meta?.hash) return null;
+  return `${meta.hash.slice(0, 12)}-${meta.syncedAt ? Date.parse(meta.syncedAt).toString(36) : "0"}`;
 }

@@ -5,14 +5,14 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SELEKSI_LABEL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Formasi CASN 2026: cari formasi CPNS & PPPK dari jurusanmu", template: `%s | ${SITE_NAME}` },
+  title: { default: `Formasi ${SELEKSI_LABEL}: cari formasi dari jurusanmu`, template: `%s | ${SITE_NAME}` },
   description:
-    "Cari formasi CPNS & PPPK 2026 langsung dari jurusan, jabatan, instansi, atau lokasi. Data SSCASN BKN diperbarui tiap jam. Situs independen, bukan milik BKN.",
+    `Cari formasi ${SELEKSI_LABEL} langsung dari jurusan, jabatan, instansi, atau lokasi. Data SSCASN BKN diperbarui tiap jam. Situs independen, bukan milik BKN.`,
   applicationName: SITE_NAME,
   openGraph: { type: "website", siteName: SITE_NAME, locale: "id_ID" },
   twitter: { card: "summary_large_image" },

@@ -10,6 +10,7 @@ import {
   prodiSlug,
   splitPendidikan,
   titleCase,
+  prettyJabatan,
 } from "@/lib/normalize";
 import { FormasiRawSchema } from "@/lib/schema";
 
@@ -115,6 +116,16 @@ describe("titleCase", () => {
     expect(titleCase("D-IV AKUNTANSI SEKTOR PUBLIK")).toBe("D-IV Akuntansi Sektor Publik");
     expect(titleCase("D-III MANAJEMEN INFORMATIKA")).toBe("D-III Manajemen Informatika");
     expect(titleCase("S-1 MANAJEMEN SDM")).toBe("S-1 Manajemen SDM");
+  });
+});
+
+describe("prettyJabatan", () => {
+  it("merapikan bagian kapital", () => {
+    expect(prettyJabatan("PENATA LAYANAN OPERASIONAL (Wali Asuh)")).toBe("Penata Layanan Operasional (Wali Asuh)");
+    expect(prettyJabatan("ANALIS PERKARA PERADILAN")).toBe("Analis Perkara Peradilan");
+    expect(prettyJabatan("Guru Ahli Pertama - GURU MATEMATIKA")).toBe("Guru Ahli Pertama - Guru Matematika");
+    expect(prettyJabatan("Guru Ahli Pertama - GURU KELAS-SD")).toBe("Guru Ahli Pertama - Guru Kelas-SD");
+    expect(prettyJabatan("Pranata Komputer Ahli Pertama")).toBe("Pranata Komputer Ahli Pertama");
   });
 });
 

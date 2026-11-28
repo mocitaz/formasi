@@ -62,16 +62,23 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
     }
   });
 
-  it("bandung -> lokasi Bandung", () => {
-    expect(suggest(engine!, "bandung").lokasi[0].label).toMatch(/Bandung/);
-    for (const f of top("bandung")) expect(f.l).toMatch(/Bandung/);
+  it("jawa -> lokasi Regional Jawa / provinsi di Jawa", () => {
+    expect(suggest(engine!, "jawa").lokasi.map((h) => h.label).join(" ")).toMatch(/Jawa/);
+    for (const f of top("jawa")) expect(f.l).toMatch(/Jawa/);
   });
 
-  it("SEMUA JURUSAN ikut tampil di jenjang yang sama", () => {
-    const { matches } = searchFormasi(engine!, "s1 biologi");
+  it("formasi semua jurusan ikut tampil di jenjang yang sama", () => {
+    const { matches } = searchFormasi(engine!, "smk komputer");
     const wild = [...matches.values()].filter((m) => m.viaWildcard);
     expect(wild.length).toBeGreaterThan(0);
-    for (const m of wild) expect(engine!.data.formasi[m.idx].w).toContain("S-1");
+    for (const m of wild) expect(engine!.data.formasi[m.idx].w).toContain("SLTA");
+  });
+
+  it("hukum -> jurusan, jabatan, dan instansi sekaligus", () => {
+    const s = suggest(engine!, "hukum");
+    expect(s.jurusan.length).toBeGreaterThan(0);
+    expect(s.jabatan.map((h) => h.label)).toContain("Analis Hukum Ahli Pertama");
+    expect(s.instansi.map((h) => h.label)).toContain("Kementerian Hukum");
   });
 
   it("pranata komputer -> jabatan pranata komputer", () => {
@@ -84,7 +91,7 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
   });
 
   it("kombinasi tanpa irisan ditandai sebagian", () => {
-    const r = searchFormasi(engine!, "akuntansi bandung");
+    const r = searchFormasi(engine!, "jaksa koperasi");
     expect(r.partial).toBe(true);
   });
 

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { SELEKSI_LABEL } from "@/lib/site";
 import { Suspense } from "react";
 import { SearchPage } from "@/components/SearchPage";
-import { getMeta } from "@/lib/data";
+import { getMeta, dataVersion } from "@/lib/data";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Cari formasi CPNS & PPPK 2026",
-  description: "Cari formasi CASN 2026 dari jurusan, jabatan, instansi, atau lokasi. Filter jenjang, instansi, provinsi, jenis pengadaan, dan jenis formasi.",
+  title: `Cari formasi ${SELEKSI_LABEL}`,
+  description: `Cari formasi ${SELEKSI_LABEL} dari jurusan, jabatan, instansi, atau lokasi. Filter jenjang, instansi, provinsi, jenis pengadaan, dan jenis formasi.`,
   alternates: { canonical: "/cari" },
 };
 
@@ -15,7 +16,7 @@ export default async function CariPage() {
   const meta = await getMeta();
   return (
     <Suspense fallback={<SearchFallback />}>
-      <SearchPage version={meta?.hash ?? null} totalRows={meta?.rows ?? 0} />
+      <SearchPage version={dataVersion(meta)} totalRows={meta?.rows ?? 0} />
     </Suspense>
   );
 }

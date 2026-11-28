@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { SELEKSI_LABEL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreakdownTable, FormasiList } from "@/components/FormasiList";
-import { Breadcrumbs, SectionTitle, Stat } from "@/components/ui";
+import { Breadcrumbs, SectionTitle, Stat, StatStrip } from "@/components/ui";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { titleCase } from "@/lib/normalize";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const j = (await getDataset()).jabatanBySlug.get(slug);
   if (!j) return { title: "Jabatan tidak ditemukan" };
   return {
-    title: `Formasi ${j.nama} CASN 2026: ${num(j.totalFormasi)} formasi, ${num(j.totalKuota)} kuota`,
+    title: `Formasi ${j.nama} ${SELEKSI_LABEL}: ${num(j.totalFormasi)} formasi, ${num(j.totalKuota)} kuota`,
     description: `Semua formasi ${j.nama} di ${j.instansi.join(", ")}: total ${num(j.totalKuota)} kuota di ${num(j.lokasiCount)} lokasi. Data SSCASN BKN.`,
     alternates: { canonical: `/jabatan/${j.slug}` },
   };
@@ -47,12 +48,12 @@ export default async function JabatanPage({ params }: Props) {
         {j.mapel && <> · Mapel {j.mapel}</>}
       </p>
 
-      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <StatStrip className="mt-6">
         <Stat label="Total kuota" value={num(sumKuota(list))} />
         <Stat label="Formasi" value={num(list.length)} />
         <Stat label="Lokasi" value={num(j.lokasiCount)} />
         <Stat label="Prodi diterima" value={num(prodi.length)} sub={terbuka.length ? `+ semua jurusan ${terbuka.join(", ")}` : undefined} />
-      </div>
+      </StatStrip>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[2fr_1fr]">
         <section>

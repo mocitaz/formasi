@@ -300,7 +300,15 @@ export function titleCase(s: string): string {
       if (/^(S-[123]|D-(I|II|III|IV))$/.test(up)) return up;
       if (keepUpper.has(up.replace(/[^A-Z]/g, ""))) return up;
       if (i > 0 && lower.has(w)) return w;
-      return w.replace(/(^|[-(/])([a-z])/g, (_m, a: string, b: string) => a + b.toUpperCase());
+      // per bagian kata (pisah "-", "/"): pertahankan singkatan seperti "SD" di "KELAS-SD"
+      return w
+        .split(/([-/])/)
+        .map((part) =>
+          keepUpper.has(part.toUpperCase().replace(/[^A-Z]/g, ""))
+            ? part.toUpperCase()
+            : part.replace(/(^|[(])([a-z])/g, (_m, a: string, b: string) => a + b.toUpperCase()),
+        )
+        .join("");
     })
     .join(" ");
 }
@@ -345,4 +353,14 @@ export function normalizeFormasi(
     lastChanged: opts.now,
     riwayatKuota: [],
   };
+}
+
+/** Nama jabatan untuk tampilan: bagian huruf kapital semua dirapikan, mis. "PENATA LAYANAN OPERASIONAL (Wali Asuh)" -> "Penata Layanan Operasional (Wali Asuh)". */
+export function prettyJabatan(nama: string): string {
+  return nama
+    .split(" - ")
+    .map((seg) =>
+      seg === seg.toUpperCase() ? titleCase(seg) : seg.replace(/^([A-Z][A-Z0-9/&.,-]*(?:\s+[A-Z][A-Z0-9/&.,-]*)+)(?=\s*\(|$)/, (m) => titleCase(m)),
+    )
+    .join(" - ");
 }

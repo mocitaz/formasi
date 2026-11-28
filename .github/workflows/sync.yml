@@ -31,3 +31,4 @@ jobs:
           ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
           SOURCE_URL: ${{ vars.SOURCE_URL || 'https://api-rekrutmen.bkn.go.id/portal/api/spf' }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          EVENT_FILTER: ${{ vars.EVENT_FILTER || 'Seleksi CASN Nasional 2026' }}

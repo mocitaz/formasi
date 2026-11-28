@@ -138,10 +138,14 @@ export function searchEntities(engine: Engine, parsed: ParsedQuery, combineWith:
   hits.sort((a, b) => b.score - a.score || b.kuota - a.kuota);
   if (!hits.length) return hits;
   const top = hits[0].score;
+  // Ambang per tipe (relatif ke skor terbaik tipe itu) + ambang global longgar,
+  // supaya "hukum" tetap memunculkan jabatan "Analis Hukum" walau jurusan skornya lebih tinggi.
+  const topByType: Partial<Record<EntityType, number>> = {};
+  for (const h of hits) topByType[h.t] = Math.max(topByType[h.t] ?? 0, h.score);
   const caps: Record<EntityType, number> = { jurusan: 40, jabatan: 12, instansi: 4, lokasi: 12 };
   const used: Record<EntityType, number> = { jurusan: 0, jabatan: 0, instansi: 0, lokasi: 0 };
   return hits.filter((h) => {
-    if (h.score < top * 0.33) return false;
+    if (h.score < top * 0.12 || h.score < topByType[h.t]! * 0.33) return false;
     if (used[h.t] >= caps[h.t]) return false;
     used[h.t]++;
     return true;

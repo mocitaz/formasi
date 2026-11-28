@@ -9,6 +9,29 @@ import type { Change, Formasi, Meta, QaReport, SnapshotFile, SyncLogEntry } from
 import { packSnapshot, unpackSnapshot } from "../snapshot";
 
 export const DEFAULT_SOURCE = "https://api-rekrutmen.bkn.go.id/portal/api/spf";
+/** Hanya event ini yang disimpan & ditampilkan. Ubah lewat env EVENT_FILTER (pisahkan koma; nama event atau event_id). */
+export const DEFAULT_EVENT_FILTER = ["Seleksi CASN Nasional 2026"];
+
+export function eventFilterFromEnv(): string[] {
+  const raw = process.env.EVENT_FILTER?.trim();
+  if (!raw) return DEFAULT_EVENT_FILTER;
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** Allowlist event: cocok bila nama_event atau event_id ada di filter (tanpa beda huruf besar/kecil). */
+export function filterEvents(rows: FormasiRaw[], allow: string[]): { kept: FormasiRaw[]; dropped: Record<string, number> } {
+  const set = new Set(allow.map((a) => a.toLowerCase()));
+  const kept: FormasiRaw[] = [];
+  const dropped: Record<string, number> = {};
+  for (const r of rows) {
+    if (set.has(r.nama_event.trim().toLowerCase()) || set.has(r.event_id.toLowerCase())) kept.push(r);
+    else dropped[r.nama_event] = (dropped[r.nama_event] ?? 0) + 1;
+  }
+  return { kept, dropped };
+}
 const USER_AGENT = "FormasiMirror/1.0";
 const MAX_CHANGES = 500;
 const MAX_LOG = 72;
@@ -268,9 +291,21 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
   } catch (e) {
     return fail((e as Error).message);
   }
-  log(`  diterima ${rows.length} baris`);
+  log(`  diterima ${rows.length} baris dari sumber`);
 
-  if (prevMeta.rows > 0 && rows.length < prevMeta.rows * 0.5) {
+  // Hanya event yang diizinkan; event lain dibuang sebelum apa pun disimpan.
+  const eventFilter = eventFilterFromEnv();
+  const { kept, dropped } = filterEvents(rows, eventFilter);
+  rows = kept;
+  log(`  filter event [${eventFilter.join(", ")}]: ${rows.length} baris disimpan`);
+  for (const [ev, n] of Object.entries(dropped)) log(`    dibuang: ${ev} (${n} baris)`);
+  if (rows.length === 0) return fail(`Tidak ada baris untuk event ${eventFilter.join(", ")}; snapshot lama dipertahankan`);
+
+  // Filter berubah sejak sync terakhir -> anggap mulai dari nol (tanpa cek 50% & tanpa diff ke data lama).
+  const filterChanged = JSON.stringify(prevMeta.eventFilter ?? null) !== JSON.stringify(eventFilter);
+  if (filterChanged && prevMeta.hash) log("  filter event berubah: snapshot lama tidak dibandingkan");
+
+  if (!filterChanged && prevMeta.rows > 0 && rows.length < prevMeta.rows * 0.5) {
     return fail(`Jumlah baris ${rows.length} < 50% snapshot sebelumnya (${prevMeta.rows}); snapshot lama dipertahankan`);
   }
   if (rows.length === 0) return fail("Sumber mengembalikan 0 baris");
@@ -278,8 +313,8 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
   // 2. Hash
   const hash = hashData(rows);
   const hasLatest = prevMeta.hash !== null && (await readBuffer("snapshot/latest.json")) !== null;
-  if (!opts.force && hasLatest && hash === prevMeta.hash) {
-    const meta: Meta = { ...prevMeta, source, status: "ok", checkedAt: now, lastAttemptAt: now, lastError: null, failStreak: 0, durationMs: Date.now() - t0 };
+  if (!opts.force && !filterChanged && hasLatest && hash === prevMeta.hash) {
+    const meta: Meta = { ...prevMeta, source, eventFilter, status: "ok", checkedAt: now, lastAttemptAt: now, lastError: null, failStreak: 0, durationMs: Date.now() - t0 };
     await writeJSON("meta.json", meta);
     await pushLog({ at: now, ok: true, changed: false, rows: meta.rows, totalKuota: meta.totalKuota, durationMs: meta.durationMs!, error: null, diff: null });
     log("  tidak ada perubahan (hash sama)");
@@ -292,7 +327,7 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
   const normalized = rows.map((r) => normalizeFormasi(r, { now, logoUrl: (slug) => logos.get(slug) ?? null }));
 
   // 4. Diff
-  const prevSnap = hasLatest ? await readJSON<SnapshotFile>("snapshot/latest.json") : null;
+  const prevSnap = hasLatest && !filterChanged ? await readJSON<SnapshotFile>("snapshot/latest.json") : null;
   const prevList = prevSnap ? unpackSnapshot(prevSnap) : [];
   const { list, changes } = diffAndCarry(prevList, normalized, now);
   list.sort((a, b) => b.jumlah - a.jumlah || a.jabatan.nama.localeCompare(b.jabatan.nama));
@@ -304,7 +339,7 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
   log(`  diff: +${diff.baru} baru, -${diff.dihapus} dihapus, ${diff.kuota} kuota berubah`);
 
   // 5. Tulis semua file
-  const prevChanges = (await readJSON<Change[]>("changes.json")) ?? [];
+  const prevChanges = filterChanged ? [] : ((await readJSON<Change[]>("changes.json")) ?? []);
   const prodiAgg = aggregateProdi(list);
   const jabatanAgg = aggregateJabatan(list);
   const instansiAgg = aggregateInstansi(list);
@@ -313,7 +348,8 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
   const hour = now.slice(0, 13).replace(/:/g, "");
 
   await writeJSON("snapshot/latest.json", packSnapshot(list, hash, now));
-  await write(`snapshot/${hour}.json.gz`, gzipSync(JSON.stringify({ fetchedAt: now, source, data: rows })), "application/gzip", { immutable: true });
+  // Arsip mentah hanya berisi event yang diizinkan.
+  await write(`snapshot/${hour}.json.gz`, gzipSync(JSON.stringify({ fetchedAt: now, source, eventFilter, data: rows })), "application/gzip", { immutable: true });
   await writeJSON("changes.json", [...changes, ...prevChanges].slice(0, MAX_CHANGES));
   await writeJSON("index/search.json", buildSearchIndex(list, hash, now));
   await writeJSON("agg/jurusan.json", { generatedAt: now, wildcard: aggregateWildcard(list), prodi: prodiAgg });
@@ -343,6 +379,8 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
       prodiRaw: qa.prodiRawUnique,
       event: new Set(list.map((f) => f.event.id)).size,
     },
+    eventFilter,
+    events: [...new Set(list.map((f) => f.event.nama))].sort(),
   };
   await writeJSON("meta.json", meta);
   await pushLog({ at: now, ok: true, changed: true, rows: meta.rows, totalKuota: meta.totalKuota, durationMs: meta.durationMs!, error: null, diff });
