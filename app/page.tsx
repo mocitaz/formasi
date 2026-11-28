@@ -2,27 +2,27 @@ import Link from "next/link";
 import { SearchBox } from "@/components/SearchBox";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import Image from "next/image";
-import heroImg from "@/public/hero/bendera.webp";
+import heroImg from "@/public/hero/casn-hero.jpg";
 import { RelativeTime } from "@/components/RelativeTime";
 import { ChangeList } from "@/components/ChangeList";
 import { JsonLd } from "@/components/ui";
 import { getChanges, getDataset, getMeta, groupCount, dataVersion } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
+import { getUpcomingInstansi, TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
 import { wildcardSlug } from "@/lib/wildcard";
 import { titleCase } from "@/lib/normalize";
 import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
-/** Gradasi merah -> transparan dengan stop ber-easing (ease-out) agar transisi ke foto tidak patah. */
-function easedRed(direction: string, from = 10, to = 85): string {
-  // Merah penuh sampai `from`%, lalu memudar dengan kurva ease-out sampai `to`%.
+/** Gradasi abu gelap natural tipis dengan kurva ease-out agar teks terbaca tanpa menutupi foto. */
+function easedScrim(direction: string, from = 8, to = 82, maxAlpha = 0.78): string {
   const stops = Array.from({ length: 15 }, (_, i) => {
     const t = i / 14;
-    const a = Math.pow(1 - t, 2.4);
-    return `rgba(185,28,28,${a.toFixed(3)}) ${(from + t * (to - from)).toFixed(1)}%`;
+    const a = maxAlpha * Math.pow(1 - t, 1.9);
+    return `rgba(15,23,42,${a.toFixed(3)}) ${(from + t * (to - from)).toFixed(1)}%`;
   });
-  return `linear-gradient(${direction}, rgb(185,28,28) 0%, ${stops.join(", ")})`;
+  return `linear-gradient(${direction}, rgba(15,23,42,${maxAlpha}) 0%, ${stops.join(", ")}, rgba(15,23,42,0.06) 100%)`;
 }
 
 const SHADES = ["#7F1D1D", "#991B1B", "#B91C1C", "#DC2626", "#EF4444", "#F87171", "#FCA5A5", "#FECACA"];
@@ -112,6 +112,7 @@ export default async function Home() {
   const eyebrow = [...(meta?.events ?? []), ...pengadaanNames(ds.list)].join(" · ");
   const pengadaan = groupCount(ds.list, (f) => f.jenisPengadaan);
   const jenisFormasi = groupCount(ds.list, (f) => f.jenisFormasi);
+  const upcomingInstansi = getUpcomingInstansi(ds.instansi);
 
   return (
     <>
@@ -124,79 +125,71 @@ export default async function Home() {
           potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/cari?q={search_term_string}`, "query-input": "required name=search_term_string" },
         }}
       />
-      <section className="relative isolate overflow-hidden bg-[#B91C1C] text-white">
-        {/* Foto desktop: dilebur ke merah dengan gradasi ber-easing (tanpa patahan) */}
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[64%] md:block">
-          <div className="absolute inset-0 overflow-hidden">
-            <Image
-              src={heroImg}
-              alt="Pelajar berseragam putih mengibarkan bendera merah putih"
-              fill
-              priority
-              placeholder="blur"
-              sizes="64vw"
-              quality={72}
-              className="kenburns object-cover object-[62%_48%]"
-            />
-          </div>
+      <section className="relative isolate overflow-hidden bg-slate-900 text-white">
+        {/* Foto penuh dengan overlay abu tipis natural */}
+        <div className="absolute inset-0 -z-10 hidden md:block">
+          <Image
+            src={heroImg}
+            alt="Aparatur Sipil Negara berseragam khaki berjalan di halaman kantor instansi pemerintah dengan bendera Merah Putih"
+            fill
+            priority
+            placeholder="blur"
+            sizes="100vw"
+            quality={80}
+            className="kenburns object-cover object-[72%_25%]"
+          />
         </div>
-        {/* gradasi selebar penuh: tepi kiri foto selalu tertutup merah penuh */}
-        <div aria-hidden className="absolute inset-0 -z-10 hidden md:block" style={{ background: easedRed("90deg", 40, 88) }} />
-        {/* bayangan lembut di bawah, selebar penuh agar tidak membentuk garis */}
-        <div aria-hidden className="absolute inset-0 -z-10 hidden md:block bg-[linear-gradient(to_top,rgba(127,29,29,0.35),rgba(127,29,29,0.12)_25%,transparent_55%)]" />
+        <div aria-hidden className="absolute inset-0 -z-10 hidden md:block" style={{ background: easedScrim("90deg", 12, 78, 0.78) }} />
+        <div aria-hidden className="absolute inset-0 -z-10 hidden md:block bg-[linear-gradient(to_top,rgba(15,23,42,0.4),transparent_45%)]" />
 
         <div className="container-page">
-          <div className="max-w-[560px] py-12 md:py-24">
-            <p className="text-sm font-medium text-white/85">{eyebrow}</p>
-            <h1 className="mt-4 text-[38px] font-semibold leading-[1.03] tracking-[-0.035em] sm:text-[56px]">
+          <div className="max-w-[520px] py-10 md:py-14">
+            <p className="text-xs font-medium tracking-wide text-white/80">{eyebrow}</p>
+            <h1 className="mt-2.5 text-[32px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[42px]">
               Cari formasi CASN dari jurusanmu.
             </h1>
-            <p className="mt-5 max-w-md text-base leading-relaxed text-white/85">
-              Ketik jurusan, jabatan, instansi, atau lokasi. Tidak perlu pilih instansi dulu.
-            </p>
-            <div className="relative z-30 mt-7 text-ink">
+            <div className="relative z-30 mt-5 text-ink">
               <SearchBox size="lg" version={dataVersion(meta)} />
             </div>
-            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
-              <span className="text-white/80">Populer:</span>
-              {chips.map((c) => (
-                <Link key={c.href} href={c.href} className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            <p className="mt-3 flex flex-wrap gap-x-3.5 gap-y-1 text-xs">
+              <span className="text-white/75">Populer:</span>
+              {chips.slice(0, 4).map((c) => (
+                <Link key={c.href} href={c.href} className="text-white/95 underline decoration-white/35 underline-offset-4 hover:decoration-white">
                   {c.label}
                 </Link>
               ))}
             </p>
-            <dl className="mt-10 grid grid-cols-2 gap-y-5 sm:flex">
-              {[
-                ["Kuota", totalKuota],
-                ["Formasi", meta?.rows ?? ds.list.length],
-                ["Jurusan", ds.prodi.length],
-                ["Instansi", ds.instansi.length],
-              ].map(([l, v], i) => (
-                <div key={l as string} className={`flex flex-col-reverse ${i === 0 ? "sm:pr-6" : "sm:border-l sm:border-white/25 sm:px-6"}`}>
-                  <dt className="mt-1.5 text-xs text-white/80">{l}</dt>
-                  <dd className="num text-2xl font-semibold leading-none sm:text-[28px]">{num(v as number)}</dd>
-                </div>
-              ))}
+            <dl className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-white/15 pt-4 text-xs text-white/80">
+              <div>
+                <dd className="num inline text-base font-semibold text-white">{num(totalKuota)}</dd>{" "}
+                <dt className="inline">kuota</dt>
+              </div>
+              <div>
+                <dd className="num inline text-base font-semibold text-white">{num(meta?.rows ?? ds.list.length)}</dd>{" "}
+                <dt className="inline">formasi</dt>
+              </div>
+              <div>
+                <dd className="num inline text-base font-semibold text-white">{num(ds.prodi.length)}</dd>{" "}
+                <dt className="inline">jurusan</dt>
+              </div>
+              <div>
+                <dd className="num inline text-base font-semibold text-white">{num(ds.instansi.length)}/{TOTAL_INSTANSI_TARGET}</dd>{" "}
+                <dt className="inline">instansi</dt>
+              </div>
             </dl>
-            <p className="mt-6 text-xs text-white/80">
-              Data SSCASN BKN, diperbarui <RelativeTime iso={meta?.checkedAt ?? null} />
-              {meta?.status === "stale" && <span className="font-medium text-white"> · sinkronisasi terakhir gagal</span>}
-            </p>
           </div>
         </div>
 
-        {/* Foto HP: melebur dari merah di atas */}
-        <div className="relative h-64 md:hidden">
-          <Image src={heroImg} alt="" fill sizes="100vw" quality={65} placeholder="blur" className="object-cover object-[60%_45%]" />
-          <div aria-hidden className="absolute inset-0" style={{ background: easedRed("180deg") }} />
-        </div>
-
-        <p className="absolute bottom-2 right-3 text-[10px] text-white/80">
-          Foto:{" "}
-          <a href="https://unsplash.com/photos/shallow-focus-photo-of-people-holding-indonesia-flag-7tXqXcVcLDM" rel="noopener" className="underline">
-            Hobi industri / Unsplash
-          </a>
+        <p className="absolute bottom-3 right-4 z-10 text-[11px] text-white/80 drop-shadow-sm">
+          SSCASN BKN · <RelativeTime iso={meta?.checkedAt ?? null} />
+          {meta?.status === "stale" && <span className="font-medium text-white"> · gagal sync</span>}
         </p>
+
+        {/* Foto HP: melebur dari abu gelap tipis di atas */}
+        <div className="relative h-48 md:hidden">
+          <Image src={heroImg} alt="" fill sizes="100vw" quality={72} placeholder="blur" className="object-cover object-[72%_22%]" />
+          <div aria-hidden className="absolute inset-0" style={{ background: easedScrim("180deg", 0, 75, 0.72) }} />
+        </div>
       </section>
 
       <div className="container-page pb-6">
@@ -225,7 +218,15 @@ export default async function Home() {
           )}
         </Section>
 
-        <Section title="Instansi" desc="Sebaran kuota per instansi pembuka formasi.">
+        <Section
+          title="Instansi"
+          desc={
+            upcomingInstansi.length
+              ? `${num(ds.instansi.length)} dari ${TOTAL_INSTANSI_TARGET} instansi sudah merilis formasi. ${num(upcomingInstansi.length)} lainnya masih menunggu update SSCASN.`
+              : "Sebaran kuota per instansi pembuka formasi."
+          }
+          link={{ href: "/instansi", label: `Semua ${TOTAL_INSTANSI_TARGET} instansi` }}
+        >
           <div className="flex h-2.5 w-full gap-[2px] overflow-hidden rounded-full" aria-hidden>
             {ds.instansi.map((i, idx) => (
               <div
@@ -262,6 +263,26 @@ export default async function Home() {
               ))}
             </tbody>
           </table>
+          {upcomingInstansi.length > 0 && (
+            <div className="mt-6">
+              <p className="text-xs font-medium text-muted">
+                Belum update di SSCASN ({num(upcomingInstansi.length)} instansi)
+              </p>
+              <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {upcomingInstansi.map((u) => (
+                  <li key={u.slug} className="flex items-center justify-between gap-2.5 rounded-lg border border-dashed border-line bg-surface/50 px-3 py-2">
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={24} className="opacity-80" />
+                      <span className="truncate text-xs font-medium text-ink" title={u.nama}>
+                        {u.nama}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-[11px] text-muted">Belum update</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </Section>
 
         <Section title="Komposisi formasi" desc="Pembagian kuota per kategori formasi.">

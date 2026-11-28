@@ -15,20 +15,24 @@ export type CardFormasi = {
   prodi: { slug: string; label: string }[];
   terbuka: Jenjang[];
   mapel: string | null;
+  butuhStr: boolean;
+  disabilitas: boolean;
   jumlah: number;
 };
 
 /** Lokasi unit kerja sering diawali nama instansi; ringkas agar kartu terbaca. */
 export function lokasiLabel(lokasi: string, instansi: string): string {
-  let s = lokasi.trim();
+  let s = lokasi.replace(/;+\s*$/, "").trim();
   if (s.toLowerCase() === instansi.toLowerCase() || s.toLowerCase().startsWith(instansi.toLowerCase() + " (")) return "Kantor pusat";
   if (s.toLowerCase().startsWith(instansi.toLowerCase() + " | ")) s = s.slice(instansi.length + 3);
+  // "KEPOLISIAN NEGARA REPUBLIK INDONESIA | POLDA ..." saat instansi = "Kepolisian Negara"
+  else if (/^kepolisian negara republik indonesia\s*\|\s*/i.test(s)) s = s.replace(/^kepolisian negara republik indonesia\s*\|\s*/i, "");
   // "Kementerian Hukum - Unit Utama" -> "Unit Utama"
   else if (s.toLowerCase().startsWith(instansi.toLowerCase() + " - ")) s = s.slice(instansi.length + 3);
   // "PTP - MAHKAMAH AGUNG RI": kode unit kerja + nama instansi -> "Unit PTP" (arti kode tidak ada di data)
   const kode = s.match(/^([A-Z]{2,6})\s+-\s+(.+)$/);
   if (kode && kode[2].toLowerCase() === instansi.toLowerCase()) return `Unit ${kode[1]}`;
-  const parts = s.split(" | ").map((x) => x.trim()).filter(Boolean);
+  const parts = s.split(" | ").map((x) => x.replace(/;+\s*$/, "").trim()).filter(Boolean);
   return parts.length > 1 ? parts.slice(-2).join(" · ") : s;
 }
 
@@ -45,6 +49,8 @@ export function toCard(f: Formasi): CardFormasi {
     prodi: f.prodi.map((p) => ({ slug: p.slug, label: titleCase(p.label) })),
     terbuka: f.terbukaSemuaJurusan,
     mapel: f.mapel,
+    butuhStr: f.butuhStr,
+    disabilitas: f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS",
     jumlah: f.jumlah,
   };
 }
@@ -63,6 +69,8 @@ export function liteToCard(data: SearchIndexFile, f: FormasiLite): CardFormasi {
     prodi: f.p.map((p) => ({ slug: data.prodi[p][0], label: data.prodi[p][1] })),
     terbuka: f.w,
     mapel: f.m,
+    butuhStr: f.s === 1,
+    disabilitas: f.d === 1,
     jumlah: f.n,
   };
 }

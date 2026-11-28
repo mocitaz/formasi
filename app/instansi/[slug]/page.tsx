@@ -8,6 +8,7 @@ import { InstansiLogo } from "@/components/InstansiLogo";
 import { Breadcrumbs, SectionTitle, Stat, StatStrip } from "@/components/ui";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
+import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 
 export const revalidate = 3600;
@@ -51,16 +52,30 @@ export default async function InstansiPage({ params }: Props) {
     return { key: s, href: `/jabatan/${s}`, label: prettyJabatan(n), value: v.kuota, sub: `${num(v.formasi)} formasi` };
   });
   const totalKuota = sumKuota(list);
+  const officialLink = getInstansiLink(inst.nama);
 
   return (
     <div className="container-page pb-16 pt-6">
-      <Breadcrumbs items={[{ label: "Instansi" }, { label: inst.nama }]} />
-      <header className="mt-6 flex items-center gap-5">
-        <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={64} />
-        <div className="min-w-0">
-          <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[34px]">{inst.nama}</h1>
-          <p className="mt-1 text-sm text-muted">{event.map(([e]) => e.replace(/^Seleksi\s+(CASN\s+)?/i, "")).join(" · ")}</p>
+      <Breadcrumbs items={[{ href: "/instansi", label: "Instansi" }, { label: inst.nama }]} />
+      <header className="mt-6 flex flex-wrap items-center justify-between gap-5">
+        <div className="flex items-center gap-5">
+          <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={64} />
+          <div className="min-w-0">
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[34px]">{inst.nama}</h1>
+            <p className="mt-1 text-sm text-muted">{event.map(([e]) => e.replace(/^Seleksi\s+(CASN\s+)?/i, "")).join(" · ")}</p>
+          </div>
         </div>
+        {officialLink && (
+          <a
+            href={officialLink.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-line px-4 text-sm font-medium text-ink transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C]"
+          >
+            <span>{officialLink.label}</span>
+            <span aria-hidden>↗</span>
+          </a>
+        )}
       </header>
 
       <StatStrip className="mt-8">

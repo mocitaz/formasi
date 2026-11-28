@@ -43,6 +43,12 @@ async function main() {
     console.log(`Formasi tanpa pendidikan: ${fmt(qa.formasiTanpaPendidikan)} (mapel diturunkan: ${fmt(qa.mapelTurunan)})`);
     console.log(`Lokasi kab/kota tak terpetakan: ${qa.lokasiTakTerpetakan.length ? qa.lokasiTakTerpetakan.join(", ") : "-"}`);
     console.log(`Instansi tanpa logo (monogram): ${qa.instansiTanpaLogo.join(", ") || "-"}`);
+    if (qa.instansiTanpaLogo.length) {
+      console.warn(`⚠️  PERINGATAN: ${qa.instansiTanpaLogo.length} instansi belum punya logo di data/logo-map.json -> ${qa.instansiTanpaLogo.join(", ")}`);
+    }
+    if (qa.lokasiTakTerpetakan.length) {
+      console.warn(`⚠️  PERINGATAN: ${qa.lokasiTakTerpetakan.length} lokasi kab/kota belum terpetakan di data/wilayah.json`);
+    }
   }
 }
 

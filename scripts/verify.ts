@@ -23,10 +23,10 @@ type SiteRow = { id: string; jumlah: number; event: { nama: string } };
 const fmt = (n: number) => n.toLocaleString("id-ID");
 
 async function main() {
-  const siteArg = process.argv.find((a) => a.startsWith("--site="))?.slice(7);
-  const site = (siteArg || process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, "");
+  const siteArg = process.argv.find((a) => a.startsWith("--site="))?.slice(7).trim();
+  const site = (siteArg || process.env.NEXT_PUBLIC_SITE_URL?.trim() || "").replace(/\/+$/, "");
   if (!site) throw new Error("Isi NEXT_PUBLIC_SITE_URL atau --site=https://domainmu");
-  const source = process.env.SOURCE_URL || DEFAULT_SOURCE;
+  const source = process.env.SOURCE_URL?.trim() || DEFAULT_SOURCE;
   const filter = eventFilterFromEnv();
 
   console.log(`Sumber : ${source}`);

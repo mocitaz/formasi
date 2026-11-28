@@ -1,0 +1,41 @@
+{
+  "_catatan": "Nama instansi persis dari API SSCASN -> portal resmi rekrutmen/pengumuman CASN instansi.",
+  "instansi": {
+    "Badan Pemeriksa Keuangan": {
+      "url": "https://rekrutmen-asn.bpk.go.id/",
+      "label": "Portal Rekrutmen ASN BPK"
+    },
+    "Badan Pengawasan Keuangan dan Pembangunan": {
+      "url": "https://www.bpkp.go.id/",
+      "label": "Situs Resmi BPKP"
+    },
+    "Badan Siber dan Sandi Negara": {
+      "url": "https://www.bssn.go.id/",
+      "label": "Situs Resmi BSSN"
+    },
+    "Kejaksaan Republik Indonesia": {
+      "url": "https://rekrutmen.kejaksaan.go.id/",
+      "label": "Portal Rekrutmen Kejaksaan RI"
+    },
+    "Kementerian Hukum": {
+      "url": "https://casn.kemenkum.go.id/",
+      "label": "Portal CASN Kementerian Hukum"
+    },
+    "Kementerian Koperasi": {
+      "url": "https://kop.go.id/",
+      "label": "Situs Resmi Kementerian Koperasi"
+    },
+    "Mahkamah Agung RI": {
+      "url": "https://www.mahkamahagung.go.id/",
+      "label": "Situs Resmi Mahkamah Agung RI"
+    },
+    "Kepolisian Negara": {
+      "url": "https://cpns.polri.go.id/",
+      "label": "Portal CPNS Polri"
+    },
+    "Kementerian Sosial": {
+      "url": "https://cpns.kemensos.go.id/",
+      "label": "Portal CPNS Kementerian Sosial"
+    }
+  }
+}

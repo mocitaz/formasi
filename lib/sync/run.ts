@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
+import catalogJson from "@/data/instansi-2026.json";
 import { aggregateInstansi, aggregateJabatan, aggregateLokasi, aggregateProdi, aggregateWildcard } from "../aggregate";
 import { instansiInfo, normalizeFormasi } from "../normalize";
 import { SourceResponseSchema, type FormasiRaw } from "../schema";
@@ -172,7 +173,8 @@ export function buildQa(list: Formasi[], now: string): QaReport {
 
 async function syncLogos(rows: FormasiRaw[], log: Logger): Promise<Map<string, string>> {
   const out = new Map<string, string>(); // instansi slug -> /logo/<file>
-  const names = [...new Set(rows.map((r) => r.instansi))];
+  const catalogNames = (catalogJson as { instansi: { nama: string }[] }).instansi.map((i) => i.nama);
+  const names = [...new Set([...rows.map((r) => r.instansi), ...catalogNames])];
   for (const nama of names) {
     const info = instansiInfo(nama);
     if (!info.logoSource) continue;
@@ -198,8 +200,8 @@ async function syncLogos(rows: FormasiRaw[], log: Logger): Promise<Map<string, s
 }
 
 async function revalidate(log: Logger): Promise<boolean | null> {
-  const site = process.env.NEXT_PUBLIC_SITE_URL;
-  const secret = process.env.REVALIDATE_SECRET;
+  const site = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const secret = process.env.REVALIDATE_SECRET?.trim();
   if (!site || !secret) {
     log("  revalidate dilewati (NEXT_PUBLIC_SITE_URL / REVALIDATE_SECRET kosong)");
     return null;
@@ -218,7 +220,7 @@ async function revalidate(log: Logger): Promise<boolean | null> {
 }
 
 async function alert(message: string, log: Logger) {
-  const url = process.env.ALERT_WEBHOOK_URL;
+  const url = process.env.ALERT_WEBHOOK_URL?.trim();
   if (!url) return;
   try {
     await fetch(url, {
@@ -252,7 +254,7 @@ function emptyMeta(source: string): Meta {
 
 export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalidate?: boolean } = {}): Promise<SyncResult> {
   const log = opts.log ?? (() => {});
-  const source = process.env.SOURCE_URL || DEFAULT_SOURCE;
+  const source = process.env.SOURCE_URL?.trim() || DEFAULT_SOURCE;
   const t0 = Date.now();
   const now = new Date().toISOString();
   log(`Sync ${now} · storage=${storageMode()} · sumber=${source}`);
@@ -386,5 +388,13 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
   await pushLog({ at: now, ok: true, changed: true, rows: meta.rows, totalKuota: meta.totalKuota, durationMs: meta.durationMs!, error: null, diff });
 
   const revalidated = opts.skipRevalidate ? null : await revalidate(log);
+  const qaWarn: string[] = [];
+  if (qa.instansiTanpaLogo.length) qaWarn.push(`instansi tanpa logo: ${qa.instansiTanpaLogo.join(", ")}`);
+  if (qa.lokasiTakTerpetakan.length) qaWarn.push(`lokasi tak terpetakan: ${qa.lokasiTakTerpetakan.slice(0, 5).join(", ")}`);
+  if (qaWarn.length) {
+    const msg = `[Formasi QA] ${qaWarn.join(" | ")}`;
+    log(`  PERINGATAN QA: ${qaWarn.join(" | ")}`);
+    await alert(msg, log);
+  }
   return { ok: true, changed: true, meta, diff, qa, error: null, revalidated };
 }

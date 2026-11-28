@@ -10,14 +10,14 @@ import { gunzipSync } from "node:zlib";
 const LOCAL_DIR = path.join(process.cwd(), ".data");
 
 export function storageMode(): "blob" | "local" {
-  return process.env.BLOB_READ_WRITE_TOKEN ? "blob" : "local";
+  return process.env.BLOB_READ_WRITE_TOKEN?.trim() ? "blob" : "local";
 }
 
 /** Base URL publik Blob: env BLOB_BASE_URL, atau diturunkan dari token (vercel_blob_rw_<storeId>_<secret>). */
 export function blobBaseUrl(): string | null {
-  const explicit = process.env.BLOB_BASE_URL?.replace(/\/+$/, "");
+  const explicit = process.env.BLOB_BASE_URL?.trim().replace(/\/+$/, "");
   if (explicit) return explicit;
-  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const token = process.env.BLOB_READ_WRITE_TOKEN?.trim();
   const m = token?.match(/^vercel_blob_rw_([a-z0-9]+)_/i);
   return m ? `https://${m[1].toLowerCase()}.public.blob.vercel-storage.com` : null;
 }

@@ -342,6 +342,29 @@
  "alias": {
   "JAKARTA": "DKI Jakarta",
   "YOGYAKARTA": "DI Yogyakarta",
-  "JOGJA": "DI Yogyakarta"
+  "JOGJA": "DI Yogyakarta",
+  "POLDA METRO JAYA": "DKI Jakarta",
+  "POLDA JABAR": "Jawa Barat",
+  "POLDA JATENG": "Jawa Tengah",
+  "POLDA JATIM": "Jawa Timur",
+  "POLDA DIY": "DI Yogyakarta",
+  "POLDA SUMUT": "Sumatera Utara",
+  "POLDA SUMBAR": "Sumatera Barat",
+  "POLDA SUMSEL": "Sumatera Selatan",
+  "POLDA KEPRI": "Kepulauan Riau",
+  "POLDA BABEL": "Kepulauan Bangka Belitung",
+  "POLDA KALBAR": "Kalimantan Barat",
+  "POLDA KALTENG": "Kalimantan Tengah",
+  "POLDA KALSEL": "Kalimantan Selatan",
+  "POLDA KALTIM": "Kalimantan Timur",
+  "POLDA KALTARA": "Kalimantan Utara",
+  "POLDA SULUT": "Sulawesi Utara",
+  "POLDA SULTENG": "Sulawesi Tengah",
+  "POLDA SULSEL": "Sulawesi Selatan",
+  "POLDA SULTRA": "Sulawesi Tenggara",
+  "POLDA SULBAR": "Sulawesi Barat",
+  "POLDA NTB": "Nusa Tenggara Barat",
+  "POLDA NTT": "Nusa Tenggara Timur",
+  "POLDA MALUT": "Maluku Utara"
  }
 }

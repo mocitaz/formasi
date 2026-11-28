@@ -41,7 +41,7 @@ export default async function JabatanPage({ params }: Props) {
 
   return (
     <div className="container-page py-6">
-      <Breadcrumbs items={[{ label: "Jabatan" }, { label: j.nama }]} />
+      <Breadcrumbs items={[{ href: "/jabatan", label: "Jabatan" }, { label: j.nama }]} />
       <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">{j.nama}</h1>
       <p className="mt-1 text-sm text-muted">
         Kode <span className="num">{j.kode.join(", ")}</span>

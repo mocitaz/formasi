@@ -1,0 +1,29 @@
+{
+  "_catatan": "Daftar 24 instansi resmi Seleksi CASN Nasional 2026 beserta kemungkinan variasi nama di API BKN.",
+  "instansi": [
+    { "nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi", "aliases": ["Kementerian Pendidikan Tinggi, Sains, dan Teknologi"] },
+    { "nama": "Kementerian Pendidikan Dasar dan Menengah", "aliases": ["Kementerian Pendidikan Dasar dan Menengah"] },
+    { "nama": "Kementerian Kesehatan", "aliases": ["Kementerian Kesehatan"] },
+    { "nama": "Kementerian Agama", "aliases": ["Kementerian Agama"] },
+    { "nama": "Kementerian Kehutanan", "aliases": ["Kementerian Kehutanan"] },
+    { "nama": "Badan Pengawasan Keuangan dan Pembangunan", "aliases": ["Badan Pengawasan Keuangan dan Pembangunan"] },
+    { "nama": "Kementerian Koperasi", "aliases": ["Kementerian Koperasi"] },
+    { "nama": "Badan Gizi Nasional", "aliases": ["Badan Gizi Nasional"] },
+    { "nama": "Mahkamah Agung RI", "aliases": ["Mahkamah Agung RI", "Mahkamah Agung"] },
+    { "nama": "Kementerian Pemuda dan Olahraga", "aliases": ["Kementerian Pemuda dan Olahraga"] },
+    { "nama": "Kejaksaan Republik Indonesia", "aliases": ["Kejaksaan Republik Indonesia", "Kejaksaan Agung"] },
+    { "nama": "Badan Pusat Statistik", "aliases": ["Badan Pusat Statistik"] },
+    { "nama": "Badan Pemeriksa Keuangan", "aliases": ["Badan Pemeriksa Keuangan"] },
+    { "nama": "Kementerian Kelautan dan Perikanan", "aliases": ["Kementerian Kelautan dan Perikanan"] },
+    { "nama": "Kementerian Hukum", "aliases": ["Kementerian Hukum"] },
+    { "nama": "Kementerian Imigrasi dan Pemasyarakatan", "aliases": ["Kementerian Imigrasi dan Pemasyarakatan"] },
+    { "nama": "Kementerian Hak Asasi Manusia", "aliases": ["Kementerian Hak Asasi Manusia"] },
+    { "nama": "Badan Intelijen Negara", "aliases": ["Badan Intelijen Negara"] },
+    { "nama": "Kementerian Kependudukan dan Pembangunan Keluarga", "aliases": ["Kementerian Kependudukan dan Pembangunan Keluarga"] },
+    { "nama": "Kementerian Luar Negeri", "aliases": ["Kementerian Luar Negeri"] },
+    { "nama": "Kementerian Keuangan", "aliases": ["Kementerian Keuangan"] },
+    { "nama": "Kementerian Pertanian", "aliases": ["Kementerian Pertanian"] },
+    { "nama": "Badan Siber dan Sandi Negara", "aliases": ["Badan Siber dan Sandi Negara"] },
+    { "nama": "Kepolisian Negara Republik Indonesia", "aliases": ["Kepolisian Negara", "Kepolisian Negara Republik Indonesia"] }
+  ]
+}

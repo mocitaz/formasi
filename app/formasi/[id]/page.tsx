@@ -6,10 +6,14 @@ import { FormasiCard } from "@/components/FormasiCard";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
+import { FormasiActions } from "@/components/FormasiActions";
+import { ShareCardButton } from "@/components/ShareCardButton";
 import { lokasiLabel, toCard } from "@/lib/card";
 import { getDataset } from "@/lib/data";
 import { gajiRange, jenjangLabel, num, tanggal, usiaRange } from "@/lib/format";
+import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
+import { cleanDocText, extractSyaratKritis } from "@/lib/syarat";
 import type { Formasi } from "@/lib/types";
 
 export const revalidate = 3600;
@@ -141,7 +145,16 @@ export default async function FormasiPage({ params }: Props) {
               <div className="num text-[40px] font-semibold leading-none text-[#B91C1C]">{num(f.jumlah)}</div>
               <div className="mt-1 text-xs text-muted">kuota</div>
             </div>
-            <div className="hidden items-center gap-5 sm:flex">
+            <div className="no-print hidden items-center gap-2.5 sm:flex">
+              <FormasiActions id={f.id} variant="detail" />
+              <ShareCardButton
+                formasiId={f.id}
+                jabatan={prettyJabatan(f.jabatan.nama)}
+                instansi={f.instansi.nama}
+                kuota={f.jumlah}
+                gaji={gajiRange(f.gaji.min, f.gaji.max)}
+                lokasi={lokasi}
+              />
               <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} />
               <SscasnButton />
             </div>
@@ -190,24 +203,46 @@ export default async function FormasiPage({ params }: Props) {
 
             <section>
               <Heading count={`${wajib.length} wajib${opsional.length ? ` · ${opsional.length} opsional` : ""}`}>Dokumen persyaratan</Heading>
+              {(() => {
+                const tags = extractSyaratKritis(docs);
+                return (
+                  tags.length > 0 && (
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Ringkasan syarat kritis">
+                      {tags.map((t) => (
+                        <span
+                          key={t.id}
+                          className={`rounded-md px-2 py-0.5 text-xs font-medium ${
+                            t.tone === "warn" ? "border border-amber-200/70 bg-amber-50 text-amber-800" : "border border-line bg-surface text-muted"
+                          }`}
+                        >
+                          {t.label}
+                        </span>
+                      ))}
+                    </div>
+                  )
+                );
+              })()}
               <ol className="mt-3 border-t border-line">
-                {docs.map((p, i) => (
-                  <li key={i} className="border-b border-line">
-                    <details className="group py-3">
-                      <summary className="flex cursor-pointer list-none gap-3 text-sm">
-                        <span className="num w-5 shrink-0 text-xs leading-5 text-muted">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="min-w-0 flex-1 text-ink group-open:hidden">
-                          <span className="line-clamp-1">{p.nama}</span>
-                        </span>
-                        <span className="hidden min-w-0 flex-1 leading-relaxed text-ink group-open:block">{p.nama}</span>
-                        <span className={`shrink-0 text-xs ${p.wajib ? "font-medium text-[#B91C1C]" : "text-muted"}`}>
-                          {p.wajib ? "Wajib" : "Opsional"}
-                        </span>
-                      </summary>
-                      {p.khusus && <p className="mt-1 pl-8 text-xs text-muted">Khusus formasi {titleCase(p.khusus)}</p>}
-                    </details>
-                  </li>
-                ))}
+                {docs.map((p, i) => {
+                  const text = cleanDocText(p.nama);
+                  return (
+                    <li key={i} className="border-b border-line">
+                      <details className="group py-3">
+                        <summary className="flex cursor-pointer list-none gap-3 text-sm">
+                          <span className="num w-5 shrink-0 text-xs leading-5 text-muted">{String(i + 1).padStart(2, "0")}</span>
+                          <span className="min-w-0 flex-1 text-ink group-open:hidden">
+                            <span className="line-clamp-1">{text}</span>
+                          </span>
+                          <span className="hidden min-w-0 flex-1 leading-relaxed text-ink group-open:block">{text}</span>
+                          <span className={`shrink-0 text-xs ${p.wajib ? "font-medium text-[#B91C1C]" : "text-muted"}`}>
+                            {p.wajib ? "Wajib" : "Opsional"}
+                          </span>
+                        </summary>
+                        {p.khusus && <p className="mt-1 pl-8 text-xs text-muted">Khusus formasi {titleCase(p.khusus)}</p>}
+                      </details>
+                    </li>
+                  );
+                })}
                 {!docs.length && <li className="border-b border-line py-3 text-sm text-muted">Tidak dicantumkan.</li>}
               </ol>
             </section>
@@ -235,6 +270,14 @@ export default async function FormasiPage({ params }: Props) {
               {(
                 [
                 ["Butuh STR", f.butuhStr ? "Ya" : "Tidak dicantumkan"],
+                [
+                  "Ramah disabilitas",
+                  f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS"
+                    ? "Ya"
+                    : f.disabilitas === false
+                      ? "Tidak"
+                      : "Tidak dicantumkan",
+                ],
                 ["Pertama terlihat", tanggal(f.firstSeen)],
                 [
                   "Riwayat kuota",
@@ -259,6 +302,22 @@ export default async function FormasiPage({ params }: Props) {
                 </div>
               ))}
             </dl>
+            {(() => {
+              const link = getInstansiLink(f.instansi.nama);
+              return (
+                link && (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-print mt-4 flex items-center justify-between rounded-lg border border-line px-3.5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C]"
+                  >
+                    <span>{link.label}</span>
+                    <span aria-hidden>↗</span>
+                  </a>
+                )
+              );
+            })()}
             <p className="mt-4 text-xs leading-relaxed text-muted">
               Data:{" "}
               <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="underline underline-offset-2 hover:text-ink" rel="noopener">

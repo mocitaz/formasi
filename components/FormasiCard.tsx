@@ -3,17 +3,19 @@ import type { CardFormasi } from "@/lib/card";
 import { gajiRange, jenjangLabel, num, usiaRange } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { InstansiLogo } from "./InstansiLogo";
+import { FormasiActions } from "./FormasiActions";
 
 type Props = {
   f: CardFormasi;
   highlight?: Set<string> | string[]; // slug prodi yang cocok dengan pencarian
   wildcardHit?: boolean;
+  viaJobdesc?: boolean;
 };
 
 const jenisLabel = (s: string) => (s === "UMUM" ? null : titleCase(s));
 
 /** Satu baris formasi bergaya tabel dashboard (tanpa kotak). Dipakai di semua daftar. */
-export function FormasiCard({ f, highlight }: Props) {
+export function FormasiCard({ f, highlight, viaJobdesc }: Props) {
   const hl = highlight instanceof Set ? highlight : new Set(highlight ?? []);
   // "SLTA Sederajat" sudah tercakup label "Semua jurusan SMA/SLTA"
   const prodi = f.terbuka.includes("SLTA") ? f.prodi.filter((p) => !/sederajat/.test(p.slug)) : f.prodi;
@@ -38,6 +40,10 @@ export function FormasiCard({ f, highlight }: Props) {
         <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
           <span>{f.pengadaan}</span>
           {jenis && <span className="font-medium text-ink">{jenis}</span>}
+          {f.butuhStr && <span className="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">Butuh STR</span>}
+          {f.disabilitas && f.jenis !== "PENYANDANG DISABILITAS" && (
+            <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-medium text-emerald-800">Ramah disabilitas</span>
+          )}
           {usia && <span>{usia}</span>}
           {gaji && <span>{gaji}</span>}
           {f.terbuka.length > 0 && <span className="font-medium text-[#B91C1C]">Semua jurusan {f.terbuka.map(jenjangLabel).join(", ")}</span>}
@@ -48,11 +54,13 @@ export function FormasiCard({ f, highlight }: Props) {
           ))}
           {prodi.length > 0 && (!matched.length || rest > 0) && <span>{matched.length ? `+${rest} prodi` : `${prodi.length} prodi`}</span>}
           {f.mapel && <span>Mapel {titleCase(f.mapel).replace(/^Guru\s+/i, "")}</span>}
+          {viaJobdesc && <span className="rounded bg-surface px-1.5 py-0.5 text-muted">Cocok di uraian tugas</span>}
         </p>
       </div>
       <div className="text-right">
         <div className="num text-xl font-semibold leading-none text-ink">{num(f.jumlah)}</div>
         <div className="mt-1 text-xs text-muted">kuota</div>
+        <FormasiActions id={f.id} variant="card" />
       </div>
     </article>
   );

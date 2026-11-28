@@ -1,7 +1,7 @@
 import MiniSearch from "minisearch";
 import { aggregateInstansi, aggregateJabatan, aggregateLokasi, aggregateProdi, provinsiSlug } from "./aggregate";
 import { PROVINSI, titleCase } from "./normalize";
-import { MINISEARCH_OPTIONS, type EntityDoc, type FormasiLite, type SearchIndexFile } from "./search-config";
+import { MINISEARCH_OPTIONS, type EntityDoc, type FormasiLite, type PenempatanTipe, type SearchIndexFile } from "./search-config";
 import type { Formasi } from "./types";
 
 export function buildEntityDocs(list: Formasi[]): EntityDoc[] {
@@ -62,6 +62,22 @@ export function buildEntityDocs(list: Formasi[]): EntityDoc[] {
   return docs;
 }
 
+function penempatanTipe(f: Formasi): PenempatanTipe {
+  if (f.lokasi.tipe === "regional") return "regional";
+  if (f.lokasi.tipe === "kabkota" || f.lokasi.tipe === "provinsi" || f.lokasi.provinsi !== null) return "daerah";
+  return "pusat";
+}
+
+function compactJobdesc(raw: string | null): string {
+  if (!raw) return "";
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 320);
+}
+
 export function buildSearchIndex(list: Formasi[], hash: string, generatedAt: string): SearchIndexFile {
   const prodiAgg = aggregateProdi(list);
   const prodiIdx = new Map(prodiAgg.map((p, i) => [p.slug, i]));
@@ -76,6 +92,7 @@ export function buildSearchIndex(list: Formasi[], hash: string, generatedAt: str
     i: instIdx.get(f.instansi.slug)!,
     l: f.lokasi.nama,
     ls: f.lokasi.slug,
+    lt: penempatanTipe(f),
     pv: f.lokasi.provinsiList.map((p) => provIdx.get(p)).filter((x): x is number => x !== undefined),
     pg: f.jenisPengadaan,
     jf: f.jenisFormasi,
@@ -86,6 +103,8 @@ export function buildSearchIndex(list: Formasi[], hash: string, generatedAt: str
     w: f.terbukaSemuaJurusan,
     m: f.mapel,
     s: f.butuhStr ? 1 : 0,
+    d: f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS" ? 1 : 0,
+    jd: compactJobdesc(f.jobdesc),
     fs: f.firstSeen,
   }));
 

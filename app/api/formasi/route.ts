@@ -4,12 +4,17 @@ import { matchLokasi } from "@/lib/aggregate";
 
 /**
  * JSON publik read-only.
- * Query: jurusan, jabatan, instansi, lokasi (slug), pengadaan, jenis, limit (maks 5000), offset.
+ * Query: ids (koma), jurusan, jabatan, instansi, lokasi (slug), pengadaan, jenis, limit (maks 5000), offset.
  */
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
   const [ds, meta] = await Promise.all([getDataset(), getMeta()]);
+  const idsParam = sp.get("ids");
   let list = ds.list;
+  if (idsParam) {
+    const ids = idsParam.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 100);
+    list = ids.map((id) => ds.byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  }
   const jurusan = sp.get("jurusan");
   if (jurusan) {
     const p = ds.prodiBySlug.get(jurusan);

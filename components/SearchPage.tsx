@@ -12,7 +12,7 @@ import { jenjangLabel, num } from "@/lib/format";
 
 type Lib = typeof import("@/lib/search-engine");
 
-const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "lokasi", "pengadaan", "jenis", "usia"] as const;
+const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "gaji", "usia"] as const;
 const SORTS: { v: SortKey; label: string }[] = [
   { v: "relevan", label: "Paling relevan" },
   { v: "kuota", label: "Kuota terbanyak" },
@@ -20,10 +20,18 @@ const SORTS: { v: SortKey; label: string }[] = [
   { v: "usia", label: "Usia maks. tertinggi" },
   { v: "terbaru", label: "Terbaru" },
 ];
+const GAJI_OPTS = [
+  { value: "5000000", label: "≥ Rp 5 jt" },
+  { value: "8000000", label: "≥ Rp 8 jt" },
+  { value: "10000000", label: "≥ Rp 10 jt" },
+  { value: "15000000", label: "≥ Rp 15 jt" },
+];
 const FACET_TITLES: { key: keyof Facets; title: string; fmt?: (v: string) => string }[] = [
   { key: "jenjang", title: "Jenjang", fmt: jenjangLabel },
+  { key: "penempatan", title: "Tipe penempatan" },
   { key: "pengadaan", title: "Jenis pengadaan" },
   { key: "jenis", title: "Jenis formasi", fmt: (v) => (v === v.toUpperCase() ? v.charAt(0) + v.slice(1).toLowerCase().replace("/putri papua", "/Putri Papua") : v) },
+  { key: "str", title: "Syarat STR" },
   { key: "instansi", title: "Instansi" },
   { key: "lokasi", title: "Provinsi" },
 ];
@@ -45,9 +53,15 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     for (const k of FILTER_KEYS) {
       const v = sp.get(k);
       if (!v) continue;
-      if (k === "usia") {
+      if (k === "usia" || k === "gaji") {
         const n = Number(v);
-        if (Number.isFinite(n) && n > 0) f.usia = n;
+        if (Number.isFinite(n) && n > 0) f[k] = n;
+      } else if (k === "penempatan") {
+        if (v === "pusat" || v === "regional" || v === "daerah") f.penempatan = v;
+      } else if (k === "str") {
+        if (v === "ya" || v === "tidak") f.str = v;
+      } else if (k === "disabilitas") {
+        if (v === "ya") f.disabilitas = "ya";
       } else f[k] = v;
     }
     return f;
@@ -110,6 +124,8 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     if (filters.jabatan) chips.push({ key: "jabatan", label: `Jabatan: ${data.formasi.find((f) => f.js === filters.jabatan)?.j ?? filters.jabatan}` });
     if (filters.lokasi && !eng.engine.provinsiBySlug.has(filters.lokasi))
       chips.push({ key: "lokasi", label: `Lokasi: ${data.formasi.find((f) => f.ls === filters.lokasi)?.l ?? filters.lokasi}` });
+    if (filters.disabilitas === "ya") chips.push({ key: "disabilitas", label: "Ramah disabilitas" });
+    if (filters.gaji) chips.push({ key: "gaji", label: `Gaji ≥ Rp ${num(Math.round(filters.gaji / 1_000_000))} jt` });
     if (filters.usia) chips.push({ key: "usia", label: `Umur saya: ${filters.usia}` });
     return chips;
   }, [eng, filters]);
@@ -235,7 +251,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             <>
               <div className="mt-4 border-t border-line">
                 {result.direct.slice(0, limit).map((m) => (
-                  <FormasiCard key={m.idx} f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} highlight={highlight} />
+                  <FormasiCard key={m.idx} f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} highlight={highlight} viaJobdesc={m.viaJobdesc} />
                 ))}
               </div>
               {result.direct.length > limit && (
@@ -335,6 +351,46 @@ function FacetPanel({
       {FACET_TITLES.map(({ key, title, fmt }) => (
         <FacetGroup key={key} title={title} options={facets[key]} active={filters[key] as string | undefined} fmt={fmt} onPick={(v) => onPick(key, v)} />
       ))}
+      {facets.disabilitas.length > 0 && (
+        <div role="group" aria-label="Aksesibilitas">
+          <p className="mb-2 text-xs text-muted">Aksesibilitas</p>
+          <button
+            type="button"
+            aria-pressed={filters.disabilitas === "ya"}
+            onClick={() => onPick("disabilitas", "ya")}
+            className={`group flex w-full items-center justify-between gap-2 py-1 text-left ${
+              filters.disabilitas === "ya" ? "font-semibold text-[#B91C1C]" : "text-ink hover:text-[#B91C1C]"
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${filters.disabilitas === "ya" ? "bg-[#B91C1C]" : "bg-line group-hover:bg-[#B91C1C]/40"}`} />
+              <span>Ramah disabilitas</span>
+            </span>
+            <span className={`num text-xs ${filters.disabilitas === "ya" ? "text-[#B91C1C]" : "text-muted"}`}>{num(facets.disabilitas[0].count)}</span>
+          </button>
+        </div>
+      )}
+      <div role="group" aria-label="Gaji minimal">
+        <p className="mb-2 text-xs text-muted">Penghasilan minimal</p>
+        <div className="flex flex-wrap gap-1.5">
+          {GAJI_OPTS.map((g) => {
+            const on = String(filters.gaji ?? "") === g.value;
+            return (
+              <button
+                key={g.value}
+                type="button"
+                aria-pressed={on}
+                onClick={() => onPick("gaji", g.value)}
+                className={`rounded-md border px-2 py-1 text-xs transition-colors ${
+                  on ? "border-[#B91C1C] bg-[#B91C1C] font-medium text-white" : "border-line text-ink hover:border-ink/40"
+                }`}
+              >
+                {g.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
       <form
         onSubmit={(e) => {
           e.preventDefault();

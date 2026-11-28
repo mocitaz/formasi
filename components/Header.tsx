@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { ShortlistNav } from "./ShortlistNav";
 
 const NAV = [
-  { href: "/cari", label: "Cari formasi" },
+  { href: "/cari", label: "Cari" },
   { href: "/jurusan", label: "Jurusan" },
+  { href: "/instansi", label: "Instansi" },
+  { href: "/statistik", label: "Statistik" },
   { href: "/terbaru", label: "Terbaru" },
-  { href: "/status", label: "Status" },
 ];
 
 export function Header() {
@@ -24,6 +26,7 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <ShortlistNav />
           </ul>
         </nav>
       </div>

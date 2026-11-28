@@ -1,6 +1,6 @@
 import MiniSearch, { type SearchResult } from "minisearch";
 import aliasJson from "@/data/alias.json";
-import { MINISEARCH_OPTIONS, TYPE_BOOST, type EntityDoc, type EntityType, type FormasiLite, type SearchIndexFile } from "./search-config";
+import { MINISEARCH_OPTIONS, TYPE_BOOST, type EntityDoc, type EntityType, type FormasiLite, type PenempatanTipe, type SearchIndexFile } from "./search-config";
 import type { Jenjang } from "./types";
 
 /* ------------------------------------------------------------------ */
@@ -207,6 +207,7 @@ export type Match = {
   score: number;
   matchedProdi: Set<number>;
   viaWildcard: boolean; // hanya cocok lewat "SEMUA JURUSAN"
+  viaJobdesc?: boolean; // cocok lewat kata kunci uraian tugas
 };
 
 export type Filters = {
@@ -215,8 +216,12 @@ export type Filters = {
   jenjang?: string;
   instansi?: string;
   lokasi?: string;
+  penempatan?: PenempatanTipe;
   pengadaan?: string;
   jenis?: string;
+  str?: "ya" | "tidak";
+  disabilitas?: "ya";
+  gaji?: number;
   usia?: number;
 };
 
@@ -289,6 +294,26 @@ function formasiFromEntities(engine: Engine, hits: EntityHit[], jenjangQ: Jenjan
 /** Semua formasi yang cocok dengan kueri bebas (belum difilter). */
 export type SearchOutcome = { matches: Map<number, Match>; parsed: ParsedQuery; hits: EntityHit[]; partial: boolean };
 
+function matchJobdesc(engine: Engine, text: string, jenjangQ: Jenjang[]): Map<number, Match> {
+  const out = new Map<number, Match>();
+  const tokens = text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((t) => t.length >= 3);
+  if (!tokens.length) return out;
+  engine.data.formasi.forEach((f, idx) => {
+    if (!f.jd) return;
+    if (jenjangQ.length && !jenjangQ.some((j) => engine.formasiJenjang[idx].has(j))) return;
+    const words = f.jd.split(" ");
+    const ok = tokens.every((t) => words.some((w) => (t.length >= 5 ? w.startsWith(t) : w === t)));
+    if (ok) {
+      out.set(idx, { idx, score: 0.25, matchedProdi: new Set(), viaWildcard: false, viaJobdesc: true });
+    }
+  });
+  return out;
+}
+
 export function searchFormasi(engine: Engine, q: string): SearchOutcome {
   const parsed = parseQuery(q);
   const { data } = engine;
@@ -309,7 +334,17 @@ export function searchFormasi(engine: Engine, q: string): SearchOutcome {
   }
 
   let hits = searchEntities(engine, parsed, "AND", { exactJurusan: true });
-  if (hits.length) return { matches: formasiFromEntities(engine, hits, parsed.jenjang), parsed, hits, partial: false };
+  if (hits.length) {
+    const matches = formasiFromEntities(engine, hits, parsed.jenjang);
+    // Jika bukan pencarian prodi persis dengan jenjang (mis. "s1 informatika"), tambahkan kecocokan uraian tugas.
+    const isStrictProdi = parsed.jenjang.length > 0 && hits.every((h) => h.t === "jurusan");
+    if (!isStrictProdi) {
+      for (const [idx, m] of matchJobdesc(engine, parsed.text, parsed.jenjang)) {
+        if (!matches.has(idx)) matches.set(idx, m);
+      }
+    }
+    return { matches, parsed, hits, partial: false };
+  }
 
   // Tidak ada entitas yang memuat semua kata: coba per kata lalu iris (mis. "akuntansi bandung").
   const tokens = parsed.text.split(" ").filter((t) => t.length >= 2);
@@ -340,6 +375,10 @@ export function searchFormasi(engine: Engine, q: string): SearchOutcome {
     }
     if (acc && acc.size) return { matches: acc, parsed, hits: allHits, partial: false };
   }
+
+  // Tidak ada irisan entitas: cek kecocokan di uraian tugas (mis. "investigatif", "forensik").
+  const jdMatches = matchJobdesc(engine, parsed.text, parsed.jenjang);
+  if (jdMatches.size) return { matches: jdMatches, parsed, hits: [], partial: false };
   // Tidak ada yang cocok dengan semua kata: tampilkan hasil sebagian (ditandai di UI).
   hits = searchEntities(engine, parsed, "OR");
   return { matches: formasiFromEntities(engine, hits, parsed.jenjang), parsed, hits, partial: hits.length > 0 };
@@ -360,8 +399,18 @@ export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filte
     const pv = engine.provinsiBySlug.get(filters.lokasi);
     if (f.ls !== filters.lokasi && !(pv !== undefined && f.pv.includes(pv))) return false;
   }
+  if (filters.penempatan && skip !== "penempatan" && f.lt !== filters.penempatan) return false;
   if (filters.pengadaan && skip !== "pengadaan" && f.pg !== filters.pengadaan) return false;
   if (filters.jenis && skip !== "jenis" && f.jf !== filters.jenis) return false;
+  if (filters.str && skip !== "str") {
+    if (filters.str === "ya" && f.s !== 1) return false;
+    if (filters.str === "tidak" && f.s !== 0) return false;
+  }
+  if (filters.disabilitas && skip !== "disabilitas" && f.d !== 1) return false;
+  if (filters.gaji && skip !== "gaji") {
+    const maxGaji = f.g[1] ?? f.g[0] ?? 0;
+    if (maxGaji < filters.gaji) return false;
+  }
   if (filters.usia && skip !== "usia") {
     const [min, max] = f.u;
     if ((max !== null && filters.usia > max) || (min !== null && filters.usia < min)) return false;
@@ -374,7 +423,11 @@ export type SortKey = "relevan" | "kuota" | "gaji" | "usia" | "terbaru";
 export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match[] {
   const F = engine.data.formasi;
   const by: Record<SortKey, (a: Match, b: Match) => number> = {
-    relevan: (a, b) => Number(a.viaWildcard) - Number(b.viaWildcard) || b.score - a.score || F[b.idx].n - F[a.idx].n,
+    relevan: (a, b) =>
+      Number(a.viaWildcard) - Number(b.viaWildcard) ||
+      Number(Boolean(a.viaJobdesc)) - Number(Boolean(b.viaJobdesc)) ||
+      b.score - a.score ||
+      F[b.idx].n - F[a.idx].n,
     kuota: (a, b) => F[b.idx].n - F[a.idx].n,
     gaji: (a, b) => (F[b.idx].g[1] ?? F[b.idx].g[0] ?? -1) - (F[a.idx].g[1] ?? F[a.idx].g[0] ?? -1) || F[b.idx].n - F[a.idx].n,
     usia: (a, b) => (F[b.idx].u[1] ?? -1) - (F[a.idx].u[1] ?? -1) || F[b.idx].n - F[a.idx].n,
@@ -384,9 +437,15 @@ export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match
 }
 
 export type FacetOption = { value: string; label: string; count: number };
-export type Facets = Record<"jenjang" | "instansi" | "lokasi" | "pengadaan" | "jenis", FacetOption[]>;
+export type Facets = Record<"jenjang" | "instansi" | "lokasi" | "penempatan" | "pengadaan" | "jenis" | "str" | "disabilitas", FacetOption[]>;
 
-const JENJANG_FACET_ORDER: Jenjang[] = ["SLTA", "D-III", "D-IV", "S-1", "S-2", "S-3", "PROFESI", "DOKTER", "SPESIALIS", "SUBSPESIALIS", "LAINNYA"];
+const JENJANG_FACET_ORDER: Jenjang[] = ["SLTA", "D-I", "D-II", "D-III", "D-IV", "S-1", "S-2", "S-3", "PROFESI", "DOKTER", "SPESIALIS", "SUBSPESIALIS", "LAINNYA"];
+const PENEMPATAN_LABEL: Record<PenempatanTipe, string> = {
+  pusat: "Kantor Pusat / Unit",
+  regional: "Regional",
+  daerah: "Daerah (Provinsi / Kab / Kota)",
+};
+const PENEMPATAN_ORDER: PenempatanTipe[] = ["pusat", "regional", "daerah"];
 
 export function computeFacets(engine: Engine, matches: Match[], filters: Filters): Facets {
   const { data } = engine;
@@ -402,8 +461,11 @@ export function computeFacets(engine: Engine, matches: Match[], filters: Filters
   const jen = count("jenjang", (_f, idx) => [...engine.formasiJenjang[idx]]);
   const ins = count("instansi", (f) => [data.instansi[f.i][0]]);
   const lok = count("lokasi", (f) => f.pv.map((p) => data.provinsi[p][0]));
+  const pen = count("penempatan", (f) => [f.lt]);
   const pg = count("pengadaan", (f) => [f.pg]);
   const jf = count("jenis", (f) => [f.jf]);
+  const str = count("str", (f) => [f.s === 1 ? "ya" : "tidak"]);
+  const dis = count("disabilitas", (f) => (f.d === 1 ? ["ya"] : []));
   const toOpts = (m: Map<string, number>, label: (k: string) => string) =>
     [...m.entries()].map(([value, c]) => ({ value, label: label(value), count: c }));
   return {
@@ -412,7 +474,12 @@ export function computeFacets(engine: Engine, matches: Match[], filters: Filters
     ),
     instansi: toOpts(ins, (k) => data.instansi[engine.instansiBySlug.get(k)!][1]).sort((a, b) => b.count - a.count),
     lokasi: toOpts(lok, (k) => data.provinsi[engine.provinsiBySlug.get(k)!][1]).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
+    penempatan: toOpts(pen, (k) => PENEMPATAN_LABEL[k as PenempatanTipe] ?? k).sort(
+      (a, b) => PENEMPATAN_ORDER.indexOf(a.value as PenempatanTipe) - PENEMPATAN_ORDER.indexOf(b.value as PenempatanTipe),
+    ),
     pengadaan: toOpts(pg, (k) => k).sort((a, b) => b.count - a.count),
     jenis: toOpts(jf, (k) => k).sort((a, b) => b.count - a.count),
+    str: toOpts(str, (k) => (k === "ya" ? "Butuh STR" : "Tanpa STR")).sort((a, b) => (a.value === "tidak" ? -1 : 1) - (b.value === "tidak" ? -1 : 1)),
+    disabilitas: toOpts(dis, () => "Ramah disabilitas"),
   };
 }

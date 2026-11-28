@@ -21,10 +21,25 @@ export function Footer() {
           </p>
           <p>Formasi tidak menerima pendaftaran dan tidak memungut biaya apa pun.</p>
         </div>
-        <ul className="grid grid-cols-2 gap-x-8 gap-y-2 self-start md:grid-cols-1">
+        <ul className="grid grid-cols-2 gap-x-8 gap-y-2 self-start sm:grid-cols-3 md:grid-cols-2">
           <li>
             <Link href="/jurusan" className="hover:text-ink">
               Direktori jurusan
+            </Link>
+          </li>
+          <li>
+            <Link href="/instansi" className="hover:text-ink">
+              Direktori instansi
+            </Link>
+          </li>
+          <li>
+            <Link href="/jabatan" className="hover:text-ink">
+              Direktori jabatan
+            </Link>
+          </li>
+          <li>
+            <Link href="/statistik" className="hover:text-ink">
+              Statistik gaji & kuota
             </Link>
           </li>
           <li>

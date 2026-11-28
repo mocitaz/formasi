@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { createEngine, expandAlias, parseQuery, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
+import { createEngine, expandAlias, matchesFilter, parseQuery, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
 import type { SearchIndexFile } from "@/lib/search-config";
 
 describe("parseQuery", () => {
@@ -87,7 +87,10 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
 
   it("akuntansi jawa -> irisan jurusan x lokasi", () => {
     expect(searchFormasi(engine!, "akuntansi jawa").partial).toBe(false);
-    for (const f of top("akuntansi jawa", 5)) expect(f.l).toMatch(/Jawa|Kab\.|Kota/);
+    for (const f of top("akuntansi jawa", 5)) {
+      const provs = f.pv.map((p) => engine!.data.provinsi[p][1]).join(" ");
+      expect(`${f.l} ${provs}`).toMatch(/Jawa|Kab\.|Kota/);
+    }
   });
 
   it("kombinasi tanpa irisan ditandai sebagian", () => {
@@ -121,5 +124,37 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
     const sugg = suggest(engine!, "hukum", 10).jurusan.map((h) => h.label.toUpperCase());
     expect(sugg).toContain("S-1 HUKUM");
     expect(sugg).toContain("S-1 ILMU HUKUM");
+  });
+
+  it("pencarian uraian tugas (jobdesc) menemukan formasi relevan", () => {
+    const r = searchFormasi(engine!, "investigatif");
+    expect(r.partial).toBe(false);
+    expect(r.matches.size).toBeGreaterThan(0);
+    for (const m of r.matches.values()) {
+      expect(m.viaJobdesc).toBe(true);
+      expect(engine!.data.formasi[m.idx].jd).toContain("investigatif");
+    }
+  });
+
+  it("filter STR, ramah disabilitas, gaji minimal, dan tipe penempatan berjalan akurat", () => {
+    const all = engine!.data.formasi;
+    const withStr = all.filter((f, idx) => matchesFilter(engine!, f, idx, { str: "ya" }));
+    const withoutStr = all.filter((f, idx) => matchesFilter(engine!, f, idx, { str: "tidak" }));
+    expect(withStr.length).toBeGreaterThan(0);
+    expect(withoutStr.length).toBeGreaterThan(0);
+    expect(withStr.every((f) => f.s === 1)).toBe(true);
+    expect(withoutStr.every((f) => f.s === 0)).toBe(true);
+
+    const dis = all.filter((f, idx) => matchesFilter(engine!, f, idx, { disabilitas: "ya" }));
+    expect(dis.length).toBeGreaterThan(0);
+    expect(dis.every((f) => f.d === 1)).toBe(true);
+
+    const highPay = all.filter((f, idx) => matchesFilter(engine!, f, idx, { gaji: 15_000_000 }));
+    expect(highPay.length).toBeGreaterThan(0);
+    expect(highPay.every((f) => (f.g[1] ?? f.g[0] ?? 0) >= 15_000_000)).toBe(true);
+
+    const regional = all.filter((f, idx) => matchesFilter(engine!, f, idx, { penempatan: "regional" }));
+    expect(regional.length).toBeGreaterThan(0);
+    expect(regional.every((f) => f.lt === "regional")).toBe(true);
   });
 });

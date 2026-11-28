@@ -28,6 +28,8 @@ export const MINISEARCH_OPTIONS: Options<EntityDoc> = {
 
 export const TYPE_BOOST: Record<EntityType, number> = { jurusan: 2, jabatan: 1.6, instansi: 1.3, lokasi: 1.1 };
 
+export type PenempatanTipe = "pusat" | "regional" | "daerah";
+
 /** Satu baris formasi ringkas untuk pencarian & filter di klien. */
 export type FormasiLite = {
   id: string;
@@ -36,6 +38,7 @@ export type FormasiLite = {
   i: number; // indeks instansi
   l: string; // nama lokasi
   ls: string; // slug lokasi
+  lt: PenempatanTipe; // tipe penempatan: pusat / regional / daerah
   pv: number[]; // indeks provinsi
   pg: string; // jenis pengadaan
   jf: string; // jenis formasi
@@ -46,6 +49,8 @@ export type FormasiLite = {
   w: Jenjang[]; // terbuka semua jurusan
   m: string | null; // mapel
   s: 0 | 1; // butuh STR
+  d: 0 | 1; // ramah disabilitas
+  jd: string; // ringkasan uraian tugas lowercase untuk pencarian
   fs: string; // firstSeen
 };
 

@@ -7,6 +7,7 @@ import { Breadcrumbs, SectionTitle } from "@/components/ui";
 import { formasiForProdi, getDataset, groupCount, sumKuota, type Dataset } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { titleCase } from "@/lib/normalize";
+import { findSimilarProdi } from "@/lib/similar-prodi";
 import { wildcardFromSlug, wildcardSlug } from "@/lib/wildcard";
 import type { Jenjang } from "@/lib/types";
 
@@ -91,6 +92,7 @@ export default async function JurusanPage({ params }: Props) {
   const jl = jenjangLabel(prodi.jenjang);
   const perInstansi = groupCount(direct, (f) => `${f.instansi.slug}|${f.instansi.nama}`);
   const perJabatan = groupCount(direct, (f) => `${f.jabatan.slug}|${f.jabatan.nama}`).slice(0, 10);
+  const similar = findSimilarProdi(ds.prodi, prodi, 8);
 
   return (
     <div className="container-page py-6">
@@ -166,6 +168,27 @@ export default async function JurusanPage({ params }: Props) {
               ))}
             </ul>
           </section>
+          {similar.length > 0 && (
+            <section className="rounded-lg border border-amber-200 bg-amber-50/60 p-4">
+              <h2 className="text-sm font-semibold text-amber-950">Prodi lain dengan nama mirip</h2>
+              <p className="mt-1 text-xs leading-relaxed text-amber-900/90">
+                Hati-hati: di seleksi administrasi CASN, nama prodi di ijazah harus sama persis. Cek halaman prodi lain hanya jika sesuai ijazah Anda:
+              </p>
+              <ul className="mt-3 space-y-1.5">
+                {similar.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`/jurusan/${s.slug}`}
+                      className="flex items-center justify-between gap-2 text-xs font-medium text-ink hover:text-[#B91C1C]"
+                    >
+                      <span className="truncate">{titleCase(s.label)}</span>
+                      <span className="num shrink-0 text-muted">{num(s.totalKuota)} kuota</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </aside>
       </div>
     </div>

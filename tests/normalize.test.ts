@@ -217,5 +217,52 @@ describe("lokasiLabel", () => {
     expect(lokasiLabel("Kementerian Hukum - Unit Utama", "Kementerian Hukum")).toBe("Unit Utama");
     expect(lokasiLabel("Badan Siber dan Sandi Negara (BSSN)", "Badan Siber dan Sandi Negara")).toBe("Kantor pusat");
     expect(lokasiLabel("Regional Jawa", "Badan Pemeriksa Keuangan")).toBe("Regional Jawa");
+    expect(lokasiLabel("KEPOLISIAN NEGARA REPUBLIK INDONESIA | POLDA KALTARA | RUMKIT BHAYANGKARA TK IV TARAKAN", "Kepolisian Negara")).toBe(
+      "POLDA KALTARA · RUMKIT BHAYANGKARA TK IV TARAKAN",
+    );
+    expect(lokasiLabel("Kementerian Koperasi | Biro SDM;", "Kementerian Koperasi")).toBe("Biro SDM");
+  });
+
+  it("memetakan POLDA ke provinsi", () => {
+    expect(mapLokasi("KEPOLISIAN NEGARA REPUBLIK INDONESIA | POLDA KALTARA | BIDDOKKES POLDA KALTARA").provinsi).toBe("Kalimantan Utara");
+    expect(mapLokasi("KEPOLISIAN NEGARA REPUBLIK INDONESIA | POLDA METRO JAYA | RUMKIT").provinsi).toBe("DKI Jakarta");
+  });
+});
+
+describe("syarat kritis & prodi mirip", () => {
+  it("membersihkan HTML dan mengekstrak syarat kritis", async () => {
+    const { cleanDocText, extractSyaratKritis } = await import("@/lib/syarat");
+    expect(cleanDocText("<b>Bukti akreditasi</b> BAN-PT")).toBe("Bukti akreditasi BAN-PT");
+    const tags = extractSyaratKritis([
+      { nama: "Surat pernyataan bermeterai bebas mutasi (tidak mengajukan mutasi)" },
+      { nama: "Sertifikat asli TOEFL iBT atau IELTS yang masih berlaku" },
+      { nama: "Surat keterangan sehat mencantumkan tinggi badan dan BMI" },
+      { nama: "SURAT KETERANGAN CATATAN KEPOLISIAN (SKCK)" },
+    ]).map((t) => t.id);
+    expect(tags).toEqual(expect.arrayContaining(["e-meterai", "bebas-mutasi", "bahasa", "tinggi-badan", "surat-sehat", "skck"]));
+  });
+
+  it("menemukan prodi mirip secara terpisah", async () => {
+    const { findSimilarProdi } = await import("@/lib/similar-prodi");
+    const make = (slug: string, jenjang: "S-1" | "D-IV", nama: string) => ({
+      slug,
+      jenjang,
+      nama,
+      label: `${jenjang} ${nama}`,
+      varian: [`${jenjang} ${nama}`],
+      totalFormasi: 5,
+      totalKuota: 20,
+      instansi: ["BPK"],
+    });
+    const list = [
+      make("s1-informatika", "S-1", "INFORMATIKA"),
+      make("s1-teknik-informatika", "S-1", "TEKNIK INFORMATIKA"),
+      make("s1-ilmu-informatika", "S-1", "ILMU INFORMATIKA"),
+      make("d4-informatika", "D-IV", "INFORMATIKA"),
+      make("s1-hukum", "S-1", "HUKUM"),
+    ];
+    const sim = findSimilarProdi(list, list[0]).map((p) => p.slug);
+    expect(sim).toEqual(expect.arrayContaining(["s1-teknik-informatika", "s1-ilmu-informatika", "d4-informatika"]));
+    expect(sim).not.toContain("s1-hukum");
   });
 });
