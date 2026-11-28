@@ -1,0 +1,64 @@
+export const nf = new Intl.NumberFormat("id-ID");
+
+export function num(n: number | null | undefined): string {
+  return n === null || n === undefined ? "–" : nf.format(n);
+}
+
+function jt(n: number): string {
+  const v = n / 1_000_000;
+  return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");
+}
+
+/** Rp18–19 jt */
+export function gajiRange(min: number | null, max: number | null): string | null {
+  if (!min && !max) return null;
+  if (min && max && min !== max) return `Rp${jt(min)}–${jt(max)} jt`;
+  return `Rp${jt((max ?? min)!)} jt`;
+}
+
+export function gajiFull(min: number | null, max: number | null): string | null {
+  if (!min && !max) return null;
+  const f = (n: number) => `Rp${nf.format(n)}`;
+  if (min && max && min !== max) return `${f(min)} – ${f(max)}`;
+  return f((max ?? min)!);
+}
+
+export function usiaRange(min: number | null, max: number | null): string | null {
+  if (min === null && max === null) return null;
+  if (min !== null && max !== null) return `${min}–${max} th`;
+  if (max !== null) return `maks. ${max} th`;
+  return `min. ${min} th`;
+}
+
+const dateFmt = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+const dateTimeFmt = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Asia/Jakarta",
+});
+
+export function tanggal(iso: string | null | undefined): string {
+  return iso ? dateFmt.format(new Date(iso)) : "–";
+}
+
+export function tanggalJam(iso: string | null | undefined): string {
+  return iso ? `${dateTimeFmt.format(new Date(iso))} WIB` : "–";
+}
+
+export function relatif(iso: string | null | undefined, now = Date.now()): string {
+  if (!iso) return "belum pernah";
+  const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000));
+  if (s < 60) return "baru saja";
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} menit lalu`;
+  const h = Math.round(m / 60);
+  if (h < 48) return `${h} jam lalu`;
+  return `${Math.round(h / 24)} hari lalu`;
+}
+
+export function jenjangLabel(j: string): string {
+  return j === "SLTA" ? "SMA/SLTA" : j;
+}

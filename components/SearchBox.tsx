@@ -1,0 +1,236 @@
+"use client";
+
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
+import { loadEngine } from "@/lib/search-client";
+import type { EntityHit, Suggestions } from "@/lib/search-engine";
+import type { EntityType } from "@/lib/search-config";
+import { num } from "@/lib/format";
+
+const GROUPS: { key: EntityType; label: string; base: string }[] = [
+  { key: "jurusan", label: "Jurusan", base: "/jurusan/" },
+  { key: "jabatan", label: "Jabatan", base: "/jabatan/" },
+  { key: "instansi", label: "Instansi", base: "/instansi/" },
+  { key: "lokasi", label: "Lokasi", base: "/lokasi/" },
+];
+
+const PLACEHOLDERS = ["S-1 Akuntansi", "Pranata Komputer", "Kab. Bandung", "hukum s1", "Guru Matematika", "D-III Manajemen Informatika"];
+
+type Props = {
+  size?: "lg" | "md";
+  defaultValue?: string;
+  version?: string | null;
+  /** Bila diisi, Enter memanggil ini (mis. memperbarui URL /cari) alih-alih navigasi. */
+  onSubmitQuery?: (q: string) => void;
+  autoFocus?: boolean;
+};
+
+export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQuery, autoFocus }: Props) {
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listId = useId();
+  const [q, setQ] = useState(defaultValue);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [sugg, setSugg] = useState<Suggestions | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [ph, setPh] = useState(0);
+
+  useEffect(() => setQ(defaultValue), [defaultValue]);
+
+  // Placeholder bergilir (tanpa animasi selain ganti teks)
+  useEffect(() => {
+    if (size !== "lg") return;
+    const t = setInterval(() => setPh((p) => (p + 1) % PLACEHOLDERS.length), 3000);
+    return () => clearInterval(t);
+  }, [size]);
+
+  // "/" memfokuskan kotak pencarian
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const warm = () => {
+    if (loading) return;
+    setLoading(true);
+    loadEngine(version).finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    if (q.trim().length < 2) {
+      setSugg(null);
+      return;
+    }
+    loadEngine(version)
+      .then(({ engine, lib }) => {
+        if (!cancelled) {
+          setSugg(lib.suggest(engine, q));
+          setActive(-1);
+        }
+      })
+      .catch(() => !cancelled && setSugg(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [q, version]);
+
+  const flat = useMemo(() => {
+    const items: { hit: EntityHit; href: string }[] = [];
+    if (sugg) for (const g of GROUPS) for (const h of sugg[g.key]) items.push({ hit: h, href: g.base + h.slug });
+    return items;
+  }, [sugg]);
+
+  const submit = (value: string) => {
+    const v = value.trim();
+    setOpen(false);
+    if (onSubmitQuery) onSubmitQuery(v);
+    else router.push(v ? `/cari?q=${encodeURIComponent(v)}` : "/cari");
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setOpen(true);
+      setActive((a) => Math.min(flat.length - 1, a + 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((a) => Math.max(-1, a - 1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (active >= 0 && flat[active]) {
+        setOpen(false);
+        router.push(flat[active].href);
+      } else submit(q);
+    } else if (e.key === "Escape") {
+      setOpen(false);
+      setActive(-1);
+    }
+  };
+
+  const showList = open && q.trim().length >= 2 && sugg !== null;
+  const big = size === "lg";
+  let idx = -1;
+
+  return (
+    <div className="relative">
+      <form
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit(q);
+        }}
+      >
+        <label htmlFor={`${listId}-input`} className="sr-only">
+          Cari jurusan, jabatan, instansi, atau lokasi
+        </label>
+        <div
+          className={`flex items-center gap-2 rounded-lg border bg-white ${
+            big ? "h-14 border-ink/15 px-4 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20" : "h-11 border-line px-3 focus-within:border-primary"
+          }`}
+        >
+          <Search aria-hidden className={big ? "size-5 text-muted" : "size-4 text-muted"} />
+          <input
+            ref={inputRef}
+            id={`${listId}-input`}
+            type="search"
+            role="combobox"
+            aria-expanded={showList}
+            aria-controls={`${listId}-list`}
+            aria-autocomplete="list"
+            aria-activedescendant={active >= 0 ? `${listId}-opt-${active}` : undefined}
+            autoComplete="off"
+            spellCheck={false}
+            autoFocus={autoFocus}
+            enterKeyHint="search"
+            value={q}
+            placeholder={big ? `Coba "${PLACEHOLDERS[ph]}"` : "Cari jurusan, jabatan, instansi, lokasi"}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setOpen(true);
+            }}
+            onFocus={() => {
+              warm();
+              setOpen(true);
+            }}
+            onBlur={() => setTimeout(() => setOpen(false), 120)}
+            onKeyDown={onKeyDown}
+            className={`min-w-0 flex-1 bg-transparent text-ink placeholder:text-muted focus:outline-none [&::-webkit-search-cancel-button]:hidden ${
+              big ? "text-base" : "text-sm"
+            }`}
+          />
+          <kbd aria-hidden className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-muted sm:inline-block">
+            /
+          </kbd>
+          {big && (
+            <button type="submit" className="hidden h-9 rounded-md bg-ink px-4 text-sm font-medium text-white hover:bg-ink/90 sm:block">
+              Cari
+            </button>
+          )}
+        </div>
+      </form>
+
+      {showList && (
+        <div
+          id={`${listId}-list`}
+          role="listbox"
+          className="absolute inset-x-0 top-full z-40 mt-1 max-h-[70vh] overflow-y-auto rounded-lg border border-line bg-white py-1 shadow-[0_8px_24px_-12px_rgba(15,23,42,0.18)] animate-fade"
+        >
+          {flat.length === 0 && <div className="px-4 py-3 text-sm text-muted">Tidak ada saran. Tekan Enter untuk mencari &ldquo;{q}&rdquo;.</div>}
+          {GROUPS.map((g) =>
+            sugg![g.key].length ? (
+              <div key={g.key} role="group" aria-label={g.label}>
+                <div className="px-4 pb-1 pt-2 text-xs font-medium uppercase tracking-wide text-muted">{g.label}</div>
+                {sugg![g.key].map((h) => {
+                  idx++;
+                  const i = idx;
+                  return (
+                    <div
+                      key={h.id}
+                      id={`${listId}-opt-${i}`}
+                      role="option"
+                      aria-selected={active === i}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        setOpen(false);
+                        router.push(g.base + h.slug);
+                      }}
+                      onMouseMove={() => active !== i && setActive(i)}
+                      className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2 text-sm ${active === i ? "bg-surface" : ""}`}
+                    >
+                      <span className="min-w-0 truncate text-ink">{h.label}</span>
+                      <span className="num shrink-0 text-xs text-muted">
+                        {num(h.count)} formasi · {num(h.kuota)} kuota
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : null,
+          )}
+          {flat.length > 0 && (
+            <button
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                submit(q);
+              }}
+              className="mt-1 w-full border-t border-line px-4 py-2.5 text-left text-sm text-primary hover:bg-surface"
+            >
+              Lihat semua formasi untuk &ldquo;{q}&rdquo; →
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

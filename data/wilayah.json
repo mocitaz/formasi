@@ -1,0 +1,347 @@
+{
+ "_catatan": "Pemetaan kab/kota -> provinsi (nama wilayah Kemendagri). Kunci huruf besar. Tambahkan entri baru bila laporan QA sync menampilkan lokasi tak terpetakan.",
+ "provinsi": [
+  {
+   "nama": "Aceh",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Sumatera Utara",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Sumatera Barat",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Riau",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Kepulauan Riau",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Jambi",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Sumatera Selatan",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Kepulauan Bangka Belitung",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Bengkulu",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "Lampung",
+   "regional": "Sumatera"
+  },
+  {
+   "nama": "DKI Jakarta",
+   "regional": "Jawa"
+  },
+  {
+   "nama": "Jawa Barat",
+   "regional": "Jawa"
+  },
+  {
+   "nama": "Jawa Tengah",
+   "regional": "Jawa"
+  },
+  {
+   "nama": "DI Yogyakarta",
+   "regional": "Jawa"
+  },
+  {
+   "nama": "Jawa Timur",
+   "regional": "Jawa"
+  },
+  {
+   "nama": "Banten",
+   "regional": "Jawa"
+  },
+  {
+   "nama": "Bali",
+   "regional": "Bali"
+  },
+  {
+   "nama": "Nusa Tenggara Barat",
+   "regional": "Nusa Tenggara"
+  },
+  {
+   "nama": "Nusa Tenggara Timur",
+   "regional": "Nusa Tenggara"
+  },
+  {
+   "nama": "Kalimantan Barat",
+   "regional": "Kalimantan"
+  },
+  {
+   "nama": "Kalimantan Tengah",
+   "regional": "Kalimantan"
+  },
+  {
+   "nama": "Kalimantan Selatan",
+   "regional": "Kalimantan"
+  },
+  {
+   "nama": "Kalimantan Timur",
+   "regional": "Kalimantan"
+  },
+  {
+   "nama": "Kalimantan Utara",
+   "regional": "Kalimantan"
+  },
+  {
+   "nama": "Sulawesi Utara",
+   "regional": "Sulawesi"
+  },
+  {
+   "nama": "Gorontalo",
+   "regional": "Sulawesi"
+  },
+  {
+   "nama": "Sulawesi Tengah",
+   "regional": "Sulawesi"
+  },
+  {
+   "nama": "Sulawesi Barat",
+   "regional": "Sulawesi"
+  },
+  {
+   "nama": "Sulawesi Selatan",
+   "regional": "Sulawesi"
+  },
+  {
+   "nama": "Sulawesi Tenggara",
+   "regional": "Sulawesi"
+  },
+  {
+   "nama": "Maluku",
+   "regional": "Maluku"
+  },
+  {
+   "nama": "Maluku Utara",
+   "regional": "Maluku"
+  },
+  {
+   "nama": "Papua",
+   "regional": "Papua"
+  },
+  {
+   "nama": "Papua Barat",
+   "regional": "Papua"
+  },
+  {
+   "nama": "Papua Barat Daya",
+   "regional": "Papua"
+  },
+  {
+   "nama": "Papua Selatan",
+   "regional": "Papua"
+  },
+  {
+   "nama": "Papua Tengah",
+   "regional": "Papua"
+  },
+  {
+   "nama": "Papua Pegunungan",
+   "regional": "Papua"
+  }
+ ],
+ "kabkota": {
+  "KAB. ACEH BESAR": "Aceh",
+  "KAB. ACEH SELATAN": "Aceh",
+  "KAB. ACEH SINGKIL": "Aceh",
+  "KAB. BIREUEN": "Aceh",
+  "KAB. NAGAN RAYA": "Aceh",
+  "KAB. PIDIE JAYA": "Aceh",
+  "KOTA LHOKSEUMAWE": "Aceh",
+  "KOTA SUBULUSSALAM": "Aceh",
+  "KOTA BANDA ACEH": "Aceh",
+  "KAB. DELI SERDANG": "Sumatera Utara",
+  "KAB. SERDANG BEDAGAI": "Sumatera Utara",
+  "KAB. TAPANULI SELATAN": "Sumatera Utara",
+  "KOTA MEDAN": "Sumatera Utara",
+  "KOTA PADANG SIDIMPUAN": "Sumatera Utara",
+  "KOTA TEBING TINGGI": "Sumatera Utara",
+  "KAB. DHARMASRAYA": "Sumatera Barat",
+  "KAB. SOLOK": "Sumatera Barat",
+  "KOTA PADANG": "Sumatera Barat",
+  "KAB. KUANTAN SINGINGI": "Riau",
+  "KAB. ROKAN HILIR": "Riau",
+  "KOTA PEKANBARU": "Riau",
+  "KAB. KEPULAUAN ANAMBAS": "Kepulauan Riau",
+  "KAB. NATUNA": "Kepulauan Riau",
+  "KOTA TANJUNGPINANG": "Kepulauan Riau",
+  "KOTA BATAM": "Kepulauan Riau",
+  "KAB. TANJUNG JABUNG TIMUR": "Jambi",
+  "KOTA JAMBI": "Jambi",
+  "KAB. EMPAT LAWANG": "Sumatera Selatan",
+  "KAB. OGAN ILIR": "Sumatera Selatan",
+  "KAB. OGAN KOMERING ILIR": "Sumatera Selatan",
+  "KAB. OGAN KOMERING ULU": "Sumatera Selatan",
+  "KOTA PALEMBANG": "Sumatera Selatan",
+  "KOTA PANGKALPINANG": "Kepulauan Bangka Belitung",
+  "KAB. KAUR": "Bengkulu",
+  "KOTA BENGKULU": "Bengkulu",
+  "KAB. LAMPUNG SELATAN": "Lampung",
+  "KAB. LAMPUNG TIMUR": "Lampung",
+  "KOTA BANDAR LAMPUNG": "Lampung",
+  "PROV. DKI JAKARTA": "DKI Jakarta",
+  "KOTA JAKARTA PUSAT": "DKI Jakarta",
+  "KOTA JAKARTA UTARA": "DKI Jakarta",
+  "KOTA JAKARTA BARAT": "DKI Jakarta",
+  "KOTA JAKARTA SELATAN": "DKI Jakarta",
+  "KOTA JAKARTA TIMUR": "DKI Jakarta",
+  "KAB. BANDUNG": "Jawa Barat",
+  "KAB. BANDUNG BARAT": "Jawa Barat",
+  "KAB. BEKASI": "Jawa Barat",
+  "KAB. BOGOR": "Jawa Barat",
+  "KAB. CIREBON": "Jawa Barat",
+  "KAB. GARUT": "Jawa Barat",
+  "KAB. INDRAMAYU": "Jawa Barat",
+  "KAB. KUNINGAN": "Jawa Barat",
+  "KAB. MAJALENGKA": "Jawa Barat",
+  "KAB. SUKABUMI": "Jawa Barat",
+  "KAB. SUMEDANG": "Jawa Barat",
+  "KAB. TASIKMALAYA": "Jawa Barat",
+  "KOTA BANDUNG": "Jawa Barat",
+  "KOTA BEKASI": "Jawa Barat",
+  "KOTA BOGOR": "Jawa Barat",
+  "KOTA CIMAHI": "Jawa Barat",
+  "KOTA CIREBON": "Jawa Barat",
+  "KOTA TASIKMALAYA": "Jawa Barat",
+  "KOTA DEPOK": "Jawa Barat",
+  "KAB. BANJARNEGARA": "Jawa Tengah",
+  "KAB. BANYUMAS": "Jawa Tengah",
+  "KAB. BLORA": "Jawa Tengah",
+  "KAB. BREBES": "Jawa Tengah",
+  "KAB. CILACAP": "Jawa Tengah",
+  "KAB. JEPARA": "Jawa Tengah",
+  "KAB. KEBUMEN": "Jawa Tengah",
+  "KAB. MAGELANG": "Jawa Tengah",
+  "KAB. PATI": "Jawa Tengah",
+  "KAB. REMBANG": "Jawa Tengah",
+  "KAB. SRAGEN": "Jawa Tengah",
+  "KAB. SUKOHARJO": "Jawa Tengah",
+  "KAB. TEMANGGUNG": "Jawa Tengah",
+  "KAB. WONOSOBO": "Jawa Tengah",
+  "KOTA SEMARANG": "Jawa Tengah",
+  "KOTA SURAKARTA": "Jawa Tengah",
+  "KAB. BANTUL": "DI Yogyakarta",
+  "KAB. KULON PROGO": "DI Yogyakarta",
+  "KAB. SLEMAN": "DI Yogyakarta",
+  "KOTA YOGYAKARTA": "DI Yogyakarta",
+  "KAB. BANGKALAN": "Jawa Timur",
+  "KAB. BANYUWANGI": "Jawa Timur",
+  "KAB. BOJONEGORO": "Jawa Timur",
+  "KAB. GRESIK": "Jawa Timur",
+  "KAB. JEMBER": "Jawa Timur",
+  "KAB. JOMBANG": "Jawa Timur",
+  "KAB. KEDIRI": "Jawa Timur",
+  "KAB. LAMONGAN": "Jawa Timur",
+  "KAB. MADIUN": "Jawa Timur",
+  "KAB. MALANG": "Jawa Timur",
+  "KAB. MOJOKERTO": "Jawa Timur",
+  "KAB. NGANJUK": "Jawa Timur",
+  "KAB. NGAWI": "Jawa Timur",
+  "KAB. PACITAN": "Jawa Timur",
+  "KAB. PAMEKASAN": "Jawa Timur",
+  "KAB. PASURUAN": "Jawa Timur",
+  "KAB. PONOROGO": "Jawa Timur",
+  "KAB. PROBOLINGGO": "Jawa Timur",
+  "KAB. SAMPANG": "Jawa Timur",
+  "KAB. SUMENEP": "Jawa Timur",
+  "KAB. TRENGGALEK": "Jawa Timur",
+  "KAB. TUBAN": "Jawa Timur",
+  "KOTA BATU": "Jawa Timur",
+  "KOTA BLITAR": "Jawa Timur",
+  "KOTA KEDIRI": "Jawa Timur",
+  "KOTA MALANG": "Jawa Timur",
+  "KOTA PASURUAN": "Jawa Timur",
+  "KOTA PROBOLINGGO": "Jawa Timur",
+  "KOTA SURABAYA": "Jawa Timur",
+  "KAB. LEBAK": "Banten",
+  "KAB. PANDEGLANG": "Banten",
+  "KAB. SERANG": "Banten",
+  "KAB. TANGERANG": "Banten",
+  "KOTA SERANG": "Banten",
+  "KOTA TANGERANG SELATAN": "Banten",
+  "KOTA TANGERANG": "Banten",
+  "KOTA CILEGON": "Banten",
+  "KAB. TABANAN": "Bali",
+  "KOTA DENPASAR": "Bali",
+  "KAB. LOMBOK BARAT": "Nusa Tenggara Barat",
+  "KAB. LOMBOK TIMUR": "Nusa Tenggara Barat",
+  "KAB. LOMBOK UTARA": "Nusa Tenggara Barat",
+  "KAB. SUMBAWA": "Nusa Tenggara Barat",
+  "KOTA MATARAM": "Nusa Tenggara Barat",
+  "KAB. KUPANG": "Nusa Tenggara Timur",
+  "KOTA KUPANG": "Nusa Tenggara Timur",
+  "KAB. KETAPANG": "Kalimantan Barat",
+  "KOTA PONTIANAK": "Kalimantan Barat",
+  "KOTA SINGKAWANG": "Kalimantan Barat",
+  "KAB. GUNUNG MAS": "Kalimantan Tengah",
+  "KAB. KATINGAN": "Kalimantan Tengah",
+  "KAB. KOTAWARINGIN TIMUR": "Kalimantan Tengah",
+  "KOTA PALANGKA RAYA": "Kalimantan Tengah",
+  "KAB. BARITO KUALA": "Kalimantan Selatan",
+  "KAB. TANAH BUMBU": "Kalimantan Selatan",
+  "KOTA BANJARBARU": "Kalimantan Selatan",
+  "KOTA BANJARMASIN": "Kalimantan Selatan",
+  "KOTA SAMARINDA": "Kalimantan Timur",
+  "KOTA BALIKPAPAN": "Kalimantan Timur",
+  "KOTA TARAKAN": "Kalimantan Utara",
+  "KAB. MINAHASA": "Sulawesi Utara",
+  "KOTA MANADO": "Sulawesi Utara",
+  "KAB. BOALEMO": "Gorontalo",
+  "KOTA GORONTALO": "Gorontalo",
+  "KAB. SIGI": "Sulawesi Tengah",
+  "KAB. TOJO UNA-UNA": "Sulawesi Tengah",
+  "KOTA PALU": "Sulawesi Tengah",
+  "KAB. MAMUJU": "Sulawesi Barat",
+  "KAB. POLEWALI MANDAR": "Sulawesi Barat",
+  "KAB. BARRU": "Sulawesi Selatan",
+  "KAB. BONE": "Sulawesi Selatan",
+  "KAB. GOWA": "Sulawesi Selatan",
+  "KAB. LUWU UTARA": "Sulawesi Selatan",
+  "KAB. PANGKAJENE KEPULAUAN": "Sulawesi Selatan",
+  "KAB. SIDENRENG RAPPANG": "Sulawesi Selatan",
+  "KAB. SINJAI": "Sulawesi Selatan",
+  "KAB. SOPPENG": "Sulawesi Selatan",
+  "KAB. TAKALAR": "Sulawesi Selatan",
+  "KAB. TANA TORAJA": "Sulawesi Selatan",
+  "KAB. WAJO": "Sulawesi Selatan",
+  "KOTA MAKASSAR": "Sulawesi Selatan",
+  "KAB. BUTON TENGAH": "Sulawesi Tenggara",
+  "KOTA KENDARI": "Sulawesi Tenggara",
+  "KAB. MALUKU TENGAH": "Maluku",
+  "KOTA AMBON": "Maluku",
+  "KOTA TUAL": "Maluku",
+  "KAB. HALMAHERA BARAT": "Maluku Utara",
+  "KAB. HALMAHERA UTARA": "Maluku Utara",
+  "KOTA TERNATE": "Maluku Utara",
+  "KOTA TIDORE KEPULAUAN": "Maluku Utara",
+  "KAB. BIAK NUMFOR": "Papua",
+  "KAB. SARMI": "Papua",
+  "KOTA JAYAPURA": "Papua",
+  "KAB. JAYAPURA": "Papua",
+  "KAB. MANOKWARI": "Papua Barat",
+  "KOTA SORONG": "Papua Barat Daya",
+  "KAB. MERAUKE": "Papua Selatan",
+  "KAB. MIMIKA": "Papua Tengah",
+  "KAB. NABIRE": "Papua Tengah",
+  "KAB. JAYAWIJAYA": "Papua Pegunungan"
+ },
+ "alias": {
+  "JAKARTA": "DKI Jakarta",
+  "YOGYAKARTA": "DI Yogyakarta",
+  "JOGJA": "DI Yogyakarta"
+ }
+}

@@ -1,0 +1,94 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { createEngine, expandAlias, parseQuery, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
+import type { SearchIndexFile } from "@/lib/search-config";
+
+describe("parseQuery", () => {
+  it("mendeteksi token jenjang bebas urutan", () => {
+    expect(parseQuery("hukum s1")).toMatchObject({ jenjang: ["S-1"], text: "hukum" });
+    expect(parseQuery("S 1 hukum")).toMatchObject({ jenjang: ["S-1"], text: "hukum" });
+    expect(parseQuery("d3 akuntansi")).toMatchObject({ jenjang: ["D-III"], text: "akuntansi" });
+    expect(parseQuery("sma")).toMatchObject({ jenjang: ["SLTA"], text: "" });
+  });
+
+  it("mengembangkan alias awam", () => {
+    expect(expandAlias("it")).toContain("informatika");
+    expect(expandAlias("akutansi")).toContain("akuntansi");
+  });
+});
+
+// Uji relevansi memakai data hasil `pnpm sync` (dilewati bila belum ada).
+const file = path.join(process.cwd(), ".data/index/search.json");
+const hasData = existsSync(file);
+
+describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
+  const data = hasData ? (JSON.parse(readFileSync(file, "utf8")) as SearchIndexFile) : null;
+  const engine = data ? createEngine(data) : null;
+  const top = (q: string, n = 3) => {
+    const { matches } = searchFormasi(engine!, q);
+    return sortMatches(engine!, [...matches.values()], "relevan").slice(0, n).map((m) => engine!.data.formasi[m.idx]);
+  };
+  const prodiLabels = (f: SearchIndexFile["formasi"][number]) => f.p.map((p) => engine!.data.prodi[p][1].toUpperCase());
+
+  it("akuntansi -> jurusan akuntansi di atas", () => {
+    expect(suggest(engine!, "akuntansi").jurusan[0].label.toUpperCase()).toContain("AKUNTANSI");
+    for (const f of top("akuntansi")) expect(prodiLabels(f).some((l) => l.includes("AKUNTANSI"))).toBe(true);
+  });
+
+  it("akutansi (typo) tetap ketemu", () => {
+    expect(suggest(engine!, "akutansi").jurusan[0].label.toUpperCase()).toContain("AKUNTANSI");
+  });
+
+  it("IT -> prodi informatika/komputer", () => {
+    const s = suggest(engine!, "IT").jurusan.map((h) => h.label.toUpperCase());
+    expect(s.some((l) => /INFORMATIKA|KOMPUTER|INFORMASI/.test(l))).toBe(true);
+    for (const f of top("IT")) expect(prodiLabels(f).some((l) => /INFORMATIKA|KOMPUTER|INFORMASI/.test(l))).toBe(true);
+  });
+
+  it("hukum s1 -> hanya jurusan S-1", () => {
+    const s = suggest(engine!, "hukum s1").jurusan;
+    expect(s.length).toBeGreaterThan(0);
+    for (const h of s) expect(h.jenjang).toBe("S-1");
+    for (const f of top("hukum s1")) expect(prodiLabels(f).some((l) => l.startsWith("S-1") && l.includes("HUKUM"))).toBe(true);
+  });
+
+  it("sma -> formasi SLTA", () => {
+    const { matches } = searchFormasi(engine!, "sma");
+    expect(matches.size).toBeGreaterThan(0);
+    for (const m of [...matches.values()].slice(0, 20)) {
+      const f = engine!.data.formasi[m.idx];
+      expect(f.w.includes("SLTA") || f.p.some((p) => engine!.data.prodi[p][2] === "SLTA")).toBe(true);
+    }
+  });
+
+  it("bandung -> lokasi Bandung", () => {
+    expect(suggest(engine!, "bandung").lokasi[0].label).toMatch(/Bandung/);
+    for (const f of top("bandung")) expect(f.l).toMatch(/Bandung/);
+  });
+
+  it("SEMUA JURUSAN ikut tampil di jenjang yang sama", () => {
+    const { matches } = searchFormasi(engine!, "s1 biologi");
+    const wild = [...matches.values()].filter((m) => m.viaWildcard);
+    expect(wild.length).toBeGreaterThan(0);
+    for (const m of wild) expect(engine!.data.formasi[m.idx].w).toContain("S-1");
+  });
+
+  it("pranata komputer -> jabatan pranata komputer", () => {
+    expect(suggest(engine!, "pranata komputer").jabatan[0].label).toMatch(/Pranata Komputer/);
+  });
+
+  it("akuntansi jawa -> irisan jurusan x lokasi", () => {
+    expect(searchFormasi(engine!, "akuntansi jawa").partial).toBe(false);
+    for (const f of top("akuntansi jawa", 5)) expect(f.l).toMatch(/Jawa|Kab\.|Kota/);
+  });
+
+  it("kombinasi tanpa irisan ditandai sebagian", () => {
+    const r = searchFormasi(engine!, "akuntansi bandung");
+    expect(r.partial).toBe(true);
+  });
+
+  it("jaksa tidak memunculkan fuzzy 'jasa' di urutan atas", () => {
+    expect(suggest(engine!, "jaksa").jabatan.map((h) => h.label)).toEqual(["Jaksa Ahli Pertama"]);
+  });
+});

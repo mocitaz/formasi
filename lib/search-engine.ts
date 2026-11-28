@@ -1,0 +1,389 @@
+import MiniSearch, { type SearchResult } from "minisearch";
+import aliasJson from "@/data/alias.json";
+import { MINISEARCH_OPTIONS, TYPE_BOOST, type EntityDoc, type EntityType, type FormasiLite, type SearchIndexFile } from "./search-config";
+import type { Jenjang } from "./types";
+
+/* ------------------------------------------------------------------ */
+/* Parser kueri                                                        */
+/* ------------------------------------------------------------------ */
+
+const JENJANG_TOKENS: Record<string, Jenjang> = {
+  s1: "S-1",
+  "s-1": "S-1",
+  sarjana: "S-1",
+  s2: "S-2",
+  "s-2": "S-2",
+  magister: "S-2",
+  s3: "S-3",
+  "s-3": "S-3",
+  d3: "D-III",
+  "d-3": "D-III",
+  diii: "D-III",
+  "d-iii": "D-III",
+  d4: "D-IV",
+  "d-4": "D-IV",
+  div: "D-IV",
+  "d-iv": "D-IV",
+  sma: "SLTA",
+  smk: "SLTA",
+  slta: "SLTA",
+  smu: "SLTA",
+  profesi: "PROFESI",
+};
+
+const ALIAS = Object.fromEntries(Object.entries(aliasJson).filter(([k]) => !k.startsWith("_"))) as Record<string, string[]>;
+
+export type ParsedQuery = { raw: string; jenjang: Jenjang[]; text: string; variants: string[] };
+
+export function parseQuery(q: string): ParsedQuery {
+  const raw = q.trim();
+  let s = ` ${raw.toLowerCase().replace(/[’`]/g, "'")} `;
+  // "s 1", "d 3", "diploma 3", "strata 1"
+  s = s
+    .replace(/\b(?:strata|s)\s+([123])\b/g, "s$1")
+    .replace(/\bdiploma\s+(iii|3)\b/g, "d3")
+    .replace(/\bdiploma\s+(iv|4)\b/g, "d4")
+    .replace(/\bd\s+(3|4)\b/g, "d$1");
+  const tokens = s.split(/\s+/).filter(Boolean);
+  const jenjang = new Set<Jenjang>();
+  const rest: string[] = [];
+  for (const t of tokens) {
+    const j = JENJANG_TOKENS[t];
+    if (j) jenjang.add(j);
+    else rest.push(t);
+  }
+  const text = rest.join(" ");
+  const variants = expandAlias(text);
+  return { raw, jenjang: [...jenjang], text, variants };
+}
+
+/** Kembangkan istilah awam ("it", "akutansi") menjadi kata kunci prodi. */
+export function expandAlias(text: string): string[] {
+  if (!text) return [];
+  const exact = ALIAS[text];
+  if (exact) return [...new Set([text, ...exact])];
+  const tokens = text.split(" ");
+  if (tokens.some((t) => ALIAS[t])) {
+    const out = new Set<string>([text]);
+    // ganti tiap token alias dengan target-targetnya
+    let acc: string[] = [""];
+    for (const t of tokens) {
+      const opts = ALIAS[t] ? [t, ...ALIAS[t]] : [t];
+      acc = acc.flatMap((a) => opts.map((o) => (a ? `${a} ${o}` : o))).slice(0, 12);
+    }
+    acc.forEach((a) => out.add(a));
+    return [...out];
+  }
+  return [text];
+}
+
+/* ------------------------------------------------------------------ */
+/* Engine                                                              */
+/* ------------------------------------------------------------------ */
+
+export type Engine = {
+  data: SearchIndexFile;
+  ms: MiniSearch<EntityDoc>;
+  prodiBySlug: Map<string, number>;
+  instansiBySlug: Map<string, number>;
+  provinsiBySlug: Map<string, number>;
+  formasiJenjang: Set<Jenjang>[];
+};
+
+export function createEngine(data: SearchIndexFile): Engine {
+  const ms = MiniSearch.loadJS<EntityDoc>(data.index as Parameters<typeof MiniSearch.loadJS>[0], MINISEARCH_OPTIONS);
+  const formasiJenjang = data.formasi.map((f) => {
+    const s = new Set<Jenjang>(f.w);
+    for (const p of f.p) s.add(data.prodi[p][2]);
+    return s;
+  });
+  return {
+    data,
+    ms,
+    prodiBySlug: new Map(data.prodi.map((p, i) => [p[0], i])),
+    instansiBySlug: new Map(data.instansi.map((p, i) => [p[0], i])),
+    provinsiBySlug: new Map(data.provinsi.map((p, i) => [p[0], i])),
+    formasiJenjang,
+  };
+}
+
+export type EntityHit = EntityDoc & { score: number };
+
+function runMs(engine: Engine, text: string, combineWith: "AND" | "OR"): EntityHit[] {
+  if (!text) return [];
+  const res = engine.ms.search(text, {
+    prefix: (term) => term.length >= 2,
+    fuzzy: (term) => (term.length >= 5 ? 0.2 : false),
+    weights: { fuzzy: 0.3, prefix: 0.4 },
+    combineWith,
+    boostDocument: (_id, _term, stored) => TYPE_BOOST[(stored?.t as EntityType) ?? "lokasi"],
+  });
+  return res.map((r: SearchResult) => ({ ...(r as unknown as EntityDoc), id: String(r.id), score: r.score }));
+}
+
+/** Cari entitas untuk semua varian alias, ambil skor tertinggi per entitas. */
+export function searchEntities(engine: Engine, parsed: ParsedQuery, combineWith: "AND" | "OR" = "AND"): EntityHit[] {
+  const best = new Map<string, EntityHit>();
+  parsed.variants.forEach((v, vi) => {
+    const penalty = vi === 0 ? 1 : 0.9; // kueri asli sedikit diutamakan
+    const nTerms = Math.max(1, v.split(" ").filter(Boolean).length); // skor MiniSearch dijumlah per kata
+    for (const h of runMs(engine, v, combineWith)) {
+      const score = (h.score / nTerms) * penalty;
+      const cur = best.get(h.id);
+      if (!cur || cur.score < score) best.set(h.id, { ...h, score });
+    }
+  });
+  let hits = [...best.values()];
+  if (parsed.jenjang.length) hits = hits.filter((h) => h.t !== "jurusan" || (h.jenjang && parsed.jenjang.includes(h.jenjang)));
+  hits.sort((a, b) => b.score - a.score || b.kuota - a.kuota);
+  if (!hits.length) return hits;
+  const top = hits[0].score;
+  const caps: Record<EntityType, number> = { jurusan: 40, jabatan: 12, instansi: 4, lokasi: 12 };
+  const used: Record<EntityType, number> = { jurusan: 0, jabatan: 0, instansi: 0, lokasi: 0 };
+  return hits.filter((h) => {
+    if (h.score < top * 0.33) return false;
+    if (used[h.t] >= caps[h.t]) return false;
+    used[h.t]++;
+    return true;
+  });
+}
+
+export type Suggestions = Record<EntityType, EntityHit[]>;
+
+export function suggest(engine: Engine, q: string, perGroup = 5): Suggestions {
+  const parsed = parseQuery(q);
+  const out: Suggestions = { jurusan: [], jabatan: [], instansi: [], lokasi: [] };
+  let hits = searchEntities(engine, parsed);
+  if (!hits.length && parsed.text.includes(" ")) hits = searchEntities(engine, parsed, "OR");
+  if (!parsed.text && parsed.jenjang.length) {
+    // hanya jenjang: tampilkan prodi terbanyak di jenjang itu
+    hits = engine.data.prodi
+      .map((p, i) => ({ p, i }))
+      .filter(({ p }) => parsed.jenjang.includes(p[2]))
+      .map(({ p }) => engine.ms.getStoredFields(`jurusan:${p[0]}`) as unknown as EntityDoc)
+      .filter(Boolean)
+      .sort((a, b) => b.kuota - a.kuota)
+      .map((d) => ({ ...d, id: `jurusan:${d.slug}`, score: 1 }));
+  }
+  for (const h of hits) if (out[h.t].length < perGroup) out[h.t].push(h);
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hasil formasi                                                       */
+/* ------------------------------------------------------------------ */
+
+export type Match = {
+  idx: number;
+  score: number;
+  matchedProdi: Set<number>;
+  viaWildcard: boolean; // hanya cocok lewat "SEMUA JURUSAN"
+};
+
+export type Filters = {
+  jurusan?: string;
+  jabatan?: string;
+  jenjang?: string;
+  instansi?: string;
+  lokasi?: string;
+  pengadaan?: string;
+  jenis?: string;
+  usia?: number;
+};
+
+function formasiFromEntities(engine: Engine, hits: EntityHit[], jenjangQ: Jenjang[]): Map<number, Match> {
+  const { data } = engine;
+  const out = new Map<number, Match>();
+  const add = (idx: number, score: number, prodi?: number, wildcard = false) => {
+    let m = out.get(idx);
+    if (!m) {
+      m = { idx, score, matchedProdi: new Set(), viaWildcard: wildcard };
+      out.set(idx, m);
+    }
+    if (!wildcard) {
+      if (m.viaWildcard) m.score = score;
+      m.viaWildcard = false;
+      m.score = Math.max(m.score, score);
+    }
+    if (prodi !== undefined) m.matchedProdi.add(prodi);
+  };
+
+  const prodiHits = new Map<number, number>(); // prodiIdx -> score
+  const wildcardJenjang = new Map<Jenjang, number>();
+  for (const h of hits) {
+    if (h.t === "jurusan") {
+      const pi = engine.prodiBySlug.get(h.slug);
+      if (pi === undefined) continue;
+      prodiHits.set(pi, h.score);
+      const j = data.prodi[pi][2];
+      wildcardJenjang.set(j, Math.max(wildcardJenjang.get(j) ?? 0, h.score * 0.5));
+    }
+  }
+  for (const j of jenjangQ) if (!wildcardJenjang.has(j)) wildcardJenjang.set(j, 0.1);
+
+  data.formasi.forEach((f, idx) => {
+    for (const p of f.p) {
+      const s = prodiHits.get(p);
+      if (s !== undefined) add(idx, s, p);
+    }
+  });
+
+  for (const h of hits) {
+    if (h.t === "jurusan") continue;
+    data.formasi.forEach((f, idx) => {
+      let ok = false;
+      if (h.t === "jabatan") ok = f.js === h.slug;
+      else if (h.t === "instansi") ok = data.instansi[f.i][0] === h.slug;
+      else if (h.t === "lokasi") {
+        const pv = engine.provinsiBySlug.get(h.slug);
+        ok = f.ls === h.slug || (pv !== undefined && f.pv.includes(pv));
+      }
+      if (ok && (!jenjangQ.length || jenjangQ.some((j) => engine.formasiJenjang[idx].has(j)))) add(idx, h.score);
+    });
+  }
+
+  if (prodiHits.size || jenjangQ.length) {
+    data.formasi.forEach((f, idx) => {
+      if (out.has(idx)) return;
+      for (const j of f.w) {
+        const s = wildcardJenjang.get(j);
+        if (s !== undefined) {
+          add(idx, s, undefined, true);
+          break;
+        }
+      }
+    });
+  }
+  return out;
+}
+
+/** Semua formasi yang cocok dengan kueri bebas (belum difilter). */
+export type SearchOutcome = { matches: Map<number, Match>; parsed: ParsedQuery; hits: EntityHit[]; partial: boolean };
+
+export function searchFormasi(engine: Engine, q: string): SearchOutcome {
+  const parsed = parseQuery(q);
+  const { data } = engine;
+  if (!parsed.text && !parsed.jenjang.length) {
+    const all = new Map<number, Match>();
+    data.formasi.forEach((_, idx) => all.set(idx, { idx, score: 0, matchedProdi: new Set(), viaWildcard: false }));
+    return { matches: all, parsed, hits: [], partial: false };
+  }
+  if (!parsed.text) {
+    // hanya jenjang, mis. "sma" atau "s1"
+    const out = new Map<number, Match>();
+    data.formasi.forEach((f, idx) => {
+      const direct = f.p.filter((p) => parsed.jenjang.includes(data.prodi[p][2]));
+      if (direct.length) out.set(idx, { idx, score: 1, matchedProdi: new Set(direct), viaWildcard: false });
+      else if (f.w.some((j) => parsed.jenjang.includes(j))) out.set(idx, { idx, score: 0.5, matchedProdi: new Set(), viaWildcard: true });
+    });
+    return { matches: out, parsed, hits: [], partial: false };
+  }
+
+  let hits = searchEntities(engine, parsed, "AND");
+  if (hits.length) return { matches: formasiFromEntities(engine, hits, parsed.jenjang), parsed, hits, partial: false };
+
+  // Tidak ada entitas yang memuat semua kata: coba per kata lalu iris (mis. "akuntansi bandung").
+  const tokens = parsed.text.split(" ").filter((t) => t.length >= 2);
+  if (tokens.length > 1) {
+    let acc: Map<number, Match> | null = null;
+    const allHits: EntityHit[] = [];
+    for (const t of tokens) {
+      const sub = { ...parsed, text: t, variants: expandAlias(t) };
+      const h = searchEntities(engine, sub, "AND");
+      if (!h.length) continue;
+      allHits.push(...h);
+      const m = formasiFromEntities(engine, h, parsed.jenjang);
+      if (!acc) acc = m;
+      else {
+        const next = new Map<number, Match>();
+        for (const [k, v] of acc) {
+          const o = m.get(k);
+          if (!o) continue;
+          next.set(k, {
+            idx: k,
+            score: v.score + o.score,
+            matchedProdi: new Set([...v.matchedProdi, ...o.matchedProdi]),
+            viaWildcard: v.viaWildcard && o.viaWildcard,
+          });
+        }
+        acc = next;
+      }
+    }
+    if (acc && acc.size) return { matches: acc, parsed, hits: allHits, partial: false };
+  }
+  // Tidak ada yang cocok dengan semua kata: tampilkan hasil sebagian (ditandai di UI).
+  hits = searchEntities(engine, parsed, "OR");
+  return { matches: formasiFromEntities(engine, hits, parsed.jenjang), parsed, hits, partial: hits.length > 0 };
+}
+
+export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filters: Filters, skip?: keyof Filters): boolean {
+  const { data } = engine;
+  if (filters.jurusan && skip !== "jurusan") {
+    const pi = engine.prodiBySlug.get(filters.jurusan);
+    if (pi === undefined) return false;
+    const j = data.prodi[pi][2];
+    if (!f.p.includes(pi) && !f.w.includes(j)) return false;
+  }
+  if (filters.jabatan && skip !== "jabatan" && f.js !== filters.jabatan) return false;
+  if (filters.jenjang && skip !== "jenjang" && !engine.formasiJenjang[idx].has(filters.jenjang as Jenjang)) return false;
+  if (filters.instansi && skip !== "instansi" && data.instansi[f.i][0] !== filters.instansi) return false;
+  if (filters.lokasi && skip !== "lokasi") {
+    const pv = engine.provinsiBySlug.get(filters.lokasi);
+    if (f.ls !== filters.lokasi && !(pv !== undefined && f.pv.includes(pv))) return false;
+  }
+  if (filters.pengadaan && skip !== "pengadaan" && f.pg !== filters.pengadaan) return false;
+  if (filters.jenis && skip !== "jenis" && f.jf !== filters.jenis) return false;
+  if (filters.usia && skip !== "usia") {
+    const [min, max] = f.u;
+    if ((max !== null && filters.usia > max) || (min !== null && filters.usia < min)) return false;
+  }
+  return true;
+}
+
+export type SortKey = "relevan" | "kuota" | "gaji" | "usia" | "terbaru";
+
+export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match[] {
+  const F = engine.data.formasi;
+  const by: Record<SortKey, (a: Match, b: Match) => number> = {
+    relevan: (a, b) => Number(a.viaWildcard) - Number(b.viaWildcard) || b.score - a.score || F[b.idx].n - F[a.idx].n,
+    kuota: (a, b) => F[b.idx].n - F[a.idx].n,
+    gaji: (a, b) => (F[b.idx].g[1] ?? F[b.idx].g[0] ?? -1) - (F[a.idx].g[1] ?? F[a.idx].g[0] ?? -1) || F[b.idx].n - F[a.idx].n,
+    usia: (a, b) => (F[b.idx].u[1] ?? -1) - (F[a.idx].u[1] ?? -1) || F[b.idx].n - F[a.idx].n,
+    terbaru: (a, b) => F[b.idx].fs.localeCompare(F[a.idx].fs) || F[b.idx].n - F[a.idx].n,
+  };
+  return [...list].sort(by[sort]);
+}
+
+export type FacetOption = { value: string; label: string; count: number };
+export type Facets = Record<"jenjang" | "instansi" | "lokasi" | "pengadaan" | "jenis", FacetOption[]>;
+
+const JENJANG_FACET_ORDER: Jenjang[] = ["SLTA", "D-III", "D-IV", "S-1", "S-2", "S-3", "PROFESI", "DOKTER", "SPESIALIS", "SUBSPESIALIS", "LAINNYA"];
+
+export function computeFacets(engine: Engine, matches: Match[], filters: Filters): Facets {
+  const { data } = engine;
+  const count = (skip: keyof Filters, keyOf: (f: FormasiLite, idx: number) => string[]) => {
+    const m = new Map<string, number>();
+    for (const x of matches) {
+      const f = data.formasi[x.idx];
+      if (!matchesFilter(engine, f, x.idx, filters, skip)) continue;
+      for (const k of keyOf(f, x.idx)) m.set(k, (m.get(k) ?? 0) + 1);
+    }
+    return m;
+  };
+  const jen = count("jenjang", (_f, idx) => [...engine.formasiJenjang[idx]]);
+  const ins = count("instansi", (f) => [data.instansi[f.i][0]]);
+  const lok = count("lokasi", (f) => f.pv.map((p) => data.provinsi[p][0]));
+  const pg = count("pengadaan", (f) => [f.pg]);
+  const jf = count("jenis", (f) => [f.jf]);
+  const toOpts = (m: Map<string, number>, label: (k: string) => string) =>
+    [...m.entries()].map(([value, c]) => ({ value, label: label(value), count: c }));
+  return {
+    jenjang: toOpts(jen, (k) => k).sort(
+      (a, b) => JENJANG_FACET_ORDER.indexOf(a.value as Jenjang) - JENJANG_FACET_ORDER.indexOf(b.value as Jenjang),
+    ),
+    instansi: toOpts(ins, (k) => data.instansi[engine.instansiBySlug.get(k)!][1]).sort((a, b) => b.count - a.count),
+    lokasi: toOpts(lok, (k) => data.provinsi[engine.provinsiBySlug.get(k)!][1]).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
+    pengadaan: toOpts(pg, (k) => k).sort((a, b) => b.count - a.count),
+    jenis: toOpts(jf, (k) => k).sort((a, b) => b.count - a.count),
+  };
+}

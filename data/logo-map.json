@@ -1,0 +1,14 @@
+{
+  "_catatan": "Nama instansi persis dari API -> file logo resmi SSCASN 2026 + singkatan untuk monogram. file null = pakai monogram.",
+  "baseUrl": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/",
+  "instansi": {
+    "Badan Pemeriksa Keuangan": { "file": "logo_badan_pemeriksa_keuangan_bpk.webp", "singkatan": "BPK" },
+    "Badan Siber dan Sandi Negara": { "file": "logo_badan_siber_dan_sandi_negara_bssn.webp", "singkatan": "BSSN" },
+    "Kejaksaan Republik Indonesia": { "file": "logo_kejaksaan_agung_kejagung.webp", "singkatan": "Kejaksaan" },
+    "Kementerian Hukum": { "file": "logo_kementerian_hukum_kemenkum.webp", "singkatan": "Kemenkum" },
+    "Kementerian Koperasi": { "file": "logo_kementerian_koperasi_kemenkop.webp", "singkatan": "Kemenkop" },
+    "Mahkamah Agung RI": { "file": "logo_mahkamah_agung_ma.webp", "singkatan": "MA" },
+    "Badan Pengawasan Keuangan dan Pembangunan": { "file": "logo_badan_pengawasan_keuangan_dan_pembangunan_bpkp.webp", "singkatan": "BPKP" },
+    "Kementerian Sosial": { "file": null, "singkatan": "Kemensos" }
+  }
+}
