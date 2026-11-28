@@ -81,13 +81,16 @@ describe("parsePendidikan", () => {
     expect(r.prodi.map((p) => p.slug)).toEqual(["s1-akuntansi"]);
   });
 
-  it("menerapkan sinonim dan menyimpan teks mentah", () => {
+  it("memisahkan prodi berbeda persis sesuai teks SSCASN (tidak menyatukan S-1 HUKUM dan S-1 ILMU HUKUM)", () => {
     const r = parsePendidikan("S-1 HUKUM | S-1 ILMU HUKUM | S-1 SYAR’IYAH (AHWAL SYAKHSIYAH/JINAYAH/SIYASAH SYAR’IYAH/MUAMALAH)");
-    expect(r.prodi.map((p) => p.slug)).toEqual(["s1-hukum", "s1-syariyah-ahwal-syakhsiyah-jinayah-siyasah-syariyah-muamalah"]);
-    expect(r.prodi[0].raw).toBe("S-1 HUKUM");
-    expect(r.prodi[0].label).toBe("S-1 ILMU HUKUM");
-    expect(r.prodi[0].rawLain).toEqual(["S-1 ILMU HUKUM"]);
-    expect(r.prodi[1].raw).toContain("’");
+    expect(r.prodi.map((p) => p.slug)).toEqual([
+      "s1-hukum",
+      "s1-ilmu-hukum",
+      "s1-syariyah-ahwal-syakhsiyah-jinayah-siyasah-syariyah-muamalah",
+    ]);
+    expect(r.prodi[0]).toMatchObject({ raw: "S-1 HUKUM", label: "S-1 HUKUM", rawLain: [] });
+    expect(r.prodi[1]).toMatchObject({ raw: "S-1 ILMU HUKUM", label: "S-1 ILMU HUKUM", rawLain: [] });
+    expect(r.prodi[2].raw).toContain("’");
   });
 
   it("sinonim kustom", () => {
@@ -98,7 +101,7 @@ describe("parsePendidikan", () => {
 
   it("SLTA SEDERAJAT terbuka bagi semua lulusan SLTA", () => {
     const r = parsePendidikan("SLTA/SMA SEDERAJAT");
-    expect(r.prodi[0].slug).toBe("slta-sederajat");
+    expect(r.prodi[0].slug).toBe("slta-sma-sederajat");
     expect(r.terbukaSemuaJurusan).toEqual(["SLTA"]);
   });
 });

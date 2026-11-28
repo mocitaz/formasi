@@ -121,9 +121,26 @@ function runMs(engine: Engine, text: string, combineWith: "AND" | "OR"): EntityH
   return res.map((r: SearchResult) => ({ ...(r as unknown as EntityDoc), id: String(r.id), score: r.score }));
 }
 
+/** Nama prodi tanpa awalan jenjang (untuk cek kecocokan persis seperti "informatika" vs "teknik informatika"). */
+function prodiNamaKey(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/^(?:s-[123]|d-(?:i|ii|iii|iv)|profesi|dokter|spesialis|subspesialis)\s+/, "")
+    .replace(/['’`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /** Cari entitas untuk semua varian alias, ambil skor tertinggi per entitas. */
-export function searchEntities(engine: Engine, parsed: ParsedQuery, combineWith: "AND" | "OR" = "AND"): EntityHit[] {
+export function searchEntities(
+  engine: Engine,
+  parsed: ParsedQuery,
+  combineWith: "AND" | "OR" = "AND",
+  opts: { exactJurusan?: boolean } = {},
+): EntityHit[] {
   const best = new Map<string, EntityHit>();
+  const exactTargets = new Set(parsed.variants.map((v) => v.replace(/['’`]/g, "").replace(/\s+/g, " ").trim()));
+  const isExactJurusan = (h: EntityHit) => h.t === "jurusan" && exactTargets.has(prodiNamaKey(h.label));
   parsed.variants.forEach((v, vi) => {
     const penalty = vi === 0 ? 1 : 0.9; // kueri asli sedikit diutamakan
     const nTerms = Math.max(1, v.split(" ").filter(Boolean).length); // skor MiniSearch dijumlah per kata
@@ -135,7 +152,15 @@ export function searchEntities(engine: Engine, parsed: ParsedQuery, combineWith:
   });
   let hits = [...best.values()];
   if (parsed.jenjang.length) hits = hits.filter((h) => h.t !== "jurusan" || (h.jenjang && parsed.jenjang.includes(h.jenjang)));
-  hits.sort((a, b) => b.score - a.score || b.kuota - a.kuota);
+  // Jika pengguna mengetik nama prodi persis (mis. "informatika", "s1 informatika", "s1 hukum"),
+  // jangan campurkan prodi lain ("teknik informatika", "ilmu hukum") ke hasil formasi.
+  if (opts.exactJurusan && combineWith === "AND") {
+    const exactJur = hits.filter(isExactJurusan);
+    if (exactJur.length) {
+      hits = parsed.jenjang.length ? exactJur : [...exactJur, ...hits.filter((h) => h.t !== "jurusan")];
+    }
+  }
+  hits.sort((a, b) => Number(isExactJurusan(b)) - Number(isExactJurusan(a)) || b.score - a.score || b.kuota - a.kuota);
   if (!hits.length) return hits;
   const top = hits[0].score;
   // Ambang per tipe (relatif ke skor terbaik tipe itu) + ambang global longgar,
@@ -145,7 +170,7 @@ export function searchEntities(engine: Engine, parsed: ParsedQuery, combineWith:
   const caps: Record<EntityType, number> = { jurusan: 40, jabatan: 12, instansi: 4, lokasi: 12 };
   const used: Record<EntityType, number> = { jurusan: 0, jabatan: 0, instansi: 0, lokasi: 0 };
   return hits.filter((h) => {
-    if (h.score < top * 0.12 || h.score < topByType[h.t]! * 0.33) return false;
+    if (!isExactJurusan(h) && (h.score < top * 0.12 || h.score < topByType[h.t]! * 0.33)) return false;
     if (used[h.t] >= caps[h.t]) return false;
     used[h.t]++;
     return true;
@@ -283,7 +308,7 @@ export function searchFormasi(engine: Engine, q: string): SearchOutcome {
     return { matches: out, parsed, hits: [], partial: false };
   }
 
-  let hits = searchEntities(engine, parsed, "AND");
+  let hits = searchEntities(engine, parsed, "AND", { exactJurusan: true });
   if (hits.length) return { matches: formasiFromEntities(engine, hits, parsed.jenjang), parsed, hits, partial: false };
 
   // Tidak ada entitas yang memuat semua kata: coba per kata lalu iris (mis. "akuntansi bandung").
@@ -293,7 +318,7 @@ export function searchFormasi(engine: Engine, q: string): SearchOutcome {
     const allHits: EntityHit[] = [];
     for (const t of tokens) {
       const sub = { ...parsed, text: t, variants: expandAlias(t) };
-      const h = searchEntities(engine, sub, "AND");
+      const h = searchEntities(engine, sub, "AND", { exactJurusan: true });
       if (!h.length) continue;
       allHits.push(...h);
       const m = formasiFromEntities(engine, h, parsed.jenjang);

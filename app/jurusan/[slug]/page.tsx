@@ -156,8 +156,8 @@ export default async function JurusanPage({ params }: Props) {
             />
           </section>
           <section>
-            <SectionTitle>Ejaan yang dicakup</SectionTitle>
-            <p className="mb-2 text-xs text-muted">Teks persis di SSCASN yang kami satukan ke halaman ini.</p>
+            <SectionTitle>Teks resmi di SSCASN</SectionTitle>
+            <p className="mb-2 text-xs text-muted">Pastikan nama prodi di ijazah Anda sama persis agar aman saat seleksi administrasi.</p>
             <ul className="space-y-1">
               {prodi.varian.map((v) => (
                 <li key={v} className="rounded-md bg-surface px-2 py-1 font-mono text-xs text-ink">

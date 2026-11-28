@@ -1,10 +1,8 @@
 {
-  "_catatan": "Istilah awam (huruf kecil) -> kata kunci prodi yang dicari. Jenjang (s1, d3, sma, smk, slta, ...) ditangani parser, bukan di sini.",
+  "_catatan": "Hanya typo, singkatan, atau istilah awam (bukan nama prodi resmi) -> kata kunci pencarian. Nama prodi asli tidak diperluas ke prodi lain agar hasil tetap presisi untuk seleksi administrasi.",
   "it": ["informatika", "ilmu komputer", "sistem informasi", "teknologi informasi", "teknik komputer", "rekayasa perangkat lunak"],
   "ti": ["informatika", "ilmu komputer", "sistem informasi", "teknologi informasi", "teknik komputer"],
   "tik": ["informatika", "teknologi informasi", "sistem informasi", "teknik komputer"],
-  "informatika": ["informatika", "ilmu komputer", "sistem informasi", "teknologi informasi", "teknik komputer"],
-  "komputer": ["komputer", "informatika", "sistem informasi", "teknologi informasi"],
   "ilkom": ["ilmu komputer", "ilmu komunikasi"],
   "si": ["sistem informasi"],
   "rpl": ["rekayasa perangkat lunak"],
@@ -26,8 +24,6 @@
   "perawat": ["keperawatan", "ners"],
   "dokter": ["dokter"],
   "dokter gigi": ["dokter gigi"],
-  "apoteker": ["apoteker", "farmasi"],
-  "statistik": ["statistika", "statistik"],
   "sekretaris": ["sekretaris", "kesekretariatan"],
   "arsip": ["kearsipan", "arsip"],
   "perpus": ["perpustakaan"],
@@ -35,6 +31,5 @@
   "bk": ["bimbingan dan konseling", "bimbingan konseling", "konseling"],
   "pls": ["pendidikan luar sekolah"],
   "plb": ["pendidikan luar biasa"],
-  "kesos": ["kesejahteraan sosial", "pekerjaan sosial"],
-  "ekonomi syariah": ["ekonomi syariah", "perbankan syariah", "keuangan syariah"]
+  "kesos": ["kesejahteraan sosial", "pekerjaan sosial"]
 }

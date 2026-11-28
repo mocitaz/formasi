@@ -98,4 +98,28 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
   it("jaksa tidak memunculkan fuzzy 'jasa' di urutan atas", () => {
     expect(suggest(engine!, "jaksa").jabatan.map((h) => h.label)).toEqual(["Jaksa Ahli Pertama"]);
   });
+
+  it("s1 informatika tidak dicampur dengan S-1 Teknik Informatika atau Ilmu Komputer", () => {
+    const { matches } = searchFormasi(engine!, "s1 informatika");
+    const direct = [...matches.values()].filter((m) => !m.viaWildcard);
+    expect(direct.length).toBeGreaterThan(0);
+    for (const m of direct) {
+      expect(prodiLabels(engine!.data.formasi[m.idx])).toContain("S-1 INFORMATIKA");
+    }
+    const sugg = suggest(engine!, "informatika", 10).jurusan.map((h) => h.label.toUpperCase());
+    expect(sugg[0]).toBe("S-1 INFORMATIKA");
+    expect(sugg).toContain("S-1 TEKNIK INFORMATIKA");
+  });
+
+  it("s1 hukum tidak dicampur dengan S-1 Ilmu Hukum", () => {
+    const { matches } = searchFormasi(engine!, "s1 hukum");
+    const direct = [...matches.values()].filter((m) => !m.viaWildcard);
+    expect(direct.length).toBeGreaterThan(0);
+    for (const m of direct) {
+      expect(prodiLabels(engine!.data.formasi[m.idx])).toContain("S-1 HUKUM");
+    }
+    const sugg = suggest(engine!, "hukum", 10).jurusan.map((h) => h.label.toUpperCase());
+    expect(sugg).toContain("S-1 HUKUM");
+    expect(sugg).toContain("S-1 ILMU HUKUM");
+  });
 });
