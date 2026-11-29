@@ -9,7 +9,7 @@ export type DirRow = { slug: string; label: string; nama: string; jenjang: strin
 
 const fold = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
-export function JurusanDirectory({ rows }: { rows: DirRow[] }) {
+export function JurusanDirectory({ rows, jenjangKuota }: { rows: DirRow[]; jenjangKuota?: Record<string, number> }) {
   const jenjangs = useMemo(() => [...new Set(rows.map((r) => r.jenjang))], [rows]);
   const [tab, setTab] = useState<string>("S-1");
   const [q, setQ] = useState("");
@@ -31,7 +31,7 @@ export function JurusanDirectory({ rows }: { rows: DirRow[] }) {
     return [...m.entries()];
   }, [filtered]);
 
-  const kuotaTotal = useMemo(() => filtered.reduce((a, r) => a + r.kuota, 0), [filtered]);
+  const uniqueKuota = !q.trim() ? jenjangKuota?.[tab] : undefined;
 
   const tabs = [...jenjangs.map((j) => ({ v: j, label: jenjangLabel(j), n: rows.filter((r) => r.jenjang === j).length })), { v: "ALL", label: "Semua", n: rows.length }];
 
@@ -92,10 +92,20 @@ export function JurusanDirectory({ rows }: { rows: DirRow[] }) {
             <span />
           )}
           <p className="text-[12px] text-muted" aria-live="polite">
-            <span className="font-semibold text-ink tabular-nums">{num(filtered.length)}</span> jurusan ·{" "}
-            <span className="font-semibold text-ink tabular-nums">{num(kuotaTotal)}</span> kuota
+            <span className="font-semibold text-ink tabular-nums">{num(filtered.length)}</span> jurusan
+            {uniqueKuota !== undefined ? (
+              <>
+                {" "}
+                · <span className="font-semibold text-ink tabular-nums">{num(uniqueKuota)}</span> kuota unik
+              </>
+            ) : (
+              " cocok"
+            )}
           </p>
         </div>
+        <p className="mt-2 border-t border-[#F0F0F3] pt-2 text-[11.5px] leading-snug text-muted">
+          Kuota per jurusan dihitung penuh untuk setiap prodi yang diterima; satu formasi dapat menerima lebih dari satu prodi.
+        </p>
       </div>
 
       {/* Daftar A–Z */}

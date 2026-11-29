@@ -11,6 +11,8 @@ export function InstansiLogo({ nama, logo, singkatan, size = 40, className = "" 
         alt={`Logo ${nama}`}
         width={size}
         height={size}
+        unoptimized
+        loading="eager"
         className={`shrink-0 object-contain ${className}`}
         style={{ width: size, height: size }}
       />

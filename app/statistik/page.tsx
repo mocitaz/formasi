@@ -224,6 +224,9 @@ export default async function StatistikPage() {
                 </li>
               ))}
             </ul>
+            <p className="border-t border-[#F0F0F3] px-4 py-2.5 text-[11.5px] leading-relaxed text-muted">
+              Satu formasi dapat menerima lebih dari satu jenjang, sehingga angka antar-jenjang tidak dapat dijumlahkan (total unik: {num(totalKuota)} kuota / {num(ds.list.length)} formasi).
+            </p>
           </Panel>
         </Reveal>
 
@@ -253,6 +256,9 @@ export default async function StatistikPage() {
                 </li>
               ))}
             </ol>
+            <p className="border-t border-[#F0F0F3] px-4 py-2.5 text-[11.5px] leading-relaxed text-muted">
+              Kuota dihitung penuh untuk setiap prodi yang diterima; satu formasi dapat menerima lebih dari satu prodi.
+            </p>
           </Panel>
         </Reveal>
       </div>

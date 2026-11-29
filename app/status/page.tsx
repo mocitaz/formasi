@@ -85,7 +85,11 @@ export default async function StatusPage() {
                   <td className="num py-2.5 pr-4 text-right">{num(l.totalKuota)}</td>
                   <td className="num whitespace-nowrap py-2.5 pr-4 text-right">{num(l.durationMs)} ms</td>
                   <td className="whitespace-nowrap py-2.5 pr-4 text-xs text-muted">
-                    {l.diff ? `${l.diff.baru} baru · ${l.diff.dihapus} dihapus · ${l.diff.kuota} kuota berubah` : l.error ?? "–"}
+                    {l.diff
+                      ? l.diff.baru === 0 && l.diff.dihapus === 0 && l.diff.kuota === 0
+                        ? "Pembaruan detail (gaji/syarat/metadata)"
+                        : `${num(l.diff.baru)} baru · ${num(l.diff.dihapus)} dihapus · ${num(l.diff.kuota)} kuota berubah`
+                      : l.error ?? "–"}
                   </td>
                 </tr>
               ))}

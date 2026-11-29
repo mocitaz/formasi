@@ -10,6 +10,7 @@ import { InstansiLogo } from "./InstansiLogo";
 
 type Kind = Change["type"];
 export type LogoInfo = { logo: string | null; singkatan: string };
+export type SyncDiff = { baru: number; dihapus: number; kuota: number };
 
 const KIND: Record<Kind, { label: string; icon: typeof Plus; tile: string; text: string; dot: string }> = {
   baru: { label: "Formasi baru", icon: Plus, tile: "bg-emerald-500 text-white", text: "text-emerald-700", dot: "bg-emerald-500" },
@@ -24,7 +25,15 @@ const shortLokasi = (l: string) => {
   return parts.length > 1 ? parts[1] : parts[0] ?? l;
 };
 
-export function ChangeList({ changes, logos }: { changes: Change[]; logos: Record<string, LogoInfo> }) {
+export function ChangeList({
+  changes,
+  logos,
+  syncDiffs,
+}: {
+  changes: Change[];
+  logos: Record<string, LogoInfo>;
+  syncDiffs?: Record<string, SyncDiff>;
+}) {
   const [tab, setTab] = useState<"all" | Kind>("all");
   const [limit, setLimit] = useState(PAGE);
 
@@ -90,7 +99,13 @@ export function ChangeList({ changes, logos }: { changes: Change[]; logos: Recor
 
       <div className="mt-2 space-y-2">
         {groups.map(([at, list]) => {
-          const tot = batchTotals.get(at);
+          const fallbackTot = batchTotals.get(at);
+          const logTot = syncDiffs?.[at];
+          const tot = logTot
+            ? tab === "all"
+              ? logTot
+              : { baru: tab === "baru" ? logTot.baru : 0, kuota: tab === "kuota" ? logTot.kuota : 0, dihapus: tab === "dihapus" ? logTot.dihapus : 0 }
+            : fallbackTot;
           return (
             <section key={at} className="overflow-hidden rounded-2xl bg-white">
               <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F0F0F3] px-4 py-2.5">

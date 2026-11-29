@@ -20,24 +20,31 @@ const SHADES = ["#DC2626", "#0F172A", "#1E293B", "#334155", "#475569", "#64748B"
 
 const pct = (v: number, total: number) => `${((v / Math.max(1, total)) * 100).toFixed(1).replace(".", ",")}%`;
 
-const FAQ = [
-  {
-    q: "Apakah ini situs resmi BKN?",
-    a: "Bukan. Formasi adalah situs independen yang menyalin data publik formasi dari SSCASN BKN agar lebih mudah dicari. Pendaftaran tetap hanya di sscasn.bkn.go.id.",
-  },
-  {
-    q: "Seberapa baru datanya?",
-    a: "Data diambil otomatis dari SSCASN setiap jam. Waktu sinkronisasi terakhir selalu tertulis di bagian atas halaman dan di halaman Status.",
-  },
-  {
-    q: "Kenapa prodi seperti S-1 Informatika dan S-1 Teknik Informatika dipisah?",
-    a: "Di seleksi administrasi CASN, nama prodi pada ijazah harus sama persis dengan kualifikasi SSCASN. Kami memisahkan 1-to-1 setiap nama prodi agar pelamar tidak salah pilih dan gugur (TMS).",
-  },
-  {
-    q: "Kenapa baru 8 dari 24 instansi yang tampil kuotanya?",
-    a: "Instansi merilis formasi secara bertahap di API SSCASN BKN. Begitu BKN mempublikasikan instansi baru, datanya otomatis muncul maksimal 1 jam kemudian.",
-  },
-];
+function buildFaq(releasedCount: number, totalTarget: number) {
+  return [
+    {
+      q: "Apakah ini situs resmi BKN?",
+      a: "Bukan. Formasi adalah situs independen yang menyalin data publik formasi dari SSCASN BKN agar lebih mudah dicari. Pendaftaran tetap hanya di sscasn.bkn.go.id.",
+    },
+    {
+      q: "Seberapa baru datanya?",
+      a: "Data diambil otomatis dari SSCASN setiap jam. Waktu sinkronisasi terakhir selalu tertulis di bagian atas halaman dan di halaman Status.",
+    },
+    {
+      q: "Kenapa prodi seperti S-1 Informatika dan S-1 Teknik Informatika dipisah?",
+      a: "Di seleksi administrasi CASN, nama prodi pada ijazah harus sama persis dengan kualifikasi SSCASN. Kami memisahkan 1-to-1 setiap nama prodi agar pelamar tidak salah pilih dan gugur (TMS).",
+    },
+    releasedCount < totalTarget
+      ? {
+          q: `Kenapa baru ${num(releasedCount)} dari ${num(totalTarget)} instansi yang tampil kuotanya?`,
+          a: "Instansi merilis formasi secara bertahap di API SSCASN BKN. Begitu BKN mempublikasikan instansi baru, datanya otomatis muncul maksimal 1 jam kemudian.",
+        }
+      : {
+          q: `Apakah semua ${num(totalTarget)} instansi CASN 2026 sudah tampil?`,
+          a: "Ya, seluruh instansi yang merilis formasi di API SSCASN BKN sudah tampil dan terus diperbarui otomatis setiap jam jika ada perubahan kuota atau formasi baru.",
+        },
+  ];
+}
 
 export default async function Home() {
   const [ds, meta] = await Promise.all([getDataset(), getMeta()]);
@@ -54,6 +61,7 @@ export default async function Home() {
     ...(jenisSet.has("LULUSAN TERBAIK") ? [{ href: "/cari?jenis=LULUSAN+TERBAIK", label: "Cum Laude" }] : []),
   ].slice(0, 5);
   const upcomingInstansi = getUpcomingInstansi(ds.instansi);
+  const faq = buildFaq(ds.instansi.length, TOTAL_INSTANSI_TARGET);
 
   return (
     <div className="bg-white">
@@ -497,7 +505,7 @@ export default async function Home() {
           <div className="mx-auto max-w-3xl">
             <h2 className="text-center text-2xl font-semibold tracking-[-0.02em] text-ink">Pertanyaan umum</h2>
             <div className="mt-6 divide-y divide-line rounded-2xl border border-line/80 bg-white px-5 sm:px-7">
-              {FAQ.map((f) => (
+              {faq.map((f) => (
                 <details key={f.q} className="group py-4">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink">
                     {f.q}

@@ -5,7 +5,7 @@ import { ChevronRight, GraduationCap, Layers } from "lucide-react";
 import { JurusanDirectory, type DirRow } from "@/components/JurusanDirectory";
 import { BannerLinks, PageBanner } from "@/components/PageBanner";
 import { Breadcrumbs, EmptyData } from "@/components/ui";
-import { getDataset } from "@/lib/data";
+import { getDataset, sumKuota } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { titleCase } from "@/lib/normalize";
 import { wildcardSlug } from "@/lib/wildcard";
@@ -33,10 +33,17 @@ export default async function JurusanIndex() {
     kuota: p.totalKuota,
   }));
   const top = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 15);
-  const totalWild = ds.wildcard.reduce((a, w) => a + w.totalKuota, 0);
+  const totalWild = sumKuota(ds.list.filter((f) => f.terbukaSemuaJurusan.length > 0));
   const maxTop = top[0]?.totalKuota ?? 1;
-  const jenjangCount = new Set(ds.prodi.map((p) => p.jenjang)).size;
-  const totalKuotaProdi = ds.prodi.reduce((a, p) => a + p.totalKuota, 0);
+  const jenjangList = [...new Set(ds.prodi.map((p) => p.jenjang))];
+  const jenjangCount = jenjangList.length;
+  const totalKuotaUnik = sumKuota(ds.list);
+  const jenjangKuota: Record<string, number> = {
+    ALL: sumKuota(ds.list.filter((f) => f.prodi.length > 0)),
+  };
+  for (const j of jenjangList) {
+    jenjangKuota[j] = sumKuota(ds.list.filter((f) => f.prodi.some((p) => p.jenjang === j)));
+  }
 
   return (
     <div className="container-page pb-20 pt-5 sm:pt-6">
@@ -64,7 +71,7 @@ export default async function JurusanIndex() {
               <span className="font-semibold text-ink tabular-nums">{num(jenjangCount)}</span> jenjang
             </>,
             <>
-              <span className="font-semibold text-ink tabular-nums">{num(totalKuotaProdi)}</span> kuota
+              <span className="font-semibold text-ink tabular-nums">{num(totalKuotaUnik)}</span> kuota total
             </>,
           ],
         }}
@@ -98,14 +105,15 @@ export default async function JurusanIndex() {
       </PageBanner>
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
-        <JurusanDirectory rows={rows} />
+        <JurusanDirectory rows={rows} jenjangKuota={jenjangKuota} />
 
         <aside className="min-w-0">
           <div className="rounded-[24px] bg-[#F5F5F7] p-3 lg:sticky lg:top-20">
-            <div className="flex items-baseline justify-between px-2 pb-2 pt-1">
+            <div className="flex items-baseline justify-between px-2 pb-1 pt-1">
               <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Kuota terbanyak</h2>
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Top {top.length}</span>
             </div>
+            <p className="px-2 pb-2 text-[11.5px] leading-snug text-muted">Kuota dihitung penuh untuk tiap prodi yang diterima.</p>
             <ol className="space-y-1">
               {top.map((p, i) => (
                 <li key={p.slug}>
