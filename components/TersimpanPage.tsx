@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, Bookmark, Check, ChevronRight, Link2, Scale, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowRight, Bookmark, Check, ChevronRight, Link2, RefreshCw, RotateCcw, Scale, Trash2 } from "lucide-react";
 import { EmptyPanel, PageHead, headBtn } from "./PageHead";
 import { FormasiCard } from "./FormasiCard";
 import { toCard } from "@/lib/card";
@@ -15,19 +15,45 @@ export function TersimpanPage() {
   const sp = useSearchParams();
   const sharedParam = sp.get("ids");
   const sharedIds = sharedParam ? sharedParam.split(",").map((s) => s.trim()).filter(Boolean) : null;
-  const { ready, saved, addManySaved, clearSaved, toggleCompare, compare } = useShortlist();
+  const { ready, saved, addManySaved, removeManySaved, clearSaved, toggleCompare, compare } = useShortlist();
 
   const ids = sharedIds ?? saved;
   const idsKey = ids.join(",");
 
   const [items, setItems] = useState<Formasi[]>([]);
+  const [fetchedKey, setFetchedKey] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [undoIds, setUndoIds] = useState<string[] | null>(null);
+
+  useEffect(() => {
+    if (!confirmClear) return;
+    const t = setTimeout(() => setConfirmClear(false), 4500);
+    return () => clearTimeout(t);
+  }, [confirmClear]);
+
+  const handleClear = () => {
+    if (!confirmClear) {
+      setConfirmClear(true);
+      return;
+    }
+    setUndoIds([...saved]);
+    setConfirmClear(false);
+    clearSaved();
+  };
+
+  const handleUndo = () => {
+    if (!undoIds?.length) return;
+    addManySaved(undoIds);
+    setUndoIds(null);
+  };
 
   useEffect(() => {
     if (!ready && !sharedIds) return;
     if (!idsKey) {
       setItems([]);
+      setFetchedKey("");
       return;
     }
     let cancelled = false;
@@ -35,7 +61,10 @@ export function TersimpanPage() {
     fetch(`/api/formasi?ids=${encodeURIComponent(idsKey)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((j: { data: Formasi[] }) => {
-        if (!cancelled) setItems(j.data ?? []);
+        if (!cancelled) {
+          setItems(j.data ?? []);
+          setFetchedKey(idsKey);
+        }
       })
       .catch(() => {
         if (!cancelled) setItems([]);
@@ -64,6 +93,9 @@ export function TersimpanPage() {
   const totalKuota = items.reduce((a, f) => a + f.jumlah, 0);
   const instansiCount = new Set(items.map((f) => f.instansi.slug)).size;
   const gajiTop = items.reduce((a, f) => Math.max(a, f.gaji.max ?? f.gaji.min ?? 0), 0);
+  const returnedIds = new Set(items.map((f) => f.id));
+  const missingIds = !loading && fetchedKey === idsKey && idsKey ? ids.filter((id) => !returnedIds.has(id)) : [];
+  const changedKuotaItems = items.filter((f) => f.riwayatKuota.length > 0);
 
   return (
     <div className="container-page pb-20 pt-6 sm:pt-8">
@@ -96,9 +128,14 @@ export function TersimpanPage() {
                 {copied ? "Tersalin" : "Bagikan"}
               </button>
               {!sharedIds && (
-                <button type="button" onClick={clearSaved} className={headBtn("danger")} aria-label="Hapus semua formasi tersimpan">
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  className={headBtn("danger")}
+                  aria-label={confirmClear ? "Konfirmasi hapus semua formasi tersimpan" : "Hapus semua formasi tersimpan"}
+                >
                   <Trash2 aria-hidden className="size-4" />
-                  <span className="hidden sm:inline">Hapus semua</span>
+                  <span className={confirmClear ? "inline" : "hidden sm:inline"}>{confirmClear ? "Yakin hapus semua?" : "Hapus semua"}</span>
                 </button>
               )}
             </>
@@ -117,6 +154,79 @@ export function TersimpanPage() {
       />
 
       <div className="mt-6">
+        {undoIds && undoIds.length > 0 && !sharedIds && (
+          <div
+            role="status"
+            className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-[#FAFAFB] px-4 py-3 text-[13px] text-ink"
+          >
+            <span>
+              <strong className="font-semibold tabular-nums">{num(undoIds.length)}</strong> formasi dihapus dari daftar tersimpan.
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleUndo}
+                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-ink px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-ink/85"
+              >
+                <RotateCcw aria-hidden className="size-3.5" />
+                Batalkan (Undo)
+              </button>
+              <button
+                type="button"
+                onClick={() => setUndoIds(null)}
+                className="rounded-full px-2.5 py-1 text-[12px] text-muted hover:text-ink"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        )}
+
+        {missingIds.length > 0 && (
+          <div
+            role="status"
+            className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-[13px] text-amber-950"
+          >
+            <span className="flex items-center gap-2">
+              <AlertTriangle aria-hidden className="size-4 shrink-0 text-amber-600" />
+              <span>
+                <strong className="font-semibold tabular-nums">{num(missingIds.length)}</strong> formasi tersimpan sudah tidak tersedia di SSCASN BKN (kemungkinan dihapus atau diganti).
+              </span>
+            </span>
+            {!sharedIds && (
+              <button
+                type="button"
+                onClick={() => removeManySaved(missingIds)}
+                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-amber-900 px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-amber-950"
+              >
+                Bersihkan dari daftar
+              </button>
+            )}
+          </div>
+        )}
+
+        {changedKuotaItems.length > 0 && (
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-sky-200/80 bg-sky-50/70 px-4 py-3 text-[12.5px] text-sky-950">
+            <RefreshCw aria-hidden className="size-3.5 shrink-0 text-sky-700" />
+            <span>
+              <strong className="font-semibold tabular-nums">{num(changedKuotaItems.length)}</strong> formasi di daftarmu pernah mengalami perubahan kuota sejak pertama dirilis:{" "}
+              {changedKuotaItems.slice(0, 2).map((f, i) => {
+                const last = f.riwayatKuota[f.riwayatKuota.length - 1];
+                return (
+                  <span key={f.id}>
+                    {i > 0 && ", "}
+                    <Link href={`/formasi/${f.id}`} className="font-medium underline underline-offset-2 hover:text-sky-700">
+                      {f.jabatan.nama}
+                    </Link>{" "}
+                    <span className="tabular-nums text-sky-800">({num(last.from)} → {num(last.to)})</span>
+                  </span>
+                );
+              })}
+              {changedKuotaItems.length > 2 && ` +${changedKuotaItems.length - 2} lainnya`}
+            </span>
+          </div>
+        )}
+
         {loading && (
           <div className="rounded-[24px] bg-[#F5F5F7] p-3">
             <div className="overflow-hidden rounded-2xl bg-white">

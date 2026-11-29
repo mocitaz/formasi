@@ -7,16 +7,18 @@ import { SearchBox } from "./SearchBox";
 import { BannerLinks, PageBanner } from "./PageBanner";
 import { FormasiCard } from "./FormasiCard";
 import { loadEngine } from "@/lib/search-client";
-import type { Engine, FacetOption, Facets, Filters, Match, SortKey } from "@/lib/search-engine";
+import { EXCLUDE_SYARAT_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type Match, type SortKey } from "@/lib/search-engine";
 import { liteToCard } from "@/lib/card";
 import { jenjangLabel, num } from "@/lib/format";
 
 type Lib = typeof import("@/lib/search-engine");
 
-const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "gaji", "usia"] as const;
+const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "bebas", "gaji", "usia"] as const;
+const VALID_BEBAS = new Set<string>(EXCLUDE_SYARAT_OPTS.map((o) => o.key));
 const SORTS: { v: SortKey; label: string }[] = [
   { v: "relevan", label: "Paling relevan" },
   { v: "kuota", label: "Kuota terbanyak" },
+  { v: "eksklusif", label: "Paling eksklusif" },
   { v: "gaji", label: "Gaji tertinggi" },
   { v: "usia", label: "Usia maks. tertinggi" },
   { v: "terbaru", label: "Terbaru" },
@@ -63,6 +65,9 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         if (v === "ya" || v === "tidak") f.str = v;
       } else if (k === "disabilitas") {
         if (v === "ya") f.disabilitas = "ya";
+      } else if (k === "bebas") {
+        const list = v.split(",").filter((x): x is ExcludeSyaratKey => VALID_BEBAS.has(x));
+        if (list.length) f.bebas = [...new Set(list)];
       } else f[k] = v;
     }
     return f;
@@ -127,6 +132,12 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     if (filters.lokasi && !eng.engine.provinsiBySlug.has(filters.lokasi))
       chips.push({ key: "lokasi", label: `Lokasi: ${data.formasi.find((f) => f.ls === filters.lokasi)?.l ?? filters.lokasi}` });
     if (filters.disabilitas === "ya") chips.push({ key: "disabilitas", label: "Ramah disabilitas" });
+    if (filters.bebas?.length) {
+      for (const b of filters.bebas) {
+        const opt = EXCLUDE_SYARAT_OPTS.find((o) => o.key === b);
+        if (opt) chips.push({ key: `bebas:${b}`, label: opt.label });
+      }
+    }
     if (filters.gaji) chips.push({ key: "gaji", label: `Gaji ≥ Rp ${num(Math.round(filters.gaji / 1_000_000))} jt` });
     if (filters.usia) chips.push({ key: "usia", label: `Umur saya: ${filters.usia}` });
     return chips;
@@ -144,11 +155,21 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     }
   };
 
+  const toggleBebas = useCallback(
+    (k: ExcludeSyaratKey) => {
+      const cur = filters.bebas ?? [];
+      const next = cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k];
+      setParams({ bebas: next.length ? next.join(",") : null });
+    },
+    [filters.bebas, setParams],
+  );
+
   const facetPanel = result && (
     <FacetPanel
       facets={result.facets}
       filters={filters}
       onPick={(k, v) => setParams({ [k]: filters[k as keyof Filters] === v ? null : v })}
+      onToggleBebas={toggleBebas}
       onUsia={(v) => setParams({ usia: v })}
       onReset={() => setParams(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}
       hasFilters={hasFilters}
@@ -294,7 +315,9 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 <li key={c.key}>
                   <button
                     type="button"
-                    onClick={() => setParams({ [c.key]: null })}
+                    onClick={() =>
+                      c.key.startsWith("bebas:") ? toggleBebas(c.key.slice(6) as ExcludeSyaratKey) : setParams({ [c.key]: null })
+                    }
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-red-50 px-2.5 text-[12px] font-medium text-[#B91C1C] transition-colors hover:bg-red-100"
                     aria-label={`Hapus filter ${c.label}`}
                   >
@@ -418,6 +441,7 @@ function FacetPanel({
   facets,
   filters,
   onPick,
+  onToggleBebas,
   onUsia,
   onReset,
   hasFilters,
@@ -425,6 +449,7 @@ function FacetPanel({
   facets: Facets;
   filters: Filters;
   onPick: (k: string, v: string) => void;
+  onToggleBebas: (k: ExcludeSyaratKey) => void;
   onUsia: (v: string | null) => void;
   onReset: () => void;
   hasFilters: boolean;
@@ -453,6 +478,30 @@ function FacetPanel({
           keepSingle
         />
       )}
+      <div role="group" aria-label="Bebas syarat khusus" className="rounded-2xl bg-white p-3">
+        <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Bebas syarat khusus</p>
+        <div className="space-y-1">
+          {EXCLUDE_SYARAT_OPTS.map((opt) => {
+            const on = Boolean(filters.bebas?.includes(opt.key));
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => onToggleBebas(opt.key)}
+                className={`flex h-8 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-[12.5px] transition-colors ${
+                  on ? "bg-[#DC2626] font-semibold text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EDEDF0]"
+                }`}
+              >
+                <span className="flex items-center gap-2 truncate">
+                  {on && <Check aria-hidden className="size-3.5 shrink-0" />}
+                  <span className="truncate">{opt.label}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
       <div role="group" aria-label="Gaji minimal" className="rounded-2xl bg-white p-3">
         <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Penghasilan minimal</p>
         <div className="grid grid-cols-2 gap-1.5">

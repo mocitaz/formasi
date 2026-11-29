@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SELEKSI_LABEL, SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FormasiCard } from "@/components/FormasiCard";
@@ -9,7 +9,6 @@ import { Panel } from "@/components/Panel";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { FormasiActions } from "@/components/FormasiActions";
-import { ShareCardButton } from "@/components/ShareCardButton";
 import { lokasiLabel, toCard } from "@/lib/card";
 import { getDataset } from "@/lib/data";
 import { gajiRange, jenjangLabel, num, tanggal, usiaRange } from "@/lib/format";
@@ -57,8 +56,14 @@ function jobPosting(f: Formasi) {
     title: f.jabatan.nama,
     description: desc,
     datePosted: f.firstSeen,
+    employmentType: "FULL_TIME",
     identifier: { "@type": "PropertyValue", name: "SSCASN", value: f.id },
-    hiringOrganization: { "@type": "GovernmentOrganization", name: f.instansi.nama },
+    hiringOrganization: {
+      "@type": "GovernmentOrganization",
+      name: f.instansi.nama,
+      ...(f.instansi.logo ? { logo: `${SITE_URL}${f.instansi.logo}` } : {}),
+    },
+    applicantLocationRequirements: { "@type": "Country", name: "Indonesia" },
     jobLocation: {
       "@type": "Place",
       address: {
@@ -121,6 +126,17 @@ export default async function FormasiPage({ params }: Props) {
     { label: "Penghasilan / bulan", value: gajiRange(f.gaji.min, f.gaji.max) ?? "–" },
     { label: "Pengadaan", value: f.jenisPengadaan },
     { label: "Jenis formasi", value: titleCase(f.jenisFormasi) },
+    {
+      label: "Persaingan prodi",
+      value:
+        f.terbukaSemuaJurusan.length > 0
+          ? "Terbuka semua jurusan"
+          : prodiShown.length === 1
+            ? "Khusus 1 prodi (eksklusif)"
+            : prodiShown.length > 1
+              ? `${num(prodiShown.length)} prodi (${(f.jumlah / prodiShown.length).toFixed(1).replace(".", ",")} kuota/prodi)`
+              : "–",
+    },
   ];
 
   const link = getInstansiLink(f.instansi.nama);
@@ -173,15 +189,14 @@ export default async function FormasiPage({ params }: Props) {
                 </div>
                 <div className="no-print hidden flex-wrap items-center justify-end gap-2 sm:flex">
                   <FormasiActions id={f.id} variant="detail" />
-                  <ShareCardButton formasiId={f.id} jabatan={prettyJabatan(f.jabatan.nama)} instansi={f.instansi.nama} kuota={f.jumlah} gaji={gajiRange(f.gaji.min, f.gaji.max)} lokasi={lokasi} />
-                  <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} />
+                  <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} shortPath={`/f/${f.id.replace(/-/g, "").slice(0, 8)}`} />
                   <SscasnButton />
                 </div>
               </div>
             </div>
 
             {/* Fakta ringkas: satu baris kaca dengan pemisah */}
-            <dl className="mt-6 grid grid-cols-2 gap-y-3 rounded-2xl bg-white/75 px-4 py-3.5 ring-1 ring-white backdrop-blur-md sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-ink/[0.07] lg:px-0">
+            <dl className="mt-6 grid grid-cols-2 gap-y-3 rounded-2xl bg-white/75 px-4 py-3.5 ring-1 ring-white backdrop-blur-md sm:grid-cols-3 lg:grid-cols-6 lg:divide-x lg:divide-ink/[0.07] lg:px-0">
               {facts.map((x) => (
                 <div key={x.label} className="min-w-0 pr-3 lg:px-5">
                   <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/45">{x.label}</dt>
@@ -363,7 +378,7 @@ export default async function FormasiPage({ params }: Props) {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line/80 bg-white/95 p-3 backdrop-blur-md sm:hidden">
-        <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} className="shrink-0 px-1" />
+        <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} shortPath={`/f/${f.id.replace(/-/g, "").slice(0, 8)}`} compact className="shrink-0" />
         <SscasnButton className="flex-1" />
       </div>
     </div>

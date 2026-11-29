@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/jabatan", 0.8),
     u("/statistik", 0.8),
     u("/terbaru", 0.6, "hourly"),
+    u("/api", 0.5),
     u("/tentang", 0.3),
     ...ds.wildcard.map((w) => u(`/jurusan/${wildcardSlug(w.jenjang)}`, 0.8)),
     ...ds.prodi.map((p) => u(`/jurusan/${p.slug}`, 0.8)),

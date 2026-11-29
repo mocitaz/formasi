@@ -16,9 +16,7 @@
     "verify": "tsx scripts/verify.ts"
   },
   "dependencies": {
-    "@vercel/analytics": "^1.5.0",
     "@vercel/blob": "^2.0.0",
-    "@vercel/speed-insights": "^1.2.0",
     "geist": "^1.4.2",
     "lucide-react": "^0.540.0",
     "minisearch": "^7.2.0",

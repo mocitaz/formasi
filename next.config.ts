@@ -13,10 +13,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
   async redirects() {
-    return [
-      { source: "/formasi", destination: "/cari", permanent: false },
-      { source: "/api", destination: "/api/formasi", permanent: false },
-    ];
+    return [{ source: "/formasi", destination: "/cari", permanent: false }];
   },
 };
 

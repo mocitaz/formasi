@@ -61,6 +61,15 @@ export function useShortlist() {
     writeList(SAVED_KEY, next);
   }, []);
 
+  const removeManySaved = useCallback((ids: string[]) => {
+    const drop = new Set(ids);
+    const cur = readList(SAVED_KEY);
+    writeList(
+      SAVED_KEY,
+      cur.filter((x) => !drop.has(x)),
+    );
+  }, []);
+
   const clearSaved = useCallback(() => writeList(SAVED_KEY, []), []);
 
   const toggleCompare = useCallback((id: string): "added" | "removed" | "full" => {
@@ -84,6 +93,7 @@ export function useShortlist() {
     isCompared: (id: string) => compare.includes(id),
     toggleSaved,
     addManySaved,
+    removeManySaved,
     clearSaved,
     toggleCompare,
     clearCompare,

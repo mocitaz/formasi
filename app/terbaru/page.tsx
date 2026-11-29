@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Rss } from "lucide-react";
 import { ChangeList, type LogoInfo, type SyncDiff } from "@/components/ChangeList";
 import { Breadcrumbs } from "@/components/ui";
 import { RelativeTime } from "@/components/RelativeTime";
@@ -10,7 +11,10 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Perubahan formasi terbaru",
   description: "Changelog formasi CASN: formasi baru, kuota berubah, dan formasi dihapus dari SSCASN BKN, terbaru di atas.",
-  alternates: { canonical: "/terbaru" },
+  alternates: {
+    canonical: "/terbaru",
+    types: { "application/rss+xml": "/terbaru/feed.xml" },
+  },
 };
 
 export default async function TerbaruPage() {
@@ -55,8 +59,17 @@ export default async function TerbaruPage() {
             Dicatat otomatis setiap sinkronisasi per jam dari API SSCASN BKN. Terbaru di atas.
           </p>
         </div>
-        <div className="flex items-center gap-2 text-[13px] text-muted">
-          Data terakhir berubah <RelativeTime iso={meta?.syncedAt ?? null} className="font-semibold text-ink" />
+        <div className="flex flex-wrap items-center gap-3 text-[13px] text-muted">
+          <span>
+            Data terakhir berubah <RelativeTime iso={meta?.syncedAt ?? null} className="font-semibold text-ink" />
+          </span>
+          <a
+            href="/terbaru/feed.xml"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-white px-3 text-[12px] font-medium text-ink transition-colors hover:bg-surface"
+          >
+            <Rss aria-hidden className="size-3.5 text-[#DC2626]" />
+            RSS Feed
+          </a>
         </div>
       </header>
 

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { INITIAL_PROFILE, detectAdaptiveQuestions, recommendFormasi, type UserProfile } from "@/lib/recommend";
 import { extractSyaratRec } from "@/lib/syarat";
 import type { SearchIndexFile } from "@/lib/search-config";
+import { createFixtureSearchIndex } from "./fixtures";
 
 const file = path.join(process.cwd(), ".data/index/search.json");
 const hasData = existsSync(file);
@@ -27,9 +28,9 @@ describe("ekstraksi syarat presisi", () => {
   });
 });
 
-describe.skipIf(!hasData)("sistem rekomendasi adaptif", () => {
-  const data = hasData ? (JSON.parse(readFileSync(file, "utf8")) as SearchIndexFile) : null;
-  const hasRec = !!data?.formasi.some((f) => f.rw);
+describe("sistem rekomendasi adaptif", () => {
+  const data: SearchIndexFile = hasData ? (JSON.parse(readFileSync(file, "utf8")) as SearchIndexFile) : createFixtureSearchIndex();
+  const hasRec = data.formasi.some((f) => f.rw);
 
   it("jurusan non-kesehatan (S-1 Informatika) tidak memunculkan pertanyaan STR", () => {
     const q = detectAdaptiveQuestions(data!, "s1-informatika");

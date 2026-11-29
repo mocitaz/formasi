@@ -210,6 +210,24 @@ export type Match = {
   viaJobdesc?: boolean; // cocok lewat kata kunci uraian tugas
 };
 
+export type ExcludeSyaratKey = "toefl" | "tinggi" | "menikah" | "butawarna";
+
+export const EXCLUDE_SYARAT_OPTS: { key: ExcludeSyaratKey; label: string }[] = [
+  { key: "toefl", label: "Tanpa TOEFL/IELTS" },
+  { key: "tinggi", label: "Tanpa syarat tinggi" },
+  { key: "menikah", label: "Boleh sudah menikah" },
+  { key: "butawarna", label: "Tanpa cek buta warna" },
+];
+
+export function hasSyaratBlock(f: FormasiLite, key: ExcludeSyaratKey): boolean {
+  const src = f.rw ?? f.rq ?? [];
+  if (key === "toefl") return src.some((id) => id === "toefl-550" || id === "toefl-500" || id === "bahasa-inggris" || id === "bahasa");
+  if (key === "tinggi") return src.includes("tinggi-badan");
+  if (key === "menikah") return src.includes("belum-menikah");
+  if (key === "butawarna") return src.includes("buta-warna");
+  return false;
+}
+
 export type Filters = {
   jurusan?: string;
   jabatan?: string;
@@ -221,6 +239,7 @@ export type Filters = {
   jenis?: string;
   str?: "ya" | "tidak";
   disabilitas?: "ya";
+  bebas?: ExcludeSyaratKey[];
   gaji?: number;
   usia?: number;
 };
@@ -407,6 +426,9 @@ export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filte
     if (filters.str === "tidak" && f.s !== 0) return false;
   }
   if (filters.disabilitas && skip !== "disabilitas" && f.d !== 1) return false;
+  if (filters.bebas?.length && skip !== "bebas") {
+    for (const k of filters.bebas) if (hasSyaratBlock(f, k)) return false;
+  }
   if (filters.gaji && skip !== "gaji") {
     const maxGaji = f.g[1] ?? f.g[0] ?? 0;
     if (maxGaji < filters.gaji) return false;
@@ -418,7 +440,9 @@ export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filte
   return true;
 }
 
-export type SortKey = "relevan" | "kuota" | "gaji" | "usia" | "terbaru";
+export type SortKey = "relevan" | "kuota" | "eksklusif" | "gaji" | "usia" | "terbaru";
+
+const exclusivityScore = (f: FormasiLite) => (f.w.length > 0 ? -1 : f.n / Math.max(1, f.p.length));
 
 export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match[] {
   const F = engine.data.formasi;
@@ -429,6 +453,10 @@ export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match
       b.score - a.score ||
       F[b.idx].n - F[a.idx].n,
     kuota: (a, b) => F[b.idx].n - F[a.idx].n,
+    eksklusif: (a, b) =>
+      exclusivityScore(F[b.idx]) - exclusivityScore(F[a.idx]) ||
+      F[a.idx].p.length - F[b.idx].p.length ||
+      F[b.idx].n - F[a.idx].n,
     gaji: (a, b) => (F[b.idx].g[1] ?? F[b.idx].g[0] ?? -1) - (F[a.idx].g[1] ?? F[a.idx].g[0] ?? -1) || F[b.idx].n - F[a.idx].n,
     usia: (a, b) => (F[b.idx].u[1] ?? -1) - (F[a.idx].u[1] ?? -1) || F[b.idx].n - F[a.idx].n,
     terbaru: (a, b) => F[b.idx].fs.localeCompare(F[a.idx].fs) || F[b.idx].n - F[a.idx].n,

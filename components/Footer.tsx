@@ -96,9 +96,9 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="/api/formasi" className="transition-colors hover:text-ink">
+                <Link href="/api" className="transition-colors hover:text-ink">
                   API JSON publik
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

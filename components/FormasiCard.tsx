@@ -26,6 +26,16 @@ export function FormasiCard({ f, highlight, viaJobdesc, inset }: Props) {
   const usia = usiaRange(...f.usia);
   const gaji = gajiRange(...f.gaji);
   const jenis = jenisLabel(f.jenis);
+  const exclusivity =
+    f.terbuka.length > 0
+      ? null
+      : prodi.length === 1
+        ? { label: "Khusus 1 prodi", cls: "bg-emerald-50 text-emerald-800" }
+        : prodi.length >= 2 && prodi.length <= 3
+          ? { label: `Eksklusif · ${prodi.length} prodi`, cls: "bg-sky-50 text-sky-800" }
+          : prodi.length >= 15
+            ? { label: `Bersaing ${prodi.length} prodi`, cls: "bg-amber-50 text-amber-800" }
+            : null;
 
   if (inset) {
     return (
@@ -51,9 +61,10 @@ export function FormasiCard({ f, highlight, viaJobdesc, inset }: Props) {
                 {p.label}
               </span>
             ))}
-            {prodi.length > 0 && (!matched.length || rest > 0) && (
+            {prodi.length > 0 && (!matched.length || rest > 0) && !(exclusivity && !matched.length) && (
               <span className="rounded-md bg-[#F5F5F7] px-1.5 py-0.5 font-medium text-ink/70">{matched.length ? `+${rest} prodi` : `${prodi.length} prodi`}</span>
             )}
+            {exclusivity && <span className={`rounded-md px-1.5 py-0.5 font-medium ${exclusivity.cls}`}>{exclusivity.label}</span>}
             {jenis && <span className="rounded-md bg-ink px-1.5 py-0.5 font-medium text-white">{jenis}</span>}
             {f.butuhStr && <span className="rounded-md bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">Butuh STR</span>}
             {f.disabilitas && f.jenis !== "PENYANDANG DISABILITAS" && (
@@ -104,7 +115,10 @@ export function FormasiCard({ f, highlight, viaJobdesc, inset }: Props) {
               {p.label}
             </span>
           ))}
-          {prodi.length > 0 && (!matched.length || rest > 0) && <span>{matched.length ? `+${rest} prodi` : `${prodi.length} prodi`}</span>}
+          {prodi.length > 0 && (!matched.length || rest > 0) && !(exclusivity && !matched.length) && (
+            <span>{matched.length ? `+${rest} prodi` : `${prodi.length} prodi`}</span>
+          )}
+          {exclusivity && <span className={`rounded px-1.5 py-0.5 font-medium ${exclusivity.cls}`}>{exclusivity.label}</span>}
           {f.mapel && <span>Mapel {titleCase(f.mapel).replace(/^Guru\s+/i, "")}</span>}
           {viaJobdesc && <span className="rounded bg-surface px-1.5 py-0.5 text-muted">Cocok di uraian tugas</span>}
         </p>

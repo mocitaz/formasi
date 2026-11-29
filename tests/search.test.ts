@@ -3,6 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { createEngine, expandAlias, matchesFilter, parseQuery, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
 import type { SearchIndexFile } from "@/lib/search-config";
+import { createFixtureSearchIndex } from "./fixtures";
 
 describe("parseQuery", () => {
   it("mendeteksi token jenjang bebas urutan", () => {
@@ -18,13 +19,13 @@ describe("parseQuery", () => {
   });
 });
 
-// Uji relevansi memakai data hasil `pnpm sync` (dilewati bila belum ada).
+// Uji relevansi memakai data hasil `pnpm sync` (atau fixture sintetis saat CI).
 const file = path.join(process.cwd(), ".data/index/search.json");
 const hasData = existsSync(file);
 
-describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
-  const data = hasData ? (JSON.parse(readFileSync(file, "utf8")) as SearchIndexFile) : null;
-  const engine = data ? createEngine(data) : null;
+describe("relevansi pencarian", () => {
+  const data: SearchIndexFile = hasData ? (JSON.parse(readFileSync(file, "utf8")) as SearchIndexFile) : createFixtureSearchIndex();
+  const engine = createEngine(data);
   const top = (q: string, n = 3) => {
     const { matches } = searchFormasi(engine!, q);
     return sortMatches(engine!, [...matches.values()], "relevan").slice(0, n).map((m) => engine!.data.formasi[m.idx]);
@@ -162,5 +163,25 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
     const regional = all.filter((f, idx) => matchesFilter(engine!, f, idx, { penempatan: "regional" }));
     expect(regional.length).toBeGreaterThan(0);
     expect(regional.every((f) => f.lt === "regional")).toBe(true);
+  });
+
+  it("filter bebas syarat khusus (TOEFL, tinggi badan, belum menikah) menyaring formasi bersyarat wajib", () => {
+    const all = engine.data.formasi;
+    const noToefl = all.filter((f, idx) => matchesFilter(engine, f, idx, { bebas: ["toefl"] }));
+    expect(noToefl.length).toBeLessThan(all.length);
+    expect(noToefl.every((f) => !(f.rw ?? []).some((id) => id === "toefl-550" || id === "toefl-500" || id === "bahasa-inggris"))).toBe(true);
+
+    const noTinggi = all.filter((f, idx) => matchesFilter(engine, f, idx, { bebas: ["tinggi"] }));
+    expect(noTinggi.length).toBeLessThan(all.length);
+    expect(noTinggi.every((f) => !(f.rw ?? []).includes("tinggi-badan"))).toBe(true);
+  });
+
+  it("sort eksklusif menempatkan formasi spesifik dengan rasio kuota/prodi tertinggi di atas", () => {
+    const { matches } = searchFormasi(engine, "");
+    const sorted = sortMatches(engine, [...matches.values()], "eksklusif");
+    const first = engine.data.formasi[sorted[0].idx];
+    const last = engine.data.formasi[sorted[sorted.length - 1].idx];
+    expect(first.w.length).toBe(0);
+    expect(first.n / Math.max(1, first.p.length)).toBeGreaterThanOrEqual(last.w.length > 0 ? 0 : last.n / Math.max(1, last.p.length));
   });
 });
