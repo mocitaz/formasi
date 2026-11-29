@@ -188,7 +188,7 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
         <div
           id={`${listId}-list`}
           role="listbox"
-          className="absolute inset-x-0 top-full z-40 mt-2 max-h-[65vh] overflow-y-auto rounded-2xl border border-line bg-white py-1.5 text-left shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] animate-fade"
+          className="absolute inset-x-0 top-full z-50 mt-2 max-h-[65vh] overflow-y-auto rounded-2xl border border-line bg-white py-1.5 text-left shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] animate-fade"
         >
           {flat.length === 0 && <div className="px-4 py-3 text-sm text-muted">Tidak ada saran. Tekan Enter untuk mencari &ldquo;{q}&rdquo;.</div>}
           {GROUPS.map((g) =>

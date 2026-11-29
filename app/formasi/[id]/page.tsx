@@ -190,7 +190,7 @@ export default async function FormasiPage({ params }: Props) {
                 <div className="no-print hidden flex-wrap items-center justify-end gap-2 sm:flex">
                   <FormasiActions id={f.id} variant="detail" />
                   <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} shortPath={`/f/${f.id.replace(/-/g, "").slice(0, 8)}`} />
-                  <SscasnButton />
+                  <SscasnButton copyText={f.jabatan.nama} />
                 </div>
               </div>
             </div>
@@ -379,7 +379,7 @@ export default async function FormasiPage({ params }: Props) {
 
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line/80 bg-white/95 p-3 backdrop-blur-md sm:hidden">
         <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} shortPath={`/f/${f.id.replace(/-/g, "").slice(0, 8)}`} compact className="shrink-0" />
-        <SscasnButton className="flex-1" />
+        <SscasnButton copyText={f.jabatan.nama} className="flex-1" />
       </div>
     </div>
   );

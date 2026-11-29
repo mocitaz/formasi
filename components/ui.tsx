@@ -89,17 +89,4 @@ export function EmptyData() {
   );
 }
 
-export function SscasnButton({ className = "" }: { className?: string }) {
-  return (
-    <a
-      href="https://sscasn.bkn.go.id/"
-      target="_blank"
-      rel="noopener"
-      className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-[#B91C1C] ${className}`}
-    >
-      Daftar di SSCASN
-      <span aria-hidden>↗</span>
-      <span className="sr-only">(situs resmi BKN, tab baru)</span>
-    </a>
-  );
-}
+export { SscasnButton } from "./SscasnButton";

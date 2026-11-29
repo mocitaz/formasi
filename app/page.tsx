@@ -190,7 +190,7 @@ export default async function Home() {
 
             {/* SearchBox + coba cepat */}
             <div className="relative z-20 flex flex-col items-center px-4 pb-7 pt-[250px] sm:px-8 sm:pb-8 sm:pt-[330px]">
-              <div className="w-full max-w-2xl rounded-[22px] bg-white/70 p-1.5 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-md">
+              <div className="relative z-30 w-full max-w-2xl rounded-[22px] bg-white/70 p-1.5 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-md">
                 <SearchBox size="lg" version={dataVersion(meta)} />
               </div>
 

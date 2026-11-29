@@ -342,7 +342,7 @@ export function BandingkanPage() {
                             Buka detail
                             <ArrowRight aria-hidden className="size-3.5" />
                           </Link>
-                          <SscasnButton className="w-full" />
+                          <SscasnButton copyText={f.jabatan.nama} className="w-full" />
                         </div>
                       </td>
                     ))}

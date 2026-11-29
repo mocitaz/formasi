@@ -224,7 +224,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           </>
         }
       >
-        <div className="mt-5 rounded-[22px] bg-white/70 p-1.5 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-md">
+        <div className="relative z-30 mt-5 rounded-[22px] bg-white/70 p-1.5 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-md">
           <SearchBox size="lg" defaultValue={q} version={version} onSubmitQuery={(v) => setParams({ q: v || null, sort: null })} />
         </div>
         {jenjangQuick.length > 1 && (
@@ -256,7 +256,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 
         <section aria-labelledby="hasil" className="min-w-0">
           {/* Toolbar sticky */}
-          <div className="sticky top-16 z-20 -mx-4 flex items-center justify-between gap-3 bg-white/85 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
+          <div className="sticky top-16 z-10 -mx-4 flex items-center justify-between gap-3 bg-white/85 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
             <p className="min-w-0 whitespace-nowrap text-[13px] text-muted">
               {result ? (
                 <>
