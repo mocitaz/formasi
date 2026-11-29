@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import { SELEKSI_LABEL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BreakdownTable, FormasiList } from "@/components/FormasiList";
-import { Breadcrumbs, SectionTitle, Stat, StatStrip } from "@/components/ui";
+import { AlertTriangle, CheckCircle2, GraduationCap, Layers, Search, Target } from "lucide-react";
+import { FormasiList } from "@/components/FormasiList";
+import { PageBanner } from "@/components/PageBanner";
+import { headBtn } from "@/components/PageHead";
+import { Panel } from "@/components/Panel";
+import { RankList } from "@/components/RankList";
+import { Breadcrumbs } from "@/components/ui";
 import { formasiForProdi, getDataset, groupCount, sumKuota, type Dataset } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
-import { titleCase } from "@/lib/normalize";
+import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { findSimilarProdi } from "@/lib/similar-prodi";
 import { wildcardFromSlug, wildcardSlug } from "@/lib/wildcard";
 import type { Jenjang } from "@/lib/types";
@@ -56,38 +61,68 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function WildcardPage({ jenjang, list }: { jenjang: Jenjang; list: Dataset["list"] }) {
   const label = jenjangLabel(jenjang);
-  const inst = groupCount(list, (f) => f.instansi.nama);
+  const inst = groupCount(list, (f) => `${f.instansi.slug}|${f.instansi.nama}`);
+  const kuota = sumKuota(list);
   return (
-    <div className="container-page py-8 sm:py-12">
-      <Breadcrumbs items={[{ href: "/jurusan", label: "Jurusan" }, { label: `Semua Jurusan ${label}` }]} />
-      <div className="mt-5 max-w-2xl">
-        <span className="inline-flex rounded-full border border-line/80 bg-surface/70 px-3 py-0.5 text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
-          Semua Jurusan · {label}
-        </span>
-        <h1 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink sm:text-[40px]">
-          Terbuka untuk semua jurusan {label}
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[15px]">
-          Lulusan {label} jurusan apa pun bisa melamar formasi di bawah ini. Cek syarat khusus tiap formasi sebelum mendaftar.
-        </p>
-      </div>
+    <div className="container-page pb-20 pt-5 sm:pt-6">
+      <PageBanner
+        eyebrow={<Breadcrumbs items={[{ href: "/jurusan", label: "Jurusan" }, { label: `Semua Jurusan ${label}` }]} />}
+        title={
+          <>
+            Terbuka untuk semua
+            <br className="hidden sm:block" /> jurusan {label}.
+          </>
+        }
+        desc={`Lulusan ${label} jurusan apa pun bisa melamar formasi di bawah ini. Tetap cek syarat khusus tiap formasi sebelum mendaftar.`}
+        card={{
+          icon: <Layers aria-hidden className="size-5" />,
+          iconClass: "bg-emerald-500",
+          title: (
+            <>
+              <span className="tabular-nums">{num(list.length)}</span> formasi terbuka
+            </>
+          ),
+          tag: `Semua jurusan ${label}`,
+          tagClass: "text-emerald-700",
+          foot: [
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(kuota)}</span> kuota
+            </>,
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(inst.length)}</span> instansi
+            </>,
+          ],
+        }}
+        mobileStats={
+          <>
+            <span className="font-semibold text-ink tabular-nums">{num(list.length)}</span> formasi ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(kuota)}</span> kuota ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(inst.length)}</span> instansi
+          </>
+        }
+      >
+        <div className="mt-5">
+          <Link href={`/cari?jenjang=${encodeURIComponent(jenjang)}`} className={headBtn("dark")}>
+            <Search aria-hidden className="size-4" />
+            Cari dengan filter
+          </Link>
+        </div>
+      </PageBanner>
 
-      <StatStrip className="mt-8">
-        <Stat value={num(list.length)} label="Formasi terbuka" />
-        <Stat value={num(sumKuota(list))} label="Total kuota" />
-        <Stat value={num(inst.length)} label="Instansi" />
-      </StatStrip>
-
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
-        <section className="min-w-0">
-          <SectionTitle aside={`${num(list.length)} formasi`}>Daftar formasi</SectionTitle>
-          <FormasiList list={list} limit={40} moreHref={`/cari?jenjang=${encodeURIComponent(jenjang)}`} wildcardHit />
-        </section>
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
+        <Panel title="Daftar formasi" aside={`${num(list.length)} formasi`} className="min-w-0">
+          <FormasiList inset list={list} limit={30} moreHref={`/cari?jenjang=${encodeURIComponent(jenjang)}`} wildcardHit />
+        </Panel>
         <aside className="min-w-0">
-          <div className="rounded-3xl border border-line/80 bg-surface/50 p-6 lg:sticky lg:top-24">
-            <SectionTitle>Per instansi</SectionTitle>
-            <BreakdownTable head="Instansi" rows={inst.map(([k, v]) => ({ key: k, label: k, ...v }))} />
-          </div>
+          <Panel title="Per instansi" aside={`${num(inst.length)} instansi`} className="lg:sticky lg:top-20">
+            <RankList
+              inset
+              items={inst.map(([k, v]) => {
+                const [s, n] = k.split("|");
+                return { key: s, href: `/instansi/${s}`, label: n, value: v.kuota, sub: `${num(v.formasi)} formasi` };
+              })}
+            />
+          </Panel>
         </aside>
       </div>
     </div>
@@ -107,106 +142,153 @@ export default async function JurusanPage({ params }: Props) {
   const perInstansi = groupCount(direct, (f) => `${f.instansi.slug}|${f.instansi.nama}`);
   const perJabatan = groupCount(direct, (f) => `${f.jabatan.slug}|${f.jabatan.nama}`).slice(0, 10);
   const similar = findSimilarProdi(ds.prodi, prodi, 8);
+  const kuota = sumKuota(direct);
 
   return (
-    <div className="container-page py-8 sm:py-12">
-      <Breadcrumbs items={[{ href: "/jurusan", label: "Jurusan" }, { label: name }]} />
-      <div className="mt-5 max-w-2xl">
-        <span className="inline-flex rounded-full border border-line/80 bg-surface/70 px-3 py-0.5 text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
-          {jl}
-        </span>
-        <h1 className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink sm:text-[40px]">{name}</h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[15px]">
-          Lulusan {name} bisa melamar <strong className="num font-semibold text-ink">{num(direct.length)}</strong> formasi di{" "}
-          <strong className="num font-semibold text-ink">{num(prodi.instansi.length)}</strong> instansi
-          {wildcard.length > 0 && (
+    <div className="container-page pb-20 pt-5 sm:pt-6">
+      <PageBanner
+        eyebrow={<Breadcrumbs items={[{ href: "/jurusan", label: "Jurusan" }, { label: name }]} />}
+        title={name}
+        desc={
+          <>
+            Lulusan {name} bisa melamar <strong className="font-semibold text-ink">{num(direct.length)} formasi</strong> di{" "}
+            <strong className="font-semibold text-ink">{num(prodi.instansi.length)} instansi</strong>
+            {wildcard.length > 0 && (
+              <>
+                , plus <strong className="font-semibold text-ink">{num(wildcard.length)}</strong> formasi terbuka semua jurusan {jl}
+              </>
+            )}
+            .
+          </>
+        }
+        card={{
+          icon: <GraduationCap aria-hidden className="size-5" />,
+          iconClass: "bg-emerald-500",
+          title: (
             <>
-              , ditambah <strong className="num font-semibold text-ink">{num(wildcard.length)}</strong> formasi ({num(sumKuota(wildcard))} kuota)
-              yang terbuka untuk semua jurusan {jl}
+              <span className="tabular-nums">{num(kuota)}</span> kuota langsung
             </>
-          )}
-          .
-        </p>
-      </div>
+          ),
+          tag: `${jl} · 1-to-1 SSCASN`,
+          tagClass: "text-emerald-700",
+          foot: [
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(direct.length)}</span> formasi
+            </>,
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(prodi.instansi.length)}</span> instansi
+            </>,
+          ],
+        }}
+        card2={
+          wildcard.length > 0
+            ? {
+                icon: <Layers aria-hidden className="size-4" />,
+                iconClass: "bg-ink",
+                title: (
+                  <>
+                    +<span className="tabular-nums">{num(wildcard.length)}</span> formasi
+                  </>
+                ),
+                tag: `Semua jurusan ${jl}`,
+                tagClass: "text-[#DC2626]",
+              }
+            : undefined
+        }
+        mobileStats={
+          <>
+            <span className="font-semibold text-ink tabular-nums">{num(kuota)}</span> kuota ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(direct.length)}</span> formasi ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(prodi.instansi.length)}</span> instansi
+          </>
+        }
+      >
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <Link href={`/cari?jurusan=${prodi.slug}`} className={headBtn("dark")}>
+            <Search aria-hidden className="size-4" />
+            Cari dengan filter
+          </Link>
+          <Link href="/rekomendasi" className={`${headBtn()} bg-white/80 backdrop-blur`}>
+            <Target aria-hidden className="size-4" />
+            Rekomendasi untukku
+          </Link>
+        </div>
+      </PageBanner>
 
-      <StatStrip className="mt-8">
-        <Stat value={num(direct.length)} label="Formasi langsung" />
-        <Stat value={num(sumKuota(direct))} label="Total kuota" />
-        <Stat value={num(prodi.instansi.length)} label="Instansi" />
-        {wildcard.length > 0 && <Stat value={num(wildcard.length)} label={`Semua jurusan ${jl}`} />}
-      </StatStrip>
-
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
-        <div className="min-w-0 space-y-10">
-          <section>
-            <SectionTitle aside={`${num(direct.length)} formasi`}>Formasi yang menerima {name}</SectionTitle>
-            <FormasiList list={direct} limit={40} moreHref={`/cari?jurusan=${prodi.slug}`} highlight={[prodi.slug]} />
-          </section>
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-4">
+          <Panel title={`Formasi yang menerima ${name}`} aside={`${num(direct.length)} formasi`}>
+            <FormasiList inset list={direct} limit={30} moreHref={`/cari?jurusan=${prodi.slug}`} highlight={[prodi.slug]} />
+          </Panel>
 
           {wildcard.length > 0 && (
-            <section>
-              <SectionTitle
-                aside={
-                  <Link href={`/jurusan/${wildcardSlug(prodi.jenjang)}`} className="font-medium text-ink hover:text-[#B91C1C]">
-                    Semua →
-                  </Link>
-                }
-              >
-                Juga terbuka: Semua Jurusan {jl}
-              </SectionTitle>
-              <p className="-mt-2 mb-4 text-sm text-muted">Formasi ini tidak menyebut {name} secara khusus, tetapi menerima lulusan {jl} jurusan apa pun.</p>
-              <FormasiList list={wildcard} limit={12} moreHref={`/jurusan/${wildcardSlug(prodi.jenjang)}`} wildcardHit />
-            </section>
+            <Panel
+              title={`Juga terbuka: semua jurusan ${jl}`}
+              aside={
+                <Link href={`/jurusan/${wildcardSlug(prodi.jenjang)}`} className="font-medium text-[#DC2626] hover:underline">
+                  {num(wildcard.length)} formasi
+                </Link>
+              }
+            >
+              <p className="border-b border-[#F0F0F3] px-4 py-3 text-[12.5px] text-muted sm:px-5">
+                Formasi ini tidak menyebut {name} secara khusus, tetapi menerima lulusan {jl} jurusan apa pun.
+              </p>
+              <FormasiList inset list={wildcard} limit={10} moreHref={`/jurusan/${wildcardSlug(prodi.jenjang)}`} wildcardHit />
+            </Panel>
           )}
         </div>
 
-        <aside className="min-w-0 space-y-6">
-          <section className="rounded-3xl border border-line/80 bg-surface/50 p-6">
-            <SectionTitle>Per instansi</SectionTitle>
-            <BreakdownTable
-              head="Instansi"
-              rows={perInstansi.map(([k, v]) => {
+        <aside className="min-w-0 space-y-4">
+          <Panel title="Teks resmi di SSCASN" aside={`${prodi.varian.length} ejaan`}>
+            <div className="p-3">
+              <p className="px-1 pb-2.5 text-[12px] leading-relaxed text-muted">Pastikan nama prodi di ijazahmu sama persis agar aman saat seleksi administrasi.</p>
+              <ul className="space-y-1.5">
+                {prodi.varian.map((v) => (
+                  <li key={v} className="flex items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 py-2 font-mono text-[12px] text-ink">
+                    <CheckCircle2 aria-hidden className="size-3.5 shrink-0 text-emerald-600" />
+                    {v}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Panel>
+
+          <Panel title="Per instansi" aside={`${num(perInstansi.length)} instansi`}>
+            <RankList
+              inset
+              items={perInstansi.map(([k, v]) => {
                 const [s, n] = k.split("|");
-                return { key: s, label: <Link href={`/instansi/${s}`}>{n}</Link>, ...v };
+                return { key: s, href: `/instansi/${s}`, label: n, value: v.kuota, sub: `${num(v.formasi)} formasi` };
               })}
             />
-          </section>
-          <section className="rounded-3xl border border-line/80 bg-surface/50 p-6">
-            <SectionTitle>Jabatan teratas</SectionTitle>
-            <BreakdownTable
-              head="Jabatan"
-              rows={perJabatan.map(([k, v]) => {
+          </Panel>
+
+          <Panel title="Jabatan teratas" aside={`Top ${perJabatan.length}`}>
+            <RankList
+              inset
+              rank={false}
+              items={perJabatan.map(([k, v]) => {
                 const [s, n] = k.split("|");
-                return { key: s, label: <Link href={`/jabatan/${s}`}>{n}</Link>, ...v };
+                return { key: s, href: `/jabatan/${s}`, label: prettyJabatan(n), value: v.kuota, sub: `${num(v.formasi)} formasi` };
               })}
             />
-          </section>
-          <section className="rounded-3xl border border-line/80 bg-surface/50 p-6">
-            <SectionTitle>Teks resmi di SSCASN</SectionTitle>
-            <p className="-mt-1 mb-3 text-xs leading-relaxed text-muted">Pastikan nama prodi di ijazah Anda sama persis agar aman saat seleksi administrasi.</p>
-            <ul className="space-y-1.5">
-              {prodi.varian.map((v) => (
-                <li key={v} className="rounded-xl border border-line/70 bg-white px-3 py-1.5 font-mono text-xs text-ink">
-                  {v}
-                </li>
-              ))}
-            </ul>
-          </section>
+          </Panel>
+
           {similar.length > 0 && (
-            <section className="rounded-3xl border border-amber-200/80 bg-amber-50/50 p-6">
-              <h2 className="text-sm font-semibold tracking-[-0.01em] text-amber-950">Prodi lain dengan nama mirip</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-amber-900/90">
-                Hati-hati: di seleksi administrasi CASN, nama prodi di ijazah harus sama persis. Cek halaman prodi lain hanya jika sesuai ijazah Anda:
-              </p>
-              <ul className="mt-4 divide-y divide-amber-200/50 border-t border-amber-200/50">
+            <section className="rounded-[24px] bg-amber-50 p-3">
+              <div className="flex items-start gap-2.5 px-2 pb-2.5 pt-1">
+                <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-700" />
+                <div>
+                  <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-amber-950">Prodi dengan nama mirip</h2>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-amber-900/80">Nama prodi di ijazah harus sama persis. Buka hanya jika sesuai ijazahmu.</p>
+                </div>
+              </div>
+              <ul className="overflow-hidden rounded-2xl bg-white">
                 {similar.map((s) => (
-                  <li key={s.slug}>
-                    <Link
-                      href={`/jurusan/${s.slug}`}
-                      className="flex items-center justify-between gap-2 py-2 text-xs font-medium text-ink transition-colors hover:text-[#B91C1C]"
-                    >
-                      <span className="truncate">{titleCase(s.label)}</span>
-                      <span className="num shrink-0 text-muted">{num(s.totalKuota)} kuota</span>
+                  <li key={s.slug} className="border-b border-[#F5F5F7] last:border-b-0">
+                    <Link href={`/jurusan/${s.slug}`} className="group flex h-11 items-center justify-between gap-3 px-4 text-[13px] transition-colors hover:bg-[#FAFAFB]">
+                      <span className="truncate font-medium text-ink group-hover:text-[#DC2626]">{titleCase(s.label)}</span>
+                      <span className="shrink-0 text-[12px] text-muted tabular-nums">{num(s.totalKuota)} kuota</span>
                     </Link>
                   </li>
                 ))}

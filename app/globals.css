@@ -142,3 +142,17 @@
 @utility float-slow-delayed {
   animation: floatSlow 7s ease-in-out 1.5s infinite;
 }
+
+/* Marquee logo instansi: dua grup identik, geser -50% agar loop mulus */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@utility marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}

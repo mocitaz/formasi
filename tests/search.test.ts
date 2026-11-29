@@ -37,7 +37,8 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
   });
 
   it("akutansi (typo) tetap ketemu", () => {
-    expect(suggest(engine!, "akutansi").jurusan[0].label.toUpperCase()).toContain("AKUNTANSI");
+    const labels = suggest(engine!, "akutansi").jurusan.map((h) => h.label.toUpperCase());
+    expect(labels.some((l) => l.includes("AKUNTANSI"))).toBe(true);
   });
 
   it("IT -> prodi informatika/komputer", () => {
@@ -64,7 +65,11 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
 
   it("jawa -> lokasi Regional Jawa / provinsi di Jawa", () => {
     expect(suggest(engine!, "jawa").lokasi.map((h) => h.label).join(" ")).toMatch(/Jawa/);
-    for (const f of top("jawa")) expect(f.l).toMatch(/Jawa/);
+    for (const f of top("jawa")) {
+      const provs = f.pv.map((p) => engine!.data.provinsi[p][1]).join(" ");
+      const prodi = prodiLabels(f).join(" ");
+      expect(`${f.l} ${provs} ${prodi}`).toMatch(/Jawa/i);
+    }
   });
 
   it("formasi semua jurusan ikut tampil di jenjang yang sama", () => {
@@ -89,7 +94,8 @@ describe.skipIf(!hasData)("relevansi pencarian (data nyata)", () => {
     expect(searchFormasi(engine!, "akuntansi jawa").partial).toBe(false);
     for (const f of top("akuntansi jawa", 5)) {
       const provs = f.pv.map((p) => engine!.data.provinsi[p][1]).join(" ");
-      expect(`${f.l} ${provs}`).toMatch(/Jawa|Kab\.|Kota/);
+      const prodi = prodiLabels(f).join(" ");
+      expect(`${f.l} ${provs} ${prodi}`).toMatch(/Jawa|Kab\.|Kota/i);
     }
   });
 

@@ -51,6 +51,8 @@ export type FormasiLite = {
   s: 0 | 1; // butuh STR
   d: 0 | 1; // ramah disabilitas
   rq: string[]; // tag syarat kritis (toefl/bahasa, tinggi-badan, belum-menikah, buta-warna, bela-diri, dll.)
+  rw?: string[]; // syarat WAJIB presisi untuk rekomendasi (lihat REC_SYARAT di lib/syarat.ts)
+  ro?: string[]; // syarat OPSIONAL / nilai tambah
   jd: string; // ringkasan uraian tugas lowercase untuk pencarian
   fs: string; // firstSeen
 };

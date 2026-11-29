@@ -5,7 +5,12 @@ import { FormasiList } from "@/components/FormasiList";
 import { RankList } from "@/components/RankList";
 import { provinsiSlug } from "@/lib/aggregate";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { Breadcrumbs, SectionTitle, Stat, StatStrip } from "@/components/ui";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown, MapPin, Search, Users } from "lucide-react";
+import { PageBanner } from "@/components/PageBanner";
+import { headBtn } from "@/components/PageHead";
+import { Panel } from "@/components/Panel";
+import { Breadcrumbs } from "@/components/ui";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
@@ -41,10 +46,12 @@ export default async function InstansiPage({ params }: Props) {
   const prodi = prodiCount(list).slice(0, 15);
   const pengadaan = groupCount(list, (f) => f.jenisPengadaan);
   const event = groupCount(list, (f) => f.event.nama);
-  const provinsi = groupCount(
+  const provinsiAllList = groupCount(
     list.filter((f) => f.lokasi.provinsi),
     (f) => f.lokasi.provinsi!,
-  ).slice(0, 10);
+  );
+  const provinsiAll = provinsiAllList.length;
+  const provinsi = provinsiAllList.slice(0, 10);
   const lokasiCount = new Set(list.map((f) => f.lokasi.slug)).size;
   const JAB_SHOWN = 12;
   const jabItems = jabatan.map(([k, v]) => {
@@ -53,89 +60,108 @@ export default async function InstansiPage({ params }: Props) {
   });
   const totalKuota = sumKuota(list);
   const officialLink = getInstansiLink(inst.nama);
+  const eventLabel = event.map(([e]) => e.replace(/^Seleksi\s+/i, "")).join(" · ");
+  const share = ((totalKuota / Math.max(1, sumKuota(ds.list))) * 100).toFixed(1).replace(".", ",");
 
   return (
-    <div className="container-page pb-16 pt-6">
-      <Breadcrumbs items={[{ href: "/instansi", label: "Instansi" }, { label: inst.nama }]} />
-      <header className="mt-6 flex flex-wrap items-center justify-between gap-5">
-        <div className="flex items-center gap-5">
-          <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={64} />
-          <div className="min-w-0">
-            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[34px]">{inst.nama}</h1>
-            <p className="mt-1 text-sm text-muted">{event.map(([e]) => e.replace(/^Seleksi\s+(CASN\s+)?/i, "")).join(" · ")}</p>
-          </div>
+    <div className="container-page pb-20 pt-5 sm:pt-6">
+      <PageBanner
+        eyebrow={<Breadcrumbs items={[{ href: "/instansi", label: "Instansi" }, { label: inst.singkatan || inst.nama }]} />}
+        title={inst.nama}
+        desc={`${eventLabel}. ${num(list.length)} formasi di ${num(lokasiCount)} lokasi, ${share}% dari seluruh kuota nasional.`}
+        card={{
+          icon: <Users aria-hidden className="size-5" />,
+          iconClass: "bg-emerald-500",
+          title: (
+            <>
+              <span className="tabular-nums">{num(totalKuota)}</span> kuota terbuka
+            </>
+          ),
+          tag: `${num(list.length)} formasi`,
+          tagClass: "text-emerald-700",
+          foot: [
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(jabatan.length)}</span> jabatan
+            </>,
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(lokasiCount)}</span> lokasi
+            </>,
+          ],
+        }}
+        card2={{ icon: <MapPin aria-hidden className="size-4" />, iconClass: "bg-ink", title: `${num(provinsiAll)} provinsi`, tag: "Sebaran penempatan", tagClass: "text-[#DC2626]" }}
+        mobileStats={
+          <>
+            <span className="font-semibold text-ink tabular-nums">{num(totalKuota)}</span> kuota ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(jabatan.length)}</span> jabatan ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(lokasiCount)}</span> lokasi
+          </>
+        }
+      >
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.35)] ring-1 ring-white">
+            <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={34} />
+          </span>
+          <Link href={`/cari?instansi=${slug}`} className={headBtn("dark")}>
+            <Search aria-hidden className="size-4" />
+            Cari formasi
+          </Link>
+          {officialLink && (
+            <a href={officialLink.url} target="_blank" rel="noopener noreferrer" className={`${headBtn()} bg-white/80 backdrop-blur`}>
+              {officialLink.label}
+              <ArrowUpRight aria-hidden className="size-4" />
+            </a>
+          )}
         </div>
-        {officialLink && (
-          <a
-            href={officialLink.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-line px-4 text-sm font-medium text-ink transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C]"
-          >
-            <span>{officialLink.label}</span>
-            <span aria-hidden>↗</span>
-          </a>
-        )}
-      </header>
+      </PageBanner>
 
-      <StatStrip className="mt-8">
-        <Stat label="Total kuota" value={<span className="text-[#B91C1C]">{num(totalKuota)}</span>} />
-        <Stat label="Formasi" value={num(list.length)} />
-        <Stat label="Jabatan" value={num(jabatan.length)} />
-        <Stat label="Lokasi" value={num(lokasiCount)} />
-      </StatStrip>
-
-      <div className="mt-12 grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[1fr_300px]">
-        <div className="min-w-0 space-y-12">
-          <section>
-            <SectionTitle aside={`${num(jabatan.length)} jabatan`}>Kuota per jabatan</SectionTitle>
-            <RankList items={jabItems.slice(0, JAB_SHOWN)} max={jabItems[0]?.value} />
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-4">
+          <Panel title="Kuota per jabatan" aside={`${num(jabatan.length)} jabatan`}>
+            <RankList inset items={jabItems.slice(0, JAB_SHOWN)} max={jabItems[0]?.value} />
             {jabItems.length > JAB_SHOWN && (
-              <details className="group">
-                <summary className="cursor-pointer list-none py-3 text-sm font-medium text-ink hover:text-[#B91C1C] group-open:hidden">
+              <details className="group/more">
+                <summary className="flex h-12 cursor-pointer list-none items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-ink transition-colors hover:bg-[#FAFAFB] group-open/more:hidden">
                   Tampilkan {jabItems.length - JAB_SHOWN} jabatan lainnya
+                  <ChevronDown aria-hidden className="size-4" />
                 </summary>
-                <RankList items={jabItems.slice(JAB_SHOWN)} max={jabItems[0]?.value} rank={false} />
+                <div className="border-t border-[#F0F0F3]">
+                  <RankList inset items={jabItems.slice(JAB_SHOWN)} max={jabItems[0]?.value} start={JAB_SHOWN} />
+                </div>
               </details>
             )}
-          </section>
-          <section>
-            <SectionTitle>Formasi kuota terbanyak</SectionTitle>
-            <FormasiList list={list} limit={15} moreHref={`/cari?instansi=${slug}`} />
-          </section>
+          </Panel>
+
+          <Panel title="Formasi kuota terbanyak" aside={`${num(list.length)} formasi`}>
+            <FormasiList inset list={list} limit={10} moreHref={`/cari?instansi=${slug}`} />
+          </Panel>
         </div>
 
-        <aside className="min-w-0 space-y-12">
+        <aside className="min-w-0 space-y-4">
           {pengadaan.length > 1 && (
-          <section>
-            <SectionTitle>Jenis pengadaan</SectionTitle>
-            <RankList
-              rank={false}
-              max={totalKuota}
-              items={pengadaan.map(([p, v]) => ({
-                key: p,
-                href: `/cari?instansi=${slug}&pengadaan=${encodeURIComponent(p)}`,
-                label: p,
-                value: v.kuota,
-                sub: `${((v.kuota / totalKuota) * 100).toFixed(1).replace(".", ",")}%`,
-              }))}
-            />
-          </section>
+            <Panel title="Jenis pengadaan">
+              <RankList
+                inset
+                rank={false}
+                max={totalKuota}
+                items={pengadaan.map(([p, v]) => ({
+                  key: p,
+                  href: `/cari?instansi=${slug}&pengadaan=${encodeURIComponent(p)}`,
+                  label: p,
+                  value: v.kuota,
+                  sub: `${((v.kuota / totalKuota) * 100).toFixed(1).replace(".", ",")}%`,
+                }))}
+              />
+            </Panel>
           )}
           {prodi.length > 0 && (
-            <section>
-              <SectionTitle>Prodi terbanyak</SectionTitle>
-              <RankList rank={false} items={prodi.slice(0, 10).map((p) => ({ key: p.slug, href: `/jurusan/${p.slug}`, label: titleCase(p.label), value: p.kuota }))} />
-            </section>
+            <Panel title="Prodi terbanyak" aside="Top 10">
+              <RankList inset rank={false} items={prodi.slice(0, 10).map((p) => ({ key: p.slug, href: `/jurusan/${p.slug}`, label: titleCase(p.label), value: p.kuota }))} />
+            </Panel>
           )}
           {provinsi.length > 0 && (
-            <section>
-              <SectionTitle>Provinsi</SectionTitle>
-              <RankList
-                rank={false}
-                items={provinsi.map(([pv, v]) => ({ key: pv, href: `/lokasi/${provinsiSlug(pv)}`, label: pv, value: v.kuota }))}
-              />
-            </section>
+            <Panel title="Provinsi" aside={`Top ${provinsi.length}`}>
+              <RankList inset rank={false} items={provinsi.map(([pv, v]) => ({ key: pv, href: `/lokasi/${provinsiSlug(pv)}`, label: pv, value: v.kuota }))} />
+            </Panel>
           )}
         </aside>
       </div>

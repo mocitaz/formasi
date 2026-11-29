@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { Breadcrumbs, PageHeader, SectionTitle, Stat, StatStrip } from "@/components/ui";
+import { ArrowUpRight, Building2, Clock, RefreshCw } from "lucide-react";
+import { PageBanner } from "@/components/PageBanner";
+import { Breadcrumbs } from "@/components/ui";
 import { getDataset, sumKuota } from "@/lib/data";
 import { gajiRange, num } from "@/lib/format";
 import { getUpcomingInstansi, TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
@@ -30,101 +32,156 @@ export default async function InstansiDirectoryPage() {
     return { inst, gajiMin, gajiMax, prodiCount, link: getInstansiLink(inst.nama) };
   });
 
-  const maxKuota = rows[0]?.inst.totalKuota ?? 1;
+  const maxKuota = Math.max(1, ...rows.map((r) => r.inst.totalKuota));
   const upcoming = getUpcomingInstansi(ds.instansi);
+  const released = ds.instansi.length;
 
   return (
-    <div className="container-page pb-16 pt-8">
-      <Breadcrumbs items={[{ label: "Instansi" }]} />
-      <PageHeader
-        title="Direktori instansi"
-        desc={
+    <div className="container-page pb-20 pt-5 sm:pt-6">
+      <PageBanner
+        eyebrow={<Breadcrumbs items={[{ label: "Instansi" }]} />}
+        title={
           <>
-            Daftar {TOTAL_INSTANSI_TARGET} instansi {SELEKSI_LABEL}. Saat ini <strong className="font-medium text-ink">{num(ds.instansi.length)} instansi</strong>{" "}
-            sudah merilis formasi di SSCASN, sementara <strong className="font-medium text-ink">{num(upcoming.length)} instansi</strong> lainnya masih menunggu update BKN.
+            {num(released)} dari {TOTAL_INSTANSI_TARGET} instansi
+            <br className="hidden sm:block" /> sudah buka formasi.
           </>
         }
-      />
+        desc={`Daftar instansi ${SELEKSI_LABEL} lengkap dengan kuota, jabatan, prodi, kisaran gaji, dan portal resminya. ${
+          upcoming.length ? `${num(upcoming.length)} instansi lain masih menunggu update BKN.` : ""
+        }`}
+        card={{
+          icon: <Building2 aria-hidden className="size-5" />,
+          iconClass: "bg-emerald-500",
+          title: (
+            <>
+              <span className="tabular-nums">{num(totalKuota)}</span> kuota terbuka
+            </>
+          ),
+          tag: `${num(ds.list.length)} formasi aktif`,
+          tagClass: "text-emerald-700",
+          foot: [
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(ds.jabatan.length)}</span> jabatan
+            </>,
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(released)}</span> instansi
+            </>,
+          ],
+        }}
+        card2={{ icon: <RefreshCw aria-hidden className="size-4" />, iconClass: "bg-ink", title: "Sinkron tiap jam", tag: "API SSCASN BKN", tagClass: "text-[#DC2626]" }}
+        mobileStats={
+          <>
+            <span className="font-semibold text-ink tabular-nums">{num(totalKuota)}</span> kuota ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(ds.list.length)}</span> formasi ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(ds.jabatan.length)}</span> jabatan
+          </>
+        }
+      >
+        <div className="mt-5 max-w-md">
+          <div className="flex items-baseline justify-between text-[12px] text-ink/60">
+            <span>
+              <span className="font-semibold text-ink tabular-nums">{num(released)}</span> sudah rilis
+            </span>
+            <span>
+              <span className="font-semibold text-ink tabular-nums">{num(upcoming.length)}</span> menunggu
+            </span>
+          </div>
+          <div aria-hidden className="mt-2 flex gap-[3px]">
+            {Array.from({ length: TOTAL_INSTANSI_TARGET }, (_, k) => (
+              <span key={k} className={`h-6 flex-1 rounded-full ${k < released ? "bg-ink" : "bg-white/80 ring-1 ring-inset ring-ink/10"}`} />
+            ))}
+          </div>
+        </div>
+      </PageBanner>
 
-      <StatStrip className="mt-7">
-        <Stat label="Sudah rilis" value={`${num(ds.instansi.length)} / ${TOTAL_INSTANSI_TARGET}`} sub={upcoming.length ? `${num(upcoming.length)} belum update` : "Lengkap"} />
-        <Stat label="Total kuota" value={<span className="text-[#B91C1C]">{num(totalKuota)}</span>} />
-        <Stat label="Total formasi" value={num(ds.list.length)} />
-        <Stat label="Jabatan unik" value={num(ds.jabatan.length)} />
-      </StatStrip>
-
-      <div className="mt-8 overflow-x-auto rounded-3xl border border-line/80 bg-white p-6 sm:p-8">
-        <table className="w-full min-w-[680px] text-sm">
-          <thead>
-            <tr className="border-b border-line text-left text-xs text-muted">
-              <th scope="col" className="pb-2.5 font-normal">Instansi</th>
-              <th scope="col" className="pb-2.5 text-right font-normal">Jabatan</th>
-              <th scope="col" className="pb-2.5 text-right font-normal">Prodi</th>
-              <th scope="col" className="pb-2.5 text-right font-normal">Kisaran gaji</th>
-              <th scope="col" className="pb-2.5 text-right font-normal">Kuota</th>
-              <th scope="col" className="pb-2.5 text-right font-normal">Portal</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {rows.map(({ inst, gajiMin, gajiMax, prodiCount, link }) => (
-              <tr key={inst.slug} className="group">
-                <td className="py-3.5 pr-4">
-                  <Link href={`/instansi/${inst.slug}`} className="flex items-center gap-3">
-                    <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={32} />
-                    <div className="min-w-0 flex-1">
-                      <span className="block font-medium text-ink group-hover:text-[#B91C1C]">{inst.nama}</span>
-                      <span aria-hidden className="mt-1.5 block h-1 w-40 max-w-full overflow-hidden rounded-full bg-surface">
-                        <span className="block h-full rounded-full bg-[#B91C1C]" style={{ width: `${Math.max(3, (inst.totalKuota / maxKuota) * 100)}%` }} />
+      {/* Daftar instansi aktif */}
+      <section className="mt-6 rounded-[24px] bg-[#F5F5F7] p-3">
+        <div className="flex items-baseline justify-between px-2 pb-2.5 pt-1">
+          <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Sudah merilis formasi</h2>
+          <span className="text-[12px] text-muted">Urut kuota terbanyak</span>
+        </div>
+        <div className="overflow-hidden rounded-2xl bg-white">
+          <div className="hidden grid-cols-[1fr_72px_72px_150px_110px_64px] gap-x-4 border-b border-[#F0F0F3] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted lg:grid">
+            <span>Instansi</span>
+            <span className="text-right">Jabatan</span>
+            <span className="text-right">Prodi</span>
+            <span className="text-right">Kisaran gaji</span>
+            <span className="text-right">Kuota</span>
+            <span className="text-right">Portal</span>
+          </div>
+          <ul>
+            {rows.map(({ inst, gajiMin, gajiMax, prodiCount, link }, i) => (
+              <li
+                key={inst.slug}
+                className="group relative grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-[#F5F5F7] px-4 py-3.5 transition-colors last:border-b-0 hover:bg-[#FAFAFB] sm:px-5 lg:grid-cols-[1fr_72px_72px_150px_110px_64px]"
+              >
+                <Link href={`/instansi/${inst.slug}`} className="flex min-w-0 items-center gap-3.5 after:absolute after:inset-0 after:content-['']">
+                  <span className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7] transition-transform duration-300 group-hover:scale-105">
+                    <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={30} />
+                    {i < 3 && (
+                      <span className="absolute -right-1 -top-1 inline-flex size-[18px] items-center justify-center rounded-full bg-[#DC2626] text-[10px] font-bold text-white ring-2 ring-white">
+                        {i + 1}
                       </span>
-                    </div>
-                  </Link>
-                </td>
-                <td className="num py-3.5 pl-4 text-right text-muted">{num(inst.jabatanCount)}</td>
-                <td className="num py-3.5 pl-4 text-right text-muted">{num(prodiCount)}</td>
-                <td className="num py-3.5 pl-4 text-right text-ink">{gajiRange(gajiMin, gajiMax) ?? "–"}</td>
-                <td className="num py-3.5 pl-4 text-right font-semibold text-ink">
-                  {num(inst.totalKuota)}
-                  <span className="block text-[11px] font-normal text-muted">{num(inst.totalFormasi)} formasi</span>
-                </td>
-                <td className="py-3.5 pl-4 text-right">
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="line-clamp-2 block text-[14px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-[#DC2626] lg:truncate">{inst.nama}</span>
+                    <span className="mt-0.5 block truncate text-[12px] text-muted lg:hidden">
+                      {num(inst.jabatanCount)} jabatan · {num(prodiCount)} prodi{gajiRange(gajiMin, gajiMax) ? ` · ${gajiRange(gajiMin, gajiMax)}` : ""}
+                    </span>
+                    <span aria-hidden className="mt-1.5 block h-1 w-full max-w-[220px] overflow-hidden rounded-full bg-[#F0F0F3]">
+                      <span className="block h-full rounded-full bg-[#DC2626]" style={{ width: `${Math.max(3, (inst.totalKuota / maxKuota) * 100)}%` }} />
+                    </span>
+                  </span>
+                </Link>
+                <span className="hidden text-right text-[13px] text-muted tabular-nums lg:block">{num(inst.jabatanCount)}</span>
+                <span className="hidden text-right text-[13px] text-muted tabular-nums lg:block">{num(prodiCount)}</span>
+                <span className="hidden text-right text-[13px] text-ink tabular-nums lg:block">{gajiRange(gajiMin, gajiMax) ?? "–"}</span>
+                <span className="text-right">
+                  <span className="block text-[17px] font-semibold leading-none tracking-[-0.03em] text-ink tabular-nums">{num(inst.totalKuota)}</span>
+                  <span className="mt-1 block text-[11px] text-muted tabular-nums">{num(inst.totalFormasi)} formasi</span>
+                </span>
+                <span className="relative z-10 hidden text-right lg:block">
                   {link ? (
                     <a
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-muted underline underline-offset-4 hover:text-[#B91C1C]"
+                      aria-label={`Portal resmi ${inst.nama}`}
+                      className="inline-flex size-8 items-center justify-center rounded-lg bg-[#F5F5F7] text-muted transition-colors hover:bg-ink hover:text-white"
                     >
-                      Resmi ↗
+                      <ArrowUpRight className="size-4" />
                     </a>
                   ) : (
-                    <span className="text-xs text-muted">–</span>
+                    <span className="text-[12px] text-muted">–</span>
                   )}
-                </td>
-              </tr>
+                </span>
+              </li>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </ul>
+        </div>
+      </section>
 
       {upcoming.length > 0 && (
-        <section className="mt-10 rounded-3xl border border-dashed border-line bg-surface/40 p-6 sm:p-8">
-          <SectionTitle aside={`${num(upcoming.length)} instansi`}>Belum update di SSCASN</SectionTitle>
-          <p className="-mt-2 mb-5 text-xs leading-relaxed text-muted">
-            Instansi berikut termasuk dalam daftar {TOTAL_INSTANSI_TARGET} instansi {SELEKSI_LABEL}, namun formasinya belum dipublikasikan di API SSCASN BKN. Data akan muncul otomatis maksimal 1 jam setelah BKN merilisnya.
-          </p>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mt-6 rounded-[24px] bg-[#F5F5F7] p-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-2.5 pt-1">
+            <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Menunggu update BKN</h2>
+            <span className="text-[12px] text-muted">Muncul otomatis maks. 1 jam setelah dirilis</span>
+          </div>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {upcoming.map((u) => (
-              <li key={u.slug} className="flex items-center justify-between gap-3 rounded-2xl border border-line/70 bg-white px-3.5 py-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={32} className="opacity-80" />
-                  <div className="min-w-0">
-                    <div className="truncate text-sm font-medium text-ink" title={u.nama}>
-                      {u.nama}
-                    </div>
-                    <div className="text-[11px] text-muted">{u.singkatan}</div>
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-full border border-line bg-white px-2 py-0.5 text-[11px] font-medium text-muted">Belum update</span>
+              <li key={u.slug} className="flex items-center gap-3 rounded-2xl bg-white px-3.5 py-3">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">
+                  <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={26} className="opacity-60 grayscale" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-medium text-ink" title={u.nama}>
+                    {u.nama}
+                  </span>
+                  <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted">
+                    <Clock aria-hidden className="size-3" /> {u.singkatan} · belum rilis
+                  </span>
+                </span>
               </li>
             ))}
           </ul>

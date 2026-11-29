@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { SELEKSI_LABEL } from "@/lib/site";
 import Link from "next/link";
+import { ChevronRight, GraduationCap, Layers } from "lucide-react";
 import { JurusanDirectory, type DirRow } from "@/components/JurusanDirectory";
-import { Breadcrumbs, EmptyData, PageHeader, Stat, StatStrip } from "@/components/ui";
+import { BannerLinks, PageBanner } from "@/components/PageBanner";
+import { Breadcrumbs, EmptyData } from "@/components/ui";
 import { getDataset } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { titleCase } from "@/lib/normalize";
@@ -30,63 +32,107 @@ export default async function JurusanIndex() {
     formasi: p.totalFormasi,
     kuota: p.totalKuota,
   }));
-  const top = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 20);
-
+  const top = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 15);
   const totalWild = ds.wildcard.reduce((a, w) => a + w.totalKuota, 0);
   const maxTop = top[0]?.totalKuota ?? 1;
+  const jenjangCount = new Set(ds.prodi.map((p) => p.jenjang)).size;
+  const totalKuotaProdi = ds.prodi.reduce((a, p) => a + p.totalKuota, 0);
 
   return (
-    <div className="container-page pb-16 pt-8">
-      <Breadcrumbs items={[{ label: "Jurusan" }]} />
-      <PageHeader
-        title="Direktori jurusan"
-        desc="Setiap program studi dipisah 1-to-1 persis sesuai teks resmi SSCASN BKN agar aman saat seleksi administrasi."
-      />
+    <div className="container-page pb-20 pt-5 sm:pt-6">
+      <PageBanner
+        eyebrow={<Breadcrumbs items={[{ label: "Jurusan" }]} />}
+        title={
+          <>
+            {num(ds.prodi.length)} jurusan,
+            <br className="hidden sm:block" /> dipisah persis sesuai ijazah.
+          </>
+        }
+        desc="Setiap program studi dipisah 1-to-1 sesuai teks resmi SSCASN BKN, supaya kamu tidak salah pilih dan gugur di seleksi administrasi."
+        card={{
+          icon: <GraduationCap aria-hidden className="size-5" />,
+          iconClass: "bg-emerald-500",
+          title: (
+            <>
+              <span className="tabular-nums">{num(ds.prodi.length)}</span> jurusan kanonik
+            </>
+          ),
+          tag: "Prodi 1-to-1 SSCASN",
+          tagClass: "text-emerald-700",
+          foot: [
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(jenjangCount)}</span> jenjang
+            </>,
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(totalKuotaProdi)}</span> kuota
+            </>,
+          ],
+        }}
+        card2={{
+          icon: <Layers aria-hidden className="size-4" />,
+          iconClass: "bg-ink",
+          title: (
+            <>
+              <span className="tabular-nums">{num(totalWild)}</span> kuota
+            </>
+          ),
+          tag: "Semua jurusan",
+          tagClass: "text-[#DC2626]",
+        }}
+        mobileStats={
+          <>
+            <span className="font-semibold text-ink tabular-nums">{num(jenjangCount)}</span> jenjang ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(totalWild)}</span> kuota terbuka semua jurusan
+          </>
+        }
+      >
+        {ds.wildcard.length > 0 && (
+          <BannerLinks label="Terbuka semua jurusan:">
+            {ds.wildcard.map((w) => (
+              <Link key={w.jenjang} href={`/jurusan/${wildcardSlug(w.jenjang)}`} className="group font-semibold text-ink transition-colors hover:text-[#DC2626]">
+                {jenjangLabel(w.jenjang)} <span className="font-normal text-muted tabular-nums group-hover:text-[#DC2626]/70">{num(w.totalKuota)}</span>
+              </Link>
+            ))}
+          </BannerLinks>
+        )}
+      </PageBanner>
 
-      <StatStrip className="mt-7 lg:grid-cols-3">
-        <Stat label="Jurusan" value={num(ds.prodi.length)} />
-        <Stat label="Jenjang" value={num(new Set(ds.prodi.map((p) => p.jenjang)).size)} />
-        <Stat label="Kuota terbuka semua jurusan" value={num(totalWild)} />
-      </StatStrip>
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
+        <JurusanDirectory rows={rows} />
 
-      {ds.wildcard.length > 0 && (
-        <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-medium text-muted">Terbuka semua jurusan:</span>
-          {ds.wildcard.map((w) => (
-            <Link
-              key={w.jenjang}
-              href={`/jurusan/${wildcardSlug(w.jenjang)}`}
-              className="rounded-full border border-line bg-surface px-3 py-1 font-medium text-ink transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C]"
-            >
-              {jenjangLabel(w.jenjang)} <span className="num ml-1 text-muted">{num(w.totalKuota)}</span>
-            </Link>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
-        <div className="min-w-0 rounded-3xl border border-line/80 bg-white p-6 sm:p-8">
-          <JurusanDirectory rows={rows} />
-        </div>
         <aside className="min-w-0">
-          <div className="rounded-3xl border border-line/80 bg-surface/50 p-6 lg:sticky lg:top-20">
-            <h2 className="text-base font-semibold tracking-[-0.015em] text-ink">Kuota terbanyak</h2>
-            <ol className="mt-4 divide-y divide-line/70">
+          <div className="rounded-[24px] bg-[#F5F5F7] p-3 lg:sticky lg:top-20">
+            <div className="flex items-baseline justify-between px-2 pb-2 pt-1">
+              <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Kuota terbanyak</h2>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Top {top.length}</span>
+            </div>
+            <ol className="space-y-1">
               {top.map((p, i) => (
                 <li key={p.slug}>
-                  <Link href={`/jurusan/${p.slug}`} className="group grid grid-cols-[22px_1fr_auto] items-center gap-x-2.5 py-2.5 text-sm">
-                    <span className="num text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <Link
+                    href={`/jurusan/${p.slug}`}
+                    className="group grid grid-cols-[26px_1fr_auto] items-center gap-x-2.5 rounded-xl bg-white px-2.5 py-2 transition-all duration-200 hover:-translate-y-px hover:shadow-[0_10px_24px_-14px_rgba(15,23,42,0.3)]"
+                  >
+                    <span
+                      className={`inline-flex size-[26px] items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${i < 3 ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                    >
+                      {i + 1}
+                    </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-ink transition-colors group-hover:text-[#B91C1C]">{titleCase(p.label)}</span>
-                      <span aria-hidden className="mt-1 block h-[3px] w-full overflow-hidden rounded-full bg-white">
-                        <span className="block h-full rounded-full bg-ink transition-colors group-hover:bg-[#B91C1C]" style={{ width: `${(p.totalKuota / maxTop) * 100}%` }} />
+                      <span className="block truncate text-[13px] font-medium text-ink">{titleCase(p.label)}</span>
+                      <span aria-hidden className="mt-1 block h-[3px] w-full overflow-hidden rounded-full bg-[#F0F0F3]">
+                        <span className={`block h-full rounded-full ${i < 3 ? "bg-[#DC2626]" : "bg-ink"}`} style={{ width: `${(p.totalKuota / maxTop) * 100}%` }} />
                       </span>
                     </span>
-                    <span className="num text-xs font-semibold text-ink">{num(p.totalKuota)}</span>
+                    <span className="text-[13px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{num(p.totalKuota)}</span>
                   </Link>
                 </li>
               ))}
             </ol>
+            <Link href="/cari?sort=kuota" className="group mt-2 flex items-center justify-center gap-1 rounded-xl py-2 text-[13px] font-medium text-[#DC2626]">
+              Cari formasi per kuota
+              <ChevronRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </aside>
       </div>

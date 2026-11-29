@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FormasiCard } from "@/components/FormasiCard";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { AlertTriangle, ArrowUpRight, ChevronDown, ChevronRight, GraduationCap, Layers } from "lucide-react";
+import { Panel } from "@/components/Panel";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { FormasiActions } from "@/components/FormasiActions";
@@ -121,245 +123,242 @@ export default async function FormasiPage({ params }: Props) {
     { label: "Jenis formasi", value: titleCase(f.jenisFormasi) },
   ];
 
+  const link = getInstansiLink(f.instansi.nama);
+  const tags = extractSyaratKritis(docs);
+  const ramah = f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS";
+  const similarList = [...sameJabatan, ...sameInstansiProdi].slice(0, 6);
+
   return (
-    <div className="pb-28 md:pb-16">
+    <div className="pb-28 md:pb-20">
       <JsonLd data={jobPosting(f)} />
-      <div className="container-page pt-6 sm:pt-8">
-        <Breadcrumbs items={[{ href: `/instansi/${f.instansi.slug}`, label: f.instansi.nama }, { label: prettyJabatan(f.jabatan.nama) }]} />
+      <div className="container-page pt-5 sm:pt-6">
+        {/* HEADER: kartu mesh pastel selaras banner */}
+        <header className="relative overflow-hidden rounded-[24px] border border-line/80 shadow-[0_30px_70px_-34px_rgba(15,23,42,0.28)] sm:rounded-[32px]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(55% 90% at 0% 0%, rgba(217, 249, 157, 0.9) 0%, transparent 60%), radial-gradient(45% 80% at 100% 0%, rgba(167, 243, 208, 0.8) 0%, transparent 60%), radial-gradient(50% 80% at 90% 120%, rgba(196, 181, 253, 0.7) 0%, transparent 60%), linear-gradient(135deg, #f7fee7 0%, #f0f9ff 50%, #eef2ff 100%)",
+            }}
+          />
+          <div className="relative p-5 sm:p-8">
+            <div className="flex items-center gap-2 text-[12px] font-medium text-ink/70">
+              <Breadcrumbs items={[{ href: `/instansi/${f.instansi.slug}`, label: f.instansi.singkatan || f.instansi.nama }, { label: prettyJabatan(f.jabatan.nama) }]} />
+            </div>
 
-        <header className="mt-6 rounded-3xl border border-line/80 bg-white p-6 sm:p-8">
-          <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[1fr_auto]">
-            <div className="flex gap-4">
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-line/70 bg-surface/50 p-1.5">
-                <InstansiLogo nama={f.instansi.nama} logo={f.instansi.logo} singkatan={f.instansi.singkatan} size={42} />
+            <div className="mt-5 grid grid-cols-1 items-end gap-6 md:grid-cols-[1fr_auto]">
+              <div className="flex min-w-0 gap-4">
+                <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.35)] sm:size-16">
+                  <InstansiLogo nama={f.instansi.nama} logo={f.instansi.logo} singkatan={f.instansi.singkatan} size={40} />
+                </span>
+                <div className="min-w-0">
+                  <Link href={`/instansi/${f.instansi.slug}`} className="text-[13px] font-medium text-ink/70 transition-colors hover:text-[#DC2626]">
+                    {f.instansi.nama}
+                  </Link>
+                  <h1 className="mt-1 text-[26px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink sm:text-[36px]">{prettyJabatan(f.jabatan.nama)}</h1>
+                  <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-ink/60">
+                    <span className="rounded-md bg-white/80 px-1.5 py-0.5 font-mono font-medium text-ink">{f.jabatan.kode}</span>
+                    <span>{f.event.nama.replace(/^Seleksi\s+/i, "")}</span>
+                    {f.butuhStr && <span className="font-semibold text-amber-700">· Butuh STR</span>}
+                    {ramah && <span className="font-semibold text-emerald-700">· Ramah disabilitas</span>}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <Link href={`/instansi/${f.instansi.slug}`} className="text-sm font-medium text-muted transition-colors hover:text-[#B91C1C]">
-                  {f.instansi.nama}
-                </Link>
-                <h1 className="mt-1 text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[34px]">
-                  {prettyJabatan(f.jabatan.nama)}
-                </h1>
-                <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
-                  <span className="num rounded-full border border-line/80 bg-surface/60 px-2.5 py-0.5 font-medium text-ink">{f.jabatan.kode}</span>
-                  <span>{f.event.nama.replace(/^Seleksi\s+/i, "")}</span>
-                </p>
-              </div>
-            </div>
-            <div className="flex items-end justify-between gap-6 border-t border-line/70 pt-5 md:flex-col md:items-end md:gap-4 md:border-t-0 md:pt-0">
-              <div className="md:text-right">
-                <div className="num text-[38px] font-semibold leading-none tracking-[-0.03em] text-[#B91C1C] sm:text-[44px]">{num(f.jumlah)}</div>
-                <div className="mt-1 text-xs font-medium text-muted">kuota tersedia</div>
-              </div>
-              <div className="no-print hidden flex-wrap items-center justify-end gap-2 sm:flex">
-                <FormasiActions id={f.id} variant="detail" />
-                <ShareCardButton
-                  formasiId={f.id}
-                  jabatan={prettyJabatan(f.jabatan.nama)}
-                  instansi={f.instansi.nama}
-                  kuota={f.jumlah}
-                  gaji={gajiRange(f.gaji.min, f.gaji.max)}
-                  lokasi={lokasi}
-                />
-                <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} />
-                <SscasnButton />
+
+              <div className="flex items-end justify-between gap-6 md:flex-col md:items-end md:gap-4">
+                <div className="md:text-right">
+                  <div className="text-[44px] font-semibold leading-none tracking-[-0.05em] text-[#DC2626] tabular-nums sm:text-[56px]">{num(f.jumlah)}</div>
+                  <div className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink/50">kuota tersedia</div>
+                </div>
+                <div className="no-print hidden flex-wrap items-center justify-end gap-2 sm:flex">
+                  <FormasiActions id={f.id} variant="detail" />
+                  <ShareCardButton formasiId={f.id} jabatan={prettyJabatan(f.jabatan.nama)} instansi={f.instansi.nama} kuota={f.jumlah} gaji={gajiRange(f.gaji.min, f.gaji.max)} lokasi={lokasi} />
+                  <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} />
+                  <SscasnButton />
+                </div>
               </div>
             </div>
+
+            {/* Fakta ringkas: satu baris kaca dengan pemisah */}
+            <dl className="mt-6 grid grid-cols-2 gap-y-3 rounded-2xl bg-white/75 px-4 py-3.5 ring-1 ring-white backdrop-blur-md sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-ink/[0.07] lg:px-0">
+              {facts.map((x) => (
+                <div key={x.label} className="min-w-0 pr-3 lg:px-5">
+                  <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/45">{x.label}</dt>
+                  <dd className="mt-1 truncate text-[14px] font-semibold text-ink">{x.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
-          <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-line/70 pt-6 sm:grid-cols-3 lg:grid-cols-5">
-            {facts.map((x) => (
-              <div key={x.label} className="flex min-w-0 flex-col-reverse rounded-2xl border border-line/70 bg-surface/50 px-4 py-3">
-                <dd className="mt-1 truncate text-sm font-semibold text-ink">{x.value}</dd>
-                <dt className="text-[11px] font-medium text-muted">{x.label}</dt>
-              </div>
-            ))}
-          </dl>
         </header>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_300px]">
-          <div className="min-w-0 space-y-6">
-            <section className="rounded-3xl border border-line/80 bg-white p-6 sm:p-7">
-              <Heading count={prodiShown.length ? `${prodiShown.length} prodi` : undefined}>Kualifikasi pendidikan</Heading>
+        <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
+          <div className="min-w-0 space-y-4">
+            <Panel title="Kualifikasi pendidikan" aside={prodiShown.length ? `${prodiShown.length} prodi` : undefined}>
               {f.terbukaSemuaJurusan.length > 0 && (
-                <p className="mt-3 inline-flex rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-[#B91C1C]">
+                <p className="flex items-center gap-2 border-b border-[#F0F0F3] bg-red-50/60 px-4 py-2.5 text-[12.5px] font-semibold text-[#B91C1C] sm:px-5">
+                  <Layers aria-hidden className="size-4" />
                   Terbuka untuk semua jurusan {f.terbukaSemuaJurusan.map(jenjangLabel).join(", ")}
                 </p>
               )}
               {f.mapel ? (
-                <p className="mt-3 text-sm text-ink">
+                <p className="px-4 py-4 text-[13.5px] text-ink sm:px-5">
                   Mapel <strong className="font-semibold">{titleCase(f.mapel)}</strong>
-                  <span className="block text-muted">Kualifikasi pendidikan lihat pengumuman resmi.</span>
+                  <span className="block text-[12.5px] text-muted">Kualifikasi pendidikan lihat pengumuman resmi.</span>
                 </p>
               ) : (
                 prodiShown.length > 0 && <ProdiList prodi={prodiShown.slice(0, PRODI_SHOWN)} />
               )}
               {prodiShown.length > PRODI_SHOWN && (
-                <details className="group">
-                  <summary className="mt-4 inline-flex cursor-pointer list-none items-center rounded-full border border-line/80 bg-surface/60 px-4 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink/40 group-open:hidden">
+                <details className="group/more">
+                  <summary className="flex h-11 cursor-pointer list-none items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-ink transition-colors hover:bg-[#FAFAFB] group-open/more:hidden">
                     Tampilkan {prodiShown.length - PRODI_SHOWN} prodi lainnya
+                    <ChevronDown aria-hidden className="size-4" />
                   </summary>
-                  <ProdiList prodi={prodiShown.slice(PRODI_SHOWN)} />
+                  <div className="border-t border-[#F0F0F3]">
+                    <ProdiList prodi={prodiShown.slice(PRODI_SHOWN)} />
+                  </div>
                 </details>
               )}
               {f.pendidikanRaw && (
-                <details className="mt-5 text-xs">
-                  <summary className="cursor-pointer font-medium text-muted hover:text-ink">Teks asli SSCASN</summary>
-                  <p className="mt-2.5 rounded-2xl border border-line/80 bg-surface/50 p-3.5 font-mono leading-relaxed text-ink">{f.pendidikanRaw}</p>
+                <details className="group/raw border-t border-[#F0F0F3]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-[12px] font-medium text-muted hover:text-ink sm:px-5">
+                    Teks asli SSCASN
+                    <ChevronDown aria-hidden className="size-3.5 transition-transform group-open/raw:rotate-180" />
+                  </summary>
+                  <p className="mx-4 mb-4 rounded-xl bg-[#F5F5F7] p-3 font-mono text-[12px] leading-relaxed text-ink sm:mx-5">{f.pendidikanRaw}</p>
                 </details>
               )}
-            </section>
+            </Panel>
 
-            <section className="rounded-3xl border border-line/80 bg-white p-6 sm:p-7">
-              <Heading count={`${wajib.length} wajib${opsional.length ? ` · ${opsional.length} opsional` : ""}`}>Dokumen persyaratan</Heading>
-              {(() => {
-                const tags = extractSyaratKritis(docs);
-                return (
-                  tags.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5" aria-label="Ringkasan syarat kritis">
-                      {tags.map((t) => (
-                        <span
-                          key={t.id}
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                            t.tone === "warn" ? "border border-amber-200/70 bg-amber-50 text-amber-800" : "border border-line/80 bg-surface/70 text-muted"
-                          }`}
-                        >
-                          {t.label}
-                        </span>
-                      ))}
-                    </div>
-                  )
-                );
-              })()}
-              <ol className="mt-4 divide-y divide-line/70 border-t border-line/70">
+            <Panel title="Dokumen persyaratan" aside={`${wajib.length} wajib${opsional.length ? ` · ${opsional.length} opsional` : ""}`}>
+              {tags.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 border-b border-[#F0F0F3] px-4 py-3 sm:px-5" aria-label="Ringkasan syarat kritis">
+                  <AlertTriangle aria-hidden className="size-3.5 text-amber-600" />
+                  {tags.map((t) => (
+                    <span key={t.id} className={`rounded-md px-1.5 py-0.5 text-[11.5px] font-medium ${t.tone === "warn" ? "bg-amber-50 text-amber-800" : "bg-[#F5F5F7] text-muted"}`}>
+                      {t.label}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <ol>
                 {docs.map((p, i) => {
                   const text = cleanDocText(p.nama);
                   return (
-                    <li key={i}>
-                      <details className="group py-3.5">
-                        <summary className="flex cursor-pointer list-none items-start gap-3 text-sm">
-                          <span className="num w-6 shrink-0 pt-0.5 text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
-                          <span className="min-w-0 flex-1 text-ink group-open:hidden">
-                            <span className="line-clamp-1">{text}</span>
-                          </span>
-                          <span className="hidden min-w-0 flex-1 leading-relaxed text-ink group-open:block">{text}</span>
+                    <li key={i} className="border-b border-[#F5F5F7] last:border-b-0">
+                      <details className="group/doc">
+                        <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
                           <span
-                            className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                              p.wajib ? "bg-red-50 text-[#B91C1C]" : "bg-surface text-muted"
-                            }`}
+                            className={`mt-px inline-flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
                           >
+                            {i + 1}
+                          </span>
+                          <span className="min-w-0 flex-1 text-ink">
+                            <span className="line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
+                            {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
+                          </span>
+                          <span className={`shrink-0 pt-px text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
                             {p.wajib ? "Wajib" : "Opsional"}
                           </span>
                         </summary>
-                        {p.khusus && <p className="mt-1.5 pl-9 text-xs text-muted">Khusus formasi {titleCase(p.khusus)}</p>}
                       </details>
                     </li>
                   );
                 })}
-                {!docs.length && <li className="py-4 text-sm text-muted">Tidak dicantumkan.</li>}
+                {!docs.length && <li className="px-5 py-4 text-[13px] text-muted">Tidak dicantumkan.</li>}
               </ol>
-            </section>
+            </Panel>
 
             {f.jobdesc && (
-              <section className="rounded-3xl border border-line/80 bg-white p-6 sm:p-7">
-                <Heading>Uraian tugas</Heading>
-                {f.jobdesc.length <= JOBDESC_MAX ? (
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink">{f.jobdesc}</p>
-                ) : (
-                  <details className="group mt-3 max-w-2xl text-sm leading-relaxed text-ink">
-                    <summary className="cursor-pointer list-none group-open:hidden">
-                      {f.jobdesc.slice(0, JOBDESC_MAX).replace(/\s+\S*$/, "")}…{" "}
-                      <span className="font-medium text-[#B91C1C] hover:underline">Baca selengkapnya</span>
-                    </summary>
-                    <p>{f.jobdesc}</p>
-                  </details>
-                )}
-              </section>
+              <Panel title="Uraian tugas">
+                <div className="px-4 py-4 text-[13.5px] leading-relaxed text-ink sm:px-5">
+                  {f.jobdesc.length <= JOBDESC_MAX ? (
+                    <p className="max-w-2xl">{f.jobdesc}</p>
+                  ) : (
+                    <details className="group/jd max-w-2xl">
+                      <summary className="cursor-pointer list-none group-open/jd:hidden">
+                        {f.jobdesc.slice(0, JOBDESC_MAX).replace(/\s+\S*$/, "")}… <span className="font-medium text-[#DC2626] hover:underline">Baca selengkapnya</span>
+                      </summary>
+                      <p>{f.jobdesc}</p>
+                    </details>
+                  )}
+                </div>
+              </Panel>
             )}
           </div>
 
           <aside className="min-w-0">
-            <div className="rounded-3xl border border-line/80 bg-surface/50 p-6 lg:sticky lg:top-24">
-              <h2 className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">Detail & Verifikasi</h2>
-              <dl className="mt-3 divide-y divide-line/70 text-sm">
-                {(
-                  [
-                  ["Butuh STR", f.butuhStr ? "Ya" : "Tidak dicantumkan"],
-                  [
-                    "Ramah disabilitas",
-                    f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS"
-                      ? "Ya"
-                      : f.disabilitas === false
-                        ? "Tidak"
-                        : "Tidak dicantumkan",
-                  ],
-                  ["Pertama terlihat", tanggal(f.firstSeen)],
-                  [
-                    "Riwayat kuota",
-                    f.riwayatKuota.length ? f.riwayatKuota.map((r) => `${num(r.from)} → ${num(r.to)} (${tanggal(r.at)})`).join(", ") : "Belum berubah",
-                  ],
-                  [
-                    "Lokasi di SSCASN",
-                    f.lokasi.tipe === "unit" ? (
-                      <>
-                        {f.lokasi.nama}
-                        <span className="mt-1 block text-xs text-muted">Kode unit kerja dari SSCASN. Lokasi penempatan lihat pengumuman resmi instansi.</span>
-                      </>
-                    ) : (
-                      f.lokasi.nama
-                    ),
-                  ],
-                  ] as [string, React.ReactNode][]
-                ).map(([k, v]) => (
-                  <div key={k} className="py-3">
-                    <dt className="text-xs text-muted">{k}</dt>
-                    <dd className="mt-1 font-medium text-ink">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              {(() => {
-                const link = getInstansiLink(f.instansi.nama);
-                return (
-                  link && (
-                    <a
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="no-print mt-4 flex items-center justify-between rounded-full border border-line/80 bg-white px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C]"
-                    >
-                      <span>{link.label}</span>
-                      <span aria-hidden>↗</span>
-                    </a>
-                  )
-                );
-              })()}
-              <p className="mt-4 text-xs leading-relaxed text-muted">
-                Data:{" "}
-                <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="underline underline-offset-2 hover:text-ink" rel="noopener">
-                  SSCASN BKN
-                </a>
-                . Selalu cek ulang di situs resmi sebelum mendaftar.
-              </p>
+            <div className="space-y-4 lg:sticky lg:top-20">
+              <Panel title="Detail & verifikasi">
+                <dl>
+                  {(
+                    [
+                      ["Butuh STR", f.butuhStr ? <span className="text-amber-700">Ya, wajib STR</span> : "Tidak dicantumkan"],
+                      ["Ramah disabilitas", ramah ? <span className="text-emerald-700">Ya</span> : f.disabilitas === false ? "Tidak" : "Tidak dicantumkan"],
+                      ["Pertama terlihat", tanggal(f.firstSeen)],
+                      ["Riwayat kuota", f.riwayatKuota.length ? f.riwayatKuota.map((r) => `${num(r.from)} → ${num(r.to)} (${tanggal(r.at)})`).join(", ") : "Belum berubah"],
+                      [
+                        "Lokasi di SSCASN",
+                        f.lokasi.tipe === "unit" ? (
+                          <>
+                            {f.lokasi.nama}
+                            <span className="mt-1 block text-[11.5px] font-normal text-muted">Kode unit kerja dari SSCASN. Lokasi penempatan lihat pengumuman resmi instansi.</span>
+                          </>
+                        ) : (
+                          f.lokasi.nama
+                        ),
+                      ],
+                    ] as [string, React.ReactNode][]
+                  ).map(([k, v]) => (
+                    <div key={k} className="border-b border-[#F5F5F7] px-4 py-3 last:border-b-0">
+                      <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{k}</dt>
+                      <dd className="mt-1 text-[13px] font-medium text-ink">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Panel>
+
+              <div className="rounded-[24px] bg-[#F5F5F7] p-3">
+                {link && (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="no-print group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-[13px] font-medium text-ink transition-colors hover:text-[#DC2626]"
+                  >
+                    <span className="truncate">{link.label}</span>
+                    <ArrowUpRight aria-hidden className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                )}
+                <p className={`px-2 text-[12px] leading-relaxed text-muted ${link ? "pt-3" : ""}`}>
+                  Data:{" "}
+                  <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="underline underline-offset-2 hover:text-ink" rel="noopener">
+                    SSCASN BKN
+                  </a>
+                  . Selalu cek ulang di situs resmi sebelum mendaftar.
+                </p>
+              </div>
             </div>
           </aside>
         </div>
 
-        {(sameJabatan.length > 0 || sameInstansiProdi.length > 0) && (
-          <section className="mt-14">
-            <div className="mb-4 flex items-baseline justify-between gap-4">
-              <Heading>Formasi serupa</Heading>
-              <Link href={`/jabatan/${f.jabatan.slug}`} className="text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-[#B91C1C]">
-                Semua formasi jabatan ini →
+        {similarList.length > 0 && (
+          <Panel
+            className="mt-4"
+            title="Formasi serupa"
+            aside={
+              <Link href={`/jabatan/${f.jabatan.slug}`} className="font-medium text-[#DC2626] hover:underline">
+                Semua formasi jabatan ini
               </Link>
+            }
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 md:[&>article:nth-child(odd)]:border-r md:[&>article:nth-child(odd)]:border-[#F0F0F3] md:[&>article:nth-last-child(2):nth-child(odd)]:border-b-0">
+              {similarList.map((x) => (
+                <FormasiCard key={x.id} inset f={toCard(x)} highlight={[...prodiSlugs]} />
+              ))}
             </div>
-            <div className="rounded-3xl border border-line/80 bg-white px-5 py-1 sm:px-6">
-              <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
-                {[...sameJabatan, ...sameInstansiProdi].slice(0, 6).map((x) => (
-                  <FormasiCard key={x.id} f={toCard(x)} highlight={[...prodiSlugs]} />
-                ))}
-              </div>
-            </div>
-          </section>
+          </Panel>
         )}
       </div>
 
@@ -371,27 +370,21 @@ export default async function FormasiPage({ params }: Props) {
   );
 }
 
-function Heading({ children, count }: { children: React.ReactNode; count?: string }) {
-  return (
-    <h2 className="flex items-baseline gap-3 text-lg font-semibold tracking-[-0.01em] text-ink">
-      {children}
-      {count && <span className="text-sm font-normal text-muted">{count}</span>}
-    </h2>
-  );
-}
-
 function ProdiList({ prodi }: { prodi: Formasi["prodi"] }) {
   return (
-    <ul className="mt-3 grid grid-cols-1 gap-x-10 border-t border-line sm:grid-cols-2">
+    <ul className={`grid grid-cols-1 ${prodi.length > 1 ? "sm:grid-cols-2" : ""}`}>
       {prodi.map((p) => (
-        <li key={p.slug} className="border-b border-line">
+        <li key={p.slug} className={`border-b border-[#F5F5F7] ${prodi.length > 1 ? "sm:odd:border-r sm:odd:border-r-[#F5F5F7]" : ""}`}>
           <Link
             href={`/jurusan/${p.slug}`}
             title={`Teks SSCASN: ${[p.raw, ...p.rawLain].join(" / ")}`}
-            className="flex items-center justify-between gap-3 py-2.5 text-sm text-ink hover:text-[#B91C1C]"
+            className="group flex h-11 items-center justify-between gap-3 px-4 text-[13px] text-ink transition-colors hover:bg-[#FAFAFB] sm:px-5"
           >
-            <span className="min-w-0 truncate">{titleCase(p.label)}</span>
-            <span aria-hidden className="text-muted">→</span>
+            <span className="flex min-w-0 items-center gap-2">
+              <GraduationCap aria-hidden className="size-3.5 shrink-0 text-muted group-hover:text-[#DC2626]" />
+              <span className="min-w-0 truncate font-medium group-hover:text-[#DC2626]">{titleCase(p.label)}</span>
+            </span>
+            <ChevronRight aria-hidden className="size-4 shrink-0 text-[#C7C7CC] transition-all group-hover:translate-x-0.5 group-hover:text-ink" />
           </Link>
         </li>
       ))}

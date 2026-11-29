@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, ChevronRight, SlidersHorizontal } from "lucide-react";
 import { SearchBox } from "@/components/SearchBox";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 import { JsonLd } from "@/components/ui";
 import portraitImg from "@/public/hero/portrait-cutout.webp";
 import { getDataset, getMeta, dataVersion } from "@/lib/data";
@@ -15,17 +16,9 @@ import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
-const SHADES = ["#0F172A", "#1E293B", "#334155", "#475569", "#B91C1C", "#DC2626", "#64748B", "#94A3B8"];
+const SHADES = ["#DC2626", "#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#B6C0CE", "#CBD5E1"];
 
 const pct = (v: number, total: number) => `${((v / Math.max(1, total)) * 100).toFixed(1).replace(".", ",")}%`;
-
-function Bar({ value, max }: { value: number; max: number }) {
-  return (
-    <span aria-hidden className="mt-2 block h-1.5 w-full overflow-hidden rounded-full bg-surface">
-      <span className="block h-full rounded-full bg-ink transition-all duration-300 group-hover:bg-[#B91C1C]" style={{ width: `${Math.max(3, (value / Math.max(1, max)) * 100)}%` }} />
-    </span>
-  );
-}
 
 const FAQ = [
   {
@@ -104,312 +97,396 @@ export default async function Home() {
           </div>
         </div>
 
-        {/* Framed Visual Stage (luminous pastel mesh gradient + floating live UI cards, ala referensi) */}
+        {/* Framed Visual Stage: mesh pastel + potret dalam arch + kartu UI mengambang di sekitar potret */}
         <div className="relative mx-auto mt-10 max-w-5xl">
-          <div className="relative rounded-[24px] border border-line/80 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.18)] sm:rounded-[30px]">
-            <div className="relative min-h-[320px] sm:min-h-[390px]">
-              {/* Latar mesh gradient pastel + kurva bukit abstrak SVG (tajam di semua layar, 0ms load) */}
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] sm:rounded-[30px]"
-                style={{
-                  background:
-                    "radial-gradient(circle at 12% 38%, rgba(236, 252, 114, 0.85) 0%, transparent 48%), radial-gradient(circle at 86% 24%, rgba(167, 243, 208, 0.8) 0%, transparent 46%), radial-gradient(circle at 76% 88%, rgba(196, 181, 253, 0.72) 0%, transparent 45%), radial-gradient(circle at 48% 15%, rgba(224, 242, 254, 0.95) 0%, transparent 60%), linear-gradient(135deg, #f7fee7 0%, #f0f9ff 50%, #eef2ff 100%)",
-                }}
-              >
-                <svg viewBox="0 0 1200 460" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-                  <defs>
-                    <linearGradient id="hill-left" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#d9f99d" stopOpacity="0.8" />
-                      <stop offset="100%" stopColor="#bef264" stopOpacity="0.2" />
-                    </linearGradient>
-                    <linearGradient id="hill-center" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#0f172a" stopOpacity="0.16" />
-                      <stop offset="55%" stopColor="#64748b" stopOpacity="0.08" />
-                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0.02" />
-                    </linearGradient>
-                    <linearGradient id="hill-right" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#c4b5fd" stopOpacity="0.6" />
-                      <stop offset="100%" stopColor="#93c5fd" stopOpacity="0.25" />
-                    </linearGradient>
-                  </defs>
-                  {/* Siluet awan lembut */}
-                  <ellipse cx="260" cy="175" rx="90" ry="34" fill="#ffffff" fillOpacity="0.45" />
-                  <ellipse cx="940" cy="135" rx="115" ry="38" fill="#ffffff" fillOpacity="0.5" />
-                  {/* Kurva bukit abstrak */}
-                  <path d="M-40 460 C 120 260, 420 260, 560 460 Z" fill="url(#hill-left)" />
-                  <path d="M360 460 C 520 220, 740 230, 880 460 Z" fill="url(#hill-center)" />
-                  <path d="M680 460 C 830 290, 1080 280, 1240 460 Z" fill="url(#hill-right)" />
-                </svg>
-                {/* Potret monokrom dark editorial menyatu di tengah belakang SearchBox */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
-                  <Image
-                    src={portraitImg}
-                    alt=""
-                    priority
-                    className="h-[290px] w-auto object-contain object-bottom opacity-95 drop-shadow-[0_18px_28px_rgba(15,23,42,0.28)] sm:h-[360px]"
-                  />
-                </div>
-              </div>
+          <div className="relative overflow-hidden rounded-[24px] border border-line/80 shadow-[0_30px_70px_-34px_rgba(15,23,42,0.28)] sm:rounded-[32px]">
+            {/* Latar mesh gradient */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(60% 70% at 8% 30%, rgba(217, 249, 157, 0.95) 0%, transparent 60%), radial-gradient(55% 65% at 95% 20%, rgba(167, 243, 208, 0.85) 0%, transparent 60%), radial-gradient(60% 60% at 90% 100%, rgba(196, 181, 253, 0.75) 0%, transparent 60%), radial-gradient(50% 60% at 50% 0%, rgba(224, 242, 254, 1) 0%, transparent 70%), linear-gradient(135deg, #f7fee7 0%, #f0f9ff 50%, #eef2ff 100%)",
+              }}
+            />
+            {/* Garis orbit halus di belakang potret */}
+            <svg aria-hidden viewBox="0 0 1000 460" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-0 h-full w-full">
+              <circle cx="500" cy="470" r="250" fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="1.5" />
+              <circle cx="500" cy="470" r="330" fill="none" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.25" strokeDasharray="2 7" />
+              <circle cx="500" cy="470" r="420" fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1" />
+            </svg>
 
-              {/* Kartu UI mengambang kiri atas (desktop) */}
-              <div className="float-slow pointer-events-none absolute left-6 top-6 z-10 hidden items-center gap-2.5 rounded-2xl border border-white/80 bg-white/85 px-3.5 py-2.5 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.16)] backdrop-blur-md lg:flex">
-                <span className="inline-flex size-7 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                  <CheckCircle2 className="size-4" />
-                </span>
-                <div className="text-left">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-ink">
-                    <span>Prodi 1-to-1 SSCASN</span>
-                    <span className="rounded-full bg-lime-200/90 px-1.5 py-0.5 text-[10px] font-semibold text-ink">Anti-TMS</span>
-                  </div>
-                  <div className="num text-[11px] text-muted">{num(ds.prodi.length)} jurusan dipisah persis</div>
-                </div>
+            {/* Arch + potret di tengah */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
+              <div className="relative h-[320px] w-[280px] sm:h-[430px] sm:w-[380px]">
+                <div className="absolute inset-x-0 bottom-0 top-8 rounded-t-full border-2 border-white bg-gradient-to-b from-white/90 via-white/60 to-white/30 shadow-[0_-20px_60px_-30px_rgba(15,23,42,0.25)] sm:top-12" />
+                <Image
+                  src={portraitImg}
+                  alt=""
+                  priority
+                  className="absolute bottom-0 left-1/2 h-[320px] w-auto -translate-x-1/2 object-contain object-bottom drop-shadow-[0_20px_30px_rgba(15,23,42,0.22)] sm:h-[430px]"
+                  style={{
+                    maskImage: "linear-gradient(to bottom, #000 58%, transparent 80%)",
+                    WebkitMaskImage: "linear-gradient(to bottom, #000 58%, transparent 80%)",
+                  }}
+                />
               </div>
+            </div>
 
-              {/* Kartu UI mengambang kanan atas (desktop) */}
-              <div className="float-slow-delayed pointer-events-none absolute right-6 top-7 z-10 hidden items-center gap-2.5 rounded-2xl border border-white/80 bg-white/85 px-3.5 py-2.5 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.16)] backdrop-blur-md lg:flex">
-                <div className="text-right">
-                  <div className="flex items-center justify-end gap-1.5 text-xs font-semibold text-ink">
-                    <span>Rekomendasi Adaptif</span>
-                    <span className="rounded-full bg-ink px-1.5 py-0.5 text-[10px] font-medium text-white">STR · TOEFL</span>
-                  </div>
-                  <div className="num text-[11px] text-muted">{num(totalKuota)} kuota siap disaring</div>
-                </div>
-              </div>
+            {/* Lapisan putih bawah agar SearchBox duduk di permukaan bersih */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-white/95 via-white/60 to-transparent" />
 
-              {/* Konten SearchBox di bagian bawah stage agar wajah potret terlihat penuh */}
-              <div className="relative z-20 flex min-h-[340px] flex-col items-center justify-end px-4 pb-12 pt-44 sm:min-h-[420px] sm:px-8 sm:pb-14 sm:pt-56">
-                <div className="w-full max-w-xl">
-                  <SearchBox size="lg" version={dataVersion(meta)} />
-                </div>
-
-                <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-                  <span className="text-xs font-medium text-ink/75">Coba cepat:</span>
-                  {chips.map((c) => (
-                    <Link
-                      key={c.href}
-                      href={c.href}
-                      className="rounded-full border border-white/85 bg-white/80 px-3 py-1 text-xs font-medium text-ink shadow-xs backdrop-blur-md transition-all hover:bg-white"
-                    >
-                      {c.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Info sudut halus */}
-              <div className="pointer-events-none absolute bottom-3.5 left-4 z-10 hidden items-center gap-2 rounded-full border border-white/70 bg-white/75 px-3 py-1 text-[11px] font-medium text-ink/80 backdrop-blur-md sm:inline-flex">
-                <span>Seleksi CASN Nasional 2026</span>
-              </div>
-              <div className="pointer-events-none absolute bottom-3.5 right-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/75 px-3 py-1 text-[11px] font-medium text-ink/80 backdrop-blur-md">
+            {/* Meta atas: teks polos, tanpa pill */}
+            <div className="relative z-10 flex items-center justify-between px-5 pt-5 text-[11px] font-medium text-ink/70 sm:px-7 sm:pt-6 sm:text-xs">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                <span className="sm:hidden">CASN 2026</span>
+                <span className="hidden sm:inline">Seleksi CASN Nasional 2026</span>
+              </span>
+              <span className="whitespace-nowrap">
                 <span className="num font-semibold text-ink">{num(totalKuota)}</span> kuota ·{" "}
                 <span className="num font-semibold text-ink">{num(ds.prodi.length)}</span> jurusan
+              </span>
+            </div>
+
+            {/* Kartu kiri: menempel di bahu kiri potret */}
+            <div className="float-slow pointer-events-none absolute left-[calc(50%-400px)] top-[150px] z-10 hidden w-[230px] rounded-2xl border border-white bg-white/90 p-3.5 shadow-[0_16px_36px_-16px_rgba(15,23,42,0.28)] backdrop-blur-md md:block">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
+                  <CheckCircle2 className="size-5" />
+                </span>
+                <div className="min-w-0 text-left">
+                  <div className="text-[13px] font-semibold leading-tight text-ink">Prodi 1-to-1 SSCASN</div>
+                  <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-700">Anti-TMS</div>
+                </div>
+              </div>
+              <div className="mt-3 border-t border-line/80 pt-2.5 text-[11px] text-muted">
+                <span className="num font-semibold text-ink">{num(ds.prodi.length)}</span> jurusan dipisah persis sesuai ijazah
+              </div>
+            </div>
+
+            {/* Kartu kanan: sejajar kepala potret */}
+            <div className="float-slow-delayed pointer-events-none absolute right-[calc(50%-400px)] top-[78px] z-10 hidden w-[230px] rounded-2xl border border-white bg-white/90 p-3.5 shadow-[0_16px_36px_-16px_rgba(15,23,42,0.28)] backdrop-blur-md md:block">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                  <SlidersHorizontal className="size-[18px]" strokeWidth={2.25} />
+                </span>
+                <div className="min-w-0 text-left">
+                  <div className="text-[13px] font-semibold leading-tight text-ink">Rekomendasi Adaptif</div>
+                  <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#DC2626]">STR · TOEFL · IPK</div>
+                </div>
+              </div>
+              <div className="mt-3 border-t border-line/80 pt-2.5 text-[11px] text-muted">
+                <span className="num font-semibold text-ink">{num(totalKuota)}</span> kuota siap disaring
+              </div>
+            </div>
+
+            {/* SearchBox + coba cepat */}
+            <div className="relative z-20 flex flex-col items-center px-4 pb-7 pt-[250px] sm:px-8 sm:pb-8 sm:pt-[330px]">
+              <div className="w-full max-w-2xl rounded-[22px] bg-white/70 p-1.5 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-md">
+                <SearchBox size="lg" version={dataVersion(meta)} />
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-1 gap-y-2 text-xs">
+                <span className="mr-1 font-medium text-muted">Coba cepat:</span>
+                {chips.map((c, i) => (
+                  <span key={c.href} className="inline-flex items-center">
+                    {i > 0 && <span aria-hidden className="mx-1.5 text-line">/</span>}
+                    <Link href={c.href} className="font-semibold text-ink underline-offset-4 transition-colors hover:text-[#DC2626] hover:underline">
+                      {c.label}
+                    </Link>
+                  </span>
+                ))}
               </div>
             </div>
           </div>
         </div>
 
-        {/* Strip Logo Instansi (seperti social proof bar di referensi) */}
+        {/* Marquee logo instansi: satu baris bergerak, tanpa teks, berhenti saat hover */}
         <div className="mx-auto mt-10 max-w-5xl">
-          <p className="text-center text-xs font-medium uppercase tracking-wider text-muted">
-            Instansi yang sudah merilis formasi ({num(ds.instansi.length)} dari {TOTAL_INSTANSI_TARGET})
-          </p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-8">
-            {ds.instansi.map((i) => (
-              <Link
-                key={i.slug}
-                href={`/instansi/${i.slug}`}
-                className="group inline-flex items-center gap-2 rounded-full px-2.5 py-1.5 text-xs font-medium text-muted transition-all duration-150 hover:bg-surface hover:text-ink"
-              >
-                <InstansiLogo nama={i.nama} logo={i.logo} singkatan={i.singkatan} size={24} className="transition-transform duration-150 group-hover:scale-105" />
-                <span>{i.singkatan}</span>
-              </Link>
-            ))}
-            <Link
-              href="/instansi"
-              className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink/40"
-            >
-              +{num(upcomingInstansi.length)} belum update →
-            </Link>
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Instansi yang sudah merilis formasi</p>
+          <div
+            className="group/marquee relative mt-5 overflow-hidden"
+            style={{
+              maskImage: "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)",
+              WebkitMaskImage: "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)",
+            }}
+          >
+            <div className="marquee flex w-max group-hover/marquee:[animation-play-state:paused]">
+              {[0, 1].map((half) => (
+                <div key={half} aria-hidden={half === 1 || undefined} className="flex shrink-0 items-center">
+                  {[...ds.instansi, ...ds.instansi].map((i, k) => (
+                    <Link
+                      key={`${i.slug}-${k}`}
+                      href={`/instansi/${i.slug}`}
+                      tabIndex={half === 1 || k >= ds.instansi.length ? -1 : undefined}
+                      title={i.nama}
+                      className="group mx-5 inline-flex size-14 shrink-0 items-center justify-center rounded-2xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface sm:mx-7"
+                    >
+                      <InstansiLogo
+                        nama={i.nama}
+                        logo={i.logo}
+                        singkatan={i.singkatan}
+                        size={40}
+                        className="opacity-70 grayscale transition-all duration-200 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. EDITORIAL STATEMENT + 3 BIG METRIC CARDS */}
-      <section className="container-page mt-20 sm:mt-24">
+      {/* 2. EDITORIAL STATEMENT + BENTO METRIK */}
+      <section className="container-page mt-24 sm:mt-32">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted">
-              Presisi Administrasi
-            </span>
-            <h2 className="mt-5 text-2xl font-semibold leading-snug tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[1.18]">
-              Formasi memastikan setiap pelamar{" "}
-              <span className="text-muted">hanya melihat lowongan yang benar-benar menerima ijazahnya,</span> tanpa risiko gugur{" "}
-              <span className="text-muted">karena beda ejaan prodi.</span>
+            <p className="text-[13px] font-semibold text-[#DC2626]">Presisi administrasi</p>
+            <h2 className="mt-3 text-[28px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[44px]">
+              Hanya lowongan yang benar-benar menerima ijazahmu.{" "}
+              <span className="text-[#94A3B8]">Tanpa risiko gugur karena beda ejaan prodi.</span>
             </h2>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {[
-            {
-              no: "01",
-              value: num(totalKuota),
-              label: "Total kuota terbuka",
-              sub: `Tersebar di ${num(totalRows)} formasi aktif`,
-              href: "/cari",
-            },
-            {
-              no: "02",
-              value: num(ds.prodi.length),
-              label: "Jurusan dipisah 1-to-1",
-              sub: "Persis sesuai teks resmi SSCASN BKN",
-              href: "/jurusan",
-            },
-            {
-              no: "03",
-              value: `${num(ds.instansi.length)}/${TOTAL_INSTANSI_TARGET}`,
-              label: "Instansi sudah merilis",
-              sub: "Otomatis sinkron setiap jam dari API BKN",
-              href: "/instansi",
-            },
-          ].map((m, idx) => (
-            <Reveal key={m.no} delay={idx * 90}>
-              <Link
-                href={m.href}
-                className="group block h-full rounded-2xl border border-line/80 bg-surface/60 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/25 hover:bg-white hover:shadow-[0_12px_30px_-18px_rgba(15,23,42,0.2)]"
-              >
-                <div className="num text-xs text-muted">{m.no}</div>
-                <div className="num mt-4 text-4xl font-semibold tracking-[-0.03em] text-ink transition-colors group-hover:text-[#B91C1C]">
-                  {m.value}
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-4">
+          {/* Kartu utama: kuota */}
+          <Reveal className="sm:col-span-2 sm:row-span-2">
+            <Link
+              href="/cari"
+              className="group relative flex h-full min-h-[280px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#0B0F19] p-7 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] sm:min-h-[380px] sm:p-9"
+            >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full opacity-70 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
+                style={{ background: "radial-gradient(circle, rgba(220,38,38,0.55) 0%, rgba(220,38,38,0) 65%)" }}
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-32 -left-16 size-[360px] rounded-full opacity-50 blur-3xl"
+                style={{ background: "radial-gradient(circle, rgba(99,102,241,0.35) 0%, rgba(99,102,241,0) 65%)" }}
+              />
+              <div className="relative flex items-start justify-between">
+                <span className="text-sm font-medium text-white/60">Total kuota terbuka</span>
+                <span className="inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-all duration-300 group-hover:bg-white group-hover:text-ink">
+                  <ArrowUpRight className="size-5" />
+                </span>
+              </div>
+              <div className="relative">
+                <CountUp
+                  value={totalKuota}
+                  className="block text-[64px] font-semibold leading-none tracking-[-0.05em] tabular-nums sm:text-[112px]"
+                />
+                <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/60">
+                  Tersebar di <span className="font-semibold text-white">{num(totalRows)} formasi aktif</span> dari{" "}
+                  {num(ds.instansi.length)} instansi. Langsung cari dari nama jurusan di ijazahmu.
+                </p>
+              </div>
+            </Link>
+          </Reveal>
+
+          {/* Kartu jurusan 1-to-1 */}
+          <Reveal delay={90}>
+            <Link
+              href="/jurusan"
+              className="group flex h-full flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-7 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] hover:bg-[#EFEFF2]"
+            >
+              <span className="text-sm font-medium text-muted">Jurusan dipisah 1-to-1</span>
+              <div className="mt-6">
+                <CountUp value={ds.prodi.length} className="block text-[52px] font-semibold leading-none tracking-[-0.045em] text-ink tabular-nums" />
+                <div className="mt-4 space-y-1 font-mono text-[11px] text-muted">
+                  <div className="flex items-center gap-2">
+                    <span className="size-1.5 rounded-full bg-emerald-500" /> S-1 Informatika
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="size-1.5 rounded-full bg-[#DC2626]" /> S-1 Teknik Informatika
+                  </div>
                 </div>
-                <div className="mt-2 text-sm font-medium text-ink">{m.label}</div>
-                <div className="mt-0.5 text-xs text-muted">{m.sub}</div>
-              </Link>
-            </Reveal>
-          ))}
+                <p className="mt-3 text-[13px] text-muted">Persis sesuai teks resmi SSCASN.</p>
+              </div>
+            </Link>
+          </Reveal>
+
+          {/* Kartu instansi + segmen progres */}
+          <Reveal delay={180}>
+            <Link
+              href="/instansi"
+              className="group flex h-full flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-7 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] hover:bg-[#EFEFF2]"
+            >
+              <span className="text-sm font-medium text-muted">Instansi sudah merilis</span>
+              <div className="mt-6">
+                <div className="flex items-baseline gap-1 text-ink">
+                  <CountUp value={ds.instansi.length} className="text-[52px] font-semibold leading-none tracking-[-0.045em] tabular-nums" />
+                  <span className="text-2xl font-semibold tracking-[-0.03em] text-[#94A3B8]">/{TOTAL_INSTANSI_TARGET}</span>
+                </div>
+                <div aria-hidden className="mt-4 flex gap-[3px]">
+                  {Array.from({ length: TOTAL_INSTANSI_TARGET }, (_, k) => (
+                    <span
+                      key={k}
+                      className={`h-5 flex-1 origin-bottom scale-y-0 rounded-full transition-transform duration-500 group-data-[shown=true]/reveal:scale-y-100 ${k < ds.instansi.length ? "bg-ink" : "bg-[#D9D9DE]"}`}
+                      style={{ transitionDelay: `${300 + k * 25}ms` }}
+                    />
+                  ))}
+                </div>
+                <p className="mt-3 text-[13px] text-muted">Sinkron otomatis tiap jam dari BKN.</p>
+              </div>
+            </Link>
+          </Reveal>
         </div>
       </section>
 
       {/* 3. JURUSAN TERBANYAK */}
-      <section className="container-page mt-16 sm:mt-20">
+      <section className="container-page mt-24 sm:mt-32">
         <Reveal>
-          <div className="rounded-3xl border border-line/80 bg-white p-6 sm:p-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="mx-auto max-w-5xl">
+            <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">Jurusan dengan kuota terbanyak</h2>
-                <p className="mt-1 text-sm text-muted">Total kuota dari formasi yang menyebut jurusan tersebut secara langsung.</p>
+                <p className="text-[13px] font-semibold text-[#DC2626]">Peringkat kuota</p>
+                <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.035em] text-ink sm:text-[36px]">Jurusan paling banyak dicari instansi.</h2>
               </div>
-              <Link href="/jurusan" className="text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
-                Semua {num(ds.prodi.length)} jurusan →
+              <Link href="/jurusan" className="group inline-flex items-center gap-1 text-[15px] font-medium text-[#DC2626]">
+                Semua {num(ds.prodi.length)} jurusan
+                <ChevronRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>
 
-            <ol className="mt-6 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
-              {topProdi.map((p, i) => (
-                <li key={p.slug} className="border-b border-line/70 last:border-b-0 sm:[&:nth-last-child(-n+2)]:border-b-0">
-                  <Link href={`/jurusan/${p.slug}`} className="group grid grid-cols-[24px_1fr_auto] items-center gap-x-3 py-3">
-                    <span className="num text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-medium text-ink transition-colors group-hover:text-[#B91C1C]">{titleCase(p.label)}</span>
-                      <Bar value={p.totalKuota} max={topProdi[0]?.totalKuota ?? 1} />
-                    </span>
-                    <span className="num text-sm font-semibold text-ink">{num(p.totalKuota)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <div className="mt-8 rounded-[28px] bg-[#F5F5F7] p-2 sm:p-3">
+              <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
+                {topProdi.map((p, i) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/jurusan/${p.slug}`}
+                      className="group grid grid-cols-[32px_1fr_auto] items-center gap-x-3 rounded-[20px] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-16px_rgba(15,23,42,0.25)]"
+                    >
+                      <span
+                        className={`inline-flex size-8 items-center justify-center rounded-full text-[12px] font-semibold tabular-nums ${i < 3 ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-[14px] font-medium text-ink">{titleCase(p.label)}</span>
+                        <span aria-hidden className="mt-2 block h-1 w-full overflow-hidden rounded-full bg-[#F0F0F3]">
+                          <span
+                            className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-[#DC2626]" : "bg-ink"}`}
+                            style={{ width: `${Math.max(3, (p.totalKuota / Math.max(1, topProdi[0]?.totalKuota ?? 1)) * 100)}%`, transitionDelay: `${200 + i * 60}ms` }}
+                          />
+                        </span>
+                      </span>
+                      <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{num(p.totalKuota)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
             {s1Wild && (
-              <Link href="/jurusan/semua-jurusan-s1" className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-medium text-ink hover:bg-line/50">
-                +<strong className="num">{num(s1Wild.totalKuota)}</strong> kuota terbuka untuk semua jurusan S-1 →
+              <Link href="/jurusan/semua-jurusan-s1" className="group mt-4 inline-flex items-center gap-1 text-[13px] text-muted transition-colors hover:text-ink">
+                Plus <span className="font-semibold text-ink tabular-nums">{num(s1Wild.totalKuota)}</span> kuota terbuka untuk semua jurusan S-1
+                <ChevronRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             )}
           </div>
         </Reveal>
       </section>
 
-      {/* 4. INSTANSI AKTIF & BELUM UPDATE */}
-      <section className="container-page mt-16 sm:mt-20">
+      {/* 4. INSTANSI */}
+      <section className="container-page mt-24 sm:mt-32">
         <Reveal>
-          <div className="rounded-3xl border border-line/80 bg-white p-6 sm:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-semibold tracking-[-0.02em] text-ink">Daftar instansi CASN 2026</h2>
-              <p className="mt-1 text-sm text-muted">
-                <strong className="font-medium text-ink">{num(ds.instansi.length)} dari {TOTAL_INSTANSI_TARGET}</strong> instansi sudah merilis formasi.{" "}
-                {upcomingInstansi.length > 0 && `${num(upcomingInstansi.length)} lainnya masih menunggu update BKN.`}
-              </p>
+          <div className="mx-auto max-w-5xl">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-[13px] font-semibold text-[#DC2626]">Instansi CASN 2026</p>
+                <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.035em] text-ink sm:text-[36px]">
+                  {num(ds.instansi.length)} dari {TOTAL_INSTANSI_TARGET} instansi sudah buka.
+                </h2>
+              </div>
+              <Link href="/instansi" className="group inline-flex items-center gap-1 text-[15px] font-medium text-[#DC2626]">
+                Direktori instansi
+                <ChevronRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
             </div>
-            <Link
-              href="/instansi"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-4 text-xs font-medium text-ink transition-colors hover:border-ink/40"
-            >
-              Direktori {TOTAL_INSTANSI_TARGET} instansi →
-            </Link>
-          </div>
 
-          <div className="mt-6 flex h-2.5 w-full gap-[2px] overflow-hidden rounded-full bg-surface" aria-hidden>
-            {ds.instansi.map((i, idx) => (
-              <div
-                key={i.slug}
-                title={`${i.nama}: ${num(i.totalKuota)}`}
-                className="h-full"
-                style={{ width: `${(i.totalKuota / Math.max(1, totalKuota)) * 100}%`, background: SHADES[idx % SHADES.length] }}
-              />
-            ))}
-          </div>
-
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-line text-left text-xs text-muted">
-                  <th scope="col" className="pb-2.5 font-normal">Instansi</th>
-                  <th scope="col" className="hidden pb-2.5 text-right font-normal sm:table-cell">Porsi</th>
-                  <th scope="col" className="hidden pb-2.5 text-right font-normal sm:table-cell">Formasi</th>
-                  <th scope="col" className="pb-2.5 text-right font-normal">Kuota</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line/70">
+            <div className="mt-8 rounded-[28px] bg-[#F5F5F7] p-3 sm:p-8">
+              {/* Bar komposisi kuota */}
+              <div className="flex items-baseline justify-between px-2 pt-2 text-[13px] text-muted sm:px-0 sm:pt-0">
+                <span>Komposisi kuota</span>
+                <span>
+                  <span className="font-semibold text-ink tabular-nums">{num(totalKuota)}</span> total
+                </span>
+              </div>
+              <div className="mt-3 flex h-3 w-full gap-[3px] px-2 sm:px-0" aria-hidden>
                 {ds.instansi.map((i, idx) => (
-                  <tr key={i.slug} className="group">
-                    <td className="w-full max-w-0 py-3 pr-3">
-                      <Link href={`/instansi/${i.slug}`} className="flex min-w-0 items-center gap-3">
-                        <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: SHADES[idx % SHADES.length] }} />
-                        <InstansiLogo nama={i.nama} logo={i.logo} singkatan={i.singkatan} size={28} />
-                        <span className="min-w-0 truncate font-medium text-ink transition-colors group-hover:text-[#B91C1C]">{i.nama}</span>
-                      </Link>
-                    </td>
-                    <td className="num hidden py-3 text-right text-muted sm:table-cell">{pct(i.totalKuota, totalKuota)}</td>
-                    <td className="num hidden py-3 pl-6 text-right text-muted sm:table-cell">{num(i.totalFormasi)}</td>
-                    <td className="num py-3 pl-6 text-right font-semibold text-ink">{num(i.totalKuota)}</td>
-                  </tr>
+                  <div
+                    key={i.slug}
+                    title={`${i.nama}: ${num(i.totalKuota)}`}
+                    className="h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100"
+                    style={{
+                      width: `${(i.totalKuota / Math.max(1, totalKuota)) * 100}%`,
+                      background: SHADES[idx % SHADES.length],
+                      transitionDelay: `${200 + idx * 70}ms`,
+                    }}
+                  />
                 ))}
-              </tbody>
-            </table>
-          </div>
+              </div>
 
-          {upcomingInstansi.length > 0 && (
-            <details className="mt-6 rounded-2xl border border-dashed border-line bg-surface/50 p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-ink">
-                <span>{num(upcomingInstansi.length)} instansi belum update di SSCASN</span>
-                <span className="text-xs text-muted">Lihat daftar</span>
-              </summary>
-              <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {upcomingInstansi.map((u) => (
-                  <li key={u.slug} className="flex items-center justify-between gap-2.5 rounded-xl border border-line/70 bg-white px-3 py-2">
-                    <span className="flex min-w-0 items-center gap-2.5">
-                      <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={24} className="opacity-80" />
-                      <span className="truncate text-xs font-medium text-ink" title={u.nama}>
-                        {u.nama}
+              {/* Daftar instansi */}
+              <ul className="mt-6 overflow-hidden rounded-[20px] bg-white">
+                {ds.instansi.map((i, idx) => (
+                  <li key={i.slug} className="border-b border-[#F0F0F3] last:border-b-0">
+                    <Link
+                      href={`/instansi/${i.slug}`}
+                      className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-4 py-3.5 transition-colors duration-200 hover:bg-[#FAFAFB] sm:grid-cols-[auto_1fr_80px_80px_96px] sm:px-6"
+                    >
+                      <span className="relative">
+                        <InstansiLogo nama={i.nama} logo={i.logo} singkatan={i.singkatan} size={36} className="transition-transform duration-300 group-hover:scale-105" />
+                        <span aria-hidden className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full ring-2 ring-white" style={{ background: SHADES[idx % SHADES.length] }} />
                       </span>
-                    </span>
-                    <span className="shrink-0 rounded-full bg-surface px-2 py-0.5 text-[10px] font-medium text-muted">Menunggu</span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-[14px] font-medium text-ink">{i.nama}</span>
+                        <span className="block text-[12px] text-muted sm:hidden">
+                          {pct(i.totalKuota, totalKuota)} · {num(i.totalFormasi)} formasi
+                        </span>
+                      </span>
+                      <span className="hidden text-right text-[13px] text-muted tabular-nums sm:block">{pct(i.totalKuota, totalKuota)}</span>
+                      <span className="hidden text-right text-[13px] text-muted tabular-nums sm:block">{num(i.totalFormasi)} formasi</span>
+                      <span className="inline-flex items-center justify-end gap-1 text-[15px] font-semibold tracking-[-0.02em] text-ink tabular-nums">
+                        {num(i.totalKuota)}
+                        <ChevronRight className="size-4 text-[#C7C7CC] transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-ink" />
+                      </span>
+                    </Link>
                   </li>
                 ))}
               </ul>
-            </details>
-          )}
+
+              {upcomingInstansi.length > 0 && (
+                <details className="group/up mt-3 rounded-[20px] bg-white px-4 py-3.5 sm:px-6">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-medium text-ink">
+                    <span className="flex items-center gap-3">
+                      <span className="flex -space-x-2">
+                        {upcomingInstansi.slice(0, 4).map((u) => (
+                          <span key={u.slug} className="rounded-full bg-white ring-2 ring-white">
+                            <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={24} className="opacity-60 grayscale" />
+                          </span>
+                        ))}
+                      </span>
+                      {num(upcomingInstansi.length)} instansi menunggu update BKN
+                    </span>
+                    <ChevronDown className="size-4 text-muted transition-transform duration-300 group-open/up:rotate-180" />
+                  </summary>
+                  <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-[#F0F0F3] pt-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {upcomingInstansi.map((u) => (
+                      <li key={u.slug} className="flex min-w-0 items-center gap-2.5">
+                        <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={22} className="opacity-60 grayscale" />
+                        <span className="truncate text-[13px] text-muted" title={u.nama}>
+                          {u.nama}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
           </div>
         </Reveal>
       </section>

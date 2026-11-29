@@ -3,9 +3,54 @@ import { num } from "@/lib/format";
 
 export type RankItem = { key: string; href?: string; label: string; value: number; sub?: string };
 
-/** Daftar peringkat bergaya dashboard: label, bar merah tipis, angka di kanan. */
-export function RankList({ items, max, rank = true, unit }: { items: RankItem[]; max?: number; rank?: boolean; unit?: string }) {
+/**
+ * Daftar peringkat bergaya dashboard: label, bar tipis, angka di kanan.
+ * inset: baris berpadding untuk dipakai di dalam <Panel> (kartu putih).
+ */
+export function RankList({ items, max, rank = true, unit, inset = false, start = 0 }: { items: RankItem[]; max?: number; rank?: boolean; unit?: string; inset?: boolean; start?: number }) {
   const top = max ?? Math.max(1, ...items.map((i) => i.value));
+  if (inset) {
+    return (
+      <ol>
+        {items.map((it, i) => {
+          const n = start + i;
+          const body = (
+            <>
+              {rank && (
+                <span
+                  className={`inline-flex size-[26px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${n < 3 ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                >
+                  {n + 1}
+                </span>
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">{it.label}</span>
+                <span aria-hidden className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[#F0F0F3]">
+                  <span className={`block h-full rounded-full ${rank && n < 3 ? "bg-[#DC2626]" : "bg-ink/80"}`} style={{ width: `${Math.max(1.5, (it.value / top) * 100)}%` }} />
+                </span>
+              </span>
+              <span className="shrink-0 text-right leading-tight">
+                <span className="block text-[13px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{num(it.value)}</span>
+                {(it.sub || unit) && <span className="block text-[11px] text-muted tabular-nums">{it.sub ?? unit}</span>}
+              </span>
+            </>
+          );
+          const cls = "group flex h-14 items-center gap-3 px-4 transition-colors hover:bg-[#FAFAFB]";
+          return (
+            <li key={it.key} className="border-b border-[#F5F5F7] last:border-b-0">
+              {it.href ? (
+                <Link href={it.href} className={cls}>
+                  {body}
+                </Link>
+              ) : (
+                <div className={cls}>{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    );
+  }
   return (
     <ol className="border-t border-line">
       {items.map((it, i) => {
