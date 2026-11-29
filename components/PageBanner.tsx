@@ -30,7 +30,7 @@ type Props = {
 /** Banner halaman yang selaras dengan hero beranda: mesh pastel, potret dalam arch, kartu UI mengambang. */
 export function PageBanner({ eyebrow, title, desc, children, card, card2, mobileStats, titleId }: Props) {
   return (
-    <section className="relative rounded-[24px] border border-line/80 shadow-[0_30px_70px_-34px_rgba(15,23,42,0.28)] sm:rounded-[32px]">
+    <section className="relative z-30 rounded-[24px] border border-line/80 shadow-[0_30px_70px_-34px_rgba(15,23,42,0.28)] sm:rounded-[32px]">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] sm:rounded-[32px]">
         <div
           className="absolute inset-0"
