@@ -19,7 +19,13 @@
     { "nama": "Kementerian Imigrasi dan Pemasyarakatan", "aliases": ["Kementerian Imigrasi dan Pemasyarakatan"] },
     { "nama": "Kementerian Hak Asasi Manusia", "aliases": ["Kementerian Hak Asasi Manusia"] },
     { "nama": "Badan Intelijen Negara", "aliases": ["Badan Intelijen Negara"] },
-    { "nama": "Kementerian Kependudukan dan Pembangunan Keluarga", "aliases": ["Kementerian Kependudukan dan Pembangunan Keluarga"] },
+    {
+      "nama": "Kementerian Kependudukan dan Pembangunan Keluarga",
+      "aliases": [
+        "Kementerian Kependudukan dan Pembangunan Keluarga",
+        "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional"
+      ]
+    },
     { "nama": "Kementerian Luar Negeri", "aliases": ["Kementerian Luar Negeri"] },
     { "nama": "Kementerian Keuangan", "aliases": ["Kementerian Keuangan"] },
     { "nama": "Kementerian Pertanian", "aliases": ["Kementerian Pertanian"] },

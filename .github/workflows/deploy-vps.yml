@@ -52,6 +52,7 @@ jobs:
             cd "$HOME/formasi"
             git pull --ff-only origin main
             pnpm install --frozen-lockfile
+            pnpm sync -- --force || echo "⚠️ Sync saat deploy gagal, lanjut pakai data terakhir"
             NODE_OPTIONS="--max-old-space-size=1024" pnpm build
             pm2 restart formasi
             sleep 2

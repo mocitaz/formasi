@@ -276,9 +276,14 @@ export function monogram(nama: string): string {
   return words.map((w) => w[0]).join("").slice(0, 4) || nama.slice(0, 2).toUpperCase();
 }
 
+const LOGO_MAP_LOWER = new Map(Object.entries(LOGO_MAP.instansi).map(([k, v]) => [k.trim().toLowerCase(), v]));
+const LOGO_OVERRIDES_LOWER = new Map(Object.entries(LOGO_OVERRIDES).map(([k, v]) => [k.trim().toLowerCase(), v]));
+
 export function instansiInfo(nama: string): { slug: string; singkatan: string; logoSource: string | null } {
-  const entry = LOGO_MAP.instansi[nama];
-  const override = LOGO_OVERRIDES[nama];
+  const key = nama.trim().toLowerCase();
+  const baseKey = key.includes("/") ? key.split("/")[0].trim() : key;
+  const entry = LOGO_MAP.instansi[nama] ?? LOGO_MAP_LOWER.get(key) ?? LOGO_MAP_LOWER.get(baseKey);
+  const override = LOGO_OVERRIDES[nama] ?? LOGO_OVERRIDES_LOWER.get(key) ?? LOGO_OVERRIDES_LOWER.get(baseKey);
   const logoSource = override ?? (entry?.file ? LOGO_MAP.baseUrl + entry.file : null);
   return { slug: slugify(nama), singkatan: entry?.singkatan ?? monogram(nama), logoSource };
 }
