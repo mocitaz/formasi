@@ -5,8 +5,7 @@
  * Keluar dengan kode 1 bila ada selisih.
  */
 import { existsSync } from "node:fs";
-import { DEFAULT_SOURCE, eventFilterFromEnv, fetchSource, filterEvents } from "@/lib/sync/run";
-import { SourceResponseSchema } from "@/lib/schema";
+import { DEFAULT_SOURCE, eventFilterFromEnv, fetchFormasiRows, filterEvents } from "@/lib/sync/run";
 
 for (const f of [".env.local", ".env"]) {
   if (existsSync(f)) {
@@ -22,6 +21,28 @@ type SiteRow = { id: string; jumlah: number; event: { nama: string } };
 
 const fmt = (n: number) => n.toLocaleString("id-ID");
 
+async function fetchAllSite(site: string): Promise<{ total: number; totalKuota: number; checkedAt: string | null; data: SiteRow[] }> {
+  const limit = 5000;
+  let offset = 0;
+  let total = 0;
+  let totalKuota = 0;
+  let checkedAt: string | null = null;
+  const all: SiteRow[] = [];
+  const t = Date.now();
+  while (true) {
+    const res = await fetch(`${site}/api/formasi?limit=${limit}&offset=${offset}&t=${t}`, { headers: { "Cache-Control": "no-cache" } });
+    if (!res.ok) throw new Error(`Situs mengembalikan HTTP ${res.status}`);
+    const json = (await res.json()) as { total: number; totalKuota: number; checkedAt: string | null; data: SiteRow[] };
+    total = json.total;
+    totalKuota = json.totalKuota;
+    checkedAt = json.checkedAt;
+    all.push(...json.data);
+    if (json.data.length < limit || all.length >= total) break;
+    offset += limit;
+  }
+  return { total, totalKuota, checkedAt, data: all };
+}
+
 async function main() {
   const siteArg = process.argv.find((a) => a.startsWith("--site="))?.slice(7).trim();
   const site = (siteArg || process.env.NEXT_PUBLIC_SITE_URL?.trim() || "").replace(/\/+$/, "");
@@ -33,14 +54,12 @@ async function main() {
   console.log(`Situs  : ${site}`);
   console.log(`Event  : ${filter.join(", ")}\n`);
 
-  const [srcJson, siteRes] = await Promise.all([
-    fetchSource(source, (m) => console.log(m)),
-    fetch(`${site}/api/formasi?limit=5000&t=${Date.now()}`, { headers: { "Cache-Control": "no-cache" } }),
+  const [rawSrc, siteJson] = await Promise.all([
+    fetchFormasiRows(source, filter, (m) => console.log(m)),
+    fetchAllSite(site),
   ]);
-  if (!siteRes.ok) throw new Error(`Situs mengembalikan HTTP ${siteRes.status}`);
-  const siteJson = (await siteRes.json()) as { total: number; totalKuota: number; checkedAt: string | null; data: SiteRow[] };
 
-  const src = filterEvents(SourceResponseSchema.parse(srcJson).data, filter).kept;
+  const src = filterEvents(rawSrc, filter).kept;
   const srcById = new Map(src.map((r) => [r.id, r.jumlah]));
   const siteById = new Map(siteJson.data.map((r) => [r.id, r.jumlah]));
 

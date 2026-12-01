@@ -51,6 +51,18 @@ export const FormasiRawSchema = z.object({
   persyaratan: z.array(PersyaratanRawSchema).nullable().optional().transform((v) => v ?? []),
 });
 
+export const EventItemSchema = z.object({
+  event_id: z.string().min(1),
+  nama_event: z.string().min(1),
+});
+
+export const EventResponseSchema = z.object({
+  status: z.union([z.number(), z.string()]).optional(),
+  error: z.literal(false),
+  message: z.string().optional(),
+  data: z.array(EventItemSchema),
+});
+
 export const SourceResponseSchema = z.object({
   status: z.union([z.number(), z.string()]).optional(),
   error: z.literal(false),
@@ -58,4 +70,5 @@ export const SourceResponseSchema = z.object({
   data: z.array(FormasiRawSchema),
 });
 
+export type EventItem = z.infer<typeof EventItemSchema>;
 export type FormasiRaw = z.infer<typeof FormasiRawSchema>;

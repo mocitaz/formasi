@@ -3,7 +3,7 @@ import { gzipSync } from "node:zlib";
 import catalogJson from "@/data/instansi-2026.json";
 import { aggregateInstansi, aggregateJabatan, aggregateLokasi, aggregateProdi, aggregateWildcard } from "../aggregate";
 import { instansiInfo, normalizeFormasi } from "../normalize";
-import { SourceResponseSchema, type FormasiRaw } from "../schema";
+import { EventResponseSchema, SourceResponseSchema, type EventItem, type FormasiRaw } from "../schema";
 import { buildSearchIndex } from "../search-index";
 import { readBuffer, readJSON, storageMode, write, writeJSON } from "../storage";
 import type { Change, Formasi, Meta, QaReport, SnapshotFile, SyncLogEntry } from "../types";
@@ -51,12 +51,16 @@ type Logger = (msg: string) => void;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export async function fetchSource(url: string, log: Logger): Promise<unknown> {
+export function fetchSource(url: string, log: Logger): Promise<unknown> {
+  return fetchJsonWithRetry(url, log);
+}
+
+async function fetchJsonWithRetry(url: string, log: Logger): Promise<unknown> {
   const backoff = [2000, 4000, 8000];
   let lastErr: unknown;
   for (let attempt = 0; attempt <= backoff.length; attempt++) {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 25_000);
+    const timer = setTimeout(() => ctrl.abort(), 60_000);
     try {
       const res = await fetch(url, {
         headers: { "Accept-Encoding": "gzip", Accept: "application/json", "User-Agent": USER_AGENT },
@@ -74,6 +78,65 @@ export async function fetchSource(url: string, log: Logger): Promise<unknown> {
     }
   }
   throw new Error(`Gagal fetch sumber setelah ${backoff.length + 1} percobaan: ${(lastErr as Error)?.message}`);
+}
+
+/** Turunkan URL daftar event (/portal/api/event) dari URL dasar /portal/api/spf. */
+export function resolveEventUrl(source: string): string {
+  const clean = source.replace(/\/+$/, "");
+  if (/\/spf$/i.test(clean)) return clean.replace(/\/spf$/i, "/event");
+  return "https://api-rekrutmen.bkn.go.id/portal/api/event";
+}
+
+/** Pilih event yang cocok dengan EVENT_FILTER (nama_event atau event_id, case-insensitive). */
+export function selectMatchingEvents(events: EventItem[], allow: string[]): EventItem[] {
+  const set = new Set(allow.map((a) => a.trim().toLowerCase()));
+  return events.filter((e) => set.has(e.nama_event.trim().toLowerCase()) || set.has(e.event_id.trim().toLowerCase()));
+}
+
+/**
+ * Ambil data formasi dari BKN:
+ * - Bila `source` adalah endpoint dasar `/spf` (tanpa event_id), ambil daftar event dari `/event`
+ *   lalu tarik `/spf/{event_id}` untuk setiap event yang cocok dengan `eventFilter`.
+ * - Bila `source` sudah mengarah ke URL spesifik (mis. `/spf/{event_id}`), langsung fetch.
+ */
+export async function fetchFormasiRows(source: string, eventFilter: string[], log: Logger): Promise<FormasiRaw[]> {
+  const clean = source.replace(/\/+$/, "");
+  if (/\/spf$/i.test(clean)) {
+    const eventUrl = resolveEventUrl(clean);
+    log(`  ambil daftar event: ${eventUrl}`);
+    const evJson = await fetchSource(eventUrl, log);
+    const evParsed = EventResponseSchema.safeParse(evJson);
+    if (!evParsed.success) {
+      const issue = evParsed.error.issues[0];
+      throw new Error(`Validasi daftar event gagal: ${issue?.path.join(".")} ${issue?.message}`);
+    }
+    const matched = selectMatchingEvents(evParsed.data.data, eventFilter);
+    if (!matched.length) {
+      const avail = evParsed.data.data.map((e) => `${e.nama_event} (${e.event_id})`).join(", ");
+      throw new Error(`Tidak ada event yang cocok dengan [${eventFilter.join(", ")}]. Tersedia: ${avail || "-"}`);
+    }
+    const out: FormasiRaw[] = [];
+    for (const ev of matched) {
+      const url = `${clean}/${encodeURIComponent(ev.event_id)}`;
+      log(`  ambil formasi event "${ev.nama_event}" (${ev.event_id})...`);
+      const json = await fetchSource(url, log);
+      const parsed = SourceResponseSchema.safeParse(json);
+      if (!parsed.success) {
+        const issue = parsed.error.issues[0];
+        throw new Error(`Validasi Zod gagal (${ev.event_id}): ${issue?.path.join(".")} ${issue?.message}`);
+      }
+      out.push(...parsed.data.data);
+    }
+    return out;
+  }
+
+  const json = await fetchSource(source, log);
+  const parsed = SourceResponseSchema.safeParse(json);
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    throw new Error(`Validasi Zod gagal: ${issue?.path.join(".")} ${issue?.message}`);
+  }
+  return parsed.data.data;
 }
 
 function stableStringify(v: unknown): string {
@@ -280,23 +343,17 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
     return { ok: false, changed: false, meta, diff: null, qa: null, error, revalidated: null };
   };
 
-  // 1. Fetch + validasi
+  // 1. Fetch + validasi (mendukung endpoint 2-tahap BKN: /event -> /spf/{event_id})
+  const eventFilter = eventFilterFromEnv();
   let rows: FormasiRaw[];
   try {
-    const json = await fetchSource(source, log);
-    const parsed = SourceResponseSchema.safeParse(json);
-    if (!parsed.success) {
-      const issue = parsed.error.issues[0];
-      return fail(`Validasi Zod gagal: ${issue?.path.join(".")} ${issue?.message}`);
-    }
-    rows = parsed.data.data;
+    rows = await fetchFormasiRows(source, eventFilter, log);
   } catch (e) {
     return fail((e as Error).message);
   }
   log(`  diterima ${rows.length} baris dari sumber`);
 
   // Hanya event yang diizinkan; event lain dibuang sebelum apa pun disimpan.
-  const eventFilter = eventFilterFromEnv();
   const { kept, dropped } = filterEvents(rows, eventFilter);
   rows = kept;
   log(`  filter event [${eventFilter.join(", ")}]: ${rows.length} baris disimpan`);
