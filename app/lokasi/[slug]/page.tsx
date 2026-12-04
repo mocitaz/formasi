@@ -18,7 +18,7 @@ export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  return (await getDataset()).lokasi.filter((l) => l.tipe !== "unit").map((l) => ({ slug: l.slug }));
+  return (await getDataset()).lokasi.filter((l) => l.tipe !== "unit").slice(0, 40).map((l) => ({ slug: l.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };

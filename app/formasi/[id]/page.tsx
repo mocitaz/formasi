@@ -22,7 +22,7 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const ds = await getDataset();
-  return [...ds.list].sort((a, b) => b.jumlah - a.jumlah).slice(0, 500).map((f) => ({ id: f.id }));
+  return [...ds.list].sort((a, b) => b.jumlah - a.jumlah).slice(0, 50).map((f) => ({ id: f.id }));
 }
 
 type Props = { params: Promise<{ id: string }> };

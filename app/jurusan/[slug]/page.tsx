@@ -21,7 +21,8 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const ds = await getDataset();
-  return [...ds.prodi.map((p) => ({ slug: p.slug })), ...ds.wildcard.map((w) => ({ slug: wildcardSlug(w.jenjang) }))];
+  const topProdi = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 100);
+  return [...topProdi.map((p) => ({ slug: p.slug })), ...ds.wildcard.map((w) => ({ slug: wildcardSlug(w.jenjang) }))];
 }
 
 type Props = { params: Promise<{ slug: string }> };

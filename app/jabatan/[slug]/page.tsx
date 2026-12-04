@@ -12,7 +12,7 @@ export const revalidate = 3600;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  return (await getDataset()).jabatan.map((j) => ({ slug: j.slug }));
+  return (await getDataset()).jabatan.slice(0, 50).map((j) => ({ slug: j.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
