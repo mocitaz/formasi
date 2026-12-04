@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { INITIAL_PROFILE, detectAdaptiveQuestions, recommendFormasi, type UserProfile } from "@/lib/recommend";
-import { extractSyaratRec } from "@/lib/syarat";
+import { extractAngkaSyarat, extractSyaratRec, formatTinggiCompact, formatTinggiDetail } from "@/lib/syarat";
 import type { SearchIndexFile } from "@/lib/search-config";
 import { createFixtureSearchIndex } from "./fixtures";
 
@@ -25,6 +25,26 @@ describe("ekstraksi syarat presisi", () => {
     expect(r.wajib).toEqual(["toefl-550"]);
     expect(r.opsional).toEqual(expect.arrayContaining(["bela-diri", "pelaut-keterampilan"]));
     expect(r.opsional).not.toContain("bst");
+  });
+
+  it("mengekstrak angka IPK minimal dan tinggi badan minimal (pria/wanita & umum)", () => {
+    const a = extractAngkaSyarat(
+      [
+        { nama: "Transkrip nilai dengan IPK minimal 3,25 pada skala 4,00", khusus: null },
+        { nama: "Surat keterangan sehat mencantumkan tinggi badan minimal pria 165 cm dan wanita 160 cm", khusus: null },
+        { nama: "IPK minimal 3,75 khusus cumlaude", khusus: "LULUSAN TERBAIK" },
+      ],
+      "UMUM",
+    );
+    expect(a.ipkMin).toBe(3.25);
+    expect(a.tinggiPria).toBe(165);
+    expect(a.tinggiWanita).toBe(160);
+    expect(formatTinggiCompact(a)).toBe("165/160 cm");
+    expect(formatTinggiDetail(a)).toBe("Pria ≥ 165 cm · Wanita ≥ 160 cm");
+
+    const b = extractAngkaSyarat([{ nama: "Tinggi badan minimal 163 cm", khusus: null }], "UMUM");
+    expect(b.tinggiUmum).toBe(163);
+    expect(formatTinggiCompact(b)).toBe("163 cm");
   });
 });
 

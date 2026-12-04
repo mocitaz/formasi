@@ -53,6 +53,8 @@ export type FormasiLite = {
   rq: string[]; // tag syarat kritis (toefl/bahasa, tinggi-badan, belum-menikah, buta-warna, bela-diri, dll.)
   rw?: string[]; // syarat WAJIB presisi untuk rekomendasi (lihat REC_SYARAT di lib/syarat.ts)
   ro?: string[]; // syarat OPSIONAL / nilai tambah
+  ipk?: number | null; // IPK minimal yang diekstrak dari persyaratan (mis. 3.0)
+  tb?: string | null; // tinggi badan minimal ringkas (mis. "165/160 cm" atau "165 cm")
   jd: string; // ringkasan uraian tugas lowercase untuk pencarian
   fs: string; // firstSeen
 };

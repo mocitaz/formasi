@@ -14,7 +14,7 @@ import { getDataset } from "@/lib/data";
 import { gajiRange, jenjangLabel, num, tanggal, usiaRange } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
-import { cleanDocText, extractSyaratKritis } from "@/lib/syarat";
+import { cleanDocText, extractAngkaSyarat, extractSyaratKritis, formatIpk, formatTinggiDetail } from "@/lib/syarat";
 import type { Formasi } from "@/lib/types";
 
 export const revalidate = 3600;
@@ -105,6 +105,10 @@ export default async function FormasiPage({ params }: Props) {
   const opsional = f.persyaratan.filter((p) => !p.wajib);
 
   const docs = [...wajib, ...opsional];
+  const scopedDocs = docs.filter((p) => p.scope === "jabatan" || p.scope === "lokasi");
+  const generalDocs = docs.filter((p) => !p.scope);
+  const angkaSyarat = extractAngkaSyarat(docs, f.jenisFormasi);
+  const tinggiDetail = formatTinggiDetail(angkaSyarat);
   const PRODI_SHOWN = 12;
   const lokasi = lokasiLabel(f.lokasi.nama, f.instansi.nama);
   // "SLTA Sederajat" sudah tercakup kalimat "semua jurusan SMA/SLTA"; jangan ditulis dua kali.
@@ -247,9 +251,19 @@ export default async function FormasiPage({ params }: Props) {
             </Panel>
 
             <Panel title="Dokumen persyaratan" aside={`${wajib.length} wajib${opsional.length ? ` · ${opsional.length} opsional` : ""}`}>
-              {tags.length > 0 && (
+              {(tags.length > 0 || angkaSyarat.ipkMin !== null || tinggiDetail) && (
                 <div className="flex flex-wrap items-center gap-1.5 border-b border-[#F0F0F3] px-4 py-3 sm:px-5" aria-label="Ringkasan syarat kritis">
                   <AlertTriangle aria-hidden className="size-3.5 text-amber-600" />
+                  {angkaSyarat.ipkMin !== null && (
+                    <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 text-[11.5px] font-semibold text-indigo-800 tabular-nums">
+                      IPK ≥ {formatIpk(angkaSyarat.ipkMin)}
+                    </span>
+                  )}
+                  {tinggiDetail && (
+                    <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11.5px] font-semibold text-amber-900 tabular-nums">
+                      Tinggi: {tinggiDetail}
+                    </span>
+                  )}
                   {tags.map((t) => (
                     <span key={t.id} className={`rounded-md px-1.5 py-0.5 text-[11.5px] font-medium ${t.tone === "warn" ? "bg-amber-50 text-amber-800" : "bg-[#F5F5F7] text-muted"}`}>
                       {t.label}
@@ -257,32 +271,104 @@ export default async function FormasiPage({ params }: Props) {
                   ))}
                 </div>
               )}
-              <ol>
-                {docs.map((p, i) => {
-                  const text = cleanDocText(p.nama);
-                  return (
-                    <li key={i} className="border-b border-[#F5F5F7] last:border-b-0">
-                      <details className="group/doc">
-                        <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
-                          <span
-                            className={`mt-px inline-flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
-                          >
-                            {i + 1}
-                          </span>
-                          <span className="min-w-0 flex-1 text-ink">
-                            <span className="line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
-                            {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
-                          </span>
-                          <span className={`shrink-0 pt-px text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
-                            {p.wajib ? "Wajib" : "Opsional"}
-                          </span>
-                        </summary>
-                      </details>
-                    </li>
-                  );
-                })}
-                {!docs.length && <li className="px-5 py-4 text-[13px] text-muted">Tidak dicantumkan.</li>}
-              </ol>
+              {scopedDocs.length > 0 ? (
+                <div>
+                  <div className="flex items-center justify-between border-b border-red-100 bg-red-50/60 px-4 py-2 text-[11.5px] font-semibold text-[#B91C1C] sm:px-5">
+                    <span>Syarat khusus jabatan / lokasi ini</span>
+                    <span className="tabular-nums">{scopedDocs.length} dokumen</span>
+                  </div>
+                  <ol>
+                    {scopedDocs.map((p, i) => {
+                      const text = cleanDocText(p.nama);
+                      return (
+                        <li key={`s-${i}`} className="border-b border-[#F5F5F7] bg-red-50/20 last:border-b-0">
+                          <details className="group/doc">
+                            <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-[13px] transition-colors hover:bg-red-50/40 sm:px-5">
+                              <span
+                                className={`mt-px inline-flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                              >
+                                {i + 1}
+                              </span>
+                              <span className="min-w-0 flex-1 text-ink">
+                                <span className="line-clamp-1 font-medium group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
+                                <span className="mt-1 flex flex-wrap items-center gap-1.5">
+                                  <span className="rounded bg-red-100/80 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#B91C1C]">
+                                    {p.scope === "lokasi" ? "Khusus lokasi ini" : "Khusus jabatan ini"}
+                                  </span>
+                                  {p.khusus && <span className="text-[11.5px] text-muted">Formasi {titleCase(p.khusus)}</span>}
+                                </span>
+                              </span>
+                              <span className={`shrink-0 pt-px text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                                {p.wajib ? "Wajib" : "Opsional"}
+                              </span>
+                            </summary>
+                          </details>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                  {generalDocs.length > 0 && (
+                    <>
+                      <div className="flex items-center justify-between border-y border-[#F0F0F3] bg-[#FAFAFB] px-4 py-2 text-[11.5px] font-semibold text-muted sm:px-5">
+                        <span>Dokumen umum instansi</span>
+                        <span className="tabular-nums">{generalDocs.length} dokumen</span>
+                      </div>
+                      <ol>
+                        {generalDocs.map((p, i) => {
+                          const text = cleanDocText(p.nama);
+                          return (
+                            <li key={`g-${i}`} className="border-b border-[#F5F5F7] last:border-b-0">
+                              <details className="group/doc">
+                                <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
+                                  <span
+                                    className={`mt-px inline-flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-ink text-white" : "bg-[#F5F5F7] text-muted"}`}
+                                  >
+                                    {scopedDocs.length + i + 1}
+                                  </span>
+                                  <span className="min-w-0 flex-1 text-ink">
+                                    <span className="line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
+                                    {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
+                                  </span>
+                                  <span className={`shrink-0 pt-px text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                                    {p.wajib ? "Wajib" : "Opsional"}
+                                  </span>
+                                </summary>
+                              </details>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <ol>
+                  {docs.map((p, i) => {
+                    const text = cleanDocText(p.nama);
+                    return (
+                      <li key={i} className="border-b border-[#F5F5F7] last:border-b-0">
+                        <details className="group/doc">
+                          <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
+                            <span
+                              className={`mt-px inline-flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                            >
+                              {i + 1}
+                            </span>
+                            <span className="min-w-0 flex-1 text-ink">
+                              <span className="line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
+                              {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
+                            </span>
+                            <span className={`shrink-0 pt-px text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                              {p.wajib ? "Wajib" : "Opsional"}
+                            </span>
+                          </summary>
+                        </details>
+                      </li>
+                    );
+                  })}
+                  {!docs.length && <li className="px-5 py-4 text-[13px] text-muted">Tidak dicantumkan.</li>}
+                </ol>
+              )}
             </Panel>
 
             {f.jobdesc && (
@@ -309,6 +395,8 @@ export default async function FormasiPage({ params }: Props) {
                 <dl>
                   {(
                     [
+                      ...(angkaSyarat.ipkMin !== null ? ([["IPK minimal", <span key="ipk" className="font-semibold text-indigo-700 tabular-nums">≥ {formatIpk(angkaSyarat.ipkMin)}</span>]] as [string, React.ReactNode][]) : []),
+                      ...(tinggiDetail ? ([["Tinggi badan", <span key="tb" className="font-semibold text-amber-800 tabular-nums">{tinggiDetail}</span>]] as [string, React.ReactNode][]) : []),
                       ["Butuh STR", f.butuhStr ? <span className="text-amber-700">Ya, wajib STR</span> : "Tidak dicantumkan"],
                       ["Ramah disabilitas", ramah ? <span className="text-emerald-700">Ya</span> : f.disabilitas === false ? "Tidak" : "Tidak dicantumkan"],
                       ["Pertama terlihat", tanggal(f.firstSeen)],

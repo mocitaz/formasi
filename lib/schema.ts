@@ -24,6 +24,8 @@ export const PersyaratanRawSchema = z.object({
   nama: z.string(),
   mandatory: z.union([z.number(), z.string(), z.boolean()]).nullable().optional(),
   jenis_formasi_nama: nullableStr,
+  jabatan_id: nullableStr,
+  lokasi_formasi_id: nullableStr,
 });
 
 export const FormasiRawSchema = z.object({

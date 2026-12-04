@@ -194,7 +194,7 @@ describe("normalizeFormasi", () => {
     expect(f.mapel).toBe("GURU MATEMATIKA");
     expect(f.prodi).toEqual([]);
     expect(f.lokasi.provinsi).toBe("Jawa Tengah");
-    expect(f.persyaratan[0]).toEqual({ nama: "Pasfoto", wajib: true, khusus: null });
+    expect(f.persyaratan[0]).toEqual({ nama: "Pasfoto", wajib: true, khusus: null, scope: null });
     expect(f.instansi.singkatan).toBe("Kemensos");
   });
 
@@ -264,5 +264,43 @@ describe("syarat kritis & prodi mirip", () => {
     const sim = findSimilarProdi(list, list[0]).map((p) => p.slug);
     expect(sim).toEqual(expect.arrayContaining(["s1-teknik-informatika", "s1-ilmu-informatika", "d4-informatika"]));
     expect(sim).not.toContain("s1-hukum");
+  });
+
+  it("memakai group_pendidikan sebagai fallback jenjang dan menandai scope persyaratan jabatan/lokasi", async () => {
+    const { normalizeFormasi, parseGroupJenjang } = await import("@/lib/normalize");
+    expect(parseGroupJenjang(["Diploma IV", "S-1/Sarjana"])).toEqual(["D-IV", "S-1"]);
+    const f = normalizeFormasi(
+      {
+        id: "g1",
+        event_id: "e1",
+        nama_event: "Seleksi CASN Nasional 2026",
+        rekrutmen_id: "r1",
+        instansi: "Kementerian Hukum",
+        jenis_pengadaan: "CPNS",
+        jenis_formasi: "UMUM",
+        periode: 1,
+        jabatan_kode: "JF1",
+        nama_jabatan: "Analis Hukum Ahli Pertama",
+        group_pendidikan: "S-1/Sarjana",
+        nama_pendidikan: "ILMU HUKUM KONVENSIONAL",
+        lokasi_formasi: "Kementerian Hukum",
+        is_disabilitas: false,
+        jumlah: 5,
+        usia_min: 18,
+        usia_max: 35,
+        jobdesc: null,
+        penghasilan_min: 8_000_000,
+        penghasilan_max: 12_000_000,
+        is_butuh_str: false,
+        persyaratan: [
+          { nama: "KTP Elektronik", mandatory: 1, jenis_formasi_nama: null, jabatan_id: null, lokasi_formasi_id: null },
+          { nama: "Sertifikat TOEFL ITP minimal 500", mandatory: 1, jenis_formasi_nama: null, jabatan_id: "jab-1", lokasi_formasi_id: null },
+          { nama: "Surat keterangan domisili", mandatory: 1, jenis_formasi_nama: null, jabatan_id: null, lokasi_formasi_id: "lok-1" },
+        ],
+      },
+      { now: "2026-12-02T00:00:00.000Z" },
+    );
+    expect(f.prodi[0].jenjang).toBe("S-1");
+    expect(f.persyaratan.map((p) => p.scope)).toEqual([null, "jabatan", "lokasi"]);
   });
 });

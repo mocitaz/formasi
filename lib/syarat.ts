@@ -90,3 +90,94 @@ export function extractSyaratRec(
   for (const id of wajib) opsional.delete(id);
   return { wajib: [...wajib], opsional: [...opsional] };
 }
+
+/* ------------------------------------------------------------------ */
+/* Ekstraksi angka syarat: IPK minimal & tinggi badan minimal          */
+/* ------------------------------------------------------------------ */
+
+export type AngkaSyarat = {
+  ipkMin: number | null;
+  tinggiPria: number | null;
+  tinggiWanita: number | null;
+  tinggiUmum: number | null;
+};
+
+function parseIpkValue(raw: string): number | null {
+  const n = Number(raw.replace(",", "."));
+  return Number.isFinite(n) && n >= 2.0 && n <= 4.0 ? Math.round(n * 100) / 100 : null;
+}
+
+function parseCmValue(raw: string): number | null {
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 140 && n <= 195 ? n : null;
+}
+
+/** Ekstrak angka IPK minimal dan batas tinggi badan minimal (cm) dari daftar persyaratan SSCASN. */
+export function extractAngkaSyarat(
+  docs: Pick<Persyaratan, "nama" | "khusus">[],
+  jenisFormasi?: string,
+): AngkaSyarat {
+  const relevant = docs.filter((d) => !d.khusus || !jenisFormasi || d.khusus === jenisFormasi);
+  const ipkVals: number[] = [];
+  let tinggiPria: number | null = null;
+  let tinggiWanita: number | null = null;
+  let tinggiUmum: number | null = null;
+
+  for (const d of relevant) {
+    const text = cleanDocText(d.nama);
+
+    // IPK minimal: "IPK minimal 3,00", "IPK paling rendah 2.75", "Indeks Prestasi Kumulatif (IPK) minimal 3,25"
+    for (const m of text.matchAll(/(?:\bipk\b|indeks prestasi kumulatif)[^0-9]{0,45}?(?:minimal|min\.?|paling rendah|sekurang-kurangnya|≥|>=)\s*(?:adalah\s*)?([234][.,]\d{1,2})/gi)) {
+      const v = parseIpkValue(m[1]);
+      if (v !== null) ipkVals.push(v);
+    }
+
+    // Tinggi badan: cek gender spesifik dulu, lalu umum
+    if (/(tinggi badan|tinggi tubuh)/i.test(text)) {
+      const mp = text.match(/(?:pria|laki-laki)[^0-9]{0,30}(1[4-9]\d)\s*cm/i);
+      const mw = text.match(/(?:wanita|perempuan)[^0-9]{0,30}(1[4-9]\d)\s*cm/i);
+      if (mp) {
+        const v = parseCmValue(mp[1]);
+        if (v !== null) tinggiPria = tinggiPria === null ? v : Math.max(tinggiPria, v);
+      }
+      if (mw) {
+        const v = parseCmValue(mw[1]);
+        if (v !== null) tinggiWanita = tinggiWanita === null ? v : Math.max(tinggiWanita, v);
+      }
+      if (!mp && !mw) {
+        const mu = text.match(/tinggi\s+(?:badan|tubuh)[^0-9]{0,35}(1[4-9]\d)\s*cm/i);
+        if (mu) {
+          const v = parseCmValue(mu[1]);
+          if (v !== null) tinggiUmum = tinggiUmum === null ? v : Math.max(tinggiUmum, v);
+        }
+      }
+    }
+  }
+
+  return {
+    ipkMin: ipkVals.length ? Math.min(...ipkVals) : null,
+    tinggiPria,
+    tinggiWanita,
+    tinggiUmum,
+  };
+}
+
+export function formatIpk(ipk: number): string {
+  return ipk.toFixed(2).replace(".", ",");
+}
+
+export function formatTinggiCompact(a: Pick<AngkaSyarat, "tinggiPria" | "tinggiWanita" | "tinggiUmum">): string | null {
+  if (a.tinggiPria && a.tinggiWanita) return `${a.tinggiPria}/${a.tinggiWanita} cm`;
+  if (a.tinggiPria) return `Pria ${a.tinggiPria} cm`;
+  if (a.tinggiWanita) return `Wanita ${a.tinggiWanita} cm`;
+  if (a.tinggiUmum) return `${a.tinggiUmum} cm`;
+  return null;
+}
+
+export function formatTinggiDetail(a: Pick<AngkaSyarat, "tinggiPria" | "tinggiWanita" | "tinggiUmum">): string | null {
+  if (a.tinggiPria && a.tinggiWanita) return `Pria ≥ ${a.tinggiPria} cm · Wanita ≥ ${a.tinggiWanita} cm`;
+  if (a.tinggiPria) return `Pria ≥ ${a.tinggiPria} cm`;
+  if (a.tinggiWanita) return `Wanita ≥ ${a.tinggiWanita} cm`;
+  if (a.tinggiUmum) return `≥ ${a.tinggiUmum} cm`;
+  return null;
+}

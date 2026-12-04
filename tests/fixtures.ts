@@ -51,7 +51,7 @@ const FIXTURE_RAW: FormasiRaw[] = [
     penghasilan_min: 12_000_000,
     penghasilan_max: 18_000_000,
     persyaratan: [
-      { nama: "Sertifikat TOEFL ITP dengan skor minimal 550 atau IELTS minimal 6", mandatory: 1, jenis_formasi_nama: null },
+      { nama: "Sertifikat TOEFL ITP dengan skor minimal 550 atau IELTS minimal 6", mandatory: 1, jenis_formasi_nama: null, jabatan_id: "j-inf-2", lokasi_formasi_id: null },
     ],
   }),
   raw({
@@ -87,8 +87,8 @@ const FIXTURE_RAW: FormasiRaw[] = [
     penghasilan_min: 11_000_000,
     penghasilan_max: 16_000_000,
     persyaratan: [
-      { nama: "Surat pernyataan belum pernah menikah", mandatory: 1, jenis_formasi_nama: null },
-      { nama: "Surat keterangan sehat yang mencantumkan tinggi badan dan tidak buta warna", mandatory: 1, jenis_formasi_nama: null },
+      { nama: "Surat pernyataan belum pernah menikah", mandatory: 1, jenis_formasi_nama: null, jabatan_id: null, lokasi_formasi_id: null },
+      { nama: "Surat keterangan sehat yang mencantumkan tinggi badan dan tidak buta warna", mandatory: 1, jenis_formasi_nama: null, jabatan_id: null, lokasi_formasi_id: null },
     ],
   }),
   raw({
@@ -157,7 +157,7 @@ const FIXTURE_RAW: FormasiRaw[] = [
     penghasilan_min: 5_500_000,
     penghasilan_max: 7_500_000,
     persyaratan: [
-      { nama: "Surat keterangan tinggi badan minimal 165 cm", mandatory: 1, jenis_formasi_nama: null },
+      { nama: "Surat keterangan tinggi badan minimal 165 cm", mandatory: 1, jenis_formasi_nama: null, jabatan_id: null, lokasi_formasi_id: null },
     ],
   }),
   raw({
@@ -170,7 +170,7 @@ const FIXTURE_RAW: FormasiRaw[] = [
     penghasilan_min: 5_500_000,
     penghasilan_max: 8_000_000,
     persyaratan: [
-      { nama: "Sertifikat Basic Safety Training (BST)", mandatory: 1, jenis_formasi_nama: null },
+      { nama: "Sertifikat Basic Safety Training (BST)", mandatory: 1, jenis_formasi_nama: null, jabatan_id: "j-slta-2", lokasi_formasi_id: null },
     ],
   }),
   raw({
@@ -183,7 +183,7 @@ const FIXTURE_RAW: FormasiRaw[] = [
     penghasilan_min: 10_000_000,
     penghasilan_max: 15_500_000,
     persyaratan: [
-      { nama: "Sertifikat TOEFL ITP dengan skor minimal 550 atau Sertifikat IELTS minimal 6", mandatory: 1, jenis_formasi_nama: null },
+      { nama: "Sertifikat TOEFL ITP dengan skor minimal 550 atau Sertifikat IELTS minimal 6", mandatory: 1, jenis_formasi_nama: null, jabatan_id: null, lokasi_formasi_id: null },
     ],
   }),
 ];

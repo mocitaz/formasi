@@ -242,6 +242,7 @@ export type Filters = {
   bebas?: ExcludeSyaratKey[];
   gaji?: number;
   usia?: number;
+  ipk?: number;
 };
 
 function formasiFromEntities(engine: Engine, hits: EntityHit[], jenjangQ: Jenjang[]): Map<number, Match> {
@@ -436,6 +437,9 @@ export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filte
   if (filters.usia && skip !== "usia") {
     const [min, max] = f.u;
     if ((max !== null && filters.usia > max) || (min !== null && filters.usia < min)) return false;
+  }
+  if (filters.ipk && skip !== "ipk") {
+    if (f.ipk != null && f.ipk > filters.ipk) return false;
   }
   return true;
 }

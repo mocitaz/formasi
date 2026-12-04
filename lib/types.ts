@@ -50,7 +50,9 @@ export type Lokasi = {
   regional: string | null;
 };
 
-export type Persyaratan = { nama: string; wajib: boolean; khusus: string | null };
+export type PersyaratanScope = "jabatan" | "lokasi";
+
+export type Persyaratan = { nama: string; wajib: boolean; khusus: string | null; scope?: PersyaratanScope | null };
 
 export type RiwayatKuota = { at: string; from: number; to: number };
 
@@ -143,10 +145,12 @@ export type QaReport = {
 };
 
 /** Format penyimpanan latest.json (persyaratan di-dedupe agar file kecil). */
+export type PackedPersyaratan = [number, 0 | 1, string | null] | [number, 0 | 1, string | null, PersyaratanScope];
+
 export type SnapshotFile = {
   version: 1;
   generatedAt: string;
   hash: string;
   docs: string[];
-  formasi: (Omit<Formasi, "persyaratan"> & { persyaratan: [number, 0 | 1, string | null][] })[];
+  formasi: (Omit<Formasi, "persyaratan"> & { persyaratan: PackedPersyaratan[] })[];
 };

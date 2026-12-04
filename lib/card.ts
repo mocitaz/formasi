@@ -1,6 +1,7 @@
 import type { FormasiLite, SearchIndexFile } from "./search-config";
 import type { Formasi, Jenjang } from "./types";
 import { titleCase } from "./normalize";
+import { extractAngkaSyarat, formatTinggiCompact } from "./syarat";
 
 /** Bentuk minimal yang dibutuhkan kartu formasi (server & klien). */
 export type CardFormasi = {
@@ -17,6 +18,8 @@ export type CardFormasi = {
   mapel: string | null;
   butuhStr: boolean;
   disabilitas: boolean;
+  ipkMin?: number | null;
+  tinggiMin?: string | null;
   jumlah: number;
 };
 
@@ -37,6 +40,7 @@ export function lokasiLabel(lokasi: string, instansi: string): string {
 }
 
 export function toCard(f: Formasi): CardFormasi {
+  const angka = extractAngkaSyarat(f.persyaratan, f.jenisFormasi);
   return {
     id: f.id,
     jabatan: f.jabatan.nama,
@@ -51,6 +55,8 @@ export function toCard(f: Formasi): CardFormasi {
     mapel: f.mapel,
     butuhStr: f.butuhStr,
     disabilitas: f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS",
+    ipkMin: angka.ipkMin,
+    tinggiMin: formatTinggiCompact(angka),
     jumlah: f.jumlah,
   };
 }
@@ -71,6 +77,8 @@ export function liteToCard(data: SearchIndexFile, f: FormasiLite): CardFormasi {
     mapel: f.m,
     butuhStr: f.s === 1,
     disabilitas: f.d === 1,
+    ipkMin: f.ipk ?? null,
+    tinggiMin: f.tb ?? null,
     jumlah: f.n,
   };
 }

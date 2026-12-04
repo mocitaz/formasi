@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CardFormasi } from "@/lib/card";
 import { gajiRange, jenjangLabel, num, usiaRange } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
+import { formatIpk } from "@/lib/syarat";
 import { InstansiLogo } from "./InstansiLogo";
 import { FormasiActions } from "./FormasiActions";
 
@@ -67,6 +68,8 @@ export function FormasiCard({ f, highlight, viaJobdesc, inset }: Props) {
             {exclusivity && <span className={`rounded-md px-1.5 py-0.5 font-medium ${exclusivity.cls}`}>{exclusivity.label}</span>}
             {jenis && <span className="rounded-md bg-ink px-1.5 py-0.5 font-medium text-white">{jenis}</span>}
             {f.butuhStr && <span className="rounded-md bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">Butuh STR</span>}
+            {f.ipkMin != null && <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 font-medium text-indigo-800 tabular-nums">IPK ≥ {formatIpk(f.ipkMin)}</span>}
+            {f.tinggiMin && <span className="rounded-md bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800 tabular-nums">Tinggi ≥ {f.tinggiMin}</span>}
             {f.disabilitas && f.jenis !== "PENYANDANG DISABILITAS" && (
               <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 font-medium text-emerald-800">Ramah disabilitas</span>
             )}
@@ -104,6 +107,8 @@ export function FormasiCard({ f, highlight, viaJobdesc, inset }: Props) {
           <span>{f.pengadaan}</span>
           {jenis && <span className="font-medium text-ink">{jenis}</span>}
           {f.butuhStr && <span className="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">Butuh STR</span>}
+          {f.ipkMin != null && <span className="rounded bg-indigo-50 px-1.5 py-0.5 font-medium text-indigo-800 tabular-nums">IPK ≥ {formatIpk(f.ipkMin)}</span>}
+          {f.tinggiMin && <span className="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800 tabular-nums">Tinggi ≥ {f.tinggiMin}</span>}
           {f.disabilitas && f.jenis !== "PENYANDANG DISABILITAS" && (
             <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-medium text-emerald-800">Ramah disabilitas</span>
           )}

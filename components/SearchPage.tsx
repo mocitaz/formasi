@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Link2, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Download, Link2, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { BannerLinks, PageBanner } from "./PageBanner";
 import { FormasiCard } from "./FormasiCard";
@@ -10,10 +10,11 @@ import { loadEngine } from "@/lib/search-client";
 import { EXCLUDE_SYARAT_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type Match, type SortKey } from "@/lib/search-engine";
 import { liteToCard } from "@/lib/card";
 import { jenjangLabel, num } from "@/lib/format";
+import { formatIpk } from "@/lib/syarat";
 
 type Lib = typeof import("@/lib/search-engine");
 
-const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "bebas", "gaji", "usia"] as const;
+const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "bebas", "gaji", "usia", "ipk"] as const;
 const VALID_BEBAS = new Set<string>(EXCLUDE_SYARAT_OPTS.map((o) => o.key));
 const SORTS: { v: SortKey; label: string }[] = [
   { v: "relevan", label: "Paling relevan" },
@@ -59,6 +60,9 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
       if (k === "usia" || k === "gaji") {
         const n = Number(v);
         if (Number.isFinite(n) && n > 0) f[k] = n;
+      } else if (k === "ipk") {
+        const n = Number(v.replace(",", "."));
+        if (Number.isFinite(n) && n >= 2 && n <= 4) f.ipk = Math.round(n * 100) / 100;
       } else if (k === "penempatan") {
         if (v === "pusat" || v === "regional" || v === "daerah") f.penempatan = v;
       } else if (k === "str") {
@@ -140,10 +144,21 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     }
     if (filters.gaji) chips.push({ key: "gaji", label: `Gaji ≥ Rp ${num(Math.round(filters.gaji / 1_000_000))} jt` });
     if (filters.usia) chips.push({ key: "usia", label: `Umur saya: ${filters.usia}` });
+    if (filters.ipk) chips.push({ key: "ipk", label: `IPK saya: ${formatIpk(filters.ipk)}` });
     return chips;
   }, [eng, filters]);
 
   const hasFilters = FILTER_KEYS.some((k) => filters[k] !== undefined);
+
+  const csvHref = useMemo(() => {
+    const p = new URLSearchParams();
+    for (const k of ["jurusan", "jabatan", "instansi", "lokasi", "pengadaan", "jenis"] as const) {
+      const v = filters[k];
+      if (v) p.set(k, v);
+    }
+    const qs = p.toString();
+    return qs ? `/api/formasi/csv?${qs}` : "/api/formasi/csv";
+  }, [filters]);
 
   const copyLink = async () => {
     try {
@@ -171,6 +186,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
       onPick={(k, v) => setParams({ [k]: filters[k as keyof Filters] === v ? null : v })}
       onToggleBebas={toggleBebas}
       onUsia={(v) => setParams({ usia: v })}
+      onIpk={(v) => setParams({ ipk: v })}
       onReset={() => setParams(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}
       hasFilters={hasFilters}
     />
@@ -298,6 +314,15 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 </select>
                 <ChevronDown aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
               </div>
+              <a
+                href={csvHref}
+                download
+                title="Unduh data formasi dalam format CSV"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#F5F5F7] px-3 font-medium text-ink transition-colors hover:bg-[#EDEDF0]"
+              >
+                <Download aria-hidden className="size-3.5" />
+                <span className="sr-only lg:not-sr-only">CSV</span>
+              </a>
               <button
                 type="button"
                 onClick={copyLink}
@@ -443,6 +468,7 @@ function FacetPanel({
   onPick,
   onToggleBebas,
   onUsia,
+  onIpk,
   onReset,
   hasFilters,
 }: {
@@ -451,11 +477,14 @@ function FacetPanel({
   onPick: (k: string, v: string) => void;
   onToggleBebas: (k: ExcludeSyaratKey) => void;
   onUsia: (v: string | null) => void;
+  onIpk: (v: string | null) => void;
   onReset: () => void;
   hasFilters: boolean;
 }) {
   const [usia, setUsia] = useState(filters.usia ? String(filters.usia) : "");
+  const [ipk, setIpk] = useState(filters.ipk ? formatIpk(filters.ipk) : "");
   useEffect(() => setUsia(filters.usia ? String(filters.usia) : ""), [filters.usia]);
+  useEffect(() => setIpk(filters.ipk ? formatIpk(filters.ipk) : ""), [filters.ipk]);
   return (
     <div className="space-y-2 text-sm">
       <div className={`items-center justify-end px-2 pb-1 pt-1 md:justify-between ${hasFilters ? "flex" : "hidden md:flex"}`}>
@@ -541,6 +570,31 @@ function FacetPanel({
             value={usia}
             onChange={(e) => setUsia(e.target.value.replace(/\D/g, "").slice(0, 2))}
             placeholder="mis. 30"
+            className="h-9 min-w-0 flex-1 rounded-lg bg-[#F5F5F7] px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30"
+          />
+          <button type="submit" className="h-9 rounded-lg bg-ink px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-ink/85">
+            Terapkan
+          </button>
+        </div>
+      </form>
+      <form
+        className="rounded-2xl bg-white p-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const n = Number(ipk.replace(",", "."));
+          onIpk(Number.isFinite(n) && n >= 2 && n <= 4 ? n.toFixed(2) : null);
+        }}
+      >
+        <label htmlFor="ipk" className="mb-2 block px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+          IPK saya
+        </label>
+        <div className="flex gap-1.5">
+          <input
+            id="ipk"
+            inputMode="decimal"
+            value={ipk}
+            onChange={(e) => setIpk(e.target.value.replace(/[^0-9.,]/g, "").slice(0, 4))}
+            placeholder="mis. 3,15"
             className="h-9 min-w-0 flex-1 rounded-lg bg-[#F5F5F7] px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30"
           />
           <button type="submit" className="h-9 rounded-lg bg-ink px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-ink/85">

@@ -151,6 +151,7 @@ export function toProdiRef(
 export function parsePendidikan(
   raw: string | null | undefined,
   sinonim: SinonimIndex = DEFAULT_SINONIM,
+  fallbackJenjang?: Jenjang | null,
 ): { prodi: ProdiRef[]; terbukaSemuaJurusan: Jenjang[] } {
   const prodi: ProdiRef[] = [];
   const seen = new Map<string, ProdiRef>();
@@ -160,6 +161,9 @@ export function parsePendidikan(
     if (wildcard) terbuka.add(wildcard);
     if (jenjangSederajat) terbuka.add(jenjangSederajat);
     if (!ref) continue;
+    if (ref.jenjang === "LAINNYA" && fallbackJenjang) {
+      ref.jenjang = fallbackJenjang;
+    }
     const dup = seen.get(ref.slug);
     if (dup) {
       if (dup.raw !== ref.raw && !dup.rawLain.includes(ref.raw)) dup.rawLain.push(ref.raw);
@@ -181,6 +185,28 @@ export function extractMapel(namaJabatan: string): string | null {
 
 export function splitGroupPendidikan(raw: string | null): string[] {
   return splitPendidikan(raw);
+}
+
+/** Petakan teks `group_pendidikan` BKN (mis. "Diploma IV | S-1/Sarjana") ke daftar Jenjang baku. */
+export function parseGroupJenjang(groups: string[]): Jenjang[] {
+  const out = new Set<Jenjang>();
+  for (const raw of groups) {
+    const g = raw.toUpperCase().trim();
+    if (!g) continue;
+    if (/\bSUBSPESIALIS\b/.test(g)) out.add("SUBSPESIALIS");
+    else if (/\bSPESIALIS\b/.test(g)) out.add("SPESIALIS");
+    else if (/\bDOKTER\b/.test(g)) out.add("DOKTER");
+    else if (/\bPROFESI\b/.test(g)) out.add("PROFESI");
+    else if (/\b(S-?3|DOKTOR)\b/.test(g)) out.add("S-3");
+    else if (/\b(S-?2|MAGISTER)\b/.test(g)) out.add("S-2");
+    else if (/\b(S-?1|SARJANA)\b/.test(g)) out.add("S-1");
+    else if (/\b(D-?IV|D-?4|DIPLOMA\s*(IV|4))\b/.test(g)) out.add("D-IV");
+    else if (/\b(D-?III|D-?3|DIPLOMA\s*(III|3))\b/.test(g)) out.add("D-III");
+    else if (/\b(D-?II|D-?2|DIPLOMA\s*(II|2))\b/.test(g)) out.add("D-II");
+    else if (/\b(D-?I|D-?1|DIPLOMA\s*(I|1))\b/.test(g)) out.add("D-I");
+    else if (/\b(SLTA|SMA|SMK|MA|SEDERAJAT)\b/.test(g)) out.add("SLTA");
+  }
+  return [...out];
 }
 
 /* ------------------------------------------------------------------ */
@@ -323,7 +349,10 @@ export function normalizeFormasi(
   opts: { now: string; sinonim?: SinonimIndex; logoUrl?: (slug: string) => string | null },
 ): Formasi {
   const sinonim = opts.sinonim ?? DEFAULT_SINONIM;
-  const { prodi, terbukaSemuaJurusan } = parsePendidikan(r.nama_pendidikan, sinonim);
+  const groupPendidikan = splitGroupPendidikan(r.group_pendidikan);
+  const groupJenjang = parseGroupJenjang(groupPendidikan);
+  const fallbackJenjang = groupJenjang.length === 1 ? groupJenjang[0] : null;
+  const { prodi, terbukaSemuaJurusan } = parsePendidikan(r.nama_pendidikan, sinonim, fallbackJenjang);
   const inst = instansiInfo(r.instansi);
   const isGuru = /guru/i.test(r.jenis_pengadaan) || /^guru\b/i.test(r.nama_jabatan);
   const mapel = !r.nama_pendidikan && isGuru ? extractMapel(r.nama_jabatan) : null;
@@ -331,6 +360,7 @@ export function normalizeFormasi(
     nama: p.nama.trim(),
     wajib: p.mandatory === 1 || p.mandatory === "1" || p.mandatory === true,
     khusus: p.jenis_formasi_nama ?? null,
+    scope: (p.lokasi_formasi_id ? "lokasi" : p.jabatan_id ? "jabatan" : null) as "jabatan" | "lokasi" | null,
   }));
   return {
     id: r.id,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Code2, Rss } from "lucide-react";
+import { ArrowUpRight, Code2, Download, Rss } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui";
 import { getMeta } from "@/lib/data";
 import { num, tanggalJam } from "@/lib/format";
@@ -44,6 +44,14 @@ export default async function ApiDocsPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
+            href="/api/formasi/csv"
+            download
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+          >
+            <Download aria-hidden className="size-4" />
+            Unduh CSV
+          </a>
+          <a
             href="/api/formasi?limit=20"
             className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-medium text-white transition-colors hover:bg-ink/85"
           >
@@ -83,9 +91,17 @@ export default async function ApiDocsPage() {
           <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Endpoint Formasi</h2>
         </div>
         <div className="rounded-2xl bg-white p-4 sm:p-5">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[13px]">
-            <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">GET</span>
-            <code className="break-all font-semibold text-ink">{base}/api/formasi</code>
+          <div className="space-y-2 font-mono text-[13px]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">GET</span>
+              <code className="break-all font-semibold text-ink">{base}/api/formasi</code>
+              <span className="font-sans text-[12px] text-muted">(JSON · paginasi)</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-bold text-[#B91C1C]">GET</span>
+              <code className="break-all font-semibold text-ink">{base}/api/formasi/csv</code>
+              <span className="font-sans text-[12px] text-muted">(CSV seluruh data · siap buka di Excel)</span>
+            </div>
           </div>
 
           <div className="mt-5 overflow-x-auto">

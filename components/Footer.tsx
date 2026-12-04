@@ -100,6 +100,11 @@ export function Footer() {
                   API JSON publik
                 </Link>
               </li>
+              <li>
+                <a href="/api/formasi/csv" download className="transition-colors hover:text-ink">
+                  Unduh data (CSV)
+                </a>
+              </li>
             </ul>
           </div>
         </div>
