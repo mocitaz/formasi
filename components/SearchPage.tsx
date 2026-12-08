@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Download, Link2, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Download, Link2, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { BannerLinks, PageBanner } from "./PageBanner";
 import { FormasiCard } from "./FormasiCard";
+import { InstansiLogo } from "./InstansiLogo";
+import { CariQuickFilters, type InstansiMeta } from "./CariQuickFilters";
 import { loadEngine } from "@/lib/search-client";
 import { EXCLUDE_SYARAT_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type Match, type SortKey } from "@/lib/search-engine";
 import { liteToCard } from "@/lib/card";
@@ -30,15 +32,17 @@ const GAJI_OPTS = [
   { value: "10000000", label: "≥ Rp 10 jt" },
   { value: "15000000", label: "≥ Rp 15 jt" },
 ];
-const FACET_TITLES: { key: keyof Facets; title: string; fmt?: (v: string) => string }[] = [
+const FACET_TITLES: { key: keyof Facets; title: string; fmt?: (v: string) => string; searchable?: string }[] = [
   { key: "jenjang", title: "Jenjang", fmt: jenjangLabel },
+  { key: "instansi", title: "Instansi", searchable: "Cari instansi…" },
+  { key: "lokasi", title: "Provinsi", searchable: "Cari provinsi…" },
   { key: "penempatan", title: "Tipe penempatan" },
   { key: "pengadaan", title: "Jenis pengadaan" },
   { key: "jenis", title: "Jenis formasi", fmt: (v) => (v === v.toUpperCase() ? v.charAt(0) + v.slice(1).toLowerCase().replace("/putri papua", "/Putri Papua") : v) },
   { key: "str", title: "Syarat STR" },
-  { key: "instansi", title: "Instansi" },
-  { key: "lokasi", title: "Provinsi" },
 ];
+const USIA_PRESETS = ["25", "30", "35"];
+const IPK_PRESETS = ["2.75", "3.00", "3.25", "3.50"];
 const PAGE = 30;
 
 export function SearchPage({ version, totalRows }: { version: string | null; totalRows: number }) {
@@ -124,17 +128,47 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     return s;
   }, [eng, result, filters.jurusan, limit]);
 
+  const instansiMap = useMemo(() => {
+    const m = new Map<string, InstansiMeta>();
+    if (!eng) return m;
+    for (const [slug, nama, singkatan, logo] of eng.engine.data.instansi) {
+      m.set(slug, { slug, nama, singkatan, logo });
+    }
+    return m;
+  }, [eng]);
+
   const activeChips = useMemo(() => {
     if (!eng) return [];
-    const { data, prodiBySlug } = eng.engine;
-    const chips: { key: string; label: string }[] = [];
+    const { data, prodiBySlug, provinsiBySlug } = eng.engine;
+    const chips: { key: string; label: string; instansi?: InstansiMeta }[] = [];
+    if (filters.instansi) {
+      const meta = instansiMap.get(filters.instansi);
+      chips.push({ key: "instansi", label: meta?.singkatan || meta?.nama || filters.instansi, instansi: meta });
+    }
+    if (filters.jenjang) chips.push({ key: "jenjang", label: `Jenjang: ${jenjangLabel(filters.jenjang)}` });
     if (filters.jurusan) {
       const pi = prodiBySlug.get(filters.jurusan);
       chips.push({ key: "jurusan", label: `Jurusan: ${pi !== undefined ? data.prodi[pi][1] : filters.jurusan}` });
     }
     if (filters.jabatan) chips.push({ key: "jabatan", label: `Jabatan: ${data.formasi.find((f) => f.js === filters.jabatan)?.j ?? filters.jabatan}` });
-    if (filters.lokasi && !eng.engine.provinsiBySlug.has(filters.lokasi))
-      chips.push({ key: "lokasi", label: `Lokasi: ${data.formasi.find((f) => f.ls === filters.lokasi)?.l ?? filters.lokasi}` });
+    if (filters.lokasi) {
+      const pvi = provinsiBySlug.get(filters.lokasi);
+      if (pvi !== undefined) chips.push({ key: "lokasi", label: `Provinsi: ${data.provinsi[pvi][1]}` });
+      else chips.push({ key: "lokasi", label: `Lokasi: ${data.formasi.find((f) => f.ls === filters.lokasi)?.l ?? filters.lokasi}` });
+    }
+    if (filters.penempatan) {
+      const pLabel = filters.penempatan === "pusat" ? "Pusat" : filters.penempatan === "regional" ? "Regional / Kanwil" : "Daerah";
+      chips.push({ key: "penempatan", label: `Penempatan: ${pLabel}` });
+    }
+    if (filters.pengadaan) chips.push({ key: "pengadaan", label: `Pengadaan: ${filters.pengadaan}` });
+    if (filters.jenis) {
+      const jFmt =
+        filters.jenis === filters.jenis.toUpperCase()
+          ? filters.jenis.charAt(0) + filters.jenis.slice(1).toLowerCase().replace("/putri papua", "/Putri Papua")
+          : filters.jenis;
+      chips.push({ key: "jenis", label: `Formasi: ${jFmt}` });
+    }
+    if (filters.str) chips.push({ key: "str", label: filters.str === "ya" ? "Butuh STR" : "Tanpa STR" });
     if (filters.disabilitas === "ya") chips.push({ key: "disabilitas", label: "Ramah disabilitas" });
     if (filters.bebas?.length) {
       for (const b of filters.bebas) {
@@ -146,9 +180,10 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     if (filters.usia) chips.push({ key: "usia", label: `Umur saya: ${filters.usia}` });
     if (filters.ipk) chips.push({ key: "ipk", label: `IPK saya: ${formatIpk(filters.ipk)}` });
     return chips;
-  }, [eng, filters]);
+  }, [eng, filters, instansiMap]);
 
   const hasFilters = FILTER_KEYS.some((k) => filters[k] !== undefined);
+  const resetAllFilters = useCallback(() => setParams(Object.fromEntries(FILTER_KEYS.map((k) => [k, null]))), [setParams]);
 
   const csvHref = useMemo(() => {
     const p = new URLSearchParams();
@@ -183,11 +218,12 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     <FacetPanel
       facets={result.facets}
       filters={filters}
+      instansiMap={instansiMap}
       onPick={(k, v) => setParams({ [k]: filters[k as keyof Filters] === v ? null : v })}
       onToggleBebas={toggleBebas}
       onUsia={(v) => setParams({ usia: v })}
       onIpk={(v) => setParams({ ipk: v })}
-      onReset={() => setParams(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}
+      onReset={resetAllFilters}
       hasFilters={hasFilters}
     />
   );
@@ -263,7 +299,29 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         )}
       </PageBanner>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-[264px_1fr]">
+      {result && eng ? (
+        <CariQuickFilters
+          facets={result.facets}
+          filters={filters}
+          instansiMap={instansiMap}
+          gajiOpts={GAJI_OPTS}
+          hasFilters={hasFilters}
+          onPick={(k, v) => setParams({ [k]: filters[k as keyof Filters] === v ? null : v })}
+          onClear={(k) => setParams({ [k]: null })}
+          onToggleBebas={toggleBebas}
+          onReset={resetAllFilters}
+        />
+      ) : (
+        <div className="mt-4 flex flex-wrap gap-2 rounded-[20px] border border-[#EDEDF0] bg-[#F5F5F7]/85 p-2.5">
+          <div className="skeleton h-10 w-40 rounded-xl" />
+          <div className="skeleton h-10 w-28 rounded-xl" />
+          <div className="skeleton h-10 w-24 rounded-xl" />
+          <div className="skeleton h-10 w-28 rounded-xl" />
+          <div className="skeleton h-10 w-32 rounded-xl" />
+        </div>
+      )}
+
+      <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-[264px_1fr]">
         <aside className="hidden md:block" aria-label="Filter">
           <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[24px] bg-[#F5F5F7] p-3 [scrollbar-width:thin]">
             {facetPanel ?? <FacetSkeleton />}
@@ -293,7 +351,11 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#F5F5F7] px-3 font-medium text-ink md:hidden"
               >
                 <SlidersHorizontal aria-hidden className="size-3.5" /> Filter
-                {hasFilters && <span className="size-1.5 rounded-full bg-[#DC2626]" />}
+                {activeChips.length > 0 && (
+                  <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#DC2626] text-[10px] font-semibold text-white tabular-nums">
+                    {activeChips.length}
+                  </span>
+                )}
               </button>
               <label className="sr-only" htmlFor="sort">
                 Urutkan
@@ -335,7 +397,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           </div>
 
           {activeChips.length > 0 && (
-            <ul className="mt-2 flex flex-wrap gap-1.5">
+            <ul className="mt-2 flex flex-wrap items-center gap-1.5">
               {activeChips.map((c) => (
                 <li key={c.key}>
                   <button
@@ -346,10 +408,30 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-red-50 px-2.5 text-[12px] font-medium text-[#B91C1C] transition-colors hover:bg-red-100"
                     aria-label={`Hapus filter ${c.label}`}
                   >
-                    {c.label} <X aria-hidden className="size-3" />
+                    {c.instansi && (
+                      <InstansiLogo
+                        nama={c.instansi.nama}
+                        logo={c.instansi.logo}
+                        singkatan={c.instansi.singkatan}
+                        size={16}
+                      />
+                    )}
+                    <span className="max-w-[200px] truncate">{c.label}</span>
+                    <X aria-hidden className="size-3 shrink-0" />
                   </button>
                 </li>
               ))}
+              {activeChips.length >= 2 && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={resetAllFilters}
+                    className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[12px] font-medium text-muted transition-colors hover:bg-[#F5F5F7] hover:text-ink"
+                  >
+                    <RotateCcw aria-hidden className="size-3" /> Reset semua
+                  </button>
+                </li>
+              )}
             </ul>
           )}
 
@@ -399,7 +481,29 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 <div className="mt-3 rounded-[24px] bg-[#F5F5F7] px-6 py-12 text-center">
                   <SearchX aria-hidden className="mx-auto size-8 text-[#C7C7CC]" />
                   <p className="mt-3 text-[15px] font-semibold text-ink">Tidak ada formasi yang cocok</p>
-                  <p className="mt-1 text-[13px] text-muted">Coba kata lain (mis. &ldquo;akuntansi&rdquo;, &ldquo;pranata komputer&rdquo;, &ldquo;jaksa&rdquo;) atau hapus filter.</p>
+                  <p className="mt-1 text-[13px] text-muted">Coba kata lain (mis. &ldquo;akuntansi&rdquo;, &ldquo;pranata komputer&rdquo;, &ldquo;jaksa&rdquo;) atau longgarkan filter.</p>
+                  {(hasFilters || q) && (
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                      {hasFilters && (
+                        <button
+                          type="button"
+                          onClick={resetAllFilters}
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-ink px-4 text-[13px] font-medium text-white transition-colors hover:bg-ink/85"
+                        >
+                          <RotateCcw aria-hidden className="size-3.5" /> Reset semua filter
+                        </button>
+                      )}
+                      {q && (
+                        <button
+                          type="button"
+                          onClick={() => setParams({ q: null, sort: null })}
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-medium text-ink shadow-sm transition-colors hover:bg-[#EDEDF0]"
+                        >
+                          <X aria-hidden className="size-3.5" /> Hapus kata kunci
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -465,6 +569,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 function FacetPanel({
   facets,
   filters,
+  instansiMap,
   onPick,
   onToggleBebas,
   onUsia,
@@ -474,6 +579,7 @@ function FacetPanel({
 }: {
   facets: Facets;
   filters: Filters;
+  instansiMap: Map<string, InstansiMeta>;
   onPick: (k: string, v: string) => void;
   onToggleBebas: (k: ExcludeSyaratKey) => void;
   onUsia: (v: string | null) => void;
@@ -495,8 +601,17 @@ function FacetPanel({
           </button>
         )}
       </div>
-      {FACET_TITLES.map(({ key, title, fmt }) => (
-        <FacetGroup key={key} title={title} options={facets[key]} active={filters[key] as string | undefined} fmt={fmt} onPick={(v) => onPick(key, v)} />
+      {FACET_TITLES.map(({ key, title, fmt, searchable }) => (
+        <FacetGroup
+          key={key}
+          title={title}
+          options={facets[key]}
+          active={filters[key] as string | undefined}
+          fmt={fmt}
+          searchable={searchable}
+          instansiMap={key === "instansi" ? instansiMap : undefined}
+          onPick={(v) => onPick(key, v)}
+        />
       ))}
       {facets.disabilitas.length > 0 && (
         <FacetGroup
@@ -576,6 +691,33 @@ function FacetPanel({
             Terapkan
           </button>
         </div>
+        <div className="mt-2 flex flex-wrap gap-1">
+          {USIA_PRESETS.map((u) => {
+            const on = String(filters.usia ?? "") === u;
+            return (
+              <button
+                key={u}
+                type="button"
+                aria-pressed={on}
+                onClick={() => onUsia(on ? null : u)}
+                className={`h-7 rounded-md px-2 text-[11.5px] font-medium tabular-nums transition-colors ${
+                  on ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
+                }`}
+              >
+                {u} th
+              </button>
+            );
+          })}
+          {filters.usia && (
+            <button
+              type="button"
+              onClick={() => onUsia(null)}
+              className="ml-auto h-7 rounded-md px-2 text-[11.5px] font-medium text-[#DC2626] hover:bg-red-50"
+            >
+              Hapus
+            </button>
+          )}
+        </div>
       </form>
       <form
         className="rounded-2xl bg-white p-3"
@@ -601,6 +743,33 @@ function FacetPanel({
             Terapkan
           </button>
         </div>
+        <div className="mt-2 flex flex-wrap gap-1">
+          {IPK_PRESETS.map((v) => {
+            const on = filters.ipk !== undefined && filters.ipk.toFixed(2) === v;
+            return (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={on}
+                onClick={() => onIpk(on ? null : v)}
+                className={`h-7 rounded-md px-2 text-[11.5px] font-medium tabular-nums transition-colors ${
+                  on ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
+                }`}
+              >
+                {v.replace(".", ",")}
+              </button>
+            );
+          })}
+          {filters.ipk && (
+            <button
+              type="button"
+              onClick={() => onIpk(null)}
+              className="ml-auto h-7 rounded-md px-2 text-[11.5px] font-medium text-[#DC2626] hover:bg-red-50"
+            >
+              Hapus
+            </button>
+          )}
+        </div>
       </form>
     </div>
   );
@@ -611,6 +780,8 @@ function FacetGroup({
   options,
   active,
   fmt,
+  searchable,
+  instansiMap,
   onPick,
   keepSingle,
 }: {
@@ -618,45 +789,90 @@ function FacetGroup({
   options: FacetOption[];
   active?: string;
   fmt?: (v: string) => string;
+  searchable?: string;
+  instansiMap?: Map<string, InstansiMeta>;
   onPick: (v: string) => void;
   keepSingle?: boolean;
 }) {
   const [all, setAll] = useState(false);
+  const [filterQ, setFilterQ] = useState("");
   // Faset dengan satu pilihan saja (mis. pengadaan hanya CPNS) tidak berguna sebagai filter.
   if (!keepSingle && options.length <= 1 && !active) return null;
-  const shown = all ? options : options.slice(0, 6);
+  const q = filterQ.trim().toLowerCase();
+  const filtered = q
+    ? options.filter((o) => {
+        const meta = instansiMap?.get(o.value);
+        const label = fmt ? fmt(o.label) : o.label;
+        return label.toLowerCase().includes(q) || (meta?.singkatan && meta.singkatan.toLowerCase().includes(q));
+      })
+    : options;
+  const shown = all || q ? filtered : filtered.slice(0, 6);
   const max = Math.max(1, ...options.map((o) => o.count));
   return (
     <div role="group" aria-label={title} className="rounded-2xl bg-white p-2">
       <p className="px-2 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</p>
-      <ul className="space-y-0.5">
-        {shown.map((o) => {
-          const on = active === o.value;
-          return (
-            <li key={o.value}>
-              <button
-                type="button"
-                aria-pressed={on}
-                onClick={() => onPick(o.value)}
-                title={fmt ? fmt(o.label) : o.label}
-                className={`group relative flex h-8 w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-lg px-2 text-left text-[13px] transition-colors duration-150 ${
-                  on ? "bg-[#DC2626] font-semibold text-white" : "text-ink hover:bg-[#F5F5F7]"
-                }`}
-              >
-                {!on && (
-                  <span aria-hidden className="absolute inset-y-1 left-0 rounded-r-md bg-[#F2F2F5] transition-colors group-hover:bg-transparent" style={{ width: `${(o.count / max) * 100}%` }} />
-                )}
-                <span className="relative flex min-w-0 items-center gap-2">
-                  {on && <Check aria-hidden className="size-3.5 shrink-0" />}
-                  <span className="min-w-0 truncate">{fmt ? fmt(o.label) : o.label}</span>
-                </span>
-                <span className={`relative shrink-0 text-[12px] tabular-nums ${on ? "text-white/80" : "text-muted"}`}>{num(o.count)}</span>
+      {searchable && options.length > 6 && (
+        <div className="mb-1.5 px-1">
+          <div className="flex items-center gap-1.5 rounded-lg bg-[#F5F5F7] px-2.5 py-1.5">
+            <Search aria-hidden className="size-3.5 shrink-0 text-muted" />
+            <input
+              type="text"
+              value={filterQ}
+              onChange={(e) => setFilterQ(e.target.value)}
+              placeholder={searchable}
+              className="min-w-0 flex-1 bg-transparent text-[12px] text-ink placeholder:text-muted focus:outline-none"
+            />
+            {filterQ && (
+              <button type="button" onClick={() => setFilterQ("")} aria-label="Bersihkan" className="text-muted hover:text-ink">
+                <X aria-hidden className="size-3" />
               </button>
-            </li>
-          );
-        })}
+            )}
+          </div>
+        </div>
+      )}
+      <ul className="space-y-0.5">
+        {shown.length === 0 ? (
+          <li className="px-2 py-3 text-center text-[12px] text-muted">Tidak ditemukan</li>
+        ) : (
+          shown.map((o) => {
+            const on = active === o.value;
+            const meta = instansiMap?.get(o.value);
+            return (
+              <li key={o.value}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => onPick(o.value)}
+                  title={fmt ? fmt(o.label) : o.label}
+                  className={`group relative flex h-8 w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-lg px-2 text-left text-[13px] transition-colors duration-150 ${
+                    on ? "bg-[#DC2626] font-semibold text-white" : "text-ink hover:bg-[#F5F5F7]"
+                  }`}
+                >
+                  {!on && (
+                    <span
+                      aria-hidden
+                      className="absolute inset-y-1 left-0 rounded-r-md bg-[#F2F2F5] transition-colors group-hover:bg-transparent"
+                      style={{ width: `${(o.count / max) * 100}%` }}
+                    />
+                  )}
+                  <span className="relative flex min-w-0 items-center gap-2">
+                    {meta ? (
+                      <span className={`inline-flex shrink-0 items-center justify-center rounded-md ${on ? "bg-white p-0.5" : ""}`}>
+                        <InstansiLogo nama={meta.nama} logo={meta.logo} singkatan={meta.singkatan} size={18} />
+                      </span>
+                    ) : (
+                      on && <Check aria-hidden className="size-3.5 shrink-0" />
+                    )}
+                    <span className="min-w-0 truncate">{fmt ? fmt(o.label) : o.label}</span>
+                  </span>
+                  <span className={`relative shrink-0 text-[12px] tabular-nums ${on ? "text-white/80" : "text-muted"}`}>{num(o.count)}</span>
+                </button>
+              </li>
+            );
+          })
+        )}
       </ul>
-      {options.length > 6 && (
+      {!q && options.length > 6 && (
         <button
           type="button"
           onClick={() => setAll((a) => !a)}

@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
+import { InstansiLogo } from "./InstansiLogo";
 import { loadEngine } from "@/lib/search-client";
 import type { EntityHit, Suggestions } from "@/lib/search-engine";
 import type { EntityType } from "@/lib/search-config";
@@ -34,6 +35,7 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [sugg, setSugg] = useState<Suggestions | null>(null);
+  const [instansiBySlug, setInstansiBySlug] = useState<Map<string, [string, string, string, string | null]> | null>(null);
   const [loading, setLoading] = useState(false);
   const [ph, setPh] = useState(0);
 
@@ -75,6 +77,7 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
       .then(({ engine, lib }) => {
         if (!cancelled) {
           setSugg(lib.suggest(engine, q));
+          setInstansiBySlug((cur) => cur ?? new Map(engine.data.instansi.map((row) => [row[0], row])));
           setActive(-1);
         }
       })
@@ -170,9 +173,27 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
               big ? "text-[15px] sm:text-base" : "text-sm"
             }`}
           />
-          <kbd aria-hidden className="hidden rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-muted sm:inline-block">
-            /
-          </kbd>
+          {q.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setQ("");
+                setSugg(null);
+                setOpen(false);
+                onSubmitQuery?.("");
+                inputRef.current?.focus();
+              }}
+              aria-label="Hapus kata kunci"
+              className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-[#F5F5F7] hover:text-ink"
+            >
+              <X aria-hidden className="size-4" />
+            </button>
+          )}
+          {!q.length && (
+            <kbd aria-hidden className="hidden rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-muted sm:inline-block">
+              /
+            </kbd>
+          )}
           {big && (
             <button
               type="submit"
@@ -212,7 +233,16 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
                       onMouseMove={() => active !== i && setActive(i)}
                       className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2 text-sm ${active === i ? "bg-surface" : ""}`}
                     >
-                      <span className="min-w-0 truncate text-ink">{h.label}</span>
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        {g.key === "instansi" &&
+                          (() => {
+                            const row = instansiBySlug?.get(h.slug);
+                            return row ? (
+                              <InstansiLogo nama={row[1]} singkatan={row[2]} logo={row[3]} size={20} />
+                            ) : null;
+                          })()}
+                        <span className="min-w-0 truncate text-ink">{h.label}</span>
+                      </span>
                       <span className="num shrink-0 text-xs text-muted">
                         {num(h.count)} formasi · {num(h.kuota)} kuota
                       </span>
