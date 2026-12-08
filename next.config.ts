@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  async headers() {
+    return [
+      {
+        // Biarkan Next.js ISR meng-cache di VPS, tapi cegah CDN/edge (DNSCloud) menahan HTML lama
+        // yang menunjuk ke hash CSS/JS build sebelumnya (penyebab 404 setelah deploy).
+        source: "/((?!_next/static|_next/image|logo|api|data|terbaru/feed\\.xml|icon\\.svg|favicon\\.ico).*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=0, must-revalidate" }],
+      },
+    ];
+  },
   async redirects() {
     return [{ source: "/formasi", destination: "/cari", permanent: false }];
   },

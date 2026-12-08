@@ -53,7 +53,11 @@ jobs:
             git pull --ff-only origin main
             pnpm install --frozen-lockfile
             pnpm sync -- --force || echo "⚠️ Sync saat deploy gagal, lanjut pakai data terakhir"
+            # Simpan aset statis build sebelumnya agar tab/CDN yang masih pegang HTML lama tidak kena 404
+            rm -rf .next-static-prev
+            if [ -d .next/static ]; then cp -a .next/static .next-static-prev; fi
             NODE_OPTIONS="--max-old-space-size=1024" pnpm build
+            if [ -d .next-static-prev ]; then cp -rn .next-static-prev/. .next/static/ || true; rm -rf .next-static-prev; fi
             pm2 restart formasi
             sleep 2
             curl -fsS "http://127.0.0.1:3000/api/formasi?limit=1" >/dev/null
