@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/jurusan", 0.9),
     u("/instansi", 0.8),
     u("/jabatan", 0.8),
+    u("/pelamar", 0.9, "hourly"),
     u("/statistik", 0.8),
     u("/terbaru", 0.6, "hourly"),
     u("/api", 0.5),

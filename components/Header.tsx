@@ -11,6 +11,7 @@ const NAV = [
   { href: "/cari", label: "Cari" },
   { href: "/jurusan", label: "Jurusan" },
   { href: "/instansi", label: "Instansi" },
+  { href: "/pelamar", label: "Pelamar" },
   { href: "/statistik", label: "Statistik" },
   { href: "/terbaru", label: "Terbaru" },
 ];

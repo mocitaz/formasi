@@ -1,0 +1,229 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { ArrowUpDown, ChevronRight, Search, X } from "lucide-react";
+import { InstansiLogo } from "./InstansiLogo";
+import { num } from "@/lib/format";
+
+export type PelamarRow = {
+  nama: string;
+  slug: string;
+  singkatan: string;
+  logo: string | null;
+  hasLiveFormasi: boolean;
+  kuota: number;
+  formasi: number;
+  pelamar: number;
+  submit: number;
+  /** Persentase peluang kasar terhadap yang sudah submit: min(100, (kuota / submit) * 100). */
+  peluangSubmitPct: number | null;
+  /** Persentase peluang kasar terhadap seluruh pelamar: min(100, (kuota / pelamar) * 100). */
+  peluangPelamarPct: number | null;
+  /** Rasio pelamar per 1 kursi kuota. */
+  rasioPelamarKuota: number | null;
+  /** Rasio submit per 1 kursi kuota. */
+  rasioSubmitKuota: number | null;
+  /** Persentase pelamar yang sudah submit (submit / pelamar * 100). */
+  submitRatePct: number;
+};
+
+type SortMode = "peluang" | "ketat" | "pelamar" | "submit" | "submitRate";
+
+const SORTS: { id: SortMode; label: string }[] = [
+  { id: "peluang", label: "Peluang tertinggi (%)" },
+  { id: "ketat", label: "Paling ketat" },
+  { id: "pelamar", label: "Pelamar terbanyak" },
+  { id: "submit", label: "Submit terbanyak" },
+  { id: "submitRate", label: "% Submit tertinggi" },
+];
+
+const pctFmt = (v: number) => `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}%`.replace(".", ",");
+const ratioFmt = (v: number) => `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}×`.replace(".", ",");
+
+function badgeFor(rasio: number | null) {
+  if (rasio === null) return { label: "Menunggu data kuota", cls: "bg-[#F5F5F7] text-muted" };
+  if (rasio < 5) return { label: "Longgar", cls: "bg-emerald-50 text-emerald-700" };
+  if (rasio <= 20) return { label: "Sedang", cls: "bg-amber-50 text-amber-800" };
+  return { label: "Ketat", cls: "bg-red-50 text-[#B91C1C]" };
+}
+
+export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
+  const [sort, setSort] = useState<SortMode>("peluang");
+  const [q, setQ] = useState("");
+
+  const sorted = useMemo(() => {
+    const query = q.trim().toLowerCase();
+    const filtered = query
+      ? rows.filter((r) => r.nama.toLowerCase().includes(query) || r.singkatan.toLowerCase().includes(query))
+      : rows;
+
+    return [...filtered].sort((a, b) => {
+      if (sort === "peluang") {
+        // Prioritaskan yang punya data kuota live, lalu peluang % tertinggi (submit & pelamar)
+        const ap = a.peluangSubmitPct ?? -1;
+        const bp = b.peluangSubmitPct ?? -1;
+        return bp - ap || (b.peluangPelamarPct ?? -1) - (a.peluangPelamarPct ?? -1) || b.kuota - a.kuota;
+      }
+      if (sort === "ketat") {
+        const ar = a.rasioPelamarKuota ?? -1;
+        const br = b.rasioPelamarKuota ?? -1;
+        return br - ar || b.pelamar - a.pelamar;
+      }
+      if (sort === "pelamar") return b.pelamar - a.pelamar;
+      if (sort === "submit") return b.submit - a.submit;
+      return b.submitRatePct - a.submitRatePct || b.submit - a.submit;
+    });
+  }, [rows, sort, q]);
+
+  return (
+    <div className="rounded-[24px] bg-[#F5F5F7] p-3">
+      {/* Toolbar */}
+      <div className="rounded-2xl bg-white p-3">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div role="tablist" aria-label="Urutkan peringkat" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
+            {SORTS.map((s) => {
+              const on = sort === s.id;
+              return (
+                <button
+                  key={s.id}
+                  role="tab"
+                  aria-selected={on}
+                  type="button"
+                  onClick={() => setSort(s.id)}
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-all duration-150 ${
+                    on ? "bg-ink text-white shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]" : "bg-[#F5F5F7] text-ink/75 hover:bg-[#EDEDF0] hover:text-ink"
+                  }`}
+                >
+                  {on && <ArrowUpDown aria-hidden className="size-3" />}
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <label className="flex h-9 items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 sm:w-60 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#DC2626]/25">
+            <Search aria-hidden className="size-3.5 text-muted" />
+            <span className="sr-only">Cari instansi</span>
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Cari instansi…"
+              className="min-w-0 flex-1 bg-transparent text-[12.5px] text-ink placeholder:text-muted focus:outline-none"
+            />
+            {q && (
+              <button type="button" onClick={() => setQ("")} aria-label="Hapus pencarian" className="text-muted hover:text-ink">
+                <X className="size-3.5" />
+              </button>
+            )}
+          </label>
+        </div>
+      </div>
+
+      {/* Tabel */}
+      <div className="mt-2 overflow-hidden rounded-2xl bg-white">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-[13px]">
+            <thead className="border-b border-[#F0F0F3] text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+              <tr>
+                <th className="py-3 pl-4 pr-2 font-semibold">#</th>
+                <th className="px-3 py-3 font-semibold">Instansi</th>
+                <th className="px-3 py-3 text-right font-semibold">Kuota</th>
+                <th className="px-3 py-3 text-right font-semibold">Formasi</th>
+                <th className="px-3 py-3 text-right font-semibold">Pelamar</th>
+                <th className="px-3 py-3 text-right font-semibold">Submit</th>
+                <th className="py-3 pl-3 pr-4 text-right font-semibold">Rasio &amp; Peluang</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#F5F5F7]">
+              {sorted.map((r, i) => {
+                const badge = badgeFor(r.rasioPelamarKuota);
+                const rankTop = i < 3;
+                return (
+                  <tr key={r.nama} className="group transition-colors hover:bg-[#FAFAFB]">
+                    <td className="py-3 pl-4 pr-2 align-middle">
+                      <span
+                        className={`inline-flex size-[26px] items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${
+                          rankTop ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"
+                        }`}
+                      >
+                        {i + 1}
+                      </span>
+                    </td>
+                    <td className="min-w-[220px] max-w-[320px] px-3 py-3 align-middle">
+                      {r.hasLiveFormasi ? (
+                        <Link href={`/instansi/${r.slug}`} className="flex items-center gap-2.5">
+                          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">
+                            <InstansiLogo nama={r.nama} logo={r.logo} singkatan={r.singkatan} size={24} />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="line-clamp-1 font-medium text-ink transition-colors group-hover:text-[#DC2626]">{r.nama}</span>
+                            <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted">
+                              <span className={`rounded px-1.5 py-px font-semibold ${badge.cls}`}>{badge.label}</span>
+                              <span>{r.singkatan}</span>
+                            </span>
+                          </span>
+                          <ChevronRight aria-hidden className="ml-auto hidden size-3.5 shrink-0 text-[#C7C7CC] transition-transform group-hover:translate-x-0.5 group-hover:text-ink lg:block" />
+                        </Link>
+                      ) : (
+                        <div className="flex items-center gap-2.5">
+                          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">
+                            <InstansiLogo nama={r.nama} logo={r.logo} singkatan={r.singkatan} size={24} />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="line-clamp-1 font-medium text-ink">{r.nama}</span>
+                            <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted">
+                              <span className={`rounded px-1.5 py-px font-semibold ${badge.cls}`}>{badge.label}</span>
+                            </span>
+                          </span>
+                        </div>
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-semibold tabular-nums text-ink">
+                      {r.kuota > 0 ? num(r.kuota) : "–"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums text-muted">
+                      {r.formasi > 0 ? num(r.formasi) : "–"}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right font-medium tabular-nums text-ink">
+                      {num(r.pelamar)}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-3 text-right align-middle tabular-nums">
+                      <span className="block font-semibold text-ink">{num(r.submit)}</span>
+                      <span className="block text-[11px] text-muted">{pctFmt(r.submitRatePct)} submit</span>
+                    </td>
+                    <td className="whitespace-nowrap py-3 pl-3 pr-4 text-right align-middle tabular-nums">
+                      {r.peluangSubmitPct !== null && r.rasioPelamarKuota !== null ? (
+                        <>
+                          <span className="block text-[13.5px] font-semibold text-ink">{pctFmt(r.peluangSubmitPct)}</span>
+                          <span className="block text-[11px] text-muted">
+                            {ratioFmt(r.rasioPelamarKuota)} pelamar · {ratioFmt(r.rasioSubmitKuota ?? 0)} submit
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-[12px] text-muted">–</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+              {!sorted.length && (
+                <tr>
+                  <td colSpan={7} className="px-4 py-8 text-center text-[13px] text-muted">
+                    Instansi tidak ditemukan.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="border-t border-[#F0F0F3] bg-[#FAFAFB] px-4 py-3 text-[11.5px] leading-relaxed text-muted">
+          <strong className="font-semibold text-ink">Cara membaca rasio &amp; peluang:</strong> Persentase peluang dihitung dari{" "}
+          <code className="rounded bg-white px-1 py-0.5 text-[11px] text-ink">min(100%, Kuota ÷ Submit × 100%)</code>, sementara rasio{" "}
+          <span className="font-medium text-ink">pelamar</span> &amp; <span className="font-medium text-ink">submit</span> menunjukkan rata-rata pesaing per 1 kursi kuota di instansi tersebut. Tingkat persaingan asli tetap berbeda per jabatan &amp; lokasi.
+        </div>
+      </div>
+    </div>
+  );
+}

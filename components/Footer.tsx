@@ -70,6 +70,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/pelamar" className="transition-colors hover:text-ink">
+                  Pelamar &amp; persaingan
+                </Link>
+              </li>
+              <li>
                 <Link href="/statistik" className="transition-colors hover:text-ink">
                   Statistik gaji & kuota
                 </Link>

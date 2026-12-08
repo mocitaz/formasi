@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-12-08T09:30:00+07:00",
+  "updatedLabel": "8 Desember 2026 pukul 09.30 WIB",
+  "source": "Statistik resmi BKN (@BKNgoidofficial)",
+  "instansi": [
+    { "nama": "Kementerian Kehutanan", "pelamar": 146865, "submit": 64802 },
+    { "nama": "Kementerian Imigrasi dan Pemasyarakatan", "pelamar": 114674, "submit": 48644 },
+    { "nama": "Kementerian Hukum", "pelamar": 92694, "submit": 45923 },
+    { "nama": "Kementerian Hak Asasi Manusia", "pelamar": 73630, "submit": 36008 },
+    { "nama": "Badan Pusat Statistik", "pelamar": 59562, "submit": 24457 },
+    { "nama": "Kementerian Pertanian", "pelamar": 47054, "submit": 20119 },
+    { "nama": "Mahkamah Agung RI", "pelamar": 41532, "submit": 7781 },
+    { "nama": "Badan Pengawasan Keuangan dan Pembangunan", "pelamar": 41156, "submit": 18834 },
+    { "nama": "Kementerian Pendidikan Dasar dan Menengah", "pelamar": 37433, "submit": 9649 },
+    { "nama": "Kementerian Koperasi", "pelamar": 34138, "submit": 16193 },
+    { "nama": "Badan Gizi Nasional", "pelamar": 33413, "submit": 11234 },
+    { "nama": "Badan Pemeriksa Keuangan", "pelamar": 31255, "submit": 11451 },
+    { "nama": "Kementerian Kelautan dan Perikanan", "pelamar": 25172, "submit": 11084 },
+    { "nama": "Kementerian Kesehatan", "pelamar": 20608, "submit": 7843 },
+    { "nama": "Kementerian Keuangan", "pelamar": 19279, "submit": 8350 },
+    { "nama": "Badan Siber dan Sandi Negara", "pelamar": 18192, "submit": 2352 },
+    { "nama": "Kementerian Agama", "pelamar": 15234, "submit": 6748 },
+    { "nama": "Kepolisian Negara", "pelamar": 10646, "submit": 2760 },
+    { "nama": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional", "pelamar": 8549, "submit": 2745 },
+    { "nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi", "pelamar": 4698, "submit": 573 },
+    { "nama": "Kejaksaan Republik Indonesia", "pelamar": 4211, "submit": 736 },
+    { "nama": "Badan Intelijen Negara", "pelamar": 3555, "submit": 399 },
+    { "nama": "Kementerian Luar Negeri", "pelamar": 3033, "submit": 766 }
+  ]
+}
