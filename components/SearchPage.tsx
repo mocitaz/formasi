@@ -277,7 +277,13 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         }
       >
         <div className="relative z-30 mt-5 rounded-[22px] bg-white/70 p-1.5 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-md">
-          <SearchBox size="lg" defaultValue={q} version={version} onSubmitQuery={(v) => setParams({ q: v || null, sort: null })} />
+          <SearchBox
+            size="lg"
+            defaultValue={q}
+            version={version}
+            onSubmitQuery={(v) => setParams({ q: v || null, sort: null })}
+            onSelectHit={(hit) => setParams({ [hit.t]: hit.slug, q: null, sort: null })}
+          />
         </div>
         {jenjangQuick.length > 1 && (
           <BannerLinks label="Jenjang:">

@@ -24,10 +24,12 @@ type Props = {
   version?: string | null;
   /** Bila diisi, Enter memanggil ini (mis. memperbarui URL /cari) alih-alih navigasi. */
   onSubmitQuery?: (q: string) => void;
+  /** Bila diisi, memilih saran dari dropdown memanggil ini alih-alih navigasi ke halaman entitas. */
+  onSelectHit?: (hit: EntityHit) => void;
   autoFocus?: boolean;
 };
 
-export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQuery, autoFocus }: Props) {
+export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQuery, onSelectHit, autoFocus }: Props) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
@@ -100,6 +102,18 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
     else router.push(v ? `/cari?q=${encodeURIComponent(v)}` : "/cari");
   };
 
+  const selectHit = (hit: EntityHit, href: string) => {
+    setOpen(false);
+    setActive(-1);
+    if (onSelectHit) {
+      setQ("");
+      setSugg(null);
+      onSelectHit(hit);
+    } else {
+      router.push(href);
+    }
+  };
+
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -110,10 +124,8 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
       setActive((a) => Math.max(-1, a - 1));
     } else if (e.key === "Enter") {
       e.preventDefault();
-      if (active >= 0 && flat[active]) {
-        setOpen(false);
-        router.push(flat[active].href);
-      } else submit(q);
+      if (active >= 0 && flat[active]) selectHit(flat[active].hit, flat[active].href);
+      else submit(q);
     } else if (e.key === "Escape") {
       setOpen(false);
       setActive(-1);
@@ -227,8 +239,7 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
                       aria-selected={active === i}
                       onMouseDown={(e) => {
                         e.preventDefault();
-                        setOpen(false);
-                        router.push(g.base + h.slug);
+                        selectHit(h, g.base + h.slug);
                       }}
                       onMouseMove={() => active !== i && setActive(i)}
                       className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2 text-sm ${active === i ? "bg-surface" : ""}`}
