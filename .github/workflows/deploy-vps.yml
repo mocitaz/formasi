@@ -58,8 +58,13 @@ jobs:
             if [ -d .next/static ]; then cp -a .next/static .next-static-prev; fi
             NODE_OPTIONS="--max-old-space-size=1024" pnpm build
             if [ -d .next-static-prev ]; then cp -rn .next-static-prev/. .next/static/ || true; rm -rf .next-static-prev; fi
-            pm2 restart formasi
-            sleep 2
+            pm2 stop formasi || true
+            # Pastikan tidak ada child next-server yatim yang masih menahan port 3000 (penyebab EADDRINUSE & HTML lama tetap aktif)
+            fuser -k 3000/tcp 2>/dev/null || true
+            pkill -f "next-server" 2>/dev/null || true
+            sleep 1
+            pm2 start formasi --update-env
+            sleep 3
             curl -fsS "http://127.0.0.1:3000/api/formasi?limit=1" >/dev/null
             echo "Deploy VPS berhasil!"
           '
