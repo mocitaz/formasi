@@ -1,0 +1,3362 @@
+[
+  {
+    "id": "q-tiu-v-001",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "TERMOMETER : SUHU = BAROMETER : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kelembapan udara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kecepatan angin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tekanan udara",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Curah hujan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Ketinggian tempat",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi hubungan pasangan pertama. Termometer adalah alat yang digunakan untuk mengukur suhu. Langkah 2: Terapkan pola hubungan 'alat ukur : besaran yang diukur' pada pasangan kedua. Barometer adalah alat yang digunakan untuk mengukur tekanan udara. Oleh karena itu, jawaban yang tepat adalah C.",
+    "quickTip": "Ubah pasangan kata menjadi kalimat baku: '[Kata 1] adalah alat untuk mengukur [Kata 2]'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-002",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "NAHKODA : KAPAL = MASINIS : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pesawat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kereta api",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Bus kota",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Helikopter",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Perahu layar",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Tentukan hubungan kata pertama. Nahkoda adalah profesi yang mengemudikan atau memimpin operasional kapal. Langkah 2: Cari kendaraan yang dikemudikan oleh masinis. Masinis adalah profesi yang mengemudikan kereta api. Jadi, jawaban yang benar adalah B.",
+    "quickTip": "Gunakan pola 'profesi pengemudi : moda transportasi yang dikemudikan'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-003",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "GANDUM : TEPUNG = TEBU : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Gula",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Madu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Garam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sirup",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kopi",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Analisis hubungan pasangan pertama. Gandum merupakan bahan baku nabati utama yang diolah menjadi tepung. Langkah 2: Terapkan hubungan 'bahan baku utama : produk olahan dasar' pada tebu. Tebu adalah bahan baku utama untuk membuat gula. Maka jawaban yang tepat adalah A.",
+    "quickTip": "Pastikan tingkat pengolahan setara: bahan mentah langsung ke produk olahan primer.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-004",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "BAIT : PUISI = BAB : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Paragraf",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kalimat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Kamus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Buku",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Halaman",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi hubungan bagian terhadap keseluruhan. Bait merupakan satuan bagian struktural utama yang menyusun sebuah puisi. Langkah 2: Terapkan pola 'bagian struktural : karya utuh' pada kata bab. Bab merupakan bagian struktural utama yang menyusun sebuah buku. Jawaban yang benar adalah D.",
+    "quickTip": "Jaga arah hubungan: bagian kecil di sebelah kiri, keseluruhan utuh di sebelah kanan.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-005",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "APOTEKER : OBAT = ARSITEK : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Batu bata",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Jembatan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Peralatan tukang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sertifikat tanah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rancangan bangunan",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Tentukan hubungan profesi dan hasil kerja utamanya. Apoteker bertugas meracik dan menyiapkan obat sesuai keahliannya. Langkah 2: Arsitek bertugas menghasilkan rancangan bangunan (bukan membangun fisik secara langsung atau menyediakan material). Jawaban yang paling tepat adalah E.",
+    "quickTip": "Fokus pada keluaran spesifik dari profesi, bukan bahan mentahnya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-006",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "INSOMNIA : TIDUR = ANOREKSIA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Berjalan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Makan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Bernapas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mendengar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Berbicara",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi makna istilah pertama. Insomnia adalah gangguan kesehatan berupa kesulitan untuk tidur. Langkah 2: Terapkan pola 'nama gangguan : aktivitas biologis yang terganggu' pada anoreksia. Anoreksia adalah gangguan yang ditandai dengan hilangnya nafsu makan atau penolakan makan. Jawaban yang tepat adalah B.",
+    "quickTip": "Kenali pola 'gangguan medis : fungsi tubuh normal yang terganggu'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-007",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "SEISMOLOGI : GEMPA BUMI = VULKANOLOGI : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Cuaca",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Batuan sedimen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gunung berapi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Lapisan atmosfer",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Arus laut",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Seismologi adalah cabang ilmu yang mempelajari gempa bumi. Langkah 2: Dengan pola 'cabang ilmu : objek kajian', vulkanologi adalah cabang ilmu yang mempelajari gunung berapi. Maka jawaban yang benar adalah C.",
+    "quickTip": "Pecah akar kata serapan ilmiah: 'vulkano' merujuk pada gunung berapi.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-008",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "AMPLOP : SURAT = KOPER : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pakaian",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Bandara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Roda",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kunci",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Wisatawan",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Amplop adalah wadah yang digunakan untuk menyimpan atau membawa surat. Langkah 2: Dengan pola hubungan 'wadah : benda yang umum disimpan di dalamnya', koper adalah wadah untuk menyimpan pakaian saat bepergian. Opsi lain merupakan lokasi (B), bagian benda (C, D), atau pengguna (E). Jawaban yang benar adalah A.",
+    "quickTip": "Uji arah relasi 'wadah : isi' agar tidak tertukar dengan bagian benda atau pengguna.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-009",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "HENING : SUNYI = ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Panas : Dingin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Cepat : Lambat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tinggi : Pendek",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gersang : Kering",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Terang : Gelap",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi hubungan pasangan kata pada soal. 'Hening' dan 'sunyi' memiliki hubungan sinonim (persamaan makna yang merujuk pada keadaan tidak ada suara). Langkah 2: Periksa opsi. Opsi A, B, C, dan E merupakan pasangan antonim (lawan kata). Hanya opsi D ('gersang' dan 'kering') yang merupakan pasangan sinonim. Jawaban yang tepat adalah D.",
+    "quickTip": "Bedakan segera apakah pasangan soal berelasi sinonim atau antonim untuk mengeliminasi pengecoh.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-010",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "VAKSIN : PENYAKIT = BENDUNGAN : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sungai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Irigasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Listrik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Waduk",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Banjir",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Tentukan hubungan fungsional pasangan pertama. Vaksin diberikan untuk mencegah timbulnya penyakit. Langkah 2: Terapkan hubungan 'sarana pencegah : bencana/gangguan yang dicegah' pada kata bendungan. Bendungan dibangun salah satunya untuk mencegah banjir. Opsi A adalah lokasi, sedangkan B, C, D adalah manfaat/bagian, bukan hal yang dicegah. Jawaban yang benar adalah E.",
+    "quickTip": "Gunakan kalimat hubung 'X berfungsi untuk mencegah terjadinya Y'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-011",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "BENIH : TUNAS : POHON = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Telur : Larva : Kupu-kupu",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Air : Sungai : Laut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Kertas : Buku : Perpustakaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Pasir : Semen : Rumah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Siswa : Guru : Sekolah",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Analisis hubungan triadik pada soal. Benih berkembang menjadi tunas, lalu tumbuh menjadi pohon (urutan fase perkembangan makhluk hidup dari awal hingga dewasa). Langkah 2: Cari opsi dengan pola urutan metamorfosis/perkembangan biologis yang sama. Telur menetas menjadi larva, lalu berkembang menjadi kupu-kupu. Opsi B, C, D, E bukan urutan fase perkembangan biologis. Jawaban yang tepat adalah A.",
+    "quickTip": "Untuk analogi 3 kata, cek konsistensi relasi dari Kata 1 -> Kata 2 -> Kata 3 sebagai satu proses berurutan.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-012",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "HAKIM : PALU : PENGADILAN = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Dokter : Pasien : Rumah sakit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Koki : Pisau : Dapur",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Guru : Murid : Sekolah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Nelayan : Ikan : Laut",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Petani : Padi : Sawah",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Petakan pola 3 unsur pada soal: Profesi (Hakim) : Alat kerja (Palu) : Tempat kerja (Pengadilan). Langkah 2: Periksa opsi. Pada opsi A, C, D, dan E, unsur kedua adalah objek/sasaran kerja (pasien, murid, ikan, padi), bukan alat kerja. Hanya opsi B yang tepat mengikuti pola Profesi (Koki) : Alat kerja (Pisau) : Tempat kerja (Dapur). Jawaban yang benar adalah B.",
+    "quickTip": "Waspadai jebakan antara 'alat kerja' dan 'objek kerja' pada posisi kata kedua.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-013",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "GERIMIS : HUJAN : BADAI = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pagi : Siang : Malam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Biji : Batang : Daun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Hangat : Panas : Mendidih",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Kecil : Panjang : Berat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jalan : Lari : Lompat",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi pola hubungan gradasi intensitas. Gerimis (intensitas rendah) meningkat menjadi hujan (intensitas sedang), lalu menjadi badai (intensitas tinggi/ekstrem). Langkah 2: Opsi C menunjukkan gradasi intensitas suhu yang sejalan: hangat (rendah) -> panas (sedang) -> mendidih (tinggi/ekstrem). Opsi A adalah siklus waktu, B bagian tumbuhan, D dimensi berbeda, E jenis gerak yang bukan gradasi tunggal. Jawaban yang benar adalah C.",
+    "quickTip": "Kenali pola gradasi (tingkatan intensitas dari lemah ke kuat pada satu sifat yang sama).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-014",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "DEHIDRASI : AIR = HIPOKSIA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Darah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Glukosa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Vitamin",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Oksigen",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Kalsium",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Dehidrasi adalah kondisi tubuh yang mengalami kekurangan air/cairan. Langkah 2: Terapkan pola 'kondisi defisiensi : zat yang kurang' pada hipoksia. Hipoksia adalah kondisi jaringan tubuh yang mengalami kekurangan oksigen. Oleh karena itu, jawaban yang tepat adalah D.",
+    "quickTip": "Pola soal ini adalah 'kondisi medis akibat kekurangan : unsur yang kurang'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-015",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan analogi setara dengan kalimat 'Petani menggunakan cangkul untuk menggemburkan tanah di sawah' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Nelayan menjual ikan hasil tangkapannya di tempat pelelangan ikan.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Dokter memberikan resep obat kepada pasien yang mengalami demam tinggi.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Guru menjelaskan materi sejarah kepada seluruh siswa di dalam kelas.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Montir memeriksa kerusakan mesin kendaraan milik pelanggan di bengkel.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Penjahit menggunakan gunting untuk memotong kain di rumah jahit.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Urai struktur hubungan kalimat soal: [Profesi: Petani] + menggunakan [Alat: cangkul] + untuk [Aksi pada objek: menggemburkan tanah] + di [Lokasi kerja: sawah]. Langkah 2: Bandingkan tiap opsi. Opsi A, B, C, dan D tidak mencantumkan alat kerja yang digunakan untuk melakukan aksi pada objek. Hanya opsi E yang memuat struktur identik: [Penjahit] + menggunakan [gunting] + untuk [memotong kain] + di [rumah jahit]. Jawaban yang benar adalah E.",
+    "quickTip": "Pada analogi kalimat CAT BKN, petakan peran tiap unsur (Pelaku–Alat–Tujuan–Lokasi) lalu cari kesamaan struktur.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-016",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki hubungan setara dengan 'Hujan deras yang turun semalaman menyebabkan jalan raya tergenang banjir' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kemarau panjang selama enam bulan mengakibatkan lahan pertanian mengalami kekeringan.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Warga desa bergotong royong membersihkan selokan sebelum musim penghujan tiba.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Petugas pemadam kebakaran datang segera setelah menerima laporan dari warga.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Angin kencang bertiup dari arah selatan menuju pesisir pantai sepanjang sore.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pemerintah daerah membangun tanggul beton di sepanjang tepian sungai utama.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi pola hubungan kalimat soal: [Fenomena alam ekstrem: hujan deras semalaman] -> menyebabkan -> [Dampak negatif langsung: jalan raya tergenang banjir]. Langkah 2: Cari kalimat dengan relasi sebab-akibat fenomena alam dan dampak negatif yang setara. Opsi A memenuhi pola tersebut: [Kemarau panjang selama enam bulan] -> mengakibatkan -> [lahan pertanian mengalami kekeringan]. Opsi B, C, D, dan E bukan pola sebab-akibat fenomena alam terhadap bencana/dampak. Jawaban yang benar adalah A.",
+    "quickTip": "Identifikasi konjungsi kausalitas ('menyebabkan', 'mengakibatkan') dan kesetaraan sifat sebab-akibatnya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-017",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Tanpa bahan bakar, sepeda motor tidak dapat melaju di jalan' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Dengan berolahraga secara rutin, kebugaran tubuh dapat terjaga dengan baik.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tanpa aliran listrik, komputer meja tidak dapat menyala untuk beroperasi.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Meskipun cuaca sangat dingin, para pendaki tetap melanjutkan perjalanan mereka.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Karena lupa membawa kunci, Raka tidak dapat membuka pintu ruang arsip.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Setelah baterai terisi penuh, telepon genggam tersebut segera dicabut dari stopkontak.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Analisis pola kalimat soal: [Ketiadaan sumber energi utama: Tanpa bahan bakar] -> [Mesin/perangkat tidak dapat menjalankan fungsi utamanya: sepeda motor tidak dapat melaju]. Langkah 2: Opsi B memiliki pola hubungan yang identik: [Tanpa aliran listrik (sumber energi)] -> [komputer meja tidak dapat menyala (fungsi utama terhenti)]. Opsi A dan E bersifat positif, C konsesif, dan D menyangkut alat akses (kunci), bukan sumber energi penggerak perangkat. Jawaban yang benar adalah B.",
+    "quickTip": "Cermati jenis syarat mutlaknya: ketiadaan sumber energi membuat perangkat gagal berfungsi.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-018",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Meskipun harganya mahal, jam tangan antik tersebut tetap diburu para kolektor' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Karena lokasinya sangat strategis, rumah di pusat kota itu terjual dalam sehari.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Agar hasil panen meningkat, petani menambahkan pupuk organik pada lahan jagung.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Walaupun jalurnya curam, puncak gunung tersebut tetap didaki banyak wisatawan.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Sejak jembatan baru diresmikan, waktu tempuh antarkota berkurang secara signifikan.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jika kualitas layanan diperbaiki, tingkat kepuasan masyarakat akan semakin tinggi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi hubungan logis kalimat soal: hubungan konsesif/pertentangan ('Meskipun [hambatan/kekurangan: harganya mahal], [objek] tetap diminati/dituju oleh [subjek]'). Langkah 2: Periksa opsi. Opsi A (sebab-akibat), B (tujuan), D (urutan waktu-dampak), E (syarat). Hanya opsi C yang memiliki pola konsesif setara: 'Walaupun [hambatan: jalurnya curam], [objek: puncak gunung] tetap didaki [subjek: banyak wisatawan]'. Jawaban yang benar adalah C.",
+    "quickTip": "Cocokkan jenis hubungan antarklausa (konsesif, kausal, syarat, tujuan) sebelum membandingkan topik.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-019",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Setiap pengunjung perpustakaan wajib menunjukkan kartu anggota sebelum meminjam buku' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Beberapa karyawan perusahaan memilih bekerja dari rumah pada hari Jumat.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Para penonton bertepuk tangan dengan meriah setelah pertunjukan teater berakhir.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pengelola gedung memasang kamera pengawas di setiap sudut area parkir.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Setiap penumpang pesawat wajib menunjukkan pas naik sebelum memasuki kabin.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Petugas loket melayani pembelian tiket masuk museum mulai pukul delapan pagi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Urai pola kalimat soal: [Setiap pelaku layanan: pengunjung perpustakaan] + wajib menunjukkan [dokumen akses: kartu anggota] + sebelum [aktivitas utama: meminjam buku]. Langkah 2: Opsi D mengikuti pola syarat prosedural yang sama persis: [Setiap penumpang pesawat] + wajib menunjukkan [pas naik] + sebelum [memasuki kabin]. Opsi lain tidak memuat pola kewajiban prasyarat dokumen sebelum mengakses layanan. Jawaban yang benar adalah D.",
+    "quickTip": "Cocokkan struktur prasyarat prosedural: 'wajib [syarat] sebelum [tindakan]'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-020",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Semakin tinggi ketinggian suatu tempat, semakin rendah tekanan udaranya' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semakin lama adonan roti dipanggang, semakin harum aroma yang tercium.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semakin banyak buku yang dibaca, semakin luas wawasan yang dimiliki seseorang.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Semakin sering atlet berlatih, semakin cepat catatan waktu larinya.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semakin besar kapasitas tangki air, semakin banyak volume air yang tertampung.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Semakin jauh jarak sumber cahaya, semakin redup intensitas cahaya yang diterima.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi arah korelasi pada kalimat soal: korelasi negatif (berbanding terbalik) — 'Semakin tinggi X, semakin rendah Y'. Langkah 2: Cek arah korelasi tiap opsi. Opsi A (lama -> harum: searah), B (banyak -> luas: searah), C (sering -> cepat/tinggi kecepatan: searah), D (besar -> banyak: searah). Hanya opsi E yang menunjukkan korelasi berbanding terbalik: 'Semakin jauh jarak (meningkat), semakin redup intensitas cahaya (menurun)'. Jawaban yang benar adalah E.",
+    "quickTip": "Perhatikan arah perbandingan: apakah berbanding lurus (naik-naik) atau berbanding terbalik (naik-turun).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-021",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki hubungan analogi paling setara dengan 'Auditor memeriksa laporan keuangan perusahaan untuk mendeteksi adanya penyimpangan anggaran' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Dokter patologi memeriksa sampel jaringan pasien untuk mendeteksi adanya sel kanker.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Polisi mengatur arus lalu lintas di persimpangan jalan untuk mengurai kemacetan pagi.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pustakawan menata koleksi buku berdasarkan katalog untuk memudahkan pencarian pengunjung.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Arsitek merevisi denah bangunan bertingkat untuk menyesuaikan anggaran pemilik proyek.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jurnalis mewawancarai narasumber di lokasi kejadian untuk melengkapi berita utama.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Analisis relasi spesifik kalimat soal: [Profesi pemeriksa: Auditor] + memeriksa [objek data/spesimen: laporan keuangan] + untuk mendeteksi [anomali/kelainan: penyimpangan anggaran]. Langkah 2: Evaluasi opsi secara teliti. Opsi B (mengurai masalah, bukan mendeteksi anomali), C (menata/mengorganisasi), D (merevisi/mengubah), E (mengumpulkan informasi). Hanya opsi A yang memiliki relasi identik: [Dokter patologi] + memeriksa [sampel jaringan] + untuk mendeteksi [anomali: sel kanker]. Jawaban yang benar adalah A.",
+    "quickTip": "Pada soal HOTS, semua opsi tampak profesional; kunci pembedanya adalah fungsi spesifik kata kerja ('memeriksa untuk mendeteksi anomali').",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-022",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Kebijakan subsidi pupuk dimaksudkan untuk menekan biaya produksi petani, bukan untuk menggantikan upaya peningkatan kualitas benih' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pembangunan jalan tol bertujuan mempercepat distribusi logistik sekaligus mendorong pertumbuhan ekonomi daerah.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Program beasiswa pendidikan ditujukan untuk meringankan beban biaya kuliah mahasiswa, bukan untuk menghapus kewajiban menjaga prestasi akademik.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Pelatihan kerja bagi lulusan baru diselenggarakan pemerintah agar angka pengangguran terbuka dapat menurun secara bertahap.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penerapan sistem kerja hibrida membuat karyawan lebih fleksibel, meskipun koordinasi tim tatap muka menjadi lebih jarang.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Penggunaan energi surya memerlukan biaya pemasangan awal yang tinggi, tetapi mampu menghemat pengeluaran listrik jangka panjang.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Urai struktur retoris kalimat soal: [Kebijakan/Program] + bertujuan [meringankan beban/tujuan utama], bukan untuk [menghilangkan kewajiban/upaya lain yang tetap perlu dilakukan]. Langkah 2: Periksa pola antarklausa. Opsi A (tujuan ganda dengan 'sekaligus'), C (tujuan tunggal), D (dampak + konsesif), E (biaya vs manfaat). Hanya opsi B yang tepat mengikuti pola 'tujuan utama X, bukan untuk meniadakan keharusan Y'. Jawaban yang benar adalah B.",
+    "quickTip": "Identifikasi penanda kontras batasan tujuan ('dimaksudkan untuk ..., bukan untuk ...').",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-023",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki hubungan setara dengan 'Penundaan perawatan rutin jembatan memang menghemat anggaran tahun ini, tetapi berisiko menimbulkan biaya perbaikan jauh lebih besar di masa depan' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Penerapan sistem antrean daring mempermudah masyarakat mendaftar, serta mengurangi penumpukan warga di ruang tunggu.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Penggunaan bahan baku lokal menurunkan ketergantungan impor dan membuka lapangan pekerjaan baru bagi penduduk sekitar.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pengabaian pemeriksaan kesehatan berkala memang menghemat pengeluaran saat ini, tetapi berpotensi memicu biaya pengobatan jauh lebih mahal di kemudian hari.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Peningkatan tarif parkir di pusat kota diterapkan pemerintah agar warga beralih menggunakan transportasi umum massal.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pengurangan jam lembur karyawan sempat menurunkan target produksi bulanan, namun berhasil meningkatkan kepuasan kerja secara menyeluruh.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Petakan relasi sebab-dampak jangka pendek vs jangka panjang: [Pengabaian tindakan preventif] -> keuntungan finansial sesaat ('menghemat saat ini') -> tetapi -> kerugian finansial lebih besar di masa depan ('biaya perbaikan lebih besar'). Langkah 2: Opsi A dan B hanya berisi dampak positif; D berisi tujuan kebijakan; E berisi kerugian jangka pendek yang berbuah keuntungan (arah terbalik). Opsi C persis sejajar: pengabaian pemeriksaan preventif -> hemat saat ini -> risiko biaya pengobatan jauh lebih mahal kelak. Jawaban yang benar adalah C.",
+    "quickTip": "Perhatikan arah pertukaran (trade-off): untung kecil jangka pendek versus rugi besar jangka panjang akibat abai pencegahan.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-024",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "KATALIS : REAKSI KIMIA = MEDIATOR : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hukuman pidana",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Perjanjian dagang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sidang pengadilan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penyelesaian sengketa",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Gugatan hukum",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Pahami peran khas katalis secara presisi. Katalis adalah zat yang mempercepat atau memfasilitasi berlangsungnya suatu reaksi kimia tanpa ikut habis/berubah secara permanen sebagai pihak utama hasil reaksi. Langkah 2: Terapkan peran 'pihak/unsur netral pemercepat proses' pada mediator. Mediator adalah pihak netral yang memfasilitasi atau mempercepat proses penyelesaian sengketa tanpa menjadi pihak yang bersengketa. Opsi A, B, C, dan E bukan proses yang secara spesifik dipercepat oleh mediator. Jawaban yang benar adalah D.",
+    "quickTip": "Tentukan definisi fungsional paling tajam dari kata pertama: katalis dan mediator sama-sama 'memfasilitasi/mempercepat proses'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-025",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Alih-alih memperbaiki akar penyebab kebocoran pipa, pengelola gedung hanya menampung tetesan air dengan ember' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Setelah menemukan sumber korsleting listrik, teknisi segera mengganti kabel yang sudah usang dengan komponen baru.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Selain memperketat pengawasan lalu lintas, dinas perhubungan juga memperbaiki rambu jalan yang rusak di beberapa titik.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Karena persediaan air bersih menipis, warga mulai membangun sumur resapan di pekarangan rumah masing-masing.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meskipun jadwal keberangkatan kereta tertunda, pihak stasiun memberikan kompensasi makanan kepada seluruh penumpang.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bukannya membenahi sistem keamanan server yang rentan, pengelola situs hanya mengganti kata sandi secara berkala.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi pola kritis kalimat soal: 'Alih-alih mengatasi [akar masalah], [pelaku] hanya melakukan [tindakan dangkal/sementara pada gejala]'. Langkah 2: Opsi A menyelesaikan akar masalah; B tindakan komplementer ('selain... juga'); C tindakan adaptif; D kompensasi. Hanya opsi E yang memiliki struktur kontras identik: 'Bukannya membenahi [akar masalah: sistem keamanan rentan], [pelaku] hanya [tindakan permukaan: mengganti kata sandi]'. Jawaban yang benar adalah E.",
+    "quickTip": "Cari pola kontras 'mengabaikan akar masalah, hanya menangani gejala permukaan' ('alih-alih' = 'bukannya').",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-026",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "ARSIPARIS : DOKUMEN : KRONOLOGIS = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kurator : Karya seni : Tematis",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Pustakawan : Pengunjung : Harian",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Editor : Penulis : Gramatikal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Akuntan : Pajak : Tahunan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Apoteker : Resep : Medis",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Urai pola triadik: [Profesi pengelola koleksi: Arsiparis] menata/mengelompokkan [objek koleksi: Dokumen] berdasarkan [prinsip pengklasifikasian: Kronologis]. Langkah 2: Periksa opsi. Opsi B (pengunjung bukan objek koleksi yang diklasifikasikan), C (penulis adalah orang, bukan objek koleksi), D (tahunan adalah periode pelaporan, bukan prinsip kurasi koleksi), E (medis adalah sifat umum, bukan sistem pengelompokan koleksi). Opsi A paling tepat: [Kurator] menata/mengelompokkan [Karya seni] berdasarkan [prinsip pengklasifikasian: Tematis]. Jawaban yang benar adalah A.",
+    "quickTip": "Pastikan kata kedua adalah objek koleksi yang ditata oleh profesi pertama, dan kata ketiga adalah asas penataannya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-027",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Kualitas baja tidak ditentukan oleh seberapa mengilap permukaannya, melainkan oleh kekuatan struktur logam di dalamnya' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Keberhasilan sebuah proyek sangat dipengaruhi oleh ketepatan jadwal kerja serta ketersediaan dana operasional.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mutu sebuah buku tidak diukur dari seberapa menarik desain sampulnya, melainkan dari kedalaman gagasan di dalamnya.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Harga jual buah lokal meningkat tajam apabila pasokan dari daerah sentra produksi berkurang akibat cuaca buruk.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Keindahan taman kota akan tetap terjaga selama masyarakat tidak membuang sampah sembarangan di area hijau.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Daya tahan baterai ponsel pintar cenderung menurun setelah perangkat tersebut digunakan selama lebih dari dua tahun.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Petakan pola retoris kalimat soal: [Nilai/kualitas sejati objek] tidak ditentukan oleh [tampilan luar/superfisial], melainkan oleh [substansi internal/esensi]. Langkah 2: Opsi A (faktor pendukung gabungan), C (hukum pasokan-harga), D (syarat keberlanjutan), E (penurunan fungsi seiring waktu). Opsi B memiliki analogi konseptual yang identik: mutu buku bukan dari tampilan luar (desain sampul), melainkan dari substansi internal (kedalaman gagasan). Jawaban yang benar adalah B.",
+    "quickTip": "Cari pasangan kontras 'bukan tampilan luar (superfisial), melainkan esensi dalam (substansi)'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-028",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki hubungan setara dengan 'Jika ketersediaan bahan baku terganggu sementara permintaan pasar tetap tinggi, harga produk di tingkat konsumen akan melonjak' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Apabila pasokan listrik stabil dan kapasitas mesin pabrik ditambah, jumlah produksi harian akan meningkat pesat.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Karena biaya pengiriman turun secara drastis, harga bahan pokok di wilayah terpencil menjadi lebih terjangkau.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Apabila jumlah armada bus berkurang sementara jumlah penumpang tetap padat, waktu tunggu di halte akan semakin lama.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Meskipun minat pembeli menurun pada akhir tahun, produsen tetap mempertahankan harga jual produk unggulannya.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jika seluruh pegawai hadir tepat waktu, pelayanan administrasi di kantor kelurahan dapat selesai sebelum siang hari.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi struktur logis dua variabel pada kalimat soal: Jika [Pasokan/kapasitas menurun] SEMENTARA [Kebutuhan/permintaan tetap tinggi], maka [Tekanan/dampak negatif meningkat]. Langkah 2: Periksa opsi. Opsi A (dua kondisi positif -> hasil positif), B (satu sebab -> dampak positif), D (konsesif), E (satu syarat positif -> hasil positif). Opsi C memiliki struktur kondisi ganda dan dampak yang persis setara: [Kapasitas turun: jumlah armada bus berkurang] sementara [Kebutuhan tetap tinggi: jumlah penumpang tetap padat] -> [Dampak negatif meningkat: waktu tunggu semakin lama]. Jawaban yang benar adalah C.",
+    "quickTip": "Petakan dua kondisi simultan ('pasokan turun + permintaan tetap tinggi') yang memicu kemacetan atau lonjakan dampak negatif.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-029",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai negeri sipil wajib mematuhi kode etik profesi. Bima adalah seorang pegawai negeri sipil. Kesimpulan yang tepat adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sebagian pegawai negeri sipil tidak mematuhi kode etik profesi.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semua orang yang mematuhi kode etik profesi adalah pegawai negeri sipil.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bima belum tentu mematuhi kode etik profesi.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bima wajib mematuhi kode etik profesi.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Hanya Bima yang wajib mematuhi kode etik profesi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Bentuk premis mayor: Semua A (PNS) -> B (wajib mematuhi kode etik profesi). Premis minor: Bima adalah A (PNS). Langkah 2: Berdasarkan aturan modus ponens / silogisme kategoris, karena Bima termasuk himpunan A, maka sifat B pasti berlaku pada Bima. Jadi, Bima wajib mematuhi kode etik profesi (D).",
+    "quickTip": "Gunakan pola Modus Ponens: jika 'Semua A adalah B' dan 'X adalah A', maka pasti 'X adalah B'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-030",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Jika curah hujan di hulu sungai tinggi, maka pintu air utama dibuka. Hari ini pintu air utama tidak dibuka. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Curah hujan di hulu sungai tetap tinggi.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Curah hujan di hulu sungai sedang meningkat.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pintu air cadangan pasti dibuka.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sungai di bagian hilir mengalami kekeringan.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Curah hujan di hulu sungai tidak tinggi.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = curah hujan di hulu sungai tinggi, dan Q = pintu air utama dibuka. Premis 1: P -> Q. Premis 2: ~Q (pintu air utama tidak dibuka). Langkah 2: Dengan aturan Modus Tollens (P -> Q dan ~Q menghasilkan ~P), kesimpulan yang sah adalah ~P, yaitu curah hujan di hulu sungai tidak tinggi (E).",
+    "quickTip": "Terapkan Modus Tollens: bila akibat tidak terjadi (~Q), maka sebab pasti tidak terjadi (~P).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-031",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Jika seorang pelamar lolos seleksi administrasi, maka ia berhak mengikuti ujian SKD. Jika ia berhak mengikuti ujian SKD, maka ia mendapatkan kartu peserta ujian. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Jika seorang pelamar lolos seleksi administrasi, maka ia mendapatkan kartu peserta ujian.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Jika seorang pelamar mendapatkan kartu peserta ujian, maka ia lolos seleksi administrasi.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Jika seorang pelamar tidak lolos seleksi administrasi, maka ia tidak mendapatkan kartu peserta ujian.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semua orang yang memiliki kartu peserta ujian pasti lulus menjadi ASN.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Sebagian pelamar yang lolos seleksi administrasi tidak mendapatkan kartu peserta ujian.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = lolos seleksi administrasi, Q = berhak mengikuti ujian SKD, R = mendapatkan kartu peserta ujian. Premis 1: P -> Q. Premis 2: Q -> R. Langkah 2: Berdasarkan aturan silogisme hipotetis, P -> Q dan Q -> R menghasilkan P -> R. Jadi, jika seorang pelamar lolos seleksi administrasi, maka ia mendapatkan kartu peserta ujian (A). Opsi B adalah konvers (tidak sah) dan opsi C adalah invers (tidak sah).",
+    "quickTip": "Pada rantai implikasi P -> Q dan Q -> R, coret penghubung Q sehingga langsung diperoleh P -> R.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-032",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua peserta diklat menginap di asrama. Sebagian peserta diklat berasal dari luar provinsi. Kesimpulan yang paling tepat adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua penghuni asrama berasal dari luar provinsi.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sebagian peserta diklat yang berasal dari luar provinsi menginap di asrama.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Sebagian peserta diklat dari luar provinsi tidak menginap di asrama.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semua orang dari luar provinsi adalah peserta diklat.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada peserta diklat dari dalam provinsi yang menginap di asrama.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Premis 1: Semua A (peserta diklat) adalah B (menginap di asrama). Premis 2: Sebagian A adalah C (berasal dari luar provinsi). Langkah 2: Karena setiap anggota A pasti memiliki sifat B, maka anggota A yang memiliki sifat C juga pasti memiliki sifat B. Jadi, sebagian peserta diklat yang berasal dari luar provinsi menginap di asrama (B).",
+    "quickTip": "Jika 'Semua A = B' dan 'Sebagian A = C', maka kesimpulan sah selalu berkuantor 'Sebagian' yang menggabungkan C dan B.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-033",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Tidak ada kendaraan bermotor yang diizinkan melintasi jalur sepeda. Semua skuter listrik dalam kawasan ini digolongkan sebagai kendaraan bermotor. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sebagian skuter listrik diizinkan melintasi jalur sepeda.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semua kendaraan di jalur sepeda adalah skuter listrik.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tidak ada skuter listrik dalam kawasan ini yang diizinkan melintasi jalur sepeda.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Sebagian kendaraan bermotor bukan skuter listrik yang melintasi jalur sepeda.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Semua sepeda dilarang melintasi jalur kendaraan bermotor.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Premis 1: Semua kendaraan bermotor -> tidak diizinkan melintasi jalur sepeda (K -> ~J). Premis 2: Semua skuter listrik di kawasan ini -> kendaraan bermotor (S -> K). Langkah 2: Dengan silogisme kategoris (S -> K dan K -> ~J), diperoleh S -> ~J, artinya tidak ada skuter listrik dalam kawasan ini yang diizinkan melintasi jalur sepeda (C).",
+    "quickTip": "Ubah kalimat 'Tidak ada X yang Y' menjadi 'Semua X adalah bukan Y' agar rantai silogisme mudah disambung.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-034",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Pada hari Minggu, Dira akan mengunjungi perpustakaan kota atau menghadiri pameran buku. Hari Minggu ini Dira tidak mengunjungi perpustakaan kota. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Dira tidak menghadiri pameran buku.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Dira mengunjungi perpustakaan kota pada hari Senin.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Dira mengunjungi perpustakaan kota dan pameran buku sekaligus.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Dira menghadiri pameran buku.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Dira tetap berada di rumah sepanjang hari Minggu.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = Dira mengunjungi perpustakaan kota, Q = Dira menghadiri pameran buku. Premis 1: P v Q (disjungsi). Premis 2: ~P. Langkah 2: Berdasarkan aturan silogisme disjungtif (P v Q dan ~P menghasilkan Q), maka Q pasti benar: Dira menghadiri pameran buku (D).",
+    "quickTip": "Pada pola 'P atau Q', jika salah satu diingkari (~P), maka pilihan lainnya (Q) pasti terjadi.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-035",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua buku referensi di rak A berbahasa Inggris. Buku berjudul 'Ekonomi Makro' diletakkan di rak A. Kesimpulan yang tepat adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua buku berbahasa Inggris diletakkan di rak A.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Buku 'Ekonomi Makro' bukan buku referensi.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian buku di rak A tidak berbahasa Inggris.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Hanya buku 'Ekonomi Makro' yang berbahasa Inggris di rak A.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jika buku 'Ekonomi Makro' adalah buku referensi, maka buku tersebut berbahasa Inggris.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Cermati batasan premis 1 secara ketat: 'Semua buku referensi di rak A berbahasa Inggris' (Buku referensi di rak A -> berbahasa Inggris). Premis 2 hanya menyatakan 'Buku Ekonomi Makro diletakkan di rak A', tanpa menyebutkan apakah buku itu termasuk kategori buku referensi atau bukan. Langkah 2: Oleh karena itu, secara logika formal ketat, kita hanya dapat menyimpulkan secara kondisional: jika buku 'Ekonomi Makro' adalah buku referensi, maka buku tersebut berbahasa Inggris (E). Opsi A salah konversi, B/C/D melampaui premis.",
+    "quickTip": "Periksa syarat subjek pada premis mayor secara cermat; jangan berasumsi atribut yang tidak disebutkan di premis minor.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-036",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Ingkaran (negasi) yang tepat dari pernyataan 'Semua petugas loket hadir tepat waktu hari ini' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Ada petugas loket yang tidak hadir tepat waktu hari ini.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Semua petugas loket tidak hadir tepat waktu hari ini.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tidak ada petugas loket yang hadir tepat waktu hari ini.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semua petugas loket datang terlambat setiap hari.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Sebagian petugas loket hadir tepat waktu hari ini.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Pernyataan awal berkuantor universal: ∀x P(x) ('Semua petugas loket hadir tepat waktu hari ini'). Langkah 2: Aturan negasi kuantor universal adalah ~(∀x P(x)) ≡ ∃x ~P(x), yang dibaca 'Ada/Sebagian petugas loket yang tidak hadir tepat waktu hari ini'. Opsi B dan C terlalu ekstrem karena menuntut seluruhnya tidak hadir. Jawaban yang tepat adalah A.",
+    "quickTip": "Negasi dari 'Semua A adalah B' adalah 'Ada/Sebagian A yang bukan B', bukan 'Semua A bukan B'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-037",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran proyek disetujui dewan, maka pembangunan gedung baru dimulai bulan depan. Pembangunan gedung baru tidak dimulai bulan depan atau kontraktor pelaksana telah ditunjuk. Kontraktor pelaksana belum ditunjuk. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Anggaran proyek disetujui dewan.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Anggaran proyek tidak disetujui dewan.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Pembangunan gedung baru dimulai bulan depan.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Dewan sedang membahas ulang anggaran proyek.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kontraktor pelaksana menolak proyek gedung baru.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = anggaran proyek disetujui dewan, Q = pembangunan gedung baru dimulai bulan depan, R = kontraktor pelaksana telah ditunjuk. Premis 1: P -> Q. Premis 2: ~Q v R. Premis 3: ~R. Langkah 2: Dari Premis 2 (~Q v R) dan Premis 3 (~R), dengan silogisme disjungtif diperoleh ~Q. Langkah 3: Dari Premis 1 (P -> Q) dan ~Q, dengan Modus Tollens diperoleh ~P, yaitu anggaran proyek tidak disetujui dewan (B).",
+    "quickTip": "Selesaikan dari premis fakta tunggal (~R) mundur ke disjungsi, lalu terapkan Modus Tollens.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-038",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua peneliti di laboratorium biologi mengenakan jas putih. Sebagian mahasiswa tingkat akhir tidak mengenakan jas putih. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua mahasiswa tingkat akhir bukan peneliti di laboratorium biologi.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sebagian peneliti di laboratorium biologi adalah mahasiswa tingkat akhir.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian mahasiswa tingkat akhir bukan peneliti di laboratorium biologi.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Tidak ada mahasiswa tingkat akhir yang menjadi peneliti di laboratorium biologi.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Semua orang yang mengenakan jas putih adalah peneliti di laboratorium biologi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Premis 1: ∀x (Peneliti(x) -> JasPutih(x)), kontraposisinya ∀x (~JasPutih(x) -> ~Peneliti(x)). Premis 2: ∃x (Mahasiswa(x) ^ ~JasPutih(x)). Langkah 2: Gabungkan kedua premis: mahasiswa tingkat akhir yang tidak mengenakan jas putih tersebut pasti bukan peneliti di laboratorium biologi. Jadi, sebagian mahasiswa tingkat akhir bukan peneliti di laboratorium biologi (C). Opsi A dan D salah karena menggeneralisasi ke 'semua/tidak ada'.",
+    "quickTip": "Gunakan kontraposisi premis mayor: siapa pun yang tidak punya sifat B pasti bukan anggota himpunan A.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-039",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Pernyataan yang secara logika ekuivalen dengan kalimat 'Jika server mengalami gangguan, maka layanan pendaftaran daring dihentikan sementara' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Jika layanan pendaftaran daring dihentikan sementara, maka server mengalami gangguan.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Jika server tidak mengalami gangguan, maka layanan pendaftaran daring tidak dihentikan sementara.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Server mengalami gangguan dan layanan pendaftaran daring tidak dihentikan sementara.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Server tidak mengalami gangguan atau layanan pendaftaran daring dihentikan sementara.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Server tidak mengalami gangguan dan layanan pendaftaran daring dihentikan sementara.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = server mengalami gangguan, Q = layanan pendaftaran daring dihentikan sementara. Kalimat soal berbentuk implikasi P -> Q. Langkah 2: Secara logika proposisional, implikasi P -> Q memiliki dua ekuivalensi utama: kontraposisi (~Q -> ~P) dan bentuk disjungsi (~P v Q). Langkah 3: Opsi D berbunyi ~P v Q ('Server tidak mengalami gangguan atau layanan pendaftaran daring dihentikan sementara'), sehingga tepat ekuivalen. Opsi A (konvers) dan B (invers) tidak ekuivalen, sedangkan C adalah negasinya.",
+    "quickTip": "Hafalkan dua ekuivalensi implikasi P -> Q, yaitu ~Q -> ~P (kontraposisi) dan ~P v Q (disjungsi).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-040",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua peserta yang lulus tes kesehatan dan tes wawancara diterima sebagai petugas lapangan. Raka tidak diterima sebagai petugas lapangan. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Raka tidak lulus tes kesehatan dan tidak lulus tes wawancara.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Raka lulus tes kesehatan tetapi tidak lulus tes wawancara.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Raka tidak lulus tes kesehatan tetapi lulus tes wawancara.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Raka mengundurkan diri sebelum tes wawancara dilaksanakan.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Raka tidak lulus tes kesehatan atau tidak lulus tes wawancara.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = lulus tes kesehatan, Q = lulus tes wawancara, R = diterima sebagai petugas lapangan. Premis 1: (P ^ Q) -> R. Premis 2: ~R. Langkah 2: Dengan Modus Tollens diperoleh ~(P ^ Q). Langkah 3: Berdasarkan hukum De Morgan, ~(P ^ Q) ≡ ~P v ~Q, yaitu Raka tidak lulus tes kesehatan atau tidak lulus tes wawancara (E). Opsi A terlalu kuat ('dan'), sedangkan B dan C hanya menebak satu kasus spesifik.",
+    "quickTip": "Negasi dari 'P dan Q' menurut hukum De Morgan adalah 'tidak P ATAU tidak Q', bukan 'tidak P DAN tidak Q'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-041",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika harga bahan bakar naik, maka tarif angkutan umum naik. Jika tarif angkutan umum naik, maka biaya distribusi pangan meningkat. Kenyataannya, biaya distribusi pangan tidak meningkat. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Harga bahan bakar tidak naik.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Harga bahan bakar naik tetapi tarif angkutan umum tidak naik.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tarif angkutan umum naik tetapi harga bahan bakar tidak naik.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sebagian biaya distribusi pangan tetap meningkat.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Harga bahan bakar mungkin naik apabila subsidi dicabut.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = harga bahan bakar naik, Q = tarif angkutan umum naik, R = biaya distribusi pangan meningkat. Premis 1: P -> Q. Premis 2: Q -> R. Premis 3: ~R. Langkah 2: Dari silogisme hipotetis diperoleh P -> R. Langkah 3: Gabungkan P -> R dengan ~R menggunakan Modus Tollens sehingga diperoleh ~P: harga bahan bakar tidak naik (A).",
+    "quickTip": "Rangkai implikasi menjadi P -> R terlebih dahulu, lalu terapkan Modus Tollens dengan ~R untuk mendapat ~P.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-042",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Ingkaran (negasi) yang tepat dari pernyataan 'Jika berkas permohonan lengkap, maka izin usaha diterbitkan dalam tiga hari kerja' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Jika berkas permohonan tidak lengkap, maka izin usaha tidak diterbitkan dalam tiga hari kerja.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Berkas permohonan lengkap dan izin usaha tidak diterbitkan dalam tiga hari kerja.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Berkas permohonan tidak lengkap atau izin usaha diterbitkan dalam tiga hari kerja.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Jika izin usaha tidak diterbitkan dalam tiga hari kerja, maka berkas permohonan tidak lengkap.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Berkas permohonan tidak lengkap dan izin usaha tidak diterbitkan dalam tiga hari kerja.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Kalimat soal berbentuk implikasi P -> Q, dengan P = berkas permohonan lengkap dan Q = izin usaha diterbitkan dalam tiga hari kerja. Langkah 2: Negasi dari implikasi ~(P -> Q) secara logika ekuivalen dengan P ^ ~Q (syarat terpenuhi TETAPI akibat tidak terjadi). Langkah 3: Jadi negasinya adalah 'Berkas permohonan lengkap dan izin usaha tidak diterbitkan dalam tiga hari kerja' (B).",
+    "quickTip": "Ingat rumus negasi implikasi: ~(P -> Q) ≡ P dan ~Q (bukan berbentuk 'jika... maka...' lagi).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-043",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua anggota tim ekspedisi wajib menguasai navigasi darat. Semua orang yang menguasai navigasi darat mampu membaca peta topografi. Sebagian relawan bencana adalah anggota tim ekspedisi. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua relawan bencana mampu membaca peta topografi.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semua orang yang mampu membaca peta topografi adalah relawan bencana.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian relawan bencana mampu membaca peta topografi.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Sebagian anggota tim ekspedisi tidak mampu membaca peta topografi.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada relawan bencana yang tidak menguasai navigasi darat.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Premis 1: Ekspedisi -> Navigasi. Premis 2: Navigasi -> Peta topografi. Dari silogisme hipotetis diperoleh: Semua anggota tim ekspedisi -> mampu membaca peta topografi. Langkah 2: Premis 3: Sebagian relawan bencana adalah anggota tim ekspedisi. Langkah 3: Gabungkan keduanya: relawan bencana yang menjadi anggota tim ekspedisi tersebut pasti mampu membaca peta topografi. Maka, sebagian relawan bencana mampu membaca peta topografi (C).",
+    "quickTip": "Gabungkan dulu dua premis 'Semua', lalu tarik kesimpulan 'Sebagian' bersama premis partikular.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-044",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua produk yang lolos uji mutu diberi segel hologram. Tidak ada barang tiruan yang diberi segel hologram. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sebagian barang tiruan lolos uji mutu.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semua barang yang bukan tiruan pasti lolos uji mutu.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian produk yang lolos uji mutu adalah barang tiruan.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tidak ada barang tiruan yang lolos uji mutu.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Semua produk yang diberi segel hologram adalah barang impor.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Premis 1: Lolos uji mutu (L) -> Segel hologram (S). Premis 2: Barang tiruan (T) -> Tidak diberi segel hologram (~S). Langkah 2: Kontraposisi dari Premis 1 adalah ~S -> ~L. Langkah 3: Sambungkan Premis 2 (T -> ~S) dengan kontraposisi (~S -> ~L) sehingga diperoleh T -> ~L, artinya tidak ada barang tiruan yang lolos uji mutu (D).",
+    "quickTip": "Gunakan kontraposisi pada premis pertama agar suku tengah (~S) dapat disambungkan langsung.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-045",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika sebuah dokumen bersifat rahasia, maka dokumen tersebut disimpan di brankas khusus atau dienkripsi secara digital. Dokumen X bersifat rahasia, namun tidak disimpan di brankas khusus. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Dokumen X bukan dokumen rahasia.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Dokumen X disimpan di brankas khusus dan dienkripsi secara digital.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Dokumen X tidak dienkripsi secara digital.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sebagian dokumen rahasia tidak dienkripsi secara digital.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Dokumen X dienkripsi secara digital.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan R = bersifat rahasia, B = disimpan di brankas khusus, E = dienkripsi secara digital. Premis 1: R -> (B v E). Premis 2: R ^ ~B. Langkah 2: Dari R dan R -> (B v E) dengan Modus Ponens diperoleh B v E. Langkah 3: Gabungkan B v E dengan ~B menggunakan silogisme disjungtif sehingga diperoleh E: Dokumen X dienkripsi secara digital (E).",
+    "quickTip": "Turunkan dulu kesimpulan disjungsi (B atau E) lewat Modus Ponens, lalu eliminasi B karena diketahui ~B.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-046",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Pernyataan 'Tidak benar bahwa rapat evaluasi ditunda atau lokasi rapat dipindahkan' secara logika ekuivalen dengan ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rapat evaluasi tidak ditunda dan lokasi rapat tidak dipindahkan.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Rapat evaluasi tidak ditunda atau lokasi rapat tidak dipindahkan.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Jika rapat evaluasi tidak ditunda, maka lokasi rapat dipindahkan.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rapat evaluasi ditunda tetapi lokasi rapat tidak dipindahkan.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jika lokasi rapat tidak dipindahkan, maka rapat evaluasi ditunda.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = rapat evaluasi ditunda, Q = lokasi rapat dipindahkan. Pernyataan soal berbentuk ~(P v Q). Langkah 2: Berdasarkan hukum De Morgan, ~(P v Q) ≡ ~P ^ ~Q. Langkah 3: Terjemahkan ~P ^ ~Q: 'Rapat evaluasi tidak ditunda dan lokasi rapat tidak dipindahkan' (A).",
+    "quickTip": "Hukum De Morgan: negasi dari 'P atau Q' berubah menjadi 'tidak P DAN tidak Q'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-047",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Sebagian karyawan divisi pemasaran menguasai bahasa Jepang. Semua orang yang menguasai bahasa Jepang di perusahaan ini mendapatkan tunjangan bahasa. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua karyawan divisi pemasaran mendapatkan tunjangan bahasa.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sebagian karyawan divisi pemasaran mendapatkan tunjangan bahasa.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Semua penerima tunjangan bahasa berasal dari divisi pemasaran.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sebagian karyawan divisi pemasaran tidak mendapatkan tunjangan bahasa.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada karyawan divisi lain yang mendapatkan tunjangan bahasa.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Premis 1: ∃x (Pemasaran(x) ^ Jepang(x)). Premis 2: ∀x (Jepang(x) -> Tunjangan(x)) (dalam lingkup karyawan perusahaan). Langkah 2: Karena ada karyawan divisi pemasaran yang menguasai bahasa Jepang, dan setiap penguasai bahasa Jepang di perusahaan itu mendapat tunjangan bahasa, maka pasti ada (sebagian) karyawan divisi pemasaran yang mendapatkan tunjangan bahasa (B). Perhatikan bahwa opsi D tidak sah secara formal karena 'sebagian' tidak menutup kemungkinan seluruhnya menguasai bahasa Jepang.",
+    "quickTip": "Dalam logika formal, 'Sebagian A adalah B' berarti 'setidaknya ada satu A yang B' dan tidak otomatis berarti 'sebagian A bukan B'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-048",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika sebuah daerah berstatus siaga banjir, maka posko pengungsian didirikan. Jika posko pengungsian didirikan, maka pasokan logistik darurat disalurkan. Sebagian kecamatan di Kabupaten M tidak menerima penyaluran pasokan logistik darurat. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua kecamatan di Kabupaten M tidak berstatus siaga banjir.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sebagian kecamatan di Kabupaten M berstatus siaga banjir.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian kecamatan di Kabupaten M tidak berstatus siaga banjir.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Semua posko pengungsian di Kabupaten M belum didirikan.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada kecamatan di Kabupaten M yang mendirikan posko pengungsian.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Rantai implikasi untuk setiap daerah x: Siaga(x) -> Posko(x) -> Logistik(x), sehingga Siaga(x) -> Logistik(x). Langkah 2: Kontraposisinya adalah ~Logistik(x) -> ~Siaga(x). Langkah 3: Diketahui sebagian kecamatan di Kabupaten M memenuhi ~Logistik(x). Maka kecamatan-kecamatan tersebut pasti memenuhi ~Siaga(x): sebagian kecamatan di Kabupaten M tidak berstatus siaga banjir (C).",
+    "quickTip": "Gabungkan rantai implikasi, balik dengan kontraposisi, lalu terapkan pada kelompok 'sebagian' yang mengingkari akibat.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-049",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Jika nilai tukar rupiah melemah tajam, maka biaya impor bahan baku meningkat. Jika biaya impor bahan baku meningkat, maka harga jual produk elektronik naik atau margin keuntungan produsen menyusut. Saat ini, harga jual produk elektronik tidak naik dan margin keuntungan produsen tidak menyusut. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Biaya impor bahan baku meningkat tetapi nilai tukar rupiah stabil.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Nilai tukar rupiah melemah tajam namun tidak berdampak pada harga.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Margin keuntungan produsen akan segera menyusut bulan depan.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Nilai tukar rupiah tidak melemah tajam.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Biaya impor bahan baku turun secara drastis.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = nilai tukar rupiah melemah tajam, Q = biaya impor bahan baku meningkat, R = harga jual produk elektronik naik, S = margin keuntungan produsen menyusut. Premis 1: P -> Q. Premis 2: Q -> (R v S). Dari keduanya diperoleh P -> (R v S). Langkah 2: Premis 3: ~R ^ ~S. Berdasarkan hukum De Morgan, ~R ^ ~S ≡ ~(R v S). Langkah 3: Terapkan Modus Tollens pada P -> (R v S) dan ~(R v S), sehingga diperoleh ~P: nilai tukar rupiah tidak melemah tajam (D). (Opsi E salah karena ~Q hanya berarti 'tidak meningkat', bukan 'turun drastis'.)",
+    "quickTip": "Ubah '~R dan ~S' menjadi '~(R atau S)' dengan De Morgan, lalu terapkan Modus Tollens ke pangkal rantai implikasi.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-050",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Hanya peserta yang memiliki sertifikat kompetensi yang diperbolehkan mengoperasikan mesin las otomatis. Tidak ada pegawai magang yang memiliki sertifikat kompetensi. Sebagian teknisi bengkel adalah pegawai magang. Kesimpulan yang paling sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua teknisi bengkel tidak diperbolehkan mengoperasikan mesin las otomatis.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semua pemilik sertifikat kompetensi adalah teknisi bengkel.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian pegawai magang diperbolehkan mengoperasikan mesin las otomatis.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tidak ada teknisi bengkel yang diperbolehkan mengoperasikan mesin las otomatis.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Sebagian teknisi bengkel tidak diperbolehkan mengoperasikan mesin las otomatis.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Terjemahkan kalimat 'Hanya A yang B' secara presisi menjadi 'Semua B adalah A'. Jadi Premis 1: Diperbolehkan mengoperasikan mesin las (M) -> Memiliki sertifikat kompetensi (S). Kontraposisinya: ~S -> ~M. Langkah 2: Premis 2: Pegawai magang (P) -> ~S. Sambungkan dengan ~S -> ~M diperoleh P -> ~M (tidak ada pegawai magang yang boleh mengoperasikan mesin las). Langkah 3: Premis 3: Sebagian teknisi bengkel (T) adalah P. Karena setiap P adalah ~M, maka sebagian teknisi bengkel tidak diperbolehkan mengoperasikan mesin las otomatis (E).",
+    "quickTip": "Ingat aturan 'Hanya A yang B' = 'Jika B maka A' (bukan 'Jika A maka B').",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-051",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Jika sebuah rancangan peraturan telah disahkan dalam rapat paripurna dan ditandatangani kepala daerah, maka peraturan tersebut mulai berlaku resmi. Peraturan Daerah Z belum mulai berlaku resmi, padahal telah disahkan dalam rapat paripurna. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Peraturan Daerah Z belum ditandatangani kepala daerah.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Peraturan Daerah Z tidak disahkan dalam rapat paripurna.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Peraturan Daerah Z akan segera dibatalkan oleh kepala daerah.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semua peraturan yang ditandatangani kepala daerah pasti berlaku resmi.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Peraturan Daerah Z belum ditandatangani atau tidak disahkan dalam rapat paripurna, tetapi tidak dapat dipastikan mana yang terjadi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = disahkan dalam rapat paripurna, Q = ditandatangani kepala daerah, R = mulai berlaku resmi. Premis 1: (P ^ Q) -> R. Premis 2: ~R. Premis 3: P. Langkah 2: Dari (P ^ Q) -> R dan ~R dengan Modus Tollens diperoleh ~(P ^ Q), yang menurut De Morgan ekuivalen dengan ~P v ~Q. Langkah 3: Karena diketahui P benar (sehingga ~P salah), dengan silogisme disjungtif pada (~P v ~Q) dan P, kesimpulan tunggal yang pasti benar adalah ~Q: Peraturan Daerah Z belum ditandatangani kepala daerah (A). (Opsi E salah karena kita SUDAH bisa memastikan mana yang terjadi berkat fakta P.)",
+    "quickTip": "Setelah mendapat '~P atau ~Q' dari Modus Tollens + De Morgan, gunakan fakta P untuk mengeliminasi ~P sehingga pasti ~Q.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-052",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Jika sistem pendingin ruang server berhenti bekerja, maka suhu ruangan melebihi batas aman. Jika suhu ruangan melebihi batas aman, maka alarm otomatis berbunyi. Jika petugas jaga mendengar alarm otomatis berbunyi, maka ia segera mematikan server cadangan. Kenyataannya, alarm otomatis tidak berbunyi atau petugas jaga sedang berada di luar gedung. Apabila sistem pendingin ruang server berhenti bekerja, kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Petugas jaga segera mematikan server cadangan.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Petugas jaga sedang berada di luar gedung.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Alarm otomatis tidak berbunyi.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Suhu ruangan tidak melebihi batas aman.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Petugas jaga tidak mematikan server cadangan.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan A = pendingin berhenti bekerja, B = suhu melebihi batas aman, C = alarm otomatis berbunyi, D = petugas jaga berada di luar gedung. Premis: (1) A -> B, (2) B -> C, (3) ~C v D, dan kondisi tambahan: A benar. Langkah 2: Dari A, A -> B, dan B -> C dengan Modus Ponens berantai diperoleh C (alarm otomatis berbunyi). Langkah 3: Substitusikan C ke premis disjungsi (~C v D). Karena C benar maka ~C salah, sehingga dengan silogisme disjungtif pasti diperoleh D: petugas jaga sedang berada di luar gedung (B). (Premis mengenai mematikan server cadangan adalah pengecoh yang syaratnya belum tentu terpenuhi karena petugas di luar gedung.)",
+    "quickTip": "Ikuti fakta pemicu (A benar -> B -> C), lalu gunakan C untuk mematikan ~C pada disjungsi '~C atau D'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-053",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Semua berkas pengajuan hibah yang tidak melampirkan laporan audit tahun lalu akan ditolak sistem. Sebagian proposal dari lembaga swadaya masyarakat diterima oleh sistem (tidak ditolak). Semua proposal dari lembaga swadaya masyarakat disusun oleh tim keuangan internal. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua proposal dari lembaga swadaya masyarakat melampirkan laporan audit tahun lalu.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tidak ada proposal yang disusun oleh tim keuangan internal yang ditolak sistem.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian proposal yang disusun oleh tim keuangan internal melampirkan laporan audit tahun lalu.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Semua berkas yang melampirkan laporan audit tahun lalu pasti diterima sistem.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Sebagian berkas yang melampirkan laporan audit tahun lalu bukan berasal dari lembaga swadaya masyarakat.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Premis 1: ~Audit -> Ditolak. Kontraposisinya: ~Ditolak (Diterima) -> Audit. Langkah 2: Premis 2: Sebagian proposal LSM diterima sistem (∃x: LSM(x) ^ Diterima(x)). Dengan kontraposisi Premis 1, proposal-proposal tersebut pasti melampirkan laporan audit: ∃x (LSM(x) ^ Audit(x)). Langkah 3: Premis 3: ∀x (LSM(x) -> TimKeuangan(x)). Maka proposal LSM yang melampirkan laporan audit tersebut juga disusun oleh tim keuangan internal. Jadi, sebagian proposal yang disusun oleh tim keuangan internal melampirkan laporan audit tahun lalu (C).",
+    "quickTip": "Ubah premis syarat penolakan menjadi kontraposisi ('Diterima -> Ada Audit'), lalu kaitkan dengan kelompok 'sebagian'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-054",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Diketahui dua pernyataan benar berikut: (1) Jika proyek jembatan selesai tepat waktu, maka kontraktor menerima bonus kinerja. (2) Proyek jembatan tidak selesai tepat waktu atau kualitas beton memenuhi standar nasional. Jika ternyata kontraktor tidak menerima bonus kinerja, kesimpulan yang paling tepat berdasarkan logika formal adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kualitas beton memenuhi standar nasional.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kualitas beton tidak memenuhi standar nasional.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Proyek jembatan selesai tepat waktu tetapi kualitas beton tidak memenuhi standar.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Proyek jembatan tidak selesai tepat waktu, sedangkan pemenuhan standar kualitas beton tidak dapat dipastikan.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Kontraktor dikenai sanksi denda karena kualitas beton tidak memenuhi standar.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = proyek selesai tepat waktu, Q = kontraktor menerima bonus, R = kualitas beton memenuhi standar nasional. Premis 1: P -> Q. Premis 2: ~P v R. Fakta: ~Q. Langkah 2: Dari P -> Q dan ~Q dengan Modus Tollens diperoleh ~P (proyek jembatan tidak selesai tepat waktu). Langkah 3: Periksa Premis 2 (~P v R). Karena ~P sudah bernilai BENAR, maka disjungsi ~P v R otomatis benar terlepas dari apakah R benar atau salah! Oleh karena itu, R (kualitas beton memenuhi standar nasional) tidak dapat dipastikan. Jawaban yang 100% sah secara logika formal adalah D.",
+    "quickTip": "Hati-hati jebakan disjungsi! Jika pada '~P atau R' nilai ~P sudah benar, maka nilai R bisa benar maupun salah (tidak bisa dipastikan).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-055",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak semua pegawai yang bekerja lembur mendapatkan insentif tambahan. Semua pegawai yang mendapatkan surat tugas resmi bekerja lembur. Jika pernyataan pertama dan kedua benar, manakah pernyataan yang PASTI benar secara logika formal?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Ada pegawai yang bekerja lembur tetapi tidak mendapatkan insentif tambahan.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Ada pegawai yang mendapatkan surat tugas resmi tetapi tidak mendapatkan insentif tambahan.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Semua pegawai yang mendapatkan surat tugas resmi mendapatkan insentif tambahan.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sebagian pegawai yang mendapatkan insentif tambahan tidak bekerja lembur.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada pegawai yang bekerja lembur mendapatkan surat tugas resmi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Terjemahkan Premis 1 ('Tidak semua pegawai yang bekerja lembur mendapatkan insentif tambahan'): ~(∀x (Lembur(x) -> Insentif(x))) ≡ ∃x (Lembur(x) ^ ~Insentif(x)), artinya ada pegawai yang bekerja lembur tetapi tidak mendapatkan insentif tambahan. Langkah 2: Premis 2 menyatakan ∀x (SuratTugas(x) -> Lembur(x)). Perhatikan bahwa himpunan SuratTugas adalah himpunan bagian dari Lembur. Elemen Lembur yang tidak mendapat insentif bisa saja berada di luar himpunan SuratTugas (sehingga B belum tentu benar), dan bisa juga berada di dalam SuratTugas (sehingga C belum tentu benar). Opsi D dan E tidak memiliki dasar premis. Maka satu-satunya pernyataan yang PASTI benar adalah A.",
+    "quickTip": "Gunakan diagram Venn: himpunan bagian (SuratTugas di dalam Lembur) belum tentu memuat irisan 'sebagian' dari himpunan induknya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-056",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Jika sebuah kota memperluas jalur transportasi publik dan membatasi kendaraan pribadi di pusat kota, maka tingkat polusi udara menurun. Jika tingkat polusi udara menurun, maka angka kasus gangguan pernapasan berkurang. Ternyata, angka kasus gangguan pernapasan tidak berkurang, sementara kota tersebut telah memperluas jalur transportasi publik. Kesimpulan yang sah adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kota tersebut tidak memperluas jalur transportasi publik.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tingkat polusi udara menurun tetapi angka gangguan pernapasan tetap tinggi.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Kota tersebut tidak membatasi kendaraan pribadi di pusat kota.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Pembatasan kendaraan pribadi tidak berpengaruh terhadap tingkat polusi udara.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kota tersebut tidak memperluas jalur transportasi publik dan tidak membatasi kendaraan pribadi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Misalkan P = memperluas jalur transportasi publik, Q = membatasi kendaraan pribadi di pusat kota, R = tingkat polusi udara menurun, S = angka kasus gangguan pernapasan berkurang. Premis 1: (P ^ Q) -> R. Premis 2: R -> S. Gabungan silogisme hipotetis: (P ^ Q) -> S. Langkah 2: Diketahui ~S dan P. Dengan Modus Tollens pada (P ^ Q) -> S dan ~S diperoleh ~(P ^ Q), yang menurut hukum De Morgan ekuivalen dengan ~P v ~Q. Langkah 3: Karena P benar (~P salah), dengan silogisme disjungtif pada (~P v ~Q) dan P pasti diperoleh ~Q: kota tersebut tidak membatasi kendaraan pribadi di pusat kota (C).",
+    "quickTip": "Rangkai menjadi (P dan Q) -> S, balik dengan ~S menjadi (~P atau ~Q), lalu coret ~P karena P diketahui benar.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-057",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "EASY",
+    "stem": "Lima peserta (Adi, Bela, Candra, Dini, dan Eko) mengikuti lomba lari 100 meter dengan waktu tempuh berbeda. Adi mencapai garis finis lebih cepat daripada Bela. Candra lebih cepat daripada Adi. Dini lebih lambat daripada Eko, sedangkan Eko lebih lambat daripada Bela. Siapakah peserta yang mencapai garis finis paling lambat?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Adi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bela",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Candra",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Eko",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Dini",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Susun ketidaksamaan dari yang tercepat ke terlambat. Dari 'Candra lebih cepat dari Adi' dan 'Adi lebih cepat dari Bela' diperoleh Candra > Adi > Bela. Langkah 2: Dari 'Eko lebih lambat dari Bela' dan 'Dini lebih lambat dari Eko' diperoleh Bela > Eko > Dini. Langkah 3: Gabungkan seluruh urutan menjadi Candra > Adi > Bela > Eko > Dini. Peserta yang finis paling lambat adalah Dini (E).",
+    "quickTip": "Gunakan tanda '>' (lebih cepat) untuk menyambungkan seluruh rantai perbandingan dalam satu baris.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-058",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "EASY",
+    "stem": "Lima orang (Fajar, Gina, Hadi, Irma, dan Joko) duduk sejajar pada kursi bernomor 1 sampai 5 dari kiri ke kanan. Gina duduk di kursi nomor 3. Fajar duduk tepat di sebelah kiri Gina. Joko duduk di ujung paling kanan (kursi nomor 5). Irma tidak duduk di ujung paling kiri. Siapakah yang duduk di kursi nomor 1?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Fajar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Hadi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Irma",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gina",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Joko",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Tempatkan posisi pasti: Kursi 3 = Gina, Kursi 5 = Joko. Langkah 2: Karena Fajar tepat di sebelah kiri Gina, maka Kursi 2 = Fajar. Langkah 3: Kursi yang tersisa adalah nomor 1 dan 4 untuk Hadi dan Irma. Karena Irma tidak duduk di ujung paling kiri (kursi 1), maka Irma = kursi 4 dan Hadi = kursi 1. Urutan lengkap: Hadi, Fajar, Gina, Irma, Joko. Jadi, yang duduk di kursi nomor 1 adalah Hadi (B).",
+    "quickTip": "Isi terlebih dahulu kursi yang posisinya mutlak (kursi 3 dan 5), lalu selesaikan kursi yang tersisa.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-059",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "EASY",
+    "stem": "Lima agenda rapat (A, B, C, D, dan E) dijadwalkan pada hari kerja Senin sampai Jumat, masing-masing tepat satu rapat per hari. Rapat A dilaksanakan pada hari Senin dan Rapat E pada hari Jumat. Rapat C dilaksanakan tepat satu hari setelah Rapat B. Rapat D dilaksanakan sebelum Rapat B. Pada hari apakah Rapat C dilaksanakan?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Senin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Selasa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rabu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kamis",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Jumat",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Tetapkan hari pasti: Senin = A, Jumat = E. Langkah 2: Tersisa hari Selasa, Rabu, dan Kamis untuk B, C, dan D. Langkah 3: Karena D sebelum B dan C tepat setelah B (blok B-C), satu-satunya urutan yang memenuhi adalah Selasa = D, Rabu = B, Kamis = C. Jadi, Rapat C dilaksanakan pada hari Kamis (D).",
+    "quickTip": "Ikat pasangan berurutan (B-C) sebagai satu blok dua hari, lalu cocokkan dengan slot tersisa.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-060",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "EASY",
+    "stem": "Empat pegawai (K, L, M, dan N) ditempatkan pada dua ruangan, yaitu Ruang 1 dan Ruang 2, masing-masing berisi tepat dua orang. K dan L tidak boleh berada di ruangan yang sama. M ditempatkan di Ruang 1 bersama K. Siapa saja yang berada di Ruang 2?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "L dan N",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "K dan N",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "M dan N",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "L dan M",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "K dan L",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Diketahui M dan K berada di Ruang 1. Karena kapasitas Ruang 1 adalah tepat dua orang, maka Ruang 1 sudah penuh berisi {K, M}. Langkah 2: Dua pegawai yang tersisa, yaitu L dan N, otomatis ditempatkan di Ruang 2. Kondisi K dan L tidak satu ruangan juga terpenuhi. Jadi, penghuni Ruang 2 adalah L dan N (A).",
+    "quickTip": "Begitu kapasitas satu ruangan terpenuhi penuh, seluruh sisa pegawai langsung masuk ke ruangan lainnya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-061",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "EASY",
+    "stem": "Lima peserta ujian (P, Q, R, S, dan T) memperoleh skor yang berbeda-beda. Skor P lebih tinggi daripada Q, tetapi lebih rendah daripada R. Skor S lebih tinggi daripada T, tetapi lebih rendah daripada Q. Siapakah yang memperoleh skor tertinggi ketiga?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "P",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "R",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Q",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "S",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "T",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Dari kalimat pertama diperoleh urutan R > P > Q. Langkah 2: Dari kalimat kedua diperoleh urutan Q > S > T. Langkah 3: Gabungkan kedua urutan melalui penghubung Q sehingga menjadi R > P > Q > S > T. Peringkat dari tertinggi: 1=R, 2=P, 3=Q, 4=S, 5=T. Jadi, skor tertinggi ketiga adalah Q (C).",
+    "quickTip": "Cari tokoh penghubung yang muncul di kedua kalimat (Q) untuk menyatukan urutan dengan cepat.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-062",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "EASY",
+    "stem": "Empat orang (Arif, Bagas, Citra, dan Dewi) duduk mengelilingi meja bundar dengan empat kursi berjarak sama menghadap ke pusat meja. Arif duduk berhadapan langsung dengan Citra. Bagas duduk tepat di sebelah kanan Arif. Siapakah yang duduk tepat di sebelah kiri Arif?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Arif",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bagas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Citra",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bagas atau Citra",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Dewi",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Pada meja bundar berisi 4 kursi, setiap orang memiliki 1 posisi di hadapannya, 1 di sebelah kanan, dan 1 di sebelah kiri. Langkah 2: Di hadapan Arif adalah Citra, dan di sebelah kanan Arif adalah Bagas. Langkah 3: Satu-satunya orang yang tersisa, yaitu Dewi, pasti duduk tepat di sebelah kiri Arif (dan berhadapan dengan Bagas). Jawaban yang benar adalah E.",
+    "quickTip": "Pada lingkaran 4 orang, posisi depan, kanan, dan kiri mengisi seluruh 3 kursi lainnya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-063",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam orang (A, B, C, D, E, dan F) duduk sejajar pada kursi nomor 1 sampai 6 dari kiri ke kanan dengan ketentuan: (1) A duduk di kursi nomor 1 dan E duduk di kursi nomor 6; (2) C duduk tepat di antara B dan D (bersebelahan langsung dengan keduanya); (3) F duduk tepat di sebelah kiri B. Di kursi nomor berapakah C duduk?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kursi nomor 3",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kursi nomor 4",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Kursi nomor 2",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kursi nomor 5",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kursi nomor 2 atau 4",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Posisi pasti: Kursi 1 = A, Kursi 6 = E. Tersisa kursi 2, 3, 4, 5 untuk B, C, D, F. Langkah 2: Karena C tepat di antara B dan D, susunan ketiganya bisa B-C-D atau D-C-B. Langkah 3: Syarat F tepat di sebelah kiri B membuat susunan D-C-B tidak mungkin (karena sebelah kiri B sudah ditempati C). Maka susunan wajib adalah F-B-C-D pada kursi 2, 3, 4, 5. Urutan lengkap: 1:A, 2:F, 3:B, 4:C, 5:D, 6:E. Jadi, C duduk di kursi nomor 4 (B).",
+    "quickTip": "Gabungkan syarat 'F tepat di kiri B' dengan 'C di antara B dan D' untuk langsung memaksa blok F-B-C-D.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-064",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam peserta rapat (P, Q, R, S, T, dan U) duduk mengelilingi meja bundar berkapasitas enam kursi yang berjarak sama menghadap ke pusat meja. Diketahui: (1) P duduk berhadapan langsung dengan S; (2) Q duduk tepat di sebelah kanan P; (3) U duduk tepat di sebelah kanan S; (4) R duduk tepat di sebelah kanan Q. Siapakah yang duduk berhadapan langsung dengan T?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "P",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Q",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "U",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "R",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "S",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Beri nomor kursi melingkar 1 sampai 6 berlawanan arah jarum jam (sehingga 'sebelah kanan' saat menghadap pusat meja adalah +1). Tempatkan P di kursi 1, maka S di hadapannya yaitu kursi 4. Langkah 2: Q tepat di kanan P -> Q di kursi 2. R tepat di kanan Q -> R di kursi 3. U tepat di kanan S -> U di kursi 5. Langkah 3: Kursi terakhir yang tersisa adalah kursi 6 untuk T. Kursi yang berhadapan dengan kursi 6 adalah kursi 3, yang ditempati R. (Catatan: jika arah kanan dipilih searah jarum jam, seluruh posisi tercermin simetris dan R tetap berhadapan dengan T.) Jawaban yang tepat adalah D.",
+    "quickTip": "Nomorilah kursi melingkar 1–6; posisi berhadapan selalu berselisih 3 (1↔4, 2↔5, 3↔6).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-065",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam sesi pelatihan (M, N, O, P, Q, dan R) dijadwalkan pada hari Senin sampai Sabtu, tepat satu sesi setiap hari. Syarat penjadwalan: (1) P dilaksanakan pada hari Rabu; (2) Q dilaksanakan tepat satu hari setelah P; (3) N dilaksanakan tepat satu hari sebelum O; (4) M dilaksanakan sebelum P, tetapi tidak pada hari Selasa. Pelatihan apakah yang dilaksanakan pada hari Selasa?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "M",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "N",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "O",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Q",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "R",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Isi hari yang sudah pasti: Rabu = P. Karena Q tepat setelah P, maka Kamis = Q. Langkah 2: M dilaksanakan sebelum P (berarti Senin atau Selasa), namun M bukan Selasa -> maka Senin = M. Langkah 3: Hari yang tersisa adalah Selasa, Jumat, dan Sabtu untuk N, O, dan R. Karena N tepat sebelum O (membutuhkan dua hari berurutan), blok N-O wajib menempati Jumat dan Sabtu. Langkah 4: Satu-satunya hari tersisa yaitu Selasa pasti diisi oleh R. Urutan lengkap: Senin=M, Selasa=R, Rabu=P, Kamis=Q, Jumat=N, Sabtu=O. Jawaban yang benar adalah E.",
+    "quickTip": "Blok dua hari berurutan (N-O) hanya bisa masuk ke slot yang saling bersebelahan (Jumat–Sabtu).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-066",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam pegawai (A, B, C, D, E, dan F) dibagi ke dalam dua tim, yaitu Tim Alpha dan Tim Beta, masing-masing beranggotakan tepat tiga orang. Ketentuan pembagian: (1) A dan B harus berada di tim yang sama; (2) C dan D tidak boleh berada di tim yang sama; (3) E ditempatkan di Tim Beta; (4) C dan F tidak boleh berada di tim yang sama. Siapakah ketiga anggota Tim Alpha?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A, B, dan C",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "A, B, dan D",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "A, B, dan F",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "C, E, dan F",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "B, C, dan D",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Karena C dan D dipisah (1 di Alpha, 1 di Beta), maka di masing-masing tim tersisa 2 slot untuk {A, B, E, F}. Langkah 2: E sudah pasti di Tim Beta, sehingga Tim Beta tinggal memiliki 1 slot kosong selain C/D. Akibatnya pasangan wajib {A, B} yang membutuhkan 2 slot tidak mungkin masuk ke Tim Beta; maka A dan B pasti di Tim Alpha! Langkah 3: Dengan demikian, sisa pegawai F harus masuk ke Tim Beta bersama E. Langkah 4: Karena C tidak boleh satu tim dengan F (yang ada di Tim Beta), maka C harus di Tim Alpha dan D di Tim Beta. Susunan final yang unik: Tim Alpha = {A, B, C} dan Tim Beta = {D, E, F}. Jawaban yang benar adalah A.",
+    "quickTip": "Hitung sisa kuota slot per tim: pasangan wajib (A, B) tidak bisa masuk ke tim yang sudah terisi E dan salah satu dari C/D.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-067",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam kota (K, L, M, N, O, dan P) memiliki jumlah penduduk yang berbeda-beda. Jumlah penduduk Kota K lebih banyak daripada Kota L maupun Kota M. Jumlah penduduk Kota N lebih banyak daripada Kota K, tetapi lebih sedikit daripada Kota O. Jumlah penduduk Kota P lebih sedikit daripada Kota M, tetapi lebih banyak daripada Kota L. Kota manakah yang memiliki jumlah penduduk terbanyak keempat?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "K",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "N",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "M",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "P",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "L",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Susun ketidaksamaan dari terbesar ke terkecil. Dari 'O > N > K' diperoleh tiga besar teratas sementara. Langkah 2: Dari 'K > M' dan 'M > P > L' (yang juga konsisten dengan K > L), sambungkan rantai melalui K sehingga diperoleh urutan tunggal lengkap: O > N > K > M > P > L. Langkah 3: Peringkat terbanyak: 1=O, 2=N, 3=K, 4=M, 5=P, 6=L. Jadi, kota dengan penduduk terbanyak keempat adalah M (C).",
+    "quickTip": "Rangkai potongan urutan atas (O > N > K) dan potongan bawah (M > P > L) dengan syarat penghubung K > M.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-068",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima petugas (Rina, Sinta, Tono, Udin, dan Vina) dijadwalkan piket secara bergilir dari Senin sampai Jumat, masing-masing tepat satu hari. Ketentuan: (1) Udin bertugas piket pada hari Rabu; (2) Sinta bertugas piket tepat satu hari sebelum Tono; (3) Vina bertugas piket pada hari setelah Tono; (4) Rina tidak bertugas pada hari Senin maupun hari Jumat. Siapakah yang bertugas piket pada hari Senin?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rina",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sinta",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Tono",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Vina",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Udin",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Posisi pasti: Rabu = Udin. Tersisa pasangan hari berurutan (Senin, Selasa) dan (Kamis, Jumat). Langkah 2: Blok (Sinta, Tono) harus mengisi salah satu pasangan berurutan tersebut. Jika (Sinta, Tono) di (Kamis, Jumat), maka tidak ada hari setelah Tono untuk Vina—melanggar syarat (3). Maka wajib: Senin = Sinta, Selasa = Tono. Langkah 3: Tersisa Kamis dan Jumat untuk Rina dan Vina. Karena Rina tidak boleh Jumat, maka Kamis = Rina dan Jumat = Vina. Jadi, yang bertugas piket pada hari Senin adalah Sinta (B).",
+    "quickTip": "Uji dua kemungkinan posisi blok berurutan (Sinta–Tono) lalu eliminasi yang melanggar syarat urutan Vina.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-069",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam divisi (Keuangan, Hukum, SDM, TI, Humas, dan Logistik) menempati gedung berlantai 3 (Lantai 1, Lantai 2, dan Lantai 3), dengan tepat dua divisi di setiap lantai. Diketahui: (1) Keuangan dan TI berada di lantai yang sama; (2) Hukum berada tepat satu lantai di atas SDM; (3) Humas berada di Lantai 1; (4) Logistik tidak berada di Lantai 3. Di lantai manakah divisi Keuangan berada?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Lantai 1",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lantai 2",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lantai 1 atau Lantai 2",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lantai 3",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Lantai 2 atau Lantai 3",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Karena Humas di Lantai 1, maka Lantai 1 hanya tersisa 1 slot kosong, sehingga pasangan Keuangan+TI (yang butuh 2 slot satu lantai) tidak bisa di Lantai 1. Langkah 2: Jika Keuangan+TI di Lantai 2, maka Lantai 2 penuh; akibatnya tidak mungkin menempatkan Hukum tepat satu lantai di atas SDM (karena baik 1→2 maupun 2→3 membutuhkan Lantai 2). Langkah 3: Maka Keuangan+TI WAJIB di Lantai 3! Sisa Lantai 1 (1 slot) dan Lantai 2 (2 slot) diisi oleh SDM di Lantai 1, Hukum di Lantai 2, dan Logistik di Lantai 2 (memenuhi syarat Logistik bukan Lantai 3). Jadi, Keuangan berada di Lantai 3 (D).",
+    "quickTip": "Pasangan yang memenuhi satu lantai penuh (Keuangan+TI) tidak boleh menghalangi syarat bertingkat (Hukum di atas SDM).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-070",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam delegasi (A, B, C, D, E, dan F) duduk berderet pada kursi nomor 1 sampai 6 dari kiri ke kanan. Diketahui: (1) E duduk di kursi nomor 1; (2) B dan C duduk bersebelahan; (3) D duduk tepat di sebelah kanan C; (4) F duduk tepat di sebelah kiri B; (5) A tidak duduk di kursi nomor 6. Siapakah yang duduk di kursi nomor 6?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "B",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "C",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "F",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "D",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Karena D tepat di kanan C (C-D) dan B bersebelahan dengan C, maka B harus di sebelah kiri C sehingga membentuk B-C-D. Langkah 2: Karena F tepat di sebelah kiri B, terbentuk blok 4 kursi berurutan: F-B-C-D. Langkah 3: Kursi 1 sudah ditempati E. Tersisa kursi 2, 3, 4, 5, 6 untuk A dan blok F-B-C-D. Karena A tidak boleh di kursi 6, maka A harus di kursi 2 dan blok F-B-C-D menempati kursi 3, 4, 5, 6. Urutan lengkap: 1:E, 2:A, 3:F, 4:B, 5:C, 6:D. Jadi, yang duduk di kursi nomor 6 adalah D (E).",
+    "quickTip": "Rangkai syarat bersebelahan menjadi satu blok panjang (F-B-C-D) agar langsung terlihat posisinya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-071",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima tim debat (P, Q, R, S, dan T) menyelesaikan kompetisi dengan skor akhir yang berbeda. Diketahui: (1) Skor R lebih tinggi daripada S, tetapi lebih rendah daripada P; (2) Skor T lebih tinggi daripada Q; (3) Skor S lebih tinggi daripada T. Berdasarkan informasi tersebut, pernyataan manakah yang PASTI benar?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Skor P adalah yang tertinggi di antara kelima tim.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Skor Q lebih tinggi daripada skor S.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Skor R lebih rendah daripada skor T.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Skor T adalah yang terendah di antara kelima tim.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Skor S menempati urutan tertinggi kedua.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Dari syarat (1) diperoleh P > R > S. Langkah 2: Dari syarat (3) diperoleh S > T, dan dari syarat (2) diperoleh T > Q. Langkah 3: Gabungkan seluruhnya menjadi satu urutan tunggal: P > R > S > T > Q. Langkah 4: Periksa opsi. Hanya opsi A ('Skor P adalah yang tertinggi di antara kelima tim') yang sesuai dengan urutan tersebut. Opsi B, C, D, dan E semuanya salah.",
+    "quickTip": "Selesaikan rantai urutan utuh (P > R > S > T > Q) dulu sebelum memverifikasi tiap pernyataan opsi.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-072",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam sahabat (A, B, C, D, E, dan F) duduk mengelilingi meja bundar dengan enam kursi yang berjarak sama menghadap ke pusat meja. Diketahui: (1) A duduk berhadapan dengan D; (2) B duduk tepat di antara A dan C (bersebelahan langsung dengan A dan C); (3) E duduk berhadapan dengan B; (4) F duduk berhadapan dengan C. Siapakah yang duduk tepat di antara D dan F?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "B",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "E",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "C",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "A atau B",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Beri nomor kursi 1 sampai 6 melingkar. Letakkan A di kursi 1, maka D (berhadapan) di kursi 4. Langkah 2: Karena B tepat di antara A dan C, maka B di kursi 2 dan C di kursi 3 (atau secara simetris B di kursi 6 dan C di kursi 5). Langkah 3: Untuk kasus B=2, C=3: E berhadapan dengan B -> E=5; F berhadapan dengan C -> F=6. Kursi di antara D(4) dan F(6) adalah kursi 5 = E. Langkah 4: Pada kasus cerminnya (B=6, C=5): E=3 dan F=2, dan kursi di antara D(4) dan F(2) adalah kursi 3 = E. Pada kedua arah, orang yang duduk tepat di antara D dan F pasti E (C).",
+    "quickTip": "Gambarkan pasangan berhadapan (A↔D, B↔E, C↔F) pada segi enam; urutannya simetris sehingga posisi di antara D dan F selalu E.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-073",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima lokakarya (K, L, M, N, dan O) diselenggarakan secara berurutan pada Sesi 1 hingga Sesi 5. Ketentuan: (1) K dilaksanakan sebelum L, dengan tepat satu sesi di antara keduanya; (2) M dilaksanakan tepat satu sesi setelah O; (3) N dilaksanakan pada Sesi 4. Pada sesi ke berapakah lokakarya L dilaksanakan?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sesi 2",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sesi 3",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sesi 4",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sesi 5",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Sesi 1",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Tetapkan Sesi 4 = N. Sesi yang tersisa adalah 1, 2, 3, dan 5. Langkah 2: Syarat (1) berarti L = K + 2. Kemungkinan pasangan (K, L) dari sesi tersisa {1, 2, 3, 5} adalah (1, 3) atau (3, 5). Langkah 3: Jika (K, L) = (1, 3), maka sesi tersisa adalah 2 dan 5 (tidak berurutan), sehingga blok berurutan (O, M) tidak bisa ditempatkan. Langkah 4: Jika (K, L) = (3, 5), maka sesi tersisa adalah 1 dan 2 (berurutan), sehingga Sesi 1 = O dan Sesi 2 = M. Urutan lengkap yang unik: 1:O, 2:M, 3:K, 4:N, 5:L. Jadi, L dilaksanakan pada Sesi 5 (D).",
+    "quickTip": "Syarat 'tepat satu sesi di antara K dan L' artinya K dan L harus dipisahkan oleh N agar sisa 2 slot tetap berurutan untuk O–M.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-074",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam peserta kunjungan lapangan (A, B, C, D, E, dan F) berangkat menggunakan tiga mobil (Mobil 1, Mobil 2, dan Mobil 3), masing-masing berisi tepat dua orang. Diketahui: (1) C dan D berada bersama di Mobil 1; (2) A dan B harus berada di mobil yang sama; (3) E tidak berada di Mobil 2. Siapakah yang berada di Mobil 3 bersama E?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "F",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "B",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "C",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "D",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Mobil 1 sudah terisi penuh oleh {C, D}. Tersisa Mobil 2 dan Mobil 3 untuk A, B, E, dan F. Langkah 2: Karena E tidak berada di Mobil 2 (dan Mobil 1 sudah penuh), maka E pasti berada di Mobil 3. Langkah 3: Karena A dan B harus satu mobil (membutuhkan 2 slot kosong), mereka tidak bisa masuk ke Mobil 3 yang sudah terisi E; maka {A, B} wajib di Mobil 2. Langkah 4: Satu-satunya peserta tersisa yaitu F otomatis masuk ke Mobil 3 bersama E. Jawaban yang benar adalah B.",
+    "quickTip": "Eliminasi mobil yang sudah penuh dan yang terlarang bagi E, lalu tempatkan pasangan wajib A–B di mobil yang masih kosong.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-075",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Tujuh peserta wawancara (A, B, C, D, E, F, dan G) duduk sejajar di kursi nomor 1 sampai 7 dari kiri ke kanan dengan aturan: (1) D duduk di kursi nomor 4; (2) F duduk di kursi nomor 7; (3) Tepat ada dua orang yang duduk di antara A dan E, dengan posisi A di sebelah kiri E; (4) B duduk tepat di sebelah kiri C. Siapakah yang duduk di kursi nomor 5?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "B",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "C",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "E",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "G",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Posisi pasti: Kursi 4 = D dan Kursi 7 = F. Tersisa kursi 1, 2, 3, 5, 6. Langkah 2: Syarat (3) berarti posisi E = posisi A + 3. Pasangan (A, E) yang mungkin dari kursi tersisa {1, 2, 3, 5, 6} hanyalah (2, 5) atau (3, 6). Langkah 3: Uji kasus (A, E) = (2, 5): kursi tersisa adalah 1, 3, dan 6—tidak ada dua kursi bersebelahan untuk blok B-C, sehingga kasus ini MUSTAHIL. Langkah 4: Uji kasus (A, E) = (3, 6): kursi tersisa adalah 1, 2, dan 5. Blok B-C wajib menempati kursi 1 dan 2 (1=B, 2=C), sehingga kursi 5 otomatis ditempati G. Urutan tunggal yang valid: 1:B, 2:C, 3:A, 4:D, 5:G, 6:E, 7:F. Jadi, kursi nomor 5 ditempati G (E).",
+    "quickTip": "Uji semua pasangan jarak tetap (A, E) berselisih 3, lalu gugurkan kasus yang tidak menyisakan dua kursi bersebelahan bagi B–C.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-076",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Delapan pejabat (A, B, C, D, E, F, G, dan H) duduk mengelilingi meja bundar dengan delapan kursi berjarak sama menghadap ke pusat meja. Diketahui: (1) A duduk berhadapan langsung dengan E; (2) B duduk dua kursi di sebelah kanan A; (3) C duduk tepat di sebelah kiri E; (4) F duduk berhadapan langsung dengan B; (5) G duduk tepat di sebelah kanan F; (6) D tidak duduk bersebelahan dengan A. Siapakah yang duduk berhadapan langsung dengan D?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "H",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "C",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "G",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "B",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "F",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Beri nomor kursi 1 sampai 8 melingkar berlawanan arah jarum jam (sebelah kanan = +1, sebelah kiri = -1, berhadapan = +4 mod 8). Tetapkan A = 1, maka E = 5. Langkah 2: B dua kursi di kanan A -> B = 3. F berhadapan dengan B -> F = 7. Langkah 3: C tepat di kiri E(5) -> C = 4. G tepat di kanan F(7) -> G = 8. Langkah 4: Kursi yang tersisa adalah kursi 2 dan kursi 6 untuk D dan H. Karena D tidak boleh bersebelahan dengan A(1), maka D tidak boleh di kursi 2; akibatnya D = 6 dan H = 2. Langkah 5: Kursi yang berhadapan dengan D(6) adalah kursi 2, yaitu H. (Simetri arah kiri/kanan menghasilkan pasangan berhadapan yang sama.) Jawaban yang benar adalah A.",
+    "quickTip": "Pada meja bundar 8 kursi, pasangan berhadapan selalu berselisih 4 (1↔5, 2↔6, 3↔7, 4↔8); sisakan kursi akhir untuk syarat larangan.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-077",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Enam proyek evaluasi (P, Q, R, S, T, dan U) dijadwalkan dari hari Senin sampai Sabtu, tepat satu proyek setiap hari. Ketentuan: (1) R dijadwalkan pada hari Rabu; (2) P dijadwalkan tepat dua hari sebelum Q; (3) S dijadwalkan tepat satu hari setelah T; (4) U dijadwalkan sebelum P; (5) T tidak dijadwalkan pada hari Senin. Proyek manakah yang dijadwalkan pada hari Kamis?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "P",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Q",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "S",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "T",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "U",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Beri indeks Senin=1, Selasa=2, Rabu=3, Kamis=4, Jumat=5, Sabtu=6. Diketahui R = 3. Langkah 2: Syarat (2) berarti Q = P + 2, dan syarat (4) U < P sehingga P minimal hari Selasa (2). Pasangan (P, Q) yang mungkin dari hari tersisa {1, 2, 4, 5, 6} dengan P >= 2 hanyalah (2, 4) atau (4, 6). Langkah 3: Uji kasus (P, Q) = (4, 6): tersisa hari 1, 2, dan 5 untuk U, T, dan S. Blok berurutan (T, S) hanya bisa di (1, 2), yang berarti T = Senin—melanggar syarat (5)! Langkah 4: Maka wajib (P, Q) = (2, 4), yaitu P = Selasa dan Q = Kamis. Sisa hari 1, 5, 6 diisi U = Senin (memenuhi U < P), T = Jumat, S = Sabtu. Urutan tunggal yang sah: Senin=U, Selasa=P, Rabu=R, Kamis=Q, Jumat=T, Sabtu=S. Jadi, hari Kamis adalah proyek Q (B).",
+    "quickTip": "Eliminasi kemungkinan pasangan (P, Q) yang memaksa blok (T, S) jatuh pada hari terlarang (Senin).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-078",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Tujuh pegawai (A, B, C, D, E, F, dan G) dialokasikan ke dalam tiga divisi: Divisi I berkapasitas 3 orang, Divisi II berkapasitas 2 orang, dan Divisi III berkapasitas 2 orang. Ketentuan: (1) A dan B harus ditempatkan pada divisi yang sama; (2) C ditempatkan di Divisi II; (3) F harus satu divisi dengan C; (4) D dan E tidak boleh di divisi yang sama, dan keduanya tidak boleh ditempatkan di Divisi II; (5) G tidak boleh satu divisi dengan A. Pernyataan manakah yang PASTI benar?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "D ditempatkan di Divisi I.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "E ditempatkan di Divisi III.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "G ditempatkan di Divisi III.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "A dan B ditempatkan di Divisi III.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "G satu divisi dengan F.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Dari syarat (2) dan (3), C dan F berada di Divisi II. Karena kapasitas Divisi II adalah 2 orang, maka Divisi II = {C, F} sudah penuh. Langkah 2: Dari syarat (4), D dan E harus terpisah di Divisi I dan Divisi III (satu orang di Divisi I, satu orang di Divisi III). Langkah 3: Akibatnya, Divisi III (kapasitas 2) sudah terisi 1 orang (D atau E) sehingga hanya menyisakan 1 slot kosong. Karena A dan B harus satu divisi (butuh 2 slot), maka {A, B} WAJIB ditempatkan di Divisi I! Langkah 4: Kini Divisi I sudah penuh berisi {A, B, dan D/E} (3 orang). Satu-satunya pegawai tersisa yaitu G pasti masuk ke Divisi III (memenuhi syarat G tidak satu divisi dengan A). Opsi A dan B belum pasti karena D dan E dapat saling bertukar antara Divisi I dan III. Yang PASTI benar adalah G ditempatkan di Divisi III (C).",
+    "quickTip": "Hitung sisa slot tiap divisi setelah menempatkan pasangan wajib dan pasangan yang harus dipisah.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-079",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Enam pelari (A, B, C, D, E, dan F) menyelesaikan lomba maraton mini pada urutan 1 sampai 6 tanpa ada yang bersamaan. Diketahui: (1) F finis paling terakhir (urutan ke-6); (2) A finis tepat di depan B; (3) Tepat ada satu pelari yang finis di antara C dan D, dengan C finis lebih cepat daripada D; (4) E finis lebih cepat daripada A, tetapi lebih lambat daripada C. Siapakah pelari yang finis pada urutan ke-3?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "E",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "C",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "D",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "B",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Urutan ke-6 = F. Dari syarat (2) dan (4) diperoleh rantai urutan C < E < A < B (dengan B tepat setelah A). Langkah 2: Syarat (3) menyatakan D = C + 2. Karena ada 3 pelari setelah C (yaitu E, A, B) di antara posisi 1..5, maka C hanya mungkin di urutan 1 atau 2. Langkah 3: Jika C = 2, maka D = 4; tersisa posisi 1, 3, 5 untuk E, A, B. Karena E > C(2), maka E minimal 3, sehingga A dan B tidak mungkin menempati posisi berurutan di sisa {3, 5}—MUSTAHIL. Langkah 4: Maka wajib C = 1 dan D = 3! Posisi tersisa 2, 4, 5 diisi oleh E = 2, A = 4, B = 5 (memenuhi C < E < A < B dan B = A+1). Urutan tunggal: 1:C, 2:E, 3:D, 4:A, 5:B, 6:F. Jadi, pelari urutan ke-3 adalah D (D).",
+    "quickTip": "Perhatikan kebutuhan 2 slot berurutan bagi (A, B) di belakang E untuk langsung mengunci posisi C di urutan pertama.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-080",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Empat narasumber (P, Q, R, dan S) mengisi empat sesi seminar pada pukul 08.00, 10.00, 13.00, dan 15.00 dengan empat topik berbeda (Hukum, Ekonomi, Digital, dan Lingkungan). Diketahui: (1) P berbicara pada pukul 08.00, tetapi tidak membawakan topik Hukum maupun Digital; (2) Q membawakan topik Lingkungan pada pukul 15.00; (3) Topik Digital dibawakan tepat satu sesi setelah topik Ekonomi; (4) R tidak membawakan topik Digital. Siapakah narasumber dan topik pada sesi pukul 13.00?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "S membawakan topik Hukum.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "R membawakan topik Ekonomi.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "S membawakan topik Digital.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "P membawakan topik Ekonomi.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "R membawakan topik Hukum.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Pukul 15.00 = Q (Lingkungan). Pukul 08.00 = P, bukan Lingkungan (sudah dipakai Q), bukan Hukum, dan bukan Digital -> maka P (08.00) pasti membawakan topik Ekonomi! Langkah 2: Karena topik Digital tepat satu sesi setelah Ekonomi (08.00), maka sesi pukul 10.00 pasti bertopik Digital. Langkah 3: Satu-satunya topik tersisa untuk pukul 13.00 adalah Hukum. Langkah 4: Narasumber tersisa adalah R dan S untuk pukul 10.00 (Digital) dan 13.00 (Hukum). Karena R tidak membawakan topik Digital, maka S = 10.00 (Digital) dan R = 13.00 (Hukum). Jawaban yang benar adalah E.",
+    "quickTip": "Buat tabel 3 kolom (Waktu–Narasumber–Topik) dan eliminasi topik pukul 08.00 terlebih dahulu.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-081",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Enam peserta diskusi (P, Q, R, S, T, dan U) duduk dalam dua baris yang saling berhadapan: Baris Utara (3 kursi dari barat ke timur) dan Baris Selatan (3 kursi dari barat ke timur), sehingga setiap kursi di Baris Utara berhadapan langsung dengan kursi sejajarnya di Baris Selatan. Diketahui: (1) P, Q, dan R duduk di Baris Utara, sedangkan S, T, dan U duduk di Baris Selatan; (2) P duduk di kursi paling barat Baris Utara dan berhadapan langsung dengan S; (3) T duduk tepat di kursi tengah Baris Selatan; (4) Q tidak duduk berhadapan dengan T. Siapakah yang duduk berhadapan langsung dengan U?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Q",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "P",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "R",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "T",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "S",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Petakan 3 kolom (Barat, Tengah, Timur) untuk Baris Utara dan Baris Selatan. Dari syarat (2): Utara-Barat = P, Selatan-Barat = S. Langkah 2: Dari syarat (3): Selatan-Tengah = T. Maka sisa satu kursi di Baris Selatan yaitu Selatan-Timur pasti ditempati U. Langkah 3: Tersisa Q dan R untuk Utara-Tengah dan Utara-Timur. Karena syarat (4) melarang Q berhadapan dengan T (Selatan-Tengah), maka Q tidak bisa di Utara-Tengah; akibatnya Utara-Tengah = R dan Utara-Timur = Q. Langkah 4: Karena Utara-Timur = Q dan Selatan-Timur = U, maka yang duduk berhadapan langsung dengan U adalah Q (A).",
+    "quickTip": "Gambar matriks 2×3 (Utara/Selatan × Barat/Tengah/Timur) untuk memetakan pasangan berhadapan secara instan.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-082",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Sebuah panitia memilih tepat 5 anggota tim proyek dari 8 kandidat (A, B, C, D, E, F, G, dan H) dengan syarat: (1) Jika A terpilih, maka B harus terpilih; (2) C dan D tidak dapat terpilih bersama; (3) Jika E tidak terpilih, maka F harus terpilih; (4) G dan H harus selalu bersama (keduanya terpilih atau keduanya tidak terpilih); (5) B dan C tidak dapat terpilih bersama. Apabila A dipastikan terpilih dalam tim, kandidat manakah yang PASTI TIDAK terpilih?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "D",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "C",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "E",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "F",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "G",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Karena A terpilih, berdasarkan syarat (1) maka B PASTI terpilih. Langkah 2: Karena B terpilih, berdasarkan syarat (5) ('B dan C tidak dapat terpilih bersama'), maka C PASTI TIDAK terpilih. Langkah 3: Periksa apakah kandidat lain masih mungkin terpilih untuk melengkapi 3 kursi sisa (karena A dan B sudah mengisi 2 kursi dari 5): (a) {A, B, D, G, H} -> gagal syarat (3) karena E dan F keduanya tidak terpilih; (b) {A, B, E, G, H} -> sah! (c) {A, B, F, G, H} -> sah! (d) {A, B, D, E, F} -> sah! Terlihat bahwa D, E, F, G, dan H masing-masing terpilih pada setidaknya satu susunan tim yang valid. Jadi, satu-satunya kandidat yang PASTI TIDAK terpilih adalah C (B).",
+    "quickTip": "Ikuti rantai implikasi langsung dari fakta (A terpilih -> B terpilih -> C gugur), lalu pastikan tidak ada kandidat lain yang ikut gugur mutlak.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-083",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Seorang inspektur melakukan kunjungan kerja ke lima kota (J, K, L, M, dan N) pada hari Senin sampai Jumat, masing-masing satu kota per hari. Ketentuan: (1) J dikunjungi sebelum K, tetapi J tidak dikunjungi pada hari Senin; (2) N dikunjungi tepat satu hari sebelum J; (3) Tepat ada satu hari di antara kunjungan ke L dan M; (4) K tidak dikunjungi pada hari Jumat. Kota manakah yang PASTI dikunjungi pada hari Kamis?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "J",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "L",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "K",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "M",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "N",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Beri indeks Senin=1, Selasa=2, Rabu=3, Kamis=4, Jumat=5. Dari syarat (1) dan (4): 2 <= J < K <= 4. Langkah 2: Dari syarat (2), N = J - 1. Kemungkinan pasangan (N, J) beserta K yang memenuhi N < J < K <= 4 adalah: (a) N=1, J=2, K=3 -> sisa hari 4 dan 5 untuk L dan M, selisihnya 1 (tidak bisa berselisih 2 untuk syarat 3); (b) N=1, J=2, K=4 -> sisa hari 3 dan 5 untuk L dan M, selisihnya 2 (MEMENUHI syarat 3!); (c) N=2, J=3, K=4 -> sisa hari 1 dan 5 untuk L dan M, selisihnya 4 (gagal syarat 3). Langkah 3: Maka hanya ada 2 jadwal valid: (N, J, L, K, M) dan (N, J, M, K, L). Pada kedua jadwal tersebut, kota yang dikunjungi pada hari Kamis PASTI K (C).",
+    "quickTip": "Syarat 'tepat satu hari di antara L dan M' memaksa sisa dua hari untuk L dan M harus berselisih 2 (Rabu dan Jumat).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-084",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Enam unit kerja (A, B, C, D, E, dan F) menempati gedung berlantai 6 (Lantai 1 paling bawah hingga Lantai 6 paling atas), dengan tepat satu unit kerja di setiap lantai. Diketahui: (1) E berada di Lantai 1; (2) A berada tepat 3 lantai di atas B (sehingga terdapat tepat dua lantai di antara A dan B); (3) F berada di lantai yang lebih tinggi daripada A; (4) C berada tepat satu lantai di bawah D. Unit kerja manakah yang menempati Lantai 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "B",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "C",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "D",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "F",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Lantai 1 = E. Syarat (2) berarti lantai A = lantai B + 3, dan syarat (3) lantai F > lantai A (sehingga A maksimal di Lantai 5). Langkah 2: Karena B minimal di Lantai 2 (Lantai 1 sudah diisi E) dan A = B + 3 <= 5, satu-satunya nilai yang mungkin adalah B = Lantai 2 dan A = Lantai 5! Langkah 3: Karena F > A(5), maka F wajib di Lantai 6. Langkah 4: Tersisa Lantai 3 dan Lantai 4 untuk C dan D. Berdasarkan syarat (4) (C tepat di bawah D), maka C = Lantai 3 dan D = Lantai 4. Susunan tunggal dari bawah ke atas: 1:E, 2:B, 3:C, 4:D, 5:A, 6:F. Jadi, yang menempati Lantai 4 adalah D (D).",
+    "quickTip": "Gabungkan batas bawah (B >= 2) dan batas atas (A <= 5 karena F > A) dengan jarak A - B = 3 untuk langsung mengunci posisi B, A, dan F.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  }
+]

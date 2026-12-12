@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 182" width="706" height="182" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="706" height="182" rx="16" fill="#FFFFFF"/>
+  <rect x="24" y="18" width="128" height="128" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="88.0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(1)</text>
+  <line x1="159" y1="82.0" x2="173" y2="82.0" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="179,82.0 171,77.0 171,87.0" fill="#94A3B8"/>
+  <rect x="186" y="18" width="128" height="128" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="250.0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(2)</text>
+  <text x="353.0" y="92.0" text-anchor="middle" font-size="28" font-weight="800" fill="#64748B">::</text>
+  <rect x="392" y="18" width="128" height="128" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="456.0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(3)</text>
+  <line x1="527" y1="82.0" x2="541" y2="82.0" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="547,82.0 539,77.0 539,87.0" fill="#94A3B8"/>
+  <rect x="554" y="18" width="128" height="128" rx="14" fill="#FEF2F2" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="618.0" y="94.0" text-anchor="middle" font-size="34" font-weight="700" fill="#2563EB">?</text>
+  <text x="618.0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">(4)</text>
+  <polygon points="88.0,33.7 129.8,106.1 46.2,106.1" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <rect x="69.0" y="63.0" width="38.0" height="38.0" rx="2" fill="#2563EB" stroke="#0F172A" stroke-width="2.2" transform="rotate(0 88.0 82.0)"/>
+  <rect x="208.0" y="40.0" width="84.0" height="84.0" rx="2" fill="#2563EB" stroke="#0F172A" stroke-width="2.2" transform="rotate(0 250.0 82.0)"/>
+  <polygon points="250.0,60.2 268.9,92.9 231.1,92.9" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <polygon points="456.0,36.6 495.3,59.3 495.3,104.7 456.0,127.4 416.7,104.7 416.7,59.3" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <polygon points="456.0,60.2 474.9,92.9 437.1,92.9" fill="#2563EB" stroke="#0F172A" stroke-width="2.2"/>
+</svg>

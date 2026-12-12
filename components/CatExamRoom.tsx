@@ -327,6 +327,7 @@ export function CatExamRoom({
           jalurKebutuhan: jalur,
           mode,
           durationSec: elapsedSec,
+          questionIds: questions.map((q) => q.id),
           answers,
         }),
       });
@@ -358,7 +359,7 @@ export function CatExamRoom({
     } finally {
       setSubmitting(false);
     }
-  }, [submitting, instansiOptions, instansiSlug, pkg.slug, userName, defaultUser, jalur, mode, answers, draftKey, storageScope]);
+  }, [submitting, instansiOptions, instansiSlug, pkg.slug, userName, defaultUser, jalur, mode, questions, answers, draftKey, storageScope]);
 
   // Sinkronisasi status Mode Layar Penuh (Fullscreen)
   useEffect(() => {

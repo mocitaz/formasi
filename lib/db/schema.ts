@@ -26,6 +26,8 @@ export type QuestionOption = {
   key: "A" | "B" | "C" | "D" | "E";
   text: string;
   score: number; // TWK/TIU: 5 or 0; TKP: 1..5
+  imageUrl?: string | null;
+  rationale?: string | null;
 };
 
 /* ------------------------------------------------------------------ */

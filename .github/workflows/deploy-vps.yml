@@ -52,20 +52,20 @@ jobs:
             cd "$HOME/formasi"
             git pull --ff-only origin main
             pnpm install --frozen-lockfile
-            # Sinkronisasi skema PostgreSQL otomatis jika DATABASE_URL aktif di .env.local
+            # Sinkronisasi skema & bank soal PostgreSQL otomatis jika DATABASE_URL aktif di .env.local
             if [ -f .env.local ] && grep -qE "^DATABASE_URL=postgres" .env.local; then
               set -a && . ./.env.local && set +a
               pnpm db:push --force || echo "⚠️ db:push gagal, lanjut deploy"
+              pnpm db:seed || echo "⚠️ db:seed gagal, lanjut deploy"
             fi
             pnpm sync -- --force || echo "⚠️ Sync saat deploy gagal, lanjut pakai data terakhir"
             # Simpan aset statis build sebelumnya agar tab/CDN yang masih pegang HTML lama tidak kena 404
             rm -rf .next-static-prev
             if [ -d .next/static ]; then cp -a .next/static .next-static-prev; fi
-            NODE_OPTIONS="--max-old-space-size=1024" pnpm build
-            if [ -d .next-static-prev ]; then cp -rn .next-static-prev/. .next/static/ || true; rm -rf .next-static-prev; fi
             pm2 stop formasi || true
-            # Pastikan tidak ada proses yatim yang masih menahan port 3000 (penyebab EADDRINUSE & HTML lama tetap aktif)
             fuser -k 3000/tcp 2>/dev/null || true
+            NODE_OPTIONS="--max-old-space-size=1536" pnpm build
+            if [ -d .next-static-prev ]; then cp -rn .next-static-prev/. .next/static/ || true; rm -rf .next-static-prev; fi
             sleep 1
             pm2 start formasi --update-env
             sleep 3

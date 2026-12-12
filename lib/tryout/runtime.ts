@@ -384,6 +384,7 @@ export async function submitTryoutAttempt(input: {
   jalurKebutuhan: JalurKebutuhan;
   mode: "EXAM" | "STUDY";
   durationSec: number;
+  questionIds?: string[];
   answers: Record<string, { selected: string | null; timeSpentSec: number }>;
 }) {
   const [bank, runtime] = await Promise.all([readBankStore(), readRuntimeStore()]);
@@ -391,7 +392,17 @@ export async function submitTryoutAttempt(input: {
   if (!pkg) throw new Error("Paket tryout tidak ditemukan.");
 
   const qById = new Map(bank.questions.map((q) => [q.id, q]));
-  const pkgQuestions = pkg.questionIds.map((id) => qById.get(id)).filter((q): q is NonNullable<typeof q> => Boolean(q));
+  const candidateIds =
+    Array.isArray(input.questionIds) && input.questionIds.length === pkg.questionIds.length
+      ? input.questionIds
+      : pkg.questionIds;
+  const resolved = candidateIds
+    .map((id) => qById.get(id))
+    .filter((q): q is NonNullable<typeof q> => Boolean(q && q.status === "PUBLISHED"));
+  const pkgQuestions =
+    resolved.length === pkg.questionIds.length
+      ? resolved
+      : pkg.questionIds.map((id) => qById.get(id)).filter((q): q is NonNullable<typeof q> => Boolean(q));
 
   let scoreTwk = 0;
   let scoreTiu = 0;

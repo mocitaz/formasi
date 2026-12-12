@@ -31,9 +31,55 @@ export type LocalBankStore = {
 };
 
 const STORE_FILE = path.join(process.cwd(), ".data", "tryout-bank.json");
+const BANK_DIR = path.join(process.cwd(), "data", "bank-soal");
+const BANK_MODULE_FILES = [
+  "twk.json",
+  "tiu-verbal.json",
+  "tiu-numerik.json",
+  "tiu-figural.json",
+  "tkp-1.json",
+  "tkp-2.json",
+  "skb.json",
+] as const;
 
-function defaultStore(): LocalBankStore {
+let cachedModularDefault: LocalBankStore | null = null;
+
+async function defaultStore(): Promise<LocalBankStore> {
+  if (cachedModularDefault) {
+    return {
+      questions: [...cachedModularDefault.questions],
+      packages: [...cachedModularDefault.packages],
+      products: [...cachedModularDefault.products],
+      paymentMethods: [...cachedModularDefault.paymentMethods],
+    };
+  }
+
   const base = JSON.parse(JSON.stringify(starterJson)) as LocalBankStore;
+  try {
+    const [pkgRaw, ...moduleRaws] = await Promise.all([
+      fs.readFile(path.join(BANK_DIR, "packages.json"), "utf8"),
+      ...BANK_MODULE_FILES.map((f) => fs.readFile(path.join(BANK_DIR, f), "utf8")),
+    ]);
+    const modularQuestions = moduleRaws.flatMap((raw) => JSON.parse(raw) as BankQuestion[]);
+    const modularPackages = JSON.parse(pkgRaw) as TryoutPackage[];
+    if (modularQuestions.length > 0 && modularPackages.length > 0) {
+      cachedModularDefault = {
+        questions: modularQuestions,
+        packages: modularPackages,
+        products: base.products,
+        paymentMethods: base.paymentMethods,
+      };
+      return {
+        questions: [...cachedModularDefault.questions],
+        packages: [...cachedModularDefault.packages],
+        products: [...cachedModularDefault.products],
+        paymentMethods: [...cachedModularDefault.paymentMethods],
+      };
+    }
+  } catch {
+    // Fallback ke starter JSON jika bank modular belum tersedia
+  }
+
   const skb = JSON.parse(JSON.stringify(skbStarterJson)) as { questions: BankQuestion[]; package: TryoutPackage };
   return {
     ...base,
@@ -43,17 +89,39 @@ function defaultStore(): LocalBankStore {
 }
 
 export async function readBankStore(): Promise<LocalBankStore> {
-  const def = defaultStore();
+  const def = await defaultStore();
   try {
     const raw = await fs.readFile(STORE_FILE, "utf8");
     const parsed = JSON.parse(raw) as Partial<LocalBankStore>;
-    const existingQ = parsed.questions ?? def.questions;
-    const existingP = parsed.packages ?? def.packages;
-    // Pastikan soal & paket starter SKB selalu tersedia meski .data/tryout-bank.json sudah ada sebelumnya
-    const qIds = new Set(existingQ.map((q) => q.id));
-    const pIds = new Set(existingP.map((p) => p.id));
-    const mergedQ = [...existingQ, ...def.questions.filter((q) => !qIds.has(q.id))];
-    const mergedP = [...existingP, ...def.packages.filter((p) => !pIds.has(p.id))];
+    const existingQ = parsed.questions ?? [];
+    const existingP = parsed.packages ?? [];
+
+    // Gabungkan bank modular terbaru dengan soal custom yang dibuat admin di .data/tryout-bank.json
+    const defQIds = new Set(def.questions.map((q) => q.id));
+    const customQ = existingQ.filter((q) => !defQIds.has(q.id));
+    const mergedQ = [...def.questions, ...customQ];
+
+    // Untuk paket bawaan: gunakan versi modular terbaru jika jumlah soalnya bertambah (upgrade 23 -> 110 soal), tetap pertahankan paket custom admin
+    const defPById = new Map(def.packages.map((p) => [p.id, p]));
+    const customP = existingP.filter((p) => !defPById.has(p.id));
+    const mergedP = [
+      ...def.packages.map((dp) => {
+        const ep = existingP.find((x) => x.id === dp.id);
+        if (!ep) return dp;
+        // Pertahankan judul/deskripsi/status/isFree jika diubah admin, namun upgrade questionIds bila versi modular lebih lengkap
+        return {
+          ...dp,
+          title: ep.questionIds.length >= dp.questionIds.length ? ep.title : dp.title,
+          description: ep.questionIds.length >= dp.questionIds.length ? ep.description : dp.description,
+          isFree: ep.isFree,
+          status: ep.status,
+          durationMinutes: ep.questionIds.length >= dp.questionIds.length ? ep.durationMinutes : dp.durationMinutes,
+          questionIds: ep.questionIds.length >= dp.questionIds.length ? ep.questionIds : dp.questionIds,
+        };
+      }),
+      ...customP,
+    ];
+
     return {
       questions: mergedQ,
       packages: mergedP,

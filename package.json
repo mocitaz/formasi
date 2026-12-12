@@ -18,7 +18,9 @@
     "db:push": "drizzle-kit push",
     "db:seed": "tsx scripts/seed-db.ts",
     "db:seed-staff": "tsx scripts/seed-staff.ts",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "bank:build-packages": "tsx scripts/build-packages.ts",
+    "bank:validate": "tsx scripts/validate-bank.ts"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0",

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 178" width="750" height="178" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="750" height="178" rx="16" fill="#FFFFFF"/>
+  <rect x="20" y="18" width="126" height="126" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="83.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(A)</text>
+  <rect x="166" y="18" width="126" height="126" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="229.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(B)</text>
+  <rect x="312" y="18" width="126" height="126" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="375.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(C)</text>
+  <rect x="458" y="18" width="126" height="126" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="521.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(D)</text>
+  <rect x="604" y="18" width="126" height="126" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="667.0" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(E)</text>
+  <circle cx="83.0" cy="81.0" r="40" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <path d="M 83.0 81.0 L 43.0 81.0 A 40.0 40.0 0 0 1 83.0 41.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <path d="M 83.0 81.0 L 123.0 81.0 A 40.0 40.0 0 0 1 83.0 121.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="43.0" y1="81.0" x2="123.0" y2="81.0" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="83.0" y1="41.0" x2="83.0" y2="121.0" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="83.0" cy="81.0" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="229.0" cy="81.0" r="40" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <path d="M 229.0 81.0 L 229.0 41.0 A 40.0 40.0 0 0 1 269.0 81.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <path d="M 229.0 81.0 L 229.0 121.0 A 40.0 40.0 0 0 1 189.0 81.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="189.0" y1="81.0" x2="269.0" y2="81.0" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="229.0" y1="41.0" x2="229.0" y2="121.0" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="229.0" cy="81.0" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="375.0" cy="81.0" r="40" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <path d="M 375.0 81.0 L 415.0 81.0 A 40.0 40.0 0 0 1 375.0 121.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <path d="M 375.0 81.0 L 375.0 121.0 A 40.0 40.0 0 0 1 335.0 81.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="335.0" y1="81.0" x2="415.0" y2="81.0" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="375.0" y1="41.0" x2="375.0" y2="121.0" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="375.0" cy="81.0" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="521.0" cy="81.0" r="40" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <path d="M 521.0 81.0 L 521.0 121.0 A 40.0 40.0 0 0 1 481.0 81.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <path d="M 521.0 81.0 L 521.0 41.0 A 40.0 40.0 0 0 1 561.0 81.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="481.0" y1="81.0" x2="561.0" y2="81.0" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="521.0" y1="41.0" x2="521.0" y2="121.0" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="521.0" cy="81.0" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="667.0" cy="81.0" r="40" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <path d="M 667.0 81.0 L 627.0 81.0 A 40.0 40.0 0 0 1 667.0 41.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <path d="M 667.0 81.0 L 707.0 81.0 A 40.0 40.0 0 0 1 667.0 121.0 Z" fill="#059669" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="627.0" y1="81.0" x2="707.0" y2="81.0" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="667.0" y1="41.0" x2="667.0" y2="121.0" stroke="#0F172A" stroke-width="1.6"/>
+  <circle cx="667.0" cy="81.0" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+</svg>

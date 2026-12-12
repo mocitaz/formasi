@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 182" width="706" height="182" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <rect width="706" height="182" rx="16" fill="#FFFFFF"/>
+  <rect x="24" y="18" width="128" height="128" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="88.0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(1)</text>
+  <line x1="159" y1="82.0" x2="173" y2="82.0" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="179,82.0 171,77.0 171,87.0" fill="#94A3B8"/>
+  <rect x="186" y="18" width="128" height="128" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="250.0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(2)</text>
+  <text x="353.0" y="92.0" text-anchor="middle" font-size="28" font-weight="800" fill="#64748B">::</text>
+  <rect x="392" y="18" width="128" height="128" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="456.0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">(3)</text>
+  <line x1="527" y1="82.0" x2="541" y2="82.0" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+  <polygon points="547,82.0 539,77.0 539,87.0" fill="#94A3B8"/>
+  <rect x="554" y="18" width="128" height="128" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="618.0" y="94.0" text-anchor="middle" font-size="34" font-weight="700" fill="#DC2626">?</text>
+  <text x="618.0" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#DC2626">(4)</text>
+  <polygon points="88.0,36.6 127.3,59.3 127.3,104.7 88.0,127.4 48.7,104.7 48.7,59.3" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <polygon points="88.0,60.2 106.9,92.9 69.1,92.9" fill="#DC2626" stroke="#0F172A" stroke-width="2.2"/>
+  <polygon points="250.0,33.7 291.8,106.1 208.2,106.1" fill="#DC2626" stroke="#0F172A" stroke-width="2.2"/>
+  <polygon points="250.0,61.5 267.8,71.7 267.8,92.3 250.0,102.5 232.2,92.3 232.2,71.7" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <polygon points="456.0,35.0 503.0,82.0 456.0,129.0 409.0,82.0" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  <rect x="437.0" y="63.0" width="38.0" height="38.0" rx="2" fill="#DC2626" stroke="#0F172A" stroke-width="2.2" transform="rotate(0 456.0 82.0)"/>
+</svg>

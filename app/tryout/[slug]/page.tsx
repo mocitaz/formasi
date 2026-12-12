@@ -6,6 +6,8 @@ import { CatExamRoom } from "@/components/CatExamRoom";
 import { getCurrentUser, hasPaidAccess } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { readBankStore } from "@/lib/tryout/bank";
+import { readRuntimeStore } from "@/lib/tryout/runtime";
+import { selectQuestionsForSession } from "@/lib/tryout/selector";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +27,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
     redirect(`/masuk?next=${encodeURIComponent(`/tryout/${slug}`)}`);
   }
 
-  const [store, ds] = await Promise.all([readBankStore(), getDataset()]);
+  const [store, runtime, ds] = await Promise.all([readBankStore(), readRuntimeStore(), getDataset()]);
   const pkg = store.packages.find((p) => p.slug === slug);
   if (!pkg) notFound();
 
@@ -76,10 +78,23 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
     );
   }
 
-  const qById = new Map(store.questions.map((q) => [q.id, q]));
-  const rawQuestions = pkg.questionIds
-    .map((id) => qById.get(id))
-    .filter((q): q is NonNullable<typeof q> => Boolean(q));
+  // Hitung riwayat soal yang pernah dikerjakan user agar retake menyajikan soal baru (anti-ulang)
+  const userEmailLower = user.email.toLowerCase();
+  const userAttempts = runtime.attempts.filter((a) => a.userEmail.toLowerCase() === userEmailLower);
+  const priorAttemptsOnPkg = userAttempts.filter((a) => a.packageId === pkg.id || a.packageSlug === pkg.slug).length;
+  const seenQuestionCounts = new Map<string, number>();
+  for (const att of userAttempts) {
+    for (const qid of Object.keys(att.answers ?? {})) {
+      seenQuestionCounts.set(qid, (seenQuestionCounts.get(qid) ?? 0) + 1);
+    }
+  }
+
+  const { questions: rawQuestions } = selectQuestionsForSession({
+    pkg,
+    allQuestions: store.questions,
+    priorAttemptsOnPkg,
+    seenQuestionCounts,
+  });
 
   // ZERO-LEAK: tidak pernah mengirim skor opsi, kunci jawaban, atau pembahasan di payload awal halaman.
   const safeQuestions = rawQuestions.map((q) => ({

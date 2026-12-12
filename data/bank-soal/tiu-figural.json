@@ -1,0 +1,3362 @@
+[
+  {
+    "id": "q-tiu-f-001",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-01.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kanan-atas",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ searah jarum jam sehingga pada gambar (4) berada di kuadran kanan-atas, sedangkan titik hitam berpindah sudut $90^\\circ$ searah jarum jam ke sudut kanan-atas.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-002",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-02.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kiri-atas",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-atas",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ berlawanan arah jarum jam sehingga pada gambar (4) berada di kuadran kiri-atas, sedangkan titik hitam berpindah sudut $90^\\circ$ berlawanan arah jarum jam ke sudut kiri-atas.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-003",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-03.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kiri-bawah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ searah jarum jam sehingga pada gambar (4) berada di kuadran kiri-bawah, sedangkan titik hitam berpindah sudut $90^\\circ$ searah jarum jam ke sudut kiri-bawah.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-004",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-04.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kanan-bawah",
+        "score": 5
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ berlawanan arah jarum jam sehingga pada gambar (4) berada di kuadran kanan-bawah, sedangkan titik hitam berpindah sudut $90^\\circ$ berlawanan arah jarum jam ke sudut kanan-bawah.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-005",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-05.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-bawah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ searah jarum jam sehingga pada gambar (4) berada di kuadran kanan-atas, sedangkan titik hitam berpindah sudut $90^\\circ$ berlawanan arah jarum jam ke sudut kiri-bawah.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-006",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-06.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-bawah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ berlawanan arah jarum jam sehingga pada gambar (4) berada di kuadran kiri-atas, sedangkan titik hitam berpindah sudut $90^\\circ$ searah jarum jam ke sudut kanan-bawah.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-007",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-07.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-atas",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-atas",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ searah jarum jam sehingga pada gambar (4) berada di kuadran kiri-bawah, sedangkan titik hitam berpindah sudut $90^\\circ$ berlawanan arah jarum jam ke sudut kanan-atas.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-008",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-08.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-atas",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kiri-atas",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ berlawanan arah jarum jam sehingga pada gambar (4) berada di kuadran kanan-bawah, sedangkan titik hitam berpindah sudut $90^\\circ$ searah jarum jam ke sudut kiri-atas.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-009",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-09.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-bawah",
+        "score": 5
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ searah jarum jam sehingga pada gambar (4) berada di kuadran kanan-atas, sedangkan titik hitam berpindah sudut $90^\\circ$ berlawanan arah jarum jam ke sudut kiri-bawah.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-010",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-10.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-bawah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-atas",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ berlawanan arah jarum jam sehingga pada gambar (4) berada di kuadran kiri-atas, sedangkan titik hitam berpindah sudut $90^\\circ$ searah jarum jam ke sudut kanan-bawah.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-011",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-11.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-atas",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-atas",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ searah jarum jam sehingga pada gambar (4) berada di kuadran kiri-bawah, sedangkan titik hitam berpindah sudut $90^\\circ$ berlawanan arah jarum jam ke sudut kanan-atas.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-012",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Posisi juring berwarna dan titik hitam yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-12.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Juring berwarna di kuadran kiri-atas dan titik hitam di sudut kanan-bawah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Juring berwarna di kuadran kiri-bawah dan titik hitam di sudut kiri-atas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kiri-atas",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Juring berwarna di kuadran kanan-bawah dan titik hitam di sudut kanan-atas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Juring berwarna di kuadran kanan-atas dan titik hitam di sudut kiri-bawah",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah, juring berwarna berputar $90^\\circ$ berlawanan arah jarum jam sehingga pada gambar (4) berada di kuadran kanan-bawah, sedangkan titik hitam berpindah sudut $90^\\circ$ searah jarum jam ke sudut kiri-atas.",
+    "quickTip": "Lacak rotasi setiap elemen secara terpisah (juring dulu, baru titik sudut).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-013",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan lingkaran pada petak $3 \\\\times 3$ dari gambar (1) hingga (3). Posisi dan corak lingkaran yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-13.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 3",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lingkaran penuh berwarna pada baris 3, kolom 2",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 2, kolom 3",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Lingkaran penuh berwarna pada baris 2, kolom 3",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran menyusuri tepi grid searah jarum jam sebanyak 1 langkah tiap tahap sambil berganti corak (penuh ↔ kosong). Pada gambar (4) lingkaran menjadi kosong (bergaris tepi) di baris 2, kolom 3.",
+    "quickTip": "Hitung langkah pergeseran di sepanjang sisi grid dan cek pola bergantian isi/kosong.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-014",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan lingkaran pada petak $3 \\\\times 3$ dari gambar (1) hingga (3). Posisi dan corak lingkaran yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-14.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 2",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lingkaran penuh berwarna pada baris 3, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 2, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lingkaran penuh berwarna pada baris 3, kolom 3",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 3",
+        "score": 5
+      }
+    ],
+    "explanation": "Lingkaran menyusuri tepi grid searah jarum jam sebanyak 1 langkah tiap tahap sambil berganti corak (penuh ↔ kosong). Pada gambar (4) lingkaran menjadi kosong (bergaris tepi) di baris 3, kolom 3.",
+    "quickTip": "Hitung langkah pergeseran di sepanjang sisi grid dan cek pola bergantian isi/kosong.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-015",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan lingkaran pada petak $3 \\\\times 3$ dari gambar (1) hingga (3). Posisi dan corak lingkaran yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-15.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 2",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Lingkaran penuh berwarna pada baris 2, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 1, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Lingkaran penuh berwarna pada baris 3, kolom 2",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran menyusuri tepi grid searah jarum jam sebanyak 1 langkah tiap tahap sambil berganti corak (penuh ↔ kosong). Pada gambar (4) lingkaran menjadi kosong (bergaris tepi) di baris 3, kolom 2.",
+    "quickTip": "Hitung langkah pergeseran di sepanjang sisi grid dan cek pola bergantian isi/kosong.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-016",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan lingkaran pada petak $3 \\\\times 3$ dari gambar (1) hingga (3). Posisi dan corak lingkaran yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-16.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lingkaran penuh berwarna pada baris 1, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 1",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 2, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 1, kolom 2",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Lingkaran penuh berwarna pada baris 3, kolom 1",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran menyusuri tepi grid searah jarum jam sebanyak 1 langkah tiap tahap sambil berganti corak (penuh ↔ kosong). Pada gambar (4) lingkaran menjadi kosong (bergaris tepi) di baris 3, kolom 1.",
+    "quickTip": "Hitung langkah pergeseran di sepanjang sisi grid dan cek pola bergantian isi/kosong.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-017",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan lingkaran pada petak $3 \\\\times 3$ dari gambar (1) hingga (3). Posisi dan corak lingkaran yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-17.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 1, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lingkaran penuh berwarna pada baris 1, kolom 3",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 1, kolom 3",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 3",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Lingkaran penuh berwarna pada baris 3, kolom 1",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran menyusuri tepi grid searah jarum jam sebanyak 2 langkah tiap tahap sambil berganti corak (penuh ↔ kosong). Pada gambar (4) lingkaran menjadi kosong (bergaris tepi) di baris 1, kolom 3.",
+    "quickTip": "Hitung langkah pergeseran di sepanjang sisi grid dan cek pola bergantian isi/kosong.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-018",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan lingkaran pada petak $3 \\\\times 3$ dari gambar (1) hingga (3). Posisi dan corak lingkaran yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-18.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lingkaran penuh berwarna pada baris 2, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lingkaran penuh berwarna pada baris 2, kolom 3",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 1, kolom 2",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 2, kolom 3",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 2",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran menyusuri tepi grid searah jarum jam sebanyak 2 langkah tiap tahap sambil berganti corak (penuh ↔ kosong). Pada gambar (4) lingkaran menjadi kosong (bergaris tepi) di baris 2, kolom 3.",
+    "quickTip": "Hitung langkah pergeseran di sepanjang sisi grid dan cek pola bergantian isi/kosong.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-019",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan lingkaran pada petak $3 \\\\times 3$ dari gambar (1) hingga (3). Posisi dan corak lingkaran yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-19.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lingkaran penuh berwarna pada baris 1, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lingkaran penuh berwarna pada baris 3, kolom 3",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 1, kolom 3",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 3",
+        "score": 5
+      }
+    ],
+    "explanation": "Lingkaran menyusuri tepi grid searah jarum jam sebanyak 2 langkah tiap tahap sambil berganti corak (penuh ↔ kosong). Pada gambar (4) lingkaran menjadi kosong (bergaris tepi) di baris 3, kolom 3.",
+    "quickTip": "Hitung langkah pergeseran di sepanjang sisi grid dan cek pola bergantian isi/kosong.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-020",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan lingkaran pada petak $3 \\\\times 3$ dari gambar (1) hingga (3). Posisi dan corak lingkaran yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-20.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 3, kolom 2",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 2, kolom 3",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lingkaran kosong (bergaris tepi) pada baris 2, kolom 1",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lingkaran penuh berwarna pada baris 3, kolom 2",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Lingkaran penuh berwarna pada baris 1, kolom 2",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran menyusuri tepi grid searah jarum jam sebanyak 2 langkah tiap tahap sambil berganti corak (penuh ↔ kosong). Pada gambar (4) lingkaran menjadi kosong (bergaris tepi) di baris 3, kolom 2.",
+    "quickTip": "Hitung langkah pergeseran di sepanjang sisi grid dan cek pola bergantian isi/kosong.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-021",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan perubahan jumlah sisi poligon dan arah jarum pada gambar (1), (2), dan (3). Bentuk dan arah jarum yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-21.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah timur laut (kanan-atas)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat daya (kiri-bawah)",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat laut (kiri-atas)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segilima (5 sisi) dengan jarum menunjuk arah barat daya (kiri-bawah)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat (kiri)",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah $+1$ setiap langkah ($ 3 \\to 4 \\to 5 \\to 6 $ sisi = segienam), sedangkan jarum berputar searah jarum jam sebesar $45^\\circ$ tiap langkah sehingga menunjuk arah barat daya (kiri-bawah).",
+    "quickTip": "Gabungkan dua pola: hitung pertambahan sisi bangun luar dan sudut putar jarum di dalam.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-022",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan perubahan jumlah sisi poligon dan arah jarum pada gambar (1), (2), dan (3). Bentuk dan arah jarum yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-22.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah timur (kanan)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah barat daya (kiri-bawah)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah timur laut (kanan-atas)",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah timur laut (kanan-atas)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah tenggara (kanan-bawah)",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah $+1$ setiap langkah ($ 4 \\to 5 \\to 6 \\to 7 $ sisi = segitujuh), sedangkan jarum berputar searah jarum jam sebesar $90^\\circ$ tiap langkah sehingga menunjuk arah timur laut (kanan-atas).",
+    "quickTip": "Gabungkan dua pola: hitung pertambahan sisi bangun luar dan sudut putar jarum di dalam.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-023",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan perubahan jumlah sisi poligon dan arah jarum pada gambar (1), (2), dan (3). Bentuk dan arah jarum yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-23.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah timur laut (kanan-atas)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segilima (5 sisi) dengan jarum menunjuk arah barat laut (kiri-atas)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah utara (atas)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat laut (kiri-atas)",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah tenggara (kanan-bawah)",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah $+1$ setiap langkah ($ 3 \\to 4 \\to 5 \\to 6 $ sisi = segienam), sedangkan jarum berputar searah jarum jam sebesar $45^\\circ$ tiap langkah sehingga menunjuk arah barat laut (kiri-atas).",
+    "quickTip": "Gabungkan dua pola: hitung pertambahan sisi bangun luar dan sudut putar jarum di dalam.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-024",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan perubahan jumlah sisi poligon dan arah jarum pada gambar (1), (2), dan (3). Bentuk dan arah jarum yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-24.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah tenggara (kanan-bawah)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah barat laut (kiri-atas)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah barat daya (kiri-bawah)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah selatan (bawah)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah tenggara (kanan-bawah)",
+        "score": 5
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah $+1$ setiap langkah ($ 4 \\to 5 \\to 6 \\to 7 $ sisi = segitujuh), sedangkan jarum berputar searah jarum jam sebesar $90^\\circ$ tiap langkah sehingga menunjuk arah tenggara (kanan-bawah).",
+    "quickTip": "Gabungkan dua pola: hitung pertambahan sisi bangun luar dan sudut putar jarum di dalam.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-025",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan perubahan jumlah sisi poligon dan arah jarum pada gambar (1), (2), dan (3). Bentuk dan arah jarum yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-25.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah timur laut (kanan-atas)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat daya (kiri-bawah)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah tenggara (kanan-bawah)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segilima (5 sisi) dengan jarum menunjuk arah timur laut (kanan-atas)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah timur (kanan)",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah $+1$ setiap langkah ($ 3 \\to 4 \\to 5 \\to 6 $ sisi = segienam), sedangkan jarum berputar searah jarum jam sebesar $45^\\circ$ tiap langkah sehingga menunjuk arah timur laut (kanan-atas).",
+    "quickTip": "Gabungkan dua pola: hitung pertambahan sisi bangun luar dan sudut putar jarum di dalam.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-026",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan perubahan jumlah sisi poligon dan arah jarum pada gambar (1), (2), dan (3). Bentuk dan arah jarum yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-26.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat daya (kiri-bawah)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah barat daya (kiri-bawah)",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah timur laut (kanan-atas)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah barat laut (kiri-atas)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah barat (kiri)",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah $+1$ setiap langkah ($ 4 \\to 5 \\to 6 \\to 7 $ sisi = segitujuh), sedangkan jarum berputar searah jarum jam sebesar $90^\\circ$ tiap langkah sehingga menunjuk arah barat daya (kiri-bawah).",
+    "quickTip": "Gabungkan dua pola: hitung pertambahan sisi bangun luar dan sudut putar jarum di dalam.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-027",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan perubahan jumlah sisi poligon dan arah jarum pada gambar (1), (2), dan (3). Bentuk dan arah jarum yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-27.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat laut (kiri-atas)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segilima (5 sisi) dengan jarum menunjuk arah tenggara (kanan-bawah)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah tenggara (kanan-bawah)",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat daya (kiri-bawah)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah selatan (bawah)",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah $+1$ setiap langkah ($ 3 \\to 4 \\to 5 \\to 6 $ sisi = segienam), sedangkan jarum berputar searah jarum jam sebesar $45^\\circ$ tiap langkah sehingga menunjuk arah tenggara (kanan-bawah).",
+    "quickTip": "Gabungkan dua pola: hitung pertambahan sisi bangun luar dan sudut putar jarum di dalam.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-028",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan perubahan jumlah sisi poligon dan arah jarum pada gambar (1), (2), dan (3). Bentuk dan arah jarum yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/fig-ser-28.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) dengan jarum menunjuk arah barat laut (kiri-atas)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah utara (atas)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah tenggara (kanan-bawah)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah barat laut (kiri-atas)",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Poligon segitujuh (7 sisi) dengan jarum menunjuk arah timur laut (kanan-atas)",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah $+1$ setiap langkah ($ 4 \\to 5 \\to 6 \\to 7 $ sisi = segitujuh), sedangkan jarum berputar searah jarum jam sebesar $90^\\circ$ tiap langkah sehingga menunjuk arah barat laut (kiri-atas).",
+    "quickTip": "Gabungkan dua pola: hitung pertambahan sisi bangun luar dan sudut putar jarum di dalam.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-029",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-01.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(A)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-030",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-02.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(B)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-031",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-03.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(C)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-032",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-04.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(D)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-033",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-05.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 5
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(E)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-034",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-06.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(A)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-035",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-07.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(B)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-036",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-08.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(C)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-037",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-09.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(D)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-038",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Manakah dari kelima gambar (A), (B), (C), (D), atau (E) yang memiliki pola **berbeda** dari empat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-10.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 5
+      }
+    ],
+    "explanation": "Empat gambar lainnya identik dan hanya dirotasi searah/berlawanan jarum jam. Hanya gambar **(E)** yang merupakan hasil **pencerminan (terbalik arah benderanya)** sehingga tidak dapat dibentuk hanya dengan rotasi.",
+    "quickTip": "Putar mental tiap bangun asimetris ke posisi tegak; yang arah benderanya berlawanan adalah pencerminan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-039",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-11.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(A)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-040",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-12.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(B)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-041",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-13.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(C)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-042",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-14.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(D)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-043",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-15.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 5
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(E)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-044",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-16.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(A)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-045",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-17.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(B)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-046",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-18.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(C)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-047",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-19.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(D)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-048",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan antara jumlah sisi poligon dan banyak titik di dalamnya. Gambar manakah yang **tidak sesuai** dengan pola lainnya?",
+    "imageUrl": "/images/soal/fig-odd-20.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 5
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah titik berwarna di dalam bangun **sama persis** dengan jumlah sisi poligonnya. Hanya gambar **(E)** yang jumlah titiknya tidak sama dengan jumlah sisinya.",
+    "quickTip": "Hitung rasio atau kesamaan jumlah elemen (sisi vs titik/garis) di setiap kotak.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-049",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima pola lingkaran berarsir di bawah ini, manakah yang **berbeda** dari keempat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-21.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya memiliki dua juring berwarna yang **saling berhadapan (diagonal)** membentuk simetri putar $180^\\circ$. Hanya gambar **(A)** yang dua juring berwarnanya **berdampingan (membentuk setengah lingkaran)**.",
+    "quickTip": "Periksa posisi relatif antar bagian terarsir: berhadapan vs berdampingan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-050",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima pola lingkaran berarsir di bawah ini, manakah yang **berbeda** dari keempat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-22.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya memiliki dua juring berwarna yang **saling berhadapan (diagonal)** membentuk simetri putar $180^\\circ$. Hanya gambar **(B)** yang dua juring berwarnanya **berdampingan (membentuk setengah lingkaran)**.",
+    "quickTip": "Periksa posisi relatif antar bagian terarsir: berhadapan vs berdampingan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-051",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima pola lingkaran berarsir di bawah ini, manakah yang **berbeda** dari keempat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-23.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya memiliki dua juring berwarna yang **saling berhadapan (diagonal)** membentuk simetri putar $180^\\circ$. Hanya gambar **(C)** yang dua juring berwarnanya **berdampingan (membentuk setengah lingkaran)**.",
+    "quickTip": "Periksa posisi relatif antar bagian terarsir: berhadapan vs berdampingan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-052",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima pola lingkaran berarsir di bawah ini, manakah yang **berbeda** dari keempat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-24.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya memiliki dua juring berwarna yang **saling berhadapan (diagonal)** membentuk simetri putar $180^\\circ$. Hanya gambar **(D)** yang dua juring berwarnanya **berdampingan (membentuk setengah lingkaran)**.",
+    "quickTip": "Periksa posisi relatif antar bagian terarsir: berhadapan vs berdampingan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-053",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima pola lingkaran berarsir di bawah ini, manakah yang **berbeda** dari keempat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-25.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 5
+      }
+    ],
+    "explanation": "Empat gambar lainnya memiliki dua juring berwarna yang **saling berhadapan (diagonal)** membentuk simetri putar $180^\\circ$. Hanya gambar **(E)** yang dua juring berwarnanya **berdampingan (membentuk setengah lingkaran)**.",
+    "quickTip": "Periksa posisi relatif antar bagian terarsir: berhadapan vs berdampingan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-054",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima pola lingkaran berarsir di bawah ini, manakah yang **berbeda** dari keempat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-26.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya memiliki dua juring berwarna yang **saling berhadapan (diagonal)** membentuk simetri putar $180^\\circ$. Hanya gambar **(A)** yang dua juring berwarnanya **berdampingan (membentuk setengah lingkaran)**.",
+    "quickTip": "Periksa posisi relatif antar bagian terarsir: berhadapan vs berdampingan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-055",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima pola lingkaran berarsir di bawah ini, manakah yang **berbeda** dari keempat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-27.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya memiliki dua juring berwarna yang **saling berhadapan (diagonal)** membentuk simetri putar $180^\\circ$. Hanya gambar **(B)** yang dua juring berwarnanya **berdampingan (membentuk setengah lingkaran)**.",
+    "quickTip": "Periksa posisi relatif antar bagian terarsir: berhadapan vs berdampingan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-056",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima pola lingkaran berarsir di bawah ini, manakah yang **berbeda** dari keempat gambar lainnya?",
+    "imageUrl": "/images/soal/fig-odd-28.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Gambar (A)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Gambar (B)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gambar (C)",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Gambar (D)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gambar (E)",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya memiliki dua juring berwarna yang **saling berhadapan (diagonal)** membentuk simetri putar $180^\\circ$. Hanya gambar **(C)** yang dua juring berwarnanya **berdampingan (membentuk setengah lingkaran)**.",
+    "quickTip": "Periksa posisi relatif antar bagian terarsir: berhadapan vs berdampingan.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-057",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-01.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar belah ketupat putih dengan bangun dalam lingkaran berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam belah ketupat berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar belah ketupat berwarna penuh dengan bangun dalam lingkaran putih",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar belah ketupat putih dengan bangun dalam lingkaran putih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar lingkaran berwarna penuh dengan bangun dalam belah ketupat putih",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), belah ketupat menjadi bangun luar berwarna penuh dan lingkaran menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-058",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-02.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar segienam putih dengan bangun dalam segitiga berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar segitiga putih dengan bangun dalam segienam berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar segienam berwarna penuh dengan bangun dalam segitiga putih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar segitiga berwarna penuh dengan bangun dalam segienam putih",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar segitiga putih dengan bangun dalam segienam putih",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), segitiga menjadi bangun luar berwarna penuh dan segienam menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-059",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-03.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar segilima putih dengan bangun dalam lingkaran berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar segilima berwarna penuh dengan bangun dalam lingkaran putih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam segilima putih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam segilima berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar lingkaran berwarna penuh dengan bangun dalam segilima putih",
+        "score": 5
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), lingkaran menjadi bangun luar berwarna penuh dan segilima menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-060",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-04.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar persegi berwarna penuh dengan bangun dalam belah ketupat putih",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar persegi putih dengan bangun dalam belah ketupat putih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar persegi putih dengan bangun dalam belah ketupat berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar belah ketupat putih dengan bangun dalam persegi berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar belah ketupat berwarna penuh dengan bangun dalam persegi putih",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), persegi menjadi bangun luar berwarna penuh dan belah ketupat menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-061",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-05.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar segitiga putih dengan bangun dalam persegi putih",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar segitiga berwarna penuh dengan bangun dalam persegi putih",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar segitiga putih dengan bangun dalam persegi berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar persegi berwarna penuh dengan bangun dalam segitiga putih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar persegi putih dengan bangun dalam segitiga berwarna penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), segitiga menjadi bangun luar berwarna penuh dan persegi menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-062",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-06.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam persegi berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar persegi putih dengan bangun dalam lingkaran berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar lingkaran berwarna penuh dengan bangun dalam persegi putih",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam persegi putih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar persegi berwarna penuh dengan bangun dalam lingkaran putih",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), lingkaran menjadi bangun luar berwarna penuh dan persegi menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-063",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-07.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar segitiga putih dengan bangun dalam persegi berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar persegi putih dengan bangun dalam segitiga putih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar segitiga berwarna penuh dengan bangun dalam persegi putih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar persegi berwarna penuh dengan bangun dalam segitiga putih",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar persegi putih dengan bangun dalam segitiga berwarna penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), persegi menjadi bangun luar berwarna penuh dan segitiga menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-064",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-08.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar belah ketupat putih dengan bangun dalam lingkaran berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar belah ketupat putih dengan bangun dalam lingkaran putih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar lingkaran berwarna penuh dengan bangun dalam belah ketupat putih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam belah ketupat berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar belah ketupat berwarna penuh dengan bangun dalam lingkaran putih",
+        "score": 5
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), belah ketupat menjadi bangun luar berwarna penuh dan lingkaran menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-065",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-09.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar segitiga berwarna penuh dengan bangun dalam segienam putih",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar segitiga putih dengan bangun dalam segienam berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar segienam berwarna penuh dengan bangun dalam segitiga putih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar segienam putih dengan bangun dalam segitiga berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar segitiga putih dengan bangun dalam segienam putih",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), segitiga menjadi bangun luar berwarna penuh dan segienam menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-066",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-10.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar segilima putih dengan bangun dalam lingkaran berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar lingkaran berwarna penuh dengan bangun dalam segilima putih",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam segilima berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar segilima berwarna penuh dengan bangun dalam lingkaran putih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam segilima putih",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), lingkaran menjadi bangun luar berwarna penuh dan segilima menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-067",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-11.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar persegi putih dengan bangun dalam belah ketupat berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar belah ketupat berwarna penuh dengan bangun dalam persegi putih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar persegi berwarna penuh dengan bangun dalam belah ketupat putih",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar persegi putih dengan bangun dalam belah ketupat putih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar belah ketupat putih dengan bangun dalam persegi berwarna penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), persegi menjadi bangun luar berwarna penuh dan belah ketupat menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-068",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-12.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar segitiga putih dengan bangun dalam persegi putih",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar persegi putih dengan bangun dalam segitiga berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar persegi berwarna penuh dengan bangun dalam segitiga putih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar segitiga berwarna penuh dengan bangun dalam persegi putih",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar segitiga putih dengan bangun dalam persegi berwarna penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), segitiga menjadi bangun luar berwarna penuh dan persegi menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-069",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-13.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam persegi berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar lingkaran putih dengan bangun dalam persegi putih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar persegi berwarna penuh dengan bangun dalam lingkaran putih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar persegi putih dengan bangun dalam lingkaran berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar lingkaran berwarna penuh dengan bangun dalam persegi putih",
+        "score": 5
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), lingkaran menjadi bangun luar berwarna penuh dan persegi menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-070",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan transformasi gambar (1) menjadi gambar (2). Dengan aturan yang sama, gambar (3) akan berubah menjadi gambar (4) berupa...",
+    "imageUrl": "/images/soal/fig-ana-14.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Bangun luar persegi berwarna penuh dengan bangun dalam segitiga putih",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Bangun luar segitiga berwarna penuh dengan bangun dalam persegi putih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangun luar segitiga putih dengan bangun dalam persegi berwarna penuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bangun luar persegi putih dengan bangun dalam segitiga putih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bangun luar persegi putih dengan bangun dalam segitiga berwarna penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), bangun luar dan bangun dalam **bertukar posisi** sekaligus **bertukar warna isi** (putih ↔ berwarna). Maka pada (3) → (4), persegi menjadi bangun luar berwarna penuh dan segitiga menjadi bangun dalam putih.",
+    "quickTip": "Identifikasi dua perubahan terpisah: pertukaran ukuran/posisi bangun dan pembalikan warna isi.",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-071",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-15.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 3 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 4 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (2 titik) menjadi segienam (6 sisi) berarsir lembut dengan 4 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-072",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-16.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 5 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 6 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (3 titik) menjadi segienam (6 sisi) berarsir lembut dengan 5 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-073",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-17.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 3 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 4 titik berwarna",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (2 titik) menjadi segienam (6 sisi) berarsir lembut dengan 4 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-074",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-18.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 5 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 6 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 5
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (3 titik) menjadi segienam (6 sisi) berarsir lembut dengan 5 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-075",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-19.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 4 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 3 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (2 titik) menjadi segienam (6 sisi) berarsir lembut dengan 4 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-076",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-20.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 5 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 6 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (3 titik) menjadi segienam (6 sisi) berarsir lembut dengan 5 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-077",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-21.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 4 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 3 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (2 titik) menjadi segienam (6 sisi) berarsir lembut dengan 4 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-078",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-22.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 5 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 6 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (3 titik) menjadi segienam (6 sisi) berarsir lembut dengan 5 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-079",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-23.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 4 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 3 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 5
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (2 titik) menjadi segienam (6 sisi) berarsir lembut dengan 4 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-080",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-24.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 5 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 6 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (3 titik) menjadi segienam (6 sisi) berarsir lembut dengan 5 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-081",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-25.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 4 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 3 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (2 titik) menjadi segienam (6 sisi) berarsir lembut dengan 4 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-082",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-26.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 5 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 6 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (3 titik) menjadi segienam (6 sisi) berarsir lembut dengan 5 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-083",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-27.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 4 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 3 titik hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (2 titik) menjadi segienam (6 sisi) berarsir lembut dengan 4 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-084",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) yang tepat agar hubungan (3) → (4) sama persis dengan pola perubahan (1) → (2) berikut:",
+    "imageUrl": "/images/soal/fig-ana-28.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "Poligon segienam (6 sisi) putih polos berisi 5 titik berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poligon segilima (5 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 4 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 6 titik hitam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Poligon segienam (6 sisi) berarsir lembut berisi 5 titik hitam",
+        "score": 5
+      }
+    ],
+    "explanation": "Aturan (1) → (2): jumlah sisi poligon bertambah $+1$, latar poligon menjadi berarsir lembut, dan jumlah titik di dalam bertambah $+2$ serta berubah menjadi hitam. Maka dari segilima (3 titik) menjadi segienam (6 sisi) berarsir lembut dengan 5 titik hitam.",
+    "quickTip": "Catat perubahan kuantitatif (jumlah sisi & titik) dan kualitatif (warna/arsiran).",
+    "reference": "Kisi-kisi TIU Figural CAT BKN",
+    "status": "PUBLISHED"
+  }
+]

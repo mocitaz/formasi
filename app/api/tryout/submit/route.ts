@@ -13,6 +13,7 @@ const SubmitSchema = z.object({
   jalurKebutuhan: z.enum(["UMUM", "CUMLAUDE", "DISABILITAS", "PAPUA", "DIASPORA"]).default("UMUM"),
   mode: z.enum(["EXAM", "STUDY"]).default("EXAM"),
   durationSec: z.number().min(1).max(14400),
+  questionIds: z.array(z.string().min(1)).max(200).optional(),
   answers: z.record(
     z.string(),
     z.object({
