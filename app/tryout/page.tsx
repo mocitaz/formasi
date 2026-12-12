@@ -96,9 +96,14 @@ function getNextWeekendAkbarWindow() {
   sun.setDate(sat.getDate() + 1);
   const fmt = (d: Date) =>
     d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  const dayNum = (d: Date) =>
+    d.toLocaleDateString("id-ID", { day: "numeric", timeZone: "Asia/Jakarta" });
+  const monthShort = sat.toLocaleDateString("id-ID", { month: "short", timeZone: "Asia/Jakarta" });
   return {
     isLiveNow,
     dateRange: `${fmt(sat)} – ${fmt(sun)}`,
+    shortDays: `${dayNum(sat)}–${dayNum(sun)}`,
+    monthShort,
     edition: Math.max(1, Math.ceil((sat.getTime() - new Date("2026-01-03").getTime()) / (7 * 86400000))),
   };
 }
@@ -213,45 +218,91 @@ export default async function TryoutPage() {
       </PageBanner>
 
       <div className="container-page space-y-8 pb-24 pt-8">
-      {/* 1.5 EVENT TRYOUT AKBAR MINGGUAN */}
+      {/* 1.5 EVENT TRYOUT AKBAR MINGGUAN (Campaign Banner Terang — Tanpa Dot / Tanpa AI Slop) */}
       {akbarPkg && (
-        <section className="relative overflow-hidden rounded-[24px] border border-slate-200/80 bg-[#0F172A] px-5 py-5 text-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.45)] sm:px-6">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-semibold">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 ${
-                    akbarSchedule.isLiveNow
-                      ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30"
-                      : "bg-red-500/20 text-red-200 ring-1 ring-red-400/30"
-                  }`}
-                >
-                  <CalendarDays aria-hidden className="size-3.5" />
-                  {akbarSchedule.isLiveNow ? "Sedang Berlangsung Akhir Pekan Ini" : "Tryout Akbar Mingguan"}
-                </span>
-                <span className="text-slate-400">Edisi #{akbarSchedule.edition} · {akbarSchedule.dateRange} (08.00–21.00 WIB)</span>
-              </div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-white sm:text-[20px]">
-                Tryout Akbar Serentak SKD 2026 — 110 Soal · Peringkat Instansi &amp; Kartu Skor PNG
-              </h2>
-              <p className="max-w-2xl text-[13px] leading-relaxed text-slate-300">
-                Ukur posisimu melawan peserta lain dengan sistem Tie-Breaker resmi (PG → Total → TKP → TIU → TWK → Waktu) dan unduh Kartu Skor CAT 2026 siap bagikan.
+        <section
+          className="relative overflow-hidden rounded-[28px] border border-slate-200/90 px-6 py-6 shadow-[0_18px_44px_-30px_rgba(15,23,42,0.16)] sm:px-8 sm:py-7"
+          style={{
+            background:
+              "radial-gradient(52% 110% at 96% 8%, rgba(254, 202, 202, 0.42) 0%, transparent 65%), radial-gradient(46% 110% at 72% 100%, rgba(191, 219, 254, 0.48) 0%, transparent 68%), linear-gradient(115deg, #FFFFFF 0%, #FFFDFB 52%, #F8FAFF 100%)",
+          }}
+        >
+          {/* Siluet arsitektur sangat halus di latar belakang kanan */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/dashboard/civic-skyline.svg"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute -bottom-2 right-0 hidden h-40 w-auto select-none opacity-[0.07] md:block"
+          />
+
+          <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            {/* Kiri: Editorial Headline + Copy + CTA */}
+            <div className="min-w-0 max-w-xl">
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#DC2626]">
+                {akbarSchedule.isLiveNow
+                  ? `Tryout Akbar Berlangsung · Edisi #${akbarSchedule.edition}`
+                  : `Jadwal Tryout Akbar Mingguan · Edisi #${akbarSchedule.edition}`}
               </p>
+              <h2 className="mt-2 text-[22px] font-bold leading-[1.18] tracking-[-0.03em] text-ink sm:text-[27px]">
+                Tryout Akbar Nasional SKD 2026
+              </h2>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600 sm:text-[14px]">
+                Ukur posisimu di papan peringkat nasional &amp; instansi target dengan simulasi CAT penuh, lengkap dengan Sertifikat klasik dan Kartu Skor PNG.
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <Link
+                  href={`/tryout/${akbarPkg.slug}`}
+                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#DC2626] px-5 text-[13.5px] font-semibold text-white shadow-[0_12px_24px_-12px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
+                >
+                  <Trophy aria-hidden className="size-4" />
+                  Ikut Tryout Akbar
+                </Link>
+                <Link
+                  href="/panduan/passing-grade-skd-cpns-2026"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-ink transition-colors hover:text-[#DC2626]"
+                >
+                  <span>Cek Passing Grade 2026</span>
+                  <ArrowRight aria-hidden className="size-3.5" />
+                </Link>
+              </div>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-              <Link
-                href={`/tryout/${akbarPkg.slug}`}
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
-              >
-                <Trophy aria-hidden className="size-4" />
-                Ikut Tryout Akbar
-              </Link>
-              <Link
-                href="/panduan/passing-grade-skd-cpns-2026"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 text-[12.5px] font-medium text-white transition-colors hover:bg-white/15"
-              >
-                Cek Passing Grade
-              </Link>
+
+            {/* Kanan: Event Schedule Pass (Visual Anchor Presisi) */}
+            <div className="w-full shrink-0 lg:w-[320px]">
+              <div className="overflow-hidden rounded-[20px] border border-slate-200/90 bg-white/95 shadow-[0_16px_32px_-22px_rgba(15,23,42,0.2)] backdrop-blur-xs">
+                <div className="flex items-center justify-between border-b border-slate-100 bg-[#FAFAFC] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em]">
+                  <span className="inline-flex items-center gap-1.5 text-slate-500">
+                    <CalendarDays aria-hidden className="size-3.5 text-[#DC2626]" />
+                    Akhir Pekan Ini
+                  </span>
+                  <span className="text-[#DC2626]">08.00–21.00 WIB</span>
+                </div>
+                <div className="px-4 py-3.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="text-[28px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums">
+                      {akbarSchedule.shortDays}{" "}
+                      <span className="text-[18px] font-bold text-[#DC2626]">{akbarSchedule.monthShort}</span>
+                    </p>
+                    <span className="text-[12px] font-medium text-slate-400">2026</span>
+                  </div>
+                  <div className="mt-3.5 grid grid-cols-3 divide-x divide-slate-100 border-t border-slate-100 pt-3 text-center">
+                    <div>
+                      <p className="text-[16px] font-bold leading-none text-ink tabular-nums">110</p>
+                      <p className="mt-1 text-[10.5px] font-medium text-slate-400">Soal SKD</p>
+                    </div>
+                    <div>
+                      <p className="text-[16px] font-bold leading-none text-ink tabular-nums">100</p>
+                      <p className="mt-1 text-[10.5px] font-medium text-slate-400">Menit</p>
+                    </div>
+                    <div>
+                      <p className="text-[16px] font-bold leading-none text-ink tabular-nums">550</p>
+                      <p className="mt-1 text-[10.5px] font-medium text-slate-400">Skor Maks</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

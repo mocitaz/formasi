@@ -376,82 +376,91 @@ export function TimelineHubClient({
               </div>
             ) : (
               <article className="space-y-4 rounded-[22px] border border-[#EDEDF0] bg-white p-5 sm:p-6">
-                {/* Header Instansi + 2 Tombol Aksi Utama */}
-                <div className="flex flex-col gap-4 border-b border-[#F0F0F3] pb-5 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="flex items-start gap-4">
-                    <InstansiLogo
-                      logo={selectedInstansi.logo}
-                      nama={selectedInstansi.namaResmi}
-                      singkatan={selectedInstansi.singkatan}
-                      size={52}
-                    />
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-medium">
-                        {selectedInstansi.nomorPengumuman ? (
-                          <span className="rounded-md bg-[#F5F5F7] px-2 py-0.5 font-mono text-[#475569]">
-                            No. {selectedInstansi.nomorPengumuman}
-                          </span>
-                        ) : null}
-                        {selectedInstansi.tanggalPengumuman ? (
-                          <span className="text-muted">{selectedInstansi.tanggalPengumuman}</span>
+                {/* Header Instansi: Identitas & Aksi sejajar rapi, ringkasan kuota di strip bawah */}
+                <div className="space-y-4 border-b border-[#F0F0F3] pb-5">
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <InstansiLogo
+                        logo={selectedInstansi.logo}
+                        nama={selectedInstansi.namaResmi}
+                        singkatan={selectedInstansi.singkatan}
+                        size={48}
+                      />
+                      <div className="min-w-0">
+                        <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.025em] text-ink sm:text-[21px]">
+                          {selectedInstansi.namaResmi}
+                        </h3>
+                        {(selectedInstansi.nomorPengumuman || selectedInstansi.tanggalPengumuman) ? (
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-muted">
+                            {selectedInstansi.nomorPengumuman ? (
+                              <span className="font-mono text-[11.5px] font-medium text-[#475569]">
+                                No. {selectedInstansi.nomorPengumuman}
+                              </span>
+                            ) : null}
+                            {selectedInstansi.nomorPengumuman && selectedInstansi.tanggalPengumuman ? (
+                              <span aria-hidden className="text-[#CBD5E1]">·</span>
+                            ) : null}
+                            {selectedInstansi.tanggalPengumuman ? (
+                              <span>{selectedInstansi.tanggalPengumuman}</span>
+                            ) : null}
+                          </div>
                         ) : null}
                       </div>
-                      <h3 className="mt-1.5 text-[19px] font-semibold tracking-[-0.025em] text-ink sm:text-[22px]">
-                        {selectedInstansi.namaResmi}
-                      </h3>
-                      <p className="mt-1 text-[13px] text-muted">
-                        {selectedInstansi.totalKuota ? (
-                          <>
-                            Kuota resmi PDF:{" "}
-                            <strong className="font-semibold tabular-nums text-[#DC2626]">
-                              {num(selectedInstansi.totalKuota)} formasi
-                            </strong>
-                            {" · "}
-                          </>
-                        ) : selectedInstansi.liveKuota ? (
-                          <>
-                            Kuota SSCASN BKN:{" "}
-                            <strong className="font-semibold tabular-nums text-[#DC2626]">
-                              {num(selectedInstansi.liveKuota)} formasi
-                            </strong>
-                            {" · "}
-                          </>
-                        ) : null}
-                        {selectedInstansi.kuotaCatatan}
-                      </p>
+                    </div>
+
+                    {/* Tombol Aksi Ringkas & Seimbang */}
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {selectedInstansi.pdfPath ? (
+                        <a
+                          href={selectedInstansi.pdfPath}
+                          download
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                        >
+                          <Download aria-hidden className="size-3.5" />
+                          Unduh PDF
+                        </a>
+                      ) : null}
+                      {selectedInstansi.situsResmi ? (
+                        <a
+                          href={selectedInstansi.situsResmi}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                        >
+                          Situs Resmi
+                          <ExternalLink aria-hidden className="size-3.5 text-muted" />
+                        </a>
+                      ) : null}
+                      <Link
+                        href={`/cari?instansi=${selectedInstansi.slug}`}
+                        className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#F5F5F7] px-3.5 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#EAEAEF]"
+                      >
+                        Lihat Formasi <ArrowRight aria-hidden className="size-3.5" />
+                      </Link>
                     </div>
                   </div>
 
-                  {/* 2 Tombol Aksi Utama + Link Formasi */}
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
-                    {selectedInstansi.pdfPath ? (
-                      <a
-                        href={selectedInstansi.pdfPath}
-                        download
-                        className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
-                      >
-                        <Download aria-hidden className="size-3.5" />
-                        Download PDF Pengumuman
-                      </a>
-                    ) : null}
-                    {selectedInstansi.situsResmi ? (
-                      <a
-                        href={selectedInstansi.situsResmi}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#EDEDF0] bg-[#FAFAFB] px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F0F0F3]"
-                      >
-                        Situs Resmi Instansi
-                        <ExternalLink aria-hidden className="size-3.5 text-muted" />
-                      </a>
-                    ) : null}
-                    <Link
-                      href={`/cari?instansi=${selectedInstansi.slug}`}
-                      className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#F5F5F7] px-3.5 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#EAEAEF]"
-                    >
-                      Lihat Formasi <ArrowRight aria-hidden className="size-3.5" />
-                    </Link>
-                  </div>
+                  {/* Strip Ringkasan Kuota & Distribusi (Full-Width, Tidak Bertumpuk) */}
+                  {(selectedInstansi.totalKuota || selectedInstansi.liveKuota || selectedInstansi.kuotaCatatan) ? (
+                    <div className="flex flex-col gap-2.5 rounded-xl border border-[#EDEDF0] bg-[#FAFAFB] px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
+                      {(selectedInstansi.totalKuota || selectedInstansi.liveKuota) ? (
+                        <div className="flex shrink-0 items-baseline gap-2 sm:border-r sm:border-[#E5E7EB] sm:pr-4">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
+                            {selectedInstansi.totalKuota ? "Kuota PDF" : "Kuota BKN"}
+                          </span>
+                          <span className="text-[16px] font-bold tabular-nums tracking-[-0.02em] text-[#DC2626]">
+                            {num(selectedInstansi.totalKuota ?? selectedInstansi.liveKuota ?? 0)}
+                            <span className="ml-1 text-[12px] font-medium text-muted">formasi</span>
+                          </span>
+                        </div>
+                      ) : null}
+                      {selectedInstansi.kuotaCatatan ? (
+                        <p className="min-w-0 text-[12.5px] leading-relaxed text-[#475569]">
+                          {selectedInstansi.kuotaCatatan}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
 
                 {/* Rangkuman Eksekutif */}
