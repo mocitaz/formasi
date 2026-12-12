@@ -5,12 +5,15 @@ import { z } from "zod";
 import { createSession, hashPassword } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { isEmailConfigured, sendWelcomeEmail } from "@/lib/email/brevo";
+import { verifyAndConsumeOtp } from "@/lib/email/otp";
 import { readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
 
 const RegisterSchema = z.object({
   name: z.string().trim().min(2, "Nama minimal 2 karakter").max(80),
   email: z.string().trim().email("Format email tidak valid").toLowerCase(),
   password: z.string().min(6, "Password minimal 6 karakter").max(128),
+  otpCode: z.string().trim().optional(),
 });
 
 export async function POST(req: Request) {
@@ -26,7 +29,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data tidak valid." }, { status: 400 });
   }
 
-  const { name, email, password } = parsed.data;
+  const { name, email, password, otpCode } = parsed.data;
   const rl = checkRateLimit(`register:${email}`, 10, 600);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Terlalu banyak percobaan pendaftaran. Coba lagi nanti." }, { status: 429 });
@@ -67,11 +70,28 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Email sudah terdaftar. Silakan masuk." }, { status: 409 });
   }
 
+  const requireOtp = isEmailConfigured();
+  if (requireOtp) {
+    if (!otpCode) {
+      return NextResponse.json({ error: "Masukkan kode OTP 6 digit yang dikirim ke email Anda.", requireOtp: true }, { status: 400 });
+    }
+    const verified = await verifyAndConsumeOtp({ email, purpose: "VERIFY_EMAIL", code: otpCode });
+    if (!verified.ok) {
+      return NextResponse.json({ error: verified.error }, { status: 400 });
+    }
+  }
+
   const [created] = await db
     .insert(schema.users)
-    .values({ name, email, passwordHash })
+    .values({
+      name,
+      email,
+      passwordHash,
+      emailVerifiedAt: requireOtp ? new Date() : null,
+    })
     .returning({ id: schema.users.id, email: schema.users.email, name: schema.users.name, role: schema.users.role });
 
   await createSession(created.id);
+  void sendWelcomeEmail({ toEmail: created.email, toName: created.name });
   return NextResponse.json({ user: created }, { status: 201 });
 }

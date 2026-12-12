@@ -88,10 +88,12 @@ export function AuthForm({
   mode,
   dbConfigured,
   googleEnabled = false,
+  emailOtpEnabled = false,
 }: {
   mode: Mode;
   dbConfigured: boolean;
   googleEnabled?: boolean;
+  emailOtpEnabled?: boolean;
 }) {
   const router = useRouter();
   const sp = useSearchParams();
@@ -101,6 +103,10 @@ export function AuthForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [otpStep, setOtpStep] = useState(false);
+  const [otpCode, setOtpCode] = useState("");
+  const [otpInfo, setOtpInfo] = useState<string | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(initialOauthError);
   const [googleNotice, setGoogleNotice] = useState(false);
@@ -111,6 +117,14 @@ export function AuthForm({
   const isRegister = mode === "register";
 
   useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const t = window.setInterval(() => {
+      setResendCooldown((c) => (c > 1 ? c - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, [resendCooldown]);
+
+  useEffect(() => {
     if (paused) return;
     const timer = window.setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
@@ -118,15 +132,47 @@ export function AuthForm({
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const sendRegisterOtp = async () => {
     setError(null);
     setBusy(true);
     try {
+      const res = await fetch("/api/auth/otp/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, name, purpose: "VERIFY_EMAIL" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error ?? "Gagal mengirim kode OTP.");
+        if (typeof data.retryAfterSec === "number") setResendCooldown(data.retryAfterSec);
+        return;
+      }
+      setOtpStep(true);
+      setOtpInfo(data.message ?? "Kode OTP 6 digit telah dikirim ke email Anda.");
+      setResendCooldown(60);
+    } catch {
+      setError("Gagal terhubung ke server. Periksa koneksi internetmu.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isRegister && emailOtpEnabled && !otpStep) {
+      await sendRegisterOtp();
+      return;
+    }
+    setError(null);
+    setBusy(true);
+    try {
+      const payload = isRegister
+        ? { name, email, password, ...(emailOtpEnabled ? { otpCode: otpCode.trim() } : {}) }
+        : { email, password };
       const res = await fetch(isRegister ? "/api/auth/register" : "/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(isRegister ? { name, email, password } : { email, password }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -246,79 +292,142 @@ export function AuthForm({
           )}
 
           <form onSubmit={onSubmit} className="space-y-4">
-            {isRegister && (
-              <div>
-                <label htmlFor="auth-name" className="mb-1.5 block text-[12.5px] font-medium text-ink">
-                  Nama lengkap
-                </label>
-                <input
-                  id="auth-name"
-                  type="text"
-                  required
-                  minLength={2}
-                  autoComplete="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Contoh: Nadia Kusuma"
-                  className="h-11 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] px-3.5 text-[14px] text-ink placeholder:text-slate-400 transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
-                />
-              </div>
-            )}
-
-            <div>
-              <label htmlFor="auth-email" className="mb-1.5 block text-[12.5px] font-medium text-ink">
-                Alamat email
-              </label>
-              <input
-                id="auth-email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="nama@email.com"
-                className="h-11 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] px-3.5 text-[14px] text-ink placeholder:text-slate-400 transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <div className="mb-1.5 flex items-center justify-between">
-                <label htmlFor="auth-password" className="text-[12.5px] font-medium text-ink">
-                  Kata sandi
-                </label>
-                {!isRegister && (
-                  <span className="text-[11.5px] text-slate-400">Min. 6 karakter</span>
+            {isRegister && otpStep ? (
+              <div className="space-y-4">
+                {otpInfo && (
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-emerald-900">
+                    {otpInfo}
+                  </div>
                 )}
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label htmlFor="auth-otp" className="text-[12.5px] font-medium text-ink">
+                      Kode OTP 6 digit
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOtpStep(false);
+                        setOtpCode("");
+                        setError(null);
+                      }}
+                      className="text-[11.5px] font-medium text-slate-500 hover:text-ink"
+                    >
+                      Ubah email
+                    </button>
+                  </div>
+                  <input
+                    id="auth-otp"
+                    type="text"
+                    inputMode="numeric"
+                    pattern="\d{6}"
+                    maxLength={6}
+                    required
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                    placeholder="123456"
+                    className="h-12 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] px-3.5 text-center font-mono text-[20px] font-bold tracking-[0.35em] text-ink placeholder:text-slate-300 focus:border-ink/40 focus:bg-white focus:outline-none"
+                  />
+                  <div className="mt-2 flex items-center justify-between text-[12px] text-slate-500">
+                    <span>Dikirim ke <strong className="text-ink">{email}</strong></span>
+                    <button
+                      type="button"
+                      disabled={busy || resendCooldown > 0}
+                      onClick={sendRegisterOtp}
+                      className="font-semibold text-[#DC2626] hover:underline disabled:text-slate-400 disabled:no-underline"
+                    >
+                      {resendCooldown > 0 ? `Kirim ulang (${resendCooldown}d)` : "Kirim ulang OTP"}
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div className="relative">
-                <input
-                  id="auth-password"
-                  type={showPassword ? "text" : "password"}
-                  required
-                  minLength={isRegister ? 6 : 1}
-                  autoComplete={isRegister ? "new-password" : "current-password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={isRegister ? "Minimal 6 karakter" : "Masukkan kata sandi"}
-                  className="h-11 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] pl-3.5 pr-11 text-[14px] text-ink placeholder:text-slate-400 transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-ink"
-                >
-                  {showPassword ? <EyeOff aria-hidden className="size-4" /> : <Eye aria-hidden className="size-4" />}
-                </button>
-              </div>
-            </div>
+            ) : (
+              <>
+                {isRegister && (
+                  <div>
+                    <label htmlFor="auth-name" className="mb-1.5 block text-[12.5px] font-medium text-ink">
+                      Nama lengkap
+                    </label>
+                    <input
+                      id="auth-name"
+                      type="text"
+                      required
+                      minLength={2}
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Contoh: Nadia Kusuma"
+                      className="h-11 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] px-3.5 text-[14px] text-ink placeholder:text-slate-400 transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <label htmlFor="auth-email" className="mb-1.5 block text-[12.5px] font-medium text-ink">
+                    Alamat email
+                  </label>
+                  <input
+                    id="auth-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="nama@email.com"
+                    className="h-11 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] px-3.5 text-[14px] text-ink placeholder:text-slate-400 transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label htmlFor="auth-password" className="text-[12.5px] font-medium text-ink">
+                      Kata sandi
+                    </label>
+                    {!isRegister && (
+                      <Link href="/lupa-password" className="text-[12px] font-medium text-[#DC2626] hover:underline">
+                        Lupa kata sandi?
+                      </Link>
+                    )}
+                  </div>
+                  <div className="relative">
+                    <input
+                      id="auth-password"
+                      type={showPassword ? "text" : "password"}
+                      required
+                      minLength={isRegister ? 6 : 1}
+                      autoComplete={isRegister ? "new-password" : "current-password"}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder={isRegister ? "Minimal 6 karakter" : "Masukkan kata sandi"}
+                      className="h-11 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] pl-3.5 pr-11 text-[14px] text-ink placeholder:text-slate-400 transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((v) => !v)}
+                      aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-ink"
+                    >
+                      {showPassword ? <EyeOff aria-hidden className="size-4" /> : <Eye aria-hidden className="size-4" />}
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
 
             <button
               type="submit"
               disabled={busy}
               className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0F172A] text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {busy ? "Memproses…" : isRegister ? "Daftar Sekarang" : "Masuk"}
+              {busy
+                ? "Memproses…"
+                : isRegister
+                  ? otpStep
+                    ? "Verifikasi & Buat Akun"
+                    : emailOtpEnabled
+                      ? "Kirim Kode Verifikasi OTP"
+                      : "Daftar Sekarang"
+                  : "Masuk"}
             </button>
           </form>
 

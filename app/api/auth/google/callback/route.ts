@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { eq } from "drizzle-orm";
 import { createSession } from "@/lib/auth/session";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { sendWelcomeEmail } from "@/lib/email/brevo";
 import { SITE_URL } from "@/lib/site";
 
 export async function GET(req: Request) {
@@ -72,9 +73,11 @@ export async function GET(req: Request) {
         googleId: profile.sub,
         name: profile.name?.trim() || email.split("@")[0],
         avatarUrl: profile.picture ?? null,
+        emailVerifiedAt: new Date(),
       })
-      .returning({ id: schema.users.id });
+      .returning({ id: schema.users.id, name: schema.users.name });
     userId = created.id;
+    void sendWelcomeEmail({ toEmail: email, toName: created.name });
   }
 
   await createSession(userId);

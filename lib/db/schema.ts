@@ -21,6 +21,7 @@ export const contentStatusEnum = pgEnum("content_status", ["DRAFT", "REVIEW", "P
 export const attemptStatusEnum = pgEnum("attempt_status", ["IN_PROGRESS", "SUBMITTED", "EXPIRED"]);
 export const productTierEnum = pgEnum("product_tier", ["ECERAN", "SKD_INTENSIF", "ALL_ACCESS"]);
 export const orderStatusEnum = pgEnum("order_status", ["PENDING", "PAID", "EXPIRED", "CANCELLED"]);
+export const otpPurposeEnum = pgEnum("otp_purpose", ["VERIFY_EMAIL", "RESET_PASSWORD"]);
 
 export type QuestionOption = {
   key: "A" | "B" | "C" | "D" | "E";
@@ -43,6 +44,7 @@ export const users = pgTable(
     googleId: text("google_id"),
     name: text("name").notNull(),
     avatarUrl: text("avatar_url"),
+    emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
     role: userRoleEnum("role").default("USER").notNull(),
     // Profil target seleksi CPNS 2026
     jenjang: text("jenjang"),
@@ -76,6 +78,21 @@ export const sessions = pgTable(
     uniqueIndex("sessions_token_hash_idx").on(t.tokenHash),
     index("sessions_user_id_idx").on(t.userId),
   ],
+);
+
+export const emailOtpCodes = pgTable(
+  "email_otp_codes",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    email: text("email").notNull(),
+    purpose: otpPurposeEnum("purpose").notNull(),
+    codeHash: text("code_hash").notNull(),
+    attempts: integer("attempts").default(0).notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    consumedAt: timestamp("consumed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("email_otp_email_purpose_idx").on(t.email, t.purpose, t.createdAt)],
 );
 
 /* ------------------------------------------------------------------ */
