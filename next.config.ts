@@ -33,6 +33,25 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Redirect permanen domain lama & www ke apex domain portalcpns.com
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "formasi.web.id" }],
+        destination: "https://portalcpns.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.formasi.web.id" }],
+        destination: "https://portalcpns.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.portalcpns.com" }],
+        destination: "https://portalcpns.com/:path*",
+        permanent: true,
+      },
       { source: "/formasi", destination: "/cari", permanent: false },
       { source: "/pelamar", destination: "/statistik", permanent: false },
       { source: "/terbaru", destination: "/cari", permanent: true },
