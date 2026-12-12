@@ -30,7 +30,7 @@ const TIER_FEATURES: Record<string, string[]> = {
   ],
   ALL_ACCESS: [
     "Seluruh fitur paket SKD Intensif",
-    "Tryout SKB CAT BKN lintas rumpun jabatan",
+    "Tryout SKB CAT lintas rumpun jabatan",
     "Checklist SKB Non-CAT & Kalkulator 40/60",
     "Akses penuh semua Tryout Akbar Nasional",
   ],

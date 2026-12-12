@@ -17,7 +17,7 @@ function fmtDuration(sec: number) {
 function fmtDateShort(iso?: string) {
   const d = iso ? new Date(iso) : new Date();
   if (Number.isNaN(d.getTime())) return "2026";
-  return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+  return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
 }
 
 export function downloadScoreCardPng(attempt: AttemptRecord, pkgTitle: string, totalQuestions = 110) {

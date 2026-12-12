@@ -333,7 +333,9 @@ export function AdminGrowthTab({
               <li key={a.id} className="py-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded bg-[#F5F5F7] px-1.5 py-0.5 font-mono text-[10.5px] font-bold text-ink">{a.action}</span>
-                  <span className="text-[11px] text-muted">{new Date(a.createdAt).toLocaleString("id-ID")}</span>
+                  <span className="text-[11px] text-muted">
+                    {new Date(a.createdAt).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })}
+                  </span>
                 </div>
                 <p className="mt-1 text-ink">
                   <strong>{a.actor}</strong> → {a.detail}

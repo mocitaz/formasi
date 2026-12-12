@@ -82,6 +82,7 @@ export function AttemptReportClient({
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Jakarta",
   });
   const subTopicRadar = useMemo(() => computeSubTopicRadar(attempt, questions), [attempt, questions]);
   const maxPossibleScore = Math.max(1, questions.length) * 5;
@@ -632,6 +633,7 @@ export function AttemptReportClient({
                 day: "numeric",
                 month: "long",
                 year: "numeric",
+                timeZone: "Asia/Jakarta",
               })}
             </p>
           </div>

@@ -46,6 +46,7 @@ export const users = pgTable(
     avatarUrl: text("avatar_url"),
     emailVerifiedAt: timestamp("email_verified_at", { withTimezone: true }),
     role: userRoleEnum("role").default("USER").notNull(),
+    status: text("status").default("ACTIVE").notNull(), // ACTIVE | SUSPENDED
     // Profil target seleksi CPNS 2026
     jenjang: text("jenjang"),
     prodiSlug: text("prodi_slug"),
@@ -406,3 +407,9 @@ export const appPageViews = pgTable(
     index("app_pv_visitor_idx").on(t.createdAt, t.visitorHash),
   ],
 );
+
+export const appBankState = pgTable("app_bank_state", {
+  id: text("id").primaryKey(),
+  payload: jsonb("payload").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});

@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { createSession, verifyPassword } from "@/lib/auth/session";
 import { checkRateLimitAsync } from "@/lib/cache/store";
-import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { readRuntimeStore } from "@/lib/tryout/runtime";
 
 const LoginSchema = z.object({
@@ -57,6 +57,7 @@ export async function POST(req: Request) {
     });
   }
 
+  await ensureUserStatusColumn();
   const db = getDb();
   const rows = await db
     .select({
@@ -64,6 +65,7 @@ export async function POST(req: Request) {
       email: schema.users.email,
       name: schema.users.name,
       role: schema.users.role,
+      status: schema.users.status,
       passwordHash: schema.users.passwordHash,
     })
     .from(schema.users)
@@ -73,6 +75,9 @@ export async function POST(req: Request) {
   const user = rows[0];
   if (!user || !user.passwordHash) {
     return NextResponse.json({ error: "Email atau password salah." }, { status: 401 });
+  }
+  if (user.status === "SUSPENDED") {
+    return NextResponse.json({ error: "Akun sedang disuspend oleh Admin." }, { status: 403 });
   }
 
   const ok = await verifyPassword(password, user.passwordHash);

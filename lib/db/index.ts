@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
@@ -7,6 +8,7 @@ export type AppDb = PostgresJsDatabase<typeof schema>;
 const globalForDb = globalThis as unknown as {
   __formasiPg?: ReturnType<typeof postgres>;
   __formasiDb?: AppDb;
+  __userStatusEnsured?: boolean;
 };
 
 export function isDbConfigured(): boolean {
@@ -28,6 +30,14 @@ export function getDb(): AppDb {
     globalForDb.__formasiDb = drizzle(client, { schema });
   }
   return globalForDb.__formasiDb;
+}
+
+/** Memastikan kolom `users.status` tersedia di PostgreSQL production tanpa menunggu migrasi manual. */
+export async function ensureUserStatusColumn(): Promise<void> {
+  if (globalForDb.__userStatusEnsured || !isDbConfigured()) return;
+  const db = getDb();
+  await db.execute(sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'ACTIVE';`);
+  globalForDb.__userStatusEnsured = true;
 }
 
 export { schema };

@@ -320,7 +320,7 @@ export default async function TryoutPage() {
             />
             <div>
               <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">
-                Struktur Ujian SKD CAT BKN 2026
+                Struktur Ujian SKD CAT CPNS 2026
               </h2>
               <p className="text-[12px] text-muted">
                 PermenPANRB 18/2026 &amp; KepmenPANRB 674/2026 · 110 Soal · 100 Menit · Skor Maks 550

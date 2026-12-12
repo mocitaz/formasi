@@ -207,6 +207,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
       day: "numeric",
       month: "long",
       year: "numeric",
+      timeZone: "Asia/Jakarta",
     });
     return (
       <div className="flex min-h-dvh flex-col bg-[#F3F5F9]">

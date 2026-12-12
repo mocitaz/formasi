@@ -204,7 +204,7 @@ const TIER_META: Record<SessionUser["activeTier"], { label: string; short: strin
 
 function fmtDateShort(iso: string): string {
   try {
-    return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
   } catch {
     return iso.slice(0, 10);
   }
@@ -212,7 +212,7 @@ function fmtDateShort(iso: string): string {
 
 function fmtDateCompact(iso: string): string {
   try {
-    return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+    return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" });
   } catch {
     return iso.slice(5, 10);
   }

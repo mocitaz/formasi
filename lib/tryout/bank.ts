@@ -1,8 +1,10 @@
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { eq, sql } from "drizzle-orm";
 import starterJson from "@/data/bank-soal-skd-starter.json";
 import skbStarterJson from "@/data/bank-soal-skb-starter.json";
+import { getDb, isDbConfigured, schema } from "@/lib/db";
 import type { BankQuestion, TryoutPackage } from "./taxonomy";
 
 export type AdminProduct = {
@@ -43,6 +45,63 @@ const BANK_MODULE_FILES = [
 ] as const;
 
 let cachedModularDefault: LocalBankStore | null = null;
+let bankTableEnsured = false;
+let pgBankCache: { store: LocalBankStore; expiresAt: number } | null = null;
+const PG_BANK_CACHE_TTL_MS = 15_000;
+
+async function ensureBankStateTable(): Promise<void> {
+  if (bankTableEnsured || !isDbConfigured()) return;
+  const db = getDb();
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS app_bank_state (
+      id text PRIMARY KEY,
+      payload jsonb NOT NULL,
+      updated_at timestamptz NOT NULL DEFAULT now()
+    );
+  `);
+  bankTableEnsured = true;
+}
+
+function mergeWithModularDefault(def: LocalBankStore, parsed: Partial<LocalBankStore>): LocalBankStore {
+  const existingQ = parsed.questions ?? [];
+  const existingP = parsed.packages ?? [];
+
+  // Gabungkan bank modular terbaru dengan soal custom atau suntingan admin
+  const existingQById = new Map(existingQ.map((q) => [q.id, q]));
+  const defQIds = new Set(def.questions.map((q) => q.id));
+  const customQ = existingQ.filter((q) => !defQIds.has(q.id));
+  const mergedQ = [
+    ...def.questions.map((dq) => existingQById.get(dq.id) ?? dq),
+    ...customQ,
+  ];
+
+  // Untuk paket bawaan: gunakan versi modular terbaru jika jumlah soalnya bertambah, tetap pertahankan suntingan & paket custom admin
+  const defPById = new Map(def.packages.map((p) => [p.id, p]));
+  const customP = existingP.filter((p) => !defPById.has(p.id));
+  const mergedP = [
+    ...def.packages.map((dp) => {
+      const ep = existingP.find((x) => x.id === dp.id);
+      if (!ep) return dp;
+      return {
+        ...dp,
+        title: ep.questionIds.length >= dp.questionIds.length ? ep.title : dp.title,
+        description: ep.questionIds.length >= dp.questionIds.length ? ep.description : dp.description,
+        isFree: ep.isFree,
+        status: ep.status,
+        durationMinutes: ep.questionIds.length >= dp.questionIds.length ? ep.durationMinutes : dp.durationMinutes,
+        questionIds: ep.questionIds.length >= dp.questionIds.length ? ep.questionIds : dp.questionIds,
+      };
+    }),
+    ...customP,
+  ];
+
+  return {
+    questions: mergedQ,
+    packages: mergedP,
+    products: parsed.products ?? def.products,
+    paymentMethods: parsed.paymentMethods ?? def.paymentMethods,
+  };
+}
 
 async function defaultStore(): Promise<LocalBankStore> {
   if (cachedModularDefault) {
@@ -90,50 +149,99 @@ async function defaultStore(): Promise<LocalBankStore> {
 
 export async function readBankStore(): Promise<LocalBankStore> {
   const def = await defaultStore();
+
+  if (isDbConfigured()) {
+    if (pgBankCache && pgBankCache.expiresAt > Date.now()) {
+      return pgBankCache.store;
+    }
+    try {
+      await ensureBankStateTable();
+      const db = getDb();
+      const rows = await db
+        .select({ payload: schema.appBankState.payload })
+        .from(schema.appBankState)
+        .where(eq(schema.appBankState.id, "default"))
+        .limit(1);
+
+      if (rows[0]?.payload && typeof rows[0].payload === "object") {
+        const merged = mergeWithModularDefault(def, rows[0].payload as Partial<LocalBankStore>);
+        pgBankCache = { store: merged, expiresAt: Date.now() + PG_BANK_CACHE_TTL_MS };
+        return merged;
+      }
+
+      // Belum ada di DB: cek apakah ada file lokal legacy untuk migrasi sekali jalan, lalu kembalikan
+      try {
+        const raw = await fs.readFile(STORE_FILE, "utf8");
+        const merged = mergeWithModularDefault(def, JSON.parse(raw) as Partial<LocalBankStore>);
+        pgBankCache = { store: merged, expiresAt: Date.now() + PG_BANK_CACHE_TTL_MS };
+        return merged;
+      } catch {
+        pgBankCache = { store: def, expiresAt: Date.now() + PG_BANK_CACHE_TTL_MS };
+        return def;
+      }
+    } catch {
+      return def;
+    }
+  }
+
   try {
     const raw = await fs.readFile(STORE_FILE, "utf8");
     const parsed = JSON.parse(raw) as Partial<LocalBankStore>;
-    const existingQ = parsed.questions ?? [];
-    const existingP = parsed.packages ?? [];
-
-    // Gabungkan bank modular terbaru dengan soal custom yang dibuat admin di .data/tryout-bank.json
-    const defQIds = new Set(def.questions.map((q) => q.id));
-    const customQ = existingQ.filter((q) => !defQIds.has(q.id));
-    const mergedQ = [...def.questions, ...customQ];
-
-    // Untuk paket bawaan: gunakan versi modular terbaru jika jumlah soalnya bertambah (upgrade 23 -> 110 soal), tetap pertahankan paket custom admin
-    const defPById = new Map(def.packages.map((p) => [p.id, p]));
-    const customP = existingP.filter((p) => !defPById.has(p.id));
-    const mergedP = [
-      ...def.packages.map((dp) => {
-        const ep = existingP.find((x) => x.id === dp.id);
-        if (!ep) return dp;
-        // Pertahankan judul/deskripsi/status/isFree jika diubah admin, namun upgrade questionIds bila versi modular lebih lengkap
-        return {
-          ...dp,
-          title: ep.questionIds.length >= dp.questionIds.length ? ep.title : dp.title,
-          description: ep.questionIds.length >= dp.questionIds.length ? ep.description : dp.description,
-          isFree: ep.isFree,
-          status: ep.status,
-          durationMinutes: ep.questionIds.length >= dp.questionIds.length ? ep.durationMinutes : dp.durationMinutes,
-          questionIds: ep.questionIds.length >= dp.questionIds.length ? ep.questionIds : dp.questionIds,
-        };
-      }),
-      ...customP,
-    ];
-
-    return {
-      questions: mergedQ,
-      packages: mergedP,
-      products: parsed.products ?? def.products,
-      paymentMethods: parsed.paymentMethods ?? def.paymentMethods,
-    };
+    return mergeWithModularDefault(def, parsed);
   } catch {
     return def;
   }
 }
 
 export async function writeBankStore(store: LocalBankStore): Promise<void> {
+  if (isDbConfigured()) {
+    await ensureBankStateTable();
+    const db = getDb();
+    await db
+      .insert(schema.appBankState)
+      .values({
+        id: "default",
+        payload: store,
+        updatedAt: new Date(),
+      })
+      .onConflictDoUpdate({
+        target: schema.appBankState.id,
+        set: {
+          payload: store,
+          updatedAt: new Date(),
+        },
+      });
+
+    // Sinkronkan juga katalog produk ke tabel relasional `products`
+    for (const p of store.products) {
+      await db
+        .insert(schema.products)
+        .values({
+          slug: p.slug,
+          name: p.name,
+          description: p.description,
+          priceIdr: p.priceIdr,
+          durationDays: p.durationDays,
+          tier: p.tier,
+          isActive: p.isActive,
+        })
+        .onConflictDoUpdate({
+          target: schema.products.slug,
+          set: {
+            name: p.name,
+            description: p.description,
+            priceIdr: p.priceIdr,
+            durationDays: p.durationDays,
+            tier: p.tier,
+            isActive: p.isActive,
+          },
+        });
+    }
+
+    pgBankCache = { store, expiresAt: Date.now() + PG_BANK_CACHE_TTL_MS };
+    return;
+  }
+
   await fs.mkdir(path.dirname(STORE_FILE), { recursive: true });
   await fs.writeFile(STORE_FILE, JSON.stringify(store, null, 2), "utf8");
 }

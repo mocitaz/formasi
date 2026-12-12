@@ -645,7 +645,7 @@ export async function submitTryoutAttempt(input: {
     packageTitle: pkg.title,
     examType: pkg.examType,
     userName: input.userName.trim() || "Peserta Tamu",
-    userEmail: input.userEmail.trim().toLowerCase() || "tamu@formasi.web.id",
+    userEmail: input.userEmail.trim().toLowerCase() || "tamu@portalcpns.com",
     instansiSlug: input.instansiSlug ?? null,
     instansiNama: input.instansiNama ?? null,
     jalurKebutuhan: input.jalurKebutuhan,
@@ -839,11 +839,14 @@ export async function updateOrderStatus(orderId: string, status: SandboxOrder["s
     const prev = rows[0];
     if (!prev) return null;
 
-    const paidAtDate = status === "PAID" ? new Date() : prev.paidAt;
-    await db
-      .update(schema.appOrders)
-      .set({ status, paidAt: paidAtDate })
-      .where(eq(schema.appOrders.id, orderId));
+    const alreadyPaid = prev.status === "PAID";
+    const paidAtDate = status === "PAID" ? (prev.paidAt ?? new Date()) : prev.paidAt;
+    if (prev.status !== status) {
+      await db
+        .update(schema.appOrders)
+        .set({ status, paidAt: paidAtDate })
+        .where(eq(schema.appOrders.id, orderId));
+    }
 
     const next: SandboxOrder = {
       id: prev.id,
@@ -860,8 +863,8 @@ export async function updateOrderStatus(orderId: string, status: SandboxOrder["s
       paidAt: paidAtDate ? paidAtDate.toISOString() : null,
     };
 
-    if (status === "PAID") {
-      // Aktifkan entitlement PostgreSQL tanpa pernah menurunkan tier yang lebih tinggi
+    if (status === "PAID" && !alreadyPaid) {
+      // Aktifkan entitlement PostgreSQL secara idempoten tanpa pernah menurunkan tier yang lebih tinggi
       const userRows = await db
         .select({ id: schema.users.id })
         .from(schema.users)
@@ -881,6 +884,8 @@ export async function updateOrderStatus(orderId: string, status: SandboxOrder["s
         const maxCur = activeSubs.reduce((mx, s) => Math.max(mx, tierRank[s.tier] ?? 0), 0);
         if ((tierRank[next.tier] ?? 0) >= maxCur) {
           const days = next.tier === "ALL_ACCESS" ? 365 : next.tier === "SKD_INTENSIF" ? 180 : 30;
+          // Bersihkan entitlement lama agar tidak menumpuk saat upgrade
+          await db.delete(schema.userEntitlements).where(eq(schema.userEntitlements.userId, userRows[0].id));
           await db.insert(schema.userEntitlements).values({
             userId: userRows[0].id,
             tier: next.tier,
@@ -902,15 +907,17 @@ export async function updateOrderStatus(orderId: string, status: SandboxOrder["s
   const runtime = await readRuntimeStore();
   const idx = runtime.orders.findIndex((o) => o.id === orderId);
   if (idx < 0) return null;
+  const prevLocal = runtime.orders[idx];
+  const alreadyPaidLocal = prevLocal.status === "PAID";
   const next: SandboxOrder = {
-    ...runtime.orders[idx],
+    ...prevLocal,
     status,
-    paidAt: status === "PAID" ? new Date().toISOString() : runtime.orders[idx].paidAt,
+    paidAt: status === "PAID" ? (prevLocal.paidAt ?? new Date().toISOString()) : prevLocal.paidAt,
   };
   runtime.orders[idx] = next;
 
-  // Jika PAID, otomatis aktifkan tier user yang cocok tanpa pernah men-downgrade tier yang sudah lebih tinggi
-  if (status === "PAID") {
+  // Jika PAID baru pertama kali, otomatis aktifkan tier user tanpa pernah men-downgrade tier lebih tinggi
+  if (status === "PAID" && !alreadyPaidLocal) {
     const tierRank: Record<ManagedUser["activeTier"], number> = {
       FREE: 0,
       ECERAN: 1,

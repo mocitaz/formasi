@@ -324,7 +324,7 @@ export function CatExamRoom({
         body: JSON.stringify({
           packageSlug: pkg.slug,
           userName: userName.trim() || defaultUser?.name || "Peserta Tamu",
-          userEmail: defaultUser?.email ?? `${(userName.trim() || "tamu").toLowerCase().replace(/\W+/g, "")}@formasi.web.id`,
+          userEmail: defaultUser?.email ?? `${(userName.trim() || "tamu").toLowerCase().replace(/\W+/g, "")}@portalcpns.com`,
           instansiSlug: inst?.slug ?? null,
           instansiNama: inst?.nama ?? null,
           jalurKebutuhan: jalur,

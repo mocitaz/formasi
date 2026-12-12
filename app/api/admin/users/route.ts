@@ -5,7 +5,7 @@ import { z } from "zod";
 import { checkAdminAccess } from "@/lib/auth/admin";
 import { listManagedUsers, setPgUserTier } from "@/lib/auth/admin-users";
 import { hashPassword } from "@/lib/auth/session";
-import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { appendAuditLog, readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
 
 const CreateUserSchema = z.object({
@@ -50,6 +50,7 @@ export async function POST(req: Request) {
   const tempPassword = `PC-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 
   if (isDbConfigured()) {
+    await ensureUserStatusColumn();
     const db = getDb();
     const dup = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, parsed.data.email)).limit(1);
     if (dup.length > 0) return NextResponse.json({ error: "Email sudah terdaftar." }, { status: 409 });
@@ -121,6 +122,7 @@ export async function PATCH(req: Request) {
   }
 
   if (isDbConfigured()) {
+    await ensureUserStatusColumn();
     const db = getDb();
     const rows = await db.select().from(schema.users).where(eq(schema.users.id, parsed.data.id)).limit(1);
     const target = rows[0];
@@ -139,11 +141,24 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ user: updated, tempPassword });
     }
 
+    if (target.id === access.user.id && parsed.data.status === "SUSPENDED") {
+      return NextResponse.json({ error: "Tidak dapat menonaktifkan akun sendiri." }, { status: 400 });
+    }
+
+    const userPatch: { role?: "USER" | "EDITOR" | "ADMIN"; status?: string; updatedAt: Date } = {
+      updatedAt: new Date(),
+    };
     if (parsed.data.role && parsed.data.role !== target.role) {
-      await db
-        .update(schema.users)
-        .set({ role: parsed.data.role, updatedAt: new Date() })
-        .where(eq(schema.users.id, target.id));
+      userPatch.role = parsed.data.role;
+    }
+    if (parsed.data.status && parsed.data.status !== target.status) {
+      userPatch.status = parsed.data.status;
+    }
+    if (userPatch.role !== undefined || userPatch.status !== undefined) {
+      await db.update(schema.users).set(userPatch).where(eq(schema.users.id, target.id));
+    }
+    if (parsed.data.status === "SUSPENDED") {
+      await db.delete(schema.sessions).where(eq(schema.sessions.userId, target.id));
     }
     if (parsed.data.activeTier) {
       await setPgUserTier(target.id, parsed.data.activeTier);
@@ -153,7 +168,7 @@ export async function PATCH(req: Request) {
       access.user.email,
       "UPDATE_USER",
       target.email,
-      `Role=${parsed.data.role ?? target.role}, Tier=${parsed.data.activeTier ?? "unchanged"}`,
+      `Role=${parsed.data.role ?? target.role}, Status=${parsed.data.status ?? target.status}, Tier=${parsed.data.activeTier ?? "unchanged"}`,
     );
     const users = await listManagedUsers();
     const updated = users.find((u) => u.id === target.id);

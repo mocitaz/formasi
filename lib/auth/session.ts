@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import { and, eq, gt } from "drizzle-orm";
 import { cookies } from "next/headers";
-import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
 
 export const SESSION_COOKIE = "formasi_session";
@@ -127,6 +127,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
   }
 
   try {
+    await ensureUserStatusColumn();
     const db = getDb();
     const rows = await db
       .select({
@@ -135,6 +136,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
         name: schema.users.name,
         avatarUrl: schema.users.avatarUrl,
         role: schema.users.role,
+        status: schema.users.status,
         jenjang: schema.users.jenjang,
         prodiSlug: schema.users.prodiSlug,
         prodiLabel: schema.users.prodiLabel,
@@ -148,15 +150,30 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
       .where(and(eq(schema.sessions.tokenHash, hashed), gt(schema.sessions.expiresAt, new Date())))
       .limit(1);
 
-    if (!rows[0]) return null;
-    // Cek entitlement aktif di PostgreSQL
-    const ent = await db
+    if (!rows[0] || rows[0].status === "SUSPENDED") return null;
+
+    // Ambil seluruh entitlement aktif lalu pilih tier tertinggi agar upgrade selalu terbaca
+    const entitlements = await db
       .select({ tier: schema.userEntitlements.tier })
       .from(schema.userEntitlements)
-      .where(and(eq(schema.userEntitlements.userId, rows[0].id), gt(schema.userEntitlements.expiresAt, new Date())))
-      .limit(1);
+      .where(and(eq(schema.userEntitlements.userId, rows[0].id), gt(schema.userEntitlements.expiresAt, new Date())));
 
-    return { ...rows[0], activeTier: ent[0]?.tier ?? "FREE" };
+    const tierRank: Record<SessionUser["activeTier"], number> = {
+      FREE: 0,
+      ECERAN: 1,
+      SKD_INTENSIF: 2,
+      ALL_ACCESS: 3,
+    };
+    let bestTier: SessionUser["activeTier"] = "FREE";
+    for (const e of entitlements) {
+      if ((tierRank[e.tier] ?? 0) > tierRank[bestTier]) {
+        bestTier = e.tier;
+      }
+    }
+
+    const { status: _status, ...safeRow } = rows[0];
+    void _status;
+    return { ...safeRow, activeTier: bestTier };
   } catch {
     return null;
   }

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { eq } from "drizzle-orm";
 import { createSession } from "@/lib/auth/session";
-import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { sendWelcomeEmail } from "@/lib/email/brevo";
 import { SITE_URL } from "@/lib/site";
 
@@ -48,12 +48,16 @@ export async function GET(req: Request) {
   if (!profileRes.ok) return NextResponse.redirect(new URL("/masuk?error=oauth_profile", SITE_URL));
   const profile = (await profileRes.json()) as { sub: string; email: string; name?: string; picture?: string };
 
+  await ensureUserStatusColumn();
   const db = getDb();
   const email = profile.email.toLowerCase();
   const existing = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
 
   let userId: string;
   if (existing.length > 0) {
+    if (existing[0].status === "SUSPENDED") {
+      return NextResponse.redirect(new URL("/masuk?error=account_suspended", SITE_URL));
+    }
     userId = existing[0].id;
     if (!existing[0].googleId || (!existing[0].avatarUrl && profile.picture)) {
       await db

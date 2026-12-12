@@ -165,7 +165,7 @@
     "id": "pkg-skb-rumpun-populer",
     "slug": "skb-2026-rumpun-populer",
     "title": "Tryout SKB CAT 2026 — Diagnostik Mini Lintas Rumpun",
-    "description": "Simulasi diagnostik cepat SKB CAT BKN 8 soal (12 menit) mencakup rumpun Kemenhut, Imipas, Kemenkum, BPS (Statistika KaTeX), Kemenkeu, BSSN/IT, Kemenkes, dan Kemendikdasmen.",
+    "description": "Simulasi diagnostik cepat SKB CAT 8 soal (12 menit) mencakup rumpun Kemenhut, Imipas, Kemenkum, BPS (Statistika KaTeX), Kemenkeu, BSSN/IT, Kemenkes, dan Kemendikdasmen.",
     "examType": "SKB",
     "durationMinutes": 12,
     "isFree": true,

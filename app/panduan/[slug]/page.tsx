@@ -38,6 +38,7 @@ export default async function PanduanDetailPage({ params }: { params: Promise<{ 
     day: "numeric",
     month: "short",
     year: "numeric",
+    timeZone: "Asia/Jakarta",
   });
 
   const jsonLd = {

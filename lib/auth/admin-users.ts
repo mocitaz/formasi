@@ -1,5 +1,5 @@
 import { desc, eq, gt } from "drizzle-orm";
-import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { readRuntimeStore, type AttemptRecord, type ManagedUser } from "@/lib/tryout/runtime";
 
 /**
@@ -16,6 +16,7 @@ export async function listManagedUsers(attempts?: AttemptRecord[]): Promise<Omit
     });
   }
 
+  await ensureUserStatusColumn();
   const db = getDb();
   const [rows, activeSubs, runtime] = await Promise.all([
     db.select().from(schema.users).orderBy(desc(schema.users.createdAt)),
@@ -56,7 +57,7 @@ export async function listManagedUsers(attempts?: AttemptRecord[]): Promise<Omit
       email: u.email,
       avatarUrl: u.avatarUrl ?? null,
       role: u.role,
-      status: "ACTIVE",
+      status: u.status === "SUSPENDED" ? "SUSPENDED" : "ACTIVE",
       jalurKebutuhan: u.jalurKebutuhan,
       jenjang: u.jenjang ?? null,
       prodiSlug: u.prodiSlug ?? null,
@@ -71,6 +72,7 @@ export async function listManagedUsers(attempts?: AttemptRecord[]): Promise<Omit
 }
 
 export async function setPgUserTier(userId: string, tier: ManagedUser["activeTier"]): Promise<void> {
+  await ensureUserStatusColumn();
   const db = getDb();
   await db.delete(schema.userEntitlements).where(eq(schema.userEntitlements.userId, userId));
   if (tier !== "FREE") {

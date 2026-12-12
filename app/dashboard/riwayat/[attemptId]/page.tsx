@@ -57,7 +57,7 @@ export default async function AttemptReportPage({
   const pkg = bank.packages.find((p) => p.id === attempt.packageId || p.slug === attempt.packageSlug);
   const qMap = new Map(bank.questions.map((q) => [q.id, q]));
   const answerIds = Object.keys(attempt.answers);
-  const orderedIds = pkg?.questionIds.length ? pkg.questionIds : answerIds;
+  const orderedIds = answerIds.length > 0 ? answerIds : (pkg?.questionIds ?? []);
   const questions = orderedIds.map((id) => qMap.get(id)).filter((q): q is NonNullable<typeof q> => Boolean(q));
 
   const instMatch = attempt.instansiSlug

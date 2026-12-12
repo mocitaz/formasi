@@ -423,6 +423,7 @@ export function DashboardClient({
                         day: "numeric",
                         month: "short",
                         year: "numeric",
+                        timeZone: "Asia/Jakarta",
                       })}
                     </p>
                   </div>
