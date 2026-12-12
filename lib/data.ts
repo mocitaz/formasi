@@ -70,22 +70,25 @@ function build(list: Formasi[], hash: string | null): Dataset {
   };
 }
 
-// latest.json > 2 MB (batas Data Cache), jadi di-memo per instance berdasarkan hash di meta.json.
-let memo: { hash: string | null; promise: Promise<Dataset> } | null = null;
+// latest.json > 2 MB (batas Data Cache), jadi di-memo di globalThis agar tidak di-parse ulang saat HMR di next dev.
+const globalForData = globalThis as unknown as {
+  __formasiDatasetMemo?: { hash: string | null; promise: Promise<Dataset> } | null;
+};
 
 export async function getDataset(): Promise<Dataset> {
   const meta = await getMeta();
   const hash = meta?.hash ?? null;
   // Kunci memo = hash + waktu sync: `sync --force` (mis. logo baru) menulis ulang data walau hash sumber sama.
   const key = hash ? `${hash}|${meta?.syncedAt ?? ""}` : null;
+  const memo = globalForData.__formasiDatasetMemo;
   if (memo && memo.hash === key) return memo.promise;
   const promise = (async () => {
     const snap = hash ? await readJSON<SnapshotFile>("snapshot/latest.json") : null;
     return build(snap ? unpackSnapshot(snap) : [], snap?.hash ?? null);
   })();
-  memo = { hash: key, promise };
+  globalForData.__formasiDatasetMemo = { hash: key, promise };
   promise.catch(() => {
-    if (memo?.promise === promise) memo = null;
+    if (globalForData.__formasiDatasetMemo?.promise === promise) globalForData.__formasiDatasetMemo = null;
   });
   return promise;
 }

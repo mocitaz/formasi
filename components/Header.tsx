@@ -5,38 +5,43 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { ShortlistNav } from "./ShortlistNav";
+import { UserNav } from "./UserNav";
 
 const NAV = [
-  { href: "/cari", label: "Cari" },
-  { href: "/jurusan", label: "Jurusan" },
-  { href: "/instansi", label: "Instansi" },
-  { href: "/pelamar", label: "Pelamar" },
-  { href: "/statistik", label: "Statistik" },
-  { href: "/terbaru", label: "Terbaru" },
+  { href: "/tryout", label: "Tryout", match: ["/tryout", "/skb"] },
+  { href: "/latihan", label: "Latihan", match: ["/latihan"] },
+  { href: "/cari", label: "Formasi", match: ["/cari", "/instansi", "/jurusan", "/jabatan", "/formasi", "/lokasi"] },
+  { href: "/informasi", label: "Informasi", match: ["/informasi", "/timeline"] },
+  { href: "/statistik", label: "Statistik", match: ["/statistik", "/pelamar"] },
+  { href: "/paket", label: "Paket", match: ["/paket"] },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
+  const isNavActive = (prefixes: string[]) =>
+    prefixes.some((p) => pathname === p || pathname.startsWith(p + "/"));
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/90 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="Formasi, beranda" className="shrink-0 rounded-md" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="Portal CPNS, beranda" className="shrink-0 rounded-md" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
 
         {/* Navigasi tengah (desktop) */}
         <nav aria-label="Utama" className="hidden items-center gap-1 md:flex">
           {NAV.map((n) => {
-            const active = pathname === n.href || (n.href !== "/" && pathname.startsWith(n.href + "/"));
+            const active = isNavActive(n.match);
             return (
               <Link
                 key={n.href}
                 href={n.href}
-                className={`rounded-full px-3.5 py-1.5 text-sm transition-colors duration-150 ${
-                  active ? "bg-surface font-medium text-ink" : "text-muted hover:bg-surface/70 hover:text-ink"
+                className={`rounded-full px-3.5 py-1.5 text-[13.5px] transition-colors duration-150 ${
+                  active
+                    ? "bg-slate-100/90 font-semibold text-ink"
+                    : "font-medium text-slate-500 hover:bg-slate-100/60 hover:text-ink"
                 }`}
               >
                 {n.label}
@@ -46,34 +51,26 @@ export function Header() {
         </nav>
 
         {/* Aksi kanan */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <ul className="flex items-center gap-0.5 text-sm text-muted">
-            <ShortlistNav />
-          </ul>
-          <Link
-            href="/rekomendasi"
-            className="hidden h-9 items-center rounded-full bg-ink px-4 text-xs font-medium text-white shadow-xs transition-all duration-150 hover:bg-ink/85 sm:inline-flex"
-          >
-            Rekomendasi
-          </Link>
+        <div className="flex items-center gap-2">
+          <UserNav />
           <button
             type="button"
             aria-label={open ? "Tutup menu" : "Buka menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:bg-surface md:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-slate-200 text-ink transition-colors hover:bg-slate-50 md:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
 
-      {/* Menu mobile halus */}
+      {/* Menu mobile */}
       {open && (
         <div className="border-t border-line bg-white px-4 pb-5 pt-3 shadow-lg animate-fade md:hidden">
           <nav aria-label="Menu mobile" className="flex flex-col gap-1">
             {NAV.map((n) => {
-              const active = pathname === n.href;
+              const active = isNavActive(n.match);
               return (
                 <Link
                   key={n.href}
@@ -88,11 +85,11 @@ export function Header() {
               );
             })}
             <Link
-              href="/rekomendasi"
+              href="/dashboard"
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-white"
             >
-              Rekomendasi Formasi
+              Masuk / Dashboard Saya
             </Link>
           </nav>
         </div>

@@ -1,0 +1,185 @@
+{
+  "questions": [
+    {
+      "id": "skb-kehutanan-001",
+      "examType": "SKB",
+      "category": "SKB",
+      "subTopic": "Kehutanan & Lingkungan",
+      "difficulty": "MEDIUM",
+      "stem": "Berdasarkan UU No. 41 Tahun 1999 tentang Kehutanan, kawasan hutan yang mempunyai fungsi pokok sebagai perlindungan sistem penyangga kehidupan untuk mengatur tata air, mencegah banjir, mengendalikan erosi, dan memelihara kesuburan tanah disebut...",
+      "options": [
+        { "key": "A", "text": "Hutan Konservasi", "score": 0 },
+        { "key": "B", "text": "Hutan Lindung", "score": 5 },
+        { "key": "C", "text": "Hutan Produksi Terbatas", "score": 0 },
+        { "key": "D", "text": "Hutan Adat", "score": 0 },
+        { "key": "E", "text": "Taman Hutan Raya", "score": 0 }
+      ],
+      "explanation": "**Hutan Lindung** didefinisikan pada Pasal 1 angka 8 UU No. 41 Tahun 1999 sebagai kawasan hutan yang mempunyai fungsi pokok sebagai perlindungan sistem penyangga kehidupan (tata air, banjir, erosi, intrusi air laut, kesuburan tanah).",
+      "quickTip": "Lindung = sistem penyangga kehidupan (air/erosi/banjir); Konservasi = keanekaragaman hayati & ekosistem.",
+      "reference": "UU No. 41 Tahun 1999 tentang Kehutanan Pasal 1",
+      "skbTags": ["kementerian-kehutanan"],
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skb-imipas-001",
+      "examType": "SKB",
+      "category": "SKB",
+      "subTopic": "Keimigrasian & Pemasyarakatan",
+      "difficulty": "MEDIUM",
+      "stem": "Dalam UU No. 22 Tahun 2022 tentang Pemasyarakatan, tujuan utama penyelenggaraan sistem pemasyarakatan terhadap narapidana adalah...",
+      "options": [
+        { "key": "A", "text": "Memberikan hukuman fisik maksimal sebagai efek jera", "score": 0 },
+        { "key": "B", "text": "Meningkatkan kualitas kepribadian dan kemandirian warga binaan agar menyadari kesalahan dan tidak mengulangi tindak pidana (reintegrasi sosial)", "score": 5 },
+        { "key": "C", "text": "Mengisolasi pelaku tindak pidana secara permanen dari masyarakat", "score": 0 },
+        { "key": "D", "text": "Mengganti seluruh fungsi peradilan pidana di pengadilan negeri", "score": 0 },
+        { "key": "E", "text": "Mengalihkan seluruh pembinaan kepada pihak swasta", "score": 0 }
+      ],
+      "explanation": "Sistem pemasyarakatan modern Indonesia berlandaskan asas **reintegrasi sosial** (UU No. 22 Tahun 2022) — membina kepribadian dan kemandirian warga binaan agar siap kembali berperan aktif di masyarakat.",
+      "quickTip": "Kata kunci Pemasyarakatan = **Reintegrasi Sosial** (bukan balas dendam/penjeraan semata).",
+      "reference": "UU No. 22 Tahun 2022 tentang Pemasyarakatan",
+      "skbTags": ["kementerian-imigrasi-dan-pemasyarakatan"],
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skb-hukum-001",
+      "examType": "SKB",
+      "category": "SKB",
+      "subTopic": "Hukum & Peraturan Perundang-undangan",
+      "difficulty": "MEDIUM",
+      "stem": "Sesuai Pasal 7 ayat (1) UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan, urutan hierarki yang tepat tepat di bawah **Undang-Undang / Perppu** adalah...",
+      "options": [
+        { "key": "A", "text": "Peraturan Presiden", "score": 0 },
+        { "key": "B", "text": "Peraturan Pemerintah (PP)", "score": 5 },
+        { "key": "C", "text": "Peraturan Menteri", "score": 0 },
+        { "key": "D", "text": "Ketetapan MPR", "score": 0 },
+        { "key": "E", "text": "Peraturan Daerah Provinsi", "score": 0 }
+      ],
+      "explanation": "Urutan hierarki Pasal 7 ayat (1) UU 12/2011: (1) UUD 1945, (2) Tap MPR, (3) UU/Perppu, **(4) Peraturan Pemerintah (PP)**, (5) Peraturan Presiden, (6) Perda Provinsi, (7) Perda Kab/Kota.",
+      "quickTip": "Hafal cepat: **UUD → Tap MPR → UU/Perppu → PP → Perpres → Perda Prov → Perda Kab/Kota**.",
+      "reference": "UU No. 12 Tahun 2011 Pasal 7 ayat (1)",
+      "skbTags": ["kementerian-hukum", "kementerian-hak-asasi-manusia", "mahkamah-agung-ri", "kejaksaan-republik-indonesia"],
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skb-bps-001",
+      "examType": "SKB",
+      "category": "SKB",
+      "subTopic": "Statistika & Analisis Data",
+      "difficulty": "HOTS",
+      "stem": "Diketahui data sampel: $4, \\; 6, \\; 8, \\; 10, \\; 12$.\nBerapakah nilai **varians sampel** ($s^2$) dari data tersebut?",
+      "options": [
+        { "key": "A", "text": "$8$", "score": 0 },
+        { "key": "B", "text": "$10$", "score": 5 },
+        { "key": "C", "text": "$6{,}4$", "score": 0 },
+        { "key": "D", "text": "$12$", "score": 0 },
+        { "key": "E", "text": "$\\sqrt{10}$", "score": 0 }
+      ],
+      "explanation": "1. Rata-rata sampel $\\bar{x} = \\frac{4+6+8+10+12}{5} = 8$.\n2. Jumlah kuadrat simpangan: $(4-8)^2 + (6-8)^2 + (8-8)^2 + (10-8)^2 + (12-8)^2 = 16 + 4 + 0 + 4 + 16 = 40$.\n3. Karena **varians sampel**, dibagi $n - 1 = 4$:\n$$s^2 = \\frac{40}{5 - 1} = \\frac{40}{4} = 10$$",
+      "quickTip": "Hati-hati jebakan klasik BPS: **varians sampel** dibagi $n-1$ (dapat $10$), sedangkan **varians populasi** dibagi $n$ (dapat $8$).",
+      "reference": "Statistika Inferensial Dasar (BPS)",
+      "skbTags": ["badan-pusat-statistik"],
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skb-keuangan-001",
+      "examType": "SKB",
+      "category": "SKB",
+      "subTopic": "Keuangan Negara & APBN",
+      "difficulty": "MEDIUM",
+      "stem": "Berdasarkan UU No. 17 Tahun 2003 tentang Keuangan Negara, batas maksimal **defisit APBN** yang diperkenankan adalah...",
+      "options": [
+        { "key": "A", "text": "1% dari Produk Domestik Bruto (PDB)", "score": 0 },
+        { "key": "B", "text": "2% dari Produk Domestik Bruto (PDB)", "score": 0 },
+        { "key": "C", "text": "3% dari Produk Domestik Bruto (PDB)", "score": 5 },
+        { "key": "D", "text": "5% dari Produk Domestik Bruto (PDB)", "score": 0 },
+        { "key": "E", "text": "60% dari Produk Domestik Bruto (PDB)", "score": 0 }
+      ],
+      "explanation": "Penjelasan Pasal 12 ayat (3) UU No. 17 Tahun 2003 menetapkan defisit anggaran dibatasi maksimal **3% dari PDB**, sedangkan jumlah pinjaman/utang pemerintah dibatasi maksimal **60% dari PDB**.",
+      "quickTip": "Aturan fiskal Indonesia: **Defisit maks 3% PDB**, **Rasio utang maks 60% PDB**.",
+      "reference": "UU No. 17 Tahun 2003 tentang Keuangan Negara Pasal 12 ayat (3)",
+      "skbTags": ["kementerian-keuangan", "badan-pemeriksa-keuangan", "badan-pengawasan-keuangan-dan-pembangunan"],
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skb-it-001",
+      "examType": "SKB",
+      "category": "SKB",
+      "subTopic": "Teknologi Informasi & Keamanan Siber",
+      "difficulty": "MEDIUM",
+      "stem": "Dalam keamanan informasi (ISO/IEC 27001), tiga pilar utama **CIA Triad** yang menjadi fondasi proteksi sistem pemerintahan berbasis elektronik (SPBE) adalah...",
+      "options": [
+        { "key": "A", "text": "Confidentiality, Integrity, Availability", "score": 5 },
+        { "key": "B", "text": "Control, Inspection, Audit", "score": 0 },
+        { "key": "C", "text": "Cryptography, Identity, Access", "score": 0 },
+        { "key": "D", "text": "Compliance, Integration, Automation", "score": 0 },
+        { "key": "E", "text": "Cloud, Infrastructure, Application", "score": 0 }
+      ],
+      "explanation": "**CIA Triad** terdiri dari **Confidentiality** (kerahasiaan data), **Integrity** (keutuhan/keaslian data tidak diubah tanpa izin), dan **Availability** (ketersediaan layanan saat dibutuhkan).",
+      "quickTip": "CIA = Kerahasiaan (C), Keutuhan (I), Ketersediaan (A).",
+      "reference": "Perpres No. 95 Tahun 2018 tentang SPBE & ISO/IEC 27001",
+      "skbTags": ["badan-siber-dan-sandi-negara"],
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skb-kesehatan-001",
+      "examType": "SKB",
+      "category": "SKB",
+      "subTopic": "Kesehatan Masyarakat",
+      "difficulty": "MEDIUM",
+      "stem": "Dalam 6 Pilar Transformasi Kesehatan Nasional Kementerian Kesehatan RI, penguatan layanan Posyandu, Puskesmas, imunisasi rutin, dan skrining penyakit di tingkat masyarakat termasuk dalam pilar...",
+      "options": [
+        { "key": "A", "text": "Transformasi Layanan Rujukan", "score": 0 },
+        { "key": "B", "text": "Transformasi Layanan Primer", "score": 5 },
+        { "key": "C", "text": "Transformasi Pembiayaan Kesehatan", "score": 0 },
+        { "key": "D", "text": "Transformasi Teknologi Kesehatan", "score": 0 },
+        { "key": "E", "text": "Transformasi Sistem Ketahanan Kesehatan", "score": 0 }
+      ],
+      "explanation": "**Transformasi Layanan Primer** (Pilar 1) berfokus pada upaya promotif dan preventif melalui revitalisasi Puskesmas, Posyandu prima, imunisasi, serta skrining kesehatan sejak dini.",
+      "quickTip": "Primer = Puskesmas/Posyandu/Preventif; Rujukan = Rumah Sakit.",
+      "reference": "6 Pilar Transformasi Kesehatan Kemenkes RI & UU No. 17 Tahun 2023 tentang Kesehatan",
+      "skbTags": ["kementerian-kesehatan", "badan-gizi-nasional"],
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skb-pendidikan-001",
+      "examType": "SKB",
+      "category": "SKB",
+      "subTopic": "Pendidikan & Pedagogik",
+      "difficulty": "MEDIUM",
+      "stem": "Asesmen yang dilakukan secara berkelanjutan **selama proses pembelajaran berlangsung** untuk memberikan umpan balik perbaikan metode mengajar dan kemajuan belajar siswa disebut...",
+      "options": [
+        { "key": "A", "text": "Asesmen Sumatif", "score": 0 },
+        { "key": "B", "text": "Asesmen Formatif", "score": 5 },
+        { "key": "C", "text": "Asesmen Seleksi Akhir", "score": 0 },
+        { "key": "D", "text": "Asesmen Sertifikasi", "score": 0 },
+        { "key": "E", "text": "Asesmen Akreditasi", "score": 0 }
+      ],
+      "explanation": "**Asesmen Formatif** bertujuan memantau dan memperbaiki proses pembelajaran saat berlangsung (*assessment for/as learning*), sedangkan **Sumatif** dilakukan di akhir lingkup materi/semester untuk menilai ketercapaian hasil belajar.",
+      "quickTip": "Formatif = selama proses (perbaikan); Sumatif = di akhir (penilaian akhir).",
+      "reference": "Permendikbudristek tentang Standar Penilaian Pendidikan",
+      "skbTags": ["kementerian-pendidikan-dasar-dan-menengah", "kementerian-pendidikan-tinggi-sains-dan-teknologi"],
+      "status": "PUBLISHED"
+    }
+  ],
+  "package": {
+    "id": "pkg-skb-rumpun-populer",
+    "slug": "skb-2026-rumpun-populer",
+    "title": "Tryout SKB CAT 2026 — Diagnostik Mini Lintas Rumpun",
+    "description": "Simulasi diagnostik cepat SKB CAT BKN 8 soal (12 menit) mencakup rumpun Kemenhut, Imipas, Kemenkum, BPS (Statistika KaTeX), Kemenkeu, BSSN/IT, Kemenkes, dan Kemendikdasmen.",
+    "examType": "SKB",
+    "durationMinutes": 12,
+    "isFree": true,
+    "isScheduled": false,
+    "status": "PUBLISHED",
+    "questionIds": [
+      "skb-kehutanan-001",
+      "skb-imipas-001",
+      "skb-hukum-001",
+      "skb-bps-001",
+      "skb-keuangan-001",
+      "skb-it-001",
+      "skb-kesehatan-001",
+      "skb-pendidikan-001"
+    ]
+  }
+}

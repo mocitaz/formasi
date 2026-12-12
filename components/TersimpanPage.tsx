@@ -4,18 +4,24 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AlertTriangle, ArrowRight, Bookmark, Check, ChevronRight, Link2, RefreshCw, RotateCcw, Scale, Trash2 } from "lucide-react";
-import { EmptyPanel, PageHead, headBtn } from "./PageHead";
+import { Breadcrumbs } from "./ui";
 import { FormasiCard } from "./FormasiCard";
 import { toCard } from "@/lib/card";
 import { useShortlist } from "@/lib/shortlist";
 import { gajiRange, num } from "@/lib/format";
 import type { Formasi } from "@/lib/types";
 
-export function TersimpanPage() {
+export function TersimpanPage({
+  embedded = false,
+  userEmail,
+}: {
+  embedded?: boolean;
+  userEmail?: string;
+} = {}) {
   const sp = useSearchParams();
   const sharedParam = sp.get("ids");
   const sharedIds = sharedParam ? sharedParam.split(",").map((s) => s.trim()).filter(Boolean) : null;
-  const { ready, saved, addManySaved, removeManySaved, clearSaved, toggleCompare, compare } = useShortlist();
+  const { ready, saved, addManySaved, removeManySaved, clearSaved, toggleCompare, compare } = useShortlist(userEmail);
 
   const ids = sharedIds ?? saved;
   const idsKey = ids.join(",");
@@ -89,7 +95,10 @@ export function TersimpanPage() {
     }
   };
 
-  const compareHref = items.length >= 2 ? `/bandingkan?ids=${encodeURIComponent(items.slice(0, 4).map((f) => f.id).join(","))}` : "/bandingkan";
+  const compareHref =
+    items.length >= 2
+      ? `/dashboard?tab=bandingkan&ids=${encodeURIComponent(items.slice(0, 4).map((f) => f.id).join(","))}`
+      : "/dashboard?tab=bandingkan";
   const totalKuota = items.reduce((a, f) => a + f.jumlah, 0);
   const instansiCount = new Set(items.map((f) => f.instansi.slug)).size;
   const gajiTop = items.reduce((a, f) => Math.max(a, f.gaji.max ?? f.gaji.min ?? 0), 0);
@@ -98,62 +107,91 @@ export function TersimpanPage() {
   const changedKuotaItems = items.filter((f) => f.riwayatKuota.length > 0);
 
   return (
-    <div className="container-page pb-20 pt-6 sm:pt-8">
-      <PageHead
-        crumb="Tersimpan"
-        eyebrow={sharedIds ? "Shortlist dibagikan" : "Shortlist pribadi · tanpa login"}
-        title={sharedIds ? "Shortlist formasi dibagikan" : "Formasi tersimpan"}
-        desc={
-          sharedIds
-            ? `${num(items.length)} formasi dalam tautan shortlist ini. Simpan ke daftarmu untuk dibandingkan.`
-            : "Tersimpan otomatis di browser ini. Saring kandidatmu, bandingkan, lalu daftar di SSCASN."
-        }
-        actions={
-          items.length > 0 && (
-            <>
-              {sharedIds && (
-                <button type="button" onClick={() => addManySaved(items.map((f) => f.id))} className={headBtn("primary")}>
-                  <Bookmark aria-hidden className="size-4" />
-                  Simpan semua
-                </button>
-              )}
-              {items.length >= 2 && (
-                <Link href={compareHref} className={headBtn("dark")}>
-                  <Scale aria-hidden className="size-4" />
-                  Bandingkan {Math.min(4, items.length)}
-                </Link>
-              )}
-              <button type="button" onClick={shareLink} className={headBtn()}>
-                {copied ? <Check aria-hidden className="size-4 text-success" /> : <Link2 aria-hidden className="size-4" />}
-                {copied ? "Tersalin" : "Bagikan"}
-              </button>
-              {!sharedIds && (
+    <div className={embedded ? "space-y-4" : "container-page space-y-6 pb-24 pt-6 sm:pt-8"}>
+      {(!embedded || items.length > 0) ? (
+        <header
+          className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${
+            embedded ? "px-1" : "border-b border-[#F0F0F3] pb-5"
+          }`}
+        >
+          <div>
+            {!embedded ? (
+              <>
+                <Breadcrumbs items={[{ label: "Tersimpan" }]} />
+                <h1 className="mt-2 text-[24px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
+                  {sharedIds ? "Shortlist Dibagikan" : "Formasi Tersimpan"}
+                </h1>
+              </>
+            ) : null}
+            {items.length > 0 ? (
+              <p className={`${embedded ? "" : "mt-1 "}text-[13px] text-muted`}>
+                <span className="font-semibold text-ink tabular-nums">{num(items.length)}</span> formasi ·{" "}
+                <span className="font-semibold text-[#DC2626] tabular-nums">{num(totalKuota)}</span> kuota ·{" "}
+                <span className="font-semibold text-ink tabular-nums">{num(instansiCount)}</span> instansi
+                {gajiTop > 0 && (
+                  <>
+                    {" "}· Gaji maks <span className="font-semibold text-ink tabular-nums">{gajiRange(null, gajiTop)}</span>
+                  </>
+                )}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {items.length > 0 ? (
+              <>
+                {sharedIds && (
+                  <button
+                    type="button"
+                    onClick={() => addManySaved(items.map((f) => f.id))}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                  >
+                    <Bookmark aria-hidden className="size-3.5" />
+                    Simpan Semua
+                  </button>
+                )}
+                {items.length >= 2 && (
+                  <Link
+                    href={compareHref}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                  >
+                    <Scale aria-hidden className="size-3.5" />
+                    Bandingkan ({Math.min(4, items.length)})
+                  </Link>
+                )}
                 <button
                   type="button"
-                  onClick={handleClear}
-                  className={headBtn("danger")}
-                  aria-label={confirmClear ? "Konfirmasi hapus semua formasi tersimpan" : "Hapus semua formasi tersimpan"}
+                  onClick={shareLink}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-colors hover:bg-[#F3F5F9]"
                 >
-                  <Trash2 aria-hidden className="size-4" />
-                  <span className={confirmClear ? "inline" : "hidden sm:inline"}>{confirmClear ? "Yakin hapus semua?" : "Hapus semua"}</span>
+                  {copied ? <Check aria-hidden className="size-3.5 text-emerald-600" /> : <Link2 aria-hidden className="size-3.5" />}
+                  {copied ? "Tersalin" : "Bagikan"}
                 </button>
-              )}
-            </>
-          )
-        }
-        stats={
-          items.length > 0
-            ? [
-                { k: "Formasi", v: num(items.length) },
-                { k: "Total kuota", v: num(totalKuota), tone: "red" },
-                { k: "Instansi", v: num(instansiCount) },
-                { k: "Gaji tertinggi", v: gajiRange(null, gajiTop || null) ?? "–", tone: "green" },
-              ]
-            : undefined
-        }
-      />
+                {!sharedIds && (
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-red-50 px-3.5 text-[12.5px] font-medium text-[#DC2626] transition-colors hover:bg-red-100"
+                    aria-label={confirmClear ? "Konfirmasi hapus semua formasi tersimpan" : "Hapus semua formasi tersimpan"}
+                  >
+                    <Trash2 aria-hidden className="size-3.5" />
+                    <span>{confirmClear ? "Yakin hapus semua?" : "Hapus semua"}</span>
+                  </button>
+                )}
+              </>
+            ) : (
+              <Link
+                href="/cari"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              >
+                Cari Formasi <ArrowRight aria-hidden className="size-3.5" />
+              </Link>
+            )}
+          </div>
+        </header>
+      ) : null}
 
-      <div className="mt-6">
+      <div className="space-y-4">
         {undoIds && undoIds.length > 0 && !sharedIds && (
           <div
             role="status"
@@ -244,25 +282,31 @@ export function TersimpanPage() {
         )}
 
         {!loading && ready && items.length === 0 && (
-          <EmptyPanel
-            icon={<Bookmark aria-hidden className="size-5" />}
-            title="Belum ada formasi tersimpan"
-            desc="Klik ikon bookmark di hasil pencarian atau halaman detail untuk menyimpan kandidat formasimu di sini."
-            cta={
-              <Link href="/cari" className={headBtn("primary")}>
-                Cari formasi
-                <ArrowRight aria-hidden className="size-4" />
+          <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
+            <div className="rounded-2xl bg-white px-6 py-12 text-center">
+              <span className="mx-auto inline-flex size-11 items-center justify-center rounded-2xl bg-[#F5F5F7] text-ink">
+                <Bookmark aria-hidden className="size-5" />
+              </span>
+              <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.02em] text-ink">Belum ada formasi tersimpan</h2>
+              <p className="mx-auto mt-1 max-w-md text-[13px] text-muted">
+                Klik ikon bookmark pada hasil pencarian atau detail formasi untuk menyimpannya di sini.
+              </p>
+              <Link
+                href="/cari"
+                className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-xl bg-ink px-4 text-[13px] font-semibold text-white transition-colors hover:bg-ink/85"
+              >
+                Cari Formasi <ArrowRight aria-hidden className="size-3.5" />
               </Link>
-            }
-          />
+            </div>
+          </section>
         )}
 
         {!loading && items.length > 0 && (
-          <section className="rounded-[24px] bg-[#F5F5F7] p-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-2.5 pt-1">
-              <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">{num(items.length)} kandidat formasi</h2>
+          <section className="rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 px-1 pb-3">
+              <h2 className="text-[15.5px] font-semibold tracking-[-0.02em] text-ink">{num(items.length)} kandidat formasi</h2>
               {compare.length > 0 && !sharedIds ? (
-                <Link href="/bandingkan" className="group inline-flex items-center gap-1 text-[12px] text-muted hover:text-ink">
+                <Link href="/dashboard?tab=bandingkan" className="group inline-flex items-center gap-1 text-[12px] text-muted hover:text-ink">
                   <span className="font-semibold text-ink tabular-nums">{compare.length}</span> di daftar Bandingkan
                   <ChevronRight aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>

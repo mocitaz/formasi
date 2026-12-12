@@ -44,8 +44,8 @@ describe("relevansi pencarian", () => {
 
   it("IT -> prodi informatika/komputer", () => {
     const s = suggest(engine!, "IT").jurusan.map((h) => h.label.toUpperCase());
-    expect(s.some((l) => /INFORMATIKA|KOMPUTER|INFORMASI/.test(l))).toBe(true);
-    for (const f of top("IT")) expect(prodiLabels(f).some((l) => /INFORMATIKA|KOMPUTER|INFORMASI/.test(l))).toBe(true);
+    expect(s.some((l) => /INFORMATIKA|KOMPUTER|INFORMASI|PERANGKAT LUNAK/.test(l))).toBe(true);
+    for (const f of top("IT")) expect(prodiLabels(f).some((l) => /INFORMATIKA|KOMPUTER|INFORMASI|PERANGKAT LUNAK/.test(l))).toBe(true);
   });
 
   it("hukum s1 -> hanya jurusan S-1", () => {

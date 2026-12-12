@@ -1,119 +1,131 @@
-# Panduan Deploy Formasi di VPS (Ubuntu / Debian)
+# Panduan Deploy Portal CPNS (`portalcpns.com`) di VPS
 
-Di VPS, Formasi **tidak membutuhkan database maupun Vercel Blob** — semua data hasil sinkronisasi otomatis tersimpan di folder lokal `.data/` (jauh lebih cepat dan gratis).
+Panduan lengkap setup PostgreSQL, domain `portalcpns.com` (HTTPS otomatis), deploy otomatis via GitHub Actions, akun Admin/Editor, serta integrasi Google OAuth & Google Search Console.
 
 ---
 
-## Persiapan Awal di VPS
+## 1. Setup PostgreSQL di VPS (Ubuntu / Debian)
 
 ```bash
-# Install Node.js 22 + pnpm + git (Ubuntu/Debian)
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt-get install -y nodejs git
-sudo corepack enable && sudo corepack prepare pnpm@10 --activate
+sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib
+sudo systemctl enable --now postgresql
 
-# Clone repo
-git clone https://github.com/mocitaz/formasi.git /var/www/formasi
-cd /var/www/formasi
-pnpm install --frozen-lockfile
+# Buat user & database PostgreSQL
+sudo -u postgres psql -c "CREATE USER portalcpns WITH PASSWORD 'GANTI_PASSWORD_KUAT';"
+sudo -u postgres psql -c "CREATE DATABASE portalcpns OWNER portalcpns;"
 ```
 
-Buat file `.env.local`:
+---
 
-```bash
-cp .env.example .env.local
-nano .env.local
-```
-
-Isi minimal untuk VPS (biarkan `BLOB_READ_WRITE_TOKEN` **kosong** agar memakai folder lokal `.data/`):
+## 2. Konfigurasi `.env.local` di VPS (`~/formasi/.env.local`)
 
 ```env
 BLOB_READ_WRITE_TOKEN=
 REVALIDATE_SECRET=<hasil openssl rand -hex 32>
 CRON_SECRET=<hasil openssl rand -hex 32>
-NEXT_PUBLIC_SITE_URL=https://domain-anda.com
+NEXT_PUBLIC_SITE_URL=https://portalcpns.com
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<kode-GSC-anda>
+NEXT_PUBLIC_CONTACT_URL=mailto:info@teknalogi.id
 EVENT_FILTER=Seleksi CASN Nasional 2026
 NEXT_PUBLIC_SELEKSI_LABEL=CASN Nasional 2026
+
+DATABASE_URL=postgresql://portalcpns:GANTI_PASSWORD_KUAT@127.0.0.1:5432/portalcpns
+
+# Isi setelah setup Google Cloud Console (Langkah 5)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+PAYMENT_PROVIDER=sandbox
+```
+
+Dorong skema database & seed data awal + akun staf:
+
+```bash
+cd ~/formasi
+set -a && source .env.local && set +a
+
+# 1. Buat seluruh tabel PostgreSQL
+pnpm db:push
+
+# 2. Seed bank soal, paket tryout, dan produk
+pnpm db:seed
+
+# 3. Buat/perbarui akun Admin & Editor
+STAFF_ADMIN_EMAIL="info@teknalogi.id" \
+STAFF_ADMIN_PASSWORD="<password-admin>" \
+STAFF_ADMIN_NAME="Admin Teknalogi" \
+STAFF_EDITOR_EMAIL="luthfafi@gmail.com" \
+STAFF_EDITOR_PASSWORD="<password-editor>" \
+STAFF_EDITOR_NAME="Luthfi Editor" \
+pnpm db:seed-staff
 ```
 
 ---
 
-## Opsi A: Node.js + PM2 (Paling Ringan, Rekomendasi untuk VPS 1–2 GB RAM)
+## 3. Ganti Domain ke `portalcpns.com` (DNS + Caddy HTTPS Otomatis)
 
-```bash
-cd /var/www/formasi
+### A. Pengaturan DNS Domain `portalcpns.com`
+Di panel DNS (Cloudflare / registrar):
+- **A record** `@` → `<IP_PUBLIC_VPS>`
+- **A record** `www` → `<IP_PUBLIC_VPS>`
 
-# 1. Tarik data awal + 24 logo instansi ke .data/
-pnpm sync
-
-# 2. Build produksi
-pnpm build
-
-# 3. Jalankan dengan PM2
-sudo npm install -g pm2
-pm2 start ecosystem.config.cjs
-pm2 save
-pm2 startup
-```
-
-### Cron Sync Otomatis Tiap Jam di VPS
-
-Jalankan `crontab -e` lalu tambahkan baris ini (berjalan tiap jam di menit ke-5, otomatis menarik data BKN, mengunduh logo, menyegarkan cache Next.js via `/api/revalidate`, dan memverifikasi):
-
-```cron
-5 * * * * cd /var/www/formasi && /usr/bin/env pnpm sync >> /var/log/formasi-sync.log 2>&1 && sleep 5 && /usr/bin/env pnpm verify -- --site=http://127.0.0.1:3000 >> /var/log/formasi-sync.log 2>&1
-```
-
-### Update Kode di VPS
-
-```bash
-cd /var/www/formasi
-git pull origin main
-pnpm install --frozen-lockfile
-pnpm build
-pm2 restart formasi
-```
-
----
-
-## Opsi B: Docker Compose
-
-```bash
-cd /var/www/formasi
-# Jalankan sync pertama kali di host (atau via container) agar .data/ terisi
-pnpm install --frozen-lockfile && pnpm sync
-
-# Build & jalankan container
-docker compose up -d --build
-```
-
-Data tetap persisten di `./.data` karena di-mount sebagai volume ke `/app/.data`.
-
----
-
-## Reverse Proxy HTTPS (Caddy — SSL Otomatis)
-
-```bash
-sudo apt-get install -y caddy
-```
-
+### B. Reverse Proxy HTTPS (Caddy)
 Edit `/etc/caddy/Caddyfile`:
 
 ```caddy
-domain-anda.com {
+www.portalcpns.com {
+    redir https://portalcpns.com{uri} permanent
+}
+
+portalcpns.com {
     encode zstd gzip
     reverse_proxy 127.0.0.1:3000
 }
 ```
 
-Lalu reload:
+Reload Caddy:
 
 ```bash
 sudo systemctl reload caddy
 ```
 
-## Verifikasi Akhir
+---
 
-```bash
-pnpm verify -- --site=https://domain-anda.com
-```
+## 4. Deploy Otomatis (GitHub Actions → VPS)
+
+Workflow `.github/workflows/deploy-vps.yml` sudah aktif otomatis setiap `git push origin main`:
+1. Menjalankan `pnpm install`, `next typegen`, `pnpm lint`, dan `pnpm test`.
+2. SSH ke VPS, `git pull`, otomatis menjalankan `pnpm db:push --force` bila `DATABASE_URL` aktif, `pnpm sync`, `pnpm build`, dan restart PM2 tanpa downtime aset statis.
+
+Pastikan 3 secrets ini terpasang di **GitHub → Settings → Secrets and variables → Actions**:
+- `VPS_HOST`
+- `VPS_USER`
+- `VPS_SSH_KEY`
+
+---
+
+## 5. Panduan Setup Google (OAuth Login & Search Console)
+
+### A. Google OAuth 2.0 (Login / Daftar dengan Google)
+1. Buka [Google Cloud Console](https://console.cloud.google.com/) → buat/pilih project **Portal CPNS**.
+2. Masuk ke **APIs & Services → OAuth consent screen**:
+   - Pilih **External**, isi App Name `Portal CPNS`, User support email `info@teknalogi.id`, Authorized domain `portalcpns.com`.
+3. Masuk ke **APIs & Services → Credentials → Create Credentials → OAuth client ID**:
+   - Application type: **Web application**
+   - Authorized JavaScript origins: `https://portalcpns.com`
+   - Authorized redirect URIs: `https://portalcpns.com/api/auth/google/callback`
+4. Salin **Client ID** dan **Client Secret** ke `.env.local` di VPS:
+   ```env
+   GOOGLE_CLIENT_ID=...apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=GOCSPX-...
+   ```
+5. Restart PM2: `pm2 restart formasi --update-env`.
+
+### B. Google Search Console (SEO Indexing)
+1. Buka [Google Search Console](https://search.google.com/search-console) → **Add Property** → pilih **URL prefix** `https://portalcpns.com`.
+2. Pilih metode verifikasi **HTML tag**, salin nilai `content="..."` lalu masukkan ke `.env.local`:
+   ```env
+   NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<nilai-content>
+   ```
+3. Rebuild & restart (`pnpm build && pm2 restart formasi --update-env`), lalu klik **Verify** di Google Search Console.
+4. Masuk ke menu **Sitemaps**, submit: `https://portalcpns.com/sitemap.xml`.

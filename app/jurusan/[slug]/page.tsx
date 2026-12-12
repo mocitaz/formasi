@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { SELEKSI_LABEL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, CheckCircle2, GraduationCap, Layers, Search, Target } from "lucide-react";
+import { AlertTriangle, Building2, CheckCircle2, FileCheck2, GraduationCap, Layers, Play, Search, Users } from "lucide-react";
 import { FormasiList } from "@/components/FormasiList";
 import { PageBanner } from "@/components/PageBanner";
-import { headBtn } from "@/components/PageHead";
 import { Panel } from "@/components/Panel";
 import { RankList } from "@/components/RankList";
 import { Breadcrumbs } from "@/components/ui";
@@ -13,8 +11,9 @@ import { formasiForProdi, getDataset, groupCount, sumKuota, type Dataset } from 
 import { jenjangLabel, num } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { findSimilarProdi } from "@/lib/similar-prodi";
-import { wildcardFromSlug, wildcardSlug } from "@/lib/wildcard";
+import { SELEKSI_LABEL } from "@/lib/site";
 import type { Jenjang } from "@/lib/types";
+import { wildcardFromSlug, wildcardSlug } from "@/lib/wildcard";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -65,16 +64,13 @@ function WildcardPage({ jenjang, list }: { jenjang: Jenjang; list: Dataset["list
   const inst = groupCount(list, (f) => `${f.instansi.slug}|${f.instansi.nama}`);
   const kuota = sumKuota(list);
   return (
-    <div className="container-page pb-20 pt-5 sm:pt-6">
+    <div className="bg-white">
       <PageBanner
+        fullBleed
+        hidePortrait
         eyebrow={<Breadcrumbs items={[{ href: "/jurusan", label: "Jurusan" }, { label: `Semua Jurusan ${label}` }]} />}
-        title={
-          <>
-            Terbuka untuk semua
-            <br className="hidden sm:block" /> jurusan {label}.
-          </>
-        }
-        desc={`Lulusan ${label} jurusan apa pun bisa melamar formasi di bawah ini. Tetap cek syarat khusus tiap formasi sebelum mendaftar.`}
+        title={`Semua Jurusan ${label}.`}
+        desc={`Lulusan ${label} jurusan apa pun dapat melamar ${num(list.length)} formasi di ${num(inst.length)} instansi. Tetap cek syarat khusus tiap formasi.`}
         card={{
           icon: <Layers aria-hidden className="size-5" />,
           iconClass: "bg-emerald-500",
@@ -102,29 +98,41 @@ function WildcardPage({ jenjang, list }: { jenjang: Jenjang; list: Dataset["list
           </>
         }
       >
-        <div className="mt-5">
-          <Link href={`/cari?jenjang=${encodeURIComponent(jenjang)}`} className={headBtn("dark")}>
-            <Search aria-hidden className="size-4" />
-            Cari dengan filter
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href={`/cari?jenjang=${encodeURIComponent(jenjang)}`}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+          >
+            <Search aria-hidden className="size-3.5" />
+            Cari dengan Filter
+          </Link>
+          <Link
+            href="/tryout"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+          >
+            <Play aria-hidden className="size-3.5 text-[#DC2626]" />
+            Tryout CAT 2026
           </Link>
         </div>
       </PageBanner>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
-        <Panel title="Daftar formasi" aside={`${num(list.length)} formasi`} className="min-w-0">
-          <FormasiList inset list={list} limit={30} moreHref={`/cari?jenjang=${encodeURIComponent(jenjang)}`} wildcardHit />
-        </Panel>
-        <aside className="min-w-0">
-          <Panel title="Per instansi" aside={`${num(inst.length)} instansi`} className="lg:sticky lg:top-20">
-            <RankList
-              inset
-              items={inst.map(([k, v]) => {
-                const [s, n] = k.split("|");
-                return { key: s, href: `/instansi/${s}`, label: n, value: v.kuota, sub: `${num(v.formasi)} formasi` };
-              })}
-            />
+      <div className="container-page pb-24 pt-7">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]">
+          <Panel title="Daftar formasi" aside={`${num(list.length)} formasi`} className="min-w-0">
+            <FormasiList inset list={list} limit={30} moreHref={`/cari?jenjang=${encodeURIComponent(jenjang)}`} wildcardHit />
           </Panel>
-        </aside>
+          <aside className="min-w-0">
+            <Panel title="Per instansi" aside={`${num(inst.length)} instansi`} className="lg:sticky lg:top-20">
+              <RankList
+                inset
+                items={inst.map(([k, v]) => {
+                  const [s, n] = k.split("|");
+                  return { key: s, href: `/instansi/${s}`, label: n, value: v.kuota, sub: `${num(v.formasi)} formasi` };
+                })}
+              />
+            </Panel>
+          </aside>
+        </div>
       </div>
     </div>
   );
@@ -146,22 +154,15 @@ export default async function JurusanPage({ params }: Props) {
   const kuota = sumKuota(direct);
 
   return (
-    <div className="container-page pb-20 pt-5 sm:pt-6">
+    <div className="bg-white">
       <PageBanner
+        fullBleed
+        hidePortrait
         eyebrow={<Breadcrumbs items={[{ href: "/jurusan", label: "Jurusan" }, { label: name }]} />}
         title={name}
-        desc={
-          <>
-            Lulusan {name} bisa melamar <strong className="font-semibold text-ink">{num(direct.length)} formasi</strong> di{" "}
-            <strong className="font-semibold text-ink">{num(prodi.instansi.length)} instansi</strong>
-            {wildcard.length > 0 && (
-              <>
-                , plus <strong className="font-semibold text-ink">{num(wildcard.length)}</strong> formasi terbuka semua jurusan {jl}
-              </>
-            )}
-            .
-          </>
-        }
+        desc={`Lulusan ${name} dapat melamar ${num(direct.length)} formasi di ${num(prodi.instansi.length)} instansi${
+          wildcard.length > 0 ? `, plus ${num(wildcard.length)} formasi terbuka semua jurusan ${jl}` : ""
+        }.`}
         card={{
           icon: <GraduationCap aria-hidden className="size-5" />,
           iconClass: "bg-emerald-500",
@@ -181,21 +182,6 @@ export default async function JurusanPage({ params }: Props) {
             </>,
           ],
         }}
-        card2={
-          wildcard.length > 0
-            ? {
-                icon: <Layers aria-hidden className="size-4" />,
-                iconClass: "bg-ink",
-                title: (
-                  <>
-                    +<span className="tabular-nums">{num(wildcard.length)}</span> formasi
-                  </>
-                ),
-                tag: `Semua jurusan ${jl}`,
-                tagClass: "text-[#DC2626]",
-              }
-            : undefined
-        }
         mobileStats={
           <>
             <span className="font-semibold text-ink tabular-nums">{num(kuota)}</span> kuota ·{" "}
@@ -204,99 +190,140 @@ export default async function JurusanPage({ params }: Props) {
           </>
         }
       >
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <Link href={`/cari?jurusan=${prodi.slug}`} className={headBtn("dark")}>
-            <Search aria-hidden className="size-4" />
-            Cari dengan filter
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Link
+            href={`/cari?jurusan=${prodi.slug}`}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+          >
+            <Search aria-hidden className="size-3.5" />
+            Cari dengan Filter
           </Link>
-          <Link href="/rekomendasi" className={`${headBtn()} bg-white/80 backdrop-blur`}>
-            <Target aria-hidden className="size-4" />
-            Rekomendasi untukku
+          <Link
+            href="/tryout"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+          >
+            <Play aria-hidden className="size-3.5 text-[#DC2626]" />
+            Tryout CAT 2026
           </Link>
         </div>
       </PageBanner>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
-        <div className="min-w-0 space-y-4">
-          <Panel title={`Formasi yang menerima ${name}`} aside={`${num(direct.length)} formasi`}>
-            <FormasiList inset list={direct} limit={30} moreHref={`/cari?jurusan=${prodi.slug}`} highlight={[prodi.slug]} />
-          </Panel>
-
-          {wildcard.length > 0 && (
-            <Panel
-              title={`Juga terbuka: semua jurusan ${jl}`}
-              aside={
-                <Link href={`/jurusan/${wildcardSlug(prodi.jenjang)}`} className="font-medium text-[#DC2626] hover:underline">
-                  {num(wildcard.length)} formasi
-                </Link>
-              }
-            >
-              <p className="border-b border-[#F0F0F3] px-4 py-3 text-[12.5px] text-muted sm:px-5">
-                Formasi ini tidak menyebut {name} secara khusus, tetapi menerima lulusan {jl} jurusan apa pun.
-              </p>
-              <FormasiList inset list={wildcard} limit={10} moreHref={`/jurusan/${wildcardSlug(prodi.jenjang)}`} wildcardHit />
-            </Panel>
-          )}
-        </div>
-
-        <aside className="min-w-0 space-y-4">
-          <Panel title="Teks resmi di SSCASN" aside={`${prodi.varian.length} ejaan`}>
-            <div className="p-3">
-              <p className="px-1 pb-2.5 text-[12px] leading-relaxed text-muted">Pastikan nama prodi di ijazahmu sama persis agar aman saat seleksi administrasi.</p>
-              <ul className="space-y-1.5">
-                {prodi.varian.map((v) => (
-                  <li key={v} className="flex items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 py-2 font-mono text-[12px] text-ink">
-                    <CheckCircle2 aria-hidden className="size-3.5 shrink-0 text-emerald-600" />
-                    {v}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Panel>
-
-          <Panel title="Per instansi" aside={`${num(perInstansi.length)} instansi`}>
-            <RankList
-              inset
-              items={perInstansi.map(([k, v]) => {
-                const [s, n] = k.split("|");
-                return { key: s, href: `/instansi/${s}`, label: n, value: v.kuota, sub: `${num(v.formasi)} formasi` };
-              })}
-            />
-          </Panel>
-
-          <Panel title="Jabatan teratas" aside={`Top ${perJabatan.length}`}>
-            <RankList
-              inset
-              rank={false}
-              items={perJabatan.map(([k, v]) => {
-                const [s, n] = k.split("|");
-                return { key: s, href: `/jabatan/${s}`, label: prettyJabatan(n), value: v.kuota, sub: `${num(v.formasi)} formasi` };
-              })}
-            />
-          </Panel>
-
-          {similar.length > 0 && (
-            <section className="rounded-[24px] bg-amber-50 p-3">
-              <div className="flex items-start gap-2.5 px-2 pb-2.5 pt-1">
-                <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-700" />
-                <div>
-                  <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-amber-950">Prodi dengan nama mirip</h2>
-                  <p className="mt-0.5 text-[12px] leading-relaxed text-amber-900/80">Nama prodi di ijazah harus sama persis. Buka hanya jika sesuai ijazahmu.</p>
+      <div className="container-page space-y-6 pb-24 pt-7">
+        {/* 4-KPI Summary Strip */}
+        <section className="rounded-[24px] bg-[#F5F5F7] p-3.5 sm:p-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[
+              { label: "Kuota Langsung", value: num(kuota), sub: `Khusus ${name}`, accent: true, icon: Users },
+              { label: "Formasi Prodi", value: num(direct.length), sub: "Tercantum 1-to-1 SSCASN", icon: FileCheck2 },
+              { label: "Instansi Membuka", value: num(prodi.instansi.length), sub: "Kementerian & Lembaga", icon: Building2 },
+              { label: "Semua Jurusan", value: wildcard.length > 0 ? `+${num(wildcard.length)}` : "0", sub: `Formasi umum ${jl}`, icon: Layers },
+            ].map((k) => {
+              const Icon = k.icon;
+              return (
+                <div key={k.label} className="rounded-2xl border border-[#EDEDF0] bg-white p-4">
+                  <div className="flex items-center justify-between text-[12px] text-muted">
+                    <span>{k.label}</span>
+                    <Icon aria-hidden className="size-3.5 text-muted/80" />
+                  </div>
+                  <p className={`mt-2 text-[22px] font-semibold leading-none tracking-[-0.03em] tabular-nums ${k.accent ? "text-[#DC2626]" : "text-ink"}`}>
+                    {k.value}
+                  </p>
+                  <p className="mt-1.5 truncate text-[11.5px] text-muted">{k.sub}</p>
                 </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]">
+          <div className="min-w-0 space-y-5">
+            <Panel title={`Formasi yang menerima ${name}`} aside={`${num(direct.length)} formasi`}>
+              <FormasiList inset list={direct} limit={30} moreHref={`/cari?jurusan=${prodi.slug}`} highlight={[prodi.slug]} />
+            </Panel>
+
+            {wildcard.length > 0 && (
+              <Panel
+                title={`Juga terbuka: semua jurusan ${jl}`}
+                aside={
+                  <Link href={`/jurusan/${wildcardSlug(prodi.jenjang)}`} className="font-medium text-[#DC2626] hover:underline">
+                    {num(wildcard.length)} formasi
+                  </Link>
+                }
+              >
+                <p className="border-b border-[#F0F0F3] px-4 py-3 text-[12.5px] text-muted sm:px-5">
+                  Formasi ini tidak menyebut {name} secara khusus, tetapi menerima lulusan {jl} jurusan apa pun.
+                </p>
+                <FormasiList inset list={wildcard} limit={10} moreHref={`/jurusan/${wildcardSlug(prodi.jenjang)}`} wildcardHit />
+              </Panel>
+            )}
+          </div>
+
+          <aside className="min-w-0 space-y-5">
+            <Panel title="Teks resmi di SSCASN" aside={`${prodi.varian.length} ejaan`}>
+              <div className="p-3">
+                <p className="px-1 pb-2.5 text-[12px] leading-relaxed text-muted">
+                  Pastikan nama prodi di ijazahmu sama persis agar aman saat seleksi administrasi.
+                </p>
+                <ul className="space-y-1.5">
+                  {prodi.varian.map((v) => (
+                    <li key={v} className="flex items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 py-2 font-mono text-[12px] text-ink">
+                      <CheckCircle2 aria-hidden className="size-3.5 shrink-0 text-emerald-600" />
+                      {v}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="overflow-hidden rounded-2xl bg-white">
-                {similar.map((s) => (
-                  <li key={s.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                    <Link href={`/jurusan/${s.slug}`} className="group flex h-11 items-center justify-between gap-3 px-4 text-[13px] transition-colors hover:bg-[#FAFAFB]">
-                      <span className="truncate font-medium text-ink group-hover:text-[#DC2626]">{titleCase(s.label)}</span>
-                      <span className="shrink-0 text-[12px] text-muted tabular-nums">{num(s.totalKuota)} kuota</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </aside>
+            </Panel>
+
+            <Panel title="Per instansi" aside={`${num(perInstansi.length)} instansi`}>
+              <RankList
+                inset
+                items={perInstansi.map(([k, v]) => {
+                  const [s, n] = k.split("|");
+                  return { key: s, href: `/instansi/${s}`, label: n, value: v.kuota, sub: `${num(v.formasi)} formasi` };
+                })}
+              />
+            </Panel>
+
+            <Panel title="Jabatan teratas" aside={`Top ${perJabatan.length}`}>
+              <RankList
+                inset
+                rank={false}
+                items={perJabatan.map(([k, v]) => {
+                  const [s, n] = k.split("|");
+                  return { key: s, href: `/jabatan/${s}`, label: prettyJabatan(n), value: v.kuota, sub: `${num(v.formasi)} formasi` };
+                })}
+              />
+            </Panel>
+
+            {similar.length > 0 && (
+              <section className="rounded-[24px] bg-amber-50/80 p-3">
+                <div className="flex items-start gap-2.5 px-2 pb-2.5 pt-1">
+                  <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-amber-700" />
+                  <div>
+                    <h2 className="text-[14.5px] font-semibold tracking-[-0.02em] text-amber-950">Prodi dengan nama mirip</h2>
+                    <p className="mt-0.5 text-[12px] leading-relaxed text-amber-900/80">
+                      Nama prodi di ijazah harus sama persis. Buka hanya jika sesuai ijazahmu.
+                    </p>
+                  </div>
+                </div>
+                <ul className="overflow-hidden rounded-2xl bg-white">
+                  {similar.map((s) => (
+                    <li key={s.slug} className="border-b border-[#F5F5F7] last:border-b-0">
+                      <Link
+                        href={`/jurusan/${s.slug}`}
+                        className="group flex h-11 items-center justify-between gap-3 px-4 text-[13px] transition-colors hover:bg-[#FAFAFB]"
+                      >
+                        <span className="truncate font-medium text-ink group-hover:text-[#DC2626]">{titleCase(s.label)}</span>
+                        <span className="shrink-0 text-[12px] text-muted tabular-nums">{num(s.totalKuota)} kuota</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </aside>
+        </div>
       </div>
     </div>
   );

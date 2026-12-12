@@ -1,17 +1,20 @@
-import { Suspense } from "react";
-import type { Metadata } from "next";
-import { TersimpanPage } from "@/components/TersimpanPage";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth/session";
 
-export const metadata: Metadata = {
-  title: "Formasi tersimpan",
-  description: "Daftar shortlist formasi CASN yang Anda simpan di browser ini.",
-  robots: { index: false, follow: true },
-};
+export const dynamic = "force-dynamic";
 
-export default function Page() {
-  return (
-    <Suspense fallback={<div className="container-page py-8 text-sm text-muted">Memuat formasi tersimpan…</div>}>
-      <TersimpanPage />
-    </Suspense>
-  );
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ ids?: string }>;
+}) {
+  const [{ ids }, user] = await Promise.all([searchParams, getCurrentUser()]);
+  const target = ids
+    ? `/dashboard?tab=tersimpan&ids=${encodeURIComponent(ids)}`
+    : "/dashboard?tab=tersimpan";
+
+  if (!user) {
+    redirect(`/masuk?next=${encodeURIComponent(target)}`);
+  }
+  redirect(target);
 }

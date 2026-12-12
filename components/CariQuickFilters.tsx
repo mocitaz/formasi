@@ -101,7 +101,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
   const bebasCount = (filters.bebas?.length ?? 0) + (filters.disabilitas === "ya" ? 1 : 0);
 
   return (
-    <div ref={wrapRef} className="relative z-20 mt-4 rounded-[20px] border border-[#EDEDF0] bg-[#F5F5F7]/85 p-2.5 backdrop-blur-sm">
+    <div ref={wrapRef} className="relative z-20 rounded-[22px] bg-[#F5F5F7] p-2.5">
       <div className="flex flex-wrap items-center gap-2">
         {/* 1. Dropdown Instansi dengan logo */}
         <div className="relative">
@@ -111,10 +111,10 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
               aria-expanded={openMenu === "instansi"}
               aria-haspopup="listbox"
               onClick={() => toggle("instansi")}
-              className={`inline-flex h-10 max-w-[240px] items-center gap-2 rounded-xl border px-3 text-[13px] font-medium transition-all sm:max-w-[280px] ${
+              className={`inline-flex h-9 max-w-[240px] items-center gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all sm:max-w-[280px] ${
                 activeInstansi
                   ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
-                  : "border-transparent bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#DCDCE0]"
+                  : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
               }`}
             >
               {activeInstansi ? (

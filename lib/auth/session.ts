@@ -1,0 +1,163 @@
+import crypto from "node:crypto";
+import bcrypt from "bcryptjs";
+import { and, eq, gt } from "drizzle-orm";
+import { cookies } from "next/headers";
+import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
+
+export const SESSION_COOKIE = "formasi_session";
+const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 hari
+
+export type SessionUser = {
+  id: string;
+  email: string;
+  name: string;
+  avatarUrl: string | null;
+  googleAvatarUrl?: string | null;
+  role: "USER" | "EDITOR" | "ADMIN";
+  activeTier: "FREE" | "ECERAN" | "SKD_INTENSIF" | "ALL_ACCESS";
+  jenjang: string | null;
+  prodiSlug: string | null;
+  prodiLabel: string | null;
+  jalurKebutuhan: "UMUM" | "CUMLAUDE" | "DISABILITAS" | "PAPUA" | "DIASPORA";
+  targetFormasiId: string | null;
+  targetInstansiSlug: string | null;
+  targetInstansiNama: string | null;
+};
+
+export function hashToken(raw: string): string {
+  return crypto.createHash("sha256").update(raw).digest("hex");
+}
+
+export async function hashPassword(plain: string): Promise<string> {
+  return bcrypt.hash(plain, 10);
+}
+
+export async function verifyPassword(plain: string, hash: string): Promise<boolean> {
+  return bcrypt.compare(plain, hash);
+}
+
+/** Cek apakah user berhak mengakses paket berbayar (ECERAN/SKD_INTENSIF/ALL_ACCESS atau ADMIN/EDITOR). */
+export function hasPaidAccess(user: SessionUser | null): boolean {
+  if (!user) return false;
+  if (user.role === "ADMIN" || user.role === "EDITOR") return true;
+  return user.activeTier !== "FREE";
+}
+
+function localUserToSession(u: ManagedUser): SessionUser {
+  return {
+    id: u.id,
+    email: u.email,
+    name: u.name,
+    avatarUrl: u.avatarUrl ?? null,
+    googleAvatarUrl: u.googleAvatarUrl ?? null,
+    role: u.role,
+    activeTier: u.activeTier,
+    jenjang: u.jenjang ?? null,
+    prodiSlug: u.prodiSlug ?? null,
+    prodiLabel: u.prodiLabel ?? null,
+    jalurKebutuhan: u.jalurKebutuhan,
+    targetFormasiId: null,
+    targetInstansiSlug: u.targetInstansiSlug ?? null,
+    targetInstansiNama: u.targetInstansiNama ?? null,
+  };
+}
+
+export async function createSession(userId: string): Promise<void> {
+  const rawToken = crypto.randomBytes(32).toString("base64url");
+  const tokenHash = hashToken(rawToken);
+  const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
+
+  if (isDbConfigured()) {
+    const db = getDb();
+    await db.insert(schema.sessions).values({ userId, tokenHash, expiresAt });
+  } else {
+    const runtime = await readRuntimeStore();
+    const nowMs = Date.now();
+    runtime.localSessions = [
+      ...runtime.localSessions.filter((s) => new Date(s.expiresAt).getTime() > nowMs),
+      { tokenHash, userId, expiresAt: expiresAt.toISOString() },
+    ];
+    await writeRuntimeStore(runtime);
+  }
+
+  const store = await cookies();
+  store.set(SESSION_COOKIE, rawToken, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    expires: expiresAt,
+  });
+}
+
+export async function destroySession(): Promise<void> {
+  const store = await cookies();
+  const rawToken = store.get(SESSION_COOKIE)?.value;
+  if (rawToken) {
+    const hashed = hashToken(rawToken);
+    if (isDbConfigured()) {
+      try {
+        const db = getDb();
+        await db.delete(schema.sessions).where(eq(schema.sessions.tokenHash, hashed));
+      } catch {
+        /* abaikan */
+      }
+    } else {
+      const runtime = await readRuntimeStore();
+      runtime.localSessions = runtime.localSessions.filter((s) => s.tokenHash !== hashed);
+      await writeRuntimeStore(runtime);
+    }
+  }
+  store.delete(SESSION_COOKIE);
+}
+
+export async function getCurrentUser(): Promise<SessionUser | null> {
+  const store = await cookies();
+  const rawToken = store.get(SESSION_COOKIE)?.value;
+  if (!rawToken) return null;
+  const hashed = hashToken(rawToken);
+
+  if (!isDbConfigured()) {
+    const runtime = await readRuntimeStore();
+    const sess = runtime.localSessions.find((s) => s.tokenHash === hashed && new Date(s.expiresAt).getTime() > Date.now());
+    if (!sess) return null;
+    const u = runtime.users.find((x) => x.id === sess.userId && x.status === "ACTIVE");
+    return u ? localUserToSession(u) : null;
+  }
+
+  try {
+    const db = getDb();
+    const rows = await db
+      .select({
+        id: schema.users.id,
+        email: schema.users.email,
+        name: schema.users.name,
+        avatarUrl: schema.users.avatarUrl,
+        role: schema.users.role,
+        jenjang: schema.users.jenjang,
+        prodiSlug: schema.users.prodiSlug,
+        prodiLabel: schema.users.prodiLabel,
+        jalurKebutuhan: schema.users.jalurKebutuhan,
+        targetFormasiId: schema.users.targetFormasiId,
+        targetInstansiSlug: schema.users.targetInstansiSlug,
+        targetInstansiNama: schema.users.targetInstansiNama,
+      })
+      .from(schema.sessions)
+      .innerJoin(schema.users, eq(schema.sessions.userId, schema.users.id))
+      .where(and(eq(schema.sessions.tokenHash, hashed), gt(schema.sessions.expiresAt, new Date())))
+      .limit(1);
+
+    if (!rows[0]) return null;
+    // Cek entitlement aktif di PostgreSQL
+    const ent = await db
+      .select({ tier: schema.userEntitlements.tier })
+      .from(schema.userEntitlements)
+      .where(and(eq(schema.userEntitlements.userId, rows[0].id), gt(schema.userEntitlements.expiresAt, new Date())))
+      .limit(1);
+
+    return { ...rows[0], activeTier: ent[0]?.tier ?? "FREE" };
+  } catch {
+    return null;
+  }
+}

@@ -1,17 +1,20 @@
-import { Suspense } from "react";
-import type { Metadata } from "next";
-import { BandingkanPage } from "@/components/BandingkanPage";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth/session";
 
-export const metadata: Metadata = {
-  title: "Bandingkan formasi",
-  description: "Bandingkan kuota, gaji, syarat usia, STR, dan dokumen wajib hingga 4 formasi CASN berdampingan.",
-  robots: { index: false, follow: true },
-};
+export const dynamic = "force-dynamic";
 
-export default function Page() {
-  return (
-    <Suspense fallback={<div className="container-page py-8 text-sm text-muted">Memuat perbandingan…</div>}>
-      <BandingkanPage />
-    </Suspense>
-  );
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ ids?: string }>;
+}) {
+  const [{ ids }, user] = await Promise.all([searchParams, getCurrentUser()]);
+  const target = ids
+    ? `/dashboard?tab=bandingkan&ids=${encodeURIComponent(ids)}`
+    : "/dashboard?tab=bandingkan";
+
+  if (!user) {
+    redirect(`/masuk?next=${encodeURIComponent(target)}`);
+  }
+  redirect(target);
 }

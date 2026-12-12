@@ -1,0 +1,78 @@
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { eq } from "drizzle-orm";
+import { createSession } from "@/lib/auth/session";
+import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { SITE_URL } from "@/lib/site";
+
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  const code = searchParams.get("code");
+  const state = searchParams.get("state");
+
+  const store = await cookies();
+  const savedState = store.get("formasi_oauth_state")?.value;
+  store.delete("formasi_oauth_state");
+
+  if (!code || !state || state !== savedState) {
+    return NextResponse.redirect(new URL("/masuk?error=oauth_state", SITE_URL));
+  }
+
+  const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
+  const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
+  if (!clientId || !clientSecret || !isDbConfigured()) {
+    return NextResponse.redirect(new URL("/masuk?error=oauth_config", SITE_URL));
+  }
+
+  const redirectUri = `${SITE_URL.replace(/\/$/, "")}/api/auth/google/callback`;
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: clientId,
+      client_secret: clientSecret,
+      redirect_uri: redirectUri,
+      grant_type: "authorization_code",
+    }),
+  });
+
+  if (!tokenRes.ok) return NextResponse.redirect(new URL("/masuk?error=oauth_token", SITE_URL));
+  const tokens = (await tokenRes.json()) as { access_token?: string };
+  if (!tokens.access_token) return NextResponse.redirect(new URL("/masuk?error=oauth_token", SITE_URL));
+
+  const profileRes = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
+    headers: { Authorization: `Bearer ${tokens.access_token}` },
+  });
+  if (!profileRes.ok) return NextResponse.redirect(new URL("/masuk?error=oauth_profile", SITE_URL));
+  const profile = (await profileRes.json()) as { sub: string; email: string; name?: string; picture?: string };
+
+  const db = getDb();
+  const email = profile.email.toLowerCase();
+  const existing = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
+
+  let userId: string;
+  if (existing.length > 0) {
+    userId = existing[0].id;
+    if (!existing[0].googleId) {
+      await db
+        .update(schema.users)
+        .set({ googleId: profile.sub, avatarUrl: profile.picture ?? existing[0].avatarUrl, updatedAt: new Date() })
+        .where(eq(schema.users.id, userId));
+    }
+  } else {
+    const [created] = await db
+      .insert(schema.users)
+      .values({
+        email,
+        googleId: profile.sub,
+        name: profile.name?.trim() || email.split("@")[0],
+        avatarUrl: profile.picture ?? null,
+      })
+      .returning({ id: schema.users.id });
+    userId = created.id;
+  }
+
+  await createSession(userId);
+  return NextResponse.redirect(new URL("/dashboard", SITE_URL));
+}

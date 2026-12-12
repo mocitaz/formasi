@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import catalogJson from "@/data/instansi-2026.json";
 import type { InstansiAgg } from "./aggregate";
 import { instansiInfo } from "./normalize";
@@ -23,7 +25,9 @@ export function getUpcomingInstansi(active: InstansiAgg[]): UpcomingInstansi[] {
     if (matched) continue;
     const info = instansiInfo(entry.nama);
     const ext = info.logoSource?.match(/\.(webp|png|jpe?g|svg)(\?|$)/i)?.[1]?.toLowerCase() ?? "webp";
-    const logo = info.logoSource ? `/logo/${info.slug}.${ext === "jpeg" ? "jpg" : ext}` : null;
+    const fileName = `${info.slug}.${ext === "jpeg" ? "jpg" : ext}`;
+    const hasLocalLogo = existsSync(path.join(process.cwd(), ".data", "logo", fileName));
+    const logo = info.logoSource && hasLocalLogo ? `/logo/${fileName}` : null;
     out.push({ slug: info.slug, nama: entry.nama, singkatan: info.singkatan, logo });
   }
   return out;

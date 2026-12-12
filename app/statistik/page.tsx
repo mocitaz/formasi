@@ -1,21 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { BarChart3, CheckCircle2, Users, Wallet } from "lucide-react";
+import pelamarJson from "@/data/pelamar.json";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { Reveal } from "@/components/Reveal";
-import { BarChart3, Wallet } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
+import { PelamarTable, type PelamarRow } from "@/components/PelamarTable";
+import { Reveal } from "@/components/Reveal";
+import { StatistikTabs } from "@/components/StatistikTabs";
 import { Breadcrumbs } from "@/components/ui";
 import { getDataset, groupCount, sumKuota } from "@/lib/data";
 import { gajiRange, jenjangLabel, num } from "@/lib/format";
-import { prettyJabatan, titleCase } from "@/lib/normalize";
+import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
 import { SELEKSI_LABEL } from "@/lib/site";
 import { JENJANG_ORDER, type Jenjang } from "@/lib/types";
 
 export const revalidate = 3600;
 
+type PelamarFile = {
+  updatedAt: string;
+  updatedLabel: string;
+  source: string;
+  instansi: { nama: string; pelamar: number; submit: number }[];
+};
+
+const PELAMAR_DATA = pelamarJson as PelamarFile;
+
 export const metadata: Metadata = {
-  title: `Statistik Gaji & Kuota ${SELEKSI_LABEL}`,
-  description: `Analitik kisaran gaji tertinggi per instansi dan jabatan, distribusi kuota per jenjang, dan komposisi formasi ${SELEKSI_LABEL}.`,
+  title: `Statistik Pelamar, Persaingan, Gaji & Kuota ${SELEKSI_LABEL}`,
+  description: `Statistik lengkap ${SELEKSI_LABEL}: jumlah pelamar & submit per instansi (data BKN per ${PELAMAR_DATA.updatedLabel}), rasio persaingan, kisaran gaji tertinggi, dan sebaran kuota.`,
   alternates: { canonical: "/statistik" },
 };
 
@@ -23,13 +36,57 @@ export default async function StatistikPage() {
   const ds = await getDataset();
   const totalKuota = sumKuota(ds.list);
 
-  // Statistik gaji keseluruhan
+  // --- Data Pelamar & Persaingan ---
+  const byName = new Map(ds.instansi.map((i) => [i.nama.trim().toLowerCase(), i]));
+  const bySlug = new Map(ds.instansi.map((i) => [i.slug, i]));
+
+  const pelamarRows: PelamarRow[] = PELAMAR_DATA.instansi.map((item) => {
+    const key = item.nama.trim().toLowerCase();
+    const baseKey = key.includes("/") ? key.split("/")[0].trim() : key;
+    const info = instansiInfo(item.nama);
+    const live = byName.get(key) ?? byName.get(baseKey) ?? bySlug.get(info.slug) ?? null;
+
+    const kuota = live?.totalKuota ?? 0;
+    const formasi = live?.totalFormasi ?? 0;
+    const peluangSubmitPct = kuota > 0 && item.submit > 0 ? Math.min(100, (kuota / item.submit) * 100) : null;
+    const peluangPelamarPct = kuota > 0 && item.pelamar > 0 ? Math.min(100, (kuota / item.pelamar) * 100) : null;
+    const rasioPelamarKuota = kuota > 0 ? item.pelamar / kuota : null;
+    const rasioSubmitKuota = kuota > 0 ? item.submit / kuota : null;
+    const submitRatePct = item.pelamar > 0 ? (item.submit / item.pelamar) * 100 : 0;
+
+    const ext = info.logoSource?.match(/\.(webp|png|jpe?g|svg)(\?|$)/i)?.[1]?.toLowerCase() ?? "webp";
+    const fallbackLogo = info.logoSource ? `/logo/${info.slug}.${ext === "jpeg" ? "jpg" : ext}` : null;
+
+    return {
+      nama: live?.nama ?? item.nama,
+      slug: live?.slug ?? info.slug,
+      singkatan: live?.singkatan ?? info.singkatan,
+      logo: live?.logo ?? fallbackLogo,
+      hasLiveFormasi: Boolean(live),
+      kuota,
+      formasi,
+      pelamar: item.pelamar,
+      submit: item.submit,
+      peluangSubmitPct,
+      peluangPelamarPct,
+      rasioPelamarKuota,
+      rasioSubmitKuota,
+      submitRatePct,
+    };
+  });
+
+  const totalPelamar = pelamarRows.reduce((a, r) => a + r.pelamar, 0);
+  const totalSubmit = pelamarRows.reduce((a, r) => a + r.submit, 0);
+  const totalKuotaPelamar = pelamarRows.reduce((a, r) => a + r.kuota, 0);
+  const submitRate = totalPelamar > 0 ? ((totalSubmit / totalPelamar) * 100).toFixed(1).replace(".", ",") : "0";
+  const avgRasio = totalKuotaPelamar > 0 ? (totalPelamar / totalKuotaPelamar).toFixed(1).replace(".", ",") : "–";
+
+  // --- Data Statistik Gaji & Kuota Nasional ---
   const allGajiMax = ds.list.map((f) => f.gaji.max ?? f.gaji.min).filter((v): v is number => v !== null && v > 0);
   const highestGaji = allGajiMax.length ? Math.max(...allGajiMax) : null;
   const sortedGaji = [...allGajiMax].sort((a, b) => a - b);
   const medianGaji = sortedGaji.length ? sortedGaji[Math.floor(sortedGaji.length / 2)] : null;
 
-  // Ranking gaji per instansi
   const instansiGaji = ds.instansi
     .map((inst) => {
       const list = ds.list.filter((f) => f.instansi.slug === inst.slug);
@@ -44,7 +101,6 @@ export default async function StatistikPage() {
     .sort((a, b) => (b.max ?? 0) - (a.max ?? 0) || b.avg - a.avg);
   const topInstMax = instansiGaji[0]?.max ?? 1;
 
-  // Top 15 jabatan dengan gaji tertinggi
   const jabMap = new Map<string, { slug: string; nama: string; instansi: string; min: number | null; max: number; kuota: number }>();
   for (const f of ds.list) {
     const hi = f.gaji.max ?? f.gaji.min;
@@ -70,18 +126,15 @@ export default async function StatistikPage() {
   }
   const topJabatanGaji = [...jabMap.values()].sort((a, b) => b.max - a.max || b.kuota - a.kuota).slice(0, 12);
 
-  // Distribusi kuota per jenjang (formasi yang menerima jenjang tsb)
   const jenjangStats = JENJANG_ORDER.map((j) => {
     const list = ds.list.filter((f) => f.terbukaSemuaJurusan.includes(j) || f.prodi.some((p) => p.jenjang === j));
     return { jenjang: j as Jenjang, formasi: list.length, kuota: sumKuota(list) };
   }).filter((x) => x.formasi > 0);
   const maxJenKuota = Math.max(1, ...jenjangStats.map((x) => x.kuota));
 
-  // Komposisi jenis formasi, STR, disabilitas
   const jenisFormasi = groupCount(ds.list, (f) => f.jenisFormasi);
   const butuhStr = ds.list.filter((f) => f.butuhStr);
   const ramahDis = ds.list.filter((f) => f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS");
-  // Jumlah baris disamakan per pasangan panel agar tinggi kartu seimbang
   const ROW1 = Math.min(12, instansiGaji.length, topJabatanGaji.length);
   const instansiRows = instansiGaji.slice(0, ROW1);
   const jabatanRows = topJabatanGaji.slice(0, ROW1);
@@ -89,60 +142,60 @@ export default async function StatistikPage() {
   const gajiScale = Math.max(1, topInstMax);
   const JENIS_COLORS = ["#0F172A", "#DC2626", "#64748B", "#94A3B8", "#CBD5E1", "#475569"];
 
-  return (
-    <div className="container-page pb-20 pt-5 sm:pt-6">
-      <PageBanner
-        eyebrow={<Breadcrumbs items={[{ label: "Statistik" }]} />}
-        title={
-          <>
-            Analitik gaji & kuota
-            <br className="hidden sm:block" /> CASN 2026.
-          </>
-        }
-        desc={`Kisaran penghasilan, sebaran jenjang, dan komposisi formasi ${SELEKSI_LABEL} dari data resmi SSCASN BKN.`}
-        card={{
-          icon: <Wallet aria-hidden className="size-5" />,
-          iconClass: "bg-emerald-500",
-          title: <>Gaji tertinggi {gajiRange(null, highestGaji) ?? "–"}</>,
-          tag: "Per bulan",
-          tagClass: "text-emerald-700",
-          foot: [
-            <>
-              Median <span className="font-semibold text-ink tabular-nums">{gajiRange(null, medianGaji) ?? "–"}</span>
-            </>,
-            <>
-              <span className="font-semibold text-ink tabular-nums">{num(instansiGaji.length)}</span> instansi
-            </>,
-          ],
-        }}
-        card2={{
-          icon: <BarChart3 aria-hidden className="size-4" />,
-          iconClass: "bg-ink",
-          title: (
-            <>
-              <span className="tabular-nums">{num(totalKuota)}</span> kuota
-            </>
-          ),
-          tag: `${num(ds.list.length)} formasi`,
-          tagClass: "text-[#DC2626]",
-        }}
-      >
-        <dl className="mt-5 grid max-w-lg grid-cols-3 divide-x divide-ink/10">
-          {[
-            { k: "Total kuota", v: num(totalKuota), red: true },
-            { k: "Butuh STR", v: num(butuhStr.length) },
-            { k: "Ramah disabilitas", v: num(ramahDis.length) },
-          ].map((m, i) => (
-            <div key={m.k} className={i === 0 ? "pr-4" : "px-4"}>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/50">{m.k}</dt>
-              <dd className={`mt-1 text-[22px] font-semibold leading-none tracking-[-0.04em] tabular-nums sm:text-[26px] ${m.red ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
-            </div>
-          ))}
-        </dl>
-      </PageBanner>
+  const pelamarPanel = (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F5F5F7] px-4 py-3 text-[12.5px] text-muted">
+        <span className="inline-flex items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/bkn-logo.svg" alt="BKN" className="size-6 rounded-lg bg-white p-0.5" />
+          <span>
+            Update BKN: <strong className="font-semibold text-ink">{PELAMAR_DATA.updatedLabel}</strong>
+          </span>
+        </span>
+        <span className="tabular-nums text-ink">
+          Rasio rata-rata <strong className="text-[#DC2626]">{avgRasio}×</strong> · Submit{" "}
+          <strong>{submitRate}%</strong>
+        </span>
+      </div>
+      <PelamarTable rows={pelamarRows} />
+    </div>
+  );
 
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {/* Gaji per instansi: bar rentang min–maks */}
+  const nasionalPanel = (
+    <div className="space-y-6">
+      <section className="rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+          <div className="rounded-2xl bg-white p-5">
+            <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
+              <Wallet aria-hidden className="size-4 text-ink" /> Gaji tertinggi / bulan
+            </div>
+            <p className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-ink tabular-nums">
+              {gajiRange(null, highestGaji) ?? "–"}
+            </p>
+            <p className="mt-0.5 text-[12px] text-muted">Median {gajiRange(null, medianGaji) ?? "–"}</p>
+          </div>
+          <div className="rounded-2xl bg-white p-5">
+            <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
+              <BarChart3 aria-hidden className="size-4 text-[#DC2626]" /> Formasi butuh STR
+            </div>
+            <p className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-ink tabular-nums">
+              {num(butuhStr.length)}
+            </p>
+            <p className="mt-0.5 text-[12px] text-muted">Tenaga kesehatan tersertifikasi</p>
+          </div>
+          <div className="rounded-2xl bg-white p-5">
+            <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
+              <CheckCircle2 aria-hidden className="size-4 text-[#475569]" /> Ramah disabilitas
+            </div>
+            <p className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-ink tabular-nums">
+              {num(ramahDis.length)}
+            </p>
+            <p className="mt-0.5 text-[12px] text-muted">Dari {num(ds.list.length)} total formasi</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Reveal className="h-full">
           <Panel title="Kisaran gaji per instansi" aside="Batas atas tertinggi">
             <ol>
@@ -173,17 +226,16 @@ export default async function StatistikPage() {
           </Panel>
         </Reveal>
 
-        {/* Jabatan gaji tertinggi */}
         <Reveal delay={80} className="h-full">
           <Panel title="Jabatan dengan gaji tertinggi" aside={`Top ${jabatanRows.length}`}>
             <ol>
               {jabatanRows.map((j, idx) => (
                 <li key={j.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/jabatan/${j.slug}`} className="group grid h-14 grid-cols-[26px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
+                  <Link href={`/jabatan/${j.slug}`} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
                     <span
-                      className={`inline-flex size-[26px] items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${idx < 3 ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                      className={`font-mono text-[12px] font-bold tabular-nums ${idx < 3 ? "text-[#DC2626]" : "text-muted"}`}
                     >
-                      {idx + 1}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">{prettyJabatan(j.nama)}</span>
@@ -199,7 +251,6 @@ export default async function StatistikPage() {
           </Panel>
         </Reveal>
 
-        {/* Jenjang */}
         <Reveal className="h-full">
           <Panel title="Distribusi per jenjang" aside="Formasi yang menerima jenjang">
             <ul>
@@ -230,17 +281,16 @@ export default async function StatistikPage() {
           </Panel>
         </Reveal>
 
-        {/* Top prodi */}
         <Reveal delay={80} className="h-full">
           <Panel title="Prodi dengan kuota terbanyak" aside="Teks persis SSCASN">
             <ol>
               {topProdi.map((p, i) => (
                 <li key={p.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/jurusan/${p.slug}`} className="group grid h-14 grid-cols-[26px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
+                  <Link href={`/jurusan/${p.slug}`} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
                     <span
-                      className={`inline-flex size-[26px] items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${i < 3 ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                      className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}
                     >
-                      {i + 1}
+                      {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
                       <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">{titleCase(p.label)}</span>
@@ -263,7 +313,6 @@ export default async function StatistikPage() {
         </Reveal>
       </div>
 
-      {/* Komposisi jenis formasi: bar bertumpuk + legenda */}
       <Reveal className="mt-4">
         <Panel title="Komposisi jenis formasi" aside={`${num(totalKuota)} kuota`}>
           <div className="p-4 sm:p-5">
@@ -297,13 +346,81 @@ export default async function StatistikPage() {
       </Reveal>
     </div>
   );
+
+  return (
+    <div className="bg-white">
+      <PageBanner
+        fullBleed
+        hidePortrait
+        eyebrow={<Breadcrumbs items={[{ label: "Statistik" }]} />}
+        title="Statistik CASN 2026."
+        desc="Pelamar, rasio persaingan, kisaran gaji, dan sebaran kuota dari data resmi BKN."
+        card={{
+          icon: <Users aria-hidden className="size-5" />,
+          iconClass: "bg-[#DC2626]",
+          title: (
+            <>
+              <span className="tabular-nums">{num(totalPelamar)}</span> pelamar
+            </>
+          ),
+          tag: `${pelamarRows.length} instansi tercatat`,
+          tagClass: "text-[#DC2626]",
+          foot: [
+            <>
+              <span className="font-semibold text-ink tabular-nums">{num(totalSubmit)}</span> submit
+            </>,
+            <>
+              <span className="font-semibold text-ink tabular-nums">{submitRate}%</span> selesai
+            </>,
+          ],
+        }}
+        card2={{
+          icon: <BarChart3 aria-hidden className="size-4" />,
+          iconClass: "bg-ink",
+          title: (
+            <>
+              <span className="tabular-nums">{num(totalKuota)}</span> kuota
+            </>
+          ),
+          tag: `Rasio ${avgRasio}×`,
+          tagClass: "text-emerald-700",
+        }}
+        mobileStats={
+          <>
+            <span className="font-semibold text-ink tabular-nums">{num(totalPelamar)}</span> pelamar ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(totalSubmit)}</span> submit ({submitRate}%) ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{num(totalKuota)}</span> kuota
+          </>
+        }
+      >
+        <dl className="mt-4 grid max-w-lg grid-cols-3 divide-x divide-ink/10">
+          {[
+            { k: "Total pelamar", v: num(totalPelamar), red: true },
+            { k: "Sudah submit", v: num(totalSubmit) },
+            { k: "Total kuota", v: num(totalKuota) },
+          ].map((m, i) => (
+            <div key={m.k} className={i === 0 ? "pr-4" : "px-4"}>
+              <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/50">{m.k}</dt>
+              <dd className={`mt-1 text-[19px] font-semibold leading-none tracking-[-0.04em] tabular-nums sm:text-[24px] ${m.red ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageBanner>
+
+      <div className="container-page space-y-6 pb-24 pt-8">
+      <Suspense fallback={<div className="skeleton h-96 w-full rounded-2xl" />}>
+        <StatistikTabs pelamarPanel={pelamarPanel} nasionalPanel={nasionalPanel} pelamarCount={pelamarRows.length} />
+      </Suspense>
+      </div>
+    </div>
+  );
 }
 
 function Panel({ title, aside, children }: { title: string; aside?: string; children: React.ReactNode }) {
   return (
-    <section className="flex h-full flex-col rounded-[24px] bg-[#F5F5F7] p-3">
-      <div className="flex items-baseline justify-between gap-3 px-2 pb-2.5 pt-1">
-        <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
+    <section className="flex h-full flex-col rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
+      <div className="flex items-baseline justify-between gap-3 px-1 pb-3">
+        <h2 className="text-[15.5px] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
         {aside && <span className="truncate text-[12px] text-muted">{aside}</span>}
       </div>
       <div className="flex-1 overflow-hidden rounded-2xl bg-white">{children}</div>

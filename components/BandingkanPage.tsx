@@ -23,9 +23,8 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { EmptyPanel, PageHead, headBtn } from "./PageHead";
 import { InstansiLogo } from "./InstansiLogo";
-import { SscasnButton } from "./ui";
+import { Breadcrumbs, SscasnButton } from "./ui";
 import { lokasiLabel } from "@/lib/card";
 import { gajiRange, num, usiaRange } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
@@ -33,11 +32,17 @@ import { MAX_COMPARE, useShortlist } from "@/lib/shortlist";
 import { extractSyaratKritis } from "@/lib/syarat";
 import type { Formasi } from "@/lib/types";
 
-export function BandingkanPage() {
+export function BandingkanPage({
+  embedded = false,
+  userEmail,
+}: {
+  embedded?: boolean;
+  userEmail?: string;
+} = {}) {
   const sp = useSearchParams();
   const sharedParam = sp.get("ids");
   const sharedIds = sharedParam ? sharedParam.split(",").map((s) => s.trim()).filter(Boolean).slice(0, MAX_COMPARE) : null;
-  const { ready, compare, toggleCompare, clearCompare } = useShortlist();
+  const { ready, compare, toggleCompare, clearCompare } = useShortlist(userEmail);
 
   const ids = sharedIds ?? compare;
   const idsKey = ids.join(",");
@@ -198,33 +203,69 @@ export function BandingkanPage() {
   const colW = "min-w-[230px]";
 
   return (
-    <div className="container-page pb-20 pt-6 sm:pt-8">
-      <PageHead
-        crumb="Bandingkan"
-        eyebrow={`Perbandingan berdampingan · maks. ${MAX_COMPARE} formasi`}
-        title="Bandingkan formasi"
-        desc={`Sandingkan kuota, gaji, syarat, dan dokumen hingga ${MAX_COMPARE} formasi untuk menentukan satu pilihan terbaik sebelum mendaftar di SSCASN.`}
-        actions={
-          items.length > 0 && (
-            <>
-              <button type="button" onClick={copyLink} className={headBtn()}>
-                {copied ? <Check aria-hidden className="size-4 text-success" /> : <Link2 aria-hidden className="size-4" />}
-                {copied ? "Tersalin" : "Salin link"}
-              </button>
-              {!sharedIds && (
-                <button type="button" onClick={clearCompare} className={headBtn("danger")}>
-                  <Trash2 aria-hidden className="size-4" />
-                  Kosongkan
+    <div className={embedded ? "space-y-4" : "container-page space-y-6 pb-24 pt-6 sm:pt-8"}>
+      {(!embedded || items.length > 0) ? (
+        <header
+          className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${
+            embedded ? "px-1" : "border-b border-[#F0F0F3] pb-5"
+          }`}
+        >
+          {!embedded ? (
+            <div>
+              <Breadcrumbs items={[{ label: "Bandingkan" }]} />
+              <h1 className="mt-2 text-[24px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
+                Bandingkan Formasi
+              </h1>
+            </div>
+          ) : (
+            <span className="text-[13px] font-medium text-[#64748B]">
+              <strong className="tabular-nums text-[#0F172A]">{items.length}</strong> / {MAX_COMPARE} formasi dipilih
+            </span>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/cari"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            >
+              <Plus aria-hidden className="size-3.5" />
+              Pilih Formasi
+            </Link>
+            <Link
+              href="/dashboard?tab=tersimpan"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-colors hover:bg-[#F3F5F9]"
+            >
+              Tersimpan
+            </Link>
+            {items.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={copyLink}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-colors hover:bg-[#F3F5F9]"
+                >
+                  {copied ? <Check aria-hidden className="size-3.5 text-emerald-600" /> : <Link2 aria-hidden className="size-3.5" />}
+                  {copied ? "Tersalin" : "Salin link"}
                 </button>
-              )}
-            </>
-          )
-        }
-      />
+                {!sharedIds && (
+                  <button
+                    type="button"
+                    onClick={clearCompare}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-red-50 px-3.5 text-[12.5px] font-medium text-[#DC2626] transition-colors hover:bg-red-100"
+                  >
+                    <Trash2 aria-hidden className="size-3.5" />
+                    Kosongkan
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </header>
+      ) : null}
 
       {/* Indikator slot */}
       {items.length > 0 && (
-        <div className="mt-5 flex items-center gap-3">
+        <div className="flex items-center gap-3 px-0.5">
           <div aria-hidden className="flex w-40 gap-1">
             {Array.from({ length: MAX_COMPARE }, (_, k) => (
               <span key={k} className={`h-1.5 flex-1 rounded-full ${k < items.length ? "bg-[#DC2626]" : "bg-[#E5E5EA]"}`} />
@@ -236,10 +277,10 @@ export function BandingkanPage() {
         </div>
       )}
 
-      <div className="mt-5">
+      <div>
         {loading && (
-          <div className="rounded-[24px] bg-[#F5F5F7] p-3">
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="skeleton h-40 rounded-2xl" />
               ))}
@@ -248,21 +289,29 @@ export function BandingkanPage() {
         )}
 
         {!loading && ready && items.length === 0 && (
-          <EmptyPanel
-            icon={<Scale aria-hidden className="size-5" />}
-            title="Belum ada formasi untuk dibandingkan"
-            desc={`Klik ikon timbangan (Bandingkan) pada 2–${MAX_COMPARE} formasi di hasil pencarian atau halaman detail.`}
-            cta={
-              <Link href="/cari" className={headBtn("dark")}>
-                Pilih formasi
-                <ArrowRight aria-hidden className="size-4" />
+          <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
+            <div className="rounded-2xl bg-white px-6 py-12 text-center">
+              <span className="mx-auto inline-flex size-11 items-center justify-center rounded-2xl bg-[#F5F5F7] text-ink">
+                <Scale aria-hidden className="size-5" />
+              </span>
+              <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.02em] text-ink">
+                Belum ada formasi untuk dibandingkan
+              </h2>
+              <p className="mx-auto mt-1 max-w-md text-[13px] text-muted">
+                Klik ikon timbangan pada 2–{MAX_COMPARE} formasi di hasil pencarian atau halaman detail.
+              </p>
+              <Link
+                href="/cari"
+                className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-xl bg-ink px-4 text-[13px] font-semibold text-white transition-colors hover:bg-ink/85"
+              >
+                Pilih Formasi <ArrowRight aria-hidden className="size-3.5" />
               </Link>
-            }
-          />
+            </div>
+          </section>
         )}
 
         {!loading && items.length > 0 && (
-          <div className="rounded-[24px] bg-[#F5F5F7] p-3">
+          <div className="rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
             <div className="overflow-x-auto rounded-2xl bg-white [scrollbar-width:thin]">
               <table className="w-full border-collapse text-[13px]">
                 <thead>
@@ -270,9 +319,9 @@ export function BandingkanPage() {
                     <th scope="col" className="sticky left-0 z-10 w-40 min-w-[140px] bg-white px-4 py-4 text-left align-bottom text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
                       Aspek
                     </th>
-                    {items.map((f, i) => (
+                    {items.map((f) => (
                       <th key={f.id} scope="col" className={`${colW} border-l border-[#F0F0F3] p-3 text-left font-normal`}>
-                        <div className={`relative h-full rounded-2xl p-3.5 ${i === 0 ? "bg-[#FEF2F2]" : "bg-[#F5F5F7]"}`}>
+                        <div className="relative h-full rounded-2xl bg-[#FAFAFB] p-3.5">
                           <div className="flex items-start justify-between gap-2">
                             <span className="inline-flex size-10 items-center justify-center rounded-xl bg-white">
                               <InstansiLogo nama={f.instansi.nama} logo={f.instansi.logo} singkatan={f.instansi.singkatan} size={26} />
@@ -338,7 +387,10 @@ export function BandingkanPage() {
                     {items.map((f) => (
                       <td key={f.id} className="border-l border-[#F0F0F3] px-4 py-4 align-top">
                         <div className="flex flex-col gap-2">
-                          <Link href={`/formasi/${f.id}`} className={`${headBtn("dark")} justify-center text-[12px]`}>
+                          <Link
+                            href={`/formasi/${f.id}`}
+                            className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-ink px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-ink/85"
+                          >
                             Buka detail
                             <ArrowRight aria-hidden className="size-3.5" />
                           </Link>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Ilustrasi SKB CAT Lintas Rumpun">
+  <rect width="64" height="64" rx="18" fill="#FFFBEB"/>
+  <!-- 4 Rumpun tiles -->
+  <rect x="14" y="14" width="16" height="16" rx="5" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="34" y="14" width="16" height="16" rx="5" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="14" y="34" width="16" height="16" rx="5" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="34" y="34" width="16" height="16" rx="5" fill="#0F172A"/>
+  <!-- Inner marks -->
+  <circle cx="22" cy="22" r="3.5" fill="#D97706"/>
+  <rect x="39" y="19" width="6" height="6" rx="1.5" fill="#0F172A" opacity="0.25"/>
+  <rect x="19" y="39" width="6" height="6" rx="1.5" fill="#0F172A" opacity="0.25"/>
+  <path d="M39 42L41.5 44.5L46 39.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

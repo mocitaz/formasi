@@ -8,9 +8,9 @@ import { MAX_COMPARE, useShortlist } from "@/lib/shortlist";
 /** Floating dock di bawah layar saat pelamar memilih 1–4 formasi untuk dibandingkan. */
 export function CompareDock() {
   const pathname = usePathname();
-  const { ready, compare, clearCompare } = useShortlist();
+  const { ready, isLoggedIn, compare, clearCompare } = useShortlist();
 
-  if (!ready || compare.length === 0 || pathname === "/bandingkan") return null;
+  if (!ready || !isLoggedIn || compare.length === 0 || pathname === "/bandingkan" || pathname === "/dashboard") return null;
 
   const isFormasiDetail = pathname.startsWith("/formasi/");
   const canCompare = compare.length >= 2;
@@ -38,7 +38,7 @@ export function CompareDock() {
 
         <div className="flex shrink-0 items-center gap-1.5">
           <Link
-            href="/bandingkan"
+            href="/dashboard?tab=bandingkan"
             className={`inline-flex h-8 items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold transition-all duration-150 ${
               canCompare
                 ? "bg-[#DC2626] text-white hover:bg-[#B91C1C]"

@@ -3,6 +3,7 @@ import { SELEKSI_LABEL } from "@/lib/site";
 import Link from "next/link";
 import { ChevronRight, GraduationCap, Layers } from "lucide-react";
 import { JurusanDirectory, type DirRow } from "@/components/JurusanDirectory";
+import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { BannerLinks, PageBanner } from "@/components/PageBanner";
 import { Breadcrumbs, EmptyData } from "@/components/ui";
 import { getDataset, sumKuota } from "@/lib/data";
@@ -46,16 +47,13 @@ export default async function JurusanIndex() {
   }
 
   return (
-    <div className="container-page pb-20 pt-5 sm:pt-6">
+    <div className="bg-white">
       <PageBanner
+        fullBleed
+        hidePortrait
         eyebrow={<Breadcrumbs items={[{ label: "Jurusan" }]} />}
-        title={
-          <>
-            {num(ds.prodi.length)} jurusan,
-            <br className="hidden sm:block" /> dipisah persis sesuai ijazah.
-          </>
-        }
-        desc="Setiap program studi dipisah 1-to-1 sesuai teks resmi SSCASN BKN, supaya kamu tidak salah pilih dan gugur di seleksi administrasi."
+        title={`Direktori ${num(ds.prodi.length)} Jurusan.`}
+        desc="Dipisah 1-to-1 persis sesuai teks resmi SSCASN BKN agar aman dari TMS administrasi."
         card={{
           icon: <GraduationCap aria-hidden className="size-5" />,
           iconClass: "bg-emerald-500",
@@ -94,7 +92,7 @@ export default async function JurusanIndex() {
         }
       >
         {ds.wildcard.length > 0 && (
-          <BannerLinks label="Terbuka semua jurusan:">
+          <BannerLinks label="Semua jurusan:">
             {ds.wildcard.map((w) => (
               <Link key={w.jenjang} href={`/jurusan/${wildcardSlug(w.jenjang)}`} className="group font-semibold text-ink transition-colors hover:text-[#DC2626]">
                 {jenjangLabel(w.jenjang)} <span className="font-normal text-muted tabular-nums group-hover:text-[#DC2626]/70">{num(w.totalKuota)}</span>
@@ -104,11 +102,13 @@ export default async function JurusanIndex() {
         )}
       </PageBanner>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
+      <div className="container-page space-y-6 pb-24 pt-6">
+        <FormasiHubTabs active="jurusan" />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
         <JurusanDirectory rows={rows} jenjangKuota={jenjangKuota} />
 
         <aside className="min-w-0">
-          <div className="rounded-[24px] bg-[#F5F5F7] p-3 lg:sticky lg:top-20">
+          <div className="rounded-[26px] bg-[#F5F5F7] p-4 lg:sticky lg:top-20">
             <div className="flex items-baseline justify-between px-2 pb-1 pt-1">
               <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Kuota terbanyak</h2>
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Top {top.length}</span>
@@ -143,6 +143,7 @@ export default async function JurusanIndex() {
             </Link>
           </div>
         </aside>
+      </div>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { ArrowUpRight, Building2, Clock, RefreshCw } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { Breadcrumbs } from "@/components/ui";
@@ -37,18 +38,13 @@ export default async function InstansiDirectoryPage() {
   const released = ds.instansi.length;
 
   return (
-    <div className="container-page pb-20 pt-5 sm:pt-6">
+    <div className="bg-white">
       <PageBanner
+        fullBleed
+        hidePortrait
         eyebrow={<Breadcrumbs items={[{ label: "Instansi" }]} />}
-        title={
-          <>
-            {num(released)} dari {TOTAL_INSTANSI_TARGET} instansi
-            <br className="hidden sm:block" /> sudah buka formasi.
-          </>
-        }
-        desc={`Daftar instansi ${SELEKSI_LABEL} lengkap dengan kuota, jabatan, prodi, kisaran gaji, dan portal resminya. ${
-          upcoming.length ? `${num(upcoming.length)} instansi lain masih menunggu update BKN.` : ""
-        }`}
+        title={`${num(released)} Instansi Aktif 2026.`}
+        desc={`Dari ${TOTAL_INSTANSI_TARGET} instansi target, lengkap dengan kuota, jabatan, kisaran gaji, dan portal resmi.`}
         card={{
           icon: <Building2 aria-hidden className="size-5" />,
           iconClass: "bg-emerald-500",
@@ -77,7 +73,7 @@ export default async function InstansiDirectoryPage() {
           </>
         }
       >
-        <div className="mt-5 max-w-md">
+        <div className="mt-4 max-w-md">
           <div className="flex items-baseline justify-between text-[12px] text-ink/60">
             <span>
               <span className="font-semibold text-ink tabular-nums">{num(released)}</span> sudah rilis
@@ -88,16 +84,18 @@ export default async function InstansiDirectoryPage() {
           </div>
           <div aria-hidden className="mt-2 flex gap-[3px]">
             {Array.from({ length: TOTAL_INSTANSI_TARGET }, (_, k) => (
-              <span key={k} className={`h-6 flex-1 rounded-full ${k < released ? "bg-ink" : "bg-white/80 ring-1 ring-inset ring-ink/10"}`} />
+              <span key={k} className={`h-5 flex-1 rounded-full ${k < released ? "bg-ink" : "bg-white/80 ring-1 ring-inset ring-ink/10"}`} />
             ))}
           </div>
         </div>
       </PageBanner>
 
+      <div className="container-page space-y-6 pb-24 pt-6">
+        <FormasiHubTabs active="instansi" />
       {/* Daftar instansi aktif */}
-      <section className="mt-6 rounded-[24px] bg-[#F5F5F7] p-3">
-        <div className="flex items-baseline justify-between px-2 pb-2.5 pt-1">
-          <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Sudah merilis formasi</h2>
+      <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
+        <div className="flex items-baseline justify-between pb-3.5">
+          <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Sudah merilis formasi</h2>
           <span className="text-[12px] text-muted">Urut kuota terbanyak</span>
         </div>
         <div className="overflow-hidden rounded-2xl bg-white">
@@ -163,12 +161,12 @@ export default async function InstansiDirectoryPage() {
       </section>
 
       {upcoming.length > 0 && (
-        <section className="mt-6 rounded-[24px] bg-[#F5F5F7] p-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 px-2 pb-2.5 pt-1">
-            <h2 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">Menunggu update BKN</h2>
+        <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3.5">
+            <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Menunggu update BKN</h2>
             <span className="text-[12px] text-muted">Muncul otomatis maks. 1 jam setelah dirilis</span>
           </div>
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {upcoming.map((u) => (
               <li key={u.slug} className="flex items-center gap-3 rounded-2xl bg-white px-3.5 py-3">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">
@@ -187,6 +185,7 @@ export default async function InstansiDirectoryPage() {
           </ul>
         </section>
       )}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,77 @@
+import crypto from "node:crypto";
+import { NextResponse } from "next/server";
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { createSession, hashPassword } from "@/lib/auth/session";
+import { checkRateLimit } from "@/lib/cache/store";
+import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
+
+const RegisterSchema = z.object({
+  name: z.string().trim().min(2, "Nama minimal 2 karakter").max(80),
+  email: z.string().trim().email("Format email tidak valid").toLowerCase(),
+  password: z.string().min(6, "Password minimal 6 karakter").max(128),
+});
+
+export async function POST(req: Request) {
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Payload JSON tidak valid." }, { status: 400 });
+  }
+
+  const parsed = RegisterSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data tidak valid." }, { status: 400 });
+  }
+
+  const { name, email, password } = parsed.data;
+  const rl = checkRateLimit(`register:${email}`, 10, 600);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak percobaan pendaftaran. Coba lagi nanti." }, { status: 429 });
+  }
+  const passwordHash = await hashPassword(password);
+
+  if (!isDbConfigured()) {
+    const runtime = await readRuntimeStore();
+    if (runtime.users.some((u) => u.email.toLowerCase() === email)) {
+      return NextResponse.json({ error: "Email sudah terdaftar. Silakan masuk." }, { status: 409 });
+    }
+    const created: ManagedUser = {
+      id: `usr-${crypto.randomBytes(4).toString("hex")}`,
+      name,
+      email,
+      passwordHash,
+      role: "USER",
+      status: "ACTIVE",
+      jalurKebutuhan: "UMUM",
+      targetInstansiSlug: null,
+      targetInstansiNama: null,
+      activeTier: "FREE",
+      attemptsCount: 0,
+      createdAt: new Date().toISOString(),
+    };
+    runtime.users.unshift(created);
+    await writeRuntimeStore(runtime);
+    await createSession(created.id);
+    return NextResponse.json(
+      { user: { id: created.id, email: created.email, name: created.name, role: created.role } },
+      { status: 201 },
+    );
+  }
+
+  const db = getDb();
+  const existing = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, email)).limit(1);
+  if (existing.length > 0) {
+    return NextResponse.json({ error: "Email sudah terdaftar. Silakan masuk." }, { status: 409 });
+  }
+
+  const [created] = await db
+    .insert(schema.users)
+    .values({ name, email, passwordHash })
+    .returning({ id: schema.users.id, email: schema.users.email, name: schema.users.name, role: schema.users.role });
+
+  await createSession(created.id);
+  return NextResponse.json({ user: created }, { status: 201 });
+}

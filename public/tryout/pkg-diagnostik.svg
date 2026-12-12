@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Ilustrasi Paket Diagnostik">
+  <rect width="64" height="64" rx="18" fill="#ECFDF5"/>
+  <rect x="14" y="13" width="36" height="38" rx="8" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+  <path d="M22 25L25.5 28.5L32 21.5" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="35" y="23.5" width="9" height="3" rx="1.5" fill="#0F172A" opacity="0.2"/>
+  <path d="M22 36L25.5 39.5L32 32.5" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="35" y="34.5" width="9" height="3" rx="1.5" fill="#0F172A" opacity="0.2"/>
+  <circle cx="48" cy="48" r="9" fill="#059669"/>
+  <path d="M44.5 48H51.5M48 44.5V51.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -3,8 +3,8 @@ import { Breadcrumbs } from "@/components/ui";
 import { CONTACT_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Tentang Formasi & permintaan koreksi",
-  description: "Formasi adalah situs independen yang menyalin data publik formasi CASN dari SSCASN BKN agar mudah dicari.",
+  title: "Tentang Portal CPNS & permintaan koreksi",
+  description: "Portal CPNS (portalcpns.com) adalah platform belajar independen yang merapikan data publik formasi CASN agar mudah dicari.",
   alternates: { canonical: "/tentang" },
 };
 
@@ -12,10 +12,10 @@ export default function TentangPage() {
   return (
     <div className="container-page max-w-3xl py-6">
       <Breadcrumbs items={[{ label: "Tentang" }]} />
-      <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">Tentang Formasi</h1>
+      <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">Tentang Portal CPNS</h1>
       <div className="mt-4 space-y-4 text-base leading-relaxed text-ink">
         <p>
-          Formasi adalah situs independen, <strong>bukan milik BKN</strong> atau instansi pemerintah mana pun. Kami menyalin data publik daftar formasi
+          Portal CPNS (portalcpns.com) adalah situs independen, <strong>bukan milik BKN</strong> atau instansi pemerintah mana pun. Kami menyalin data publik daftar formasi
           dari{" "}
           <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="text-primary underline underline-offset-2" rel="noopener">
             SSCASN BKN

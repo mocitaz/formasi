@@ -2,10 +2,47 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-const SAVED_KEY = "formasi:saved:v1";
-const COMPARE_KEY = "formasi:compare:v1";
+const SAVED_PREFIX = "formasi:saved:v1";
+const COMPARE_PREFIX = "formasi:compare:v1";
 const EVENT = "formasi:shortlist-change";
 export const MAX_COMPARE = 4;
+
+// Shared auth cache agar 50+ kartu formasi hanya memicu 1 kali request /api/auth/me
+let cachedEmail: string | null | undefined = undefined;
+let authPromise: Promise<string | null> | null = null;
+
+async function resolveCurrentUserEmail(): Promise<string | null> {
+  if (cachedEmail !== undefined) return cachedEmail;
+  if (!authPromise) {
+    authPromise = fetch("/api/auth/me", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const email = typeof data?.user?.email === "string" ? data.user.email.toLowerCase() : null;
+        cachedEmail = email;
+        return email;
+      })
+      .catch(() => {
+        cachedEmail = null;
+        return null;
+      })
+      .finally(() => {
+        authPromise = null;
+      });
+  }
+  return authPromise;
+}
+
+/** Panggil saat login/logout agar cache shortlist segera sinkron. */
+export function invalidateShortlistAuth(nextEmail?: string | null) {
+  cachedEmail = nextEmail === undefined ? undefined : nextEmail ? nextEmail.toLowerCase() : null;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(EVENT));
+  }
+}
+
+function keyFor(prefix: string, email: string) {
+  return `${prefix}:${email}`;
+}
 
 function readList(key: string): string[] {
   if (typeof window === "undefined") return [];
@@ -28,65 +65,136 @@ function writeList(key: string, list: string[]) {
   }
 }
 
-export function useShortlist() {
+export function useShortlist(overrideEmail?: string | null) {
+  const normalizedOverride = overrideEmail ? overrideEmail.toLowerCase() : undefined;
+  const [userEmail, setUserEmail] = useState<string | null>(normalizedOverride ?? cachedEmail ?? null);
+  const [authReady, setAuthReady] = useState<boolean>(normalizedOverride !== undefined || cachedEmail !== undefined);
   const [saved, setSaved] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
 
-  const sync = useCallback(() => {
-    setSaved(readList(SAVED_KEY));
-    setCompare(readList(COMPARE_KEY));
-    setReady(true);
-  }, []);
+  const sync = useCallback(
+    (email: string | null) => {
+      if (!email) {
+        setSaved([]);
+        setCompare([]);
+        setReady(true);
+        return;
+      }
+      setSaved(readList(keyFor(SAVED_PREFIX, email)));
+      setCompare(readList(keyFor(COMPARE_PREFIX, email)));
+      setReady(true);
+    },
+    [],
+  );
 
   useEffect(() => {
-    sync();
-    window.addEventListener(EVENT, sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener(EVENT, sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, [sync]);
-
-  const toggleSaved = useCallback((id: string) => {
-    const cur = readList(SAVED_KEY);
-    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [id, ...cur];
-    writeList(SAVED_KEY, next);
-  }, []);
-
-  const addManySaved = useCallback((ids: string[]) => {
-    const cur = readList(SAVED_KEY);
-    const next = [...new Set([...ids, ...cur])];
-    writeList(SAVED_KEY, next);
-  }, []);
-
-  const removeManySaved = useCallback((ids: string[]) => {
-    const drop = new Set(ids);
-    const cur = readList(SAVED_KEY);
-    writeList(
-      SAVED_KEY,
-      cur.filter((x) => !drop.has(x)),
-    );
-  }, []);
-
-  const clearSaved = useCallback(() => writeList(SAVED_KEY, []), []);
-
-  const toggleCompare = useCallback((id: string): "added" | "removed" | "full" => {
-    const cur = readList(COMPARE_KEY);
-    if (cur.includes(id)) {
-      writeList(COMPARE_KEY, cur.filter((x) => x !== id));
-      return "removed";
+    let active = true;
+    if (normalizedOverride) {
+      cachedEmail = normalizedOverride;
+      setUserEmail(normalizedOverride);
+      setAuthReady(true);
+      sync(normalizedOverride);
+    } else {
+      resolveCurrentUserEmail().then((email) => {
+        if (!active) return;
+        setUserEmail(email);
+        setAuthReady(true);
+        sync(email);
+      });
     }
-    if (cur.length >= MAX_COMPARE) return "full";
-    writeList(COMPARE_KEY, [...cur, id]);
-    return "added";
-  }, []);
 
-  const clearCompare = useCallback(() => writeList(COMPARE_KEY, []), []);
+    const onChange = () => {
+      const email = normalizedOverride ?? cachedEmail ?? null;
+      setUserEmail(email);
+      sync(email);
+    };
+
+    window.addEventListener(EVENT, onChange);
+    window.addEventListener("storage", onChange);
+    return () => {
+      active = false;
+      window.removeEventListener(EVENT, onChange);
+      window.removeEventListener("storage", onChange);
+    };
+  }, [normalizedOverride, sync]);
+
+  const toggleSaved = useCallback(
+    (id: string): "added" | "removed" | "auth_required" => {
+      const email = normalizedOverride ?? cachedEmail ?? userEmail;
+      if (!email) return "auth_required";
+      const k = keyFor(SAVED_PREFIX, email);
+      const cur = readList(k);
+      const exists = cur.includes(id);
+      const next = exists ? cur.filter((x) => x !== id) : [id, ...cur];
+      writeList(k, next);
+      return exists ? "removed" : "added";
+    },
+    [normalizedOverride, userEmail],
+  );
+
+  const addManySaved = useCallback(
+    (ids: string[]) => {
+      const email = normalizedOverride ?? cachedEmail ?? userEmail;
+      if (!email) return;
+      const k = keyFor(SAVED_PREFIX, email);
+      const cur = readList(k);
+      writeList(k, [...new Set([...ids, ...cur])]);
+    },
+    [normalizedOverride, userEmail],
+  );
+
+  const removeManySaved = useCallback(
+    (ids: string[]) => {
+      const email = normalizedOverride ?? cachedEmail ?? userEmail;
+      if (!email) return;
+      const drop = new Set(ids);
+      const k = keyFor(SAVED_PREFIX, email);
+      const cur = readList(k);
+      writeList(
+        k,
+        cur.filter((x) => !drop.has(x)),
+      );
+    },
+    [normalizedOverride, userEmail],
+  );
+
+  const clearSaved = useCallback(() => {
+    const email = normalizedOverride ?? cachedEmail ?? userEmail;
+    if (!email) return;
+    writeList(keyFor(SAVED_PREFIX, email), []);
+  }, [normalizedOverride, userEmail]);
+
+  const toggleCompare = useCallback(
+    (id: string): "added" | "removed" | "full" | "auth_required" => {
+      const email = normalizedOverride ?? cachedEmail ?? userEmail;
+      if (!email) return "auth_required";
+      const k = keyFor(COMPARE_PREFIX, email);
+      const cur = readList(k);
+      if (cur.includes(id)) {
+        writeList(
+          k,
+          cur.filter((x) => x !== id),
+        );
+        return "removed";
+      }
+      if (cur.length >= MAX_COMPARE) return "full";
+      writeList(k, [...cur, id]);
+      return "added";
+    },
+    [normalizedOverride, userEmail],
+  );
+
+  const clearCompare = useCallback(() => {
+    const email = normalizedOverride ?? cachedEmail ?? userEmail;
+    if (!email) return;
+    writeList(keyFor(COMPARE_PREFIX, email), []);
+  }, [normalizedOverride, userEmail]);
 
   return {
-    ready,
+    ready: ready && authReady,
+    isLoggedIn: Boolean(userEmail),
+    userEmail,
     saved,
     compare,
     isSaved: (id: string) => saved.includes(id),

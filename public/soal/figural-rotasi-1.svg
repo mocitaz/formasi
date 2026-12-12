@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" fill="none">
+  <rect width="640" height="150" rx="16" fill="#FAFAFB"/>
+  <!-- Box 1 -->
+  <rect x="20" y="25" width="100" height="100" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="70" cy="75" r="28" stroke="#0F172A" stroke-width="2"/>
+  <path d="M70 47 L70 75 L98 75 A28 28 0 0 0 70 47 Z" fill="#DC2626"/>
+  <circle cx="44" cy="49" r="5" fill="#0F172A"/>
+  <text x="70" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">(1)</text>
+  <!-- Arrow -->
+  <path d="M132 75 H150 M145 70 L151 75 L145 80" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Box 2 (rotated 90 CW) -->
+  <rect x="164" y="25" width="100" height="100" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="214" cy="75" r="28" stroke="#0F172A" stroke-width="2"/>
+  <path d="M242 75 L214 75 L214 103 A28 28 0 0 0 242 75 Z" fill="#DC2626"/>
+  <circle cx="240" cy="49" r="5" fill="#0F172A"/>
+  <text x="214" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">(2)</text>
+  <!-- Arrow -->
+  <path d="M276 75 H294 M289 70 L295 75 L289 80" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Box 3 (rotated 180 CW) -->
+  <rect x="308" y="25" width="100" height="100" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <circle cx="358" cy="75" r="28" stroke="#0F172A" stroke-width="2"/>
+  <path d="M358 103 L358 75 L330 75 A28 28 0 0 0 358 103 Z" fill="#DC2626"/>
+  <circle cx="384" cy="101" r="5" fill="#0F172A"/>
+  <text x="358" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#64748B">(3)</text>
+  <!-- Arrow -->
+  <path d="M420 75 H438 M433 70 L439 75 L433 80" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Box 4 (?) -->
+  <rect x="452" y="25" width="100" height="100" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="502" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-size="36" font-weight="700" fill="#DC2626">?</text>
+  <text x="502" y="142" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#DC2626">(4)</text>
+</svg>

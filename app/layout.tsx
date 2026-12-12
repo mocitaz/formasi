@@ -1,41 +1,106 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { CompareDock } from "@/components/CompareDock";
+import { SiteChrome } from "@/components/SiteChrome";
+import { JsonLd } from "@/components/ui";
 import { SITE_NAME, SITE_URL, SELEKSI_LABEL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
-  description:
-    `Cari formasi ${SELEKSI_LABEL} langsung dari jurusan, jabatan, instansi, atau lokasi. Data SSCASN BKN diperbarui tiap jam. Situs independen, bukan milik BKN.`,
+  title: {
+    default: `${SITE_NAME} — Simulasi CAT, Jadwal & Formasi CPNS 2026`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: `Cari formasi ${SELEKSI_LABEL} per jurusan & instansi, pantau 27 tahapan jadwal CPNS 2026, unduh PDF surat edaran 23 instansi, dan latihan simulasi CAT SKD & SKB 2026 gratis di ${SITE_NAME}.`,
+  keywords: [
+    "CPNS 2026",
+    "formasi CPNS 2026",
+    "jadwal CPNS 2026",
+    "tryout CPNS 2026",
+    "simulasi CAT CPNS 2026",
+    "latihan soal SKD CPNS 2026",
+    "passing grade SKD 2026",
+    "surat edaran CPNS 2026",
+    "lowongan CPNS 2026",
+    "SKB CPNS 2026",
+    "Portal CPNS",
+  ],
   applicationName: SITE_NAME,
-  openGraph: { type: "website", siteName: SITE_NAME, locale: "id_ID" },
-  twitter: { card: "summary_large_image" },
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "id_ID",
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
   alternates: { canonical: "/" },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
+const GLOBAL_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
+      description:
+        "Platform belajar independen untuk pencarian formasi CPNS 2026, jadwal seleksi, rangkuman surat edaran instansi, dan simulasi CAT SKD/SKB.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: "id-ID",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${SITE_URL}/cari?q={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="id" data-scroll-behavior="smooth" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="min-h-dvh flex flex-col antialiased">
+        <JsonLd data={GLOBAL_JSON_LD} />
         <a
           href="#konten"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-white"
         >
           Lewati ke konten
         </a>
-        <Header />
-        <main id="konten" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <CompareDock />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

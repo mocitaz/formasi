@@ -1,0 +1,568 @@
+{
+  "questions": [
+    {
+      "id": "skd-twk-001",
+      "examType": "SKD",
+      "category": "TWK",
+      "subTopic": "Pilar Negara",
+      "difficulty": "MEDIUM",
+      "stem": "Dalam sistem ketatanegaraan Indonesia pasca-amandemen UUD NRI Tahun 1945, lembaga negara yang berwenang memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD 1945 adalah...",
+      "options": [
+        { "key": "A", "text": "Mahkamah Agung", "score": 0 },
+        { "key": "B", "text": "Mahkamah Konstitusi", "score": 5 },
+        { "key": "C", "text": "Komisi Yudisial", "score": 0 },
+        { "key": "D", "text": "Majelis Permusyawaratan Rakyat", "score": 0 },
+        { "key": "E", "text": "Dewan Perwakilan Rakyat", "score": 0 }
+      ],
+      "explanation": "Berdasarkan **Pasal 24C ayat (1) UUD NRI Tahun 1945**, Mahkamah Konstitusi berwenang mengadili pada tingkat pertama dan terakhir yang putusannya bersifat final untuk menguji UU terhadap UUD, memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD, memutus pembubaran partai politik, dan memutus perselisihan hasil pemilu.",
+      "quickTip": "Ingat 4 kewenangan MK (PU-SK-PP-PH): Pengujian UU, Sengketa Kewenangan Lembaga Negara, Pembubaran Parpol, Perselisihan Hasil Pemilu.",
+      "reference": "UUD NRI Tahun 1945 Pasal 24C ayat (1)",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-twk-002",
+      "examType": "SKD",
+      "category": "TWK",
+      "subTopic": "Integritas",
+      "difficulty": "HOTS",
+      "stem": "Seorang ASN pengelola pengadaan barang ditawari hadiah tiket liburan oleh rekanan vendor setelah proses tender selesai dan dimenangkan secara sah oleh vendor tersebut. Sikap yang paling mencerminkan nilai integritas sesuai peraturan perundang-undangan adalah...",
+      "options": [
+        { "key": "A", "text": "Menerima karena proses tender sudah selesai dan tidak memengaruhi keputusan", "score": 0 },
+        { "key": "B", "text": "Menerima lalu membagikannya kepada seluruh staf kantor agar adil", "score": 0 },
+        { "key": "C", "text": "Menolak secara tegas dan melaporkan upaya pemberian gratifikasi tersebut melalui saluran pelaporan resmi (UPG/KPK)", "score": 5 },
+        { "key": "D", "text": "Menolak secara halus tanpa perlu mencatat atau melaporkannya agar hubungan kerja tetap baik", "score": 0 },
+        { "key": "E", "text": "Meminta vendor menggantinya dalam bentuk donasi acara kantor", "score": 0 }
+      ],
+      "explanation": "Pemberian hadiah yang berhubungan dengan jabatan dan berlawanan dengan kewajiban atau tugas ASN merupakan **gratifikasi yang dianggap suap**. Menolak secara tegas dan melaporkannya ke Unit Pengendalian Gratifikasi (UPG) atau KPK menunjukkan integritas aktif dan kepatuhan hukum.",
+      "quickTip": "Hadiah dari vendor (baik sebelum maupun sesudah tender) tetap termasuk konflik kepentingan/gratifikasi — wajib ditolak & dilaporkan.",
+      "reference": "UU No. 20 Tahun 2001 Pasal 12B tentang Pemberantasan Tindak Pidana Korupsi",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-twk-003",
+      "examType": "SKD",
+      "category": "TWK",
+      "subTopic": "Nasionalisme",
+      "difficulty": "MEDIUM",
+      "stem": "Sumpah Pemuda tanggal 28 Oktober 1928 merupakan tonggak penting pembentukan identitas kebangsaan Indonesia. Makna utama ikrar ketiga Sumpah Pemuda adalah...",
+      "options": [
+        { "key": "A", "text": "Menghapus seluruh bahasa daerah agar digantikan satu bahasa tunggal", "score": 0 },
+        { "key": "B", "text": "Menjunjung tinggi bahasa persatuan, bahasa Indonesia, tanpa menghilangkan kekayaan bahasa daerah", "score": 5 },
+        { "key": "C", "text": "Mewajibkan seluruh sekolah kolonial mengajar dalam bahasa Melayu klasik", "score": 0 },
+        { "key": "D", "text": "Menyatukan seluruh organisasi pemuda daerah menjadi satu partai politik", "score": 0 },
+        { "key": "E", "text": "Menetapkan bahasa Indonesia sebagai satu-satunya bahasa pergaulan di rumah tangga", "score": 0 }
+      ],
+      "explanation": "Ikrar ketiga berbunyi *\"Kami putra dan putri Indonesia menjunjung bahasa persatuan, bahasa Indonesia.\"* Pilihan kata **menjunjung** (bukan *berbahasa satu*) secara sadar menghormati keberagaman bahasa daerah sebagai kekayaan budaya nasional.",
+      "quickTip": "Perhatikan diksi resmi Sumpah Pemuda: bertumpah darah satu, berbangsa satu, dan **menjunjung** bahasa persatuan.",
+      "reference": "Kongres Pemuda II, 28 Oktober 1928 & Pasal 36 UUD 1945",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-twk-004",
+      "examType": "SKD",
+      "category": "TWK",
+      "subTopic": "Bela Negara",
+      "difficulty": "MEDIUM",
+      "stem": "Di era disrupsi digital, bentuk implementasi bela negara yang paling relevan bagi seorang ASN pengelola layanan publik adalah...",
+      "options": [
+        { "key": "A", "text": "Mengikuti wajib militer penuh waktu meninggalkan tugas pelayanan", "score": 0 },
+        { "key": "B", "text": "Menjaga keamanan data negara, melawan hoaks, dan memberikan layanan publik yang profesional serta akuntabel", "score": 5 },
+        { "key": "C", "text": "Membatasi seluruh akses informasi publik agar tidak bocor ke luar negeri", "score": 0 },
+        { "key": "D", "text": "Mempromosikan produk luar negeri yang lebih murah untuk efisiensi anggaran", "score": 0 },
+        { "key": "E", "text": "Menghindari penggunaan sistem digital karena rawan serangan siber", "score": 0 }
+      ],
+      "explanation": "Bela negara tidak hanya bersifat fisik/militer, melainkan juga **pengabdian sesuai profesi** (Pasal 9 ayat (2) UU No. 3 Tahun 2002). Bagi ASN, menjaga kedaulatan data, menangkal disinformasi, dan melayani masyarakat dengan akuntabel adalah wujud nyata bela negara.",
+      "quickTip": "Bela negara ASN = pengabdian sesuai profesi + literasi digital + kesadaran berbangsa.",
+      "reference": "UU No. 3 Tahun 2002 tentang Pertahanan Negara Pasal 9",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-twk-005",
+      "examType": "SKD",
+      "category": "TWK",
+      "subTopic": "Bahasa Negara",
+      "difficulty": "MEDIUM",
+      "stem": "Manakah di antara kalimat berikut yang merupakan **kalimat efektif** sesuai kaidah EYD V?",
+      "options": [
+        { "key": "A", "text": "Bagi seluruh peserta seleksi CPNS diharapkan hadir tepat waktu di lokasi ujian.", "score": 0 },
+        { "key": "B", "text": "Para hadirin sekalian dimohon berdiri untuk menyanyikan lagu kebangsaan.", "score": 0 },
+        { "key": "C", "text": "Seluruh peserta seleksi CPNS diharapkan hadir tepat waktu di lokasi ujian.", "score": 5 },
+        { "key": "D", "text": "Meskipun hujan turun dengan sangat deras sekali, namun upacara tetap berlangsung.", "score": 0 },
+        { "key": "E", "text": "Dalam rapat tersebut membahas tentang strategi peningkatan kualitas layanan publik.", "score": 0 }
+      ],
+      "explanation": "Kalimat C memiliki struktur **Subjek (Seluruh peserta seleksi CPNS) + Predikat (diharapkan hadir) + Keterangan** yang jelas dan hemat kata.\n- Opsi A & E tidak bersubjek karena diawali preposisi (*Bagi*, *Dalam*).\n- Opsi B pleonasme (*Para hadirin sekalian*).\n- Opsi D pemborosan kata (*sangat ... sekali*) dan konjungsi ganda (*Meskipun ... namun*).",
+      "quickTip": "Cek cepat kalimat efektif: hindari preposisi di awal subjek (*Bagi/Dalam/Untuk*) dan hindari konjungsi ganda (*Meskipun... namun*).",
+      "reference": "EYD Edisi V (Kemendikbudristek)",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-001",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Numerik — Berhitung & Pecahan",
+      "difficulty": "MEDIUM",
+      "stem": "Hitunglah nilai dari ekspresi berikut:\n$$\\frac{3}{4} \\times 2{,}4 + \\sqrt{2{,}25} - \\frac{3}{10}$$",
+      "options": [
+        { "key": "A", "text": "$2{,}5$", "score": 0 },
+        { "key": "B", "text": "$3{,}0$", "score": 5 },
+        { "key": "C", "text": "$3{,}2$", "score": 0 },
+        { "key": "D", "text": "$3{,}5$", "score": 0 },
+        { "key": "E", "text": "$2{,}8$", "score": 0 }
+      ],
+      "explanation": "Kita selesaikan tiap suku terlebih dahulu:\n1. $\\frac{3}{4} \\times 2{,}4 = 3 \\times 0{,}6 = 1{,}8$\n2. $\\sqrt{2{,}25} = 1{,}5$ (karena $15^2 = 225$)\n3. $\\frac{3}{10} = 0{,}3$\n\nSehingga totalnya:\n$$1{,}8 + 1{,}5 - 0{,}3 = 3{,}3 - 0{,}3 = 3{,}0$$",
+      "quickTip": "Ubah semua ke desimal 1 angka di belakang koma: $1{,}8 + 1{,}5 - 0{,}3 = 3{,}0$ (selesai < 15 detik).",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-002",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Numerik — Perbandingan Kuantitatif",
+      "difficulty": "HOTS",
+      "stem": "Diketahui $x > 0$ dan $y > 0$ dengan $x^2 - y^2 = 48$ serta $x + y = 12$.\nJika $P = x$ dan $Q = 2y$, maka hubungan antara $P$ dan $Q$ adalah...",
+      "options": [
+        { "key": "A", "text": "$P > Q$", "score": 0 },
+        { "key": "B", "text": "$P < Q$", "score": 0 },
+        { "key": "C", "text": "$P = Q$", "score": 5 },
+        { "key": "D", "text": "$P = 2Q$", "score": 0 },
+        { "key": "E", "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan", "score": 0 }
+      ],
+      "explanation": "Gunakan identitas selisih kuadrat $x^2 - y^2 = (x + y)(x - y)$:\n$$12(x - y) = 48 \\implies x - y = 4$$\nEliminasi dengan $x + y = 12$:\n$$2x = 16 \\implies x = 8, \\quad y = 4$$\nMaka $P = x = 8$ dan $Q = 2y = 2(4) = 8$. Jadi **$P = Q$**.",
+      "quickTip": "Selalu ingat $a^2 - b^2 = (a+b)(a-b)$! Begitu dapat $x-y=4$ dan $x+y=12$, langsung dapat $x = \\frac{12+4}{2} = 8$ dan $y = 4$.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-003",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Numerik — Deret Angka",
+      "difficulty": "MEDIUM",
+      "stem": "Tentukan dua bilangan berikutnya dari pola deret berikut:\n$$3, \\; 5, \\; 9, \\; 15, \\; 23, \\; 33, \\; \\dots, \\; \\dots$$",
+      "options": [
+        { "key": "A", "text": "$43, \\; 55$", "score": 0 },
+        { "key": "B", "text": "$45, \\; 59$", "score": 5 },
+        { "key": "C", "text": "$44, \\; 57$", "score": 0 },
+        { "key": "D", "text": "$45, \\; 57$", "score": 0 },
+        { "key": "E", "text": "$46, \\; 60$", "score": 0 }
+      ],
+      "explanation": "Perhatikan selisih antar suku berurutan:\n$+2, \\; +4, \\; +6, \\; +8, \\; +10$\nSelisihnya membentuk bilangan genap berurutan (bertambah $+2$ tiap langkah), sehingga dua selisih berikutnya adalah $+12$ dan $+14$:\n- $33 + 12 = 45$\n- $45 + 14 = 59$",
+      "quickTip": "Cek selisih tingkat pertama dulu: $+2, +4, +6, +8, +10 \\to +12, +14$.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-004",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Verbal — Silogisme",
+      "difficulty": "MEDIUM",
+      "stem": "Semua peserta yang lolos SKD mengikuti tes SKB.\nSebagian pelamar dari instansi X tidak mengikuti tes SKB.\nKesimpulan yang paling tepat adalah...",
+      "options": [
+        { "key": "A", "text": "Semua pelamar dari instansi X tidak lolos SKD", "score": 0 },
+        { "key": "B", "text": "Sebagian pelamar dari instansi X tidak lolos SKD", "score": 5 },
+        { "key": "C", "text": "Sebagian pelamar dari instansi X lolos SKD dan mengikuti SKB", "score": 0 },
+        { "key": "D", "text": "Tidak ada pelamar dari instansi X yang lolos SKD", "score": 0 },
+        { "key": "E", "text": "Semua yang mengikuti SKB adalah pelamar instansi X", "score": 0 }
+      ],
+      "explanation": "Premis 1: $P \\to Q$ (Lolos SKD $\\to$ Ikut SKB).\nPremis 2: Sebagian instansi X adalah $\\sim Q$ (Tidak ikut SKB).\nDengan **Modus Tollens** ($P \\to Q$ dan $\\sim Q \\implies \\sim P$), maka **sebagian pelamar dari instansi X tidak lolos SKD**.",
+      "quickTip": "Jika ada kata **Semua** + **Sebagian**, kesimpulan PASTI memuat kata **Sebagian** (eliminasi opsi A, D, E langsung!).",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-005",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Figural — Serial",
+      "difficulty": "MEDIUM",
+      "stem": "Perhatikan pola perubahan gambar (1), (2), dan (3) di bawah ini. Posisi juring merah dan titik hitam yang tepat pada gambar **(4)** adalah...",
+      "imageUrl": "/soal/figural-rotasi-1.svg",
+      "options": [
+        { "key": "A", "text": "Juring merah di kuadran kiri-atas, titik hitam di sudut kiri-bawah", "score": 5 },
+        { "key": "B", "text": "Juring merah di kuadran kiri-atas, titik hitam di sudut kiri-atas", "score": 0 },
+        { "key": "C", "text": "Juring merah di kuadran kanan-atas, titik hitam di sudut kiri-bawah", "score": 0 },
+        { "key": "D", "text": "Juring merah di kuadran kanan-bawah, titik hitam di sudut kanan-atas", "score": 0 },
+        { "key": "E", "text": "Juring merah di kuadran kiri-bawah, titik hitam di sudut kanan-bawah", "score": 0 }
+      ],
+      "explanation": "Amati kedua elemen secara terpisah:\n1. **Juring merah** berputar **$90^\\circ$ searah jarum jam** di tiap langkah: kanan-atas (1) $\\to$ kanan-bawah (2) $\\to$ kiri-bawah (3) $\\to$ **kiri-atas (4)**.\n2. **Titik hitam** berpindah sudut **$90^\\circ$ searah jarum jam**: kiri-atas (1) $\\to$ kanan-atas (2) $\\to$ kanan-bawah (3) $\\to$ **kiri-bawah (4)**.",
+      "quickTip": "Pecah soal figural per elemen! Lacak rotasi juring dulu (eliminasi C, D, E), lalu cek posisi titik hitam.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tkp-001",
+      "examType": "SKD",
+      "category": "TKP",
+      "subTopic": "Pelayanan Publik",
+      "difficulty": "MEDIUM",
+      "stem": "Saat Anda bertugas di loket pelayanan terpadu 10 menit menjelang jam istirahat, datang seorang warga lansia dari desa jauh yang berkasnya kurang satu lembar fotokopi KTP. Antrean di belakangnya sudah kosong. Tindakan terbaik yang Anda lakukan adalah...",
+      "options": [
+        { "key": "A", "text": "Membantu memfotokopikan KTP beliau di mesin kantor atau memandu prosesnya sampai selesai sebelum Anda beristirahat", "score": 5, "rationale": "Poin 5: Proaktif, empatik pada kelompok rentan (lansia), dan menuntaskan pelayanan tanpa melanggar prosedur." },
+        { "key": "B", "text": "Menjelaskan dengan ramah kekurangan berkas dan memintanya kembali setelah jam istirahat selesai", "score": 4, "rationale": "Poin 4: Sopan dan sesuai aturan, namun belum memberi solusi cepat bagi warga lansia dari jauh." },
+        { "key": "C", "text": "Menunjukkan lokasi tempat fotokopi terdekat di luar kantor dan memintanya segera kembali sebelum loket tutup", "score": 3, "rationale": "Poin 3: Cukup membantu, tapi membebani lansia berjalan keluar dalam waktu mepet." },
+        { "key": "D", "text": "Menerima berkasnya apa adanya tanpa fotokopi KTP agar cepat selesai", "score": 2, "rationale": "Poin 2: Melanggar kelengkapan SOP administrasi yang berisiko masalah verifikasi." },
+        { "key": "E", "text": "Menolak melayani karena sudah mendekati jam istirahat dan menyuruh datang besok pagi", "score": 1, "rationale": "Poin 1: Tidak berorientasi pelayanan publik dan tidak empatik." }
+      ],
+      "explanation": "Prinsip utama **Pelayanan Publik (Core Values BerAKHLAK)** adalah cepat, solutif, ramah, dan memberi perhatian khusus pada kelompok rentan (lansia/disabilitas) tanpa melanggar SOP.",
+      "quickTip": "Untuk TKP Pelayanan Publik: pilih aksi yang **solutif langsung + tetap patuh SOP + empatik**.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tkp-002",
+      "examType": "SKD",
+      "category": "TKP",
+      "subTopic": "Teknologi Informasi & Komunikasi",
+      "difficulty": "MEDIUM",
+      "stem": "Instansi Anda baru saja meluncurkan aplikasi pelaporan kinerja digital untuk menggantikan formulir kertas. Beberapa rekan senior mengeluh aplikasi tersebut rumit dan ingin tetap memakai cara lama. Sikap Anda adalah...",
+      "options": [
+        { "key": "A", "text": "Mempelajari aplikasi hingga mahir, membuat panduan ringkas, dan menawarkan pendampingan langsung kepada rekan senior", "score": 5, "rationale": "Poin 5: Adaptif terhadap TIK sekaligus kolaboratif membantu tim bertransformasi." },
+        { "key": "B", "text": "Menggunakan aplikasi tersebut untuk pekerjaan sendiri dan menyarankan rekan senior mengikuti pelatihan dari tim IT", "score": 4, "rationale": "Poin 4: Sudah adaptif secara pribadi, namun kurang proaktif membantu rekan kerja." },
+        { "key": "C", "text": "Tetap memakai aplikasi baru sambil mengusulkan ke atasan agar penggunaan formulir kertas tetap diperbolehkan", "score": 3, "rationale": "Poin 3: Setengah hati terhadap transformasi digital." },
+        { "key": "D", "text": "Mengerjakan input aplikasi milik rekan senior setiap hari agar mereka tidak perlu belajar", "score": 2, "rationale": "Poin 2: Tidak memberdayakan rekan kerja dan menghambat adopsi sistem." },
+        { "key": "E", "text": "Ikut menggunakan formulir kertas sampai semua rekan senior siap beralih", "score": 1, "rationale": "Poin 1: Menolak perubahan dan tidak mendukung kebijakan digitalisasi instansi." }
+      ],
+      "explanation": "Pada aspek **TIK**, ASN dituntut adaptif terhadap teknologi baru dan mampu mendorong kolaborasi tim agar efisiensi kerja meningkat.",
+      "quickTip": "Kata kunci TKP TIK poin 5: **kuasai cepat + ajak/dampingi rekan + optimalkan sistem digital**.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tkp-003",
+      "examType": "SKD",
+      "category": "TKP",
+      "subTopic": "Anti-Radikalisme",
+      "difficulty": "HOTS",
+      "stem": "Di grup pesan instan internal unit kerja, seorang rekan membagikan artikel provokatif yang merendahkan kelompok agama tertentu dan mengajak menolak kebijakan resmi pemerintah. Respon Anda yang paling tepat adalah...",
+      "options": [
+        { "key": "A", "text": "Mengingatkan secara santun dan objektif di grup bahwa konten tersebut melanggar kode etik ASN & netralitas, lalu melaporkan ke atasan bila berulang", "score": 5, "rationale": "Poin 5: Tegas, berimbang, menjaga kondusivitas grup, dan patuh mekanisme pembinaan ASN." },
+        { "key": "B", "text": "Menghubungi rekan tersebut secara pribadi untuk menasihati agar menghapus unggahannya", "score": 4, "rationale": "Poin 4: Baik dan menjaga privasi, namun belum meluruskan narasi di grup." },
+        { "key": "C", "text": "Langsung melaporkannya ke atasan tanpa menegur rekan tersebut", "score": 3, "rationale": "Poin 3: Tepat secara jalur formal, tapi melewatkan edukasi persuasif awal." },
+        { "key": "D", "text": "Mendiamkan saja agar tidak memicu pertengkaran di grup kantor", "score": 2, "rationale": "Poin 2: Sikap permisif terhadap konten intoleran/radikal di lingkungan ASN." },
+        { "key": "E", "text": "Membalas dengan kata-kata keras dan emosional di grup agar yang lain tahu", "score": 1, "rationale": "Poin 1: Memicu konflik baru dan tidak mencerminkan etika komunikasi ASN." }
+      ],
+      "explanation": "ASN adalah perekat dan pemersatu bangsa (UU ASN). Terhadap konten intoleransi atau radikalisme, sikap terbaik adalah **tegas menolak secara santun/objektif, mengedukasi, dan menempuh jalur pembinaan resmi**.",
+      "quickTip": "TKP Anti-Radikalisme: jangan pasif (diam), jangan emosional — pilih **tegas + santun + jalur resmi**.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-twk-006",
+      "examType": "SKD",
+      "category": "TWK",
+      "subTopic": "Pilar Negara",
+      "difficulty": "HOTS",
+      "stem": "Dalam sistem ketatanegaraan Indonesia berdasarkan UUD NRI Tahun 1945 pasca-amandemen, apabila rancangan undang-undang yang telah disetujui bersama oleh DPR dan Presiden tidak disahkan oleh Presiden dalam waktu 30 hari sejak disetujui, maka status RUU tersebut adalah...",
+      "options": [
+        { "key": "A", "text": "Batal demi hukum dan tidak dapat diajukan lagi pada masa sidang yang sama", "score": 0 },
+        { "key": "B", "text": "Sah menjadi undang-undang dan wajib diundangkan", "score": 5 },
+        { "key": "C", "text": "Dikembalikan kepada DPR untuk dilakukan pembahasan ulang", "score": 0 },
+        { "key": "D", "text": "Diajukan kepada Mahkamah Konstitusi untuk uji materiil", "score": 0 },
+        { "key": "E", "text": "Menunggu persetujuan DPD sebelum berlaku efektif", "score": 0 }
+      ],
+      "explanation": "Berdasarkan **Pasal 20 ayat (5) UUD NRI Tahun 1945**, dalam hal RUU yang telah disetujui bersama tidak disahkan oleh Presiden dalam waktu 30 hari sejak disetujui, RUU tersebut **sah menjadi undang-undang dan wajib diundangkan**.",
+      "quickTip": "Pasal 20 ayat (5) UUD 1945 = aturan **30 hari otomatis sah**.",
+      "reference": "UUD NRI Tahun 1945 Pasal 20 ayat (5)",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-twk-007",
+      "examType": "SKD",
+      "category": "TWK",
+      "subTopic": "Bela Negara",
+      "difficulty": "MEDIUM",
+      "stem": "Seorang ASN analis data di kementerian menemukan celah keamanan pada server layanan publik yang berpotensi membocorkan data kependudukan warga. Ia segera menutup akses sementara, melaporkan insiden ke tim CSIRT, dan menyusun laporan mitigasi. Tindakan ini paling mencerminkan nilai dasar Bela Negara...",
+      "options": [
+        { "key": "A", "text": "Cinta tanah air melalui pelestarian budaya daerah", "score": 0 },
+        { "key": "B", "text": "Kemampuan awal bela negara sesuai profesi dan menjaga kedaulatan digital negara", "score": 5 },
+        { "key": "C", "text": "Rela berkorban secara fisik di medan tempur", "score": 0 },
+        { "key": "D", "text": "Kepatuhan pasif menunggu perintah tertulis pimpinan", "score": 0 },
+        { "key": "E", "text": "Netralitas politik menjelang pemilihan umum", "score": 0 }
+      ],
+      "explanation": "Bela negara modern bersifat non-fisik sesuai profesi (UU No. 23/2019). Melindungi data warga & infrastruktur digital pemerintahan merupakan wujud **kemampuan awal bela negara sesuai keahlian/profesi**.",
+      "quickTip": "Bela negara ASN di era digital = menjaga keamanan data, layanan publik, dan integritas profesi.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-twk-008",
+      "examType": "SKD",
+      "category": "TWK",
+      "subTopic": "Bahasa Negara",
+      "difficulty": "HOTS",
+      "stem": "Manakah di antara kalimat berikut yang merupakan **kalimat efektif** dan menggunakan kata baku sesuai EYD Edisi V?",
+      "options": [
+        { "key": "A", "text": "Bagi seluruh peserta ujian CAT CPNS 2026 diwajibkan hadir 60 menit sebelum tes dimulai.", "score": 0 },
+        { "key": "B", "text": "Tim analis melakukan analisa mendalam terhadap resiko kebocoran anggaran daerah.", "score": 0 },
+        { "key": "C", "text": "Seluruh peserta seleksi CPNS 2026 wajib membawa kartu ujian asli dan identitas diri yang sah.", "score": 5 },
+        { "key": "D", "text": "Para hadirin sekalian dimohon berdiri sejenak untuk menyanyikan lagu Indonesia Raya.", "score": 0 },
+        { "key": "E", "text": "Meskipun sudah diingatkan berulang kali, tetapi masih banyak pelamar yang salah mengunggah dokumen.", "score": 0 }
+      ],
+      "explanation": "Kalimat (C) memiliki Subjek (*Seluruh peserta seleksi CPNS 2026*) dan Predikat (*wajib membawa*) yang jelas, tanpa pleonasme dan tanpa kata tidak baku. Opsi A kehilangan Subjek karena preposisi *Bagi*; B memakai kata tidak baku (*analisa, resiko*); D pleonasme (*Para hadirin sekalian*); E konjungsi ganda (*Meskipun... tetapi*).",
+      "quickTip": "Coret langsung kalimat dengan: preposisi di awal + pasif (*Bagi... diwajibkan*), pleonasme (*para... sekalian*), atau konjungsi ganda (*meskipun... tetapi*).",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-006",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Numerik — Perbandingan & Kecepatan",
+      "difficulty": "HOTS",
+      "stem": "Sebuah proyek renovasi gedung ditargetkan selesai dalam $24$ hari oleh $15$ pekerja. Setelah berjalan $8$ hari, pekerjaan terhenti selama $4$ hari karena cuaca ekstrem. Agar proyek selesai tepat waktu, berapa **tambahan pekerja** yang diperlukan?",
+      "options": [
+        { "key": "A", "text": "$3$ orang", "score": 0 },
+        { "key": "B", "text": "$5$ orang", "score": 5 },
+        { "key": "C", "text": "$6$ orang", "score": 0 },
+        { "key": "D", "text": "$15$ orang", "score": 0 },
+        { "key": "E", "text": "$20$ orang", "score": 0 }
+      ],
+      "explanation": "Sisa waktu seharusnya $= 24 - 8 = 16$ hari (dengan $15$ pekerja). Karena libur $4$ hari, sisa hari efektif $= 16 - 4 = 12$ hari. Dengan perbandingan berbalik nilai: $15 \\times 16 = P \\times 12 \\Rightarrow P = \\frac{240}{12} = 20$ pekerja. Tambahan pekerja $= 20 - 15 = 5$ orang.",
+      "quickTip": "Rumus instan tambahan pekerja: $\\Delta P = \\frac{P_0 \\times t_{\\text{henti}}}{H_{\\text{sisa efektif}}} = \\frac{15 \\times 4}{12} = 5$.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-007",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Numerik — Deret Angka",
+      "difficulty": "MEDIUM",
+      "stem": "Tentukan dua bilangan berikutnya pada deret: $3, \\; 5, \\; 9, \\; 15, \\; 23, \\; 33, \\; \\dots, \\; \\dots$",
+      "options": [
+        { "key": "A", "text": "$43$ dan $55$", "score": 0 },
+        { "key": "B", "text": "$45$ dan $59$", "score": 5 },
+        { "key": "C", "text": "$44$ dan $57$", "score": 0 },
+        { "key": "D", "text": "$45$ dan $57$", "score": 0 },
+        { "key": "E", "text": "$46$ dan $60$", "score": 0 }
+      ],
+      "explanation": "Selisih antarsuku membentuk barisan bilangan genap berurutan: $+2, +4, +6, +8, +10$. Maka dua selisih berikutnya adalah $+12$ dan $+14$: $33 + 12 = 45$, lalu $45 + 14 = 59$.",
+      "quickTip": "Selalu tulis baris selisih pertama di bawah deret jika kenaikan tampak mulus — pola $+2, +4, +6, \\dots$ langsung terlihat dalam 5 detik.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-008",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Verbal — Silogisme",
+      "difficulty": "HOTS",
+      "stem": "Semua pegawai yang mengikuti diklat kepemimpinan mendapatkan sertifikat kompetensi. Sebagian pegawai di Biro Perencanaan tidak mendapatkan sertifikat kompetensi. Kesimpulan yang paling tepat adalah...",
+      "options": [
+        { "key": "A", "text": "Semua pegawai di Biro Perencanaan tidak mengikuti diklat kepemimpinan", "score": 0 },
+        { "key": "B", "text": "Sebagian pegawai di Biro Perencanaan tidak mengikuti diklat kepemimpinan", "score": 5 },
+        { "key": "C", "text": "Sebagian peserta diklat kepemimpinan bukan pegawai Biro Perencanaan", "score": 0 },
+        { "key": "D", "text": "Semua pegawai yang mendapat sertifikat bekerja di Biro Perencanaan", "score": 0 },
+        { "key": "E", "text": "Tidak ada pegawai Biro Perencanaan yang mengikuti diklat kepemimpinan", "score": 0 }
+      ],
+      "explanation": "Premis 1: $P \\Rightarrow Q$ (Diklat $\\Rightarrow$ Sertifikat). Premis 2: Sebagian Biro Perencanaan $\\neg Q$. Dengan Modus Tollens partikular: **Sebagian pegawai di Biro Perencanaan $\\neg P$ (tidak mengikuti diklat kepemimpinan)**.",
+      "quickTip": "Ada kata *Sebagian* di premis → kesimpulan wajib *Sebagian*. Langsung coret opsi *Semua* dan *Tidak ada*.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tiu-009",
+      "examType": "SKD",
+      "category": "TIU",
+      "subTopic": "Numerik — Berhitung & Pecahan",
+      "difficulty": "MEDIUM",
+      "stem": "Jika $x = 37{,}5\\% \\times 64$ dan $y = \\frac{5}{6} \\times 30$, maka hubungan antara $x$ dan $y$ adalah...",
+      "options": [
+        { "key": "A", "text": "$x > y$", "score": 0 },
+        { "key": "B", "text": "$x < y$", "score": 5 },
+        { "key": "C", "text": "$x = y$", "score": 0 },
+        { "key": "D", "text": "$x = 2y$", "score": 0 },
+        { "key": "E", "text": "Hubungan $x$ dan $y$ tidak dapat ditentukan", "score": 0 }
+      ],
+      "explanation": "Ingat pecahan istimewa $37{,}5\\% = \\frac{3}{8}$. Maka $x = \\frac{3}{8} \\times 64 = 3 \\times 8 = 24$. Sementara $y = \\frac{5}{6} \\times 30 = 5 \\times 5 = 25$. Jadi $x < y$.",
+      "quickTip": "Hafal $37{,}5\\% = \\frac{3}{8}$ menghemat 30 detik hitung manual!",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tkp-004",
+      "examType": "SKD",
+      "category": "TKP",
+      "subTopic": "Jejaring Kerja",
+      "difficulty": "MEDIUM",
+      "stem": "Anda ditugaskan menjadi koordinator kegiatan lintas kementerian yang melibatkan 5 unit kerja dengan budaya kerja berbeda. Pada rapat perdana, terjadi perdebatan mengenai pembagian jadwal karena tiap unit merasa paling sibuk. Langkah Anda...",
+      "options": [
+        { "key": "A", "text": "Memetakan tenggat kritis bersama secara transparan, mendengarkan kendala tiap unit, lalu menyepakati linimasa kolaboratif yang adil", "score": 5, "rationale": "Poin 5: Fasilitatif, transparan, membangun kesepakatan lintas unit tanpa otoriter." },
+        { "key": "B", "text": "Menetapkan jadwal sepihak sebagai koordinator agar rapat cepat selesai", "score": 2, "rationale": "Poin 2: Otoriter dan berisiko menurunkan komitmen unit lain." },
+        { "key": "C", "text": "Menunda keputusan jadwal dan meminta tiap unit mengirim usulan tertulis minggu depan", "score": 4, "rationale": "Poin 4: Memberi ruang partisipasi, namun sedikit memperlambat progres." },
+        { "key": "D", "text": "Menyerahkan seluruh keputusan jadwal kepada unit yang paling senior", "score": 3, "rationale": "Poin 3: Kurang menunjukkan kepemimpinan jejaring yang setara." },
+        { "key": "E", "text": "Mengusulkan pembatalan kegiatan lintas unit agar tiap instansi jalan sendiri", "score": 1, "rationale": "Poin 1: Menghindari kolaborasi lintas instansi." }
+      ],
+      "explanation": "Aspek **Jejaring Kerja** menilai kemampuan menjembatani kepentingan lintas instansi secara inklusif, transparan, dan berorientasi tujuan bersama.",
+      "quickTip": "TKP Jejaring Kerja poin 5: **dengarkan semua pihak + transparansi + solusi menang-menang (win-win)**.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tkp-005",
+      "examType": "SKD",
+      "category": "TKP",
+      "subTopic": "Sosial Budaya",
+      "difficulty": "MEDIUM",
+      "stem": "Anda ditempatkan di daerah penugasan baru dengan adat istiadat dan bahasa daerah yang sangat berbeda dari daerah asal Anda. Beberapa warga tampak canggung saat berkonsultasi layanan karena kendala bahasa. Sikap Anda...",
+      "options": [
+        { "key": "A", "text": "Belajar sapaan dasar bahasa setempat, bersikap ramah dan menghormati adat lokal, serta meminta bantuan rekan lokal bila diperlukan untuk kejelasan layanan", "score": 5, "rationale": "Poin 5: Proaktif beradaptasi budaya, inklusif, dan tetap menjamin kualitas layanan." },
+        { "key": "B", "text": "Menggunakan bahasa Indonesia formal secara perlahan dan sabar agar tetap dipahami warga", "score": 4, "rationale": "Poin 4: Sopan dan sabar, meski belum proaktif beradaptasi dengan budaya lokal." },
+        { "key": "C", "text": "Meminta rekan lokal menggantikan seluruh tugas pelayanan tatap muka Anda", "score": 2, "rationale": "Poin 2: Menghindari interaksi langsung dengan masyarakat setempat." },
+        { "key": "D", "text": "Menyarankan warga membawa penerjemah sendiri setiap datang ke kantor", "score": 1, "rationale": "Poin 1: Tidak empatik dan membebani masyarakat." },
+        { "key": "E", "text": "Membuat papan panduan visual sederhana tanpa perlu mempelajari budaya setempat", "score": 3, "rationale": "Poin 3: Cukup membantu secara teknis, tapi kurang membangun kedekatan sosial budaya." }
+      ],
+      "explanation": "Pada aspek **Sosial Budaya**, ASN harus mampu beradaptasi di tengah masyarakat majemuk, menghormati kearifan lokal, dan tetap memberikan layanan prima tanpa diskriminasi.",
+      "quickTip": "TKP Sosial Budaya poin 5: **adaptif + menghormati kearifan lokal + inklusif**.",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "skd-tkp-006",
+      "examType": "SKD",
+      "category": "TKP",
+      "subTopic": "Profesionalisme",
+      "difficulty": "HOTS",
+      "stem": "Menjelang tenggat laporan audit pukul 17.00 WIB, Anda menemukan satu kekeliruan input angka yang Anda buat kemarin. Jika diperbaiki sekarang, Anda harus lembur sekitar 1 jam, padahal Anda sudah berjanji makan malam bersama keluarga. Keputusan Anda...",
+      "options": [
+        { "key": "A", "text": "Segera memperbaiki kekeliruan data hingga akurat 100%, sambil mengabari keluarga dengan baik bahwa Anda sedikit terlambat", "score": 5, "rationale": "Poin 5: Akuntabel, menjaga kualitas & integritas kerja, serta komunikatif terhadap keluarga." },
+        { "key": "B", "text": "Menyerahkan laporan apa adanya hari ini dan berencana mengirim revisi besok pagi", "score": 2, "rationale": "Poin 2: Menurunkan akurasi laporan resmi dan berisiko menimbulkan keputusan keliru." },
+        { "key": "C", "text": "Meminta rekan kerja memperbaiki kesalahan Anda agar Anda bisa pulang tepat waktu", "score": 3, "rationale": "Poin 3: Berusaha memperbaiki, tetapi mengalihkan tanggung jawab pribadi." },
+        { "key": "D", "text": "Melaporkan kesalahan ke atasan dan meminta perpanjangan tenggat sampai besok", "score": 4, "rationale": "Poin 4: Jujur dan transparan, namun lebih baik langsung diselesaikan bila hanya butuh 1 jam." },
+        { "key": "E", "text": "Mengabaikan kekeliruan tersebut karena selisih angkanya dianggap kecil", "score": 1, "rationale": "Poin 1: Tidak profesional dan melanggar akuntabilitas ASN." }
+      ],
+      "explanation": "**Profesionalisme** menuntut ASN bertanggung jawab penuh atas kesalahan sendiri dan memastikan hasil kerja akurat tepat waktu sebelum diserahkan.",
+      "quickTip": "TKP Profesionalisme poin 5: **akui & perbaiki sendiri sampai tuntas + jaga kualitas + komunikasi baik**.",
+      "status": "PUBLISHED"
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-skd-diagnostik-1",
+      "slug": "skd-2026-diagnostik-1",
+      "title": "Tryout SKD 2026 #1 — Diagnostik Mini (Gratis)",
+      "description": "Simulasi diagnostik cepat 13 soal (15 menit) mencakup TWK, TIU (KaTeX & Figural SVG), dan TKP berjenjang 5→1 sesuai PermenPANRB 18/2026.",
+      "examType": "SKD",
+      "durationMinutes": 15,
+      "isFree": true,
+      "isScheduled": false,
+      "status": "PUBLISHED",
+      "questionIds": [
+        "skd-twk-001",
+        "skd-twk-002",
+        "skd-twk-003",
+        "skd-twk-004",
+        "skd-twk-005",
+        "skd-tiu-001",
+        "skd-tiu-002",
+        "skd-tiu-003",
+        "skd-tiu-004",
+        "skd-tiu-005",
+        "skd-tkp-001",
+        "skd-tkp-002",
+        "skd-tkp-003"
+      ]
+    },
+    {
+      "id": "pkg-skd-akbar-1",
+      "slug": "skd-2026-akbar-nasional-1",
+      "title": "Tryout Akbar Nasional SKD 2026 #1 (Premium)",
+      "description": "Tryout serentak nasional dengan leaderboard resmi BKN tie-breaker dan simulasi zona aman Top 3× kuota per instansi.",
+      "examType": "SKD",
+      "durationMinutes": 15,
+      "isFree": false,
+      "isScheduled": true,
+      "status": "PUBLISHED",
+      "questionIds": [
+        "skd-twk-001",
+        "skd-twk-002",
+        "skd-twk-003",
+        "skd-twk-004",
+        "skd-twk-005",
+        "skd-twk-006",
+        "skd-twk-007",
+        "skd-twk-008",
+        "skd-tiu-001",
+        "skd-tiu-002",
+        "skd-tiu-003",
+        "skd-tiu-004",
+        "skd-tiu-005",
+        "skd-tiu-006",
+        "skd-tiu-007",
+        "skd-tiu-008",
+        "skd-tiu-009",
+        "skd-tkp-001",
+        "skd-tkp-002",
+        "skd-tkp-003",
+        "skd-tkp-004",
+        "skd-tkp-005",
+        "skd-tkp-006"
+      ]
+    },
+    {
+      "id": "pkg-skd-hots-1",
+      "slug": "skd-2026-hots-penalaran-1",
+      "title": "Tryout SKD HOTS #1 — Penalaran & Kecepatan BKN (Premium)",
+      "description": "Paket penalaran HOTS 23 soal (25 menit) lengkap mencakup Pilar Negara, EYD V, Perbandingan Berbalik Nilai, Deret, Silogisme, Figural SVG, dan seluruh 6 aspek TKP.",
+      "examType": "SKD",
+      "durationMinutes": 25,
+      "isFree": false,
+      "isScheduled": false,
+      "status": "PUBLISHED",
+      "questionIds": [
+        "skd-twk-006",
+        "skd-twk-007",
+        "skd-twk-008",
+        "skd-twk-001",
+        "skd-twk-002",
+        "skd-twk-003",
+        "skd-twk-004",
+        "skd-twk-005",
+        "skd-tiu-006",
+        "skd-tiu-007",
+        "skd-tiu-008",
+        "skd-tiu-009",
+        "skd-tiu-001",
+        "skd-tiu-002",
+        "skd-tiu-003",
+        "skd-tiu-004",
+        "skd-tiu-005",
+        "skd-tkp-004",
+        "skd-tkp-005",
+        "skd-tkp-006",
+        "skd-tkp-001",
+        "skd-tkp-002",
+        "skd-tkp-003"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-eceran-to",
+      "slug": "eceran-tryout-akbar",
+      "name": "Eceran / Tryout Akbar",
+      "description": "1× Tryout Akbar Nasional + Ranking Instansi Target + Pembahasan lengkap.",
+      "priceIdr": 19000,
+      "strikePriceIdr": 29000,
+      "durationDays": 30,
+      "tier": "ECERAN",
+      "isActive": true
+    },
+    {
+      "id": "prod-skd-intensif",
+      "slug": "skd-intensif-2026",
+      "name": "SKD Intensif 2026",
+      "description": "20+ Paket Tryout SKD CAT 2026 + Mini-Drill & Weakness Drill Unlimited + Analitik Waktu.",
+      "priceIdr": 119000,
+      "strikePriceIdr": 199000,
+      "durationDays": 180,
+      "tier": "SKD_INTENSIF",
+      "isActive": true
+    },
+    {
+      "id": "prod-all-access",
+      "slug": "all-access-casn-2026",
+      "name": "All-Access CASN 2026",
+      "description": "Semua fitur SKD Intensif + Tryout SKB CAT + Panduan SKB Non-CAT + Kalkulator Nilai Akhir 40/60.",
+      "priceIdr": 199000,
+      "strikePriceIdr": 349000,
+      "durationDays": 365,
+      "tier": "ALL_ACCESS",
+      "isActive": true
+    }
+  ],
+  "paymentMethods": [
+    { "code": "QRIS", "label": "QRIS (Semua E-Wallet & M-Banking)", "enabled": true },
+    { "code": "VA_BCA", "label": "Virtual Account BCA", "enabled": true },
+    { "code": "VA_BRI", "label": "Virtual Account BRI", "enabled": true },
+    { "code": "VA_BNI", "label": "Virtual Account BNI", "enabled": true },
+    { "code": "VA_MANDIRI", "label": "Virtual Account Mandiri", "enabled": true },
+    { "code": "EWALLET_GOPAY", "label": "GoPay / ShopeePay / DANA", "enabled": true }
+  ]
+}

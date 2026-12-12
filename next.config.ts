@@ -23,7 +23,12 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [{ source: "/formasi", destination: "/cari", permanent: false }];
+    return [
+      { source: "/formasi", destination: "/cari", permanent: false },
+      { source: "/pelamar", destination: "/statistik", permanent: false },
+      { source: "/terbaru", destination: "/cari", permanent: true },
+      { source: "/terbaru/feed.xml", destination: "/cari", permanent: true },
+    ];
   },
 };
 

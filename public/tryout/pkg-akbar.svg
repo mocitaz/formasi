@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Emblem Tryout Akbar Nasional">
+  <rect width="64" height="64" rx="18" fill="#FEF2F2"/>
+  <!-- Minimalist championship shield + ribbon -->
+  <path d="M32 11L48 17.5V31.5C48 41.8 41.2 49.4 32 53C22.8 49.4 16 41.8 16 31.5V17.5L32 11Z" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.5"/>
+  <path d="M32 16L43 20.5V31C43 38.6 38.2 44.5 32 47.2C25.8 44.5 21 38.6 21 31V20.5L32 16Z" fill="#DC2626"/>
+  <!-- Crisp chevron/medal mark inside shield -->
+  <path d="M27.5 31.5L30.8 34.8L37 28" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="22.5" r="2" fill="#FECACA"/>
+</svg>

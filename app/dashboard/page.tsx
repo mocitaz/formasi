@@ -1,0 +1,150 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
+import {
+  DashboardWorkspace,
+  type DashboardInstansiOption,
+  type DashboardPackageItem,
+  type DashboardProdiOption,
+  type DashboardProductItem,
+} from "@/components/DashboardWorkspace";
+import { Logo } from "@/components/Logo";
+import { getCurrentUser, hasPaidAccess } from "@/lib/auth/session";
+import { getDataset } from "@/lib/data";
+import { readBankStore } from "@/lib/tryout/bank";
+import { readRuntimeStore } from "@/lib/tryout/runtime";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Dashboard Belajar",
+  robots: { index: false, follow: false },
+};
+
+export default async function DashboardPage() {
+  const [user, runtime] = await Promise.all([getCurrentUser(), readRuntimeStore()]);
+
+  if (!user) {
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-[#F8F9FA] px-4 py-12">
+        <Link href="/" className="mb-6">
+          <Logo />
+        </Link>
+        <div className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+          <span className="mx-auto inline-flex size-11 items-center justify-center rounded-xl bg-[#F4F4F6] text-[#0F172A]">
+            <Lock aria-hidden className="size-5" />
+          </span>
+          <h1 className="mt-4 text-[19px] font-semibold tracking-[-0.025em] text-[#0F172A]">
+            Masuk ke Dashboard Belajar
+          </h1>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-[#64748B]">
+            Pantau grafik perkembangan skor, kesiapan TWK/TIU/TKP, katalog tryout, rapor permanen, dan Target Formasi
+            2026 dalam satu ruang kerja.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <Link
+              href="/masuk?next=/dashboard"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            >
+              Masuk <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
+            <Link
+              href="/daftar?next=/dashboard"
+              className="inline-flex h-9 items-center rounded-lg border border-[#E5E7EB] bg-white px-4 text-[13px] font-semibold text-[#0F172A] transition-colors hover:bg-[#F3F4F6]"
+            >
+              Daftar Gratis
+            </Link>
+          </div>
+        </div>
+        <Link
+          href="/"
+          className="mt-6 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#64748B] hover:text-[#0F172A]"
+        >
+          <ArrowLeft aria-hidden className="size-3.5" /> Kembali ke Beranda
+        </Link>
+      </div>
+    );
+  }
+
+  const [ds, bank] = await Promise.all([getDataset(), readBankStore()]);
+  const paidUser = hasPaidAccess(user);
+
+  const instansiOptions: DashboardInstansiOption[] = ds.instansi.map((i) => ({
+    slug: i.slug,
+    nama: i.nama,
+    singkatan: i.singkatan,
+    logo: i.logo,
+    totalKuota: i.totalKuota,
+    jumlahFormasi: i.totalFormasi,
+  }));
+
+  const packages: DashboardPackageItem[] = bank.packages
+    .filter((p) => p.questionIds.length > 0 || p.status === "PUBLISHED")
+    .map((p) => ({
+      id: p.id,
+      slug: p.slug,
+      title: p.title,
+      description: p.description,
+      examType: p.examType,
+      durationMinutes: p.durationMinutes,
+      questionCount: p.questionIds.length,
+      isFree: p.isFree,
+      isScheduled: p.isScheduled,
+      unlocked: p.isFree || paidUser,
+    }));
+
+  const products: DashboardProductItem[] = bank.products
+    .filter((p) => p.isActive)
+    .map((p) => ({
+      id: p.id,
+      slug: p.slug,
+      name: p.name,
+      description: p.description,
+      priceIdr: p.priceIdr,
+      strikePriceIdr: p.strikePriceIdr,
+      durationDays: p.durationDays,
+      tier: p.tier,
+    }));
+
+  const prodiOptions: DashboardProdiOption[] = [...ds.prodi]
+    .filter((p) => p.jenjang !== "SLTA" && p.jenjang !== "LAINNYA")
+    .sort((a, b) => b.totalKuota - a.totalKuota)
+    .map((p) => ({
+      jenjang: p.jenjang,
+      label: p.label,
+      nama: p.nama,
+      totalKuota: p.totalKuota,
+    }));
+
+  const packageTitles: Record<string, string> = Object.fromEntries(bank.packages.map((p) => [p.slug, p.title]));
+
+  const emailLower = user.email.toLowerCase();
+  const userAttempts = runtime.attempts.filter((a) => a.userEmail.toLowerCase() === emailLower);
+  const userOrders = runtime.orders.filter((o) => o.userEmail.toLowerCase() === emailLower);
+
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-dvh bg-[#F8F9FA]">
+          <div className="hidden w-[252px] border-r border-[#E5E7EB] bg-white lg:block" />
+          <div className="flex-1 p-7">
+            <div className="skeleton h-96 w-full rounded-xl" />
+          </div>
+        </div>
+      }
+    >
+      <DashboardWorkspace
+        user={user}
+        instansiOptions={instansiOptions}
+        prodiOptions={prodiOptions}
+        packages={packages}
+        products={products}
+        userOrders={userOrders}
+        userAttempts={userAttempts}
+        packageTitles={packageTitles}
+        announcement={runtime.announcement}
+      />
+    </Suspense>
+  );
+}

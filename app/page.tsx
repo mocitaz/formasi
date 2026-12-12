@@ -1,48 +1,59 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, ChevronRight, SlidersHorizontal } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  BookOpen,
+  ChevronRight,
+  FileCheck2,
+  Flame,
+  Play,
+  Search,
+  Target,
+} from "lucide-react";
 import { SearchBox } from "@/components/SearchBox";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
 import { JsonLd } from "@/components/ui";
-import portraitImg from "@/public/hero/portrait-cutout.webp";
+import trioImg from "@/public/hero/cpns-trio-cutout.webp";
 import { getDataset, getMeta, dataVersion } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
-import { getUpcomingInstansi, TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
+import { TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
 import { wildcardSlug } from "@/lib/wildcard";
 import { titleCase } from "@/lib/normalize";
 import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
-const SHADES = ["#DC2626", "#0F172A", "#1E293B", "#334155", "#475569", "#64748B", "#94A3B8", "#B6C0CE", "#CBD5E1"];
-
+const SHADES = ["#DC2626", "#0F172A", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"];
 const pct = (v: number, total: number) => `${((v / Math.max(1, total)) * 100).toFixed(1).replace(".", ",")}%`;
 
-function buildFaq(releasedCount: number, totalTarget: number) {
+function buildFaq(releasedCount: number, totalTarget: number, totalRows: number) {
   return [
     {
-      q: "Apakah ini situs resmi BKN?",
-      a: "Bukan. Formasi adalah situs independen yang menyalin data publik formasi dari SSCASN BKN agar lebih mudah dicari. Pendaftaran tetap hanya di sscasn.bkn.go.id.",
+      q: "Apakah simulasi CAT di Portal CPNS sudah mengikuti regulasi CPNS 2026?",
+      a: "Ya. Format 110 soal SKD (30 TWK, 35 TIU, 45 TKP) dalam 100 menit (plus opsi 130 menit aksesibilitas netra), ambang batas Passing Grade per jalur, dan urutan tie-breaker ranking mengacu pada PermenPANRB No. 18/2026 & KepmenPANRB No. 674/2026.",
     },
     {
-      q: "Seberapa baru datanya?",
-      a: "Data diambil otomatis dari SSCASN setiap jam. Waktu sinkronisasi terakhir selalu tertulis di bagian atas halaman dan di halaman Status.",
+      q: "Apa keunggulan Portal CPNS dibanding platform tryout CPNS lainnya?",
+      a: `Portal CPNS menggabungkan simulasi CAT SKD & SKB langsung dengan ${num(totalRows)} data formasi dan statistik pelamar dari publikasi SSCASN BKN. Kamu tidak hanya mendapat skor, tetapi juga estimasi Zona Aman Top 3× kuota SKB untuk instansi targetmu.`,
+    },
+    {
+      q: "Apakah saya bisa mencoba gratis tanpa syarat share ke grup WhatsApp?",
+      a: "Bisa. Setelah daftar akun gratis, kamu langsung mendapat Tryout SKD & SKB Diagnostik, Latihan Harian, Buku Salah, jadwal & edaran 23 instansi, serta pencarian formasi penuh tanpa syarat share.",
     },
     {
       q: "Kenapa prodi seperti S-1 Informatika dan S-1 Teknik Informatika dipisah?",
-      a: "Di seleksi administrasi CASN, nama prodi pada ijazah harus sama persis dengan kualifikasi SSCASN. Kami memisahkan 1-to-1 setiap nama prodi agar pelamar tidak salah pilih dan gugur (TMS).",
+      a: "Di seleksi administrasi CASN, nama prodi pada ijazah harus sama persis dengan kualifikasi SSCASN. Kami memisahkan 1-to-1 setiap nama prodi agar pelamar tidak salah pilih dan terhindar dari gugur administrasi (TMS).",
     },
-    releasedCount < totalTarget
-      ? {
-          q: `Kenapa baru ${num(releasedCount)} dari ${num(totalTarget)} instansi yang tampil kuotanya?`,
-          a: "Instansi merilis formasi secara bertahap di API SSCASN BKN. Begitu BKN mempublikasikan instansi baru, datanya otomatis muncul maksimal 1 jam kemudian.",
-        }
-      : {
-          q: `Apakah semua ${num(totalTarget)} instansi CASN 2026 sudah tampil?`,
-          a: "Ya, seluruh instansi yang merilis formasi di API SSCASN BKN sudah tampil dan terus diperbarui otomatis setiap jam jika ada perubahan kuota atau formasi baru.",
-        },
+    {
+      q: "Seberapa sering data formasi dan pelamar diperbarui?",
+      a: `Data formasi disinkronkan otomatis setiap jam dari sumber publik SSCASN (${num(releasedCount)} dari ${num(totalTarget)} instansi target sudah tampil). Statistik pelamar diperbarui mengikuti publikasi data BKN.`,
+    },
+    {
+      q: "Apakah Portal CPNS situs resmi BKN atau SSCASN?",
+      a: "Bukan. Portal CPNS (portalcpns.com) adalah platform belajar dan katalog formasi independen, tidak berafiliasi dengan BKN atau instansi pemerintah. Pendaftaran CPNS hanya dilakukan melalui sscasn.bkn.go.id.",
+    },
   ];
 }
 
@@ -50,18 +61,23 @@ export default async function Home() {
   const [ds, meta] = await Promise.all([getDataset(), getMeta()]);
   const totalKuota = meta?.totalKuota ?? 0;
   const totalRows = meta?.rows ?? ds.list.length;
-  const topProdi = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 10);
-  const s1Wild = ds.wildcard.find((w) => w.jenjang === "S-1");
-  const jenisSet = new Set(ds.list.map((f) => f.jenisFormasi));
+  const topProdi = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 6);
+  const topInstansi = ds.instansi.slice(0, 5);
+  const maxInstKuota = Math.max(1, topInstansi[0]?.totalKuota ?? 1);
+  const maxProdiKuota = Math.max(1, topProdi[0]?.totalKuota ?? 1);
+
   const jenjangSet = new Set(ds.prodi.map((p) => p.jenjang));
   const chips = [
-    ...ds.wildcard.map((w) => ({ href: `/jurusan/${wildcardSlug(w.jenjang)}`, label: `Semua Jurusan ${jenjangLabel(w.jenjang)}` })),
-    ...(["S-1", "D-IV", "D-III", "S-2"] as const).filter((j) => jenjangSet.has(j)).map((j) => ({ href: `/cari?jenjang=${j}`, label: j })),
-    ...(jenisSet.has("PENYANDANG DISABILITAS") ? [{ href: "/cari?jenis=PENYANDANG+DISABILITAS", label: "Disabilitas" }] : []),
-    ...(jenisSet.has("LULUSAN TERBAIK") ? [{ href: "/cari?jenis=LULUSAN+TERBAIK", label: "Cum Laude" }] : []),
+    ...ds.wildcard.slice(0, 2).map((w) => ({
+      href: `/jurusan/${wildcardSlug(w.jenjang)}`,
+      label: `Semua Jurusan ${jenjangLabel(w.jenjang)}`,
+    })),
+    ...(["S-1", "D-III", "SLTA"] as const)
+      .filter((j) => jenjangSet.has(j))
+      .map((j) => ({ href: `/cari?jenjang=${j}`, label: j })),
   ].slice(0, 5);
-  const upcomingInstansi = getUpcomingInstansi(ds.instansi);
-  const faq = buildFaq(ds.instansi.length, TOTAL_INSTANSI_TARGET);
+
+  const faq = buildFaq(ds.instansi.length, TOTAL_INSTANSI_TARGET, totalRows);
 
   return (
     <div className="bg-white">
@@ -71,152 +87,115 @@ export default async function Home() {
           "@type": "WebSite",
           name: "Formasi",
           url: SITE_URL,
-          potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/cari?q={search_term_string}`, "query-input": "required name=search_term_string" },
+          potentialAction: {
+            "@type": "SearchAction",
+            target: `${SITE_URL}/cari?q={search_term_string}`,
+            "query-input": "required name=search_term_string",
+          },
         }}
       />
 
-      {/* 1. HERO EDITORIAL BERSIH + FRAMED VISUAL STAGE */}
-      <section className="container-page pt-10 sm:pt-14">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-ink sm:text-[58px]">
-            Cari formasi CASN
-            <br />
-            langsung dari jurusanmu.
-          </h1>
+      {/* 1. HERO FULL-BLEED MEMANJANG SELEBAR LAYAR ALA PORTAL CASN */}
+      <section className="relative w-full overflow-hidden border-b border-line/70">
+        {/* Latar mesh pastel full-width */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(55% 80% at 6% 24%, rgba(217, 249, 157, 0.85) 0%, transparent 62%), radial-gradient(48% 75% at 96% 14%, rgba(167, 243, 208, 0.85) 0%, transparent 60%), radial-gradient(50% 70% at 86% 105%, rgba(196, 181, 253, 0.7) 0%, transparent 60%), radial-gradient(48% 60% at 50% 0%, rgba(224, 242, 254, 0.96) 0%, transparent 70%), linear-gradient(135deg, #f7fee7 0%, #f0f9ff 50%, #eef2ff 100%)",
+          }}
+        />
 
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-            Setiap jurusan dipisah persis sesuai ijazah SSCASN. Cek peluang, kisaran gaji, hingga rekomendasi adaptif tanpa perlu pilih instansi dulu.
-          </p>
+        {/* Garis orbit halus di sisi kanan */}
+        <svg
+          aria-hidden
+          viewBox="0 0 1440 480"
+          preserveAspectRatio="xMaxYMax slice"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <circle cx="1060" cy="480" r="260" fill="none" stroke="#ffffff" strokeOpacity="0.85" strokeWidth="1.5" />
+          <circle cx="1060" cy="480" r="360" fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="1.25" strokeDasharray="2 7" />
+          <circle cx="1060" cy="480" r="460" fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1" />
+        </svg>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/rekomendasi"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-white shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-ink/90"
-            >
-              Coba Rekomendasi
-            </Link>
-            <Link
-              href="/cari"
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-6 text-sm font-medium text-ink transition-all duration-150 hover:-translate-y-0.5 hover:border-ink/40"
-            >
-              Jelajahi {num(totalRows)} Formasi
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
+        <div className="container-page relative z-10 grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+          {/* Kiri: Copy, CTA & SearchBox */}
+          <div className="pb-8 pt-8 sm:pb-12 sm:pt-12 lg:pr-8">
+            <h1 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-ink sm:text-[46px]">
+              Cari formasi &amp; tembus CAT 2026.
+            </h1>
+
+            <p className="mt-3.5 max-w-lg text-[14.5px] leading-relaxed text-ink/70 sm:text-[15px]">
+              Simulasi Tryout SKD &amp; SKB mengacu format CAT 2026 yang terhubung langsung dengan{" "}
+              <strong className="font-semibold text-ink">{num(totalRows)} formasi</strong> dan data pelamar publik.
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <Link
+                href="/tryout"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              >
+                <Play aria-hidden className="size-3.5 fill-current" />
+                Mulai Tryout Gratis
+              </Link>
+              <Link
+                href="/cari"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-[13.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+              >
+                Jelajahi Formasi <ArrowRight aria-hidden className="size-3.5" />
+              </Link>
+              <Link
+                href="/paket"
+                className="inline-flex h-10 items-center rounded-xl bg-white/75 px-3.5 text-[13px] font-medium text-ink ring-1 ring-white transition-colors hover:bg-white"
+              >
+                Paket Belajar
+              </Link>
+            </div>
+
+            {/* SearchBox langsung di dalam hero portal */}
+            <div className="relative z-30 mt-5 max-w-xl rounded-[18px] bg-white/85 p-1.5 shadow-[0_14px_34px_-18px_rgba(15,23,42,0.26)] ring-1 ring-white backdrop-blur-md">
+              <SearchBox size="lg" version={dataVersion(meta)} />
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px]">
+              <span className="font-medium text-ink/60">Coba cepat:</span>
+              {chips.map((c, i) => (
+                <span key={c.href} className="inline-flex items-center">
+                  {i > 0 && <span aria-hidden className="mx-1 text-ink/25">/</span>}
+                  <Link href={c.href} className="font-semibold text-ink transition-colors hover:text-[#DC2626] hover:underline">
+                    {c.label}
+                  </Link>
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Framed Visual Stage: mesh pastel + potret dalam arch + kartu UI mengambang di sekitar potret */}
-        <div className="relative mx-auto mt-10 max-w-5xl">
-          <div className="relative overflow-hidden rounded-[24px] border border-line/80 shadow-[0_30px_70px_-34px_rgba(15,23,42,0.28)] sm:rounded-[32px]">
-            {/* Latar mesh gradient */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(60% 70% at 8% 30%, rgba(217, 249, 157, 0.95) 0%, transparent 60%), radial-gradient(55% 65% at 95% 20%, rgba(167, 243, 208, 0.85) 0%, transparent 60%), radial-gradient(60% 60% at 90% 100%, rgba(196, 181, 253, 0.75) 0%, transparent 60%), radial-gradient(50% 60% at 50% 0%, rgba(224, 242, 254, 1) 0%, transparent 70%), linear-gradient(135deg, #f7fee7 0%, #f0f9ff 50%, #eef2ff 100%)",
-              }}
+          {/* Kanan: Trio Kandidat CPNS Indonesia — posisi rapi sejajar kanan, tone natural tidak overexposed */}
+          <div className="relative flex items-end justify-center pt-2 lg:h-full lg:justify-end lg:self-end lg:pt-4">
+            <Image
+              src={trioImg}
+              alt="Peserta ujian CAT CPNS 2026 siap menghadapi seleksi"
+              priority
+              draggable={false}
+              className="pointer-events-none relative z-10 h-auto w-full max-w-[460px] select-none object-contain object-bottom brightness-[0.87] contrast-[1.12] saturate-[1.08] drop-shadow-[0_14px_24px_rgba(15,23,42,0.16)] lg:max-w-[580px]"
             />
-            {/* Garis orbit halus di belakang potret */}
-            <svg aria-hidden viewBox="0 0 1000 460" preserveAspectRatio="xMidYMax slice" className="pointer-events-none absolute inset-0 h-full w-full">
-              <circle cx="500" cy="470" r="250" fill="none" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="1.5" />
-              <circle cx="500" cy="470" r="330" fill="none" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.25" strokeDasharray="2 7" />
-              <circle cx="500" cy="470" r="420" fill="none" stroke="#ffffff" strokeOpacity="0.45" strokeWidth="1" />
-            </svg>
-
-            {/* Arch + potret di tengah */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
-              <div className="relative h-[320px] w-[280px] sm:h-[430px] sm:w-[380px]">
-                <div className="absolute inset-x-0 bottom-0 top-8 rounded-t-full border-2 border-white bg-gradient-to-b from-white/90 via-white/60 to-white/30 shadow-[0_-20px_60px_-30px_rgba(15,23,42,0.25)] sm:top-12" />
-                <Image
-                  src={portraitImg}
-                  alt=""
-                  priority
-                  className="absolute bottom-0 left-1/2 h-[320px] w-auto -translate-x-1/2 object-contain object-bottom drop-shadow-[0_20px_30px_rgba(15,23,42,0.22)] sm:h-[430px]"
-                  style={{
-                    maskImage: "linear-gradient(to bottom, #000 58%, transparent 80%)",
-                    WebkitMaskImage: "linear-gradient(to bottom, #000 58%, transparent 80%)",
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Lapisan putih bawah agar SearchBox duduk di permukaan bersih */}
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-white/95 via-white/60 to-transparent" />
-
-            {/* Meta atas: teks polos, tanpa pill */}
-            <div className="relative z-10 flex items-center justify-between px-5 pt-5 text-[11px] font-medium text-ink/70 sm:px-7 sm:pt-6 sm:text-xs">
-              <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                <span className="sm:hidden">CASN 2026</span>
-                <span className="hidden sm:inline">Seleksi CASN Nasional 2026</span>
-              </span>
-              <span className="whitespace-nowrap">
-                <span className="num font-semibold text-ink">{num(totalKuota)}</span> kuota ·{" "}
-                <span className="num font-semibold text-ink">{num(ds.prodi.length)}</span> jurusan
-              </span>
-            </div>
-
-            {/* Kartu kiri: menempel di bahu kiri potret */}
-            <div className="float-slow pointer-events-none absolute left-[calc(50%-400px)] top-[150px] z-10 hidden w-[230px] rounded-2xl border border-white bg-white/90 p-3.5 shadow-[0_16px_36px_-16px_rgba(15,23,42,0.28)] backdrop-blur-md md:block">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
-                  <CheckCircle2 className="size-5" />
-                </span>
-                <div className="min-w-0 text-left">
-                  <div className="text-[13px] font-semibold leading-tight text-ink">Prodi 1-to-1 SSCASN</div>
-                  <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-700">Anti-TMS</div>
-                </div>
-              </div>
-              <div className="mt-3 border-t border-line/80 pt-2.5 text-[11px] text-muted">
-                <span className="num font-semibold text-ink">{num(ds.prodi.length)}</span> jurusan dipisah persis sesuai ijazah
-              </div>
-            </div>
-
-            {/* Kartu kanan: sejajar kepala potret */}
-            <div className="float-slow-delayed pointer-events-none absolute right-[calc(50%-400px)] top-[78px] z-10 hidden w-[230px] rounded-2xl border border-white bg-white/90 p-3.5 shadow-[0_16px_36px_-16px_rgba(15,23,42,0.28)] backdrop-blur-md md:block">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
-                  <SlidersHorizontal className="size-[18px]" strokeWidth={2.25} />
-                </span>
-                <div className="min-w-0 text-left">
-                  <div className="text-[13px] font-semibold leading-tight text-ink">Rekomendasi Adaptif</div>
-                  <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#DC2626]">STR · TOEFL · IPK</div>
-                </div>
-              </div>
-              <div className="mt-3 border-t border-line/80 pt-2.5 text-[11px] text-muted">
-                <span className="num font-semibold text-ink">{num(totalKuota)}</span> kuota siap disaring
-              </div>
-            </div>
-
-            {/* SearchBox + coba cepat */}
-            <div className="relative z-20 flex flex-col items-center px-4 pb-7 pt-[250px] sm:px-8 sm:pb-8 sm:pt-[330px]">
-              <div className="relative z-30 w-full max-w-2xl rounded-[22px] bg-white/70 p-1.5 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-md">
-                <SearchBox size="lg" version={dataVersion(meta)} />
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-1 gap-y-2 text-xs">
-                <span className="mr-1 font-medium text-muted">Coba cepat:</span>
-                {chips.map((c, i) => (
-                  <span key={c.href} className="inline-flex items-center">
-                    {i > 0 && <span aria-hidden className="mx-1.5 text-line">/</span>}
-                    <Link href={c.href} className="font-semibold text-ink underline-offset-4 transition-colors hover:text-[#DC2626] hover:underline">
-                      {c.label}
-                    </Link>
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
+      </section>
 
-        {/* Marquee logo instansi: satu baris bergerak, tanpa teks, berhenti saat hover */}
-        <div className="mx-auto mt-10 max-w-5xl">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Instansi yang sudah merilis formasi</p>
+      <div className="container-page space-y-10 pb-24 pt-10">
+
+        {/* 2. MARQUEE LOGO INSTANSI (Pause & tooltip nama instansi saat hover) */}
+        <section aria-label="Instansi pembuka formasi">
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+            {num(ds.instansi.length)} Instansi sudah merilis formasi di SSCASN 2026
+          </p>
           <div
-            className="group/marquee relative mt-5 overflow-hidden"
+            className="group/marquee relative mt-1 overflow-x-hidden pb-3 pt-14"
             style={{
-              maskImage: "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, #000 12%, #000 88%, transparent)",
+              maskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+              WebkitMaskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
             }}
           >
             <div className="marquee flex w-max group-hover/marquee:[animation-play-state:paused]">
@@ -227,14 +206,20 @@ export default async function Home() {
                       key={`${i.slug}-${k}`}
                       href={`/instansi/${i.slug}`}
                       tabIndex={half === 1 || k >= ds.instansi.length ? -1 : undefined}
-                      title={i.nama}
-                      className="group mx-5 inline-flex size-14 shrink-0 items-center justify-center rounded-2xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface sm:mx-7"
+                      aria-label={`${i.nama} (${num(i.totalKuota)} kuota)`}
+                      className="group relative mx-5 inline-flex size-12 shrink-0 items-center justify-center rounded-2xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface sm:mx-6"
                     >
+                      <span
+                        role="tooltip"
+                        className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-all duration-150 group-hover:-top-10 group-hover:opacity-100"
+                      >
+                        {i.nama} · <span className="text-white/75 tabular-nums">{num(i.totalKuota)}</span>
+                      </span>
                       <InstansiLogo
                         nama={i.nama}
                         logo={i.logo}
                         singkatan={i.singkatan}
-                        size={40}
+                        size={36}
                         className="opacity-70 grayscale transition-all duration-200 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0"
                       />
                     </Link>
@@ -243,265 +228,266 @@ export default async function Home() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 2. EDITORIAL STATEMENT + BENTO METRIK */}
-      <section className="container-page mt-24 sm:mt-32">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[13px] font-semibold text-[#DC2626]">Presisi administrasi</p>
-            <h2 className="mt-3 text-[28px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[44px]">
-              Hanya lowongan yang benar-benar menerima ijazahmu.{" "}
-              <span className="text-[#94A3B8]">Tanpa risiko gugur karena beda ejaan prodi.</span>
-            </h2>
+        {/* 3. EKOSISTEM BELAJAR & DATA FORMASI (4 Kartu Ringkas dalam Tray #F5F5F7) */}
+        <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-ink">
+                Satu platform dari cari formasi sampai tembus CAT
+              </h2>
+              <p className="mt-0.5 text-[12.5px] text-muted">
+                Terintegrasi penuh — pilih target instansi, pelajari kisi-kisi, latih kelemahan, lalu simulasi CAT.
+              </p>
+            </div>
+            <Link href="/tryout" className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#DC2626] hover:underline">
+              Lihat semua tryout <ChevronRight aria-hidden className="size-4" />
+            </Link>
           </div>
-        </Reveal>
 
-        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-3 sm:mt-14 sm:grid-cols-3 sm:gap-4">
-          {/* Kartu utama: kuota */}
-          <Reveal className="sm:col-span-2 sm:row-span-2">
-            <Link
-              href="/cari"
-              className="group relative flex h-full min-h-[280px] flex-col justify-between overflow-hidden rounded-[28px] bg-[#0B0F19] p-7 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] sm:min-h-[380px] sm:p-9"
-            >
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full opacity-70 blur-3xl transition-opacity duration-700 group-hover:opacity-100"
-                style={{ background: "radial-gradient(circle, rgba(220,38,38,0.55) 0%, rgba(220,38,38,0) 65%)" }}
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                href: "/tryout",
+                icon: FileCheck2,
+                iconCls: "bg-red-50 text-[#DC2626]",
+                title: "Tryout CAT SKD & SKB",
+                desc: "110 soal 100 menit, mode fullscreen, tie-breaker BKN, dan sertifikat formal.",
+                cta: "Mulai Tryout",
+              },
+              {
+                href: "/informasi",
+                icon: BookOpen,
+                iconCls: "bg-[#F5F5F7] text-ink",
+                title: "Jadwal & Edaran BKN",
+                desc: "Timeline 27 tahapan resmi BKN dan rangkuman 23 PDF pengumuman instansi.",
+                cta: "Buka Informasi",
+              },
+              {
+                href: "/latihan",
+                icon: Flame,
+                iconCls: "bg-[#F5F5F7] text-[#475569]",
+                title: "Mini-Drill & Buku Salah",
+                desc: "Latihan 10 soal harian dengan pembahasan instan & kumpulkan soal sulit.",
+                cta: "Latihan Cepat",
+              },
+              {
+                href: "/statistik",
+                icon: BarChart3,
+                iconCls: "bg-[#F5F5F7] text-ink",
+                title: "Pelamar & Kuota BKN",
+                desc: "Pantau rasio persaingan pelamar vs kuota dan prediksi zona aman Top 3×.",
+                cta: "Cek Statistik",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group flex flex-col justify-between rounded-2xl bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-20px_rgba(15,23,42,0.18)]"
+                >
+                  <div>
+                    <span className={`inline-flex size-9 items-center justify-center rounded-xl ${item.iconCls}`}>
+                      <Icon aria-hidden className="size-4" />
+                    </span>
+                    <h3 className="mt-3.5 text-[15px] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-[#DC2626]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{item.desc}</p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-semibold text-ink">
+                    {item.cta} <ArrowRight aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 4. DATA FORMASI & KUOTA SSCASN 2026 (3 KPI + Bar Komposisi + Top 6 Jurusan & Instansi) */}
+        <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/bkn-logo.svg"
+                alt="Logo BKN"
+                className="size-10 shrink-0 rounded-xl bg-white p-1 shadow-2xs"
               />
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -bottom-32 -left-16 size-[360px] rounded-full opacity-50 blur-3xl"
-                style={{ background: "radial-gradient(circle, rgba(99,102,241,0.35) 0%, rgba(99,102,241,0) 65%)" }}
-              />
-              <div className="relative flex items-start justify-between">
-                <span className="text-sm font-medium text-white/60">Total kuota terbuka</span>
-                <span className="inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-all duration-300 group-hover:bg-white group-hover:text-ink">
-                  <ArrowUpRight className="size-5" />
-                </span>
-              </div>
-              <div className="relative">
-                <CountUp
-                  value={totalKuota}
-                  className="block text-[64px] font-semibold leading-none tracking-[-0.05em] tabular-nums sm:text-[112px]"
-                />
-                <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/60">
-                  Tersebar di <span className="font-semibold text-white">{num(totalRows)} formasi aktif</span> dari{" "}
-                  {num(ds.instansi.length)} instansi. Langsung cari dari nama jurusan di ijazahmu.
+              <div>
+                <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-ink">
+                  Data Formasi &amp; Kuota SSCASN 2026
+                </h2>
+                <p className="text-[12.5px] text-muted">
+                  Dipisah 1-to-1 sesuai ijazah resmi agar aman dari TMS · Sinkron otomatis tiap jam.
                 </p>
               </div>
-            </Link>
-          </Reveal>
-
-          {/* Kartu jurusan 1-to-1 */}
-          <Reveal delay={90}>
-            <Link
-              href="/jurusan"
-              className="group flex h-full flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-7 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] hover:bg-[#EFEFF2]"
-            >
-              <span className="text-sm font-medium text-muted">Jurusan dipisah 1-to-1</span>
-              <div className="mt-6">
-                <CountUp value={ds.prodi.length} className="block text-[52px] font-semibold leading-none tracking-[-0.045em] text-ink tabular-nums" />
-                <div className="mt-4 space-y-1 font-mono text-[11px] text-muted">
-                  <div className="flex items-center gap-2">
-                    <span className="size-1.5 rounded-full bg-emerald-500" /> S-1 Informatika
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="size-1.5 rounded-full bg-[#DC2626]" /> S-1 Teknik Informatika
-                  </div>
-                </div>
-                <p className="mt-3 text-[13px] text-muted">Persis sesuai teks resmi SSCASN.</p>
-              </div>
-            </Link>
-          </Reveal>
-
-          {/* Kartu instansi + segmen progres */}
-          <Reveal delay={180}>
-            <Link
-              href="/instansi"
-              className="group flex h-full flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-7 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] hover:bg-[#EFEFF2]"
-            >
-              <span className="text-sm font-medium text-muted">Instansi sudah merilis</span>
-              <div className="mt-6">
-                <div className="flex items-baseline gap-1 text-ink">
-                  <CountUp value={ds.instansi.length} className="text-[52px] font-semibold leading-none tracking-[-0.045em] tabular-nums" />
-                  <span className="text-2xl font-semibold tracking-[-0.03em] text-[#94A3B8]">/{TOTAL_INSTANSI_TARGET}</span>
-                </div>
-                <div aria-hidden className="mt-4 flex gap-[3px]">
-                  {Array.from({ length: TOTAL_INSTANSI_TARGET }, (_, k) => (
-                    <span
-                      key={k}
-                      className={`h-5 flex-1 origin-bottom scale-y-0 rounded-full transition-transform duration-500 group-data-[shown=true]/reveal:scale-y-100 ${k < ds.instansi.length ? "bg-ink" : "bg-[#D9D9DE]"}`}
-                      style={{ transitionDelay: `${300 + k * 25}ms` }}
-                    />
-                  ))}
-                </div>
-                <p className="mt-3 text-[13px] text-muted">Sinkron otomatis tiap jam dari BKN.</p>
-              </div>
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 3. JURUSAN TERBANYAK */}
-      <section className="container-page mt-24 sm:mt-32">
-        <Reveal>
-          <div className="mx-auto max-w-5xl">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-[13px] font-semibold text-[#DC2626]">Peringkat kuota</p>
-                <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.035em] text-ink sm:text-[36px]">Jurusan paling banyak dicari instansi.</h2>
-              </div>
-              <Link href="/jurusan" className="group inline-flex items-center gap-1 text-[15px] font-medium text-[#DC2626]">
-                Semua {num(ds.prodi.length)} jurusan
-                <ChevronRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Link>
             </div>
-
-            <div className="mt-8 rounded-[28px] bg-[#F5F5F7] p-2 sm:p-3">
-              <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
-                {topProdi.map((p, i) => (
-                  <li key={p.slug}>
-                    <Link
-                      href={`/jurusan/${p.slug}`}
-                      className="group grid grid-cols-[32px_1fr_auto] items-center gap-x-3 rounded-[20px] bg-white px-4 py-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-16px_rgba(15,23,42,0.25)]"
-                    >
-                      <span
-                        className={`inline-flex size-8 items-center justify-center rounded-full text-[12px] font-semibold tabular-nums ${i < 3 ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
-                      >
-                        {i + 1}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-[14px] font-medium text-ink">{titleCase(p.label)}</span>
-                        <span aria-hidden className="mt-2 block h-1 w-full overflow-hidden rounded-full bg-[#F0F0F3]">
-                          <span
-                            className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-[#DC2626]" : "bg-ink"}`}
-                            style={{ width: `${Math.max(3, (p.totalKuota / Math.max(1, topProdi[0]?.totalKuota ?? 1)) * 100)}%`, transitionDelay: `${200 + i * 60}ms` }}
-                          />
-                        </span>
-                      </span>
-                      <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{num(p.totalKuota)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {s1Wild && (
-              <Link href="/jurusan/semua-jurusan-s1" className="group mt-4 inline-flex items-center gap-1 text-[13px] text-muted transition-colors hover:text-ink">
-                Plus <span className="font-semibold text-ink tabular-nums">{num(s1Wild.totalKuota)}</span> kuota terbuka untuk semua jurusan S-1
-                <ChevronRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Link>
-            )}
+            <Link
+              href="/cari"
+              className="inline-flex h-8 items-center gap-1 rounded-xl bg-white px-3.5 text-[12px] font-semibold text-ink transition-colors hover:bg-[#EDEDF0]"
+            >
+              Cari Formasi <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
           </div>
-        </Reveal>
-      </section>
 
-      {/* 4. INSTANSI */}
-      <section className="container-page mt-24 sm:mt-32">
-        <Reveal>
-          <div className="mx-auto max-w-5xl">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-[13px] font-semibold text-[#DC2626]">Instansi CASN 2026</p>
-                <h2 className="mt-2 text-[28px] font-semibold tracking-[-0.035em] text-ink sm:text-[36px]">
-                  {num(ds.instansi.length)} dari {TOTAL_INSTANSI_TARGET} instansi sudah buka.
-                </h2>
-              </div>
-              <Link href="/instansi" className="group inline-flex items-center gap-1 text-[15px] font-medium text-[#DC2626]">
-                Direktori instansi
-                <ChevronRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
+          {/* 3 KPI Visual Cards */}
+          <div className="mb-4 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+            <Link href="/cari?sort=kuota" className="group rounded-2xl bg-white p-5 transition-colors hover:bg-[#FAFAFB]">
+              <p className="text-[12px] font-medium text-muted">Total kuota terbuka</p>
+              <CountUp
+                value={totalKuota}
+                className="mt-1.5 block text-[32px] font-semibold leading-none tracking-[-0.04em] text-[#DC2626] tabular-nums"
+              />
+              <p className="mt-2 text-[12px] text-muted">
+                Tersebar di <strong className="font-semibold text-ink tabular-nums">{num(totalRows)}</strong> formasi aktif
+              </p>
+            </Link>
 
-            <div className="mt-8 rounded-[28px] bg-[#F5F5F7] p-3 sm:p-8">
-              {/* Bar komposisi kuota */}
-              <div className="flex items-baseline justify-between px-2 pt-2 text-[13px] text-muted sm:px-0 sm:pt-0">
-                <span>Komposisi kuota</span>
-                <span>
-                  <span className="font-semibold text-ink tabular-nums">{num(totalKuota)}</span> total
+            <Link href="/jurusan" className="group rounded-2xl bg-white p-5 transition-colors hover:bg-[#FAFAFB]">
+              <p className="text-[12px] font-medium text-muted">Jurusan kanonik 1-to-1</p>
+              <CountUp
+                value={ds.prodi.length}
+                className="mt-1.5 block text-[32px] font-semibold leading-none tracking-[-0.04em] text-ink tabular-nums"
+              />
+              <p className="mt-2 text-[12px] text-muted">Persis sesuai teks kualifikasi SSCASN</p>
+            </Link>
+
+            <Link href="/instansi" className="group rounded-2xl bg-white p-5 transition-colors hover:bg-[#FAFAFB]">
+              <div className="flex items-baseline justify-between">
+                <p className="text-[12px] font-medium text-muted">Instansi sudah merilis</p>
+                <span className="text-[11.5px] font-semibold text-ink tabular-nums">
+                  {num(ds.instansi.length)}/{TOTAL_INSTANSI_TARGET}
                 </span>
               </div>
-              <div className="mt-3 flex h-3 w-full gap-[3px] px-2 sm:px-0" aria-hidden>
-                {ds.instansi.map((i, idx) => (
-                  <div
-                    key={i.slug}
-                    title={`${i.nama}: ${num(i.totalKuota)}`}
-                    className="h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100"
-                    style={{
-                      width: `${(i.totalKuota / Math.max(1, totalKuota)) * 100}%`,
-                      background: SHADES[idx % SHADES.length],
-                      transitionDelay: `${200 + idx * 70}ms`,
-                    }}
+              <div aria-hidden className="mt-3 flex gap-[3px]">
+                {Array.from({ length: TOTAL_INSTANSI_TARGET }, (_, k) => (
+                  <span
+                    key={k}
+                    className={`h-5 flex-1 rounded-full ${k < ds.instansi.length ? "bg-ink" : "bg-[#E5E7EB]"}`}
                   />
                 ))}
               </div>
+              <p className="mt-2.5 text-[12px] text-muted">Update otomatis dari API SSCASN BKN</p>
+            </Link>
+          </div>
 
-              {/* Daftar instansi */}
-              <ul className="mt-6 overflow-hidden rounded-[20px] bg-white">
-                {ds.instansi.map((i, idx) => (
-                  <li key={i.slug} className="border-b border-[#F0F0F3] last:border-b-0">
-                    <Link
-                      href={`/instansi/${i.slug}`}
-                      className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-4 py-3.5 transition-colors duration-200 hover:bg-[#FAFAFB] sm:grid-cols-[auto_1fr_80px_80px_96px] sm:px-6"
-                    >
-                      <span className="relative">
-                        <InstansiLogo nama={i.nama} logo={i.logo} singkatan={i.singkatan} size={36} className="transition-transform duration-300 group-hover:scale-105" />
-                        <span aria-hidden className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full ring-2 ring-white" style={{ background: SHADES[idx % SHADES.length] }} />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-[14px] font-medium text-ink">{i.nama}</span>
-                        <span className="block text-[12px] text-muted sm:hidden">
-                          {pct(i.totalKuota, totalKuota)} · {num(i.totalFormasi)} formasi
-                        </span>
-                      </span>
-                      <span className="hidden text-right text-[13px] text-muted tabular-nums sm:block">{pct(i.totalKuota, totalKuota)}</span>
-                      <span className="hidden text-right text-[13px] text-muted tabular-nums sm:block">{num(i.totalFormasi)} formasi</span>
-                      <span className="inline-flex items-center justify-end gap-1 text-[15px] font-semibold tracking-[-0.02em] text-ink tabular-nums">
-                        {num(i.totalKuota)}
-                        <ChevronRight className="size-4 text-[#C7C7CC] transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-ink" />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              {upcomingInstansi.length > 0 && (
-                <details className="group/up mt-3 rounded-[20px] bg-white px-4 py-3.5 sm:px-6">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-medium text-ink">
-                    <span className="flex items-center gap-3">
-                      <span className="flex -space-x-2">
-                        {upcomingInstansi.slice(0, 4).map((u) => (
-                          <span key={u.slug} className="rounded-full bg-white ring-2 ring-white">
-                            <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={24} className="opacity-60 grayscale" />
-                          </span>
-                        ))}
-                      </span>
-                      {num(upcomingInstansi.length)} instansi menunggu update BKN
-                    </span>
-                    <ChevronDown className="size-4 text-muted transition-transform duration-300 group-open/up:rotate-180" />
-                  </summary>
-                  <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-[#F0F0F3] pt-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {upcomingInstansi.map((u) => (
-                      <li key={u.slug} className="flex min-w-0 items-center gap-2.5">
-                        <InstansiLogo nama={u.nama} logo={u.logo} singkatan={u.singkatan} size={22} className="opacity-60 grayscale" />
-                        <span className="truncate text-[13px] text-muted" title={u.nama}>
-                          {u.nama}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
+          {/* Bar Komposisi Kuota Instansi */}
+          <div className="mb-4 rounded-2xl bg-white px-5 py-4">
+            <div className="flex items-baseline justify-between text-[12px] text-muted">
+              <span className="font-medium text-ink">Komposisi kuota antar instansi</span>
+              <span className="tabular-nums">
+                <strong className="font-semibold text-ink">{num(totalKuota)}</strong> total kuota
+              </span>
+            </div>
+            <div className="mt-2.5 flex h-2.5 w-full gap-[3px]" aria-hidden>
+              {ds.instansi.map((i, idx) => (
+                <div
+                  key={i.slug}
+                  title={`${i.nama}: ${num(i.totalKuota)} (${pct(i.totalKuota, totalKuota)})`}
+                  className="h-full rounded-full"
+                  style={{
+                    width: `${(i.totalKuota / Math.max(1, totalKuota)) * 100}%`,
+                    background: SHADES[idx % SHADES.length],
+                  }}
+                />
+              ))}
             </div>
           </div>
-        </Reveal>
-      </section>
 
-      {/* 5. FAQ BERSIH */}
-      <section className="container-page mt-16 sm:mt-20">
-        <Reveal>
+          {/* Grid Top 6 Jurusan & Top 6 Instansi */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="flex flex-col justify-between rounded-2xl bg-white p-5">
+              <div>
+                <div className="flex items-center justify-between pb-3">
+                  <h3 className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
+                    <Search aria-hidden className="size-4 text-muted" /> Jurusan Kuota Terbanyak
+                  </h3>
+                  <Link href="/jurusan" className="text-[12px] font-semibold text-[#DC2626] hover:underline">
+                    Semua {num(ds.prodi.length)} →
+                  </Link>
+                </div>
+                <ol className="divide-y divide-[#F0F0F3]">
+                  {topProdi.map((p, i) => (
+                    <li key={p.slug}>
+                      <Link
+                        href={`/jurusan/${p.slug}`}
+                        className="group grid grid-cols-[24px_1fr_auto] items-center gap-x-3 py-2.5 transition-colors hover:text-[#DC2626]"
+                      >
+                        <span className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-[13.5px] font-medium text-ink group-hover:text-[#DC2626]">
+                            {titleCase(p.label)}
+                          </span>
+                          <span aria-hidden className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-[#F0F0F3]">
+                            <span
+                              className={`block h-full rounded-full ${i < 3 ? "bg-[#DC2626]" : "bg-[#475569]"}`}
+                              style={{ width: `${Math.max(4, (p.totalKuota / maxProdiKuota) * 100)}%` }}
+                            />
+                          </span>
+                        </span>
+                        <span className="text-[13.5px] font-semibold text-ink tabular-nums">{num(p.totalKuota)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl bg-white p-5">
+              <div>
+                <div className="flex items-center justify-between pb-3">
+                  <h3 className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
+                    <Target aria-hidden className="size-4 text-muted" /> Instansi Kuota Terbanyak
+                  </h3>
+                  <Link href="/instansi" className="text-[12px] font-semibold text-[#DC2626] hover:underline">
+                    Semua {num(ds.instansi.length)} →
+                  </Link>
+                </div>
+                <ol className="divide-y divide-[#F0F0F3]">
+                  {topInstansi.map((inst, i) => (
+                    <li key={inst.slug}>
+                      <Link
+                        href={`/instansi/${inst.slug}`}
+                        className="group grid grid-cols-[36px_1fr_auto] items-center gap-x-3 py-2.5"
+                      >
+                        <span className="inline-flex size-9 items-center justify-center rounded-xl bg-[#F5F5F7]">
+                          <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={24} />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-[13.5px] font-medium text-ink group-hover:text-[#DC2626]">
+                            {inst.nama}
+                          </span>
+                          <span aria-hidden className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-[#F0F0F3]">
+                            <span
+                              className={`block h-full rounded-full ${i < 3 ? "bg-[#DC2626]" : "bg-ink"}`}
+                              style={{ width: `${Math.max(4, (inst.totalKuota / maxInstKuota) * 100)}%` }}
+                            />
+                          </span>
+                        </span>
+                        <span className="text-right">
+                          <span className="block text-[13.5px] font-semibold leading-tight text-ink tabular-nums">
+                            {num(inst.totalKuota)}
+                          </span>
+                          <span className="text-[11px] text-muted tabular-nums">
+                            {pct(inst.totalKuota, totalKuota)} · {num(inst.totalFormasi)} formasi
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. PERTANYAAN UMUM (Desain bersih sebelumnya — kartu tunggal terpusat) */}
+        <section className="pt-4">
           <div className="mx-auto max-w-3xl">
             <h2 className="text-center text-2xl font-semibold tracking-[-0.02em] text-ink">Pertanyaan umum</h2>
             <div className="mt-6 divide-y divide-line rounded-2xl border border-line/80 bg-white px-5 sm:px-7">
@@ -517,9 +503,15 @@ export default async function Home() {
                 </details>
               ))}
             </div>
+            <p className="mt-4 text-center text-[13px] text-muted">
+              Butuh info pembayaran &amp; sertifikat?{" "}
+              <Link href="/faq" className="font-semibold text-[#DC2626] hover:underline">
+                Lihat FAQ lengkap →
+              </Link>
+            </p>
           </div>
-        </Reveal>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

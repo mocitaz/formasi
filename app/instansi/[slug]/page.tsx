@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import { SELEKSI_LABEL } from "@/lib/site";
-import { notFound } from "next/navigation";
-import { FormasiList } from "@/components/FormasiList";
-import { RankList } from "@/components/RankList";
-import { provinsiSlug } from "@/lib/aggregate";
-import { InstansiLogo } from "@/components/InstansiLogo";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, MapPin, Search, Users } from "lucide-react";
+import { notFound } from "next/navigation";
+import { ArrowUpRight, Briefcase, ChevronDown, FileText, MapPin, Search, Users } from "lucide-react";
+import { FormasiList } from "@/components/FormasiList";
+import { InstansiLogo } from "@/components/InstansiLogo";
 import { PageBanner } from "@/components/PageBanner";
-import { headBtn } from "@/components/PageHead";
 import { Panel } from "@/components/Panel";
-import { Breadcrumbs } from "@/components/ui";
+import { RankList } from "@/components/RankList";
+import { Breadcrumbs, JsonLd } from "@/components/ui";
+import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
+import { provinsiSlug } from "@/lib/aggregate";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
+import { SELEKSI_LABEL, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -29,9 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const i = (await getDataset()).instansiBySlug.get(slug);
   if (!i) return { title: "Instansi tidak ditemukan" };
+  const edaran = INSTANSI_EDARAN_LIST.find((e) => e.slug === i.slug);
+  const shortLabel = i.singkatan ? ` (${i.singkatan})` : "";
   return {
-    title: `Formasi ${i.nama} ${SELEKSI_LABEL}: ${num(i.totalKuota)} kuota, ${num(i.jabatanCount)} jabatan`,
-    description: `Rincian formasi ${SELEKSI_LABEL} di ${i.nama}: ${num(i.totalFormasi)} formasi, ${num(i.totalKuota)} kuota, ${num(i.jabatanCount)} jabatan.`,
+    title: edaran
+      ? `Formasi & Syarat CPNS 2026 ${i.nama}${shortLabel}: ${num(i.totalKuota)} Kuota & PDF Edaran`
+      : `Formasi ${i.nama}${shortLabel} ${SELEKSI_LABEL}: ${num(i.totalKuota)} Kuota, ${num(i.jabatanCount)} Jabatan`,
+    description: edaran
+      ? `Rincian ${num(i.totalFormasi)} formasi (${num(i.totalKuota)} kuota) CPNS 2026 di ${i.nama}${shortLabel}, ${num(i.jabatanCount)} jabatan, syarat khusus, bobot SKB, dan unduh PDF pengumuman No. ${edaran.nomorPengumuman}.`
+      : `Rincian formasi ${SELEKSI_LABEL} di ${i.nama}: ${num(i.totalFormasi)} formasi, ${num(i.totalKuota)} kuota, ${num(i.jabatanCount)} jabatan.`,
     alternates: { canonical: `/instansi/${i.slug}` },
   };
 }
@@ -41,6 +47,7 @@ export default async function InstansiPage({ params }: Props) {
   const ds = await getDataset();
   const inst = ds.instansiBySlug.get(slug);
   if (!inst) notFound();
+
   const list = ds.list.filter((f) => f.instansi.slug === slug);
   const jabatan = groupCount(list, (f) => `${f.jabatan.slug}|${f.jabatan.nama}`);
   const prodi = prodiCount(list).slice(0, 15);
@@ -60,15 +67,65 @@ export default async function InstansiPage({ params }: Props) {
   });
   const totalKuota = sumKuota(list);
   const officialLink = getInstansiLink(inst.nama);
+  const hasEdaran = INSTANSI_EDARAN_LIST.some((e) => e.slug === slug);
   const eventLabel = event.map(([e]) => e.replace(/^Seleksi\s+/i, "")).join(" · ");
   const share = ((totalKuota / Math.max(1, sumKuota(ds.list))) * 100).toFixed(1).replace(".", ",");
 
+  const edaran = INSTANSI_EDARAN_LIST.find((e) => e.slug === inst.slug);
+  const instansiJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "GovernmentOrganization",
+        name: inst.nama,
+        alternateName: inst.singkatan || undefined,
+        url: edaran?.situsResmi ?? getInstansiLink(inst.nama)?.url ?? `${SITE_URL}/instansi/${inst.slug}`,
+      },
+      ...(edaran
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: `Berapa kuota formasi CPNS 2026 di ${inst.nama}?`,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: `${inst.nama} membuka ${num(inst.totalKuota)} kuota pada ${num(inst.totalFormasi)} formasi (${num(inst.jabatanCount)} jabatan) berdasarkan pengumuman No. ${edaran.nomorPengumuman}.`,
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: `Apa syarat khusus CPNS 2026 ${inst.singkatan || inst.nama}?`,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: edaran.persyaratanKhusus.slice(0, 3).join(" "),
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: `Bagaimana tahapan dan bobot SKB CPNS 2026 ${inst.singkatan || inst.nama}?`,
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: edaran.tahapanDanBobot.join(" "),
+                  },
+                },
+              ],
+            },
+          ]
+        : []),
+    ],
+  };
+
   return (
-    <div className="container-page pb-20 pt-5 sm:pt-6">
+    <div className="bg-white">
+      <JsonLd data={instansiJsonLd} />
       <PageBanner
+        fullBleed
+        hidePortrait
         eyebrow={<Breadcrumbs items={[{ href: "/instansi", label: "Instansi" }, { label: inst.singkatan || inst.nama }]} />}
         title={inst.nama}
-        desc={`${eventLabel}. ${num(list.length)} formasi di ${num(lokasiCount)} lokasi, ${share}% dari seluruh kuota nasional.`}
+        desc={`${eventLabel} · ${num(list.length)} formasi di ${num(lokasiCount)} lokasi (${share}% dari total kuota nasional).`}
         card={{
           icon: <Users aria-hidden className="size-5" />,
           iconClass: "bg-emerald-500",
@@ -88,7 +145,6 @@ export default async function InstansiPage({ params }: Props) {
             </>,
           ],
         }}
-        card2={{ icon: <MapPin aria-hidden className="size-4" />, iconClass: "bg-ink", title: `${num(provinsiAll)} provinsi`, tag: "Sebaran penempatan", tagClass: "text-[#DC2626]" }}
         mobileStats={
           <>
             <span className="font-semibold text-ink tabular-nums">{num(totalKuota)}</span> kuota ·{" "}
@@ -97,73 +153,136 @@ export default async function InstansiPage({ params }: Props) {
           </>
         }
       >
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.35)] ring-1 ring-white">
-            <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={34} />
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="inline-flex size-9 items-center justify-center rounded-xl bg-white shadow-xs ring-1 ring-ink/10">
+            <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={26} />
           </span>
-          <Link href={`/cari?instansi=${slug}`} className={headBtn("dark")}>
-            <Search aria-hidden className="size-4" />
-            Cari formasi
+          <Link
+            href={`/cari?instansi=${slug}`}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+          >
+            <Search aria-hidden className="size-3.5" />
+            Cari Formasi
           </Link>
+          {hasEdaran && (
+            <Link
+              href={`/informasi?instansi=${slug}`}
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+            >
+              <FileText aria-hidden className="size-3.5 text-[#DC2626]" />
+              Surat Edaran &amp; PDF
+            </Link>
+          )}
           {officialLink && (
-            <a href={officialLink.url} target="_blank" rel="noopener noreferrer" className={`${headBtn()} bg-white/80 backdrop-blur`}>
+            <a
+              href={officialLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+            >
               {officialLink.label}
-              <ArrowUpRight aria-hidden className="size-4" />
+              <ArrowUpRight aria-hidden className="size-3.5 text-muted" />
             </a>
           )}
         </div>
       </PageBanner>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_340px]">
-        <div className="min-w-0 space-y-4">
-          <Panel title="Kuota per jabatan" aside={`${num(jabatan.length)} jabatan`}>
-            <RankList inset items={jabItems.slice(0, JAB_SHOWN)} max={jabItems[0]?.value} />
-            {jabItems.length > JAB_SHOWN && (
-              <details className="group/more">
-                <summary className="flex h-12 cursor-pointer list-none items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-ink transition-colors hover:bg-[#FAFAFB] group-open/more:hidden">
-                  Tampilkan {jabItems.length - JAB_SHOWN} jabatan lainnya
-                  <ChevronDown aria-hidden className="size-4" />
-                </summary>
-                <div className="border-t border-[#F0F0F3]">
-                  <RankList inset items={jabItems.slice(JAB_SHOWN)} max={jabItems[0]?.value} start={JAB_SHOWN} />
+      <div className="container-page space-y-6 pb-24 pt-7">
+        {/* 4-KPI Summary Strip */}
+        <section className="rounded-[24px] bg-[#F5F5F7] p-3.5 sm:p-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {[
+              { label: "Total Kuota", value: num(totalKuota), sub: `${share}% kuota nasional`, accent: true, icon: Users },
+              { label: "Jumlah Formasi", value: num(list.length), sub: "Rincian SSCASN aktif", icon: FileText },
+              { label: "Jabatan Dibuka", value: num(jabatan.length), sub: "Posisi fungsional & pelaksana", icon: Briefcase },
+              { label: "Sebaran Lokasi", value: num(lokasiCount), sub: provinsiAll > 0 ? `${num(provinsiAll)} provinsi` : "Unit kerja nasional", icon: MapPin },
+            ].map((k) => {
+              const Icon = k.icon;
+              return (
+                <div key={k.label} className="rounded-2xl border border-[#EDEDF0] bg-white p-4">
+                  <div className="flex items-center justify-between text-[12px] text-muted">
+                    <span>{k.label}</span>
+                    <Icon aria-hidden className="size-3.5 text-muted/80" />
+                  </div>
+                  <p className={`mt-2 text-[22px] font-semibold leading-none tracking-[-0.03em] tabular-nums ${k.accent ? "text-[#DC2626]" : "text-ink"}`}>
+                    {k.value}
+                  </p>
+                  <p className="mt-1.5 text-[11.5px] text-muted">{k.sub}</p>
                 </div>
-              </details>
+              );
+            })}
+          </div>
+        </section>
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]">
+          <div className="min-w-0 space-y-5">
+            <Panel title="Kuota per jabatan" aside={`${num(jabatan.length)} jabatan`}>
+              <RankList inset items={jabItems.slice(0, JAB_SHOWN)} max={jabItems[0]?.value} />
+              {jabItems.length > JAB_SHOWN && (
+                <details className="group/more">
+                  <summary className="flex h-12 cursor-pointer list-none items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-ink transition-colors hover:bg-[#FAFAFB] group-open/more:hidden">
+                    Tampilkan {jabItems.length - JAB_SHOWN} jabatan lainnya
+                    <ChevronDown aria-hidden className="size-4" />
+                  </summary>
+                  <div className="border-t border-[#F0F0F3]">
+                    <RankList inset items={jabItems.slice(JAB_SHOWN)} max={jabItems[0]?.value} start={JAB_SHOWN} />
+                  </div>
+                </details>
+              )}
+            </Panel>
+
+            <Panel title="Formasi kuota terbanyak" aside={`${num(list.length)} formasi`}>
+              <FormasiList inset list={list} limit={10} moreHref={`/cari?instansi=${slug}`} />
+            </Panel>
+          </div>
+
+          <aside className="min-w-0 space-y-5">
+            {pengadaan.length > 1 && (
+              <Panel title="Jenis pengadaan">
+                <RankList
+                  inset
+                  rank={false}
+                  max={totalKuota}
+                  items={pengadaan.map(([p, v]) => ({
+                    key: p,
+                    href: `/cari?instansi=${slug}&pengadaan=${encodeURIComponent(p)}`,
+                    label: p,
+                    value: v.kuota,
+                    sub: `${((v.kuota / totalKuota) * 100).toFixed(1).replace(".", ",")}%`,
+                  }))}
+                />
+              </Panel>
             )}
-          </Panel>
-
-          <Panel title="Formasi kuota terbanyak" aside={`${num(list.length)} formasi`}>
-            <FormasiList inset list={list} limit={10} moreHref={`/cari?instansi=${slug}`} />
-          </Panel>
+            {prodi.length > 0 && (
+              <Panel title="Prodi terbanyak" aside="Top 10">
+                <RankList
+                  inset
+                  rank={false}
+                  items={prodi.slice(0, 10).map((p) => ({
+                    key: p.slug,
+                    href: `/jurusan/${p.slug}`,
+                    label: titleCase(p.label),
+                    value: p.kuota,
+                  }))}
+                />
+              </Panel>
+            )}
+            {provinsi.length > 0 && (
+              <Panel title="Sebaran provinsi" aside={`Top ${provinsi.length}`}>
+                <RankList
+                  inset
+                  rank={false}
+                  items={provinsi.map(([pv, v]) => ({
+                    key: pv,
+                    href: `/lokasi/${provinsiSlug(pv)}`,
+                    label: pv,
+                    value: v.kuota,
+                  }))}
+                />
+              </Panel>
+            )}
+          </aside>
         </div>
-
-        <aside className="min-w-0 space-y-4">
-          {pengadaan.length > 1 && (
-            <Panel title="Jenis pengadaan">
-              <RankList
-                inset
-                rank={false}
-                max={totalKuota}
-                items={pengadaan.map(([p, v]) => ({
-                  key: p,
-                  href: `/cari?instansi=${slug}&pengadaan=${encodeURIComponent(p)}`,
-                  label: p,
-                  value: v.kuota,
-                  sub: `${((v.kuota / totalKuota) * 100).toFixed(1).replace(".", ",")}%`,
-                }))}
-              />
-            </Panel>
-          )}
-          {prodi.length > 0 && (
-            <Panel title="Prodi terbanyak" aside="Top 10">
-              <RankList inset rank={false} items={prodi.slice(0, 10).map((p) => ({ key: p.slug, href: `/jurusan/${p.slug}`, label: titleCase(p.label), value: p.kuota }))} />
-            </Panel>
-          )}
-          {provinsi.length > 0 && (
-            <Panel title="Provinsi" aside={`Top ${provinsi.length}`}>
-              <RankList inset rank={false} items={provinsi.map(([pv, v]) => ({ key: pv, href: `/lokasi/${provinsiSlug(pv)}`, label: pv, value: v.kuota }))} />
-            </Panel>
-          )}
-        </aside>
       </div>
     </div>
   );

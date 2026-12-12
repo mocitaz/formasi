@@ -13,14 +13,23 @@
     "sync": "tsx scripts/sync.ts",
     "test": "vitest run",
     "lint": "eslint . && tsc --noEmit",
-    "verify": "tsx scripts/verify.ts"
+    "verify": "tsx scripts/verify.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx scripts/seed-db.ts",
+    "db:seed-staff": "tsx scripts/seed-staff.ts",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@vercel/blob": "^2.0.0",
+    "bcryptjs": "^3.0.3",
+    "drizzle-orm": "^0.45.4",
     "geist": "^1.4.2",
+    "katex": "^0.19.1",
     "lucide-react": "^0.540.0",
     "minisearch": "^7.2.0",
     "next": "15.5.29",
+    "postgres": "^4.3.0",
     "react": "19.1.10",
     "react-dom": "19.1.10",
     "zod": "^4.1.0"
@@ -28,9 +37,12 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@tailwindcss/postcss": "^4.1.12",
+    "@types/bcryptjs": "^3.0.0",
+    "@types/katex": "^0.16.8",
     "@types/node": "^22.17.0",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9.33.0",
     "eslint-config-next": "15.5.29",
     "tailwindcss": "^4.1.12",

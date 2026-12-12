@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Ilustrasi SKD HOTS Penalaran">
+  <rect width="64" height="64" rx="18" fill="#F1F5F9"/>
+  <!-- Geometric logic hexagon & nodes -->
+  <polygon points="32,12 49,22 49,42 32,52 15,42 15,22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.75"/>
+  <polygon points="32,20 42,26 42,38 32,44 22,38 22,26" fill="#0F172A" opacity="0.08"/>
+  <path d="M32 20V32M32 32L42 38M32 32L22 38" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="20" r="3.5" fill="#DC2626"/>
+  <circle cx="42" cy="38" r="3" fill="#0F172A"/>
+  <circle cx="22" cy="38" r="3" fill="#475569"/>
+  <circle cx="32" cy="32" r="3.5" fill="#0F172A"/>
+</svg>

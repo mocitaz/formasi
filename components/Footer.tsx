@@ -2,121 +2,55 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { SSCASN_URL } from "@/lib/site";
 
+const MAIN_LINKS = [
+  { href: "/tryout", label: "Tryout" },
+  { href: "/latihan", label: "Latihan" },
+  { href: "/cari", label: "Formasi" },
+  { href: "/informasi", label: "Informasi" },
+  { href: "/statistik", label: "Statistik" },
+  { href: "/paket", label: "Paket" },
+  { href: "/faq", label: "FAQ" },
+];
+
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-line/80 bg-surface/70">
-      <div className="container-page py-12 text-sm text-muted">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="space-y-3">
+    <footer className="mt-14 border-t border-line/70 bg-surface/60">
+      <div className="container-page py-8 text-[13px] text-muted">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
             <Logo size="sm" />
-            <p className="max-w-sm text-sm leading-relaxed text-muted">
-              Mirror publik dan mesin pencari formasi CASN 2026 dari{" "}
-              <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink" rel="noopener">
-                SSCASN BKN
-              </a>
-              . Situs independen, tidak menerima pendaftaran dan tidak memungut biaya apa pun.
-            </p>
-            <p className="text-xs text-muted">
-              Pendaftaran resmi hanya di{" "}
-              <a href={SSCASN_URL} className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink" rel="noopener">
-                sscasn.bkn.go.id
-              </a>
-              .
-            </p>
+            <span className="hidden text-line sm:inline">|</span>
+            <span className="text-[12.5px] text-muted">Platform Belajar &amp; Simulasi CAT CPNS 2026</span>
           </div>
 
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">Eksplorasi</h3>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <Link href="/cari" className="transition-colors hover:text-ink">
-                  Cari formasi
-                </Link>
-              </li>
-              <li>
-                <Link href="/jurusan" className="transition-colors hover:text-ink">
-                  Direktori jurusan
-                </Link>
-              </li>
-              <li>
-                <Link href="/instansi" className="transition-colors hover:text-ink">
-                  Direktori instansi
-                </Link>
-              </li>
-              <li>
-                <Link href="/jabatan" className="transition-colors hover:text-ink">
-                  Direktori jabatan
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">Alat pelamar</h3>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <Link href="/rekomendasi" className="transition-colors hover:text-ink">
-                  Rekomendasi adaptif
-                </Link>
-              </li>
-              <li>
-                <Link href="/tersimpan" className="transition-colors hover:text-ink">
-                  Formasi tersimpan
-                </Link>
-              </li>
-              <li>
-                <Link href="/bandingkan" className="transition-colors hover:text-ink">
-                  Bandingkan formasi
-                </Link>
-              </li>
-              <li>
-                <Link href="/pelamar" className="transition-colors hover:text-ink">
-                  Pelamar &amp; persaingan
-                </Link>
-              </li>
-              <li>
-                <Link href="/statistik" className="transition-colors hover:text-ink">
-                  Statistik gaji & kuota
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink">Transparansi</h3>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <Link href="/terbaru" className="transition-colors hover:text-ink">
-                  Perubahan terbaru
-                </Link>
-              </li>
-              <li>
-                <Link href="/status" className="transition-colors hover:text-ink">
-                  Status sinkronisasi
-                </Link>
-              </li>
-              <li>
-                <Link href="/tentang" className="transition-colors hover:text-ink">
-                  Tentang & koreksi
-                </Link>
-              </li>
-              <li>
-                <Link href="/api" className="transition-colors hover:text-ink">
-                  API JSON publik
-                </Link>
-              </li>
-              <li>
-                <a href="/api/formasi/csv" download className="transition-colors hover:text-ink">
-                  Unduh data (CSV)
-                </a>
-              </li>
-            </ul>
-          </div>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {MAIN_LINKS.map((l) => (
+              <Link key={l.href} href={l.href} className="transition-colors hover:text-ink">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line/80 pt-6 text-xs text-muted">
-          <span>Data disinkronkan otomatis setiap jam dari API SSCASN BKN.</span>
-          <span>Bukan situs resmi pemerintah / BKN.</span>
+        <div className="mt-6 flex flex-col gap-2 border-t border-line/70 pt-5 text-[12px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            Platform independen, bukan situs resmi BKN atau instansi pemerintah. Pendaftaran CPNS hanya di{" "}
+            <a href={SSCASN_URL} className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink" rel="noopener">
+              sscasn.bkn.go.id
+            </a>
+            .
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/syarat-ketentuan" className="transition-colors hover:text-ink">
+              Syarat &amp; Ketentuan
+            </Link>
+            <Link href="/privasi" className="transition-colors hover:text-ink">
+              Privasi
+            </Link>
+            <Link href="/tentang" className="transition-colors hover:text-ink">
+              Tentang
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

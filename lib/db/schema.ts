@@ -1,0 +1,261 @@
+import {
+  boolean,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from "drizzle-orm/pg-core";
+
+export const userRoleEnum = pgEnum("user_role", ["USER", "EDITOR", "ADMIN"]);
+export const jalurKebutuhanEnum = pgEnum("jalur_kebutuhan", ["UMUM", "CUMLAUDE", "DISABILITAS", "PAPUA", "DIASPORA"]);
+export const examTypeEnum = pgEnum("exam_type", ["SKD", "SKB", "DRILL"]);
+export const questionCategoryEnum = pgEnum("question_category", ["TWK", "TIU", "TKP", "SKB"]);
+export const difficultyEnum = pgEnum("difficulty", ["EASY", "MEDIUM", "HOTS"]);
+export const contentStatusEnum = pgEnum("content_status", ["DRAFT", "REVIEW", "PUBLISHED", "ARCHIVED"]);
+export const attemptStatusEnum = pgEnum("attempt_status", ["IN_PROGRESS", "SUBMITTED", "EXPIRED"]);
+export const productTierEnum = pgEnum("product_tier", ["ECERAN", "SKD_INTENSIF", "ALL_ACCESS"]);
+export const orderStatusEnum = pgEnum("order_status", ["PENDING", "PAID", "EXPIRED", "CANCELLED"]);
+
+export type QuestionOption = {
+  key: "A" | "B" | "C" | "D" | "E";
+  text: string;
+  score: number; // TWK/TIU: 5 or 0; TKP: 1..5
+};
+
+/* ------------------------------------------------------------------ */
+/* Auth & Profil Peserta                                               */
+/* ------------------------------------------------------------------ */
+
+export const users = pgTable(
+  "users",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    email: text("email").notNull(),
+    passwordHash: text("password_hash"),
+    googleId: text("google_id"),
+    name: text("name").notNull(),
+    avatarUrl: text("avatar_url"),
+    role: userRoleEnum("role").default("USER").notNull(),
+    // Profil target seleksi CPNS 2026
+    jenjang: text("jenjang"),
+    prodiSlug: text("prodi_slug"),
+    prodiLabel: text("prodi_label"),
+    jalurKebutuhan: jalurKebutuhanEnum("jalur_kebutuhan").default("UMUM").notNull(),
+    targetFormasiId: text("target_formasi_id"),
+    targetInstansiSlug: text("target_instansi_slug"),
+    targetInstansiNama: text("target_instansi_nama"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("users_email_idx").on(t.email),
+    uniqueIndex("users_google_id_idx").on(t.googleId),
+  ],
+);
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("sessions_token_hash_idx").on(t.tokenHash),
+    index("sessions_user_id_idx").on(t.userId),
+  ],
+);
+
+/* ------------------------------------------------------------------ */
+/* Bank Soal & Paket Tryout CAT                                        */
+/* ------------------------------------------------------------------ */
+
+export const questions = pgTable(
+  "questions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    examType: examTypeEnum("exam_type").default("SKD").notNull(),
+    category: questionCategoryEnum("category").notNull(),
+    subTopic: text("sub_topic").notNull(),
+    difficulty: difficultyEnum("difficulty").default("MEDIUM").notNull(),
+    stem: text("stem").notNull(),
+    imageUrl: text("image_url"),
+    options: jsonb("options").$type<QuestionOption[]>().notNull(),
+    explanation: text("explanation").notNull(),
+    quickTip: text("quick_tip"),
+    reference: text("reference"),
+    skbTags: jsonb("skb_tags").$type<string[]>().default([]).notNull(),
+    status: contentStatusEnum("status").default("DRAFT").notNull(),
+    createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("questions_category_status_idx").on(t.category, t.status),
+    index("questions_sub_topic_idx").on(t.subTopic),
+  ],
+);
+
+export const examPackages = pgTable(
+  "exam_packages",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    description: text("description").notNull(),
+    examType: examTypeEnum("exam_type").default("SKD").notNull(),
+    durationMinutes: integer("duration_minutes").default(100).notNull(),
+    isFree: boolean("is_free").default(false).notNull(),
+    isScheduled: boolean("is_scheduled").default(false).notNull(),
+    startsAt: timestamp("starts_at", { withTimezone: true }),
+    endsAt: timestamp("ends_at", { withTimezone: true }),
+    status: contentStatusEnum("status").default("DRAFT").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("exam_packages_slug_idx").on(t.slug)],
+);
+
+export const examPackageQuestions = pgTable(
+  "exam_package_questions",
+  {
+    packageId: uuid("package_id")
+      .notNull()
+      .references(() => examPackages.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "cascade" }),
+    orderIndex: integer("order_index").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.packageId, t.questionId] }),
+    index("exam_pkg_q_order_idx").on(t.packageId, t.orderIndex),
+  ],
+);
+
+export const examAttempts = pgTable(
+  "exam_attempts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    packageId: uuid("package_id")
+      .notNull()
+      .references(() => examPackages.id, { onDelete: "cascade" }),
+    jalurKebutuhan: jalurKebutuhanEnum("jalur_kebutuhan").default("UMUM").notNull(),
+    status: attemptStatusEnum("status").default("IN_PROGRESS").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+    scoreTwk: integer("score_twk").default(0).notNull(),
+    scoreTiu: integer("score_tiu").default(0).notNull(),
+    scoreTkp: integer("score_tkp").default(0).notNull(),
+    scoreTotal: integer("score_total").default(0).notNull(),
+    passedPg: boolean("passed_pg").default(false).notNull(),
+  },
+  (t) => [
+    index("exam_attempts_user_idx").on(t.userId, t.startedAt),
+    index("exam_attempts_pkg_score_idx").on(t.packageId, t.scoreTotal),
+  ],
+);
+
+export const examAnswers = pgTable(
+  "exam_answers",
+  {
+    attemptId: uuid("attempt_id")
+      .notNull()
+      .references(() => examAttempts.id, { onDelete: "cascade" }),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => questions.id, { onDelete: "cascade" }),
+    selectedOption: text("selected_option"),
+    isFlagged: boolean("is_flagged").default(false).notNull(),
+    timeSpentSec: integer("time_spent_sec").default(0).notNull(),
+    scoreAwarded: integer("score_awarded").default(0).notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.attemptId, t.questionId] })],
+);
+
+export const questionReports = pgTable("question_reports", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  questionId: uuid("question_id")
+    .notNull()
+    .references(() => questions.id, { onDelete: "cascade" }),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  reason: text("reason").notNull(),
+  resolved: boolean("resolved").default(false).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+/* ------------------------------------------------------------------ */
+/* Monetisasi, Paket & Pembayaran (Sandbox / Payment Gateway Adapter)  */
+/* ------------------------------------------------------------------ */
+
+export const products = pgTable(
+  "products",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    slug: text("slug").notNull(),
+    name: text("name").notNull(),
+    description: text("description").notNull(),
+    priceIdr: integer("price_idr").notNull(),
+    durationDays: integer("duration_days").default(180).notNull(),
+    tier: productTierEnum("tier").notNull(),
+    isActive: boolean("is_active").default(true).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("products_slug_idx").on(t.slug)],
+);
+
+export const orders = pgTable(
+  "orders",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    orderCode: text("order_code").notNull(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "restrict" }),
+    amountIdr: integer("amount_idr").notNull(),
+    paymentMethod: text("payment_method").default("QRIS").notNull(),
+    provider: text("provider").default("SANDBOX").notNull(),
+    providerRef: text("provider_ref"),
+    status: orderStatusEnum("status").default("PENDING").notNull(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("orders_code_idx").on(t.orderCode),
+    index("orders_user_idx").on(t.userId),
+  ],
+);
+
+export const userEntitlements = pgTable(
+  "user_entitlements",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tier: productTierEnum("tier").notNull(),
+    packageId: uuid("package_id").references(() => examPackages.id, { onDelete: "set null" }),
+    orderId: uuid("order_id").references(() => orders.id, { onDelete: "set null" }),
+    startsAt: timestamp("starts_at", { withTimezone: true }).defaultNow().notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("entitlements_user_idx").on(t.userId, t.expiresAt)],
+);

@@ -8,6 +8,7 @@ import { BannerLinks, PageBanner } from "./PageBanner";
 import { FormasiCard } from "./FormasiCard";
 import { InstansiLogo } from "./InstansiLogo";
 import { CariQuickFilters, type InstansiMeta } from "./CariQuickFilters";
+import { FormasiHubTabs } from "./FormasiHubTabs";
 import { loadEngine } from "@/lib/search-client";
 import { EXCLUDE_SYARAT_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type Match, type SortKey } from "@/lib/search-engine";
 import { liteToCard } from "@/lib/card";
@@ -232,22 +233,22 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
   const shownCount = result ? Math.min(limit, result.direct.length) : 0;
 
   return (
-    <div className="container-page pb-20 pt-5 sm:pt-6">
+    <div className="bg-white">
       <PageBanner
+        fullBleed
+        hidePortrait
         titleId="hasil"
-        eyebrow="Cari formasi · Seleksi CASN Nasional 2026"
+        eyebrow="Cari Formasi · CASN 2026"
         title={
           q ? (
             <>
-              Hasil untuk <span className="text-[#DC2626]">&ldquo;{q}&rdquo;</span>
+              Hasil <span className="text-[#DC2626]">&ldquo;{q}&rdquo;</span>
             </>
           ) : (
-            <>
-              Cari formasi
-              <br className="hidden sm:block" /> dari jurusanmu.
-            </>
+            "Cari Formasi 2026."
           )
         }
+        desc="Cocokkan jurusan, instansi, lokasi, dan syarat langsung dari data SSCASN BKN."
         card={{
           icon: <CheckCircle2 aria-hidden className="size-5" />,
           iconClass: "bg-emerald-500",
@@ -276,7 +277,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           </>
         }
       >
-        <div className="relative z-30 mt-5 rounded-[22px] bg-white/70 p-1.5 shadow-[0_20px_44px_-20px_rgba(15,23,42,0.35)] ring-1 ring-white backdrop-blur-md">
+        <div className="relative z-30 mt-4 rounded-[20px] bg-white/75 p-1.5 shadow-[0_16px_36px_-20px_rgba(15,23,42,0.28)] ring-1 ring-white backdrop-blur-md">
           <SearchBox
             size="lg"
             defaultValue={q}
@@ -305,6 +306,8 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         )}
       </PageBanner>
 
+      <div className="container-page space-y-6 pb-24 pt-6">
+        <FormasiHubTabs active="cari" />
       {result && eng ? (
         <CariQuickFilters
           facets={result.facets}
@@ -318,25 +321,25 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           onReset={resetAllFilters}
         />
       ) : (
-        <div className="mt-4 flex flex-wrap gap-2 rounded-[20px] border border-[#EDEDF0] bg-[#F5F5F7]/85 p-2.5">
-          <div className="skeleton h-10 w-40 rounded-xl" />
-          <div className="skeleton h-10 w-28 rounded-xl" />
-          <div className="skeleton h-10 w-24 rounded-xl" />
-          <div className="skeleton h-10 w-28 rounded-xl" />
-          <div className="skeleton h-10 w-32 rounded-xl" />
+        <div className="flex flex-wrap gap-2 rounded-[22px] bg-[#F5F5F7] p-2.5">
+          <div className="skeleton h-9 w-40 rounded-xl" />
+          <div className="skeleton h-9 w-28 rounded-xl" />
+          <div className="skeleton h-9 w-24 rounded-xl" />
+          <div className="skeleton h-9 w-28 rounded-xl" />
+          <div className="skeleton h-9 w-32 rounded-xl" />
         </div>
       )}
 
-      <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-[264px_1fr]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-[264px_1fr]">
         <aside className="hidden md:block" aria-label="Filter">
-          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[24px] bg-[#F5F5F7] p-3 [scrollbar-width:thin]">
+          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[24px] bg-[#F5F5F7] p-3.5 [scrollbar-width:thin]">
             {facetPanel ?? <FacetSkeleton />}
           </div>
         </aside>
 
         <section aria-labelledby="hasil" className="min-w-0">
           {/* Toolbar sticky */}
-          <div className="sticky top-16 z-10 -mx-4 flex items-center justify-between gap-3 bg-white/85 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
+          <div className="sticky top-16 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-[#F0F0F3] bg-white/90 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
             <p className="min-w-0 whitespace-nowrap text-[13px] text-muted">
               {result ? (
                 <>
@@ -568,6 +571,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

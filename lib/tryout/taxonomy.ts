@@ -1,0 +1,125 @@
+export type QuestionCategory = "TWK" | "TIU" | "TKP" | "SKB";
+export type Difficulty = "EASY" | "MEDIUM" | "HOTS";
+export type ContentStatus = "DRAFT" | "REVIEW" | "PUBLISHED" | "ARCHIVED";
+export type JalurKebutuhan = "UMUM" | "CUMLAUDE" | "DISABILITAS" | "PAPUA" | "DIASPORA";
+
+export type QuestionOptionItem = {
+  key: "A" | "B" | "C" | "D" | "E";
+  text: string;
+  score: number;
+  imageUrl?: string | null;
+  rationale?: string | null; // Khusus TKP: alasan bobot 5..1 per opsi
+};
+
+export type BankQuestion = {
+  id: string;
+  examType: "SKD" | "SKB" | "DRILL";
+  category: QuestionCategory;
+  subTopic: string;
+  difficulty: Difficulty;
+  stem: string;
+  imageUrl?: string | null;
+  options: QuestionOptionItem[];
+  explanation: string;
+  quickTip?: string | null;
+  reference?: string | null;
+  skbTags?: string[];
+  status: ContentStatus;
+  createdAt?: string;
+};
+
+export type TryoutPackage = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  examType: "SKD" | "SKB" | "DRILL";
+  durationMinutes: number;
+  isFree: boolean;
+  isScheduled: boolean;
+  status: ContentStatus;
+  questionIds: string[];
+  createdAt?: string;
+};
+
+export const SKD_COMPOSITION = {
+  TWK: { count: 30, maxScore: 150, pgUmum: 65 },
+  TIU: { count: 35, maxScore: 175, pgUmum: 80 },
+  TKP: { count: 45, maxScore: 225, pgUmum: 166 },
+  totalQuestions: 110,
+  totalMaxScore: 550,
+  durationNormalMinutes: 100,
+  durationNetraMinutes: 130,
+} as const;
+
+export const SUBTOPICS_BY_CATEGORY: Record<QuestionCategory, string[]> = {
+  TWK: ["Nasionalisme", "Integritas", "Bela Negara", "Pilar Negara", "Bahasa Negara"],
+  TIU: [
+    "Verbal — Analogi",
+    "Verbal — Silogisme",
+    "Verbal — Analitis",
+    "Numerik — Berhitung & Pecahan",
+    "Numerik — Deret Angka",
+    "Numerik — Perbandingan Kuantitatif",
+    "Numerik — Soal Cerita",
+    "Figural — Analogi",
+    "Figural — Ketidaksamaan",
+    "Figural — Serial",
+  ],
+  TKP: [
+    "Pelayanan Publik",
+    "Jejaring Kerja",
+    "Sosial Budaya",
+    "Teknologi Informasi & Komunikasi",
+    "Profesionalisme",
+    "Anti-Radikalisme",
+  ],
+  SKB: [
+    "Hukum & Peraturan Perundang-undangan",
+    "Keuangan Negara & APBN",
+    "Statistika & Analisis Data",
+    "Teknologi Informasi & Keamanan Siber",
+    "Kehutanan & Lingkungan",
+    "Keimigrasian & Pemasyarakatan",
+    "Kesehatan Masyarakat",
+    "Pendidikan & Pedagogik",
+  ],
+};
+
+/** Evaluasi kelulusan Passing Grade SKD sesuai KepmenPANRB No. 674 Tahun 2026. */
+export function evaluateSkdPassingGrade(
+  jalur: JalurKebutuhan,
+  scores: { twk: number; tiu: number; tkp: number },
+): { passed: boolean; total: number; summary: string } {
+  const total = scores.twk + scores.tiu + scores.tkp;
+  if (jalur === "UMUM") {
+    const passed = scores.twk >= 65 && scores.tiu >= 80 && scores.tkp >= 166;
+    return { passed, total, summary: "Umum: TWK ≥ 65, TIU ≥ 80, TKP ≥ 166" };
+  }
+  if (jalur === "CUMLAUDE" || jalur === "DIASPORA") {
+    const passed = total >= 311 && scores.tiu >= 85;
+    return { passed, total, summary: `${jalur === "CUMLAUDE" ? "Cumlaude" : "Diaspora"}: Kumulatif ≥ 311, TIU ≥ 85` };
+  }
+  // DISABILITAS & PAPUA
+  const passed = total >= 286 && scores.tiu >= 60;
+  return { passed, total, summary: `${jalur === "DISABILITAS" ? "Disabilitas" : "Putra/Putri Papua"}: Kumulatif ≥ 286, TIU ≥ 60` };
+}
+
+export type RankEntry = {
+  passedPg: boolean;
+  scoreTotal: number;
+  scoreTkp: number;
+  scoreTiu: number;
+  scoreTwk: number;
+  durationSec: number;
+};
+
+/** Aturan tie-breaker resmi BKN: Lolos PG → Total → TKP → TIU → TWK → Waktu tercepat. */
+export function compareBknRank(a: RankEntry, b: RankEntry): number {
+  if (a.passedPg !== b.passedPg) return a.passedPg ? -1 : 1;
+  if (b.scoreTotal !== a.scoreTotal) return b.scoreTotal - a.scoreTotal;
+  if (b.scoreTkp !== a.scoreTkp) return b.scoreTkp - a.scoreTkp;
+  if (b.scoreTiu !== a.scoreTiu) return b.scoreTiu - a.scoreTiu;
+  if (b.scoreTwk !== a.scoreTwk) return b.scoreTwk - a.scoreTwk;
+  return a.durationSec - b.durationSec;
+}
