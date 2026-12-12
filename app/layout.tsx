@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { PageViewTracker } from "@/components/PageViewTracker";
 import { SiteChrome } from "@/components/SiteChrome";
 import { JsonLd } from "@/components/ui";
 import { SITE_NAME, SITE_URL, SELEKSI_LABEL } from "@/lib/site";
@@ -110,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Lewati ke konten
         </a>
+        <PageViewTracker />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

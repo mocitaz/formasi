@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  Activity,
   AlertCircle,
   ArrowUpRight,
   BarChart3,
@@ -30,6 +31,7 @@ import {
 } from "lucide-react";
 import { QuestionContent } from "./QuestionContent";
 import { AdminUsersTab } from "./AdminUsersTab";
+import { AdminAnalyticsTab } from "./AdminAnalyticsTab";
 import { AdminGrowthTab, type QuestionReportItem } from "./AdminGrowthTab";
 import { Logo } from "./Logo";
 import { UserAvatar } from "./UserAvatar";
@@ -46,15 +48,17 @@ import {
 import type { AdminProduct, PaymentMethodConfig } from "@/lib/tryout/bank";
 import type { AdminAuditLog, AttemptRecord, DashboardAnnouncement, ManagedUser, SandboxOrder, VoucherRecord } from "@/lib/tryout/runtime";
 import type { QualityFlag } from "@/lib/tryout/analytics";
+import type { VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num } from "@/lib/format";
 
-type TabId = "overview" | "users" | "questions" | "packages" | "quality" | "pricing" | "growth";
+type TabId = "overview" | "analytics" | "users" | "questions" | "packages" | "quality" | "pricing" | "growth";
 
 type Props = {
   mode: "db" | "local_preview";
   currentUserRole?: "ADMIN" | "EDITOR" | "USER";
   currentUserId?: string;
   currentUser?: { name: string; email: string; avatarUrl: string | null };
+  initialAnalytics: VisitorAnalyticsSummary;
   initialQuestions: BankQuestion[];
   initialPackages: TryoutPackage[];
   initialProducts: AdminProduct[];
@@ -107,6 +111,7 @@ export function AdminPanelClient({
   currentUserRole = "ADMIN",
   currentUserId,
   currentUser,
+  initialAnalytics,
   initialQuestions,
   initialPackages,
   initialProducts,
@@ -426,6 +431,10 @@ export function AdminPanelClient({
           title: "Ringkasan Editor",
           subtitle: "Pantau status publikasi bank soal, antrian laporan peserta, dan kualitas butir soal CAT.",
         },
+    analytics: {
+      title: "Analytics Pengunjung Web",
+      subtitle: "Pantau jumlah pengunjung unik, tayangan halaman, tren harian, halaman terpopuler, sumber trafik, dan perangkat.",
+    },
     users: {
       title: "Manajemen Pengguna",
       subtitle: "Kelola akun peserta, peran RBAC (Admin/Editor/User), status paket, dan reset kredensial.",
@@ -461,6 +470,13 @@ export function AdminPanelClient({
           label: isSuperAdmin ? "Ringkasan & KPI" : "Ringkasan Editor",
           icon: BarChart3,
           badge: null,
+          adminOnly: false,
+        },
+        {
+          id: "analytics" as const,
+          label: "Pengunjung Web",
+          icon: Activity,
+          badge: initialAnalytics.todayUnique > 0 ? num(initialAnalytics.todayUnique) : null,
           adminOnly: false,
         },
       ],
@@ -919,6 +935,57 @@ export function AdminPanelClient({
                 </div>
               )}
 
+              {/* Ringkasan Trafik Pengunjung Web */}
+              <section className="rounded-2xl border border-slate-200/80 bg-white p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Activity aria-hidden className="size-4 text-[#DC2626]" />
+                    <h2 className="text-[14px] font-semibold text-ink">Trafik Pengunjung Web</h2>
+                    <span className="text-[11.5px] text-slate-400">· Real-time (WIB)</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setTab("analytics")}
+                    className="text-[12px] font-semibold text-[#DC2626] hover:underline"
+                  >
+                    Lihat Detail Analytics →
+                  </button>
+                </div>
+                <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div className="rounded-xl border border-slate-100 bg-[#F8F9FB] px-3.5 py-3">
+                    <p className="text-[11px] font-semibold text-slate-500">Aktif (5 Menit)</p>
+                    <p className="mt-1 text-[20px] font-bold leading-none text-emerald-700 tabular-nums">
+                      {num(initialAnalytics.activeNow5m)}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-slate-100 bg-[#F8F9FB] px-3.5 py-3">
+                    <p className="text-[11px] font-semibold text-slate-500">Hari Ini</p>
+                    <p className="mt-1 text-[20px] font-bold leading-none text-[#DC2626] tabular-nums">
+                      {num(initialAnalytics.todayUnique)}
+                      <span className="ml-1 text-[11px] font-normal text-slate-400">
+                        ({num(initialAnalytics.todayViews)} views)
+                      </span>
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-slate-100 bg-[#F8F9FB] px-3.5 py-3">
+                    <p className="text-[11px] font-semibold text-slate-500">7 Hari Terakhir</p>
+                    <p className="mt-1 text-[20px] font-bold leading-none text-ink tabular-nums">
+                      {num(initialAnalytics.last7dUnique)}
+                      <span className="ml-1 text-[11px] font-normal text-slate-400">unik</span>
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-slate-100 bg-[#F8F9FB] px-3.5 py-3">
+                    <p className="text-[11px] font-semibold text-slate-500">30 Hari Terakhir</p>
+                    <p className="mt-1 text-[20px] font-bold leading-none text-ink tabular-nums">
+                      {num(initialAnalytics.last30dUnique)}
+                      <span className="ml-1 text-[11px] font-normal text-slate-400">
+                        ({num(initialAnalytics.allTimeViews)} total)
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </section>
+
               {/* Distribusi Bank Soal + Aksi Cepat */}
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.15fr_1fr]">
                 <section className="rounded-2xl border border-slate-200/80 bg-white p-5">
@@ -1185,6 +1252,9 @@ export function AdminPanelClient({
               )}
             </div>
           )}
+
+          {/* TAB ANALYTICS PENGUNJUNG WEB */}
+          {tab === "analytics" && <AdminAnalyticsTab initialData={initialAnalytics} />}
 
           {/* TAB KUALITAS & LAPORAN SOAL (UNTUK ADMIN & EDITOR) */}
           {tab === "quality" && (

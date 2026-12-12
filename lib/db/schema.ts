@@ -389,3 +389,20 @@ export const appAuditLogs = pgTable(
   },
   (t) => [index("app_audit_created_idx").on(t.createdAt)],
 );
+
+export const appPageViews = pgTable(
+  "app_page_views",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    path: text("path").notNull(),
+    visitorHash: text("visitor_hash").notNull(),
+    referrer: text("referrer").default("Direct").notNull(),
+    device: text("device").default("desktop").notNull(), // desktop | mobile | tablet
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("app_pv_created_idx").on(t.createdAt),
+    index("app_pv_path_idx").on(t.path),
+    index("app_pv_visitor_idx").on(t.createdAt, t.visitorHash),
+  ],
+);

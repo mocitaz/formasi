@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Lock } from "lucide-react";
 import { AdminPanelClient } from "@/components/AdminPanelClient";
+import { getVisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { checkAdminAccess } from "@/lib/auth/admin";
 import { listManagedUsers } from "@/lib/auth/admin-users";
 import { detectQuestionQualityFlags } from "@/lib/tryout/analytics";
@@ -47,7 +48,11 @@ export default async function AdminPage() {
     );
   }
 
-  const [store, runtime] = await Promise.all([readBankStore(), readRuntimeStore()]);
+  const [store, runtime, visitorAnalytics] = await Promise.all([
+    readBankStore(),
+    readRuntimeStore(),
+    getVisitorAnalyticsSummary(14),
+  ]);
   const qualityFlags = detectQuestionQualityFlags(store.questions, runtime.attempts, runtime.reports);
   const safeUsers = await listManagedUsers(runtime.attempts);
   return (
@@ -60,6 +65,7 @@ export default async function AdminPage() {
         email: access.user.email,
         avatarUrl: access.user.avatarUrl,
       }}
+      initialAnalytics={visitorAnalytics}
       initialQuestions={store.questions}
       initialPackages={store.packages}
       initialProducts={store.products}
