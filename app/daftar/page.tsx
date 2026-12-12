@@ -15,9 +15,10 @@ export const metadata: Metadata = {
 export default async function DaftarPage() {
   const user = await getCurrentUser();
   if (user) redirect("/dashboard");
+  const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim());
   return (
     <Suspense fallback={<div className="min-h-dvh bg-white" />}>
-      <AuthForm mode="register" dbConfigured={isDbConfigured()} />
+      <AuthForm mode="register" dbConfigured={isDbConfigured()} googleEnabled={googleEnabled} />
     </Suspense>
   );
 }

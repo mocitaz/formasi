@@ -76,16 +76,33 @@ function FormasiLogoMark() {
   );
 }
 
-export function AuthForm({ mode, dbConfigured }: { mode: Mode; dbConfigured: boolean }) {
+const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  oauth_state: "Sesi login Google kedaluwarsa atau tidak valid. Silakan coba lagi.",
+  oauth_config: "Konfigurasi Google OAuth belum lengkap di server.",
+  oauth_token: "Gagal memverifikasi token Google. Pastikan akun dan koneksi stabil, lalu coba lagi.",
+  oauth_profile: "Gagal mengambil profil akun Google. Silakan coba lagi.",
+  account_suspended: "Akun ini sedang dinonaktifkan oleh admin.",
+};
+
+export function AuthForm({
+  mode,
+  dbConfigured,
+  googleEnabled = false,
+}: {
+  mode: Mode;
+  dbConfigured: boolean;
+  googleEnabled?: boolean;
+}) {
   const router = useRouter();
   const sp = useSearchParams();
   const nextPath = safeNextPath(sp.get("next"));
+  const initialOauthError = sp.get("error") ? (OAUTH_ERROR_MESSAGES[sp.get("error")!] ?? "Login Google gagal. Silakan coba lagi.") : null;
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(initialOauthError);
   const [googleNotice, setGoogleNotice] = useState(false);
   const [busy, setBusy] = useState(false);
   const [slideIdx, setSlideIdx] = useState(0);
@@ -174,17 +191,27 @@ export function AuthForm({ mode, dbConfigured }: { mode: Mode; dbConfigured: boo
 
           {/* Highlight Utama: Lanjutkan / Daftar dengan Google */}
           <div className="mt-6">
-            <button
-              type="button"
-              onClick={() => {
-                setError(null);
-                setGoogleNotice(true);
-              }}
-              className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[14px] font-semibold text-ink shadow-[0_2px_10px_-4px_rgba(15,23,42,0.12)] transition-all hover:border-slate-300 hover:bg-slate-50/80 active:scale-[0.99]"
-            >
-              <GoogleIcon />
-              <span>{isRegister ? "Daftar dengan Google" : "Lanjutkan dengan Google"}</span>
-            </button>
+            {googleEnabled ? (
+              <a
+                href="/api/auth/google"
+                className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[14px] font-semibold text-ink shadow-[0_2px_10px_-4px_rgba(15,23,42,0.12)] transition-all hover:border-slate-300 hover:bg-slate-50/80 active:scale-[0.99]"
+              >
+                <GoogleIcon />
+                <span>{isRegister ? "Daftar dengan Google" : "Lanjutkan dengan Google"}</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  setGoogleNotice(true);
+                }}
+                className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[14px] font-semibold text-ink shadow-[0_2px_10px_-4px_rgba(15,23,42,0.12)] transition-all hover:border-slate-300 hover:bg-slate-50/80 active:scale-[0.99]"
+              >
+                <GoogleIcon />
+                <span>{isRegister ? "Daftar dengan Google" : "Lanjutkan dengan Google"}</span>
+              </button>
+            )}
 
             {googleNotice && (
               <div

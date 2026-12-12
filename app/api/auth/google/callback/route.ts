@@ -54,10 +54,14 @@ export async function GET(req: Request) {
   let userId: string;
   if (existing.length > 0) {
     userId = existing[0].id;
-    if (!existing[0].googleId) {
+    if (!existing[0].googleId || (!existing[0].avatarUrl && profile.picture)) {
       await db
         .update(schema.users)
-        .set({ googleId: profile.sub, avatarUrl: profile.picture ?? existing[0].avatarUrl, updatedAt: new Date() })
+        .set({
+          googleId: existing[0].googleId ?? profile.sub,
+          avatarUrl: existing[0].avatarUrl ?? profile.picture ?? null,
+          updatedAt: new Date(),
+        })
         .where(eq(schema.users.id, userId));
     }
   } else {
