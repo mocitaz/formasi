@@ -278,3 +278,114 @@ export const userEntitlements = pgTable(
   },
   (t) => [index("entitlements_user_idx").on(t.userId, t.expiresAt)],
 );
+
+/* ------------------------------------------------------------------ */
+/* Production Runtime Tables (ACID PostgreSQL, pengganti file JSON)    */
+/* ------------------------------------------------------------------ */
+
+export const appAttempts = pgTable(
+  "app_attempts",
+  {
+    id: text("id").primaryKey(),
+    packageId: text("package_id").notNull(),
+    packageSlug: text("package_slug").notNull(),
+    packageTitle: text("package_title").notNull(),
+    examType: text("exam_type").default("SKD").notNull(),
+    userName: text("user_name").notNull(),
+    userEmail: text("user_email").notNull(),
+    instansiSlug: text("instansi_slug"),
+    instansiNama: text("instansi_nama"),
+    jalurKebutuhan: jalurKebutuhanEnum("jalur_kebutuhan").default("UMUM").notNull(),
+    mode: text("mode").default("EXAM").notNull(),
+    isFirstAttempt: boolean("is_first_attempt").default(true).notNull(),
+    scoreTwk: integer("score_twk").default(0).notNull(),
+    scoreTiu: integer("score_tiu").default(0).notNull(),
+    scoreTkp: integer("score_tkp").default(0).notNull(),
+    scoreSkb: integer("score_skb").default(0).notNull(),
+    scoreTotal: integer("score_total").default(0).notNull(),
+    passedPg: boolean("passed_pg").default(false).notNull(),
+    durationSec: integer("duration_sec").default(0).notNull(),
+    answers: jsonb("answers")
+      .$type<Record<string, { selected: string | null; score: number; timeSpentSec: number }>>()
+      .default({})
+      .notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("app_attempts_email_idx").on(t.userEmail, t.submittedAt),
+    index("app_attempts_pkg_idx").on(t.packageId, t.scoreTotal),
+  ],
+);
+
+export const appOrders = pgTable(
+  "app_orders",
+  {
+    id: text("id").primaryKey(),
+    orderCode: text("order_code").notNull(),
+    userEmail: text("user_email").notNull(),
+    userName: text("user_name").notNull(),
+    productId: text("product_id").notNull(),
+    productName: text("product_name").notNull(),
+    tier: productTierEnum("tier").notNull(),
+    amountIdr: integer("amount_idr").notNull(),
+    paymentMethod: text("payment_method").default("QRIS").notNull(),
+    status: orderStatusEnum("status").default("PENDING").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    paidAt: timestamp("paid_at", { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex("app_orders_code_idx").on(t.orderCode),
+    index("app_orders_email_idx").on(t.userEmail, t.createdAt),
+  ],
+);
+
+export const appVouchers = pgTable(
+  "app_vouchers",
+  {
+    id: text("id").primaryKey(),
+    code: text("code").notNull(),
+    discountType: text("discount_type").notNull(), // PERCENT | FIXED
+    value: integer("value").notNull(),
+    minOrderIdr: integer("min_order_idr").default(0).notNull(),
+    maxUses: integer("max_uses").default(100).notNull(),
+    usedCount: integer("used_count").default(0).notNull(),
+    isActive: boolean("is_active").default(true).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex("app_vouchers_code_idx").on(t.code)],
+);
+
+export const appQuestionReports = pgTable(
+  "app_question_reports",
+  {
+    id: text("id").primaryKey(),
+    questionId: text("question_id").notNull(),
+    reason: text("reason").notNull(),
+    resolved: boolean("resolved").default(false).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("app_qreports_resolved_idx").on(t.resolved, t.createdAt)],
+);
+
+export const appAnnouncements = pgTable("app_announcements", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  message: text("message").notNull(),
+  ctaLabel: text("cta_label").notNull(),
+  ctaHref: text("cta_href").notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const appAuditLogs = pgTable(
+  "app_audit_logs",
+  {
+    id: text("id").primaryKey(),
+    actor: text("actor").notNull(),
+    action: text("action").notNull(),
+    target: text("target").notNull(),
+    detail: text("detail").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("app_audit_created_idx").on(t.createdAt)],
+);

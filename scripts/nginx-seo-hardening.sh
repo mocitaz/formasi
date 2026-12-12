@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Jalankan di VPS saat siap deploy:
+#   sudo bash ~/formasi/scripts/nginx-seo-hardening.sh
+# Fungsi:
+#   1. Redirect 301 www.portalcpns.com -> https://portalcpns.com
+#   2. Redirect 301 formasi.web.id & www.formasi.web.id -> https://portalcpns.com
+#   3. Pasang Security Headers + Gzip + HSTS pada vhost portalcpns.com
+set -euo pipefail
+
+echo "=== 1. Konfigurasi vhost portalcpns.com (301 www -> apex + Security Headers) ==="
+sudo tee /etc/nginx/sites-available/portalcpns.com >/dev/null << 'NGINX'
+# Redirect www.portalcpns.com -> https://portalcpns.com (301 permanen untuk SEO)
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.portalcpns.com;
+
+    ssl_certificate /etc/letsencrypt/live/portalcpns.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/portalcpns.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    return 301 https://portalcpns.com$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name portalcpns.com;
+
+    ssl_certificate /etc/letsencrypt/live/portalcpns.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/portalcpns.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    # Security Headers
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 256;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name portalcpns.com www.portalcpns.com;
+    return 301 https://portalcpns.com$request_uri;
+}
+NGINX
+
+if [ -f /etc/nginx/sites-available/formasi.web.id ]; then
+  echo "=== 2. Redirect 301 formasi.web.id -> https://portalcpns.com ==="
+  sudo tee /etc/nginx/sites-available/formasi.web.id >/dev/null << 'NGINX_OLD'
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name formasi.web.id www.formasi.web.id;
+
+    ssl_certificate /etc/letsencrypt/live/formasi.web.id/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/formasi.web.id/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    return 301 https://portalcpns.com$request_uri;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name formasi.web.id www.formasi.web.id;
+    return 301 https://portalcpns.com$request_uri;
+}
+NGINX_OLD
+fi
+
+sudo nginx -t
+sudo systemctl reload nginx
+echo "SELESAI! Redirect 301 (www & formasi.web.id -> portalcpns.com) + Security Headers aktif."

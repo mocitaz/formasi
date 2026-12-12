@@ -32,7 +32,6 @@ import {
   Menu,
   Pencil,
   Play,
-  RotateCcw,
   Save,
   Scale,
   Search,
@@ -1813,18 +1812,18 @@ export function DashboardWorkspace({
                           {st ? (
                             <Link
                               href={`/dashboard/riwayat/${st.latestId}`}
-                              className="inline-flex h-8 items-center rounded-full bg-[#F3F5F9] px-3.5 text-[12px] font-medium text-[#0F172A] hover:bg-[#E7EBF3]"
+                              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-emerald-50 px-3.5 text-[12px] font-semibold text-emerald-700 hover:bg-emerald-100"
                             >
-                              Rapor
+                              <CheckCircle2 aria-hidden className="size-3.5" />
+                              Selesai · Lihat Rapor
                             </Link>
-                          ) : null}
-                          {pkg.unlocked ? (
+                          ) : pkg.unlocked ? (
                             <Link
                               href={`/tryout/${pkg.slug}`}
                               className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12px] font-semibold text-white hover:bg-[#B91C1C]"
                             >
                               <Play aria-hidden className="size-3 fill-current" />
-                              {st ? "Ulangi" : "Mulai"}
+                              Mulai
                             </Link>
                           ) : (
                             <Link
@@ -1930,13 +1929,7 @@ export function DashboardWorkspace({
                             href={`/dashboard/riwayat/${a.id}`}
                             className="inline-flex h-8 items-center rounded-full bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white hover:bg-[#1E293B]"
                           >
-                            Rapor
-                          </Link>
-                          <Link
-                            href={`/tryout/${a.packageSlug}`}
-                            className="inline-flex h-8 items-center gap-1 rounded-full bg-[#F3F5F9] px-3 text-[12px] font-medium text-[#475569] hover:bg-[#E7EBF3] hover:text-[#0F172A]"
-                          >
-                            <RotateCcw aria-hidden className="size-3" /> Ulangi
+                            Lihat Rapor
                           </Link>
                         </div>
                       </div>

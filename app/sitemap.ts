@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { PANDUAN_ARTICLES } from "@/data/panduan-cpns";
 import { getDataset, getMeta } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 import { wildcardSlug } from "@/lib/wildcard";
@@ -27,6 +28,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/instansi", 0.85, "daily"),
     u("/jurusan", 0.85, "daily"),
     u("/jabatan", 0.8, "daily"),
+    u("/panduan", 0.85, "weekly"),
+    ...PANDUAN_ARTICLES.map((a) => u(`/panduan/${a.slug}`, 0.8, "weekly")),
     u("/faq", 0.75, "weekly"),
     u("/tentang", 0.3, "weekly"),
     ...ds.instansi.map((i) => u(`/instansi/${i.slug}`, 0.85, "daily")),

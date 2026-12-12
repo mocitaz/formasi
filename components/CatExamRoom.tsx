@@ -16,6 +16,7 @@ import {
   ChevronRight,
   Clock,
   Download,
+  FileCheck2,
   Flag,
   HelpCircle,
   Keyboard,
@@ -243,6 +244,8 @@ export function CatExamRoom({
   const [checkingStudy, setCheckingStudy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [copyBlockedNotice, setCopyBlockedNotice] = useState(false);
+  const copyNoticeTimerRef = useRef<number | null>(null);
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
   const [dismissedTabWarnAt, setDismissedTabWarnAt] = useState(0);
   const [dismissedPaceQId, setDismissedPaceQId] = useState<string | null>(null);
@@ -389,6 +392,63 @@ export function CatExamRoom({
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
   }, [phase, mode]);
+
+  // Proteksi anti-copy, klik kanan, drag, print & shortcut salin soal selama ujian aktif
+  useEffect(() => {
+    if (phase !== "exam") return;
+    const isEditable = (target: EventTarget | null) =>
+      target instanceof HTMLElement &&
+      (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+
+    const flashCopyNotice = () => {
+      setCopyBlockedNotice(true);
+      if (copyNoticeTimerRef.current) window.clearTimeout(copyNoticeTimerRef.current);
+      copyNoticeTimerRef.current = window.setTimeout(() => setCopyBlockedNotice(false), 2800);
+    };
+
+    const blockCopy = (e: Event) => {
+      if (isEditable(e.target)) return;
+      e.preventDefault();
+      flashCopyNotice();
+    };
+
+    const blockDragSelect = (e: Event) => {
+      if (isEditable(e.target)) return;
+      e.preventDefault();
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isEditable(e.target)) return;
+      const key = e.key.toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      const blockedCombo =
+        (mod && (key === "c" || key === "x" || key === "a" || key === "p" || key === "u" || key === "s")) ||
+        (mod && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
+        e.key === "F12";
+      if (blockedCombo) {
+        e.preventDefault();
+        e.stopPropagation();
+        flashCopyNotice();
+      }
+    };
+
+    document.addEventListener("copy", blockCopy);
+    document.addEventListener("cut", blockCopy);
+    document.addEventListener("contextmenu", blockCopy);
+    document.addEventListener("dragstart", blockDragSelect);
+    document.addEventListener("selectstart", blockDragSelect);
+    document.addEventListener("keydown", onKeyDown, true);
+
+    return () => {
+      document.removeEventListener("copy", blockCopy);
+      document.removeEventListener("cut", blockCopy);
+      document.removeEventListener("contextmenu", blockCopy);
+      document.removeEventListener("dragstart", blockDragSelect);
+      document.removeEventListener("selectstart", blockDragSelect);
+      document.removeEventListener("keydown", onKeyDown, true);
+      if (copyNoticeTimerRef.current) window.clearTimeout(copyNoticeTimerRef.current);
+    };
+  }, [phase]);
 
   // Countdown timer & per-question pace tracker
   useEffect(() => {
@@ -604,7 +664,19 @@ export function CatExamRoom({
     ];
 
     return (
-      <div className="flex min-h-dvh flex-col bg-[#F3F5F9] text-[#0F172A]">
+      <div
+        className="flex min-h-dvh select-none flex-col bg-[#F3F5F9] text-[#0F172A] print:hidden"
+        style={{ WebkitTouchCallout: "none" }}
+      >
+        {copyBlockedNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#0F172A] px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
+          >
+            Menyalin soal &amp; klik kanan dinonaktifkan selama ujian berlangsung.
+          </div>
+        )}
         {/* Topbar Khusus Ruang Simulasi CAT (terpisah dari navigasi publik) */}
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between gap-4 px-4 sm:px-6">
@@ -1080,7 +1152,19 @@ export function CatExamRoom({
     const isTimeWarning = remainingSec >= 120 && remainingSec < 300;
 
     return (
-      <div className="flex min-h-dvh flex-col bg-[#F3F5F9] text-[#0F172A]">
+      <div
+        className="flex min-h-dvh select-none flex-col bg-[#F3F5F9] text-[#0F172A] print:hidden"
+        style={{ WebkitTouchCallout: "none" }}
+      >
+        {copyBlockedNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#0F172A] px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
+          >
+            Menyalin soal &amp; klik kanan dinonaktifkan selama ujian berlangsung.
+          </div>
+        )}
         {/* Topbar Ujian Full-Width Profesional */}
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-[1300px] items-center justify-between gap-3 px-4 sm:px-6">
@@ -1638,7 +1722,19 @@ export function CatExamRoom({
     ];
 
     return (
-      <div className="flex min-h-dvh flex-col bg-[#F3F5F9] text-[#0F172A]">
+      <div
+        className="flex min-h-dvh select-none flex-col bg-[#F3F5F9] text-[#0F172A] print:hidden"
+        style={{ WebkitTouchCallout: "none" }}
+      >
+        {copyBlockedNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#0F172A] px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
+          >
+            Menyalin soal &amp; klik kanan dinonaktifkan selama ujian berlangsung.
+          </div>
+        )}
         {/* Topbar Hasil */}
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6">
@@ -1656,14 +1752,12 @@ export function CatExamRoom({
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={startFresh}
+              <Link
+                href="/tryout"
                 className="hidden h-8 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-slate-50 sm:inline-flex"
               >
-                <RotateCcw aria-hidden className="size-3" />
-                <span>Ulangi</span>
-              </button>
+                <span>Tryout Lain</span>
+              </Link>
               <Link
                 href="/dashboard?tab=riwayat"
                 className="inline-flex h-8 items-center rounded-full bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
@@ -1780,14 +1874,13 @@ export function CatExamRoom({
                     <Download aria-hidden className="size-3.5 text-slate-500" />
                     <span>Unduh PNG</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={startFresh}
+                  <Link
+                    href={`/dashboard/riwayat/${result.attempt.id}`}
                     className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50"
                   >
-                    <RotateCcw aria-hidden className="size-3.5 text-slate-500" />
-                    <span>Ulangi</span>
-                  </button>
+                    <FileCheck2 aria-hidden className="size-3.5 text-emerald-600" />
+                    <span>Rapor &amp; Sertifikat</span>
+                  </Link>
                   <Link
                     href="/dashboard?tab=buku-salah"
                     className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50"

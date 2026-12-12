@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -9,18 +9,19 @@ import {
   Bookmark,
   BookmarkCheck,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
   Compass,
   CreditCard,
   Download,
   FileCheck2,
+  FileText,
   History,
   Home,
   LayoutDashboard,
   Menu,
   Play,
   Printer,
-  RotateCcw,
   Scale,
   Search,
   ShieldCheck,
@@ -34,6 +35,8 @@ import { ExamDiagnosisPanel } from "./ExamDiagnosisPanel";
 import { Logo } from "./Logo";
 import { QuestionContent } from "./QuestionContent";
 import { UserAvatar } from "./UserAvatar";
+import { computeSubTopicRadar } from "@/lib/tryout/analytics";
+import { buildCertificateSvg } from "@/lib/tryout/certificate-svg";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
 import type { SafeZonePrediction } from "@/lib/tryout/predictor";
@@ -70,6 +73,41 @@ export function AttemptReportClient({
   const [tab, setTab] = useState<"diagnosis" | "review">("diagnosis");
   const [reviewFilter, setReviewFilter] = useState<"ALL" | "WRONG" | "TWK" | "TIU" | "TKP">("ALL");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [printMode, setPrintMode] = useState<"certificate" | "report">("report");
+  const [printMenuOpen, setPrintMenuOpen] = useState(false);
+  const printMenuRef = useRef<HTMLDivElement>(null);
+
+  const certNo = `PC/${isSkb ? "SKB" : "SKD"}-2026/${attempt.id.replace(/[^a-zA-Z0-9]/g, "").slice(-8).toUpperCase()}`;
+  const formattedDate = new Date(attempt.submittedAt).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+  const subTopicRadar = useMemo(() => computeSubTopicRadar(attempt, questions), [attempt, questions]);
+  const maxPossibleScore = Math.max(1, questions.length) * 5;
+  const skbScore = attempt.scoreSkb ?? attempt.scoreTotal;
+  const skbScale100 = ((skbScore / maxPossibleScore) * 100).toFixed(1);
+  const skbWeight60 = ((skbScore / maxPossibleScore) * 60).toFixed(1);
+
+  useEffect(() => {
+    if (!printMenuOpen) return;
+    const onOutside = (e: MouseEvent) => {
+      if (printMenuRef.current && !printMenuRef.current.contains(e.target as Node)) {
+        setPrintMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, [printMenuOpen]);
+
+  const triggerPrint = (modeToPrint: "certificate" | "report") => {
+    setPrintMode(modeToPrint);
+    setPrintMenuOpen(false);
+    // Tunggu 1 frame agar DOM print template & @page orientation ter-render sebelum dialog print terbuka
+    window.setTimeout(() => {
+      window.print();
+    }, 80);
+  };
 
   const filteredReview = questions.filter((q) => {
     const a = attempt.answers[q.id];
@@ -78,122 +116,72 @@ export function AttemptReportClient({
     return true;
   });
 
+  const certificateSvg = useMemo(
+    () =>
+      buildCertificateSvg({
+        certNo,
+        userName: attempt.userName,
+        pkgTitle,
+        instansiNama: attempt.instansiNama ?? "Nasional",
+        jalurKebutuhan: attempt.jalurKebutuhan,
+        dateLabel: formattedDate,
+        durationLabel: fmtClock(attempt.durationSec),
+        isSkb,
+        passedPg: attempt.passedPg,
+        scoreTwk: attempt.scoreTwk,
+        scoreTiu: attempt.scoreTiu,
+        scoreTkp: attempt.scoreTkp,
+        scoreTotal: attempt.scoreTotal,
+        maxScore: maxPossibleScore,
+        skbScore,
+        skbScale100,
+        skbWeight60,
+        questionCount: questions.length,
+      }),
+    [
+      certNo,
+      attempt.userName,
+      attempt.instansiNama,
+      attempt.jalurKebutuhan,
+      attempt.durationSec,
+      attempt.passedPg,
+      attempt.scoreTwk,
+      attempt.scoreTiu,
+      attempt.scoreTkp,
+      attempt.scoreTotal,
+      pkgTitle,
+      formattedDate,
+      isSkb,
+      maxPossibleScore,
+      skbScore,
+      skbScale100,
+      skbWeight60,
+      questions.length,
+    ],
+  );
+
   const downloadFormalCertificate = () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 1400;
-    canvas.height = 990;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Background putih bersih + border ganda formal
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, 0, 1400, 990);
-
-    ctx.strokeStyle = "#0F172A";
-    ctx.lineWidth = 10;
-    ctx.strokeRect(36, 36, 1328, 918);
-
-    ctx.strokeStyle = "#DC2626";
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(54, 54, 1292, 882);
-
-    // Header band
-    ctx.fillStyle = "#DC2626";
-    ctx.fillRect(54, 54, 1292, 16);
-
-    ctx.fillStyle = "#DC2626";
-    ctx.font = "700 22px system-ui, -apple-system, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("PORTAL CPNS · PLATFORM SIMULASI CAT CPNS 2026", 700, 138);
-
-    ctx.fillStyle = "#0F172A";
-    ctx.font = "800 50px system-ui, -apple-system, sans-serif";
-    ctx.fillText("SERTIFIKAT HASIL SIMULASI CAT", 700, 206);
-
-    ctx.fillStyle = "#64748B";
-    ctx.font = "500 20px system-ui, -apple-system, sans-serif";
-    const certNo = `No. PC-2026-${attempt.id.slice(-8).toUpperCase()}`;
-    ctx.fillText(certNo, 700, 246);
-
-    // Nama Peserta
-    ctx.fillStyle = "#64748B";
-    ctx.font = "500 22px system-ui, -apple-system, sans-serif";
-    ctx.fillText("Diberikan kepada:", 700, 320);
-
-    ctx.fillStyle = "#0F172A";
-    ctx.font = "800 46px system-ui, -apple-system, sans-serif";
-    ctx.fillText(attempt.userName, 700, 382);
-
-    ctx.fillStyle = "#475569";
-    ctx.font = "500 22px system-ui, -apple-system, sans-serif";
-    ctx.fillText(
-      `Telah menyelesaikan ${pkgTitle} · Target: ${attempt.instansiNama ?? "Nasional"}`,
-      700,
-      432,
-    );
-
-    // Score Box
-    ctx.fillStyle = "#F8FAFC";
-    ctx.fillRect(140, 480, 1120, 220);
-    ctx.strokeStyle = "#E2E8F0";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(140, 480, 1120, 220);
-
-    const cols = isSkb
-      ? [
-          { label: "SKOR SKB CAT", val: String(attempt.scoreSkb ?? attempt.scoreTotal) },
-          {
-            label: "SKALA 100",
-            val:
-              questions.length > 0
-                ? (((attempt.scoreSkb ?? attempt.scoreTotal) / (questions.length * 5)) * 100).toFixed(1)
-                : "0.0",
-          },
-          { label: "WAKTU", val: fmtClock(attempt.durationSec) },
-          { label: "TOTAL SKOR", val: String(attempt.scoreTotal) },
-        ]
-      : [
-          { label: "TWK (PG 65)", val: String(attempt.scoreTwk) },
-          { label: "TIU (PG 80)", val: String(attempt.scoreTiu) },
-          { label: "TKP (PG 166)", val: String(attempt.scoreTkp) },
-          { label: "TOTAL SKOR", val: String(attempt.scoreTotal) },
-        ];
-
-    cols.forEach((c, idx) => {
-      const cx = 140 + idx * 280 + 140;
-      ctx.fillStyle = "#64748B";
-      ctx.font = "700 18px system-ui, -apple-system, sans-serif";
-      ctx.fillText(c.label, cx, 548);
-      ctx.fillStyle = idx === 3 ? "#DC2626" : "#0F172A";
-      ctx.font = "800 54px system-ui, -apple-system, sans-serif";
-      ctx.fillText(c.val, cx, 622);
-    });
-
-    // Status Pill
-    const statusText = isSkb
-      ? "STATUS: SELESAI SIMULASI SKB CAT"
-      : attempt.passedPg
-        ? "STATUS: MEMENUHI AMBANG BATAS (LOLOS PASSING GRADE)"
-        : "STATUS: BELUM MEMENUHI AMBANG BATAS (PERLU LATIHAN LANJUTAN)";
-    ctx.fillStyle = attempt.passedPg || isSkb ? "#059669" : "#DC2626";
-    ctx.font = "700 22px system-ui, -apple-system, sans-serif";
-    ctx.fillText(statusText, 700, 764);
-
-    // Footer tanggal & verifikasi
-    const dateStr = new Date(attempt.submittedAt).toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-    ctx.fillStyle = "#64748B";
-    ctx.font = "500 18px system-ui, -apple-system, sans-serif";
-    ctx.fillText(`Tanggal Ujian: ${dateStr} · Standar PermenPANRB 18/2026 & KepmenPANRB 674/2026`, 700, 845);
-    ctx.fillText("Diterbitkan oleh Portal CPNS (portalcpns.com) — Simulasi Independen", 700, 882);
-
-    const a = document.createElement("a");
-    a.download = `sertifikat-cat-portalcpns-${attempt.id.slice(-6)}.png`;
-    a.href = canvas.toDataURL("image/png");
-    a.click();
+    const img = new window.Image();
+    const blob = new Blob([certificateSvg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1600;
+      canvas.height = 1131;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.fillStyle = "#FBFBF9";
+        ctx.fillRect(0, 0, 1600, 1131);
+        ctx.drawImage(img, 0, 0, 1600, 1131);
+        const a = document.createElement("a");
+        a.download = `sertifikat-cat-portalcpns-${attempt.id.slice(-6)}.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
   };
 
   const renderSidebar = () => (
@@ -337,7 +325,162 @@ export function AttemptReportClient({
   );
 
   return (
-    <div className="flex min-h-dvh bg-[#F3F5F9] text-[#0F172A] print:bg-white">
+    <>
+      <style>{`@media print { @page { size: ${printMode === "certificate" ? "A4 landscape" : "A4 portrait"}; margin: ${printMode === "certificate" ? "8mm" : "12mm"}; } body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }`}</style>
+
+      {/* ==================== TEMPLATE CETAK RESMI (KONSISTEN DI SEMUA TAB) ==================== */}
+      <div className="hidden print:block print:bg-white print:text-[#0F172A]">
+        {printMode === "certificate" ? (
+          /* TEMPLATE 1: SERTIFIKAT RESMI A4 LANDSCAPE (VEKTOR 100% IDENTIK DENGAN PNG) */
+          <div
+            className="mx-auto w-full [&>svg]:h-auto [&>svg]:w-full"
+            dangerouslySetInnerHTML={{ __html: certificateSvg }}
+          />
+        ) : (
+          /* TEMPLATE 2: RAPOR EVALUASI LENGKAP A4 PORTRAIT */
+          <div className="mx-auto max-w-[186mm] space-y-5 text-[11.5px] leading-relaxed text-[#0F172A]">
+            {/* Kop Rapor */}
+            <div className="flex items-start justify-between border-b-2 border-[#0F172A] pb-3">
+              <div>
+                <Logo size="sm" />
+                <p className="mt-1 text-[10px] text-slate-500">
+                  Laporan Evaluasi Hasil Simulasi CAT CPNS 2026 · portalcpns.com
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Nomor Rapor / Sertifikat</p>
+                <p className="font-mono text-[12px] font-bold text-[#0F172A]">{certNo}</p>
+                <p className="text-[10px] text-slate-500">{formattedDate}</p>
+              </div>
+            </div>
+
+            {/* Biodata & Ringkasan Skor */}
+            <div className="grid grid-cols-3 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div className="col-span-2 space-y-1">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Identitas &amp; Paket Ujian</p>
+                <p className="text-[15px] font-bold text-[#0F172A]">{pkgTitle}</p>
+                <p className="text-[11px] text-slate-600">
+                  Peserta: <strong className="text-[#0F172A]">{attempt.userName}</strong> ({attempt.userEmail})
+                </p>
+                <p className="text-[11px] text-slate-600">
+                  Target Instansi: <strong className="text-[#0F172A]">{attempt.instansiNama ?? "Nasional"}</strong> · Jalur:{" "}
+                  <strong className="text-[#0F172A]">{attempt.jalurKebutuhan}</strong> · Durasi:{" "}
+                  <strong className="text-[#0F172A]">{fmtClock(attempt.durationSec)}</strong>
+                </p>
+              </div>
+              <div className="flex flex-col items-end justify-center border-l border-slate-200 pl-4 text-right">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Skor Kumulatif</p>
+                <p className="text-[32px] font-extrabold leading-none text-[#DC2626] tabular-nums">{attempt.scoreTotal}</p>
+                <p className={`mt-1 text-[10px] font-bold ${isSkb || attempt.passedPg ? "text-emerald-700" : "text-[#DC2626]"}`}>
+                  {isSkb ? "SELESAI SIMULASI SKB" : attempt.passedPg ? "LOLOS PASSING GRADE" : "BELUM PASSING GRADE"}
+                </p>
+              </div>
+            </div>
+
+            {/* Rincian Subtes */}
+            <div>
+              <h2 className="mb-2 text-[12px] font-bold uppercase tracking-wider text-[#0F172A]">1. Ringkasan Skor per Subtes</h2>
+              <table className="w-full border-collapse overflow-hidden rounded-lg border border-slate-200 text-[11px]">
+                <thead>
+                  <tr className="bg-slate-100 text-left text-[10px] font-bold uppercase text-slate-600">
+                    <th className="border-b border-slate-200 px-3 py-2">Subtes</th>
+                    <th className="border-b border-slate-200 px-3 py-2 text-right">Skor</th>
+                    <th className="border-b border-slate-200 px-3 py-2 text-right">Ambang Batas / Acuan</th>
+                    <th className="border-b border-slate-200 px-3 py-2 text-right">Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  {isSkb ? (
+                    <>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">SKB CAT ({questions.length} Soal)</td>
+                        <td className="px-3 py-2 text-right font-bold tabular-nums">{skbScore}</td>
+                        <td className="px-3 py-2 text-right tabular-nums">Maks {maxPossibleScore}</td>
+                        <td className="px-3 py-2 text-right font-semibold text-emerald-700">Skala 100: {skbScale100}</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2 font-semibold">Kontribusi Nilai Akhir (Bobot 60%)</td>
+                        <td className="px-3 py-2 text-right font-bold tabular-nums">{skbWeight60}</td>
+                        <td className="px-3 py-2 text-right">Maks 60.0</td>
+                        <td className="px-3 py-2 text-right text-slate-600">Integrasi SKD 40% + SKB 60%</td>
+                      </tr>
+                    </>
+                  ) : (
+                    [
+                      { name: "Tes Wawasan Kebangsaan (TWK)", val: attempt.scoreTwk, pg: 65 },
+                      { name: "Tes Intelegensia Umum (TIU)", val: attempt.scoreTiu, pg: 80 },
+                      { name: "Tes Karakteristik Pribadi (TKP)", val: attempt.scoreTkp, pg: 166 },
+                    ].map((row) => (
+                      <tr key={row.name}>
+                        <td className="px-3 py-2 font-semibold">{row.name}</td>
+                        <td className="px-3 py-2 text-right font-bold tabular-nums">{row.val}</td>
+                        <td className="px-3 py-2 text-right tabular-nums">PG {row.pg}</td>
+                        <td className={`px-3 py-2 text-right font-semibold ${row.val >= row.pg ? "text-emerald-700" : "text-[#DC2626]"}`}>
+                          {row.val >= row.pg ? "Memenuhi PG" : `Kurang ${row.pg - row.val} poin`}
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Prediktor Zona Aman */}
+            {!isSkb && (
+              <div className="rounded-xl border border-slate-200 p-3.5">
+                <h2 className="text-[11.5px] font-bold uppercase tracking-wider text-[#0F172A]">
+                  2. Prediksi Daya Saing Top 3× Kuota ({prediction.instansiNama})
+                </h2>
+                <p className="mt-1 text-[11px] text-slate-600">{prediction.summary}</p>
+                <p className="mt-1.5 text-[10.5px] font-semibold text-[#0F172A]">
+                  Proyeksi Skala 550: {prediction.projectedSkd550} · Target Aman Top 3×: {prediction.safeScoreMin}–{prediction.safeScoreMax}
+                </p>
+              </div>
+            )}
+
+            {/* Tabel Evaluasi Subtopik */}
+            {subTopicRadar.length > 0 && (
+              <div>
+                <h2 className="mb-2 text-[12px] font-bold uppercase tracking-wider text-[#0F172A]">
+                  {isSkb ? "2." : "3."} Evaluasi Penguasaan per Subtopik (Diurutkan dari Prioritas Perbaikan)
+                </h2>
+                <table className="w-full border-collapse overflow-hidden rounded-lg border border-slate-200 text-[10.5px]">
+                  <thead>
+                    <tr className="bg-slate-100 text-left text-[9.5px] font-bold uppercase text-slate-600">
+                      <th className="border-b border-slate-200 px-2.5 py-1.5">Kategori</th>
+                      <th className="border-b border-slate-200 px-2.5 py-1.5">Subtopik</th>
+                      <th className="border-b border-slate-200 px-2.5 py-1.5 text-right">Soal</th>
+                      <th className="border-b border-slate-200 px-2.5 py-1.5 text-right">Skor</th>
+                      <th className="border-b border-slate-200 px-2.5 py-1.5 text-right">Akurasi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {subTopicRadar.slice(0, 14).map((item) => (
+                      <tr key={`${item.category}-${item.subTopic}`}>
+                        <td className="px-2.5 py-1.5 font-bold">{item.category}</td>
+                        <td className="px-2.5 py-1.5">{item.subTopic}</td>
+                        <td className="px-2.5 py-1.5 text-right tabular-nums">{item.total}</td>
+                        <td className="px-2.5 py-1.5 text-right tabular-nums">{item.earnedScore}/{item.maxScore}</td>
+                        <td className={`px-2.5 py-1.5 text-right font-bold tabular-nums ${item.accuracyPct >= 75 ? "text-emerald-700" : item.accuracyPct >= 50 ? "text-amber-700" : "text-[#DC2626]"}`}>
+                          {item.accuracyPct}%
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            <div className="flex items-center justify-between border-t border-slate-200 pt-3 text-[9.5px] text-slate-500">
+              <span>Dicetak dari Portal CPNS (portalcpns.com) · Simulasi Independen Acuan PermenPANRB 18/2026</span>
+              <span className="font-mono font-semibold text-[#0F172A]">{certNo}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ==================== TAMPILAN WEB INTERAKTIF (DISEMBUNYIKAN SAAT CETAK) ==================== */}
+      <div className="flex min-h-dvh bg-[#F3F5F9] text-[#0F172A] print:hidden">
       {/* Sidebar Desktop */}
       <aside className="sticky top-0 hidden h-dvh w-[252px] shrink-0 border-r border-black/[0.04] bg-white lg:block print:hidden">
         {renderSidebar()}
@@ -412,20 +555,49 @@ export function AttemptReportClient({
                 <Download aria-hidden className="size-3.5" />
                 <span>Sertifikat PNG</span>
               </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[12.5px] font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
-              >
-                <Printer aria-hidden className="size-3.5" />
-                <span>Cetak</span>
-              </button>
+              <div ref={printMenuRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setPrintMenuOpen((v) => !v)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[12.5px] font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
+                >
+                  <Printer aria-hidden className="size-3.5" />
+                  <span>Cetak</span>
+                  <ChevronDown aria-hidden className="size-3.5 text-slate-400" />
+                </button>
+                {printMenuOpen && (
+                  <div className="absolute right-0 top-11 z-40 w-60 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.22)]">
+                    <button
+                      type="button"
+                      onClick={() => triggerPrint("certificate")}
+                      className="flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-slate-50"
+                    >
+                      <Award aria-hidden className="mt-0.5 size-4 shrink-0 text-[#DC2626]" />
+                      <div>
+                        <p className="text-[12.5px] font-semibold text-ink">Cetak Sertifikat</p>
+                        <p className="text-[11px] text-slate-500">Template A4 Landscape · No. Sertifikat</p>
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => triggerPrint("report")}
+                      className="flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-slate-50"
+                    >
+                      <FileText aria-hidden className="mt-0.5 size-4 shrink-0 text-slate-600" />
+                      <div>
+                        <p className="text-[12.5px] font-semibold text-ink">Cetak Rapor Evaluasi</p>
+                        <p className="text-[11px] text-slate-500">Template A4 Portrait · Skor &amp; Subtopik</p>
+                      </div>
+                    </button>
+                  </div>
+                )}
+              </div>
               <Link
-                href={`/tryout/${attempt.packageSlug}`}
+                href="/tryout"
                 className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-red-50 px-3.5 text-[12.5px] font-semibold text-[#DC2626] transition-colors hover:bg-red-100"
               >
-                <RotateCcw aria-hidden className="size-3.5" />
-                <span>Ulangi</span>
+                <Play aria-hidden className="size-3.5" />
+                <span>Tryout Lain</span>
               </Link>
             </div>
           </header>
@@ -447,8 +619,8 @@ export function AttemptReportClient({
                 {attempt.passedPg || isSkb ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}
                 {isSkb ? "SELESAI SIMULASI SKB CAT" : attempt.passedPg ? "LOLOS PASSING GRADE" : "BELUM LOLOS PASSING GRADE"}
               </span>
-              <span className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[11.5px] font-semibold text-muted">
-                No. PC-2026-{attempt.id.slice(-8).toUpperCase()}
+              <span className="rounded-full bg-[#F5F5F7] px-3 py-1 font-mono text-[11.5px] font-semibold text-muted">
+                {certNo}
               </span>
             </div>
             <h1 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] text-ink sm:text-[26px]">{pkgTitle}</h1>
@@ -682,6 +854,7 @@ export function AttemptReportClient({
       )}
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

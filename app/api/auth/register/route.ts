@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { createSession, hashPassword } from "@/lib/auth/session";
-import { checkRateLimit } from "@/lib/cache/store";
+import { checkRateLimitAsync } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { isEmailConfigured, sendWelcomeEmail } from "@/lib/email/brevo";
 import { verifyAndConsumeOtp } from "@/lib/email/otp";
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   }
 
   const { name, email, password, otpCode } = parsed.data;
-  const rl = checkRateLimit(`register:${email}`, 10, 600);
+  const rl = await checkRateLimitAsync(`register:${email}`, 10, 600);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Terlalu banyak percobaan pendaftaran. Coba lagi nanti." }, { status: 429 });
   }

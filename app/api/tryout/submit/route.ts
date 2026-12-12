@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser, hasPaidAccess } from "@/lib/auth/session";
 import { readBankStore } from "@/lib/tryout/bank";
-import { submitTryoutAttempt } from "@/lib/tryout/runtime";
+import { readRuntimeStore, submitTryoutAttempt } from "@/lib/tryout/runtime";
 
 const SubmitSchema = z.object({
   packageSlug: z.string().min(1),
@@ -40,11 +40,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Silakan masuk terlebih dahulu untuk mengumpulkan jawaban." }, { status: 401 });
   }
 
-  const bank = await readBankStore();
+  const [bank, runtime] = await Promise.all([readBankStore(), readRuntimeStore()]);
   const pkg = bank.packages.find((p) => p.slug === parsed.data.packageSlug);
   if (!pkg) return NextResponse.json({ error: "Paket tryout tidak ditemukan." }, { status: 404 });
   if (!pkg.isFree && !hasPaidAccess(user)) {
     return NextResponse.json({ error: "Paket premium membutuhkan langganan aktif." }, { status: 403 });
+  }
+
+  // Aturan ketat: 1 paket tryout hanya dapat dikerjakan 1 kali untuk semua tipe akun
+  const alreadyCompleted = runtime.attempts.some(
+    (a) =>
+      (a.packageId === pkg.id || a.packageSlug === pkg.slug) &&
+      a.userEmail.toLowerCase() === user.email.toLowerCase(),
+  );
+  if (alreadyCompleted) {
+    return NextResponse.json(
+      { error: "Anda sudah menyelesaikan tryout ini. Setiap paket tryout hanya dapat dikerjakan 1 kali." },
+      { status: 409 },
+    );
   }
 
   try {

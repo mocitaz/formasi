@@ -5,6 +5,7 @@ import {
   Award,
   BookOpen,
   Brain,
+  CalendarDays,
   CheckCircle2,
   Clock,
   FileCheck2,
@@ -84,11 +85,31 @@ const SKD_RULES = [
   },
 ];
 
+function getNextWeekendAkbarWindow() {
+  const now = new Date();
+  const day = now.getDay(); // 0=Min, 6=Sab
+  const isLiveNow = day === 6 || day === 0;
+  const sat = new Date(now);
+  if (day === 0) sat.setDate(now.getDate() - 1);
+  else if (day !== 6) sat.setDate(now.getDate() + (6 - day));
+  const sun = new Date(sat);
+  sun.setDate(sat.getDate() + 1);
+  const fmt = (d: Date) =>
+    d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Jakarta" });
+  return {
+    isLiveNow,
+    dateRange: `${fmt(sat)} – ${fmt(sun)}`,
+    edition: Math.max(1, Math.ceil((sat.getTime() - new Date("2026-01-03").getTime()) / (7 * 86400000))),
+  };
+}
+
 export default async function TryoutPage() {
   const [store, runtime, user] = await Promise.all([readBankStore(), readRuntimeStore(), getCurrentUser()]);
   const paidUser = hasPaidAccess(user);
   const activePackages = store.packages.filter((p) => p.questionIds.length > 0 || p.status === "PUBLISHED");
   const starterPkg = activePackages.find((p) => p.isFree) ?? activePackages[0];
+  const akbarPkg = activePackages.find((p) => p.slug === "skd-2026-akbar-nasional-1") ?? activePackages.find((p) => p.isScheduled) ?? starterPkg;
+  const akbarSchedule = getNextWeekendAkbarWindow();
   const topAkbar = starterPkg
     ? getLeaderboard(runtime.attempts, starterPkg.id, null, runtime.users).slice(0, 5)
     : [];
@@ -192,6 +213,50 @@ export default async function TryoutPage() {
       </PageBanner>
 
       <div className="container-page space-y-8 pb-24 pt-8">
+      {/* 1.5 EVENT TRYOUT AKBAR MINGGUAN */}
+      {akbarPkg && (
+        <section className="relative overflow-hidden rounded-[24px] border border-slate-200/80 bg-[#0F172A] px-5 py-5 text-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.45)] sm:px-6">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-semibold">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 ${
+                    akbarSchedule.isLiveNow
+                      ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30"
+                      : "bg-red-500/20 text-red-200 ring-1 ring-red-400/30"
+                  }`}
+                >
+                  <CalendarDays aria-hidden className="size-3.5" />
+                  {akbarSchedule.isLiveNow ? "Sedang Berlangsung Akhir Pekan Ini" : "Tryout Akbar Mingguan"}
+                </span>
+                <span className="text-slate-400">Edisi #{akbarSchedule.edition} · {akbarSchedule.dateRange} (08.00–21.00 WIB)</span>
+              </div>
+              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-white sm:text-[20px]">
+                Tryout Akbar Serentak SKD 2026 — 110 Soal · Peringkat Instansi &amp; Kartu Skor PNG
+              </h2>
+              <p className="max-w-2xl text-[13px] leading-relaxed text-slate-300">
+                Ukur posisimu melawan peserta lain dengan sistem Tie-Breaker resmi (PG → Total → TKP → TIU → TWK → Waktu) dan unduh Kartu Skor CAT 2026 siap bagikan.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <Link
+                href={`/tryout/${akbarPkg.slug}`}
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              >
+                <Trophy aria-hidden className="size-4" />
+                Ikut Tryout Akbar
+              </Link>
+              <Link
+                href="/panduan/passing-grade-skd-cpns-2026"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white/10 px-3.5 text-[12.5px] font-medium text-white transition-colors hover:bg-white/15"
+              >
+                Cek Passing Grade
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 2. STRUKTUR UJIAN SKD CAT BKN 2026 (Tray lembut + Logo BKN + Visual Proporsi & PG Meter) */}
       <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
@@ -389,7 +454,14 @@ export default async function TryoutPage() {
                   </div>
 
                   {pkg.questionIds.length > 0 ? (
-                    !pkg.isFree && !paidUser ? (
+                    stat ? (
+                      <Link
+                        href={`/dashboard/riwayat/${stat.latestAttemptId}`}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-50 px-3.5 text-[12.5px] font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+                      >
+                        <CheckCircle2 aria-hidden className="size-3.5" /> Lihat Rapor
+                      </Link>
+                    ) : !pkg.isFree && !paidUser ? (
                       <Link
                         href={`/tryout/${pkg.slug}`}
                         className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-red-50 px-3.5 text-[12.5px] font-semibold text-[#DC2626] transition-colors hover:bg-red-100"
@@ -403,7 +475,7 @@ export default async function TryoutPage() {
                           pkg.isFree ? "bg-[#DC2626] hover:bg-[#B91C1C]" : "bg-ink hover:bg-ink/85"
                         }`}
                       >
-                        <Play aria-hidden className="size-3.5 fill-current" /> {stat ? "Ulangi" : "Mulai"}
+                        <Play aria-hidden className="size-3.5 fill-current" /> Mulai
                       </Link>
                     )
                   ) : (

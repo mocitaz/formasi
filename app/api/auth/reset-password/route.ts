@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { hashPassword } from "@/lib/auth/session";
-import { checkRateLimit } from "@/lib/cache/store";
+import { checkRateLimitAsync } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { verifyAndConsumeOtp } from "@/lib/email/otp";
 
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   }
 
   const { email, otpCode, newPassword } = parsed.data;
-  const rl = checkRateLimit(`reset:${email}`, 10, 600);
+  const rl = await checkRateLimitAsync(`reset:${email}`, 10, 600);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Terlalu banyak percobaan. Coba lagi nanti." }, { status: 429 });
   }

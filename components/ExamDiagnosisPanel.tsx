@@ -194,22 +194,43 @@ export function downloadScoreCardPng(attempt: AttemptRecord, pkgTitle: string, t
     ctx.fillText(st.v, sx, 1044);
   });
 
+  // Subtle diagonal watermark for organic brand visibility when shared on TikTok/IG/X
+  ctx.save();
+  ctx.translate(canvas.width / 2, canvas.height / 2 + 40);
+  ctx.rotate(-Math.PI / 10);
+  ctx.fillStyle = "rgba(15, 23, 42, 0.035)";
+  ctx.font = "800 84px system-ui, -apple-system, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("PORTALCPNS.COM", 0, 0);
+  ctx.restore();
+
   // Dashed footer
   ctx.strokeStyle = "#E2E8F0";
   ctx.setLineDash([8, 8]);
   ctx.beginPath();
-  ctx.moveTo(128, 1134);
-  ctx.lineTo(952, 1134);
+  ctx.moveTo(128, 1118);
+  ctx.lineTo(952, 1118);
   ctx.stroke();
   ctx.setLineDash([]);
 
+  ctx.textAlign = "left";
   ctx.fillStyle = "#64748B";
-  ctx.font = "600 22px system-ui, -apple-system, sans-serif";
-  ctx.fillText("Simulasi Independen CAT CPNS 2026 · Acuan PermenPANRB 18/2026", 128, 1206);
+  ctx.font = "600 21px system-ui, -apple-system, sans-serif";
+  ctx.fillText("Ukur peluang SKD 2026 & simulasi CAT 110 soal gratis di:", 128, 1178);
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "500 18px system-ui, -apple-system, sans-serif";
+  ctx.fillText("Simulasi Independen · Acuan PermenPANRB 18/2026", 128, 1212);
+
+  // Branded pill badge on bottom-right
   ctx.fillStyle = "#0F172A";
-  ctx.font = "700 24px system-ui, -apple-system, sans-serif";
-  ctx.textAlign = "right";
-  ctx.fillText("portalcpns.com", 952, 1206);
+  ctx.beginPath();
+  ctx.roundRect(708, 1150, 244, 62, 18);
+  ctx.fill();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "800 24px system-ui, -apple-system, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("portalcpns.com", 830, 1189);
+  ctx.textAlign = "left";
 
   const link = document.createElement("a");
   link.download = `kartu-skor-portalcpns-${attempt.scoreTotal}.png`;
