@@ -1,8 +1,11 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { checkAdminAccess } from "@/lib/auth/admin";
+import { listManagedUsers, setPgUserTier } from "@/lib/auth/admin-users";
 import { hashPassword } from "@/lib/auth/session";
+import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { appendAuditLog, readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
 
 const CreateUserSchema = z.object({
@@ -30,8 +33,8 @@ function stripPassword(u: ManagedUser) {
 export async function GET() {
   const access = await checkAdminAccess({ adminOnly: true });
   if (!access.ok) return NextResponse.json({ error: "Khusus ADMIN." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
-  const runtime = await readRuntimeStore();
-  return NextResponse.json({ users: runtime.users.map(stripPassword) });
+  const users = await listManagedUsers();
+  return NextResponse.json({ users });
 }
 
 export async function POST(req: Request) {
@@ -44,12 +47,50 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data user tidak valid." }, { status: 400 });
   }
 
+  const tempPassword = `PC-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+
+  if (isDbConfigured()) {
+    const db = getDb();
+    const dup = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, parsed.data.email)).limit(1);
+    if (dup.length > 0) return NextResponse.json({ error: "Email sudah terdaftar." }, { status: 409 });
+
+    const [created] = await db
+      .insert(schema.users)
+      .values({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        passwordHash: await hashPassword(tempPassword),
+        role: parsed.data.role,
+        targetInstansiNama: parsed.data.targetInstansiNama ?? null,
+      })
+      .returning();
+
+    if (parsed.data.activeTier !== "FREE") {
+      await setPgUserTier(created.id, parsed.data.activeTier);
+    }
+
+    await appendAuditLog(access.user.email, "CREATE_USER", created.email, `Role ${created.role} · Paket ${parsed.data.activeTier}`);
+    const user: Omit<ManagedUser, "passwordHash"> = {
+      id: created.id,
+      name: created.name,
+      email: created.email,
+      avatarUrl: created.avatarUrl ?? null,
+      role: created.role,
+      status: "ACTIVE",
+      jalurKebutuhan: created.jalurKebutuhan,
+      targetInstansiNama: created.targetInstansiNama ?? null,
+      activeTier: created.role === "ADMIN" || created.role === "EDITOR" ? "ALL_ACCESS" : parsed.data.activeTier,
+      attemptsCount: 0,
+      createdAt: created.createdAt.toISOString(),
+    };
+    return NextResponse.json({ user, tempPassword }, { status: 201 });
+  }
+
   const runtime = await readRuntimeStore();
   if (runtime.users.some((u) => u.email.toLowerCase() === parsed.data.email)) {
     return NextResponse.json({ error: "Email sudah terdaftar." }, { status: 409 });
   }
 
-  const tempPassword = `PC-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
   const user: ManagedUser = {
     id: `usr-${crypto.randomBytes(4).toString("hex")}`,
     name: parsed.data.name,
@@ -79,6 +120,46 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Payload update user tidak valid." }, { status: 400 });
   }
 
+  if (isDbConfigured()) {
+    const db = getDb();
+    const rows = await db.select().from(schema.users).where(eq(schema.users.id, parsed.data.id)).limit(1);
+    const target = rows[0];
+    if (!target) return NextResponse.json({ error: "User tidak ditemukan." }, { status: 404 });
+
+    if (parsed.data.action === "reset_password") {
+      const tempPassword = `PC-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+      await db
+        .update(schema.users)
+        .set({ passwordHash: await hashPassword(tempPassword), updatedAt: new Date() })
+        .where(eq(schema.users.id, target.id));
+      await db.delete(schema.sessions).where(eq(schema.sessions.userId, target.id));
+      await appendAuditLog(access.user.email, "RESET_PASSWORD", target.email, "Password direset & sesi lama dicabut");
+      const users = await listManagedUsers();
+      const updated = users.find((u) => u.id === target.id);
+      return NextResponse.json({ user: updated, tempPassword });
+    }
+
+    if (parsed.data.role && parsed.data.role !== target.role) {
+      await db
+        .update(schema.users)
+        .set({ role: parsed.data.role, updatedAt: new Date() })
+        .where(eq(schema.users.id, target.id));
+    }
+    if (parsed.data.activeTier) {
+      await setPgUserTier(target.id, parsed.data.activeTier);
+    }
+
+    await appendAuditLog(
+      access.user.email,
+      "UPDATE_USER",
+      target.email,
+      `Role=${parsed.data.role ?? target.role}, Tier=${parsed.data.activeTier ?? "unchanged"}`,
+    );
+    const users = await listManagedUsers();
+    const updated = users.find((u) => u.id === target.id);
+    return NextResponse.json({ user: updated });
+  }
+
   const runtime = await readRuntimeStore();
   const idx = runtime.users.findIndex((u) => u.id === parsed.data.id);
   if (idx < 0) return NextResponse.json({ error: "User tidak ditemukan." }, { status: 404 });
@@ -86,7 +167,6 @@ export async function PATCH(req: Request) {
   if (parsed.data.action === "reset_password") {
     const tempPassword = `PC-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
     runtime.users[idx].passwordHash = await hashPassword(tempPassword);
-    // Cabut semua sesi aktif user tersebut agar wajib login dengan password baru
     runtime.localSessions = runtime.localSessions.filter((s) => s.userId !== runtime.users[idx].id);
     await writeRuntimeStore(runtime);
     await appendAuditLog(access.user.email, "RESET_PASSWORD", runtime.users[idx].email, "Password direset & sesi lama dicabut");
@@ -123,6 +203,16 @@ export async function DELETE(req: Request) {
   if (!id) return NextResponse.json({ error: "Parameter id wajib diisi." }, { status: 400 });
   if (id === access.user.id) {
     return NextResponse.json({ error: "Tidak dapat menghapus akun admin yang sedang digunakan." }, { status: 400 });
+  }
+
+  if (isDbConfigured()) {
+    const db = getDb();
+    const rows = await db.select({ id: schema.users.id, email: schema.users.email, name: schema.users.name }).from(schema.users).where(eq(schema.users.id, id)).limit(1);
+    const target = rows[0];
+    if (!target) return NextResponse.json({ error: "User tidak ditemukan." }, { status: 404 });
+    await db.delete(schema.users).where(eq(schema.users.id, id));
+    await appendAuditLog(access.user.email, "DELETE_USER", target.email, `User ${target.name} dihapus`);
+    return NextResponse.json({ deleted: true });
   }
 
   const runtime = await readRuntimeStore();

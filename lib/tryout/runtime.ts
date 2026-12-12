@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { isDbConfigured } from "@/lib/db";
 import {
   compareBknRank,
   evaluateSkdPassingGrade,
@@ -119,6 +120,27 @@ const RUNTIME_FILE = path.join(process.cwd(), ".data", "tryout-runtime.json");
 
 function seedRuntime(): RuntimeStore {
   const now = new Date().toISOString();
+  // Di production (PostgreSQL aktif), jangan pernah menyuntikkan user/order/attempt dummy!
+  if (isDbConfigured()) {
+    return {
+      attempts: [],
+      orders: [],
+      users: [],
+      localSessions: [],
+      reports: [],
+      vouchers: [],
+      announcement: {
+        id: "ann-1",
+        title: "Tryout Akbar Nasional SKD 2026 #1",
+        message: "Simulasi CAT 110 soal (100 menit) sesuai standar BKN tersedia. Ukur skor TWK, TIU, TKP & evaluasi pembahasannya sekarang.",
+        ctaLabel: "Lihat Jadwal Tryout",
+        ctaHref: "/tryout",
+        isActive: true,
+        updatedAt: now,
+      },
+      auditLogs: [],
+    };
+  }
   return {
     attempts: [
       {
@@ -352,8 +374,13 @@ export async function readRuntimeStore(): Promise<RuntimeStore> {
     const parsed = JSON.parse(raw) as Partial<RuntimeStore>;
     const def = seedRuntime();
     const existingUsers = parsed.users ?? def.users;
-    const emailSet = new Set(existingUsers.map((u) => u.email.toLowerCase()));
-    const mergedUsers = [...existingUsers, ...def.users.filter((u) => !emailSet.has(u.email.toLowerCase()))];
+    // Hanya gabungkan user demo lokal jika tidak memakai PostgreSQL
+    const mergedUsers = isDbConfigured()
+      ? existingUsers
+      : (() => {
+          const emailSet = new Set(existingUsers.map((u) => u.email.toLowerCase()));
+          return [...existingUsers, ...def.users.filter((u) => !emailSet.has(u.email.toLowerCase()))];
+        })();
     return {
       attempts: parsed.attempts ?? def.attempts,
       orders: parsed.orders ?? def.orders,

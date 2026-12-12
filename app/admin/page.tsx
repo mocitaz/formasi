@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import { AdminPanelClient } from "@/components/AdminPanelClient";
 import { checkAdminAccess } from "@/lib/auth/admin";
+import { listManagedUsers } from "@/lib/auth/admin-users";
 import { detectQuestionQualityFlags } from "@/lib/tryout/analytics";
 import { readBankStore } from "@/lib/tryout/bank";
 import { readRuntimeStore } from "@/lib/tryout/runtime";
@@ -48,10 +49,7 @@ export default async function AdminPage() {
 
   const [store, runtime] = await Promise.all([readBankStore(), readRuntimeStore()]);
   const qualityFlags = detectQuestionQualityFlags(store.questions, runtime.attempts, runtime.reports);
-  const safeUsers = runtime.users.map(({ passwordHash: _ph, ...u }) => {
-    void _ph;
-    return u;
-  });
+  const safeUsers = await listManagedUsers(runtime.attempts);
   return (
     <AdminPanelClient
       mode={access.mode}
