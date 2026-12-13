@@ -1,16 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
-import { Check, ChevronDown, CircleHelp, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Check, ChevronDown, CircleHelp, Search, X } from "lucide-react";
 import { Panel } from "./Panel";
-import { jenjangLabel } from "@/lib/format";
+import { jenjangLabel, num } from "@/lib/format";
 import { cekKesiapan, JALUR_KHUSUS, JAWABAN_KOSONG, ringkasKesiapan, usiaPada, type JawabanPelamar, type StatusCek, type SyaratFormasi } from "@/lib/kesiapan";
 import { JENJANG_ORDER, type Jenjang } from "@/lib/types";
 
 const PROFIL_KEY = "formasi:cek-profil:v1";
 const DOK_KEY = "formasi:cek-dokumen:v1";
 const USIA_OPTIONS = Array.from({ length: 29 }, (_, idx) => 17 + idx); // 17 s.d. 45 tahun
+
+type ProdiOption = {
+  jenjang: Jenjang;
+  nama: string;
+  label: string;
+  totalKuota: number;
+};
+
+const prodiCache = new Map<string, ProdiOption[]>();
 
 const GAYA: Record<StatusCek, { icon: typeof Check; warna: string; badge: string; teks: string }> = {
   COCOK: { icon: Check, warna: "bg-emerald-50 text-emerald-700", badge: "bg-emerald-50 text-emerald-700", teks: "Cocok" },
@@ -67,6 +76,14 @@ export function CekSiapDaftar({ formasiId, syarat, dokumen, linkInstansi }: { fo
   const [jawab, setJawab] = useState<JawabanPelamar>(JAWABAN_KOSONG);
   const [siap, setSiap] = useState<number[]>([]);
 
+  const [prodiOpen, setProdiOpen] = useState(false);
+  const [prodiSearch, setProdiSearch] = useState("");
+  const [prodiOptions, setProdiOptions] = useState<ProdiOption[]>([]);
+  const [prodiLoading, setProdiLoading] = useState(false);
+  const prodiBoxRef = useRef<HTMLDivElement>(null);
+  const prodiInputId = useId();
+  const prodiListId = useId();
+
   useEffect(() => {
     const saved = baca(PROFIL_KEY, JAWABAN_KOSONG);
     if ((saved.usia === null || saved.usia === undefined) && saved.lahir) {
@@ -79,6 +96,68 @@ export function CekSiapDaftar({ formasiId, syarat, dokumen, linkInstansi }: { fo
     setJawab(saved);
     setSiap(baca<Record<string, number[]>>(DOK_KEY, {})[formasiId] ?? []);
   }, [formasiId]);
+
+  const perluProdi = jawab.jenjang !== "" && !syarat.semuaJurusan.includes(jawab.jenjang) && syarat.prodi.some((p) => p.jenjang === jawab.jenjang);
+
+  useEffect(() => {
+    if (!buka || !perluProdi || !jawab.jenjang) return;
+    const q = prodiSearch.trim();
+    const cacheKey = `${jawab.jenjang}::${q.toLowerCase()}`;
+    const cached = prodiCache.get(cacheKey);
+    if (cached) {
+      setProdiOptions(cached);
+      setProdiLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setProdiLoading(true);
+    const timer = window.setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ jenjang: jawab.jenjang, limit: "60" });
+        if (q) params.set("q", q);
+        const res = await fetch(`/api/prodi?${params.toString()}`, { signal: controller.signal });
+        if (!res.ok) throw new Error("Gagal memuat jurusan");
+        const data = (await res.json()) as { items?: ProdiOption[] };
+        const items = Array.isArray(data.items) ? data.items : [];
+        prodiCache.set(cacheKey, items);
+        setProdiOptions(items);
+      } catch (err) {
+        if ((err as { name?: string })?.name !== "AbortError") {
+          setProdiOptions([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) setProdiLoading(false);
+      }
+    }, q ? 140 : 0);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [buka, perluProdi, jawab.jenjang, prodiSearch]);
+
+  useEffect(() => {
+    if (!prodiOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (prodiBoxRef.current && !prodiBoxRef.current.contains(e.target as Node)) {
+        setProdiOpen(false);
+        setProdiSearch("");
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setProdiOpen(false);
+        setProdiSearch("");
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [prodiOpen]);
 
   const ubah = (p: Partial<JawabanPelamar>) => {
     const next = { ...jawab, ...p };
@@ -108,15 +187,23 @@ export function CekSiapDaftar({ formasiId, syarat, dokumen, linkInstansi }: { fo
   const hasil = cekKesiapan(syarat, jawab, hariIni);
   const ringkas = ringkasKesiapan(hasil);
   const jenjangAda = JENJANG_ORDER.filter((j) => j !== "LAINNYA");
-  const perluProdi = jawab.jenjang !== "" && !syarat.semuaJurusan.includes(jawab.jenjang) && syarat.prodi.some((p) => p.jenjang === jawab.jenjang);
 
   return (
-    <Panel title="Cek siap daftar" aside="Jawaban hanya tersimpan di browser ini">
+    <Panel title="Cek siap daftar" aside="Jawaban hanya tersimpan di browser ini" bodyClass="overflow-visible">
       <div className="grid gap-x-4 gap-y-3.5 px-4 pt-4 sm:grid-cols-2 sm:px-5">
         <label className="block text-[12.5px] font-medium text-ink">
           <span>Jenjang ijazah</span>
           <span className="relative mt-1.5 block">
-            <select className={SELECT} value={jawab.jenjang} onChange={(e) => ubah({ jenjang: e.target.value as Jenjang | "" })}>
+            <select
+              className={SELECT}
+              value={jawab.jenjang}
+              onChange={(e) => {
+                const nextJenjang = e.target.value as Jenjang | "";
+                ubah({ jenjang: nextJenjang, prodi: nextJenjang === jawab.jenjang ? jawab.prodi : "" });
+                setProdiSearch("");
+                setProdiOpen(false);
+              }}
+            >
               <option value="">Pilih jenjang</option>
               {jenjangAda.map((j) => (
                 <option key={j} value={j}>
@@ -148,17 +235,101 @@ export function CekSiapDaftar({ formasiId, syarat, dokumen, linkInstansi }: { fo
             <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
           </span>
         </label>
-        {perluProdi && (
-          <label className="block text-[12.5px] font-medium text-ink sm:col-span-2">
-            <span>Nama prodi, persis seperti di ijazah</span>
-            <input
-              className={`${INPUT} mt-1.5`}
-              value={jawab.prodi}
-              maxLength={140}
-              placeholder="mis. Teknik Informatika"
-              onChange={(e) => ubah({ prodi: e.target.value })}
-            />
-          </label>
+        {perluProdi && jawab.jenjang && (
+          <div ref={prodiBoxRef} className="relative sm:col-span-2">
+            <label htmlFor={prodiInputId} className="block text-[12.5px] font-medium text-ink">
+              Nama jurusan / program studi
+            </label>
+            <div className="relative mt-1.5">
+              <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
+              <input
+                id={prodiInputId}
+                type="text"
+                role="combobox"
+                aria-controls={prodiListId}
+                aria-expanded={prodiOpen}
+                aria-autocomplete="list"
+                autoComplete="off"
+                value={prodiOpen ? prodiSearch : jawab.prodi}
+                onFocus={() => {
+                  setProdiOpen(true);
+                  setProdiSearch("");
+                }}
+                onChange={(e) => {
+                  setProdiSearch(e.target.value);
+                  setProdiOpen(true);
+                }}
+                placeholder={`Cari jurusan ${jenjangLabel(jawab.jenjang)} dari database…`}
+                className={`${INPUT} pl-9 ${jawab.prodi ? "pr-16" : "pr-10"}`}
+              />
+              <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
+                {jawab.prodi && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      ubah({ prodi: "" });
+                      setProdiSearch("");
+                    }}
+                    aria-label="Hapus jurusan"
+                    className="inline-flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-[#F5F5F7] hover:text-ink"
+                  >
+                    <X aria-hidden className="size-3.5" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setProdiOpen((v) => !v)}
+                  aria-label="Toggle daftar jurusan"
+                  className="inline-flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-[#F5F5F7] hover:text-ink"
+                >
+                  <ChevronDown aria-hidden className={`size-4 transition-transform ${prodiOpen ? "rotate-180" : ""}`} />
+                </button>
+              </div>
+            </div>
+
+            {prodiOpen && (
+              <div
+                id={prodiListId}
+                role="listbox"
+                className="absolute left-0 right-0 z-20 mt-1.5 max-h-60 overflow-y-auto rounded-2xl border border-[#ECEFF4] bg-white p-1.5 shadow-[0_12px_28px_rgba(15,23,42,0.1)]"
+              >
+                {prodiLoading ? (
+                  <p className="px-3 py-4 text-center text-[12px] text-muted">Memuat daftar jurusan…</p>
+                ) : prodiOptions.length === 0 ? (
+                  <p className="px-3 py-4 text-center text-[12px] text-muted">
+                    Jurusan tidak ditemukan di database {jenjangLabel(jawab.jenjang)}.
+                  </p>
+                ) : (
+                  prodiOptions.map((p) => {
+                    const selected = jawab.prodi.toUpperCase() === p.nama.toUpperCase() || jawab.prodi.toUpperCase() === p.label.toUpperCase();
+                    return (
+                      <button
+                        key={p.label}
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        onClick={() => {
+                          ubah({ prodi: p.nama });
+                          setProdiSearch("");
+                          setProdiOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors ${
+                          selected
+                            ? "bg-red-50 font-semibold text-[#DC2626]"
+                            : "text-ink hover:bg-[#F3F5F9]"
+                        }`}
+                      >
+                        <span className="truncate">{p.label}</span>
+                        <span className="shrink-0 text-[11px] tabular-nums text-muted">
+                          {num(p.totalKuota)} kuota
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            )}
+          </div>
         )}
       </div>
       <div className="divide-y divide-[#F5F5F7] px-4 pt-2 sm:px-5">

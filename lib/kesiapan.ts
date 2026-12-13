@@ -72,7 +72,7 @@ function cekProdi(s: SyaratFormasi, j: JawabanPelamar): HasilCek {
   const sejenjang = s.prodi.filter((p) => p.jenjang === j.jenjang);
   if (!sejenjang.length) return { ...base, status: "TIDAK", detail: "Jenjang ijazahmu tidak ada di daftar formasi ini." };
   const nama = namaProdi(j.prodi);
-  if (!nama) return { ...base, status: "CEK", detail: "Tulis nama prodi persis seperti di ijazah." };
+  if (!nama) return { ...base, status: "CEK", detail: "Pilih nama jurusan/prodi sesuai ijazahmu." };
   if (sejenjang.some((p) => p.nama.includes(nama))) return { ...base, status: "COCOK", detail: "Nama prodimu tercantum persis di daftar." };
 
   const mirip = sejenjang.flatMap((p) => p.nama).find((n) => n.includes(nama) || nama.includes(n));
