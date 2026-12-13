@@ -6,12 +6,12 @@ import { TimelineHubClient, type TimelineInstansiEnriched } from "@/components/T
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { INSTANSI_EDARAN_LIST, TIMELINE_META, TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
 import { getDataset } from "@/lib/data";
-import { SELEKSI_LABEL, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Jadwal CPNS 2026 & Surat Edaran 23 Instansi (PDF) — ${SELEKSI_LABEL}`,
+  title: `Jadwal CPNS 2026 & Surat Edaran 23 Instansi (PDF)`,
   description:
     "Jadwal lengkap 27 tahapan seleksi CPNS 2026 (pendaftaran, SKD, SKB, hingga NIP), hitung mundur tanggal penting, rangkuman syarat khusus, bobot SKB, dan download PDF surat edaran 23 instansi.",
   keywords: [

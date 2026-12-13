@@ -12,7 +12,7 @@ import { Breadcrumbs } from "@/components/ui";
 import { getDataset, groupCount, sumKuota } from "@/lib/data";
 import { gajiRange, jenjangLabel, num } from "@/lib/format";
 import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SEO_LABEL } from "@/lib/site";
 import { JENJANG_ORDER, type Jenjang } from "@/lib/types";
 
 export const revalidate = 3600;
@@ -27,8 +27,8 @@ type PelamarFile = {
 const PELAMAR_DATA = pelamarJson as PelamarFile;
 
 export const metadata: Metadata = {
-  title: `Statistik Pelamar, Persaingan, Gaji & Kuota ${SELEKSI_LABEL}`,
-  description: `Statistik lengkap ${SELEKSI_LABEL}: jumlah pelamar & submit per instansi (data BKN per ${PELAMAR_DATA.updatedLabel}), rasio persaingan, kisaran gaji tertinggi, dan sebaran kuota.`,
+  title: `Statistik Pelamar, Persaingan, Gaji & Kuota ${SEO_LABEL}`,
+  description: `Statistik lengkap ${SEO_LABEL}: jumlah pelamar & submit per instansi (data BKN per ${PELAMAR_DATA.updatedLabel}), rasio persaingan, kisaran gaji tertinggi, dan sebaran kuota.`,
   alternates: { canonical: "/statistik" },
 };
 

@@ -3,13 +3,13 @@ import { JabatanDirectory, type JabatanDirItem } from "@/components/JabatanDirec
 import { Breadcrumbs, Stat, StatStrip } from "@/components/ui";
 import { getDataset, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SEO_LABEL } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: `Daftar Jabatan ${SELEKSI_LABEL}`,
-  description: `Direktori lengkap jabatan ${SELEKSI_LABEL}: kuota, instansi pembuka, sebaran lokasi, dan kisaran gaji.`,
+  title: `Daftar Jabatan ${SEO_LABEL}`,
+  description: `Direktori lengkap jabatan ${SEO_LABEL}: kuota, instansi pembuka, sebaran lokasi, dan kisaran gaji.`,
   alternates: { canonical: "/jabatan" },
 };
 
@@ -46,7 +46,7 @@ export default async function JabatanDirectoryPage() {
       <Breadcrumbs items={[{ label: "Jabatan" }]} />
       <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[32px]">Direktori jabatan</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        Semua {num(items.length)} jabatan yang dibuka pada {SELEKSI_LABEL}. Klik jabatan untuk melihat daftar prodi diterima dan lokasi penempatan.
+        Semua {num(items.length)} jabatan yang dibuka pada {SEO_LABEL}. Klik jabatan untuk melihat daftar prodi diterima dan lokasi penempatan.
       </p>
 
       <StatStrip className="mt-6">

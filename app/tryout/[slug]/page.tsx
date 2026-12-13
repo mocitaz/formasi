@@ -1,39 +1,64 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileCheck2, Lock } from "lucide-react";
 import { CatExamRoom } from "@/components/CatExamRoom";
-import { getCurrentUser, hasPaidAccess } from "@/lib/auth/session";
+import { TryoutLanding } from "@/components/TryoutLanding";
+import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { nf } from "@/lib/format";
+import { getPackageAccess } from "@/lib/tryout/access";
+import { findExamSession, findUserAttemptForPackage } from "@/lib/tryout/attempts";
 import { readBankStore } from "@/lib/tryout/bank";
-import { readRuntimeStore } from "@/lib/tryout/runtime";
-import { selectQuestionsForSession } from "@/lib/tryout/selector";
+import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
+
+const TIER_LABEL = { FREE: "Gratis", ECERAN: "Eceran", SKD_INTENSIF: "SKD Intensif", ALL_ACCESS: "All-Access" } as const;
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const store = await readBankStore();
-  const pkg = store.packages.find((p) => p.slug === slug);
+  const { pkg } = await loadPackage(slug);
+  if (!pkg) return { title: "Tryout tidak ditemukan", robots: { index: false } };
+  const title = `${pkg.title}: ${pkg.questionIds.length} Soal CAT CPNS 2026`;
   return {
-    title: pkg ? `${pkg.title} — Simulasi CAT` : "Simulasi Tryout CAT",
+    title,
+    description: pkg.description,
+    alternates: { canonical: `/tryout/${pkg.slug}` },
+    openGraph: { title, description: pkg.description, url: `/tryout/${pkg.slug}` },
   };
+}
+
+async function loadPackage(slug: string) {
+  const store = await readBankStore();
+  const pkg = store.packages.find((p) => p.slug === slug && p.status === "PUBLISHED" && p.questionIds.length > 0);
+  return { store, pkg };
+}
+
+function relatedPackages(all: TryoutPackage[], pkg: TryoutPackage): TryoutPackage[] {
+  return all
+    .filter((p) => p.id !== pkg.id && p.status === "PUBLISHED" && p.questionIds.length > 0)
+    .sort((a, b) => Number(b.isFree) - Number(a.isFree) || Number(b.examType === pkg.examType) - Number(a.examType === pkg.examType))
+    .slice(0, 6);
 }
 
 export default async function TryoutRoomPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const user = await getCurrentUser();
-  if (!user) {
-    redirect(`/masuk?next=${encodeURIComponent(`/tryout/${slug}`)}`);
-  }
-
-  const [store, runtime, ds] = await Promise.all([readBankStore(), readRuntimeStore(), getDataset()]);
-  const pkg = store.packages.find((p) => p.slug === slug);
+  const [{ store, pkg }, user] = await Promise.all([loadPackage(slug), getCurrentUser()]);
   if (!pkg) notFound();
 
+  const qById = new Map(store.questions.map((q) => [q.id, q]));
+  const pkgQuestions = pkg.questionIds.map((id) => qById.get(id)).filter((q): q is BankQuestion => Boolean(q));
+  if (!user) return <TryoutLanding pkg={pkg} questions={pkgQuestions} related={relatedPackages(store.packages, pkg)} />;
+
+  const [existingAttempt, session, canAccess] = await Promise.all([
+    findUserAttemptForPackage(user.email, pkg.id),
+    findExamSession(user.email, pkg.id),
+    getPackageAccess(user),
+  ]);
+
   // Paywall enforcement untuk paket berbayar
-  if (!pkg.isFree && !hasPaidAccess(user)) {
+  if (!existingAttempt && !session && !canAccess(pkg)) {
     const activeProducts = [...store.products]
       .filter((p) => p.isActive)
       .sort((a, b) => a.priceIdr - b.priceIdr);
@@ -128,7 +153,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                         Status Akun
                       </span>
                       <span className="rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11px] font-semibold text-[#475569]">
-                        FREE
+                        {TIER_LABEL[user.activeTier]}
                       </span>
                     </div>
                     <p className="mt-1 truncate text-[13px] font-medium text-ink" title={user.email}>
@@ -197,10 +222,6 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
   }
 
   // Aturan ketat: setiap paket tryout hanya dapat dikerjakan 1 kali untuk semua tipe akun
-  const userEmailLower = user.email.toLowerCase();
-  const userAttempts = runtime.attempts.filter((a) => a.userEmail.toLowerCase() === userEmailLower);
-  const existingAttempt = userAttempts.find((a) => a.packageId === pkg.id || a.packageSlug === pkg.slug);
-
   if (existingAttempt) {
     const isSkbPkg = pkg.examType === "SKB" || (existingAttempt.scoreSkb ?? 0) > 0;
     const completedDate = new Date(existingAttempt.submittedAt).toLocaleDateString("id-ID", {
@@ -292,35 +313,10 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
     );
   }
 
-  // Hitung riwayat soal yang pernah dikerjakan user agar urutan soal tetap segar
-  const priorAttemptsOnPkg = 0;
-  const seenQuestionCounts = new Map<string, number>();
-  for (const att of userAttempts) {
-    for (const qid of Object.keys(att.answers ?? {})) {
-      seenQuestionCounts.set(qid, (seenQuestionCounts.get(qid) ?? 0) + 1);
-    }
-  }
-
-  const { questions: rawQuestions } = selectQuestionsForSession({
-    pkg,
-    allQuestions: store.questions,
-    priorAttemptsOnPkg,
-    seenQuestionCounts,
-  });
-
-  // ZERO-LEAK: tidak pernah mengirim skor opsi, kunci jawaban, atau pembahasan di payload awal halaman.
-  const safeQuestions = rawQuestions.map((q) => ({
-    id: q.id,
-    examType: q.examType,
-    category: q.category,
-    subTopic: q.subTopic,
-    difficulty: q.difficulty,
-    stem: q.stem,
-    imageUrl: q.imageUrl ?? null,
-    status: q.status,
-    options: q.options.map((o) => ({ key: o.key, text: o.text, imageUrl: o.imageUrl ?? null })),
-  }));
-
+  // ZERO-LEAK: halaman ini hanya mengirim komposisi soal. Isi soal dikirim /api/tryout/start setelah peserta menekan Mulai.
+  const ds = await getDataset();
+  const { questionIds: _questionIds, ...pkgInfo } = pkg;
+  void _questionIds;
   const instansiOptions = ds.instansi.map((i) => ({
     slug: i.slug,
     nama: i.nama,
@@ -329,8 +325,19 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
 
   return (
     <CatExamRoom
-      pkg={pkg}
-      questions={safeQuestions}
+      pkg={pkgInfo}
+      outline={pkgQuestions.map((q) => ({ category: q.category, subTopic: q.subTopic }))}
+      activeSession={
+        session && !session.submittedAt
+          ? {
+              mode: session.mode,
+              remainingSec: Math.max(
+                0,
+                session.durationSec - Math.floor((Date.now() - new Date(session.startedAt).getTime()) / 1000),
+              ),
+            }
+          : null
+      }
       instansiOptions={instansiOptions}
       defaultUser={{
         name: user.name,

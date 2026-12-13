@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
+  Armchair,
   ArrowRight,
   Award,
   Bell,
@@ -763,6 +764,14 @@ export function DashboardWorkspace({
           <LayoutDashboard aria-hidden className="size-4 shrink-0" />
           <span className="truncate">Beranda</span>
         </button>
+
+        <Link
+          href="/dashboard/kursi-saya"
+          className="flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+        >
+          <Armchair aria-hidden className="size-4 shrink-0" />
+          <span className="truncate">Kursi Saya</span>
+        </Link>
 
         {/* Buku Salah */}
         <button
@@ -2784,7 +2793,7 @@ export function DashboardWorkspace({
                   >
                     <h2 className="text-[15.5px] font-semibold text-[#0F172A]">Ubah Kata Sandi</h2>
                     <p className="mt-0.5 text-[12.5px] text-[#64748B]">
-                      Gunakan kombinasi huruf &amp; angka minimal 6 karakter.
+                      Gunakan kombinasi huruf &amp; angka minimal 8 karakter.
                     </p>
 
                     <div className="mt-5 space-y-4">
@@ -2821,7 +2830,7 @@ export function DashboardWorkspace({
                             id="pwd-new"
                             type={showNewPwd ? "text" : "password"}
                             required
-                            minLength={6}
+                            minLength={8}
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
                             className="h-10 w-full rounded-xl bg-[#F3F5F9] pl-3.5 pr-10 text-[13px] text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/25"

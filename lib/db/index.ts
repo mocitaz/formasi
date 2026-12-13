@@ -9,7 +9,7 @@ const globalForDb = globalThis as unknown as {
   __formasiPg?: ReturnType<typeof postgres>;
   __formasiDb?: AppDb;
   __userStatusEnsured?: boolean;
-  __orderPaymentDataEnsured?: boolean;
+  __runtimeSchemaEnsured?: Promise<void>;
 };
 
 export function isDbConfigured(): boolean {
@@ -26,6 +26,8 @@ export function getDb(): AppDb {
       max: 10,
       idle_timeout: 20,
       connect_timeout: 10,
+      // "already exists, skipping" dari ensureRuntimeSchema bukan masalah, jangan penuhi log PM2
+      onnotice: () => {},
     });
     globalForDb.__formasiPg = client;
     globalForDb.__formasiDb = drizzle(client, { schema });
@@ -41,12 +43,37 @@ export async function ensureUserStatusColumn(): Promise<void> {
   globalForDb.__userStatusEnsured = true;
 }
 
-/** Memastikan kolom `app_orders.payment_data` tersedia di PostgreSQL production tanpa menunggu migrasi manual. */
-export async function ensureOrderPaymentDataColumn(): Promise<void> {
-  if (globalForDb.__orderPaymentDataEnsured || !isDbConfigured()) return;
-  const db = getDb();
-  await db.execute(sql`ALTER TABLE app_orders ADD COLUMN IF NOT EXISTS payment_data jsonb;`);
-  globalForDb.__orderPaymentDataEnsured = true;
+/**
+ * Memastikan kolom & tabel runtime tersedia di PostgreSQL production secara idempoten (hanya menambah, tidak pernah menghapus).
+ * Dijalankan saat deploy lewat `pnpm db:ensure` dan sekali per proses sebagai pengaman.
+ */
+export function ensureRuntimeSchema(): Promise<void> {
+  if (!isDbConfigured()) return Promise.resolve();
+  globalForDb.__runtimeSchemaEnsured ??= (async () => {
+    const db = getDb();
+    await db.execute(sql`ALTER TABLE app_orders ADD COLUMN IF NOT EXISTS payment_data jsonb;`);
+    await db.execute(sql`ALTER TABLE app_orders ADD COLUMN IF NOT EXISTS voucher_id text;`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS users_target_formasi_idx ON users (target_formasi_id);`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS app_exam_sessions (
+        id text PRIMARY KEY,
+        user_email text NOT NULL,
+        package_id text NOT NULL,
+        mode text NOT NULL DEFAULT 'EXAM',
+        question_ids jsonb NOT NULL,
+        duration_sec integer NOT NULL,
+        started_at timestamptz NOT NULL DEFAULT now(),
+        submitted_at timestamptz
+      );
+    `);
+    await db.execute(
+      sql`CREATE UNIQUE INDEX IF NOT EXISTS app_exam_sessions_user_pkg_idx ON app_exam_sessions (user_email, package_id);`,
+    );
+  })().catch((err) => {
+    globalForDb.__runtimeSchemaEnsured = undefined;
+    throw err;
+  });
+  return globalForDb.__runtimeSchemaEnsured;
 }
 
 export { schema };

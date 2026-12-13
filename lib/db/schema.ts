@@ -61,6 +61,7 @@ export const users = pgTable(
   (t) => [
     uniqueIndex("users_email_idx").on(t.email),
     uniqueIndex("users_google_id_idx").on(t.googleId),
+    index("users_target_formasi_idx").on(t.targetFormasiId),
   ],
 );
 
@@ -318,6 +319,22 @@ export const appAttempts = pgTable(
   ],
 );
 
+/** Sesi ujian di server: satu sesi per peserta per paket (dijaga unique index). */
+export const appExamSessions = pgTable(
+  "app_exam_sessions",
+  {
+    id: text("id").primaryKey(),
+    userEmail: text("user_email").notNull(),
+    packageId: text("package_id").notNull(),
+    mode: text("mode").default("EXAM").notNull(),
+    questionIds: jsonb("question_ids").$type<string[]>().notNull(),
+    durationSec: integer("duration_sec").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+  },
+  (t) => [uniqueIndex("app_exam_sessions_user_pkg_idx").on(t.userEmail, t.packageId)],
+);
+
 export const appOrders = pgTable(
   "app_orders",
   {
@@ -331,6 +348,7 @@ export const appOrders = pgTable(
     amountIdr: integer("amount_idr").notNull(),
     paymentMethod: text("payment_method").default("QRIS").notNull(),
     paymentData: jsonb("payment_data"),
+    voucherId: text("voucher_id"),
     status: orderStatusEnum("status").default("PENDING").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     paidAt: timestamp("paid_at", { withTimezone: true }),

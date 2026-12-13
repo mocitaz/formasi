@@ -7,3 +7,5 @@ export const DISCLAIMER =
   "Platform belajar independen, bukan situs resmi BKN atau instansi pemerintah. Pendaftaran CPNS hanya melalui sscasn.bkn.go.id.";
 /** Label seleksi yang ditampilkan (sesuaikan dengan EVENT_FILTER sync). */
 export const SELEKSI_LABEL = process.env.NEXT_PUBLIC_SELEKSI_LABEL || "CASN Nasional 2026";
+/** Label untuk judul & deskripsi mesin pencari, mengikuti istilah yang dipakai pelamar. */
+export const SEO_LABEL = process.env.NEXT_PUBLIC_SEO_LABEL || "CPNS 2026";

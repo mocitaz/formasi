@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SELEKSI_LABEL, SITE_URL } from "@/lib/site";
+import { SEO_LABEL, SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FormasiCard } from "@/components/FormasiCard";
@@ -9,10 +9,12 @@ import { Panel } from "@/components/Panel";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { FormasiActions } from "@/components/FormasiActions";
+import { TargetFormasiButton } from "@/components/TargetFormasiButton";
 import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
 import { lokasiLabel, toCard } from "@/lib/card";
 import { getDataset } from "@/lib/data";
 import { gajiRange, jenjangLabel, num, tanggal, usiaRange } from "@/lib/format";
+import { PENDAFTARAN_WINDOW } from "@/lib/jadwal";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { cleanDocText, extractAngkaSyarat, extractSyaratKritis, formatIpk, formatTinggiDetail } from "@/lib/syarat";
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${prettyJabatan(f.jabatan.nama)} · ${f.instansi.nama}${f.lokasi.tipe === "unit" ? "" : ` · ${f.lokasi.nama}`} (${num(f.jumlah)} kuota)`;
   return {
     title,
-    description: `Formasi ${SELEKSI_LABEL} ${f.jabatan.nama} di ${f.instansi.nama}, ${f.lokasi.nama}: ${num(f.jumlah)} kuota, jenis ${f.jenisFormasi}${
+    description: `Formasi ${SEO_LABEL} ${f.jabatan.nama} di ${f.instansi.nama}, ${f.lokasi.nama}: ${num(f.jumlah)} kuota, jenis ${f.jenisFormasi}${
       f.prodi.length ? `, menerima ${f.prodi.length} prodi` : ""
     }. Data SSCASN BKN.`,
     alternates: { canonical: `/formasi/${f.id}` },
@@ -57,6 +59,7 @@ function jobPosting(f: Formasi) {
     title: f.jabatan.nama,
     description: desc,
     datePosted: f.firstSeen,
+    validThrough: PENDAFTARAN_WINDOW.end.toISOString(),
     employmentType: "FULL_TIME",
     identifier: { "@type": "PropertyValue", name: "SSCASN", value: f.id },
     hiringOrganization: {
@@ -160,7 +163,8 @@ export default async function FormasiPage({ params }: Props) {
 
   return (
     <div className="bg-white pb-28 md:pb-20">
-      <JsonLd data={jobPosting(f)} />
+      {/* Google meminta lowongan yang sudah tutup tidak lagi ditandai JobPosting */}
+      {Date.now() <= PENDAFTARAN_WINDOW.end.getTime() && <JsonLd data={jobPosting(f)} />}
 
       {/* HEADER FULL-BLEED PASTEL SELARAS PAGE UTAMA */}
       <header className="relative w-full overflow-hidden border-b border-line/70">
@@ -243,6 +247,10 @@ export default async function FormasiPage({ params }: Props) {
                 <span className="text-[12px] font-medium text-ink/55">formasi</span>
               </div>
             </div>
+          </div>
+
+          <div className="no-print mt-4">
+            <TargetFormasiButton formasiId={f.id} instansiSlug={f.instansi.slug} instansiNama={f.instansi.nama} />
           </div>
 
           {/* Fakta ringkas: 4 kolom proporsional tanpa teks terpotong */}

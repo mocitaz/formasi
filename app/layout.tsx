@@ -52,13 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  alternates: {
-    canonical: "/",
-    languages: {
-      "id-ID": "/",
-      "x-default": "/",
-    },
-  },
+  // Canonical sengaja tidak diwariskan dari layout: halaman tanpa canonical akan dianggap duplikat beranda
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
     : {}),

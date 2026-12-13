@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getCurrentUser, hasPaidAccess } from "@/lib/auth/session";
+import { getCurrentUser } from "@/lib/auth/session";
+import { findExamSession } from "@/lib/tryout/attempts";
 import { readBankStore } from "@/lib/tryout/bank";
 
 const CheckStudySchema = z.object({
@@ -10,8 +11,7 @@ const CheckStudySchema = z.object({
 
 /**
  * Endpoint khusus Mode Belajar Santai untuk memeriksa 1 soal secara on-demand.
- * Pada Mode Ujian BKN Asli, endpoint ini tidak pernah dipanggil dan kunci jawaban
- * tidak pernah dikirim di payload halaman.
+ * Kunci hanya diberikan bila server mencatat sesi Mode Belajar yang masih berjalan dan soalnya memang ada di sesi itu.
  */
 export async function POST(req: Request) {
   const user = await getCurrentUser();
@@ -24,8 +24,10 @@ export async function POST(req: Request) {
   const store = await readBankStore();
   const pkg = store.packages.find((p) => p.slug === parsed.data.packageSlug);
   if (!pkg) return NextResponse.json({ error: "Paket tidak ditemukan." }, { status: 404 });
-  if (!pkg.isFree && !hasPaidAccess(user)) {
-    return NextResponse.json({ error: "Paket premium membutuhkan langganan aktif." }, { status: 403 });
+
+  const session = await findExamSession(user.email, pkg.id);
+  if (!session || session.submittedAt || session.mode !== "STUDY" || !session.questionIds.includes(parsed.data.questionId)) {
+    return NextResponse.json({ error: "Pembahasan hanya tersedia di sesi Mode Belajar yang sedang berjalan." }, { status: 403 });
   }
 
   const q = store.questions.find((x) => x.id === parsed.data.questionId);

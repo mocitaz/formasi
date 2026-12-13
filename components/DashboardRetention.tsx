@@ -4,13 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, Flame, Megaphone, TrendingUp } from "lucide-react";
 import type { AttemptRecord, DashboardAnnouncement } from "@/lib/tryout/runtime";
+import { SKB_WINDOW, SKD_WINDOW } from "@/lib/jadwal";
 import type { DailyStreakData } from "./InteractiveDrill";
 
 const STREAK_KEY_PREFIX = "formasi_daily_streak_v1";
 
-// Estimasi jadwal SKD & SKB CASN 2026 untuk countdown retensi
-const SKD_TARGET_DATE = new Date("2027-01-18T08:00:00+07:00");
-const SKB_TARGET_DATE = new Date("2027-02-22T08:00:00+07:00");
+const SKD_TARGET_DATE = SKD_WINDOW.start;
+const SKB_TARGET_DATE = SKB_WINDOW.start;
 
 function daysUntil(target: Date): number {
   return Math.max(0, Math.ceil((target.getTime() - Date.now()) / 86400_000));

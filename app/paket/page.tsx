@@ -4,13 +4,13 @@ import { ArrowRight, Check, CreditCard, HelpCircle, Play, ShieldCheck } from "lu
 import { PageBanner } from "@/components/PageBanner";
 import { Breadcrumbs } from "@/components/ui";
 import { num } from "@/lib/format";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SEO_LABEL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Paket Tryout & Belajar ${SELEKSI_LABEL}`,
+  title: `Paket Tryout & Belajar ${SEO_LABEL}`,
   description: `Pilihan paket Tryout CAT CPNS 2026: Gratis Starter, Eceran Tryout Akbar, SKD Intensif, hingga All-Access CASN 2026. Pembayaran instan via QRIS & Virtual Account.`,
   alternates: { canonical: "/paket" },
 };
@@ -23,7 +23,7 @@ const TIER_FEATURES: Record<string, string[]> = {
     "Rapor permanen & Sertifikat formal PNG",
   ],
   SKD_INTENSIF: [
-    "20+ Paket Tryout SKD CAT 2026 (HOTS)",
+    "6 Tryout SKD Full 110 Soal + 1 Diagnostik",
     "Mini-Drill & Buku Salah tanpa batas",
     "Prediktor Zona Aman Top 3× kuota BKN",
     "Radar Kelemahan & Time vs Accuracy Matrix",

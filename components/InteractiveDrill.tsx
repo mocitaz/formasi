@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Brain, CheckCircle2, Flame, HeartHandshake, Landmark, Play, RotateCcw, X } from "lucide-react";
 import { QuestionContent } from "./QuestionContent";
@@ -41,7 +41,16 @@ export function recordDailyPractice(count = 1, storageScope = "guest"): DailyStr
   return data;
 }
 
-export function InteractiveDrill({ questions, storageScope = "guest" }: { questions: BankQuestion[]; storageScope?: string }) {
+type DrillCategory = Extract<QuestionCategory, "TWK" | "TIU" | "TKP">;
+type DrillFilter = { kategori?: DrillCategory; subTopic?: string };
+
+export function InteractiveDrill({
+  counts,
+  storageScope = "guest",
+}: {
+  counts: Record<DrillCategory, number>;
+  storageScope?: string;
+}) {
   const sp = useSearchParams();
   const initialSubTopic = sp.get("subTopic") ?? sp.get("topik");
 
@@ -52,33 +61,39 @@ export function InteractiveDrill({ questions, storageScope = "guest" }: { questi
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
-  const byCat = useMemo(
-    () => ({
-      TWK: questions.filter((q) => q.category === "TWK"),
-      TIU: questions.filter((q) => q.category === "TIU"),
-      TKP: questions.filter((q) => q.category === "TKP"),
-    }),
-    [questions],
-  );
+  const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const totalCount = counts.TWK + counts.TIU + counts.TKP;
 
-  const startDrill = (title: string, pool: BankQuestion[]) => {
-    if (!pool.length) return;
+  const beginPool = (title: string, pool: BankQuestion[]) => {
     setDrillTitle(title);
-    setActivePool(pool.slice(0, 10));
+    setActivePool(pool);
     setIdx(0);
     setPicked(null);
     setScore(0);
     setDone(false);
   };
 
-  useEffect(() => {
-    if (!initialSubTopic) return;
-    const needle = initialSubTopic.toLowerCase();
-    const match = questions.filter((q) => q.subTopic.toLowerCase().includes(needle));
-    if (match.length > 0) {
-      startDrill(`Weakness Drill: ${initialSubTopic}`, match);
+  /** Ambil 10 soal acak dari server; bank soal lengkap tidak pernah dikirim ke browser. */
+  const startDrill = useCallback(async (title: string, filter: DrillFilter) => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const res = await fetch(`/api/latihan?${new URLSearchParams(filter)}`, { cache: "no-store" });
+      const data = (await res.json().catch(() => ({}))) as { questions?: BankQuestion[]; error?: string };
+      if (!res.ok) setLoadError(data.error ?? "Gagal memuat soal. Coba lagi.");
+      else if (!data.questions?.length) setLoadError("Belum ada soal latihan untuk topik ini. Pilih sesi lain di bawah.");
+      else beginPool(title, data.questions);
+    } catch {
+      setLoadError("Koneksi terputus. Periksa internet lalu coba lagi.");
+    } finally {
+      setLoading(false);
     }
-  }, [initialSubTopic, questions]);
+  }, []);
+
+  useEffect(() => {
+    if (initialSubTopic) void startDrill(`Weakness Drill: ${initialSubTopic}`, { subTopic: initialSubTopic });
+  }, [initialSubTopic, startDrill]);
 
   const current = activePool?.[idx];
 
@@ -106,36 +121,38 @@ export function InteractiveDrill({ questions, storageScope = "guest" }: { questi
           <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-ink">Pilih Sesi Mini-Drill</h2>
           <p className="mt-0.5 text-[12.5px] text-muted">Pembahasan langsung muncul setelah menjawab tiap soal.</p>
         </div>
-        <span className="text-[12.5px] text-muted tabular-nums">{questions.length} soal aktif</span>
+        <span className="text-[12.5px] text-muted tabular-nums">{totalCount} soal latihan</span>
       </div>
+      {loadError && (
+        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-[#B91C1C]">
+          {loadError}
+        </p>
+      )}
 
       {/* 3 Kartu Mini-Drill (Palet tonal selaras /tryout & /materi) */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {(
           [
             {
-              code: "TWK" as QuestionCategory,
+              code: "TWK" as const,
               title: "Mini-Drill TWK",
               focus: "Nasionalisme, Integritas, Bela Negara, Pilar Negara & EYD V.",
               icon: Landmark,
               iconClass: "bg-[#F5F5F7] text-ink",
-              pool: byCat.TWK,
             },
             {
-              code: "TIU" as QuestionCategory,
+              code: "TIU" as const,
               title: "Mini-Drill TIU",
               focus: "Silogisme, Deret, Perbandingan Kuantitatif (KaTeX) & Figural.",
               icon: Brain,
               iconClass: "bg-[#F5F5F7] text-[#475569]",
-              pool: byCat.TIU,
             },
             {
-              code: "TKP" as QuestionCategory,
+              code: "TKP" as const,
               title: "Mini-Drill TKP",
               focus: "Pelayanan Publik, Jejaring, TIK, Profesionalisme & Anti-Radikalisme.",
               icon: HeartHandshake,
               iconClass: "bg-red-50 text-[#DC2626]",
-              pool: byCat.TKP,
             },
           ] as const
         ).map((d) => {
@@ -154,7 +171,7 @@ export function InteractiveDrill({ questions, storageScope = "guest" }: { questi
                     <span className="text-[14px] font-bold tracking-tight text-ink">{d.code}</span>
                   </div>
                   <span className="rounded-lg bg-[#F5F5F7] px-2.5 py-0.5 text-[11.5px] font-semibold text-muted tabular-nums">
-                    {d.pool.length} soal
+                    {counts[d.code]} soal
                   </span>
                 </div>
                 <h3 className="mt-3.5 text-[16px] font-semibold tracking-[-0.02em] text-ink">{d.title}</h3>
@@ -162,8 +179,8 @@ export function InteractiveDrill({ questions, storageScope = "guest" }: { questi
               </div>
               <button
                 type="button"
-                disabled={d.pool.length === 0}
-                onClick={() => startDrill(d.title, d.pool)}
+                disabled={loading || counts[d.code] === 0}
+                onClick={() => void startDrill(d.title, { kategori: d.code })}
                 className="mt-5 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-ink text-[12.5px] font-semibold text-white transition-colors hover:bg-ink/85 disabled:opacity-40"
               >
                 <Play aria-hidden className="size-3.5 fill-current" /> Mulai Drill {d.code}
@@ -186,10 +203,11 @@ export function InteractiveDrill({ questions, storageScope = "guest" }: { questi
         </div>
         <button
           type="button"
-          onClick={() => startDrill("Latihan Campuran Harian", questions)}
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+          disabled={loading}
+          onClick={() => void startDrill("Latihan Campuran Harian", {})}
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-60"
         >
-          <Play aria-hidden className="size-3.5 fill-current" /> Mulai 10 Soal
+          <Play aria-hidden className="size-3.5 fill-current" /> {loading ? "Memuat…" : "Mulai 10 Soal"}
         </button>
       </div>
 
@@ -221,7 +239,7 @@ export function InteractiveDrill({ questions, storageScope = "guest" }: { questi
               <div className="mt-5 flex justify-center gap-2">
                 <button
                   type="button"
-                  onClick={() => startDrill(drillTitle, activePool)}
+                  onClick={() => beginPool(drillTitle, activePool)}
                   className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-ink px-5 text-[13px] font-semibold text-white"
                 >
                   <RotateCcw className="size-3.5" /> Ulangi Drill

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { createSession, hashPassword } from "@/lib/auth/session";
-import { checkRateLimitAsync } from "@/lib/cache/store";
+import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { isEmailConfigured, sendWelcomeEmail } from "@/lib/email/brevo";
 import { verifyAndConsumeOtp } from "@/lib/email/otp";
@@ -12,7 +12,7 @@ import { readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/try
 const RegisterSchema = z.object({
   name: z.string().trim().min(2, "Nama minimal 2 karakter").max(80),
   email: z.string().trim().email("Format email tidak valid").toLowerCase(),
-  password: z.string().min(6, "Password minimal 6 karakter").max(128),
+  password: z.string().min(8, "Password minimal 8 karakter").max(128),
   otpCode: z.string().trim().optional(),
 });
 
@@ -30,6 +30,10 @@ export async function POST(req: Request) {
   }
 
   const { name, email, password, otpCode } = parsed.data;
+  const ipLimit = await checkRateLimitAsync(`register-ip:${clientIp(req)}`, 30, 600);
+  if (!ipLimit.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak pendaftaran dari jaringan ini. Coba lagi nanti." }, { status: 429 });
+  }
   const rl = await checkRateLimitAsync(`register:${email}`, 10, 600);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Terlalu banyak percobaan pendaftaran. Coba lagi nanti." }, { status: 429 });

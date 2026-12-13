@@ -37,13 +37,6 @@ export async function verifyPassword(plain: string, hash: string): Promise<boole
   return bcrypt.compare(plain, hash);
 }
 
-/** Cek apakah user berhak mengakses paket berbayar (ECERAN/SKD_INTENSIF/ALL_ACCESS atau ADMIN/EDITOR). */
-export function hasPaidAccess(user: SessionUser | null): boolean {
-  if (!user) return false;
-  if (user.role === "ADMIN" || user.role === "EDITOR") return true;
-  return user.activeTier !== "FREE";
-}
-
 function localUserToSession(u: ManagedUser): SessionUser {
   return {
     id: u.id,
@@ -57,7 +50,7 @@ function localUserToSession(u: ManagedUser): SessionUser {
     prodiSlug: u.prodiSlug ?? null,
     prodiLabel: u.prodiLabel ?? null,
     jalurKebutuhan: u.jalurKebutuhan,
-    targetFormasiId: null,
+    targetFormasiId: u.targetFormasiId ?? null,
     targetInstansiSlug: u.targetInstansiSlug ?? null,
     targetInstansiNama: u.targetInstansiNama ?? null,
   };
@@ -174,7 +167,8 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     const { status: _status, ...safeRow } = rows[0];
     void _status;
     return { ...safeRow, activeTier: bestTier };
-  } catch {
+  } catch (err) {
+    console.error("[session] gagal membaca sesi:", err);
     return null;
   }
 }

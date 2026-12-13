@@ -172,3 +172,56 @@
   animation: marquee 40s linear infinite;
   will-change: transform;
 }
+
+/* Baris direktori jurusan. Satu kelas pendek karena dirender ribuan kali dalam satu halaman. */
+.dir-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f5f5f7;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 41px;
+  transition: background-color 0.15s;
+}
+li:last-child > .dir-row {
+  border-bottom: 0;
+}
+.dir-row:hover {
+  background: #fafafb;
+}
+.dir-row > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.dir-row:hover > b {
+  color: #dc2626;
+}
+.dir-row > i {
+  grid-row: 2;
+  font-size: 11.5px;
+  font-style: normal;
+  color: var(--color-muted);
+}
+.dir-row > span {
+  text-align: right;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+@media (min-width: 640px) {
+  .dir-row {
+    grid-template-columns: 1fr 96px 72px;
+  }
+  .dir-row > i {
+    grid-row: auto;
+    text-align: right;
+    font-size: 12px;
+  }
+}

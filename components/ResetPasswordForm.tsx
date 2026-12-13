@@ -280,11 +280,11 @@ export function ResetPasswordForm({ emailReady }: { emailReady: boolean }) {
                         id="reset-pwd"
                         type={showPwd ? "text" : "password"}
                         required
-                        minLength={6}
+                        minLength={8}
                         autoComplete="new-password"
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
-                        placeholder="Minimal 6 karakter"
+                        placeholder="Minimal 8 karakter"
                         className="h-11 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] pl-3.5 pr-11 text-[14px] text-ink placeholder:text-slate-400 transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
                       />
                       <button

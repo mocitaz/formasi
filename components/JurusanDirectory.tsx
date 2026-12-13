@@ -2,14 +2,21 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ChevronRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { jenjangLabel, num } from "@/lib/format";
 
-export type DirRow = { slug: string; label: string; nama: string; jenjang: string; formasi: number; kuota: number };
+type DirRow = { slug: string; label: string; nama: string; jenjang: string; formasi: number; kuota: number };
+
+/** Tuple agar 4.000+ baris tidak mengulang nama kolom di payload halaman. */
+export type PackedDirRow = [slug: string, label: string, nama: string, jenjang: string, formasi: number, kuota: number];
 
 const fold = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
-export function JurusanDirectory({ rows, jenjangKuota }: { rows: DirRow[]; jenjangKuota?: Record<string, number> }) {
+export function JurusanDirectory({ rows: packed, jenjangKuota }: { rows: PackedDirRow[]; jenjangKuota?: Record<string, number> }) {
+  const rows = useMemo<DirRow[]>(
+    () => packed.map(([slug, label, nama, jenjang, formasi, kuota]) => ({ slug, label, nama, jenjang, formasi, kuota })),
+    [packed],
+  );
   const jenjangs = useMemo(() => [...new Set(rows.map((r) => r.jenjang))], [rows]);
   const [tab, setTab] = useState<string>("S-1");
   const [q, setQ] = useState("");
@@ -118,18 +125,12 @@ export function JurusanDirectory({ rows, jenjangKuota }: { rows: DirRow[]; jenja
             </h2>
             <ul>
               {list.map((r) => (
-                <li key={r.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link
-                    href={`/jurusan/${r.slug}`}
-                    className="group grid grid-cols-[1fr_auto] items-center gap-x-4 px-4 py-2.5 transition-colors hover:bg-[#FAFAFB] sm:grid-cols-[1fr_96px_72px_16px]"
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate text-[13.5px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">{r.label}</span>
-                      <span className="block text-[11.5px] text-muted sm:hidden">{num(r.formasi)} formasi</span>
-                    </span>
-                    <span className="hidden text-right text-[12px] text-muted tabular-nums sm:block">{num(r.formasi)} formasi</span>
-                    <span className="text-right text-[13.5px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{num(r.kuota)}</span>
-                    <ChevronRight aria-hidden className="hidden size-4 text-[#C7C7CC] transition-all group-hover:translate-x-0.5 group-hover:text-ink sm:block" />
+                <li key={r.slug}>
+                  {/* Prefetch mati: satu layar bisa memuat puluhan tautan dan masing-masing memicu request RSC */}
+                  <Link href={`/jurusan/${r.slug}`} prefetch={false} className="dir-row">
+                    <b>{r.label}</b>
+                    <i>{num(r.formasi)} formasi</i>
+                    <span>{num(r.kuota)}</span>
                   </Link>
                 </li>
               ))}

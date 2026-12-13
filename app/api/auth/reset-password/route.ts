@@ -9,7 +9,7 @@ import { verifyAndConsumeOtp } from "@/lib/email/otp";
 const ResetSchema = z.object({
   email: z.string().trim().email("Format email tidak valid").toLowerCase(),
   otpCode: z.string().trim().regex(/^\d{6}$/, "Kode OTP harus 6 digit angka"),
-  newPassword: z.string().min(6, "Password baru minimal 6 karakter").max(128),
+  newPassword: z.string().min(8, "Password baru minimal 8 karakter").max(128),
 });
 
 export async function POST(req: Request) {

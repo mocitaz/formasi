@@ -9,13 +9,13 @@ import { getDataset, sumKuota } from "@/lib/data";
 import { gajiRange, num } from "@/lib/format";
 import { getUpcomingInstansi, TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
 import { getInstansiLink } from "@/lib/instansi-links";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SEO_LABEL } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: `Daftar Instansi ${SELEKSI_LABEL}`,
-  description: `Daftar lengkap instansi pembuka formasi ${SELEKSI_LABEL}: total kuota, jumlah jabatan, kisaran gaji, dan tautan portal resmi.`,
+  title: `Daftar Instansi ${SEO_LABEL}`,
+  description: `Daftar lengkap instansi pembuka formasi ${SEO_LABEL}: total kuota, jumlah jabatan, kisaran gaji, dan tautan portal resmi.`,
   alternates: { canonical: "/instansi" },
 };
 

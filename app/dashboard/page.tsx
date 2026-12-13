@@ -10,10 +10,13 @@ import {
   type DashboardProductItem,
 } from "@/components/DashboardWorkspace";
 import { Logo } from "@/components/Logo";
-import { getCurrentUser, hasPaidAccess } from "@/lib/auth/session";
+import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { readBankStore } from "@/lib/tryout/bank";
-import { readRuntimeStore } from "@/lib/tryout/runtime";
+import { getPackageAccess } from "@/lib/tryout/access";
+import { listAttemptsForUser } from "@/lib/tryout/attempts";
+import { getAnnouncement } from "@/lib/tryout/growth";
+import { listOrdersForUser } from "@/lib/tryout/orders";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-  const [user, runtime] = await Promise.all([getCurrentUser(), readRuntimeStore()]);
+  const user = await getCurrentUser();
 
   if (!user) {
     return (
@@ -67,8 +70,14 @@ export default async function DashboardPage() {
     );
   }
 
-  const [ds, bank] = await Promise.all([getDataset(), readBankStore()]);
-  const paidUser = hasPaidAccess(user);
+  const [ds, bank, canAccess, userAttempts, userOrders, announcement] = await Promise.all([
+    getDataset(),
+    readBankStore(),
+    getPackageAccess(user),
+    listAttemptsForUser(user.email),
+    listOrdersForUser(user.email),
+    getAnnouncement(),
+  ]);
 
   const instansiOptions: DashboardInstansiOption[] = ds.instansi.map((i) => ({
     slug: i.slug,
@@ -80,7 +89,7 @@ export default async function DashboardPage() {
   }));
 
   const packages: DashboardPackageItem[] = bank.packages
-    .filter((p) => p.questionIds.length > 0 || p.status === "PUBLISHED")
+    .filter((p) => p.questionIds.length > 0 && p.status === "PUBLISHED")
     .map((p) => ({
       id: p.id,
       slug: p.slug,
@@ -91,7 +100,7 @@ export default async function DashboardPage() {
       questionCount: p.questionIds.length,
       isFree: p.isFree,
       isScheduled: p.isScheduled,
-      unlocked: p.isFree || paidUser,
+      unlocked: canAccess(p),
     }));
 
   const products: DashboardProductItem[] = bank.products
@@ -119,10 +128,6 @@ export default async function DashboardPage() {
 
   const packageTitles: Record<string, string> = Object.fromEntries(bank.packages.map((p) => [p.slug, p.title]));
 
-  const emailLower = user.email.toLowerCase();
-  const userAttempts = runtime.attempts.filter((a) => a.userEmail.toLowerCase() === emailLower);
-  const userOrders = runtime.orders.filter((o) => o.userEmail.toLowerCase() === emailLower);
-
   return (
     <Suspense
       fallback={
@@ -143,7 +148,7 @@ export default async function DashboardPage() {
         userOrders={userOrders}
         userAttempts={userAttempts}
         packageTitles={packageTitles}
-        announcement={runtime.announcement}
+        announcement={announcement}
       />
     </Suspense>
   );

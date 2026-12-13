@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -21,9 +22,11 @@ import { jenjangLabel, num } from "@/lib/format";
 import { TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
 import { wildcardSlug } from "@/lib/wildcard";
 import { titleCase } from "@/lib/normalize";
-import { SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const SHADES = ["#DC2626", "#0F172A", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"];
 const pct = (v: number, total: number) => `${((v / Math.max(1, total)) * 100).toFixed(1).replace(".", ",")}%`;
@@ -85,7 +88,8 @@ export default async function Home() {
         data={{
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Formasi",
+          name: SITE_NAME,
+          alternateName: "portalcpns.com",
           url: SITE_URL,
           potentialAction: {
             "@type": "SearchAction",

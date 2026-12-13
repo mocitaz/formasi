@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
-import { activePaymentProvider, createBorderPayPayment } from "@/lib/payment/adapter";
+import { activePaymentProvider, createBorderPayPayment, isSandboxSelfPayAllowed } from "@/lib/payment/adapter";
 import { SITE_URL } from "@/lib/site";
-import { attachOrderPaymentData, createSandboxOrder, readRuntimeStore, updateOrderStatus } from "@/lib/tryout/runtime";
+import { attachOrderPaymentData, createOrder, findOrderById, updateOrderStatus } from "@/lib/tryout/orders";
 
 const CreateOrderSchema = z.object({
   productId: z.string().min(1),
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const order = await createSandboxOrder({
+    const order = await createOrder({
       productId: parsed.data.productId,
       paymentMethod: parsed.data.paymentMethod,
       userName: user.name,
@@ -103,7 +103,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ order, provider }, { status: 201 });
   } catch (e) {
-    return NextResponse.json({ error: (e as Error).message }, { status: 404 });
+    return NextResponse.json({ error: (e as Error).message }, { status: 422 });
   }
 }
 
@@ -124,16 +124,15 @@ export async function PATCH(req: Request) {
   }
 
   // Proteksi IDOR: hanya pemilik order atau ADMIN yang boleh mengubah order
-  const runtime = await readRuntimeStore();
-  const target = runtime.orders.find((o) => o.id === parsed.data.orderId);
+  const target = await findOrderById(parsed.data.orderId);
   if (!target) return NextResponse.json({ error: "Order tidak ditemukan." }, { status: 404 });
   const isOwner = target.userEmail.toLowerCase() === user.email.toLowerCase();
   if (!isOwner && user.role !== "ADMIN") {
     return NextResponse.json({ error: "Kamu tidak berhak mengubah transaksi ini." }, { status: 403 });
   }
 
-  // Proteksi produksi: self-mark PAID hanya diizinkan pada mode SANDBOX
-  if (parsed.data.status === "PAID" && activePaymentProvider() !== "sandbox" && user.role !== "ADMIN") {
+  // Proteksi produksi: self-mark PAID hanya diizinkan pada mode SANDBOX di luar production
+  if (parsed.data.status === "PAID" && !isSandboxSelfPayAllowed() && user.role !== "ADMIN") {
     return NextResponse.json(
       { error: "Konfirmasi pembayaran produksi diproses otomatis melalui webhook gateway." },
       { status: 403 },

@@ -4,13 +4,13 @@ import { ArrowUpRight, Code2, Download, Rss } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui";
 import { getMeta } from "@/lib/data";
 import { num, tanggalJam } from "@/lib/format";
-import { SELEKSI_LABEL, SITE_URL } from "@/lib/site";
+import { SEO_LABEL, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "API JSON Publik & RSS Feed",
-  description: `Dokumentasi API JSON read-only dan RSS feed perubahan formasi ${SELEKSI_LABEL} dari SSCASN BKN. Gratis, tanpa API key, mendukung CORS.`,
+  description: `Dokumentasi API JSON read-only dan RSS feed perubahan formasi ${SEO_LABEL} dari SSCASN BKN. Gratis, tanpa API key, mendukung CORS.`,
   alternates: { canonical: "/api" },
 };
 

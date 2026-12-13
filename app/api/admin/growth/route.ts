@@ -1,8 +1,14 @@
-import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { checkAdminAccess } from "@/lib/auth/admin";
-import { appendAuditLog, readRuntimeStore, writeRuntimeStore, type VoucherRecord } from "@/lib/tryout/runtime";
+import {
+  createVoucher,
+  deleteVoucher,
+  resolveQuestionReport,
+  setVoucherActive,
+  updateAnnouncement,
+} from "@/lib/tryout/growth";
+import { appendAuditLog, readRuntimeStore } from "@/lib/tryout/runtime";
 
 const ActionSchema = z.union([
   z.object({
@@ -54,67 +60,58 @@ export async function POST(req: Request) {
   }
 
   const actor = access.user.email;
-  const runtime = await readRuntimeStore();
   const d = parsed.data;
 
   if (d.type === "create_voucher") {
     const upper = d.code.toUpperCase().replace(/\s+/g, "");
-    if (runtime.vouchers.some((v) => v.code === upper)) {
-      return NextResponse.json({ error: "Kode voucher sudah ada." }, { status: 409 });
+    if (d.discountType === "PERCENT" && d.value > 100) {
+      return NextResponse.json({ error: "Diskon persen maksimal 100." }, { status: 400 });
     }
-    const v: VoucherRecord = {
-      id: `vch-${crypto.randomBytes(4).toString("hex")}`,
+    const created = await createVoucher({
       code: upper,
       discountType: d.discountType,
       value: d.value,
       minOrderIdr: d.minOrderIdr,
       maxUses: d.maxUses,
-      usedCount: 0,
-      isActive: true,
-      createdAt: new Date().toISOString(),
-    };
-    runtime.vouchers.unshift(v);
-    await writeRuntimeStore(runtime);
+    });
+    if (!created) return NextResponse.json({ error: "Kode voucher sudah ada." }, { status: 409 });
     await appendAuditLog(actor, "CREATE_VOUCHER", upper, `Diskon ${d.discountType === "PERCENT" ? `${d.value}%` : `Rp${d.value}`}`);
     const latest = await readRuntimeStore();
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs }, { status: 201 });
   }
 
   if (d.type === "toggle_voucher") {
-    runtime.vouchers = runtime.vouchers.map((v) => (v.id === d.id ? { ...v, isActive: d.isActive } : v));
-    await writeRuntimeStore(runtime);
+    await setVoucherActive(d.id, d.isActive);
     await appendAuditLog(actor, "TOGGLE_VOUCHER", d.id, `Status aktif: ${d.isActive}`);
     const latest = await readRuntimeStore();
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs });
   }
 
   if (d.type === "delete_voucher") {
-    runtime.vouchers = runtime.vouchers.filter((v) => v.id !== d.id);
-    await writeRuntimeStore(runtime);
+    await deleteVoucher(d.id);
     await appendAuditLog(actor, "DELETE_VOUCHER", d.id, "Voucher dihapus oleh admin");
     const latest = await readRuntimeStore();
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs });
   }
 
   if (d.type === "resolve_report") {
-    runtime.reports = runtime.reports.map((r) => (r.id === d.id ? { ...r, resolved: true } : r));
-    await writeRuntimeStore(runtime);
+    await resolveQuestionReport(d.id);
     await appendAuditLog(actor, "RESOLVE_REPORT", d.id, "Laporan soal ditandai selesai");
     const latest = await readRuntimeStore();
-    return NextResponse.json({ reports: latest.reports, auditLogs: latest.auditLogs });
+    return NextResponse.json({
+      reports: latest.reports,
+      ...(access.user.role === "ADMIN" ? { auditLogs: latest.auditLogs } : {}),
+    });
   }
 
   // update_announcement
-  runtime.announcement = {
-    ...runtime.announcement,
+  await updateAnnouncement({
     title: d.title,
     message: d.message,
     ctaLabel: d.ctaLabel,
     ctaHref: d.ctaHref,
     isActive: d.isActive,
-    updatedAt: new Date().toISOString(),
-  };
-  await writeRuntimeStore(runtime);
+  });
   await appendAuditLog(actor, "UPDATE_ANNOUNCEMENT", "dashboard-banner", `${d.title} (${d.isActive ? "AKTIF" : "NONAKTIF"})`);
   const latest = await readRuntimeStore();
   return NextResponse.json({ announcement: latest.announcement, auditLogs: latest.auditLogs });

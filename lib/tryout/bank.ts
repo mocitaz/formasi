@@ -32,6 +32,12 @@ export type LocalBankStore = {
   paymentMethods: PaymentMethodConfig[];
 };
 
+/** Bentuk yang disimpan di DB: hanya selisih dari bank bawaan (data/bank-soal/*.json). */
+export type PersistedBankStore = Partial<LocalBankStore> & {
+  deletedQuestionIds?: string[];
+  deletedPackageIds?: string[];
+};
+
 const STORE_FILE = path.join(process.cwd(), ".data", "tryout-bank.json");
 const BANK_DIR = path.join(process.cwd(), "data", "bank-soal");
 const BANK_MODULE_FILES = [
@@ -62,9 +68,43 @@ async function ensureBankStateTable(): Promise<void> {
   bankTableEnsured = true;
 }
 
-function mergeWithModularDefault(def: LocalBankStore, parsed: Partial<LocalBankStore>): LocalBankStore {
+/** JSON dengan urutan key tetap, karena kolom jsonb PostgreSQL mengubah urutan key. */
+function stable(v: unknown): string {
+  return JSON.stringify(v, (_k, val: unknown) =>
+    val && typeof val === "object" && !Array.isArray(val)
+      ? Object.fromEntries(Object.entries(val).sort(([a], [b]) => a.localeCompare(b)))
+      : val,
+  );
+}
+
+/**
+ * Simpan hanya soal/paket yang berbeda dari bawaan, plus daftar ID bawaan yang dihapus. Dengan begitu perbaikan
+ * soal di repo tetap sampai ke produksi, dan soal bawaan yang dihapus admin tidak muncul lagi.
+ */
+export function diffFromDefault(def: LocalBankStore, store: LocalBankStore): PersistedBankStore {
+  const changed = <T extends { id: string }>(base: T[], cur: T[]) => {
+    const baseById = new Map(base.map((x) => [x.id, stable(x)]));
+    return cur.filter((x) => baseById.get(x.id) !== stable(x));
+  };
+  const removed = (base: { id: string }[], cur: { id: string }[]) => {
+    const ids = new Set(cur.map((x) => x.id));
+    return base.filter((x) => !ids.has(x.id)).map((x) => x.id);
+  };
+  return {
+    questions: changed(def.questions, store.questions),
+    packages: changed(def.packages, store.packages),
+    products: store.products,
+    paymentMethods: store.paymentMethods,
+    deletedQuestionIds: removed(def.questions, store.questions),
+    deletedPackageIds: removed(def.packages, store.packages),
+  };
+}
+
+export function mergeWithModularDefault(def: LocalBankStore, parsed: PersistedBankStore): LocalBankStore {
   const existingQ = parsed.questions ?? [];
   const existingP = parsed.packages ?? [];
+  const deletedQ = new Set(parsed.deletedQuestionIds ?? []);
+  const deletedP = new Set(parsed.deletedPackageIds ?? []);
 
   // Gabungkan bank modular terbaru dengan soal custom atau suntingan admin
   const existingQById = new Map(existingQ.map((q) => [q.id, q]));
@@ -73,7 +113,7 @@ function mergeWithModularDefault(def: LocalBankStore, parsed: Partial<LocalBankS
   const mergedQ = [
     ...def.questions.map((dq) => existingQById.get(dq.id) ?? dq),
     ...customQ,
-  ];
+  ].filter((q) => !deletedQ.has(q.id));
 
   // Untuk paket bawaan: gunakan versi modular terbaru jika jumlah soalnya bertambah, tetap pertahankan suntingan & paket custom admin
   const defPById = new Map(def.packages.map((p) => [p.id, p]));
@@ -82,18 +122,21 @@ function mergeWithModularDefault(def: LocalBankStore, parsed: Partial<LocalBankS
     ...def.packages.map((dp) => {
       const ep = existingP.find((x) => x.id === dp.id);
       if (!ep) return dp;
+      const keepsCuration = ep.questionIds.length >= dp.questionIds.filter((id) => !deletedQ.has(id)).length;
       return {
         ...dp,
-        title: ep.questionIds.length >= dp.questionIds.length ? ep.title : dp.title,
-        description: ep.questionIds.length >= dp.questionIds.length ? ep.description : dp.description,
+        title: keepsCuration ? ep.title : dp.title,
+        description: keepsCuration ? ep.description : dp.description,
         isFree: ep.isFree,
         status: ep.status,
-        durationMinutes: ep.questionIds.length >= dp.questionIds.length ? ep.durationMinutes : dp.durationMinutes,
-        questionIds: ep.questionIds.length >= dp.questionIds.length ? ep.questionIds : dp.questionIds,
+        durationMinutes: keepsCuration ? ep.durationMinutes : dp.durationMinutes,
+        questionIds: keepsCuration ? ep.questionIds : dp.questionIds,
       };
     }),
     ...customP,
-  ];
+  ]
+    .filter((p) => !deletedP.has(p.id))
+    .map((p) => (deletedQ.size ? { ...p, questionIds: p.questionIds.filter((id) => !deletedQ.has(id)) } : p));
 
   return {
     questions: mergedQ,
@@ -147,11 +190,15 @@ async function defaultStore(): Promise<LocalBankStore> {
   };
 }
 
-export async function readBankStore(): Promise<LocalBankStore> {
+/**
+ * `forWrite` dipakai sebelum mutasi: melewati cache dan melempar error bila DB gagal dibaca, supaya data bawaan
+ * tidak pernah ditulis menimpa harga & soal suntingan admin.
+ */
+export async function readBankStore(opts: { forWrite?: boolean } = {}): Promise<LocalBankStore> {
   const def = await defaultStore();
 
   if (isDbConfigured()) {
-    if (pgBankCache && pgBankCache.expiresAt > Date.now()) {
+    if (!opts.forWrite && pgBankCache && pgBankCache.expiresAt > Date.now()) {
       return pgBankCache.store;
     }
     try {
@@ -164,7 +211,7 @@ export async function readBankStore(): Promise<LocalBankStore> {
         .limit(1);
 
       if (rows[0]?.payload && typeof rows[0].payload === "object") {
-        const merged = mergeWithModularDefault(def, rows[0].payload as Partial<LocalBankStore>);
+        const merged = mergeWithModularDefault(def, rows[0].payload as PersistedBankStore);
         pgBankCache = { store: merged, expiresAt: Date.now() + PG_BANK_CACHE_TTL_MS };
         return merged;
       }
@@ -172,21 +219,23 @@ export async function readBankStore(): Promise<LocalBankStore> {
       // Belum ada di DB: cek apakah ada file lokal legacy untuk migrasi sekali jalan, lalu kembalikan
       try {
         const raw = await fs.readFile(STORE_FILE, "utf8");
-        const merged = mergeWithModularDefault(def, JSON.parse(raw) as Partial<LocalBankStore>);
+        const merged = mergeWithModularDefault(def, JSON.parse(raw) as PersistedBankStore);
         pgBankCache = { store: merged, expiresAt: Date.now() + PG_BANK_CACHE_TTL_MS };
         return merged;
       } catch {
         pgBankCache = { store: def, expiresAt: Date.now() + PG_BANK_CACHE_TTL_MS };
         return def;
       }
-    } catch {
+    } catch (err) {
+      if (opts.forWrite) throw err;
+      console.error("[bank] gagal membaca PostgreSQL, memakai bank bawaan:", err);
       return def;
     }
   }
 
   try {
     const raw = await fs.readFile(STORE_FILE, "utf8");
-    const parsed = JSON.parse(raw) as Partial<LocalBankStore>;
+    const parsed = JSON.parse(raw) as PersistedBankStore;
     return mergeWithModularDefault(def, parsed);
   } catch {
     return def;
@@ -194,6 +243,7 @@ export async function readBankStore(): Promise<LocalBankStore> {
 }
 
 export async function writeBankStore(store: LocalBankStore): Promise<void> {
+  const payload = diffFromDefault(await defaultStore(), store);
   if (isDbConfigured()) {
     await ensureBankStateTable();
     const db = getDb();
@@ -201,13 +251,13 @@ export async function writeBankStore(store: LocalBankStore): Promise<void> {
       .insert(schema.appBankState)
       .values({
         id: "default",
-        payload: store,
+        payload,
         updatedAt: new Date(),
       })
       .onConflictDoUpdate({
         target: schema.appBankState.id,
         set: {
-          payload: store,
+          payload,
           updatedAt: new Date(),
         },
       });
@@ -243,7 +293,7 @@ export async function writeBankStore(store: LocalBankStore): Promise<void> {
   }
 
   await fs.mkdir(path.dirname(STORE_FILE), { recursive: true });
-  await fs.writeFile(STORE_FILE, JSON.stringify(store, null, 2), "utf8");
+  await fs.writeFile(STORE_FILE, JSON.stringify(payload, null, 2), "utf8");
 }
 
 export async function listQuestions(): Promise<BankQuestion[]> {
@@ -252,7 +302,7 @@ export async function listQuestions(): Promise<BankQuestion[]> {
 }
 
 export async function upsertQuestion(q: Omit<BankQuestion, "id"> & { id?: string }): Promise<BankQuestion> {
-  const store = await readBankStore();
+  const store = await readBankStore({ forWrite: true });
   const id = q.id?.trim() || `q-${q.category.toLowerCase()}-${crypto.randomBytes(4).toString("hex")}`;
   const now = new Date().toISOString();
   const item: BankQuestion = { ...q, id, createdAt: q.createdAt ?? now };
@@ -264,7 +314,7 @@ export async function upsertQuestion(q: Omit<BankQuestion, "id"> & { id?: string
 }
 
 export async function bulkImportQuestions(items: (Omit<BankQuestion, "id"> & { id?: string })[]): Promise<number> {
-  const store = await readBankStore();
+  const store = await readBankStore({ forWrite: true });
   const now = new Date().toISOString();
   let count = 0;
   for (const q of items) {
@@ -280,20 +330,18 @@ export async function bulkImportQuestions(items: (Omit<BankQuestion, "id"> & { i
 }
 
 export async function deleteQuestion(id: string): Promise<boolean> {
-  const store = await readBankStore();
+  const store = await readBankStore({ forWrite: true });
   const before = store.questions.length;
   store.questions = store.questions.filter((q) => q.id !== id);
   if (store.questions.length === before) return false;
-  for (const p of store.packages) {
-    p.questionIds = p.questionIds.filter((qid) => qid !== id);
-  }
+  store.packages = store.packages.map((p) => ({ ...p, questionIds: p.questionIds.filter((qid) => qid !== id) }));
   await writeBankStore(store);
   return true;
 }
 
 /** Auto-Assembly paket SKD baru sesuai proporsi resmi 30 TWK + 35 TIU + 45 TKP (mengambil sebanyak yang tersedia dari soal PUBLISHED). */
 export async function autoAssembleSkdPackage(input: { title: string; description: string; isFree: boolean }): Promise<TryoutPackage> {
-  const store = await readBankStore();
+  const store = await readBankStore({ forWrite: true });
   const pub = store.questions.filter((q) => q.status === "PUBLISHED");
   const pick = (cat: "TWK" | "TIU" | "TKP", max: number) =>
     pub
@@ -328,7 +376,7 @@ export async function updatePackage(
   id: string,
   patch: Partial<Pick<TryoutPackage, "title" | "description" | "isFree" | "status" | "durationMinutes">>,
 ): Promise<TryoutPackage | null> {
-  const store = await readBankStore();
+  const store = await readBankStore({ forWrite: true });
   const idx = store.packages.findIndex((p) => p.id === id);
   if (idx < 0) return null;
   store.packages[idx] = { ...store.packages[idx], ...patch };
@@ -337,7 +385,7 @@ export async function updatePackage(
 }
 
 export async function deletePackage(id: string): Promise<boolean> {
-  const store = await readBankStore();
+  const store = await readBankStore({ forWrite: true });
   const before = store.packages.length;
   store.packages = store.packages.filter((p) => p.id !== id);
   if (store.packages.length === before) return false;
@@ -346,7 +394,7 @@ export async function deletePackage(id: string): Promise<boolean> {
 }
 
 export async function updateProduct(id: string, patch: Partial<AdminProduct>): Promise<AdminProduct | null> {
-  const store = await readBankStore();
+  const store = await readBankStore({ forWrite: true });
   const idx = store.products.findIndex((p) => p.id === id);
   if (idx < 0) return null;
   store.products[idx] = { ...store.products[idx], ...patch };
@@ -355,7 +403,7 @@ export async function updateProduct(id: string, patch: Partial<AdminProduct>): P
 }
 
 export async function togglePaymentMethod(code: string, enabled: boolean, label?: string): Promise<PaymentMethodConfig[]> {
-  const store = await readBankStore();
+  const store = await readBankStore({ forWrite: true });
   const exists = store.paymentMethods.some((m) => m.code === code);
   if (exists) {
     store.paymentMethods = store.paymentMethods.map((m) => (m.code === code ? { ...m, enabled } : m));

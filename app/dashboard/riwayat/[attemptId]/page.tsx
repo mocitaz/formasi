@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { readBankStore } from "@/lib/tryout/bank";
 import { predictBknSafeZone } from "@/lib/tryout/predictor";
-import { readRuntimeStore } from "@/lib/tryout/runtime";
+import { findAttemptById } from "@/lib/tryout/attempts";
 
 export const dynamic = "force-dynamic";
 
@@ -26,8 +26,7 @@ export default async function AttemptReportPage({
     redirect(`/masuk?next=${encodeURIComponent(`/dashboard/riwayat/${attemptId}`)}`);
   }
 
-  const [runtime, bank, ds] = await Promise.all([readRuntimeStore(), readBankStore(), getDataset()]);
-  const attempt = runtime.attempts.find((a) => a.id === attemptId);
+  const [attempt, bank, ds] = await Promise.all([findAttemptById(attemptId), readBankStore(), getDataset()]);
   if (!attempt) notFound();
 
   const isOwner = attempt.userEmail.toLowerCase() === user.email.toLowerCase();

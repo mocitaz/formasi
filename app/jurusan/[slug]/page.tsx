@@ -7,11 +7,12 @@ import { PageBanner } from "@/components/PageBanner";
 import { Panel } from "@/components/Panel";
 import { RankList } from "@/components/RankList";
 import { Breadcrumbs } from "@/components/ui";
+import { provinsiSlug } from "@/lib/aggregate";
 import { formasiForProdi, getDataset, groupCount, sumKuota, type Dataset } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { findSimilarProdi } from "@/lib/similar-prodi";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SEO_LABEL } from "@/lib/site";
 import type { Jenjang } from "@/lib/types";
 import { wildcardFromSlug, wildcardSlug } from "@/lib/wildcard";
 
@@ -44,14 +45,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return { title: "Jurusan tidak ditemukan" };
   if (r.kind === "wildcard") {
     return {
-      title: `Formasi ${SELEKSI_LABEL} untuk Semua Jurusan ${jenjangLabel(r.jenjang)}: ${num(r.list.length)} formasi, ${num(sumKuota(r.list))} kuota`,
-      description: `Formasi ${SELEKSI_LABEL} yang terbuka untuk lulusan ${jenjangLabel(r.jenjang)} jurusan apa pun.`,
+      title: `Formasi ${SEO_LABEL} untuk Semua Jurusan ${jenjangLabel(r.jenjang)}: ${num(r.list.length)} formasi, ${num(sumKuota(r.list))} kuota`,
+      description: `Formasi ${SEO_LABEL} yang terbuka untuk lulusan ${jenjangLabel(r.jenjang)} jurusan apa pun.`,
       alternates: { canonical: `/jurusan/${slug}` },
     };
   }
   const name = titleCase(r.prodi.label);
   return {
-    title: `Formasi ${SELEKSI_LABEL} ${name}: ${num(r.direct.length)} formasi, ${num(sumKuota(r.direct))} kuota`,
+    title: `Formasi ${SEO_LABEL} ${name}: ${num(r.direct.length)} formasi, ${num(sumKuota(r.direct))} kuota`,
     description: `Lulusan ${name} bisa melamar ${num(r.direct.length)} formasi di ${num(r.prodi.instansi.length)} instansi (total ${num(
       sumKuota(r.direct),
     )} kuota), plus ${num(r.wildcard.length)} formasi terbuka semua jurusan ${jenjangLabel(r.prodi.jenjang)}.`,
@@ -149,6 +150,17 @@ export default async function JurusanPage({ params }: Props) {
   const name = titleCase(prodi.label);
   const jl = jenjangLabel(prodi.jenjang);
   const perInstansi = groupCount(direct, (f) => `${f.instansi.slug}|${f.instansi.nama}`);
+  const perProvinsi = new Map<string, { nama: string; formasi: number; kuota: number }>();
+  for (const f of direct) {
+    for (const nama of f.lokasi.provinsiList) {
+      const s = provinsiSlug(nama);
+      const v = perProvinsi.get(s) ?? { nama, formasi: 0, kuota: 0 };
+      v.formasi += 1;
+      v.kuota += f.jumlah;
+      perProvinsi.set(s, v);
+    }
+  }
+  const provinsiRows = [...perProvinsi].sort((a, b) => b[1].kuota - a[1].kuota).slice(0, 12);
   const perJabatan = groupCount(direct, (f) => `${f.jabatan.slug}|${f.jabatan.nama}`).slice(0, 10);
   const similar = findSimilarProdi(ds.prodi, prodi, 8);
   const kuota = sumKuota(direct);
@@ -284,6 +296,25 @@ export default async function JurusanPage({ params }: Props) {
                 })}
               />
             </Panel>
+
+            {provinsiRows.length > 0 && (
+              <Panel title="Per provinsi" aside={`${num(perProvinsi.size)} provinsi`}>
+                <RankList
+                  inset
+                  rank={false}
+                  items={provinsiRows.map(([s, v]) => ({
+                    key: s,
+                    href: `/cari?jurusan=${prodi.slug}&lokasi=${s}`,
+                    label: v.nama,
+                    value: v.kuota,
+                    sub: `${num(v.formasi)} formasi`,
+                  }))}
+                />
+                <p className="border-t border-[#F0F0F3] px-4 py-3 text-[11.5px] leading-snug text-muted">
+                  Hanya formasi yang mencantumkan provinsi. Penempatan bernama unit kerja (mis. UPT) tidak dihitung di sini.
+                </p>
+              </Panel>
+            )}
 
             <Panel title="Jabatan teratas" aside={`Top ${perJabatan.length}`}>
               <RankList

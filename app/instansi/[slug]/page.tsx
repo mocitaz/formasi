@@ -14,7 +14,7 @@ import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
-import { SELEKSI_LABEL, SITE_URL } from "@/lib/site";
+import { SEO_LABEL, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -34,10 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: edaran
       ? `Formasi & Syarat CPNS 2026 ${i.nama}${shortLabel}: ${num(i.totalKuota)} Kuota & PDF Edaran`
-      : `Formasi ${i.nama}${shortLabel} ${SELEKSI_LABEL}: ${num(i.totalKuota)} Kuota, ${num(i.jabatanCount)} Jabatan`,
+      : `Formasi ${i.nama}${shortLabel} ${SEO_LABEL}: ${num(i.totalKuota)} Kuota, ${num(i.jabatanCount)} Jabatan`,
     description: edaran
       ? `Rincian ${num(i.totalFormasi)} formasi (${num(i.totalKuota)} kuota) CPNS 2026 di ${i.nama}${shortLabel}, ${num(i.jabatanCount)} jabatan, syarat khusus, bobot SKB, dan unduh PDF pengumuman No. ${edaran.nomorPengumuman}.`
-      : `Rincian formasi ${SELEKSI_LABEL} di ${i.nama}: ${num(i.totalFormasi)} formasi, ${num(i.totalKuota)} kuota, ${num(i.jabatanCount)} jabatan.`,
+      : `Rincian formasi ${SEO_LABEL} di ${i.nama}: ${num(i.totalFormasi)} formasi, ${num(i.totalKuota)} kuota, ${num(i.jabatanCount)} jabatan.`,
     alternates: { canonical: `/instansi/${i.slug}` },
   };
 }

@@ -76,6 +76,15 @@ export function activePaymentProvider(): PaymentProviderName {
   return "sandbox";
 }
 
+/**
+ * Mode sandbox membolehkan peserta menandai ordernya sendiri lunas. Di server production ini dimatikan,
+ * kecuali sengaja dibuka lewat ALLOW_SANDBOX_PAYMENTS=1 (mis. server staging).
+ */
+export function isSandboxSelfPayAllowed(): boolean {
+  if (activePaymentProvider() !== "sandbox") return false;
+  return process.env.NODE_ENV !== "production" || process.env.ALLOW_SANDBOX_PAYMENTS === "1";
+}
+
 export function isBorderPayLiveKey(): boolean {
   return Boolean(process.env.BORDERPAY_API_KEY?.trim().startsWith("bp_live_"));
 }
@@ -431,5 +440,5 @@ export function verifyMidtransSignature(params: {
     .createHash("sha512")
     .update(`${params.orderId}${params.statusCode}${params.grossAmount}${serverKey}`)
     .digest("hex");
-  return expected === params.signatureKey;
+  return timingSafeEquals(expected, params.signatureKey);
 }

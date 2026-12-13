@@ -5,7 +5,8 @@ import {
   verifyBorderPayWebhookToken,
   verifyMidtransSignature,
 } from "@/lib/payment/adapter";
-import { appendAuditLog, readRuntimeStore, updateOrderStatus } from "@/lib/tryout/runtime";
+import { findOrderByCode, updateOrderStatus } from "@/lib/tryout/orders";
+import { appendAuditLog } from "@/lib/tryout/runtime";
 
 export async function POST(req: Request) {
   const rawBody = await req.text().catch(() => "");
@@ -45,24 +46,24 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, ignored: "missing_reference_id" });
     }
 
-    const eventName = String(bpEventHeader ?? body.event ?? "").toLowerCase();
+    let eventName = String(bpEventHeader ?? body.event ?? "").toLowerCase();
     let remoteStatus = String(dataObj.status ?? "").toLowerCase();
 
-    // Zero-trust fallback: jika BORDERPAY_WEBHOOK_TOKEN belum disetel, verifikasi langsung ke BorderPay API
+    // Tanpa BORDERPAY_WEBHOOK_TOKEN, isi & header request tidak bisa dipercaya: hanya status dari API BorderPay yang dipakai
     if (!hasConfiguredToken) {
       const verified = await getBorderPayPaymentStatus(referenceId);
       if (!verified) {
         return NextResponse.json({ error: "Gagal memverifikasi status transaksi ke BorderPay." }, { status: 401 });
       }
       remoteStatus = verified.status;
+      eventName = "";
     }
 
     const isPaid = eventName === "payment.paid" || remoteStatus === "paid";
     const isExpired = eventName === "payment.expired" || remoteStatus === "expired";
     const isFailed = eventName === "payment.failed" || remoteStatus === "failed";
 
-    const runtime = await readRuntimeStore();
-    const target = runtime.orders.find((o) => o.orderCode === referenceId);
+    const target = await findOrderByCode(referenceId);
     if (!target) {
       return NextResponse.json({ ok: true, ignored: "order_not_found" });
     }
@@ -94,7 +95,7 @@ export async function POST(req: Request) {
 
     const txStatus = String(body.transaction_status ?? "");
     const nextStatus =
-      txStatus === "settlement" || txStatus === "capture"
+      txStatus === "settlement" || (txStatus === "capture" && body.fraud_status !== "challenge")
         ? "PAID"
         : txStatus === "expire"
           ? "EXPIRED"
@@ -103,8 +104,7 @@ export async function POST(req: Request) {
             : null;
 
     if (nextStatus) {
-      const runtime = await readRuntimeStore();
-      const target = runtime.orders.find((o) => o.orderCode === body.order_id);
+      const target = await findOrderByCode(body.order_id);
       if (target) {
         await updateOrderStatus(target.id, nextStatus);
         await appendAuditLog("webhook:midtrans", "PAYMENT_WEBHOOK", target.orderCode, `Status -> ${nextStatus}`);
@@ -123,8 +123,7 @@ export async function POST(req: Request) {
     const xStatus = String(body.status ?? "").toUpperCase();
     const nextStatus = xStatus === "PAID" || xStatus === "SETTLED" ? "PAID" : xStatus === "EXPIRED" ? "EXPIRED" : null;
     if (nextStatus && orderCode) {
-      const runtime = await readRuntimeStore();
-      const target = runtime.orders.find((o) => o.orderCode === orderCode);
+      const target = await findOrderByCode(orderCode);
       if (target) {
         await updateOrderStatus(target.id, nextStatus);
         await appendAuditLog("webhook:xendit", "PAYMENT_WEBHOOK", target.orderCode, `Status -> ${nextStatus}`);

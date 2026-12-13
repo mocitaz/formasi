@@ -13,6 +13,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: uji
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/uji
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -25,12 +36,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec next typegen
       - run: pnpm lint
+      - run: pnpm db:push --force
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
       - run: pnpm test
 
   deploy:
     needs: check
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Deploy ke VPS via SSH
         env:
@@ -55,20 +69,11 @@ jobs:
             # Sinkronisasi skema & bank soal PostgreSQL otomatis jika DATABASE_URL aktif di .env.local
             if [ -f .env.local ] && grep -qE "^DATABASE_URL=postgres" .env.local; then
               set -a && . ./.env.local && set +a
-              pnpm db:push --force || echo "⚠️ db:push gagal, lanjut deploy"
+              # Hanya menambah kolom/tabel. Berhenti di sini bila skema tertinggal, sebelum situs tersentuh
+              pnpm db:ensure
               pnpm db:seed || echo "⚠️ db:seed gagal, lanjut deploy"
             fi
             pnpm sync -- --force || echo "⚠️ Sync saat deploy gagal, lanjut pakai data terakhir"
-            # Simpan aset statis build sebelumnya agar tab/CDN yang masih pegang HTML lama tidak kena 404
-            rm -rf .next-static-prev
-            if [ -d .next/static ]; then cp -a .next/static .next-static-prev; fi
-            pm2 stop formasi || true
-            fuser -k 3000/tcp 2>/dev/null || true
-            NODE_OPTIONS="--max-old-space-size=1536" pnpm build
-            if [ -d .next-static-prev ]; then cp -rn .next-static-prev/. .next/static/ || true; rm -rf .next-static-prev; fi
-            sleep 1
-            pm2 start formasi --update-env
-            sleep 3
-            curl -fsS "http://127.0.0.1:3000/api/formasi?limit=1" >/dev/null
+            bash scripts/deploy-build.sh
             echo "Deploy VPS berhasil!"
           '

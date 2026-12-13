@@ -7,28 +7,30 @@ import { InteractiveDrill } from "@/components/InteractiveDrill";
 import { MistakeNotebook } from "@/components/MistakeNotebook";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth/session";
-import { SELEKSI_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
+import { drillPool } from "@/lib/tryout/drill";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Latihan Soal SKD & SKB CPNS 2026 Gratis — Mini-Drill TWK, TIU, TKP`,
-  description: `Latihan soal CPNS 2026 gratis (TWK, TIU, TKP 5→1, dan SKB) dengan pembahasan instan, Weakness Drill, dan Buku Salah untuk persiapan ${SELEKSI_LABEL}.`,
+  title: `Latihan Soal SKD CPNS 2026 Gratis — Mini-Drill TWK, TIU, TKP`,
+  description: `Latihan soal CPNS 2026 gratis (TWK, TIU, dan TKP 5→1) dengan pembahasan instan, Weakness Drill, dan Buku Salah untuk persiapan SKD.`,
   keywords: ["latihan soal CPNS 2026", "soal TWK CPNS 2026", "soal TIU CPNS 2026", "soal TKP CPNS 2026", "mini drill SKD"],
   alternates: { canonical: "/latihan" },
 };
 
 export default async function LatihanPage() {
   const [store, user] = await Promise.all([readBankStore(), getCurrentUser()]);
-  const published = store.questions.filter((q) => q.status === "PUBLISHED");
+  const counts = { TWK: 0, TIU: 0, TKP: 0 };
+  for (const q of drillPool(store)) if (q.category !== "SKB") counts[q.category] += 1;
   const storageScope = user?.email.toLowerCase() ?? "guest";
 
   const latihanJsonLd = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
     name: "Latihan Soal & Mini-Drill SKD CPNS 2026",
-    description: "Latihan soal interaktif TWK, TIU, TKP, dan SKB CPNS 2026 lengkap dengan pembahasan dan trik cepat.",
+    description: "Latihan soal interaktif TWK, TIU, dan TKP CPNS 2026 lengkap dengan pembahasan dan trik cepat.",
     educationalLevel: "CPNS 2026",
     inLanguage: "id-ID",
     isAccessibleForFree: true,
@@ -90,7 +92,7 @@ export default async function LatihanPage() {
 
       <div className="container-page space-y-8 pb-24 pt-8">
       <Suspense fallback={<div className="skeleton h-64 w-full rounded-2xl" />}>
-        <InteractiveDrill questions={published} storageScope={storageScope} />
+        <InteractiveDrill counts={counts} storageScope={storageScope} />
       </Suspense>
 
       <MistakeNotebook storageScope={storageScope} />

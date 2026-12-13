@@ -6,3 +6,9 @@ allowBuilds:
 onlyBuiltDependencies:
   - esbuild
   - sharp
+# Paket bawaan next/@vercel/blob yang versinya masih rentan. Hapus baris ini setelah induknya memakai versi aman
+overrides:
+  "next>sharp": "^0.35.5"
+  "next>postcss": "^8.5.23"
+  "cross-spawn": "^7.1.1"
+  "@vercel/cli-config>zod": "^4.6.6"

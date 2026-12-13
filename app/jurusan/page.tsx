@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SEO_LABEL } from "@/lib/site";
 import Link from "next/link";
 import { ChevronRight, GraduationCap, Layers } from "lucide-react";
-import { JurusanDirectory, type DirRow } from "@/components/JurusanDirectory";
+import { JurusanDirectory, type PackedDirRow } from "@/components/JurusanDirectory";
 import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { BannerLinks, PageBanner } from "@/components/PageBanner";
 import { Breadcrumbs, EmptyData } from "@/components/ui";
@@ -16,7 +16,7 @@ export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const ds = await getDataset();
   return {
-    title: `Direktori ${num(ds.prodi.length)} jurusan formasi ${SELEKSI_LABEL}`,
+    title: `Direktori ${num(ds.prodi.length)} jurusan formasi ${SEO_LABEL}`,
     description: "Semua program studi yang dibuka di formasi CASN 2026, dikelompokkan per jenjang A–Z, lengkap dengan jumlah formasi dan total kuota.",
     alternates: { canonical: "/jurusan" },
   };
@@ -25,14 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function JurusanIndex() {
   const ds = await getDataset();
   if (!ds.list.length) return <EmptyData />;
-  const rows: DirRow[] = ds.prodi.map((p) => ({
-    slug: p.slug,
-    label: titleCase(p.label),
-    nama: titleCase(p.nama),
-    jenjang: p.jenjang,
-    formasi: p.totalFormasi,
-    kuota: p.totalKuota,
-  }));
+  const rows = ds.prodi.map((p): PackedDirRow => [p.slug, titleCase(p.label), titleCase(p.nama), p.jenjang, p.totalFormasi, p.totalKuota]);
   const top = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 15);
   const totalWild = sumKuota(ds.list.filter((f) => f.terbukaSemuaJurusan.length > 0));
   const maxTop = top[0]?.totalKuota ?? 1;

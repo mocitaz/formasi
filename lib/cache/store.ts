@@ -38,6 +38,7 @@ export function checkRateLimit(key: string, limit: number, windowSeconds: number
   const m = getMap();
   const cur = m.get(key) as CacheEntry<number> | undefined;
   if (!cur || now > cur.expiresAt) {
+    if (m.size > 5000) for (const [k, v] of m) if (now > v.expiresAt) m.delete(k);
     m.set(key, { value: 1, expiresAt: now + windowSeconds * 1000 });
     return { allowed: true, remaining: limit - 1 };
   }
@@ -145,4 +146,14 @@ export async function checkRateLimitAsync(
     }
   }
   return checkRateLimit(key, limit, windowSeconds);
+}
+
+/**
+ * IP klien untuk rate limit. `x-real-ip` diisi nginx dan elemen terakhir `x-forwarded-for` ditambahkan proxy
+ * terdekat; elemen pertama bisa dipalsukan pengirim sehingga tidak dipakai.
+ */
+export function clientIp(req: Request): string {
+  const real = req.headers.get("x-real-ip")?.trim();
+  if (real) return real;
+  return req.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
 }

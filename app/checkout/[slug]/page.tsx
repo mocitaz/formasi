@@ -9,7 +9,8 @@ import {
   type CheckoutPaymentOption,
 } from "@/lib/payment/adapter";
 import { readBankStore } from "@/lib/tryout/bank";
-import { readRuntimeStore, type SandboxOrder } from "@/lib/tryout/runtime";
+import { findOrderByCode, listOrdersForUser } from "@/lib/tryout/orders";
+import type { SandboxOrder } from "@/lib/tryout/runtime";
 
 export const dynamic = "force-dynamic";
 
@@ -31,9 +32,8 @@ export default async function CheckoutPage({
   }
 
   const provider = activePaymentProvider();
-  const [store, runtime, bpMethods] = await Promise.all([
+  const [store, bpMethods] = await Promise.all([
     readBankStore(),
-    readRuntimeStore(),
     provider === "borderpay" ? fetchBorderPayMethods() : Promise.resolve<CheckoutPaymentOption[]>([]),
   ]);
 
@@ -45,17 +45,12 @@ export default async function CheckoutPage({
 
   let initialOrder: SandboxOrder | null = null;
   if (requestedCode) {
-    const found = runtime.orders.find(
-      (o) =>
-        o.orderCode === requestedCode &&
-        (o.userEmail.toLowerCase() === userEmailLower || user.role === "ADMIN"),
-    );
-    if (found) initialOrder = found;
+    const found = await findOrderByCode(requestedCode);
+    if (found && (found.userEmail.toLowerCase() === userEmailLower || user.role === "ADMIN")) initialOrder = found;
   } else {
     // Jika user refresh / kembali ke halaman checkout tanpa ?order=, pulihkan tagihan PENDING aktif terakhir
     const oneHourAgo = Date.now() - 60 * 60 * 1000;
-    const latestPending = runtime.orders.find((o) => {
-      if (o.userEmail.toLowerCase() !== userEmailLower) return false;
+    const latestPending = (await listOrdersForUser(user.email)).find((o) => {
       if (o.productId !== product.id || o.status !== "PENDING") return false;
       const exp = o.paymentData?.expiresAt ? new Date(o.paymentData.expiresAt).getTime() : null;
       if (exp && exp < Date.now()) return false;

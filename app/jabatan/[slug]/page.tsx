@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SEO_LABEL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreakdownTable, FormasiList } from "@/components/FormasiList";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const j = (await getDataset()).jabatanBySlug.get(slug);
   if (!j) return { title: "Jabatan tidak ditemukan" };
   return {
-    title: `Formasi ${j.nama} ${SELEKSI_LABEL}: ${num(j.totalFormasi)} formasi, ${num(j.totalKuota)} kuota`,
+    title: `Formasi ${j.nama} ${SEO_LABEL}: ${num(j.totalFormasi)} formasi, ${num(j.totalKuota)} kuota`,
     description: `Semua formasi ${j.nama} di ${j.instansi.join(", ")}: total ${num(j.totalKuota)} kuota di ${num(j.lokasiCount)} lokasi. Data SSCASN BKN.`,
     alternates: { canonical: `/jabatan/${j.slug}` },
   };

@@ -3,7 +3,7 @@
     "id": "pkg-skd-diagnostik-1",
     "slug": "skd-2026-diagnostik-1",
     "title": "Tryout SKD 2026 #1 — Diagnostik Pemula (Gratis)",
-    "description": "Pemetaan cepat kemampuan awal SKD (30 soal: 9 TWK, 10 TIU, 11 TKP) lengkap dengan diagnosis subtopik & pembahasan. Saat diulang, soal otomatis berotasi.",
+    "description": "Pemetaan cepat kemampuan awal SKD (30 soal: 9 TWK, 10 TIU, 11 TKP) lengkap dengan diagnosis subtopik & pembahasan.",
     "examType": "SKD",
     "durationMinutes": 30,
     "isFree": true,

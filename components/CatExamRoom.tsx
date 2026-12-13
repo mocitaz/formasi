@@ -37,14 +37,16 @@ import {
 import { QuestionContent } from "./QuestionContent";
 import { downloadScoreCardPng, ExamDiagnosisPanel } from "./ExamDiagnosisPanel";
 import { UserAvatar } from "./UserAvatar";
-import type { BankQuestion, JalurKebutuhan, TryoutPackage } from "@/lib/tryout/taxonomy";
+import { extendedDurationMinutes, type BankQuestion, type JalurKebutuhan, type SafeQuestion, type TryoutPackage } from "@/lib/tryout/taxonomy";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
 
 type InstansiChoice = { slug: string; nama: string; singkatan: string };
 
-type SafeQuestion = Omit<BankQuestion, "options" | "explanation" | "quickTip" | "reference"> & {
-  options: { key: "A" | "B" | "C" | "D" | "E"; text: string; imageUrl?: string | null }[];
-};
+/** Komposisi soal untuk layar konfirmasi. Isi soal baru dikirim server setelah ujian dimulai. */
+export type QuestionOutline = Pick<BankQuestion, "category" | "subTopic">;
+
+/** Sesi yang sudah berjalan di server, bila peserta pernah menekan Mulai. */
+export type ActiveExamSession = { mode: "EXAM" | "STUDY"; remainingSec: number };
 
 type StudyCheckPayload = {
   options: BankQuestion["options"];
@@ -210,12 +212,14 @@ function fmtClock(sec: number) {
 
 export function CatExamRoom({
   pkg,
-  questions,
+  outline,
+  activeSession,
   instansiOptions,
   defaultUser,
 }: {
-  pkg: TryoutPackage;
-  questions: SafeQuestion[];
+  pkg: Omit<TryoutPackage, "questionIds">;
+  outline: QuestionOutline[];
+  activeSession: ActiveExamSession | null;
   instansiOptions: InstansiChoice[];
   defaultUser: { name: string; email: string; avatarUrl?: string | null; jalur: JalurKebutuhan; instansiSlug: string } | null;
 }) {
@@ -224,12 +228,15 @@ export function CatExamRoom({
   const isSkb = pkg.examType === "SKB";
 
   const [phase, setPhase] = useState<"lobby" | "exam" | "result">("lobby");
-  const [mode, setMode] = useState<"EXAM" | "STUDY">("EXAM");
+  const [mode, setMode] = useState<"EXAM" | "STUDY">(activeSession?.mode ?? "EXAM");
+  const [questions, setQuestions] = useState<SafeQuestion[]>([]);
+  const [starting, setStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
   const [jalur, setJalur] = useState<JalurKebutuhan>(defaultUser?.jalur ?? "UMUM");
-  const [userName, setUserName] = useState(defaultUser?.name ?? "");
+  const [userName] = useState(defaultUser?.name ?? "");
   const [instansiSlug, setInstansiSlug] = useState(defaultUser?.instansiSlug ?? "");
   const [netraExtra, setNetraExtra] = useState(false);
-  const [hasDraft, setHasDraft] = useState<SavedDraft | null>(null);
+  const [draft, setDraft] = useState<SavedDraft | null>(null);
 
   // Exam state
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -271,6 +278,8 @@ export function CatExamRoom({
   const [reportBusy, setReportBusy] = useState(false);
 
   const startedAtRef = useRef<number>(Date.now());
+  /** Kapan auto-submit (waktu habis) boleh mencoba lagi. Infinity = tunggu aksi peserta. */
+  const nextAutoSubmitRef = useRef(0);
   const currentQ = questions[currentIdx];
 
   // Cek apakah ada draft tersimpan (Resume Otomatis)
@@ -278,10 +287,8 @@ export function CatExamRoom({
     try {
       const raw = localStorage.getItem(draftKey);
       if (raw) {
-        const parsed = JSON.parse(raw) as SavedDraft;
-        const elapsed = Math.floor((Date.now() - parsed.startedAt) / 1000);
-        if (elapsed < parsed.durationSecTotal) setHasDraft(parsed);
-        else localStorage.removeItem(draftKey);
+        // Draft tidak dihapus walau waktunya habis: jawaban tetap harus bisa dikumpulkan
+        setDraft(JSON.parse(raw) as SavedDraft);
       }
     } catch {
       /* abaikan */
@@ -315,7 +322,7 @@ export function CatExamRoom({
     setSubmitting(true);
     setSubmitError(null);
     setConfirmSubmit(false);
-    const elapsedSec = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
+    nextAutoSubmitRef.current = Infinity;
     const inst = instansiOptions.find((i) => i.slug === instansiSlug);
     try {
       const res = await fetch("/api/tryout/submit", {
@@ -323,14 +330,9 @@ export function CatExamRoom({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           packageSlug: pkg.slug,
-          userName: userName.trim() || defaultUser?.name || "Peserta Tamu",
-          userEmail: defaultUser?.email ?? `${(userName.trim() || "tamu").toLowerCase().replace(/\W+/g, "")}@portalcpns.com`,
           instansiSlug: inst?.slug ?? null,
           instansiNama: inst?.nama ?? null,
           jalurKebutuhan: jalur,
-          mode,
-          durationSec: elapsedSec,
-          questionIds: questions.map((q) => q.id),
           answers,
         }),
       });
@@ -358,11 +360,12 @@ export function CatExamRoom({
       setResult(data);
       setPhase("result");
     } catch {
+      nextAutoSubmitRef.current = Date.now() + 10_000;
       setSubmitError("Koneksi terputus saat mengirim jawaban. Jawabanmu masih aman tersimpan — klik Coba Kirim Lagi.");
     } finally {
       setSubmitting(false);
     }
-  }, [submitting, instansiOptions, instansiSlug, pkg.slug, userName, defaultUser, jalur, mode, questions, answers, draftKey, storageScope]);
+  }, [submitting, instansiOptions, instansiSlug, pkg.slug, jalur, answers, draftKey, storageScope]);
 
   // Sinkronisasi status Mode Layar Penuh (Fullscreen)
   useEffect(() => {
@@ -458,16 +461,13 @@ export function CatExamRoom({
       const rem = Math.max(0, totalDurationSec - elapsed);
       setRemainingSec(rem);
       setQuestionElapsedSec((s) => s + 1);
-      if (currentQ) {
+      if (currentQ && rem > 0) {
         setAnswers((prev) => {
           const cur = prev[currentQ.id] ?? { selected: null, timeSpentSec: 0 };
           return { ...prev, [currentQ.id]: { ...cur, timeSpentSec: cur.timeSpentSec + 1 } };
         });
       }
-      if (rem === 0) {
-        clearInterval(t);
-        void handleSubmit();
-      }
+      if (rem === 0 && Date.now() >= nextAutoSubmitRef.current) void handleSubmit();
     }, 1000);
     return () => clearInterval(t);
   }, [phase, totalDurationSec, currentQ, handleSubmit]);
@@ -480,12 +480,13 @@ export function CatExamRoom({
   const pickOption = useCallback(
     (optKey: "A" | "B" | "C" | "D" | "E") => {
       if (!currentQ) return;
+      if (Date.now() - startedAtRef.current >= totalDurationSec * 1000) return; // waktu habis: jawaban terkunci
       setAnswers((prev) => {
         const cur = prev[currentQ.id] ?? { selected: null, timeSpentSec: 0 };
         return { ...prev, [currentQ.id]: { ...cur, selected: optKey } };
       });
     },
-    [currentQ],
+    [currentQ, totalDurationSec],
   );
 
   const toggleFlag = useCallback(() => {
@@ -531,18 +532,47 @@ export function CatExamRoom({
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, pickOption, toggleFlag, questions.length]);
 
-  const startFresh = () => {
-    const durSec = (netraExtra ? 130 : pkg.durationMinutes) * 60;
-    startedAtRef.current = Date.now();
-    setTotalDurationSec(durSec);
-    setRemainingSec(durSec);
-    setCurrentIdx(0);
-    setAnswers({});
-    setFlagged(new Set());
-    setCrossed({});
-    setRevealedStudy({});
-    localStorage.removeItem(draftKey);
-    setPhase("exam");
+  /** Mulai ujian baru atau lanjutkan sesi berjalan. Server menentukan mode, soal, dan sisa waktu. */
+  const beginExam = async () => {
+    if (starting) return;
+    setStarting(true);
+    setStartError(null);
+    try {
+      const res = await fetch("/api/tryout/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ packageSlug: pkg.slug, mode, extendedTime: netraExtra }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        session?: { mode: "EXAM" | "STUDY"; durationSec: number; elapsedSec: number };
+        questions?: SafeQuestion[];
+      };
+      if (!res.ok || !data.session || !data.questions?.length) {
+        setStartError(data.error ?? "Gagal memulai ujian. Silakan coba lagi.");
+        return;
+      }
+      const { session, questions: loaded } = data;
+      const ids = new Set(loaded.map((q) => q.id));
+      const restored = draft ? Object.entries(draft.answers).filter(([id]) => ids.has(id)) : [];
+
+      startedAtRef.current = Date.now() - session.elapsedSec * 1000;
+      nextAutoSubmitRef.current = 0;
+      setQuestions(loaded);
+      setMode(session.mode);
+      setTotalDurationSec(session.durationSec);
+      setRemainingSec(Math.max(0, session.durationSec - session.elapsedSec));
+      setAnswers(Object.fromEntries(restored));
+      setFlagged(new Set((draft?.flagged ?? []).filter((id) => ids.has(id))));
+      setCrossed(draft?.crossed ?? {});
+      setCurrentIdx(draft ? Math.min(loaded.length - 1, Math.max(0, draft.currentIdx)) : 0);
+      setRevealedStudy({});
+      setPhase("exam");
+    } catch {
+      setStartError("Koneksi terputus. Periksa internet lalu coba lagi.");
+    } finally {
+      setStarting(false);
+    }
   };
 
   const revealStudyAnswer = async (questionId: string) => {
@@ -561,22 +591,6 @@ export function CatExamRoom({
     } finally {
       setCheckingStudy(false);
     }
-  };
-
-  const resumeDraft = () => {
-    if (!hasDraft) return;
-    startedAtRef.current = hasDraft.startedAt;
-    setMode(hasDraft.mode);
-    setJalur(hasDraft.jalur);
-    setUserName(hasDraft.userName);
-    setInstansiSlug(hasDraft.instansiSlug);
-    setTotalDurationSec(hasDraft.durationSecTotal);
-    setRemainingSec(Math.max(1, hasDraft.durationSecTotal - Math.floor((Date.now() - hasDraft.startedAt) / 1000)));
-    setCurrentIdx(Math.min(questions.length - 1, hasDraft.currentIdx));
-    setAnswers(hasDraft.answers);
-    setFlagged(new Set(hasDraft.flagged));
-    setCrossed(hasDraft.crossed);
-    setPhase("exam");
   };
 
   const answeredCount = useMemo(
@@ -610,20 +624,23 @@ export function CatExamRoom({
 
   /* -------------------- PHASE 1: LOBBY (STANDALONE BRIEFING & KONFIRMASI) -------------------- */
   if (phase === "lobby") {
-    const effectiveDuration = !isSkb && netraExtra ? 130 : pkg.durationMinutes;
-    const maxScore = questions.length * 5;
-    const avgSecPerQ = questions.length > 0 ? Math.round((effectiveDuration * 60) / questions.length) : 0;
+    const effectiveDuration = !isSkb && netraExtra ? extendedDurationMinutes(pkg.durationMinutes) : pkg.durationMinutes;
+    const draftAnswered = draft ? Object.values(draft.answers).filter((a) => a.selected).length : 0;
+    const timeIsUp = activeSession !== null && activeSession.remainingSec <= 0;
+    const startLabel = timeIsUp ? "Kumpulkan Jawaban" : activeSession ? "Lanjutkan Ujian" : "Mulai Simulasi CAT Sekarang";
+    const maxScore = outline.length * 5;
+    const avgSecPerQ = outline.length > 0 ? Math.round((effectiveDuration * 60) / outline.length) : 0;
     const jalurMeta = JALUR_META[jalur];
     const selectedInstansi = instansiOptions.find((i) => i.slug === instansiSlug);
 
-    const twkCount = questions.filter((q) => q.category === "TWK").length;
-    const tiuCount = questions.filter((q) => q.category === "TIU").length;
-    const tkpCount = questions.filter((q) => q.category === "TKP").length;
-    const totalQ = Math.max(1, questions.length);
+    const twkCount = outline.filter((q) => q.category === "TWK").length;
+    const tiuCount = outline.filter((q) => q.category === "TIU").length;
+    const tkpCount = outline.filter((q) => q.category === "TKP").length;
+    const totalQ = Math.max(1, outline.length);
 
     const skbTopicMap = new Map<string, number>();
     if (isSkb) {
-      for (const q of questions) {
+      for (const q of outline) {
         const key = q.subTopic || q.category || "Umum";
         skbTopicMap.set(key, (skbTopicMap.get(key) ?? 0) + 1);
       }
@@ -726,26 +743,30 @@ export function CatExamRoom({
 
         <div className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
           {/* Banner Lanjutkan Sesi jika ada draft tersimpan */}
-          {hasDraft && (
+          {activeSession && (
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/90 px-5 py-3.5 text-[13.5px] text-amber-950 shadow-2xs">
               <div className="flex items-center gap-3">
                 <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
                   <RotateCcw aria-hidden className="size-4" />
                 </span>
                 <div>
-                  <p className="font-semibold text-amber-950">Sesi ujian sebelumnya masih tersimpan</p>
+                  <p className="font-semibold text-amber-950">{timeIsUp ? "Waktu ujian sudah habis" : "Ujianmu masih berjalan"}</p>
                   <p className="text-[12.5px] text-amber-800">
-                    {Object.values(hasDraft.answers).filter((a) => a.selected).length} dari {questions.length} soal sudah terjawab. Kamu bisa langsung melanjutkan tanpa mengulang dari awal.
+                    {draftAnswered} dari {outline.length} soal terjawab di perangkat ini.{" "}
+                    {timeIsUp
+                      ? "Kumpulkan sekarang supaya skor dan pembahasannya tersimpan."
+                      : `Sisa waktu saat halaman dibuka: ${fmtClock(activeSession.remainingSec)}. Waktu terus berjalan walau halaman ditutup.`}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
-                onClick={resumeDraft}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-amber-900 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-amber-800"
+                onClick={() => void beginExam()}
+                disabled={starting}
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-amber-900 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-amber-800 disabled:opacity-60"
               >
                 <Play aria-hidden className="size-3.5 fill-current" />
-                Lanjutkan Ujian
+                {startLabel}
               </button>
             </div>
           )}
@@ -789,7 +810,7 @@ export function CatExamRoom({
                       Jumlah Soal
                     </dt>
                     <dd className="mt-1 text-[20px] font-bold tracking-[-0.02em] text-ink tabular-nums">
-                      {questions.length} <span className="text-[12.5px] font-medium text-slate-500">butir</span>
+                      {outline.length} <span className="text-[12.5px] font-medium text-slate-500">butir</span>
                     </dd>
                   </div>
                   <div className="px-5 py-4">
@@ -903,6 +924,7 @@ export function CatExamRoom({
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <button
                     type="button"
+                    disabled={activeSession !== null}
                     onClick={() => setMode("EXAM")}
                     className={`group relative rounded-2xl border p-4 text-left transition-all ${
                       mode === "EXAM"
@@ -921,13 +943,14 @@ export function CatExamRoom({
                       </span>
                     </div>
                     <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">
-                      Simulasi ketat seperti hari-H tanpa bocoran kunci jawaban. Percobaan pertama tercatat di{" "}
+                      Simulasi ketat seperti hari-H tanpa bocoran kunci jawaban. Skormu tercatat di{" "}
                       <strong className="font-semibold text-ink">Leaderboard Simulasi Tie-Breaker</strong>.
                     </p>
                   </button>
 
                   <button
                     type="button"
+                    disabled={activeSession !== null}
                     onClick={() => setMode("STUDY")}
                     className={`group relative rounded-2xl border p-4 text-left transition-all ${
                       mode === "STUDY"
@@ -950,6 +973,12 @@ export function CatExamRoom({
                     </p>
                   </button>
                 </div>
+                <p className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-amber-900">
+                  <AlertTriangle aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+                  <span>
+                    Paket ini hanya bisa dikerjakan <strong className="font-semibold">1 kali</strong>, apa pun modenya. Jika memilih Mode Belajar, kamu tidak bisa mengulangnya di Mode Simulasi Ketat dan skormu tidak masuk peringkat.
+                  </span>
+                </p>
               </section>
 
               {/* 4. Tata Tertib & Pintasan Keyboard */}
@@ -1080,7 +1109,7 @@ export function CatExamRoom({
                     </div>
                   </div>
 
-                  {!isSkb && (
+                  {!isSkb && !activeSession && (
                     <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200/75 bg-[#FAFAFB] p-3 text-[12px] leading-snug text-slate-600 transition-colors hover:border-slate-300">
                       <input
                         type="checkbox"
@@ -1089,7 +1118,7 @@ export function CatExamRoom({
                         className="mt-0.5 size-4 shrink-0 accent-[#DC2626]"
                       />
                       <span>
-                        Aktifkan durasi aksesibilitas <strong className="font-semibold text-ink">130 menit</strong> (khusus disabilitas sensorik netra · KepmenPANRB 674/2026)
+                        Aktifkan durasi aksesibilitas <strong className="font-semibold text-ink">{extendedDurationMinutes(pkg.durationMinutes)} menit</strong> (khusus disabilitas sensorik netra · KepmenPANRB 674/2026)
                       </span>
                     </label>
                   )}
@@ -1106,7 +1135,7 @@ export function CatExamRoom({
                   <div className="flex items-center justify-between gap-2">
                     <dt className="text-slate-500">Total soal &amp; waktu</dt>
                     <dd className="font-semibold text-ink tabular-nums">
-                      {questions.length} soal · {effectiveDuration} menit
+                      {outline.length} soal · {effectiveDuration} menit
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
@@ -1120,15 +1149,21 @@ export function CatExamRoom({
                 {/* Tombol Mulai Utama */}
                 <button
                   type="button"
-                  onClick={startFresh}
-                  className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-[14.5px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
+                  onClick={() => void beginExam()}
+                  disabled={starting}
+                  className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-[14.5px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] active:scale-[0.99] disabled:opacity-60"
                 >
                   <Play aria-hidden className="size-4 fill-current" />
-                  <span>Mulai Simulasi CAT Sekarang</span>
+                  <span>{starting ? "Menyiapkan soal…" : startLabel}</span>
                 </button>
                 <p className="mt-2.5 text-center text-[11.5px] text-slate-400">
-                  Waktu ujian langsung berjalan begitu tombol ditekan.
+                  {activeSession ? "Waktu mengikuti jam mulai yang tercatat di server." : "Waktu langsung berjalan begitu tombol ditekan, dan tetap berjalan walau halaman ditutup."}
                 </p>
+                {startError && (
+                  <p role="alert" className="mt-2.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-center text-[12.5px] text-[#B91C1C]">
+                    {startError}
+                  </p>
+                )}
               </div>
             </aside>
           </div>

@@ -1,9 +1,8 @@
-import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/cache/store";
-import { readRuntimeStore, writeRuntimeStore } from "@/lib/tryout/runtime";
+import { addQuestionReport } from "@/lib/tryout/growth";
 
 const ReportSchema = z.object({
   questionId: z.string().min(1),
@@ -30,14 +29,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Laporan tidak valid." }, { status: 400 });
   }
 
-  const runtime = await readRuntimeStore();
-  runtime.reports.unshift({
-    id: `rep-${crypto.randomBytes(4).toString("hex")}`,
-    questionId: parsed.data.questionId,
-    reason: `[${user.email}] ${parsed.data.reason}`,
-    createdAt: new Date().toISOString(),
-    resolved: false,
-  });
-  await writeRuntimeStore(runtime);
+  await addQuestionReport(parsed.data.questionId, `[${user.email}] ${parsed.data.reason}`);
   return NextResponse.json({ ok: true }, { status: 201 });
 }

@@ -394,11 +394,11 @@ export function AuthForm({
                       id="auth-password"
                       type={showPassword ? "text" : "password"}
                       required
-                      minLength={isRegister ? 6 : 1}
+                      minLength={isRegister ? 8 : 1}
                       autoComplete={isRegister ? "new-password" : "current-password"}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder={isRegister ? "Minimal 6 karakter" : "Masukkan kata sandi"}
+                      placeholder={isRegister ? "Minimal 8 karakter" : "Masukkan kata sandi"}
                       className="h-11 w-full rounded-xl border border-slate-200/90 bg-[#F8F9FB] pl-3.5 pr-11 text-[14px] text-ink placeholder:text-slate-400 transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
                     />
                     <button

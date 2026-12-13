@@ -35,7 +35,11 @@ DATABASE_URL=postgresql://portalcpns:GANTI_PASSWORD_KUAT@127.0.0.1:5432/portalcp
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 
-PAYMENT_PROVIDER=sandbox
+# Pembayaran: kosongkan PAYMENT_PROVIDER agar BorderPay aktif begitu key terisi
+PAYMENT_PROVIDER=
+BORDERPAY_API_KEY=<bp_live_...>
+BORDERPAY_WEBHOOK_TOKEN=<token webhook dari dashboard BorderPay>
+BORDERPAY_WEBHOOK_SECRET=<bila tersedia>
 ```
 
 Dorong skema database & seed data awal + akun staf:
@@ -95,7 +99,11 @@ sudo systemctl reload caddy
 
 Workflow `.github/workflows/deploy-vps.yml` sudah aktif otomatis setiap `git push origin main`:
 1. Menjalankan `pnpm install`, `next typegen`, `pnpm lint`, dan `pnpm test`.
-2. SSH ke VPS, `git pull`, otomatis menjalankan `pnpm db:push --force` bila `DATABASE_URL` aktif, `pnpm sync`, `pnpm build`, dan restart PM2 tanpa downtime aset statis.
+2. SSH ke VPS, `git pull`, `pnpm db:ensure` bila `DATABASE_URL` aktif, `pnpm sync`, lalu `scripts/deploy-build.sh`.
+
+`db:ensure` hanya menambah kolom/tabel dan menghentikan deploy bila skema masih tertinggal. Untuk perubahan skema lain, cadangkan database lalu jalankan `pnpm db:push` manual dan baca perubahannya sebelum menyetujui.
+
+`deploy-build.sh` membangun ke `.next-build` sementara situs lama tetap jalan, menukarnya, lalu kembali ke build lama bila versi baru tidak merespons. Bila RAM tersedia di bawah 2 GB (ubah lewat `MIN_BUILD_MB`), situs dimatikan dulu selama build.
 
 Pastikan 3 secrets ini terpasang di **GitHub → Settings → Secrets and variables → Actions**:
 - `VPS_HOST`
@@ -127,5 +135,5 @@ Pastikan 3 secrets ini terpasang di **GitHub → Settings → Secrets and variab
    ```env
    NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<nilai-content>
    ```
-3. Rebuild & restart (`pnpm build && pm2 restart formasi --update-env`), lalu klik **Verify** di Google Search Console.
+3. Rebuild & restart (`bash scripts/deploy-build.sh`), lalu klik **Verify** di Google Search Console.
 4. Masuk ke menu **Sitemaps**, submit: `https://portalcpns.com/sitemap.xml`.

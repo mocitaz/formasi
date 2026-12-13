@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
+  // Deploy membangun ke folder terpisah lalu menukarnya, supaya situs tetap hidup selama build
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   images: {
     formats: ["image/webp"],
@@ -22,6 +24,11 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
+      },
+      {
+        // Indeks pencarian boleh dimuat Googlebot untuk merender /cari, tapi jangan muncul di hasil pencarian
+        source: "/data/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
       {
         // Browser caching jangka panjang untuk aset statis gambar & ikon

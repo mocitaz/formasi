@@ -12,7 +12,7 @@ import { toCard } from "@/lib/card";
 import { formasiForLokasi, getDataset, groupCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { prettyJabatan } from "@/lib/normalize";
-import { SELEKSI_LABEL } from "@/lib/site";
+import { SEO_LABEL } from "@/lib/site";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -31,8 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const l = ds.lokasiBySlug.get(slug);
   if (!l) return { title: "Lokasi tidak ditemukan" };
   return {
-    title: `Formasi ${SELEKSI_LABEL} di ${judul(l)}: ${num(l.totalFormasi)} formasi, ${num(l.totalKuota)} kuota`,
-    description: `Daftar formasi ${SELEKSI_LABEL} dengan lokasi ${judul(l)}. Data SSCASN BKN diperbarui tiap jam.`,
+    title: `Formasi ${SEO_LABEL} di ${judul(l)}: ${num(l.totalFormasi)} formasi, ${num(l.totalKuota)} kuota`,
+    description: `Daftar formasi ${SEO_LABEL} dengan lokasi ${judul(l)}. Data SSCASN BKN diperbarui tiap jam.`,
     alternates: { canonical: `/lokasi/${l.slug}` },
   };
 }

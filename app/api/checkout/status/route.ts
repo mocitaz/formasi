@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import { activePaymentProvider, getBorderPayPaymentStatus } from "@/lib/payment/adapter";
-import { readRuntimeStore, updateOrderStatus } from "@/lib/tryout/runtime";
+import { findOrderByCode, updateOrderStatus } from "@/lib/tryout/orders";
 
 export const dynamic = "force-dynamic";
 
@@ -17,8 +17,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Parameter orderCode wajib diisi." }, { status: 400 });
   }
 
-  const runtime = await readRuntimeStore();
-  const target = runtime.orders.find((o) => o.orderCode === orderCode);
+  const target = await findOrderByCode(orderCode);
   if (!target) {
     return NextResponse.json({ error: "Order tidak ditemukan." }, { status: 404 });
   }

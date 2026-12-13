@@ -1,13 +1,15 @@
 import { desc, eq, gt } from "drizzle-orm";
 import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
-import { readRuntimeStore, type AttemptRecord, type ManagedUser } from "@/lib/tryout/runtime";
+import { TIER_RANK, tierDurationDays } from "@/lib/tryout/access";
+import { countAttemptsByEmail } from "@/lib/tryout/attempts";
+import { readRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
 
 /**
  * Mengambil daftar user untuk Admin Console:
  * - Jika DATABASE_URL (PostgreSQL) aktif: membaca 100% user nyata dari tabel `users` + tier aktif dari `subscriptions`.
  * - Jika mode lokal tanpa DB: fallback ke `.data/tryout-runtime.json`.
  */
-export async function listManagedUsers(attempts?: AttemptRecord[]): Promise<Omit<ManagedUser, "passwordHash">[]> {
+export async function listManagedUsers(): Promise<Omit<ManagedUser, "passwordHash">[]> {
   if (!isDbConfigured()) {
     const runtime = await readRuntimeStore();
     return runtime.users.map(({ passwordHash: _ph, ...u }) => {
@@ -18,32 +20,19 @@ export async function listManagedUsers(attempts?: AttemptRecord[]): Promise<Omit
 
   await ensureUserStatusColumn();
   const db = getDb();
-  const [rows, activeSubs, runtime] = await Promise.all([
+  const [rows, activeSubs, attemptCountByEmail] = await Promise.all([
     db.select().from(schema.users).orderBy(desc(schema.users.createdAt)),
     db
       .select({ userId: schema.userEntitlements.userId, tier: schema.userEntitlements.tier, expiresAt: schema.userEntitlements.expiresAt })
       .from(schema.userEntitlements)
       .where(gt(schema.userEntitlements.expiresAt, new Date())),
-    attempts ? Promise.resolve(null) : readRuntimeStore(),
+    countAttemptsByEmail(),
   ]);
 
-  const allAttempts = attempts ?? runtime?.attempts ?? [];
-  const attemptCountByEmail = new Map<string, number>();
-  for (const a of allAttempts) {
-    const em = a.userEmail.toLowerCase();
-    attemptCountByEmail.set(em, (attemptCountByEmail.get(em) ?? 0) + 1);
-  }
-
-  const tierRank: Record<ManagedUser["activeTier"], number> = {
-    FREE: 0,
-    ECERAN: 1,
-    SKD_INTENSIF: 2,
-    ALL_ACCESS: 3,
-  };
   const tierByUserId = new Map<string, ManagedUser["activeTier"]>();
   for (const s of activeSubs) {
     const prev = tierByUserId.get(s.userId) ?? "FREE";
-    if (tierRank[s.tier] > tierRank[prev]) {
+    if (TIER_RANK[s.tier] > TIER_RANK[prev]) {
       tierByUserId.set(s.userId, s.tier);
     }
   }
@@ -76,7 +65,7 @@ export async function setPgUserTier(userId: string, tier: ManagedUser["activeTie
   const db = getDb();
   await db.delete(schema.userEntitlements).where(eq(schema.userEntitlements.userId, userId));
   if (tier !== "FREE") {
-    const days = tier === "ALL_ACCESS" ? 365 : tier === "SKD_INTENSIF" ? 180 : 30;
+    const days = await tierDurationDays(tier);
     const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
     await db.insert(schema.userEntitlements).values({
       userId,

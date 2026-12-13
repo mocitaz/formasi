@@ -83,6 +83,7 @@ export async function PATCH(req: Request) {
       ...(profilePatch.jenjang !== undefined ? { jenjang: profilePatch.jenjang } : {}),
       ...(profilePatch.prodiSlug !== undefined ? { prodiSlug: profilePatch.prodiSlug } : {}),
       ...(profilePatch.prodiLabel !== undefined ? { prodiLabel: profilePatch.prodiLabel } : {}),
+      ...(profilePatch.targetFormasiId !== undefined ? { targetFormasiId: profilePatch.targetFormasiId } : {}),
       ...(profilePatch.targetInstansiSlug !== undefined ? { targetInstansiSlug: profilePatch.targetInstansiSlug } : {}),
       ...(profilePatch.targetInstansiNama !== undefined ? { targetInstansiNama: profilePatch.targetInstansiNama } : {}),
       passwordHash: nextHash,

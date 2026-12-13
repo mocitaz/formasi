@@ -19,15 +19,16 @@ import {
 import { PageBanner } from "@/components/PageBanner";
 import { UserAvatar } from "@/components/UserAvatar";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
-import { getCurrentUser, hasPaidAccess } from "@/lib/auth/session";
-import { SELEKSI_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { getCurrentUser } from "@/lib/auth/session";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
-import { getLeaderboard, readRuntimeStore } from "@/lib/tryout/runtime";
+import { getPackageAccess } from "@/lib/tryout/access";
+import { getPackageLeaderboard, listAttemptsForUser } from "@/lib/tryout/attempts";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Tryout & Simulasi CAT CPNS 2026 Gratis — SKD & SKB ${SELEKSI_LABEL}`,
+  title: `Tryout & Simulasi CAT CPNS 2026 Gratis: SKD & SKB`,
   description:
     "Simulasi Tryout CAT CPNS 2026 (SKD 110 soal 100 menit & SKB) mengacu PermenPANRB 18/2026 & KepmenPANRB 674/2026 lengkap dengan timer, pembahasan 5→1, diagnosis kelemahan, dan simulasi peringkat Tie-Breaker.",
   keywords: [
@@ -87,7 +88,7 @@ const SKD_RULES = [
 
 function getNextWeekendAkbarWindow() {
   const now = new Date();
-  const day = now.getDay(); // 0=Min, 6=Sab
+  const day = new Date(now.getTime() + 7 * 3600_000).getUTCDay(); // hari WIB: 0=Min, 6=Sab
   const isLiveNow = day === 6 || day === 0;
   const sat = new Date(now);
   if (day === 0) sat.setDate(now.getDate() - 1);
@@ -109,15 +110,17 @@ function getNextWeekendAkbarWindow() {
 }
 
 export default async function TryoutPage() {
-  const [store, runtime, user] = await Promise.all([readBankStore(), readRuntimeStore(), getCurrentUser()]);
-  const paidUser = hasPaidAccess(user);
-  const activePackages = store.packages.filter((p) => p.questionIds.length > 0 || p.status === "PUBLISHED");
+  const [store, user] = await Promise.all([readBankStore(), getCurrentUser()]);
+  const [canAccess, userAttempts] = await Promise.all([
+    getPackageAccess(user),
+    user ? listAttemptsForUser(user.email) : Promise.resolve([]),
+  ]);
+  const activePackages = store.packages.filter((p) => p.questionIds.length > 0 && p.status === "PUBLISHED");
   const starterPkg = activePackages.find((p) => p.isFree) ?? activePackages[0];
   const akbarPkg = activePackages.find((p) => p.slug === "skd-2026-akbar-nasional-1") ?? activePackages.find((p) => p.isScheduled) ?? starterPkg;
   const akbarSchedule = getNextWeekendAkbarWindow();
-  const topAkbar = starterPkg
-    ? getLeaderboard(runtime.attempts, starterPkg.id, null, runtime.users).slice(0, 5)
-    : [];
+  const leaderboardPkg = akbarPkg ?? starterPkg;
+  const topAkbar = leaderboardPkg ? await getPackageLeaderboard(leaderboardPkg.id, 5) : [];
 
   // Rekap progres pribadi user per paket tryout
   const userPkgStats = new Map<
@@ -125,9 +128,7 @@ export default async function TryoutPage() {
     { bestScore: number; count: number; passedAny: boolean; latestAttemptId: string }
   >();
   if (user) {
-    const emailLower = user.email.toLowerCase();
-    for (const a of runtime.attempts) {
-      if (a.userEmail.toLowerCase() !== emailLower) continue;
+    for (const a of userAttempts) {
       const cur = userPkgStats.get(a.packageSlug);
       if (!cur) {
         userPkgStats.set(a.packageSlug, {
@@ -152,7 +153,7 @@ export default async function TryoutPage() {
       "@type": "ListItem",
       position: idx + 1,
       item: {
-        "@type": "Course",
+        "@type": "Quiz",
         name: p.title,
         description: p.description,
         url: `${SITE_URL}/tryout/${p.slug}`,
@@ -512,7 +513,7 @@ export default async function TryoutPage() {
                       >
                         <CheckCircle2 aria-hidden className="size-3.5" /> Lihat Rapor
                       </Link>
-                    ) : !pkg.isFree && !paidUser ? (
+                    ) : !canAccess(pkg) && user ? (
                       <Link
                         href={`/tryout/${pkg.slug}`}
                         className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-red-50 px-3.5 text-[12.5px] font-semibold text-[#DC2626] transition-colors hover:bg-red-100"
@@ -635,7 +636,7 @@ export default async function TryoutPage() {
                       >
                         {String(row.rank).padStart(2, "0")}
                       </span>
-                      <UserAvatar name={row.userName} avatarUrl={row.userAvatarUrl} size="sm" tone="soft" />
+                      <UserAvatar name={row.userName} avatarUrl={null} size="sm" tone="soft" />
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-ink">{row.userName}</p>
                         <p className="truncate text-[11.5px] text-muted tabular-nums">

@@ -71,7 +71,9 @@ export default async function AdminPage() {
     adminEnabled: overrides.has(m.code) ? Boolean(overrides.get(m.code)) : true,
   }));
   const qualityFlags = detectQuestionQualityFlags(store.questions, runtime.attempts, runtime.reports);
-  const safeUsers = await listManagedUsers(runtime.attempts);
+  // EDITOR hanya mengelola bank soal: data peserta, order, dan voucher tidak ikut dikirim ke browser
+  const isAdmin = access.user.role === "ADMIN";
+  const safeUsers = isAdmin ? await listManagedUsers() : [];
   return (
     <AdminPanelClient
       mode={access.mode}
@@ -90,12 +92,12 @@ export default async function AdminPage() {
       paymentProvider={provider}
       paymentLiveMode={isBorderPayLiveKey()}
       initialUsers={safeUsers}
-      initialOrders={runtime.orders}
-      initialAttempts={runtime.attempts}
+      initialOrders={isAdmin ? runtime.orders : []}
+      initialAttempts={runtime.attempts.map((a) => ({ ...a, answers: {}, userEmail: isAdmin ? a.userEmail : "" }))}
       initialReportsCount={runtime.reports.filter((r) => !r.resolved).length}
-      initialVouchers={runtime.vouchers}
+      initialVouchers={isAdmin ? runtime.vouchers : []}
       initialAnnouncement={runtime.announcement}
-      initialAuditLogs={runtime.auditLogs}
+      initialAuditLogs={isAdmin ? runtime.auditLogs : []}
       initialReports={runtime.reports}
       qualityFlags={qualityFlags}
     />

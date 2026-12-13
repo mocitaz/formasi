@@ -16,6 +16,7 @@
     "verify": "tsx scripts/verify.ts",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
+    "db:ensure": "tsx scripts/ensure-schema.ts",
     "db:seed": "tsx scripts/seed-db.ts",
     "db:seed-staff": "tsx scripts/seed-staff.ts",
     "db:studio": "drizzle-kit studio",
@@ -35,7 +36,7 @@
     "qrcode": "^1.5.4",
     "react": "19.1.10",
     "react-dom": "19.1.10",
-    "zod": "^4.1.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",

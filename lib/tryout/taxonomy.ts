@@ -28,6 +28,25 @@ export type BankQuestion = {
   createdAt?: string;
 };
 
+export type SafeQuestion = Omit<BankQuestion, "options" | "explanation" | "quickTip" | "reference"> & {
+  options: Pick<QuestionOptionItem, "key" | "text" | "imageUrl">[];
+};
+
+/** Versi soal untuk ruang ujian: tanpa skor opsi, rationale, maupun pembahasan. */
+export function toSafeQuestion(q: BankQuestion): SafeQuestion {
+  return {
+    id: q.id,
+    examType: q.examType,
+    category: q.category,
+    subTopic: q.subTopic,
+    difficulty: q.difficulty,
+    stem: q.stem,
+    imageUrl: q.imageUrl ?? null,
+    status: q.status,
+    options: q.options.map((o) => ({ key: o.key, text: o.text, imageUrl: o.imageUrl ?? null })),
+  };
+}
+
 export type TryoutPackage = {
   id: string;
   slug: string;
@@ -51,6 +70,11 @@ export const SKD_COMPOSITION = {
   durationNormalMinutes: 100,
   durationNetraMinutes: 130,
 } as const;
+
+/** Tambahan waktu disabilitas netra mengikuti rasio resmi 130/100 menit, juga untuk paket mini. */
+export function extendedDurationMinutes(minutes: number): number {
+  return Math.round((minutes * SKD_COMPOSITION.durationNetraMinutes) / SKD_COMPOSITION.durationNormalMinutes);
+}
 
 export const SUBTOPICS_BY_CATEGORY: Record<QuestionCategory, string[]> = {
   TWK: ["Nasionalisme", "Integritas", "Bela Negara", "Pilar Negara", "Bahasa Negara"],

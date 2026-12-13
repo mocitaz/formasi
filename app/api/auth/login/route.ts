@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { createSession, verifyPassword } from "@/lib/auth/session";
-import { checkRateLimitAsync } from "@/lib/cache/store";
+import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { readRuntimeStore } from "@/lib/tryout/runtime";
 
@@ -32,6 +32,10 @@ export async function POST(req: Request) {
   }
 
   const { email, password } = parsed.data;
+  const ipLimit = await checkRateLimitAsync(`login-ip:${clientIp(req)}`, 60, 300);
+  if (!ipLimit.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak percobaan login dari jaringan ini. Tunggu 5 menit lagi." }, { status: 429 });
+  }
   const rl = await checkRateLimitAsync(`login:${email}`, 15, 300);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Terlalu banyak percobaan login. Tunggu 5 menit lagi." }, { status: 429 });

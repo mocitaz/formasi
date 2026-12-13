@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { checkRateLimitAsync } from "@/lib/cache/store";
+import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { isEmailConfigured, sendOtpEmail } from "@/lib/email/brevo";
 import { issueOtpCode } from "@/lib/email/otp";
@@ -24,6 +24,10 @@ export async function POST(req: Request) {
   }
 
   const { email, name, purpose } = parsed.data;
+  const ipLimit = await checkRateLimitAsync(`otp-ip:${clientIp(req)}`, 30, 900);
+  if (!ipLimit.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan kode OTP dari jaringan ini. Coba lagi nanti." }, { status: 429 });
+  }
   const rl = await checkRateLimitAsync(`otp:${purpose}:${email}`, 6, 900);
   if (!rl.allowed) {
     return NextResponse.json({ error: "Terlalu banyak permintaan kode OTP. Coba lagi beberapa menit lagi." }, { status: 429 });

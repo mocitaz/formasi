@@ -4,11 +4,11 @@ import { Calculator, FileCheck2, Play, ShieldCheck } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { SkbHubClient } from "@/components/SkbHubClient";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
-import { SELEKSI_LABEL, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `Panduan SKB CPNS 2026, Checklist Non-CAT & Kalkulator Nilai 40/60`,
-  description: `Persiapan SKB CAT & Non-CAT CPNS 2026 per instansi, daftar rumpun jabatan, serta kalkulator integrasi nilai akhir 40% SKD + 60% SKB untuk ${SELEKSI_LABEL}.`,
+  description: `Persiapan SKB CAT & Non-CAT CPNS 2026 per instansi, daftar rumpun jabatan, serta kalkulator integrasi nilai akhir 40% SKD + 60% SKB.`,
   keywords: ["SKB CPNS 2026", "kalkulator nilai SKD SKB", "bobot SKD SKB 40 60", "SKB Non-CAT CPNS 2026"],
   alternates: { canonical: "/skb" },
 };

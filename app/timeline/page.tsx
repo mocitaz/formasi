@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 export default async function TimelineRedirectPage({
   searchParams,
@@ -6,5 +6,5 @@ export default async function TimelineRedirectPage({
   searchParams: Promise<{ instansi?: string }>;
 }) {
   const { instansi } = await searchParams;
-  redirect(instansi ? `/informasi?instansi=${encodeURIComponent(instansi)}` : "/informasi");
+  permanentRedirect(instansi ? `/informasi?instansi=${encodeURIComponent(instansi)}` : "/informasi");
 }

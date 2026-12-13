@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { calculateVoucherDiscount } from "@/lib/tryout/analytics";
-import { readRuntimeStore } from "@/lib/tryout/runtime";
+import { getCurrentUser } from "@/lib/auth/session";
+import { checkRateLimitAsync } from "@/lib/cache/store";
+import { findVoucherByCode } from "@/lib/tryout/growth";
 
 const CheckSchema = z.object({
   code: z.string().trim().min(2).max(40),
@@ -9,12 +11,18 @@ const CheckSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
+  const rl = await checkRateLimitAsync(`voucher:${user.id}`, 20, 600);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: "Terlalu banyak percobaan kode voucher. Coba lagi nanti." }, { status: 429 });
+  }
+
   const body = await req.json().catch(() => null);
   const parsed = CheckSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Kode voucher tidak valid." }, { status: 400 });
 
-  const runtime = await readRuntimeStore();
-  const voucher = runtime.vouchers.find((v) => v.code.toUpperCase() === parsed.data.code.toUpperCase());
+  const voucher = await findVoucherByCode(parsed.data.code);
   if (!voucher) return NextResponse.json({ error: "Kode voucher tidak ditemukan." }, { status: 404 });
 
   const calc = calculateVoucherDiscount(voucher, parsed.data.amountIdr);
