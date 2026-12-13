@@ -11,9 +11,9 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Jadwal CPNS 2026 & Surat Edaran 23 Instansi (PDF)`,
+  title: "Jadwal CPNS 2026 & Surat Edaran 23 Instansi",
   description:
-    "Jadwal lengkap 27 tahapan seleksi CPNS 2026 (pendaftaran, SKD, SKB, hingga NIP), hitung mundur tanggal penting, rangkuman syarat khusus, bobot SKB, dan download PDF surat edaran 23 instansi.",
+    "Jadwal resmi 27 tahapan CPNS 2026 (pendaftaran, SKD, SKB hingga NIP), syarat khusus, bobot SKB, dan unduh PDF surat edaran 23 instansi.",
   keywords: [
     "jadwal CPNS 2026",
     "timeline CPNS 2026",

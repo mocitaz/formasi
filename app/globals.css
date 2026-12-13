@@ -225,3 +225,23 @@ li:last-child > .dir-row {
     font-size: 12px;
   }
 }
+
+@keyframes zoey-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+.zoey-float {
+  animation: zoey-float 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoey-float {
+    animation: none;
+  }
+}

@@ -15,14 +15,12 @@ import {
 import { SearchBox } from "@/components/SearchBox";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { CountUp } from "@/components/CountUp";
-import { JsonLd } from "@/components/ui";
 import trioImg from "@/public/hero/cpns-trio-cutout.webp";
 import { getDataset, getMeta, dataVersion } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
 import { wildcardSlug } from "@/lib/wildcard";
 import { titleCase } from "@/lib/normalize";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -84,21 +82,6 @@ export default async function Home() {
 
   return (
     <div className="bg-white">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: SITE_NAME,
-          alternateName: "portalcpns.com",
-          url: SITE_URL,
-          potentialAction: {
-            "@type": "SearchAction",
-            target: `${SITE_URL}/cari?q={search_term_string}`,
-            "query-input": "required name=search_term_string",
-          },
-        }}
-      />
-
       {/* 1. HERO FULL-BLEED MEMANJANG SELEBAR LAYAR ALA PORTAL CASN */}
       <section className="relative w-full overflow-hidden border-b border-line/70">
         {/* Latar mesh pastel full-width */}

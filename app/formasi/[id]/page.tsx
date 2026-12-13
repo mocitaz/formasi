@@ -36,12 +36,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const f = (await getDataset()).byId.get(id);
   if (!f) return { title: "Formasi tidak ditemukan" };
-  const title = `${prettyJabatan(f.jabatan.nama)} · ${f.instansi.nama}${f.lokasi.tipe === "unit" ? "" : ` · ${f.lokasi.nama}`} (${num(f.jumlah)} kuota)`;
+  const jab = prettyJabatan(f.jabatan.nama);
+  const instShort = f.instansi.singkatan || f.instansi.nama;
+  const rawTitle = `${jab} · ${instShort}`;
+  const title = rawTitle.length > 48 ? `${rawTitle.slice(0, 45).trimEnd()}…` : rawTitle;
+  const rawDesc = `Formasi ${SEO_LABEL} ${jab} di ${instShort} (${num(f.jumlah)} kuota, ${f.lokasi.nama})${
+    f.prodi.length ? `, ${f.prodi.length} prodi` : ""
+  }. Cek syarat & dokumen SSCASN BKN.`;
+  const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trimEnd()}…` : rawDesc;
   return {
     title,
-    description: `Formasi ${SEO_LABEL} ${f.jabatan.nama} di ${f.instansi.nama}, ${f.lokasi.nama}: ${num(f.jumlah)} kuota, jenis ${f.jenisFormasi}${
-      f.prodi.length ? `, menerima ${f.prodi.length} prodi` : ""
-    }. Data SSCASN BKN.`,
+    description,
     alternates: { canonical: `/formasi/${f.id}` },
   };
 }

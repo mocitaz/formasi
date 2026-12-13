@@ -1,0 +1,790 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Maximize2, Minimize2, RotateCcw, Square, X } from "lucide-react";
+
+type LinkCard = {
+  title: string;
+  subtitle: string;
+  href: string;
+  badge?: string;
+  logo?: string | null;
+  singkatan?: string | null;
+};
+
+type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  links?: LinkCard[];
+  followups?: string[];
+  isError?: boolean;
+};
+
+const STORAGE_KEY = "portalcpns:chat:v1";
+
+function getQuickPrompts(pathname: string): string[] {
+  if (pathname.startsWith("/formasi/")) {
+    return [
+      "Ringkas syarat & dokumen wajib formasi ini",
+      "Cocokkan jurusan & usiaku dengan formasi ini",
+      "Bandingkan formasi ini dengan instansi lain",
+      "Kapan jadwal SKD & batas daftar SSCASN?",
+    ];
+  }
+  if (pathname.startsWith("/instansi/")) {
+    return [
+      "Apa syarat khusus di surat edaran instansi ini?",
+      "Berapa IPK minimal & syarat fisiknya?",
+      "Tahapan SKB & bobot penilaian di instansi ini",
+      "Bandingkan passing grade SKD 2026",
+    ];
+  }
+  if (pathname.startsWith("/sanggah")) {
+    return [
+      "Kapan jadwal masa sanggah CPNS 2026?",
+      "Kesalahan apa yang bisa & tidak bisa disanggah?",
+      "Tips menyusun kalimat sanggah administrasi",
+      "Syarat swafoto & pasfoto SSCASN",
+    ];
+  }
+  return [
+    "Formasi S-1 Informatika apa saja?",
+    "Syarat khusus Kemenhut & BPS di surat edaran",
+    "Bandingkan Pranata Komputer BPS vs Kemenimipas",
+    "Bandingkan passing grade SKD 2026",
+  ];
+}
+
+function renderInline(text: string): ReactNode[] {
+  const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
+  const parts = text.split(tokenRegex);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-[#0F172A]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded-md bg-[#EEF2F6] px-1.5 py-0.5 font-mono text-[11.5px] text-[#0F172A]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      const isInternal = href.startsWith("/");
+      if (isInternal) {
+        return (
+          <Link
+            key={idx}
+            href={href}
+            className="font-medium text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2 hover:decoration-[#2563EB]"
+          >
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a
+          key={idx}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2 hover:decoration-[#2563EB]"
+        >
+          {label}
+        </a>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
+function parseTableRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
+}
+
+function isTableSeparator(line: string): boolean {
+  const t = line.trim();
+  return /^\|?[\s:-]+\|[\s|:-]+$/.test(t);
+}
+
+/** Renderer Markdown ringan & rapi: mendukung tabel, heading, daftar angka/bullet, bold, code, dan link. */
+function RichMarkdown({ text }: { text: string }) {
+  const lines = text.split("\n");
+  const blocks: ReactNode[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const raw = lines[i];
+    const trimmed = raw.trim();
+
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    // Markdown Table
+    if (trimmed.includes("|") && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const headers = parseTableRow(trimmed);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().includes("|") && !isTableSeparator(lines[i])) {
+        rows.push(parseTableRow(lines[i]));
+        i += 1;
+      }
+      blocks.push(
+        <div
+          key={`tbl-${i}`}
+          className="my-2 overflow-x-auto rounded-xl border border-[#E5E7EB] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+        >
+          <table className="w-full border-collapse text-left text-[11.5px]">
+            <thead>
+              <tr className="border-b border-[#EEF2F6] bg-[#F8FAFC]">
+                {headers.map((h, hi) => (
+                  <th
+                    key={hi}
+                    className="whitespace-nowrap px-2.5 py-2 font-semibold text-[#334155]"
+                  >
+                    {renderInline(h)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#F1F5F9]">
+              {rows.map((row, ri) => (
+                <tr key={ri} className="hover:bg-[#FAFBFC]">
+                  {headers.map((_, ci) => (
+                    <td key={ci} className="px-2.5 py-1.5 align-top text-[#1E293B] tabular-nums">
+                      {renderInline(row[ci] ?? "")}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      );
+      continue;
+    }
+
+    // Heading (### / ##)
+    const headingMatch = /^#{1,4}\s+(.+)$/.exec(trimmed);
+    if (headingMatch) {
+      blocks.push(
+        <p key={`h-${i}`} className="pt-1 text-[13px] font-semibold tracking-[-0.01em] text-[#0F172A]">
+          {renderInline(headingMatch[1])}
+        </p>,
+      );
+      i += 1;
+      continue;
+    }
+
+    // Unordered list block
+    if (/^[-*•]\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^[-*•]\s+/, ""));
+        i += 1;
+      }
+      blocks.push(
+        <ul key={`ul-${i}`} className="space-y-1.5">
+          {items.map((item, idx) => (
+            <li key={idx} className="flex items-start gap-2">
+              <span aria-hidden className="mt-[7px] size-1.5 shrink-0 rounded-full bg-[#2563EB]/65" />
+              <span className="min-w-0 flex-1">{renderInline(item)}</span>
+            </li>
+          ))}
+        </ul>,
+      );
+      continue;
+    }
+
+    // Ordered list block
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const items: { num: string; text: string }[] = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        const m = /^(\d+)\.\s+(.+)$/.exec(lines[i].trim());
+        if (m) items.push({ num: m[1], text: m[2] });
+        i += 1;
+      }
+      blocks.push(
+        <ol key={`ol-${i}`} className="space-y-1.5">
+          {items.map((item, idx) => (
+            <li key={idx} className="flex items-start gap-2">
+              <span className="mt-[1px] shrink-0 text-[11.5px] font-semibold tabular-nums text-[#2563EB]">
+                {item.num}.
+              </span>
+              <span className="min-w-0 flex-1">{renderInline(item.text)}</span>
+            </li>
+          ))}
+        </ol>,
+      );
+      continue;
+    }
+
+    // Regular paragraph
+    blocks.push(
+      <p key={`p-${i}`} className="leading-[1.55]">
+        {renderInline(trimmed)}
+      </p>,
+    );
+    i += 1;
+  }
+
+  return <div className="space-y-2">{blocks}</div>;
+}
+
+function CardLogo({ logo, singkatan }: { logo?: string | null; singkatan?: string | null }) {
+  const [broken, setBroken] = useState(false);
+  if (logo && !broken) {
+    return (
+      <span className="inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F8FAFC] p-1 ring-1 ring-black/[0.05]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={logo}
+          alt=""
+          width={24}
+          height={24}
+          onError={() => setBroken(true)}
+          className="size-6 object-contain"
+        />
+      </span>
+    );
+  }
+  const initials = (singkatan || "CP").slice(0, 3).toUpperCase();
+  return (
+    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[10px] font-bold tracking-tight text-[#2563EB] ring-1 ring-[#2563EB]/10">
+      {initials}
+    </span>
+  );
+}
+
+export function CpnsChatWidget() {
+  const pathname = usePathname() || "/";
+  const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const quickPrompts = getQuickPrompts(pathname);
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as ChatMessage[];
+        if (Array.isArray(parsed)) setMessages(parsed.slice(-16));
+      }
+    } catch {
+      /* abaikan bila sessionStorage diblokir */
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-16)));
+    } catch {
+      /* abaikan */
+    }
+  }, [messages]);
+
+  useEffect(() => {
+    if (!open) return;
+    const el = scrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [open, messages, busy]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    const t = window.setTimeout(() => inputRef.current?.focus(), 80);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.clearTimeout(t);
+    };
+  }, [open]);
+
+  function stopGenerating() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setBusy(false);
+  }
+
+  async function copyReply(id: string, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1800);
+    } catch {
+      /* abaikan bila clipboard diblokir */
+    }
+  }
+
+  async function sendMessage(rawText: string) {
+    const text = rawText.trim();
+    if (!text || busy) return;
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    const userMsg: ChatMessage = {
+      id: `u-${Date.now()}`,
+      role: "user",
+      content: text,
+    };
+    const assistantId = `a-${Date.now() + 1}`;
+    const nextHistory = [...messages, userMsg];
+    setMessages([...nextHistory, { id: assistantId, role: "assistant", content: "" }]);
+    setInput("");
+    setBusy(true);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          pathname,
+          messages: nextHistory
+            .filter((m) => !m.isError && m.content.trim().length > 0)
+            .slice(-6)
+            .map((m) => ({ role: m.role, content: m.content })),
+        }),
+      });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (!res.ok || !contentType.includes("text/event-stream") || !res.body) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId
+              ? {
+                  ...m,
+                  content: data.error || "Layanan Zoey sedang sibuk sebentar. Coba kirim ulang ya!",
+                  isError: true,
+                }
+              : m,
+          ),
+        );
+        return;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let currentEvent = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        let idx: number;
+        while ((idx = buffer.indexOf("\n")) !== -1) {
+          const line = buffer.slice(0, idx).trim();
+          buffer = buffer.slice(idx + 1);
+
+          if (!line) {
+            currentEvent = "";
+            continue;
+          }
+          if (line.startsWith("event:")) {
+            currentEvent = line.slice(6).trim();
+            continue;
+          }
+          if (!line.startsWith("data:")) continue;
+          const rawJson = line.slice(5).trim();
+          if (!rawJson) continue;
+
+          try {
+            const payload = JSON.parse(rawJson) as {
+              text?: string;
+              links?: LinkCard[];
+              items?: string[];
+              message?: string;
+            };
+            if (currentEvent === "delta" && payload.text) {
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === assistantId ? { ...m, content: m.content + payload.text } : m,
+                ),
+              );
+            } else if (currentEvent === "links" && Array.isArray(payload.links)) {
+              setMessages((prev) =>
+                prev.map((m) => (m.id === assistantId ? { ...m, links: payload.links } : m)),
+              );
+            } else if (currentEvent === "followups" && Array.isArray(payload.items)) {
+              setMessages((prev) =>
+                prev.map((m) => (m.id === assistantId ? { ...m, followups: payload.items } : m)),
+              );
+            } else if (currentEvent === "error") {
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === assistantId
+                    ? {
+                        ...m,
+                        content: payload.message || "Gagal memproses balasan. Coba lagi ya!",
+                        isError: true,
+                      }
+                    : m,
+                ),
+              );
+            }
+          } catch {
+            /* abaikan potongan JSON */
+          }
+        }
+      }
+    } catch (err) {
+      if ((err as { name?: string })?.name === "AbortError") {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId && !m.content.trim()
+              ? { ...m, content: "Dihentikan." }
+              : m,
+          ),
+        );
+      } else {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId
+              ? {
+                  ...m,
+                  content: "Koneksi terputus. Pastikan internet aktif lalu coba kirim ulang.",
+                  isError: true,
+                }
+              : m,
+          ),
+        );
+      }
+    } finally {
+      abortRef.current = null;
+      setBusy(false);
+    }
+  }
+
+  function resetChat() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setBusy(false);
+    setMessages([]);
+    setInput("");
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* abaikan */
+    }
+  }
+
+  return (
+    <div className="no-print fixed bottom-4 right-4 z-40 flex flex-col items-end sm:bottom-5 sm:right-5">
+      {/* Popup Chat Clean Soft-White Muse-Style */}
+      {open && (
+        <section
+          role="dialog"
+          aria-label="Zoey — Asisten Portal CPNS 2026"
+          className={`relative mb-3 mt-8 flex flex-col rounded-[28px] border border-slate-200/80 bg-[#FAFBFD] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.22)] transition-[width,max-width,height] duration-200 ease-out ${
+            expanded
+              ? "h-[min(680px,calc(100dvh-132px))] w-[calc(100vw-28px)] max-w-[640px]"
+              : "h-[min(570px,calc(100dvh-148px))] w-[calc(100vw-28px)] max-w-[420px]"
+          }`}
+        >
+          {/* Muse-style Compact Top-Center Keyhole Badge */}
+          <div className="pointer-events-none absolute -top-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center">
+            <span className="relative z-10 inline-flex size-12 items-center justify-center rounded-full bg-[#FAFBFD] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.08)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/zoey-animated.webp?v=5"
+                alt="Zoey — Asisten Portal CPNS"
+                width={44}
+                height={44}
+                draggable={false}
+                className="size-[44px] select-none object-contain"
+              />
+            </span>
+            <span className="-mt-2 inline-flex items-center justify-center rounded-full bg-[#FAFBFD] px-4 pb-1.5 pt-2 text-[13.5px] font-semibold leading-none tracking-[-0.02em] text-[#0F172A] shadow-[0_8px_22px_-6px_rgba(15,23,42,0.12)]">
+              Zoey
+            </span>
+          </div>
+
+          {/* Minimal Top Action Bar */}
+          <header className="flex h-[54px] shrink-0 items-center justify-end gap-1 rounded-t-[28px] bg-[#FAFBFD] px-3 pt-1">
+            {messages.length > 0 && (
+              <button
+                type="button"
+                onClick={resetChat}
+                title="Mulai percakapan baru"
+                aria-label="Mulai percakapan baru"
+                className="inline-flex size-8 items-center justify-center rounded-full text-[#94A3B8] transition-colors hover:bg-slate-200/60 hover:text-[#0F172A]"
+              >
+                <RotateCcw aria-hidden className="size-3.5" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setExpanded((v) => !v)}
+              title={expanded ? "Perkecil tampilan chat" : "Perlebar tampilan chat"}
+              aria-label={expanded ? "Perkecil tampilan chat" : "Perlebar tampilan chat"}
+              className="hidden size-8 items-center justify-center rounded-full text-[#94A3B8] transition-colors hover:bg-slate-200/60 hover:text-[#0F172A] sm:inline-flex"
+            >
+              {expanded ? (
+                <Minimize2 aria-hidden className="size-3.5" />
+              ) : (
+                <Maximize2 aria-hidden className="size-3.5" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              title="Tutup chat"
+              aria-label="Tutup chat"
+              className="inline-flex size-8 items-center justify-center rounded-full text-[#94A3B8] transition-colors hover:bg-slate-200/60 hover:text-[#0F172A]"
+            >
+              <X aria-hidden className="size-4" />
+            </button>
+          </header>
+
+          {/* Body */}
+          <div ref={scrollRef} className="flex-1 overflow-y-auto bg-[#F5F7FB] px-4 pb-4 pt-3">
+            {messages.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center px-1 text-center">
+                <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0F172A]">
+                  Halo, saya Zoey
+                </h3>
+                <p className="mt-1.5 max-w-[300px] text-[12.5px] leading-relaxed text-[#64748B]">
+                  Asisten Portal CPNS 2026 untuk pencarian formasi, cek syarat administrasi, surat edaran instansi, dan jadwal resmi BKN.
+                </p>
+
+                <div className={`mt-5 grid w-full gap-2 ${expanded ? "grid-cols-2" : "grid-cols-1"}`}>
+                  {quickPrompts.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => void sendMessage(q)}
+                      className="group flex items-center justify-between gap-2 rounded-2xl border border-slate-200/75 bg-white px-3.5 py-2.5 text-left text-[12.5px] font-medium text-[#334155] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-px hover:border-[#2563EB]/30 hover:bg-[#F8FAFF] hover:text-[#0F172A]"
+                    >
+                      <span className="truncate">{q}</span>
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-3.5 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#2563EB]"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {messages.map((m) => {
+                  const isEmptyStreaming = m.role === "assistant" && !m.content && !m.isError;
+                  return (
+                    <div
+                      key={m.id}
+                      className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
+                    >
+                      {isEmptyStreaming ? (
+                        <div className="inline-flex items-center gap-1.5 rounded-[20px] rounded-bl-md border border-slate-200/70 bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                          <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70 [animation-delay:-0.2s]" />
+                          <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70 [animation-delay:-0.1s]" />
+                          <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70" />
+                        </div>
+                      ) : (
+                        <div
+                          className={`text-[13px] ${
+                            m.role === "user"
+                              ? "max-w-[82%] rounded-[20px] rounded-br-[6px] bg-[#2563EB] px-3.5 py-2.5 leading-relaxed text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.42)]"
+                              : m.isError
+                                ? "max-w-[94%] rounded-[20px] rounded-bl-[6px] border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 leading-relaxed text-[#991B1B]"
+                                : "max-w-[96%] rounded-[20px] rounded-bl-[6px] border border-slate-200/70 bg-white px-3.5 py-2.5 text-[#1E293B] shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)]"
+                          }`}
+                        >
+                          {m.role === "user" ? m.content : <RichMarkdown text={m.content} />}
+                        </div>
+                      )}
+
+                      {m.role === "assistant" && !m.isError && m.content.trim().length > 0 && !(busy && m.id === messages[messages.length - 1]?.id) && (
+                        <button
+                          type="button"
+                          onClick={() => void copyReply(m.id, m.content)}
+                          className="mt-1 inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[11px] font-medium text-[#94A3B8] transition-colors hover:bg-slate-200/50 hover:text-[#475569]"
+                        >
+                          {copiedId === m.id ? (
+                            <>
+                              <Check aria-hidden className="size-3 text-emerald-600" />
+                              <span className="text-emerald-700">Tersalin</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy aria-hidden className="size-3" />
+                              <span>Salin</span>
+                            </>
+                          )}
+                        </button>
+                      )}
+
+                      {m.links && m.links.length > 0 && (
+                        <div className="mt-2.5 w-full max-w-[98%]">
+                          <p className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                            Rekomendasi terkait
+                          </p>
+                          <div className={`grid gap-2 ${expanded ? "grid-cols-2" : "grid-cols-1"}`}>
+                            {m.links.map((card) => (
+                              <Link
+                                key={card.href}
+                                href={card.href}
+                                onClick={() => setOpen(false)}
+                                className="group flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-2.5 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)] transition-all hover:-translate-y-px hover:border-[#2563EB]/35 hover:bg-[#F8FAFF] hover:shadow-[0_8px_20px_-10px_rgba(37,99,235,0.28)]"
+                              >
+                                <CardLogo logo={card.logo} singkatan={card.singkatan} />
+                                <div className="min-w-0 flex-1">
+                                  <p className="truncate text-[12.5px] font-semibold text-[#0F172A] transition-colors group-hover:text-[#2563EB]">
+                                    {card.title}
+                                  </p>
+                                  <p className="truncate text-[11px] text-[#64748B]">{card.subtitle}</p>
+                                </div>
+                                <div className="flex shrink-0 items-center gap-1">
+                                  {card.badge && (
+                                    <span className="rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10.5px] font-semibold text-[#2563EB] tabular-nums">
+                                      {card.badge}
+                                    </span>
+                                  )}
+                                  <ArrowUpRight
+                                    aria-hidden
+                                    className="size-3.5 text-[#94A3B8] transition-colors group-hover:text-[#2563EB]"
+                                  />
+                                </div>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {m.role === "assistant" &&
+                        !busy &&
+                        m.id === messages[messages.length - 1]?.id &&
+                        m.followups &&
+                        m.followups.length > 0 && (
+                          <div className="mt-2.5 flex max-w-[98%] flex-wrap gap-1.5">
+                            {m.followups.map((q) => (
+                              <button
+                                key={q}
+                                type="button"
+                                onClick={() => void sendMessage(q)}
+                                className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#334155] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-[#2563EB]/35 hover:bg-[#EFF6FF]/60 hover:text-[#2563EB]"
+                              >
+                                <span>{q}</span>
+                                <ArrowUpRight aria-hidden className="size-3 shrink-0 opacity-60" />
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Input Bar */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void sendMessage(input);
+            }}
+            className="rounded-b-[28px] border-t border-slate-200/70 bg-[#FAFBFD] px-3 pb-2.5 pt-2.5"
+          >
+            <div className="flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white py-1.5 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all focus-within:border-[#2563EB]/45 focus-within:ring-2 focus-within:ring-[#2563EB]/12">
+              <input
+                ref={inputRef}
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                maxLength={500}
+                disabled={busy}
+                placeholder="Tanya Zoey soal formasi, syarat, atau jadwal…"
+                className="min-w-0 flex-1 bg-transparent text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none disabled:opacity-60"
+              />
+              {busy ? (
+                <button
+                  type="button"
+                  onClick={stopGenerating}
+                  title="Hentikan jawaban"
+                  aria-label="Hentikan jawaban"
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white transition-colors hover:bg-[#DC2626]"
+                >
+                  <Square aria-hidden className="size-3 fill-current" />
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={!input.trim()}
+                  aria-label="Kirim pesan"
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-[0_4px_12px_-3px_rgba(37,99,235,0.45)] transition-colors hover:bg-[#1D4ED8] disabled:bg-[#E2E8F0] disabled:text-[#94A3B8] disabled:shadow-none"
+                >
+                  <ArrowUp aria-hidden className="size-4" />
+                </button>
+              )}
+            </div>
+            <p className="mt-1.5 text-center text-[10.5px] text-[#94A3B8]">
+              Khusus CPNS 2026 · Verifikasi akhir tetap mengacu ke SSCASN BKN
+            </p>
+          </form>
+        </section>
+      )}
+
+      {/* Floating Mascot Launcher Button */}
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-label={open ? "Tutup chat Zoey" : "Tanya Zoey"}
+        aria-expanded={open}
+        className={`group relative inline-flex items-center justify-center transition-all duration-200 active:scale-95 ${
+          open
+            ? "size-12 rounded-full bg-white text-[#0F172A] shadow-[0_10px_26px_-6px_rgba(15,23,42,0.22)] hover:-translate-y-0.5"
+            : "size-15 bg-transparent hover:-translate-y-1 sm:size-[68px]"
+        }`}
+      >
+        {!open && (
+          <span className="pointer-events-none absolute right-[calc(100%+8px)] hidden whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#0F172A] opacity-0 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.18)] transition-opacity duration-150 group-hover:opacity-100 sm:inline-flex">
+            Tanya Zoey
+          </span>
+        )}
+        {open ? (
+          <X aria-hidden className="size-5 text-[#0F172A]" />
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src="/images/zoey-animated.webp?v=5"
+            alt="Zoey — Asisten Portal CPNS"
+            width={68}
+            height={68}
+            draggable={false}
+            className="zoey-float size-16 select-none object-contain drop-shadow-[0_10px_20px_rgba(15,23,42,0.22)] transition-transform duration-200 group-hover:scale-105 sm:size-[72px]"
+          />
+        )}
+      </button>
+    </div>
+  );
+}

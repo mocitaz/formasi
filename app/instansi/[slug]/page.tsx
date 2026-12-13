@@ -14,7 +14,7 @@ import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
-import { SEO_LABEL, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -30,14 +30,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const i = (await getDataset()).instansiBySlug.get(slug);
   if (!i) return { title: "Instansi tidak ditemukan" };
   const edaran = INSTANSI_EDARAN_LIST.find((e) => e.slug === i.slug);
-  const shortLabel = i.singkatan ? ` (${i.singkatan})` : "";
+  const instName = i.singkatan || i.nama;
+  const rawTitle = `Formasi CPNS 2026 ${instName} (${num(i.totalKuota)} Kuota)`;
+  const title = rawTitle.length > 48 ? `${rawTitle.slice(0, 45).trimEnd()}…` : rawTitle;
+  const rawDesc = `Rincian ${num(i.totalFormasi)} formasi (${num(i.totalKuota)} kuota) CPNS 2026 di ${i.nama}: ${num(i.jabatanCount)} jabatan, syarat khusus, ${
+    edaran ? "bobot SKB & PDF surat edaran resmi." : "dan data resmi SSCASN BKN."
+  }`;
+  const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trimEnd()}…` : rawDesc;
   return {
-    title: edaran
-      ? `Formasi & Syarat CPNS 2026 ${i.nama}${shortLabel}: ${num(i.totalKuota)} Kuota & PDF Edaran`
-      : `Formasi ${i.nama}${shortLabel} ${SEO_LABEL}: ${num(i.totalKuota)} Kuota, ${num(i.jabatanCount)} Jabatan`,
-    description: edaran
-      ? `Rincian ${num(i.totalFormasi)} formasi (${num(i.totalKuota)} kuota) CPNS 2026 di ${i.nama}${shortLabel}, ${num(i.jabatanCount)} jabatan, syarat khusus, bobot SKB, dan unduh PDF pengumuman No. ${edaran.nomorPengumuman}.`
-      : `Rincian formasi ${SEO_LABEL} di ${i.nama}: ${num(i.totalFormasi)} formasi, ${num(i.totalKuota)} kuota, ${num(i.jabatanCount)} jabatan.`,
+    title,
+    description,
     alternates: { canonical: `/instansi/${i.slug}` },
   };
 }

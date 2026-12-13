@@ -28,9 +28,9 @@ import { getPackageLeaderboard, listAttemptsForUser } from "@/lib/tryout/attempt
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Tryout & Simulasi CAT CPNS 2026 Gratis: SKD & SKB`,
+  title: "Tryout CAT CPNS 2026 Gratis (SKD & SKB)",
   description:
-    "Simulasi Tryout CAT CPNS 2026 (SKD 110 soal 100 menit & SKB) mengacu PermenPANRB 18/2026 & KepmenPANRB 674/2026 lengkap dengan timer, pembahasan 5→1, diagnosis kelemahan, dan simulasi peringkat Tie-Breaker.",
+    "Simulasi Tryout CAT CPNS 2026 gratis (SKD 110 soal 100 menit & SKB) lengkap timer resmi, pembahasan 5→1, dan analisis kelemahan.",
   keywords: [
     "tryout CPNS 2026",
     "simulasi CAT CPNS 2026",
