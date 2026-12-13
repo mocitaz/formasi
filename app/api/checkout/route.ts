@@ -3,7 +3,7 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
 import { activePaymentProvider, createBorderPayPayment } from "@/lib/payment/adapter";
 import { SITE_URL } from "@/lib/site";
-import { createSandboxOrder, readRuntimeStore, updateOrderStatus } from "@/lib/tryout/runtime";
+import { attachOrderPaymentData, createSandboxOrder, readRuntimeStore, updateOrderStatus } from "@/lib/tryout/runtime";
 
 const CreateOrderSchema = z.object({
   productId: z.string().min(1),
@@ -78,7 +78,20 @@ export async function POST(req: Request) {
           customerPhone: parsed.data.customerPhone ?? null,
           returnUrl,
         });
-        return NextResponse.json({ order, provider: "borderpay", payment }, { status: 201 });
+        const paymentData = {
+          payUrl: payment.payUrl,
+          qrString: payment.qrString,
+          vaNumber: payment.vaNumber,
+          vaBank: payment.vaBank,
+          checkoutUrl: payment.checkoutUrl,
+          expiresAt: payment.expiresAt,
+          customerPays: payment.customerPays,
+        };
+        await attachOrderPaymentData(order.id, paymentData);
+        return NextResponse.json(
+          { order: { ...order, paymentData }, provider: "borderpay", payment },
+          { status: 201 },
+        );
       } catch (err) {
         await updateOrderStatus(order.id, "CANCELLED");
         return NextResponse.json(

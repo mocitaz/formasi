@@ -9,6 +9,7 @@ const globalForDb = globalThis as unknown as {
   __formasiPg?: ReturnType<typeof postgres>;
   __formasiDb?: AppDb;
   __userStatusEnsured?: boolean;
+  __orderPaymentDataEnsured?: boolean;
 };
 
 export function isDbConfigured(): boolean {
@@ -38,6 +39,14 @@ export async function ensureUserStatusColumn(): Promise<void> {
   const db = getDb();
   await db.execute(sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'ACTIVE';`);
   globalForDb.__userStatusEnsured = true;
+}
+
+/** Memastikan kolom `app_orders.payment_data` tersedia di PostgreSQL production tanpa menunggu migrasi manual. */
+export async function ensureOrderPaymentDataColumn(): Promise<void> {
+  if (globalForDb.__orderPaymentDataEnsured || !isDbConfigured()) return;
+  const db = getDb();
+  await db.execute(sql`ALTER TABLE app_orders ADD COLUMN IF NOT EXISTS payment_data jsonb;`);
+  globalForDb.__orderPaymentDataEnsured = true;
 }
 
 export { schema };

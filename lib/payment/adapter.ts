@@ -253,12 +253,18 @@ export async function createBorderPayPayment(input: {
 
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) {
+    const nestedErr =
+      data.error && typeof data.error === "object"
+        ? (data.error as { message?: unknown }).message
+        : undefined;
     const msg =
-      typeof data.message === "string"
-        ? data.message
-        : typeof data.error === "string"
-          ? data.error
-          : `BorderPay gagal memproses transaksi (HTTP ${res.status}).`;
+      typeof nestedErr === "string"
+        ? nestedErr
+        : typeof data.message === "string"
+          ? data.message
+          : typeof data.error === "string"
+            ? data.error
+            : `BorderPay gagal memproses transaksi (HTTP ${res.status}).`;
     throw new Error(msg);
   }
 

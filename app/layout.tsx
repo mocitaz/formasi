@@ -5,7 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { SiteChrome } from "@/components/SiteChrome";
 import { JsonLd } from "@/components/ui";
-import { SITE_NAME, SITE_URL, SELEKSI_LABEL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} — Simulasi CAT, Jadwal & Formasi CPNS 2026`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: `Cari formasi ${SELEKSI_LABEL} per jurusan & instansi, pantau 27 tahapan jadwal CPNS 2026, unduh PDF surat edaran 23 instansi, dan latihan simulasi CAT SKD & SKB 2026 gratis di ${SITE_NAME}.`,
+  description: `Cari formasi CPNS 2026 per jurusan & instansi, pantau jadwal & surat edaran resmi, serta latihan simulasi CAT SKD & SKB gratis di ${SITE_NAME}.`,
   keywords: [
     "CPNS 2026",
     "formasi CPNS 2026",
@@ -52,7 +52,13 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    languages: {
+      "id-ID": "/",
+      "x-default": "/",
+    },
+  },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
     : {}),

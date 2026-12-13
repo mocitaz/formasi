@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import QRCode from "qrcode";
 import {
   ArrowLeft,
   Building2,
@@ -10,6 +11,7 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Download,
   ExternalLink,
   Loader2,
   Lock,
@@ -39,12 +41,14 @@ export function SandboxCheckoutClient({
   product,
   methods,
   paymentProvider = "sandbox",
+  initialOrder = null,
   initialOrderCode = null,
   defaultUser,
 }: {
   product: AdminProduct;
   methods: CheckoutPaymentOption[];
   paymentProvider?: PaymentProviderName;
+  initialOrder?: SandboxOrder | null;
   initialOrderCode?: string | null;
   defaultUser: { name: string; email: string; avatarUrl?: string | null } | null;
 }) {
@@ -67,10 +71,28 @@ export function SandboxCheckoutClient({
   const [appliedVoucher, setAppliedVoucher] = useState<{ code: string; discountIdr: number; finalIdr: number } | null>(null);
   const [voucherErr, setVoucherErr] = useState<string | null>(null);
 
-  const [order, setOrder] = useState<SandboxOrder | null>(null);
-  const [bpPayment, setBpPayment] = useState<BorderPayPaymentResult | null>(null);
+  const [order, setOrder] = useState<SandboxOrder | null>(initialOrder);
+  const [bpPayment, setBpPayment] = useState<BorderPayPaymentResult | null>(() => {
+    const pd = initialOrder?.paymentData;
+    if (!initialOrder || !pd) return null;
+    return {
+      referenceId: initialOrder.orderCode,
+      status: initialOrder.status.toLowerCase(),
+      amount: initialOrder.amountIdr,
+      customerPays: pd.customerPays ?? initialOrder.amountIdr,
+      fee: 0,
+      feeBorneBy: null,
+      payUrl: pd.payUrl ?? null,
+      qrString: pd.qrString ?? null,
+      vaNumber: pd.vaNumber ?? null,
+      vaBank: pd.vaBank ?? null,
+      checkoutUrl: pd.checkoutUrl ?? null,
+      expiresAt: pd.expiresAt ?? null,
+    };
+  });
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [initialSyncing, setInitialSyncing] = useState(Boolean(initialOrderCode));
+  const [initialSyncing, setInitialSyncing] = useState(Boolean(initialOrderCode && !initialOrder));
   const [checkingStatus, setCheckingStatus] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -100,6 +122,23 @@ export function SandboxCheckoutClient({
         const d = (await res.json()) as { order?: SandboxOrder };
         if (d.order) {
           setOrder(d.order);
+          if (d.order.paymentData) {
+            const pd = d.order.paymentData;
+            setBpPayment((prev) => ({
+              referenceId: d.order!.orderCode,
+              status: d.order!.status.toLowerCase(),
+              amount: d.order!.amountIdr,
+              customerPays: pd.customerPays ?? prev?.customerPays ?? d.order!.amountIdr,
+              fee: prev?.fee ?? 0,
+              feeBorneBy: prev?.feeBorneBy ?? null,
+              payUrl: pd.payUrl ?? prev?.payUrl ?? null,
+              qrString: pd.qrString ?? prev?.qrString ?? null,
+              vaNumber: pd.vaNumber ?? prev?.vaNumber ?? null,
+              vaBank: pd.vaBank ?? prev?.vaBank ?? null,
+              checkoutUrl: pd.checkoutUrl ?? prev?.checkoutUrl ?? null,
+              expiresAt: pd.expiresAt ?? prev?.expiresAt ?? null,
+            }));
+          }
           if (d.order.status === "PAID") {
             router.refresh();
           }
@@ -119,6 +158,29 @@ export function SandboxCheckoutClient({
       void syncOrderStatus(initialOrderCode, false);
     }
   }, [initialOrderCode, syncOrderStatus]);
+
+  useEffect(() => {
+    if (!bpPayment?.qrString) {
+      setQrDataUrl(null);
+      return;
+    }
+    let alive = true;
+    QRCode.toDataURL(bpPayment.qrString, {
+      width: 520,
+      margin: 2,
+      errorCorrectionLevel: "M",
+      color: { dark: "#0F172A", light: "#FFFFFF" },
+    })
+      .then((url) => {
+        if (alive) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (alive) setQrDataUrl(null);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [bpPayment?.qrString]);
 
   useEffect(() => {
     if (!isBorderPay || !order || order.status !== "PENDING") return;
@@ -195,6 +257,13 @@ export function SandboxCheckoutClient({
       setOrder(d.order);
       if (d.payment) {
         setBpPayment(d.payment as BorderPayPaymentResult);
+      }
+      if (d.order?.orderCode && typeof window !== "undefined") {
+        window.history.replaceState(
+          null,
+          "",
+          `/checkout/${encodeURIComponent(product.slug)}?order=${encodeURIComponent(d.order.orderCode)}`,
+        );
       }
       if (d.order?.status === "PAID") {
         router.refresh();
@@ -632,9 +701,28 @@ export function SandboxCheckoutClient({
                       <p className="mt-1 text-[28px] font-bold tracking-[-0.03em] text-ink tabular-nums">
                         Rp{num(bpPayment?.customerPays ?? order.amountIdr)}
                       </p>
-                      <p className="mx-auto mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-slate-500">
-                        Selesaikan pembayaran melalui halaman resmi BorderPay. Paket Anda otomatis aktif setelah terverifikasi.
-                      </p>
+
+                      {qrDataUrl ? (
+                        <div className="mx-auto mt-4 flex flex-col items-center">
+                          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-xs">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={qrDataUrl}
+                              alt={`QRIS Pembayaran ${order.orderCode}`}
+                              width={220}
+                              height={220}
+                              className="size-[200px] object-contain sm:size-[220px]"
+                            />
+                          </div>
+                          <p className="mx-auto mt-2.5 max-w-xs text-[12px] leading-relaxed text-slate-500">
+                            Scan langsung menggunakan BCA Mobile, Livin&apos;, BRImo, DANA, GoPay, OVO, atau ShopeePay.
+                          </p>
+                        </div>
+                      ) : (
+                        <p className="mx-auto mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-slate-500">
+                          Selesaikan pembayaran melalui halaman resmi BorderPay. Paket Anda otomatis aktif setelah terverifikasi.
+                        </p>
+                      )}
 
                       {bpPayment?.vaNumber && (
                         <div className="mx-auto mt-4 max-w-sm rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-left">
@@ -658,7 +746,16 @@ export function SandboxCheckoutClient({
                       )}
 
                       <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
-                        {payRedirectUrl && (
+                        {qrDataUrl ? (
+                          <a
+                            href={qrDataUrl}
+                            download={`QRIS-${order.orderCode}.png`}
+                            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                          >
+                            <Download aria-hidden className="size-4" />
+                            <span>Simpan QRIS</span>
+                          </a>
+                        ) : payRedirectUrl ? (
                           <a
                             href={payRedirectUrl}
                             target="_blank"
@@ -668,7 +765,7 @@ export function SandboxCheckoutClient({
                             <span>Lanjut Bayar Sekarang</span>
                             <ExternalLink aria-hidden className="size-4" />
                           </a>
-                        )}
+                        ) : null}
                         <button
                           type="button"
                           disabled={checkingStatus}
@@ -680,16 +777,39 @@ export function SandboxCheckoutClient({
                         </button>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOrder(null);
-                          setBpPayment(null);
-                        }}
-                        className="mt-4 text-[12px] font-medium text-slate-400 underline decoration-slate-300 underline-offset-4 hover:text-ink"
-                      >
-                        Ubah metode pembayaran
-                      </button>
+                      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px]">
+                        {qrDataUrl && payRedirectUrl && (
+                          <a
+                            href={payRedirectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-slate-500 hover:text-ink"
+                          >
+                            <span>Buka di halaman BorderPay</span>
+                            <ExternalLink aria-hidden className="size-3" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (order) {
+                              await fetch("/api/checkout", {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ orderId: order.id, status: "CANCELLED" }),
+                              }).catch(() => {});
+                            }
+                            if (typeof window !== "undefined") {
+                              window.history.replaceState(null, "", `/checkout/${encodeURIComponent(product.slug)}`);
+                            }
+                            setOrder(null);
+                            setBpPayment(null);
+                          }}
+                          className="font-medium text-slate-400 underline decoration-slate-300 underline-offset-4 hover:text-ink"
+                        >
+                          Batalkan &amp; ubah metode
+                        </button>
+                      </div>
                     </div>
 
                     <p className="text-center text-[11.5px] text-slate-400">

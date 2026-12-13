@@ -24,9 +24,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Browser caching jangka panjang untuk aset statis gambar & ikon
+        source: "/(images|brand|hero|logo)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         // Biarkan Next.js ISR meng-cache di VPS, tapi cegah CDN/edge (DNSCloud) menahan HTML lama
         // yang menunjuk ke hash CSS/JS build sebelumnya (penyebab 404 setelah deploy).
-        source: "/((?!_next/static|_next/image|logo|api|data|terbaru/feed\\.xml|icon\\.svg|favicon\\.ico).*)",
+        source: "/((?!_next/static|_next/image|logo|images|brand|hero|api|data|terbaru/feed\\.xml|icon\\.svg|favicon\\.ico|llms\\.txt).*)",
         headers: [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=0, must-revalidate" }],
       },
     ];
@@ -52,6 +57,9 @@ const nextConfig: NextConfig = {
         destination: "https://portalcpns.com/:path*",
         permanent: true,
       },
+      // Tangkap 148+ backlink domain lama di /mau-lulus-tes-cpns/ -> /tryout (301 permanen)
+      { source: "/mau-lulus-tes-cpns", destination: "/tryout", permanent: true },
+      { source: "/mau-lulus-tes-cpns/:path*", destination: "/tryout", permanent: true },
       { source: "/formasi", destination: "/cari", permanent: false },
       { source: "/pelamar", destination: "/statistik", permanent: false },
       { source: "/terbaru", destination: "/cari", permanent: true },

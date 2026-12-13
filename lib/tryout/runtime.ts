@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { and, desc, eq, gt, sql } from "drizzle-orm";
-import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensureOrderPaymentDataColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { sendOrderPaidEmail } from "@/lib/email/brevo";
 import {
   compareBknRank,
@@ -35,6 +35,16 @@ export type AttemptRecord = {
   submittedAt: string;
 };
 
+export type OrderPaymentData = {
+  payUrl?: string | null;
+  qrString?: string | null;
+  vaNumber?: string | null;
+  vaBank?: string | null;
+  checkoutUrl?: string | null;
+  expiresAt?: string | null;
+  customerPays?: number | null;
+};
+
 export type SandboxOrder = {
   id: string;
   orderCode: string;
@@ -45,6 +55,7 @@ export type SandboxOrder = {
   tier: "ECERAN" | "SKD_INTENSIF" | "ALL_ACCESS";
   amountIdr: number;
   paymentMethod: string;
+  paymentData?: OrderPaymentData | null;
   status: "PENDING" | "PAID" | "EXPIRED" | "CANCELLED";
   createdAt: string;
   paidAt: string | null;
@@ -372,6 +383,7 @@ function seedRuntime(): RuntimeStore {
 
 export async function readRuntimeStore(): Promise<RuntimeStore> {
   if (isDbConfigured()) {
+    await ensureOrderPaymentDataColumn();
     const db = getDb();
     const def = seedRuntime();
     try {
@@ -418,6 +430,7 @@ export async function readRuntimeStore(): Promise<RuntimeStore> {
           tier: o.tier,
           amountIdr: o.amountIdr,
           paymentMethod: o.paymentMethod,
+          paymentData: (o.paymentData as OrderPaymentData | null) ?? null,
           status: o.status,
           createdAt: o.createdAt.toISOString(),
           paidAt: o.paidAt ? o.paidAt.toISOString() : null,
@@ -830,6 +843,27 @@ export async function createSandboxOrder(input: {
   runtime.orders.unshift(order);
   await writeRuntimeStore(runtime);
   return order;
+}
+
+export async function attachOrderPaymentData(
+  orderId: string,
+  paymentData: OrderPaymentData,
+): Promise<void> {
+  if (isDbConfigured()) {
+    await ensureOrderPaymentDataColumn();
+    const db = getDb();
+    await db
+      .update(schema.appOrders)
+      .set({ paymentData })
+      .where(eq(schema.appOrders.id, orderId));
+    return;
+  }
+  const runtime = await readRuntimeStore();
+  const idx = runtime.orders.findIndex((o) => o.id === orderId);
+  if (idx >= 0) {
+    runtime.orders[idx] = { ...runtime.orders[idx], paymentData };
+    await writeRuntimeStore(runtime);
+  }
 }
 
 export async function updateOrderStatus(orderId: string, status: SandboxOrder["status"]): Promise<SandboxOrder | null> {

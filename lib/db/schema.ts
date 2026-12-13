@@ -330,6 +330,7 @@ export const appOrders = pgTable(
     tier: productTierEnum("tier").notNull(),
     amountIdr: integer("amount_idr").notNull(),
     paymentMethod: text("payment_method").default("QRIS").notNull(),
+    paymentData: jsonb("payment_data"),
     status: orderStatusEnum("status").default("PENDING").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     paidAt: timestamp("paid_at", { withTimezone: true }),

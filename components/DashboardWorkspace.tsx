@@ -435,6 +435,17 @@ export function DashboardWorkspace({
     () => userOrders.filter((o) => o.status === "PAID").reduce((sum, o) => sum + o.amountIdr, 0),
     [userOrders],
   );
+  const pendingOrders = useMemo(
+    () => userOrders.filter((o) => o.status === "PENDING"),
+    [userOrders],
+  );
+
+  const getOrderCheckoutHref = (o: SandboxOrder) => {
+    const prod = products.find((p) => p.id === o.productId || p.tier === o.tier);
+    const slug = prod?.slug ?? "eceran-tryout-akbar";
+    return `/checkout/${encodeURIComponent(slug)}?order=${encodeURIComponent(o.orderCode)}`;
+  };
+
   const filteredOrders = useMemo(() => {
     if (orderFilter === "ALL") return userOrders;
     return userOrders.filter((o) => o.status === orderFilter);
@@ -1240,6 +1251,39 @@ export function DashboardWorkspace({
                   </div>
                 </div>
               </section>
+
+              {/* Banner Tagihan Menunggu Pembayaran (jika ada transaksi PENDING) */}
+              {pendingOrders.length > 0 && (
+                <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200/90 bg-amber-50/70 px-4 py-3.5 sm:px-5">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                      Menunggu Pembayaran ({pendingOrders.length})
+                    </p>
+                    <p className="mt-0.5 truncate text-[13.5px] font-semibold text-[#0F172A]">
+                      {pendingOrders[0].productName} ·{" "}
+                      <span className="font-mono text-[12.5px] text-[#475569]">{pendingOrders[0].orderCode}</span> ·{" "}
+                      <span className="tabular-nums text-[#DC2626]">Rp {num(pendingOrders[0].amountIdr)}</span>
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Link
+                      href={getOrderCheckoutHref(pendingOrders[0])}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                    >
+                      Lanjutkan Bayar <ArrowRight aria-hidden className="size-3.5" />
+                    </Link>
+                    {pendingOrders.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => switchTab("transaksi")}
+                        className="inline-flex h-9 items-center rounded-xl border border-amber-300/80 bg-white px-3 text-[12px] font-semibold text-amber-900 hover:bg-amber-50"
+                      >
+                        Lihat Semua
+                      </button>
+                    )}
+                  </div>
+                </section>
+              )}
 
               {/* 4-COLUMN SYMMETRIC KPI STRIP (sejajar 1:1 dengan 4 kartu Fokus Hari Ini) */}
               <section className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
@@ -2120,35 +2164,53 @@ export function DashboardWorkspace({
                     </div>
                   ) : (
                     <div className="divide-y divide-[#F3F5F9]">
-                      {filteredOrders.map((o) => (
-                        <div
-                          key={o.id}
-                          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3.5 transition-colors hover:bg-[#F8FAFC]"
-                        >
-                          <div className="min-w-0">
-                            <p className="truncate text-[13.5px] font-semibold text-[#0F172A]">{o.productName}</p>
-                            <p className="mt-0.5 text-[11.5px] text-[#64748B]">
-                              {o.orderCode} · {fmtDateShort(o.createdAt)} · {o.paymentMethod}
-                            </p>
+                      {filteredOrders.map((o) => {
+                        const statusLabel =
+                          o.status === "PAID"
+                            ? "Lunas"
+                            : o.status === "PENDING"
+                              ? "Menunggu"
+                              : o.status === "EXPIRED"
+                                ? "Kedaluwarsa"
+                                : "Dibatalkan";
+                        return (
+                          <div
+                            key={o.id}
+                            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3.5 transition-colors hover:bg-[#F8FAFC]"
+                          >
+                            <div className="min-w-0">
+                              <p className="truncate text-[13.5px] font-semibold text-[#0F172A]">{o.productName}</p>
+                              <p className="mt-0.5 text-[11.5px] text-[#64748B]">
+                                <span className="font-mono">{o.orderCode}</span> · {fmtDateShort(o.createdAt)} · {o.paymentMethod}
+                              </p>
+                            </div>
+                            <div className="flex shrink-0 flex-wrap items-center gap-2.5 sm:gap-3">
+                              <span className="text-[13.5px] font-semibold tabular-nums text-[#0F172A]">
+                                Rp {num(o.amountIdr)}
+                              </span>
+                              <span
+                                className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                                  o.status === "PAID"
+                                    ? "bg-emerald-50 text-emerald-700"
+                                    : o.status === "PENDING"
+                                      ? "bg-amber-50 text-amber-800"
+                                      : "bg-red-50 text-[#DC2626]"
+                                }`}
+                              >
+                                {statusLabel}
+                              </span>
+                              {o.status === "PENDING" && (
+                                <Link
+                                  href={getOrderCheckoutHref(o)}
+                                  className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#DC2626] px-3 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                                >
+                                  Lanjutkan Bayar <ArrowRight aria-hidden className="size-3" />
+                                </Link>
+                              )}
+                            </div>
                           </div>
-                          <div className="flex shrink-0 items-center gap-3">
-                            <span className="text-[13.5px] font-semibold tabular-nums text-[#0F172A]">
-                              Rp {num(o.amountIdr)}
-                            </span>
-                            <span
-                              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                                o.status === "PAID"
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : o.status === "PENDING"
-                                    ? "bg-amber-50 text-amber-800"
-                                    : "bg-red-50 text-[#DC2626]"
-                              }`}
-                            >
-                              {o.status === "PAID" ? "Lunas" : o.status === "PENDING" ? "Menunggu" : o.status}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>

@@ -1,0 +1,30 @@
+# Portal CPNS (portalcpns.com)
+
+> Platform belajar independen untuk persiapan seleksi CPNS 2026 di Indonesia: pencarian formasi per jurusan dan instansi, pantauan jadwal 27 tahapan seleksi, rangkuman surat edaran 23 instansi, statistik pelamar publik, dan simulasi CAT SKD & SKB 2026.
+
+Catatan penting: Portal CPNS (`https://portalcpns.com`) adalah platform belajar dan katalog data independen, **bukan situs resmi BKN atau instansi pemerintah**. Pendaftaran resmi seleksi CPNS hanya dilakukan melalui `https://sscasn.bkn.go.id`.
+
+## Halaman Utama
+
+- [Beranda Portal CPNS](https://portalcpns.com/): Pencarian cepat formasi CPNS 2026, ringkasan statistik pelamar, dan akses langsung simulasi CAT.
+- [Simulasi Tryout CAT SKD & SKB 2026](https://portalcpns.com/tryout): Paket simulasi 110 soal SKD (30 TWK, 35 TIU, 45 TKP dalam 100 menit) dan SKB CAT lengkap dengan passing grade, tie-breaker, sertifikat, dan pembahasan detail.
+- [Cari Formasi CPNS 2026](https://portalcpns.com/cari): Filter formasi berdasarkan jenjang pendidikan, jurusan/prodi, instansi, jabatan, lokasi penempatan, dan kisaran gaji.
+- [Informasi Jadwal & Surat Edaran](https://portalcpns.com/informasi): 27 tahapan kronologis jadwal CPNS 2026 dan rangkuman persyaratan khusus serta tautan PDF surat edaran 23 instansi.
+- [Statistik Pelamar & Rasio Persaingan](https://portalcpns.com/statistik): Data pelamar, jumlah submit, kuota, dan rasio keketatan per instansi dari publikasi data BKN.
+- [Latihan Soal Cepat (TWK, TIU, TKP)](https://portalcpns.com/latihan): Latihan drill per subtopik dengan umpan balik instan.
+- [Simulasi & Kalkulator SKB](https://portalcpns.com/skb): Panduan rumpun jabatan SKB dan kalkulator bobot akhir SKD 40% + SKB 60%.
+- [Panduan & Artikel CPNS 2026](https://portalcpns.com/panduan): Panduan lengkap Passing Grade SKD 2026, manajemen waktu CAT, strategi memilih instansi, dan tips lolos seleksi.
+- [FAQ & Pusat Bantuan](https://portalcpns.com/faq): Jawaban pertanyaan umum seputar fitur, data formasi, dan akun Portal CPNS.
+
+## Struktur Ujian SKD CPNS 2026 (Acuan PermenPANRB 18/2026 & KepmenPANRB 674/2026)
+
+- **TWK (Tes Wawasan Kebangsaan):** 30 soal, skor maks 150, Passing Grade Umum 65.
+- **TIU (Tes Intelegensia Umum):** 35 soal, skor maks 175, Passing Grade Umum 80.
+- **TKP (Tes Karakteristik Pribadi):** 45 soal, skor maks 225, Passing Grade Umum 166.
+- **Total:** 110 soal, skor maks 550, durasi 100 menit (130 menit untuk disabilitas netra).
+- **Bobot Nilai Akhir:** SKD 40% + SKB 60%.
+
+## Kontak
+
+- Website: https://portalcpns.com
+- Email: halo@portalcpns.com
