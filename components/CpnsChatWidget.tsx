@@ -279,9 +279,14 @@ function CardLogo({ logo, singkatan }: { logo?: string | null; singkatan?: strin
   );
 }
 
+const PROMO_BUBBLE_KEY = "portalcpns_zoey_tryout_bubble_ts";
+const PROMO_COOLDOWN_MS = 30 * 60 * 1000; // 30 menit
+const PROMO_EXCLUDED_PREFIXES = ["/tryout", "/checkout", "/admin", "/masuk", "/daftar", "/lupa-password", "/dashboard", "/latihan"];
+
 export function CpnsChatWidget() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
+  const [promoOpen, setPromoOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -292,6 +297,42 @@ export function CpnsChatWidget() {
   const abortRef = useRef<AbortController | null>(null);
   const hydratedRef = useRef(false);
   const quickPrompts = getQuickPrompts(pathname);
+
+  const dismissPromo = () => {
+    setPromoOpen(false);
+    try {
+      localStorage.setItem(PROMO_BUBBLE_KEY, String(Date.now()));
+    } catch {
+      /* abaikan */
+    }
+  };
+
+  useEffect(() => {
+    if (open) {
+      setPromoOpen(false);
+      return;
+    }
+    const isExcluded = PROMO_EXCLUDED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+    if (isExcluded) {
+      setPromoOpen(false);
+      return;
+    }
+    try {
+      const lastShown = Number(localStorage.getItem(PROMO_BUBBLE_KEY) || "0");
+      if (lastShown && Date.now() - lastShown < PROMO_COOLDOWN_MS) return;
+    } catch {
+      /* abaikan bila localStorage diblokir */
+    }
+    const timer = window.setTimeout(() => {
+      setPromoOpen(true);
+      try {
+        localStorage.setItem(PROMO_BUBBLE_KEY, String(Date.now()));
+      } catch {
+        /* abaikan */
+      }
+    }, 2200);
+    return () => window.clearTimeout(timer);
+  }, [pathname, open]);
 
   useEffect(() => {
     try {
@@ -765,10 +806,47 @@ export function CpnsChatWidget() {
         </section>
       )}
 
+      {/* Bubble Chat Sapaan Tryout Gratis (muncul 1x per 30 menit di atas Zoey) */}
+      {!open && promoOpen && (
+        <div
+          role="dialog"
+          aria-label="Info Tryout Gratis dari Zoey"
+          className="relative mr-1 max-w-[268px] animate-[fadeIn_220ms_ease-out] rounded-2xl rounded-br-sm bg-white py-3 pl-3.5 pr-8 text-[13px] leading-[1.45] text-[#0F172A] shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] ring-1 ring-slate-200/90 sm:max-w-[290px]"
+        >
+          <button
+            type="button"
+            onClick={dismissPromo}
+            aria-label="Tutup pesan Zoey"
+            className="absolute right-2 top-2 inline-flex size-6 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+          >
+            <X aria-hidden className="size-3.5" />
+          </button>
+          <Link
+            href="/tryout"
+            onClick={dismissPromo}
+            className="block transition-opacity hover:opacity-85"
+          >
+            Psst! Ada{" "}
+            <span className="font-semibold text-[#DC2626]">2 Tryout SKD Full 110 Soal GRATIS</span>{" "}
+            nih — coba tes kesiapanmu sekarang?{" "}
+            <span className="font-semibold text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2">
+              Coba →
+            </span>
+          </Link>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -bottom-1.5 right-6 size-3 rotate-45 border-b border-r border-slate-200/90 bg-white"
+          />
+        </div>
+      )}
+
       {/* Floating Mascot Launcher Button */}
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (promoOpen) dismissPromo();
+          setOpen((v) => !v);
+        }}
         aria-label={open ? "Tutup chat Zoey" : "Tanya Zoey"}
         aria-expanded={open}
         className={`group relative inline-flex items-center justify-center transition-all duration-200 active:scale-95 ${
@@ -777,7 +855,7 @@ export function CpnsChatWidget() {
             : "size-15 bg-transparent hover:-translate-y-1 sm:size-[68px]"
         }`}
       >
-        {!open && (
+        {!open && !promoOpen && (
           <span className="pointer-events-none absolute right-[calc(100%+8px)] hidden whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#0F172A] opacity-0 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.18)] transition-opacity duration-150 group-hover:opacity-100 sm:inline-flex">
             Tanya Zoey
           </span>
