@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { PerubahanFormasi } from "./radar";
 
 const SAVED_PREFIX = "formasi:saved:v1";
 const COMPARE_PREFIX = "formasi:compare:v1";
@@ -65,6 +66,97 @@ function writeList(key: string, list: string[]) {
   }
 }
 
+/* ------------------------------ Sinkron ke akun ------------------------------ */
+
+/**
+ * localStorage adalah salinan cepat, server adalah sumber utamanya. Perubahan masuk antrean dulu, jadi tidak hilang
+ * saat koneksi putus. Simpanan lama di browser otomatis diantrekan sekali, lalu ikut pindah ke akun.
+ */
+type Antrean = { tambah: string[]; hapus: string[] };
+const ANTREAN_PREFIX = "formasi:saved-antrean:v1";
+const RADAR_EVENT = "formasi:radar-change";
+let radarCache: { email: string; items: PerubahanFormasi[] } | null = null;
+let sinkronPromise: Promise<void> | null = null;
+let sinkronUntuk: string | null = null;
+
+function bacaAntrean(email: string): Antrean {
+  try {
+    const raw = window.localStorage.getItem(keyFor(ANTREAN_PREFIX, email));
+    if (raw) return JSON.parse(raw) as Antrean;
+  } catch {
+    /* antrean rusak dianggap belum ada */
+  }
+  return { tambah: readList(keyFor(SAVED_PREFIX, email)), hapus: [] };
+}
+
+function tulisAntrean(email: string, a: Antrean) {
+  try {
+    window.localStorage.setItem(keyFor(ANTREAN_PREFIX, email), JSON.stringify(a));
+  } catch {
+    /* abaikan kuota localStorage */
+  }
+}
+
+async function kirim(email: string, dibaca: boolean): Promise<void> {
+  const antre = bacaAntrean(email);
+  const adaUbah = antre.tambah.length > 0 || antre.hapus.length > 0 || dibaca;
+  const res = await fetch("/api/tersimpan", {
+    cache: "no-store",
+    // Tab lama bisa masih memegang akun A padahal sesi sudah pindah ke akun B; server menolak bila tidak cocok
+    headers: { "Content-Type": "application/json", "X-Akun": email },
+    ...(adaUbah
+      ? { method: "POST", body: JSON.stringify({ tambah: antre.tambah.slice(0, 200), hapus: antre.hapus.slice(0, 200), dibaca }) }
+      : {}),
+  });
+  if (!res.ok) return;
+  const data = (await res.json()) as { ids: string[]; radar: PerubahanFormasi[] };
+  // Buang yang sudah terkirim, pertahankan klik yang terjadi selagi menunggu jawaban
+  const kini = bacaAntrean(email);
+  const sisa = { tambah: kini.tambah.filter((id) => !antre.tambah.includes(id)), hapus: kini.hapus.filter((id) => !antre.hapus.includes(id)) };
+  tulisAntrean(email, sisa);
+  const hapus = new Set(sisa.hapus);
+  radarCache = { email, items: data.radar };
+  writeList(keyFor(SAVED_PREFIX, email), [...new Set([...sisa.tambah, ...data.ids])].filter((id) => !hapus.has(id)));
+  window.dispatchEvent(new Event(RADAR_EVENT));
+}
+
+function sinkron(email: string, opsi: { paksa?: boolean; dibaca?: boolean } = {}): Promise<void> {
+  if (!opsi.paksa && sinkronUntuk === email) return sinkronPromise ?? Promise.resolve();
+  sinkronUntuk = email;
+  // Berurutan, agar jawaban lama tidak menimpa perubahan yang lebih baru
+  sinkronPromise = (sinkronPromise ?? Promise.resolve()).then(() => kirim(email, Boolean(opsi.dibaca))).catch(() => {});
+  return sinkronPromise;
+}
+
+/** Tulis daftar baru ke browser, antrekan selisihnya, lalu kirim. */
+function simpan(email: string, next: string[]) {
+  const k = keyFor(SAVED_PREFIX, email);
+  const antre = bacaAntrean(email);
+  const cur = readList(k);
+  const tambah = next.filter((id) => !cur.includes(id));
+  const hapus = cur.filter((id) => !next.includes(id));
+  tulisAntrean(email, {
+    tambah: [...tambah, ...antre.tambah.filter((id) => !hapus.includes(id))],
+    hapus: [...hapus, ...antre.hapus.filter((id) => !tambah.includes(id))],
+  });
+  writeList(k, next);
+  void sinkron(email, { paksa: true });
+}
+
+/** Perubahan pada formasi tersimpan sejak terakhir ditandai dibaca. */
+export function useRadar(email: string) {
+  const key = email.toLowerCase();
+  const [items, setItems] = useState<PerubahanFormasi[]>([]);
+  useEffect(() => {
+    const baca = () => setItems(radarCache?.email === key ? radarCache.items : []);
+    baca();
+    window.addEventListener(RADAR_EVENT, baca);
+    void sinkron(key);
+    return () => window.removeEventListener(RADAR_EVENT, baca);
+  }, [key]);
+  return { items, tandaiDibaca: () => sinkron(key, { paksa: true, dibaca: true }) };
+}
+
 export function useShortlist(overrideEmail?: string | null) {
   const normalizedOverride = overrideEmail ? overrideEmail.toLowerCase() : undefined;
   const [userEmail, setUserEmail] = useState<string | null>(normalizedOverride ?? cachedEmail ?? null);
@@ -84,6 +176,7 @@ export function useShortlist(overrideEmail?: string | null) {
       setSaved(readList(keyFor(SAVED_PREFIX, email)));
       setCompare(readList(keyFor(COMPARE_PREFIX, email)));
       setReady(true);
+      void sinkron(email);
     },
     [],
   );
@@ -127,7 +220,7 @@ export function useShortlist(overrideEmail?: string | null) {
       const cur = readList(k);
       const exists = cur.includes(id);
       const next = exists ? cur.filter((x) => x !== id) : [id, ...cur];
-      writeList(k, next);
+      simpan(email, next);
       return exists ? "removed" : "added";
     },
     [normalizedOverride, userEmail],
@@ -139,7 +232,7 @@ export function useShortlist(overrideEmail?: string | null) {
       if (!email) return;
       const k = keyFor(SAVED_PREFIX, email);
       const cur = readList(k);
-      writeList(k, [...new Set([...ids, ...cur])]);
+      simpan(email, [...new Set([...ids, ...cur])]);
     },
     [normalizedOverride, userEmail],
   );
@@ -151,8 +244,8 @@ export function useShortlist(overrideEmail?: string | null) {
       const drop = new Set(ids);
       const k = keyFor(SAVED_PREFIX, email);
       const cur = readList(k);
-      writeList(
-        k,
+      simpan(
+        email,
         cur.filter((x) => !drop.has(x)),
       );
     },
@@ -162,7 +255,7 @@ export function useShortlist(overrideEmail?: string | null) {
   const clearSaved = useCallback(() => {
     const email = normalizedOverride ?? cachedEmail ?? userEmail;
     if (!email) return;
-    writeList(keyFor(SAVED_PREFIX, email), []);
+    simpan(email, []);
   }, [normalizedOverride, userEmail]);
 
   const toggleCompare = useCallback(

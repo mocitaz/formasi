@@ -66,6 +66,15 @@ export function ensureRuntimeSchema(): Promise<void> {
         submitted_at timestamptz
       );
     `);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS app_saved_formasi (
+        user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        formasi_id text NOT NULL,
+        jejak jsonb NOT NULL,
+        saved_at timestamptz NOT NULL DEFAULT now(),
+        CONSTRAINT app_saved_formasi_user_id_formasi_id_pk PRIMARY KEY (user_id, formasi_id)
+      );
+    `);
     await db.execute(
       sql`CREATE UNIQUE INDEX IF NOT EXISTS app_exam_sessions_user_pkg_idx ON app_exam_sessions (user_email, package_id);`,
     );

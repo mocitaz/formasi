@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AlertTriangle, ArrowRight, Bookmark, Check, ChevronRight, Link2, RefreshCw, RotateCcw, Scale, Trash2 } from "lucide-react";
+import { RadarFormasi } from "./RadarFormasi";
 import { Breadcrumbs } from "./ui";
 import { FormasiCard } from "./FormasiCard";
 import { toCard } from "@/lib/card";
@@ -243,7 +244,9 @@ export function TersimpanPage({
           </div>
         )}
 
-        {changedKuotaItems.length > 0 && (
+        {!sharedIds && userEmail && <RadarFormasi email={userEmail} />}
+
+        {sharedIds && changedKuotaItems.length > 0 && (
           <div className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl border border-sky-200/80 bg-sky-50/70 px-4 py-3 text-[12.5px] text-sky-950">
             <RefreshCw aria-hidden className="size-3.5 shrink-0 text-sky-700" />
             <span>

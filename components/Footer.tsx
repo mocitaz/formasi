@@ -8,6 +8,7 @@ const MAIN_LINKS = [
   { href: "/cari", label: "Formasi" },
   { href: "/informasi", label: "Informasi" },
   { href: "/panduan", label: "Panduan" },
+  { href: "/sanggah", label: "Bantuan Sanggah" },
   { href: "/statistik", label: "Statistik" },
   { href: "/paket", label: "Paket" },
   { href: "/faq", label: "FAQ" },

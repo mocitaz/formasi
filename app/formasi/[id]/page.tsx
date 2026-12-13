@@ -8,6 +8,8 @@ import { AlertTriangle, ArrowUpRight, Calendar, ChevronDown, ChevronRight, FileT
 import { Panel } from "@/components/Panel";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
+import { CekSiapDaftar } from "@/components/CekSiapDaftar";
+import { syaratFormasi } from "@/lib/kesiapan";
 import { FormasiActions } from "@/components/FormasiActions";
 import { TargetFormasiButton } from "@/components/TargetFormasiButton";
 import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
@@ -271,6 +273,14 @@ export default async function FormasiPage({ params }: Props) {
       <div className="container-page pt-7">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]">
           <div className="min-w-0 space-y-4">
+            {Date.now() <= PENDAFTARAN_WINDOW.end.getTime() && (
+              <CekSiapDaftar
+                formasiId={f.id}
+                syarat={syaratFormasi(f)}
+                dokumen={wajib.filter((p) => !p.khusus || p.khusus === f.jenisFormasi).map((p) => cleanDocText(p.nama))}
+                linkInstansi={hasEdaran ? `/informasi?instansi=${f.instansi.slug}` : "/informasi"}
+              />
+            )}
             <Panel title="Kualifikasi pendidikan" aside={prodiShown.length ? `${prodiShown.length} prodi` : undefined}>
               {f.terbukaSemuaJurusan.length > 0 && (
                 <p className="flex items-center gap-2 border-b border-[#F0F0F3] bg-red-50/60 px-4 py-2.5 text-[12.5px] font-semibold text-[#B91C1C] sm:px-5">

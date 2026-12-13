@@ -51,6 +51,7 @@ import { BandingkanPage } from "./BandingkanPage";
 import { InstansiLogo } from "./InstansiLogo";
 import { Logo } from "./Logo";
 import { MistakeNotebook } from "./MistakeNotebook";
+import { RadarFormasi } from "./RadarFormasi";
 import { TersimpanPage } from "./TersimpanPage";
 import { UserAvatar } from "./UserAvatar";
 import { invalidateShortlistAuth, useShortlist } from "@/lib/shortlist";
@@ -1260,6 +1261,8 @@ export function DashboardWorkspace({
                   </div>
                 </div>
               </section>
+
+              <RadarFormasi email={emailLower} />
 
               {/* Banner Tagihan Menunggu Pembayaran (jika ada transaksi PENDING) */}
               {pendingOrders.length > 0 && (

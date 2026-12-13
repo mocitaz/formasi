@@ -13,7 +13,7 @@ export type SitemapEntry = { path: string; lastmod?: string };
 
 const STATIC_PATHS = [
   "/", "/informasi", "/tryout", "/latihan", "/skb", "/cari", "/statistik", "/rekomendasi", "/paket",
-  "/instansi", "/jurusan", "/jabatan", "/panduan", "/faq", "/tentang",
+  "/instansi", "/jurusan", "/jabatan", "/panduan", "/sanggah", "/faq", "/tentang",
 ];
 
 /** Tanggal perubahan terbaru per kunci. Halaman agregat hanya "berubah" saat salah satu formasinya berubah. */

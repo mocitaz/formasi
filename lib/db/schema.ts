@@ -11,6 +11,7 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import type { JejakFormasi } from "../radar";
 
 export const userRoleEnum = pgEnum("user_role", ["USER", "EDITOR", "ADMIN"]);
 export const jalurKebutuhanEnum = pgEnum("jalur_kebutuhan", ["UMUM", "CUMLAUDE", "DISABILITAS", "PAPUA", "DIASPORA"]);
@@ -317,6 +318,20 @@ export const appAttempts = pgTable(
     index("app_attempts_email_idx").on(t.userEmail, t.submittedAt),
     index("app_attempts_pkg_idx").on(t.packageId, t.scoreTotal),
   ],
+);
+
+/** Formasi tersimpan per akun beserta keadaannya saat terakhir dilihat (lihat lib/radar.ts). */
+export const appSavedFormasi = pgTable(
+  "app_saved_formasi",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    formasiId: text("formasi_id").notNull(),
+    jejak: jsonb("jejak").$type<JejakFormasi>().notNull(),
+    savedAt: timestamp("saved_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.formasiId] })],
 );
 
 /** Sesi ujian di server: satu sesi per peserta per paket (dijaga unique index). */
