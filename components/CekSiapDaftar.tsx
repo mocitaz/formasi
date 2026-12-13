@@ -19,6 +19,11 @@ type ProdiOption = {
   totalKuota: number;
 };
 
+type DropdownOption = {
+  value: string;
+  label: string;
+};
+
 const prodiCache = new Map<string, ProdiOption[]>();
 
 const GAYA: Record<StatusCek, { icon: typeof Check; warna: string; badge: string; teks: string }> = {
@@ -29,7 +34,6 @@ const GAYA: Record<StatusCek, { icon: typeof Check; warna: string; badge: string
 
 const INPUT =
   "h-10 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-[13.5px] text-ink transition-colors hover:border-ink/25 focus:border-ink/45 focus:outline-none focus:ring-2 focus:ring-[#DC2626]/20";
-const SELECT = `${INPUT} cursor-pointer appearance-none pr-10`;
 
 function baca<T>(key: string, fallback: T): T {
   try {
@@ -45,6 +49,115 @@ function tulis(key: string, v: unknown) {
   } catch {
     /* penyimpanan penuh atau diblokir: cukup tidak diingat */
   }
+}
+
+function TemplateDropdown({
+  label,
+  placeholder,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  placeholder: string;
+  value: string;
+  options: DropdownOption[];
+  onChange: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const btnId = useId();
+  const listId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (boxRef.current && !boxRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const selectedOption = options.find((o) => o.value === value);
+
+  return (
+    <div ref={boxRef} className="relative">
+      <label htmlFor={btnId} className="block text-[12.5px] font-medium text-ink">
+        {label}
+      </label>
+      <button
+        id={btnId}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((v) => !v)}
+        className={`${INPUT} mt-1.5 flex items-center justify-between gap-2 text-left`}
+      >
+        <span className={`truncate ${selectedOption ? "text-ink" : "text-muted"}`}>
+          {selectedOption ? selectedOption.label : placeholder}
+        </span>
+        <ChevronDown
+          aria-hidden
+          className={`size-4 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div
+          id={listId}
+          role="listbox"
+          aria-label={label}
+          className="absolute left-0 right-0 z-20 mt-1.5 max-h-60 overflow-y-auto rounded-2xl border border-[#ECEFF4] bg-white p-1.5 shadow-[0_12px_28px_rgba(15,23,42,0.1)]"
+        >
+          {value && (
+            <button
+              type="button"
+              role="option"
+              aria-selected={false}
+              onClick={() => {
+                onChange("");
+                setOpen(false);
+              }}
+              className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[12.5px] text-muted transition-colors hover:bg-[#F3F5F9] hover:text-ink"
+            >
+              <span>{placeholder}</span>
+            </button>
+          )}
+          {options.map((opt) => {
+            const selected = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors ${
+                  selected ? "bg-red-50 font-semibold text-[#DC2626]" : "text-ink hover:bg-[#F3F5F9]"
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {selected && <Check aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function YaTidak({ label, value, onChange }: { label: string; value: boolean | null; onChange: (v: boolean) => void }) {
@@ -186,55 +299,37 @@ export function CekSiapDaftar({ formasiId, syarat, dokumen, linkInstansi }: { fo
   const hariIni = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
   const hasil = cekKesiapan(syarat, jawab, hariIni);
   const ringkas = ringkasKesiapan(hasil);
-  const jenjangAda = JENJANG_ORDER.filter((j) => j !== "LAINNYA");
+  const jenjangOptions: DropdownOption[] = JENJANG_ORDER.filter((j) => j !== "LAINNYA").map((j) => ({
+    value: j,
+    label: jenjangLabel(j),
+  }));
+  const usiaOptions: DropdownOption[] = USIA_OPTIONS.map((age) => ({
+    value: String(age),
+    label: `${age} tahun`,
+  }));
 
   return (
     <Panel title="Cek siap daftar" aside="Jawaban hanya tersimpan di browser ini" bodyClass="overflow-visible">
       <div className="grid gap-x-4 gap-y-3.5 px-4 pt-4 sm:grid-cols-2 sm:px-5">
-        <label className="block text-[12.5px] font-medium text-ink">
-          <span>Jenjang ijazah</span>
-          <span className="relative mt-1.5 block">
-            <select
-              className={SELECT}
-              value={jawab.jenjang}
-              onChange={(e) => {
-                const nextJenjang = e.target.value as Jenjang | "";
-                ubah({ jenjang: nextJenjang, prodi: nextJenjang === jawab.jenjang ? jawab.prodi : "" });
-                setProdiSearch("");
-                setProdiOpen(false);
-              }}
-            >
-              <option value="">Pilih jenjang</option>
-              {jenjangAda.map((j) => (
-                <option key={j} value={j}>
-                  {jenjangLabel(j)}
-                </option>
-              ))}
-            </select>
-            <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          </span>
-        </label>
-        <label className="block text-[12.5px] font-medium text-ink">
-          <span>Usia saat ini</span>
-          <span className="relative mt-1.5 block">
-            <select
-              className={SELECT}
-              value={jawab.usia ?? ""}
-              onChange={(e) => {
-                const raw = e.target.value;
-                ubah({ usia: raw ? Number(raw) : null, lahir: "" });
-              }}
-            >
-              <option value="">Pilih usia</option>
-              {USIA_OPTIONS.map((age) => (
-                <option key={age} value={age}>
-                  {age} tahun
-                </option>
-              ))}
-            </select>
-            <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" />
-          </span>
-        </label>
+        <TemplateDropdown
+          label="Jenjang ijazah"
+          placeholder="Pilih jenjang"
+          value={jawab.jenjang}
+          options={jenjangOptions}
+          onChange={(raw) => {
+            const nextJenjang = raw as Jenjang | "";
+            ubah({ jenjang: nextJenjang, prodi: nextJenjang === jawab.jenjang ? jawab.prodi : "" });
+            setProdiSearch("");
+            setProdiOpen(false);
+          }}
+        />
+        <TemplateDropdown
+          label="Usia saat ini"
+          placeholder="Pilih usia"
+          value={jawab.usia ? String(jawab.usia) : ""}
+          options={usiaOptions}
+          onChange={(raw) => ubah({ usia: raw ? Number(raw) : null, lahir: "" })}
+        />
         {perluProdi && jawab.jenjang && (
           <div ref={prodiBoxRef} className="relative sm:col-span-2">
             <label htmlFor={prodiInputId} className="block text-[12.5px] font-medium text-ink">
