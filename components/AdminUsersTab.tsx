@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Ban, CheckCircle2, KeyRound, Plus, Search, Trash2, UserCheck, Users, X } from "lucide-react";
 import type { ManagedUser } from "@/lib/tryout/runtime";
+import { UserAvatar } from "./UserAvatar";
 
 export function AdminUsersTab({
   users,
@@ -240,10 +241,15 @@ export function AdminUsersTab({
             {filtered.map((u) => (
               <tr key={u.id} className="hover:bg-[#FAFAFB]">
                 <td className="px-4 py-3">
-                  <p className="font-semibold text-ink">{u.name}</p>
-                  <p className="text-[12px] text-muted">
-                    {u.email} {u.targetInstansiNama ? `· ${u.targetInstansiNama}` : ""}
-                  </p>
+                  <div className="flex items-center gap-2.5">
+                    <UserAvatar name={u.name} avatarUrl={u.avatarUrl} size="sm" tone="soft" className="size-8" />
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold text-ink">{u.name}</p>
+                      <p className="truncate text-[12px] text-muted">
+                        {u.email} {u.targetInstansiNama ? `· ${u.targetInstansiNama}` : ""}
+                      </p>
+                    </div>
+                  </div>
                 </td>
                 <td className="px-3 py-3">
                   <select

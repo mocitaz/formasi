@@ -122,11 +122,11 @@ export default async function Home() {
         <div className="container-page relative z-10 grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
           {/* Kiri: Copy, CTA & SearchBox */}
           <div className="pb-8 pt-8 sm:pb-12 sm:pt-12 lg:pr-8">
-            <h1 className="text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-ink sm:text-[46px]">
+            <h1 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[46px] sm:leading-[1.08] sm:tracking-[-0.04em]">
               Cari formasi &amp; tembus CAT 2026.
             </h1>
 
-            <p className="mt-3.5 max-w-lg text-[14.5px] leading-relaxed text-ink/70 sm:text-[15px]">
+            <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-ink/70 sm:mt-3.5 sm:text-[15px]">
               Simulasi Tryout SKD &amp; SKB mengacu format CAT 2026 yang terhubung langsung dengan{" "}
               <strong className="font-semibold text-ink">{num(totalRows)} formasi</strong> dan data pelamar publik.
             </p>
@@ -134,20 +134,20 @@ export default async function Home() {
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <Link
                 href="/tryout"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#DC2626] px-4.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:w-auto"
               >
                 <Play aria-hidden className="size-3.5 fill-current" />
                 Mulai Tryout Gratis
               </Link>
               <Link
                 href="/cari"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-[13.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-[13.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7] sm:flex-none"
               >
                 Jelajahi Formasi <ArrowRight aria-hidden className="size-3.5" />
               </Link>
               <Link
                 href="/paket"
-                className="inline-flex h-10 items-center rounded-xl bg-white/75 px-3.5 text-[13px] font-medium text-ink ring-1 ring-white transition-colors hover:bg-white"
+                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-white/75 px-3.5 text-[13px] font-medium text-ink ring-1 ring-white transition-colors hover:bg-white sm:flex-none"
               >
                 Paket Belajar
               </Link>
@@ -178,7 +178,7 @@ export default async function Home() {
               alt="Peserta ujian CAT CPNS 2026 siap menghadapi seleksi"
               priority
               draggable={false}
-              className="pointer-events-none relative z-10 h-auto w-full max-w-[460px] select-none object-contain object-bottom brightness-[0.87] contrast-[1.12] saturate-[1.08] drop-shadow-[0_14px_24px_rgba(15,23,42,0.16)] lg:max-w-[580px]"
+              className="pointer-events-none relative z-10 h-auto w-full max-w-[300px] select-none object-contain object-bottom brightness-[0.87] contrast-[1.12] saturate-[1.08] drop-shadow-[0_14px_24px_rgba(15,23,42,0.16)] sm:max-w-[460px] lg:max-w-[580px]"
             />
           </div>
         </div>

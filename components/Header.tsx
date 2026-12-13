@@ -67,7 +67,7 @@ export function Header() {
 
       {/* Menu mobile */}
       {open && (
-        <div className="border-t border-line bg-white px-4 pb-5 pt-3 shadow-lg animate-fade md:hidden">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white px-4 pb-6 pt-3 shadow-lg animate-fade md:hidden">
           <nav aria-label="Menu mobile" className="flex flex-col gap-1">
             {NAV.map((n) => {
               const active = isNavActive(n.match);
@@ -76,14 +76,23 @@ export function Header() {
                   key={n.href}
                   href={n.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                    active ? "bg-surface text-ink" : "text-muted hover:bg-surface hover:text-ink"
+                  className={`flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-[14.5px] font-medium transition-colors ${
+                    active ? "bg-surface font-semibold text-ink" : "text-muted hover:bg-surface hover:text-ink"
                   }`}
                 >
                   {n.label}
                 </Link>
               );
             })}
+            <Link
+              href="/panduan"
+              onClick={() => setOpen(false)}
+              className={`flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-[14.5px] font-medium transition-colors ${
+                pathname.startsWith("/panduan") ? "bg-surface font-semibold text-ink" : "text-muted hover:bg-surface hover:text-ink"
+              }`}
+            >
+              Panduan CPNS
+            </Link>
             <Link
               href="/dashboard"
               onClick={() => setOpen(false)}

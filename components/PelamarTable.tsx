@@ -121,7 +121,8 @@ export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
       </div>
 
       {/* Tabel */}
-      <div className="mt-2 overflow-hidden rounded-2xl bg-white">
+      <p className="mt-2 px-1 text-[11.5px] text-muted sm:hidden">Geser tabel ke samping untuk melihat seluruh kolom &rarr;</p>
+      <div className="mt-1.5 overflow-hidden rounded-2xl bg-white sm:mt-2">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[13px]">
             <thead className="border-b border-[#F0F0F3] text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
@@ -150,7 +151,7 @@ export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
                         {i + 1}
                       </span>
                     </td>
-                    <td className="min-w-[220px] max-w-[320px] px-3 py-3 align-middle">
+                    <td className="min-w-[175px] max-w-[260px] px-3 py-3 align-middle sm:min-w-[220px] sm:max-w-[320px]">
                       {r.hasLiveFormasi ? (
                         <Link href={`/instansi/${r.slug}`} className="flex items-center gap-2.5">
                           <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">

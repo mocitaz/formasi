@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
-import { activePaymentProvider } from "@/lib/payment/adapter";
+import { activePaymentProvider, createBorderPayPayment } from "@/lib/payment/adapter";
+import { SITE_URL } from "@/lib/site";
 import { createSandboxOrder, readRuntimeStore, updateOrderStatus } from "@/lib/tryout/runtime";
 
 const CreateOrderSchema = z.object({
   productId: z.string().min(1),
+  productSlug: z.string().max(120).optional(),
   paymentMethod: z.string().min(1),
+  customerPhone: z.string().max(24).nullable().optional(),
   userName: z.string().max(80).optional(),
   userEmail: z.string().email().optional(),
   voucherCode: z.string().max(40).nullable().optional(),
@@ -33,6 +36,18 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data checkout tidak valid." }, { status: 400 });
   }
 
+  const provider = activePaymentProvider();
+  const isOvo = parsed.data.paymentMethod.toUpperCase() === "EWALLET_OVO" || parsed.data.paymentMethod.toUpperCase() === "OVO";
+  if (provider === "borderpay" && isOvo) {
+    const cleanPhone = (parsed.data.customerPhone ?? "").replace(/\D/g, "");
+    if (cleanPhone.length < 9) {
+      return NextResponse.json(
+        { error: "Nomor HP OVO (minimal 9 digit) wajib diisi untuk pembayaran via OVO." },
+        { status: 422 },
+      );
+    }
+  }
+
   try {
     const order = await createSandboxOrder({
       productId: parsed.data.productId,
@@ -41,7 +56,39 @@ export async function POST(req: Request) {
       userEmail: user.email,
       voucherCode: parsed.data.voucherCode ?? null,
     });
-    return NextResponse.json({ order }, { status: 201 });
+
+    // Jika total 0 (voucher diskon 100%), langsung aktifkan tanpa perlu payment gateway
+    if (order.amountIdr <= 0) {
+      const paid = await updateOrderStatus(order.id, "PAID");
+      return NextResponse.json({ order: paid ?? order, provider: "voucher_free" }, { status: 201 });
+    }
+
+    if (provider === "borderpay") {
+      const baseUrl = SITE_URL.replace(/\/$/, "");
+      const returnPath = parsed.data.productSlug
+        ? `/checkout/${encodeURIComponent(parsed.data.productSlug)}?order=${encodeURIComponent(order.orderCode)}`
+        : `/dashboard?order=${encodeURIComponent(order.orderCode)}`;
+      const returnUrl = `${baseUrl}${returnPath}`;
+
+      try {
+        const payment = await createBorderPayPayment({
+          orderCode: order.orderCode,
+          amountIdr: order.amountIdr,
+          paymentMethodCode: parsed.data.paymentMethod,
+          customerPhone: parsed.data.customerPhone ?? null,
+          returnUrl,
+        });
+        return NextResponse.json({ order, provider: "borderpay", payment }, { status: 201 });
+      } catch (err) {
+        await updateOrderStatus(order.id, "CANCELLED");
+        return NextResponse.json(
+          { error: (err as Error).message || "Gagal membuat transaksi di BorderPay. Coba metode lain." },
+          { status: 422 },
+        );
+      }
+    }
+
+    return NextResponse.json({ order, provider }, { status: 201 });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 404 });
   }
@@ -74,7 +121,10 @@ export async function PATCH(req: Request) {
 
   // Proteksi produksi: self-mark PAID hanya diizinkan pada mode SANDBOX
   if (parsed.data.status === "PAID" && activePaymentProvider() !== "sandbox" && user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Konfirmasi pembayaran produksi diproses otomatis melalui webhook gateway." }, { status: 403 });
+    return NextResponse.json(
+      { error: "Konfirmasi pembayaran produksi diproses otomatis melalui webhook gateway." },
+      { status: 403 },
+    );
   }
 
   const order = await updateOrderStatus(parsed.data.orderId, parsed.data.status);

@@ -999,7 +999,7 @@ export function AdminPanelClient({
                       Kelola soal →
                     </button>
                   </div>
-                  <div className="mt-4 grid grid-cols-4 gap-2.5">
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                     {(["TWK", "TIU", "TKP", "SKB"] as const).map((cat) => (
                       <div key={cat} className="rounded-xl border border-slate-100 bg-[#F8F9FB] px-3.5 py-3">
                         <p className="text-[11px] font-bold text-slate-400">{cat}</p>
@@ -1588,7 +1588,7 @@ export function AdminPanelClient({
                     Aktif
                   </label>
                 </div>
-                <div className="mt-4 grid grid-cols-3 gap-2.5">
+                <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                   <div>
                     <label className="mb-1 block text-[11px] font-medium text-muted">Harga (Rp)</label>
                     <input

@@ -21,37 +21,85 @@ function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function wrapEmailLayout(title: string, bodyHtml: string): string {
+function wrapEmailLayout(opts: {
+  title: string;
+  preheader: string;
+  categoryLabel: string;
+  bodyHtml: string;
+  logoSrc?: string;
+}): string {
   const baseUrl = SITE_URL.replace(/\/$/, "");
+  const logoUrl = opts.logoSrc || `${baseUrl}/brand/portalcpns-email-logo.png`;
+
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>${escapeHtml(title)}</title>
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>${escapeHtml(opts.title)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:#F3F5F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F3F5F9;padding:32px 16px;">
+<body style="margin:0;padding:0;background-color:#F6F7F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F172A;-webkit-font-smoothing:antialiased;">
+  <!-- Preheader tersembunyi untuk preview inbox -->
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">
+    ${escapeHtml(opts.preheader)}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F6F7F9;padding:36px 16px 44px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;">
+        <!-- Kartu Utama Basic White -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:540px;background-color:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden;">
+          <!-- Header Logo & Kategori -->
           <tr>
-            <td style="padding:24px 28px 18px;border-bottom:1px solid #F1F5F9;">
-              <span style="display:inline-block;font-size:17px;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">
-                Portal <span style="color:#DC2626;">CPNS</span>
-              </span>
-              <span style="float:right;font-size:12px;color:#64748B;line-height:24px;">portalcpns.com</span>
+            <td style="padding:26px 32px 22px;border-bottom:1px solid #F1F5F9;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" valign="middle">
+                    <a href="${baseUrl}" style="text-decoration:none;display:inline-block;">
+                      <img src="${logoUrl}" width="140" height="28" alt="Portal CPNS" style="display:block;border:0;outline:none;text-decoration:none;height:28px;width:auto;" />
+                    </a>
+                  </td>
+                  <td align="right" valign="middle" style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#64748B;">
+                    ${escapeHtml(opts.categoryLabel)}
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
+
+          <!-- Konten Utama -->
           <tr>
-            <td style="padding:28px;">
-              ${bodyHtml}
+            <td style="padding:32px;">
+              ${opts.bodyHtml}
             </td>
           </tr>
+
+          <!-- Footer Ringkas Dalam Kartu -->
           <tr>
-            <td style="padding:18px 28px;background:#F8FAFC;border-top:1px solid #F1F5F9;font-size:12px;line-height:1.6;color:#64748B;">
-              Email ini dikirim otomatis oleh <a href="${baseUrl}" style="color:#0F172A;text-decoration:none;font-weight:600;">Portal CPNS</a>.
-              Jika Anda tidak merasa melakukan permintaan ini, silakan abaikan email ini.
+            <td style="padding:20px 32px;background-color:#FAFAFB;border-top:1px solid #F1F5F9;">
+              <p style="margin:0;font-size:12px;line-height:1.65;color:#64748B;">
+                Butuh bantuan? Hubungi kami di
+                <a href="mailto:halo@portalcpns.com" style="color:#0F172A;font-weight:600;text-decoration:none;">halo@portalcpns.com</a>
+                atau kunjungi
+                <a href="${baseUrl}/faq" style="color:#0F172A;font-weight:600;text-decoration:none;">Pusat Bantuan</a>.
+              </p>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Footer Legal di Luar Kartu -->
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:540px;margin-top:18px;">
+          <tr>
+            <td align="center" style="padding:0 16px;font-size:11.5px;line-height:1.6;color:#94A3B8;">
+              <p style="margin:0 0 4px;">
+                <a href="${baseUrl}" style="color:#64748B;text-decoration:none;font-weight:600;">Portal CPNS</a>
+                &nbsp;·&nbsp; Platform Independen Persiapan Seleksi CPNS 2026
+              </p>
+              <p style="margin:0;">
+                Email ini dikirim secara otomatis. Jika Anda tidak merasa melakukan permintaan ini, silakan abaikan.
+              </p>
             </td>
           </tr>
         </table>
@@ -60,6 +108,217 @@ function wrapEmailLayout(title: string, bodyHtml: string): string {
   </table>
 </body>
 </html>`;
+}
+
+export function renderOtpEmailHtml(input: {
+  code: string;
+  purpose: "VERIFY_EMAIL" | "RESET_PASSWORD";
+  validMinutes: number;
+  logoSrc?: string;
+}): string {
+  const isReset = input.purpose === "RESET_PASSWORD";
+  const subject = isReset
+    ? `${input.code} — Kode Reset Password Portal CPNS`
+    : `${input.code} — Kode Verifikasi Akun Portal CPNS`;
+  const heading = isReset ? "Atur Ulang Password Akun" : "Verifikasi Alamat Email";
+  const intro = isReset
+    ? "Kami menerima permintaan untuk mengatur ulang password akun Portal CPNS Anda. Gunakan kode verifikasi 6 digit di bawah ini untuk melanjutkan."
+    : "Satu langkah lagi untuk mengaktifkan akun Portal CPNS Anda. Masukkan kode verifikasi 6 digit berikut pada halaman pendaftaran.";
+
+  return wrapEmailLayout({
+    title: subject,
+    preheader: `Kode verifikasi Anda adalah ${input.code}. Berlaku selama ${input.validMinutes} menit.`,
+    categoryLabel: "Keamanan Akun",
+    logoSrc: input.logoSrc,
+    bodyHtml: `
+      <h1 style="margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.3;color:#0F172A;">
+        ${heading}
+      </h1>
+      <p style="margin:0 0 24px;font-size:14.5px;line-height:1.65;color:#475569;">
+        ${intro}
+      </p>
+
+      <!-- Kotak OTP Bersih & Fokus -->
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;background-color:#FAFAFB;border:1px solid #E5E7EB;border-radius:12px;">
+        <tr>
+          <td align="center" style="padding:22px 20px;">
+            <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#64748B;margin-bottom:8px;">
+              Kode Verifikasi (OTP)
+            </div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:34px;font-weight:800;letter-spacing:0.28em;color:#0F172A;padding-left:0.28em;">
+              ${escapeHtml(input.code)}
+            </div>
+            <div style="margin-top:10px;font-size:12px;color:#64748B;">
+              Berlaku <strong style="color:#0F172A;">${input.validMinutes} menit</strong> &nbsp;·&nbsp; Hanya untuk 1 kali pakai
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+        <tr>
+          <td style="border-left:2px solid #E2E8F0;padding-left:14px;font-size:12.5px;line-height:1.65;color:#64748B;">
+            Demi keamanan akun, <strong style="color:#334155;">jangan bagikan kode ini kepada siapa pun</strong>, termasuk pihak yang mengatasnamakan Portal CPNS.
+          </td>
+        </tr>
+      </table>
+    `,
+  });
+}
+
+export function renderWelcomeEmailHtml(input: {
+  toName: string;
+  logoSrc?: string;
+}): string {
+  const baseUrl = SITE_URL.replace(/\/$/, "");
+  const safeName = escapeHtml(input.toName.split(" ")[0] || "Pejuang NIP");
+  const subject = "Selamat Datang di Portal CPNS — Siap Hadapi Seleksi 2026";
+
+  const items = [
+    {
+      num: "01",
+      title: "Simulasi CAT 110 Soal Berwaktu",
+      desc: "Latihan SKD & SKB dengan sistem penilaian dan pemeringkatan tie-breaker.",
+    },
+    {
+      num: "02",
+      title: "Jadwal & Rangkuman Edaran 23 Instansi",
+      desc: "Pantau tahapan seleksi dan unduh dokumen PDF pengumuman instansi target.",
+    },
+    {
+      num: "03",
+      title: "Analisis Skor & Sertifikat Simulasi",
+      desc: "Evaluasi kekuatan tiap subtopik TWK, TIU, dan TKP setelah ujian selesai.",
+    },
+  ];
+
+  const rowsHtml = items
+    .map(
+      (it, idx) => `
+      <tr>
+        <td style="padding:${idx === 0 ? "0 0 14px" : "14px 0"};${idx > 0 ? "border-top:1px solid #F1F5F9;" : ""}">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+            <tr>
+              <td width="30" valign="top" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;color:#DC2626;padding-top:2px;">
+                ${it.num}
+              </td>
+              <td valign="top">
+                <div style="font-size:13.5px;font-weight:600;color:#0F172A;margin-bottom:2px;">${it.title}</div>
+                <div style="font-size:12.5px;line-height:1.55;color:#64748B;">${it.desc}</div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>`,
+    )
+    .join("");
+
+  return wrapEmailLayout({
+    title: subject,
+    preheader: "Akun Portal CPNS Anda sudah aktif. Mulai simulasi CAT gratis sekarang.",
+    categoryLabel: "Selamat Datang",
+    logoSrc: input.logoSrc,
+    bodyHtml: `
+      <h1 style="margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.3;color:#0F172A;">
+        Halo ${safeName}, akun Anda siap digunakan
+      </h1>
+      <p style="margin:0 0 24px;font-size:14.5px;line-height:1.65;color:#475569;">
+        Terima kasih telah bergabung di <strong style="color:#0F172A;">Portal CPNS</strong>. Berikut fitur utama yang bisa langsung Anda manfaatkan untuk persiapan seleksi CPNS 2026:
+      </p>
+
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 26px;">
+        ${rowsHtml}
+      </table>
+
+      <table role="presentation" cellspacing="0" cellpadding="0">
+        <tr>
+          <td style="border-radius:10px;background-color:#DC2626;">
+            <a href="${baseUrl}/tryout" style="display:inline-block;padding:12px 22px;font-size:13.5px;font-weight:600;color:#FFFFFF;text-decoration:none;">
+              Mulai Tryout Gratis &rarr;
+            </a>
+          </td>
+          <td style="width:10px;"></td>
+          <td style="border-radius:10px;border:1px solid #E2E8F0;background-color:#FFFFFF;">
+            <a href="${baseUrl}/informasi" style="display:inline-block;padding:11px 18px;font-size:13.5px;font-weight:600;color:#0F172A;text-decoration:none;">
+              Jadwal &amp; Edaran
+            </a>
+          </td>
+        </tr>
+      </table>
+    `,
+  });
+}
+
+export function renderOrderPaidEmailHtml(input: {
+  toName: string;
+  orderCode: string;
+  productName: string;
+  amountIdr: number;
+  logoSrc?: string;
+}): string {
+  const baseUrl = SITE_URL.replace(/\/$/, "");
+  const formatted = new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(input.amountIdr);
+  const subject = `Pembayaran Berhasil (${input.orderCode}) — Portal CPNS`;
+
+  return wrapEmailLayout({
+    title: subject,
+    preheader: `Pembayaran ${formatted} untuk ${input.productName} telah diterima dan aktif.`,
+    categoryLabel: "Bukti Pembayaran",
+    logoSrc: input.logoSrc,
+    bodyHtml: `
+      <div style="font-size:11.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#059669;margin-bottom:8px;">
+        Lunas &nbsp;·&nbsp; Aktivasi Otomatis
+      </div>
+      <h1 style="margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.3;color:#0F172A;">
+        Pembayaran Anda telah diterima
+      </h1>
+      <p style="margin:0 0 24px;font-size:14.5px;line-height:1.65;color:#475569;">
+        Halo <strong style="color:#0F172A;">${escapeHtml(input.toName)}</strong>, terima kasih atas kepercayaan Anda. Paket belajar Anda kini sudah aktif dan dapat langsung digunakan.
+      </p>
+
+      <!-- Tabel Rincian Transaksi Minimalis -->
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 26px;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;font-size:13.5px;">
+        <tr>
+          <td style="padding:12px 16px;color:#64748B;border-bottom:1px solid #F1F5F9;">Kode Transaksi</td>
+          <td align="right" style="padding:12px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:#0F172A;border-bottom:1px solid #F1F5F9;">
+            ${escapeHtml(input.orderCode)}
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:12px 16px;color:#64748B;border-bottom:1px solid #F1F5F9;">Paket Belajar</td>
+          <td align="right" style="padding:12px 16px;font-weight:600;color:#0F172A;border-bottom:1px solid #F1F5F9;">
+            ${escapeHtml(input.productName)}
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:12px 16px;color:#64748B;border-bottom:1px solid #F1F5F9;">Status</td>
+          <td align="right" style="padding:12px 16px;font-weight:600;color:#059669;border-bottom:1px solid #F1F5F9;">
+            Lunas (Aktif)
+          </td>
+        </tr>
+        <tr style="background-color:#FAFAFB;">
+          <td style="padding:14px 16px;font-weight:600;color:#0F172A;">Total Dibayar</td>
+          <td align="right" style="padding:14px 16px;font-size:16px;font-weight:800;color:#0F172A;">
+            ${escapeHtml(formatted)}
+          </td>
+        </tr>
+      </table>
+
+      <table role="presentation" cellspacing="0" cellpadding="0">
+        <tr>
+          <td style="border-radius:10px;background-color:#0F172A;">
+            <a href="${baseUrl}/dashboard" style="display:inline-block;padding:12px 22px;font-size:13.5px;font-weight:600;color:#FFFFFF;text-decoration:none;">
+              Buka Dashboard Belajar &rarr;
+            </a>
+          </td>
+        </tr>
+      </table>
+    `,
+  });
 }
 
 export async function sendBrevoEmail(input: {
@@ -114,25 +373,16 @@ export async function sendOtpEmail(input: {
   const subject = isReset
     ? `${input.code} — Kode Reset Password Portal CPNS`
     : `${input.code} — Kode Verifikasi Akun Portal CPNS`;
-  const heading = isReset ? "Reset Password Akun" : "Verifikasi Alamat Email";
+  const heading = isReset ? "Atur Ulang Password Akun" : "Verifikasi Alamat Email";
   const intro = isReset
-    ? "Kami menerima permintaan untuk mengatur ulang password akun Portal CPNS Anda. Masukkan kode verifikasi berikut:"
-    : "Terima kasih telah mendaftar di Portal CPNS. Masukkan kode verifikasi 6 digit berikut untuk mengaktifkan akun Anda:";
+    ? "Kami menerima permintaan untuk mengatur ulang password akun Portal CPNS Anda. Gunakan kode verifikasi 6 digit berikut:"
+    : "Masukkan kode verifikasi 6 digit berikut untuk mengaktifkan akun Portal CPNS Anda:";
 
-  const html = wrapEmailLayout(
-    subject,
-    `
-      <h1 style="margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">${heading}</h1>
-      <p style="margin:0 0 22px;font-size:14px;line-height:1.65;color:#475569;">${intro}</p>
-      <div style="margin:0 0 22px;padding:18px 20px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;text-align:center;">
-        <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#64748B;margin-bottom:6px;">Kode OTP Anda</div>
-        <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:32px;font-weight:800;letter-spacing:0.24em;color:#0F172A;">${escapeHtml(input.code)}</div>
-      </div>
-      <p style="margin:0;font-size:13px;line-height:1.6;color:#64748B;">
-        Kode ini berlaku selama <strong>${input.validMinutes} menit</strong> dan hanya dapat digunakan satu kali. Demi keamanan, jangan bagikan kode ini kepada siapa pun.
-      </p>
-    `,
-  );
+  const html = renderOtpEmailHtml({
+    code: input.code,
+    purpose: input.purpose,
+    validMinutes: input.validMinutes,
+  });
 
   const text = `${heading}\n\n${intro}\n\nKode OTP: ${input.code}\nBerlaku selama ${input.validMinutes} menit. Jangan bagikan kode ini kepada siapa pun.\n\n— Portal CPNS (portalcpns.com)`;
 
@@ -148,33 +398,8 @@ export async function sendOtpEmail(input: {
 export async function sendWelcomeEmail(input: { toEmail: string; toName: string }): Promise<void> {
   if (!isEmailConfigured()) return;
   const baseUrl = SITE_URL.replace(/\/$/, "");
-  const safeName = escapeHtml(input.toName.split(" ")[0] || "Pejuang NIP");
-  const subject = "Selamat Datang di Portal CPNS — Siap Tembus CAT 2026!";
-
-  const html = wrapEmailLayout(
-    subject,
-    `
-      <h1 style="margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">Halo, ${safeName}!</h1>
-      <p style="margin:0 0 16px;font-size:14px;line-height:1.65;color:#475569;">
-        Akun <strong>Portal CPNS</strong> Anda sudah aktif. Mulai persiapan seleksi CPNS 2026 dengan simulasi CAT 110 soal, 1.100+ bank soal tervalidasi, serta pantauan jadwal &amp; edaran 23 instansi.
-      </p>
-      <table role="presentation" cellspacing="0" cellpadding="0" style="margin:20px 0 22px;">
-        <tr>
-          <td style="border-radius:12px;background:#DC2626;">
-            <a href="${baseUrl}/tryout" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;">Mulai Tryout Gratis</a>
-          </td>
-          <td style="width:10px;"></td>
-          <td style="border-radius:12px;background:#F1F5F9;">
-            <a href="${baseUrl}/informasi" style="display:inline-block;padding:12px 18px;font-size:14px;font-weight:600;color:#0F172A;text-decoration:none;">Cek Jadwal &amp; Edaran</a>
-          </td>
-        </tr>
-      </table>
-      <p style="margin:0;font-size:13px;line-height:1.6;color:#64748B;">
-        Semoga persiapan Anda lancar dan tembus NIP tahun ini!
-      </p>
-    `,
-  );
-
+  const subject = "Selamat Datang di Portal CPNS — Siap Hadapi Seleksi 2026";
+  const html = renderWelcomeEmailHtml({ toName: input.toName });
   const text = `Halo ${input.toName}!\n\nAkun Portal CPNS Anda sudah aktif.\nMulai tryout gratis: ${baseUrl}/tryout\nJadwal & edaran 23 instansi: ${baseUrl}/informasi\n\n— Portal CPNS`;
 
   await sendBrevoEmail({
@@ -195,27 +420,18 @@ export async function sendOrderPaidEmail(input: {
 }): Promise<void> {
   if (!isEmailConfigured()) return;
   const baseUrl = SITE_URL.replace(/\/$/, "");
-  const formatted = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(
-    input.amountIdr,
-  );
+  const formatted = new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(input.amountIdr);
   const subject = `Pembayaran Berhasil (${input.orderCode}) — Portal CPNS`;
-
-  const html = wrapEmailLayout(
-    subject,
-    `
-      <h1 style="margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">Pembayaran Diterima!</h1>
-      <p style="margin:0 0 18px;font-size:14px;line-height:1.65;color:#475569;">
-        Halo <strong>${escapeHtml(input.toName)}</strong>, paket belajar Anda telah aktif secara otomatis.
-      </p>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 22px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:14px 18px;font-size:13.5px;">
-        <tr><td style="padding:5px 0;color:#64748B;">Kode Transaksi</td><td align="right" style="padding:5px 0;font-weight:700;color:#0F172A;">${escapeHtml(input.orderCode)}</td></tr>
-        <tr><td style="padding:5px 0;color:#64748B;">Paket</td><td align="right" style="padding:5px 0;font-weight:600;color:#0F172A;">${escapeHtml(input.productName)}</td></tr>
-        <tr><td style="padding:5px 0;color:#64748B;">Total Dibayar</td><td align="right" style="padding:5px 0;font-weight:700;color:#059669;">${escapeHtml(formatted)}</td></tr>
-      </table>
-      <a href="${baseUrl}/dashboard" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#0F172A;font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;">Buka Dashboard Belajar</a>
-    `,
-  );
-
+  const html = renderOrderPaidEmailHtml({
+    toName: input.toName,
+    orderCode: input.orderCode,
+    productName: input.productName,
+    amountIdr: input.amountIdr,
+  });
   const text = `Pembayaran Diterima (${input.orderCode})\nPaket: ${input.productName}\nTotal: ${formatted}\nAkses paket aktif di ${baseUrl}/dashboard`;
 
   await sendBrevoEmail({

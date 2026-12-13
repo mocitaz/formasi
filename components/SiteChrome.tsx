@@ -18,6 +18,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     pathname === "/masuk" ||
     pathname === "/daftar" ||
     pathname === "/lupa-password" ||
+    pathname === "/maintenance" ||
+    pathname.startsWith("/error/") ||
+    pathname.startsWith("/checkout/") ||
     pathname.startsWith("/tryout/");
 
   if (isStandaloneWorkspace) {

@@ -1167,7 +1167,7 @@ export function CatExamRoom({
         )}
         {/* Topbar Ujian Full-Width Profesional */}
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-          <div className="mx-auto flex h-14 max-w-[1300px] items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="mx-auto flex h-14 max-w-[1300px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
             {/* Kiri: Identitas Ujian */}
             <div className="flex min-w-0 items-center gap-2.5">
               <svg aria-hidden viewBox="0 0 18 18" className="hidden size-4 shrink-0 sm:block">
@@ -1222,7 +1222,7 @@ export function CatExamRoom({
 
               {/* Countdown Timer */}
               <div
-                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 font-mono text-[13.5px] font-bold tabular-nums ${
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-[12.5px] font-bold tabular-nums sm:px-3 sm:text-[13.5px] ${
                   isTimeCritical
                     ? "border-red-200 bg-red-50 text-[#DC2626]"
                     : isTimeWarning
@@ -1237,7 +1237,7 @@ export function CatExamRoom({
               <button
                 type="button"
                 onClick={() => setConfirmSubmit(true)}
-                className="inline-flex h-8 items-center rounded-lg bg-[#0F172A] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                className="inline-flex h-8 items-center rounded-lg bg-[#0F172A] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B] sm:px-3.5 sm:text-[12.5px]"
               >
                 Selesai
               </button>
@@ -1469,12 +1469,12 @@ export function CatExamRoom({
               </div>
 
               {/* Footer Navigasi Soal Docked */}
-              <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-[#FAFAFB]/80 px-5 py-3.5 sm:px-7">
+              <div className="flex items-center justify-between gap-2.5 border-t border-slate-100 bg-[#FAFAFB]/80 px-4 py-3 sm:gap-3 sm:px-7 sm:py-3.5">
                 <button
                   type="button"
                   disabled={currentIdx === 0}
                   onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 sm:h-10 sm:px-4"
                 >
                   <ChevronLeft aria-hidden className="size-4" />
                   <span>Sebelumnya</span>
@@ -1488,7 +1488,7 @@ export function CatExamRoom({
                   <button
                     type="button"
                     onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#0F172A] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#1E293B] sm:h-10 sm:px-5"
                   >
                     <span>Selanjutnya</span>
                     <ChevronRight aria-hidden className="size-4" />
@@ -1497,7 +1497,7 @@ export function CatExamRoom({
                   <button
                     type="button"
                     onClick={() => setConfirmSubmit(true)}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:h-10 sm:px-5"
                   >
                     <span>Selesai &amp; Kumpulkan</span>
                   </button>
@@ -1810,38 +1810,38 @@ export function CatExamRoom({
 
                   {/* 3 Sub-Tes Ringkas & Selaras */}
                   {isSkb ? (
-                    <div className="mt-5 grid grid-cols-3 gap-3 border-t border-slate-100 pt-5">
+                    <div className="mt-5 grid grid-cols-3 gap-2 border-t border-slate-100 pt-5 sm:gap-3">
                       <div>
                         <p className="text-[11px] font-medium text-slate-400">Skor SKB CAT</p>
-                        <p className="mt-1 text-[22px] font-bold text-ink tabular-nums">
+                        <p className="mt-1 text-[19px] font-bold text-ink tabular-nums sm:text-[22px]">
                           {attempt.scoreSkb ?? attempt.scoreTotal}
                           <span className="ml-1 text-[12px] font-normal text-slate-400">/{maxTotalScore}</span>
                         </p>
                       </div>
                       <div>
                         <p className="text-[11px] font-medium text-slate-400">Skala 100</p>
-                        <p className="mt-1 text-[22px] font-bold text-ink tabular-nums">
+                        <p className="mt-1 text-[19px] font-bold text-ink tabular-nums sm:text-[22px]">
                           {maxTotalScore > 0 ? (((attempt.scoreSkb ?? attempt.scoreTotal) / maxTotalScore) * 100).toFixed(1) : "0.0"}
                         </p>
                       </div>
                       <div>
                         <p className="text-[11px] font-medium text-slate-400">Kontribusi 60%</p>
-                        <p className="mt-1 text-[22px] font-bold text-emerald-700 tabular-nums">
+                        <p className="mt-1 text-[19px] font-bold text-emerald-700 tabular-nums sm:text-[22px]">
                           {maxTotalScore > 0 ? (((attempt.scoreSkb ?? attempt.scoreTotal) / maxTotalScore) * 60).toFixed(1) : "0.0"}
                         </p>
                       </div>
                     </div>
                   ) : (
-                    <div className="mt-5 grid grid-cols-3 gap-4 border-t border-slate-100 pt-5">
+                    <div className="mt-5 grid grid-cols-3 gap-2.5 border-t border-slate-100 pt-5 sm:gap-4">
                       {skdSubCards.map((s) => {
                         const pct = s.max > 0 ? Math.min(100, Math.round((s.score / s.max) * 100)) : 0;
                         return (
                           <div key={s.code}>
-                            <div className="flex items-center justify-between text-[11.5px]">
+                            <div className="flex items-center justify-between text-[11px] sm:text-[11.5px]">
                               <span className="font-semibold text-ink">{s.code}</span>
                               <span className="text-slate-400 tabular-nums">{s.pgLabel}</span>
                             </div>
-                            <p className="mt-1 text-[22px] font-bold leading-none text-ink tabular-nums">
+                            <p className="mt-1 text-[19px] font-bold leading-none text-ink tabular-nums sm:text-[22px]">
                               {s.score}
                             </p>
                             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">

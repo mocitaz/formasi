@@ -192,14 +192,14 @@ export function PageBanner({
             </div>
           )}
 
-          <div className="relative z-20 flex flex-col justify-center px-5 py-6 sm:px-8 sm:py-8 lg:min-h-[316px] lg:max-w-[600px]">
+          <div className="relative z-20 flex flex-col justify-center px-4 py-5 sm:px-8 sm:py-8 lg:min-h-[316px] lg:max-w-[600px]">
             <div className="flex items-center gap-2 text-[12px] font-medium text-ink/70">
               {eyebrow}
             </div>
-            <h1 id={titleId} className="mt-2.5 text-[26px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink sm:text-[36px]">
+            <h1 id={titleId} className="mt-2.5 text-[23px] font-semibold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[36px] sm:leading-[1.1] sm:tracking-[-0.035em]">
               {title}
             </h1>
-            {desc && <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-ink/65">{desc}</p>}
+            {desc && <p className="mt-2.5 max-w-lg text-[13.5px] leading-relaxed text-ink/65 sm:mt-3 sm:text-[14px]">{desc}</p>}
             {children}
             {mobileStats && <p className="mt-4 text-[13px] text-ink/70 lg:hidden">{mobileStats}</p>}
           </div>

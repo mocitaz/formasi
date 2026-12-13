@@ -399,9 +399,9 @@ export default async function StatistikPage() {
             { k: "Sudah submit", v: num(totalSubmit) },
             { k: "Total kuota", v: num(totalKuota) },
           ].map((m, i) => (
-            <div key={m.k} className={i === 0 ? "pr-4" : "px-4"}>
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink/50">{m.k}</dt>
-              <dd className={`mt-1 text-[19px] font-semibold leading-none tracking-[-0.04em] tabular-nums sm:text-[24px] ${m.red ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
+            <div key={m.k} className={i === 0 ? "pr-2.5 sm:pr-4" : "px-2.5 sm:px-4"}>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-ink/50 sm:text-[11px] sm:tracking-[0.08em]">{m.k}</dt>
+              <dd className={`mt-1 text-[16px] font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-[24px] sm:tracking-[-0.04em] ${m.red ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
             </div>
           ))}
         </dl>

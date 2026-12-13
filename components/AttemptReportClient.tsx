@@ -669,7 +669,7 @@ export function AttemptReportClient({
             </div>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-3 gap-3">
+          <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
             {[
               { label: "TWK", score: attempt.scoreTwk, pg: "PG 65" },
               { label: "TIU", score: attempt.scoreTiu, pg: "PG 80" },

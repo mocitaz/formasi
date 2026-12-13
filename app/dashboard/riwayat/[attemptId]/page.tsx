@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Lock } from "lucide-react";
 import { AttemptReportClient } from "@/components/AttemptReportClient";
+import { ErrorStateView } from "@/components/ErrorStateView";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { readBankStore } from "@/lib/tryout/bank";
@@ -34,23 +33,17 @@ export default async function AttemptReportPage({
   const isOwner = attempt.userEmail.toLowerCase() === user.email.toLowerCase();
   if (!isOwner && user.role !== "ADMIN") {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#F3F5F9] px-4 py-16">
-        <div className="w-full max-w-md rounded-[24px] border border-slate-200/80 bg-white p-8 text-center shadow-xs">
-          <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-red-50 text-[#DC2626]">
-            <Lock aria-hidden className="size-5" />
-          </span>
-          <h1 className="mt-4 text-[19px] font-semibold text-ink">Akses Rapor Dibatasi</h1>
-          <p className="mt-1.5 text-[13.5px] text-muted">
-            Rapor simulasi ini hanya dapat diakses oleh pemilik akun yang mengerjakannya.
-          </p>
-          <Link
-            href="/dashboard"
-            className="mt-5 inline-flex h-10 items-center rounded-xl bg-ink px-5 text-[13px] font-semibold text-white"
-          >
-            Kembali ke Dashboard
-          </Link>
-        </div>
-      </div>
+      <ErrorStateView
+        standalone
+        imageSrc="/images/errors/error-403.png"
+        imageAlt="Ilustrasi 403 — Akses rapor dibatasi"
+        title="Maaf, rapor ini bersifat pribadi."
+        description="Rapor dan pembahasan simulasi CAT hanya dapat dibuka oleh pemilik akun yang mengerjakannya."
+        actions={[
+          { label: "Kembali ke Dashboard", href: "/dashboard", variant: "primary" },
+          { label: "Ke Beranda", href: "/", variant: "secondary" },
+        ]}
+      />
     );
   }
 

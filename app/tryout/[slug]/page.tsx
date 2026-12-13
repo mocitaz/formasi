@@ -88,8 +88,8 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                 ) : null}
 
                 {/* Spesifikasi Ringkas */}
-                <div className="mt-6 grid grid-cols-3 divide-x divide-[#E8E9EE] rounded-xl border border-[#EDEDF0] bg-[#FAFAFB] py-3">
-                  <div className="px-3.5">
+                <div className="mt-6 grid grid-cols-2 gap-y-3 rounded-xl border border-[#EDEDF0] bg-[#FAFAFB] py-3 sm:grid-cols-3 sm:gap-y-0 sm:divide-x sm:divide-[#E8E9EE]">
+                  <div className="border-r border-[#E8E9EE] px-3.5 sm:border-r-0">
                     <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-muted">Jumlah Soal</p>
                     <p className="mt-0.5 text-[14.5px] font-bold tabular-nums text-ink">{totalSoal} Soal</p>
                   </div>
@@ -97,7 +97,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                     <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-muted">Durasi</p>
                     <p className="mt-0.5 text-[14.5px] font-bold tabular-nums text-ink">{pkg.durationMinutes} Menit</p>
                   </div>
-                  <div className="px-3.5">
+                  <div className="col-span-2 border-t border-[#E8E9EE] px-3.5 pt-2.5 sm:col-span-1 sm:border-t-0 sm:pt-0">
                     <p className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-muted">Format</p>
                     <p className="mt-0.5 truncate text-[13.5px] font-semibold text-ink">{tipeLabel}</p>
                   </div>

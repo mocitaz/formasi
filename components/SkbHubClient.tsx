@@ -170,7 +170,7 @@ export function SkbHubClient() {
 
             <div>
               <div className="flex justify-between text-[12.5px] font-medium text-ink">
-                <label htmlFor="calc-skb-cat">Skor SKB CAT BKN (maks 500)</label>
+                <label htmlFor="calc-skb-cat">Skor SKB CAT (maks 500)</label>
                 <span className="font-bold tabular-nums">{skbCatScore} ({skbCatNormalized.toFixed(1)} / 100)</span>
               </div>
               <input
@@ -184,7 +184,7 @@ export function SkbHubClient() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="calc-cat-w" className="mb-1 block text-[12px] font-medium text-muted">
                   Bobot CAT di SKB (%)

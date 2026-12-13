@@ -24,7 +24,7 @@ export function Footer() {
             <span className="text-[12.5px] text-muted">Platform Belajar &amp; Simulasi CAT CPNS 2026</span>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2">
             {MAIN_LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="transition-colors hover:text-ink">
                 {l.label}

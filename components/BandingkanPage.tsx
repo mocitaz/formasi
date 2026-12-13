@@ -200,7 +200,7 @@ export function BandingkanPage({
     },
   ];
 
-  const colW = "min-w-[230px]";
+  const colW = "min-w-[200px] sm:min-w-[230px]";
 
   return (
     <div className={embedded ? "space-y-4" : "container-page space-y-6 pb-24 pt-6 sm:pt-8"}>
@@ -316,7 +316,7 @@ export function BandingkanPage({
               <table className="w-full border-collapse text-[13px]">
                 <thead>
                   <tr className="align-top">
-                    <th scope="col" className="sticky left-0 z-10 w-40 min-w-[140px] bg-white px-4 py-4 text-left align-bottom text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                    <th scope="col" className="sticky left-0 z-10 w-28 min-w-[104px] bg-white px-2.5 py-3.5 text-left align-bottom text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted sm:w-40 sm:min-w-[140px] sm:px-4 sm:py-4 sm:text-[11px]">
                       Aspek
                     </th>
                     {items.map((f) => (

@@ -352,35 +352,35 @@ export function AdminAnalyticsTab({ initialData }: Props) {
                   )}
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-2">
-                  <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
-                      <Smartphone aria-hidden className="size-3.5 text-[#DC2626]" />
-                      <span>Mobile</span>
+                <div className="mt-4 grid grid-cols-3 gap-1.5 sm:gap-2">
+                  <div className="rounded-xl bg-slate-50 px-2.5 py-2 sm:px-3 sm:py-2.5">
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500 sm:gap-1.5">
+                      <Smartphone aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />
+                      <span className="truncate">Mobile</span>
                     </div>
-                    <p className="mt-1 text-[16px] font-bold text-ink tabular-nums">
+                    <p className="mt-1 text-[15px] font-bold text-ink tabular-nums sm:text-[16px]">
                       {pct(data.devices.mobile)}%
                     </p>
                     <p className="text-[11px] text-slate-400 tabular-nums">{num(data.devices.mobile)} unik</p>
                   </div>
 
-                  <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
-                      <Monitor aria-hidden className="size-3.5 text-[#0F172A]" />
-                      <span>Desktop</span>
+                  <div className="rounded-xl bg-slate-50 px-2.5 py-2 sm:px-3 sm:py-2.5">
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500 sm:gap-1.5">
+                      <Monitor aria-hidden className="size-3.5 shrink-0 text-[#0F172A]" />
+                      <span className="truncate">Desktop</span>
                     </div>
-                    <p className="mt-1 text-[16px] font-bold text-ink tabular-nums">
+                    <p className="mt-1 text-[15px] font-bold text-ink tabular-nums sm:text-[16px]">
                       {pct(data.devices.desktop)}%
                     </p>
                     <p className="text-[11px] text-slate-400 tabular-nums">{num(data.devices.desktop)} unik</p>
                   </div>
 
-                  <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
-                      <Tablet aria-hidden className="size-3.5 text-slate-500" />
-                      <span>Tablet</span>
+                  <div className="rounded-xl bg-slate-50 px-2.5 py-2 sm:px-3 sm:py-2.5">
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500 sm:gap-1.5">
+                      <Tablet aria-hidden className="size-3.5 shrink-0 text-slate-500" />
+                      <span className="truncate">Tablet</span>
                     </div>
-                    <p className="mt-1 text-[16px] font-bold text-ink tabular-nums">
+                    <p className="mt-1 text-[15px] font-bold text-ink tabular-nums sm:text-[16px]">
                       {pct(data.devices.tablet)}%
                     </p>
                     <p className="text-[11px] text-slate-400 tabular-nums">{num(data.devices.tablet)} unik</p>

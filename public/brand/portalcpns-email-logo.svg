@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="84" viewBox="0 0 140 28" fill="none">
+  <!-- 3x3 Portal CPNS dot grid symbol -->
+  <circle cx="5" cy="6" r="2.3" fill="#64748B"/>
+  <circle cx="13" cy="6" r="2.3" fill="#64748B"/>
+  <circle cx="21" cy="6" r="2.3" fill="#64748B"/>
+  <circle cx="5" cy="14" r="2.3" fill="#64748B"/>
+  <circle cx="13" cy="14" r="2.3" fill="#64748B"/>
+  <circle cx="21" cy="14" r="2.3" fill="#64748B"/>
+  <circle cx="5" cy="22" r="2.3" fill="#64748B"/>
+  <circle cx="13" cy="22" r="2.3" fill="#64748B"/>
+  <circle cx="21" cy="22" r="2.8" fill="#DC2626"/>
+  <!-- Wordmark -->
+  <text x="32" y="19.8" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.4">Portal CPNS</text>
+</svg>

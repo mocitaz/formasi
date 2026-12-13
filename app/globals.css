@@ -45,10 +45,26 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
   body {
     font-family: var(--font-sans);
     background: var(--color-bg);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  /* Cegah iOS Safari auto-zoom saat tap input/select/textarea di mobile (< 768px) tanpa mengubah desktop */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
   :focus-visible {
     outline: 2px solid var(--color-primary);

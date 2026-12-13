@@ -1,14 +1,16 @@
-import Link from "next/link";
+import { ErrorStateView } from "@/components/ErrorStateView";
 
 export default function NotFound() {
   return (
-    <div className="container-page py-20 text-center">
-      <p className="num text-sm text-muted">404</p>
-      <h1 className="mt-2 text-2xl font-semibold">Halaman tidak ditemukan</h1>
-      <p className="mt-2 text-sm text-muted">Formasi mungkin sudah dihapus dari SSCASN, atau tautannya salah.</p>
-      <Link href="/cari" className="mt-6 inline-flex h-10 items-center rounded-lg bg-ink px-4 text-sm font-medium text-white">
-        Cari formasi
-      </Link>
-    </div>
+    <ErrorStateView
+      imageSrc="/images/errors/error-404.png"
+      imageAlt="Ilustrasi 404 — Halaman tidak ditemukan"
+      title="Ups... sepertinya kita salah belok."
+      description="Halaman atau formasi yang kamu cari tidak ditemukan, sudah dipindahkan, atau tautannya keliru."
+      actions={[
+        { label: "Kembali ke Beranda", href: "/", variant: "primary" },
+        { label: "Cari Formasi", href: "/cari", variant: "secondary" },
+      ]}
+    />
   );
 }

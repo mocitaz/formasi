@@ -197,7 +197,7 @@ export function TimelineHubClient({
           {/* Filter Fase & Daftar 27 Tahapan Kronologis */}
           <div className="rounded-[20px] border border-[#EDEDF0] bg-white p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0F0F3] pb-3.5">
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="-mx-1 flex w-full flex-nowrap items-center gap-1.5 overflow-x-auto px-1 pb-1 sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                 {PHASES.map((ph) => {
                   const active = phaseFilter === ph;
                   return (
@@ -205,7 +205,7 @@ export function TimelineHubClient({
                       key={ph}
                       type="button"
                       onClick={() => setPhaseFilter(ph)}
-                      className={`h-8 rounded-full px-3 text-[12px] font-medium transition-colors ${
+                      className={`h-8 shrink-0 whitespace-nowrap rounded-full px-3 text-[12px] font-medium transition-colors ${
                         active ? "bg-[#0F172A] text-white" : "bg-[#F5F5F7] text-[#475569] hover:text-ink"
                       }`}
                     >
