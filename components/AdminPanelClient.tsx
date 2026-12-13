@@ -34,8 +34,10 @@ import { AdminUsersTab } from "./AdminUsersTab";
 import { AdminAnalyticsTab } from "./AdminAnalyticsTab";
 import { AdminGrowthTab, type QuestionReportItem } from "./AdminGrowthTab";
 import { Logo } from "./Logo";
+import { PaymentBrandLogo } from "./PaymentLogos";
 import { UserAvatar } from "./UserAvatar";
 import { invalidateShortlistAuth } from "@/lib/shortlist";
+import type { PaymentProviderName } from "@/lib/payment/adapter";
 import {
   SUBTOPICS_BY_CATEGORY,
   type BankQuestion,
@@ -45,13 +47,21 @@ import {
   type QuestionOptionItem,
   type TryoutPackage,
 } from "@/lib/tryout/taxonomy";
-import type { AdminProduct, PaymentMethodConfig } from "@/lib/tryout/bank";
+import type { AdminProduct } from "@/lib/tryout/bank";
 import type { AdminAuditLog, AttemptRecord, DashboardAnnouncement, ManagedUser, SandboxOrder, VoucherRecord } from "@/lib/tryout/runtime";
 import type { QualityFlag } from "@/lib/tryout/analytics";
 import type { VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num } from "@/lib/format";
 
 type TabId = "overview" | "analytics" | "users" | "questions" | "packages" | "quality" | "pricing" | "growth";
+
+export type AdminGatewayPaymentMethod = {
+  code: string;
+  label: string;
+  group: "qris" | "va" | "ewallet";
+  gatewayEnabled: boolean;
+  adminEnabled: boolean;
+};
 
 type Props = {
   mode: "db" | "local_preview";
@@ -62,7 +72,9 @@ type Props = {
   initialQuestions: BankQuestion[];
   initialPackages: TryoutPackage[];
   initialProducts: AdminProduct[];
-  initialPaymentMethods: PaymentMethodConfig[];
+  gatewayPaymentMethods: AdminGatewayPaymentMethod[];
+  paymentProvider: PaymentProviderName;
+  paymentLiveMode: boolean;
   initialUsers: ManagedUser[];
   initialOrders: SandboxOrder[];
   initialAttempts: AttemptRecord[];
@@ -115,7 +127,9 @@ export function AdminPanelClient({
   initialQuestions,
   initialPackages,
   initialProducts,
-  initialPaymentMethods,
+  gatewayPaymentMethods,
+  paymentProvider,
+  paymentLiveMode,
   initialUsers,
   initialOrders,
   initialAttempts,
@@ -134,7 +148,8 @@ export function AdminPanelClient({
   const [questions, setQuestions] = useState<BankQuestion[]>(initialQuestions);
   const [packages, setPackages] = useState<TryoutPackage[]>(initialPackages);
   const [products, setProducts] = useState<AdminProduct[]>(initialProducts);
-  const [paymentMethods, setPaymentMethods] = useState<PaymentMethodConfig[]>(initialPaymentMethods);
+  const [gwMethods, setGwMethods] = useState<AdminGatewayPaymentMethod[]>(gatewayPaymentMethods);
+  const [togglingMethodCode, setTogglingMethodCode] = useState<string | null>(null);
   const [users, setUsers] = useState<ManagedUser[]>(initialUsers);
   const [orders, setOrders] = useState<SandboxOrder[]>(initialOrders);
   const [vouchers, setVouchers] = useState<VoucherRecord[]>(initialVouchers);
@@ -172,7 +187,12 @@ export function AdminPanelClient({
     setQuestions(d.questions ?? []);
     setPackages(d.packages ?? []);
     setProducts(d.products ?? []);
-    setPaymentMethods(d.paymentMethods ?? []);
+    const overrides = new Map<string, boolean>(
+      (d.paymentMethods ?? []).map((m: { code: string; enabled: boolean }) => [m.code, m.enabled]),
+    );
+    setGwMethods((prev) =>
+      prev.map((m) => (overrides.has(m.code) ? { ...m, adminEnabled: Boolean(overrides.get(m.code)) } : m)),
+    );
   };
 
   const counts = useMemo(() => {
@@ -306,16 +326,23 @@ export function AdminPanelClient({
     if (res.ok) notify(`Harga paket "${p.name}" disimpan.`);
   };
 
-  const onToggleMethod = async (code: string, enabled: boolean) => {
-    const res = await fetch("/api/admin/pricing", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "payment_method", code, enabled }),
-    });
-    if (res.ok) {
-      const d = await res.json();
-      setPaymentMethods(d.paymentMethods);
-      notify(`Metode ${code} ${enabled ? "diaktifkan" : "dinonaktifkan"}.`);
+  const onToggleMethod = async (code: string, label: string, enabled: boolean) => {
+    setTogglingMethodCode(code);
+    try {
+      const res = await fetch("/api/admin/pricing", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "payment_method", code, label, enabled }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        notify(d.error ?? `Gagal mengubah metode ${label}.`);
+        return;
+      }
+      setGwMethods((prev) => prev.map((m) => (m.code === code ? { ...m, adminEnabled: enabled } : m)));
+      notify(`${label} ${enabled ? "diaktifkan" : "dinonaktifkan"} di halaman checkout.`);
+    } finally {
+      setTogglingMethodCode(null);
     }
   };
 
@@ -1635,43 +1662,118 @@ export function AdminPanelClient({
           </div>
 
           <div className="h-fit rounded-[24px] bg-[#F5F5F7] p-5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[15px] font-semibold text-ink">Metode Pembayaran</h3>
-              <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
-                SANDBOX
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-[15px] font-semibold text-ink">Metode Pembayaran</h3>
+                <p className="mt-0.5 text-[11.5px] text-muted">
+                  {gwMethods.filter((m) => m.gatewayEnabled && m.adminEnabled).length} dari {gwMethods.length} kanal aktif di checkout
+                </p>
+              </div>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${
+                  paymentProvider === "borderpay" && paymentLiveMode
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-amber-100 text-amber-800"
+                }`}
+              >
+                {paymentProvider === "borderpay"
+                  ? paymentLiveMode
+                    ? "BORDERPAY LIVE"
+                    : "BORDERPAY TEST"
+                  : "SANDBOX"}
               </span>
             </div>
-            <p className="mt-1 text-[12px] text-muted">
-              Aktifkan atau matikan kanal pembayaran yang tampil di halaman checkout Sandbox (tanpa registrasi merchant).
+            <p className="mt-2 text-[12px] leading-relaxed text-muted">
+              {paymentProvider === "borderpay"
+                ? "Kanal disinkronkan langsung dari API BorderPay. Matikan toggle untuk menyembunyikan kanal tertentu dari halaman checkout."
+                : "Mode sandbox lokal aktif. Kanal berikut mencerminkan daftar metode pembayaran yang tersedia saat BorderPay diaktifkan."}
             </p>
-            <ul className="mt-4 space-y-2">
-              {paymentMethods.map((m) => (
-                <li key={m.code} className="flex items-center justify-between gap-3 rounded-xl bg-white px-3.5 py-2.5">
-                  <div>
-                    <p className="text-[13px] font-medium text-ink">{m.label}</p>
-                    <p className="font-mono text-[11px] text-muted">{m.code}</p>
+
+            <div className="mt-4 space-y-4">
+              {(
+                [
+                  { id: "qris", title: "QRIS" },
+                  { id: "va", title: "Virtual Account" },
+                  { id: "ewallet", title: "Dompet Digital" },
+                ] as const
+              ).map((section) => {
+                const items = gwMethods.filter((m) => m.group === section.id);
+                if (items.length === 0) return null;
+                const activeInGroup = items.filter((m) => m.gatewayEnabled && m.adminEnabled).length;
+                return (
+                  <div key={section.id}>
+                    <div className="mb-1.5 flex items-center justify-between px-1">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                        {section.title}
+                      </span>
+                      <span className="text-[11px] font-medium tabular-nums text-muted">
+                        {activeInGroup}/{items.length} aktif
+                      </span>
+                    </div>
+                    <ul className="space-y-1.5">
+                      {items.map((m) => {
+                        const effectiveOn = m.gatewayEnabled && m.adminEnabled;
+                        const isBusy = togglingMethodCode === m.code;
+                        return (
+                          <li
+                            key={m.code}
+                            className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2 transition-colors ${
+                              m.gatewayEnabled ? "bg-white" : "bg-white/60 opacity-75"
+                            }`}
+                          >
+                            <div className="flex min-w-0 items-center gap-2.5">
+                              <PaymentBrandLogo code={m.code} className="h-6 w-[56px] shrink-0" />
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <p className="truncate text-[13px] font-medium text-ink">{m.label}</p>
+                                  {!m.gatewayEnabled && (
+                                    <span className="rounded bg-[#EFEFF4] px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                                      Nonaktif di Gateway
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="font-mono text-[10.5px] text-muted">{m.code}</p>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              role="switch"
+                              aria-checked={effectiveOn}
+                              aria-label={`Toggle ${m.label}`}
+                              disabled={!m.gatewayEnabled || isBusy}
+                              onClick={() => onToggleMethod(m.code, m.label, !m.adminEnabled)}
+                              title={
+                                !m.gatewayEnabled
+                                  ? "Kanal ini sedang nonaktif di dashboard BorderPay"
+                                  : effectiveOn
+                                    ? "Nonaktifkan di halaman checkout"
+                                    : "Aktifkan di halaman checkout"
+                              }
+                              className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
+                                !m.gatewayEnabled
+                                  ? "cursor-not-allowed bg-[#E5E5EA]"
+                                  : effectiveOn
+                                    ? "bg-emerald-500"
+                                    : "bg-[#D1D1D6]"
+                              } ${isBusy ? "opacity-60" : ""}`}
+                            >
+                              <span
+                                className={`inline-block size-4 transform rounded-full bg-white shadow-sm transition-transform ${
+                                  effectiveOn ? "translate-x-6" : "translate-x-1"
+                                }`}
+                              />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={m.enabled}
-                    onClick={() => onToggleMethod(m.code, !m.enabled)}
-                    className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-                      m.enabled ? "bg-emerald-500" : "bg-[#D1D1D6]"
-                    }`}
-                  >
-                    <span
-                      className={`inline-block size-4 transform rounded-full bg-white transition-transform ${
-                        m.enabled ? "translate-x-6" : "translate-x-1"
-                      }`}
-                    />
-                  </button>
-                </li>
-              ))}
-            </ul>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Daftar Order / Transaksi Sandbox */}
+          {/* Daftar Order / Transaksi */}
           <div className="rounded-[24px] border border-[#EDEDF0] bg-white p-5 lg:col-span-2">
             <h3 className="text-[15px] font-semibold text-ink">Riwayat Transaksi &amp; Aktivasi Manual</h3>
             <div className="mt-3 overflow-x-auto">

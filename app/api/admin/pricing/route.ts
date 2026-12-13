@@ -15,6 +15,7 @@ const PatchSchema = z.union([
   z.object({
     type: z.literal("payment_method"),
     code: z.string().min(1),
+    label: z.string().max(80).optional(),
     enabled: z.boolean(),
   }),
 ]);
@@ -38,7 +39,7 @@ export async function PATCH(req: Request) {
   }
 
   if (parsed.data.type === "payment_method") {
-    const methods = await togglePaymentMethod(parsed.data.code, parsed.data.enabled);
+    const methods = await togglePaymentMethod(parsed.data.code, parsed.data.enabled, parsed.data.label);
     return NextResponse.json({ paymentMethods: methods });
   }
 

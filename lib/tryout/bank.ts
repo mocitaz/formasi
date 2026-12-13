@@ -354,9 +354,14 @@ export async function updateProduct(id: string, patch: Partial<AdminProduct>): P
   return store.products[idx];
 }
 
-export async function togglePaymentMethod(code: string, enabled: boolean): Promise<PaymentMethodConfig[]> {
+export async function togglePaymentMethod(code: string, enabled: boolean, label?: string): Promise<PaymentMethodConfig[]> {
   const store = await readBankStore();
-  store.paymentMethods = store.paymentMethods.map((m) => (m.code === code ? { ...m, enabled } : m));
+  const exists = store.paymentMethods.some((m) => m.code === code);
+  if (exists) {
+    store.paymentMethods = store.paymentMethods.map((m) => (m.code === code ? { ...m, enabled } : m));
+  } else {
+    store.paymentMethods.push({ code, label: label ?? code, enabled });
+  }
   await writeBankStore(store);
   return store.paymentMethods;
 }

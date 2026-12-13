@@ -21,6 +21,7 @@ export type CheckoutPaymentOption = {
   label: string;
   group: "qris" | "va" | "ewallet";
   enabled: boolean;
+  gatewayEnabled?: boolean;
   requiresPhone?: boolean;
 };
 
@@ -73,6 +74,10 @@ export function activePaymentProvider(): PaymentProviderName {
     return "borderpay";
   }
   return "sandbox";
+}
+
+export function isBorderPayLiveKey(): boolean {
+  return Boolean(process.env.BORDERPAY_API_KEY?.trim().startsWith("bp_live_"));
 }
 
 function getBorderPayApiKey(): string {
@@ -187,20 +192,29 @@ export async function fetchBorderPayMethods(): Promise<CheckoutPaymentOption[]> 
         label: "QRIS (Semua E-Wallet & Mobile Banking)",
         group: "qris",
         enabled: data.qris?.enabled ?? true,
+        gatewayEnabled: data.qris?.enabled ?? true,
       },
-      ...CURATED_VA_BANKS.map((b) => ({
-        code: `VA_${b.code}`,
-        label: b.label,
-        group: "va" as const,
-        enabled: Boolean(data.va?.enabled) && (bankMap.get(b.code) ?? false),
-      })),
-      ...CURATED_EWALLETS.map((w) => ({
-        code: `EWALLET_${w.code}`,
-        label: w.label,
-        group: "ewallet" as const,
-        enabled: Boolean(data.ewallet?.enabled) && (walletMap.get(w.code) ?? false),
-        requiresPhone: w.requiresPhone,
-      })),
+      ...CURATED_VA_BANKS.map((b) => {
+        const gwOn = Boolean(data.va?.enabled) && (bankMap.get(b.code) ?? false);
+        return {
+          code: `VA_${b.code}`,
+          label: b.label,
+          group: "va" as const,
+          enabled: gwOn,
+          gatewayEnabled: gwOn,
+        };
+      }),
+      ...CURATED_EWALLETS.map((w) => {
+        const gwOn = Boolean(data.ewallet?.enabled) && (walletMap.get(w.code) ?? false);
+        return {
+          code: `EWALLET_${w.code}`,
+          label: w.label,
+          group: "ewallet" as const,
+          enabled: gwOn,
+          gatewayEnabled: gwOn,
+          requiresPhone: w.requiresPhone,
+        };
+      }),
     ];
 
     methodsCache = { options, expiresAt: Date.now() + METHODS_CACHE_TTL_MS };

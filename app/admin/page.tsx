@@ -5,6 +5,12 @@ import { getVisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { checkAdminAccess } from "@/lib/auth/admin";
 import { listManagedUsers } from "@/lib/auth/admin-users";
 import { detectQuestionQualityFlags } from "@/lib/tryout/analytics";
+import {
+  activePaymentProvider,
+  fetchBorderPayMethods,
+  getCuratedPaymentOptions,
+  isBorderPayLiveKey,
+} from "@/lib/payment/adapter";
 import { readBankStore } from "@/lib/tryout/bank";
 import { readRuntimeStore } from "@/lib/tryout/runtime";
 
@@ -49,11 +55,21 @@ export default async function AdminPage() {
     );
   }
 
-  const [store, runtime, visitorAnalytics] = await Promise.all([
+  const [store, runtime, visitorAnalytics, gatewayMethods] = await Promise.all([
     readBankStore(),
     readRuntimeStore(),
     getVisitorAnalyticsSummary(14),
+    activePaymentProvider() === "borderpay" ? fetchBorderPayMethods() : Promise.resolve(getCuratedPaymentOptions()),
   ]);
+  const provider = activePaymentProvider();
+  const overrides = new Map(store.paymentMethods.map((m) => [m.code, m.enabled]));
+  const gatewayPaymentMethods = gatewayMethods.map((m) => ({
+    code: m.code,
+    label: m.label,
+    group: m.group,
+    gatewayEnabled: m.gatewayEnabled ?? m.enabled,
+    adminEnabled: overrides.has(m.code) ? Boolean(overrides.get(m.code)) : true,
+  }));
   const qualityFlags = detectQuestionQualityFlags(store.questions, runtime.attempts, runtime.reports);
   const safeUsers = await listManagedUsers(runtime.attempts);
   return (
@@ -70,7 +86,9 @@ export default async function AdminPage() {
       initialQuestions={store.questions}
       initialPackages={store.packages}
       initialProducts={store.products}
-      initialPaymentMethods={store.paymentMethods}
+      gatewayPaymentMethods={gatewayPaymentMethods}
+      paymentProvider={provider}
+      paymentLiveMode={isBorderPayLiveKey()}
       initialUsers={safeUsers}
       initialOrders={runtime.orders}
       initialAttempts={runtime.attempts}

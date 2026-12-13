@@ -64,8 +64,17 @@ export default async function CheckoutPage({
     if (latestPending) initialOrder = latestPending;
   }
 
-  const paymentOptions: CheckoutPaymentOption[] =
+  const adminOverrides = new Map(store.paymentMethods.map((m) => [m.code, m.enabled]));
+  const baseOptions: CheckoutPaymentOption[] =
     bpMethods.length > 0 ? bpMethods : getCuratedPaymentOptions();
+  const paymentOptions: CheckoutPaymentOption[] = baseOptions.map((opt) => {
+    const adminOverride = adminOverrides.get(opt.code);
+    const gwEnabled = opt.gatewayEnabled ?? opt.enabled;
+    return {
+      ...opt,
+      enabled: gwEnabled && (adminOverride !== undefined ? adminOverride : true),
+    };
+  });
 
   return (
     <SandboxCheckoutClient
