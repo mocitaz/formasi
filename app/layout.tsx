@@ -47,7 +47,6 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "id_ID",
-    url: SITE_URL,
   },
   twitter: {
     card: "summary_large_image",

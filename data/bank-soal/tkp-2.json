@@ -8098,5 +8098,2480 @@
     "quickTip": "Tolak penyelesaian diam-diam atas pelanggaran ideologi; proses resmi dan objektif sesuai PP Disiplin PNS & SKB.",
     "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-361",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Saat loket pelayanan kependudukan hampir tutup, seorang lansia dari desa terpencil datang mengurus berkas mendesak untuk rujukan rumah sakit, namun salah satu fotokopi syaratnya tertinggal dan antrean sistem digital sudah ditutup 5 menit lalu. Sikap Anda sebagai petugas pelayanan publik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolak langsung karena jam loket sudah habis dan memintanya kembali besok pagi.",
+        "score": 1,
+        "rationale": "Kaku dan tidak menunjukkan empati pada kondisi darurat kelompok rentan."
+      },
+      {
+        "key": "B",
+        "text": "Meminta lansia tersebut memfotokopi sendiri di luar lalu datang lagi keesokan harinya dengan nomor antrean baru.",
+        "score": 2,
+        "rationale": "Tidak memberi solusi atas kondisi mendesak."
+      },
+      {
+        "key": "C",
+        "text": "Mengecek apakah berkas digital/NIK sudah terekam di sistem, membantu memindai atau melengkapi dokumen sebatas kewenangan, serta berkoordinasi dengan supervisor agar layanan darurat kesehatan tetap terproses sesuai SOP.",
+        "score": 5,
+        "rationale": "Responsif, empatik terhadap kelompok rentan, tetap patuh SOP melalui koordinasi berjenjang."
+      },
+      {
+        "key": "D",
+        "text": "Menerima berkasnya dan berjanji akan memprosesnya besok pagi tanpa perlu mengantre ulang.",
+        "score": 4,
+        "rationale": "Cukup membantu namun belum mengupayakan solusi darurat hari itu."
+      },
+      {
+        "key": "E",
+        "text": "Menyarankannya meminta bantuan keluarga muda untuk mengurus secara daring dari rumah.",
+        "score": 3,
+        "rationale": "Informatif tetapi tidak menyelesaikan kebutuhan mendesak di tempat."
+      }
+    ],
+    "explanation": "Pelayanan publik prima memprioritaskan empati dan kemudahan bagi kelompok rentan (lansia/darurat kesehatan) tanpa melanggar prosedur dengan berkoordinasi pada atasan.",
+    "quickTip": "Kelompok rentan + kondisi darurat → bantu aktif sesuai kewenangan & koordinasi atasan sesuai SOP.",
+    "reference": "Kisi-kisi TKP Pelayanan Publik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-362",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Sebuah unggahan viral di media sosial mengeluhkan antrean panjang dan sikap petugas yang dinilai kurang ramah di unit pelayanan Anda. Padahal sebagian keluhan terjadi karena gangguan jaringan pusat. Sebagai koordinator layanan, langkah paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengabaikan unggahan tersebut karena bukan berasal dari kanal pengaduan resmi.",
+        "score": 1,
+        "rationale": "Apatis terhadap umpan balik publik."
+      },
+      {
+        "key": "B",
+        "text": "Membalas unggahan dengan klarifikasi defensif bahwa gangguan berasal dari jaringan pusat, bukan kesalahan unit Anda.",
+        "score": 2,
+        "rationale": "Defensif dan melempar tanggung jawab."
+      },
+      {
+        "key": "C",
+        "text": "Segera menyampaikan permohonan maaf secara terbuka melalui kanal resmi, menjelaskan penanganan gangguan jaringan, mengevaluasi standar keramahan petugas, serta memperbaiki alur antrean.",
+        "score": 5,
+        "rationale": "Akuntabel, solutif, komunikatif, dan berorientasi perbaikan layanan."
+      },
+      {
+        "key": "D",
+        "text": "Menegur petugas yang terekam di video secara internal tanpa memberikan penjelasan apa pun kepada masyarakat.",
+        "score": 3,
+        "rationale": "Hanya menangani sisi internal tanpa komunikasi publik."
+      },
+      {
+        "key": "E",
+        "text": "Menyampaikan klarifikasi resmi terkait gangguan jaringan dan berjanji akan memperbaiki pelayanan ke depan.",
+        "score": 4,
+        "rationale": "Baik secara komunikasi, tetapi belum mencakup evaluasi konkret alur antrean dan petugas."
+      }
+    ],
+    "explanation": "ASN yang berorientasi pelayanan merespons keluhan publik secara terbuka, tidak defensif, dan langsung menindaklanjuti perbaikan sistem serta kualitas SDM.",
+    "quickTip": "Keluhan viral = akui & minta maaf santun + beri info solusi + evaluasi internal nyata.",
+    "reference": "Core Values ASN BerAKHLAK (Berorientasi Pelayanan & Akuntabel)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-363",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Tim Anda harus menyusun laporan terpadu lintas tiga direktorat dengan tenggat 3 hari. Salah satu direktorat mitra terkenal lamban merespons surat formal sehingga rawan menghambat keseluruhan jadwal. Langkah kolaboratif paling efektif adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengirimkan surat formal saja dan mencatat keterlambatan mereka sebagai bahan laporan ke pimpinan.",
+        "score": 2,
+        "rationale": "Pasif dan cenderung menyalahkan mitra."
+      },
+      {
+        "key": "B",
+        "text": "Menyelesaikan laporan hanya dengan data dari dua direktorat tanpa menunggu direktorat ketiga.",
+        "score": 1,
+        "rationale": "Merusak kualitas laporan terpadu dan mengabaikan kolaborasi."
+      },
+      {
+        "key": "C",
+        "text": "Mengirim surat resmi sekaligus menghubungi PIC direktorat tersebut secara proaktif, menyepakati format data ringkas yang mudah diisi, serta menjadwalkan sinkronisasi singkat agar target 3 hari tercapai bersama.",
+        "score": 5,
+        "rationale": "Proaktif, membangun komunikasi interpersonal, dan memudahkan kolaborasi lintas unit."
+      },
+      {
+        "key": "D",
+        "text": "Meminta atasan langsung menegur kepala direktorat mitra sejak hari pertama.",
+        "score": 3,
+        "rationale": "Terlalu cepat mengeskalasi sebelum komunikasi kerja dibangun."
+      },
+      {
+        "key": "E",
+        "text": "Menghubungi staf yang dikenal di direktorat tersebut untuk mengingatkan agar segera membalas surat.",
+        "score": 4,
+        "rationale": "Cukup proaktif namun belum mempermudah format kerja bersama."
+      }
+    ],
+    "explanation": "Jejaring kerja efektif memadukan prosedur formal dengan komunikasi personal yang proaktif serta penyederhanaan alur kerja agar hambatan birokrasi teratasi.",
+    "quickTip": "Kolaborasi macet → jemput bola ke PIC + permudah format + sinkronisasi singkat.",
+    "reference": "Kisi-kisi TKP Jejaring Kerja CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-364",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Saat proyek inovasi daerah Anda mendapat penghargaan nasional, rekan dari unit lain yang sebenarnya ikut membantu pengumpulan data awal tidak tercantum namanya di daftar penerima sertifikat karena kekeliruan administrasi. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkannya karena penghargaan sudah diumumkan dan sulit diubah.",
+        "score": 1,
+        "rationale": "Tidak menghargai kontribusi mitra kerja."
+      },
+      {
+        "key": "B",
+        "text": "Mengucapkan terima kasih secara pribadi lewat pesan singkat tanpa perlu mengoreksi daftar resmi.",
+        "score": 3,
+        "rationale": "Sopan tetapi tidak memperjuangkan pengakuan yang adil."
+      },
+      {
+        "key": "C",
+        "text": "Menghubungi panitia/pimpinan untuk mengajukan koreksi administratif atas kontribusi rekan tersebut, serta menyampaikan apresiasi terbuka atas perannya di hadapan tim.",
+        "score": 5,
+        "rationale": "Adil, menghargai kontribusi lintas unit, dan memperkuat kepercayaan jejaring jangka panjang."
+      },
+      {
+        "key": "D",
+        "text": "Mengajukan koreksi ke panitia saja tanpa memberi tahu rekan tersebut agar tidak canggung.",
+        "score": 4,
+        "rationale": "Baik secara administratif namun kurang komunikatif."
+      },
+      {
+        "key": "E",
+        "text": "Menunggu rekan tersebut protes lebih dulu baru membantu mengurusnya.",
+        "score": 2,
+        "rationale": "Pasif dan tidak berinisiatif menjaga hubungan kerja."
+      }
+    ],
+    "explanation": "Menjaga jejaring kerja bukan hanya saat membutuhkan bantuan, melainkan juga mengakui kontribusi mitra secara adil saat keberhasilan diraih.",
+    "quickTip": "Berbagi kredit secara adil & proaktif mengoreksi kelalaian = fondasi jejaring kerja kuat.",
+    "reference": "Core Values ASN BerAKHLAK (Kolaboratif & Harmonis)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-365",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Anda ditugaskan memimpin sosialisasi program digitalisasi di wilayah yang mayoritas warganya masih memegang kuat bahasa daerah dan adat istiadat setempat. Pada pertemuan pertama, warga tampak canggung dan pasif mendengar paparan teknis berbahasa birokratis. Langkah adaptif terbaik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tetap memakai materi presentasi standar dari pusat agar tidak mengurangi akurasi istilah teknis.",
+        "score": 2,
+        "rationale": "Tidak adaptif terhadap audiens lokal."
+      },
+      {
+        "key": "B",
+        "text": "Menghentikan sesi tanya jawab lebih cepat karena warga dianggap belum siap menerima program.",
+        "score": 1,
+        "rationale": "Menyerah dan meremehkan kapasitas masyarakat."
+      },
+      {
+        "key": "C",
+        "text": "Menggandeng tokoh masyarakat/pemuda lokal sebagai jembatan komunikasi, menyederhanakan materi dengan contoh kehidupan sehari-hari setempat, dan menghormati tata krama adat dalam forum.",
+        "score": 5,
+        "rationale": "Inklusif, peka budaya, dan efektif menjembatani program negara dengan masyarakat."
+      },
+      {
+        "key": "D",
+        "text": "Membagikan brosur tercetak berbahasa Indonesia sederhana agar warga membaca sendiri di rumah.",
+        "score": 3,
+        "rationale": "Cukup membantu namun minim pendekatan kultural."
+      },
+      {
+        "key": "E",
+        "text": "Mengubah gaya bicara menjadi lebih santai dan menyisipkan beberapa sapaan bahasa daerah di awal pertemuan.",
+        "score": 4,
+        "rationale": "Sudah mulai adaptif, tetapi pelibatan tokoh lokal membuat penerimaan jauh lebih kuat."
+      }
+    ],
+    "explanation": "Kompetensi sosial budaya ASN diukur dari kemampuan beradaptasi, menghormati kearifan lokal, dan melibatkan tokoh setempat agar kebijakan diterima secara partisipatif.",
+    "quickTip": "Tantangan kultur lokal → libatkan tokoh setempat + bahasa membumi + hormati adat.",
+    "reference": "Kisi-kisi TKP Sosial Budaya CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-366",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Di ruang kerja Anda yang multikultural, terjadi salah paham antara dua rekan berbeda daerah karena gaya bicara satu pihak yang lantang dianggap membentak oleh pihak lainnya, hingga suasana kerja menjadi dingin. Sebagai rekan satu tim, tindakan Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tidak ikut campur sama sekali karena itu urusan pribadi mereka berdua.",
+        "score": 1,
+        "rationale": "Membiarkan perpecahan mengganggu keharmonisan tim."
+      },
+      {
+        "key": "B",
+        "text": "Membela rekan yang merasa tersinggung karena nada bicara tinggi memang tidak pantas di kantor.",
+        "score": 2,
+        "rationale": "Berpihak tanpa memahami latar belakang perbedaan budaya komunikasi."
+      },
+      {
+        "key": "C",
+        "text": "Mengajak keduanya berdialog secara santai dan netral, membantu menjembatani pemahaman perbedaan gaya komunikasi daerah, serta mengajak kembali fokus pada kerja sama tim.",
+        "score": 5,
+        "rationale": "Menjadi perekat dan pemersatu bangsa secara bijak, netral, dan empatik."
+      },
+      {
+        "key": "D",
+        "text": "Langsung melaporkan pertengkaran kecil tersebut ke bagian kepegawaian agar keduanya ditegur.",
+        "score": 3,
+        "rationale": "Terlalu formal untuk kesalahpahaman budaya yang bisa dimediasi."
+      },
+      {
+        "key": "E",
+        "text": "Menasihati rekan yang bersuara lantang secara pribadi agar lebih pelan saat berbicara di kantor.",
+        "score": 4,
+        "rationale": "Berniat baik namun hanya berbicara satu arah tanpa mempertemukan pemahaman kedua pihak."
+      }
+    ],
+    "explanation": "ASN berperan sebagai perekat dan pemersatu bangsa; konflik akibat perbedaan gaya komunikasi kultural diselesaikan dengan mediasi netral dan saling memahami.",
+    "quickTip": "Konflik budaya di kantor → mediasi netral, edukasi saling paham, jaga harmoni tim.",
+    "reference": "UU No. 20 Tahun 2023 tentang ASN (Fungsi Perekat & Pemersatu Bangsa)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-367",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Instansi Anda meluncurkan aplikasi tata naskah elektronik baru untuk menggantikan disposisi kertas. Sebagian pegawai senior mengeluh kesulitan dan masih menyerahkan berkas fisik ke meja Anda. Sikap paling tepat dalam memanfaatkan TIK adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolak mentah-mentah seluruh berkas fisik mereka agar terpaksa belajar sendiri.",
+        "score": 2,
+        "rationale": "Kurang empati dan dapat menghambat kelancaran dinas."
+      },
+      {
+        "key": "B",
+        "text": "Tetap memproses semuanya secara manual karena lebih cepat daripada mengajari mereka.",
+        "score": 1,
+        "rationale": "Menghambat transformasi digital instansi."
+      },
+      {
+        "key": "C",
+        "text": "Membantu memproses berkas mendesak secara transisi sambil meluangkan waktu mendampingi rekan senior memakai aplikasi dan menyusun panduan singkat bergambar untuk tim.",
+        "score": 5,
+        "rationale": "Adaptif terhadap teknologi, solutif, dan mendorong adopsi digital inklusif di seluruh tim."
+      },
+      {
+        "key": "D",
+        "text": "Meminta tim IT pusat mengadakan pelatihan ulang bagi seluruh pegawai senior.",
+        "score": 4,
+        "rationale": "Konstruktif namun kurang inisiatif pendampingan langsung sehari-hari."
+      },
+      {
+        "key": "E",
+        "text": "Menginputkan seluruh berkas milik rekan senior ke aplikasi setiap hari tanpa mengajari mereka.",
+        "score": 3,
+        "rationale": "Membuat ketergantungan dan tidak meningkatkan literasi digital tim."
+      }
+    ],
+    "explanation": "Transformasi digital ASN berhasil bila pegawai yang lebih melek teknologi aktif mendampingi rekan lain dan menyediakan panduan praktis, bukan menolak atau mengerjakan terus-menerus untuk mereka.",
+    "quickTip": "Pegawai senior gagap aplikasi baru → dampingi praktis + buat panduan singkat + tetap jaga layanan.",
+    "reference": "Kisi-kisi TKP TIK CAT BKN & SPBE",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-368",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Anda menemukan celah sederhana pada formulir layanan daring instansi yang memungkinkan pengunjung melihat nomor telepon pendaftar lain melalui tautan publik yang tidak sengaja terbuka. Tindakan paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengunggah temuan tersebut di media sosial agar tim IT cepat memperbaikinya.",
+        "score": 1,
+        "rationale": "Justru mengekspos data pribadi warga ke publik lebih luas dan melanggar UU PDP."
+      },
+      {
+        "key": "B",
+        "text": "Mendiamkannya karena bukan tugas pokok Anda mengurus keamanan sistem.",
+        "score": 2,
+        "rationale": "Abai terhadap perlindungan data pribadi masyarakat."
+      },
+      {
+        "key": "C",
+        "text": "Segera mendokumentasikan temuan secara terbatas dan melaporkannya langsung melalui jalur resmi kepada tim IT/CSIRT serta pimpinan agar akses publik segera ditutup.",
+        "score": 5,
+        "rationale": "Cepat, bertanggung jawab, dan melindungi keamanan data pribadi sesuai UU PDP."
+      },
+      {
+        "key": "D",
+        "text": "Menceritakannya ke rekan satu ruangan agar semua tahu sistem baru masih bermasalah.",
+        "score": 3,
+        "rationale": "Tidak menyelesaikan celah keamanan dan berisiko menyebarkan informasi sensitif."
+      },
+      {
+        "key": "E",
+        "text": "Mengirimkan email biasa ke helpdesk IT dan menunggu jadwal perbaikan pekan depan.",
+        "score": 4,
+        "rationale": "Sudah melapor resmi, tetapi isu kebocoran data butuh eskalasi segera."
+      }
+    ],
+    "explanation": "Pelindungan data pribadi warga merupakan tanggung jawab bersama seluruh ASN. Temuan celah keamanan harus dilaporkan cepat melalui jalur resmi tanpa mengeksposnya ke publik.",
+    "quickTip": "Celah kebocoran data = lapor cepat & terbatas ke IT/CSIRT/pimpinan, JANGAN diumbar ke publik.",
+    "reference": "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi & Kisi-kisi TKP TIK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-369",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Menjelang akhir tahun anggaran, Anda mendapat dua tugas mendesak bersamaan: menyusun laporan kinerja tahunan unit yang jatuh tempo 2 hari lagi, serta diminta mendampingi rapat mendadak oleh pejabat lain. Sikap profesional Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meninggalkan laporan kinerja demi memenuhi undangan rapat agar tidak dianggap menolak perintah.",
+        "score": 2,
+        "rationale": "Mengorbankan prioritas utama yang memiliki tenggat kritis."
+      },
+      {
+        "key": "B",
+        "text": "Menolak undangan rapat secara ketus karena Anda sedang sibuk mengejar laporan.",
+        "score": 1,
+        "rationale": "Tidak profesional dan merusak komunikasi kerja."
+      },
+      {
+        "key": "C",
+        "text": "Mengomunikasikan skala prioritas dan tenggat laporan secara terbuka kepada atasan langsung untuk menyepakati pembagian waktu atau delegasi, sehingga kedua agenda tertangani tanpa mengorbankan kualitas.",
+        "score": 5,
+        "rationale": "Manajemen prioritas matang, komunikatif, dan menjaga akuntabilitas hasil kerja."
+      },
+      {
+        "key": "D",
+        "text": "Menerima keduanya lalu mengerjakan laporan seadanya di sela-sela rapat.",
+        "score": 3,
+        "rationale": "Mengorbankan kualitas dan akurasi laporan kinerja."
+      },
+      {
+        "key": "E",
+        "text": "Meminta izin datang sebentar di awal rapat lalu kembali menyelesaikan laporan hingga lembur.",
+        "score": 4,
+        "rationale": "Bertanggung jawab namun lebih optimal bila disepakati dulu dengan atasan langsung."
+      }
+    ],
+    "explanation": "Profesionalisme dalam konflik prioritas diwujudkan lewat komunikasi transparan kepada atasan langsung untuk menyepakati penjadwalan/delegasi yang menjaga kualitas kinerja.",
+    "quickTip": "Dua tugas mendesak bentrok → komunikasikan prioritas ke atasan langsung agar keduanya terukur.",
+    "reference": "Kisi-kisi TKP Profesionalisme CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-370",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Setelah laporan analisis kebijakan yang Anda susun diserahkan ke pimpinan, Anda baru menyadari terdapat kesalahan rumus pada satu tabel lampiran yang sedikit mengubah persentase proyeksi. Pimpinan belum menyadarinya. Sikap paling profesional adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkannya saja karena selisih persentasenya kecil dan pimpinan tidak menyadarinya.",
+        "score": 1,
+        "rationale": "Tidak akuntabel dan membahayakan kualitas pengambilan keputusan."
+      },
+      {
+        "key": "B",
+        "text": "Memperbaiki file di komputer sendiri secara diam-diam dan berharap tidak ada yang membuka versi lama.",
+        "score": 2,
+        "rationale": "Tidak transparan dan membiarkan versi keliru tetap beredar."
+      },
+      {
+        "key": "C",
+        "text": "Segera mengakui kekeliruan secara jujur kepada pimpinan, menyampaikan versi revisi yang sudah diverifikasi ulang beserta ringkasan perubahannya, dan mengecek ulang prosedur kontrol kualitas kerja Anda.",
+        "score": 5,
+        "rationale": "Akuntabel, jujur, solutif, dan berkomitmen mencegah kesalahan berulang."
+      },
+      {
+        "key": "D",
+        "text": "Melaporkan adanya kesalahan rumus kepada pimpinan dan menunggu perintah apakah perlu diperbaiki.",
+        "score": 4,
+        "rationale": "Jujur, namun jauh lebih profesional jika datang langsung membawa file revisinya."
+      },
+      {
+        "key": "E",
+        "text": "Meminta staf junior mengirim ulang file baru tanpa menjelaskan ada kesalahan sebelumnya.",
+        "score": 3,
+        "rationale": "Menghindari tanggung jawab pribadi atas kekeliruan sendiri."
+      }
+    ],
+    "explanation": "ASN profesional bertanggung jawab penuh atas akurasi data yang disajikan, berani mengakui kekeliruan lebih awal, dan langsung hadir dengan perbaikan terverifikasi.",
+    "quickTip": "Salah data = akui cepat + langsung bawa revisi terverifikasi + evaluasi kontrol kualitas.",
+    "reference": "Core Values ASN BerAKHLAK (Akuntabel & Kompeten)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-371",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Seorang rekan kerja baru sering membagikan tautan kajian daring di grup kerja resmi yang isinya secara halus mempertanyakan keabsahan Pancasila dan mengajak pegawai tidak menghormati upacara bendera. Beberapa rekan lain hanya diam karena sungkan. Sikap Anda yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Ikut diam saja agar tidak memicu perdebatan dan menjaga suasana grup tetap tenang.",
+        "score": 1,
+        "rationale": "Pembiaran terhadap penyebaran paham bertentangan dengan Pancasila di ruang resmi instansi."
+      },
+      {
+        "key": "B",
+        "text": "Mengeluarkan rekan tersebut dari grup kerja dan memaki tindakannya di depan seluruh anggota grup.",
+        "score": 2,
+        "rationale": "Reaktif, tidak persuasif, dan tidak mengikuti mekanisme pembinaan resmi."
+      },
+      {
+        "key": "C",
+        "text": "Mengingatkan dengan santun namun tegas bahwa grup kerja khusus urusan kedinasan dan ASN terikat sumpah setia pada Pancasila, lalu melaporkan pola penyebaran konten tersebut kepada atasan/pejabat pembina untuk pembinaan sesuai aturan.",
+        "score": 5,
+        "rationale": "Tegas menjaga netralitas dan ideologi NKRI, tetap santun, serta menempuh jalur pembinaan resmi."
+      },
+      {
+        "key": "D",
+        "text": "Menegurnya secara pribadi agar tidak lagi membagikan tautan di grup kerja, tanpa perlu melapor ke atasan.",
+        "score": 4,
+        "rationale": "Santun dan tegas secara pribadi, namun indikasi radikalisme ASN perlu diketahui pejabat pembina."
+      },
+      {
+        "key": "E",
+        "text": "Membalasnya dengan membagikan artikel kebangsaan setiap hari tanpa pernah menegur atau melapor.",
+        "score": 3,
+        "rationale": "Niat baik tetapi tidak menghentikan pelanggaran etika grup kedinasan."
+      }
+    ],
+    "explanation": "Pencegahan radikalisme di lingkungan ASN membutuhkan keberanian bersikap tegas namun santun di ruang kerja, disertai pelaporan berjenjang agar dilakukan pembinaan ideologi sesuai ketentuan.",
+    "quickTip": "Konten anti-Pancasila di grup kantor → tegur santun & tegas + lapor berjenjang untuk pembinaan resmi.",
+    "reference": "SKB 11 Kementerian/Lembaga tentang Penanganan Radikalisme ASN & Kisi-kisi TKP BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-372",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "EASY",
+    "stem": "Seorang warga lanjut usia datang ke loket pelayanan administrasi kependudukan dengan membawa berkas yang belum lengkap dan tampak kebingungan membaca papan informasi. Antrean di belakangnya cukup ramai. Tindakan paling tepat yang Anda lakukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta petugas keamanan untuk mendampingi warga tersebut sambil Anda memanggil nomor antrean berikutnya.",
+        "score": 3,
+        "rationale": "Berupaya membantu secara tidak langsung, tetapi penjelasan substansi berkas tetap tanggung jawab petugas loket."
+      },
+      {
+        "key": "B",
+        "text": "Menyapa dengan ramah, menjelaskan kekurangan berkas secara perlahan dan jelas menggunakan bahasa sederhana, lalu menuliskan daftar persyaratan di kertas kecil agar mudah diingat.",
+        "score": 5,
+        "rationale": "Empatik, komunikatif, solutif, dan mengutamakan pelayanan inklusif bagi kelompok rentan."
+      },
+      {
+        "key": "C",
+        "text": "Menolak melayani dengan nada tegas karena persyaratan tidak lengkap dan meminta warga membawa pendamping saat kembali.",
+        "score": 1,
+        "rationale": "Tidak ramah dan bertentangan dengan standar pelayanan publik yang humanis."
+      },
+      {
+        "key": "D",
+        "text": "Menjelaskan kekurangan berkas dengan singkat lalu mempersilakannya menepi agar antrean di belakang tidak terhambat.",
+        "score": 4,
+        "rationale": "Cukup membantu dan menjaga kelancaran antrean, namun kurang memberi panduan konkret bagi lansia."
+      },
+      {
+        "key": "E",
+        "text": "Mengarahkan warga tersebut untuk membaca ulang papan persyaratan di ruang tunggu sebelum kembali mengambil nomor antrean.",
+        "score": 2,
+        "rationale": "Kurang empatik karena warga tersebut sudah tampak kesulitan membaca papan informasi."
+      }
+    ],
+    "explanation": "Pelayanan publik yang prima menuntut sikap ramah, sabar, dan adaptif terhadap kebutuhan pengguna layanan, terutama kelompok rentan seperti lansia, dengan memberikan panduan yang jelas dan mudah dipahami.",
+    "quickTip": "Pengguna layanan lansia bingung → sapa ramah + jelaskan sederhana + beri panduan tertulis yang mudah diikuti.",
+    "reference": "Core Values ASN BerAKHLAK (Berorientasi Pelayanan) & UU No. 25 Tahun 2009",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-373",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "EASY",
+    "stem": "Menjelang jam istirahat siang, masih tersisa dua pemohon layanan perizinan yang sudah menunggu sejak pagi. Rekan loket sebelah sudah menutup loketnya untuk makan siang. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melayani satu pemohon saja lalu menyuruh pemohon terakhir menunggu sampai jam istirahat selesai.",
+        "score": 3,
+        "rationale": "Setengah hati dan berpotensi menimbulkan rasa ketidakadilan bagi pemohon terakhir."
+      },
+      {
+        "key": "B",
+        "text": "Langsung menutup loket tepat pada jam istirahat dan meminta kedua pemohon kembali pukul 13.00.",
+        "score": 2,
+        "rationale": "Kaku terhadap jam kerja tanpa mempertimbangkan kenyamanan pemohon yang sudah lama menunggu."
+      },
+      {
+        "key": "C",
+        "text": "Meminta maaf kepada kedua pemohon dan menawarkan mereka mengambil nomor prioritas setelah jam istirahat.",
+        "score": 4,
+        "rationale": "Santun dan solutif, namun menyelesaikan dua antrean tersisa langsung jauh lebih efektif."
+      },
+      {
+        "key": "D",
+        "text": "Melayani keduanya dengan tergesa-gesa sambil mengeluhkan jam istirahat yang terpotong.",
+        "score": 1,
+        "rationale": "Tidak profesional dan menunjukkan sikap tidak ikhlas dalam melayani."
+      },
+      {
+        "key": "E",
+        "text": "Menyelesaikan pelayanan kedua pemohon tersebut terlebih dahulu secara profesional, atau berkoordinasi dengan petugas piket pengganti bila waktu istirahat diatur bergiliran.",
+        "score": 5,
+        "rationale": "Mengutamakan kepuasan masyarakat dan memastikan keberlanjutan layanan tetap tertib."
+      }
+    ],
+    "explanation": "ASN berorientasi pelayanan selalu mendahulukan kepentingan publik dengan menyelesaikan layanan yang sudah di depan mata secara tuntas atau memastikan mekanisme piket berjalan.",
+    "quickTip": "Sisa antrean sedikit menjelang istirahat → tuntaskan layanan dengan ramah atau koordinasikan piket bergilir.",
+    "reference": "Core Values ASN BerAKHLAK (Berorientasi Pelayanan)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-374",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang warga datang dengan emosi tinggi dan memprotes keterlambatan penerbitan sertifikat yang ia ajukan dua minggu lalu, padahal keterlambatan terjadi karena kesalahan input data di unit verifikasi lain. Langkah paling tepat yang Anda ambil adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membalas dengan nada tegas agar warga tidak marah-marah di ruang pelayanan umum karena bukan kesalahan Anda.",
+        "score": 1,
+        "rationale": "Defensif, emosional, dan mencederai citra pelayanan instansi."
+      },
+      {
+        "key": "B",
+        "text": "Meminta warga tenang terlebih dahulu dan berjanji akan mengeceknya jika sedang tidak sibuk.",
+        "score": 3,
+        "rationale": "Tidak memberi kepastian waktu penyelesaian sehingga tetap mengecewakan warga."
+      },
+      {
+        "key": "C",
+        "text": "Menjelaskan bahwa kesalahan berada di unit verifikasi dan meminta warga langsung menemui kepala unit tersebut.",
+        "score": 2,
+        "rationale": "Melempar tanggung jawab antarunit dan memperburuk pengalaman layanan warga."
+      },
+      {
+        "key": "D",
+        "text": "Meminta maaf secara lisan dan mencatat nomor telepon warga agar unit verifikasi bisa menghubunginya nanti.",
+        "score": 4,
+        "rationale": "Sopan dan mencatat tindak lanjut, namun kurang proaktif memastikan percepatan saat itu juga."
+      },
+      {
+        "key": "E",
+        "text": "Mendengarkan keluhan dengan tenang, meminta maaf atas ketidaknyamanan atas nama instansi, segera berkoordinasi dengan unit verifikasi untuk mempercepat perbaikan, dan menginformasikan estimasi waktu selesai secara jelas.",
+        "score": 5,
+        "rationale": "Merepresentasikan instansi secara utuh, empatik, proaktif menyelesaikan masalah, dan transparan."
+      }
+    ],
+    "explanation": "Di mata masyarakat, ASN merepresentasikan satu instansi yang utuh. Penanganan komplain yang profesional dimulai dari empati, permintaan maaf institusional, koordinasi lintas unit, dan kepastian waktu penyelesaian.",
+    "quickTip": "Komplain akibat unit lain → jangan saling lempar; minta maaf atas nama instansi + koordinasi cepat + beri kepastian.",
+    "reference": "Kisi-kisi TKP Pelayanan Publik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-375",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Unit pelayanan Anda baru saja meluncurkan layanan pendaftaran daring untuk mengurangi antrean fisik. Namun, banyak warga di wilayah pedesaan masih datang langsung karena belum terbiasa menggunakan aplikasi. Sebagai petugas pelayanan, usulan terbaik yang Anda sampaikan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengusulkan penghentian layanan daring sementara sampai seluruh warga desa melek teknologi.",
+        "score": 2,
+        "rationale": "Mundur dari inovasi pelayanan dan tidak menyelesaikan akar masalah transisi digital."
+      },
+      {
+        "key": "B",
+        "text": "Membantu mendaftarkan warga secara pribadi menggunakan ponsel Anda setiap kali ada yang datang.",
+        "score": 3,
+        "rationale": "Baik secara niat, namun tidak berkelanjutan dan berisiko terhadap privasi data."
+      },
+      {
+        "key": "C",
+        "text": "Mengusulkan penyediaan loket pendampingan digital (assisted desk) di kantor selama masa transisi sambil menyiapkan panduan visual sederhana dan sosialisasi ke perangkat desa.",
+        "score": 5,
+        "rationale": "Inklusif, adaptif, berkelanjutan, dan menjembatani transformasi digital tanpa meninggalkan warga."
+      },
+      {
+        "key": "D",
+        "text": "Membuka kembali pendaftaran manual secara terbatas bagi warga yang tidak memiliki ponsel pintar.",
+        "score": 4,
+        "rationale": "Solutif untuk jangka pendek, namun belum mendorong edukasi dan kemandirian digital warga."
+      },
+      {
+        "key": "E",
+        "text": "Tetap menolak warga yang belum mendaftar daring agar mereka terpaksa belajar memakai aplikasi.",
+        "score": 1,
+        "rationale": "Diskriminatif dan mengabaikan kesenjangan literasi digital masyarakat."
+      }
+    ],
+    "explanation": "Transformasi layanan publik harus inklusif. Menyediakan loket pendampingan selama transisi disertai edukasi visual menjamin tidak ada warga yang tertinggal sekaligus menyukseskan digitalisasi.",
+    "quickTip": "Warga belum siap layanan digital → sediakan loket pendampingan + edukasi bertahap, bukan menolak atau membatalkan inovasi.",
+    "reference": "Core Values ASN BerAKHLAK (Berorientasi Pelayanan & Adaptif)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-376",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang pengusaha yang berkas perizinannya selesai lebih cepat dari jadwal menyerahkan bingkisan makanan mahal kepada Anda sebagai ucapan terima kasih di ruang loket. Sikap Anda yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menerima bingkisan tersebut terlebih dahulu agar tidak menyinggung perasaan pengusaha, lalu melaporkannya ke Unit Pengendalian Gratifikasi.",
+        "score": 4,
+        "rationale": "Sesuai prosedur pelaporan jika terpaksa menerima, tetapi penolakan langsung secara santun lebih utama."
+      },
+      {
+        "key": "B",
+        "text": "Meminta pengusaha menitipkan bingkisan tersebut di pos satpam agar tidak terlihat kamera pengawas loket.",
+        "score": 1,
+        "rationale": "Tindakan koruptif dan melanggar kode etik serta hukum gratifikasi ASN."
+      },
+      {
+        "key": "C",
+        "text": "Menolak secara halus dan santun sambil menjelaskan bahwa pelayanan cepat adalah kewajiban ASN dan instansi menerapkan kebijakan bebas gratifikasi.",
+        "score": 5,
+        "rationale": "Menjaga integritas, menolak gratifikasi sejak awal, dan mengedukasi masyarakat secara santun."
+      },
+      {
+        "key": "D",
+        "text": "Menerimanya lalu membagikannya kepada seluruh pegawai di kantor agar tidak dianggap menikmati sendiri.",
+        "score": 2,
+        "rationale": "Tetap merupakan penerimaan gratifikasi yang berhubungan dengan jabatan."
+      },
+      {
+        "key": "E",
+        "text": "Menolak dengan suara keras di depan pemohon lain agar menjadi pelajaran bagi warga lainnya.",
+        "score": 3,
+        "rationale": "Integritas terjaga, tetapi cara penyampaiannya tidak santun dan mempermalukan pengguna layanan."
+      }
+    ],
+    "explanation": "Pelayanan publik yang bersih mewajibkan ASN menolak gratifikasi secara santun namun tegas, sembari mengedukasi masyarakat bahwa layanan prima adalah hak warga tanpa imbalan tambahan.",
+    "quickTip": "Pemberian ucapan terima kasih dari pemohon → tolak halus & santun + jelaskan komitmen bebas gratifikasi.",
+    "reference": "UU Tipikor Pasal 12B & Core Values BerAKHLAK (Akuntabel)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-377",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Sistem antrean dan verifikasi berbasis server di Dinas tempat Anda bertugas tiba-tiba mengalami gangguan nasional yang diperkirakan pulih dalam tiga jam. Ruang tunggu sudah dipenuhi ratusan warga yang sebagian datang dari kecamatan jauh. Sebagai koordinator layanan harian, keputusan paling tepat yang Anda ambil adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengumumkan gangguan sistem kepada warga dan meminta mereka menunggu di ruang tunggu sambil menyediakan air minum.",
+        "score": 4,
+        "rationale": "Transparan dan ramah, namun belum mengoptimalkan waktu tunggu dengan verifikasi berkas manual."
+      },
+      {
+        "key": "B",
+        "text": "Menunggu server pulih di ruang belakang tanpa memberi pengumuman agar tidak memicu kepanikan warga.",
+        "score": 1,
+        "rationale": "Tidak transparan, membiarkan ketidakpastian, dan memicu keresahan di ruang tunggu."
+      },
+      {
+        "key": "C",
+        "text": "Meminta seluruh warga pulang dan datang kembali keesokan harinya agar ruang tunggu tidak penuh sesak.",
+        "score": 2,
+        "rationale": "Merugikan warga dari jauh yang sudah mengeluarkan biaya dan waktu tanpa alternatif solusi."
+      },
+      {
+        "key": "D",
+        "text": "Mengumumkan gangguan secara terbuka beserta estimasi waktu pemulihan, membuka loket penerimaan berkas manual sementara untuk verifikasi awal dan pencatatan kontak, serta memprioritaskan warga dari lokasi jauh begitu sistem pulih.",
+        "score": 5,
+        "rationale": "Transparan, antisipatif, solutif dalam kondisi krisis, dan meminimalkan kerugian masyarakat."
+      },
+      {
+        "key": "E",
+        "text": "Menghubungi pusat layanan TI berulang kali sambil membiarkan petugas loket menjawab pertanyaan warga masing-masing.",
+        "score": 3,
+        "rationale": "Kurang terkoordinasi dan tidak memberi informasi seragam kepada masyarakat."
+      }
+    ],
+    "explanation": "Dalam situasi gangguan sistem, pemimpin layanan publik harus sigap melakukan manajemen krisis: berkomunikasi transparan, menyiapkan prosedur kontingensi manual agar waktu warga tidak terbuang, dan mengatur prioritas secara adil.",
+    "quickTip": "Sistem layanan down saat ramai → umumkan transparan + aktifkan prosedur kontingensi manual + atur prioritas adil.",
+    "reference": "Manajemen Krisis Pelayanan Publik & Core Values BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-378",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Seorang tokoh masyarakat berpengaruh sekaligus kerabat pejabat daerah meminta Anda mendahulukan pengurusan izin usahanya melewati 30 warga lain yang sudah antre sesuai nomor. Ia mengisyaratkan bahwa persetujuan anggaran unit Anda turut dibahas bersama pejabat tersebut. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mendahulukannya secara diam-diam lewat pintu belakang agar warga lain tidak tahu dan anggaran unit tetap aman.",
+        "score": 1,
+        "rationale": "Nepotisme, diskriminatif, dan mencederai keadilan pelayanan publik."
+      },
+      {
+        "key": "B",
+        "text": "Menolak dengan sopan dan tetap memintanya mengambil nomor antrean sesuai urutan tanpa melaporkannya ke siapa pun.",
+        "score": 4,
+        "rationale": "Berintegritas dan santun, namun potensi tekanan terkait anggaran perlu diketahui atasan sebagai mitigasi risiko."
+      },
+      {
+        "key": "C",
+        "text": "Menolaknya dengan keras di depan ruang tunggu agar masyarakat melihat integritas instansi.",
+        "score": 3,
+        "rationale": "Berpegang pada aturan, tetapi tidak diplomatis dan berpotensi memicu konflik yang tidak perlu."
+      },
+      {
+        "key": "D",
+        "text": "Menolak permintaan tersebut secara santun dan tegas sesuai asas kesetaraan antrean, menjelaskan jalur layanan standar atau layanan percepatan resmi jika memenuhi syarat, serta melaporkan adanya upaya intervensi kepada atasan.",
+        "score": 5,
+        "rationale": "Teguh pada keadilan dan SOP, komunikatif, serta menjaga akuntabilitas lewat pelaporan berjenjang."
+      },
+      {
+        "key": "E",
+        "text": "Meminta izin terlebih dahulu kepada warga di urutan antrean terdepan apakah mereka bersedia didahului tokoh tersebut.",
+        "score": 2,
+        "rationale": "Membebankan tekanan sosial kepada warga dan tetap melanggar asas kesetaraan layanan."
+      }
+    ],
+    "explanation": "Asas kesetaraan perlakuan dalam pelayanan publik melarang keistimewaan berbasis kekerabatan atau kekuasaan. Penolakan santun disertai transparansi prosedur dan pelaporan intervensi melindungi ASN dan institusi.",
+    "quickTip": "Intervensi minta didahulukan → tolak santun & tegas sesuai asas kesetaraan + laporkan tekanan ke atasan.",
+    "reference": "UU No. 25 Tahun 2009 tentang Pelayanan Publik & BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-379",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Hasil Survei Kepuasan Masyarakat (SKM) menunjukkan nilai unit Anda turun drastis pada indikator kecepatan waktu layanan dan kejelasan informasi biaya, padahal seluruh biaya layanan sebenarnya gratis. Sebagai analis pelayanan publik, langkah strategis pertama yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengumpulkan petugas loket untuk berdiskusi mengenai keluhan warga dan memperbarui papan informasi standar waktu serta biaya.",
+        "score": 4,
+        "rationale": "Partisipatif dan memperbaiki informasi, namun belum mencakup penelusuran akar misinformasi biaya dan pemetaan bottleneck menyeluruh."
+      },
+      {
+        "key": "B",
+        "text": "Mempertanyakan metodologi survei karena menurut catatan internal layanan Anda sudah berjalan gratis dan cepat.",
+        "score": 1,
+        "rationale": "Defensif terhadap umpan balik publik dan menutup peluang perbaikan."
+      },
+      {
+        "key": "C",
+        "text": "Mengevaluasi alur layanan secara menyeluruh untuk memetakan titik hambat (bottleneck), menelusuri kemungkinan adanya praktik percaloan atau misinformasi biaya, lalu menyusun rencana perbaikan terukur bersama tim dan mempublikasikan standar layanan secara terbuka.",
+        "score": 5,
+        "rationale": "Berbasis data, menyasar akar masalah secara komprehensif, kolaboratif, dan transparan."
+      },
+      {
+        "key": "D",
+        "text": "Memasang spanduk besar bertuliskan 'Layanan Gratis' di depan kantor tanpa mengubah alur layanan.",
+        "score": 3,
+        "rationale": "Menjawab sebagian isu informasi biaya, tetapi mengabaikan akar masalah waktu layanan dan potensi pungli/calo."
+      },
+      {
+        "key": "E",
+        "text": "Menegur seluruh petugas loket agar bekerja lebih cepat dan mengingatkan warga bahwa layanan tidak dipungut biaya.",
+        "score": 2,
+        "rationale": "Menyalahkan pelaksana tanpa mendiagnosis hambatan sistemik."
+      }
+    ],
+    "explanation": "Penurunan indeks kepuasan masyarakat harus direspons dengan evaluasi berbasis bukti: identifikasi bottleneck proses, audit potensi percaloan/misinformasi biaya, serta perbaikan standar pelayanan yang transparan.",
+    "quickTip": "Skor SKM turun → jangan defensif; audit akar masalah & bottleneck + perbaiki sistem + publikasikan standar layanan.",
+    "reference": "PermenPANRB tentang Pedoman Survei Kepuasan Masyarakat & BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-380",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "EASY",
+    "stem": "Anda baru saja dimutasi ke bidang baru yang memiliki pola kerja dan lingkungan rekan kerja berbeda dari unit lama Anda. Agar cepat membangun jejaring kerja yang produktif, langkah awal terbaik yang Anda lakukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memperkenalkan diri secara ramah, mempelajari alur kerja serta peran tiap rekan, dan menawarkan bantuan pada tugas yang sesuai kapasitas Anda.",
+        "score": 5,
+        "rationale": "Proaktif, rendah hati, cepat beradaptasi, dan langsung membangun kepercayaan tim."
+      },
+      {
+        "key": "B",
+        "text": "Langsung mengkritik cara kerja unit baru yang menurut Anda lebih lambat dibandingkan unit lama Anda.",
+        "score": 1,
+        "rationale": "Arogan, memicu resistensi, dan merusak hubungan kerja sejak awal."
+      },
+      {
+        "key": "C",
+        "text": "Hanya berfokus menyelesaikan tugas meja sendiri supaya dinilai profesional tanpa banyak berbincang.",
+        "score": 3,
+        "rationale": "Menunjukkan tanggung jawab individu, tetapi kurang membangun sinergi kolaboratif."
+      },
+      {
+        "key": "D",
+        "text": "Menunggu rekan kerja menyapa terlebih dahulu agar tidak terkesan terlalu agresif sebagai pegawai baru.",
+        "score": 2,
+        "rationale": "Pasif dan memperlambat proses integrasi tim."
+      },
+      {
+        "key": "E",
+        "text": "Akrab hanya dengan atasan langsung dan satu rekan terdekat agar lebih mudah mendapat arahan.",
+        "score": 4,
+        "rationale": "Cukup membantu adaptasi awal, namun jejaring kerja sehat harus merangkul seluruh anggota tim."
+      }
+    ],
+    "explanation": "Membangun jejaring kerja di lingkungan baru dimulai dengan inisiatif memperkenalkan diri, memahami kontribusi rekan lain, dan menunjukkan kesediaan berkolaborasi secara konstruktif.",
+    "quickTip": "Masuk tim baru → proaktif kenalan + pelajari alur kerja + tawarkan kolaborasi tanpa menggurui.",
+    "reference": "Core Values ASN BerAKHLAK (Kolaboratif & Adaptif)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-381",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "EASY",
+    "stem": "Dalam sebuah rapat koordinasi lintas seksi, seorang rekan dari seksi lain menyampaikan ide yang sebenarnya sangat bagus, tetapi kurang diperhatikan peserta lain karena ia menyampaikannya dengan suara pelan. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menemuinya seusai rapat untuk menyemangati agar lain kali berbicara lebih lantang.",
+        "score": 4,
+        "rationale": "Suportif secara pribadi, tetapi ide baiknya sudah terlewat dari pembahasan rapat."
+      },
+      {
+        "key": "B",
+        "text": "Mengulang ide tersebut seolah-olah berasal dari Anda agar langsung disetujui pimpinan rapat.",
+        "score": 1,
+        "rationale": "Tidak etis, merampas kredit rekan kerja, dan merusak kepercayaan jejaring."
+      },
+      {
+        "key": "C",
+        "text": "Mencatat ide tersebut di buku pribadi untuk dipakai di kesempatan rapat mendatang.",
+        "score": 3,
+        "rationale": "Mengapresiasi isi ide, tetapi belum memberi ruang kontribusi bagi rekan tersebut saat rapat berlangsung."
+      },
+      {
+        "key": "D",
+        "text": "Menyampaikan dukungan secara terbuka dengan menyebut nama rekan tersebut dan mengajak forum membahas kembali gagasannya secara lebih rinci.",
+        "score": 5,
+        "rationale": "Inklusif, menghargai kontribusi rekan, dan memperkuat budaya kolaborasi yang sehat."
+      },
+      {
+        "key": "E",
+        "text": "Membiarkannya saja karena setiap peserta bertanggung jawab membuat idenya sendiri didengar.",
+        "score": 2,
+        "rationale": "Apatis dan melewatkan gagasan bermanfaat bagi organisasi."
+      }
+    ],
+    "explanation": "Jejaring kerja yang kuat tumbuh dari saling menghargai dan memberi ruang bagi setiap suara. Mengangkat kembali ide rekan dengan atribusi yang jelas membangun kepercayaan lintas unit.",
+    "quickTip": "Ide bagus rekan terlewat di rapat → bantu angkat di forum dengan menyebut namanya secara adil.",
+    "reference": "Core Values ASN BerAKHLAK (Harmonis & Kolaboratif)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-382",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Instansi Anda menjalin kerja sama pelatihan UMKM dengan sebuah lembaga perguruan tinggi. Di tengah pelaksanaan, pihak kampus mengusulkan perubahan jadwal secara mendadak karena agenda akademik, yang berpotensi mengganggu jadwal peserta binaan dinas. Tindakan terbaik Anda sebagai narahubung kerja sama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membatalkan kerja sama secara sepihak karena pihak kampus dianggap tidak konsisten pada perjanjian.",
+        "score": 1,
+        "rationale": "Reaktif dan merusak kemitraan strategis yang sudah dibangun."
+      },
+      {
+        "key": "B",
+        "text": "Menolak perubahan jadwal dengan merujuk pada dokumen kesepakatan awal tanpa menawarkan kompromi.",
+        "score": 3,
+        "rationale": "Berpegang pada aturan, tetapi terlalu kaku sehingga berisiko menurunkan komitmen mitra."
+      },
+      {
+        "key": "C",
+        "text": "Melaporkan permintaan perubahan jadwal kepada pimpinan dan menunggu keputusan penuh dari pimpinan sebelum menghubungi kampus kembali.",
+        "score": 4,
+        "rationale": "Tertib hierarki, namun lebih baik datang membawa analisis opsi solusi bersama mitra."
+      },
+      {
+        "key": "D",
+        "text": "Langsung menyetujui jadwal baru dari kampus tanpa berkonsultasi dengan peserta UMKM.",
+        "score": 2,
+        "rationale": "Mengorbankan kepentingan penerima manfaat demi menghindari diskusi."
+      },
+      {
+        "key": "E",
+        "text": "Mengajak pihak kampus berdialog secara konstruktif untuk memetakan kendala masing-masing dan mencari opsi jadwal atau format pelatihan alternatif (misalnya hibrida/gelombang terpisah) yang sama-sama menguntungkan.",
+        "score": 5,
+        "rationale": "Solutif, menjaga hubungan kemitraan jangka panjang, dan tetap melindungi kepentingan peserta."
+      }
+    ],
+    "explanation": "Pengelolaan kemitraan eksternal membutuhkan komunikasi persuasif dan pencarian solusi menang-menang (win-win) agar tujuan program tercapai tanpa merusak kepercayaan mitra.",
+    "quickTip": "Kendala jadwal dengan mitra eksternal → dialog terbuka + cari opsi win-win yang lindungi penerima manfaat.",
+    "reference": "Kisi-kisi TKP Jejaring Kerja CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-383",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Anda ditugaskan menyelesaikan proyek penyusunan data terpadu yang membutuhkan masukan dari tiga bidang lain. Salah satu bidang lambat merespons surat dinas resmi sehingga tenggat proyek tinggal empat hari lagi. Langkah paling efektif yang Anda lakukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengirim pesan singkat pengingat setiap hari hingga mereka mengirimkan data yang diminta.",
+        "score": 4,
+        "rationale": "Aktif menindaklanjuti, tetapi kurang menggali akar kendala atau menawarkan bantuan teknis."
+      },
+      {
+        "key": "B",
+        "text": "Mengirim surat pengingat bernada keras dengan tembusan langsung kepada kepala instansi.",
+        "score": 2,
+        "rationale": "Eskalasi terlalu agresif sebelum komunikasi informal/persuasif dilakukan, merusak relasi lintas bidang."
+      },
+      {
+        "key": "C",
+        "text": "Menghubungi narahubung bidang tersebut secara langsung dengan ramah untuk menanyakan kendala mereka, menawarkan bantuan penyelarasan format data, dan menyepakati jadwal penyerahan yang realistis.",
+        "score": 5,
+        "rationale": "Proaktif, empatik terhadap kendala mitra internal, solutif, dan menjaga kelancaran proyek."
+      },
+      {
+        "key": "D",
+        "text": "Menunggu hingga hari terakhir lalu melaporkan ke pimpinan bahwa keterlambatan disebabkan oleh bidang tersebut.",
+        "score": 1,
+        "rationale": "Pasif, menyalahkan pihak lain, dan membahayakan keberhasilan proyek bersama."
+      },
+      {
+        "key": "E",
+        "text": "Mengerjakan data perkiraan sendiri untuk bidang tersebut agar laporan tetap bisa dikumpulkan tepat waktu.",
+        "score": 3,
+        "rationale": "Berinisiatif mengejar tenggat, namun data tidak valid karena tanpa verifikasi bidang pemilik data."
+      }
+    ],
+    "explanation": "Kolaborasi lintas unit sering terkendala miskomunikasi atau beban kerja. Pendekatan personal yang ramah dan menawarkan bantuan teknis jauh lebih efektif daripada sekadar mengirim surat berulang.",
+    "quickTip": "Unit lain lambat kirim data → hubungi langsung dengan ramah + tanyakan kendala + tawarkan bantuan format.",
+    "reference": "Core Values ASN BerAKHLAK (Kolaboratif)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-384",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Setelah menghadiri seminar nasional mengenai inovasi tata kelola pemerintahan, Anda memperoleh banyak kontak praktisi dari berbagai daerah serta materi praktik baik. Agar manfaat jejaring tersebut berdampak optimal bagi instansi Anda, tindakan terbaik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyimpan kontak dan materi tersebut untuk kepentingan pengembangan karier pribadi Anda saja.",
+        "score": 2,
+        "rationale": "Egois dan tidak membagikan nilai tambah organisasi dari penugasan dinas."
+      },
+      {
+        "key": "B",
+        "text": "Membagikan salinan materi ke grup kerja internal tanpa menjalin komunikasi lanjutan dengan para praktisi.",
+        "score": 4,
+        "rationale": "Berbagi pengetahuan secara internal, namun belum merawat jejaring eksternal untuk kolaborasi."
+      },
+      {
+        "key": "C",
+        "text": "Mengunggah foto kegiatan di media sosial agar rekan kantor tahu Anda aktif membangun relasi.",
+        "score": 1,
+        "rationale": "Sekadar pencitraan tanpa dampak substantif bagi kinerja organisasi."
+      },
+      {
+        "key": "D",
+        "text": "Menyerahkan seluruh materi seminar kepada atasan tanpa menyertakan ringkasan atau tindak lanjut jejaring.",
+        "score": 3,
+        "rationale": "Memenuhi kewajiban laporan dasar, tetapi belum mengoptimalkan jejaring yang didapat."
+      },
+      {
+        "key": "E",
+        "text": "Menyusun ringkasan praktik baik untuk dibagikan kepada tim serta menjaga komunikasi profesional dengan kontak tersebut guna menjajaki kolaborasi atau studi tiru bagi instansi.",
+        "score": 5,
+        "rationale": "Mengubah jejaring personal menjadi aset kolaborasi dan pembelajaran institusi."
+      }
+    ],
+    "explanation": "Jejaring kerja hasil kegiatan kedinasan bernilai tinggi bila dirawat secara profesional dan diterjemahkan menjadi transfer pengetahuan serta peluang kolaborasi bagi organisasi.",
+    "quickTip": "Pulang dari seminar/diklat → bagikan ringkasan ke tim + rawat jejaring untuk potensi kolaborasi instansi.",
+    "reference": "Core Values ASN BerAKHLAK (Kompeten & Kolaboratif)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-385",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Anda ditunjuk memimpin tim gugus tugas lintas instansi (Dinas Kesehatan, Dinas Sosial, dan Dinas Kependudukan) untuk percepatan layanan bagi warga miskin ekstrem. Pada rapat kedua, terjadi gesekan karena tiap instansi merasa indikator kinerjanya paling penting dan enggan berbagi akses data mentah. Sebagai ketua tim, langkah paling strategis adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyelaraskan kembali tujuan bersama berfokus pada warga penerima manfaat, menyepakati protokol pertukaran data yang aman dan sesuai regulasi privasi, serta memetakan bagaimana kolaborasi justru membantu capaian indikator tiap dinas.",
+        "score": 5,
+        "rationale": "Memecah ego sektoral dengan visi bersama, menjawab kekhawatiran tata kelola data, dan menciptakan insentif kolaboratif."
+      },
+      {
+        "key": "B",
+        "text": "Mengadakan pertemuan informal dengan tiap perwakilan dinas untuk meredakan ketegangan sebelum melanjutkan rapat.",
+        "score": 4,
+        "rationale": "Baik untuk membangun kepercayaan, tetapi tetap perlu diiringi kesepakatan protokol data dan penyelarasan indikator."
+      },
+      {
+        "key": "C",
+        "text": "Meminta sekretaris daerah menegur seluruh perwakilan dinas agar mau tunduk pada arahan Anda.",
+        "score": 2,
+        "rationale": "Mengandalkan tekanan kekuasaan alih-alih membangun kesepahaman, sehingga kolaborasi rapuh."
+      },
+      {
+        "key": "D",
+        "text": "Mengambil alih seluruh pengolahan data di dinas Anda dan meminta dinas lain cukup menyerahkan rekap bulanan.",
+        "score": 3,
+        "rationale": "Sentralistis dan tidak menyelesaikan keengganan berbagi data secara berkelanjutan."
+      },
+      {
+        "key": "E",
+        "text": "Membiarkan setiap dinas bekerja dengan datanya masing-masing lalu menggabungkan laporan akhirnya di akhir tahun.",
+        "score": 1,
+        "rationale": "Menghilangkan esensi gugus tugas terpadu dan melanggengkan ego sektoral."
+      }
+    ],
+    "explanation": "Mengatasi ego sektoral dalam jejaring lintas instansi menuntut penyelarasan tujuan bersama, jaminan keamanan protokol berbagi data, serta menunjukkan manfaat timbal balik bagi indikator masing-masing instansi.",
+    "quickTip": "Ego sektoral lintas dinas → satukan visi penerima manfaat + sepakati protokol data aman + tunjukkan manfaat bersama.",
+    "reference": "Whole-of-Government (WoG) & Core Values BerAKHLAK (Kolaboratif)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-386",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Seorang rekan kerja yang sebelumnya pernah berselisih paham dengan Anda dalam evaluasi program kini ditugaskan menjadi mitra utama Anda dalam penyusunan rencana strategis tahunan. Suasana kerja menjadi canggung. Sikap paling dewasa dan profesional adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tetap menjaga sikap dingin dan hanya berkomunikasi seperlunya lewat pesan teks.",
+        "score": 1,
+        "rationale": "Membiarkan konflik personal menghambat efektivitas komunikasi tim."
+      },
+      {
+        "key": "B",
+        "text": "Berinisiatif mengajak berbicara secara terbuka dengan nada positif untuk meluruskan sisa kesalahpahaman, lalu menyepakati cara kerja kolaboratif yang fokus pada kualitas rencana strategis.",
+        "score": 5,
+        "rationale": "Dewasa secara emosional, memulihkan hubungan kerja, dan mendahulukan kepentingan organisasi."
+      },
+      {
+        "key": "C",
+        "text": "Membagi tugas secara terpisah agar Anda berdua tidak perlu sering berdiskusi langsung.",
+        "score": 3,
+        "rationale": "Menjaga kelangsungan tugas, tetapi mengurangi kualitas sinergi dokumen strategis."
+      },
+      {
+        "key": "D",
+        "text": "Bersikap profesional seperti biasa dalam rapat tanpa pernah menyinggung perselisihan lama agar tidak memicu debat ulang.",
+        "score": 4,
+        "rationale": "Cukup profesional dan menahan diri, namun rekonsiliasi singkat secara terbuka lebih efektif mencairkan kecanggungan."
+      },
+      {
+        "key": "E",
+        "text": "Meminta atasan mengganti rekan tersebut dengan pegawai lain karena khawatir kerja sama tidak maksimal.",
+        "score": 2,
+        "rationale": "Menghindari penyelesaian konflik profesional dan menyulitkan penataan SDM atasan."
+      }
+    ],
+    "explanation": "Profesionalisme dalam jejaring kerja menuntut kemampuan mengelola konflik interpersonal secara dewasa melalui komunikasi terbuka yang berorientasi pada keberhasilan misi organisasi.",
+    "quickTip": "Satu tim dengan rekan yang pernah berselisih → inisiatif cairkan suasana secara dewasa + fokus pada tujuan bersama.",
+    "reference": "Kisi-kisi TKP Jejaring Kerja CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-387",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Unit Anda berencana menggandeng komunitas relawan lingkungan untuk program penghijauan kota. Namun, salah satu pejabat internal ragu karena menganggap komunitas relawan sulit diatur secara administratif. Sebagai penggagas program, cara terbaik meyakinkan semua pihak adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membatalkan pelibatan relawan dan mengerjakan seluruh kegiatan hanya oleh pegawai dinas.",
+        "score": 2,
+        "rationale": "Kehilangan potensi partisipasi publik dan dampak sosial yang lebih luas."
+      },
+      {
+        "key": "B",
+        "text": "Meminta komunitas relawan mengikuti seluruh prosedur administrasi birokrasi yang ketat sebelum diizinkan bergabung.",
+        "score": 3,
+        "rationale": "Menjaga tertib administrasi, namun berpotensi mematikan semangat kolaborasi relawan."
+      },
+      {
+        "key": "C",
+        "text": "Menyusun rancangan pembagian peran yang jelas: dinas menangani kepatuhan administrasi dan standar teknis, sementara relawan fokus pada mobilisasi dan edukasi warga, lalu mempresentasikannya beserta mitigasi risiko kepada pejabat terkait.",
+        "score": 5,
+        "rationale": "Menjembatani kekuatan birokrasi dan partisipasi masyarakat dengan tata kelola yang akuntabel."
+      },
+      {
+        "key": "D",
+        "text": "Memaksakan kerja sama tetap berjalan dengan mengandalkan dukungan media sosial komunitas tersebut.",
+        "score": 1,
+        "rationale": "Menciptakan konflik internal dan mengabaikan tata kelola akuntabilitas pemerintahan."
+      },
+      {
+        "key": "E",
+        "text": "Mengajak pejabat tersebut bertemu langsung dengan pengurus komunitas agar melihat sendiri antusiasme mereka.",
+        "score": 4,
+        "rationale": "Membangun saling percaya, namun akan jauh lebih meyakinkan jika disertai skema pembagian peran dan mitigasi risiko."
+      }
+    ],
+    "explanation": "Kolaborasi pemerintah dan masyarakat (collaborative governance) berhasil bila masing-masing pihak ditempatkan sesuai keunggulannya dengan kejelasan peran dan mitigasi risiko administratif.",
+    "quickTip": "Keraguan kerja sama dengan komunitas → susun pembagian peran jelas + mitigasi administrasi + presentasikan ke pimpinan.",
+    "reference": "Core Values ASN BerAKHLAK (Kolaboratif & Akuntabel)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-388",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "EASY",
+    "stem": "Anda ditempatkan di kantor cabang daerah yang mayoritas pegawainya menggunakan bahasa daerah dalam percakapan sehari-hari di ruang kerja. Anda belum memahami bahasa daerah tersebut dan sesekali merasa tertinggal informasi. Sikap Anda yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Belajar kosakata dasar bahasa daerah secara bertahap sebagai wujud penghormatan budaya lokal, sambil menyampaikan secara santun agar komunikasi terkait pekerjaan menggunakan bahasa Indonesia supaya tidak terjadi salah paham.",
+        "score": 5,
+        "rationale": "Menghargai kearifan lokal sekaligus menjaga efektivitas komunikasi kedinasan secara santun."
+      },
+      {
+        "key": "B",
+        "text": "Tersenyum saja saat mereka berbahasa daerah dan menanyakan ulang dalam bahasa Indonesia jika menyangkut tugas Anda.",
+        "score": 4,
+        "rationale": "Sopan dan menjaga kejelasan tugas, namun lebih baik lagi bila disertai upaya aktif mempelajari budaya setempat."
+      },
+      {
+        "key": "C",
+        "text": "Menyendiri di meja kerja dan hanya berkomunikasi saat rapat resmi saja.",
+        "score": 2,
+        "rationale": "Menutup diri dan menghambat adaptasi sosial budaya."
+      },
+      {
+        "key": "D",
+        "text": "Menegur mereka secara keras agar selalu memakai bahasa Indonesia di kantor karena Anda merasa dikucilkan.",
+        "score": 1,
+        "rationale": "Reaktif, kurang menghargai budaya lokal, dan memicu jarak sosial."
+      },
+      {
+        "key": "E",
+        "text": "Meminta satu rekan dekat untuk selalu menerjemahkan obrolan di ruangan tanpa berusaha belajar sendiri.",
+        "score": 3,
+        "rationale": "Bergantung pada orang lain dan kurang menunjukkan upaya adaptasi mandiri."
+      }
+    ],
+    "explanation": "ASN sebagai perekat bangsa mampu menghormati bahasa dan budaya lokal di tempat penugasan sambil tetap menjaga penggunaan bahasa Indonesia yang inklusif dalam koordinasi kedinasan.",
+    "quickTip": "Beda bahasa daerah di kantor → hormati & pelajari pelan-pelan + minta santun pakai bahasa Indonesia untuk urusan kerja.",
+    "reference": "Core Values ASN BerAKHLAK (Harmonis) & UU ASN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-389",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "EASY",
+    "stem": "Di unit kerja Anda terdapat pegawai dari berbagai latar belakang agama. Saat Anda menjadi panitia acara rapat kerja kantor yang berlangsung sehari penuh, hal yang paling mencerminkan kepekaan sosial budaya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyusun jadwal rapat tanpa jeda ibadah agar acara cepat selesai sebelum sore.",
+        "score": 1,
+        "rationale": "Tidak menghormati hak beribadah peserta dan mengabaikan nilai toleransi."
+      },
+      {
+        "key": "B",
+        "text": "Mengatur jadwal dengan jeda waktu ibadah yang memadai, memastikan ketersediaan ruang ibadah, serta menyediakan konsumsi yang mempertimbangkan kebutuhan dan pantangan seluruh peserta.",
+        "score": 5,
+        "rationale": "Inklusif, peka terhadap keberagaman, dan menciptakan rasa aman serta dihargai bagi semua pegawai."
+      },
+      {
+        "key": "C",
+        "text": "Meminta peserta minoritas mengajukan izin keluar ruangan sendiri saat jam ibadah mereka tiba.",
+        "score": 3,
+        "rationale": "Memberi izin tetapi belum merancang acara secara inklusif sejak awal."
+      },
+      {
+        "key": "D",
+        "text": "Menyediakan menu makanan standar saja dan mempersilakan peserta yang punya pantangan membawa bekal sendiri.",
+        "score": 2,
+        "rationale": "Kurang peduli terhadap keberagaman kebutuhan peserta acara resmi."
+      },
+      {
+        "key": "E",
+        "text": "Memberikan jeda istirahat siang yang panjang tanpa mengecek kebutuhan khusus konsumsi peserta.",
+        "score": 4,
+        "rationale": "Sudah memperhatikan waktu istirahat/ibadah, namun aspek konsumsi inklusif masih terlewat."
+      }
+    ],
+    "explanation": "Kepekaan sosial budaya diwujudkan dalam hal-hal praktis sehari-hari, termasuk memastikan jadwal, fasilitas ibadah, dan konsumsi kegiatan kantor menghormati seluruh latar belakang pegawai.",
+    "quickTip": "Panitia acara kantor beragam → rencanakan jeda ibadah, fasilitas, dan konsumsi yang inklusif bagi semua.",
+    "reference": "Core Values ASN BerAKHLAK (Harmonis)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-390",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Saat makan siang bersama di kantin kantor, seorang rekan melontarkan candaan yang menyinggung stereotip suku tertentu sehingga membuat seorang pegawai baru dari suku tersebut tampak diam dan tidak nyaman. Sikap Anda yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengalihkan pembicaraan dengan ramah untuk mencairkan suasana, lalu mengingatkan rekan yang bercanda secara pribadi dengan santun agar tidak menggunakan stereotip suku, serta menyapa pegawai baru agar merasa diterima.",
+        "score": 5,
+        "rationale": "Elegan, menjaga martabat semua pihak, menghentikan stereotip, dan merawat lingkungan kerja inklusif."
+      },
+      {
+        "key": "B",
+        "text": "Memarahi rekan yang bercanda di depan seluruh pengunjung kantin agar jera.",
+        "score": 3,
+        "rationale": "Berani membela keberagaman, tetapi cara konfrontatif di ruang publik dapat memperkeruh suasana."
+      },
+      {
+        "key": "C",
+        "text": "Diam saja dan segera meninggalkan kantin agar tidak terlibat.",
+        "score": 2,
+        "rationale": "Pasif membiarkan perilaku yang mencederai keharmonisan keberagaman."
+      },
+      {
+        "key": "D",
+        "text": "Ikut tertawa pelan agar suasana tidak menjadi kaku karena menganggapnya hanya candaan biasa.",
+        "score": 1,
+        "rationale": "Menormalisasi candaan diskriminatif dan memperdalam ketidaknyamanan korban."
+      },
+      {
+        "key": "E",
+        "text": "Mengalihkan topik pembicaraan saat itu juga tanpa pernah mengingatkan rekan yang melontarkan stereotip.",
+        "score": 4,
+        "rationale": "Menyelamatkan suasana saat itu, tetapi belum mencegah candaan serupa terulang lagi."
+      }
+    ],
+    "explanation": "Menjaga harmoni keberagaman membutuhkan keberanian menghentikan stereotip secara elegan—mencairkan suasana di tempat umum, memberi edukasi pribadi secara santun, dan merangkul rekan yang terdampak.",
+    "quickTip": "Candaan stereotip suku → alihkan suasana + tegur santun secara pribadi + rangkul rekan yang tidak nyaman.",
+    "reference": "Kisi-kisi TKP Sosial Budaya CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-391",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Anda bertugas mensosialisasikan program sanitasi sehat di sebuah desa adat yang masih memegang teguh tradisi pengelolaan lingkungan turun-temurun. Sebagian warga menolak karena mengira program pemerintah akan menghapus kearifan lokal mereka. Pendekatan terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkan target program ke desa lain yang lebih mudah menerima perubahan.",
+        "score": 2,
+        "rationale": "Menghindari tantangan dan mengabaikan hak masyarakat desa adat atas layanan kesehatan lingkungan."
+      },
+      {
+        "key": "B",
+        "text": "Membagikan brosur program di balai desa lalu menyerahkan sepenuhnya kepada kepala desa untuk meyakinkan warga.",
+        "score": 3,
+        "rationale": "Kurang membangun kedekatan sosial budaya secara langsung dengan masyarakat."
+      },
+      {
+        "key": "C",
+        "text": "Mengadakan penyuluhan terbuka di balai desa dengan menampilkan data medis mengenai bahaya sanitasi buruk.",
+        "score": 4,
+        "rationale": "Informatif berbasis data, namun kurang menyentuh jembatan kultural melalui tokoh adat."
+      },
+      {
+        "key": "D",
+        "text": "Berdialog dengan tokoh adat terlebih dahulu untuk memahami nilai kearifan lokal mereka, lalu menjelaskan bagaimana program sanitasi dapat diselaraskan untuk mendukung tradisi menjaga alam desa.",
+        "score": 5,
+        "rationale": "Menghormati struktur sosial lokal, partisipatif, dan mengintegrasikan program dengan kearifan setempat."
+      },
+      {
+        "key": "E",
+        "text": "Menjelaskan bahwa peraturan pemerintah lebih tinggi daripada adat sehingga warga wajib mengikuti program.",
+        "score": 1,
+        "rationale": "Otoriter, tidak peka budaya, dan justru memperbesar penolakan masyarakat."
+      }
+    ],
+    "explanation": "Program pemerintah di komunitas adat akan diterima dengan baik bila disampaikan melalui dialog bersama tokoh adat dan diselaraskan dengan nilai-nilai lokal yang sudah hidup di masyarakat.",
+    "quickTip": "Program ditolak warga adat → gandeng tokoh adat + pahami kearifan lokal + selaraskan tujuan program.",
+    "reference": "Peran ASN sebagai Perekat dan Pemersatu Bangsa (UU ASN)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-392",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Tim Anda terdiri atas pegawai senior yang terbiasa berkomunikasi formal tatap muka dan pegawai generasi muda yang lebih menyukai diskusi cepat melalui aplikasi pesan. Perbedaan gaya ini mulai memicu salah paham mengenai etika komunikasi. Sebagai anggota tim, sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengusulkan kesepakatan tata komunikasi tim yang memadukan keduanya: diskusi strategis dilakukan tatap muka dengan sopan santun, sementara koordinasi cepat memanfaatkan aplikasi pesan dengan etika bahasa yang saling menghormati.",
+        "score": 5,
+        "rationale": "Menjembatani keragaman generasi, saling menghargai, dan meningkatkan efektivitas kerja tim."
+      },
+      {
+        "key": "B",
+        "text": "Memihak kelompok usia Anda karena merasa cara komunikasi tersebut paling sesuai zaman.",
+        "score": 1,
+        "rationale": "Memperlebar jurang antargenerasi dan merusak kekompakan tim."
+      },
+      {
+        "key": "C",
+        "text": "Meminta pegawai senior beradaptasi sepenuhnya ke komunikasi digital agar tidak menghambat kecepatan kerja.",
+        "score": 2,
+        "rationale": "Tidak empatik dan memaksakan satu gaya komunikasi secara sepihak."
+      },
+      {
+        "key": "D",
+        "text": "Menyerahkan penyelesaian perbedaan gaya komunikasi tersebut sepenuhnya kepada atasan.",
+        "score": 3,
+        "rationale": "Kurang proaktif mengambil peran positif dalam membangun harmoni tim."
+      },
+      {
+        "key": "E",
+        "text": "Menyesuaikan cara bicara Anda sendiri saat berinteraksi dengan masing-masing kelompok tanpa mengusulkan solusi tim.",
+        "score": 4,
+        "rationale": "Adaptif secara personal, namun belum menyelesaikan kesalahpahaman di tingkat tim."
+      }
+    ],
+    "explanation": "Keberagaman di tempat kerja juga mencakup keberagaman generasi. Solusi harmonis hadir lewat kesepakatan bersama yang memadukan kecepatan teknologi dengan etika penghormatan.",
+    "quickTip": "Gesekan antargenerasi di kantor → jembatani dengan kesepakatan komunikasi yang gabungkan efisiensi & sopan santun.",
+    "reference": "Core Values ASN BerAKHLAK (Harmonis & Adaptif)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-393",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Menjelang pelaksanaan acara kebudayaan daerah yang melibatkan dua kelompok masyarakat yang sempat bersitegang akibat isu batas wilayah, Anda ditugaskan sebagai koordinator lapangan. Muncul kabar bahwa salah satu kelompok mengancam tidak hadir jika simbol budayanya tidak ditampilkan lebih dahulu. Langkah terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memfasilitasi pertemuan mediasi yang netral bersama tokoh kedua kelompok, menyepakati susunan acara yang setara (misalnya kolaborasi pembukaan bersama atau pengundian terbuka), dan menegaskan tujuan acara sebagai ruang persatuan daerah.",
+        "score": 5,
+        "rationale": "Netral, inklusif, meredam konflik sosial, dan memperkuat peran ASN sebagai pemersatu bangsa."
+      },
+      {
+        "key": "B",
+        "text": "Meminta aparat keamanan berjaga ketat sambil tetap meminta kedua kelompok mengikuti susunan panitia.",
+        "score": 4,
+        "rationale": "Mengantisipasi keamanan, namun pendekatan dialog partisipatif jauh lebih efektif menyelesaikan akar ketegangan."
+      },
+      {
+        "key": "C",
+        "text": "Mengabulkan permintaan kelompok yang lebih vokal agar mereka tetap hadir.",
+        "score": 1,
+        "rationale": "Tidak netral dan justru memicu kemarahan kelompok lainnya."
+      },
+      {
+        "key": "D",
+        "text": "Membatalkan penampilan kedua kelompok agar tidak terjadi keributan di hari acara.",
+        "score": 2,
+        "rationale": "Menghilangkan esensi persatuan budaya dan mengecewakan masyarakat luas."
+      },
+      {
+        "key": "E",
+        "text": "Menentukan urutan tampil secara sepihak berdasarkan abjad nama kelompok lalu mengumumkannya lewat surat resmi.",
+        "score": 3,
+        "rationale": "Terlihat objektif secara teknis, tetapi tanpa dialog rawan tetap ditolak karena sensitivitas konflik."
+      }
+    ],
+    "explanation": "Sebagai perekat bangsa, ASN harus mampu bertindak sebagai mediator yang netral dalam situasi sensitif antar-kelompok masyarakat dengan menghadirkan solusi setara melalui dialog terbuka.",
+    "quickTip": "Konflik simbol antar-kelompok → mediasi netral + hadirkan format setara/kolaboratif + jaga semangat persatuan.",
+    "reference": "Fungsi ASN sebagai Perekat dan Pemersatu Bangsa & Kisi-kisi TKP BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-394",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Seorang pegawai penyandang disabilitas tuli baru bergabung di tim analisis Anda. Dalam beberapa rapat daring sebelumnya, ia kesulitan mengikuti diskusi cepat karena tidak ada teks transkrip otomatis dan peserta sering berbicara bersamaan. Sebagai rekan kerja sekaligus notulis rapat, inisiatif terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkan rapat berjalan biasa karena menganggap ia bisa bertanya sendiri jika ada yang tidak dipahami.",
+        "score": 2,
+        "rationale": "Tidak peka terhadap hambatan aksesibilitas di lingkungan kerja."
+      },
+      {
+        "key": "B",
+        "text": "Mengaktifkan fitur takarir otomatis (live captions), mengusulkan aturan bicara bergiliran di rapat, serta membagikan ringkasan poin diskusi secara waktu nyata di kolom obrolan agar ia dapat berpartisipasi penuh.",
+        "score": 5,
+        "rationale": "Mewujudkan lingkungan kerja inklusif, aksesibel, dan menghormati kesetaraan hak pegawai."
+      },
+      {
+        "key": "C",
+        "text": "Meminta atasan memindahkan rekan tersebut ke pekerjaan administratif yang tidak memerlukan rapat.",
+        "score": 1,
+        "rationale": "Diskriminatif dan membatasi kesempatan berkontribusi pegawai penyandang disabilitas."
+      },
+      {
+        "key": "D",
+        "text": "Mengirimkan notulensi lengkap kepadanya setelah rapat selesai agar ia tetap mengetahui keputusan rapat.",
+        "score": 4,
+        "rationale": "Membantu pemahaman pascarapat, namun belum memungkinkan partisipasi aktifnya selama rapat berlangsung."
+      },
+      {
+        "key": "E",
+        "text": "Menuliskan beberapa kata kunci rapat di kolom obrolan hanya ketika ia terlihat bingung.",
+        "score": 3,
+        "rationale": "Ada niat membantu, namun masih reaktif dan belum menciptakan sistem rapat yang inklusif."
+      }
+    ],
+    "explanation": "Keberagaman sosial budaya di lingkungan ASN mencakup inklusivitas bagi penyandang disabilitas. Menyediakan aksesibilitas komunikasi dalam rapat memastikan setiap pegawai memiliki kesempatan setara untuk berkontribusi.",
+    "quickTip": "Rekan disabilitas kesulitan ikuti rapat daring → aktifkan captions + atur bicara bergiliran + dukung partisipasi aktif.",
+    "reference": "UU No. 8 Tahun 2016 tentang Penyandang Disabilitas & BerAKHLAK (Harmonis)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-395",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "EASY",
+    "stem": "Instansi Anda mulai menerapkan sistem persuratan elektronik terintegrasi untuk menggantikan disposisi kertas. Sebagian rekan kerja merasa canggung menggunakannya dan masih sering mencetak surat untuk ditandatangani manual. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunggu sampai seluruh pegawai diwajibkan keras oleh pimpinan baru beralih penuh ke sistem elektronik.",
+        "score": 2,
+        "rationale": "Pasif dan kurang berinisiatif mendukung pembaruan sistem kerja."
+      },
+      {
+        "key": "B",
+        "text": "Ikut menggunakan cara manual agar sejalan dengan kebiasaan mayoritas rekan kerja.",
+        "score": 1,
+        "rationale": "Menolak transformasi digital dan menghambat efisiensi organisasi."
+      },
+      {
+        "key": "C",
+        "text": "Segera mempelajari dan menggunakan sistem elektronik secara konsisten, serta bersedia mendampingi rekan kerja yang kesulitan dengan panduan praktis.",
+        "score": 5,
+        "rationale": "Adaptif terhadap teknologi, patuh kebijakan digitalisasi, dan suportif membantu rekan."
+      },
+      {
+        "key": "D",
+        "text": "Menggunakan sistem elektronik untuk pekerjaan sendiri saja tanpa memedulikan rekan lain yang kesulitan.",
+        "score": 4,
+        "rationale": "Sudah adaptif secara individu, namun belum berkontribusi mendorong adopsi tim."
+      },
+      {
+        "key": "E",
+        "text": "Menggunakan sistem elektronik hanya untuk surat dari luar, sedangkan surat internal tetap dicetak manual.",
+        "score": 3,
+        "rationale": "Adopsi setengah-setengah yang menimbulkan duplikasi pekerjaan."
+      }
+    ],
+    "explanation": "ASN yang adaptif terhadap TIK tidak hanya cepat menguasai sistem digital baru untuk dirinya sendiri, tetapi juga membantu rekan kerja agar transformasi digital unit berjalan menyeluruh.",
+    "quickTip": "Sistem kantor baru beralih ke digital → kuasai segera + pakai konsisten + bantu rekan yang kesulitan.",
+    "reference": "Core Values ASN BerAKHLAK (Adaptif & Kompeten) & SPBE",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-396",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "EASY",
+    "stem": "Anda menerima email yang mengatasnamakan bagian kepegawaian berisi tautan pembaruan data gaji dan meminta Anda segera memasukkan kata sandi akun ASN dalam waktu 30 menit. Alamat pengirim terlihat sedikit janggal dan bukan domain resmi pemerintah. Tindakan paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meneruskan email tersebut ke grup WhatsApp kantor sambil bertanya apakah ada yang sudah mengisinya.",
+        "score": 2,
+        "rationale": "Berisiko menyebarkan tautan berbahaya sehingga rekan lain tidak sengaja mengkliknya."
+      },
+      {
+        "key": "B",
+        "text": "Membalas email pengirim untuk menanyakan kebenaran informasi tersebut.",
+        "score": 3,
+        "rationale": "Berusaha mengecek, tetapi membalas pengirim phishing justru mengonfirmasi akun email aktif."
+      },
+      {
+        "key": "C",
+        "text": "Mengabaikan email tersebut dan menghapusnya tanpa memberi tahu siapa pun.",
+        "score": 4,
+        "rationale": "Melindungi akun pribadi, namun rekan lain tetap berisiko tertipu jika tidak dilaporkan."
+      },
+      {
+        "key": "D",
+        "text": "Tidak mengklik tautan, memverifikasi keabsahannya langsung ke bagian kepegawaian melalui saluran resmi, dan melaporkan indikasi phishing tersebut ke tim keamanan TI agar rekan lain dapat diperingatkan.",
+        "score": 5,
+        "rationale": "Sadar keamanan siber, melakukan verifikasi resmi, dan melindungi seluruh organisasi."
+      },
+      {
+        "key": "E",
+        "text": "Segera mengklik tautan dan mengisi data agar pembayaran gaji bulan depan tidak tertunda.",
+        "score": 1,
+        "rationale": "Terjebak serangan phishing yang membahayakan keamanan akun dan data instansi."
+      }
+    ],
+    "explanation": "Literasi keamanan siber ASN menuntut kewaspadaan terhadap phishing: jangan klik tautan mencurigakan, verifikasi lewat kanal resmi, dan segera laporkan ke tim TI untuk mencegah korban di lingkungan kantor.",
+    "quickTip": "Email mencurigakan minta password → jangan klik + verifikasi kanal resmi + lapor tim TI.",
+    "reference": "Pedoman Keamanan Informasi SPBE & BSSN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-397",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "MEDIUM",
+    "stem": "Saat menyusun laporan evaluasi tahunan, Anda menemukan bahwa penggabungan data bulanan dari 12 kecamatan selalu memakan waktu tiga hari karena tiap kecamatan mengirim format spreadsheet yang berbeda-beda. Inisiatif berbasis TIK terbaik yang dapat Anda lakukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membuat rumus bantu di komputer Anda sendiri untuk mempercepat pengolahan data yang berbeda-beda tersebut.",
+        "score": 4,
+        "rationale": "Meningkatkan efisiensi kerja pribadi, tetapi belum menyelesaikan akar masalah inkonsistensi format di hulu."
+      },
+      {
+        "key": "B",
+        "text": "Meminta atasan menegur operator kecamatan agar menyamakan format mereka sendiri.",
+        "score": 2,
+        "rationale": "Tidak menyediakan alat bantu standar sehingga kesalahan format tetap rawan terulang."
+      },
+      {
+        "key": "C",
+        "text": "Mengusulkan pengadaan aplikasi baru bernilai besar meskipun masalahnya bisa diatasi dengan templat terstandar.",
+        "score": 3,
+        "rationale": "Berorientasi teknologi, namun kurang mempertimbangkan efektivitas biaya dan kesederhanaan solusi."
+      },
+      {
+        "key": "D",
+        "text": "Merancang templat spreadsheet terstandar dengan validasi input otomatis atau formulir daring terpusat, mengujinya bersama perwakilan kecamatan, lalu mengusulkan penerapannya kepada atasan.",
+        "score": 5,
+        "rationale": "Inovatif, solutif berbasis TIK, partisipatif, dan meningkatkan akurasi serta efisiensi jangka panjang."
+      },
+      {
+        "key": "E",
+        "text": "Tetap mengolahnya secara manual setiap tahun karena sudah menjadi rutinitas yang biasa dilakukan.",
+        "score": 1,
+        "rationale": "Tidak inovatif dan membiarkan inefisiensi berulang terus-menerus."
+      }
+    ],
+    "explanation": "Pemanfaatan TIK tidak harus mahal; merancang templat terstandar dengan validasi input atau formulir terpusat mampu memangkas waktu kerja, menekan kesalahan manusia, dan mudah diterapkan lintas unit.",
+    "quickTip": "Rekap data manual lama karena beda format → buat templat terstandar + validasi otomatis + sosialisasikan.",
+    "reference": "Kisi-kisi TKP Teknologi Informasi & Komunikasi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-398",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang rekan kerja meminta Anda mengirimkan berkas daftar penerima bantuan sosial yang memuat NIK dan alamat lengkap warga melalui aplikasi pesan pribadi agar ia bisa membukanya di ponsel saat perjalanan dinas. Sikap paling tepat yang Anda ambil adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengirimkannya dengan pesan agar ia segera menghapus file tersebut setelah selesai dibaca.",
+        "score": 2,
+        "rationale": "Tetap tidak aman karena data pribadi sudah melintas di kanal tidak terenkripsi milik pribadi."
+      },
+      {
+        "key": "B",
+        "text": "Menolak permintaan tersebut sama sekali dan memintanya menunggu kembali ke kantor.",
+        "score": 3,
+        "rationale": "Menjaga keamanan data, namun kurang menawarkan alternatif akses resmi yang tetap mendukung dinas."
+      },
+      {
+        "key": "C",
+        "text": "Langsung mengirimkannya lewat aplikasi pesan pribadi agar pekerjaan rekan tersebut cepat selesai.",
+        "score": 1,
+        "rationale": "Melanggar perlindungan data pribadi dan rawan kebocoran dokumen sensitif."
+      },
+      {
+        "key": "D",
+        "text": "Menolak pengiriman lewat kanal pribadi secara santun, lalu mengarahkan akses berkas melalui sistem penyimpanan resmi instansi yang memiliki hak akses terbatas dan log audit, atau hanya membagikan ringkasan non-pribadi sesuai kebutuhan.",
+        "score": 5,
+        "rationale": "Mematuhi perlindungan data pribadi sekaligus tetap mendukung kebutuhan kerja rekan lewat kanal aman."
+      },
+      {
+        "key": "E",
+        "text": "Mengirim file yang sudah diberi kata sandi melalui email dinas tanpa mengecek apakah rekan tersebut memang berwenang mengakses NIK warga.",
+        "score": 4,
+        "rationale": "Sudah memakai kanal resmi dan proteksi sandi, namun prinsip pembatasan kewenangan akses (least privilege) perlu dipastikan."
+      }
+    ],
+    "explanation": "Berdasarkan prinsip perlindungan data pribadi (UU PDP) dan keamanan informasi, data sensitif seperti NIK hanya boleh diakses melalui sistem resmi berizin dengan prinsip kebutuhan minimum (need-to-know).",
+    "quickTip": "Data pribadi/NIK diminta via chat pribadi → tolak santun + arahkan ke sistem resmi berizin atau data teranonimisasi.",
+    "reference": "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi & BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-399",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "MEDIUM",
+    "stem": "Akun media sosial resmi instansi tempat Anda menjadi pengelola konten dibanjiri komentar warganet yang menyebarkan informasi keliru (hoaks) mengenai persyaratan rekrutmen program pelatihan gratis. Langkah komunikasi digital paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkannya saja karena informasi resmi sebenarnya sudah pernah diunggah di situs web instansi.",
+        "score": 1,
+        "rationale": "Membiarkan hoaks terus menyebar dan merugikan masyarakat calon peserta."
+      },
+      {
+        "key": "B",
+        "text": "Membalas beberapa komentar secara manual sambil menunggu arahan pimpinan untuk membuat unggahan klarifikasi.",
+        "score": 4,
+        "rationale": "Responsif dan tertib koordinasi, tetapi penyusunan draf klarifikasi visual seharusnya langsung disiapkan agar cepat tayang."
+      },
+      {
+        "key": "C",
+        "text": "Membalas komentar warganet yang menyebarkan hoaks dengan nada tegas agar tidak menyebarkan kebohongan.",
+        "score": 3,
+        "rationale": "Berupaya meluruskan, namun nada konfrontatif tidak efektif dan berisiko memicu polemik baru."
+      },
+      {
+        "key": "D",
+        "text": "Menghapus semua komentar dan menutup kolom komentar akun instansi agar tidak ramai.",
+        "score": 2,
+        "rationale": "Menutup ruang komunikasi publik dan justru memicu kecurigaan warganet."
+      },
+      {
+        "key": "E",
+        "text": "Segera memublikasikan infografis klarifikasi resmi yang singkat, jelas, dan mudah dibagikan, menyematkannya di bagian atas profil, serta membalas komentar utama secara santun dengan tautan sumber resmi.",
+        "score": 5,
+        "rationale": "Cepat tanggap, transparan, edukatif, dan memanfaatkan fitur media sosial secara efektif."
+      }
+    ],
+    "explanation": "Pengelolaan komunikasi digital instansi publik menuntut respons cepat, santun, berbasis fakta, dan mudah dipahami publik melalui konten klarifikasi visual yang disematkan pada kanal resmi.",
+    "quickTip": "Hoaks di medsos resmi instansi → buat klarifikasi visual jelas + sematkan + balas santun dengan tautan resmi.",
+    "reference": "Pedoman Pengelolaan Media Sosial Instansi Pemerintah (Kemenkominfo/PANRB)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-400",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Anda memanfaatkan alat kecerdasan buatan (AI) generatif publik untuk membantu menyusun draf naskah kebijakan. Seorang rekan menyarankan agar Anda langsung menempelkan data rahasia hasil audit internal ke dalam prompt AI supaya draf analisisnya lebih tajam dan cepat selesai. Sikap Anda yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolak memasukkan data rahasia ke layanan AI publik, hanya memanfaatkan AI untuk kerangka struktur atau perbaikan bahasa menggunakan data generik/teranonimisasi, lalu memverifikasi sendiri seluruh substansi dan akurasinya sesuai kebijakan keamanan informasi instansi.",
+        "score": 5,
+        "rationale": "Cerdas digital, menjaga kerahasiaan data, tetap adaptif memanfaatkan AI secara etis, dan akuntabel atas hasil."
+      },
+      {
+        "key": "B",
+        "text": "Menolak saran rekan tersebut dan menyusun seluruh draf secara manual tanpa memanfaatkan AI untuk struktur maupun bahasa.",
+        "score": 4,
+        "rationale": "Aman menjaga kerahasiaan data, namun belum mengoptimalkan pemanfaatan AI secara aman untuk efisiensi."
+      },
+      {
+        "key": "C",
+        "text": "Menghapus nama-nama pejabat di laporan audit lalu tetap menempelkan seluruh isi rincian temuan rahasia ke AI publik.",
+        "score": 3,
+        "rationale": "Ada kesadaran parsial, tetapi rincian temuan audit rahasia tetap berisiko tinggi bila masuk layanan publik."
+      },
+      {
+        "key": "D",
+        "text": "Mengikuti saran tersebut karena semua data di AI pasti aman dan mempercepat pekerjaan.",
+        "score": 1,
+        "rationale": "Membocorkan informasi rahasia negara/instansi ke layanan pihak ketiga publik."
+      },
+      {
+        "key": "E",
+        "text": "Berhenti total menggunakan teknologi AI dalam pekerjaan apapun karena dianggap terlalu berisiko.",
+        "score": 2,
+        "rationale": "Reaktif dan menutup diri dari pemanfaatan teknologi produktif secara aman."
+      }
+    ],
+    "explanation": "Pemanfaatan AI generatif di lingkungan pemerintahan harus menyeimbangkan produktivitas dan keamanan informasi: dilarang mengunggah data rahasia/pribadi ke platform publik, gunakan hanya untuk kerangka/bahasa dengan verifikasi manusia penuh.",
+    "quickTip": "Pakai AI di kantor → jangan pernah input data rahasia/pribadi + verifikasi penuh akurasi & substansi.",
+    "reference": "Etika Pemanfaatan AI & Keamanan Informasi SPBE (BerAKHLAK Adaptif & Akuntabel)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-401",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Pada saat peluncuran portal layanan publik baru yang Anda ikut kembangkan, beberapa pengguna melaporkan fitur unggah dokumen gagal saat diakses melalui ponsel berspesifikasi rendah dengan jaringan lambat. Jadwal pelaporan kinerja ke pimpinan tinggal dua hari lagi. Keputusan terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melaporkan kendala tersebut kepada pimpinan dan menunggu persetujuan anggaran tambahan sebelum berkoordinasi dengan tim pengembang.",
+        "score": 4,
+        "rationale": "Transparan, namun optimasi teknis dasar seharusnya bisa segera dikoordinasikan bersama tim pengembang."
+      },
+      {
+        "key": "B",
+        "text": "Segera berkoordinasi dengan tim pengembang untuk mengoptimalkan kompresi berkas dan ukuran halaman agar ramah perangkat rendah, menyediakan opsi sementara yang stabil, serta melaporkan kondisi dan langkah perbaikannya secara transparan kepada pimpinan.",
+        "score": 5,
+        "rationale": "Berorientasi pengguna, solutif teknis, adaptif, dan akuntabel dalam pelaporan."
+      },
+      {
+        "key": "C",
+        "text": "Mencatat keluhan tersebut untuk dimasukkan dalam rencana pembaruan versi tahun depan.",
+        "score": 3,
+        "rationale": "Terdokumentasi, tetapi terlalu lambat merespons kendala akses dasar masyarakat."
+      },
+      {
+        "key": "D",
+        "text": "Menyarankan warga mengakses portal hanya melalui komputer dengan koneksi internet cepat.",
+        "score": 1,
+        "rationale": "Tidak inklusif dan mengabaikan profil mayoritas pengguna layanan publik di lapangan."
+      },
+      {
+        "key": "E",
+        "text": "Menunda pelaporan kendala teknis tersebut agar peluncuran terlihat berjalan mulus di hadapan pimpinan.",
+        "score": 2,
+        "rationale": "Tidak jujur secara profesional dan membiarkan masalah layanan berlarut."
+      }
+    ],
+    "explanation": "Pengembangan layanan digital pemerintah harus berpusat pada pengguna (user-centric) termasuk perangkat berspesifikasi rendah dan jaringan terbatas, disertai perbaikan cepat dan pelaporan transparan.",
+    "quickTip": "Portal publik bermasalah di HP spek rendah → optimasi teknis cepat + sediakan alternatif stabil + lapor transparan.",
+    "reference": "Prinsip Layanan Digital SPBE & Core Values BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-402",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "EASY",
+    "stem": "Anda mendapatkan tugas membuat rekapitulasi anggaran kegiatan dengan tenggat pukul 16.00. Pada pukul 14.30 pekerjaan Anda sudah selesai. Sikap paling profesional yang sebaiknya Anda lakukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Langsung mengirimkannya tanpa memeriksa ulang lalu bersantai di meja hingga jam pulang.",
+        "score": 2,
+        "rationale": "Kurang teliti dan tidak menunjukkan etos kerja optimal."
+      },
+      {
+        "key": "B",
+        "text": "Meminta rekan kerja memeriksa seluruh pekerjaan Anda agar Anda tidak perlu mengeceknya sendiri.",
+        "score": 3,
+        "rationale": "Menyadari perlunya pengecekan, tetapi membebankan tanggung jawab kontrol kualitas dasar ke orang lain."
+      },
+      {
+        "key": "C",
+        "text": "Menunda penyerahan hingga pukul 15.59 agar terlihat bekerja sangat keras sepanjang hari.",
+        "score": 1,
+        "rationale": "Tidak tulus dan hanya mengejar kesan tanpa nilai tambah kinerja."
+      },
+      {
+        "key": "D",
+        "text": "Memeriksa ulang hasil kerja Anda sekali lagi lalu menyerahkannya sebelum tenggat.",
+        "score": 4,
+        "rationale": "Teliti dan tepat waktu, namun belum menunjukkan inisiatif berkontribusi lebih bagi tim."
+      },
+      {
+        "key": "E",
+        "text": "Melakukan pengecekan ulang akurasi angka, rumus, dan kelengkapan format, menyerahkannya tepat waktu, lalu menawarkan bantuan kepada rekan tim yang masih mengejar tenggat.",
+        "score": 5,
+        "rationale": "Teliti, akuntabel, menjaga mutu hasil kerja, dan proaktif membantu tim."
+      }
+    ],
+    "explanation": "Profesionalisme tidak berhenti saat pekerjaan selesai cepat, melainkan memastikan kualitas melalui pemeriksaan ulang yang cermat dan memanfaatkan waktu tersisa untuk nilai tambah tim.",
+    "quickTip": "Tugas selesai sebelum deadline → cek ulang akurasi & kualitas + serahkan + bantu tugas tim lain.",
+    "reference": "Core Values ASN BerAKHLAK (Kompeten & Akuntabel)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-403",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "EASY",
+    "stem": "Atasan memberikan kritik cukup tajam terhadap draf presentasi yang Anda buat di hadapan beberapa anggota tim karena data pendukungnya dinilai kurang kuat. Respons paling profesional yang Anda tunjukkan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membela diri dengan menyalahkan waktu pengerjaan yang terlalu singkat.",
+        "score": 2,
+        "rationale": "Defensif dan menghindari tanggung jawab perbaikan kualitas."
+      },
+      {
+        "key": "B",
+        "text": "Merasa tersinggung lalu bersikap diam dan pasif sepanjang sisa rapat.",
+        "score": 1,
+        "rationale": "Tidak dewasa secara emosional dan menghambat produktivitas rapat."
+      },
+      {
+        "key": "C",
+        "text": "Menerima kritik sambil mengangguk, lalu memperbaiki bagian yang Anda ingat saja setelah rapat selesai.",
+        "score": 3,
+        "rationale": "Tidak defensif, tetapi kurang sistematis menangkap detail masukan perbaikan."
+      },
+      {
+        "key": "D",
+        "text": "Menerima masukan dengan tenang, mencatat poin kekurangan data secara spesifik, menanyakan ekspektasi indikator yang dibutuhkan, dan segera memperbaikinya.",
+        "score": 5,
+        "rationale": "Terbuka terhadap umpan balik, dewasa, berorientasi perbaikan mutu, dan sigap menindaklanjuti."
+      },
+      {
+        "key": "E",
+        "text": "Mencatat semua kritik dengan baik dan berjanji akan memperbaikinya untuk presentasi bulan depan.",
+        "score": 4,
+        "rationale": "Sikap penerimaan baik, tetapi draf yang sedang dibahas seharusnya segera diperbaiki sekarang juga."
+      }
+    ],
+    "explanation": "ASN profesional memandang kritik sebagai sarana peningkatan kompetensi, bukan serangan personal, dengan mencatat poin perbaikan secara konkret dan segera menindaklanjutinya.",
+    "quickTip": "Dikritik atasan soal hasil kerja → tetap tenang + catat poin konkret + klarifikasi ekspektasi + segera perbaiki.",
+    "reference": "Core Values ASN BerAKHLAK (Kompeten)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-404",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Anda mendapatkan kesempatan mengikuti pelatihan peningkatan kompetensi teknis di luar jam kerja secara daring, namun jadwalnya berdekatan dengan rencana liburan singkat bersama teman. Pelatihan tersebut sangat relevan dengan tugas baru Anda tahun ini. Keputusan Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mendaftar pelatihan hanya untuk mendapatkan sertifikat sambil tetap berlibur tanpa menyimak materi.",
+        "score": 2,
+        "rationale": "Tidak berintegritas dan menyia-nyiakan kesempatan peningkatan kapasitas."
+      },
+      {
+        "key": "B",
+        "text": "Memprioritaskan mengikuti pelatihan secara sungguh-sungguh dan menjadwalkan ulang liburan singkat di waktu lain agar kompetensi Anda meningkat untuk mendukung target kerja baru.",
+        "score": 5,
+        "rationale": "Berkomitmen pada pengembangan diri berkelanjutan dan mendahulukan kesiapan profesional."
+      },
+      {
+        "key": "C",
+        "text": "Tetap pergi berlibur namun menyimak rekaman pelatihan di malam hari setelah perjalanan selesai.",
+        "score": 4,
+        "rationale": "Berupaya menyeimbangkan keduanya, tetapi keaktifan langsung dalam sesi interaktif pelatihan berkurang."
+      },
+      {
+        "key": "D",
+        "text": "Menolak pelatihan karena merasa kemampuan saat ini sudah cukup untuk menjalankan tugas rutin.",
+        "score": 1,
+        "rationale": "Puas diri dan tidak memiliki semangat belajar berkelanjutan."
+      },
+      {
+        "key": "E",
+        "text": "Meminta rekan kerja lain menggantikan Anda mengikuti pelatihan lalu meminjam catatan materinya.",
+        "score": 3,
+        "rationale": "Ada niat belajar tidak langsung, tetapi tidak memanfaatkan kesempatan pengembangan diri secara penuh."
+      }
+    ],
+    "explanation": "Nilai Kompeten dalam BerAKHLAK menekankan peningkatan kapabilitas diri secara terus-menerus. Mengatur prioritas demi mengikuti pelatihan relevan mencerminkan dedikasi profesional ASN.",
+    "quickTip": "Pelatihan relevan bentrok agenda santai → prioritaskan peningkatan kompetensi + atur ulang waktu santai.",
+    "reference": "Core Values ASN BerAKHLAK (Kompeten)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-405",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang rekan satu tim terpaksa cuti mendadak karena orang tuanya dirawat di rumah sakit, sementara ia memegang bagian krusial dari laporan kinerja triwulanan yang harus diserahkan lusa. Sebagai rekan satu tim, tindakan Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melaporkan situasi tersebut kepada atasan dan menawarkan diri mengambil sebagian tugas rekan tersebut jika diminta.",
+        "score": 4,
+        "rationale": "Koordinatif dan suportif, namun lebih baik langsung mengusulkan pemetaan progres dan pembagian kerja."
+      },
+      {
+        "key": "B",
+        "text": "Membiarkan bagiannya kosong lalu menuliskan catatan bahwa rekan tersebut sedang cuti.",
+        "score": 1,
+        "rationale": "Tidak peduli terhadap keberhasilan target tim dan membahayakan akuntabilitas unit."
+      },
+      {
+        "key": "C",
+        "text": "Segera berkoordinasi dengan atasan dan anggota tim lain untuk memetakan progres terakhir berkas rekan tersebut, lalu membagi pengerjaan sisanya secara proporsional agar laporan tetap selesai akurat dan tepat waktu.",
+        "score": 5,
+        "rationale": "Empatik, bertanggung jawab terhadap target kolektif, terkoordinasi, dan menjaga kualitas hasil."
+      },
+      {
+        "key": "D",
+        "text": "Mengambil alih seluruh pekerjaannya sendirian tanpa melapor ke atasan meskipun tugas Anda sendiri jadi keteteran.",
+        "score": 3,
+        "rationale": "Niat baik dan solid, namun berisiko menurunkan kualitas kedua pekerjaan karena tanpa koordinasi."
+      },
+      {
+        "key": "E",
+        "text": "Menghubungi rekan tersebut berulang kali di rumah sakit agar tetap menyelesaikan pekerjaannya lewat ponsel.",
+        "score": 2,
+        "rationale": "Kurang empatik terhadap kondisi darurat keluarga rekan kerja."
+      }
+    ],
+    "explanation": "Profesionalisme tim memadukan empati terhadap kondisi darurat rekan dengan tanggung jawab kolektif melalui koordinasi cepat dan pembagian beban kerja yang terukur.",
+    "quickTip": "Rekan cuti darurat saat deadline dekat → koordinasi atasan & tim + petakan progres + bagi beban proporsional.",
+    "reference": "Kisi-kisi TKP Profesionalisme CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-406",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam proses pengadaan barang sederhana di unit Anda, seorang vendor yang ternyata teman lama Anda menawarkan harga sedikit lebih tinggi dari standar pasar tetapi menjanjikan pengiriman cepat serta kemudahan administrasi. Anda tergabung dalam tim pemeriksa penawaran. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tetap menilai penawarannya secara objektif tanpa memberi tahu tim bahwa ia adalah teman lama Anda.",
+        "score": 3,
+        "rationale": "Berusaha objektif, tetapi menyembunyikan potensi konflik kepentingan tidak sesuai tata kelola."
+      },
+      {
+        "key": "B",
+        "text": "Langsung mencoret penawaran teman lama tersebut tanpa mengevaluasinya agar Anda tidak dituduh memihak.",
+        "score": 4,
+        "rationale": "Menghindari bias pertemanan, tetapi pencoretan sepihak tanpa prosedur deklarasi konflik kepentingan tetap kurang tepat."
+      },
+      {
+        "key": "C",
+        "text": "Mengungkapkan potensi konflik kepentingan secara terbuka kepada ketua tim, bersedia mengundurkan diri dari penilaian terhadap vendor tersebut jika diperlukan, dan memastikan evaluasi sepenuhnya berpatokan pada kriteria kualitas serta kewajaran harga.",
+        "score": 5,
+        "rationale": "Berintegritas tinggi, transparan soal konflik kepentingan, dan menjaga akuntabilitas pengadaan."
+      },
+      {
+        "key": "D",
+        "text": "Meminta teman lama tersebut menurunkan harganya secara diam-diam agar bisa bersaing dengan vendor lain.",
+        "score": 2,
+        "rationale": "Membocorkan informasi persaingan dan melanggar etika pengadaan barang/jasa."
+      },
+      {
+        "key": "E",
+        "text": "Memenangkan penawaran teman lama tersebut karena Anda percaya kualitas kerjanya dan prosesnya lebih praktis.",
+        "score": 1,
+        "rationale": "Melanggar asas persaingan sehat, akuntabilitas anggaran, dan konflik kepentingan."
+      }
+    ],
+    "explanation": "Integritas dalam pengadaan menuntut transparansi atas setiap potensi konflik kepentingan (conflict of interest) dan kepatuhan penuh pada evaluasi objektif berbasis spesifikasi dan kewajaran harga.",
+    "quickTip": "Teman/kerabat ikut tender/pengadaan → deklarasikan konflik kepentingan secara terbuka + patuhi kriteria objektif.",
+    "reference": "Kode Etik ASN & Core Values BerAKHLAK (Akuntabel)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-407",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Atasan Anda meminta Anda menandatangani berita acara pemeriksaan pekerjaan yang menyatakan proyek selesai 100%, padahal berdasarkan pengecekan lapangan Anda, masih ada 15% komponen yang belum terpasang. Atasan beralasan sisa komponen pasti selesai minggu depan dan penandatanganan diperlukan segera agar serapan anggaran akhir tahun tidak turun. Sikap paling berintegritas yang Anda ambil adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menandatanganinya sesuai perintah atasan karena beliau yang bertanggung jawab secara struktural.",
+        "score": 1,
+        "rationale": "Turut melakukan pemalsuan dokumen resmi yang berpotensi pidana korupsi."
+      },
+      {
+        "key": "B",
+        "text": "Menolak menandatangani berita acara fiktif secara santun namun tegas dengan menunjukkan bukti foto lapangan, menjelaskan risiko hukum bagi instansi dan atasan, serta mengusulkan pencatatan progres sesuai kondisi riil dan mekanisme perpanjangan/pembayaran bertahap sesuai aturan.",
+        "score": 5,
+        "rationale": "Teguh pada integritas dan hukum, tetap santun kepada atasan, dan menghadirkan solusi prosedural yang sah."
+      },
+      {
+        "key": "C",
+        "text": "Menandatanganinya dengan membuat catatan pribadi terpisah di buku harian sebagai bukti jika suatu hari diperiksa.",
+        "score": 2,
+        "rationale": "Tetap menandatangani pernyataan palsu dan tidak mencegah pelanggaran aturan keuangan negara."
+      },
+      {
+        "key": "D",
+        "text": "Menolak menandatangani berita acara tersebut dan meminta atasan menunjuk pegawai lain saja untuk menandatanganinya.",
+        "score": 4,
+        "rationale": "Menjaga integritas pribadi, namun belum menawarkan solusi administratif yang sesuai aturan untuk melindungi instansi."
+      },
+      {
+        "key": "E",
+        "text": "Menolak keras perintah atasan lalu langsung menyebarkan kasus tersebut ke media sosial.",
+        "score": 3,
+        "rationale": "Menjaga integritas, tetapi tidak santun dan melanggar mekanisme penyelesaian internal/pelaporan resmi."
+      }
+    ],
+    "explanation": "Loyalitas ASN adalah kepada konstitusi, peraturan perundang-undangan, dan kepentingan publik—bukan pada perintah yang melanggar hukum. Penolakan harus disampaikan santun, berbasis bukti, dan disertai opsi prosedur resmi.",
+    "quickTip": "Diminta tanda tangan dokumen fiktif/tidak sesuai fakta → tolak santun & tegas + tunjukkan bukti + tawarkan mekanisme resmi.",
+    "reference": "PP No. 94 Tahun 2021 tentang Disiplin PNS & BerAKHLAK (Akuntabel & Loyal)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-408",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Menjelang tahun politik pemilihan kepala daerah, seorang bakal calon yang merupakan mantan pimpinan di instansi Anda mengundang seluruh pegawai menghadiri acara silaturahmi sekaligus meminta dukungan di media sosial. Beberapa rekan mulai ragu apakah boleh hadir. Sikap paling tepat sebagai ASN profesional adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tidak hadir dan tidak mendukung di media sosial tanpa perlu mengingatkan rekan lain karena itu urusan masing-masing.",
+        "score": 4,
+        "rationale": "Menjaga netralitas pribadi dengan baik, namun kurang berperan aktif menjaga integritas kolektif unit."
+      },
+      {
+        "key": "B",
+        "text": "Hadir sebentar hanya untuk bersalaman lalu pulang sebelum sesi penyampaian visi misi dimulai.",
+        "score": 3,
+        "rationale": "Tetap berisiko menimbulkan persepsi keberpihakan dan dokumentasi foto yang melanggar netralitas."
+      },
+      {
+        "key": "C",
+        "text": "Hadir dengan mengenakan pakaian bebas agar tidak terlihat sebagai ASN dan tetap menjaga hubungan baik.",
+        "score": 2,
+        "rationale": "Tetap melanggar asas netralitas ASN meskipun tidak mengenakan seragam dinas."
+      },
+      {
+        "key": "D",
+        "text": "Menolak undangan dan ajakan dukungan secara santun dengan merujuk pada kewajiban netralitas ASN, tidak memberikan tanda suka atau komentar dukungan di media sosial, serta mengingatkan rekan kerja mengenai aturan netralitas agar tidak terkena sanksi disiplin.",
+        "score": 5,
+        "rationale": "Konsisten menjaga netralitas ASN secara nyata maupun digital, santun, dan peduli kepatuhan rekan."
+      },
+      {
+        "key": "E",
+        "text": "Ikut membagikan unggahan dukungan di akun media sosial pribadi karena merasa itu hak politik warga negara.",
+        "score": 1,
+        "rationale": "Pelanggaran tegas terhadap netralitas ASN di ruang digital."
+      }
+    ],
+    "explanation": "Netralitas ASN bersifat mutlak, baik secara luring maupun di media sosial. ASN wajib menjaga jarak dari aktivitas politik praktis secara santun dan saling mengingatkan agar integritas birokrasi tetap terjaga.",
+    "quickTip": "Ajakan dukung paslon/mantan atasan di tahun politik → tolak santun + jaga netralitas luring & medsos + ingatkan rekan.",
+    "reference": "UU No. 20 Tahun 2023 tentang ASN & SKB Netralitas ASN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-409",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "EASY",
+    "stem": "Anda menerima pesan berantai di grup alumni yang berisi narasi provokatif menyudutkan kelompok agama lain dan mengajak memboikot kegiatan masyarakat bersama. Sikap paling tepat yang Anda lakukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Langsung keluar dari grup tanpa memberikan tanggapan apa pun.",
+        "score": 3,
+        "rationale": "Menghindari paparan, tetapi tidak berkontribusi meluruskan provokasi di ruang publik."
+      },
+      {
+        "key": "B",
+        "text": "Membalas dengan kata-kata kasar kepada pengirim pesan agar malu di depan seluruh alumni.",
+        "score": 2,
+        "rationale": "Emosional dan justru memperkeruh konflik di grup."
+      },
+      {
+        "key": "C",
+        "text": "Meneruskan pesan tersebut ke grup lain agar orang-orang waspada terhadap isinya.",
+        "score": 1,
+        "rationale": "Turut menyebarkan ujaran kebencian dan provokasi intoleran."
+      },
+      {
+        "key": "D",
+        "text": "Mengabaikan pesan tersebut dan tidak ikut berkomentar maupun meneruskannya.",
+        "score": 4,
+        "rationale": "Tidak ikut menyebarkan provokasi, namun belum mengambil peran aktif meredam narasi intoleran."
+      },
+      {
+        "key": "E",
+        "text": "Tidak meneruskan pesan tersebut, memverifikasi faktanya, lalu mengingatkan anggota grup secara santun agar tidak menyebarkan konten provokatif yang dapat memecah belah persatuan.",
+        "score": 5,
+        "rationale": "Kritis terhadap disinformasi intoleran, aktif memutus rantai provokasi, dan mengajak menjaga persatuan."
+      }
+    ],
+    "explanation": "Sikap anti-radikalisme dimulai dari kewaspadaan digital sehari-hari: memutus rantai sebaran pesan provokatif, mengedepankan cek fakta, dan mengajak lingkungan menjaga kerukunan secara santun.",
+    "quickTip": "Pesan berantai provokatif SARA → jangan teruskan + cek fakta + ingatkan grup secara santun demi persatuan.",
+    "reference": "Kisi-kisi TKP Anti-Radikalisme CAT BKN & Moderasi Beragama",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-410",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "EASY",
+    "stem": "Seorang tetangga baru di lingkungan perumahan Anda bersikap sangat tertutup, jarang berinteraksi, dan menolak ikut kerja bakti bersama karena menganggap warga sekitar memiliki pandangan keyakinan yang berbeda dengannya. Sebagai warga sekaligus ASN, sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Langsung melaporkannya ke pihak berwajib hanya karena ia tidak mau ikut kerja bakti.",
+        "score": 3,
+        "rationale": "Terlalu dini tanpa ada indikasi pelanggaran hukum atau dialog sosial terlebih dahulu."
+      },
+      {
+        "key": "B",
+        "text": "Tetap bersikap ramah, menyapa dengan tulus, dan secara bertahap mengajaknya terlibat dalam kegiatan sosial lingkungan yang inklusif sambil tetap peka bersama pengurus RT bila muncul aktivitas yang mengarah pada pelanggaran hukum.",
+        "score": 5,
+        "rationale": "Mengedepankan pendekatan humanis dan inklusif tanpa mengabaikan kewaspadaan sosial yang proporsional."
+      },
+      {
+        "key": "C",
+        "text": "Menuduhnya sebagai anggota kelompok radikal dan mengajak warga mengucilkannya.",
+        "score": 1,
+        "rationale": "Menghakimi tanpa bukti dan pengucilan justru memperparah sikap eksklusif."
+      },
+      {
+        "key": "D",
+        "text": "Tetap menyapanya saat berpapasan tanpa pernah mengajaknya lagi dalam kegiatan bersama warga.",
+        "score": 4,
+        "rationale": "Menjaga kesopanan bertetangga, namun upaya merangkul ke ruang sosial inklusif masih kurang."
+      },
+      {
+        "key": "E",
+        "text": "Membiarkannya saja dan tidak perlu lagi mengundangnya dalam kegiatan warga mana pun.",
+        "score": 2,
+        "rationale": "Memperkuat isolasi sosial yang dapat menjadi celah radikalisasi."
+      }
+    ],
+    "explanation": "Pencegahan intoleransi dan eksklusivisme di masyarakat dilakukan lewat pendekatan inklusif yang merangkul warga dalam ruang sosial bersama, disertai kewaspadaan proporsional bersama pengurus lingkungan.",
+    "quickTip": "Tetangga eksklusif/tertutup → jangan main hakim atau kucilkan; sapa ramah + rangkul inklusif + peka bersama RT.",
+    "reference": "Pencegahan Ekstremisme Berbasis Kekerasan (BNPT) & Kisi-kisi TKP BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-411",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam rapat penyusunan program pembinaan pemuda desa, seorang peserta mengusulkan agar dana kegiatan hanya diberikan kepada kelompok pemuda yang sepaham dengan aliran tertentu dan mengecualikan kelompok lain yang berbeda latar belakang. Sebagai fasilitator dari pemerintah daerah, sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyetujui usulan tersebut demi mengikuti suara terbanyak peserta rapat yang hadir saat itu.",
+        "score": 1,
+        "rationale": "Memfasilitasi diskriminasi penggunaan dana publik yang bertentangan dengan Pancasila dan UUD 1945."
+      },
+      {
+        "key": "B",
+        "text": "Menolak usulan tersebut secara tegas namun santun dengan menjelaskan bahwa program dan anggaran negara bersifat inklusif untuk seluruh warga tanpa diskriminasi, lalu mengajak forum menyusun kriteria penerima berbasis kebutuhan objektif.",
+        "score": 5,
+        "rationale": "Teguh menjaga prinsip kebhinekaan dan keadilan negara secara persuasif dan konstruktif."
+      },
+      {
+        "key": "C",
+        "text": "Mencatat usulan tersebut lalu menggantinya secara diam-diam saat penyusunan dokumen akhir tanpa memberi tahu forum.",
+        "score": 3,
+        "rationale": "Mencegah hasil diskriminatif, tetapi tidak mengedukasi warga tentang prinsip inklusivitas negara."
+      },
+      {
+        "key": "D",
+        "text": "Menolak usulan tersebut secara tegas tanpa menjelaskan dasar aturan maupun menawarkan alternatif kriteria yang adil.",
+        "score": 4,
+        "rationale": "Berprinsip kuat melawan diskriminasi, namun kurang edukatif dan partisipatif."
+      },
+      {
+        "key": "E",
+        "text": "Membubarkan rapat saat itu juga karena merasa peserta rapat tidak toleran.",
+        "score": 2,
+        "rationale": "Reaktif dan gagal menjalankan peran fasilitator edukatif pemerintah."
+      }
+    ],
+    "explanation": "ASN wajib memastikan setiap kebijakan dan anggaran publik bebas dari eksklusivisme golongan. Penolakan terhadap usulan diskriminatif harus disertai edukasi konstitusional dan alternatif kriteria objektif.",
+    "quickTip": "Usulan dana publik diskriminatif → tolak tegas & santun + jelaskan asas inklusivitas negara + ajak susun kriteria objektif.",
+    "reference": "Nilai-Nilai Pancasila & Core Values BerAKHLAK (Loyal & Harmonis)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-412",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Anda mendapati seorang pegawai magang di unit Anda sering membaca dan membagikan kutipan dari situs yang membenarkan tindakan kekerasan atas nama ideologi tertentu di akun media sosial pribadinya yang mencantumkan nama instansi tempat ia magang. Langkah terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyebarkan tangkapan layar akunnya ke grup pegawai agar semua orang menjauhinya.",
+        "score": 2,
+        "rationale": "Mempermalukan di ruang publik tanpa jalur pembinaan resmi dan justru mendorong radikalisasi lebih dalam."
+      },
+      {
+        "key": "B",
+        "text": "Membiarkannya karena itu akun media sosial pribadi dan ia bukan pegawai tetap.",
+        "score": 1,
+        "rationale": "Pembiaran terhadap paparan ekstremisme kekerasan yang juga mencatut nama instansi."
+      },
+      {
+        "key": "C",
+        "text": "Menasihatinya secara singkat agar menghapus nama instansi dari profilnya saja.",
+        "score": 3,
+        "rationale": "Hanya mengamankan citra instansi tanpa menangani risiko paparan paham kekerasan."
+      },
+      {
+        "key": "D",
+        "text": "Langsung melaporkannya ke bagian kepegawaian untuk segera diberhentikan tanpa pernah mengajaknya berdialog.",
+        "score": 4,
+        "rationale": "Cepat mengambil tindakan pelaporan resmi, namun pendekatan dialog pembinaan awal juga penting."
+      },
+      {
+        "key": "E",
+        "text": "Mengajak berdiskusi secara empatik untuk menggali pemahamannya, meluruskan bahaya narasi kekerasan terhadap nilai kebangsaan, serta melaporkan temuan tersebut kepada pembimbing magang dan bagian kepegawaian agar ditindaklanjuti dengan pembinaan dan koordinasi ke pihak kampusnya.",
+        "score": 5,
+        "rationale": "Kombinasi pendekatan persuasif-edukatif dan mekanisme pelaporan kelembagaan yang tepat."
+      }
+    ],
+    "explanation": "Deteksi dini paparan paham kekerasan pada generasi muda/pegawai magang memerlukan kombinasi dialog persuasif yang tidak menghakimi serta pelaporan resmi ke pembina agar mendapat pendampingan terarah.",
+    "quickTip": "Pegawai magang sebar narasi kekerasan → dialog persuasif + lapor pembina/kepegawaian untuk pendampingan resmi.",
+    "reference": "SKB 11 K/L Penanganan Radikalisme ASN & Strategi Pencegahan BNPT",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-413",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam kegiatan pengajian atau diskusi kerohanian rutin di kantor, penceramah undangan tiba-tiba menyampaikan materi yang merendahkan sistem demokrasi Indonesia dan mengajak pegawai tidak mematuhi pemimpin negara yang berbeda keyakinan. Sebagai panitia kegiatan, tindakan paling tepat yang Anda lakukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyampaikan pengingat secara santun kepada moderator/penceramah agar materi kembali pada tema kerohanian yang moderat, meluruskan komitmen kebangsaan ASN saat penutupan, serta mengevaluasi prosedur kurasi narasumber bersama pimpinan agar kejadian serupa tidak terulang.",
+        "score": 5,
+        "rationale": "Tegas menjaga ideologi negara secara elegan, meluruskan pesan di forum, dan memperbaiki tata kelola kurasi."
+      },
+      {
+        "key": "B",
+        "text": "Menghentikan seluruh kegiatan kerohanian di kantor secara permanen setelah kejadian tersebut.",
+        "score": 3,
+        "rationale": "Berlebihan dan menghilangkan ruang pembinaan rohani yang sebenarnya positif bila dikurasi dengan baik."
+      },
+      {
+        "key": "C",
+        "text": "Naik ke panggung dan membentak penceramah di depan seluruh pegawai.",
+        "score": 2,
+        "rationale": "Emosional dan tidak menjaga ketertiban forum meskipun niatnya menolak paham menyimpang."
+      },
+      {
+        "key": "D",
+        "text": "Membiarkan ceramah berlangsung sampai selesai dan menganggapnya sebagai kebebasan berpendapat.",
+        "score": 1,
+        "rationale": "Membiarkan forum resmi instansi digunakan untuk menyebarkan paham anti-NKRI."
+      },
+      {
+        "key": "E",
+        "text": "Mencatat nama penceramah agar tidak diundang lagi di masa depan tanpa meluruskan pesan yang telanjur disampaikan.",
+        "score": 4,
+        "rationale": "Ada evaluasi ke depan, tetapi pesan keliru yang telanjur didengar pegawai perlu segera diluruskan."
+      }
+    ],
+    "explanation": "Kegiatan kerohanian di instansi pemerintah harus mendukung moderasi beragama dan wawasan kebangsaan. Panitia wajib sigap mengarahkan ulang materi yang menyimpang, meluruskan di forum, dan memperketat kurasi narasumber.",
+    "quickTip": "Narasumber kantor sampaikan paham anti-NKRI → arahkan ulang secara santun + luruskan di forum + perbaiki kurasi.",
+    "reference": "Surat Edaran MenPANRB tentang Pencegahan Paham Radikalisme di Instansi Pemerintah",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-414",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Anda diminta merancang program kerja tahunan bidang pembinaan masyarakat di daerah yang baru saja mengalami ketegangan sosial akibat isu intoleransi di media sosial. Anggaran yang tersedia terbatas. Strategi pencegahan radikalisme yang paling efektif dan berkelanjutan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengadakan satu kali seminar seremonial berskala besar di hotel agar cepat menyerap anggaran.",
+        "score": 2,
+        "rationale": "Bersifat seremonial, kurang menyentuh akar masyarakat, dan tidak efisien secara anggaran."
+      },
+      {
+        "key": "B",
+        "text": "Mengadakan sosialisasi wawasan kebangsaan satu arah oleh pejabat dinas di beberapa kelurahan.",
+        "score": 4,
+        "rationale": "Sudah turun ke masyarakat secara efisien, tetapi pendekatan dialog lintas tokoh dan literasi digital lebih kuat."
+      },
+      {
+        "key": "C",
+        "text": "Membangun forum dialog lintas tokoh agama, adat, dan pemuda di tingkat desa/kelurahan disertai pelatihan literasi digital anti-hoaks secara kolaboratif dengan memanfaatkan ruang publik yang sudah ada.",
+        "score": 5,
+        "rationale": "Menyasar akar masalah (intoleransi & medsos), partisipatif, berkelanjutan, dan efisien anggaran."
+      },
+      {
+        "key": "D",
+        "text": "Mencetak ribuan spanduk slogan persatuan untuk dipasang di sepanjang jalan protokol kota.",
+        "score": 3,
+        "rationale": "Meningkatkan kesadaran visual, tetapi minim interaksi dan dialog nyata antarwarga."
+      },
+      {
+        "key": "E",
+        "text": "Menunda seluruh program pembinaan sampai situasi media sosial benar-benar reda dengan sendirinya.",
+        "score": 1,
+        "rationale": "Pasif dan membiarkan potensi konflik horizontal membesar."
+      }
+    ],
+    "explanation": "Pencegahan radikalisme dan intoleransi paling efektif dilakukan melalui penguatan modal sosial di tingkat akar rumput—dialog lintas tokoh, pelibatan pemuda, dan literasi digital—dengan pemanfaatan sumber daya secara efisien.",
+    "quickTip": "Program cegah intoleransi anggaran terbatas → forum dialog lintas tokoh & pemuda + literasi digital di akar rumput.",
+    "reference": "Rencana Aksi Nasional Pencegahan dan Penanggulangan Ekstremisme (RAN PE)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-415",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Seorang rekan kerja senior yang sangat Anda hormati dan banyak membimbing karier Anda secara diam-diam mengajak Anda bergabung dalam komunitas tertutup yang menolak asas Pancasila dan berencana memengaruhi kebijakan unit agar berpihak pada agenda eksklusif kelompoknya. Sikap paling tepat yang mencerminkan kesetiaan ASN pada NKRI adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolak ajakan tersebut secara tegas namun tetap santun dengan menegaskan komitmen sumpah ASN pada Pancasila dan UUD 1945, menjaga objektivitas kebijakan unit, serta melaporkan indikasi upaya infiltrasi kebijakan tersebut melalui saluran pelaporan resmi pimpinan/pejabat pembina kepegawaian.",
+        "score": 5,
+        "rationale": "Loyal penuh pada ideologi negara, berani menempatkan kepentingan bangsa di atas relasi personal, dan melindungi integritas kebijakan publik."
+      },
+      {
+        "key": "B",
+        "text": "Ikut bergabung sekadar untuk menghormati jasa bimbingannya, namun berniat tidak aktif.",
+        "score": 1,
+        "rationale": "Menggadaikan sumpah setia ASN pada Pancasila demi ikatan personal."
+      },
+      {
+        "key": "C",
+        "text": "Mengonfrontasinya secara keras di depan seluruh pegawai ruangan agar semua orang mengetahui rencananya.",
+        "score": 2,
+        "rationale": "Tidak mengikuti prosedur penanganan resmi dan berpotensi menimbulkan kegaduhan tanpa penyelesaian terukur."
+      },
+      {
+        "key": "D",
+        "text": "Menolak dengan halus dan berjanji merahasiakan ajakannya demi menjaga nama baik beliau.",
+        "score": 3,
+        "rationale": "Menjaga diri pribadi, namun membiarkan ancaman infiltrasi ideologi terhadap kebijakan unit tetap berjalan."
+      },
+      {
+        "key": "E",
+        "text": "Menolak ajakan tersebut dengan tegas dan menjauhinya, tanpa melaporkannya karena tidak ingin dianggap mengkhianati mentor.",
+        "score": 4,
+        "rationale": "Sikap pribadi tegas, tetapi rencana memengaruhi kebijakan unit merupakan ancaman serius yang wajib dilaporkan resmi."
+      }
+    ],
+    "explanation": "Kesetiaan ASN pada Pancasila, UUD 1945, dan NKRI harus berada di atas ikatan personal atau rasa sungkan kepada senior. Upaya infiltrasi paham anti-Pancasila ke dalam kebijakan publik wajib ditolak tegas dan dilaporkan melalui mekanisme resmi.",
+    "quickTip": "Senior ajak gabung kelompok anti-Pancasila & pengaruhi kebijakan → tolak tegas & santun + lapor jalur resmi.",
+    "reference": "UU ASN, Core Values BerAKHLAK (Loyal), & SKB 11 K/L Penanganan Radikalisme ASN",
+    "status": "PUBLISHED"
   }
 ]

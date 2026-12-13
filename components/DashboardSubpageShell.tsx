@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -32,7 +32,7 @@ import type { SessionUser } from "@/lib/auth/session";
 
 const TIER_SHORT: Record<SessionUser["activeTier"], string> = {
   FREE: "Starter",
-  ECERAN: "Tryout Akbar",
+  ECERAN: "Tiket Tryout",
   SKD_INTENSIF: "SKD Intensif",
   ALL_ACCESS: "All-Access",
 };
@@ -64,13 +64,18 @@ export function DashboardSubpageShell({
   const [logoutBusy, setLogoutBusy] = useState(false);
 
   const tierShort = TIER_SHORT[user.activeTier] ?? "Starter";
-  const todayLabel = new Date().toLocaleDateString("id-ID", {
-    weekday: "long",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "Asia/Jakarta",
-  });
+  const [todayLabel, setTodayLabel] = useState("");
+  useEffect(() => {
+    setTodayLabel(
+      new Date().toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "Asia/Jakarta",
+      }),
+    );
+  }, []);
 
   async function logout() {
     setLogoutBusy(true);

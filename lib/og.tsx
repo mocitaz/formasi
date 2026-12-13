@@ -33,7 +33,7 @@ export function ogImage({ eyebrow, title, subtitle, stat, badge, meta }: Og) {
                 <div key={`${d.x}${d.y}`} style={{ width: 10, height: 10, borderRadius: 10, background: d.last ? "#DC2626" : "#64748B" }} />
               ))}
             </div>
-            <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: -1 }}>formasi</div>
+            <div style={{ fontSize: 38, fontWeight: 700, letterSpacing: -1 }}>Portal CPNS</div>
             {badge && (
               <div style={{ marginLeft: 12, fontSize: 22, fontWeight: 600, color: "#B91C1C", border: "2px solid #FECACA", borderRadius: 8, padding: "4px 14px", background: "#FEF2F2" }}>
                 {badge}
@@ -77,7 +77,7 @@ export function ogImage({ eyebrow, title, subtitle, stat, badge, meta }: Og) {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 19, color: "#64748B" }}>
           <span>Situs independen, bukan milik BKN · Data: SSCASN BKN</span>
-          <span>sscasn.bkn.go.id</span>
+          <span>portalcpns.com</span>
         </div>
       </div>
     ),

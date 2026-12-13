@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -157,9 +157,24 @@ export function AdminPanelClient({
   const [auditLogs, setAuditLogs] = useState<AdminAuditLog[]>(initialAuditLogs);
   const [reports, setReports] = useState<QuestionReportItem[]>(initialReports);
 
-  // Filter Bank Soal
+  // Filter Bank Soal (dengan debounce pencarian & paginasi agar DOM tetap ringan)
   const [catFilter, setCatFilter] = useState<"ALL" | QuestionCategory>("ALL");
   const [searchQ, setSearchQ] = useState("");
+  const [debouncedSearchQ, setDebouncedSearchQ] = useState("");
+  const [qPage, setQPage] = useState(1);
+  const Q_PAGE_SIZE = 30;
+
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      setDebouncedSearchQ(searchQ);
+      setQPage(1);
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [searchQ]);
+
+  useEffect(() => {
+    setQPage(1);
+  }, [catFilter]);
   const [previewQ, setPreviewQ] = useState<BankQuestion | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
   const [editing, setEditing] = useState<BankQuestion | null>(null);
@@ -202,7 +217,7 @@ export function AdminPanelClient({
   }, [questions]);
 
   const filteredQuestions = useMemo(() => {
-    const s = searchQ.trim().toLowerCase();
+    const s = debouncedSearchQ.trim().toLowerCase();
     return questions.filter((q) => {
       if (catFilter !== "ALL" && q.category !== catFilter) return false;
       if (!s) return true;
@@ -212,13 +227,27 @@ export function AdminPanelClient({
         q.id.toLowerCase().includes(s)
       );
     });
-  }, [questions, catFilter, searchQ]);
+  }, [questions, catFilter, debouncedSearchQ]);
+
+  const totalQPages = Math.max(1, Math.ceil(filteredQuestions.length / Q_PAGE_SIZE));
+  const safeQPage = Math.min(qPage, totalQPages);
+  const pagedQuestions = useMemo(() => {
+    const start = (safeQPage - 1) * Q_PAGE_SIZE;
+    return filteredQuestions.slice(start, start + Q_PAGE_SIZE);
+  }, [filteredQuestions, safeQPage]);
 
   const onDeleteQuestion = async (id: string) => {
-    const res = await fetch(`/api/admin/questions?id=${encodeURIComponent(id)}`, { method: "DELETE" });
-    if (res.ok) {
+    try {
+      const res = await fetch(`/api/admin/questions?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        notify(d.error ?? "Gagal menghapus soal.");
+        return;
+      }
       setQuestions((prev) => prev.filter((q) => q.id !== id));
       notify("Soal berhasil dihapus.");
+    } catch {
+      notify("Koneksi terputus saat menghapus soal.");
     }
   };
 
@@ -311,19 +340,28 @@ export function AdminPanelClient({
   };
 
   const onSaveProduct = async (p: AdminProduct) => {
-    const res = await fetch("/api/admin/pricing", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "product",
-        id: p.id,
-        priceIdr: Number(p.priceIdr),
-        strikePriceIdr: p.strikePriceIdr ? Number(p.strikePriceIdr) : 0,
-        durationDays: Number(p.durationDays),
-        isActive: p.isActive,
-      }),
-    });
-    if (res.ok) notify(`Harga paket "${p.name}" disimpan.`);
+    try {
+      const res = await fetch("/api/admin/pricing", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "product",
+          id: p.id,
+          priceIdr: Number(p.priceIdr),
+          strikePriceIdr: p.strikePriceIdr ? Number(p.strikePriceIdr) : 0,
+          durationDays: Number(p.durationDays),
+          isActive: p.isActive,
+        }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        notify(d.error ?? `Gagal menyimpan paket "${p.name}".`);
+        return;
+      }
+      notify(`Harga paket "${p.name}" disimpan.`);
+    } catch {
+      notify("Koneksi terputus saat menyimpan harga paket.");
+    }
   };
 
   const onToggleMethod = async (code: string, label: string, enabled: boolean) => {
@@ -347,15 +385,22 @@ export function AdminPanelClient({
   };
 
   const onUpdateOrder = async (orderId: string, status: "PAID" | "CANCELLED") => {
-    const res = await fetch("/api/admin/orders", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ orderId, status }),
-    });
-    if (res.ok) {
+    try {
+      const res = await fetch("/api/admin/orders", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId, status }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        notify(d.error ?? "Gagal memperbarui status order.");
+        return;
+      }
       const d = await res.json();
       setOrders((prev) => prev.map((o) => (o.id === orderId ? d.order : o)));
       notify(`Order ${d.order.orderCode} diubah menjadi ${status}.`);
+    } catch {
+      notify("Koneksi terputus saat memperbarui status order.");
     }
   };
 
@@ -1432,8 +1477,9 @@ export function AdminPanelClient({
             {filteredQuestions.length === 0 ? (
               <p className="p-8 text-center text-[13.5px] text-muted">Belum ada soal yang cocok dengan filter.</p>
             ) : (
-              <ul className="divide-y divide-[#F0F0F3]">
-                {filteredQuestions.map((q) => (
+              <>
+                <ul className="divide-y divide-[#F0F0F3]">
+                  {pagedQuestions.map((q) => (
                   <li key={q.id} className="flex flex-wrap items-start justify-between gap-4 p-4 hover:bg-[#FAFAFB]">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
@@ -1490,8 +1536,34 @@ export function AdminPanelClient({
                       </button>
                     </div>
                   </li>
-                ))}
-              </ul>
+                  ))}
+                </ul>
+                {totalQPages > 1 && (
+                  <div className="flex items-center justify-between border-t border-[#F0F0F3] bg-[#FAFAFB] px-4 py-3 text-[12.5px] text-muted">
+                    <span>
+                      Menampilkan {(safeQPage - 1) * Q_PAGE_SIZE + 1}–{Math.min(safeQPage * Q_PAGE_SIZE, filteredQuestions.length)} dari {filteredQuestions.length} soal (Hal. {safeQPage}/{totalQPages})
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={safeQPage <= 1}
+                        onClick={() => setQPage((p) => Math.max(1, p - 1))}
+                        className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 font-medium text-ink transition hover:bg-[#F5F5F7] disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        Sebelumnya
+                      </button>
+                      <button
+                        type="button"
+                        disabled={safeQPage >= totalQPages}
+                        onClick={() => setQPage((p) => Math.min(totalQPages, p + 1))}
+                        className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 font-medium text-ink transition hover:bg-[#F5F5F7] disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        Berikutnya
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>

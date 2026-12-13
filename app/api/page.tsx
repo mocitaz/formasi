@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Code2, Download, Rss } from "lucide-react";
+import { ArrowUpRight, Code2, Download } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui";
 import { getMeta } from "@/lib/data";
 import { num, tanggalJam } from "@/lib/format";
@@ -9,8 +9,8 @@ import { SEO_LABEL, SITE_URL } from "@/lib/site";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "API JSON Publik & RSS Feed",
-  description: `Dokumentasi API JSON read-only dan RSS feed perubahan formasi ${SEO_LABEL} dari SSCASN BKN. Gratis, tanpa API key, mendukung CORS.`,
+  title: "API JSON Publik",
+  description: `Dokumentasi API JSON read-only formasi ${SEO_LABEL} dari SSCASN BKN. Gratis, tanpa API key, mendukung CORS.`,
   alternates: { canonical: "/api" },
 };
 
@@ -58,13 +58,6 @@ export default async function ApiDocsPage() {
             <Code2 aria-hidden className="size-4" />
             Buka JSON
             <ArrowUpRight aria-hidden className="size-4" />
-          </a>
-          <a
-            href="/terbaru/feed.xml"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-surface"
-          >
-            <Rss aria-hidden className="size-4 text-[#DC2626]" />
-            RSS Feed
           </a>
         </div>
       </header>

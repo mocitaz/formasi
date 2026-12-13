@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
+import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { activePaymentProvider, createBorderPayPayment, isSandboxSelfPayAllowed } from "@/lib/payment/adapter";
 import { SITE_URL } from "@/lib/site";
 import { attachOrderPaymentData, createOrder, findOrderById, updateOrderStatus } from "@/lib/tryout/orders";
@@ -24,6 +25,13 @@ export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Silakan masuk terlebih dahulu sebelum melakukan checkout." }, { status: 401 });
+  }
+  const rl = await checkRateLimitAsync(`checkout:create:${user.email}:${clientIp(req)}`, 10, 300);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak percobaan checkout dalam waktu singkat. Coba lagi dalam beberapa menit." },
+      { status: 429 },
+    );
   }
   let body: unknown;
   try {

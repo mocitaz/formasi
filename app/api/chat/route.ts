@@ -3,6 +3,7 @@ import { z } from "zod";
 import pelamarData from "@/data/pelamar.json";
 import { INSTANSI_EDARAN_LIST, TIMELINE_META, TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
 import { getCurrentUser } from "@/lib/auth/session";
+import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { getDataset } from "@/lib/data";
 import { gajiRange, num, usiaRange } from "@/lib/format";
 import { cekKesiapan, JAWABAN_KOSONG, ringkasKesiapan, syaratFormasi } from "@/lib/kesiapan";
@@ -34,30 +35,9 @@ export type ChatLinkCard = {
   singkatan?: string | null;
 };
 
-// Simple in-memory rate limit: max 25 requests per 10 minutes per IP
-const RATE_WINDOW_MS = 10 * 60 * 1000;
+// Rate limit terpusat (Redis / bounded memory): maks 25 pesan per 10 menit per IP
+const RATE_WINDOW_SEC = 10 * 60;
 const RATE_MAX = 25;
-const rateBucket = new Map<string, { count: number; resetAt: number }>();
-
-function checkRateLimit(ip: string): { ok: boolean; retryAfterSec?: number } {
-  const now = Date.now();
-  const entry = rateBucket.get(ip);
-  if (!entry || now >= entry.resetAt) {
-    rateBucket.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    return { ok: true };
-  }
-  if (entry.count >= RATE_MAX) {
-    return { ok: false, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
-  }
-  entry.count += 1;
-  return { ok: true };
-}
-
-function getClientIp(req: Request): string {
-  const xff = req.headers.get("x-forwarded-for");
-  if (xff) return xff.split(",")[0]?.trim() || "unknown";
-  return req.headers.get("x-real-ip") || "unknown";
-}
 
 const BASE_SYSTEM_PROMPT = `Kamu adalah **Zoey**, asisten AI resmi di **Portal CPNS** (portalcpns.com) yang siap nemenin dan bantu pejuang CPNS 2026 di Indonesia.
 
@@ -550,7 +530,7 @@ async function runTool(
         title: "Paket Belajar SKD Intensif & All-Access",
         subtitle: "Akses 20+ paket tryout HOTS, analitik & pembahasan lengkap",
         href: "/paket",
-        badge: "Mulai Rp14,9rb",
+        badge: "Mulai Rp9,9rb",
         singkatan: "PRO",
       },
     };
@@ -806,11 +786,11 @@ function buildFollowups(params: {
 }
 
 export async function POST(req: Request) {
-  const ip = getClientIp(req);
-  const limit = checkRateLimit(ip);
-  if (!limit.ok) {
+  const ip = clientIp(req);
+  const limit = await checkRateLimitAsync(`chat:zoey:${ip}`, RATE_MAX, RATE_WINDOW_SEC);
+  if (!limit.allowed) {
     return NextResponse.json(
-      { error: `Sabar dulu ya, terlalu banyak pesan dalam waktu singkat. Coba lagi dalam ${limit.retryAfterSec ?? 60} detik.` },
+      { error: "Sabar dulu ya, terlalu banyak pesan dalam waktu singkat. Coba lagi dalam beberapa menit." },
       { status: 429 },
     );
   }

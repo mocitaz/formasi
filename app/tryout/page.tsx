@@ -242,11 +242,11 @@ export default async function TryoutPage() {
             <div className="min-w-0 max-w-xl">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#DC2626]">
                 {akbarSchedule.isLiveNow
-                  ? `Tryout Akbar Berlangsung · Edisi #${akbarSchedule.edition}`
-                  : `Jadwal Tryout Akbar Mingguan · Edisi #${akbarSchedule.edition}`}
+                  ? `Tryout Nasional Berlangsung · Edisi #${akbarSchedule.edition}`
+                  : `Jadwal Tryout Nasional Mingguan · Edisi #${akbarSchedule.edition}`}
               </p>
               <h2 className="mt-2 text-[22px] font-bold leading-[1.18] tracking-[-0.03em] text-ink sm:text-[27px]">
-                Tryout Akbar Nasional SKD 2026
+                Tryout Nasional SKD 2026
               </h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600 sm:text-[14px]">
                 Ukur posisimu di papan peringkat nasional &amp; instansi target dengan simulasi CAT penuh, lengkap dengan Sertifikat klasik dan Kartu Skor PNG.
@@ -258,7 +258,7 @@ export default async function TryoutPage() {
                   className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#DC2626] px-5 text-[13.5px] font-semibold text-white shadow-[0_12px_24px_-12px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
                 >
                   <Trophy aria-hidden className="size-4" />
-                  Ikut Tryout Akbar
+                  Ikut Tryout Nasional
                 </Link>
                 <Link
                   href="/panduan/passing-grade-skd-cpns-2026"
@@ -429,7 +429,7 @@ export default async function TryoutPage() {
                 ? "Gratis · SKB CAT"
                 : "SKB CAT · Premium"
               : pkg.isScheduled
-                ? "Tryout Akbar"
+                ? "Tryout Nasional"
                 : pkg.isFree
                   ? "Gratis · Starter"
                   : "SKD HOTS · Premium";
@@ -544,7 +544,7 @@ export default async function TryoutPage() {
       <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Tryout Akbar &amp; Leaderboard Simulasi</h2>
+            <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Tryout Nasional &amp; Leaderboard Simulasi</h2>
             <p className="text-[12px] text-muted">Event latihan serentak dengan pemeringkatan Tie-Breaker mengacu aturan BKN.</p>
           </div>
           <span className="text-[12px] font-medium text-muted">First Attempt</span>
@@ -557,18 +557,24 @@ export default async function TryoutPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#DC2626]">
-                    Jadwal Berikutnya
+                    {akbarSchedule.isLiveNow ? "Sedang Berlangsung" : "Jadwal Berikutnya"}
                   </span>
                   <h3 className="mt-1.5 text-[20px] font-semibold leading-snug tracking-[-0.025em] text-ink">
-                    Tryout Akbar SKD 2026 Serentak #1
+                    Tryout Nasional SKD 2026 · Edisi #{akbarSchedule.edition}
                   </h3>
-                  <p className="mt-1 text-[12.5px] text-muted">Sabtu, 19 Desember 2026 · 19.00 WIB</p>
+                  <p className="mt-1 text-[12.5px] text-muted">
+                    {akbarSchedule.shortDays} {akbarSchedule.monthShort} 2026 · 08.00–21.00 WIB
+                  </p>
                 </div>
 
                 {/* Blok tanggal kalender editorial */}
                 <div className="shrink-0 rounded-2xl bg-[#0F172A] px-3.5 py-2.5 text-center text-white">
-                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-white/70">DES</span>
-                  <span className="block text-[22px] font-bold leading-none tabular-nums">19</span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-white/70">
+                    {akbarSchedule.monthShort}
+                  </span>
+                  <span className="block text-[20px] font-bold leading-none tabular-nums">
+                    {akbarSchedule.shortDays}
+                  </span>
                 </div>
               </div>
 

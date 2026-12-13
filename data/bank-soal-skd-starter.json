@@ -526,10 +526,10 @@
     {
       "id": "prod-eceran-to",
       "slug": "eceran-tryout-akbar",
-      "name": "Eceran / Tryout Akbar",
-      "description": "1× Tryout Akbar Nasional + Ranking Instansi Target + Pembahasan lengkap.",
-      "priceIdr": 19000,
-      "strikePriceIdr": 29000,
+      "name": "Tiket Tryout Nasional",
+      "description": "1× Tryout Nasional SKD + Ranking Instansi Target + Pembahasan lengkap.",
+      "priceIdr": 9900,
+      "strikePriceIdr": 19900,
       "durationDays": 30,
       "tier": "ECERAN",
       "isActive": true
@@ -537,10 +537,10 @@
     {
       "id": "prod-skd-intensif",
       "slug": "skd-intensif-2026",
-      "name": "SKD Intensif 2026",
-      "description": "6 Tryout SKD Full CAT 110 soal + 1 Diagnostik + Mini-Drill & Weakness Drill Unlimited + Analitik Waktu.",
-      "priceIdr": 119000,
-      "strikePriceIdr": 199000,
+      "name": "SKD Intensif",
+      "description": "8 Tryout SKD Full CAT 110 soal + Diagnostik + Mini-Drill Unlimited + Analitik Waktu.",
+      "priceIdr": 29900,
+      "strikePriceIdr": 79000,
       "durationDays": 180,
       "tier": "SKD_INTENSIF",
       "isActive": true
@@ -548,10 +548,10 @@
     {
       "id": "prod-all-access",
       "slug": "all-access-casn-2026",
-      "name": "All-Access CASN 2026",
-      "description": "Semua fitur SKD Intensif + Tryout SKB CAT + Panduan SKB Non-CAT + Kalkulator Nilai Akhir 40/60.",
-      "priceIdr": 199000,
-      "strikePriceIdr": 349000,
+      "name": "All-Access CASN",
+      "description": "Semua fitur SKD Intensif + 8 Tryout SKB Spesialis + Panduan SKB Non-CAT + Kalkulator 40/60.",
+      "priceIdr": 49900,
+      "strikePriceIdr": 149000,
       "durationDays": 365,
       "tier": "ALL_ACCESS",
       "isActive": true

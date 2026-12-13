@@ -65,7 +65,7 @@ export function TimelineHubClient({
   const sp = useSearchParams();
   const initialSlug = sp.get("instansi") ?? "";
 
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [nowMs, setNowMs] = useState<number>(() => parseWibStart(meta.tanggalSurat || "2026-12-13").getTime());
   const [phaseFilter, setPhaseFilter] = useState<"ALL" | TimelinePhase>("ALL");
   const [highlightOnly, setHighlightOnly] = useState(false);
 
@@ -75,8 +75,9 @@ export function TimelineHubClient({
     instansiList.some((i) => i.slug === initialSlug) ? initialSlug : "",
   );
 
-  // Live countdown tick tiap 1 menit
+  // Sinkronkan waktu real-time di klien setelah hidrasi agar tidak terjadi SSR mismatch
   useEffect(() => {
+    setNowMs(Date.now());
     const id = setInterval(() => setNowMs(Date.now()), 60_000);
     return () => clearInterval(id);
   }, []);

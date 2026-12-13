@@ -42,15 +42,19 @@ if [ -d .next/static ]; then
   done
 fi
 
-STOPPED=1
-pm2 stop "$APP" || true
-# Proses yatim di port ini akan membuat cek kesehatan lolos padahal yang menjawab versi lama
-fuser -k 3000/tcp 2>/dev/null || true
+# Tukar .next secara atomik sebelum reload/restart agar jendela 502 seminimal mungkin
 rm -rf .next-old
 if [ -d .next ]; then mv .next .next-old; fi
 mv .next-build .next
-pm2 start "$APP" --update-env
-STOPPED=0
+
+if [ "$STOPPED" = 1 ]; then
+  pm2 start "$APP" --update-env
+  STOPPED=0
+else
+  if ! pm2 reload "$APP" --update-env 2>/dev/null; then
+    pm2 restart "$APP" --update-env
+  fi
+fi
 
 if ! sehat; then
   echo "Versi baru tidak merespons, kembali ke build sebelumnya." >&2

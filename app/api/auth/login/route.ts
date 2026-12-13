@@ -42,6 +42,12 @@ export async function POST(req: Request) {
   }
 
   if (!isDbConfigured()) {
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { error: "Layanan autentikasi sedang dalam pemeliharaan. Coba beberapa saat lagi." },
+        { status: 503 },
+      );
+    }
     const runtime = await readRuntimeStore();
     const user = runtime.users.find((u) => u.email.toLowerCase() === email);
     if (!user) return NextResponse.json({ error: "Email atau password salah." }, { status: 401 });

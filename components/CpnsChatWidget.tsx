@@ -94,6 +94,10 @@ function renderInline(text: string): ReactNode[] {
           </Link>
         );
       }
+      const isSafeExternal = /^https?:\/\//i.test(href);
+      if (!isSafeExternal) {
+        return <span key={idx}>{label}</span>;
+      }
       return (
         <a
           key={idx}
@@ -286,6 +290,7 @@ export function CpnsChatWidget() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const hydratedRef = useRef(false);
   const quickPrompts = getQuickPrompts(pathname);
 
   useEffect(() => {
@@ -293,14 +298,20 @@ export function CpnsChatWidget() {
       const raw = sessionStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as ChatMessage[];
-        if (Array.isArray(parsed)) setMessages(parsed.slice(-16));
+        if (Array.isArray(parsed) && parsed.length > 0) setMessages(parsed.slice(-16));
       }
     } catch {
       /* abaikan bila sessionStorage diblokir */
+    } finally {
+      hydratedRef.current = true;
     }
+    return () => {
+      abortRef.current?.abort();
+    };
   }, []);
 
   useEffect(() => {
+    if (!hydratedRef.current) return;
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-16)));
     } catch {

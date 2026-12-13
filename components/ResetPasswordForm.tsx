@@ -22,7 +22,7 @@ const SHOWCASE_SLIDES = [
     badge: "Dashboard Progres Personal",
     title: "Pantau target dan zona aman Top 3×.",
     description:
-      "Simpan formasi incaran, ukur posisi nilaimu terhadap ambang batas kelulusan, dan ikuti Tryout Akbar terjadwal.",
+      "Simpan formasi incaran, ukur posisi nilaimu terhadap ambang batas kelulusan, dan ikuti Tryout Nasional terjadwal.",
   },
 ] as const;
 

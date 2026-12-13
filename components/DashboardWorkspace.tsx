@@ -185,22 +185,22 @@ const TIER_META: Record<SessionUser["activeTier"], { label: string; short: strin
     perks: ["Tryout SKD & SKB Diagnostik", "Latihan Harian & Buku Salah", "Pencarian Formasi & Statistik"],
   },
   ECERAN: {
-    label: "Eceran · Tryout Akbar",
-    short: "Tryout Akbar",
-    desc: "Akses Tryout Akbar dengan peringkat simulasi Tie-Breaker dan rapor skor PNG.",
-    perks: ["Tryout Akbar Terjadwal", "Ranking Instansi Target", "Rapor Permanen & Kartu Skor PNG"],
+    label: "Tiket Tryout Nasional",
+    short: "Tiket Tryout",
+    desc: "Akses 1× Tryout Nasional SKD dengan peringkat simulasi Tie-Breaker dan rapor skor PNG.",
+    perks: ["1× Tryout Nasional Terjadwal", "Ranking Instansi Target", "Rapor Permanen & Kartu Skor PNG"],
   },
   SKD_INTENSIF: {
     label: "SKD Intensif 2026",
     short: "SKD Intensif",
-    desc: "Akses penuh seluruh paket Tryout SKD HOTS, Radar Kelemahan, dan Prediktor Zona Aman 3×.",
-    perks: ["Semua Paket SKD HOTS", "Radar Kelemahan & Pace", "Prediktor Top 3× Kuota"],
+    desc: "Akses penuh seluruh paket Tryout SKD Full CAT, Radar Kelemahan, dan Prediktor Zona Aman 3×.",
+    perks: ["Semua Paket SKD Full CAT", "Radar Kelemahan & Pace", "Prediktor Top 3× Kuota"],
   },
   ALL_ACCESS: {
     label: "All-Access CASN 2026",
     short: "All-Access",
-    desc: "Akses penuh seluruh simulasi SKD HOTS, SKB CAT lintas rumpun, Tryout Akbar, dan Kalkulator 40/60.",
-    perks: ["Semua Paket SKD & SKB CAT", "Checklist SKB Non-CAT & 40/60", "Semua Tryout Akbar Nasional"],
+    desc: "Akses penuh seluruh simulasi SKD Full CAT, SKB CAT lintas rumpun, Tryout Nasional, dan Kalkulator 40/60.",
+    perks: ["Semua Paket SKD & SKB CAT", "Checklist SKB Non-CAT & 40/60", "Semua Tryout Nasional SKD"],
   },
 };
 
@@ -300,7 +300,7 @@ export function DashboardWorkspace({
       const raw = localStorage.getItem(`${STREAK_KEY_PREFIX}:${emailLower}`);
       if (raw) {
         const parsed = JSON.parse(raw) as DailyStreakData;
-        const today = new Date().toISOString().slice(0, 10);
+        const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
         setStreak({
           ...parsed,
           todayAnswered: parsed.lastDate === today ? parsed.todayAnswered : 0,
@@ -376,33 +376,53 @@ export function DashboardWorkspace({
   const tierMeta = TIER_META[user.activeTier];
   const firstName = user.name.trim().split(/\s+/)[0] || user.name;
 
-  // Analitik performa
+  // Analitik performa (pisahkan SKD Full CAT 110 soal dari Diagnostik 30 soal & SKB)
   const skdAttempts = useMemo(
     () => userAttempts.filter((a) => !a.packageSlug.toLowerCase().includes("skb")),
     [userAttempts],
   );
+  const fullSkdAttempts = useMemo(
+    () => skdAttempts.filter((a) => !a.packageSlug.toLowerCase().includes("diagnostik")),
+    [skdAttempts],
+  );
+  const scoredPool = fullSkdAttempts.length > 0 ? fullSkdAttempts : skdAttempts.length > 0 ? skdAttempts : userAttempts;
   const bestScore = useMemo(
-    () => (userAttempts.length ? Math.max(...userAttempts.map((a) => a.scoreTotal)) : 0),
-    [userAttempts],
+    () => (scoredPool.length ? Math.max(...scoredPool.map((a) => a.scoreTotal)) : 0),
+    [scoredPool],
   );
   const bestPassed = useMemo(() => userAttempts.some((a) => a.passedPg), [userAttempts]);
   const passedCount = useMemo(() => userAttempts.filter((a) => a.passedPg).length, [userAttempts]);
-  const trendPoints = useMemo(() => [...userAttempts].slice(0, 8).reverse(), [userAttempts]);
+  const trendPoints = useMemo(() => [...scoredPool].slice(0, 8).reverse(), [scoredPool]);
   const avgScore = trendPoints.length
     ? Math.round(trendPoints.reduce((acc, a) => acc + a.scoreTotal, 0) / trendPoints.length)
     : 0;
 
-  const latestSkd = skdAttempts[0] ?? null;
+  const latestSkd = fullSkdAttempts[0] ?? skdAttempts[0] ?? null;
   const subtestChecks = useMemo(() => {
     const twk = latestSkd?.scoreTwk ?? 0;
     const tiu = latestSkd?.scoreTiu ?? 0;
     const tkp = latestSkd?.scoreTkp ?? 0;
+    const total = latestSkd?.scoreTotal ?? twk + tiu + tkp;
+    if (jalur === "CUMLAUDE" || jalur === "DIASPORA") {
+      return [
+        { code: "TOTAL", label: "Kumulatif SKD", score: total, pg: 311, max: 550, ok: total >= 311 },
+        { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 85, max: 175, ok: tiu >= 85 },
+        { code: "TKP", label: "Karakteristik Pribadi", score: tkp, pg: 0, max: 225, ok: true },
+      ];
+    }
+    if (jalur === "DISABILITAS" || jalur === "PAPUA") {
+      return [
+        { code: "TOTAL", label: "Kumulatif SKD", score: total, pg: 286, max: 550, ok: total >= 286 },
+        { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 60, max: 175, ok: tiu >= 60 },
+        { code: "TKP", label: "Karakteristik Pribadi", score: tkp, pg: 0, max: 225, ok: true },
+      ];
+    }
     return [
       { code: "TWK", label: "Wawasan Kebangsaan", score: twk, pg: 65, max: 150, ok: twk >= 65 },
       { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 80, max: 175, ok: tiu >= 80 },
       { code: "TKP", label: "Karakteristik Pribadi", score: tkp, pg: 166, max: 225, ok: tkp >= 166 },
     ];
-  }, [latestSkd]);
+  }, [latestSkd, jalur]);
   const subtestPassedCount = latestSkd ? subtestChecks.filter((s) => s.ok).length : 0;
 
   // Per-package stats
@@ -1828,7 +1848,7 @@ export function DashboardWorkspace({
                               </span>
                             ) : pkg.isScheduled ? (
                               <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#DC2626]">
-                                Tryout Akbar
+                                Tryout Nasional
                               </span>
                             ) : (
                               <span className="rounded-full bg-[#F3F5F9] px-2.5 py-0.5 text-[11px] font-medium text-[#64748B]">

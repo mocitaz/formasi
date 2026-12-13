@@ -4478,5 +4478,1005 @@
     "quickTip": "Perhatikan jeda hanya terjadi di antara siklus cetak, bukan setelah seluruh cetakan selesai.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-113",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Tentukan dua bilangan berikutnya dari deret: $4, 5, 9, 18, 34, 59, \\dots, \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$95$ dan $144$",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "$93$ dan $142$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$95$ dan $140$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$96$ dan $145$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$94$ dan $143$",
+        "score": 0
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah: $5-4=1=1^2$, $9-5=4=2^2$, $18-9=9=3^2$, $34-18=16=4^2$, $59-34=25=5^2$. Maka dua selisih berikutnya adalah $6^2=36$ dan $7^2=49$. Jadi $59 + 36 = 95$, dan $95 + 49 = 144$.",
+    "quickTip": "Hitung selisih tingkat pertama dulu — jika muncul $1, 4, 9, 16, 25$, itu pola kuadrat $n^2$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-114",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Diketahui $x$ adalah bilangan bulat yang memenuhi $-3 < x < 2$. Jika $P = x^2 + 1$ dan $Q = 10$, hubungan yang tepat antara $P$ dan $Q$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P > Q$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$P < Q$",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$P = Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$P = 2Q$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Bilangan bulat $x$ pada $-3 < x < 2$ adalah $x \\in \\{-2, -1, 0, 1\\}$. Nilai maksimum $x^2$ adalah $(-2)^2 = 4$, sehingga nilai maksimum $P = x^2 + 1 = 5$. Karena $P \\le 5$ untuk semua nilai $x$ yang mungkin dan $Q = 10$, maka pasti $P < Q$.",
+    "quickTip": "Cek nilai ekstrem (maksimum/minimum) $x^2$ di rentang batas — jangan langsung pilih 'tidak dapat ditentukan' sebelum menguji batasnya.",
+    "reference": "Kisi-kisi TIU Numerik Perbandingan Kuantitatif CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-115",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Sebuah tim verifikator beranggotakan $12$ orang dapat menyelesaikan pemeriksaan berkas dalam $15$ hari. Setelah bekerja selama $5$ hari, pekerjaan dihentikan $2$ hari karena pemeliharaan server. Berapa minimal tambahan verifikator dengan kecepatan kerja sama agar pekerjaan tetap selesai tepat waktu sesuai jadwal awal?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$2$ orang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$3$ orang",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$4$ orang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$5$ orang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$6$ orang",
+        "score": 0
+      }
+    ],
+    "explanation": "Total beban kerja $= 12 \\times 15 = 180$ orang-hari. Setelah $5$ hari selesai $12 \\times 5 = 60$ orang-hari, sisa beban $= 120$ orang-hari. Sisa hari $= 15 - 5 - 2 = 8$ hari. Jumlah pekerja dibutuhkan $= \\frac{120}{8} = 15$ orang. Tambahan pekerja $= 15 - 12 = 3$ orang.",
+    "quickTip": "Gunakan rumus cepat pekerja tambahan $= \\frac{\\text{pekerja awal} \\times \\text{hari libur}}{\\text{sisa hari efektif}} = \\frac{12 \\times 2}{8} = 3$.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-116",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Rata-rata skor SKD dari $20$ peserta di Ruang A adalah $385$. Setelah $4$ peserta susulan bergabung, rata-rata keseluruhan meningkat menjadi $390$. Berapakah rata-rata skor dari $4$ peserta susulan tersebut?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$405$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$410$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$415$",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "$420$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$425$",
+        "score": 0
+      }
+    ],
+    "explanation": "Total awal $= 20 \\times 385 = 7.700$. Total setelah $24$ peserta $= 24 \\times 390 = 9.360$. Total skor $4$ peserta susulan $= 9.360 - 7.700 = 1.660$. Rata-rata $4$ peserta susulan $= \\frac{1.660}{4} = 415$.",
+    "quickTip": "Cara cepat deviasi: $390 + \\frac{20 \\times (390 - 385)}{4} = 390 + 25 = 415$.",
+    "reference": "Kisi-kisi TIU Numerik Statistika Dasar CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-117",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Harga sebuah buku modul CPNS mendapat diskon $20\\%$ lalu pada promo kilat didiskon lagi $15\\%$ dari harga setelah diskon pertama. Jika pembeli membayar Rp$136.000$, berapakah harga awal buku tersebut sebelum diskon?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp$180.000$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp$190.000$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp$200.000$",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Rp$210.000$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp$220.000$",
+        "score": 0
+      }
+    ],
+    "explanation": "Diskon beruntun $20\\%$ lalu $15\\%$ berarti pembeli membayar $0{,}80 \\times 0{,}85 = 0{,}68$ ($68\\%$) dari harga awal. Maka harga awal $= \\frac{136.000}{0{,}68} = 200.000$ (Rp$200.000$).",
+    "quickTip": "Diskon bertingkat tidak dijumlahkan langsung ($20+15=35\\%$ salah), tapi kalikan persentase bayarnya: $0{,}8 \\times 0{,}85 = 0{,}68$.",
+    "reference": "Kisi-kisi TIU Numerik Aritmetika Sosial CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-118",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Hasil dari $\\frac{3}{4} + \\frac{5}{6} - \\frac{7}{12}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\frac{1}{2}$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{3}{4}$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$1$",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "$1\\frac{1}{4}$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$1\\frac{1}{2}$",
+        "score": 0
+      }
+    ],
+    "explanation": "Samakan penyebut menjadi KPK dari $4, 6,$ dan $12$ yaitu $12$: $\\frac{9}{12} + \\frac{10}{12} - \\frac{7}{12} = \\frac{12}{12} = 1$.",
+    "quickTip": "Cari KPK penyebut terkecil ($12$) agar perhitungan pembilang cepat dan minim kesalahan.",
+    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-119",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Hasil dari $35\\%$ dari $240$ ditambah $15\\%$ dari $400$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$144$",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "$136$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$148$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$152$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$160$",
+        "score": 0
+      }
+    ],
+    "explanation": "$35\\% \\times 240 = \\frac{35}{100} \\times 240 = 84$, dan $15\\% \\times 400 = \\frac{15}{100} \\times 400 = 60$. Maka jumlahnya adalah $84 + 60 = 144$.",
+    "quickTip": "Pecah $35\\% \\times 240$ menjadi $(30\\% + 5\\%) \\times 240 = 72 + 12 = 84$, lalu tambah $15 \\times 4 = 60$.",
+    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-120",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai dari $\\frac{135^2 - 65^2}{200 \\times 28}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$1{,}5$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$2$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$2{,}25$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$2{,}5$",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "$3{,}5$",
+        "score": 0
+      }
+    ],
+    "explanation": "Gunakan sifat selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$: $135^2 - 65^2 = (135 - 65)(135 + 65) = 70 \\times 200$. Maka $\\frac{70 \\times 200}{200 \\times 28} = \\frac{70}{28} = \\frac{5}{2} = 2{,}5$.",
+    "quickTip": "Jangan pernah menghitung kuadrat secara manual jika ada pola $a^2 - b^2$; langsung faktorkan menjadi $(a-b)(a+b)$ agar faktor $200$ bisa dicoret.",
+    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-121",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $\\sqrt{2{,}25} + (0{,}4)^2 \\times 25 - \\frac{3}{8} \\times 4$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$3$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$4$",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$4{,}5$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$5$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$5{,}5$",
+        "score": 0
+      }
+    ],
+    "explanation": "Hitung tiap suku sesuai urutan operasi: $\\sqrt{2{,}25} = 1{,}5$; $(0{,}4)^2 \\times 25 = 0{,}16 \\times 25 = 4$; dan $\\frac{3}{8} \\times 4 = \\frac{3}{2} = 1{,}5$. Jadi hasilnya $1{,}5 + 4 - 1{,}5 = 4$.",
+    "quickTip": "Perhatikan bahwa suku pertama ($1{,}5$) dan suku terakhir ($-1{,}5$) saling meniadakan, sehingga tinggal menghitung $0{,}16 \\times 25 = 4$.",
+    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-122",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\frac{1}{1 \\times 2} + \\frac{1}{2 \\times 3} + \\frac{1}{3 \\times 4} + \\dots + \\frac{1}{19 \\times 20}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$0{,}80$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$0{,}85$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$0{,}90$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$0{,}92$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$0{,}95$",
+        "score": 5
+      }
+    ],
+    "explanation": "Gunakan identitas teleskopik $\\frac{1}{n(n+1)} = \\frac{1}{n} - \\frac{1}{n+1}$. Deret berubah menjadi $(1 - \\frac{1}{2}) + (\\frac{1}{2} - \\frac{1}{3}) + \\dots + (\\frac{1}{19} - \\frac{1}{20})$. Semua suku tengah saling meniadakan, menyisakan $1 - \\frac{1}{20} = \\frac{19}{20} = 0{,}95$.",
+    "quickTip": "Rumus cepat deret teleskopik $\\sum_{k=1}^{n} \\frac{1}{k(k+1)} = \\frac{n}{n+1}$. Untuk $n = 19$, hasilnya langsung $\\frac{19}{20} = 0{,}95$.",
+    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-123",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Dua bilangan berikutnya dari deret $6, 13, 20, 27, 34, 41, \\dots, \\dots$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$47, 54$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$48, 55$",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$48, 56$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$49, 56$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$49, 57$",
+        "score": 0
+      }
+    ],
+    "explanation": "Deret aritmetika dengan beda tetap $+7$ pada setiap suku ($6+7=13$, $13+7=20$, dst.). Maka dua suku berikutnya adalah $41 + 7 = 48$ dan $48 + 7 = 55$.",
+    "quickTip": "Cek selisih antar suku berdekatan terlebih dahulu; jika konstan ($+7$), tinggal tambahkan berurutan.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-124",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Dua bilangan berikutnya dari deret $192, 96, 48, 24, 12, \\dots, \\dots$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$8, 4$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$6, 4$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$8, 2$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$6, 3$",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "$4, 2$",
+        "score": 0
+      }
+    ],
+    "explanation": "Deret geometri menurun dengan rasio $\\div 2$ pada setiap suku ($192 \\div 2 = 96$, $96 \\div 2 = 48$, dst.). Maka dua suku berikutnya adalah $12 \\div 2 = 6$ dan $6 \\div 2 = 3$.",
+    "quickTip": "Jika angka menyusut cepat secara proporsional, langsung uji pola pembagian tetap ($\\div 2$).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-125",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Dua bilangan berikutnya dari deret $8, 12, 10, 15, 12, 18, 14, \\dots, \\dots$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$21, 16$",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "$20, 16$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$21, 17$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$16, 21$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$22, 16$",
+        "score": 0
+      }
+    ],
+    "explanation": "Ini adalah deret dua larik berselang-seling: larik ganjil $8, 10, 12, 14, \\dots$ (pola $+2$), dan larik genap $12, 15, 18, \\dots$ (pola $+3$). Suku ke-8 (larik genap) adalah $18 + 3 = 21$, dan suku ke-9 (larik ganjil) adalah $14 + 2 = 16$.",
+    "quickTip": "Saat deret naik-turun secara teratur, segera pisahkan suku posisi ganjil dan suku posisi genap.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-126",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Bilangan berikutnya dari deret $3, 7, 16, 35, 74, \\dots$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$148$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$151$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$153$",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "$155$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$158$",
+        "score": 0
+      }
+    ],
+    "explanation": "Pola operasi tiap suku adalah dikali $2$ lalu ditambah bilangan asli berurutan ($+1, +2, +3, +4, +5$): $3\\times2+1=7$, $7\\times2+2=16$, $16\\times2+3=35$, $35\\times2+4=74$. Maka suku berikutnya adalah $74 \\times 2 + 5 = 153$.",
+    "quickTip": "Jika suku berikutnya selalu sedikit lebih besar dari dua kali suku sebelumnya, uji pola $(\\times 2) + k$ dengan $k$ bertambah teratur.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-127",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Dua bilangan berikutnya dari deret $2, 3, 6, 15, 42, 123, \\dots, \\dots$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$363, 1.089$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$365, 1.092$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$366, 1.092$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$369, 1.098$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$366, 1.095$",
+        "score": 5
+      }
+    ],
+    "explanation": "Selisih antar suku membentuk deret geometri pangkat $3$: $+1, +3, +9, +27, +81$ ($3^0, 3^1, 3^2, 3^3, 3^4$). Maka dua selisih berikutnya adalah $+243$ ($3^5$) dan $+729$ ($3^6$). Suku ke-7 $= 123 + 243 = 366$, dan suku ke-8 $= 366 + 729 = 1.095$. (Ekuivalen dengan pola $\\times 3 - 3$.)",
+    "quickTip": "Tulis baris selisihnya ($1, 3, 9, 27, 81$); begitu terlihat rasio $\\times 3$, cukup kalikan selisih terakhir dengan $3$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-128",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $P = 25\\%$ dari $360$ dan $Q = \\frac{2}{5}$ dari $200$. Hubungan yang tepat antara $P$ dan $Q$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P > Q$",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "$P < Q$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$P = Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$P = 2Q$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 0
+      }
+    ],
+    "explanation": "$P = \\frac{1}{4} \\times 360 = 90$ dan $Q = \\frac{2}{5} \\times 200 = 80$. Karena $90 > 80$, maka hubungan yang tepat adalah $P > Q$.",
+    "quickTip": "Ubah persentase umum ke pecahan sederhana ($25\\% = \\frac{1}{4}$) agar perhitungan mental selesai dalam 3 detik.",
+    "reference": "Kisi-kisi TIU Numerik Perbandingan Kuantitatif CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-129",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $P = (0{,}6)^2 + 0{,}24$ dan $Q = \\frac{3}{4} - 0{,}10$. Hubungan yang tepat antara $P$ dan $Q$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P > Q$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$P < Q$",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$P = Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$2P = Q$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 0
+      }
+    ],
+    "explanation": "$P = 0{,}36 + 0{,}24 = 0{,}60$, sedangkan $Q = 0{,}75 - 0{,}10 = 0{,}65$. Karena $0{,}60 < 0{,}65$, maka $P < Q$.",
+    "quickTip": "Samakan format kedua kuantitas ke desimal dua angka di belakang koma ($0{,}60$ vs $0{,}65$) untuk menghindari salah banding.",
+    "reference": "Kisi-kisi TIU Numerik Perbandingan Kuantitatif CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-130",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $2a = 3b$ dengan $a > 0$ dan $b > 0$. Jika $P = 4a - b$ dan $Q = 5b$, maka hubungan yang tepat antara $P$ dan $Q$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P > Q$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$P < Q$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$P = Q$",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "$P = 2Q$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari $2a = 3b$, kalikan kedua ruas dengan $2$ sehingga $4a = 6b$. Substitusikan ke $P$: $P = 6b - b = 5b$. Karena $Q = 5b$, maka $P = Q$ untuk setiap $a, b > 0$.",
+    "quickTip": "Substitusikan kelipatan langsung ($4a = 6b$) tanpa perlu mencari pecahan $a = \\frac{3}{2}b$, atau uji cepat dengan $a=3, b=2$.",
+    "reference": "Kisi-kisi TIU Numerik Perbandingan Kuantitatif CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-131",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Diketahui bilangan real $x$ memenuhi persamaan $x^2 - 5x + 6 = 0$. Jika $P = 2x - 1$ dan $Q = 4$, maka hubungan yang tepat antara $P$ dan $Q$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P > Q$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$P < Q$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$P = Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$P = Q + 1$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 5
+      }
+    ],
+    "explanation": "Faktorkan persamaan kuadrat: $(x - 2)(x - 3) = 0$, sehingga $x = 2$ atau $x = 3$. Jika $x = 2$, maka $P = 2(2) - 1 = 3 < Q$. Namun jika $x = 3$, maka $P = 2(3) - 1 = 5 > Q$. Karena hubungan berubah tergantung akar yang dipilih, hubungan $P$ dan $Q$ tidak dapat ditentukan.",
+    "quickTip": "Hati-hati dengan persamaan kuadrat! Selalu cek SEMUA akar; jika satu akar memberi $P < Q$ dan akar lain $P > Q$, jawabannya tidak dapat ditentukan.",
+    "reference": "Kisi-kisi TIU Numerik Perbandingan Kuantitatif CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-132",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah persegi memiliki keliling yang sama dengan keliling sebuah persegi panjang berukuran panjang $14\\text{ cm}$ dan lebar $6\\text{ cm}$. Jika $P$ adalah luas persegi tersebut dan $Q$ adalah luas persegi panjang tersebut, maka hubungan yang tepat antara $P$ dan $Q$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P < Q$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$P = Q$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$P = 2Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$P > Q$",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Keliling persegi panjang $= 2(14 + 6) = 40\\text{ cm}$, sehingga sisi persegi $= \\frac{40}{4} = 10\\text{ cm}$. Luas persegi $P = 10^2 = 100\\text{ cm}^2$, sedangkan luas persegi panjang $Q = 14 \\times 6 = 84\\text{ cm}^2$. Jadi $P > Q$.",
+    "quickTip": "Prinsip geometri: di antara semua persegi panjang dengan keliling sama, persegi selalu memiliki luas paling besar!",
+    "reference": "Kisi-kisi TIU Numerik Perbandingan Kuantitatif CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-133",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Sebuah mobil dinas menempuh jarak $180\\text{ km}$ dengan kecepatan rata-rata $60\\text{ km/jam}$. Jika mobil berangkat pukul $07.15$ dan beristirahat selama $20$ menit di perjalanan, pukul berapakah mobil tersebut tiba di tujuan?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$10.15$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$10.35$",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$10.45$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$11.05$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$11.15$",
+        "score": 0
+      }
+    ],
+    "explanation": "Waktu tempuh bersih $= \\frac{180}{60} = 3$ jam. Ditambah waktu istirahat $20$ menit, total lama perjalanan $= 3$ jam $20$ menit. Maka waktu tiba $= 07.15 + 03.20 = 10.35$.",
+    "quickTip": "Hitung waktu jalan ($t = \\frac{s}{v}$) dulu, lalu tambahkan durasi istirahat ke jam berangkat.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-134",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Suatu proyek perbaikan gedung direncanakan selesai dalam $24$ hari oleh $15$ pekerja. Setelah dikerjakan selama $8$ hari, proyek terhenti selama $4$ hari karena kendala pasokan material. Berapa orang pekerja tambahan yang diperlukan agar proyek tetap selesai tepat waktu?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$5$ orang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "$6$ orang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$8$ orang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$10$ orang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$20$ orang",
+        "score": 0
+      }
+    ],
+    "explanation": "Total beban kerja $= 24 \\times 15 = 360$ orang-hari. Setelah $8$ hari, beban tersisa $= (24 - 8) \\times 15 = 16 \\times 15 = 240$ orang-hari. Sisa waktu tersedia $= 24 - 8 - 4 = 12$ hari. Pekerja yang dibutuhkan $= \\frac{240}{12} = 20$ orang, sehingga pekerja tambahan $= 20 - 15 = 5$ orang.",
+    "quickTip": "Rumus kilat pekerja tambahan: $\\frac{\\text{hari libur}}{\\text{sisa hari}} \\times \\text{pekerja awal} = \\frac{4}{12} \\times 15 = 5$ orang.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-135",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang pedagang membeli $40\\text{ kg}$ beras dengan harga total Rp$500.000$. Sebanyak $30\\text{ kg}$ dijual dengan harga Rp$16.000$/kg, sedangkan sisanya dijual dengan harga Rp$12.000$/kg. Berapakah persentase keuntungan yang diperoleh pedagang tersebut?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$12\\%$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$15\\%$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$18\\%$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$20\\%$",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "$24\\%$",
+        "score": 0
+      }
+    ],
+    "explanation": "Total hasil penjualan $= (30 \\times 16.000) + (10 \\times 12.000) = 480.000 + 120.000 = \\text{Rp}600.000$. Keuntungan $= 600.000 - 500.000 = \\text{Rp}100.000$. Persentase untung $= \\frac{100.000}{500.000} \\times 100\\% = 20\\%$.",
+    "quickTip": "Persentase untung selalu dibagi harga BELI (modal), bukan harga jual: $\\frac{100}{500} = \\frac{1}{5} = 20\\%$.",
+    "reference": "Kisi-kisi TIU Numerik Aritmetika Sosial CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-136",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Mesin cetak A dapat mencetak satu paket soal ujian dalam waktu $6$ jam, sedangkan mesin cetak B dapat menyelesaikan pekerjaan yang sama dalam waktu $4$ jam. Jika mesin A bekerja terlebih dahulu selama $1$ jam lalu mesin B ikut bekerja bersama mesin A hingga selesai, berapa lama total waktu yang dibutuhkan dari awal hingga seluruh paket soal selesai dicetak?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$2$ jam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$2{,}5$ jam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$3$ jam",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "$3{,}5$ jam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$4$ jam",
+        "score": 0
+      }
+    ],
+    "explanation": "Kecepatan mesin A $= \\frac{1}{6}$ paket/jam dan mesin B $= \\frac{1}{4}$ paket/jam. Dalam $1$ jam pertama, mesin A menyelesaikan $\\frac{1}{6}$ bagian, sehingga tersisa $\\frac{5}{6}$ bagian. Kecepatan gabungan $= \\frac{1}{6} + \\frac{1}{4} = \\frac{5}{12}$ paket/jam. Waktu kerja bersama $= \\frac{5/6}{5/12} = 2$ jam. Total waktu dari awal $= 1 + 2 = 3$ jam.",
+    "quickTip": "Perhatikan yang ditanya adalah TOTAL waktu dari awal ($1$ jam sendiri $+$ $2$ jam bersama $= 3$ jam), bukan hanya waktu kerja bersamanya!",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-137",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Kota P dan Kota Q berjarak $210\\text{ km}$. Pada pukul $08.00$, mobil A berangkat dari Kota P menuju Kota Q dengan kecepatan rata-rata $60\\text{ km/jam}$. Tiga puluh menit kemudian, mobil B berangkat dari Kota Q menuju Kota P melalui jalur yang sama dengan kecepatan rata-rata $75\\text{ km/jam}$. Pada pukul berapakah kedua mobil tersebut berpapasan?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$09.20$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$09.30$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$09.40$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$09.45$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$09.50$",
+        "score": 5
+      }
+    ],
+    "explanation": "Selama $30$ menit ($0{,}5$ jam) sebelum mobil B berangkat, mobil A telah menempuh jarak $60 \\times 0{,}5 = 30\\text{ km}$. Pada pukul $08.30$, sisa jarak keduanya adalah $210 - 30 = 180\\text{ km}$. Waktu berpapasan setelah pukul $08.30$ adalah $\\frac{180}{60 + 75} = \\frac{180}{135} = \\frac{4}{3}$ jam $= 1$ jam $20$ menit. Jadi, keduanya berpapasan pukul $08.30 + 01.20 = 09.50$.",
+    "quickTip": "Untuk soal berpapasan beda waktu berangkat: kurangi jarak awal dengan jarak tempuh kendaraan pertama, lalu bagi dengan jumlah kecepatan ($v_A + v_B$).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita CAT BKN",
+    "status": "PUBLISHED"
   }
 ]
