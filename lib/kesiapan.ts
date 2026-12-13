@@ -22,14 +22,16 @@ export type SyaratFormasi = {
 export type JawabanPelamar = {
   jenjang: Jenjang | "";
   prodi: string;
-  /** YYYY-MM-DD */
+  /** YYYY-MM-DD (opsional, untuk kompatibilitas lama) */
   lahir: string;
+  /** Usia penuh dalam tahun (pilihan dropdown usia) */
+  usia?: number | null;
   str: boolean | null;
   jalur: boolean | null;
   khusus: Record<string, boolean>;
 };
 
-export const JAWABAN_KOSONG: JawabanPelamar = { jenjang: "", prodi: "", lahir: "", str: null, jalur: null, khusus: {} };
+export const JAWABAN_KOSONG: JawabanPelamar = { jenjang: "", prodi: "", lahir: "", usia: null, str: null, jalur: null, khusus: {} };
 
 const JENJANG_PREFIX = /^(SLTA|SMA|SMK|D\s?-?\s?(?:IV|III|II|I|[1-4])|S\s?-?\s?[1-3]|PROFESI|DOKTER|SPESIALIS|SUBSPESIALIS)(?=\s|$)\s*/;
 
@@ -89,8 +91,16 @@ export function usiaPada(lahir: string, tanggal: string): { tahun: number; lewat
 
 function cekUsia(s: SyaratFormasi, j: JawabanPelamar, hariIni: string): HasilCek {
   const base = { id: "usia", label: "Usia" };
+  if (typeof j.usia === "number" && Number.isFinite(j.usia) && j.usia > 0) {
+    if (s.usiaMin !== null && j.usia < s.usiaMin) return { ...base, status: "TIDAK", detail: `Usiamu ${j.usia} tahun, minimal ${s.usiaMin} tahun.` };
+    if (s.usiaMax !== null && j.usia > s.usiaMax) return { ...base, status: "TIDAK", detail: `Usiamu ${j.usia} tahun, maksimal ${s.usiaMax} tahun.` };
+    if (s.usiaMax !== null && j.usia === s.usiaMax) {
+      return { ...base, status: "CEK", detail: `Usiamu tepat di batas maksimal ${s.usiaMax} tahun. Pastikan perhitungan hari/bulan di pengumuman instansi.` };
+    }
+    return { ...base, status: "COCOK", detail: `Usiamu ${j.usia} tahun, memenuhi batas syarat.` };
+  }
   const u = usiaPada(j.lahir, hariIni);
-  if (!u) return { ...base, status: "CEK", detail: "Isi tanggal lahirmu." };
+  if (!u) return { ...base, status: "CEK", detail: "Pilih usiamu saat mendaftar." };
   if (s.usiaMin !== null && u.tahun < s.usiaMin) return { ...base, status: "TIDAK", detail: `Usiamu ${u.tahun} tahun, minimal ${s.usiaMin}.` };
   if (s.usiaMax !== null && u.tahun > s.usiaMax) return { ...base, status: "TIDAK", detail: `Usiamu ${u.tahun} tahun, maksimal ${s.usiaMax}.` };
   if (s.usiaMax !== null && u.tahun === s.usiaMax && u.lewatUltah) {
