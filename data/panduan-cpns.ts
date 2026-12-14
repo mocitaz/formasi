@@ -252,7 +252,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
         ],
       },
     ],
-    ctaLabel: "Latihan Per Subtopik (1.100+ Soal)",
+    ctaLabel: "Latihan Per Subtopik (1.270+ Soal)",
     ctaHref: "/latihan",
   },
   {

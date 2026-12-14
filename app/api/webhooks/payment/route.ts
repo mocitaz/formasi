@@ -4,9 +4,19 @@ import {
   verifyBorderPayWebhookSignature,
   verifyBorderPayWebhookToken,
   verifyMidtransSignature,
+  verifyXenditCallbackToken,
 } from "@/lib/payment/adapter";
 import { findOrderByCode, updateOrderStatus } from "@/lib/tryout/orders";
 import { appendAuditLog } from "@/lib/tryout/runtime";
+
+function parseNumericAmount(value: unknown): number | null {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim()) {
+    const parsed = Number(value.trim());
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+}
 
 export async function POST(req: Request) {
   const rawBody = await req.text().catch(() => "");
@@ -33,7 +43,7 @@ export async function POST(req: Request) {
     if (hasConfiguredToken && !verifyBorderPayWebhookToken(bpTokenHeader)) {
       return NextResponse.json({ error: "Invalid BorderPay webhook token." }, { status: 401 });
     }
-    if (process.env.BORDERPAY_WEBHOOK_SECRET?.trim() && bpSigHeader) {
+    if (process.env.BORDERPAY_WEBHOOK_SECRET?.trim()) {
       if (!verifyBorderPayWebhookSignature(rawBody, bpSigHeader)) {
         return NextResponse.json({ error: "Invalid BorderPay webhook signature." }, { status: 401 });
       }
@@ -48,6 +58,7 @@ export async function POST(req: Request) {
 
     let eventName = String(bpEventHeader ?? body.event ?? "").toLowerCase();
     let remoteStatus = String(dataObj.status ?? "").toLowerCase();
+    let paidAmount = parseNumericAmount(dataObj.order_amount ?? dataObj.amount);
 
     // Tanpa BORDERPAY_WEBHOOK_TOKEN, isi & header request tidak bisa dipercaya: hanya status dari API BorderPay yang dipakai
     if (!hasConfiguredToken) {
@@ -57,6 +68,7 @@ export async function POST(req: Request) {
       }
       remoteStatus = verified.status;
       eventName = "";
+      if (verified.amount > 0) paidAmount = verified.amount;
     }
 
     const isPaid = eventName === "payment.paid" || remoteStatus === "paid";
@@ -70,6 +82,15 @@ export async function POST(req: Request) {
 
     // Sesuai dokumen BorderPay: jika sempat expired lalu paid, anggap paid sebagai status final
     if (isPaid) {
+      if (paidAmount !== null && paidAmount < target.amountIdr) {
+        await appendAuditLog(
+          "webhook:borderpay",
+          "PAYMENT_AMOUNT_MISMATCH",
+          target.orderCode,
+          `Paid=${paidAmount} < Expected=${target.amountIdr}`,
+        );
+        return NextResponse.json({ error: "Nominal pembayaran tidak sesuai dengan nilai order." }, { status: 400 });
+      }
       await updateOrderStatus(target.id, "PAID");
       await appendAuditLog("webhook:borderpay", "PAYMENT_WEBHOOK", target.orderCode, "Status -> PAID");
     } else if (isExpired && target.status !== "PAID") {
@@ -106,6 +127,18 @@ export async function POST(req: Request) {
     if (nextStatus) {
       const target = await findOrderByCode(body.order_id);
       if (target) {
+        if (nextStatus === "PAID") {
+          const gross = parseNumericAmount(body.gross_amount);
+          if (gross !== null && gross < target.amountIdr) {
+            await appendAuditLog(
+              "webhook:midtrans",
+              "PAYMENT_AMOUNT_MISMATCH",
+              target.orderCode,
+              `Gross=${gross} < Expected=${target.amountIdr}`,
+            );
+            return NextResponse.json({ error: "Nominal pembayaran Midtrans tidak sesuai." }, { status: 400 });
+          }
+        }
         await updateOrderStatus(target.id, nextStatus);
         await appendAuditLog("webhook:midtrans", "PAYMENT_WEBHOOK", target.orderCode, `Status -> ${nextStatus}`);
       }
@@ -116,7 +149,7 @@ export async function POST(req: Request) {
   // 3. Xendit Webhook
   const xenditToken = req.headers.get("x-callback-token");
   if (xenditToken) {
-    if (xenditToken !== process.env.XENDIT_CALLBACK_TOKEN?.trim()) {
+    if (!verifyXenditCallbackToken(xenditToken)) {
       return NextResponse.json({ error: "Invalid Xendit callback token." }, { status: 401 });
     }
     const orderCode = String(body.external_id ?? "");
@@ -125,6 +158,18 @@ export async function POST(req: Request) {
     if (nextStatus && orderCode) {
       const target = await findOrderByCode(orderCode);
       if (target) {
+        if (nextStatus === "PAID") {
+          const paid = parseNumericAmount(body.paid_amount ?? body.amount);
+          if (paid !== null && paid < target.amountIdr) {
+            await appendAuditLog(
+              "webhook:xendit",
+              "PAYMENT_AMOUNT_MISMATCH",
+              target.orderCode,
+              `Paid=${paid} < Expected=${target.amountIdr}`,
+            );
+            return NextResponse.json({ error: "Nominal pembayaran Xendit tidak sesuai." }, { status: 400 });
+          }
+        }
         await updateOrderStatus(target.id, nextStatus);
         await appendAuditLog("webhook:xendit", "PAYMENT_WEBHOOK", target.orderCode, `Status -> ${nextStatus}`);
       }

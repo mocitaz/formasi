@@ -11,28 +11,28 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: `Paket Tryout & Belajar ${SEO_LABEL}`,
-  description: `Pilihan paket Tryout CAT CPNS 2026: Gratis Starter, Eceran Tryout Akbar, SKD Intensif, hingga All-Access CASN 2026. Pembayaran instan via QRIS & Virtual Account.`,
+  description: `Pilihan paket Tryout CAT CPNS 2026: Starter Gratis, Tiket Tryout Nasional, SKD Intensif, hingga All-Access CASN. Aktivasi instan via QRIS & Virtual Account.`,
   alternates: { canonical: "/paket" },
 };
 
 const TIER_FEATURES: Record<string, string[]> = {
   ECERAN: [
-    "1× Tryout Akbar Nasional CAT 2026",
+    "1× Tiket Tryout Nasional SKD (110 Soal · 100 Menit)",
     "Ranking Nasional & Instansi (Tie-Breaker BKN)",
     "Pembahasan lengkap TKP 5→1 & Trik TIU",
-    "Rapor permanen & Sertifikat formal PNG",
+    "Rapor permanen & Kartu Skor formal PNG",
   ],
   SKD_INTENSIF: [
-    "6 Tryout SKD Full 110 Soal + 1 Diagnostik",
+    "Semua 8 Tryout SKD Full CAT (termasuk 3× Tryout Nasional) + 1 Diagnostik",
     "Mini-Drill & Buku Salah tanpa batas",
     "Prediktor Zona Aman Top 3× kuota BKN",
-    "Radar Kelemahan & Time vs Accuracy Matrix",
+    "Radar Kelemahan & Analitik Waktu per Butir",
   ],
   ALL_ACCESS: [
-    "Seluruh fitur paket SKD Intensif",
-    "Tryout SKB CAT lintas rumpun jabatan",
-    "Checklist SKB Non-CAT & Kalkulator 40/60",
-    "Akses penuh semua Tryout Akbar Nasional",
+    "Seluruh fitur paket SKD Intensif (8 Tryout SKD Full CAT)",
+    "8 Tryout SKB Spesialis per Rumpun (Hukum, Keuangan, Statistika, TI/Siber, Kehutanan, Imigrasi, Kesehatan, Pendidikan)",
+    "Checklist SKB Non-CAT & Kalkulator Nilai Akhir 40/60",
+    "Masa aktif 1 tahun penuh (365 hari)",
   ],
 };
 

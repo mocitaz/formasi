@@ -85,7 +85,7 @@ async function main() {
     ...takeBalanced(tkp, usedSkd, 11, ["EASY", "MEDIUM", "HOTS"]),
   ];
 
-  // 2. Enam Paket Full SKD 110 soal / 100 menit (100% disjoint, 660 soal unik!)
+  // 2. Enam Paket Full SKD 110 soal / 100 menit berbayar (alokasi dipertahankan identik agar riwayat lama aman)
   const akbar1 = buildFullSkd(["MEDIUM", "EASY", "HOTS"]);
   const simulasi2 = buildFullSkd(["MEDIUM", "HOTS", "EASY"]);
   const hots3 = buildFullSkd(["HOTS", "MEDIUM", "EASY"]);
@@ -93,11 +93,15 @@ async function main() {
   const pemantapan5 = buildFullSkd(["EASY", "MEDIUM", "HOTS"]);
   const final6 = buildFullSkd(["HOTS", "MEDIUM", "EASY"]);
 
+  // 3. Dua Paket Full SKD Gratis 110 soal / 100 menit (100% unik dari sisa 220 soal termasuk 30 soal HOTS baru!)
+  const gratisFull1 = buildFullSkd(["MEDIUM", "EASY", "HOTS"]);
+  const gratisHots2 = buildFullSkd(["HOTS", "MEDIUM", "EASY"]);
+
   const packages: TryoutPackage[] = [
     {
       id: "pkg-skd-diagnostik-1",
       slug: "skd-2026-diagnostik-1",
-      title: "Tryout SKD 2026 #1 — Diagnostik Pemula (Gratis)",
+      title: "SKD Diagnostik",
       description: "Pemetaan cepat kemampuan awal SKD (30 soal: 9 TWK, 10 TIU, 11 TKP) lengkap dengan diagnosis subtopik & pembahasan.",
       examType: "SKD",
       durationMinutes: 30,
@@ -108,9 +112,35 @@ async function main() {
       createdAt: now,
     },
     {
+      id: "pkg-skd-gratis-full-1",
+      slug: "skd-2026-gratis-full-1",
+      title: "Tryout SKD #01 — Standar BKN",
+      description: "Simulasi ujian penuh 110 soal (30 TWK, 35 TIU, 45 TKP) dalam 100 menit dengan campuran Mudah, Sedang, dan HOTS seimbang — langsung membuka peringkat Kursi Saya.",
+      examType: "SKD",
+      durationMinutes: 100,
+      isFree: true,
+      isScheduled: false,
+      status: "PUBLISHED",
+      questionIds: gratisFull1,
+      createdAt: now,
+    },
+    {
+      id: "pkg-skd-gratis-hots-2",
+      slug: "skd-2026-gratis-hots-2",
+      title: "Tryout SKD #02 — HOTS Campuran",
+      description: "110 soal penuh (100 menit) 100% berbeda dari paket lain dengan komposisi soal HOTS penalaran dominan selayaknya ujian CAT BKN asli.",
+      examType: "SKD",
+      durationMinutes: 100,
+      isFree: true,
+      isScheduled: false,
+      status: "PUBLISHED",
+      questionIds: gratisHots2,
+      createdAt: now,
+    },
+    {
       id: "pkg-skd-akbar-1",
       slug: "skd-2026-akbar-nasional-1",
-      title: "Tryout Akbar Nasional SKD 2026 #1",
+      title: "Tryout Nasional SKD #03",
       description: "Simulasi Full CAT standar BKN: 110 soal (30 TWK, 35 TIU termasuk Figural SVG, 45 TKP) dalam 100 menit + peringkat nasional & instansi target.",
       examType: "SKD",
       durationMinutes: 100,
@@ -123,8 +153,8 @@ async function main() {
     {
       id: "pkg-skd-simulasi-2",
       slug: "skd-2026-simulasi-cat-2",
-      title: "Tryout SKD 2026 #2 — Simulasi Full CAT",
-      description: "Set 110 soal baru 100% berbeda dari Tryout #1 dengan komposisi resmi 30 TWK, 35 TIU, dan 45 TKP dalam 100 menit.",
+      title: "Tryout SKD #04 — Full CAT",
+      description: "Set 110 soal baru 100% unik dengan komposisi resmi 30 TWK, 35 TIU, dan 45 TKP dalam 100 menit.",
       examType: "SKD",
       durationMinutes: 100,
       isFree: false,
@@ -136,7 +166,7 @@ async function main() {
     {
       id: "pkg-skd-hots-1",
       slug: "skd-2026-hots-penalaran-1",
-      title: "Tryout SKD HOTS #3 — Penalaran & Kecepatan BKN",
+      title: "Tryout SKD #05 — Penalaran HOTS",
       description: "Paket Full 110 soal berfokus pada studi kasus penalaran HOTS TWK, analitis/numerik TIU, dan dilema TKP tingkat lanjut (100 menit).",
       examType: "SKD",
       durationMinutes: 100,
@@ -149,8 +179,8 @@ async function main() {
     {
       id: "pkg-skd-akbar-4",
       slug: "skd-2026-prediksi-akbar-4",
-      title: "Tryout Akbar Nasional SKD 2026 #4 — Prediksi Kisi-kisi",
-      description: "Paket Full 110 soal prediksi terbaru mengacu tren soal CAT BKN dengan 100% soal terpisah dari paket #1–#3.",
+      title: "Tryout Nasional SKD #06",
+      description: "Paket Full 110 soal prediksi terbaru mengacu tren kisi-kisi CAT BKN dengan 100% soal unik.",
       examType: "SKD",
       durationMinutes: 100,
       isFree: false,
@@ -162,7 +192,7 @@ async function main() {
     {
       id: "pkg-skd-pemantapan-5",
       slug: "skd-2026-pemantapan-5",
-      title: "Tryout SKD 2026 #5 — Pemantapan Ambang Batas",
+      title: "Tryout SKD #07 — Pemantapan PG",
       description: "Latihan Full 110 soal (100 menit) untuk mengamankan skor di atas Passing Grade TWK 65, TIU 80, dan TKP 166 secara konsisten.",
       examType: "SKD",
       durationMinutes: 100,
@@ -175,7 +205,7 @@ async function main() {
     {
       id: "pkg-skd-final-6",
       slug: "skd-2026-final-master-6",
-      title: "Tryout Akbar Final SKD 2026 #6 — Grand Master",
+      title: "Tryout Nasional SKD #08 — Final",
       description: "Ujian gladi resik Full 110 soal berstandar kesulitan tinggi sebelum hari-H SKD CAT dengan analisis waktu per butir.",
       examType: "SKD",
       durationMinutes: 100,
@@ -193,7 +223,7 @@ async function main() {
   packages.push({
     id: "pkg-skb-rumpun-populer",
     slug: "skb-2026-rumpun-populer",
-    title: "Tryout SKB CAT 2026 — Diagnostik Lintas Rumpun (Gratis)",
+    title: "SKB Diagnostik Lintas Rumpun",
     description: "40 soal SKB pilihan lintas 8 rumpun jabatan paling diminati (Hukum, Keuangan, Statistika, IT, Kehutanan, Imigrasi, Kesehatan, Pendidikan).",
     examType: "SKB",
     durationMinutes: 40,
@@ -210,56 +240,56 @@ async function main() {
       subTopic: "Hukum & Peraturan Perundang-undangan",
       slug: "skb-2026-hukum",
       id: "pkg-skb-hukum",
-      title: "Tryout SKB Spesialis — Hukum & Perundang-undangan",
+      title: "SKB #01 — Hukum & PUU",
       desc: "30 soal mendalam seputar tata urutan PUU, hukum administrasi negara, acara pidana/perdata, serta kode etik peradilan (MA, Kejaksaan, Kemenkum).",
     },
     {
       subTopic: "Keuangan Negara & APBN",
       slug: "skb-2026-keuangan",
       id: "pkg-skb-keuangan",
-      title: "Tryout SKB Spesialis — Keuangan Negara & APBN",
+      title: "SKB #02 — Keuangan & APBN",
       desc: "30 soal teknis UU Keuangan Negara, siklus APBN, perbendaharaan, akuntansi pemerintahan berbasis akrual, dan audit BPK/BPKP.",
     },
     {
       subTopic: "Statistika & Analisis Data",
       slug: "skb-2026-statistika",
       id: "pkg-skb-statistika",
-      title: "Tryout SKB Spesialis — Statistika & Analisis Data",
+      title: "SKB #03 — Statistika & Data",
       desc: "30 soal statistika deskriptif, probabilitas, uji hipotesis, regresi, sampling BPS, dan interpretasi indikator makroekonomi.",
     },
     {
       subTopic: "Teknologi Informasi & Keamanan Siber",
       slug: "skb-2026-ti-siber",
       id: "pkg-skb-ti-siber",
-      title: "Tryout SKB Spesialis — TI & Keamanan Siber",
+      title: "SKB #04 — TI & Keamanan Siber",
       desc: "30 soal Pranata Komputer, SPBE, basis data, jaringan, keamanan informasi (OWASP/ISO 27001), dan UU PDP untuk BSSN/Komdigi.",
     },
     {
       subTopic: "Kehutanan & Lingkungan",
       slug: "skb-2026-kehutanan",
       id: "pkg-skb-kehutanan",
-      title: "Tryout SKB Spesialis — Kehutanan & Lingkungan",
+      title: "SKB #05 — Kehutanan & Lingkungan",
       desc: "30 soal konservasi KSDAE, pengelolaan hutan lestari, AMDAL, pengendalian karhutla, dan perubahan iklim untuk Kemenhut & KLH.",
     },
     {
       subTopic: "Keimigrasian & Pemasyarakatan",
       slug: "skb-2026-imigrasi",
       id: "pkg-skb-imigrasi",
-      title: "Tryout SKB Spesialis — Keimigrasian & Pemasyarakatan",
+      title: "SKB #06 — Imigrasi & Pemasyarakatan",
       desc: "30 soal UU Keimigrasian, izin tinggal/paspor, pengawasan orang asing, serta sistem pemasyarakatan untuk Kemenimipas.",
     },
     {
       subTopic: "Kesehatan Masyarakat",
       slug: "skb-2026-kesehatan",
       id: "pkg-skb-kesehatan",
-      title: "Tryout SKB Spesialis — Kesehatan Masyarakat",
+      title: "SKB #07 — Kesehatan Masyarakat",
       desc: "30 soal UU Kesehatan 17/2023, epidemiologi, promosi kesehatan, imunisasi, gizi masyarakat, dan manajemen faskes (Kemenkes).",
     },
     {
       subTopic: "Pendidikan & Pedagogik",
       slug: "skb-2026-pendidikan",
       id: "pkg-skb-pendidikan",
-      title: "Tryout SKB Spesialis — Pendidikan & Pedagogik",
+      title: "SKB #08 — Pendidikan & Pedagogik",
       desc: "30 soal Kurikulum Merdeka, asesmen diagnostik/formatif, teori belajar, literasi-numerasi, dan UU Sisdiknas untuk guru/dosen.",
     },
   ];

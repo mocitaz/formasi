@@ -42,14 +42,19 @@ export async function POST(req: Request) {
   }
 
   if (!isDbConfigured()) {
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.json(
+        { error: "Layanan autentikasi sedang dalam pemeliharaan. Coba beberapa saat lagi." },
+        { status: 503 },
+      );
+    }
     const runtime = await readRuntimeStore();
     const user = runtime.users.find((u) => u.email.toLowerCase() === email);
     if (!user) return NextResponse.json({ error: "Email atau password salah." }, { status: 401 });
     if (user.status === "SUSPENDED") {
       return NextResponse.json({ error: "Akun sedang disuspend oleh Admin." }, { status: 403 });
     }
-    // Password demo tertulis di kode, jadi tidak boleh berlaku bila server produksi kehilangan DATABASE_URL
-    const demoPass = process.env.NODE_ENV === "production" ? undefined : LOCAL_DEMO_PASSWORDS[email];
+    const demoPass = LOCAL_DEMO_PASSWORDS[email];
     const ok = user.passwordHash
       ? await verifyPassword(password, user.passwordHash)
       : Boolean(demoPass && password === demoPass);

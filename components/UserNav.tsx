@@ -74,13 +74,23 @@ export function UserNav() {
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           title={user.name}
-          className="inline-flex h-9 items-center gap-2 rounded-full border border-slate-200/90 bg-white pl-1.5 pr-3 text-[12.5px] font-semibold text-ink shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:bg-slate-50/80"
+          className={`group inline-flex h-9 items-center gap-2 rounded-full px-1.5 pr-2 text-[13px] font-medium tracking-[-0.01em] text-[#0F172A] transition-colors ${
+            menuOpen ? "bg-slate-100/90" : "hover:bg-slate-100/75"
+          }`}
         >
-          <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="xs" tone="dark" />
-          <span className="max-w-[128px] truncate">{user.name}</span>
+          <UserAvatar
+            name={user.name}
+            avatarUrl={user.avatarUrl}
+            size="sm"
+            tone="dark"
+            className="ring-1 ring-black/[0.08]"
+          />
+          <span className="max-w-[132px] truncate">{user.name}</span>
           <ChevronDown
             aria-hidden
-            className={`size-3.5 shrink-0 text-slate-400 transition-transform duration-150 ${menuOpen ? "rotate-180" : ""}`}
+            className={`size-3.5 shrink-0 text-slate-400 transition-transform duration-150 group-hover:text-slate-600 ${
+              menuOpen ? "rotate-180 text-slate-600" : ""
+            }`}
           />
         </button>
 

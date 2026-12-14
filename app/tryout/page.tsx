@@ -5,7 +5,6 @@ import {
   Award,
   BookOpen,
   Brain,
-  CalendarDays,
   CheckCircle2,
   Clock,
   FileCheck2,
@@ -29,9 +28,9 @@ import { getPackageLeaderboard, listAttemptsForUser } from "@/lib/tryout/attempt
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Tryout & Simulasi CAT CPNS 2026 Gratis: SKD & SKB`,
+  title: "Tryout CAT CPNS 2026 Gratis (SKD & SKB)",
   description:
-    "Simulasi Tryout CAT CPNS 2026 (SKD 110 soal 100 menit & SKB) mengacu PermenPANRB 18/2026 & KepmenPANRB 674/2026 lengkap dengan timer, pembahasan 5→1, diagnosis kelemahan, dan simulasi peringkat Tie-Breaker.",
+    "Simulasi Tryout CAT CPNS 2026 gratis (SKD 110 soal 100 menit & SKB) lengkap timer resmi, pembahasan 5→1, dan analisis kelemahan.",
   keywords: [
     "tryout CPNS 2026",
     "simulasi CAT CPNS 2026",
@@ -220,96 +219,6 @@ export default async function TryoutPage() {
       </PageBanner>
 
       <div className="container-page space-y-8 pb-24 pt-8">
-      {/* 1.5 EVENT TRYOUT AKBAR MINGGUAN (Campaign Banner Terang — Tanpa Dot / Tanpa AI Slop) */}
-      {akbarPkg && (
-        <section
-          className="relative overflow-hidden rounded-[28px] border border-slate-200/90 px-6 py-6 shadow-[0_18px_44px_-30px_rgba(15,23,42,0.16)] sm:px-8 sm:py-7"
-          style={{
-            background:
-              "radial-gradient(52% 110% at 96% 8%, rgba(254, 202, 202, 0.42) 0%, transparent 65%), radial-gradient(46% 110% at 72% 100%, rgba(191, 219, 254, 0.48) 0%, transparent 68%), linear-gradient(115deg, #FFFFFF 0%, #FFFDFB 52%, #F8FAFF 100%)",
-          }}
-        >
-          {/* Siluet arsitektur sangat halus di latar belakang kanan */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/dashboard/civic-skyline.svg"
-            alt=""
-            aria-hidden
-            className="pointer-events-none absolute -bottom-2 right-0 hidden h-40 w-auto select-none opacity-[0.07] md:block"
-          />
-
-          <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            {/* Kiri: Editorial Headline + Copy + CTA */}
-            <div className="min-w-0 max-w-xl">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#DC2626]">
-                {akbarSchedule.isLiveNow
-                  ? `Tryout Akbar Berlangsung · Edisi #${akbarSchedule.edition}`
-                  : `Jadwal Tryout Akbar Mingguan · Edisi #${akbarSchedule.edition}`}
-              </p>
-              <h2 className="mt-2 text-[22px] font-bold leading-[1.18] tracking-[-0.03em] text-ink sm:text-[27px]">
-                Tryout Akbar Nasional SKD 2026
-              </h2>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600 sm:text-[14px]">
-                Ukur posisimu di papan peringkat nasional &amp; instansi target dengan simulasi CAT penuh, lengkap dengan Sertifikat klasik dan Kartu Skor PNG.
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-4">
-                <Link
-                  href={`/tryout/${akbarPkg.slug}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#DC2626] px-5 text-[13.5px] font-semibold text-white shadow-[0_12px_24px_-12px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] active:scale-[0.99]"
-                >
-                  <Trophy aria-hidden className="size-4" />
-                  Ikut Tryout Akbar
-                </Link>
-                <Link
-                  href="/panduan/passing-grade-skd-cpns-2026"
-                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-ink transition-colors hover:text-[#DC2626]"
-                >
-                  <span>Cek Passing Grade 2026</span>
-                  <ArrowRight aria-hidden className="size-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Kanan: Event Schedule Pass (Visual Anchor Presisi) */}
-            <div className="w-full shrink-0 lg:w-[320px]">
-              <div className="overflow-hidden rounded-[20px] border border-slate-200/90 bg-white/95 shadow-[0_16px_32px_-22px_rgba(15,23,42,0.2)] backdrop-blur-xs">
-                <div className="flex items-center justify-between border-b border-slate-100 bg-[#FAFAFC] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em]">
-                  <span className="inline-flex items-center gap-1.5 text-slate-500">
-                    <CalendarDays aria-hidden className="size-3.5 text-[#DC2626]" />
-                    Akhir Pekan Ini
-                  </span>
-                  <span className="text-[#DC2626]">08.00–21.00 WIB</span>
-                </div>
-                <div className="px-4 py-3.5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <p className="text-[28px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums">
-                      {akbarSchedule.shortDays}{" "}
-                      <span className="text-[18px] font-bold text-[#DC2626]">{akbarSchedule.monthShort}</span>
-                    </p>
-                    <span className="text-[12px] font-medium text-slate-400">2026</span>
-                  </div>
-                  <div className="mt-3.5 grid grid-cols-3 divide-x divide-slate-100 border-t border-slate-100 pt-3 text-center">
-                    <div>
-                      <p className="text-[16px] font-bold leading-none text-ink tabular-nums">110</p>
-                      <p className="mt-1 text-[10.5px] font-medium text-slate-400">Soal SKD</p>
-                    </div>
-                    <div>
-                      <p className="text-[16px] font-bold leading-none text-ink tabular-nums">100</p>
-                      <p className="mt-1 text-[10.5px] font-medium text-slate-400">Menit</p>
-                    </div>
-                    <div>
-                      <p className="text-[16px] font-bold leading-none text-ink tabular-nums">550</p>
-                      <p className="mt-1 text-[10.5px] font-medium text-slate-400">Skor Maks</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* 2. STRUKTUR UJIAN SKD CAT BKN 2026 (Tray lembut + Logo BKN + Visual Proporsi & PG Meter) */}
       <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
@@ -430,7 +339,7 @@ export default async function TryoutPage() {
                 ? "Gratis · SKB CAT"
                 : "SKB CAT · Premium"
               : pkg.isScheduled
-                ? "Tryout Akbar"
+                ? "Tryout Nasional"
                 : pkg.isFree
                   ? "Gratis · Starter"
                   : "SKD HOTS · Premium";
@@ -545,7 +454,7 @@ export default async function TryoutPage() {
       <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Tryout Akbar &amp; Leaderboard Simulasi</h2>
+            <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Tryout Nasional &amp; Leaderboard Simulasi</h2>
             <p className="text-[12px] text-muted">Event latihan serentak dengan pemeringkatan Tie-Breaker mengacu aturan BKN.</p>
           </div>
           <span className="text-[12px] font-medium text-muted">First Attempt</span>
@@ -558,18 +467,24 @@ export default async function TryoutPage() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#DC2626]">
-                    Jadwal Berikutnya
+                    {akbarSchedule.isLiveNow ? "Sedang Berlangsung" : "Jadwal Berikutnya"}
                   </span>
                   <h3 className="mt-1.5 text-[20px] font-semibold leading-snug tracking-[-0.025em] text-ink">
-                    Tryout Akbar SKD 2026 Serentak #1
+                    Tryout Nasional SKD 2026 · Edisi #{akbarSchedule.edition}
                   </h3>
-                  <p className="mt-1 text-[12.5px] text-muted">Sabtu, 19 Desember 2026 · 19.00 WIB</p>
+                  <p className="mt-1 text-[12.5px] text-muted">
+                    {akbarSchedule.shortDays} {akbarSchedule.monthShort} 2026 · 08.00–21.00 WIB
+                  </p>
                 </div>
 
                 {/* Blok tanggal kalender editorial */}
                 <div className="shrink-0 rounded-2xl bg-[#0F172A] px-3.5 py-2.5 text-center text-white">
-                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-white/70">DES</span>
-                  <span className="block text-[22px] font-bold leading-none tabular-nums">19</span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-white/70">
+                    {akbarSchedule.monthShort}
+                  </span>
+                  <span className="block text-[20px] font-bold leading-none tabular-nums">
+                    {akbarSchedule.shortDays}
+                  </span>
                 </div>
               </div>
 

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull, lt, sql } from "drizzle-orm";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 
 export type OtpPurpose = "VERIFY_EMAIL" | "RESET_PASSWORD";
@@ -104,13 +104,40 @@ export async function verifyAndConsumeOtp(input: {
 
   const expected = hashOtp(email, input.purpose, code);
   if (expected !== rec.codeHash) {
-    await db
+    const updatedWrong = await db
       .update(schema.emailOtpCodes)
-      .set({ attempts: rec.attempts + 1 })
-      .where(eq(schema.emailOtpCodes.id, rec.id));
+      .set({
+        attempts: sql`${schema.emailOtpCodes.attempts} + 1`,
+        consumedAt: sql`CASE WHEN ${schema.emailOtpCodes.attempts} + 1 >= ${MAX_VERIFY_ATTEMPTS} THEN NOW() ELSE ${schema.emailOtpCodes.consumedAt} END`,
+      })
+      .where(
+        and(
+          eq(schema.emailOtpCodes.id, rec.id),
+          isNull(schema.emailOtpCodes.consumedAt),
+          lt(schema.emailOtpCodes.attempts, MAX_VERIFY_ATTEMPTS),
+        ),
+      )
+      .returning({ attempts: schema.emailOtpCodes.attempts });
+    if (updatedWrong.length === 0) {
+      return { ok: false, error: "Terlalu banyak percobaan salah atau OTP sudah tidak berlaku. Silakan minta kode baru." };
+    }
     return { ok: false, error: "Kode OTP salah. Periksa kembali email Anda." };
   }
 
-  await db.update(schema.emailOtpCodes).set({ consumedAt: new Date() }).where(eq(schema.emailOtpCodes.id, rec.id));
+  const consumed = await db
+    .update(schema.emailOtpCodes)
+    .set({ consumedAt: new Date() })
+    .where(
+      and(
+        eq(schema.emailOtpCodes.id, rec.id),
+        isNull(schema.emailOtpCodes.consumedAt),
+        lt(schema.emailOtpCodes.attempts, MAX_VERIFY_ATTEMPTS),
+      ),
+    )
+    .returning({ id: schema.emailOtpCodes.id });
+
+  if (consumed.length === 0) {
+    return { ok: false, error: "Kode OTP sudah digunakan atau melebihi batas percobaan. Silakan minta kode baru." };
+  }
   return { ok: true };
 }

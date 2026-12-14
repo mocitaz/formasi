@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { CompareDock } from "./CompareDock";
+import { CpnsChatWidget } from "./CpnsChatWidget";
 
 /**
  * Membungkus chrome publik (Header, Footer, CompareDock).
@@ -23,11 +24,24 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/checkout/") ||
     pathname.startsWith("/tryout/");
 
+  const hideChatWidget =
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/tryout/") ||
+    pathname.startsWith("/checkout/") ||
+    pathname === "/masuk" ||
+    pathname === "/daftar" ||
+    pathname === "/lupa-password" ||
+    pathname === "/maintenance" ||
+    pathname.startsWith("/error/");
+
   if (isStandaloneWorkspace) {
     return (
-      <main id="konten" className="min-h-dvh flex-1">
-        {children}
-      </main>
+      <>
+        <main id="konten" className="min-h-dvh flex-1">
+          {children}
+        </main>
+        {!hideChatWidget && <CpnsChatWidget />}
+      </>
     );
   }
 
@@ -39,6 +53,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       </main>
       <Footer />
       <CompareDock />
+      <CpnsChatWidget />
     </>
   );
 }

@@ -7,22 +7,20 @@ import {
   normalizeReferrer,
   recordPageView,
 } from "@/lib/analytics/store";
+import { checkRateLimit, clientIp } from "@/lib/cache/store";
 
 export const dynamic = "force-dynamic";
-
-function extractClientIp(request: Request): string {
-  const xff = request.headers.get("x-forwarded-for");
-  if (xff) {
-    const first = xff.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return request.headers.get("x-real-ip")?.trim() || "0.0.0.0";
-}
 
 export async function POST(request: Request) {
   try {
     const ua = request.headers.get("user-agent") ?? "";
     if (isBotUserAgent(ua)) {
+      return new NextResponse(null, { status: 204 });
+    }
+
+    const ip = clientIp(request);
+    const rl = checkRateLimit(`analytics:pv:${ip}`, 120, 60);
+    if (!rl.allowed) {
       return new NextResponse(null, { status: 204 });
     }
 
@@ -40,7 +38,6 @@ export async function POST(request: Request) {
       return new NextResponse(null, { status: 204 });
     }
 
-    const ip = extractClientIp(request);
     const visitorHash = computeVisitorHash(ip, ua);
     const host = request.headers.get("host")?.split(":")[0] ?? undefined;
     const referrer = normalizeReferrer(typeof body.referrer === "string" ? body.referrer : null, host);

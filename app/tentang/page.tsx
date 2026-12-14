@@ -26,8 +26,8 @@ export const metadata: Metadata = {
 const HIGHLIGHTS = [
   { value: "28.683+", label: "Data Formasi 2026", sub: "Tersinkronisasi berkala" },
   { value: "23", label: "Edaran Instansi", sub: "Rangkuman + PDF asli" },
-  { value: "1.150+", label: "Bank Soal CAT", sub: "TWK, TIU, TKP & SKB" },
-  { value: "16", label: "Paket Tryout", sub: "Standar 110 soal / 100 mnt" },
+  { value: "1.270+", label: "Bank Soal CAT", sub: "TWK, TIU, TKP & SKB" },
+  { value: "18", label: "Paket Tryout", sub: "Standar 110 soal / 100 mnt" },
 ];
 
 const PILLARS = [

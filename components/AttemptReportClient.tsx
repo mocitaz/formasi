@@ -51,7 +51,7 @@ function fmtClock(sec: number) {
 
 const TIER_SHORT: Record<string, string> = {
   FREE: "Starter",
-  ECERAN: "Tryout Akbar",
+  ECERAN: "Tiket Tryout Nasional",
   SKD_INTENSIF: "SKD Intensif",
   ALL_ACCESS: "All-Access",
 };

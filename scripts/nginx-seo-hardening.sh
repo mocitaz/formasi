@@ -45,13 +45,24 @@ server {
     gzip_min_length 256;
     gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml;
 
-    # Browser caching jangka panjang untuk aset statis Next.js & media
-    location ~* ^/(_next/static|images|brand|hero|logo)/ {
+    # Browser caching 1 tahun KHUSUS chunk Next.js ber-hash (tanpa 'always' agar 404/502 tidak di-cache)
+    location ^~ /_next/static/ {
         proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
-        expires 365d;
-        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # Caching 24 jam untuk media/logo non-hashed (tanpa immutable & tanpa 'always')
+    location ~* ^/(images|brand|hero|logo)/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Cache-Control "public, max-age=86400, stale-while-revalidate=604800";
     }
 
     location / {

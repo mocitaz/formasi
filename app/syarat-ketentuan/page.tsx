@@ -48,7 +48,7 @@ const SECTIONS = [
     id: "pembelian-paket",
     title: "Paket Berbayar, Pembayaran & Kebijakan Pengembalian Dana",
     paragraphs: [
-      "Portal CPNS menawarkan paket akses berbayar (seperti Eceran Tryout Akbar, SKD Intensif, dan All-Access) yang bersifat sekali bayar tanpa perpanjangan otomatis (no auto-debit).",
+      "Portal CPNS menawarkan paket akses berbayar (seperti Tiket Tryout Nasional, SKD Intensif, dan All-Access CASN) yang bersifat sekali bayar tanpa perpanjangan otomatis (no auto-debit).",
     ],
     bullets: [
       "Harga paket ditampilkan secara transparan dalam mata uang Rupiah (IDR) sebelum pengguna melakukan pembayaran melalui metode yang tersedia (QRIS, Virtual Account, atau E-Wallet).",

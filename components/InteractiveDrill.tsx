@@ -15,10 +15,14 @@ export type DailyStreakData = {
   dailyGoal: number;
 };
 
+function wibDateKey(date: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(date);
+}
+
 export function recordDailyPractice(count = 1, storageScope = "guest"): DailyStreakData {
   const key = `${STREAK_KEY_PREFIX}:${storageScope}`;
-  const today = new Date().toISOString().slice(0, 10);
-  const yesterday = new Date(Date.now() - 86400_000).toISOString().slice(0, 10);
+  const today = wibDateKey(new Date());
+  const yesterday = wibDateKey(new Date(Date.now() - 86400_000));
   let data: DailyStreakData = { lastDate: today, streakDays: 1, todayAnswered: 0, dailyGoal: 10 };
   try {
     const raw = localStorage.getItem(key);

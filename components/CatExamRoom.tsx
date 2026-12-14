@@ -295,8 +295,14 @@ export function CatExamRoom({
     }
   }, [draftKey]);
 
-  // Auto-save ke localStorage selama ujian
-  useEffect(() => {
+  // Simpan referensi terbaru agar timer & auto-save tidak bongkar-pasang tiap detik
+  const answersRef = useRef(answers);
+  answersRef.current = answers;
+  const currentQRef = useRef(currentQ);
+  currentQRef.current = currentQ;
+
+  // Auto-save ke localStorage selama ujian (tiap 5 detik + saat pindah soal/flag/tutup tab)
+  const persistDraft = useCallback(() => {
     if (phase !== "exam") return;
     const draft: SavedDraft = {
       mode,
@@ -306,7 +312,7 @@ export function CatExamRoom({
       startedAt: startedAtRef.current,
       durationSecTotal: totalDurationSec,
       currentIdx,
-      answers,
+      answers: answersRef.current,
       flagged: [...flagged],
       crossed,
     };
@@ -315,7 +321,18 @@ export function CatExamRoom({
     } catch {
       /* abaikan */
     }
-  }, [phase, mode, jalur, userName, instansiSlug, totalDurationSec, currentIdx, answers, flagged, crossed, draftKey]);
+  }, [phase, mode, jalur, userName, instansiSlug, totalDurationSec, currentIdx, flagged, crossed, draftKey]);
+
+  useEffect(() => {
+    if (phase !== "exam") return;
+    persistDraft();
+    const interval = window.setInterval(persistDraft, 5000);
+    window.addEventListener("beforeunload", persistDraft);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("beforeunload", persistDraft);
+    };
+  }, [phase, persistDraft]);
 
   const handleSubmit = useCallback(async () => {
     if (submitting) return;
@@ -333,7 +350,7 @@ export function CatExamRoom({
           instansiSlug: inst?.slug ?? null,
           instansiNama: inst?.nama ?? null,
           jalurKebutuhan: jalur,
-          answers,
+          answers: answersRef.current,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -365,7 +382,10 @@ export function CatExamRoom({
     } finally {
       setSubmitting(false);
     }
-  }, [submitting, instansiOptions, instansiSlug, pkg.slug, jalur, answers, draftKey, storageScope]);
+  }, [submitting, instansiOptions, instansiSlug, pkg.slug, jalur, draftKey, storageScope]);
+
+  const handleSubmitRef = useRef(handleSubmit);
+  handleSubmitRef.current = handleSubmit;
 
   // Sinkronisasi status Mode Layar Penuh (Fullscreen)
   useEffect(() => {
@@ -453,7 +473,7 @@ export function CatExamRoom({
     };
   }, [phase]);
 
-  // Countdown timer & per-question pace tracker
+  // Countdown timer & per-question pace tracker (stabil tanpa recreate tiap detik)
   useEffect(() => {
     if (phase !== "exam") return;
     const t = setInterval(() => {
@@ -461,16 +481,17 @@ export function CatExamRoom({
       const rem = Math.max(0, totalDurationSec - elapsed);
       setRemainingSec(rem);
       setQuestionElapsedSec((s) => s + 1);
-      if (currentQ && rem > 0) {
+      const activeQ = currentQRef.current;
+      if (activeQ && rem > 0) {
         setAnswers((prev) => {
-          const cur = prev[currentQ.id] ?? { selected: null, timeSpentSec: 0 };
-          return { ...prev, [currentQ.id]: { ...cur, timeSpentSec: cur.timeSpentSec + 1 } };
+          const cur = prev[activeQ.id] ?? { selected: null, timeSpentSec: 0 };
+          return { ...prev, [activeQ.id]: { ...cur, timeSpentSec: cur.timeSpentSec + 1 } };
         });
       }
-      if (rem === 0 && Date.now() >= nextAutoSubmitRef.current) void handleSubmit();
+      if (rem === 0 && Date.now() >= nextAutoSubmitRef.current) void handleSubmitRef.current();
     }, 1000);
     return () => clearInterval(t);
-  }, [phase, totalDurationSec, currentQ, handleSubmit]);
+  }, [phase, totalDurationSec]);
 
   // Reset pace timer saat pindah soal
   useEffect(() => {

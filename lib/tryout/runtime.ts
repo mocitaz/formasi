@@ -154,7 +154,7 @@ export function seedRuntime(): RuntimeStore {
       vouchers: [],
       announcement: {
         id: "ann-1",
-        title: "Tryout Akbar Nasional SKD 2026 #1",
+        title: "Tryout Nasional SKD 2026 #1",
         message: "Simulasi CAT 110 soal (100 menit) sesuai standar BKN tersedia. Ukur skor TWK, TIU, TKP & evaluasi pembahasannya sekarang.",
         ctaLabel: "Lihat Jadwal Tryout",
         ctaHref: "/tryout",
@@ -371,8 +371,8 @@ export function seedRuntime(): RuntimeStore {
     ],
     announcement: {
       id: "ann-1",
-      title: "Tryout Akbar Nasional SKD 2026 #1",
-      message: "Pendaftaran Tryout Akbar serentak dibuka! Ukur peringkatmu dengan simulasi Tie-Breaker & estimasi Zona Aman Top 3× kuota.",
+      title: "Tryout Nasional SKD 2026 #1",
+      message: "Pendaftaran Tryout Nasional serentak dibuka! Ukur peringkatmu dengan simulasi Tie-Breaker & estimasi Zona Aman Top 3× kuota.",
       ctaLabel: "Lihat Jadwal Tryout",
       ctaHref: "/tryout",
       isActive: true,

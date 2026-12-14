@@ -12,7 +12,7 @@ import { findExamSession, findUserAttemptForPackage } from "@/lib/tryout/attempt
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages, type BankQuestion, type TryoutPackage } from "@/lib/tryout/taxonomy";
 
-const TIER_LABEL = { FREE: "Gratis", ECERAN: "Eceran", SKD_INTENSIF: "SKD Intensif", ALL_ACCESS: "All-Access" } as const;
+const TIER_LABEL = { FREE: "Gratis", ECERAN: "Tiket Tryout Nasional", SKD_INTENSIF: "SKD Intensif", ALL_ACCESS: "All-Access" } as const;
 
 export const dynamic = "force-dynamic";
 
@@ -59,8 +59,13 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
 
   // Paywall enforcement untuk paket berbayar
   if (!existingAttempt && !session && !canAccess(pkg)) {
+    const unlocksPackage = (tier: string) => {
+      if (pkg.examType === "SKB") return tier === "ALL_ACCESS";
+      if (pkg.isScheduled) return tier === "ECERAN" || tier === "SKD_INTENSIF" || tier === "ALL_ACCESS";
+      return tier === "SKD_INTENSIF" || tier === "ALL_ACCESS";
+    };
     const activeProducts = [...store.products]
-      .filter((p) => p.isActive)
+      .filter((p) => p.isActive && unlocksPackage(p.tier))
       .sort((a, b) => a.priceIdr - b.priceIdr);
     const totalSoal = pkg.questionIds.length || (pkg.examType === "SKD" ? 110 : 100);
     const tipeLabel =
@@ -98,7 +103,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                   <span>Akses Paket Premium</span>
                   <span aria-hidden className="text-slate-300">·</span>
                   <span className="text-slate-500">
-                    {pkg.isScheduled ? "Tryout Akbar" : pkg.examType}
+                    {pkg.isScheduled ? "Tryout Nasional" : pkg.examType}
                   </span>
                 </div>
 

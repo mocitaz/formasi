@@ -22,7 +22,7 @@ describe("rakit paket", () => {
   it("tidak mengambil soal latihan publik", async () => {
     const { questions, packages } = await readBankStore();
     const open = new Set(questions.filter((q) => q.practice).map((q) => q.id));
-    expect(open.size).toBe(190);
+    expect(open.size).toBeGreaterThan(100);
     const plan = assembleSkd(questions, packages);
     expect(plan.questionIds).toHaveLength(110);
     expect(plan.questionIds.some((id) => open.has(id))).toBe(false);

@@ -368,6 +368,13 @@ export function verifyBorderPayWebhookSignature(rawBody: string, signatureHeader
   return timingSafeEquals(signatureHeader.trim().toLowerCase(), computed.toLowerCase());
 }
 
+/** Verifikasi constant-time header `x-callback-token` untuk webhook Xendit. */
+export function verifyXenditCallbackToken(headerToken: string | null): boolean {
+  const expected = process.env.XENDIT_CALLBACK_TOKEN?.trim();
+  if (!expected || !headerToken) return false;
+  return timingSafeEquals(headerToken.trim(), expected);
+}
+
 /**
  * Adapter pembayaran modular (kompatibel lintas provider).
  */

@@ -31,14 +31,19 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
       {
-        // Browser caching jangka panjang untuk aset statis gambar & ikon
+        // Browser caching untuk media/logo non-hashed (24 jam + SWR, tanpa immutable agar update langsung terbaca)
         source: "/(images|brand|hero|logo)/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
+      {
+        // Rute privat/terautentikasi tidak boleh di-cache oleh proxy/CDN publik
+        source: "/(dashboard|admin|checkout|masuk|daftar|lupa-password|tersimpan)(/.*)?",
+        headers: [{ key: "Cache-Control", value: "private, no-store, max-age=0" }],
       },
       {
         // Biarkan Next.js ISR meng-cache di VPS, tapi cegah CDN/edge (DNSCloud) menahan HTML lama
         // yang menunjuk ke hash CSS/JS build sebelumnya (penyebab 404 setelah deploy).
-        source: "/((?!_next/static|_next/image|logo|images|brand|hero|api|data|terbaru/feed\\.xml|icon\\.svg|favicon\\.ico|llms\\.txt).*)",
+        source: "/((?!_next/static|_next/image|logo|images|brand|hero|api|data|terbaru/feed\\.xml|icon\\.svg|favicon\\.ico|llms\\.txt|sitemap\\.xml|sitemaps|dashboard|admin|checkout|masuk|daftar|lupa-password|tersimpan).*)",
         headers: [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=0, must-revalidate" }],
       },
     ];
