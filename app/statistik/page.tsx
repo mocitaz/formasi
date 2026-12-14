@@ -3,9 +3,16 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BarChart3, CheckCircle2, Users, Wallet } from "lucide-react";
 import pelamarJson from "@/data/pelamar.json";
+import pelamarHistoryJson from "@/data/pelamar-history.json";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { PageBanner } from "@/components/PageBanner";
 import { PelamarTable, type PelamarRow } from "@/components/PelamarTable";
+import {
+  PelamarTrenPanel,
+  type TrenInstansiSeries,
+  type TrenPoint,
+  type TrenSnapshotMeta,
+} from "@/components/PelamarTrenPanel";
 import { Reveal } from "@/components/Reveal";
 import { StatistikTabs } from "@/components/StatistikTabs";
 import { Breadcrumbs } from "@/components/ui";
@@ -24,7 +31,12 @@ type PelamarFile = {
   instansi: { nama: string; pelamar: number; submit: number }[];
 };
 
+type PelamarHistoryFile = {
+  snapshots: (PelamarFile & { date: string; shortLabel: string })[];
+};
+
 const PELAMAR_DATA = pelamarJson as PelamarFile;
+const PELAMAR_HISTORY = pelamarHistoryJson as PelamarHistoryFile;
 
 export const metadata: Metadata = {
   title: `Statistik Pelamar, Persaingan, Gaji & Kuota ${SEO_LABEL}`,
@@ -80,6 +92,147 @@ export default async function StatistikPage() {
   const totalKuotaPelamar = pelamarRows.reduce((a, r) => a + r.kuota, 0);
   const submitRate = totalPelamar > 0 ? ((totalSubmit / totalPelamar) * 100).toFixed(1).replace(".", ",") : "0";
   const avgRasio = totalKuotaPelamar > 0 ? (totalPelamar / totalKuotaPelamar).toFixed(1).replace(".", ",") : "–";
+
+  // --- Data Tren & Peringkat Historis ---
+  const trenSnapshots: TrenSnapshotMeta[] = PELAMAR_HISTORY.snapshots.map((snap) => ({
+    date: snap.date,
+    shortLabel: snap.shortLabel,
+    updatedLabel: snap.updatedLabel,
+    totalPelamar: snap.instansi.reduce((s, x) => s + x.pelamar, 0),
+    totalSubmit: snap.instansi.reduce((s, x) => s + x.submit, 0),
+  }));
+
+  const kuotaByName = new Map(
+    pelamarRows.map((row, idx) => [
+      PELAMAR_DATA.instansi[idx]?.nama.trim().toLowerCase() ?? row.nama.trim().toLowerCase(),
+      row.kuota,
+    ])
+  );
+
+  const snapRankMaps = PELAMAR_HISTORY.snapshots.map((snap) => {
+    const byPelamar = [...snap.instansi].sort((a, b) => b.pelamar - a.pelamar);
+    const bySubmit = [...snap.instansi].sort((a, b) => b.submit - a.submit);
+    const bySubmitRate = [...snap.instansi].sort((a, b) => {
+      const ra = a.pelamar > 0 ? a.submit / a.pelamar : 0;
+      const rb = b.pelamar > 0 ? b.submit / b.pelamar : 0;
+      return rb - ra || b.submit - a.submit;
+    });
+    const byKetat = [...snap.instansi].sort((a, b) => {
+      const qa = kuotaByName.get(a.nama.trim().toLowerCase()) ?? 0;
+      const qb = kuotaByName.get(b.nama.trim().toLowerCase()) ?? 0;
+      const ra = qa > 0 ? a.pelamar / qa : -1;
+      const rb = qb > 0 ? b.pelamar / qb : -1;
+      return rb - ra || b.pelamar - a.pelamar;
+    });
+    const byPeluang = [...snap.instansi].sort((a, b) => {
+      const qa = kuotaByName.get(a.nama.trim().toLowerCase()) ?? 0;
+      const qb = kuotaByName.get(b.nama.trim().toLowerCase()) ?? 0;
+      const pa = qa > 0 && a.pelamar > 0 ? Math.min(100, (qa / a.pelamar) * 100) : -1;
+      const pb = qb > 0 && b.pelamar > 0 ? Math.min(100, (qb / b.pelamar) * 100) : -1;
+      return pb - pa || qb - qa;
+    });
+
+    const pRank = new Map(byPelamar.map((x, i) => [x.nama.trim().toLowerCase(), i + 1]));
+    const sRank = new Map(bySubmit.map((x, i) => [x.nama.trim().toLowerCase(), i + 1]));
+    const srRank = new Map(bySubmitRate.map((x, i) => [x.nama.trim().toLowerCase(), i + 1]));
+    const kRank = new Map(byKetat.map((x, i) => [x.nama.trim().toLowerCase(), i + 1]));
+    const plRank = new Map(byPeluang.map((x, i) => [x.nama.trim().toLowerCase(), i + 1]));
+
+    return new Map(
+      snap.instansi.map((item) => {
+        const k = item.nama.trim().toLowerCase();
+        return [
+          k,
+          {
+            pelamar: item.pelamar,
+            submit: item.submit,
+            rank: pRank.get(k) ?? 23,
+            submitRank: sRank.get(k) ?? 23,
+            submitRateRank: srRank.get(k) ?? 23,
+            rasioRank: kRank.get(k) ?? 23,
+            peluangRank: plRank.get(k) ?? 23,
+          },
+        ];
+      })
+    );
+  });
+
+  const trenSeries: TrenInstansiSeries[] = pelamarRows
+    .map((row, idx) => {
+      const rawName = PELAMAR_DATA.instansi[idx]?.nama.trim().toLowerCase() ?? row.nama.trim().toLowerCase();
+      const points: TrenPoint[] = PELAMAR_HISTORY.snapshots.map((snap, sIdx) => {
+        const hit = snapRankMaps[sIdx].get(rawName);
+        if (!hit) {
+          return {
+            date: snap.date,
+            pelamar: null,
+            submit: null,
+            rank: null,
+            submitRank: null,
+            submitRateRank: null,
+            rasioRank: null,
+            peluangRank: null,
+            rasio: null,
+            peluangPct: null,
+            submitPct: null,
+          };
+        }
+        return {
+          date: snap.date,
+          pelamar: hit.pelamar,
+          submit: hit.submit,
+          rank: hit.rank,
+          submitRank: hit.submitRank,
+          submitRateRank: hit.submitRateRank,
+          rasioRank: hit.rasioRank,
+          peluangRank: hit.peluangRank,
+          rasio: row.kuota > 0 ? Number((hit.pelamar / row.kuota).toFixed(1)) : null,
+          peluangPct:
+            row.kuota > 0 && hit.pelamar > 0
+              ? Number(Math.min(100, (row.kuota / hit.pelamar) * 100).toFixed(2))
+              : null,
+          submitPct: hit.pelamar > 0 ? Number(((hit.submit / hit.pelamar) * 100).toFixed(1)) : 0,
+        };
+      });
+
+      const validPts = points.filter((p) => p.pelamar !== null && p.rank !== null);
+      const firstPt = validPts[0];
+      const prevPt = validPts.length >= 2 ? validPts[validPts.length - 2] : firstPt;
+      const lastPt = validPts[validPts.length - 1];
+      const firstRank = firstPt?.rank ?? idx + 1;
+      const latestRank = lastPt?.rank ?? idx + 1;
+      const lastPelamarDelta =
+        lastPt?.pelamar !== null && lastPt?.pelamar !== undefined && prevPt?.pelamar !== null && prevPt?.pelamar !== undefined
+          ? lastPt.pelamar - prevPt.pelamar
+          : 0;
+      const lastPelamarPct =
+        prevPt?.pelamar && prevPt.pelamar > 0 ? (lastPelamarDelta / prevPt.pelamar) * 100 : null;
+      const totalGrowthPct =
+        firstPt?.pelamar && firstPt.pelamar > 0 && lastPt?.pelamar !== null && lastPt?.pelamar !== undefined
+          ? ((lastPt.pelamar - firstPt.pelamar) / firstPt.pelamar) * 100
+          : null;
+
+      return {
+        slug: row.slug,
+        nama: row.nama,
+        singkatan: row.singkatan,
+        logo: row.logo,
+        kuota: row.kuota,
+        hasLiveFormasi: row.hasLiveFormasi,
+        points,
+        latestPelamar: row.pelamar,
+        latestSubmit: row.submit,
+        latestRank,
+        firstRank,
+        rankDelta: firstRank - latestRank,
+        lastPelamarDelta,
+        lastPelamarPct,
+        totalGrowthPct,
+      };
+    })
+    .sort((a, b) => a.latestRank - b.latestRank);
+
+  const trenPanel = <PelamarTrenPanel snapshots={trenSnapshots} series={trenSeries} />;
 
   // --- Data Statistik Gaji & Kuota Nasional ---
   const allGajiMax = ds.list.map((f) => f.gaji.max ?? f.gaji.min).filter((v): v is number => v !== null && v > 0);
@@ -409,7 +562,13 @@ export default async function StatistikPage() {
 
       <div className="container-page space-y-6 pb-24 pt-8">
       <Suspense fallback={<div className="skeleton h-96 w-full rounded-2xl" />}>
-        <StatistikTabs pelamarPanel={pelamarPanel} nasionalPanel={nasionalPanel} pelamarCount={pelamarRows.length} />
+        <StatistikTabs
+          pelamarPanel={pelamarPanel}
+          trenPanel={trenPanel}
+          nasionalPanel={nasionalPanel}
+          pelamarCount={pelamarRows.length}
+          trenCount={trenSnapshots.length}
+        />
       </Suspense>
       </div>
     </div>
