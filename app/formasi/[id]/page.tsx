@@ -70,8 +70,9 @@ function jobPosting(f: Formasi) {
     employmentType: "FULL_TIME",
     identifier: { "@type": "PropertyValue", name: "SSCASN", value: f.id },
     hiringOrganization: {
-      "@type": "GovernmentOrganization",
+      "@type": "Organization",
       name: f.instansi.nama,
+      sameAs: `${SITE_URL}/instansi/${f.instansi.slug}`,
       ...(f.instansi.logo ? { logo: `${SITE_URL}${f.instansi.logo}` } : {}),
     },
     applicantLocationRequirements: { "@type": "Country", name: "Indonesia" },
@@ -79,9 +80,10 @@ function jobPosting(f: Formasi) {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
+        streetAddress: f.lokasi.nama,
+        addressLocality: f.lokasi.tipe === "kabkota" ? f.lokasi.nama : (f.lokasi.provinsi ?? f.lokasi.provinsiList[0] ?? "Jakarta Pusat"),
+        addressRegion: f.lokasi.provinsi ?? f.lokasi.provinsiList[0] ?? "DKI Jakarta",
         addressCountry: "ID",
-        ...(f.lokasi.tipe === "kabkota" ? { addressLocality: f.lokasi.nama } : {}),
-        ...(f.lokasi.provinsi ? { addressRegion: f.lokasi.provinsi } : {}),
       },
     },
     totalJobOpenings: f.jumlah,
