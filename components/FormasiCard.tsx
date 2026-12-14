@@ -46,7 +46,7 @@ export function FormasiCard({ f, highlight, viaJobdesc, inset }: Props) {
         </span>
         <div className="min-w-0">
           <h3 className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors duration-150 group-hover:text-[#DC2626]">
-            <Link href={`/formasi/${f.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+            <Link href={`/formasi/${f.id}`} prefetch={false} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
               {prettyJabatan(f.jabatan)}
             </Link>
           </h3>

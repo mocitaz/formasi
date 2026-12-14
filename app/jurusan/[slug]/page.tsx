@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AlertTriangle, Building2, CheckCircle2, FileCheck2, GraduationCap, Layers, Play, Search, Users } from "lucide-react";
 import { FormasiList } from "@/components/FormasiList";
 import { PageBanner } from "@/components/PageBanner";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { Panel } from "@/components/Panel";
 import { RankList } from "@/components/RankList";
 import { Breadcrumbs } from "@/components/ui";
@@ -68,10 +69,9 @@ function WildcardPage({ jenjang, list }: { jenjang: Jenjang; list: Dataset["list
     <div className="bg-white">
       <PageBanner
         fullBleed
-        hidePortrait
         eyebrow={<Breadcrumbs items={[{ href: "/jurusan", label: "Jurusan" }, { label: `Semua Jurusan ${label}` }]} />}
         title={`Semua Jurusan ${label}.`}
-        desc={`Lulusan ${label} jurusan apa pun dapat melamar ${num(list.length)} formasi di ${num(inst.length)} instansi. Tetap cek syarat khusus tiap formasi.`}
+        desc={`Lulusan ${label} jurusan apa pun dapat melamar ${num(list.length)} formasi di ${num(inst.length)} instansi.`}
         card={{
           icon: <Layers aria-hidden className="size-5" />,
           iconClass: "bg-emerald-500",
@@ -99,17 +99,17 @@ function WildcardPage({ jenjang, list }: { jenjang: Jenjang; list: Dataset["list
           </>
         }
       >
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2">
           <Link
             href={`/cari?jenjang=${encodeURIComponent(jenjang)}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
           >
             <Search aria-hidden className="size-3.5" />
             Cari dengan Filter
           </Link>
           <Link
             href="/tryout"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50"
           >
             <Play aria-hidden className="size-3.5 text-[#DC2626]" />
             Tryout CAT 2026
@@ -133,6 +133,26 @@ function WildcardPage({ jenjang, list }: { jenjang: Jenjang; list: Dataset["list
               />
             </Panel>
           </aside>
+        </div>
+
+        <div className="pt-10">
+          <PageFaq
+            title={`Pertanyaan seputar Formasi Semua Jurusan ${label}`}
+            items={[
+              {
+                q: `Apakah lulusan ${label} dari jurusan apa pun benar-benar bisa melamar daftar ini?`,
+                a: `Ya. Tercatat ${num(list.length)} formasi (${num(kuota)} kuota) di ${num(inst.length)} instansi yang menerima lulusan ${label} lintas jurusan. Tetap periksa syarat khusus seperti batas usia, tinggi badan, atau sertifikat di detail tiap formasi.`,
+              },
+              {
+                q: "Apakah persaingan formasi semua jurusan lebih ketat?",
+                a: "Umumnya jumlah pelamarnya lebih tinggi karena terbuka untuk banyak latar belakang pendidikan. Gunakan menu Statistik untuk melihat rasio pelamar vs kuota tiap instansi sebelum memilih.",
+              },
+              {
+                q: "Apakah saya tetap perlu mengecek formasi khusus prodi saya?",
+                a: "Sangat disarankan. Selain formasi semua jurusan ini, cek juga direktori jurusan untuk melihat formasi yang khusus mencantumkan nama prodi ijazah Anda karena pesaingnya lebih tersegmentasi.",
+              },
+            ] satisfies FaqItem[]}
+          />
         </div>
       </div>
     </div>
@@ -169,11 +189,10 @@ export default async function JurusanPage({ params }: Props) {
     <div className="bg-white">
       <PageBanner
         fullBleed
-        hidePortrait
         eyebrow={<Breadcrumbs items={[{ href: "/jurusan", label: "Jurusan" }, { label: name }]} />}
         title={name}
         desc={`Lulusan ${name} dapat melamar ${num(direct.length)} formasi di ${num(prodi.instansi.length)} instansi${
-          wildcard.length > 0 ? `, plus ${num(wildcard.length)} formasi terbuka semua jurusan ${jl}` : ""
+          wildcard.length > 0 ? `, plus ${num(wildcard.length)} formasi semua jurusan ${jl}` : ""
         }.`}
         card={{
           icon: <GraduationCap aria-hidden className="size-5" />,
@@ -202,17 +221,17 @@ export default async function JurusanPage({ params }: Props) {
           </>
         }
       >
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           <Link
             href={`/cari?jurusan=${prodi.slug}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
           >
             <Search aria-hidden className="size-3.5" />
             Cari dengan Filter
           </Link>
           <Link
             href="/tryout"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50"
           >
             <Play aria-hidden className="size-3.5 text-[#DC2626]" />
             Tryout CAT 2026
@@ -354,6 +373,28 @@ export default async function JurusanPage({ params }: Props) {
               </section>
             )}
           </aside>
+        </div>
+
+        <div className="pt-6">
+          <PageFaq
+            title={`Pertanyaan seputar Formasi ${name}`}
+            items={[
+              {
+                q: `Berapa banyak formasi CPNS 2026 untuk lulusan ${name}?`,
+                a: `Tercatat ${num(direct.length)} formasi langsung (${num(kuota)} kuota) di ${num(prodi.instansi.length)} instansi yang mencantumkan ${name} secara eksplisit${
+                  wildcard.length > 0 ? `, ditambah ${num(wildcard.length)} formasi terbuka semua jurusan ${jl}` : ""
+                }.`,
+              },
+              {
+                q: "Apakah jurusan dengan nama sedikit berbeda tetap bisa melamar?",
+                a: "Sangat disarankan hanya melamar formasi yang nomenklatur prodi-nya sama persis dengan ijazah Anda, kecuali instansi secara tertulis menyatakan penyetaraan pada surat edaran resminya.",
+              },
+              {
+                q: "Bagaimana langkah terbaik memilih formasi dari daftar ini?",
+                a: "Bandingkan kuota per lokasi, cek syarat khusus (batas usia, IPK, akreditasi, atau sertifikat bahasa), lalu pantau rasio persaingan pelamar instansi tersebut di menu Statistik.",
+              },
+            ] satisfies FaqItem[]}
+          />
         </div>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { InstansiLogo } from "@/components/InstansiLogo";
 import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { ArrowUpRight, Building2, Clock, RefreshCw } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { Breadcrumbs } from "@/components/ui";
 import { getDataset, sumKuota } from "@/lib/data";
 import { gajiRange, num } from "@/lib/format";
@@ -41,7 +42,6 @@ export default async function InstansiDirectoryPage() {
     <div className="bg-white">
       <PageBanner
         fullBleed
-        hidePortrait
         eyebrow={<Breadcrumbs items={[{ label: "Instansi" }]} />}
         title={`${num(released)} Instansi Aktif 2026.`}
         desc={`Dari ${TOTAL_INSTANSI_TARGET} instansi target, lengkap dengan kuota, jabatan, kisaran gaji, dan portal resmi.`}
@@ -90,7 +90,7 @@ export default async function InstansiDirectoryPage() {
         </div>
       </PageBanner>
 
-      <div className="container-page space-y-6 pb-24 pt-6">
+      <div className="container-page space-y-10 pb-20 pt-8">
         <FormasiHubTabs active="instansi" />
       {/* Daftar instansi aktif */}
       <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
@@ -113,7 +113,7 @@ export default async function InstansiDirectoryPage() {
                 key={inst.slug}
                 className="group relative grid grid-cols-[1fr_auto] items-center gap-x-4 border-b border-[#F5F5F7] px-4 py-3.5 transition-colors last:border-b-0 hover:bg-[#FAFAFB] sm:px-5 lg:grid-cols-[1fr_72px_72px_150px_110px_64px]"
               >
-                <Link href={`/instansi/${inst.slug}`} className="flex min-w-0 items-center gap-3.5 after:absolute after:inset-0 after:content-['']">
+                <Link href={`/instansi/${inst.slug}`} prefetch={false} className="flex min-w-0 items-center gap-3.5 after:absolute after:inset-0 after:content-['']">
                   <span className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7] transition-transform duration-300 group-hover:scale-105">
                     <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={30} />
                     {i < 3 && (
@@ -185,6 +185,29 @@ export default async function InstansiDirectoryPage() {
           </ul>
         </section>
       )}
+
+      <PageFaq
+        title="Pertanyaan seputar Daftar Instansi CPNS 2026"
+        subtitle="Informasi rilis formasi, kuota, dan portal resmi kementerian/lembaga."
+        items={[
+          {
+            q: "Kenapa beberapa instansi belum tampil atau masih berstatus menunggu update BKN?",
+            a: "Setiap kementerian dan lembaga merilis pengumuman formasi secara bertahap di sistem SSCASN BKN. Begitu data resmi instansi tayang di API SSCASN, halaman ini memperbaruinya otomatis dalam 1 jam.",
+          },
+          {
+            q: "Apakah saya bisa melamar lebih dari satu instansi pada CPNS 2026?",
+            a: "Tidak. Setiap pelamar hanya diperbolehkan memilih 1 instansi dan 1 formasi jabatan pada 1 periode seleksi CASN di portal sscasn.bkn.go.id.",
+          },
+          {
+            q: "Bagaimana cara membandingkan persaingan antar instansi?",
+            a: "Gunakan menu Statistik untuk melihat jumlah pelamar terbaru BKN, rasio pelamar dibanding kuota (ketat vs longgar), serta tren pergerakan peringkat tiap instansi.",
+          },
+          {
+            q: "Dari mana kisaran gaji di tabel instansi berasal?",
+            a: "Kisaran gaji minimum dan maksimum diambil langsung dari data resmi formasi yang diinput masing-masing instansi di portal SSCASN BKN.",
+          },
+        ] satisfies FaqItem[]}
+      />
       </div>
     </div>
   );

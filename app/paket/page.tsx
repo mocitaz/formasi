@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, CreditCard, HelpCircle, Play, ShieldCheck } from "lucide-react";
-import { PageBanner } from "@/components/PageBanner";
-import { Breadcrumbs } from "@/components/ui";
+import { ArrowRight, Check, Lock, ShieldCheck, Zap } from "lucide-react";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
+import { PaymentBrandLogo } from "@/components/PaymentLogos";
 import { num } from "@/lib/format";
 import { SEO_LABEL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
@@ -15,6 +15,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/paket" },
 };
 
+const TIER_SUBTITLE: Record<string, string> = {
+  ECERAN: "Pas untuk uji kesiapan di satu sesi Tryout Nasional.",
+  SKD_INTENSIF: "Pilihan utama untuk menembus ambang batas & Top 3× kuota.",
+  ALL_ACCESS: "Persiapan lengkap dari tahap SKD hingga SKB spesialis.",
+};
+
 const TIER_FEATURES: Record<string, string[]> = {
   ECERAN: [
     "1× Tiket Tryout Nasional SKD (110 Soal · 100 Menit)",
@@ -23,218 +29,285 @@ const TIER_FEATURES: Record<string, string[]> = {
     "Rapor permanen & Kartu Skor formal PNG",
   ],
   SKD_INTENSIF: [
-    "Semua 8 Tryout SKD Full CAT (termasuk 3× Tryout Nasional) + 1 Diagnostik",
+    "Semua 8 Tryout SKD Full CAT + 1 Diagnostik",
     "Mini-Drill & Buku Salah tanpa batas",
     "Prediktor Zona Aman Top 3× kuota BKN",
     "Radar Kelemahan & Analitik Waktu per Butir",
   ],
   ALL_ACCESS: [
-    "Seluruh fitur paket SKD Intensif (8 Tryout SKD Full CAT)",
-    "8 Tryout SKB Spesialis per Rumpun (Hukum, Keuangan, Statistika, TI/Siber, Kehutanan, Imigrasi, Kesehatan, Pendidikan)",
-    "Checklist SKB Non-CAT & Kalkulator Nilai Akhir 40/60",
-    "Masa aktif 1 tahun penuh (365 hari)",
+    "Seluruh fitur paket SKD Intensif (8 Tryout SKD)",
+    "8 Tryout SKB Spesialis lintas rumpun jabatan",
+    "Checklist SKB Non-CAT & Kalkulator 40/60",
+    "Masa aktif penuh 1 tahun (365 hari)",
   ],
 };
+
+const SHOWCASE_CHANNELS = [
+  "QRIS",
+  "VA_BCA",
+  "VA_MANDIRI",
+  "VA_BRI",
+  "VA_BNI",
+  "VA_BSI",
+  "VA_PERMATA",
+  "EWALLET_GOPAY",
+  "EWALLET_DANA",
+  "EWALLET_OVO",
+  "EWALLET_SHOPEEPAY",
+];
+
+const PAKET_FAQS: FaqItem[] = [
+  {
+    q: "Apakah paket di Portal CPNS memakai sistem langganan atau sekali bayar?",
+    a: "Semua paket di Portal CPNS bersifat sekali bayar tanpa auto-debit dan tanpa perpanjangan otomatis. Anda hanya membayar satu kali sesuai masa aktif paket yang dipilih.",
+  },
+  {
+    q: "Seberapa cepat paket aktif setelah saya menyelesaikan pembayaran?",
+    a: "Akses paket aktif secara otomatis dalam hitungan detik setelah pembayaran melalui QRIS, Virtual Account, atau Dompet Digital terverifikasi oleh sistem.",
+  },
+  {
+    q: "Apa perbedaan utama SKD Intensif dan All-Access CASN?",
+    a: "SKD Intensif fokus penuh pada persiapan Seleksi Kompetensi Dasar (8 Tryout SKD Full CAT + analitik lengkap selama 180 hari). All-Access CASN mencakup seluruh fitur SKD Intensif ditambah 8 Tryout SKB Spesialis per rumpun jabatan dengan masa aktif 365 hari.",
+  },
+  {
+    q: "Bagaimana cara menggunakan kode promo atau voucher diskon?",
+    a: "Klik paket yang diinginkan untuk masuk ke halaman checkout, lalu buka kolom Kode Promo / Voucher di sisi kiri untuk memasukkan kode dan melihat potongan harga secara langsung.",
+  },
+  {
+    q: "Apakah saya harus bayar dulu sebelum bisa mencoba fitur Portal CPNS?",
+    a: "Tidak. Dengan paket Starter (Rp0), Anda sudah bisa mencari 28.000+ formasi SSCASN, memantau statistik pelamar BKN, mencoba Tryout SKD & SKB gratis, serta memakai Mini-Drill tanpa syarat share ke grup.",
+  },
+];
 
 export default async function PaketPage() {
   const store = await readBankStore();
   const activeProducts = store.products.filter((p) => p.isActive);
-  const enabledMethods = store.paymentMethods.filter((m) => m.enabled);
+  const enabledCodes = new Set(store.paymentMethods.filter((m) => m.enabled).map((m) => m.code));
+  const visibleChannels = SHOWCASE_CHANNELS.filter((c) => enabledCodes.size === 0 || enabledCodes.has(c));
 
   return (
     <div className="bg-white">
-      {/* 1. BANNER FULL-BLEED SELARAS LANDING PAGE */}
-      <PageBanner
-        fullBleed
-        hidePortrait
-        eyebrow={<Breadcrumbs items={[{ label: "Paket Belajar" }]} />}
-        title="Paket Belajar 2026."
-        desc="Sekali bayar tanpa langganan ribet. Aktivasi otomatis via QRIS, Virtual Account, atau E-Wallet."
-        card={{
-          icon: <CreditCard aria-hidden className="size-5" />,
-          iconClass: "bg-emerald-500",
-          title: "Aktivasi Instan",
-          tag: "QRIS · VA · E-Wallet",
-          tagClass: "text-emerald-700",
-          foot: [
-            <>Sekali bayar</>,
-            <>Tanpa auto-debit</>,
-          ],
-        }}
-        card2={{
-          icon: <ShieldCheck aria-hidden className="size-4" />,
-          iconClass: "bg-ink",
-          title: "100% Transparan",
-          tag: "Tanpa biaya tersembunyi",
-          tagClass: "text-emerald-700",
-        }}
-      >
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link
-            href="/tryout"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
-          >
-            <Play aria-hidden className="size-3.5 fill-current" />
-            Coba Gratis Dulu
-          </Link>
-          <Link
-            href="/faq"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
-          >
-            <HelpCircle aria-hidden className="size-3.5 text-muted" />
-            FAQ Pembayaran
-          </Link>
-        </div>
-      </PageBanner>
+      <div className="container-page pb-24 pt-12 sm:pt-16 lg:pt-20">
+        {/* 1. CENTERED SAAS PRICING HEADER (NO BANNER) */}
+        <header className="mx-auto max-w-2xl text-center">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink/70">
+            Paket Belajar CPNS 2026
+          </p>
+          <h1 className="mt-3 text-[32px] font-bold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[42px]">
+            Pilih paket sesuai targetmu.
+          </h1>
+          <p className="mx-auto mt-3.5 max-w-xl text-[14.5px] leading-relaxed text-slate-500 sm:text-[15.5px]">
+            Sekali bayar tanpa langganan ribet. Akses langsung terbuka otomatis setelah pembayaran via QRIS, Virtual
+            Account, atau Dompet Digital.
+          </p>
+        </header>
 
-      <div className="container-page space-y-8 pb-24 pt-8">
-      {/* 2. PILIHAN PAKET (4 Kolom Clean White) */}
-      <section>
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 px-0.5">
-          <div>
-            <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-ink">Pilih Paket Sesuai Targetmu</h2>
-            <p className="mt-0.5 text-[12.5px] text-muted">Mulai gratis, upgrade kapan saja saat siap simulasi penuh.</p>
-          </div>
-          <span className="text-[12px] text-muted">Gunakan kode promo di halaman checkout</span>
-        </div>
+        {/* 2. PRICING GRID (4 KOLOM CLEAN SAAS) */}
+        <section className="mt-12 sm:mt-14" aria-label="Daftar paket belajar">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {/* Starter Gratis */}
+            <article className="flex flex-col rounded-[26px] border border-[#E5E7EB] bg-white p-5 transition-colors hover:border-slate-300">
+              <div className="px-1 pt-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-[16px] font-bold tracking-[-0.02em] text-ink">Starter</h2>
+                  <span className="text-[11.5px] font-semibold text-emerald-700">Gratis</span>
+                </div>
+                <p className="mt-1.5 min-h-[36px] text-[12.5px] leading-snug text-slate-500">
+                  Coba langsung formasi, statistik BKN, dan simulasi dasar.
+                </p>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {/* Starter Gratis */}
-          <article className="flex flex-col justify-between rounded-[24px] border border-[#EDEDF0] bg-white p-6 transition-colors hover:border-[#D8D8DF]">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Starter</h3>
-                <span className="rounded-lg bg-[#F5F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-muted">
-                  Gratis
-                </span>
-              </div>
-
-              <div className="mt-4">
-                <span className="text-[30px] font-semibold leading-none tracking-[-0.04em] text-ink tabular-nums">
-                  Rp0
-                </span>
-                <p className="mt-1.5 text-[12px] text-muted">Selamanya · Tanpa share WA</p>
-              </div>
-
-              <ul className="mt-5 space-y-2.5 border-t border-[#F0F0F3] pt-4 text-[13px] text-ink/90">
-                {[
-                  "Tryout SKD & SKB Diagnostik gratis",
-                  "Mini-Drill & Buku Salah",
-                  "Cari Formasi & Statistik BKN penuh",
-                  "Target Formasi di Dashboard",
-                ].map((f) => (
-                  <li key={f} className="flex items-start gap-2">
-                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-600" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <Link
-              href="/tryout"
-              className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-xl bg-[#F5F5F7] text-[13px] font-semibold text-ink transition-colors hover:bg-[#EDEDF0]"
-            >
-              Mulai Gratis
-            </Link>
-          </article>
-
-          {/* Paket Berbayar */}
-          {activeProducts.map((p) => {
-            const highlight = p.tier === "SKD_INTENSIF";
-            const features = TIER_FEATURES[p.tier] ?? [p.description];
-            const savePct =
-              p.strikePriceIdr && p.strikePriceIdr > p.priceIdr
-                ? Math.round(((p.strikePriceIdr - p.priceIdr) / p.strikePriceIdr) * 100)
-                : 0;
-
-            return (
-              <article
-                key={p.id}
-                className={`flex flex-col justify-between rounded-[24px] bg-white p-6 transition-all duration-200 ${
-                  highlight
-                    ? "border border-[#DC2626] ring-1 ring-[#DC2626]/15"
-                    : "border border-[#EDEDF0] hover:border-[#D8D8DF]"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">{p.name}</h3>
-                    <span
-                      className={`rounded-lg px-2.5 py-0.5 text-[11px] font-semibold ${
-                        highlight ? "bg-red-50 text-[#DC2626]" : "bg-[#F5F5F7] text-muted"
-                      }`}
-                    >
-                      {highlight ? "Populer" : `${p.durationDays} hari`}
+                <div className="mt-5">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-[34px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
+                      Rp0
                     </span>
+                    <span className="text-[12px] font-medium text-slate-400">/ selamanya</span>
                   </div>
-
-                  <div className="mt-4">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-[30px] font-semibold leading-none tracking-[-0.04em] text-ink tabular-nums">
-                        Rp{num(p.priceIdr)}
-                      </span>
-                      {savePct > 0 && (
-                        <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10.5px] font-bold text-emerald-700">
-                          -{savePct}%
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1.5 text-[12px] text-muted tabular-nums">
-                      {p.strikePriceIdr && p.strikePriceIdr > p.priceIdr ? (
-                        <>
-                          <span className="line-through">Rp{num(p.strikePriceIdr)}</span> ·{" "}
-                        </>
-                      ) : null}
-                      Aktif {p.durationDays} hari
-                    </p>
-                  </div>
-
-                  <ul className="mt-5 space-y-2.5 border-t border-[#F0F0F3] pt-4 text-[13px] text-ink/90">
-                    {features.map((f) => (
-                      <li key={f} className="flex items-start gap-2">
-                        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-600" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="mt-1.5 text-[11.5px] text-slate-400">Tanpa syarat share WA</p>
                 </div>
 
                 <Link
-                  href={`/checkout/${p.slug}`}
-                  className={`mt-6 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl text-[13px] font-semibold transition-colors ${
+                  href="/tryout"
+                  className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                >
+                  Mulai Gratis
+                </Link>
+              </div>
+
+              <div className="mt-5 flex-1 rounded-[18px] bg-[#F7F9FC] p-4">
+                <ul className="space-y-2.5 text-[12.5px] leading-snug text-slate-700">
+                  {[
+                    "Tryout SKD & SKB Diagnostik gratis",
+                    "Mini-Drill harian & Buku Salah",
+                    "Cari 28.000+ formasi & statistik BKN",
+                    "Simpan target formasi di Dashboard",
+                  ].map((f) => (
+                    <li key={f} className="flex items-start gap-2.5">
+                      <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-ink" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+
+            {/* Paket Berbayar */}
+            {activeProducts.map((p) => {
+              const highlight = p.tier === "SKD_INTENSIF";
+              const features = TIER_FEATURES[p.tier] ?? [p.description];
+              const subtitle = TIER_SUBTITLE[p.tier] ?? p.description;
+              const savePct =
+                p.strikePriceIdr && p.strikePriceIdr > p.priceIdr
+                  ? Math.round(((p.strikePriceIdr - p.priceIdr) / p.strikePriceIdr) * 100)
+                  : 0;
+
+              return (
+                <article
+                  key={p.id}
+                  className={`flex flex-col rounded-[26px] p-5 transition-all ${
                     highlight
-                      ? "bg-[#DC2626] text-white hover:bg-[#B91C1C]"
-                      : "bg-ink text-white hover:bg-ink/85"
+                      ? "border border-[#C7D9F2] bg-gradient-to-b from-[#EFF5FD] via-[#F5F9FF] to-[#EFF5FD] text-ink shadow-[0_20px_50px_-30px_rgba(37,99,235,0.22)] ring-1 ring-[#C7D9F2]/60"
+                      : "border border-[#E5E7EB] bg-white text-ink hover:border-slate-300"
                   }`}
                 >
-                  Pilih Paket <ArrowRight aria-hidden className="size-3.5" />
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+                  <div className="px-1 pt-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-[16px] font-bold tracking-[-0.02em] text-ink">
+                        {p.name}
+                      </h2>
+                      {highlight ? (
+                        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#DC2626]">
+                          Populer
+                        </span>
+                      ) : (
+                        <span className="text-[11.5px] font-medium text-slate-400 tabular-nums">
+                          {p.durationDays} hari
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1.5 min-h-[36px] text-[12.5px] leading-snug text-slate-500">
+                      {subtitle}
+                    </p>
 
-      {/* 3. METODE BAYAR & JAMINAN (Tray lembut #F5F5F7) */}
-      <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-2xl bg-white p-5">
-            <p className="text-[13.5px] font-semibold text-ink">Sekali Bayar · Tanpa Auto-Debit</p>
-            <p className="mt-1 text-[12.5px] text-muted">Tidak ada tagihan berulang. Perpanjang hanya saat dibutuhkan.</p>
+                    <div className="mt-5">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-[34px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
+                          Rp{num(p.priceIdr)}
+                        </span>
+                        <span className="text-[12px] font-medium text-slate-400">
+                          / {p.durationDays} hr
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-[11.5px] text-slate-500 tabular-nums">
+                        {p.strikePriceIdr && p.strikePriceIdr > p.priceIdr ? (
+                          <>
+                            <span className="line-through text-slate-400">Rp{num(p.strikePriceIdr)}</span>
+                            {savePct > 0 && (
+                              <span className="ml-1.5 font-semibold text-emerald-700">
+                                Hemat {savePct}%
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <span>Sekali bayar · Aktivasi instan</span>
+                        )}
+                      </p>
+                    </div>
+
+                    <Link
+                      href={`/checkout/${p.slug}`}
+                      className={`mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition-colors ${
+                        highlight
+                          ? "bg-[#DC2626] text-white shadow-[0_12px_28px_-14px_rgba(220,38,38,0.65)] hover:bg-[#B91C1C]"
+                          : "bg-ink text-white hover:bg-ink/85"
+                      }`}
+                    >
+                      Pilih Paket <ArrowRight aria-hidden className="size-3.5" />
+                    </Link>
+                  </div>
+
+                  <div
+                    className={`mt-5 flex-1 rounded-[18px] p-4 ${
+                      highlight
+                        ? "border border-[#DDE7F6] bg-white text-slate-700"
+                        : "bg-[#F7F9FC] text-slate-700"
+                    }`}
+                  >
+                    <ul className="space-y-2.5 text-[12.5px] leading-snug">
+                      {features.map((f) => (
+                        <li key={f} className="flex items-start gap-2.5">
+                          <Check
+                            aria-hidden
+                            className={`mt-0.5 size-3.5 shrink-0 ${highlight ? "text-[#DC2626]" : "text-ink"}`}
+                          />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-          <div className="rounded-2xl bg-white p-5">
-            <p className="text-[13.5px] font-semibold text-ink">Aktivasi Instan Otomatis</p>
-            <p className="mt-1 text-[12.5px] text-muted">Akses paket langsung terbuka di Dashboard begitu lunas.</p>
+        </section>
+
+        {/* 3. JAMINAN & LOGO METODE PEMBAYARAN */}
+        <section className="mt-14 rounded-[26px] border border-[#E8EDF4] bg-[#F8FAFC] px-6 py-7 sm:px-8">
+          <div className="grid grid-cols-1 gap-6 border-b border-[#E5E9F0] pb-6 md:grid-cols-3">
+            <div className="flex items-start gap-3">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-ink ring-1 ring-slate-200/80">
+                <ShieldCheck aria-hidden className="size-4.5 text-emerald-600" />
+              </span>
+              <div>
+                <p className="text-[13.5px] font-semibold text-ink">Sekali bayar, tanpa auto-debit</p>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
+                  Tidak ada tagihan berulang. Perpanjang hanya saat kamu butuh.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-ink ring-1 ring-slate-200/80">
+                <Zap aria-hidden className="size-4.5 text-[#DC2626]" />
+              </span>
+              <div>
+                <p className="text-[13.5px] font-semibold text-ink">Aktivasi instan 24/7</p>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
+                  Seluruh soal & fitur langsung terbuka otomatis begitu lunas.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-ink ring-1 ring-slate-200/80">
+                <Lock aria-hidden className="size-4.5 text-ink" />
+              </span>
+              <div>
+                <p className="text-[13.5px] font-semibold text-ink">Transaksi terenkripsi</p>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
+                  Gunakan kode promo langsung di halaman checkout yang aman.
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="rounded-2xl bg-white p-5">
-            <p className="text-[13.5px] font-semibold text-ink">Metode Pembayaran Lengkap</p>
-            <p className="mt-1 text-[12.5px] text-muted">
-              {enabledMethods.map((m) => m.code.replace("VA_", "VA ").replace("EWALLET_", "")).join(" · ")}
-            </p>
+
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <p className="text-[12px] font-medium text-slate-500">Didukung pembayaran resmi:</p>
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
+              {visibleChannels.map((code) => (
+                <PaymentBrandLogo key={code} code={code} className="h-7 w-[68px]" />
+              ))}
+            </div>
           </div>
+        </section>
+
+        {/* 4. FAQ PAKET & PEMBAYARAN */}
+        <div className="mt-16 sm:mt-20">
+          <PageFaq
+            title="Pertanyaan seputar paket & pembayaran"
+            subtitle="Ringkasan informasi aktivasi, masa aktif, dan cara upgrade paket belajar."
+            items={PAKET_FAQS}
+            withJsonLd
+          />
         </div>
-      </section>
       </div>
     </div>
   );

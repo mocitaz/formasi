@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpDown, ChevronRight, Search, X } from "lucide-react";
 import { InstansiLogo } from "./InstansiLogo";
+import { useSlidingIndicator } from "./SlidingPill";
 import { num } from "@/lib/format";
 
 export type PelamarRow = {
@@ -51,6 +52,7 @@ function badgeFor(rasio: number | null) {
 export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
   const [sort, setSort] = useState<SortMode>("peluang");
   const [q, setQ] = useState("");
+  const sortIndicator = useSlidingIndicator(sort);
 
   const sorted = useMemo(() => {
     const query = q.trim().toLowerCase();
@@ -81,18 +83,35 @@ export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
       {/* Toolbar */}
       <div className="rounded-2xl bg-white p-3">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <div role="tablist" aria-label="Urutkan peringkat" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
+          <div
+            role="tablist"
+            aria-label="Urutkan peringkat"
+            ref={sortIndicator.containerRef}
+            className="relative -mx-1 flex gap-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]"
+          >
+            {sortIndicator.style.ready && (
+              <span
+                aria-hidden
+                className="sliding-pill pointer-events-none absolute left-0 top-0 rounded-lg bg-ink shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]"
+                style={{
+                  width: sortIndicator.style.width,
+                  height: sortIndicator.style.height,
+                  transform: `translate3d(${sortIndicator.style.x}px, ${sortIndicator.style.top}px, 0)`,
+                }}
+              />
+            )}
             {SORTS.map((s) => {
               const on = sort === s.id;
               return (
                 <button
                   key={s.id}
                   role="tab"
+                  ref={sortIndicator.registerItem(s.id)}
                   aria-selected={on}
                   type="button"
                   onClick={() => setSort(s.id)}
-                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-all duration-150 ${
-                    on ? "bg-ink text-white shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]" : "bg-[#F5F5F7] text-ink/75 hover:bg-[#EDEDF0] hover:text-ink"
+                  className={`relative z-10 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-colors duration-150 ${
+                    on ? "text-white" : "bg-[#F5F5F7]/80 text-ink/75 hover:bg-[#EDEDF0] hover:text-ink"
                   }`}
                 >
                   {on && <ArrowUpDown aria-hidden className="size-3" />}
@@ -153,7 +172,7 @@ export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
                     </td>
                     <td className="min-w-[175px] max-w-[260px] px-3 py-3 align-middle sm:min-w-[220px] sm:max-w-[320px]">
                       {r.hasLiveFormasi ? (
-                        <Link href={`/instansi/${r.slug}`} className="flex items-center gap-2.5">
+                        <Link href={`/instansi/${r.slug}`} prefetch={false} className="flex items-center gap-2.5">
                           <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">
                             <InstansiLogo nama={r.nama} logo={r.logo} singkatan={r.singkatan} size={24} />
                           </span>

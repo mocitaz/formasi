@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { useSlidingIndicator } from "@/components/SlidingPill";
 import { num } from "@/lib/format";
 
 export type TrenSnapshotMeta = {
@@ -99,6 +100,7 @@ export function PelamarTrenPanel({
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [pinnedSlug, setPinnedSlug] = useState<string | null>(null);
   const [q, setQ] = useState("");
+  const modeIndicator = useSlidingIndicator(mode);
 
   const firstSnap = snapshots[0];
   const prevSnap = snapshots[snapshots.length - 2] ?? snapshots[0];
@@ -294,20 +296,37 @@ export function PelamarTrenPanel({
         {/* Toolbar */}
         <div className="rounded-2xl bg-white p-3">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <div role="tablist" aria-label="Mode peringkat" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]">
+            <div
+              role="tablist"
+              aria-label="Mode peringkat"
+              ref={modeIndicator.containerRef}
+              className="relative -mx-1 flex gap-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]"
+            >
+              {modeIndicator.style.ready && (
+                <span
+                  aria-hidden
+                  className="sliding-pill pointer-events-none absolute left-0 top-0 rounded-lg bg-ink shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]"
+                  style={{
+                    width: modeIndicator.style.width,
+                    height: modeIndicator.style.height,
+                    transform: `translate3d(${modeIndicator.style.x}px, ${modeIndicator.style.top}px, 0)`,
+                  }}
+                />
+              )}
               {MODES.map((m) => {
                 const on = mode === m.id;
                 return (
                   <button
                     key={m.id}
                     role="tab"
+                    ref={modeIndicator.registerItem(m.id)}
                     aria-selected={on}
                     type="button"
                     onClick={() => setMode(m.id)}
-                    className={`inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-[12px] font-medium transition-all duration-150 ${
+                    className={`relative z-10 inline-flex h-8 shrink-0 items-center rounded-lg px-3 text-[12px] font-medium transition-colors duration-150 ${
                       on
-                        ? "bg-ink text-white shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]"
-                        : "bg-[#F5F5F7] text-ink/75 hover:bg-[#EDEDF0] hover:text-ink"
+                        ? "text-white"
+                        : "bg-[#F5F5F7]/80 text-ink/75 hover:bg-[#EDEDF0] hover:text-ink"
                     }`}
                   >
                     {m.label}
@@ -359,6 +378,7 @@ export function PelamarTrenPanel({
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/instansi/${focusedItem.slug}`}
+                      prefetch={false}
                       className="truncate text-[13.5px] font-semibold text-ink hover:text-[#DC2626]"
                     >
                       {focusedItem.nama}
@@ -551,13 +571,8 @@ export function PelamarTrenPanel({
                 return (
                   <g
                     key={item.slug}
-                    style={{ opacity, transition: "opacity 160ms ease" }}
-                    className="cursor-pointer"
-                    onMouseEnter={() => setHoveredSlug(item.slug)}
-                    onClick={() => setPinnedSlug((prev) => (prev === item.slug ? null : item.slug))}
+                    style={{ opacity, transition: "opacity 220ms ease" }}
                   >
-                    {/* Invisible wider hover path */}
-                    {d && <path d={d} fill="none" stroke="transparent" strokeWidth={14} />}
                     {d && (
                       <path
                         d={d}
@@ -565,15 +580,22 @@ export function PelamarTrenPanel({
                         stroke={stroke}
                         strokeWidth={strokeW}
                         strokeLinecap="round"
+                        className="pointer-events-none"
                       />
                     )}
 
-                    {/* Rounded-square Logo Nodes */}
+                    {/* Rounded-square Logo Nodes — Ukuran Tetap (Tidak Nge-Zoom) & Hover Presisi di Logo Saja */}
                     {coords.map((pt) => {
-                      const tileSize = hi ? 30 : 26;
+                      const tileSize = 26;
                       const half = tileSize / 2;
                       return (
-                        <g key={pt.colIdx} transform={`translate(${pt.x}, ${pt.y})`}>
+                        <g
+                          key={pt.colIdx}
+                          transform={`translate(${pt.x}, ${pt.y})`}
+                          className="cursor-pointer"
+                          onMouseEnter={() => setHoveredSlug(item.slug)}
+                          onClick={() => setPinnedSlug((prev) => (prev === item.slug ? null : item.slug))}
+                        >
                           <rect
                             x={-half}
                             y={-half}

@@ -487,71 +487,66 @@ export function AuthForm({
         </p>
       </div>
 
-      {/* KOLOM KANAN: Editorial Visual Panel (selaras identitas Formasi) */}
+      {/* KOLOM KANAN: Editorial Visual Panel (selaras identitas Portal CPNS) */}
       <div className="hidden p-4 lg:flex lg:p-5">
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] border border-slate-200/70 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.22)]"
+          className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#D7E4F4] bg-[#EFF5FD] shadow-[0_24px_60px_-32px_rgba(15,23,42,0.18)]"
         >
-          {/* Latar pastel mesh khas Formasi */}
+          {/* Latar sky-blue editorial bersih selaras landing page & banner */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(65% 58% at 12% 18%, rgba(217, 249, 157, 0.92) 0%, transparent 62%), radial-gradient(60% 55% at 92% 14%, rgba(167, 243, 208, 0.9) 0%, transparent 60%), radial-gradient(65% 60% at 85% 90%, rgba(196, 181, 253, 0.78) 0%, transparent 62%), radial-gradient(58% 52% at 50% 0%, rgba(224, 242, 254, 0.98) 0%, transparent 68%), linear-gradient(155deg, #f7fee7 0%, #f0f9ff 48%, #eef2ff 100%)",
+                "radial-gradient(68% 58% at 88% 12%, rgba(147, 197, 253, 0.52) 0%, rgba(191, 219, 254, 0.24) 48%, transparent 74%), radial-gradient(55% 48% at 14% 20%, rgba(255, 255, 255, 0.92) 0%, transparent 68%), radial-gradient(48% 45% at 8% 82%, rgba(254, 226, 226, 0.28) 0%, transparent 65%), linear-gradient(155deg, #F8FBFF 0%, #EEF5FD 50%, #DDEBFB 100%)",
             }}
           />
 
-          {/* Siluet arsitektur halus di latar belakang */}
-          <Image
-            src="/dashboard/civic-skyline.svg"
-            alt=""
-            width={900}
-            height={220}
+          {/* Lengkungan arsitektur transparan halus di belakang figur */}
+          <div
             aria-hidden
-            draggable={false}
-            unoptimized
-            className="pointer-events-none absolute bottom-[30%] left-1/2 w-[114%] max-w-none -translate-x-1/2 select-none opacity-[0.11]"
+            className="pointer-events-none absolute bottom-0 left-1/2 h-[78%] w-[86%] max-w-[540px] -translate-x-1/2 rounded-t-full border border-b-0 border-white/80 bg-white/30"
           />
 
-          {/* Label atas minimalis: tanpa dot, tanpa container */}
+          {/* Label atas minimalis */}
           <div className="relative z-20 flex items-center justify-between px-8 pt-7">
-            <span className="text-[12.5px] font-semibold tracking-[-0.01em] text-ink/75">
+            <span className="text-[12.5px] font-semibold tracking-[-0.01em] text-ink/80">
               {activeSlide.badge}
             </span>
-            <span className="text-[11.5px] font-medium tracking-[0.04em] text-ink/50">
+            <span className="text-[11.5px] font-semibold tracking-[0.04em] text-slate-500">
               Portal CPNS
             </span>
           </div>
 
-          {/* Aset kandidat CPNS menempel halus hingga ke dasar kartu tanpa garis potong */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-center px-4 pt-16">
+          {/* Aset HD 4 peserta CPNS (3 pria + 1 wanita) berdiri tinggi & presisi */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[92%] items-end justify-center px-4 pt-10">
             <Image
-              src="/hero/cpns-trio-cutout.webp"
-              alt="Peserta seleksi CPNS 2026 berseragam putih siap mengikuti ujian CAT BKN"
+              src="/hero/cpns-auth-group.webp"
+              alt="Peserta seleksi CPNS 2026 berseragam kemeja putih siap mengikuti ujian CAT BKN"
               width={1024}
-              height={680}
+              height={1536}
               priority
+              unoptimized
               draggable={false}
-              className="h-auto max-h-[76%] w-[94%] max-w-[600px] select-none object-contain object-bottom brightness-[0.94] contrast-[1.03] drop-shadow-[0_24px_38px_rgba(15,23,42,0.14)]"
+              className="h-full max-h-[820px] w-auto select-none object-contain object-bottom drop-shadow-[0_24px_38px_rgba(15,23,42,0.14)]"
             />
           </div>
 
-          {/* Scrim editorial multi-stop yang sangat halus dari bawah ke atas */}
+          {/* Scrim bawah lembut hanya menutupi area bawah agar wajah & kemeja tetap cerah */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[58%]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[46%]"
             style={{
               background:
-                "linear-gradient(to top, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.78) 28%, rgba(15, 23, 42, 0.34) 56%, rgba(15, 23, 42, 0) 100%)",
+                "linear-gradient(to top, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.78) 32%, rgba(15, 23, 42, 0.28) 64%, rgba(15, 23, 42, 0) 100%)",
             }}
           />
 
           {/* Indikator slide + copy editorial di bawah */}
           <div className="relative z-30 mt-auto px-8 pb-8 pt-10">
-            <div className="flex items-center gap-2" role="tablist" aria-label="Sorotan fitur Formasi">
+            <div className="flex items-center gap-2" role="tablist" aria-label="Sorotan fitur Portal CPNS">
               {SHOWCASE_SLIDES.map((s, idx) => (
                 <button
                   key={s.badge}

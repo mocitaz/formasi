@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { UserNav } from "./UserNav";
+import { useSlidingIndicator } from "./SlidingPill";
 
 const NAV = [
   { href: "/tryout", label: "Tryout", match: ["/tryout", "/skb"] },
@@ -19,29 +20,53 @@ const NAV = [
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
 
   const isNavActive = (prefixes: string[]) =>
     prefixes.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
+  const activeNavHref = NAV.find((n) => isNavActive(n.match))?.href ?? null;
+  const indicator = useSlidingIndicator(hoveredHref ?? activeNavHref);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/75 bg-white/90 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
+      <div className="container-page flex h-[72px] items-center justify-between gap-4">
         <Link href="/" aria-label="Portal CPNS, beranda" className="shrink-0 rounded-md" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
 
-        {/* Navigasi tengah (desktop) */}
-        <nav aria-label="Utama" className="hidden items-center gap-1 md:flex">
+        {/* Navigasi tengah (desktop) dengan sliding pill bergaris tipis */}
+        <nav
+          aria-label="Utama"
+          ref={indicator.containerRef}
+          onMouseLeave={() => setHoveredHref(null)}
+          className="relative hidden items-center gap-1 md:flex"
+        >
+          {indicator.style.ready && (
+            <span
+              aria-hidden
+              className={`sliding-pill pointer-events-none absolute left-0 top-0 rounded-full ${
+                hoveredHref && hoveredHref !== activeNavHref
+                  ? "bg-slate-100/80"
+                  : "border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+              }`}
+              style={{
+                width: indicator.style.width,
+                height: indicator.style.height,
+                transform: `translate3d(${indicator.style.x}px, ${indicator.style.top}px, 0)`,
+              }}
+            />
+          )}
           {NAV.map((n) => {
             const active = isNavActive(n.match);
             return (
               <Link
                 key={n.href}
                 href={n.href}
-                className={`rounded-full px-3.5 py-1.5 text-[13.5px] transition-colors duration-150 ${
-                  active
-                    ? "bg-slate-100/90 font-semibold text-ink"
-                    : "font-medium text-slate-500 hover:bg-slate-100/60 hover:text-ink"
+                ref={indicator.registerItem(n.href)}
+                onMouseEnter={() => setHoveredHref(n.href)}
+                className={`relative z-10 rounded-full px-4 py-1.5 text-[13.5px] transition-colors duration-150 ${
+                  active ? "font-medium text-ink" : "font-normal text-slate-600 hover:text-ink"
                 }`}
               >
                 {n.label}

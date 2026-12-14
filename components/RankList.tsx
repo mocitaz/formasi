@@ -39,7 +39,7 @@ export function RankList({ items, max, rank = true, unit, inset = false, start =
           return (
             <li key={it.key} className="border-b border-[#F5F5F7] last:border-b-0">
               {it.href ? (
-                <Link href={it.href} className={cls}>
+                <Link href={it.href} prefetch={false} className={cls}>
                   {body}
                 </Link>
               ) : (

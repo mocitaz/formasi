@@ -4,14 +4,14 @@ import {
   ArrowRight,
   BarChart3,
   BookOpen,
-  CheckCircle2,
+  Check,
   Compass,
+  ExternalLink,
   FileCheck2,
   FileText,
   Lock,
   Mail,
   Play,
-  ShieldCheck,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui";
 import { CONTACT_URL, SSCASN_URL } from "@/lib/site";
@@ -25,61 +25,58 @@ export const metadata: Metadata = {
 
 const HIGHLIGHTS = [
   { value: "28.683+", label: "Data Formasi 2026", sub: "Tersinkronisasi berkala" },
-  { value: "23", label: "Edaran Instansi", sub: "Rangkuman + PDF asli" },
+  { value: "23", label: "Edaran Instansi", sub: "Rangkuman & PDF resmi" },
   { value: "1.270+", label: "Bank Soal CAT", sub: "TWK, TIU, TKP & SKB" },
-  { value: "18", label: "Paket Tryout", sub: "Standar 110 soal / 100 mnt" },
+  { value: "18", label: "Paket Tryout", sub: "Format 110 soal · 100 mnt" },
 ];
 
 const PILLARS = [
   {
     icon: Compass,
     title: "Katalog Formasi Presisi 1-to-1",
-    desc: "Kualifikasi pendidikan dipecah secara akurat sehingga prodi seperti S-1 Informatika dan S-1 Teknik Informatika tetap akurat untuk mencegah risiko TMS.",
+    desc: "Kualifikasi pendidikan dipisah secara akurat sesuai ijazah resmi agar prodi serupa (mis. S-1 Informatika vs S-1 Teknik Informatika) tidak tertukar dan aman dari TMS.",
   },
   {
     icon: FileText,
     title: "Pusat Informasi & 23 Edaran PDF",
-    desc: "Jadwal seleksi kronologis lengkap dengan rangkuman syarat usia, akreditasi, TOEFL, dan tautan unduh PDF pengumuman tiap instansi.",
+    desc: "Jadwal 27 tahapan seleksi BKN lengkap dengan rangkuman syarat usia, akreditasi, TOEFL, serta dokumen surat edaran resmi tiap instansi.",
   },
   {
     icon: FileCheck2,
-    title: "Simulasi CAT 110 Soal & Sertifikat",
-    desc: "Ruang ujian CAT dengan timer 100 menit, pembahasan 5→1, Radar Kelemahan, Prediktor Zona Aman Top 3×, serta Sertifikat & Rapor A4.",
+    title: "Simulasi CAT 110 Soal & Evaluasi",
+    desc: "Ruang ujian CAT berstandar BKN dengan timer 100 menit, pembahasan TKP 5→1, Radar Kelemahan, Prediktor Zona Aman Top 3×, serta Rapor & Sertifikat.",
   },
   {
     icon: BarChart3,
-    title: "Statistik Keketatan Pelamar",
-    desc: "Visualisasi publikasi jumlah daftar vs submit per instansi agar peserta bisa memetakan daya saing sebelum menentukan formasi final.",
+    title: "Statistik Keketatan & Tren Pelamar",
+    desc: "Pemetaan jumlah pelamar, submit, rasio persaingan, dan pergerakan peringkat instansi secara berkala sebelum menentukan pilihan formasi final.",
   },
 ];
 
 export default function TentangPage() {
   return (
-    <div className="pb-24">
-      {/* Header Editorial Terang */}
-      <section
-        className="border-b border-slate-200/80 bg-[#F8FAFC]"
-        style={{
-          backgroundImage:
-            "radial-gradient(45% 95% at 10% 10%, rgba(217, 249, 157, 0.35) 0%, transparent 70%), radial-gradient(45% 95% at 92% 15%, rgba(224, 242, 254, 0.55) 0%, transparent 70%)",
-        }}
-      >
-        <div className="container-page py-7 sm:py-9">
+    <div className="bg-white pb-24">
+      <div className="container-page pt-8 sm:pt-12">
+        {/* Formal Institutional Header (No Banner) */}
+        <header className="border-b border-[#E5E9F0] pb-8">
           <Breadcrumbs items={[{ label: "Beranda", href: "/" }, { label: "Tentang Portal CPNS" }]} />
-          <div className="mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+
+          <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11.5px] font-semibold text-slate-600 ring-1 ring-slate-200/90">
-                <ShieldCheck aria-hidden className="size-3.5 text-[#DC2626]" />
-                Platform Edukasi Digital Independen · portalcpns.com
-              </span>
-              <h1 className="mt-3 text-[25px] font-semibold tracking-[-0.03em] text-ink sm:text-[32px]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                Profil Platform Independen · portalcpns.com
+              </p>
+              <h1 className="mt-2 text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[36px]">
                 Tentang Portal CPNS
               </h1>
-              <p className="mt-2 text-[14px] leading-relaxed text-slate-600">
-                Portal CPNS dibangun untuk membantu pelamar CPNS 2026 mengambil keputusan berbasis data — mulai dari mencari formasi yang tepat, memahami syarat 23 edaran instansi, hingga berlatih simulasi CAT berstandar tinggi dalam satu platform.
+              <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">
+                Portal CPNS dibangun untuk membantu pelamar CPNS 2026 mengambil keputusan berbasis data resmi — mulai
+                dari mencocokkan formasi sesuai ijazah, membaca 23 surat edaran instansi, memantau statistik BKN, hingga
+                berlatih simulasi CAT dalam satu tempat.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+
+            <div className="flex flex-wrap gap-2.5">
               <Link
                 href="/tryout"
                 className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
@@ -89,7 +86,7 @@ export default function TentangPage() {
               </Link>
               <Link
                 href="/informasi"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-semibold text-ink ring-1 ring-slate-200/90 transition-colors hover:bg-slate-50"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
               >
                 <BookOpen aria-hidden className="size-3.5 text-slate-500" />
                 Jadwal &amp; Edaran
@@ -97,117 +94,130 @@ export default function TentangPage() {
             </div>
           </div>
 
-          {/* 4 Metric Cards Ringkas */}
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {/* 4 Metric Strip Clean Hairline */}
+          <div className="mt-8 grid grid-cols-2 divide-y divide-[#EDF1F7] overflow-hidden rounded-2xl border border-[#E5E9F0] bg-[#F8FAFC] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {HIGHLIGHTS.map((h) => (
-              <div key={h.label} className="rounded-2xl border border-slate-200/80 bg-white/95 px-4 py-3.5">
-                <p className="text-[22px] font-bold tracking-[-0.03em] text-ink tabular-nums sm:text-[24px]">{h.value}</p>
-                <p className="mt-0.5 text-[12.5px] font-semibold text-ink">{h.label}</p>
-                <p className="text-[11px] text-slate-500">{h.sub}</p>
+              <div key={h.label} className="px-5 py-4">
+                <p className="text-[24px] font-bold tracking-[-0.03em] text-ink tabular-nums sm:text-[26px]">
+                  {h.value}
+                </p>
+                <p className="mt-0.5 text-[13px] font-semibold text-ink">{h.label}</p>
+                <p className="text-[11.5px] text-slate-500">{h.sub}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </header>
 
-      <div className="container-page space-y-6 pt-8">
-        {/* 4 Pilar Layanan */}
-        <section className="rounded-[24px] bg-[#F5F5F7] p-5 sm:p-6">
-          <div className="mb-4">
-            <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-ink">Apa yang Kami Bangun</h2>
-            <p className="text-[13px] text-slate-500">
-              Empat layanan inti untuk mendampingi persiapan seleksi dari tahap pencarian formasi hingga SKB.
-            </p>
-          </div>
-          <div className="grid gap-3.5 sm:grid-cols-2">
-            {PILLARS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="rounded-2xl border border-slate-200/80 bg-white p-5">
-                  <span className="inline-flex size-9 items-center justify-center rounded-xl bg-[#F5F5F7] text-[#DC2626]">
-                    <Icon aria-hidden className="size-4.5" />
-                  </span>
-                  <h3 className="mt-3 text-[15px] font-semibold text-ink">{item.title}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{item.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Metodologi & Independensi (2 Kolom Compact) */}
-        <div className="grid gap-5 lg:grid-cols-2">
-          <section className="rounded-[22px] border border-slate-200/80 bg-white p-5 sm:p-6">
-            <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Cara Kami Mengolah Data Publik</h2>
-            <ul className="mt-3.5 space-y-2.5">
-              {[
-                "Data daftar formasi disinkronkan secara berkala dari publikasi SSCASN BKN agar kuota dan syarat selalu terpantau.",
-                "Kualifikasi pendidikan dipecah dengan pemisah akurat sehingga nama seperti SLTA/SMA Sederajat tetap utuh dan tidak rancu.",
-                "Formasi terbuka (Semua Jurusan) otomatis tetap muncul ketika pengguna mencari prodi pada jenjang pendidikan yang sama.",
-                "Logo instansi ditampilkan semata-mata sebagai identitas visual referensi tanpa modifikasi.",
-              ].map((t) => (
-                <li key={t} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-slate-600">
-                  <CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-600" />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="flex flex-col justify-between rounded-[22px] border border-slate-200/80 bg-white p-5 sm:p-6">
-            <div>
-              <h2 className="text-[16px] font-semibold tracking-[-0.02em] text-ink">Independensi &amp; Koreksi Konten</h2>
-              <p className="mt-2.5 text-[13.5px] leading-relaxed text-slate-600">
-                Portal CPNS (<strong className="text-ink">portalcpns.com</strong>) adalah platform independen dan{" "}
-                <strong className="text-ink">bukan situs resmi BKN atau instansi pemerintah</strong>. Pendaftaran seleksi CPNS hanya dilakukan melalui{" "}
-                <a
-                  href={SSCASN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#DC2626] underline decoration-red-200 underline-offset-4 hover:decoration-[#DC2626]"
-                >
-                  sscasn.bkn.go.id
-                </a>
-                .
-              </p>
-              <p className="mt-2.5 text-[13px] leading-relaxed text-slate-600">
-                Apabila instansi, pengelola data, atau pengguna menemukan kekeliruan informasi maupun ingin mengajukan permintaan koreksi/penurunan konten, silakan hubungi tim kami.
+        <div className="mt-10 space-y-8">
+          {/* 4 Pilar Layanan */}
+          <section>
+            <div className="mb-5">
+              <h2 className="text-[20px] font-bold tracking-[-0.025em] text-ink">Empat Pilar Layanan</h2>
+              <p className="mt-1 text-[13.5px] text-slate-500">
+                Ekosistem persiapan menyeluruh dari riset formasi hingga evaluasi CAT SKD dan SKB.
               </p>
             </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
-              {CONTACT_URL ? (
-                <a
-                  href={CONTACT_URL}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
-                >
-                  <Mail aria-hidden className="size-3.5" />
-                  Hubungi Pengelola
-                </a>
-              ) : (
-                <a
-                  href="mailto:halo@portalcpns.com"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
-                >
-                  <Mail aria-hidden className="size-3.5" />
-                  halo@portalcpns.com
-                </a>
-              )}
-              <Link
-                href="/syarat-ketentuan"
-                className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#F5F5F7] px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#EAEAEF]"
-              >
-                Syarat &amp; Ketentuan <ArrowRight aria-hidden className="size-3.5" />
-              </Link>
-              <Link
-                href="/privasi"
-                className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#F5F5F7] px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#EAEAEF]"
-              >
-                <Lock aria-hidden className="size-3.5 text-slate-500" />
-                Privasi
-              </Link>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {PILLARS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="rounded-[22px] border border-[#E5E9F0] bg-white p-6 transition-colors hover:border-slate-300"
+                  >
+                    <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#F8FAFC] text-ink ring-1 ring-[#E5E9F0]">
+                      <Icon aria-hidden className="size-4.5" />
+                    </span>
+                    <h3 className="mt-4 text-[16px] font-bold tracking-[-0.015em] text-ink">{item.title}</h3>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{item.desc}</p>
+                  </div>
+                );
+              })}
             </div>
           </section>
+
+          {/* Metodologi & Independensi (2 Kolom Formal) */}
+          <div className="grid gap-5 lg:grid-cols-2">
+            <section className="rounded-[22px] border border-[#E5E9F0] bg-[#F8FAFC] p-6">
+              <h2 className="text-[17px] font-bold tracking-[-0.02em] text-ink">Metodologi Pengolahan Data</h2>
+              <p className="mt-1 text-[13px] text-slate-500">
+                Standar kurasi data publik yang kami terapkan untuk meminimalkan kesalahan informasi.
+              </p>
+              <ul className="mt-4 space-y-3">
+                {[
+                  "Data daftar formasi disinkronkan secara berkala dari publikasi SSCASN BKN agar kuota dan syarat selalu terpantau.",
+                  "Kualifikasi pendidikan dipecah dengan pemisah akurat sehingga nama seperti SLTA/SMA Sederajat tetap utuh dan tidak rancu.",
+                  "Formasi terbuka (Semua Jurusan) otomatis tetap muncul ketika pengguna mencari prodi pada jenjang pendidikan yang sama.",
+                  "Logo instansi ditampilkan semata-mata sebagai identitas visual referensi resmi tanpa modifikasi.",
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700">
+                    <Check aria-hidden className="mt-1 size-3.5 shrink-0 text-ink" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="flex flex-col justify-between rounded-[22px] border border-[#E5E9F0] bg-white p-6">
+              <div>
+                <h2 className="text-[17px] font-bold tracking-[-0.02em] text-ink">
+                  Independensi &amp; Koreksi Konten
+                </h2>
+                <p className="mt-3 text-[13.5px] leading-[1.75] text-slate-600">
+                  Portal CPNS (<strong className="text-ink">portalcpns.com</strong>) adalah platform edukasi independen
+                  dan <strong className="text-ink">bukan situs resmi BKN atau instansi pemerintah</strong>. Pendaftaran
+                  seleksi CPNS hanya dilakukan melalui{" "}
+                  <a
+                    href={SSCASN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-ink"
+                  >
+                    sscasn.bkn.go.id
+                    <ExternalLink aria-hidden className="size-3" />
+                  </a>
+                  .
+                </p>
+                <p className="mt-3 text-[13.5px] leading-[1.75] text-slate-600">
+                  Apabila instansi, pengelola data, atau pengguna menemukan kekeliruan informasi maupun ingin mengajukan
+                  permintaan koreksi konten, silakan hubungi tim pengelola melalui jalur resmi di bawah ini.
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[#EDF1F7] pt-5">
+                {CONTACT_URL ? (
+                  <a
+                    href={CONTACT_URL}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                  >
+                    <Mail aria-hidden className="size-3.5" />
+                    Hubungi Pengelola
+                  </a>
+                ) : (
+                  <a
+                    href="mailto:halo@portalcpns.com"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                  >
+                    <Mail aria-hidden className="size-3.5" />
+                    halo@portalcpns.com
+                  </a>
+                )}
+                <Link
+                  href="/syarat-ketentuan"
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                >
+                  Syarat &amp; Ketentuan <ArrowRight aria-hidden className="size-3.5 text-slate-400" />
+                </Link>
+                <Link
+                  href="/privasi"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                >
+                  <Lock aria-hidden className="size-3.5 text-slate-400" />
+                  Privasi
+                </Link>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </div>

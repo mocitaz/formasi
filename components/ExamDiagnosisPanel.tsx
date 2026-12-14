@@ -33,24 +33,24 @@ export function downloadScoreCardPng(attempt: AttemptRecord, pkgTitle: string, t
   const accPct = Math.min(100, Math.round((effectiveScore / maxScore) * 100));
   const accent = isSkb || attempt.passedPg ? "#059669" : "#DC2626";
 
-  // Clean pastel editorial backdrop
+  // Clean light editorial backdrop (selaras dengan sistem desain baru Portal CPNS)
   const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-  bg.addColorStop(0, "#F7FEE7");
-  bg.addColorStop(0.45, "#F0F9FF");
-  bg.addColorStop(1, "#EEF2FF");
+  bg.addColorStop(0, "#F8FAFC");
+  bg.addColorStop(0.55, "#F1F5F9");
+  bg.addColorStop(1, "#EEF2F7");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Subtle pastel radial glow
-  const g1 = ctx.createRadialGradient(140, 180, 40, 140, 180, 520);
-  g1.addColorStop(0, "rgba(217, 249, 157, 0.7)");
-  g1.addColorStop(1, "rgba(217, 249, 157, 0)");
+  // Subtle sky-blue & soft crimson corner accents
+  const g1 = ctx.createRadialGradient(940, 140, 40, 940, 140, 520);
+  g1.addColorStop(0, "rgba(219, 234, 254, 0.72)");
+  g1.addColorStop(1, "rgba(219, 234, 254, 0)");
   ctx.fillStyle = g1;
   ctx.fillRect(0, 0, 1080, 1350);
 
-  const g2 = ctx.createRadialGradient(940, 200, 40, 940, 200, 480);
-  g2.addColorStop(0, "rgba(167, 243, 208, 0.7)");
-  g2.addColorStop(1, "rgba(167, 243, 208, 0)");
+  const g2 = ctx.createRadialGradient(140, 1180, 40, 140, 1180, 480);
+  g2.addColorStop(0, "rgba(254, 226, 226, 0.48)");
+  g2.addColorStop(1, "rgba(254, 226, 226, 0)");
   ctx.fillStyle = g2;
   ctx.fillRect(0, 0, 1080, 1350);
 
@@ -275,25 +275,28 @@ export function ExamDiagnosisPanel({
   ];
 
   return (
-    <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1.28fr_390px]">
-      {/* KOLOM KIRI: Akurasi Sub-Topik + Kecepatan & Ketepatan */}
-      <div className="min-w-0 space-y-5">
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.32fr_384px]">
+      {/* KOLOM KIRI: Satu Lembar Diagnostik Terpadu (Hairline Divided) */}
+      <div className="min-w-0 divide-y divide-slate-200/80 rounded-[24px] border border-slate-200/85 bg-white shadow-[0_14px_36px_-28px_rgba(15,23,42,0.12)]">
         {/* 1. Akurasi per Sub-Topik */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
-            <div className="flex items-center gap-2">
-              <Target aria-hidden className="size-4 text-[#DC2626]" />
-              <h2 className="text-[14.5px] font-semibold tracking-[-0.01em] text-ink">
-                Akurasi per Sub-Topik
+        <section className="p-6 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5">
+            <div>
+              <h2 className="flex items-center gap-2 text-[15.5px] font-semibold tracking-[-0.02em] text-ink">
+                <Target aria-hidden className="size-4 text-[#DC2626]" />
+                <span>Akurasi per Sub-Topik</span>
               </h2>
+              <p className="mt-0.5 text-[12px] text-muted">
+                Diurutkan dari topik terlemah untuk fokus latihan berikutnya.
+              </p>
             </div>
             {weakest && (
               <Link
                 href={`/latihan?subTopic=${encodeURIComponent(weakest.subTopic)}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-red-50 px-3 text-[12px] font-semibold text-[#DC2626] transition-colors hover:bg-red-100"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
               >
                 <Flame aria-hidden className="size-3.5" />
-                <span className="max-w-[160px] truncate">Latih {weakest.subTopic}</span>
+                <span className="max-w-[170px] truncate">Latih {weakest.subTopic}</span>
                 <ArrowRight aria-hidden className="size-3" />
               </Link>
             )}
@@ -301,16 +304,20 @@ export function ExamDiagnosisPanel({
 
           <ul className="divide-y divide-slate-100">
             {radar.map((s) => (
-              <li key={`${s.category}-${s.subTopic}`} className="py-2.5 first:pt-0 last:pb-0">
-                <div className="flex items-center justify-between gap-3 text-[12.5px]">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="shrink-0 rounded bg-[#F3F5F9] px-1.5 py-0.5 text-[10.5px] font-bold text-slate-600">
+              <li key={`${s.category}-${s.subTopic}`} className="py-3 first:pt-0 last:pb-0">
+                <div className="flex items-center justify-between gap-3 text-[13px]">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      className={`w-8 shrink-0 font-mono text-[11px] font-bold uppercase tracking-[0.06em] ${
+                        s.category === "TKP" ? "text-[#DC2626]" : "text-muted"
+                      }`}
+                    >
                       {s.category}
                     </span>
                     <span className="truncate font-medium text-ink">{s.subTopic}</span>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2 text-[12px] tabular-nums">
-                    <span className="text-slate-400">{s.avgTimeSec}d</span>
+                  <div className="flex shrink-0 items-center gap-3 font-mono text-[12px] tabular-nums">
+                    <span className="text-muted">{s.avgTimeSec}d</span>
                     <span
                       className={`w-10 text-right font-bold ${
                         s.accuracyPct < 60
@@ -324,7 +331,7 @@ export function ExamDiagnosisPanel({
                     </span>
                   </div>
                 </div>
-                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
                     className={`h-full rounded-full ${
                       s.accuracyPct < 60
@@ -333,7 +340,7 @@ export function ExamDiagnosisPanel({
                           ? "bg-amber-400"
                           : "bg-emerald-500"
                     }`}
-                    style={{ width: `${Math.max(4, s.accuracyPct)}%` }}
+                    style={{ width: `${Math.max(3, s.accuracyPct)}%` }}
                   />
                 </div>
               </li>
@@ -342,44 +349,39 @@ export function ExamDiagnosisPanel({
         </section>
 
         {/* 2. Kecepatan & Ketepatan */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6">
+        <section className="p-6 sm:p-7">
           <div className="flex items-center justify-between gap-2 pb-4">
-            <div className="flex items-center gap-2">
-              <Gauge aria-hidden className="size-4 text-slate-700" />
-              <h2 className="text-[14.5px] font-semibold tracking-[-0.01em] text-ink">
-                Kecepatan &amp; Ketepatan
-              </h2>
-            </div>
-            <span className="text-[11.5px] text-slate-400">Target ≤ 60d/soal</span>
+            <h2 className="flex items-center gap-2 text-[15.5px] font-semibold tracking-[-0.02em] text-ink">
+              <Gauge aria-hidden className="size-4 text-ink" />
+              <span>Peta Kecepatan &amp; Ketepatan</span>
+            </h2>
+            <span className="font-mono text-[11px] text-muted">Target ≤ 60d/soal</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {quadrants.map((q) => (
-              <div
-                key={q.label}
-                className="rounded-xl border border-slate-100 bg-[#F8F9FB] px-3.5 py-3"
-              >
+              <div key={q.label} className="px-4 py-3.5">
                 <div className="flex items-center gap-1.5">
                   <span aria-hidden className={`size-2 shrink-0 rounded-full ${q.dot}`} />
-                  <span className="truncate text-[11px] font-medium text-slate-600">{q.label}</span>
+                  <span className="truncate text-[11px] font-medium text-muted">{q.label}</span>
                 </div>
-                <p className="mt-2 text-[22px] font-bold leading-none text-ink tabular-nums">
+                <p className="mt-2 font-mono text-[24px] font-bold leading-none text-ink tabular-nums">
                   {q.count}
                 </p>
-                <p className="mt-1 text-[10.5px] text-slate-400">{q.note}</p>
+                <p className="mt-1 text-[11px] text-muted">{q.note}</p>
               </div>
             ))}
           </div>
 
           {matrix.slowest.length > 0 && (
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5 text-[12px]">
-              <span className="inline-flex items-center gap-1 font-semibold text-slate-400">
-                <Clock aria-hidden className="size-3.5" /> Terlama:
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 text-[12px]">
+              <span className="inline-flex items-center gap-1 font-medium text-muted">
+                <Clock aria-hidden className="size-3.5" /> Soal terlama:
               </span>
               {matrix.slowest.slice(0, 3).map((m) => (
                 <span
                   key={m.questionId}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#F3F5F9] px-2.5 py-1 text-[11.5px] font-medium text-ink tabular-nums"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3 py-1 text-[11.5px] font-medium text-ink tabular-nums"
                 >
                   <span>#{m.index} {m.category}</span>
                   <span className="text-slate-300">·</span>
@@ -391,19 +393,18 @@ export function ExamDiagnosisPanel({
         </section>
       </div>
 
-      {/* KOLOM KANAN: Kartu Skor CAT 2026 Digital Pass (Informatif, Padat, Tanpa Ruang Kosong) */}
+      {/* KOLOM KANAN: Kartu Skor CAT 2026 Digital Pass (Clean Light Editorial — Tanpa Pastel Hijau) */}
       <aside className="lg:sticky lg:top-20">
-        <div
-          className="overflow-hidden rounded-[26px] border border-slate-200/80 p-3.5 shadow-[0_18px_46px_-28px_rgba(15,23,42,0.22)]"
-          style={{
-            background:
-              "radial-gradient(65% 75% at 8% 12%, rgba(217, 249, 157, 0.78) 0%, transparent 60%), radial-gradient(60% 70% at 95% 15%, rgba(167, 243, 208, 0.78) 0%, transparent 58%), radial-gradient(60% 70% at 85% 95%, rgba(196, 181, 253, 0.62) 0%, transparent 62%), linear-gradient(155deg, #f7fee7 0%, #f0f9ff 52%, #eef2ff 100%)",
-          }}
-        >
-          {/* Kartu Sertifikat Putih Bersih */}
-          <div className="rounded-[20px] bg-white/95 p-5 shadow-[0_10px_28px_-18px_rgba(15,23,42,0.18)] ring-1 ring-white backdrop-blur-md">
-            {/* Header Brand + ID Verifikasi */}
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+        <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_22px_50px_-30px_rgba(15,23,42,0.16)]">
+          {/* Header Kartu Skor dengan Soft Mist Gradient */}
+          <div
+            className="border-b border-slate-100 px-6 py-4"
+            style={{
+              background:
+                "radial-gradient(65% 110% at 95% 0%, rgba(219, 234, 254, 0.55) 0%, transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
+            }}
+          >
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <svg aria-hidden viewBox="0 0 18 18" className="size-4 shrink-0">
                   <circle cx="3" cy="3" r="1.7" fill="#0F172A" />
@@ -416,52 +417,52 @@ export function ExamDiagnosisPanel({
                   <circle cx="9" cy="15" r="1.7" fill="#0F172A" />
                   <circle cx="15" cy="15" r="1.7" fill="#DC2626" />
                 </svg>
-                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
+                <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-ink">
                   Kartu Skor CAT 2026
                 </span>
               </div>
-              <span className="font-mono text-[10.5px] font-semibold text-slate-400">
+              <span className="font-mono text-[10.5px] font-semibold text-muted">
                 #{certCode}
               </span>
             </div>
+          </div>
 
-            {/* Identitas Peserta + Status PG */}
-            <div className="mt-4 flex items-start justify-between gap-2">
+          <div className="p-6">
+            {/* Identitas Peserta + Status PG Text-Only */}
+            <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-[16px] font-bold tracking-[-0.02em] text-ink">
+                <p className="truncate text-[16px] font-semibold tracking-[-0.02em] text-ink">
                   {attempt.userName}
                 </p>
-                <p className="mt-0.5 truncate text-[12px] text-slate-500">
+                <p className="mt-0.5 truncate text-[12px] text-muted">
                   {attempt.instansiNama ?? "Target Nasional CASN 2026"}
                 </p>
               </div>
               <span
-                className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                  attempt.passedPg
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-red-50 text-[#DC2626]"
+                className={`inline-flex shrink-0 items-center gap-1 pt-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] ${
+                  attempt.passedPg ? "text-emerald-600" : "text-[#DC2626]"
                 }`}
               >
-                {attempt.passedPg ? <CheckCircle2 className="size-3" /> : <XCircle className="size-3" />}
+                {attempt.passedPg ? <CheckCircle2 className="size-3.5" /> : <XCircle className="size-3.5" />}
                 {attempt.passedPg ? "Lolos PG" : "Belum PG"}
               </span>
             </div>
 
             {/* Skor Utama + Mini Ring Akurasi */}
-            <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-[#F8F9FB] px-4 py-3.5 ring-1 ring-slate-100">
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-200/75 bg-[#F8FAFC] px-4 py-4">
               <div>
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-400">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
                   Skor Kumulatif
                 </p>
-                <div className="mt-1 flex items-baseline gap-1">
-                  <span className="text-[38px] font-extrabold leading-none tracking-[-0.04em] text-ink tabular-nums">
+                <div className="mt-1 flex items-baseline gap-1.5">
+                  <span className="font-mono text-[38px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
                     {attempt.scoreTotal}
                   </span>
-                  <span className="text-[13px] font-semibold text-slate-400 tabular-nums">
+                  <span className="font-mono text-[13px] font-medium text-muted tabular-nums">
                     / {maxTotalScore}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] font-medium text-slate-500 tabular-nums">
+                <p className="mt-1.5 text-[11.5px] text-muted tabular-nums">
                   {correctCount} dari {questions.length} soal tepat
                 </p>
               </div>
@@ -482,38 +483,38 @@ export function ExamDiagnosisPanel({
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-[15px] font-bold leading-none text-ink tabular-nums">
+                  <span className="font-mono text-[14.5px] font-bold leading-none text-ink tabular-nums">
                     {accuracyPct}%
                   </span>
-                  <span className="mt-0.5 text-[8.5px] font-semibold uppercase tracking-wider text-slate-400">
+                  <span className="mt-0.5 font-mono text-[8px] font-semibold uppercase tracking-wider text-muted">
                     Akurasi
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Rincian Sub-Tes dengan Mini Bar */}
+            {/* Rincian Sub-Tes */}
             {!isSkb && (
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {[
-                  { label: "TWK", val: attempt.scoreTwk, max: twkMax, pg: "PG 65" },
-                  { label: "TIU", val: attempt.scoreTiu, max: tiuMax, pg: "PG 80" },
-                  { label: "TKP", val: attempt.scoreTkp, max: tkpMax, pg: "PG 166" },
+                  { label: "TWK", val: attempt.scoreTwk, max: twkMax, pg: "PG 65", ok: attempt.scoreTwk >= 65 },
+                  { label: "TIU", val: attempt.scoreTiu, max: tiuMax, pg: "PG 80", ok: attempt.scoreTiu >= 80 },
+                  { label: "TKP", val: attempt.scoreTkp, max: tkpMax, pg: "PG 166", ok: attempt.scoreTkp >= 166 },
                 ].map((x) => {
                   const p = Math.min(100, Math.round((x.val / x.max) * 100));
                   return (
-                    <div key={x.label} className="rounded-xl border border-slate-100 bg-[#FAFAFB] px-3 py-2.5">
-                      <div className="flex items-center justify-between text-[10px] font-bold text-slate-400">
-                        <span>{x.label}</span>
+                    <div key={x.label} className="rounded-xl border border-slate-200/75 bg-white px-3 py-2.5">
+                      <div className="flex items-center justify-between font-mono text-[10px] font-semibold text-muted">
+                        <span className="text-ink">{x.label}</span>
                         <span>{x.pg}</span>
                       </div>
-                      <p className="mt-1 text-[18px] font-bold leading-none text-ink tabular-nums">
+                      <p className="mt-1 font-mono text-[18px] font-bold leading-none text-ink tabular-nums">
                         {x.val}
                       </p>
-                      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-200/80">
+                      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className={`h-full rounded-full ${p >= 60 ? "bg-emerald-500" : "bg-[#DC2626]"}`}
-                          style={{ width: `${Math.max(6, p)}%` }}
+                          className={`h-full rounded-full ${x.ok ? "bg-emerald-500" : "bg-[#DC2626]"}`}
+                          style={{ width: `${Math.max(5, p)}%` }}
                         />
                       </div>
                     </div>
@@ -523,43 +524,49 @@ export function ExamDiagnosisPanel({
             )}
 
             {/* Strip Telemetri 3 Kolom */}
-            <dl className="mt-3 grid grid-cols-3 divide-x divide-slate-100 rounded-xl border border-slate-100 bg-white py-2.5 text-center">
+            <dl className="mt-3 grid grid-cols-3 divide-x divide-slate-100 rounded-xl border border-slate-200/75 bg-[#F8FAFC] py-2.5 text-center">
               <div className="px-2">
-                <dt className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">Durasi</dt>
+                <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-wider text-muted">Durasi</dt>
                 <dd className="mt-0.5 font-mono text-[12px] font-bold text-ink tabular-nums">
                   {fmtDuration(attempt.durationSec)}
                 </dd>
               </div>
               <div className="px-2">
-                <dt className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">Tempo</dt>
+                <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-wider text-muted">Tempo</dt>
                 <dd className="mt-0.5 font-mono text-[12px] font-bold text-ink tabular-nums">
                   {avgSec}d/soal
                 </dd>
               </div>
               <div className="px-2">
-                <dt className="text-[9.5px] font-semibold uppercase tracking-wider text-slate-400">Tanggal</dt>
-                <dd className="mt-0.5 text-[11.5px] font-bold text-ink">
+                <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-wider text-muted">Tanggal</dt>
+                <dd className="mt-0.5 text-[11.5px] font-semibold text-ink">
                   {fmtDateShort(attempt.submittedAt)}
                 </dd>
               </div>
             </dl>
+          </div>
 
-            {/* Garis Perforasi Sertifikat */}
-            <div className="mt-4 flex items-center justify-between border-t border-dashed border-slate-200 pt-3 text-[10.5px] text-slate-400">
+          {/* Perforasi Tiket */}
+          <div className="relative border-t border-dashed border-slate-200">
+            <span aria-hidden className="absolute -left-2.5 -top-2.5 size-5 rounded-full border border-slate-200/80 bg-[#F7F9FC]" />
+            <span aria-hidden className="absolute -right-2.5 -top-2.5 size-5 rounded-full border border-slate-200/80 bg-[#F7F9FC]" />
+          </div>
+
+          {/* Footer & Unduh PNG */}
+          <div className="px-6 py-4">
+            <div className="mb-3 flex items-center justify-between text-[11px] text-muted">
               <span className="truncate pr-2">{pkgTitle}</span>
               <span className="shrink-0 font-semibold text-ink">portalcpns.com</span>
             </div>
+            <button
+              type="button"
+              onClick={() => downloadScoreCardPng(attempt, pkgTitle, questions.length)}
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#0F172A] text-[13px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+            >
+              <Download aria-hidden className="size-3.5" />
+              <span>Unduh Kartu Skor (PNG)</span>
+            </button>
           </div>
-
-          {/* Tombol Unduh PNG Terintegrasi */}
-          <button
-            type="button"
-            onClick={() => downloadScoreCardPng(attempt, pkgTitle, questions.length)}
-            className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#0F172A] text-[13px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(15,23,42,0.5)] transition-colors hover:bg-[#1E293B]"
-          >
-            <Download aria-hidden className="size-4" />
-            <span>Unduh Kartu Skor (PNG)</span>
-          </button>
         </div>
       </aside>
     </div>

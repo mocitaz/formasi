@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AlertCircle, CheckCircle2, ExternalLink, FileText, XCircle } from "lucide-react";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { SanggahAssistant } from "@/components/SanggahAssistant";
-import { Panel } from "@/components/Panel";
-import { Breadcrumbs, JsonLd } from "@/components/ui";
+import { Breadcrumbs } from "@/components/ui";
 import { TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
 import { SSCASN_URL } from "@/lib/site";
 
@@ -13,72 +14,161 @@ const JAWAB = tahap(6);
 const PASCA = tahap(7);
 
 export const metadata: Metadata = {
-  title: "Masa Sanggah CPNS 2026: Jadwal, Cara, dan Contoh Alasan Sanggah",
-  description: `Masa sanggah administrasi CPNS 2026 berlangsung ${SANGGAH}. Cek apakah sanggahmu punya dasar, lalu susun drafnya dari berkas yang sudah diunggah.`,
+  title: "Bantuan Sanggah CPNS 2026: Jadwal, Syarat & Penyusun Draf Resmi",
+  description: `Masa sanggah administrasi CPNS 2026 berlangsung ${SANGGAH}. Cek kelayakan sanggahmu dan susun draf kalimat sanggah formal berdasarkan berkas yang sudah diunggah.`,
   alternates: { canonical: "/sanggah" },
 };
 
-const FAQ = [
-  { q: "Kapan masa sanggah administrasi CPNS 2026?", a: `${SANGGAH}, setelah pengumuman hasil administrasi pada ${PENGUMUMAN}. Jawaban panitia keluar ${JAWAB}.` },
+const FAQ: FaqItem[] = [
   {
-    q: "Bisakah mengunggah ulang dokumen saat masa sanggah?",
-    a: "Pada CPNS 2024, BKN menyatakan dokumen tidak boleh diperbaiki, ditambah, atau diunggah ulang di masa sanggah. Periksa pengumuman instansimu untuk aturan tahun ini, dan anggap berkas yang sudah terkirim tidak bisa diganti.",
+    q: "Kapan masa sanggah seleksi administrasi CPNS 2026 berlangsung?",
+    a: `Masa sanggah dijadwalkan pada ${SANGGAH} setelah pengumuman hasil seleksi administrasi (${PENGUMUMAN}). Jawaban panitia instansi diumumkan pada ${JAWAB}, dilanjutkan pengumuman pasca-sanggah pada ${PASCA}.`,
   },
   {
-    q: "Kapan sanggah layak diajukan?",
-    a: "Saat berkas yang kamu unggah sebenarnya sudah benar dan memenuhi syarat, tetapi dinilai sebaliknya. Alasan harus sesuai dengan berkas itu.",
+    q: "Apakah saya bisa memperbaiki atau mengunggah ulang dokumen saat masa sanggah?",
+    a: "Tidak. Sesuai ketentuan BKN, masa sanggah bukan kesempatan untuk memperbaiki kesalahan pelamar atau mengunggah ulang berkas baru. Verifikator hanya meninjau ulang dokumen yang sudah Anda unggah sebelum pendaftaran ditutup.",
+  },
+  {
+    q: "Kapan pengajuan sanggah layak diajukan dan berpeluang diterima?",
+    a: "Sanggah layak diajukan apabila dokumen yang Anda unggah sejak awal sudah lengkap, terbaca jelas, dan memenuhi seluruh ketentuan pengumuman instansi, namun dinilai Tidak Memenuhi Syarat (TMS) akibat kekeliruan verifikasi panitia.",
+  },
+  {
+    q: "Apakah draf sanggah yang saya ketik di halaman ini tersimpan di server Portal CPNS?",
+    a: "Tidak. Seluruh isian di Asisten Sanggah diproses sepenuhnya secara lokal di browser perangkat Anda dan tidak dikirim maupun disimpan di server mana pun.",
   },
 ];
 
 export default function SanggahPage() {
   return (
-    <div className="container-page max-w-4xl space-y-6 pb-24 pt-6">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
-      <Breadcrumbs items={[{ label: "Bantuan Sanggah" }]} />
-      <header>
-        <h1 className="text-[28px] font-semibold tracking-[-0.035em] text-ink sm:text-[38px]">Bantuan Sanggah CPNS 2026</h1>
-        <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted">
-          Dinyatakan tidak memenuhi syarat? Cek dulu apakah sanggahmu punya dasar, lalu susun alasannya dari berkas yang sudah kamu unggah.
-        </p>
-      </header>
+    <div className="bg-white pb-24">
+      <div className="container-page pt-8 sm:pt-12">
+        {/* Formal Header (No Banner) */}
+        <header className="border-b border-[#E5E9F0] pb-8">
+          <Breadcrumbs items={[{ label: "Beranda", href: "/" }, { label: "Bantuan Sanggah" }]} />
 
-      <Panel title="Jadwal">
-        <dl className="divide-y divide-[#F5F5F7]">
-          {[
-            ["Pengumuman administrasi", PENGUMUMAN],
-            ["Masa sanggah", SANGGAH],
-            ["Jawaban panitia", JAWAB],
-            ["Pengumuman setelah sanggah", PASCA],
-          ].map(([k, v]) => (
-            <div key={k} className="flex flex-wrap justify-between gap-x-4 px-4 py-3 text-[13.5px] sm:px-5">
-              <dt className="text-muted">{k}</dt>
-              <dd className="font-medium text-ink">{v}</dd>
+          <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                Panduan Administrasi CPNS 2026
+              </p>
+              <h1 className="mt-2 text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[36px]">
+                Bantuan Sanggah Administrasi
+              </h1>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">
+                Dinyatakan Tidak Memenuhi Syarat (TMS)? Evaluasi dulu apakah sanggahmu memiliki dasar verifikasi yang
+                kuat, lalu susun draf kalimat sanggah formal sesuai berkas yang sudah diunggah di SSCASN.
+              </p>
             </div>
-          ))}
-        </dl>
-      </Panel>
 
-      <SanggahAssistant />
-
-      <Panel title="Pertanyaan umum">
-        {FAQ.map((f) => (
-          <div key={f.q} className="border-b border-[#F5F5F7] px-4 py-4 last:border-b-0 sm:px-5">
-            <h3 className="text-[14px] font-semibold text-ink">{f.q}</h3>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-ink/75">{f.a}</p>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/informasi"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+              >
+                <FileText aria-hidden className="size-3.5 text-slate-500" />
+                Cek 23 Edaran Instansi
+              </Link>
+              <a
+                href={SSCASN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+              >
+                Portal SSCASN <ExternalLink aria-hidden className="size-3.5" />
+              </a>
+            </div>
           </div>
-        ))}
-      </Panel>
-      <p className="text-[12.5px] leading-relaxed text-muted">
-        Sanggah diajukan lewat akunmu di{" "}
-        <a href={SSCASN_URL} rel="noopener" className="font-medium text-ink underline underline-offset-2">
-          SSCASN
-        </a>
-        . Portal CPNS bukan situs resmi BKN. Aturan instansi ada di{" "}
-        <Link href="/informasi" className="font-medium text-ink underline underline-offset-2">
-          halaman Informasi
-        </Link>
-        .
-      </p>
+
+          {/* 4-Step Official Timeline Strip */}
+          <div className="mt-8 grid grid-cols-1 divide-y divide-[#EDF1F7] overflow-hidden rounded-2xl border border-[#E5E9F0] bg-[#F8FAFC] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+            {[
+              { step: "01", label: "Pengumuman Administrasi", date: PENGUMUMAN },
+              { step: "02", label: "Masa Sanggah", date: SANGGAH, highlight: true },
+              { step: "03", label: "Jawaban Panitia", date: JAWAB },
+              { step: "04", label: "Pengumuman Pasca-Sanggah", date: PASCA },
+            ].map((item) => (
+              <div key={item.step} className="px-5 py-4">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-bold text-slate-400">TAHAP {item.step}</span>
+                  {item.highlight && (
+                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#DC2626]">
+                      Waktu Sanggah
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1.5 text-[13px] font-semibold text-ink">{item.label}</p>
+                <p className="mt-0.5 text-[12.5px] text-slate-600">{item.date || "Menunggu jadwal resmi"}</p>
+              </div>
+            ))}
+          </div>
+        </header>
+
+        <div className="mt-8 space-y-8">
+          {/* Panduan Kelayakan Sanggah (Layak vs Tidak Layak) */}
+          <section className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-[22px] border border-[#E5E9F0] bg-white p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-[14px] font-bold text-ink">
+                <CheckCircle2 aria-hidden className="size-4.5 text-emerald-600" />
+                Kapan Sanggah Layak Diajukan
+              </div>
+              <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-slate-600">
+                <li>• Dokumen yang diunggah sudah sesuai format, terbaca jelas, dan lengkap sejak awal.</li>
+                <li>• Kualifikasi pendidikan, akreditasi, atau IPK pada ijazah memenuhi syarat di edaran instansi.</li>
+                <li>• Status TMS murni disebabkan kekeliruan pembacaan atau penilaian verifikator.</li>
+              </ul>
+            </div>
+
+            <div className="rounded-[22px] border border-[#E5E9F0] bg-[#F8FAFC] p-5 sm:p-6">
+              <div className="flex items-center gap-2 text-[14px] font-bold text-ink">
+                <XCircle aria-hidden className="size-4.5 text-slate-500" />
+                Kapan Sanggah Tidak Mengubah Hasil
+              </div>
+              <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-slate-600">
+                <li>• Pelamar lupa mengunggah berkas wajib, salah unggah file, atau dokumen buram/terpotong.</li>
+                <li>• Kesalahan penulisan nama, meterai tidak sesuai ketentuan, atau format surat lamaran keliru.</li>
+                <li>• Ingin mengganti/memperbaiki berkas baru (sistem SSCASN tidak membuka unggah ulang).</li>
+              </ul>
+            </div>
+          </section>
+
+          {/* Asisten Penyusun Draf Sanggah */}
+          <SanggahAssistant />
+
+          {/* Catatan Resmi */}
+          <div className="flex items-start gap-3 rounded-2xl border border-[#E5E9F0] bg-[#F8FAFC] px-5 py-4 text-[13px] leading-relaxed text-slate-600">
+            <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-slate-500" />
+            <p>
+              Pengajuan sanggah resmi hanya dilakukan melalui akun masing-masing di{" "}
+              <a
+                href={SSCASN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-ink"
+              >
+                sscasn.bkn.go.id
+              </a>
+              . Portal CPNS bukan situs resmi BKN; pastikan selalu merujuk pada dokumen pengumuman resmi instansi di{" "}
+              <Link
+                href="/informasi"
+                className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-ink"
+              >
+                halaman Informasi
+              </Link>
+              .
+            </p>
+          </div>
+
+          {/* FAQ Masa Sanggah */}
+          <div className="pt-4">
+            <PageFaq
+              title="Pertanyaan seputar masa sanggah"
+              subtitle="Ketentuan umum pengajuan sanggah seleksi administrasi CPNS 2026."
+              items={FAQ}
+              withJsonLd
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

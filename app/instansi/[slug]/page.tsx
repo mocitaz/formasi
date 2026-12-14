@@ -5,6 +5,7 @@ import { ArrowUpRight, Briefcase, ChevronDown, FileText, MapPin, Search, Users }
 import { FormasiList } from "@/components/FormasiList";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { PageBanner } from "@/components/PageBanner";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { Panel } from "@/components/Panel";
 import { RankList } from "@/components/RankList";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
@@ -124,10 +125,9 @@ export default async function InstansiPage({ params }: Props) {
       <JsonLd data={instansiJsonLd} />
       <PageBanner
         fullBleed
-        hidePortrait
         eyebrow={<Breadcrumbs items={[{ href: "/instansi", label: "Instansi" }, { label: inst.singkatan || inst.nama }]} />}
         title={inst.nama}
-        desc={`${eventLabel} · ${num(list.length)} formasi di ${num(lokasiCount)} lokasi (${share}% dari total kuota nasional).`}
+        desc={`${eventLabel} · ${num(list.length)} formasi di ${num(lokasiCount)} lokasi (${share}% dari kuota nasional).`}
         card={{
           icon: <Users aria-hidden className="size-5" />,
           iconClass: "bg-emerald-500",
@@ -155,13 +155,13 @@ export default async function InstansiPage({ params }: Props) {
           </>
         }
       >
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="inline-flex size-9 items-center justify-center rounded-xl bg-white shadow-xs ring-1 ring-ink/10">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <span className="inline-flex size-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white shadow-2xs">
             <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={26} />
           </span>
           <Link
             href={`/cari?instansi=${slug}`}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
           >
             <Search aria-hidden className="size-3.5" />
             Cari Formasi
@@ -169,7 +169,7 @@ export default async function InstansiPage({ params }: Props) {
           {hasEdaran && (
             <Link
               href={`/informasi?instansi=${slug}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50"
             >
               <FileText aria-hidden className="size-3.5 text-[#DC2626]" />
               Surat Edaran &amp; PDF
@@ -180,7 +180,7 @@ export default async function InstansiPage({ params }: Props) {
               href={officialLink.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50"
             >
               {officialLink.label}
               <ArrowUpRight aria-hidden className="size-3.5 text-muted" />
@@ -223,11 +223,20 @@ export default async function InstansiPage({ params }: Props) {
               {jabItems.length > JAB_SHOWN && (
                 <details className="group/more">
                   <summary className="flex h-12 cursor-pointer list-none items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-ink transition-colors hover:bg-[#FAFAFB] group-open/more:hidden">
-                    Tampilkan {jabItems.length - JAB_SHOWN} jabatan lainnya
+                    Tampilkan {Math.min(48, jabItems.length - JAB_SHOWN)} jabatan lainnya
                     <ChevronDown aria-hidden className="size-4" />
                   </summary>
                   <div className="border-t border-[#F0F0F3]">
-                    <RankList inset items={jabItems.slice(JAB_SHOWN)} max={jabItems[0]?.value} start={JAB_SHOWN} />
+                    <RankList inset items={jabItems.slice(JAB_SHOWN, JAB_SHOWN + 48)} max={jabItems[0]?.value} start={JAB_SHOWN} />
+                    {jabItems.length > JAB_SHOWN + 48 && (
+                      <Link
+                        href={`/cari?instansi=${slug}`}
+                        prefetch={false}
+                        className="flex h-12 items-center justify-center border-t border-[#F0F0F3] text-[13px] font-medium text-[#DC2626] hover:bg-[#FAFAFB]"
+                      >
+                        Lihat semua {num(jabItems.length)} jabatan di halaman Cari →
+                      </Link>
+                    )}
                   </div>
                 </details>
               )}
@@ -284,6 +293,26 @@ export default async function InstansiPage({ params }: Props) {
               </Panel>
             )}
           </aside>
+        </div>
+
+        <div className="pt-6">
+          <PageFaq
+            title={`Pertanyaan seputar CPNS ${inst.singkatan || inst.nama}`}
+            items={[
+              {
+                q: `Berapa total kuota CPNS 2026 di ${inst.nama}?`,
+                a: `${inst.nama} membuka total ${num(totalKuota)} kuota yang tersebar pada ${num(list.length)} formasi (${num(jabatan.length)} jabatan) di ${num(lokasiCount)} lokasi penempatan.`,
+              },
+              {
+                q: `Di mana saya bisa mengunduh surat edaran resmi ${inst.singkatan || inst.nama}?`,
+                a: `Rangkuman syarat khusus dan tautan PDF pengumuman resmi ${inst.nama} tersedia di menu Informasi serta di portal resmi pengadaan instansi.`,
+              },
+              {
+                q: "Bagaimana cara cek apakah jurusan saya bisa melamar di instansi ini?",
+                a: `Klik tombol Cari Formasi di atas untuk memfilter formasi ${inst.singkatan || inst.nama} berdasarkan jenjang pendidikan, program studi 1-to-1, dan lokasi penempatan.`,
+              },
+            ] satisfies FaqItem[]}
+          />
         </div>
       </div>
     </div>

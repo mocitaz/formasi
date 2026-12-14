@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/webp"],
-    deviceSizes: [640, 828, 1080, 1200],
+    deviceSizes: [640, 828, 1080, 1200, 1920],
     imageSizes: [32, 40, 48, 64, 96, 128],
     minimumCacheTTL: 86400,
   },

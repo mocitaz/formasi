@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { CalendarClock, Download, FileText } from "lucide-react";
+import { Download, FileText } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { TimelineHubClient, type TimelineInstansiEnriched } from "@/components/TimelineHubClient";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { INSTANSI_EDARAN_LIST, TIMELINE_META, TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
@@ -91,35 +92,22 @@ export default async function InformasiPage() {
       <JsonLd data={informasiJsonLd} />
       <PageBanner
         fullBleed
-        hidePortrait
         eyebrow={<Breadcrumbs items={[{ label: "Informasi" }]} />}
         title="Informasi & Jadwal CPNS 2026."
-        desc="Pantau 27 tahapan resmi BKN secara kronologis dan baca rangkuman syarat surat edaran tiap instansi."
-        card={{
-          icon: <CalendarClock aria-hidden className="size-5" />,
-          iconClass: "bg-[#DC2626]",
-          title: `${TIMELINE_STAGES.length} Tahapan Resmi BKN`,
-          tag: `Surat BKN ${TIMELINE_META.nomorSurat}`,
-          tagClass: "text-[#DC2626]",
-          foot: [
-            <>25 Nov 2026 – 22 Mei 2027</>,
-            <>{instansiList.length} PDF Edaran</>,
-          ],
-        }}
-        mobileStats={`${TIMELINE_STAGES.length} tahapan BKN · ${instansiList.length} surat edaran instansi siap unduh`}
+        desc="Pantau 27 tahapan resmi BKN dan baca rangkuman surat edaran tiap instansi."
       >
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2">
           <a
             href={TIMELINE_META.pdfPath}
             download
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
           >
             <Download aria-hidden className="size-3.5" />
             Unduh Jadwal BKN
           </a>
           <a
             href="#rangkuman-instansi"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50"
           >
             <FileText aria-hidden className="size-3.5 text-muted" />
             Rangkuman {instansiList.length} Instansi
@@ -127,10 +115,34 @@ export default async function InformasiPage() {
         </div>
       </PageBanner>
 
-      <div className="container-page pb-24 pt-8">
+      <div className="container-page space-y-14 pb-20 pt-10 sm:space-y-16 lg:pb-24">
         <Suspense fallback={<div className="skeleton h-96 w-full rounded-2xl" />}>
           <TimelineHubClient meta={TIMELINE_META} stages={TIMELINE_STAGES} instansiList={instansiList} />
         </Suspense>
+
+        <PageFaq
+          withJsonLd={false}
+          title="Pertanyaan seputar Jadwal & Surat Edaran CPNS 2026"
+          subtitle="Hal penting mengenai jadwal induk BKN dan dokumen pengumuman instansi."
+          items={[
+            {
+              q: "Kapan jadwal pendaftaran seleksi CPNS 2026 ditutup?",
+              a: "Berdasarkan Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026, pendaftaran seleksi CPNS 2026 berlangsung pada 27 November s.d. 21 Desember 2026 melalui portal resmi sscasn.bkn.go.id.",
+            },
+            {
+              q: "Kapan pelaksanaan SKD CAT dan SKB CPNS 2026?",
+              a: "Pelaksanaan SKD CPNS (CAT) dijadwalkan pada 02 s.d. 21 Februari 2027, sedangkan SKB CAT pada 30 Maret s.d. 06 April 2027 dan SKB Non-CAT pada 03 s.d. 12 April 2027.",
+            },
+            {
+              q: "Apakah syarat khusus antar kementerian/lembaga bisa berbeda?",
+              a: "Ya. Meski mengikuti jadwal induk BKN, tiap instansi menetapkan syarat khusus masing-masing seperti batas IPK, skor TOEFL/IELTS, tinggi badan, bobot SKB tambahan, dan format surat lamaran. Pilih instansi pada menu di atas untuk membaca rangkuman dan mengunduh PDF resminya.",
+            },
+            {
+              q: "Apakah PDF pengumuman di halaman ini berasal dari instansi resmi?",
+              a: "Ya. Seluruh file PDF dan rangkuman diambil langsung dari pengumuman resmi masing-masing kementerian/lembaga. Selalu cek juga situs resmi instansi apabila ada adendum/perubahan terbaru.",
+            },
+          ] satisfies FaqItem[]}
+        />
       </div>
     </div>
   );

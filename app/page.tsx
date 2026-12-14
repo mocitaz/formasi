@@ -3,11 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  BarChart3,
-  BookOpen,
   ChevronRight,
-  FileCheck2,
-  Flame,
   Play,
   Search,
   Target,
@@ -15,7 +11,8 @@ import {
 import { SearchBox } from "@/components/SearchBox";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { CountUp } from "@/components/CountUp";
-import trioImg from "@/public/hero/cpns-trio-cutout.webp";
+import { HomeTestimonials } from "@/components/HomeTestimonials";
+import horizonHeroImg from "@/public/hero/cpns-horizon-hero.webp";
 import { getDataset, getMeta, dataVersion } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
@@ -85,214 +82,316 @@ export default async function Home() {
 
   return (
     <div className="bg-white">
-      {/* 1. HERO FULL-BLEED MEMANJANG SELEBAR LAYAR ALA PORTAL CASN */}
-      <section className="relative w-full overflow-hidden border-b border-line/70">
-        {/* Latar mesh pastel full-width */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(55% 80% at 6% 24%, rgba(217, 249, 157, 0.85) 0%, transparent 62%), radial-gradient(48% 75% at 96% 14%, rgba(167, 243, 208, 0.85) 0%, transparent 60%), radial-gradient(50% 70% at 86% 105%, rgba(196, 181, 253, 0.7) 0%, transparent 60%), radial-gradient(48% 60% at 50% 0%, rgba(224, 242, 254, 0.96) 0%, transparent 70%), linear-gradient(135deg, #f7fee7 0%, #f0f9ff 50%, #eef2ff 100%)",
-          }}
-        />
+      {/* 1. FRAMED CINEMATIC HERO — KONTEN PERSIS CENTER TENGAH, SUBJEK UTUH DI KIRI-KANAN BAWAH */}
+      <div className="container-page pt-2">
+        <section className="relative z-20 flex min-h-[540px] flex-col items-center justify-center rounded-[28px] bg-[#0B2A5B] shadow-[0_24px_60px_-30px_rgba(15,23,42,0.32)] sm:min-h-[590px] lg:min-h-[630px]">
+          {/* Wrapper latar ter-clip rounded-[28px] agar dropdown SearchBox tidak terpotong */}
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
+            <Image
+              src={horizonHeroImg}
+              alt="Peserta seleksi CPNS 2026 siap menghadapi ujian CAT"
+              fill
+              priority
+              unoptimized
+              sizes="(max-width: 1440px) 100vw, 1344px"
+              className="select-none object-cover object-bottom brightness-[0.94] contrast-[1.03]"
+            />
 
-        {/* Garis orbit halus di sisi kanan */}
-        <svg
-          aria-hidden
-          viewBox="0 0 1440 480"
-          preserveAspectRatio="xMaxYMax slice"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        >
-          <circle cx="1060" cy="480" r="260" fill="none" stroke="#ffffff" strokeOpacity="0.85" strokeWidth="1.5" />
-          <circle cx="1060" cy="480" r="360" fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="1.25" strokeDasharray="2 7" />
-          <circle cx="1060" cy="480" r="460" fill="none" stroke="#ffffff" strokeOpacity="0.38" strokeWidth="1" />
-        </svg>
-
-        <div className="container-page relative z-10 grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
-          {/* Kiri: Copy, CTA & SearchBox */}
-          <div className="pb-8 pt-8 sm:pb-12 sm:pt-12 lg:pr-8">
-            <h1 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[46px] sm:leading-[1.08] sm:tracking-[-0.04em]">
-              Cari formasi &amp; tembus CAT 2026.
-            </h1>
-
-            <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-ink/70 sm:mt-3.5 sm:text-[15px]">
-              Simulasi Tryout SKD &amp; SKB mengacu format CAT 2026 yang terhubung langsung dengan{" "}
-              <strong className="font-semibold text-ink">{num(totalRows)} formasi</strong> dan data pelamar publik.
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <Link
-                href="/tryout"
-                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-[#DC2626] px-4.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:w-auto"
-              >
-                <Play aria-hidden className="size-3.5 fill-current" />
-                Mulai Tryout Gratis
-              </Link>
-              <Link
-                href="/cari"
-                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-white px-4 text-[13.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7] sm:flex-none"
-              >
-                Jelajahi Formasi <ArrowRight aria-hidden className="size-3.5" />
-              </Link>
-              <Link
-                href="/paket"
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-xl bg-white/75 px-3.5 text-[13px] font-medium text-ink ring-1 ring-white transition-colors hover:bg-white sm:flex-none"
-              >
-                Paket Belajar
-              </Link>
-            </div>
-
-            {/* SearchBox langsung di dalam hero portal */}
-            <div className="relative z-30 mt-5 max-w-xl rounded-[18px] bg-white/85 p-1.5 shadow-[0_14px_34px_-18px_rgba(15,23,42,0.26)] ring-1 ring-white backdrop-blur-md">
-              <SearchBox size="lg" version={dataVersion(meta)} />
-            </div>
-
-            <div className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px]">
-              <span className="font-medium text-ink/60">Coba cepat:</span>
-              {chips.map((c, i) => (
-                <span key={c.href} className="inline-flex items-center">
-                  {i > 0 && <span aria-hidden className="mx-1 text-ink/25">/</span>}
-                  <Link href={c.href} className="font-semibold text-ink transition-colors hover:text-[#DC2626] hover:underline">
-                    {c.label}
-                  </Link>
-                </span>
-              ))}
-            </div>
+            {/* Scrim lembut agar teks putih tajam tanpa menggelapkan wajah di bawah */}
+            <div
+              aria-hidden
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(10, 48, 108, 0.44) 0%, rgba(12, 56, 122, 0.30) 50%, rgba(11, 15, 25, 0.14) 82%, rgba(11, 15, 25, 0.24) 100%)",
+              }}
+            />
           </div>
 
-          {/* Kanan: Trio Kandidat CPNS Indonesia — posisi rapi sejajar kanan, tone natural tidak overexposed */}
-          <div className="relative flex items-end justify-center pt-2 lg:h-full lg:justify-end lg:self-end lg:pt-4">
-            <Image
-              src={trioImg}
-              alt="Peserta ujian CAT CPNS 2026 siap menghadapi seleksi"
-              priority
-              draggable={false}
-              className="pointer-events-none relative z-10 h-auto w-full max-w-[300px] select-none object-contain object-bottom brightness-[0.87] contrast-[1.12] saturate-[1.08] drop-shadow-[0_14px_24px_rgba(15,23,42,0.16)] sm:max-w-[460px] lg:max-w-[580px]"
-            />
+          {/* Layout Hero: Judul & Subjudul Presisi di Atas, CTA + Search Seimbang di Bawah-Tengah */}
+          <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-5 pb-8 pt-12 text-center sm:px-8 sm:pb-10 sm:pt-14 lg:pt-16">
+            {/* Blok Atas: Judul & Subjudul */}
+            <div>
+              <h1 className="text-[28px] font-medium leading-[1.1] tracking-[-0.03em] text-white drop-shadow-[0_2px_14px_rgba(11,15,25,0.22)] sm:text-[42px] lg:text-[48px]">
+                Wujudkan Langkahmu Jadi ASN.
+                <br />
+                Semua di Satu Tempat.
+              </h1>
+
+              <p className="mt-2.5 max-w-2xl text-[13.5px] leading-relaxed text-white/92 sm:text-[15px]">
+                Simulasi CAT, jadwal resmi, dan data BKN untuk persiapan CPNS 2026.
+              </p>
+            </div>
+
+            {/* Blok Bawah-Tengah Seimbang: CTA + SearchBox + Coba Cepat */}
+            <div className="mb-10 mt-auto flex w-full flex-col items-center pt-4 sm:mb-14 lg:mb-16">
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <Link
+                  href="/tryout"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white shadow-[0_14px_30px_-10px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] sm:min-w-[184px]"
+                >
+                  <Play aria-hidden className="size-3.5 fill-current" />
+                  Mulai Tryout Gratis
+                </Link>
+                <Link
+                  href="/cari"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white/94 px-5 text-[13px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white sm:min-w-[184px]"
+                >
+                  Jelajahi Formasi <ArrowRight aria-hidden className="size-3.5" />
+                </Link>
+              </div>
+
+              {/* SearchBox ringkas mengikuti tepat di bawah CTA */}
+              <div className="relative z-40 mt-4 w-full max-w-md rounded-2xl bg-white/95 p-1 shadow-[0_18px_40px_-18px_rgba(11,15,25,0.38)] ring-1 ring-white/70 backdrop-blur-md">
+                <SearchBox size="md" version={dataVersion(meta)} />
+              </div>
+
+              <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[12px] text-white/90 drop-shadow-[0_1px_6px_rgba(11,15,25,0.3)]">
+                <span className="text-white/80">Coba cepat:</span>
+                {chips.map((c, i) => (
+                  <span key={c.href} className="inline-flex items-center">
+                    {i > 0 && <span aria-hidden className="mx-1 text-white/40">/</span>}
+                    <Link href={c.href} prefetch={false} className="font-medium text-white transition-colors hover:underline">
+                      {c.label}
+                    </Link>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* 2. FULL-WIDTH RUNNING LOGO 23 INSTANSI DI BAWAH HERO */}
+      <section aria-label="23 Instansi Resmi SSCASN 2026" className="w-full pt-8 sm:pt-10">
+        <p className="relative z-10 text-center font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+          {num(ds.instansi.length)} Instansi Resmi SSCASN 2026
+        </p>
+
+        <div
+          className="group/marquee relative -mt-8 w-full overflow-x-hidden pb-3 pt-16"
+          style={{
+            maskImage: "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent)",
+            WebkitMaskImage: "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent)",
+          }}
+        >
+          <div className="marquee flex w-max group-hover/marquee:[animation-play-state:paused]">
+            {[0, 1].map((half) => (
+              <div
+                key={half}
+                aria-hidden={half === 1 || undefined}
+                className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+              >
+                {ds.instansi.map((i) => (
+                  <Link
+                    key={`${i.slug}-${half}`}
+                    href={`/instansi/${i.slug}`}
+                    prefetch={false}
+                    tabIndex={half === 1 ? -1 : undefined}
+                    aria-label={`${i.nama} (${num(i.totalKuota)} kuota)`}
+                    className="group relative inline-flex shrink-0 items-center justify-center transition-transform duration-200 hover:-translate-y-1 hover:scale-110"
+                  >
+                    <span
+                      role="tooltip"
+                      className="pointer-events-none absolute -top-10 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink opacity-0 shadow-md ring-1 ring-slate-200/80 transition-all duration-150 group-hover:-top-11 group-hover:opacity-100"
+                    >
+                      {i.nama}
+                    </span>
+                    <InstansiLogo
+                      nama={i.nama}
+                      logo={i.logo}
+                      singkatan={i.singkatan}
+                      size={40}
+                      className="opacity-65 grayscale transition-opacity duration-200 group-hover:opacity-100"
+                    />
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <div className="container-page space-y-10 pb-24 pt-10">
+      <div className="container-page space-y-16 pb-20 pt-10 sm:space-y-20 sm:pt-14 lg:space-y-24 lg:pb-24">
 
-        {/* 2. MARQUEE LOGO INSTANSI (Pause & tooltip nama instansi saat hover) */}
-        <section aria-label="Instansi pembuka formasi">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-            {num(ds.instansi.length)} Instansi sudah merilis formasi di SSCASN 2026
-          </p>
-          <div
-            className="group/marquee relative mt-1 overflow-x-hidden pb-3 pt-14"
-            style={{
-              maskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
-            }}
-          >
-            <div className="marquee flex w-max group-hover/marquee:[animation-play-state:paused]">
-              {[0, 1].map((half) => (
-                <div key={half} aria-hidden={half === 1 || undefined} className="flex shrink-0 items-center">
-                  {[...ds.instansi, ...ds.instansi].map((i, k) => (
-                    <Link
-                      key={`${i.slug}-${k}`}
-                      href={`/instansi/${i.slug}`}
-                      tabIndex={half === 1 || k >= ds.instansi.length ? -1 : undefined}
-                      aria-label={`${i.nama} (${num(i.totalKuota)} kuota)`}
-                      className="group relative mx-5 inline-flex size-12 shrink-0 items-center justify-center rounded-2xl transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface sm:mx-6"
-                    >
-                      <span
-                        role="tooltip"
-                        className="pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-md transition-all duration-150 group-hover:-top-10 group-hover:opacity-100"
-                      >
-                        {i.nama} · <span className="text-white/75 tabular-nums">{num(i.totalKuota)}</span>
-                      </span>
-                      <InstansiLogo
-                        nama={i.nama}
-                        logo={i.logo}
-                        singkatan={i.singkatan}
-                        size={36}
-                        className="opacity-70 grayscale transition-all duration-200 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0"
-                      />
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 3. EKOSISTEM BELAJAR & DATA FORMASI (4 Kartu Ringkas dalam Tray #F5F5F7) */}
-        <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-ink">
-                Satu platform dari cari formasi sampai tembus CAT
-              </h2>
-              <p className="mt-0.5 text-[12.5px] text-muted">
-                Terintegrasi penuh — pilih target instansi, pelajari kisi-kisi, latih kelemahan, lalu simulasi CAT.
-              </p>
-            </div>
+        {/* 3. EKOSISTEM BELAJAR — ASYMMETRIC BOLD GEOMETRIC BENTO (TANPA GARIS PEMBATAS ATAS) */}
+        <section>
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-[20px] font-semibold tracking-[-0.025em] text-ink sm:text-[22px]">
+              Satu platform menuju CAT 2026
+            </h2>
             <Link href="/tryout" className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#DC2626] hover:underline">
               Lihat semua tryout <ChevronRight aria-hidden className="size-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1.65fr_1fr_1fr]">
+            {/* Kartu 1 (Lebar): Deep Navy — Simulasi Tryout CAT SKD & SKB */}
+            <Link
+              href="/tryout"
+              className="group relative flex min-h-[290px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#171E36] p-7 text-white shadow-[0_20px_44px_-28px_rgba(23,30,54,0.65)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[320px] sm:p-8"
+            >
+              {/* Aksen geometris kotak lembut di kanan */}
+              <svg
+                aria-hidden
+                viewBox="0 0 360 320"
+                className="pointer-events-none absolute right-0 top-0 h-full w-auto opacity-95 transition-transform duration-500 ease-out group-hover:scale-105"
+              >
+                <rect x="130" y="0" width="76" height="76" fill="#FFFFFF" fillOpacity="0.045" />
+                <rect x="206" y="76" width="76" height="76" fill="#FFFFFF" fillOpacity="0.06" />
+                <rect x="282" y="0" width="78" height="76" fill="#FFFFFF" fillOpacity="0.03" />
+                <rect x="282" y="152" width="78" height="76" fill="#FFFFFF" fillOpacity="0.11" />
+                <rect x="206" y="228" width="76" height="92" fill="#FFFFFF" fillOpacity="0.05" />
+                <rect x="282" y="228" width="78" height="92" fill="#FFFFFF" fillOpacity="0.16" />
+              </svg>
+
+              <div className="relative z-10 max-w-md">
+                <h3 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.025em] text-white sm:text-[26px]">
+                  Simulasi CAT SKD &amp; SKB sesuai standar BKN
+                </h3>
+                <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/70">
+                  110 soal 100 menit, tie-breaker resmi, mini-drill harian, hingga buku salah otomatis.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
+                  Mulai tryout gratis
+                  <ArrowRight aria-hidden className="size-4 transition-transform duration-150 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Kartu 2: Royal Blue — Statistik Pelamar & Tren BKN */}
+            <Link
+              href="/statistik"
+              className="group relative flex min-h-[290px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#1E78FF] p-7 text-white shadow-[0_20px_44px_-28px_rgba(30,120,255,0.55)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[320px]"
+            >
+              {/* Aksen geometris lingkaran & segitiga di bagian atas */}
+              <svg
+                aria-hidden
+                viewBox="0 0 280 150"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[135px] w-full transition-transform duration-500 ease-out group-hover:scale-105"
+                preserveAspectRatio="xMidYMin slice"
+              >
+                <circle cx="14" cy="48" r="54" fill="none" stroke="#0B4CC4" strokeWidth="14" />
+                <circle cx="14" cy="48" r="24" fill="none" stroke="#0B4CC4" strokeWidth="10" />
+                <circle cx="136" cy="42" r="56" fill="#125CE0" />
+                <g stroke="#1E78FF" strokeWidth="4">
+                  <line x1="112" y1="-10" x2="112" y2="98" />
+                  <line x1="124" y1="-10" x2="124" y2="98" />
+                  <line x1="136" y1="-10" x2="136" y2="98" />
+                  <line x1="148" y1="-10" x2="148" y2="98" />
+                  <line x1="160" y1="-10" x2="160" y2="98" />
+                </g>
+                <polygon points="212,0 280,52 212,104" fill="#60A5FA" fillOpacity="0.65" />
+                <polygon points="280,52 280,124 224,88" fill="#0B4CC4" />
+              </svg>
+
+              <div className="relative z-10">
+                <h3 className="text-[20px] font-semibold leading-[1.22] tracking-[-0.025em] text-white sm:text-[22px]">
+                  Statistik pelamar &amp; peta persaingan BKN
+                </h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-white/80">
+                  Rasio ketat vs longgar dan kurva peringkat 23 instansi.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
+                  Cek statistik
+                  <ArrowRight aria-hidden className="size-4 transition-transform duration-150 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Kartu 3: Warm Amber — Jadwal & 23 Edaran Resmi */}
+            <Link
+              href="/informasi"
+              className="group relative flex min-h-[290px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#FBB03B] p-7 text-white shadow-[0_20px_44px_-28px_rgba(245,158,11,0.5)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[320px] md:col-span-2 lg:col-span-1"
+            >
+              {/* Aksen geometris bulat & diagonal hangat di bagian atas */}
+              <svg
+                aria-hidden
+                viewBox="0 0 280 150"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[135px] w-full transition-transform duration-500 ease-out group-hover:scale-105"
+                preserveAspectRatio="xMidYMin slice"
+              >
+                <circle cx="32" cy="8" r="44" fill="#EA580C" fillOpacity="0.82" />
+                <polygon points="56,96 122,36 122,96" fill="#F97316" fillOpacity="0.72" />
+                <polygon points="122,96 188,36 188,96" fill="#F97316" fillOpacity="0.72" />
+                <circle cx="242" cy="72" r="38" fill="#F97316" fillOpacity="0.88" />
+                <path d="M 204 72 A 38 38 0 0 0 280 72 Z" fill="#EA580C" fillOpacity="0.9" />
+              </svg>
+
+              <div className="relative z-10">
+                <h3 className="text-[20px] font-semibold leading-[1.22] tracking-[-0.025em] text-white drop-shadow-[0_1px_8px_rgba(180,83,9,0.2)] sm:text-[22px]">
+                  Jadwal 27 tahapan &amp; 23 edaran resmi
+                </h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-white/90">
+                  Syarat khusus, batas usia, dan PDF pengumuman instansi.
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
+                  Buka informasi
+                  <ArrowRight aria-hidden className="size-4 transition-transform duration-150 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </div>
+        </section>
+
+        {/* 3B. ALUR 3 LANGKAH PERSIAPAN (01 -> 02 -> 03) — EDITORIAL HAIRLINE */}
+        <section aria-label="Alur persiapan CPNS 2026">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                Alur Persiapan
+              </p>
+              <h2 className="mt-1 text-[22px] font-medium tracking-[-0.025em] text-ink sm:text-[26px]">
+                Tiga langkah ringkas sebelum daftar dan ujian
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
             {[
               {
-                href: "/tryout",
-                icon: FileCheck2,
-                iconCls: "bg-red-50 text-[#DC2626]",
-                title: "Tryout CAT SKD & SKB",
-                desc: "110 soal 100 menit, mode fullscreen, tie-breaker BKN, dan sertifikat formal.",
-                cta: "Mulai Tryout",
+                step: "01",
+                title: "Cek Formasi & Syarat",
+                desc: "Cocokkan jurusan 1-to-1 sesuai ijazah dan cek rangkuman 23 surat edaran resmi.",
+                href: "/cari",
+                cta: "Cari formasi",
               },
               {
-                href: "/informasi",
-                icon: BookOpen,
-                iconCls: "bg-[#F5F5F7] text-ink",
-                title: "Jadwal & Edaran BKN",
-                desc: "Timeline 27 tahapan resmi BKN dan rangkuman 23 PDF pengumuman instansi.",
-                cta: "Buka Informasi",
-              },
-              {
-                href: "/latihan",
-                icon: Flame,
-                iconCls: "bg-[#F5F5F7] text-[#475569]",
-                title: "Mini-Drill & Buku Salah",
-                desc: "Latihan 10 soal harian dengan pembahasan instan & kumpulkan soal sulit.",
-                cta: "Latihan Cepat",
-              },
-              {
+                step: "02",
+                title: "Pantau Rasio BKN",
+                desc: "Lihat perbandingan pelamar, kuota, dan kurva pergerakan peringkat tiap instansi.",
                 href: "/statistik",
-                icon: BarChart3,
-                iconCls: "bg-[#F5F5F7] text-ink",
-                title: "Pelamar & Kuota BKN",
-                desc: "Pantau rasio persaingan pelamar vs kuota dan prediksi zona aman Top 3×.",
-                cta: "Cek Statistik",
+                cta: "Buka statistik",
               },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group flex flex-col justify-between rounded-2xl bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-20px_rgba(15,23,42,0.18)]"
-                >
-                  <div>
-                    <span className={`inline-flex size-9 items-center justify-center rounded-xl ${item.iconCls}`}>
-                      <Icon aria-hidden className="size-4" />
-                    </span>
-                    <h3 className="mt-3.5 text-[15px] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-[#DC2626]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{item.desc}</p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-semibold text-ink">
-                    {item.cta} <ArrowRight aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              {
+                step: "03",
+                title: "Latihan CAT & Evaluasi",
+                desc: "Uji kesiapan lewat 2 Tryout SKD 110 soal gratis, mini-drill harian, dan buku salah.",
+                href: "/tryout",
+                cta: "Mulai tryout",
+              },
+            ].map((s) => (
+              <Link
+                key={s.step}
+                href={s.href}
+                prefetch={false}
+                className="group flex flex-col justify-between border-t border-slate-200/90 pt-5 transition-colors hover:border-[#DC2626]/60"
+              >
+                <div>
+                  <span className="font-mono text-[13px] font-bold tracking-[0.06em] text-[#DC2626]">
+                    {s.step}
                   </span>
-                </Link>
-              );
-            })}
+                  <h3 className="mt-2.5 text-[17px] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-[#DC2626]">
+                    {s.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{s.desc}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink">
+                  {s.cta}
+                  <ArrowRight aria-hidden className="size-3.5 transition-transform duration-150 group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -404,6 +503,7 @@ export default async function Home() {
                     <li key={p.slug}>
                       <Link
                         href={`/jurusan/${p.slug}`}
+                        prefetch={false}
                         className="group grid grid-cols-[24px_1fr_auto] items-center gap-x-3 py-2.5 transition-colors hover:text-[#DC2626]"
                       >
                         <span className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}>
@@ -443,6 +543,7 @@ export default async function Home() {
                     <li key={inst.slug}>
                       <Link
                         href={`/instansi/${inst.slug}`}
+                        prefetch={false}
                         className="group grid grid-cols-[36px_1fr_auto] items-center gap-x-3 py-2.5"
                       >
                         <span className="inline-flex size-9 items-center justify-center rounded-xl bg-[#F5F5F7]">
@@ -476,8 +577,11 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 5. PERTANYAAN UMUM (Desain bersih sebelumnya — kartu tunggal terpusat) */}
-        <section className="pt-4">
+        {/* 5. TESTIMONI PENGGUNA (Carousel 6 Kartu Editorial — 3 Foto + 3 Mesh) */}
+        <HomeTestimonials />
+
+        {/* 6. PERTANYAAN UMUM (Desain bersih sebelumnya — kartu tunggal terpusat) */}
+        <section>
           <div className="mx-auto max-w-3xl">
             <h2 className="text-center text-2xl font-semibold tracking-[-0.02em] text-ink">Pertanyaan umum</h2>
             <div className="mt-6 divide-y divide-line rounded-2xl border border-line/80 bg-white px-5 sm:px-7">
@@ -493,11 +597,74 @@ export default async function Home() {
                 </details>
               ))}
             </div>
-            <p className="mt-4 text-center text-[13px] text-muted">
-              Butuh info pembayaran &amp; sertifikat?{" "}
-              <Link href="/faq" className="font-semibold text-[#DC2626] hover:underline">
-                Lihat FAQ lengkap →
+          </div>
+        </section>
+
+        {/* 7. FINAL CLOSING CTA BANNER — LIGHT ARCHITECTURAL SPLIT */}
+        <section
+          aria-label="Mulai persiapan CPNS 2026"
+          className="grid grid-cols-1 overflow-hidden rounded-[26px] border border-[#D4E2F4] bg-gradient-to-br from-[#F6FAFF] via-[#EFF5FD] to-[#E5EFFB] text-ink shadow-[0_20px_50px_-34px_rgba(37,99,235,0.22)] md:grid-cols-[0.36fr_0.64fr]"
+        >
+          {/* Kiri: Blok Geometris Arsitektural Biru-Navy Asli */}
+          <div className="relative hidden min-h-[260px] overflow-hidden bg-[#1D4ED8] md:block">
+            <svg
+              aria-hidden
+              viewBox="0 0 360 320"
+              preserveAspectRatio="xMidYMid slice"
+              className="h-full w-full"
+            >
+              {/* Latar biru sedang */}
+              <rect width="360" height="320" fill="#2563EB" />
+              {/* Kolom kanan gelap */}
+              <rect x="240" y="0" width="120" height="210" fill="#172554" />
+              <rect x="240" y="210" width="120" height="55" fill="#60A5FA" fillOpacity="0.45" />
+              <rect x="240" y="265" width="120" height="55" fill="#1E3A8A" />
+              {/* Tangga blok tengah */}
+              <rect x="120" y="105" width="60" height="105" fill="#172554" />
+              <rect x="180" y="210" width="60" height="55" fill="#172554" />
+              <rect x="120" y="265" width="60" height="55" fill="#60A5FA" fillOpacity="0.55" />
+              <rect x="180" y="265" width="60" height="55" fill="#172554" />
+              {/* Blok kiri bawah */}
+              <rect x="36" y="210" width="84" height="55" fill="#172554" />
+              <rect x="0" y="265" width="120" height="55" fill="#172554" />
+              {/* Aksen kotak halus */}
+              <rect x="120" y="210" width="60" height="55" fill="#60A5FA" fillOpacity="0.5" />
+              <rect x="0" y="0" width="120" height="105" fill="#3B82F6" fillOpacity="0.35" />
+            </svg>
+          </div>
+
+          {/* Kanan: Copy Editorial Terang & Tombol Profesional */}
+          <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+              Portal CPNS 2026
+            </p>
+            <h2 className="mt-2.5 text-[26px] font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[34px]">
+              Siap hadapi CPNS 2026 lebih tenang?
+            </h2>
+            <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-slate-600">
+              Cek formasi sesuai ijazah, pantau rasio BKN, dan coba 2 Tryout SKD 110 soal gratis.{" "}
+              <strong className="font-semibold text-ink">Tanpa syarat share, langsung mulai.</strong>
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/tryout"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(220,38,38,0.65)] transition-colors hover:bg-[#B91C1C]"
+              >
+                <Play aria-hidden className="size-3.5 fill-current" />
+                Mulai Tryout Gratis
               </Link>
+              <Link
+                href="/cari"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#CBD8EA] bg-white px-5 text-[13.5px] font-semibold text-ink shadow-2xs transition-colors hover:bg-[#F8FAFC]"
+              >
+                Cek Formasi Jurusanmu
+                <ArrowRight aria-hidden className="size-4 text-slate-500" />
+              </Link>
+            </div>
+
+            <p className="mt-5 text-[11.5px] text-slate-500">
+              Akses gratis untuk seluruh pelamar CPNS 2026 · Data tersinkronisasi dari SSCASN BKN.
             </p>
           </div>
         </section>

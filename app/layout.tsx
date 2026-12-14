@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { GeistSans } from "geist/font/sans";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { SiteChrome } from "@/components/SiteChrome";
 import { JsonLd } from "@/components/ui";
@@ -93,7 +100,7 @@ const GLOBAL_JSON_LD = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
   return (
-    <html lang="id" data-scroll-behavior="smooth" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="id" data-scroll-behavior="smooth" className={`${plusJakarta.variable} ${GeistMono.variable}`}>
       <body className="min-h-dvh flex flex-col antialiased">
         <JsonLd data={GLOBAL_JSON_LD} />
         {gaId && (

@@ -2,8 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ChevronDown, LayoutDashboard, SlidersHorizontal, User, UserCog } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  BarChart3,
+  BookMarked,
+  ChevronDown,
+  ClipboardCheck,
+  CreditCard,
+  FileEdit,
+  History,
+  LayoutDashboard,
+  Loader2,
+  LogOut,
+  ReceiptText,
+  Shield,
+  SlidersHorizontal,
+  Sparkles,
+  User,
+  UserCog,
+  Users,
+} from "lucide-react";
 import { invalidateShortlistAuth } from "@/lib/shortlist";
 import { UserAvatar } from "./UserAvatar";
 
@@ -16,11 +35,27 @@ type MiniUser = {
   activeTier?: string;
 };
 
+function tierMeta(tier?: string) {
+  switch (tier) {
+    case "ALL_ACCESS":
+      return { label: "All-Access CASN", tone: "text-emerald-700", isPaid: true };
+    case "SKD_INTENSIF":
+      return { label: "SKD Intensif", tone: "text-[#DC2626]", isPaid: true };
+    case "ECERAN":
+      return { label: "Tiket Nasional", tone: "text-sky-700", isPaid: true };
+    default:
+      return { label: "Starter Gratis", tone: "text-slate-500", isPaid: false };
+  }
+}
+
 export function UserNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const [user, setUser] = useState<MiniUser | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -43,7 +78,10 @@ export function UserNav() {
   }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      setConfirmLogout(false);
+      return;
+    }
     const onPointerDown = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setMenuOpen(false);
@@ -60,86 +98,349 @@ export function UserNav() {
     };
   }, [menuOpen]);
 
+  const handleLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+      setUser(null);
+      invalidateShortlistAuth(null);
+      setMenuOpen(false);
+      router.refresh();
+    } finally {
+      setLoggingOut(false);
+    }
+  };
+
   if (!loaded) {
-    return <span className="hidden h-9 w-24 rounded-full bg-slate-100 sm:inline-block" aria-hidden />;
+    return <span className="inline-block h-9 w-9 animate-pulse rounded-full bg-slate-100 sm:w-28" aria-hidden />;
   }
 
   if (user) {
-    const isStaff = user.role === "ADMIN" || user.role === "EDITOR";
+    const isAdmin = user.role === "ADMIN";
+    const isEditor = user.role === "EDITOR";
+    const isStaff = isAdmin || isEditor;
+    const tier = tierMeta(user.activeTier);
+
+    const roleLabel = isAdmin ? "Administrator" : isEditor ? "Editor Konten" : tier.label;
+    const roleTone = isAdmin ? "text-[#DC2626]" : isEditor ? "text-sky-700" : tier.tone;
+
     return (
-      <div ref={menuRef} className="relative hidden sm:inline-flex">
+      <div ref={menuRef} className="relative inline-flex">
+        {/* Trigger Pill */}
         <button
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           title={user.name}
-          className={`group inline-flex h-9 items-center gap-2 rounded-full px-1.5 pr-2 text-[13px] font-medium tracking-[-0.01em] text-[#0F172A] transition-colors ${
-            menuOpen ? "bg-slate-100/90" : "hover:bg-slate-100/75"
+          className={`group inline-flex h-9 items-center gap-1.5 rounded-full border pl-1 pr-2 text-[13px] font-medium tracking-[-0.01em] text-[#0F172A] transition-all duration-150 sm:gap-2 sm:pr-2.5 ${
+            menuOpen
+              ? "border-slate-300/90 bg-white shadow-[0_4px_14px_-6px_rgba(15,23,42,0.16)]"
+              : "border-transparent bg-transparent hover:border-slate-200/80 hover:bg-slate-50/90"
           }`}
         >
-          <UserAvatar
-            name={user.name}
-            avatarUrl={user.avatarUrl}
-            size="sm"
-            tone="dark"
-            className="ring-1 ring-black/[0.08]"
-          />
-          <span className="max-w-[132px] truncate">{user.name}</span>
+          <span className="relative inline-flex">
+            <UserAvatar
+              name={user.name}
+              avatarUrl={user.avatarUrl}
+              size="sm"
+              tone={isAdmin ? "crimson" : "dark"}
+              className="ring-1 ring-black/[0.08]"
+            />
+            {isStaff && (
+              <span
+                aria-hidden
+                className={`absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-white ${
+                  isAdmin ? "bg-[#DC2626]" : "bg-sky-500"
+                }`}
+              />
+            )}
+          </span>
+          <span className="hidden max-w-[126px] truncate font-semibold sm:inline">{user.name}</span>
           <ChevronDown
             aria-hidden
-            className={`size-3.5 shrink-0 text-slate-400 transition-transform duration-150 group-hover:text-slate-600 ${
-              menuOpen ? "rotate-180 text-slate-600" : ""
+            className={`size-3.5 shrink-0 text-slate-400 transition-transform duration-200 group-hover:text-slate-600 ${
+              menuOpen ? "rotate-180 text-ink" : ""
             }`}
           />
         </button>
 
-        {menuOpen && (
-          <div
-            role="menu"
-            className="absolute right-0 top-11 z-50 w-60 overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_16px_40px_-16px_rgba(15,23,42,0.22)]"
-          >
-            <div className="flex items-center gap-2.5 border-b border-slate-100 px-2.5 py-2.5">
-              <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="sm" tone="dark" className="size-8" />
-              <div className="min-w-0 flex-1 leading-tight">
-                <p className="truncate text-[13px] font-semibold text-ink">{user.name}</p>
-                <p className="truncate text-[11px] text-slate-400">{user.email}</p>
+        {/* Animated Interactive Popover (Pure CSS Spring — Zero Extra Bundle) */}
+        <div
+          role="menu"
+          aria-hidden={!menuOpen}
+          className={`absolute right-0 top-11 z-50 w-[min(296px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-white shadow-[0_24px_56px_-20px_rgba(15,23,42,0.24)] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            menuOpen
+              ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+              : "pointer-events-none -translate-y-1.5 scale-[0.97] opacity-0"
+          }`}
+        >
+              {/* 1. Identity Header */}
+              <div className="border-b border-[#EDF1F7] bg-gradient-to-br from-[#F3F8FE] via-[#F8FAFC] to-white p-4">
+                <div className="flex items-center gap-3">
+                  <UserAvatar
+                    name={user.name}
+                    avatarUrl={user.avatarUrl}
+                    size="md"
+                    tone={isAdmin ? "crimson" : "dark"}
+                    className="size-10 ring-2 ring-white shadow-xs"
+                  />
+                  <div className="min-w-0 flex-1 leading-tight">
+                    <p className="truncate text-[13.5px] font-bold tracking-[-0.015em] text-ink">{user.name}</p>
+                    <p className="mt-0.5 truncate text-[11.5px] text-slate-500">{user.email}</p>
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <span className={`inline-flex items-center gap-1 text-[11px] font-bold ${roleTone}`}>
+                        {isAdmin && <Shield aria-hidden className="size-3" />}
+                        {isEditor && <FileEdit aria-hidden className="size-3" />}
+                        {!isStaff && tier.isPaid && <Sparkles aria-hidden className="size-3" />}
+                        {roleLabel}
+                      </span>
+                      {!isStaff && !tier.isPaid && (
+                        <Link
+                          href="/paket"
+                          onClick={() => setMenuOpen(false)}
+                          className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#DC2626] hover:underline"
+                        >
+                          Upgrade <ArrowRight aria-hidden className="size-3" />
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 2. Role-Specific Workspace (Admin / Editor) */}
+              {isStaff && (
+                <div className="border-b border-[#EDF1F7] p-2">
+                  <p className="px-2.5 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
+                    {isAdmin ? "Panel Administrator" : "Workspace Editor"}
+                  </p>
+
+                  <Link
+                    href="/admin"
+                    role="menuitem"
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F4F7FB]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#EFF5FD] text-ink ring-1 ring-[#DCE7F7] transition-colors group-hover:bg-white">
+                        <SlidersHorizontal aria-hidden className="size-3.5" />
+                      </span>
+                      <span>{isAdmin ? "Console Operasional" : "Dashboard Editor"}</span>
+                    </span>
+                    <ArrowRight
+                      aria-hidden
+                      className="size-3.5 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+                    />
+                  </Link>
+
+                  <div className="mt-1.5 grid grid-cols-2 gap-1.5 px-1 pb-1">
+                    {isAdmin ? (
+                      <>
+                        <Link
+                          href="/admin?tab=pesanan"
+                          role="menuitem"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                        >
+                          <ReceiptText aria-hidden className="size-3.5 text-slate-400" />
+                          <span>Pesanan</span>
+                        </Link>
+                        <Link
+                          href="/admin?tab=pengguna"
+                          role="menuitem"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                        >
+                          <Users aria-hidden className="size-3.5 text-slate-400" />
+                          <span>Pengguna</span>
+                        </Link>
+                        <Link
+                          href="/admin?tab=soal"
+                          role="menuitem"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                        >
+                          <FileEdit aria-hidden className="size-3.5 text-slate-400" />
+                          <span>Bank Soal</span>
+                        </Link>
+                        <Link
+                          href="/admin?tab=pengunjung"
+                          role="menuitem"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                        >
+                          <BarChart3 aria-hidden className="size-3.5 text-slate-400" />
+                          <span>Analitik</span>
+                        </Link>
+                      </>
+                    ) : (
+                      <>
+                        <Link
+                          href="/admin?tab=soal"
+                          role="menuitem"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                        >
+                          <FileEdit aria-hidden className="size-3.5 text-slate-400" />
+                          <span>Bank Soal</span>
+                        </Link>
+                        <Link
+                          href="/admin?tab=tinjauan"
+                          role="menuitem"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                        >
+                          <ClipboardCheck aria-hidden className="size-3.5 text-slate-400" />
+                          <span>Tinjauan</span>
+                        </Link>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* 3. Menu Peserta */}
+              <div className="p-2">
+                <p className="px-2.5 pb-1 pt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
+                  Ruang Belajar
+                </p>
+                <div className="space-y-0.5">
+                  <Link
+                    href="/dashboard"
+                    role="menuitem"
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#F5F7FA]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F5F7FA] text-slate-500 transition-colors group-hover:bg-white group-hover:text-ink group-hover:shadow-2xs">
+                        <LayoutDashboard aria-hidden className="size-3.5" />
+                      </span>
+                      <span>Dashboard Saya</span>
+                    </span>
+                    <ArrowRight
+                      aria-hidden
+                      className="size-3.5 text-slate-300 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-ink group-hover:opacity-100"
+                    />
+                  </Link>
+
+                  <Link
+                    href="/dashboard?tab=riwayat"
+                    role="menuitem"
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#F5F7FA]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F5F7FA] text-slate-500 transition-colors group-hover:bg-white group-hover:text-ink group-hover:shadow-2xs">
+                        <History aria-hidden className="size-3.5" />
+                      </span>
+                      <span>Riwayat &amp; Rapor Tryout</span>
+                    </span>
+                    <ArrowRight
+                      aria-hidden
+                      className="size-3.5 text-slate-300 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-ink group-hover:opacity-100"
+                    />
+                  </Link>
+
+                  <Link
+                    href="/dashboard?tab=buku-salah"
+                    role="menuitem"
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#F5F7FA]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F5F7FA] text-slate-500 transition-colors group-hover:bg-white group-hover:text-ink group-hover:shadow-2xs">
+                        <BookMarked aria-hidden className="size-3.5" />
+                      </span>
+                      <span>Buku Salah</span>
+                    </span>
+                    <ArrowRight
+                      aria-hidden
+                      className="size-3.5 text-slate-300 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-ink group-hover:opacity-100"
+                    />
+                  </Link>
+
+                  <Link
+                    href="/dashboard?tab=profil"
+                    role="menuitem"
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#F5F7FA]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F5F7FA] text-slate-500 transition-colors group-hover:bg-white group-hover:text-ink group-hover:shadow-2xs">
+                        <UserCog aria-hidden className="size-3.5" />
+                      </span>
+                      <span>Profil &amp; Target Formasi</span>
+                    </span>
+                    <ArrowRight
+                      aria-hidden
+                      className="size-3.5 text-slate-300 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-ink group-hover:opacity-100"
+                    />
+                  </Link>
+
+                  {!isStaff && (
+                    <Link
+                      href="/dashboard?tab=transaksi"
+                      role="menuitem"
+                      onClick={() => setMenuOpen(false)}
+                      className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#F5F7FA]"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F5F7FA] text-slate-500 transition-colors group-hover:bg-white group-hover:text-ink group-hover:shadow-2xs">
+                          <CreditCard aria-hidden className="size-3.5" />
+                        </span>
+                        <span>Transaksi &amp; Paket</span>
+                      </span>
+                      <ArrowRight
+                        aria-hidden
+                        className="size-3.5 text-slate-300 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-ink group-hover:opacity-100"
+                      />
+                    </Link>
+                  )}
+                </div>
+              </div>
+
+              {/* 4. Footer Keluar dengan Konfirmasi */}
+              <div className="border-t border-[#EDF1F7] p-2">
+                {!confirmLogout ? (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => setConfirmLogout(true)}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[12.5px] font-semibold text-slate-600 transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                  >
+                    <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F5F7FA] text-slate-500">
+                      <LogOut aria-hidden className="size-3.5" />
+                    </span>
+                    <span>Keluar dari Akun</span>
+                  </button>
+                ) : (
+                  <div className="rounded-xl border border-red-200/80 bg-red-50/60 p-2.5">
+                    <p className="text-[12px] font-semibold text-ink">Yakin ingin keluar dari akun?</p>
+                    <div className="mt-2 flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={loggingOut}
+                        onClick={() => setConfirmLogout(false)}
+                        className="inline-flex h-8 flex-1 items-center justify-center rounded-lg border border-slate-200 bg-white text-[12px] font-semibold text-ink transition-colors hover:bg-slate-50 disabled:opacity-50"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="button"
+                        disabled={loggingOut}
+                        onClick={() => void handleLogout()}
+                        className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] text-[12px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-50"
+                      >
+                        {loggingOut && <Loader2 aria-hidden className="size-3 animate-spin" />}
+                        <span>{loggingOut ? "Keluar…" : "Ya, Keluar"}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
-
-            <div className="mt-1 space-y-0.5">
-              <Link
-                href="/dashboard"
-                role="menuitem"
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-slate-50"
-              >
-                <LayoutDashboard aria-hidden className="size-4 text-slate-400" />
-                <span>Dashboard Saya</span>
-              </Link>
-              {isStaff && (
-                <Link
-                  href="/admin"
-                  role="menuitem"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-slate-50"
-                >
-                  <SlidersHorizontal aria-hidden className="size-4 text-slate-400" />
-                  <span>Console Operasional</span>
-                </Link>
-              )}
-              <Link
-                href="/dashboard?tab=profil"
-                role="menuitem"
-                onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-slate-50"
-              >
-                <UserCog aria-hidden className="size-4 text-slate-400" />
-                <span>Profil &amp; Target</span>
-              </Link>
-            </div>
-          </div>
-        )}
       </div>
     );
   }
@@ -147,7 +448,7 @@ export function UserNav() {
   return (
     <Link
       href="/masuk"
-      className="hidden h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white shadow-[0_2px_8px_-4px_rgba(15,23,42,0.45)] transition-all duration-150 hover:bg-[#1E293B] sm:inline-flex"
+      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-3.5 text-[12.5px] font-semibold text-white shadow-[0_2px_8px_-4px_rgba(15,23,42,0.45)] transition-all duration-150 hover:bg-[#1E293B] sm:px-4"
     >
       <User aria-hidden className="size-3.5" />
       <span>Masuk</span>

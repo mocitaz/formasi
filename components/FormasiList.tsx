@@ -27,6 +27,7 @@ export function FormasiList({ list, limit = 40, moreHref, highlight, wildcardHit
         {list.length > shown.length && moreHref && (
           <Link
             href={moreHref}
+            prefetch={false}
             className="group flex h-12 items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-[#DC2626] transition-colors hover:bg-[#FAFAFB]"
           >
             Lihat semua {num(list.length)} formasi
@@ -47,6 +48,7 @@ export function FormasiList({ list, limit = 40, moreHref, highlight, wildcardHit
         <div className="mt-5">
           <Link
             href={moreHref}
+            prefetch={false}
             className="inline-flex h-10 items-center rounded-full border border-line/80 bg-white px-5 text-xs font-medium text-ink transition-colors hover:border-ink/40"
           >
             Lihat semua {num(list.length)} formasi dengan filter →

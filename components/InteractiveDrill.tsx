@@ -120,12 +120,18 @@ export function InteractiveDrill({
 
   return (
     <section className="space-y-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
+      <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-ink">Pilih Sesi Mini-Drill</h2>
-          <p className="mt-0.5 text-[12.5px] text-muted">Pembahasan langsung muncul setelah menjawab tiap soal.</p>
+          <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-ink sm:text-[26px]">
+            Pilih Sesi Mini-Drill
+          </h2>
+          <p className="mt-0.5 text-[13px] text-muted">
+            Pembahasan langsung muncul begitu Anda memilih jawaban.
+          </p>
         </div>
-        <span className="text-[12.5px] text-muted tabular-nums">{totalCount} soal latihan</span>
+        <span className="font-mono text-[12px] font-medium text-muted tabular-nums">
+          {totalCount} soal latihan
+        </span>
       </div>
       {loadError && (
         <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-[#B91C1C]">
@@ -133,7 +139,7 @@ export function InteractiveDrill({
         </p>
       )}
 
-      {/* 3 Kartu Mini-Drill (Palet tonal selaras /tryout & /materi) */}
+      {/* 3 Kartu Mini-Drill (Selaras desain Tryout) */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {(
           [
@@ -142,21 +148,21 @@ export function InteractiveDrill({
               title: "Mini-Drill TWK",
               focus: "Nasionalisme, Integritas, Bela Negara, Pilar Negara & EYD V.",
               icon: Landmark,
-              iconClass: "bg-[#F5F5F7] text-ink",
+              codeClass: "text-ink/70",
             },
             {
               code: "TIU" as const,
               title: "Mini-Drill TIU",
-              focus: "Silogisme, Deret, Perbandingan Kuantitatif (KaTeX) & Figural.",
+              focus: "Silogisme, Deret, Perbandingan Kuantitatif & Figural.",
               icon: Brain,
-              iconClass: "bg-[#F5F5F7] text-[#475569]",
+              codeClass: "text-ink/70",
             },
             {
               code: "TKP" as const,
               title: "Mini-Drill TKP",
               focus: "Pelayanan Publik, Jejaring, TIK, Profesionalisme & Anti-Radikalisme.",
               icon: HeartHandshake,
-              iconClass: "bg-red-50 text-[#DC2626]",
+              codeClass: "text-[#DC2626]",
             },
           ] as const
         ).map((d) => {
@@ -164,28 +170,38 @@ export function InteractiveDrill({
           return (
             <div
               key={d.code}
-              className="flex flex-col justify-between rounded-[24px] border border-[#EDEDF0] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D8D8DF]"
+              className="group flex flex-col justify-between rounded-[24px] border border-slate-200/85 bg-white p-6 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-[0_20px_44px_-28px_rgba(15,23,42,0.16)]"
+              style={{
+                background:
+                  "radial-gradient(95% 75% at 100% 100%, rgba(241, 245, 249, 0.85) 0%, rgba(248, 250, 252, 0.4) 45%, #ffffff 78%)",
+              }}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className={`inline-flex size-9 items-center justify-center rounded-xl ${d.iconClass}`}>
-                      <Icon aria-hidden className="size-4" />
-                    </span>
-                    <span className="text-[14px] font-bold tracking-tight text-ink">{d.code}</span>
-                  </div>
-                  <span className="rounded-lg bg-[#F5F5F7] px-2.5 py-0.5 text-[11.5px] font-semibold text-muted tabular-nums">
+                  <span className="inline-flex size-10 items-center justify-center rounded-full border border-slate-200/80 bg-white text-ink shadow-2xs">
+                    <Icon aria-hidden className="size-4" />
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted tabular-nums">
                     {counts[d.code]} soal
                   </span>
                 </div>
-                <h3 className="mt-3.5 text-[16px] font-semibold tracking-[-0.02em] text-ink">{d.title}</h3>
+                <p className={`mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] ${d.codeClass}`}>
+                  {d.code}
+                </p>
+                <h3 className="mt-1 text-[17.5px] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-[#DC2626]">
+                  {d.title}
+                </h3>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{d.focus}</p>
               </div>
               <button
                 type="button"
                 disabled={loading || counts[d.code] === 0}
                 onClick={() => void startDrill(d.title, { kategori: d.code })}
-                className="mt-5 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-ink text-[12.5px] font-semibold text-white transition-colors hover:bg-ink/85 disabled:opacity-40"
+                className={`mt-6 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold text-white transition-colors disabled:opacity-40 ${
+                  d.code === "TKP"
+                    ? "bg-[#DC2626] hover:bg-[#B91C1C]"
+                    : "bg-[#0F172A] hover:bg-[#1E293B]"
+                }`}
               >
                 <Play aria-hidden className="size-3.5 fill-current" /> Mulai Drill {d.code}
               </button>
@@ -194,14 +210,14 @@ export function InteractiveDrill({
         })}
       </div>
 
-      {/* Strip Latihan Cepat Campuran (Clean neutral tray, tanpa banner pink) */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#EDEDF0] bg-[#FAFAFB] px-6 py-4">
-        <div className="flex items-center gap-3">
-          <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#DC2626]">
+      {/* Strip Latihan Cepat Campuran */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-slate-200/85 bg-[#F8FAFC] px-6 py-4">
+        <div className="flex items-center gap-3.5">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-red-100 bg-white text-[#DC2626] shadow-2xs">
             <Flame aria-hidden className="size-4" />
           </span>
           <div>
-            <p className="text-[14px] font-semibold text-ink">Latihan Campuran Harian (Daily Streak)</p>
+            <p className="text-[14.5px] font-semibold text-ink">Latihan Campuran Harian (Daily Streak)</p>
             <p className="text-[12.5px] text-muted">10 soal acak TWK, TIU &amp; TKP dengan pembahasan instan.</p>
           </div>
         </div>
@@ -209,7 +225,7 @@ export function InteractiveDrill({
           type="button"
           disabled={loading}
           onClick={() => void startDrill("Latihan Campuran Harian", {})}
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-60"
         >
           <Play aria-hidden className="size-3.5 fill-current" /> {loading ? "Memuat…" : "Mulai 10 Soal"}
         </button>

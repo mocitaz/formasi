@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BarChart3, CheckCircle2, Users, Wallet } from "lucide-react";
+import { BarChart3, CheckCircle2, Wallet } from "lucide-react";
 import pelamarJson from "@/data/pelamar.json";
 import pelamarHistoryJson from "@/data/pelamar-history.json";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { PageBanner } from "@/components/PageBanner";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { PelamarTable, type PelamarRow } from "@/components/PelamarTable";
 import {
   PelamarTrenPanel,
@@ -16,6 +17,7 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { StatistikTabs } from "@/components/StatistikTabs";
 import { Breadcrumbs } from "@/components/ui";
+import { provinsiSlug } from "@/lib/aggregate";
 import { getDataset, groupCount, sumKuota } from "@/lib/data";
 import { gajiRange, jenjangLabel, num } from "@/lib/format";
 import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
@@ -295,6 +297,37 @@ export default async function StatistikPage() {
   const gajiScale = Math.max(1, topInstMax);
   const JENIS_COLORS = ["#0F172A", "#DC2626", "#64748B", "#94A3B8", "#CBD5E1", "#475569"];
 
+  // Analisis Tambahan 1: Sebaran Kuota per Provinsi (Top 10)
+  const provMap = new Map<string, { nama: string; kuota: number; formasi: number }>();
+  for (const f of ds.list) {
+    for (const pv of f.lokasi.provinsiList) {
+      const s = provinsiSlug(pv);
+      const cur = provMap.get(s) ?? { nama: pv, kuota: 0, formasi: 0 };
+      cur.kuota += f.jumlah;
+      cur.formasi += 1;
+      provMap.set(s, cur);
+    }
+  }
+  const topProvinsi = [...provMap.entries()].sort((a, b) => b[1].kuota - a[1].kuota).slice(0, 10);
+  const maxProvKuota = Math.max(1, topProvinsi[0]?.[1].kuota ?? 1);
+
+  // Analisis Tambahan 2: Sweet Spot Gaji vs Rasio Persaingan
+  const pelamarBySlug = new Map(pelamarRows.map((r) => [r.slug, r]));
+  const sweetSpotInstansi = instansiGaji
+    .map((g) => {
+      const p = pelamarBySlug.get(g.inst.slug);
+      return {
+        inst: g.inst,
+        gajiMin: g.min,
+        gajiMax: g.max,
+        rasio: p?.rasioPelamarKuota ?? null,
+        pelamar: p?.pelamar ?? null,
+      };
+    })
+    .filter((x) => x.gajiMax !== null && x.rasio !== null && x.rasio > 0)
+    .sort((a, b) => (a.rasio ?? 999) - (b.rasio ?? 999))
+    .slice(0, 10);
+
   const pelamarPanel = (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F5F5F7] px-4 py-3 text-[12.5px] text-muted">
@@ -354,7 +387,7 @@ export default async function StatistikPage() {
             <ol>
               {instansiRows.map(({ inst, min, max }, i) => (
                 <li key={inst.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/instansi/${inst.slug}`} className="group grid h-14 grid-cols-[36px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
+                  <Link href={`/instansi/${inst.slug}`} prefetch={false} className="group grid h-14 grid-cols-[36px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
                     <span className="inline-flex size-9 items-center justify-center rounded-xl bg-[#F5F5F7]">
                       <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={24} />
                     </span>
@@ -384,7 +417,7 @@ export default async function StatistikPage() {
             <ol>
               {jabatanRows.map((j, idx) => (
                 <li key={j.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/jabatan/${j.slug}`} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
+                  <Link href={`/jabatan/${j.slug}`} prefetch={false} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
                     <span
                       className={`font-mono text-[12px] font-bold tabular-nums ${idx < 3 ? "text-[#DC2626]" : "text-muted"}`}
                     >
@@ -411,6 +444,7 @@ export default async function StatistikPage() {
                 <li key={x.jenjang} className="border-b border-[#F5F5F7] last:border-b-0">
                   <Link
                     href={`/cari?jenjang=${encodeURIComponent(x.jenjang)}`}
+                    prefetch={false}
                     className="group flex h-14 items-center gap-3 px-4 transition-colors hover:bg-[#FAFAFB]"
                   >
                     <span className="w-[72px] shrink-0 truncate text-[13px] font-semibold text-ink transition-colors group-hover:text-[#DC2626]">{jenjangLabel(x.jenjang)}</span>
@@ -439,7 +473,7 @@ export default async function StatistikPage() {
             <ol>
               {topProdi.map((p, i) => (
                 <li key={p.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/jurusan/${p.slug}`} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
+                  <Link href={`/jurusan/${p.slug}`} prefetch={false} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
                     <span
                       className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}
                     >
@@ -466,6 +500,91 @@ export default async function StatistikPage() {
         </Reveal>
       </div>
 
+      {/* Analisis Tambahan: Sebaran Provinsi + Sweet Spot Gaji vs Persaingan */}
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        {topProvinsi.length > 0 && (
+          <Reveal className="h-full">
+            <Panel title="Sebaran kuota per provinsi" aside={`Top ${topProvinsi.length}`}>
+              <ol>
+                {topProvinsi.map(([slug, v], i) => (
+                  <li key={slug} className="border-b border-[#F5F5F7] last:border-b-0">
+                    <Link
+                      href={`/lokasi/${slug}`}
+                      prefetch={false}
+                      className="group grid h-13 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]"
+                    >
+                      <span className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">
+                          {v.nama}
+                        </span>
+                        <span aria-hidden className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[#F0F0F3]">
+                          <span
+                            className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-[#DC2626]" : "bg-ink/80"}`}
+                            style={{ width: `${Math.max(4, (v.kuota / maxProvKuota) * 100)}%`, transitionDelay: `${120 + i * 45}ms` }}
+                          />
+                        </span>
+                      </span>
+                      <span className="text-right">
+                        <span className="block font-mono text-[13px] font-semibold text-ink tabular-nums">{num(v.kuota)}</span>
+                        <span className="block text-[10.5px] text-muted tabular-nums">{num(v.formasi)} formasi</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </Panel>
+          </Reveal>
+        )}
+
+        {sweetSpotInstansi.length > 0 && (
+          <Reveal delay={80} className="h-full">
+            <Panel title="Gaji vs rasio persaingan" aside="Peluang paling longgar">
+              <ol>
+                {sweetSpotInstansi.map((row) => {
+                  const rasio = row.rasio ?? 0;
+                  return (
+                    <li key={row.inst.slug} className="border-b border-[#F5F5F7] last:border-b-0">
+                      <Link
+                        href={`/instansi/${row.inst.slug}`}
+                        prefetch={false}
+                        className="group grid h-13 grid-cols-[34px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]"
+                      >
+                        <span className="inline-flex size-8.5 items-center justify-center rounded-xl bg-[#F5F5F7]">
+                          <InstansiLogo nama={row.inst.nama} logo={row.inst.logo} singkatan={row.inst.singkatan} size={22} />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">
+                            {row.inst.nama}
+                          </span>
+                          <span className="block truncate text-[11px] text-muted tabular-nums">
+                            Gaji {gajiRange(row.gajiMin, row.gajiMax)}
+                          </span>
+                        </span>
+                        <span className="text-right">
+                          <span
+                            className={`block font-mono text-[13px] font-bold tabular-nums ${
+                              rasio <= 10 ? "text-emerald-600" : rasio >= 50 ? "text-[#DC2626]" : "text-ink"
+                            }`}
+                          >
+                            {rasio.toFixed(1).replace(".", ",")}×
+                          </span>
+                          <span className="block text-[10.5px] text-muted tabular-nums">
+                            {num(row.pelamar ?? 0)} pelamar
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            </Panel>
+          </Reveal>
+        )}
+      </div>
+
       <Reveal className="mt-4">
         <Panel title="Komposisi jenis formasi" aside={`${num(totalKuota)} kuota`}>
           <div className="p-4 sm:p-5">
@@ -481,7 +600,7 @@ export default async function StatistikPage() {
             <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
               {jenisFormasi.map(([k, v], i) => (
                 <li key={k}>
-                  <Link href={`/cari?jenis=${encodeURIComponent(k)}`} className="group flex items-center justify-between gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[#FAFAFB]">
+                  <Link href={`/cari?jenis=${encodeURIComponent(k)}`} prefetch={false} className="group flex items-center justify-between gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[#FAFAFB]">
                     <span className="flex min-w-0 items-center gap-2">
                       <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: JENIS_COLORS[i % JENIS_COLORS.length] }} />
                       <span className="truncate text-[13px] font-medium text-ink group-hover:text-[#DC2626]">{titleCase(k)}</span>
@@ -504,72 +623,57 @@ export default async function StatistikPage() {
     <div className="bg-white">
       <PageBanner
         fullBleed
-        hidePortrait
         eyebrow={<Breadcrumbs items={[{ label: "Statistik" }]} />}
         title="Statistik CASN 2026."
-        desc="Pelamar, rasio persaingan, kisaran gaji, dan sebaran kuota dari data resmi BKN."
-        card={{
-          icon: <Users aria-hidden className="size-5" />,
-          iconClass: "bg-[#DC2626]",
-          title: (
-            <>
-              <span className="tabular-nums">{num(totalPelamar)}</span> pelamar
-            </>
-          ),
-          tag: `${pelamarRows.length} instansi tercatat`,
-          tagClass: "text-[#DC2626]",
-          foot: [
-            <>
-              <span className="font-semibold text-ink tabular-nums">{num(totalSubmit)}</span> submit
-            </>,
-            <>
-              <span className="font-semibold text-ink tabular-nums">{submitRate}%</span> selesai
-            </>,
-          ],
-        }}
-        card2={{
-          icon: <BarChart3 aria-hidden className="size-4" />,
-          iconClass: "bg-ink",
-          title: (
-            <>
-              <span className="tabular-nums">{num(totalKuota)}</span> kuota
-            </>
-          ),
-          tag: `Rasio ${avgRasio}×`,
-          tagClass: "text-emerald-700",
-        }}
-        mobileStats={
-          <>
-            <span className="font-semibold text-ink tabular-nums">{num(totalPelamar)}</span> pelamar ·{" "}
-            <span className="font-semibold text-ink tabular-nums">{num(totalSubmit)}</span> submit ({submitRate}%) ·{" "}
-            <span className="font-semibold text-ink tabular-nums">{num(totalKuota)}</span> kuota
-          </>
-        }
+        desc="Pelamar, rasio persaingan, tren peringkat, dan sebaran gaji dari data resmi BKN."
       >
-        <dl className="mt-4 grid max-w-lg grid-cols-3 divide-x divide-ink/10">
+        <dl className="mt-5 grid max-w-lg grid-cols-3 divide-x divide-slate-300/60">
           {[
             { k: "Total pelamar", v: num(totalPelamar), red: true },
             { k: "Sudah submit", v: num(totalSubmit) },
             { k: "Total kuota", v: num(totalKuota) },
           ].map((m, i) => (
-            <div key={m.k} className={i === 0 ? "pr-2.5 sm:pr-4" : "px-2.5 sm:px-4"}>
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.06em] text-ink/50 sm:text-[11px] sm:tracking-[0.08em]">{m.k}</dt>
-              <dd className={`mt-1 text-[16px] font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-[24px] sm:tracking-[-0.04em] ${m.red ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
+            <div key={m.k} className={i === 0 ? "pr-3 sm:pr-5" : "px-3 sm:px-5"}>
+              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">{m.k}</dt>
+              <dd className={`mt-1 font-mono text-[17px] font-bold leading-none tracking-[-0.03em] tabular-nums sm:text-[24px] ${m.red ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
             </div>
           ))}
         </dl>
       </PageBanner>
 
-      <div className="container-page space-y-6 pb-24 pt-8">
-      <Suspense fallback={<div className="skeleton h-96 w-full rounded-2xl" />}>
-        <StatistikTabs
-          pelamarPanel={pelamarPanel}
-          trenPanel={trenPanel}
-          nasionalPanel={nasionalPanel}
-          pelamarCount={pelamarRows.length}
-          trenCount={trenSnapshots.length}
+      <div className="container-page space-y-12 pb-20 pt-8 lg:pb-24">
+        <Suspense fallback={<div className="skeleton h-96 w-full rounded-2xl" />}>
+          <StatistikTabs
+            pelamarPanel={pelamarPanel}
+            trenPanel={trenPanel}
+            nasionalPanel={nasionalPanel}
+            pelamarCount={pelamarRows.length}
+            trenCount={trenSnapshots.length}
+          />
+        </Suspense>
+
+        <PageFaq
+          title="Pertanyaan seputar Statistik Pelamar & Kuota BKN"
+          subtitle="Cara membaca rasio persaingan, kurva tren peringkat, dan data gaji nasional."
+          items={[
+            {
+              q: "Dari mana sumber data jumlah pelamar dan submit di halaman Statistik?",
+              a: "Data jumlah pelamar dan peserta yang sudah submit diambil dari rilis statistik resmi Badan Kepegawaian Negara (BKN) dan diperbarui berkala mengikuti setiap pengumuman terbaru BKN.",
+            },
+            {
+              q: "Bagaimana cara membaca rasio persaingan (misalnya 3,3× atau 109,1×)?",
+              a: "Rasio dihitung dari total pelamar dibagi total kuota formasi instansi. Semakin kecil angkanya (misalnya 2,9×–5×), semakin longgar persaingannya secara agregat. Namun tetap periksa persaingan spesifik di jabatan & prodi tujuan Anda.",
+            },
+            {
+              q: "Apa fungsi tab Tren & Peringkat?",
+              a: "Tab Tren & Peringkat melacak pergerakan posisi 23 instansi dari rilis BKN pertama hingga terbaru dalam 5 sudut pandang (Peluang Tertinggi, Paling Ketat, Pelamar Terbanyak, Submit Terbanyak, dan % Submit Tertinggi) agar Anda bisa melihat instansi mana yang mendadak ramai atau tetap stabil.",
+            },
+            {
+              q: "Kenapa jumlah submit masih lebih kecil dari jumlah pelamar?",
+              a: "Pelamar yang tercatat baru membuat akun dan memilih instansi, tetapi belum menekan tombol akhiri pendaftaran (submit). Mendekati penutupan pendaftaran, persentase submit biasanya melonjak tajam.",
+            },
+          ] satisfies FaqItem[]}
         />
-      </Suspense>
       </div>
     </div>
   );

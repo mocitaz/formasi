@@ -1,10 +1,18 @@
 "use client";
 
+import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { CompareDock } from "./CompareDock";
-import { CpnsChatWidget } from "./CpnsChatWidget";
+import { RouteProgressBar } from "./RouteProgressBar";
+import { SmoothScroll } from "./SmoothScroll";
+
+const CpnsChatWidget = dynamic(
+  () => import("./CpnsChatWidget").then((m) => m.CpnsChatWidget),
+  { ssr: false }
+);
 
 /**
  * Membungkus chrome publik (Header, Footer, CompareDock).
@@ -37,6 +45,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   if (isStandaloneWorkspace) {
     return (
       <>
+        <Suspense fallback={null}>
+          <RouteProgressBar />
+        </Suspense>
         <main id="konten" className="min-h-dvh flex-1">
           {children}
         </main>
@@ -47,6 +58,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <SmoothScroll />
+      <Suspense fallback={null}>
+        <RouteProgressBar />
+      </Suspense>
       <Header />
       <main id="konten" className="flex-1">
         {children}

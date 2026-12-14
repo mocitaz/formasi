@@ -15,6 +15,7 @@ import {
   ExternalLink,
   Loader2,
   Lock,
+  Plus,
   QrCode,
   RefreshCw,
   ShieldCheck,
@@ -96,6 +97,7 @@ export function SandboxCheckoutClient({
   const [checkingStatus, setCheckingStatus] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [remainingLabel, setRemainingLabel] = useState<string | null>(null);
 
   const buyerName = defaultUser?.name ?? "Peserta Portal CPNS";
   const buyerEmail = defaultUser?.email ?? "peserta@portalcpns.com";
@@ -189,6 +191,34 @@ export function SandboxCheckoutClient({
     }, 5000);
     return () => clearInterval(timer);
   }, [isBorderPay, order, syncOrderStatus]);
+
+  useEffect(() => {
+    const expIso = bpPayment?.expiresAt ?? order?.paymentData?.expiresAt ?? null;
+    if (!expIso || !order || order.status !== "PENDING") {
+      setRemainingLabel(null);
+      return;
+    }
+    const target = new Date(expIso).getTime();
+    if (!Number.isFinite(target)) {
+      setRemainingLabel(null);
+      return;
+    }
+    const tick = () => {
+      const diff = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      if (diff <= 0) {
+        setRemainingLabel("00:00");
+        return;
+      }
+      const h = Math.floor(diff / 3600);
+      const m = Math.floor((diff % 3600) / 60);
+      const s = diff % 60;
+      const pad = (n: number) => String(n).padStart(2, "0");
+      setRemainingLabel(h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`);
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [bpPayment?.expiresAt, order]);
 
   const copyText = (key: string, value: string) => {
     void navigator.clipboard?.writeText(value);
@@ -300,653 +330,760 @@ export function SandboxCheckoutClient({
     (isBorderPay && order ? `https://borderpay.id/pay/${encodeURIComponent(order.orderCode)}` : null);
 
   return (
-    <div className="min-h-dvh bg-[#F4F5F8] px-4 py-6 sm:px-6 sm:py-10">
-      <div className="mx-auto max-w-[1040px]">
-        {/* Split-Screen Stripe-Grade Checkout Card */}
-        <div className="grid overflow-hidden rounded-[24px] border border-[#E5E7EB] bg-white shadow-[0_24px_60px_-34px_rgba(15,23,42,0.18)] lg:grid-cols-12">
-          {/* KOLOM KIRI: Ringkasan Pesanan (Soft Cool Tint) */}
-          <aside className="flex flex-col justify-between border-b border-[#EDEDF0] bg-[#FAFAFB] p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r">
-            <div>
-              {/* Breadcrumb & Logo */}
-              <div className="flex items-center justify-between gap-3">
-                <Link
-                  href="/paket"
-                  className="inline-flex items-center gap-2 text-[12.5px] font-medium text-slate-500 transition-colors hover:text-ink"
-                >
-                  <span className="inline-flex size-7 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-ink shadow-2xs">
-                    <ArrowLeft aria-hidden className="size-3.5" />
-                  </span>
-                  <span>Paket Belajar</span>
-                </Link>
-                <Logo size="sm" />
-              </div>
+    <div className="grid min-h-dvh bg-white lg:grid-cols-12">
+      {/* KOLOM KIRI: Stripe / ChatGPT Style Order Summary (Soft Cool Surface) */}
+      <aside className="flex flex-col justify-between border-b border-[#E6EAF0] bg-[#F7F9FC] px-6 py-8 sm:px-10 sm:py-12 lg:col-span-5 lg:border-b-0 lg:border-r lg:px-12 lg:py-14">
+        <div className="mx-auto w-full max-w-[420px] lg:ml-auto lg:mr-0">
+          {/* Top Bar: Back + Logo */}
+          <div className="flex items-center justify-between gap-3">
+            <Link
+              href="/paket"
+              className="group inline-flex items-center gap-2 text-[13px] font-medium text-slate-500 transition-colors hover:text-ink"
+            >
+              <span className="inline-flex size-7 items-center justify-center rounded-full border border-[#DFE5EE] bg-white text-ink transition-transform group-hover:-translate-x-0.5">
+                <ArrowLeft aria-hidden className="size-3.5" />
+              </span>
+              <Logo size="sm" />
+            </Link>
+            {isSandbox && (
+              <span className="rounded-md bg-amber-100/80 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-amber-800">
+                Test Mode
+              </span>
+            )}
+          </div>
 
-              <div className="mt-7 flex items-baseline justify-between gap-2">
-                <h1 className="text-[18px] font-bold tracking-[-0.025em] text-ink">Ringkasan Pesanan</h1>
-                <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-500 ring-1 ring-[#E5E7EB]">
-                  1 item
-                </span>
-              </div>
+          {/* Hero Harga ala Stripe / ChatGPT Checkout */}
+          <div className="mt-10">
+            <p className="text-[13px] font-medium text-slate-500">Berlangganan {product.name}</p>
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="text-[40px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
+                Rp{num(effectivePrice)}
+              </span>
+              <span className="text-[13px] text-slate-500">
+                sekali bayar · {product.durationDays} hari
+              </span>
+            </div>
+            {product.strikePriceIdr && product.strikePriceIdr > product.priceIdr && !appliedVoucher && (
+              <p className="mt-1.5 text-[12px] text-slate-400 tabular-nums">
+                Harga normal <span className="line-through">Rp{num(product.strikePriceIdr)}</span>
+              </p>
+            )}
+          </div>
 
-              {/* Kartu Produk */}
-              <div className="mt-4 rounded-2xl border border-[#E8E9EE] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <span className="inline-block rounded-md bg-red-50 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#DC2626]">
-                      {product.tier.replace("_", " ")}
-                    </span>
-                    <h2 className="mt-1.5 text-[15px] font-semibold text-ink">{product.name}</h2>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">{product.description}</p>
-                    <p className="mt-2.5 text-[11.5px] font-medium text-slate-500">
-                      Masa aktif <strong className="text-ink">{product.durationDays} hari</strong> · Aktivasi instan
-                    </p>
+          {/* Itemized Product Card */}
+          <div className="mt-7 rounded-2xl border border-[#E5E9F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#DC2626]">
+                  {product.tier.replace("_", " ")}
+                </p>
+                <h1 className="mt-0.5 text-[15px] font-semibold text-ink">{product.name}</h1>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">{product.description}</p>
+              </div>
+              <span className="shrink-0 text-[14px] font-semibold tabular-nums text-ink">
+                Rp{num(product.priceIdr)}
+              </span>
+            </div>
+          </div>
+
+          {/* Rincian Tagihan & Promo */}
+          <div className="mt-6 space-y-3 text-[13.5px]">
+            <div className="flex items-center justify-between text-slate-600">
+              <span>Subtotal</span>
+              <span className="font-medium tabular-nums text-ink">Rp{num(product.priceIdr)}</span>
+            </div>
+
+            {!order && (
+              <div>
+                {appliedVoucher ? (
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200/90 bg-emerald-50/70 px-3 py-2 text-[12.5px]">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <Tag aria-hidden className="size-3.5 shrink-0 text-emerald-700" />
+                      <span className="truncate font-mono font-bold text-emerald-900">{appliedVoucher.code}</span>
+                      <span className="tabular-nums text-emerald-700">-Rp{num(appliedVoucher.discountIdr)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAppliedVoucher(null);
+                        setVoucherInput("");
+                      }}
+                      aria-label="Hapus kode promo"
+                      className="inline-flex size-6 items-center justify-center rounded-md text-emerald-700 hover:bg-emerald-100"
+                    >
+                      <X className="size-3.5" />
+                    </button>
                   </div>
-                  <p className="shrink-0 text-[15px] font-bold tabular-nums text-ink">
-                    Rp{num(product.priceIdr)}
-                  </p>
-                </div>
-              </div>
-
-              {/* Kode Promo / Voucher */}
-              {!order && (
-                <div className="mt-4">
-                  {appliedVoucher ? (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5">
-                      <div className="flex min-w-0 items-center gap-2 text-[12.5px]">
-                        <Tag aria-hidden className="size-3.5 shrink-0 text-emerald-700" />
-                        <span className="truncate font-mono font-bold text-emerald-900">{appliedVoucher.code}</span>
-                        <span className="text-emerald-700">(-Rp{num(appliedVoucher.discountIdr)})</span>
-                      </div>
+                ) : !voucherOpen ? (
+                  <button
+                    type="button"
+                    onClick={() => setVoucherOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#DFE5EE] bg-white px-3 py-1.5 text-[12px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50"
+                  >
+                    <Plus aria-hidden className="size-3.5 text-slate-500" />
+                    Tambah kode promo
+                  </button>
+                ) : (
+                  <div className="rounded-xl border border-[#DFE5EE] bg-white p-2.5">
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={voucherInput}
+                        onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
+                        placeholder="Masukkan kode promo"
+                        className="h-9 min-w-0 flex-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 font-mono text-[12.5px] uppercase text-ink focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void checkVoucher()}
+                        className="h-9 shrink-0 rounded-lg bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                      >
+                        Terapkan
+                      </button>
                       <button
                         type="button"
                         onClick={() => {
-                          setAppliedVoucher(null);
-                          setVoucherInput("");
+                          setVoucherOpen(false);
+                          setVoucherErr(null);
                         }}
-                        aria-label="Hapus voucher"
-                        className="inline-flex size-6 items-center justify-center rounded-md text-emerald-700 hover:bg-emerald-100"
+                        aria-label="Tutup input promo"
+                        className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-ink"
                       >
-                        <X className="size-3.5" />
+                        <X className="size-4" />
                       </button>
                     </div>
-                  ) : !voucherOpen ? (
-                    <button
-                      type="button"
-                      onClick={() => setVoucherOpen(true)}
-                      className="flex w-full items-center justify-between rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-left transition-colors hover:border-slate-300"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="inline-flex size-7 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
-                          <Tag aria-hidden className="size-3.5" />
-                        </span>
-                        <span>
-                          <span className="block text-[12.5px] font-semibold text-ink">Kode Promo / Voucher</span>
-                          <span className="block text-[11px] text-slate-400">Masukkan kode diskon jika tersedia</span>
-                        </span>
-                      </span>
-                      <span className="rounded-lg border border-[#E2E8F0] bg-[#FAFAFB] px-2.5 py-1 text-[11.5px] font-semibold text-ink">
-                        Tambah
-                      </span>
-                    </button>
-                  ) : (
-                    <div className="rounded-xl border border-[#E5E7EB] bg-white p-3">
-                      <div className="flex flex-col gap-2 sm:flex-row">
-                        <input
-                          type="text"
-                          value={voucherInput}
-                          onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
-                          placeholder="Kode voucher"
-                          className="h-9 min-w-0 flex-1 rounded-lg border border-[#E2E8F0] bg-[#FAFAFB] px-3 font-mono text-[12.5px] uppercase text-ink"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => void checkVoucher()}
-                          className="h-9 shrink-0 rounded-lg bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white hover:bg-[#1E293B]"
-                        >
-                          Terapkan
-                        </button>
-                      </div>
-                      {voucherErr && <p className="mt-1.5 text-[11.5px] text-[#DC2626]">{voucherErr}</p>}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Rincian Biaya */}
-              <div className="mt-5 space-y-2.5 border-t border-[#E8E9EE] pt-5 text-[13px]">
-                <div className="flex items-center justify-between text-slate-600">
-                  <span>Subtotal</span>
-                  <span className="font-medium tabular-nums text-ink">Rp{num(product.priceIdr)}</span>
-                </div>
-                {appliedVoucher && (
-                  <div className="flex items-center justify-between text-emerald-700">
-                    <span>Diskon ({appliedVoucher.code})</span>
-                    <span className="font-semibold tabular-nums">-Rp{num(appliedVoucher.discountIdr)}</span>
+                    {voucherErr && <p className="mt-1.5 text-[11.5px] text-[#DC2626]">{voucherErr}</p>}
                   </div>
                 )}
-                <div className="flex items-center justify-between text-slate-600">
-                  <span>Biaya Layanan</span>
-                  <span className="font-medium text-emerald-700">Gratis</span>
-                </div>
-                <div className="flex items-baseline justify-between border-t border-[#E8E9EE] pt-3.5">
-                  <span className="text-[14px] font-bold text-ink">Total Pembayaran</span>
-                  <span className="text-[22px] font-bold tracking-[-0.03em] tabular-nums text-ink">
-                    Rp{num(effectivePrice)}
-                  </span>
-                </div>
               </div>
+            )}
+
+            <div className="flex items-center justify-between text-slate-600">
+              <span>Biaya layanan</span>
+              <span className="font-medium text-emerald-700">Gratis</span>
             </div>
 
-            {/* Trust Footer di Kolom Kiri */}
-            <div className="mt-7 flex items-start gap-2.5 rounded-xl border border-[#E8E9EE] bg-white px-3.5 py-3 text-[11.5px] leading-relaxed text-slate-500">
-              <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-600" />
-              <span>
-                Transaksi terenkripsi dan diproses otomatis 24/7. Akses paket langsung aktif begitu pembayaran terkonfirmasi.
+            <div className="flex items-baseline justify-between border-t border-[#E2E8F0] pt-3.5">
+              <span className="text-[14px] font-semibold text-ink">Total dibayar hari ini</span>
+              <span className="text-[18px] font-bold tracking-[-0.02em] tabular-nums text-ink">
+                Rp{num(effectivePrice)}
               </span>
             </div>
-          </aside>
+          </div>
 
-          {/* KOLOM KANAN: Metode Pembayaran & Aksi (Pure White) */}
-          <section className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-7">
-            <div>
-              {/* Informasi Akun Pembeli */}
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EDEDF0] bg-[#FAFAFB] px-3.5 py-2.5">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <UserAvatar name={buyerName} avatarUrl={defaultUser?.avatarUrl} size="sm" tone="dark" className="size-8" />
-                  <div className="min-w-0 leading-tight">
-                    <p className="truncate text-[13px] font-semibold text-ink">{buyerName}</p>
-                    <p className="truncate text-[11.5px] text-slate-500">{buyerEmail}</p>
-                  </div>
+          {/* Jaminan singkat */}
+          <ul className="mt-8 space-y-2 border-t border-[#E5E9F0] pt-6 text-[12px] text-slate-500">
+            <li className="flex items-center gap-2">
+              <Check aria-hidden className="size-3.5 shrink-0 text-emerald-600" />
+              Akses paket langsung terbuka otomatis setelah lunas
+            </li>
+            <li className="flex items-center gap-2">
+              <Check aria-hidden className="size-3.5 shrink-0 text-emerald-600" />
+              Sekali bayar, tidak ada tagihan otomatis / auto-debit
+            </li>
+          </ul>
+        </div>
+
+        {/* Footer Legal Kiri (Desktop) */}
+        <div className="mx-auto mt-10 hidden w-full max-w-[420px] items-center gap-3 text-[11.5px] text-slate-400 lg:ml-auto lg:mr-0 lg:flex">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck aria-hidden className="size-3.5 text-emerald-600" />
+            Diproses aman via BorderPay
+          </span>
+          <span aria-hidden>·</span>
+          <Link href="/syarat-ketentuan" className="hover:text-ink">
+            Syarat
+          </Link>
+          <span aria-hidden>·</span>
+          <Link href="/privasi" className="hover:text-ink">
+            Privasi
+          </Link>
+        </div>
+      </aside>
+
+      {/* KOLOM KANAN: Payment Form & Live Status (Pure White) */}
+      <section className="flex flex-col justify-between bg-white px-6 py-8 sm:px-10 sm:py-12 lg:col-span-7 lg:px-14 lg:py-14">
+        <div className="mx-auto w-full max-w-[480px] lg:ml-0 lg:mr-auto">
+          {/* Bagian 1: Informasi Akun (Read-only sleek field) */}
+          <div>
+            <h2 className="text-[13px] font-semibold text-ink">Informasi akun</h2>
+            <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#FAFAFB] px-3.5 py-2.5">
+              <div className="flex min-w-0 items-center gap-3">
+                <UserAvatar name={buyerName} avatarUrl={defaultUser?.avatarUrl} size="sm" tone="dark" className="size-8" />
+                <div className="min-w-0 leading-tight">
+                  <p className="truncate text-[13px] font-semibold text-ink">{buyerName}</p>
+                  <p className="truncate text-[12px] text-slate-500">{buyerEmail}</p>
                 </div>
-                <span className="shrink-0 text-[11px] font-semibold text-emerald-700">
-                  {isSandbox ? "Sandbox" : "Akun Terverifikasi"}
-                </span>
               </div>
+              <span className="shrink-0 text-[11.5px] font-semibold text-emerald-700">Terverifikasi</span>
+            </div>
+          </div>
 
-              {initialSyncing && !order ? (
-                <div className="mt-10 flex flex-col items-center justify-center py-12 text-center">
-                  <Loader2 aria-hidden className="size-8 animate-spin text-[#DC2626]" />
-                  <p className="mt-3 text-[14px] font-semibold text-ink">Memverifikasi status pembayaran…</p>
-                  <p className="mt-1 text-[12.5px] text-slate-500">
-                    Menghubungkan ke BorderPay untuk kode <span className="font-mono">{initialOrderCode}</span>
-                  </p>
+          {initialSyncing && !order ? (
+            <div className="mt-12 flex flex-col items-center justify-center py-12 text-center">
+              <Loader2 aria-hidden className="size-8 animate-spin text-[#DC2626]" />
+              <p className="mt-3 text-[14.5px] font-semibold text-ink">Memverifikasi status pembayaran…</p>
+              <p className="mt-1 text-[12.5px] text-slate-500">
+                Menghubungkan ke sistem pembayaran untuk kode <span className="font-mono">{initialOrderCode}</span>
+              </p>
+            </div>
+          ) : !order ? (
+            <form onSubmit={createOrder} className="mt-7 space-y-6">
+              <div>
+                <h2 className="text-[13px] font-semibold text-ink">Metode pembayaran</h2>
+
+                {/* Segmented Pill Selector (QRIS · Virtual Account · Dompet Digital) */}
+                <div className="mt-2.5 grid grid-cols-3 gap-1 rounded-xl bg-[#F3F5F8] p-1">
+                  {(
+                    [
+                      { id: "qris" as const, label: "QRIS", shortLabel: "QRIS", icon: QrCode },
+                      { id: "va" as const, label: "Virtual Account", shortLabel: "VA Bank", icon: Building2 },
+                      { id: "ewallet" as const, label: "Dompet Digital", shortLabel: "E-Wallet", icon: Smartphone },
+                    ] as const
+                  ).map((t) => {
+                    const Icon = t.icon;
+                    const active = activeTab === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => switchTab(t.id)}
+                        className={`flex flex-col items-center justify-center gap-1 rounded-[9px] px-1.5 py-2 text-[11.5px] font-semibold transition-all sm:flex-row sm:gap-1.5 sm:px-2 sm:text-[12.5px] ${
+                          active
+                            ? "bg-white text-ink shadow-[0_1px_3px_rgba(15,23,42,0.08)]"
+                            : "text-slate-500 hover:text-ink"
+                        }`}
+                      >
+                        <Icon
+                          aria-hidden
+                          className={`size-3.5 shrink-0 ${active ? "text-[#DC2626]" : "text-slate-400"}`}
+                        />
+                        <span className="sm:hidden">{t.shortLabel}</span>
+                        <span className="hidden truncate sm:inline">{t.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-              ) : !order ? (
-                <form onSubmit={createOrder} className="mt-6 space-y-5">
-                  <div>
-                    <p className="text-[12.5px] font-semibold text-ink">Metode Pembayaran</p>
 
-                    {/* 3 Tab Kategori Pembayaran (QRIS · Virtual Account · Dompet Digital) */}
-                    <div className="mt-2.5 grid grid-cols-3 gap-2">
-                      {(
-                        [
-                          { id: "qris" as const, label: "QRIS", icon: QrCode },
-                          { id: "va" as const, label: "Virtual Account", icon: Building2 },
-                          { id: "ewallet" as const, label: "Dompet Digital", icon: Smartphone },
-                        ] as const
-                      ).map((t) => {
-                        const Icon = t.icon;
-                        const active = activeTab === t.id;
+                {/* Panel Pilihan Channel */}
+                <div className="mt-4">
+                  {activeTab === "qris" && (
+                    <div className="space-y-2.5">
+                      {qrisMethods.map((m) => {
+                        const selected = selectedMethod === m.code;
                         return (
                           <button
-                            key={t.id}
+                            key={m.code}
                             type="button"
-                            onClick={() => switchTab(t.id)}
-                            className={`flex flex-col items-start gap-1.5 rounded-xl border px-3 py-2.5 text-left transition-all sm:px-3.5 ${
-                              active
-                                ? "border-[#0F172A] bg-[#F8FAFC] text-ink ring-1 ring-[#0F172A]"
-                                : "border-[#E5E7EB] bg-white text-slate-600 hover:border-slate-300 hover:bg-[#FAFAFB]"
+                            disabled={!m.enabled}
+                            onClick={() => setSelectedMethod(m.code)}
+                            className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all ${
+                              selected
+                                ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
+                                : "border-[#E5E7EB] bg-white hover:border-slate-300"
                             }`}
                           >
-                            <Icon
-                              aria-hidden
-                              className={`size-4 ${active ? "text-[#DC2626]" : "text-slate-400"}`}
-                            />
-                            <span className="text-[12px] font-semibold leading-tight sm:text-[12.5px]">
-                              {t.label}
+                            <div className="flex min-w-0 items-center gap-3.5">
+                              <PaymentBrandLogo code="QRIS" className="h-8 w-[84px] shrink-0" />
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2">
+                                  <p className="text-[14px] font-semibold text-ink">QRIS Instan</p>
+                                  <span className="text-[11px] font-semibold text-emerald-700">Tercepat</span>
+                                </div>
+                                <p className="mt-0.5 text-[12px] leading-snug text-slate-500">
+                                  Scan dari BCA Mobile, Livin&apos;, BRImo, GoPay, DANA, OVO, atau ShopeePay
+                                </p>
+                              </div>
+                            </div>
+                            <span
+                              className={`inline-flex size-5 shrink-0 items-center justify-center rounded-full border ${
+                                selected
+                                  ? "border-[#0F172A] bg-[#0F172A] text-white"
+                                  : "border-slate-300 bg-white"
+                              }`}
+                            >
+                              {selected && <Check className="size-3" />}
                             </span>
                           </button>
                         );
                       })}
                     </div>
+                  )}
 
-                    {/* Panel Pilihan Channel Sesuai Tab Aktif */}
-                    <div className="mt-4">
-                      {activeTab === "qris" && (
-                        <div className="space-y-2">
-                          {qrisMethods.map((m) => {
-                            const selected = selectedMethod === m.code;
-                            return (
-                              <button
-                                key={m.code}
-                                type="button"
-                                disabled={!m.enabled}
-                                onClick={() => setSelectedMethod(m.code)}
-                                className={`flex w-full items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-all ${
-                                  selected
+                  {activeTab === "va" && (
+                    <div>
+                      <p className="mb-2.5 text-[12px] text-slate-500">
+                        Pilih bank untuk mendapatkan nomor Virtual Account otomatis:
+                      </p>
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                        {vaMethods.map((m) => {
+                          const selected = selectedMethod === m.code;
+                          return (
+                            <button
+                              key={m.code}
+                              type="button"
+                              disabled={!m.enabled}
+                              onClick={() => setSelectedMethod(m.code)}
+                              className={`relative flex flex-col items-start gap-2.5 rounded-xl border p-3 text-left transition-all ${
+                                !m.enabled
+                                  ? "cursor-not-allowed border-slate-100 bg-slate-50/70 opacity-50"
+                                  : selected
                                     ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
-                                    : "border-[#E5E7EB] bg-white hover:border-slate-300"
-                                }`}
-                              >
-                                <div className="flex min-w-0 items-center gap-3">
-                                  <PaymentBrandLogo code="QRIS" className="h-8 w-16 shrink-0" />
-                                  <div className="min-w-0">
-                                    <p className="text-[13.5px] font-semibold text-ink">QRIS Instan</p>
-                                    <p className="text-[11.5px] text-slate-500">
-                                      Scan dari BCA Mobile, Livin&apos;, BRImo, DANA, GoPay, OVO, atau ShopeePay
-                                    </p>
-                                  </div>
-                                </div>
-                                <span
-                                  className={`inline-flex size-5 shrink-0 items-center justify-center rounded-full border ${
-                                    selected
-                                      ? "border-[#0F172A] bg-[#0F172A] text-white"
-                                      : "border-slate-300 bg-white"
-                                  }`}
-                                >
-                                  {selected && <Check className="size-3" />}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-
-                      {activeTab === "va" && (
-                        <div>
-                          <p className="mb-2 text-[11.5px] text-slate-500">
-                            Pilih bank tujuan untuk mendapatkan nomor Virtual Account otomatis:
-                          </p>
-                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                            {vaMethods.map((m) => {
-                              const selected = selectedMethod === m.code;
-                              return (
-                                <button
-                                  key={m.code}
-                                  type="button"
-                                  disabled={!m.enabled}
-                                  onClick={() => setSelectedMethod(m.code)}
-                                  className={`relative flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition-all ${
-                                    !m.enabled
-                                      ? "cursor-not-allowed border-slate-100 bg-slate-50/70 opacity-55"
-                                      : selected
-                                        ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
-                                        : "border-[#E5E7EB] bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
-                                  }`}
-                                >
-                                  <div className="flex w-full items-center justify-between gap-2">
-                                    <PaymentBrandLogo code={m.code} className="h-7 w-[68px] shrink-0" />
-                                    {selected && m.enabled && (
-                                      <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-white">
-                                        <Check className="size-2.5" />
-                                      </span>
-                                    )}
-                                  </div>
-                                  <div className="min-w-0">
-                                    <p className="truncate text-[12.5px] font-semibold text-ink">{m.label}</p>
-                                    {!m.enabled && (
-                                      <p className="text-[10.5px] text-slate-400">Tidak tersedia</p>
-                                    )}
-                                  </div>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-
-                      {activeTab === "ewallet" && (
-                        <div className="space-y-3">
-                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                            {ewalletMethods.map((m) => {
-                              const selected = selectedMethod === m.code;
-                              return (
-                                <button
-                                  key={m.code}
-                                  type="button"
-                                  disabled={!m.enabled}
-                                  onClick={() => setSelectedMethod(m.code)}
-                                  className={`relative flex flex-col items-start gap-2 rounded-xl border p-3 text-left transition-all ${
-                                    !m.enabled
-                                      ? "cursor-not-allowed border-slate-100 bg-slate-50/70 opacity-55"
-                                      : selected
-                                        ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
-                                        : "border-[#E5E7EB] bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
-                                  }`}
-                                >
-                                  <div className="flex w-full items-center justify-between gap-2">
-                                    <PaymentBrandLogo code={m.code} className="h-7 w-[68px] shrink-0" />
-                                    {selected && m.enabled && (
-                                      <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-white">
-                                        <Check className="size-2.5" />
-                                      </span>
-                                    )}
-                                  </div>
-                                  <div className="flex w-full items-center justify-between gap-1">
-                                    <p className="truncate text-[12.5px] font-semibold text-ink">{m.label}</p>
-                                    {!m.enabled && (
-                                      <span className="shrink-0 rounded bg-slate-200/70 px-1.5 py-0.5 text-[9.5px] font-semibold text-slate-500">
-                                        Segera
-                                      </span>
-                                    )}
-                                  </div>
-                                </button>
-                              );
-                            })}
-                          </div>
-
-                          {/* Input Nomor HP OVO */}
-                          {isBorderPay && selectedMethodObj?.requiresPhone && (
-                            <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAFB] p-3.5">
-                              <label htmlFor="ovo-phone" className="mb-1.5 block text-[12px] font-semibold text-ink">
-                                Nomor HP Terdaftar di OVO
-                              </label>
-                              <input
-                                id="ovo-phone"
-                                type="tel"
-                                inputMode="numeric"
-                                value={customerPhone}
-                                onChange={(e) => setCustomerPhone(e.target.value)}
-                                placeholder="081234567890"
-                                className="h-10 w-full rounded-lg border border-[#D8DCE3] bg-white px-3 text-[13.5px] text-ink"
-                              />
-                              <p className="mt-1 text-[11px] text-slate-500">
-                                Permintaan pembayaran akan muncul langsung di notifikasi aplikasi OVO Anda.
-                              </p>
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {err && (
-                    <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[12.5px] text-[#B91C1C]">
-                      {err}
+                                    : "border-[#E5E7EB] bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
+                              }`}
+                            >
+                              <div className="flex w-full items-center justify-between gap-2">
+                                <PaymentBrandLogo code={m.code} className="h-7 w-[76px] shrink-0" />
+                                {selected && m.enabled && (
+                                  <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-white">
+                                    <Check className="size-2.5" />
+                                  </span>
+                                )}
+                              </div>
+                              <div className="min-w-0">
+                                <p className="truncate text-[12.5px] font-semibold text-ink">{m.label}</p>
+                                {!m.enabled && <p className="text-[10.5px] text-slate-400">Tidak tersedia</p>}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
                   )}
 
-                  {/* Ringkasan Mini + Tombol Bayar Utama */}
-                  <div className="space-y-3 border-t border-[#F0F0F3] pt-5">
-                    <div className="flex items-center justify-between text-[13px]">
-                      <span className="text-slate-500">Metode terpilih</span>
-                      <span className="inline-flex items-center gap-2 font-semibold text-ink">
-                        {selectedMethodObj && <PaymentBrandLogo code={selectedMethodObj.code} className="h-5 w-11" />}
-                        <span>{selectedMethodObj?.label ?? selectedMethod}</span>
-                      </span>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={busy || !selectedMethodObj?.enabled}
-                      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-[14.5px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(220,38,38,0.65)] transition-colors hover:bg-[#B91C1C] disabled:opacity-50"
-                    >
-                      <Lock aria-hidden className="size-4" />
-                      <span>{busy ? "Memproses Pembayaran…" : `Bayar Rp${num(effectivePrice)}`}</span>
-                    </button>
-                  </div>
-                </form>
-              ) : order.status === "PENDING" ? (
-                isBorderPay ? (
-                  <div className="mt-6 space-y-5">
-                    <div className="rounded-2xl border border-[#E5E7EB] bg-[#FAFAFB] p-5 text-center">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200/80">
-                        <Clock aria-hidden className="size-3.5" />
-                        Menunggu Pembayaran
-                      </span>
-                      <div className="mx-auto mt-3 flex justify-center">
-                        <PaymentBrandLogo code={order.paymentMethod} className="h-8 w-[76px]" />
-                      </div>
-                      <p className="mt-2.5 font-mono text-[11.5px] text-slate-500">Kode Transaksi · {order.orderCode}</p>
-                      <p className="mt-1 text-[28px] font-bold tracking-[-0.03em] text-ink tabular-nums">
-                        Rp{num(bpPayment?.customerPays ?? order.amountIdr)}
-                      </p>
-
-                      {qrDataUrl ? (
-                        <div className="mx-auto mt-4 flex flex-col items-center">
-                          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-xs">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={qrDataUrl}
-                              alt={`QRIS Pembayaran ${order.orderCode}`}
-                              width={220}
-                              height={220}
-                              className="size-[200px] object-contain sm:size-[220px]"
-                            />
-                          </div>
-                          <p className="mx-auto mt-2.5 max-w-xs text-[12px] leading-relaxed text-slate-500">
-                            Scan langsung menggunakan BCA Mobile, Livin&apos;, BRImo, DANA, GoPay, OVO, atau ShopeePay.
-                          </p>
-                        </div>
-                      ) : (
-                        <p className="mx-auto mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-slate-500">
-                          Selesaikan pembayaran melalui halaman resmi BorderPay. Paket Anda otomatis aktif setelah terverifikasi.
-                        </p>
-                      )}
-
-                      {bpPayment?.vaNumber && (
-                        <div className="mx-auto mt-4 max-w-sm rounded-xl border border-[#E2E8F0] bg-white p-3.5 text-left">
-                          <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
-                            Nomor Virtual Account {bpPayment.vaBank ?? ""}
-                          </p>
-                          <div className="mt-1 flex items-center justify-between gap-2">
-                            <span className="font-mono text-[16px] font-bold tracking-wider text-ink">
-                              {bpPayment.vaNumber}
-                            </span>
+                  {activeTab === "ewallet" && (
+                    <div className="space-y-3">
+                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                        {ewalletMethods.map((m) => {
+                          const selected = selectedMethod === m.code;
+                          return (
                             <button
+                              key={m.code}
                               type="button"
-                              onClick={() => copyText("va", bpPayment.vaNumber!)}
-                              className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[11.5px] font-semibold text-ink hover:bg-slate-100"
+                              disabled={!m.enabled}
+                              onClick={() => setSelectedMethod(m.code)}
+                              className={`relative flex flex-col items-start gap-2.5 rounded-xl border p-3 text-left transition-all ${
+                                !m.enabled
+                                  ? "cursor-not-allowed border-slate-100 bg-slate-50/70 opacity-50"
+                                  : selected
+                                    ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
+                                    : "border-[#E5E7EB] bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
+                              }`}
                             >
-                              {copiedKey === "va" ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
-                              {copiedKey === "va" ? "Disalin" : "Salin"}
+                              <div className="flex w-full items-center justify-between gap-2">
+                                <PaymentBrandLogo code={m.code} className="h-7 w-[76px] shrink-0" />
+                                {selected && m.enabled && (
+                                  <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-white">
+                                    <Check className="size-2.5" />
+                                  </span>
+                                )}
+                              </div>
+                              <div className="flex w-full items-center justify-between gap-1">
+                                <p className="truncate text-[12.5px] font-semibold text-ink">{m.label}</p>
+                                {!m.enabled && (
+                                  <span className="shrink-0 text-[10px] font-semibold text-slate-400">Segera</span>
+                                )}
+                              </div>
                             </button>
-                          </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Input Nomor HP OVO */}
+                      {isBorderPay && selectedMethodObj?.requiresPhone && (
+                        <div className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4">
+                          <label htmlFor="ovo-phone" className="mb-1.5 block text-[12.5px] font-semibold text-ink">
+                            Nomor HP terdaftar di OVO
+                          </label>
+                          <input
+                            id="ovo-phone"
+                            type="tel"
+                            inputMode="numeric"
+                            value={customerPhone}
+                            onChange={(e) => setCustomerPhone(e.target.value)}
+                            placeholder="081234567890"
+                            className="h-10 w-full rounded-lg border border-[#D8DCE3] bg-white px-3 text-[13.5px] text-ink focus:border-[#0F172A] focus:outline-none"
+                          />
+                          <p className="mt-1.5 text-[11.5px] text-slate-500">
+                            Notifikasi konfirmasi pembayaran akan dikirim langsung ke aplikasi OVO Anda.
+                          </p>
                         </div>
                       )}
-
-                      <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
-                        {qrDataUrl ? (
-                          <a
-                            href={qrDataUrl}
-                            download={`QRIS-${order.orderCode}.png`}
-                            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
-                          >
-                            <Download aria-hidden className="size-4" />
-                            <span>Simpan QRIS</span>
-                          </a>
-                        ) : payRedirectUrl ? (
-                          <a
-                            href={payRedirectUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
-                          >
-                            <span>Lanjut Bayar Sekarang</span>
-                            <ExternalLink aria-hidden className="size-4" />
-                          </a>
-                        ) : null}
-                        <button
-                          type="button"
-                          disabled={checkingStatus}
-                          onClick={() => void syncOrderStatus(order.orderCode, false)}
-                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-5 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50 disabled:opacity-50"
-                        >
-                          <RefreshCw aria-hidden className={`size-4 ${checkingStatus ? "animate-spin" : ""}`} />
-                          <span>{checkingStatus ? "Mengecek..." : "Cek Status"}</span>
-                        </button>
-                      </div>
-
-                      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[12px]">
-                        {qrDataUrl && payRedirectUrl && (
-                          <a
-                            href={payRedirectUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-slate-500 hover:text-ink"
-                          >
-                            <span>Buka di halaman BorderPay</span>
-                            <ExternalLink aria-hidden className="size-3" />
-                          </a>
-                        )}
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            if (order) {
-                              await fetch("/api/checkout", {
-                                method: "PATCH",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({ orderId: order.id, status: "CANCELLED" }),
-                              }).catch(() => {});
-                            }
-                            if (typeof window !== "undefined") {
-                              window.history.replaceState(null, "", `/checkout/${encodeURIComponent(product.slug)}`);
-                            }
-                            setOrder(null);
-                            setBpPayment(null);
-                          }}
-                          className="font-medium text-slate-400 underline decoration-slate-300 underline-offset-4 hover:text-ink"
-                        >
-                          Batalkan &amp; ubah metode
-                        </button>
-                      </div>
                     </div>
-
-                    <p className="text-center text-[11.5px] text-slate-400">
-                      Status dicek otomatis setiap 5 detik. Sudah selesai bayar? Klik <strong>Cek Status</strong> di atas.
-                    </p>
-                  </div>
-                ) : (
-                  <div className="mt-6 space-y-5 text-center">
-                    <div className="mx-auto inline-flex flex-col items-center rounded-2xl border border-dashed border-slate-300 bg-[#FAFAFB] px-8 py-6">
-                      <PaymentBrandLogo code={order.paymentMethod} className="h-8 w-[76px]" />
-                      <p className="mt-3 font-mono text-[12px] text-slate-500">{order.orderCode}</p>
-                      <p className="mt-1 text-[24px] font-bold text-ink tabular-nums">Rp{num(order.amountIdr)}</p>
-                    </div>
-                    <p className="text-[13px] text-slate-500">
-                      Mode Sandbox lokal (tanpa transfer uang nyata). Klik tombol di bawah untuk menguji aktivasi paket.
-                    </p>
-                    <div className="flex flex-wrap justify-center gap-2.5">
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => void simulatePayment("PAID")}
-                        className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-600 px-6 text-[13.5px] font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
-                      >
-                        <CheckCircle2 aria-hidden className="size-4" /> Simulasikan Bayar Lunas
-                      </button>
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => void simulatePayment("CANCELLED")}
-                        className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-[13.5px] font-medium text-ink hover:bg-slate-50"
-                      >
-                        <XCircle aria-hidden className="size-4" /> Batalkan
-                      </button>
-                    </div>
-                  </div>
-                )
-              ) : order.status === "PAID" ? (
-                <div className="mt-6 space-y-5 text-center">
-                  <span className="mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                    <CheckCircle2 className="size-8" />
-                  </span>
-                  <div>
-                    <h2 className="text-[20px] font-bold tracking-[-0.02em] text-ink">
-                      Pembayaran Berhasil &amp; Paket Aktif
-                    </h2>
-                    <p className="mx-auto mt-1 max-w-md text-[13px] leading-relaxed text-slate-500">
-                      Seluruh akses paket sudah aktif otomatis di akun Anda. Bukti pembayaran juga telah dikirim ke email Anda.
-                    </p>
-                  </div>
-
-                  <div className="mx-auto max-w-sm divide-y divide-[#F1F5F9] rounded-2xl border border-[#E5E7EB] bg-[#FAFAFB] text-left text-[12.5px]">
-                    <div className="flex items-center justify-between px-4 py-2.5">
-                      <span className="text-slate-500">Kode Transaksi</span>
-                      <span className="font-mono font-bold text-ink">{order.orderCode}</span>
-                    </div>
-                    <div className="flex items-center justify-between px-4 py-2.5">
-                      <span className="text-slate-500">Paket</span>
-                      <span className="font-semibold text-ink">{order.productName}</span>
-                    </div>
-                    <div className="flex items-center justify-between px-4 py-2.5">
-                      <span className="text-slate-500">Total Dibayar</span>
-                      <span className="font-bold text-emerald-700 tabular-nums">Rp{num(order.amountIdr)}</span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap justify-center gap-2.5 pt-1">
-                    <Link
-                      href="/tryout"
-                      className="inline-flex h-11 items-center rounded-xl bg-[#DC2626] px-6 text-[13.5px] font-semibold text-white hover:bg-[#B91C1C]"
-                    >
-                      Mulai Tryout Sekarang
-                    </Link>
-                    <Link
-                      href="/dashboard"
-                      className="inline-flex h-11 items-center rounded-xl border border-slate-200 bg-white px-5 text-[13.5px] font-semibold text-ink hover:bg-slate-50"
-                    >
-                      Buka Dashboard Saya
-                    </Link>
-                  </div>
+                  )}
                 </div>
-              ) : (
-                <div className="mt-6 space-y-4 text-center">
-                  <span
-                    className={`mx-auto inline-flex size-14 items-center justify-center rounded-2xl ${
-                      order.status === "EXPIRED" ? "bg-amber-50 text-amber-600" : "bg-red-50 text-[#DC2626]"
-                    }`}
-                  >
-                    {order.status === "EXPIRED" ? <Clock className="size-7" /> : <XCircle className="size-7" />}
-                  </span>
-                  <div>
-                    <h2 className="text-[19px] font-bold tracking-[-0.02em] text-ink">
-                      {order.status === "EXPIRED" ? "Batas Waktu Pembayaran Berakhir" : "Transaksi Dibatalkan"}
-                    </h2>
-                    <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-slate-500">
-                      Transaksi <strong className="font-mono text-ink">{order.orderCode}</strong>{" "}
-                      {order.status === "EXPIRED"
-                        ? "telah kedaluwarsa sebelum pembayaran diterima. Anda bisa membuat transaksi baru kapan saja."
-                        : "tidak dilanjutkan atau dibatalkan. Silakan coba kembali dengan metode pembayaran pilihan Anda."}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap justify-center gap-2.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setOrder(null);
-                        setBpPayment(null);
-                      }}
-                      className="inline-flex h-10 items-center rounded-xl bg-[#0F172A] px-5 text-[13px] font-semibold text-white hover:bg-[#1E293B]"
-                    >
-                      Coba Bayar Lagi
-                    </button>
-                    <Link
-                      href="/paket"
-                      className="inline-flex h-10 items-center rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-semibold text-ink hover:bg-slate-50"
-                    >
-                      Pilih Paket Lain
-                    </Link>
-                  </div>
+              </div>
+
+              {err && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[12.5px] text-[#B91C1C]"
+                >
+                  {err}
                 </div>
               )}
-            </div>
 
-            {/* Footer Legal Minimalis ala Stripe Checkout */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-[#F1F5F9] pt-4 text-[11.5px] text-slate-400">
-              <span>Pembayaran diproses aman via BorderPay</span>
-              <span aria-hidden>·</span>
-              <Link href="/syarat-ketentuan" className="hover:text-ink">
-                Syarat &amp; Ketentuan
-              </Link>
-              <span aria-hidden>·</span>
-              <Link href="/privasi" className="hover:text-ink">
-                Privasi
-              </Link>
+              {/* Tombol Bayar Utama */}
+              <div className="space-y-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={busy || !selectedMethodObj?.enabled}
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-[14.5px] font-semibold text-white shadow-[0_12px_28px_-14px_rgba(220,38,38,0.75)] transition-colors hover:bg-[#B91C1C] disabled:opacity-50"
+                >
+                  <Lock aria-hidden className="size-4" />
+                  <span>{busy ? "Memproses pembayaran…" : `Bayar Rp${num(effectivePrice)}`}</span>
+                </button>
+
+                <p className="text-center text-[11.5px] leading-relaxed text-slate-400">
+                  Dengan menekan tombol bayar, Anda menyetujui{" "}
+                  <Link href="/syarat-ketentuan" className="underline decoration-slate-300 underline-offset-2 hover:text-ink">
+                    Syarat &amp; Ketentuan
+                  </Link>{" "}
+                  Portal CPNS. Pembayaran menggunakan{" "}
+                  <span className="font-medium text-slate-600">{selectedMethodObj?.label ?? selectedMethod}</span>.
+                </p>
+              </div>
+            </form>
+          ) : order.status === "PENDING" ? (
+            isBorderPay ? (
+              <div className="mt-7 space-y-5">
+                <div className="overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white shadow-[0_12px_36px_-24px_rgba(15,23,42,0.18)]">
+                  {/* Status Header Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF1F7] bg-[#F8FAFC] px-5 py-3.5">
+                    <div className="flex items-center gap-2 text-[12.5px] font-semibold text-amber-800">
+                      <span className="relative flex size-2">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                        <span className="relative inline-flex size-2 rounded-full bg-amber-500" />
+                      </span>
+                      <span>Menunggu pembayaran</span>
+                    </div>
+                    {remainingLabel ? (
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold text-ink tabular-nums">
+                        <Clock aria-hidden className="size-3.5 text-slate-400" />
+                        {remainingLabel}
+                      </span>
+                    ) : (
+                      <span className="font-mono text-[11.5px] text-slate-400">{order.orderCode}</span>
+                    )}
+                  </div>
+
+                  {/* Body Pembayaran */}
+                  <div className="p-6 text-center">
+                    <div className="flex items-center justify-center gap-3">
+                      <PaymentBrandLogo code={order.paymentMethod} className="h-9 w-[96px]" />
+                    </div>
+
+                    <div className="mt-4">
+                      <p className="text-[11.5px] font-medium text-slate-500">Total yang harus dibayar</p>
+                      <div className="mt-1 inline-flex items-center gap-2">
+                        <span className="text-[32px] font-bold leading-none tracking-[-0.035em] text-ink tabular-nums">
+                          Rp{num(bpPayment?.customerPays ?? order.amountIdr)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => copyText("amount", String(bpPayment?.customerPays ?? order.amountIdr))}
+                          aria-label="Salin nominal"
+                          className="inline-flex size-7 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink"
+                        >
+                          {copiedKey === "amount" ? (
+                            <Check className="size-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="size-3.5" />
+                          )}
+                        </button>
+                      </div>
+                      <p className="mt-1.5 font-mono text-[11.5px] text-slate-400">Kode · {order.orderCode}</p>
+                    </div>
+
+                    {qrDataUrl ? (
+                      <div className="mx-auto mt-5 flex flex-col items-center">
+                        <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.2)]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={qrDataUrl}
+                            alt={`QRIS Pembayaran ${order.orderCode}`}
+                            width={220}
+                            height={220}
+                            className="size-[200px] object-contain sm:size-[220px]"
+                          />
+                        </div>
+                        <p className="mx-auto mt-3 max-w-xs text-[12px] leading-relaxed text-slate-500">
+                          Scan dari BCA Mobile, Livin&apos;, BRImo, GoPay, DANA, OVO, atau ShopeePay. Paket aktif otomatis
+                          setelah lunas.
+                        </p>
+                      </div>
+                    ) : !bpPayment?.vaNumber ? (
+                      <p className="mx-auto mt-3 max-w-sm text-[12.5px] leading-relaxed text-slate-500">
+                        Selesaikan pembayaran melalui halaman resmi BorderPay. Paket Anda langsung aktif otomatis begitu
+                        pembayaran terkonfirmasi.
+                      </p>
+                    ) : null}
+
+                    {bpPayment?.vaNumber && (
+                      <div className="mx-auto mt-5 max-w-sm rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-left">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                          Nomor Virtual Account {bpPayment.vaBank ?? ""}
+                        </p>
+                        <div className="mt-1.5 flex items-center justify-between gap-2">
+                          <span className="font-mono text-[18px] font-bold tracking-wider text-ink">
+                            {bpPayment.vaNumber}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => copyText("va", bpPayment.vaNumber!)}
+                            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-[11.5px] font-semibold text-ink hover:bg-slate-50"
+                          >
+                            {copiedKey === "va" ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
+                            {copiedKey === "va" ? "Disalin" : "Salin"}
+                          </button>
+                        </div>
+                        <p className="mt-2 text-[11.5px] text-slate-500">
+                          Transfer sesuai nominal tepat hingga digit terakhir agar verifikasi berjalan otomatis.
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
+                      {qrDataUrl ? (
+                        <a
+                          href={qrDataUrl}
+                          download={`QRIS-${order.orderCode}.png`}
+                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                        >
+                          <Download aria-hidden className="size-4" />
+                          <span>Simpan QRIS</span>
+                        </a>
+                      ) : payRedirectUrl ? (
+                        <a
+                          href={payRedirectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                        >
+                          <span>Lanjut Bayar Sekarang</span>
+                          <ExternalLink aria-hidden className="size-4" />
+                        </a>
+                      ) : null}
+                      <button
+                        type="button"
+                        disabled={checkingStatus}
+                        onClick={() => void syncOrderStatus(order.orderCode, false)}
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-5 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50 disabled:opacity-50"
+                      >
+                        <RefreshCw aria-hidden className={`size-4 ${checkingStatus ? "animate-spin" : ""}`} />
+                        <span>{checkingStatus ? "Mengecek..." : "Cek Status"}</span>
+                      </button>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-[#F1F5F9] pt-4 text-[12px]">
+                      {qrDataUrl && payRedirectUrl && (
+                        <a
+                          href={payRedirectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-medium text-slate-500 hover:text-ink"
+                        >
+                          <span>Buka halaman BorderPay</span>
+                          <ExternalLink aria-hidden className="size-3" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (order) {
+                            await fetch("/api/checkout", {
+                              method: "PATCH",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ orderId: order.id, status: "CANCELLED" }),
+                            }).catch(() => {});
+                          }
+                          if (typeof window !== "undefined") {
+                            window.history.replaceState(null, "", `/checkout/${encodeURIComponent(product.slug)}`);
+                          }
+                          setOrder(null);
+                          setBpPayment(null);
+                        }}
+                        className="font-medium text-slate-400 underline decoration-slate-300 underline-offset-4 hover:text-ink"
+                      >
+                        Batalkan &amp; ubah metode
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-center text-[11.5px] text-slate-400">
+                  Status dicek otomatis setiap 5 detik. Sudah selesai bayar? Klik <strong>Cek Status</strong> di atas.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-7 overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white shadow-[0_12px_36px_-24px_rgba(15,23,42,0.14)]">
+                <div className="flex items-center justify-between gap-2 border-b border-[#EDF1F7] bg-[#F8FAFC] px-5 py-3.5">
+                  <div className="flex items-center gap-2 text-[12.5px] font-semibold text-amber-800">
+                    <span className="relative flex size-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                      <span className="relative inline-flex size-2 rounded-full bg-amber-500" />
+                    </span>
+                    <span>Menunggu konfirmasi (Sandbox)</span>
+                  </div>
+                  <span className="font-mono text-[11.5px] text-slate-400">{order.orderCode}</span>
+                </div>
+
+                <div className="p-6 text-center">
+                  <div className="flex justify-center">
+                    <PaymentBrandLogo code={order.paymentMethod} className="h-9 w-[96px]" />
+                  </div>
+                  <p className="mt-4 text-[30px] font-bold tracking-[-0.035em] text-ink tabular-nums">
+                    Rp{num(order.amountIdr)}
+                  </p>
+                  <p className="mx-auto mt-2 max-w-sm text-[12.5px] leading-relaxed text-slate-500">
+                    Mode Sandbox lokal (tanpa transfer uang nyata). Gunakan tombol di bawah untuk menguji alur sukses
+                    atau batal.
+                  </p>
+                  <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => void simulatePayment("PAID")}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-50"
+                    >
+                      <CheckCircle2 aria-hidden className="size-4" /> Simulasikan Lunas
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => void simulatePayment("CANCELLED")}
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-[13.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
+                    >
+                      <XCircle aria-hidden className="size-4" /> Batalkan
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )
+          ) : order.status === "PAID" ? (
+            <div className="mt-7 overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white shadow-[0_12px_36px_-24px_rgba(15,23,42,0.14)]">
+              <div className="border-b border-[#EDF1F7] bg-emerald-50/60 px-6 py-6 text-center">
+                <span className="mx-auto inline-flex size-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-[0_8px_20px_-8px_rgba(5,150,105,0.7)]">
+                  <Check className="size-6 stroke-[2.5]" />
+                </span>
+                <h2 className="mt-3.5 text-[21px] font-bold tracking-[-0.025em] text-ink">
+                  Pembayaran berhasil
+                </h2>
+                <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-slate-600">
+                  Paket sudah aktif otomatis di akun Anda. Bukti transaksi juga telah dikirim ke email Anda.
+                </p>
+              </div>
+
+              <div className="p-6">
+                <div className="divide-y divide-[#F1F5F9] rounded-xl border border-[#E5E9F0] bg-[#F8FAFC] text-[13px]">
+                  <div className="flex items-center justify-between gap-2 px-4 py-3">
+                    <span className="text-slate-500">Kode transaksi</span>
+                    <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-ink">
+                      {order.orderCode}
+                      <button
+                        type="button"
+                        onClick={() => copyText("receipt", order.orderCode)}
+                        aria-label="Salin kode transaksi"
+                        className="text-slate-400 hover:text-ink"
+                      >
+                        {copiedKey === "receipt" ? (
+                          <Check className="size-3.5 text-emerald-600" />
+                        ) : (
+                          <Copy className="size-3.5" />
+                        )}
+                      </button>
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-4 py-3">
+                    <span className="text-slate-500">Metode bayar</span>
+                    <PaymentBrandLogo code={order.paymentMethod} className="h-6 w-[64px]" />
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-4 py-3">
+                    <span className="text-slate-500">Paket</span>
+                    <span className="font-semibold text-ink">{order.productName}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-4 py-3">
+                    <span className="text-slate-500">Status</span>
+                    <span className="font-semibold text-emerald-700">Lunas · Aktif {product.durationDays} hari</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-4 py-3">
+                    <span className="text-slate-500">Total dibayar</span>
+                    <span className="text-[14.5px] font-bold text-ink tabular-nums">Rp{num(order.amountIdr)}</span>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+                  <Link
+                    href="/tryout"
+                    className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-[#DC2626] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                  >
+                    Mulai Tryout Sekarang
+                  </Link>
+                  <Link
+                    href="/dashboard"
+                    className="inline-flex h-11 flex-1 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-[13.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
+                  >
+                    Buka Dashboard
+                  </Link>
+                </div>
+              </div>
             </div>
-          </section>
+          ) : (
+            <div className="mt-7 overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white p-6 text-center shadow-[0_12px_36px_-24px_rgba(15,23,42,0.12)]">
+              <span
+                className={`mx-auto inline-flex size-12 items-center justify-center rounded-full ${
+                  order.status === "EXPIRED" ? "bg-amber-50 text-amber-600" : "bg-red-50 text-[#DC2626]"
+                }`}
+              >
+                {order.status === "EXPIRED" ? <Clock className="size-6" /> : <XCircle className="size-6" />}
+              </span>
+              <h2 className="mt-4 text-[19px] font-bold tracking-[-0.02em] text-ink">
+                {order.status === "EXPIRED" ? "Batas waktu pembayaran berakhir" : "Transaksi dibatalkan"}
+              </h2>
+              <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed text-slate-500">
+                Transaksi <strong className="font-mono text-ink">{order.orderCode}</strong>{" "}
+                {order.status === "EXPIRED"
+                  ? "telah kedaluwarsa sebelum pembayaran diterima. Anda bisa membuat transaksi baru kapan saja."
+                  : "dibatalkan. Silakan pilih metode pembayaran kembali untuk melanjutkan."}
+              </p>
+              <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== "undefined") {
+                      window.history.replaceState(null, "", `/checkout/${encodeURIComponent(product.slug)}`);
+                    }
+                    setOrder(null);
+                    setBpPayment(null);
+                  }}
+                  className="inline-flex h-11 items-center justify-center rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                >
+                  Buat Transaksi Baru
+                </button>
+                <Link
+                  href="/paket"
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 text-[13.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
+                >
+                  Pilih Paket Lain
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
-      </div>
+
+        {/* Footer Legal Mobile */}
+        <div className="mx-auto mt-10 flex w-full max-w-[480px] flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-[#F1F5F9] pt-4 text-[11.5px] text-slate-400 lg:hidden">
+          <span>Diproses aman via BorderPay</span>
+          <span aria-hidden>·</span>
+          <Link href="/syarat-ketentuan" className="hover:text-ink">
+            Syarat &amp; Ketentuan
+          </Link>
+          <span aria-hidden>·</span>
+          <Link href="/privasi" className="hover:text-ink">
+            Privasi
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

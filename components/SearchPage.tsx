@@ -236,7 +236,6 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     <div className="bg-white">
       <PageBanner
         fullBleed
-        hidePortrait
         titleId="hasil"
         eyebrow="Cari Formasi · CASN 2026"
         title={

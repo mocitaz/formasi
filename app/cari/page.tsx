@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SEO_LABEL } from "@/lib/site";
 import { Suspense } from "react";
 import { SearchPage } from "@/components/SearchPage";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { FormasiList } from "@/components/FormasiList";
 import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { Panel } from "@/components/Panel";
@@ -19,12 +20,40 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cari" },
 };
 
+const CARI_FAQ: FaqItem[] = [
+  {
+    q: "Bagaimana cara mencari formasi yang paling aman dari TMS administrasi?",
+    a: "Ketik nama program studi persis sesuai ijazah Anda di kolom pencarian, lalu pilih hasil prodi yang cocok 1-to-1. Portal CPNS memisahkan nama prodi mirip (mis. S-1 Informatika vs S-1 Teknik Informatika) mengikuti teks resmi SSCASN BKN.",
+  },
+  {
+    q: "Apa maksud filter Bebas Syarat Khusus (tinggi, TOEIC/TOEFL, STR)?",
+    a: "Filter ini menyaring formasi yang tidak mensyaratkan dokumen atau kriteria fisik tertentu dari pengumuman instansi. Meski begitu, pastikan selalu membaca surat edaran resmi instansi sebelum finalisasi pendaftaran di SSCASN.",
+  },
+  {
+    q: "Seberapa sering data formasi dan kuota di halaman ini diperbarui?",
+    a: "Data formasi disinkronkan secara otomatis setiap jam langsung dari API publik SSCASN BKN sehingga perubahan kuota maupun instansi yang baru merilis langsung muncul.",
+  },
+  {
+    q: "Apakah saya bisa langsung mendaftar CPNS dari halaman ini?",
+    a: "Portal CPNS adalah platform riset formasi dan simulasi CAT independen. Pendaftaran resmi dan unggah dokumen CPNS 2026 hanya dilakukan di portal pemerintah sscasn.bkn.go.id.",
+  },
+];
+
 export default async function CariPage() {
   const meta = await getMeta();
   return (
-    <Suspense fallback={<SearchFallback />}>
-      <SearchPage version={dataVersion(meta)} totalRows={meta?.rows ?? 0} />
-    </Suspense>
+    <div className="bg-white">
+      <Suspense fallback={<SearchFallback />}>
+        <SearchPage version={dataVersion(meta)} totalRows={meta?.rows ?? 0} />
+      </Suspense>
+      <div className="container-page pb-20">
+        <PageFaq
+          title="Pertanyaan seputar Pencarian Formasi"
+          subtitle="Panduan cepat memfilter jurusan, kuota, dan syarat formasi CPNS 2026."
+          items={CARI_FAQ}
+        />
+      </div>
+    </div>
   );
 }
 

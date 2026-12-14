@@ -5,6 +5,7 @@ import { ChevronRight, GraduationCap, Layers } from "lucide-react";
 import { JurusanDirectory, type PackedDirRow } from "@/components/JurusanDirectory";
 import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { BannerLinks, PageBanner } from "@/components/PageBanner";
+import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { Breadcrumbs, EmptyData } from "@/components/ui";
 import { getDataset, sumKuota } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
@@ -43,7 +44,6 @@ export default async function JurusanIndex() {
     <div className="bg-white">
       <PageBanner
         fullBleed
-        hidePortrait
         eyebrow={<Breadcrumbs items={[{ label: "Jurusan" }]} />}
         title={`Direktori ${num(ds.prodi.length)} Jurusan.`}
         desc="Dipisah 1-to-1 persis sesuai teks resmi SSCASN BKN agar aman dari TMS administrasi."
@@ -95,7 +95,7 @@ export default async function JurusanIndex() {
         )}
       </PageBanner>
 
-      <div className="container-page space-y-6 pb-24 pt-6">
+      <div className="container-page space-y-10 pb-20 pt-8">
         <FormasiHubTabs active="jurusan" />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
         <JurusanDirectory rows={rows} jenjangKuota={jenjangKuota} />
@@ -137,6 +137,25 @@ export default async function JurusanIndex() {
           </div>
         </aside>
       </div>
+
+      <PageFaq
+        title="Pertanyaan seputar Direktori Jurusan CPNS"
+        subtitle="Cara membaca kecocokan prodi 1-to-1 dan formasi terbuka semua jurusan."
+        items={[
+          {
+            q: "Kenapa prodi dengan nama mirip (mis. S-1 Hukum dan S-1 Ilmu Hukum) dipisah?",
+            a: "Di sistem SSCASN BKN, penulisan nomenklatur prodi dibedakan secara ketat. Portal CPNS memisahkannya 1-to-1 sesuai teks resmi SSCASN agar Anda tidak keliru melamar dan terhindar dari TMS administrasi.",
+          },
+          {
+            q: "Bagaimana jika jurusan saya tidak muncul di direktori ini?",
+            a: "Periksa formasi berkategori Semua Jurusan sesuai jenjang Anda (misalnya Semua Jurusan SLTA, D-III, atau S-1) karena banyak instansi membuka formasi lintas jurusan.",
+          },
+          {
+            q: "Apakah angka kuota di tiap jurusan berarti khusus untuk 1 prodi saja?",
+            a: "Kuota ditampilkan penuh untuk setiap formasi yang menerima jurusan tersebut. Satu formasi bisa diperebutkan bersama oleh beberapa prodi yang tercantum pada kualifikasi pendidikannya.",
+          },
+        ] satisfies FaqItem[]}
+      />
       </div>
     </div>
   );
