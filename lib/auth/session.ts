@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, ne } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
@@ -103,6 +103,18 @@ export async function destroySession(): Promise<void> {
     }
   }
   store.delete(SESSION_COOKIE);
+}
+
+/** Keluarkan akun dari semua perangkat selain yang sedang dipakai. */
+export async function destroyOtherSessions(userId: string): Promise<void> {
+  const current = hashToken((await cookies()).get(SESSION_COOKIE)?.value ?? "");
+  if (isDbConfigured()) {
+    await getDb().delete(schema.sessions).where(and(eq(schema.sessions.userId, userId), ne(schema.sessions.tokenHash, current)));
+    return;
+  }
+  const runtime = await readRuntimeStore();
+  runtime.localSessions = runtime.localSessions.filter((s) => s.userId !== userId || s.tokenHash === current);
+  await writeRuntimeStore(runtime);
 }
 
 export async function getCurrentUser(): Promise<SessionUser | null> {

@@ -275,6 +275,8 @@ export const userEntitlements = pgTable(
     tier: productTierEnum("tier").notNull(),
     packageId: uuid("package_id").references(() => examPackages.id, { onDelete: "set null" }),
     orderId: uuid("order_id").references(() => orders.id, { onDelete: "set null" }),
+    /** ID di `app_orders` yang mengaktifkan akses ini, supaya pembatalan mencabut akses yang tepat. */
+    appOrderId: text("app_order_id"),
     startsAt: timestamp("starts_at", { withTimezone: true }).defaultNow().notNull(),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
@@ -401,6 +403,32 @@ export const appQuestionReports = pgTable(
   },
   (t) => [index("app_qreports_resolved_idx").on(t.resolved, t.createdAt)],
 );
+
+/** Versi lama soal, paket, dan produk, plus usulan editor atas soal yang sedang tayang. */
+export const appContentRevisions = pgTable(
+  "app_content_revisions",
+  {
+    id: text("id").primaryKey(),
+    kind: text("kind").notNull(), // QUESTION | PACKAGE | PRODUCT
+    targetId: text("target_id").notNull(),
+    action: text("action").notNull(), // UPDATE | DELETE | PENDING | REJECTED
+    snapshot: jsonb("snapshot").notNull(),
+    packageIds: jsonb("package_ids").$type<string[]>().default([]).notNull(),
+    baseUpdatedAt: text("base_updated_at"),
+    actor: text("actor").notNull(),
+    note: text("note"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("app_content_revisions_target_idx").on(t.kind, t.targetId, t.createdAt)],
+);
+
+export const appQuestionImages = pgTable("app_question_images", {
+  name: text("name").primaryKey(),
+  mime: text("mime").notNull(),
+  dataBase64: text("data_base64").notNull(),
+  uploadedBy: text("uploaded_by").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
 
 export const appAnnouncements = pgTable("app_announcements", {
   id: text("id").primaryKey(),

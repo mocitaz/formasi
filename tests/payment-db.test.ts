@@ -64,8 +64,59 @@ describe.skipIf(!url)("PostgreSQL", () => {
     await orders.updateOrderStatus(o.id, "PAID");
     expect((await orders.updateOrderStatus(o.id, "CANCELLED"))?.status).toBe("PAID");
     expect((await orders.updateOrderStatus(o.id, "CANCELLED", { force: true }))?.status).toBe("CANCELLED");
-    await orders.updateOrderStatus(o.id, "PAID");
+    expect(await u.entitlements()).toHaveLength(0);
+    // Webhook lama yang datang lagi tidak menghidupkan pesanan yang sudah dibatalkan admin
+    expect((await orders.updateOrderStatus(o.id, "PAID"))?.status).toBe("CANCELLED");
+    expect(await u.entitlements()).toHaveLength(0);
+    expect((await orders.updateOrderStatus(o.id, "PAID", { force: true }))?.status).toBe("PAID");
     expect(await u.entitlements()).toHaveLength(1);
+  });
+
+  it("membatalkan satu dari dua pembelian hanya mencabut harinya sendiri", async () => {
+    const { orders } = await load();
+    const u = await newUser();
+    const [a, b] = [await order(u.email, "prod-skd-intensif"), await order(u.email, "prod-skd-intensif")];
+    await orders.updateOrderStatus(a.id, "PAID");
+    await orders.updateOrderStatus(b.id, "PAID");
+    await orders.updateOrderStatus(a.id, "CANCELLED", { force: true });
+    const left = await u.entitlements();
+    expect(left).toHaveLength(1);
+    expect(left[0].appOrderId).toBe(b.id);
+    expect(Math.round((left[0].expiresAt.getTime() - Date.now()) / 86_400_000)).toBe(180);
+  });
+
+  it("dua staf yang menyimpan soal bersamaan tidak saling menimpa", async () => {
+    const { bank } = await load();
+    const content = await import("@/lib/tryout/content");
+    const admin = { email: "admin@contoh.id", role: "ADMIN" as const };
+    const picks = (await bank.readBankStore()).questions.slice(0, 6);
+    const stamp = `Uji ${Math.random()}`;
+    await Promise.all(picks.map((q) => content.saveQuestion({ ...q, stem: `${stamp} ${q.id}` }, admin)));
+    const after = (await bank.readBankStore()).questions;
+    for (const q of picks) expect(after.find((x) => x.id === q.id)?.stem).toBe(`${stamp} ${q.id}`);
+  });
+
+  it("usulan editor, persetujuan, dan pemulihan berjalan di PostgreSQL", async () => {
+    const { bank } = await load();
+    const content = await import("@/lib/tryout/content");
+    const { listRevisions } = await import("@/lib/tryout/revisions");
+    const admin = { email: "admin@contoh.id", role: "ADMIN" as const };
+    const editor = { email: "editor@contoh.id", role: "EDITOR" as const };
+    const find = async (id: string) => (await bank.readBankStore()).questions.find((q) => q.id === id);
+    const q = (await bank.readBankStore()).questions.at(-1)!;
+    await content.saveQuestion({ ...q, explanation: "Pembahasan usulan editor" }, editor);
+    expect((await find(q.id))?.explanation).toBe(q.explanation);
+    const [p] = (await content.listProposals()).filter((x) => x.targetId === q.id);
+    await content.decideReview({ target: "proposal", id: p.id, approve: true }, admin);
+    expect((await find(q.id))?.explanation).toBe("Pembahasan usulan editor");
+    const inPackages = async () => (await bank.readBankStore()).packages.filter((x) => x.questionIds.includes(q.id)).length;
+    const before = await inPackages();
+    await content.deleteQuestion(q.id, admin);
+    expect(await find(q.id)).toBeUndefined();
+    const [gone] = await listRevisions({ kind: "QUESTION", targetId: q.id, actions: ["DELETE"] });
+    await content.restoreDeleted(gone.id, admin);
+    expect((await find(q.id))?.explanation).toBe("Pembahasan usulan editor");
+    expect(await inPackages()).toBe(before);
   });
 
   it("voucher terpakai saat lunas dan voucher 100% tidak melebihi kuota", async () => {
@@ -80,6 +131,25 @@ describe.skipIf(!url)("PostgreSQL", () => {
     expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
     expect((await growth.findVoucherByCode(code))?.usedCount).toBe(1);
     expect(await u.entitlements()).toHaveLength(1);
+  });
+
+  it("voucher hanya sekali per akun, juga untuk order yang dibuat bersamaan", async () => {
+    const { orders, growth } = await load();
+    const code = `S${Date.now()}`;
+    await growth.createVoucher({ code, discountType: "PERCENT", value: 100, minOrderIdr: 0, maxUses: 10 });
+    const u = await newUser();
+    const made = await Promise.all([1, 2, 3].map(() => order(u.email, "prod-skd-intensif", code)));
+    const paid = await Promise.allSettled(made.map((o) => orders.updateOrderStatus(o.id, "PAID")));
+    expect(paid.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    expect(await u.entitlements()).toHaveLength(1);
+    expect((await growth.findVoucherByCode(code))?.usedCount).toBe(1);
+    await expect(order(u.email, "prod-skd-intensif", code)).rejects.toThrow(/sudah pernah/);
+
+    // Akun lain tetap bisa, dan order yang dibatalkan admin mengembalikan haknya
+    await expect(order((await newUser()).email, "prod-skd-intensif", code)).resolves.toBeTruthy();
+    const won = made[paid.findIndex((r) => r.status === "fulfilled")];
+    await orders.updateOrderStatus(won.id, "CANCELLED", { force: true });
+    await expect(order(u.email, "prod-skd-intensif", code)).resolves.toBeTruthy();
   });
 
   it("laporan soal tidak menyentuh voucher", async () => {

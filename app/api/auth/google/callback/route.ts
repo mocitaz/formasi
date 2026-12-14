@@ -46,7 +46,10 @@ export async function GET(req: Request) {
     headers: { Authorization: `Bearer ${tokens.access_token}` },
   });
   if (!profileRes.ok) return NextResponse.redirect(new URL("/masuk?error=oauth_profile", SITE_URL));
-  const profile = (await profileRes.json()) as { sub: string; email: string; name?: string; picture?: string };
+  const profile = (await profileRes.json()) as { sub: string; email?: string; email_verified?: boolean | string; name?: string; picture?: string };
+
+  // Akun dicocokkan lewat email, jadi email yang belum diverifikasi Google tidak boleh dipakai masuk
+  if (!profile.email || String(profile.email_verified) !== "true") return NextResponse.redirect(new URL("/masuk?error=oauth_profile", SITE_URL));
 
   await ensureUserStatusColumn();
   const db = getDb();

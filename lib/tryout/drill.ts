@@ -3,17 +3,19 @@ import type { BankQuestion } from "./taxonomy";
 
 export const DRILL_SIZE = 10;
 
+type DrillBank = Pick<LocalBankStore, "questions" | "packages" | "lockedQuestionIds">;
+
 /**
- * Soal latihan publik. Soal yang dipakai paket tryout mana pun (gratis maupun premium) dikeluarkan, karena
- * latihan mengirim kunci dan pembahasannya ke siapa saja.
+ * Soal latihan publik, yaitu yang sengaja ditandai admin. Latihan mengirim kunci dan pembahasannya ke siapa saja, jadi soal
+ * yang dipakai paket mana pun atau bekas paket yang dihapus tetap dikeluarkan walaupun bertanda.
  */
-export function drillPool(bank: Pick<LocalBankStore, "questions" | "packages">): BankQuestion[] {
-  const reserved = new Set(bank.packages.flatMap((p) => p.questionIds));
-  return bank.questions.filter((q) => q.status === "PUBLISHED" && q.category !== "SKB" && !reserved.has(q.id));
+export function drillPool(bank: DrillBank): BankQuestion[] {
+  const reserved = new Set([...bank.packages.flatMap((p) => p.questionIds), ...(bank.lockedQuestionIds ?? [])]);
+  return bank.questions.filter((q) => q.practice === true && q.status === "PUBLISHED" && q.category !== "SKB" && !reserved.has(q.id));
 }
 
 export function pickDrillQuestions(
-  bank: Pick<LocalBankStore, "questions" | "packages">,
+  bank: DrillBank,
   filter: { kategori?: string; subTopic?: string },
 ): BankQuestion[] {
   const needle = filter.subTopic?.toLowerCase();

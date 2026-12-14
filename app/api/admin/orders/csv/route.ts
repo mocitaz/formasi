@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkAdminAccess } from "@/lib/auth/admin";
+import { staffRoute } from "@/lib/auth/admin-api";
 import { listAllOrders } from "@/lib/tryout/orders";
 
 function esc(v: string | number | null | undefined): string {
@@ -9,10 +9,7 @@ function esc(v: string | number | null | undefined): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export async function GET() {
-  const access = await checkAdminAccess({ adminOnly: true });
-  if (!access.ok) return NextResponse.json({ error: "Khusus ADMIN." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
-
+export const GET = staffRoute("ADMIN", async () => {
   const orders = await listAllOrders();
   const header = ["order_code", "created_at", "paid_at", "user_name", "user_email", "product", "tier", "payment_method", "amount_idr", "status"];
   const lines = [
@@ -30,4 +27,4 @@ export async function GET() {
       "Content-Disposition": `attachment; filename="portalcpns-orders-${new Date().toISOString().slice(0, 10)}.csv"`,
     },
   });
-}
+});

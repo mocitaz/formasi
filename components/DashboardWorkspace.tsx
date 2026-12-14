@@ -1203,7 +1203,7 @@ export function DashboardWorkspace({
                     <Bell aria-hidden className="size-4 shrink-0 text-[#DC2626]" />
                     {announcement.isActive && announcement.message ? (
                       <span className="truncate">
-                        {announcement.message}
+                        <strong className="font-semibold text-[#0F172A]">{announcement.title}</strong> · {announcement.message}
                         {announcement.ctaHref && announcement.ctaLabel ? (
                           <>
                             {" "}

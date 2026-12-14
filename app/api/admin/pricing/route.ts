@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { checkAdminAccess } from "@/lib/auth/admin";
-import { togglePaymentMethod, updateProduct } from "@/lib/tryout/bank";
+import { badRequest, staffRoute } from "@/lib/auth/admin-api";
+import type { AdminProduct } from "@/lib/tryout/bank";
+import { togglePaymentMethod, updateProduct } from "@/lib/tryout/content";
+import { appendAuditLog } from "@/lib/tryout/runtime";
 
 const PatchSchema = z.union([
   z.object({
@@ -20,36 +22,30 @@ const PatchSchema = z.union([
   }),
 ]);
 
-export async function PATCH(req: Request) {
-  const access = await checkAdminAccess({ adminOnly: true });
-  if (!access.ok) {
-    return NextResponse.json({ error: "Khusus ADMIN." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
-  }
+const summary = (p: AdminProduct) => `Rp${p.priceIdr.toLocaleString("id-ID")} / ${p.durationDays} hari / ${p.isActive ? "dijual" : "tidak dijual"}`;
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "JSON tidak valid." }, { status: 400 });
-  }
-
-  const parsed = PatchSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Payload tidak valid." }, { status: 400 });
-  }
+export const PATCH = staffRoute("ADMIN", async ({ req, staff }) => {
+  const parsed = PatchSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return badRequest(parsed.error.issues[0]?.message ?? "Data tidak valid.");
 
   if (parsed.data.type === "payment_method") {
-    const methods = await togglePaymentMethod(parsed.data.code, parsed.data.enabled, parsed.data.label);
-    return NextResponse.json({ paymentMethods: methods });
+    const { code, enabled, label } = parsed.data;
+    const paymentMethods = await togglePaymentMethod(code, enabled, label, staff);
+    await appendAuditLog(staff.email, "UPDATE_PAYMENT_METHOD", code, enabled ? "Ditampilkan di checkout" : "Disembunyikan dari checkout");
+    return NextResponse.json({ paymentMethods });
   }
 
   const { id, priceIdr, strikePriceIdr, durationDays, isActive } = parsed.data;
-  const updated = await updateProduct(id, {
-    ...(priceIdr !== undefined ? { priceIdr } : {}),
-    ...(strikePriceIdr !== undefined ? { strikePriceIdr } : {}),
-    ...(durationDays !== undefined ? { durationDays } : {}),
-    ...(isActive !== undefined ? { isActive } : {}),
-  });
-  if (!updated) return NextResponse.json({ error: "Produk tidak ditemukan." }, { status: 404 });
-  return NextResponse.json({ product: updated });
-}
+  const { before, product } = await updateProduct(
+    id,
+    {
+      ...(priceIdr !== undefined ? { priceIdr } : {}),
+      ...(strikePriceIdr !== undefined ? { strikePriceIdr } : {}),
+      ...(durationDays !== undefined ? { durationDays } : {}),
+      ...(isActive !== undefined ? { isActive } : {}),
+    },
+    staff,
+  );
+  await appendAuditLog(staff.email, "UPDATE_PRODUCT", product.name, `${summary(before)} → ${summary(product)}`);
+  return NextResponse.json({ product });
+});

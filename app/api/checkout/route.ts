@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
-import { activePaymentProvider, createBorderPayPayment, isSandboxSelfPayAllowed } from "@/lib/payment/adapter";
+import { activePaymentProvider, checkoutPaymentOptions, createBorderPayPayment, isSandboxSelfPayAllowed } from "@/lib/payment/adapter";
+import { readBankStore } from "@/lib/tryout/bank";
 import { SITE_URL } from "@/lib/site";
+import { appendAuditLog } from "@/lib/tryout/runtime";
 import { attachOrderPaymentData, createOrder, findOrderById, updateOrderStatus } from "@/lib/tryout/orders";
 
 const CreateOrderSchema = z.object({
@@ -34,6 +36,11 @@ export async function POST(req: Request) {
   const parsed = CreateOrderSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data checkout tidak valid." }, { status: 400 });
+  }
+
+  const options = await checkoutPaymentOptions((await readBankStore()).paymentMethods);
+  if (!options.some((o) => o.enabled && o.code === parsed.data.paymentMethod)) {
+    return NextResponse.json({ error: "Metode pembayaran ini sedang tidak tersedia. Pilih metode lain." }, { status: 422 });
   }
 
   const provider = activePaymentProvider();
@@ -140,5 +147,6 @@ export async function PATCH(req: Request) {
   }
 
   const order = await updateOrderStatus(parsed.data.orderId, parsed.data.status);
+  if (!isOwner) await appendAuditLog(user.email, "UPDATE_ORDER", target.orderCode, `${target.status} → ${order?.status ?? parsed.data.status}`);
   return NextResponse.json({ order });
 }

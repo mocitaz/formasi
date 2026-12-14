@@ -233,6 +233,16 @@ export async function fetchBorderPayMethods(): Promise<CheckoutPaymentOption[]> 
   }
 }
 
+/** Metode yang benar-benar bisa dipilih pembeli: aktif di gateway dan tidak dimatikan admin. Dipakai halaman checkout dan API-nya. */
+export async function checkoutPaymentOptions(adminMethods: { code: string; enabled: boolean }[]): Promise<CheckoutPaymentOption[]> {
+  const gateway = activePaymentProvider() === "borderpay" ? await fetchBorderPayMethods() : [];
+  const overrides = new Map(adminMethods.map((m) => [m.code, m.enabled]));
+  return (gateway.length > 0 ? gateway : getCuratedPaymentOptions()).map((o) => ({
+    ...o,
+    enabled: (o.gatewayEnabled ?? o.enabled) && (overrides.get(o.code) ?? true),
+  }));
+}
+
 /**
  * Membuat transaksi pembayaran nyata via BorderPay REST API v1.
  */

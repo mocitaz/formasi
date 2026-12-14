@@ -1,15 +1,10 @@
 import { NextResponse } from "next/server";
-import { checkAdminAccess } from "@/lib/auth/admin";
+import { staffRoute } from "@/lib/auth/admin-api";
 import { readBankStore } from "@/lib/tryout/bank";
+import { listProposals } from "@/lib/tryout/content";
 
-export async function GET() {
-  const access = await checkAdminAccess();
-  if (!access.ok) {
-    return NextResponse.json({ error: "Akses admin diperlukan." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
-  }
-  const store = await readBankStore();
-  return NextResponse.json({
-    mode: access.mode,
-    ...store,
-  });
-}
+/** Isi bank soal saja. Harga dan metode pembayaran tidak ikut, karena rute ini juga dibuka editor. */
+export const GET = staffRoute("STAFF", async () => {
+  const [{ questions, packages, lockedQuestionIds }, proposals] = await Promise.all([readBankStore(), listProposals()]);
+  return NextResponse.json({ questions, packages, lockedQuestionIds, proposals });
+});

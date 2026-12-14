@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { checkAdminAccess } from "@/lib/auth/admin";
+import { badRequest, staffRoute } from "@/lib/auth/admin-api";
 import {
   createVoucher,
   deleteVoucher,
@@ -8,6 +8,7 @@ import {
   setVoucherActive,
   updateAnnouncement,
 } from "@/lib/tryout/growth";
+import { hideReporter } from "@/lib/tryout/roles";
 import { appendAuditLog, readRuntimeStore } from "@/lib/tryout/runtime";
 
 const ActionSchema = z.union([
@@ -33,7 +34,7 @@ const ActionSchema = z.union([
     title: z.string().trim().min(3).max(120),
     message: z.string().trim().min(5).max(300),
     ctaLabel: z.string().trim().min(2).max(40),
-    ctaHref: z.string().trim().min(1).max(120),
+    ctaHref: z.string().trim().max(120).regex(/^(\/(?!\/)|https:\/\/)/, "Tujuan tombol harus diawali / atau https://"),
     isActive: z.boolean(),
   }),
   z.object({
@@ -42,24 +43,23 @@ const ActionSchema = z.union([
   }),
 ]);
 
-export async function POST(req: Request) {
-  const body = await req.json().catch(() => null);
+const EDITOR_ACTIONS = ["resolve_report"];
+
+export const GET = staffRoute("ADMIN", async () => {
+  const { vouchers, announcement, auditLogs } = await readRuntimeStore({ attempts: false });
+  return NextResponse.json({ vouchers, announcement, auditLogs });
+});
+
+export const POST = staffRoute("STAFF", async ({ req, staff }) => {
+  const body = (await req.json().catch(() => null)) as { type?: unknown } | null;
+  // Editor hanya menyelesaikan laporan soal; promo dan pengumuman khusus admin
+  if (staff.role !== "ADMIN" && !EDITOR_ACTIONS.includes(String(body?.type))) {
+    return NextResponse.json({ error: "Khusus admin." }, { status: 403 });
+  }
   const parsed = ActionSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data tidak valid." }, { status: 400 });
-  }
+  if (!parsed.success) return badRequest(parsed.error.issues[0]?.message ?? "Data tidak valid.");
 
-  // resolve_report diizinkan untuk ADMIN & EDITOR; aksi promo/banner tetap khusus ADMIN.
-  const needsSuperAdmin = parsed.data.type !== "resolve_report";
-  const access = await checkAdminAccess({ adminOnly: needsSuperAdmin });
-  if (!access.ok) {
-    return NextResponse.json(
-      { error: needsSuperAdmin ? "Khusus ADMIN." : "Khusus ADMIN atau EDITOR." },
-      { status: access.reason === "unauthenticated" ? 401 : 403 },
-    );
-  }
-
-  const actor = access.user.email;
+  const actor = staff.email;
   const d = parsed.data;
 
   if (d.type === "create_voucher") {
@@ -76,32 +76,29 @@ export async function POST(req: Request) {
     });
     if (!created) return NextResponse.json({ error: "Kode voucher sudah ada." }, { status: 409 });
     await appendAuditLog(actor, "CREATE_VOUCHER", upper, `Diskon ${d.discountType === "PERCENT" ? `${d.value}%` : `Rp${d.value}`}`);
-    const latest = await readRuntimeStore();
+    const latest = await readRuntimeStore({ attempts: false });
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs }, { status: 201 });
   }
 
   if (d.type === "toggle_voucher") {
     await setVoucherActive(d.id, d.isActive);
     await appendAuditLog(actor, "TOGGLE_VOUCHER", d.id, `Status aktif: ${d.isActive}`);
-    const latest = await readRuntimeStore();
+    const latest = await readRuntimeStore({ attempts: false });
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs });
   }
 
   if (d.type === "delete_voucher") {
     await deleteVoucher(d.id);
     await appendAuditLog(actor, "DELETE_VOUCHER", d.id, "Voucher dihapus oleh admin");
-    const latest = await readRuntimeStore();
+    const latest = await readRuntimeStore({ attempts: false });
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs });
   }
 
   if (d.type === "resolve_report") {
     await resolveQuestionReport(d.id);
     await appendAuditLog(actor, "RESOLVE_REPORT", d.id, "Laporan soal ditandai selesai");
-    const latest = await readRuntimeStore();
-    return NextResponse.json({
-      reports: latest.reports,
-      ...(access.user.role === "ADMIN" ? { auditLogs: latest.auditLogs } : {}),
-    });
+    const latest = await readRuntimeStore({ attempts: false });
+    return NextResponse.json({ reports: staff.role === "ADMIN" ? latest.reports : hideReporter(latest.reports) });
   }
 
   // update_announcement
@@ -113,6 +110,6 @@ export async function POST(req: Request) {
     isActive: d.isActive,
   });
   await appendAuditLog(actor, "UPDATE_ANNOUNCEMENT", "dashboard-banner", `${d.title} (${d.isActive ? "AKTIF" : "NONAKTIF"})`);
-  const latest = await readRuntimeStore();
+  const latest = await readRuntimeStore({ attempts: false });
   return NextResponse.json({ announcement: latest.announcement, auditLogs: latest.auditLogs });
-}
+});

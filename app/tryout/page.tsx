@@ -22,6 +22,7 @@ import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth/session";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
+import { publicPackages } from "@/lib/tryout/taxonomy";
 import { getPackageAccess } from "@/lib/tryout/access";
 import { getPackageLeaderboard, listAttemptsForUser } from "@/lib/tryout/attempts";
 
@@ -115,7 +116,7 @@ export default async function TryoutPage() {
     getPackageAccess(user),
     user ? listAttemptsForUser(user.email) : Promise.resolve([]),
   ]);
-  const activePackages = store.packages.filter((p) => p.questionIds.length > 0 && p.status === "PUBLISHED");
+  const activePackages = publicPackages(store);
   const starterPkg = activePackages.find((p) => p.isFree) ?? activePackages[0];
   const akbarPkg = activePackages.find((p) => p.slug === "skd-2026-akbar-nasional-1") ?? activePackages.find((p) => p.isScheduled) ?? starterPkg;
   const akbarSchedule = getNextWeekendAkbarWindow();

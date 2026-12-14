@@ -10,7 +10,7 @@ import { nf } from "@/lib/format";
 import { getPackageAccess } from "@/lib/tryout/access";
 import { findExamSession, findUserAttemptForPackage } from "@/lib/tryout/attempts";
 import { readBankStore } from "@/lib/tryout/bank";
-import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
+import { publicPackages, type BankQuestion, type TryoutPackage } from "@/lib/tryout/taxonomy";
 
 const TIER_LABEL = { FREE: "Gratis", ECERAN: "Eceran", SKD_INTENSIF: "SKD Intensif", ALL_ACCESS: "All-Access" } as const;
 
@@ -31,25 +31,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 async function loadPackage(slug: string) {
   const store = await readBankStore();
-  const pkg = store.packages.find((p) => p.slug === slug && p.status === "PUBLISHED" && p.questionIds.length > 0);
-  return { store, pkg };
+  const packages = publicPackages(store);
+  return { store, packages, pkg: packages.find((p) => p.slug === slug) };
 }
 
 function relatedPackages(all: TryoutPackage[], pkg: TryoutPackage): TryoutPackage[] {
   return all
-    .filter((p) => p.id !== pkg.id && p.status === "PUBLISHED" && p.questionIds.length > 0)
+    .filter((p) => p.id !== pkg.id)
     .sort((a, b) => Number(b.isFree) - Number(a.isFree) || Number(b.examType === pkg.examType) - Number(a.examType === pkg.examType))
     .slice(0, 6);
 }
 
 export default async function TryoutRoomPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [{ store, pkg }, user] = await Promise.all([loadPackage(slug), getCurrentUser()]);
+  const [{ store, packages, pkg }, user] = await Promise.all([loadPackage(slug), getCurrentUser()]);
   if (!pkg) notFound();
 
   const qById = new Map(store.questions.map((q) => [q.id, q]));
   const pkgQuestions = pkg.questionIds.map((id) => qById.get(id)).filter((q): q is BankQuestion => Boolean(q));
-  if (!user) return <TryoutLanding pkg={pkg} questions={pkgQuestions} related={relatedPackages(store.packages, pkg)} />;
+  if (!user) return <TryoutLanding pkg={pkg} questions={pkgQuestions} related={relatedPackages(packages, pkg)} />;
 
   const [existingAttempt, session, canAccess] = await Promise.all([
     findUserAttemptForPackage(user.email, pkg.id),

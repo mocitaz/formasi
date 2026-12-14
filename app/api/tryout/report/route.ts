@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/cache/store";
+import { readBankStore } from "@/lib/tryout/bank";
 import { addQuestionReport } from "@/lib/tryout/growth";
 
 const ReportSchema = z.object({
@@ -29,6 +30,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Laporan tidak valid." }, { status: 400 });
   }
 
+  if (!(await readBankStore()).questions.some((q) => q.id === parsed.data.questionId)) {
+    return NextResponse.json({ error: "Soal tidak ditemukan." }, { status: 404 });
+  }
   await addQuestionReport(parsed.data.questionId, `[${user.email}] ${parsed.data.reason}`);
   return NextResponse.json({ ok: true }, { status: 201 });
 }

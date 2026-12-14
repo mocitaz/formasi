@@ -4,6 +4,7 @@ import { calculateVoucherDiscount } from "@/lib/tryout/analytics";
 import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimitAsync } from "@/lib/cache/store";
 import { findVoucherByCode } from "@/lib/tryout/growth";
+import { hasUsedVoucher, VOUCHER_USED } from "@/lib/tryout/orders";
 
 const CheckSchema = z.object({
   code: z.string().trim().min(2).max(40),
@@ -27,6 +28,7 @@ export async function POST(req: Request) {
 
   const calc = calculateVoucherDiscount(voucher, parsed.data.amountIdr);
   if (!calc.ok) return NextResponse.json({ error: calc.error }, { status: 400 });
+  if (await hasUsedVoucher(user.email, voucher.id)) return NextResponse.json({ error: VOUCHER_USED }, { status: 400 });
 
   return NextResponse.json({
     code: voucher.code,

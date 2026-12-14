@@ -2,12 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { SandboxCheckoutClient } from "@/components/SandboxCheckoutClient";
 import { getCurrentUser } from "@/lib/auth/session";
-import {
-  activePaymentProvider,
-  fetchBorderPayMethods,
-  getCuratedPaymentOptions,
-  type CheckoutPaymentOption,
-} from "@/lib/payment/adapter";
+import { activePaymentProvider, checkoutPaymentOptions } from "@/lib/payment/adapter";
 import { readBankStore } from "@/lib/tryout/bank";
 import { findOrderByCode, listOrdersForUser } from "@/lib/tryout/orders";
 import type { SandboxOrder } from "@/lib/tryout/runtime";
@@ -32,10 +27,7 @@ export default async function CheckoutPage({
   }
 
   const provider = activePaymentProvider();
-  const [store, bpMethods] = await Promise.all([
-    readBankStore(),
-    provider === "borderpay" ? fetchBorderPayMethods() : Promise.resolve<CheckoutPaymentOption[]>([]),
-  ]);
+  const store = await readBankStore();
 
   const product = store.products.find((p) => p.slug === slug && p.isActive);
   if (!product) notFound();
@@ -59,17 +51,7 @@ export default async function CheckoutPage({
     if (latestPending) initialOrder = latestPending;
   }
 
-  const adminOverrides = new Map(store.paymentMethods.map((m) => [m.code, m.enabled]));
-  const baseOptions: CheckoutPaymentOption[] =
-    bpMethods.length > 0 ? bpMethods : getCuratedPaymentOptions();
-  const paymentOptions: CheckoutPaymentOption[] = baseOptions.map((opt) => {
-    const adminOverride = adminOverrides.get(opt.code);
-    const gwEnabled = opt.gatewayEnabled ?? opt.enabled;
-    return {
-      ...opt,
-      enabled: gwEnabled && (adminOverride !== undefined ? adminOverride : true),
-    };
-  });
+  const paymentOptions = await checkoutPaymentOptions(store.paymentMethods);
 
   return (
     <SandboxCheckoutClient

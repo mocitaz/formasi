@@ -73,7 +73,8 @@ export function selectQuestionsForSession(input: {
   const qById = new Map(allQuestions.map((q) => [q.id, q]));
   const curated = pkg.questionIds
     .map((id) => qById.get(id))
-    .filter((q): q is BankQuestion => Boolean(q));
+    // Soal yang ditarik (Draf, Perlu ditinjau, Arsip) tidak diberikan ke sesi baru
+    .filter((q): q is BankQuestion => q?.status === "PUBLISHED");
 
   // Percobaan pertama: gunakan set soal kurasi paket, acak urutan di dalam masing-masing kategori (TWK -> TIU -> TKP)
   if (priorAttemptsOnPkg === 0) {

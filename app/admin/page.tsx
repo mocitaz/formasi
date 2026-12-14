@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { AdminPanelClient } from "@/components/AdminPanelClient";
+import { AdminPanel } from "@/components/admin/AdminPanel";
 import { ErrorStateView } from "@/components/ErrorStateView";
 import { getVisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { checkAdminAccess } from "@/lib/auth/admin";
 import { listManagedUsers } from "@/lib/auth/admin-users";
-import { detectQuestionQualityFlags } from "@/lib/tryout/analytics";
 import {
   activePaymentProvider,
   fetchBorderPayMethods,
@@ -12,12 +11,16 @@ import {
   isBorderPayLiveKey,
 } from "@/lib/payment/adapter";
 import { readBankStore } from "@/lib/tryout/bank";
+import { listProposals } from "@/lib/tryout/content";
+import { analyzeItems } from "@/lib/tryout/item-analysis";
+import { getOrderTotals } from "@/lib/tryout/orders";
+import { hideReporter } from "@/lib/tryout/roles";
 import { readRuntimeStore } from "@/lib/tryout/runtime";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Admin Console — Portal CPNS",
+  title: "Admin",
   robots: { index: false, follow: false },
 };
 
@@ -55,11 +58,13 @@ export default async function AdminPage() {
     );
   }
 
+  // Editor hanya mengelola isi soal: data peserta, penjualan, harga, dan pengunjung tidak ikut dikirim ke browsernya
+  const isAdmin = access.user.role === "ADMIN";
   const [store, runtime, visitorAnalytics, gatewayMethods] = await Promise.all([
     readBankStore(),
     readRuntimeStore(),
-    getVisitorAnalyticsSummary(14),
-    activePaymentProvider() === "borderpay" ? fetchBorderPayMethods() : Promise.resolve(getCuratedPaymentOptions()),
+    isAdmin ? getVisitorAnalyticsSummary(14) : null,
+    isAdmin && activePaymentProvider() === "borderpay" ? fetchBorderPayMethods() : Promise.resolve(getCuratedPaymentOptions()),
   ]);
   const provider = activePaymentProvider();
   const overrides = new Map(store.paymentMethods.map((m) => [m.code, m.enabled]));
@@ -70,16 +75,13 @@ export default async function AdminPage() {
     gatewayEnabled: m.gatewayEnabled ?? m.enabled,
     adminEnabled: overrides.has(m.code) ? Boolean(overrides.get(m.code)) : true,
   }));
-  const qualityFlags = detectQuestionQualityFlags(store.questions, runtime.attempts, runtime.reports);
-  // EDITOR hanya mengelola bank soal: data peserta, order, dan voucher tidak ikut dikirim ke browser
-  const isAdmin = access.user.role === "ADMIN";
-  const safeUsers = isAdmin ? await listManagedUsers() : [];
+  const [users, proposals, orderTotals] = await Promise.all([isAdmin ? listManagedUsers() : [], listProposals(), isAdmin ? getOrderTotals() : null]);
   return (
-    <AdminPanelClient
+    <AdminPanel
       mode={access.mode}
-      currentUserRole={access.user.role}
-      currentUserId={access.user.id}
       currentUser={{
+        id: access.user.id,
+        role: access.user.role,
         name: access.user.name,
         email: access.user.email,
         avatarUrl: access.user.avatarUrl,
@@ -87,19 +89,21 @@ export default async function AdminPage() {
       initialAnalytics={visitorAnalytics}
       initialQuestions={store.questions}
       initialPackages={store.packages}
-      initialProducts={store.products}
-      gatewayPaymentMethods={gatewayPaymentMethods}
+      initialLockedIds={store.lockedQuestionIds ?? []}
+      initialProposals={proposals}
+      initialAnalysis={analyzeItems(store.questions, runtime.attempts)}
+      initialProducts={isAdmin ? store.products : []}
+      gatewayPaymentMethods={isAdmin ? gatewayPaymentMethods : []}
       paymentProvider={provider}
       paymentLiveMode={isBorderPayLiveKey()}
-      initialUsers={safeUsers}
+      initialUsers={users}
       initialOrders={isAdmin ? runtime.orders : []}
-      initialAttempts={runtime.attempts.map((a) => ({ ...a, answers: {}, userEmail: isAdmin ? a.userEmail : "" }))}
-      initialReportsCount={runtime.reports.filter((r) => !r.resolved).length}
+      initialOrderTotals={orderTotals}
+      initialAttempts={isAdmin ? runtime.attempts.slice(0, 6).map((a) => ({ ...a, answers: {} })) : []}
       initialVouchers={isAdmin ? runtime.vouchers : []}
-      initialAnnouncement={runtime.announcement}
+      initialAnnouncement={isAdmin ? runtime.announcement : null}
       initialAuditLogs={isAdmin ? runtime.auditLogs : []}
-      initialReports={runtime.reports}
-      qualityFlags={qualityFlags}
+      initialReports={isAdmin ? runtime.reports : hideReporter(runtime.reports)}
     />
   );
 }

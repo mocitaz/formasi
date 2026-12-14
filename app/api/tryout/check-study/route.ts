@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
+import { getPackageAccess } from "@/lib/tryout/access";
 import { findExamSession } from "@/lib/tryout/attempts";
 import { readBankStore } from "@/lib/tryout/bank";
 
@@ -28,6 +29,11 @@ export async function POST(req: Request) {
   const session = await findExamSession(user.email, pkg.id);
   if (!session || session.submittedAt || session.mode !== "STUDY" || !session.questionIds.includes(parsed.data.questionId)) {
     return NextResponse.json({ error: "Pembahasan hanya tersedia di sesi Mode Belajar yang sedang berjalan." }, { status: 403 });
+  }
+
+  // Akses bisa dicabut di tengah sesi, misalnya karena pesanannya dibatalkan
+  if (!(await getPackageAccess(user))(pkg)) {
+    return NextResponse.json({ error: "Paket ini tidak lagi termasuk dalam langganan Anda." }, { status: 403 });
   }
 
   const q = store.questions.find((x) => x.id === parsed.data.questionId);

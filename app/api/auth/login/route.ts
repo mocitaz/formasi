@@ -48,7 +48,8 @@ export async function POST(req: Request) {
     if (user.status === "SUSPENDED") {
       return NextResponse.json({ error: "Akun sedang disuspend oleh Admin." }, { status: 403 });
     }
-    const demoPass = LOCAL_DEMO_PASSWORDS[email];
+    // Password demo tertulis di kode, jadi tidak boleh berlaku bila server produksi kehilangan DATABASE_URL
+    const demoPass = process.env.NODE_ENV === "production" ? undefined : LOCAL_DEMO_PASSWORDS[email];
     const ok = user.passwordHash
       ? await verifyPassword(password, user.passwordHash)
       : Boolean(demoPass && password === demoPass);

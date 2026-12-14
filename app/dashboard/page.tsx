@@ -13,6 +13,7 @@ import { Logo } from "@/components/Logo";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { readBankStore } from "@/lib/tryout/bank";
+import { publicPackages } from "@/lib/tryout/taxonomy";
 import { getPackageAccess } from "@/lib/tryout/access";
 import { listAttemptsForUser } from "@/lib/tryout/attempts";
 import { getAnnouncement } from "@/lib/tryout/growth";
@@ -88,8 +89,7 @@ export default async function DashboardPage() {
     jumlahFormasi: i.totalFormasi,
   }));
 
-  const packages: DashboardPackageItem[] = bank.packages
-    .filter((p) => p.questionIds.length > 0 && p.status === "PUBLISHED")
+  const packages: DashboardPackageItem[] = publicPackages(bank)
     .map((p) => ({
       id: p.id,
       slug: p.slug,
@@ -126,7 +126,7 @@ export default async function DashboardPage() {
       totalKuota: p.totalKuota,
     }));
 
-  const packageTitles: Record<string, string> = Object.fromEntries(bank.packages.map((p) => [p.slug, p.title]));
+  const packageTitles: Record<string, string> = Object.fromEntries(bank.packages.filter((p) => p.status !== "DRAFT").map((p) => [p.slug, p.title]));
 
   return (
     <Suspense

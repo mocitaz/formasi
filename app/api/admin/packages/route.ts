@@ -1,92 +1,44 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { checkAdminAccess } from "@/lib/auth/admin";
-import { autoAssembleSkdPackage, deletePackage, updatePackage } from "@/lib/tryout/bank";
+import { badRequest, staffRoute } from "@/lib/auth/admin-api";
+import { createPackage, deletePackage, updatePackage } from "@/lib/tryout/content";
 import { appendAuditLog } from "@/lib/tryout/runtime";
 
-const CreatePackageSchema = z.object({
-  title: z.string().trim().min(3, "Judul paket minimal 3 karakter").max(120),
-  description: z.string().trim().min(5, "Deskripsi minimal 5 karakter").max(300),
-  isFree: z.boolean().default(false),
-});
+const Title = z.string().trim().min(3, "Judul paket minimal 3 karakter").max(120);
+const Description = z.string().trim().min(5, "Deskripsi minimal 5 karakter").max(300);
+const Status = z.enum(["DRAFT", "REVIEW", "PUBLISHED", "ARCHIVED"]);
 
-const PatchPackageSchema = z.object({
+const CreateSchema = z.object({ title: Title, description: Description, isFree: z.boolean().default(false), status: Status.default("DRAFT") });
+const PatchSchema = z.object({
   id: z.string().min(1),
   isFree: z.boolean().optional(),
-  status: z.enum(["DRAFT", "REVIEW", "PUBLISHED", "ARCHIVED"]).optional(),
-  title: z.string().trim().min(3).max(120).optional(),
-  description: z.string().trim().min(5).max(300).optional(),
+  status: Status.optional(),
+  title: Title.optional(),
+  description: Description.optional(),
 });
 
-export async function POST(req: Request) {
-  const access = await checkAdminAccess();
-  if (!access.ok) {
-    return NextResponse.json({ error: "Akses admin diperlukan." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
-  }
-
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "JSON tidak valid." }, { status: 400 });
-  }
-
-  const parsed = CreatePackageSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data paket tidak valid." }, { status: 400 });
-  }
-
-  const pkg = await autoAssembleSkdPackage(parsed.data);
-  await appendAuditLog(access.user.email, "CREATE_PACKAGE", pkg.slug, `Buat paket "${pkg.title}" (${pkg.questionIds.length} soal)`);
+export const POST = staffRoute("ADMIN", async ({ req, staff }) => {
+  const parsed = CreateSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return badRequest(parsed.error.issues[0]?.message ?? "Data paket tidak valid.");
+  const pkg = await createPackage(parsed.data, staff);
+  await appendAuditLog(staff.email, "CREATE_PACKAGE", pkg.slug, `"${pkg.title}", ${pkg.questionIds.length} soal, ${pkg.isFree ? "gratis" : "berbayar"}`);
   return NextResponse.json({ package: pkg }, { status: 201 });
-}
+});
 
-export async function PATCH(req: Request) {
-  const access = await checkAdminAccess();
-  if (!access.ok) {
-    return NextResponse.json({ error: "Akses admin diperlukan." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
-  }
-
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "JSON tidak valid." }, { status: 400 });
-  }
-
-  const parsed = PatchPackageSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ error: "Data pembaruan paket tidak valid." }, { status: 400 });
-  }
-
+// Editor boleh mengubah judul dan deskripsi; akses dan status ditolak di updatePackage
+export const PATCH = staffRoute("STAFF", async ({ req, staff }) => {
+  const parsed = PatchSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return badRequest(parsed.error.issues[0]?.message ?? "Data paket tidak valid.");
   const { id, ...patch } = parsed.data;
-  const updated = await updatePackage(id, patch);
-  if (!updated) {
-    return NextResponse.json({ error: "Paket tidak ditemukan." }, { status: 404 });
-  }
-  await appendAuditLog(
-    access.user.email,
-    "UPDATE_PACKAGE",
-    updated.slug,
-    `Ubah paket "${updated.title}" (${updated.isFree ? "GRATIS" : "BERBAYAR"}, ${updated.status})`,
-  );
-  return NextResponse.json({ package: updated });
-}
+  const pkg = await updatePackage(id, patch, staff);
+  await appendAuditLog(staff.email, "UPDATE_PACKAGE", pkg.slug, `"${pkg.title}", ${pkg.isFree ? "gratis" : "berbayar"}, ${pkg.status === "PUBLISHED" ? "tayang" : "tidak tayang"}`);
+  return NextResponse.json({ package: pkg });
+});
 
-export async function DELETE(req: Request) {
-  const access = await checkAdminAccess();
-  if (!access.ok) {
-    return NextResponse.json({ error: "Akses admin diperlukan." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
-  }
-  const { searchParams } = new URL(req.url);
-  const id = searchParams.get("id");
-  if (!id) {
-    return NextResponse.json({ error: "Parameter id paket diperlukan." }, { status: 400 });
-  }
-  const ok = await deletePackage(id);
-  if (!ok) {
-    return NextResponse.json({ error: "Paket tidak ditemukan." }, { status: 404 });
-  }
-  await appendAuditLog(access.user.email, "DELETE_PACKAGE", id, `Hapus paket tryout ${id}`);
+export const DELETE = staffRoute("ADMIN", async ({ req, staff }) => {
+  const id = new URL(req.url).searchParams.get("id");
+  if (!id) return badRequest("Parameter id paket diperlukan.");
+  const pkg = await deletePackage(id, staff);
+  await appendAuditLog(staff.email, "DELETE_PACKAGE", pkg.slug, `"${pkg.title}", ${pkg.questionIds.length} soal`);
   return NextResponse.json({ deleted: true });
-}
+});

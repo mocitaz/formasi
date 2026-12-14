@@ -1,13 +1,18 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { checkAdminAccess } from "@/lib/auth/admin";
-import { bulkImportQuestions, deleteQuestion, upsertQuestion } from "@/lib/tryout/bank";
+import { badRequest, staffRoute } from "@/lib/auth/admin-api";
+import { deleteQuestion, importQuestions, saveQuestion } from "@/lib/tryout/content";
+import { firstError } from "@/lib/tryout/question-check";
+import { appendAuditLog } from "@/lib/tryout/runtime";
+
+/** Hanya berkas di situs ini atau alamat https, supaya tidak ada skema berbahaya yang sampai ke peserta. */
+const ImageUrl = z.string().regex(/^(\/(?!\/)|https:\/\/)/, "Alamat gambar harus diawali / atau https://").nullable().optional();
 
 const OptionSchema = z.object({
   key: z.enum(["A", "B", "C", "D", "E"]),
   text: z.string().min(1),
   score: z.number().int().min(0).max(5),
-  imageUrl: z.string().nullable().optional(),
+  imageUrl: ImageUrl,
   rationale: z.string().nullable().optional(),
 });
 
@@ -18,60 +23,58 @@ const QuestionSchema = z.object({
   subTopic: z.string().min(2),
   difficulty: z.enum(["EASY", "MEDIUM", "HOTS"]).default("MEDIUM"),
   stem: z.string().min(5),
-  imageUrl: z.string().nullable().optional(),
+  imageUrl: ImageUrl,
   options: z.array(OptionSchema).length(5),
   explanation: z.string().min(5),
   quickTip: z.string().nullable().optional(),
   reference: z.string().nullable().optional(),
   skbTags: z.array(z.string()).optional(),
   status: z.enum(["DRAFT", "REVIEW", "PUBLISHED", "ARCHIVED"]).default("PUBLISHED"),
+  practice: z.boolean().optional(),
 });
 
-export async function POST(req: Request) {
-  const access = await checkAdminAccess();
-  if (!access.ok) {
-    return NextResponse.json({ error: "Akses admin diperlukan." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
-  }
+const SeenSchema = z.object({ updatedAt: z.string().nullable(), proposalId: z.string().nullable() }).optional();
+const short = (stem: string) => (stem.length > 80 ? `${stem.slice(0, 80)}…` : stem);
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "JSON tidak valid." }, { status: 400 });
-  }
+export const POST = staffRoute("STAFF", async ({ req, staff }) => {
+  const body = (await req.json().catch(() => null)) as { bulk?: unknown; seen?: unknown } | null;
+  if (!body || typeof body !== "object") return badRequest("JSON tidak valid.");
 
-  if (body && typeof body === "object" && "bulk" in body && Array.isArray((body as { bulk: unknown }).bulk)) {
-    const parsedBulk = z.array(QuestionSchema).min(1).max(200).safeParse((body as { bulk: unknown }).bulk);
-    if (!parsedBulk.success) {
-      return NextResponse.json(
-        { error: `Validasi bulk import gagal: ${parsedBulk.error.issues[0]?.message ?? "format tidak sesuai"}` },
-        { status: 400 },
-      );
+  if (Array.isArray(body.bulk)) {
+    const parsed = z.array(QuestionSchema).min(1).max(200).safeParse(body.bulk);
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      const row = typeof issue?.path[0] === "number" ? `Soal ke-${issue.path[0] + 1}: ` : "";
+      return badRequest(`${row}${issue?.message ?? "format tidak sesuai"}`);
     }
-    const imported = await bulkImportQuestions(parsedBulk.data);
-    return NextResponse.json({ imported }, { status: 201 });
+    for (const [i, q] of parsed.data.entries()) {
+      const problem = firstError(q);
+      if (problem) return badRequest(`Soal ke-${i + 1}: ${problem}`);
+    }
+    const result = await importQuestions(parsed.data, staff);
+    await appendAuditLog(staff.email, "IMPORT_QUESTIONS", "bank soal", `${result.imported} soal, ${result.inReview} menunggu tinjauan`);
+    return NextResponse.json(result, { status: 201 });
   }
 
   const parsed = QuestionSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "Data soal tidak valid." },
-      { status: 400 },
-    );
-  }
+  const seen = SeenSchema.safeParse(body.seen);
+  if (!parsed.success || !seen.success) return badRequest(parsed.error?.issues[0]?.message ?? "Data soal tidak valid.");
+  const problem = firstError(parsed.data);
+  if (problem) return badRequest(problem);
 
-  const saved = await upsertQuestion(parsed.data);
-  return NextResponse.json({ question: saved }, { status: 201 });
-}
-
-export async function DELETE(req: Request) {
-  const access = await checkAdminAccess();
-  if (!access.ok) {
-    return NextResponse.json({ error: "Akses admin diperlukan." }, { status: access.reason === "unauthenticated" ? 401 : 403 });
+  const result = await saveQuestion(parsed.data, staff, seen.data);
+  if ("proposalFor" in result) {
+    await appendAuditLog(staff.email, "PROPOSE_QUESTION", result.proposalFor, short(parsed.data.stem));
+  } else {
+    await appendAuditLog(staff.email, result.created ? "CREATE_QUESTION" : "UPDATE_QUESTION", result.question.id, short(result.question.stem));
   }
-  const { searchParams } = new URL(req.url);
-  const id = searchParams.get("id");
-  if (!id) return NextResponse.json({ error: "Parameter id wajib diisi." }, { status: 400 });
-  const deleted = await deleteQuestion(id);
-  return NextResponse.json({ deleted });
-}
+  return NextResponse.json(result, { status: 201 });
+});
+
+export const DELETE = staffRoute("STAFF", async ({ req, staff }) => {
+  const id = new URL(req.url).searchParams.get("id");
+  if (!id) return badRequest("Parameter id wajib diisi.");
+  const q = await deleteQuestion(id, staff);
+  await appendAuditLog(staff.email, "DELETE_QUESTION", q.id, short(q.stem));
+  return NextResponse.json({ deleted: true });
+});

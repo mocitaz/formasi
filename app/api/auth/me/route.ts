@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { getCurrentUser, hashPassword, verifyPassword } from "@/lib/auth/session";
+import { destroyOtherSessions, getCurrentUser, hashPassword, verifyPassword } from "@/lib/auth/session";
+import { checkRateLimitAsync } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { readRuntimeStore, writeRuntimeStore } from "@/lib/tryout/runtime";
 
@@ -58,6 +59,9 @@ export async function PATCH(req: Request) {
   if (wantsPasswordChange && !currentPassword) {
     return NextResponse.json({ error: "Masukkan password lama terlebih dahulu." }, { status: 400 });
   }
+  if (wantsPasswordChange && !(await checkRateLimitAsync(`password:${user.id}`, 10, 600)).allowed) {
+    return NextResponse.json({ error: "Terlalu banyak percobaan ganti password. Coba lagi nanti." }, { status: 429 });
+  }
 
   if (!isDbConfigured()) {
     const runtime = await readRuntimeStore();
@@ -89,7 +93,8 @@ export async function PATCH(req: Request) {
       passwordHash: nextHash,
     };
     await writeRuntimeStore(runtime);
-    const updated = await getCurrentUser();
+    if (wantsPasswordChange) await destroyOtherSessions(user.id);
+  const updated = await getCurrentUser();
     return NextResponse.json({ user: updated, passwordChanged: wantsPasswordChange });
   }
 
@@ -117,6 +122,7 @@ export async function PATCH(req: Request) {
     })
     .where(eq(schema.users.id, user.id));
 
+  if (wantsPasswordChange) await destroyOtherSessions(user.id);
   const updated = await getCurrentUser();
   return NextResponse.json({ user: updated, passwordChanged: wantsPasswordChange });
 }

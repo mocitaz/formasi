@@ -4,6 +4,8 @@ import postgres from "postgres";
 import * as schema from "./schema";
 
 export type AppDb = PostgresJsDatabase<typeof schema>;
+/** Koneksi biasa atau transaksi yang sedang berjalan. */
+export type DbOrTx = AppDb | Parameters<Parameters<AppDb["transaction"]>[0]>[0];
 
 const globalForDb = globalThis as unknown as {
   __formasiPg?: ReturnType<typeof postgres>;
@@ -73,6 +75,33 @@ export function ensureRuntimeSchema(): Promise<void> {
         jejak jsonb NOT NULL,
         saved_at timestamptz NOT NULL DEFAULT now(),
         CONSTRAINT app_saved_formasi_user_id_formasi_id_pk PRIMARY KEY (user_id, formasi_id)
+      );
+    `);
+    await db.execute(sql`ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS app_order_id text;`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS app_content_revisions (
+        id text PRIMARY KEY,
+        kind text NOT NULL,
+        target_id text NOT NULL,
+        action text NOT NULL,
+        snapshot jsonb NOT NULL,
+        package_ids jsonb NOT NULL DEFAULT '[]'::jsonb,
+        base_updated_at text,
+        actor text NOT NULL,
+        note text,
+        created_at timestamptz NOT NULL DEFAULT now()
+      );
+    `);
+    await db.execute(
+      sql`CREATE INDEX IF NOT EXISTS app_content_revisions_target_idx ON app_content_revisions (kind, target_id, created_at);`,
+    );
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS app_question_images (
+        name text PRIMARY KEY,
+        mime text NOT NULL,
+        data_base64 text NOT NULL,
+        uploaded_by text NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now()
       );
     `);
     await db.execute(

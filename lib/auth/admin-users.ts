@@ -1,5 +1,5 @@
 import { desc, eq, gt } from "drizzle-orm";
-import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensureRuntimeSchema, ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
 import { TIER_RANK, tierDurationDays } from "@/lib/tryout/access";
 import { countAttemptsByEmail } from "@/lib/tryout/attempts";
 import { readRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
@@ -61,16 +61,12 @@ export async function listManagedUsers(): Promise<Omit<ManagedUser, "passwordHas
 }
 
 export async function setPgUserTier(userId: string, tier: ManagedUser["activeTier"]): Promise<void> {
-  await ensureUserStatusColumn();
-  const db = getDb();
-  await db.delete(schema.userEntitlements).where(eq(schema.userEntitlements.userId, userId));
-  if (tier !== "FREE") {
-    const days = await tierDurationDays(tier);
-    const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
-    await db.insert(schema.userEntitlements).values({
-      userId,
-      tier,
-      expiresAt,
-    });
-  }
+  await ensureRuntimeSchema();
+  const days = tier === "FREE" ? 0 : await tierDurationDays(tier);
+  // Satu transaksi, supaya kegagalan di tengah jalan tidak menghapus akses yang sudah dibeli
+  await getDb().transaction(async (tx) => {
+    await tx.delete(schema.userEntitlements).where(eq(schema.userEntitlements.userId, userId));
+    if (tier === "FREE") return;
+    await tx.insert(schema.userEntitlements).values({ userId, tier, expiresAt: new Date(Date.now() + days * 24 * 60 * 60 * 1000) });
+  });
 }

@@ -25,10 +25,16 @@ export type BankQuestion = {
   reference?: string | null;
   skbTags?: string[];
   status: ContentStatus;
+  /** Soal latihan publik: kunci dan pembahasannya terbuka untuk siapa saja. Hanya admin yang menandai, dan tidak pernah dirakit ke paket. */
+  practice?: boolean;
   createdAt?: string;
+  /** Penanda versi: dipakai untuk menolak simpanan yang berangkat dari versi lama. */
+  updatedAt?: string;
+  /** Catatan admin saat soal dikembalikan ke penulisnya. */
+  reviewNote?: string | null;
 };
 
-export type SafeQuestion = Omit<BankQuestion, "options" | "explanation" | "quickTip" | "reference"> & {
+export type SafeQuestion = Omit<BankQuestion, "options" | "explanation" | "quickTip" | "reference" | "reviewNote" | "updatedAt"> & {
   options: Pick<QuestionOptionItem, "key" | "text" | "imageUrl">[];
 };
 
@@ -60,6 +66,15 @@ export type TryoutPackage = {
   questionIds: string[];
   createdAt?: string;
 };
+
+/** Paket yang boleh dilihat peserta, hanya dengan soal yang sedang tayang. Jumlah soal di semua halaman peserta berasal dari sini. */
+export function publicPackages(bank: { packages: TryoutPackage[]; questions: BankQuestion[] }): TryoutPackage[] {
+  const live = new Set(bank.questions.filter((q) => q.status === "PUBLISHED").map((q) => q.id));
+  return bank.packages
+    .filter((p) => p.status === "PUBLISHED")
+    .map((p) => ({ ...p, questionIds: p.questionIds.filter((id) => live.has(id)) }))
+    .filter((p) => p.questionIds.length > 0);
+}
 
 export const SKD_COMPOSITION = {
   TWK: { count: 30, maxScore: 150, pgUmum: 65 },

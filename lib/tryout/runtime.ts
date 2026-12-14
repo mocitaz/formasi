@@ -439,16 +439,17 @@ export function mapOrderRow(o: typeof schema.appOrders.$inferSelect): SandboxOrd
 /**
  * Seluruh state runtime sekaligus (dibatasi baris terbaru). HANYA untuk Admin Console & mode lokal.
  * Halaman/API peserta wajib memakai query spesifik di `orders.ts`, `attempts.ts`, dan `growth.ts`.
+ * `attempts: false` melewati hasil tryout beserta seluruh jawabannya, bagian terberat dari state ini.
  * Kegagalan database sengaja dilempar: mengembalikan data kosong pernah membuat webhook mengabaikan
  * pembayaran dan voucher terhapus.
  */
-export async function readRuntimeStore(): Promise<RuntimeStore> {
+export async function readRuntimeStore(opts: { attempts?: boolean } = {}): Promise<RuntimeStore> {
   if (isDbConfigured()) {
     await ensureRuntimeSchema();
     const db = getDb();
     const def = seedRuntime();
     const [attemptRows, orderRows, voucherRows, reportRows, annRows, auditRows] = await Promise.all([
-      db.select().from(schema.appAttempts).orderBy(desc(schema.appAttempts.submittedAt)).limit(2000),
+      opts.attempts === false ? [] : db.select().from(schema.appAttempts).orderBy(desc(schema.appAttempts.submittedAt)).limit(2000),
       db.select().from(schema.appOrders).orderBy(desc(schema.appOrders.createdAt)).limit(500),
       db.select().from(schema.appVouchers).orderBy(desc(schema.appVouchers.createdAt)),
       db.select().from(schema.appQuestionReports).orderBy(desc(schema.appQuestionReports.createdAt)).limit(500),

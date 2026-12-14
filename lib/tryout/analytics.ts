@@ -23,16 +23,6 @@ export type MatrixItem = {
   quadrant: MatrixQuadrant;
 };
 
-export type QualityFlag = {
-  questionId: string;
-  category: BankQuestion["category"];
-  subTopic: string;
-  sampleSize: number;
-  perfectRatePct: number;
-  unresolvedReports: number;
-  reason: string;
-};
-
 const PACE_THRESHOLD_SEC = 60;
 
 /** Hitung akurasi & rata-rata waktu per sub-topik untuk Radar Kelemahan. */
@@ -108,50 +98,6 @@ export function computeTimeAccuracyMatrix(attempt: AttemptRecord, questions: Ban
 
   const slowest = [...items].sort((a, b) => b.timeSpentSec - a.timeSpentSec).slice(0, 5);
   return { items, counts, slowest };
-}
-
-/** Deteksi otomatis soal bermasalah (terlalu sulit <10%, terlalu mudah >95%, atau banyak laporan). */
-export function detectQuestionQualityFlags(
-  questions: BankQuestion[],
-  attempts: AttemptRecord[],
-  reports: { questionId: string; resolved: boolean }[],
-): QualityFlag[] {
-  const flags: QualityFlag[] = [];
-  const repCount = new Map<string, number>();
-  for (const r of reports) {
-    if (!r.resolved) repCount.set(r.questionId, (repCount.get(r.questionId) ?? 0) + 1);
-  }
-
-  for (const q of questions) {
-    let sample = 0;
-    let perfect = 0;
-    for (const a of attempts) {
-      const ans = a.answers[q.id];
-      if (!ans) continue;
-      sample += 1;
-      if (ans.score === 5) perfect += 1;
-    }
-    const unresolvedReports = repCount.get(q.id) ?? 0;
-    const rate = sample > 0 ? Math.round((perfect / sample) * 100) : 0;
-
-    const reasons: string[] = [];
-    if (unresolvedReports >= 1) reasons.push(`${unresolvedReports} laporan user belum ditinjau`);
-    if (sample >= 3 && rate < 10) reasons.push(`Tingkat benar sangat rendah (${rate}%)`);
-    if (sample >= 3 && rate > 95) reasons.push(`Terlalu mudah (${rate}% sempurna)`);
-
-    if (reasons.length > 0) {
-      flags.push({
-        questionId: q.id,
-        category: q.category,
-        subTopic: q.subTopic,
-        sampleSize: sample,
-        perfectRatePct: rate,
-        unresolvedReports,
-        reason: reasons.join(" · "),
-      });
-    }
-  }
-  return flags;
 }
 
 export function calculateVoucherDiscount(

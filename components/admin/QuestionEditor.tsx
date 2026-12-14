@@ -1,0 +1,572 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle, ArrowLeft, CheckCircle2, ChevronLeft, ChevronRight, CircleAlert, Upload } from "lucide-react";
+import { assignScore, checkQuestion, convertScores, type QuestionField } from "@/lib/tryout/question-check";
+import type { Proposal } from "@/lib/tryout/content";
+import { EDITOR_STATUSES, isLive } from "@/lib/tryout/roles";
+import { SUBTOPICS_BY_CATEGORY, type BankQuestion, type ContentStatus, type Difficulty, type QuestionCategory, type TryoutPackage } from "@/lib/tryout/taxonomy";
+import { CATEGORIES, DIFFICULTY_LABEL, STATUS_LABEL, STATUS_TONE } from "./labels";
+import { QuestionHistory } from "./History";
+import { QuestionPreview } from "./QuestionPreview";
+import { Badge, Button, buttonClass, callApi, Field, IconButton, Input, Panel, Segmented, Select, Switch, Textarea, type Notify } from "./ui";
+
+type Draft = Omit<BankQuestion, "id" | "createdAt" | "updatedAt" | "reviewNote">;
+
+const blank = (): Draft => ({
+  examType: "SKD",
+  category: "TWK",
+  subTopic: SUBTOPICS_BY_CATEGORY.TWK[0],
+  difficulty: "MEDIUM",
+  stem: "",
+  imageUrl: null,
+  options: (["A", "B", "C", "D", "E"] as const).map((key, i) => ({ key, text: "", score: i === 0 ? 5 : 0 })),
+  explanation: "",
+  quickTip: null,
+  reference: null,
+  status: "DRAFT",
+});
+
+const MAX_IMAGE_MB = 1;
+
+const toDraft = ({ id: _id, createdAt: _createdAt, updatedAt: _updatedAt, reviewNote: _reviewNote, ...rest }: BankQuestion): Draft => {
+  void [_id, _createdAt, _updatedAt, _reviewNote];
+  return rest;
+};
+
+/** Potongan rumus. Di luar $…$ potongan dibungkus $ supaya langsung terbaca sebagai rumus. */
+const SNIPPETS = [
+  { label: "B", title: "Tebal", wrap: "**" },
+  { label: "a/b", title: "Pecahan", math: "\\frac{a}{b}" },
+  { label: "√", title: "Akar", math: "\\sqrt{x}" },
+  { label: "x²", title: "Pangkat", math: "x^{2}" },
+  { label: "×", title: "Kali", math: "\\times" },
+  { label: "÷", title: "Bagi", math: "\\div" },
+  { label: "≤", title: "Kurang dari atau sama dengan", math: "\\le" },
+  { label: "≥", title: "Lebih dari atau sama dengan", math: "\\ge" },
+] as const;
+
+function insertAtCursor(el: HTMLTextAreaElement | HTMLInputElement, snippet: (typeof SNIPPETS)[number]) {
+  const start = el.selectionStart ?? el.value.length;
+  const end = el.selectionEnd ?? start;
+  const selected = el.value.slice(start, end);
+  const insideMath = (el.value.slice(0, start).match(/\$/g)?.length ?? 0) % 2 === 1;
+  const text = "wrap" in snippet ? `**${selected || "teks"}**` : insideMath ? `${snippet.math} ` : `$${snippet.math}$`;
+  el.focus();
+  // execCommand menjaga riwayat undo (Ctrl/⌘+Z); setRangeText jadi cadangan bila browser menolaknya
+  if (!document.execCommand("insertText", false, text)) {
+    el.setRangeText(text, start, end, "end");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+}
+
+export function QuestionEditor({
+  isAdmin,
+  question,
+  proposal,
+  packages,
+  prevId,
+  nextId,
+  position,
+  onOpen,
+  onBack,
+  onSaved,
+  onReview,
+  notify,
+}: {
+  isAdmin: boolean;
+  question: BankQuestion | null;
+  /** Usulan yang belum diputuskan atau dikembalikan atas soal ini. */
+  proposal?: Proposal;
+  packages: TryoutPackage[];
+  prevId?: string;
+  nextId?: string;
+  position?: string;
+  onOpen: (id: string) => void;
+  onBack: () => void;
+  /** Null berarti yang tersimpan adalah usulan, bukan soalnya. */
+  onSaved: (q: BankQuestion | null) => Promise<void> | void;
+  onReview: () => void;
+  notify: Notify;
+}) {
+  const proposing = !isAdmin && question !== null && isLive(question.status);
+  const base = useMemo(() => (question ? toDraft(proposing && proposal ? proposal.snapshot : question) : blank()), [question, proposing, proposal]);
+  const baseJson = useMemo(() => JSON.stringify(base), [base]);
+  const storageKey = `admin-soal:${question?.id ?? "baru"}`;
+
+  const [draft, setDraft] = useState<Draft>(base);
+  const [restored, setRestored] = useState<null | "same" | "stale">(null);
+  const [saving, setSaving] = useState(false);
+  const [history, setHistory] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [showIssues, setShowIssues] = useState(Boolean(question));
+  const [view, setView] = useState<"ujian" | "pembahasan">("ujian");
+  const lastField = useRef<HTMLTextAreaElement | HTMLInputElement | null>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+
+  const dirty = JSON.stringify(draft) !== baseJson;
+  const issues = useMemo(() => checkQuestion(draft), [draft]);
+  const errors = issues.filter((i) => i.level === "error");
+  const usedIn = question ? packages.filter((p) => p.questionIds.includes(question.id)) : [];
+  const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
+
+  // Isian yang belum disimpan bertahan saat halaman dimuat ulang atau berpindah menu
+  const ready = useRef(false);
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(storageKey);
+      if (raw) {
+        const saved = JSON.parse(raw) as { base: string; draft: Draft };
+        setDraft(saved.draft);
+        setRestored(saved.base === baseJson ? "same" : "stale");
+      }
+    } catch {
+      // Penyimpanan browser tidak tersedia: editor tetap jalan tanpa pemulihan
+    }
+    // Hanya saat editor dibuka; panel memakai key per soal
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!ready.current) {
+      ready.current = true;
+      return;
+    }
+    try {
+      if (dirty) sessionStorage.setItem(storageKey, JSON.stringify({ base: baseJson, draft }));
+      else sessionStorage.removeItem(storageKey);
+    } catch {
+      // lihat catatan di atas
+    }
+  }, [dirty, draft, baseJson, storageKey]);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+
+  const discard = () => {
+    setDraft(base);
+    setRestored(null);
+  };
+
+  const focusField = (field: QuestionField) => {
+    formRef.current?.querySelector<HTMLElement>(`[data-field="${field}"]`)?.focus();
+  };
+
+  const save = async () => {
+    if (saving) return;
+    setShowIssues(true);
+    if (errors.length) {
+      focusField(errors[0].field);
+      notify(errors[0].message, "error");
+      return;
+    }
+    setSaving(true);
+    const sent = draft;
+    const r = await callApi<{ question?: BankQuestion }>("/api/admin/questions", "POST", {
+      ...draft,
+      ...(question ? { seen: { updatedAt: question.updatedAt ?? null, proposalId: proposal?.id ?? null } } : {}),
+      id: question?.id,
+      examType: draft.category === "SKB" ? "SKB" : draft.examType === "SKB" ? "SKD" : draft.examType,
+      imageUrl: draft.imageUrl?.trim() || null,
+      quickTip: draft.quickTip?.trim() || null,
+      reference: draft.reference?.trim() || null,
+    });
+    setSaving(false);
+    if (!r.ok) return notify(r.error, "error");
+    try {
+      sessionStorage.removeItem(storageKey);
+    } catch {
+      // lihat catatan di atas
+    }
+    setRestored(null);
+    const saved = r.data.question;
+    if (!saved) {
+      notify("Usulan terkirim. Versi lama tetap tayang sampai admin menyetujui.");
+      return void onSaved(null);
+    }
+    // Soal baru: panel membuka ulang editor dengan ID-nya. Ketikan selama proses simpan tidak ditimpa
+    if (question) setDraft((d) => (d === sent ? toDraft(saved) : d));
+    notify(!isAdmin && saved.status === "REVIEW" ? "Soal dikirim untuk ditinjau admin." : question ? "Perubahan soal disimpan." : "Soal baru disimpan.");
+    void onSaved(saved);
+  };
+
+  const saveRef = useRef(save);
+  useEffect(() => {
+    saveRef.current = save;
+  });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        void saveRef.current();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const onCategory = (category: QuestionCategory) => {
+    if (category === draft.category) return;
+    const crossesTkp = (category === "TKP") !== (draft.category === "TKP");
+    set({
+      category,
+      subTopic: SUBTOPICS_BY_CATEGORY[category][0],
+      options: crossesTkp ? convertScores(draft.options, category) : draft.options,
+    });
+  };
+  const upload = async (file: File) => {
+    if (file.size > MAX_IMAGE_MB * 1_000_000) return notify(`Gambar terlalu besar. Maksimal ${MAX_IMAGE_MB} MB.`, "error");
+    setUploading(true);
+    try {
+      const res = await fetch("/api/admin/images", { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file });
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (data.url) set({ imageUrl: data.url });
+      else notify(data.error ?? "Gambar gagal diunggah. Coba lagi.", "error");
+    } catch {
+      notify("Tidak bisa menghubungi server. Periksa koneksi, lalu coba lagi.", "error");
+    } finally {
+      setUploading(false);
+    }
+  };
+  const setOption = (i: number, patch: Partial<Draft["options"][number]>) =>
+    setDraft((d) => ({ ...d, options: d.options.map((o, x) => (x === i ? { ...o, ...patch } : o)) }));
+  const track = {
+    onFocus: (e: React.FocusEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+      lastField.current = e.currentTarget;
+    },
+  };
+
+  return (
+    <div ref={formRef}>
+      <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-white px-4 py-2.5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <Button variant="ghost" onClick={onBack} className="-ml-2">
+          <ArrowLeft aria-hidden className="size-4" /> <span className="max-sm:sr-only">Bank soal</span>
+        </Button>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate text-[15px] font-semibold text-ink">{question ? "Edit soal" : "Soal baru"}</h1>
+          <p className="truncate text-xs text-muted" aria-live="polite">
+            {question && <span className="num max-sm:hidden">{question.id} · </span>}
+            {saving ? "Menyimpan…" : dirty ? <span className="font-medium text-amber-800">Belum disimpan</span> : question ? "Tersimpan" : "Belum ada isian"}
+          </p>
+        </div>
+        {question && position && (
+          <div className="flex items-center text-[13px] text-muted tabular-nums max-md:hidden">
+            <IconButton label="Soal sebelumnya" disabled={!prevId} onClick={() => prevId && onOpen(prevId)}>
+              <ChevronLeft />
+            </IconButton>
+            {position}
+            <IconButton label="Soal berikutnya" disabled={!nextId} onClick={() => nextId && onOpen(nextId)}>
+              <ChevronRight />
+            </IconButton>
+          </div>
+        )}
+        <div className="flex items-center gap-2">
+          {question && (
+            <Button variant="ghost" onClick={() => setHistory(true)}>
+              Riwayat
+            </Button>
+          )}
+          {proposing ? (
+            <span className="max-sm:hidden">
+              <Badge tone={STATUS_TONE[question.status]}>{STATUS_LABEL[question.status]}</Badge>
+            </span>
+          ) : (
+            <Select aria-label="Status soal" value={draft.status} onChange={(e) => set({ status: e.target.value as ContentStatus })} className="!h-9 !w-auto !rounded-full">
+              {(Object.keys(STATUS_LABEL) as ContentStatus[])
+                .filter((v) => isAdmin || EDITOR_STATUSES.includes(v))
+                .map((v) => (
+                  <option key={v} value={v}>
+                    {STATUS_LABEL[v]}
+                  </option>
+                ))}
+            </Select>
+          )}
+          <Button variant="primary" disabled={saving || (!dirty && Boolean(question))} onClick={() => void save()} title="Ctrl/⌘ + S">
+            {proposing ? "Ajukan perubahan" : "Simpan"}
+          </Button>
+        </div>
+      </div>
+
+      {restored && (
+        <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950">
+          <span>
+            {restored === "same"
+              ? "Isian terakhir yang belum disimpan sudah dipulihkan."
+              : "Isian yang belum disimpan dipulihkan, tetapi soal ini sudah berubah sejak itu. Cek lagi sebelum menyimpan."}
+          </span>
+          <Button size="sm" onClick={discard}>
+            Buang isian ini
+          </Button>
+        </div>
+      )}
+
+      {proposal && !restored && (
+        <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950">
+          <span>
+            {proposal.action === "REJECTED"
+              ? `${isAdmin ? "Usulan perubahan soal ini sudah dikembalikan" : "Admin mengembalikan usulan ini"}: ${proposal.note}`
+              : isAdmin
+                ? `${proposal.actor} mengusulkan perubahan atas soal ini.`
+                : "Usulan ini menunggu keputusan admin. Anda masih bisa memperbaikinya."}
+          </span>
+          {isAdmin && proposal.action === "PENDING" && (
+            <Button size="sm" onClick={onReview}>
+              Tinjau usulan
+            </Button>
+          )}
+        </div>
+      )}
+      {question?.reviewNote && question.status === "DRAFT" && (
+        <p role="status" className="mt-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950 wrap-anywhere">
+          Dikembalikan admin: {question.reviewNote}
+        </p>
+      )}
+      {proposing && !proposal && (
+        <p className="mt-4 rounded-2xl bg-white px-4 py-2.5 text-[13.5px] text-slate-600 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+          Soal ini sudah tayang. Perubahan Anda menjadi usulan dan baru berlaku setelah disetujui admin.
+        </p>
+      )}
+
+      <div className="mt-5 grid items-start gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="space-y-6">
+          <Panel className="p-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <p className="mb-1.5 text-[13px] font-medium text-ink">Kategori</p>
+                <Segmented label="Kategori" value={draft.category} onChange={onCategory} options={CATEGORIES.map((c) => ({ value: c, label: c }))} />
+              </div>
+              <Field label="Subtopik">
+                <Select value={draft.subTopic} onChange={(e) => set({ subTopic: e.target.value })}>
+                  {!SUBTOPICS_BY_CATEGORY[draft.category].includes(draft.subTopic) && <option>{draft.subTopic}</option>}
+                  {SUBTOPICS_BY_CATEGORY[draft.category].map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </Select>
+              </Field>
+              <Field label="Kesulitan">
+                <Select value={draft.difficulty} onChange={(e) => set({ difficulty: e.target.value as Difficulty })}>
+                  {Object.entries(DIFFICULTY_LABEL).map(([v, l]) => (
+                    <option key={v} value={v}>
+                      {l}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            </div>
+            {usedIn.length > 0 && (
+              <p className="mt-4 text-[13px] text-muted">
+                Dipakai di {usedIn.map((p) => p.title).join(", ")}.
+                {draft.status !== "PUBLISHED" && (
+                  <span className="text-amber-800"> Selama tidak tayang, soal ini tidak diberikan ke peserta yang baru mulai.</span>
+                )}
+              </p>
+            )}
+            {isAdmin && draft.category !== "SKB" && usedIn.length === 0 && (
+              <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
+                <div>
+                  <p className="text-[13px] font-medium text-ink">Tampilkan di latihan publik</p>
+                  <p className="text-xs text-muted">Siapa pun bisa melihat kunci dan pembahasannya. Soal ini tidak ikut dirakit ke paket.</p>
+                </div>
+                <Switch label="Tampilkan di latihan publik" checked={Boolean(draft.practice)} onChange={(practice) => set({ practice })} />
+              </div>
+            )}
+          </Panel>
+
+          <Panel>
+            <div
+              role="toolbar"
+              aria-label="Format teks"
+              className="sticky top-[57px] z-10 flex items-center gap-0.5 overflow-x-auto rounded-t-[20px] border-b border-line bg-surface px-3 py-1.5"
+            >
+              {SNIPPETS.map((s) => (
+                <button
+                  key={s.title}
+                  type="button"
+                  title={s.title}
+                  aria-label={s.title}
+                  // Tanpa ini klik mengambil fokus dan posisi kursor di isian hilang
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    const el = lastField.current ?? formRef.current?.querySelector<HTMLTextAreaElement>('[data-field="stem"]');
+                    if (el) insertAtCursor(el, s);
+                  }}
+                  className={`h-8 min-w-8 shrink-0 rounded-md px-2 text-sm text-slate-700 hover:bg-slate-200 ${s.label === "B" ? "font-bold" : ""}`}
+                >
+                  {s.label}
+                </button>
+              ))}
+              <span className="ml-2 text-xs whitespace-nowrap text-muted max-sm:hidden">
+                Rumus ditulis di antara <code className="num">$…$</code>
+              </span>
+            </div>
+
+            <div className="space-y-5 p-5">
+              <Field label="Teks soal">
+                <Textarea {...track} data-field="stem" value={draft.stem} onChange={(e) => set({ stem: e.target.value })} className="min-h-28" />
+              </Field>
+              <div className="flex items-end gap-2">
+                <Field label="Gambar (opsional)" className="min-w-0 flex-1">
+                  <Input value={draft.imageUrl ?? ""} placeholder="Unggah, atau tempel alamat gambar" onChange={(e) => set({ imageUrl: e.target.value || null })} />
+                </Field>
+                <label className={`${buttonClass("outline")} !h-10 cursor-pointer focus-within:ring-2 focus-within:ring-[#DC2626]/40 ${uploading ? "pointer-events-none opacity-50" : ""}`}>
+                  <Upload aria-hidden className="size-4" /> {uploading ? "Mengunggah…" : "Unggah"}
+                  <input
+                    type="file"
+                    aria-label="Unggah gambar soal"
+                    accept="image/png,image/jpeg,image/webp"
+                    disabled={uploading}
+                    className="sr-only"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = "";
+                      if (file) void upload(file);
+                    }}
+                  />
+                </label>
+              </div>
+              <p className="!mt-1.5 text-xs text-muted">PNG, JPG, atau WebP, maksimal {MAX_IMAGE_MB} MB.</p>
+
+              <fieldset>
+                <legend className="text-[13px] font-medium text-ink">Jawaban</legend>
+                <p className="mt-0.5 mb-2.5 text-xs text-muted">
+                  {draft.category === "TKP" ? "Tiap opsi punya poin berbeda, 1 sampai 5. Poin yang sudah terpakai akan bertukar." : "Pilih satu opsi sebagai kunci jawaban."}
+                </p>
+                <ul className="space-y-2.5">
+                  {draft.options.map((o, i) => {
+                    const tkp = draft.category === "TKP";
+                    const key = !tkp && o.score === 5;
+                    return (
+                      <li key={o.key} className={`flex gap-3 rounded-2xl border p-2.5 ${key ? "border-emerald-400 bg-emerald-50/60" : "border-line"}`}>
+                        {tkp ? (
+                          <span className="mt-1.5 w-5 shrink-0 text-center text-sm font-semibold text-slate-600">{o.key}</span>
+                        ) : (
+                          <label className="flex h-9 shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold text-slate-600">
+                            <input
+                              type="radio"
+                              name="kunci"
+                              checked={key}
+                              onChange={() => set({ options: assignScore(draft.options, o.key, 5, draft.category) })}
+                              aria-label={`Jadikan opsi ${o.key} kunci jawaban`}
+                              className="size-4 accent-emerald-700"
+                            />
+                            {o.key}
+                          </label>
+                        )}
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <Textarea
+                            {...track}
+                            data-field={i === 0 ? "options" : undefined}
+                            rows={1}
+                            aria-label={`Teks opsi ${o.key}`}
+                            placeholder={`Teks opsi ${o.key}`}
+                            value={o.text}
+                            onChange={(e) => setOption(i, { text: e.target.value })}
+                            className="!min-h-9 !py-1.5"
+                          />
+                          {tkp && (
+                            <Textarea
+                              {...track}
+                              rows={1}
+                              aria-label={`Alasan poin opsi ${o.key}`}
+                              placeholder="Alasan poin ini"
+                              value={o.rationale ?? ""}
+                              onChange={(e) => setOption(i, { rationale: e.target.value })}
+                              className="!min-h-9 !py-1.5 text-[13px]"
+                            />
+                          )}
+                        </div>
+                        {tkp && (
+                          <Select
+                            aria-label={`Poin opsi ${o.key}`}
+                            value={o.score}
+                            onChange={(e) => set({ options: assignScore(draft.options, o.key, Number(e.target.value), "TKP") })}
+                            className="!w-24 shrink-0"
+                          >
+                            {![1, 2, 3, 4, 5].includes(o.score) && <option value={o.score}>{o.score} poin</option>}
+                            {[5, 4, 3, 2, 1].map((n) => (
+                              <option key={n} value={n}>
+                                {n} poin
+                              </option>
+                            ))}
+                          </Select>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </fieldset>
+
+              <Field label="Pembahasan">
+                <Textarea {...track} data-field="explanation" value={draft.explanation} onChange={(e) => set({ explanation: e.target.value })} className="min-h-28" />
+              </Field>
+              <Field label="Trik cepat (opsional)">
+                <Textarea {...track} rows={1} value={draft.quickTip ?? ""} onChange={(e) => set({ quickTip: e.target.value || null })} className="!min-h-9 !py-1.5" />
+              </Field>
+              <Field label="Referensi (opsional)" hint="Misalnya UU No. 20 Tahun 2023 Pasal 24">
+                <Input value={draft.reference ?? ""} onChange={(e) => set({ reference: e.target.value || null })} />
+              </Field>
+            </div>
+          </Panel>
+        </div>
+
+        <div className="space-y-4 xl:sticky xl:top-[76px] xl:max-h-[calc(100dvh-92px)] xl:overflow-y-auto">
+          {showIssues && (
+            <Panel className="px-5 py-3.5">
+              {issues.length === 0 ? (
+                <p className="flex items-center gap-2 text-[13.5px] text-emerald-800">
+                  <CheckCircle2 aria-hidden className="size-4" /> Isian lengkap, soal siap tayang.
+                </p>
+              ) : (
+                <ul className="space-y-1.5">
+                  {issues.map((i) => (
+                    <li key={i.message}>
+                      <button type="button" onClick={() => focusField(i.field)} className="flex items-start gap-2 text-left text-[13.5px] text-ink hover:underline">
+                        {i.level === "error" ? (
+                          <CircleAlert aria-label="Wajib diperbaiki" className="mt-0.5 size-4 shrink-0 text-accent" />
+                        ) : (
+                          <AlertTriangle aria-label="Peringatan" className="mt-0.5 size-4 shrink-0 text-amber-700" />
+                        )}
+                        {i.message}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Panel>
+          )}
+          <Panel>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-2.5">
+              <h2 className="text-sm font-semibold text-ink">Tampilan peserta</h2>
+              <Segmented
+                label="Mode pratinjau"
+                value={view}
+                onChange={setView}
+                options={[
+                  { value: "ujian", label: "Saat ujian" },
+                  { value: "pembahasan", label: "Pembahasan" },
+                ]}
+              />
+            </div>
+            <div className="p-5">
+              <QuestionPreview q={draft} answers={view === "pembahasan"} />
+            </div>
+          </Panel>
+        </div>
+      </div>
+
+      {history && question && (
+        <QuestionHistory
+          id={question.id}
+          onClose={() => setHistory(false)}
+          onUse={(old) => {
+            setDraft((d) => ({ ...toDraft(old), status: d.status, practice: d.practice }));
+            setHistory(false);
+            notify("Versi lama dimuat ke editor. Periksa, lalu simpan.");
+          }}
+        />
+      )}
+    </div>
+  );
+}
