@@ -140,23 +140,13 @@ export function UserNav() {
               : "border-transparent bg-transparent hover:border-slate-200/80 hover:bg-slate-50/90"
           }`}
         >
-          <span className="relative inline-flex">
-            <UserAvatar
-              name={user.name}
-              avatarUrl={user.avatarUrl}
-              size="sm"
-              tone={isAdmin ? "crimson" : "dark"}
-              className="ring-1 ring-black/[0.08]"
-            />
-            {isStaff && (
-              <span
-                aria-hidden
-                className={`absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-white ${
-                  isAdmin ? "bg-[#DC2626]" : "bg-sky-500"
-                }`}
-              />
-            )}
-          </span>
+          <UserAvatar
+            name={user.name}
+            avatarUrl={user.avatarUrl}
+            size="sm"
+            tone={isAdmin ? "crimson" : "dark"}
+            className="ring-1 ring-black/[0.08]"
+          />
           <span className="hidden max-w-[126px] truncate font-semibold sm:inline">{user.name}</span>
           <ChevronDown
             aria-hidden

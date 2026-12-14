@@ -23,7 +23,6 @@ export function UserAvatar({
   name,
   avatarUrl,
   size = "md",
-  tone = "dark",
   className = "",
 }: {
   name: string;
@@ -35,17 +34,13 @@ export function UserAvatar({
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const showImage = Boolean(avatarUrl) && failedUrl !== avatarUrl;
 
-  const toneClass =
-    tone === "crimson"
-      ? "bg-[#DC2626] text-white"
-      : tone === "soft"
-        ? "bg-slate-200/80 text-[#0F172A]"
-        : "bg-[#0F172A] text-white";
-
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-bold select-none ${SIZE_MAP[size]} ${
-        showImage ? "bg-slate-100 ring-1 ring-black/[0.06]" : toneClass
+      aria-label={name}
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full select-none ${SIZE_MAP[size]} ${
+        showImage
+          ? "bg-slate-100 ring-1 ring-black/[0.06]"
+          : "bg-gradient-to-b from-[#EF4444] to-[#DC2626] text-white ring-1 ring-[#B91C1C]/20"
       } ${className}`}
     >
       {showImage ? (
@@ -59,7 +54,20 @@ export function UserAvatar({
           className="size-full object-cover"
         />
       ) : (
-        getInitials(name)
+        /* Default profile silhouette (Instagram-style clean user icon on brand red circle) */
+        <svg
+          viewBox="0 0 36 36"
+          fill="none"
+          aria-hidden
+          className="size-full"
+        >
+          <circle cx="18" cy="13.5" r="5.6" fill="currentColor" fillOpacity="0.96" />
+          <path
+            d="M7.5 31.5C8.9 25.4 13.1 22.2 18 22.2C22.9 22.2 27.1 25.4 28.5 31.5"
+            fill="currentColor"
+            fillOpacity="0.96"
+          />
+        </svg>
       )}
     </span>
   );
