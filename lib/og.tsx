@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -11,11 +13,22 @@ type Og = {
   meta?: string[];
 };
 
+let cachedHeroBgUri: string | null = null;
+
+function getHeroBgDataUri(): string {
+  if (cachedHeroBgUri) return cachedHeroBgUri;
+  const p = path.join(process.cwd(), "public", "brand", "og-hero-bg.jpg");
+  const buf = fs.readFileSync(p);
+  cachedHeroBgUri = `data:image/jpeg;base64,${buf.toString("base64")}`;
+  return cachedHeroBgUri;
+}
+
 /**
- * Modern Portal CPNS OpenGraph Link Preview (1200×630)
+ * OpenGraph Link Preview (1200×630) bergaya Hero Landing Page Portal CPNS.
  * Dipakai saat share link di WhatsApp, Threads, X, Telegram, dll.
  */
 export function ogImage({ eyebrow, title, subtitle, stat, badge, meta }: Og) {
+  const heroBg = getHeroBgDataUri();
   const dots: { x: number; y: number; last: boolean }[] = [];
   for (let y = 0; y < 3; y++) {
     for (let x = 0; x < 3; x++) {
@@ -23,7 +36,7 @@ export function ogImage({ eyebrow, title, subtitle, stat, badge, meta }: Og) {
     }
   }
 
-  const titleSize = title.length > 56 ? 44 : title.length > 38 ? 52 : 60;
+  const titleSize = title.length > 56 ? 42 : title.length > 36 ? 50 : 56;
 
   return new ImageResponse(
     (
@@ -34,71 +47,87 @@ export function ogImage({ eyebrow, title, subtitle, stat, badge, meta }: Og) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#FAF9F7",
-          backgroundImage:
-            "radial-gradient(circle at 88% 18%, rgba(254, 202, 202, 0.55) 0%, rgba(250, 249, 247, 0) 55%), radial-gradient(circle at 10% 82%, rgba(226, 232, 240, 0.65) 0%, rgba(250, 249, 247, 0) 55%)",
-          color: "#0F172A",
-          fontFamily: "sans-serif",
           position: "relative",
           overflow: "hidden",
+          background: "#0B295E",
+          color: "#FFFFFF",
+          fontFamily: "sans-serif",
         }}
       >
-        {/* Top Crimson Accent Line */}
+        {/* Full-bleed Landing Page Hero Background Photo */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={heroBg}
+          alt=""
+          width={1200}
+          height={630}
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center bottom",
+          }}
+        />
+
+        {/* Signature Landing Page Hero Atmospheric Scrim (tajam di langit atas, cerah di wajah bawah) */}
         <div
           style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
             width: "100%",
-            height: 8,
-            background: "linear-gradient(90deg, #991B1B 0%, #DC2626 55%, #EF4444 100%)",
+            height: "100%",
+            background:
+              "linear-gradient(180deg, rgba(10, 48, 108, 0.72) 0%, rgba(12, 56, 122, 0.52) 48%, rgba(11, 15, 25, 0.28) 84%, rgba(11, 15, 25, 0.45) 100%)",
             display: "flex",
           }}
         />
 
-        {/* Main Content Area */}
+        {/* Foreground Content — Centered Landing Page Hero Layout */}
         <div
           style={{
+            position: "relative",
             flex: 1,
             display: "flex",
             flexDirection: "column",
+            alignItems: "center",
             justifyContent: "space-between",
-            padding: "42px 64px 36px",
+            padding: "36px 56px 40px",
+            textAlign: "center",
           }}
         >
-          {/* Header Row */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-              <div style={{ display: "flex", flexWrap: "wrap", width: 38, gap: 5 }}>
+          {/* Top Brand Bar */}
+          <div style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", width: 34, gap: 4.5 }}>
                 {dots.map((d) => (
                   <div
                     key={`${d.x}${d.y}`}
                     style={{
-                      width: 9,
-                      height: 9,
-                      borderRadius: 9,
-                      background: d.last ? "#DC2626" : "#475569",
+                      width: 8,
+                      height: 8,
+                      borderRadius: 8,
+                      background: d.last ? "#EF4444" : "#FFFFFF",
                     }}
                   />
                 ))}
               </div>
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                <div style={{ fontSize: 30, fontWeight: 800, letterSpacing: -0.8, color: "#0F172A", lineHeight: 1.05 }}>
-                  Portal CPNS
-                </div>
-                <div style={{ fontSize: 15, fontWeight: 600, color: "#64748B", marginTop: 2 }}>
-                  Formasi, Jadwal &amp; Simulasi CAT
-                </div>
+              <div style={{ fontSize: 25, fontWeight: 800, letterSpacing: -0.5, color: "#FFFFFF" }}>
+                Portal CPNS
               </div>
-
               {badge && (
                 <div
                   style={{
-                    marginLeft: 10,
-                    fontSize: 18,
+                    marginLeft: 6,
+                    fontSize: 16,
                     fontWeight: 700,
-                    color: "#DC2626",
-                    background: "#FEF2F2",
-                    border: "1.5px solid #FECACA",
+                    color: "#FFFFFF",
+                    background: "rgba(220, 38, 38, 0.92)",
                     borderRadius: 999,
-                    padding: "6px 18px",
+                    padding: "4px 14px",
                   }}
                 >
                   {badge}
@@ -111,135 +140,137 @@ export function ogImage({ eyebrow, title, subtitle, stat, badge, meta }: Og) {
                 display: "flex",
                 alignItems: "center",
                 gap: 8,
-                fontSize: 18,
+                fontSize: 16,
                 fontWeight: 700,
-                color: "#0F172A",
-                background: "#FFFFFF",
-                border: "1.5px solid rgba(15, 23, 42, 0.08)",
+                color: "#FFFFFF",
+                background: "rgba(255, 255, 255, 0.16)",
+                border: "1px solid rgba(255, 255, 255, 0.3)",
                 borderRadius: 999,
-                padding: "8px 20px",
+                padding: "6px 16px",
               }}
             >
-              <div style={{ width: 8, height: 8, borderRadius: 8, background: "#DC2626" }} />
+              <div style={{ width: 7, height: 7, borderRadius: 7, background: "#EF4444" }} />
               <span>CASN 2026</span>
             </div>
           </div>
 
-          {/* Center Hero Row */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 40, margin: "auto 0" }}>
-            <div style={{ display: "flex", flexDirection: "column", flex: 1, maxWidth: stat ? 760 : 1040 }}>
-              {eyebrow && (
-                <div
-                  style={{
-                    fontSize: 20,
-                    fontWeight: 700,
-                    color: "#DC2626",
-                    letterSpacing: 0.4,
-                    marginBottom: 12,
-                  }}
-                >
-                  {eyebrow}
-                </div>
-              )}
+          {/* Upper-Center Hero Typography (Di Area Langit, Wajah di Bawah Tetap Bersih) */}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", maxWidth: 940, marginTop: -46, marginBottom: 42 }}>
+            {eyebrow && (
               <div
                 style={{
-                  fontSize: titleSize,
-                  fontWeight: 800,
-                  letterSpacing: -1.8,
-                  lineHeight: 1.08,
-                  color: "#0F172A",
+                  fontSize: 18,
+                  fontWeight: 700,
+                  color: "#FECACA",
+                  letterSpacing: 0.3,
+                  marginBottom: 10,
                 }}
               >
-                {title}
+                {eyebrow}
               </div>
-              {subtitle && (
-                <div style={{ fontSize: 23, fontWeight: 500, color: "#475569", marginTop: 16, lineHeight: 1.35 }}>
-                  {subtitle}
-                </div>
-              )}
+            )}
 
-              {meta && meta.length > 0 && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 22 }}>
-                  {meta.slice(0, 4).map((m) => (
-                    <div
-                      key={m}
-                      style={{
-                        fontSize: 18,
-                        fontWeight: 600,
-                        color: "#0F172A",
-                        background: "#FFFFFF",
-                        border: "1.5px solid rgba(15, 23, 42, 0.08)",
-                        borderRadius: 12,
-                        padding: "7px 16px",
-                      }}
-                    >
-                      {m}
-                    </div>
-                  ))}
-                </div>
-              )}
+            <div
+              style={{
+                fontSize: titleSize,
+                fontWeight: 800,
+                letterSpacing: -1.6,
+                lineHeight: 1.08,
+                color: "#FFFFFF",
+                textShadow: "0 2px 18px rgba(11, 15, 25, 0.32)",
+              }}
+            >
+              {title}
             </div>
 
-            {stat && (
+            {(subtitle || stat) && (
               <div
                 style={{
                   display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  minWidth: 270,
-                  padding: "28px 32px",
-                  borderRadius: 28,
-                  background: "linear-gradient(145deg, #DC2626 0%, #B91C1C 100%)",
-                  color: "#FFFFFF",
-                  boxShadow: "0 22px 44px -16px rgba(185, 28, 28, 0.45)",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexWrap: "wrap",
+                  gap: 12,
+                  marginTop: 14,
+                  fontSize: 21,
+                  fontWeight: 500,
+                  color: "rgba(255, 255, 255, 0.92)",
                 }}
               >
-                <div style={{ fontSize: 16, fontWeight: 700, color: "#FEE2E2", letterSpacing: 1, textTransform: "uppercase" }}>
-                  Total Tersedia
-                </div>
-                <div style={{ fontSize: 78, fontWeight: 800, letterSpacing: -3, lineHeight: 1, marginTop: 12 }}>
-                  {stat.value}
-                </div>
-                <div style={{ fontSize: 22, fontWeight: 600, color: "#FEE2E2", marginTop: 8 }}>
-                  {stat.label}
-                </div>
+                {stat && (
+                  <span
+                    style={{
+                      background: "rgba(15, 23, 42, 0.65)",
+                      border: "1px solid rgba(255, 255, 255, 0.25)",
+                      borderRadius: 999,
+                      padding: "4px 16px",
+                      fontSize: 18,
+                      fontWeight: 700,
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    {stat.value} {stat.label}
+                  </span>
+                )}
+                {subtitle && <span>{subtitle}</span>}
+              </div>
+            )}
+
+            {meta && meta.length > 0 && (
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8, marginTop: 14 }}>
+                {meta.slice(0, 4).map((m) => (
+                  <div
+                    key={m}
+                    style={{
+                      fontSize: 16,
+                      fontWeight: 600,
+                      color: "#FFFFFF",
+                      background: "rgba(255, 255, 255, 0.16)",
+                      border: "1px solid rgba(255, 255, 255, 0.26)",
+                      borderRadius: 999,
+                      padding: "5px 14px",
+                    }}
+                  >
+                    {m}
+                  </div>
+                ))}
               </div>
             )}
           </div>
-        </div>
 
-        {/* Crisp Brand Footer Bar */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "20px 64px",
-            background: "#FFFFFF",
-            borderTop: "1.5px solid rgba(15, 23, 42, 0.06)",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 18, color: "#64748B", fontWeight: 600 }}>
-            <span style={{ color: "#0F172A", fontWeight: 800 }}>
-              <span style={{ color: "#DC2626" }}>#</span>WaktunyaCPNS
-            </span>
-            <span>·</span>
-            <span>Platform independen persiapan seleksi CPNS 2026</span>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              fontSize: 19,
-              fontWeight: 700,
-              color: "#FFFFFF",
-              background: "#0F172A",
-              padding: "8px 20px",
-              borderRadius: 999,
-            }}
-          >
-            portalcpns.com
+          {/* Bottom-Center Hero CTA Pills (Persis Hero Landing Page) */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginTop: 18 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "#DC2626",
+                color: "#FFFFFF",
+                fontSize: 17,
+                fontWeight: 700,
+                padding: "11px 26px",
+                borderRadius: 999,
+                boxShadow: "0 12px 26px -8px rgba(220, 38, 38, 0.65)",
+              }}
+            >
+              Mulai Tryout Gratis
+            </div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "rgba(255, 255, 255, 0.94)",
+                color: "#0F172A",
+                fontSize: 17,
+                fontWeight: 700,
+                padding: "11px 26px",
+                borderRadius: 999,
+              }}
+            >
+              portalcpns.com
+            </div>
           </div>
         </div>
       </div>
