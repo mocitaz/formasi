@@ -13,7 +13,8 @@ const AvatarUrlSchema = z
   .refine(
     (v) =>
       /^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(v) ||
-      /^https:\/\/.+/.test(v),
+      /^https:\/\/.+/.test(v) ||
+      /^\/avatars\/preset-(0[1-9]|[12][0-9]|30)\.webp$/.test(v),
     "Format foto profil tidak valid.",
   );
 

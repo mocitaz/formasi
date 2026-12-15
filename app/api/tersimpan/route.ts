@@ -22,8 +22,8 @@ function beda(req: Request, user: SessionUser): boolean {
 export async function GET(req: Request) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
-  // Mode lokal tanpa database: simpanan tetap di browser
-  if (!isDbConfigured()) return NextResponse.json({ error: "Database belum diatur." }, { status: 501 });
+  // Mode lokal tanpa database: simpanan tetap di browser tanpa error 501 di console
+  if (!isDbConfigured()) return NextResponse.json({ ids: [], radar: [], localOnly: true }, { headers: NO_STORE });
   if (beda(req, user)) return NextResponse.json({ error: "Sesi sudah berpindah akun. Muat ulang halaman." }, { status: 409 });
   return balas(user);
 }
@@ -31,7 +31,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Silakan masuk terlebih dahulu." }, { status: 401 });
-  if (!isDbConfigured()) return NextResponse.json({ error: "Database belum diatur." }, { status: 501 });
+  if (!isDbConfigured()) return NextResponse.json({ ids: [], radar: [], localOnly: true }, { headers: NO_STORE });
   if (beda(req, user)) return NextResponse.json({ error: "Sesi sudah berpindah akun. Muat ulang halaman." }, { status: 409 });
   const rl = await checkRateLimitAsync(`tersimpan:${user.id}`, 120, 300);
   if (!rl.allowed) return NextResponse.json({ error: "Terlalu banyak perubahan. Coba lagi nanti." }, { status: 429 });

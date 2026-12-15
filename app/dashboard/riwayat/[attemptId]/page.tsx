@@ -56,7 +56,9 @@ export default async function AttemptReportPage({
     ? ds.instansi.find((i) => i.slug === attempt.instansiSlug)
     : attempt.instansiNama
       ? ds.instansi.find((i) => i.nama.toLowerCase() === attempt.instansiNama?.toLowerCase())
-      : null;
+      : user.targetInstansiSlug
+        ? ds.instansi.find((i) => i.slug === user.targetInstansiSlug)
+        : null;
 
   const prediction = predictBknSafeZone({
     scoreTotal: attempt.scoreTotal,
@@ -79,6 +81,8 @@ export default async function AttemptReportPage({
       questions={questions}
       pkgTitle={pkg?.title ?? attempt.packageTitle ?? attempt.packageSlug}
       prediction={prediction}
+      instansiLogo={instMatch?.logo ?? null}
+      instansiSingkatan={instMatch?.singkatan ?? null}
     />
   );
 }

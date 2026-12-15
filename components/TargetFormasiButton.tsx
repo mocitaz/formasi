@@ -27,7 +27,7 @@ export function TargetFormasiButton({ formasiId, instansiSlug, instansiNama }: P
   }, [formasiId]);
 
   const onClick = async () => {
-    if (isTarget) return router.push("/dashboard/kursi-saya");
+    if (isTarget) return router.push("/dashboard?tab=profil&section=target");
     setBusy(true);
     setError(null);
     try {
@@ -38,7 +38,7 @@ export function TargetFormasiButton({ formasiId, instansiSlug, instansiNama }: P
       });
       if (res.status === 401) return router.push(`/masuk?next=${encodeURIComponent(`/formasi/${formasiId}`)}`);
       if (!res.ok) throw new Error();
-      router.push("/dashboard/kursi-saya");
+      router.push("/dashboard?tab=profil&section=target");
     } catch {
       setError("Gagal menyimpan target. Coba lagi.");
     } finally {
@@ -53,7 +53,7 @@ export function TargetFormasiButton({ formasiId, instansiSlug, instansiNama }: P
         type="button"
         onClick={onClick}
         disabled={busy}
-        title={isTarget ? "Buka halaman Kursi Saya" : "Jadikan formasi ini target latihan"}
+        title={isTarget ? "Lihat posisi kursi di Profil & Target" : "Jadikan formasi ini target latihan"}
         className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-all duration-200 ease-out active:scale-[0.97] disabled:opacity-60 ${
           isTarget
             ? "border-emerald-200 bg-emerald-50/95 text-emerald-800 shadow-[0_2px_8px_-4px_rgba(5,150,105,0.2)] hover:border-emerald-600 hover:bg-emerald-600 hover:text-white"

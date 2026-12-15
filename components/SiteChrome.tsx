@@ -51,7 +51,11 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         <main id="konten" className="min-h-dvh flex-1">
           {children}
         </main>
-        {!hideChatWidget && <CpnsChatWidget />}
+        {!hideChatWidget && (
+          <div className="print:hidden">
+            <CpnsChatWidget />
+          </div>
+        )}
       </>
     );
   }
@@ -68,7 +72,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       </main>
       <Footer />
       <CompareDock />
-      <CpnsChatWidget />
+      <div className="print:hidden">
+        <CpnsChatWidget />
+      </div>
     </>
   );
 }

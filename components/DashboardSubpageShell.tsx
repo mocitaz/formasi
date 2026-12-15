@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Armchair,
   Bookmark,
   BookmarkCheck,
-  Calendar,
   ChevronDown,
   ChevronRight,
   Compass,
@@ -64,18 +63,6 @@ export function DashboardSubpageShell({
   const [logoutBusy, setLogoutBusy] = useState(false);
 
   const tierShort = TIER_SHORT[user.activeTier] ?? "Starter";
-  const [todayLabel, setTodayLabel] = useState("");
-  useEffect(() => {
-    setTodayLabel(
-      new Date().toLocaleDateString("id-ID", {
-        weekday: "long",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: "Asia/Jakarta",
-      }),
-    );
-  }, []);
 
   async function logout() {
     setLogoutBusy(true);
@@ -109,7 +96,7 @@ export function DashboardSubpageShell({
         <Link
           href="/dashboard"
           onClick={() => setMobileOpen(false)}
-          className="flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+          className="flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F4F7FB] hover:text-[#0F172A]"
         >
           <LayoutDashboard aria-hidden className="size-4 shrink-0" />
           <span className="truncate">Beranda</span>
@@ -119,10 +106,10 @@ export function DashboardSubpageShell({
           href="/dashboard/kursi-saya"
           onClick={() => setMobileOpen(false)}
           aria-current={activeNav === "kursi-saya" ? "page" : undefined}
-          className={`flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[13px] transition-all ${
+          className={`flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] transition-all ${
             activeNav === "kursi-saya"
-              ? "bg-[#DC2626] font-medium text-white shadow-[0_4px_12px_rgba(220,38,38,0.18)]"
-              : "text-[#475569] hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+              ? "bg-[#FEF2F2] font-semibold text-[#DC2626] ring-1 ring-[#FECACA]/70"
+              : "text-[#475569] hover:bg-[#F4F7FB] hover:text-[#0F172A]"
           }`}
         >
           <Armchair aria-hidden className="size-4 shrink-0" />
@@ -132,7 +119,7 @@ export function DashboardSubpageShell({
         <Link
           href="/dashboard?tab=buku-salah"
           onClick={() => setMobileOpen(false)}
-          className="flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+          className="flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F4F7FB] hover:text-[#0F172A]"
         >
           <BookmarkCheck aria-hidden className="size-4 shrink-0" />
           <span className="truncate">Buku Salah</span>
@@ -356,16 +343,16 @@ export function DashboardSubpageShell({
       ) : null}
 
       {/* Main Content Canvas */}
-      <div className="min-w-0 flex-1 px-4 py-4 sm:px-6 sm:py-5">
-        <div className="mx-auto w-full max-w-[1220px] space-y-5">
+      <div className="min-w-0 flex-1 bg-[#F2F5FA] px-4 py-5 sm:px-7 sm:py-7">
+        <div className="mx-auto w-full max-w-[1320px] space-y-6">
           {/* Sub-Tab Header */}
-          <header className="flex flex-col gap-3 px-1 pb-1 sm:flex-row sm:items-end sm:justify-between">
+          <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-start gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Buka navigasi"
-                className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0F172A] shadow-[0_1px_5px_rgba(15,23,42,0.05)] lg:hidden"
+                className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F172A] shadow-[0_4px_14px_-10px_rgba(15,23,42,0.18)] lg:hidden"
               >
                 <Menu className="size-4" />
               </button>
@@ -377,21 +364,11 @@ export function DashboardSubpageShell({
                   <ChevronRight aria-hidden className="size-3" />
                   <span className="text-[#475569]">{title}</span>
                 </div>
-                <h1 className="mt-0.5 text-[22px] font-semibold tracking-[-0.025em] text-[#0F172A] sm:text-[24px]">
+                <h1 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-[#0F172A] sm:text-[22px]">
                   {title}
                 </h1>
                 <p className="mt-0.5 text-[13px] text-[#64748B]">{subtitle}</p>
               </div>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-2">
-              <span
-                suppressHydrationWarning
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#475569] shadow-[0_1px_5px_rgba(15,23,42,0.03)]"
-              >
-                <Calendar aria-hidden className="size-3.5 text-[#94A3B8]" />
-                {todayLabel}
-              </span>
             </div>
           </header>
 

@@ -8,16 +8,19 @@ import {
   type DashboardPackageItem,
   type DashboardProdiOption,
   type DashboardProductItem,
+  type DashboardSeatInfo,
 } from "@/components/DashboardWorkspace";
 import { Logo } from "@/components/Logo";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
+import { prettyJabatan } from "@/lib/normalize";
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages } from "@/lib/tryout/taxonomy";
 import { getPackageAccess } from "@/lib/tryout/access";
 import { listAttemptsForUser } from "@/lib/tryout/attempts";
 import { getAnnouncement } from "@/lib/tryout/growth";
 import { listOrdersForUser } from "@/lib/tryout/orders";
+import { getSeatStanding } from "@/lib/tryout/seat";
 
 export const dynamic = "force-dynamic";
 
@@ -128,6 +131,32 @@ export default async function DashboardPage() {
 
   const packageTitles: Record<string, string> = Object.fromEntries(bank.packages.filter((p) => p.status !== "DRAFT").map((p) => [p.slug, p.title]));
 
+  // Hitung info posisi kursi untuk targetFormasiId aktif (dipindahkan dari /dashboard/kursi-saya ke Profil & Target)
+  const targetFormasi = user.targetFormasiId ? ds.byId.get(user.targetFormasiId) : undefined;
+  const fullSkdIds = bank.packages
+    .filter((p) => p.status === "PUBLISHED" && p.examType === "SKD" && p.questionIds.length >= 110)
+    .map((p) => p.id);
+  let seatInfo: DashboardSeatInfo | null = null;
+  if (targetFormasi) {
+    const standing = await getSeatStanding({
+      email: user.email,
+      formasiId: targetFormasi.id,
+      quota: targetFormasi.jumlah,
+      fullPackageIds: fullSkdIds,
+    });
+    seatInfo = {
+      formasiId: targetFormasi.id,
+      jabatan: prettyJabatan(targetFormasi.jabatan.nama),
+      instansiSlug: targetFormasi.instansi.slug,
+      instansiNama: targetFormasi.instansi.nama,
+      lokasi: targetFormasi.lokasi.nama,
+      kuota: targetFormasi.jumlah,
+      gajiMin: targetFormasi.gaji.min,
+      gajiMax: targetFormasi.gaji.max,
+      standing,
+    };
+  }
+
   return (
     <Suspense
       fallback={
@@ -149,6 +178,7 @@ export default async function DashboardPage() {
         userAttempts={userAttempts}
         packageTitles={packageTitles}
         announcement={announcement}
+        seatInfo={seatInfo}
       />
     </Suspense>
   );

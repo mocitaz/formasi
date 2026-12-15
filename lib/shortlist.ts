@@ -109,7 +109,8 @@ async function kirim(email: string, dibaca: boolean): Promise<void> {
       : {}),
   });
   if (!res.ok) return;
-  const data = (await res.json()) as { ids: string[]; radar: PerubahanFormasi[] };
+  const data = (await res.json()) as { ids: string[]; radar: PerubahanFormasi[]; localOnly?: boolean };
+  if (data.localOnly) return;
   // Buang yang sudah terkirim, pertahankan klik yang terjadi selagi menunggu jawaban
   const kini = bacaAntrean(email);
   const sisa = { tambah: kini.tambah.filter((id) => !antre.tambah.includes(id)), hapus: kini.hapus.filter((id) => !antre.hapus.includes(id)) };

@@ -12,11 +12,34 @@ const SIZE_MAP: Record<AvatarSize, string> = {
   xl: "size-20 text-[24px]",
 };
 
+export const PRESET_AVATARS: readonly string[] = Array.from(
+  { length: 30 },
+  (_, i) => `/avatars/preset-${String(i + 1).padStart(2, "0")}.webp`,
+);
+
+/** Pilih avatar preset secara acak-deterministik berdasarkan seed (nama/email) agar tiap akun beragam dan konsisten. */
+export function getDefaultPresetAvatar(seed: string): string {
+  const s = (seed || "cpns").trim().toLowerCase();
+  let hash = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    hash ^= s.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const idx = (hash >>> 0) % PRESET_AVATARS.length;
+  return PRESET_AVATARS[idx];
+}
+
 export function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "U";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+export const AVATAR_CACHE_VERSION = "2";
+
+export function withAvatarVersion(url: string): string {
+  return url.startsWith("/avatars/") ? `${url}?v=${AVATAR_CACHE_VERSION}` : url;
 }
 
 export function UserAvatar({
@@ -32,42 +55,32 @@ export function UserAvatar({
   className?: string;
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const showImage = Boolean(avatarUrl) && failedUrl !== avatarUrl;
+  const showCustom = Boolean(avatarUrl) && failedUrl !== avatarUrl;
+  const fallbackSrc = withAvatarVersion(getDefaultPresetAvatar(name));
 
   return (
     <span
       aria-label={name}
-      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full select-none ${SIZE_MAP[size]} ${
-        showImage
-          ? "bg-slate-100 ring-1 ring-black/[0.06]"
-          : "bg-gradient-to-b from-[#EF4444] to-[#DC2626] text-white ring-1 ring-[#B91C1C]/20"
-      } ${className}`}
+      className={`group/av relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F4F5F7] ring-1 ring-black/[0.06] select-none ${SIZE_MAP[size]} ${className}`}
     >
-      {showImage ? (
+      {showCustom ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={avatarUrl!}
+          src={withAvatarVersion(avatarUrl!)}
           alt={name}
           draggable={false}
           referrerPolicy="no-referrer"
           onError={() => setFailedUrl(avatarUrl ?? null)}
-          className="size-full object-cover"
+          className="size-full object-cover transition-transform duration-300 ease-out group-hover/av:scale-105"
         />
       ) : (
-        /* Default profile silhouette (Instagram-style clean user icon on brand red circle) */
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          aria-hidden
-          className="size-full"
-        >
-          <circle cx="18" cy="13.5" r="5.6" fill="currentColor" fillOpacity="0.96" />
-          <path
-            d="M7.5 31.5C8.9 25.4 13.1 22.2 18 22.2C22.9 22.2 27.1 25.4 28.5 31.5"
-            fill="currentColor"
-            fillOpacity="0.96"
-          />
-        </svg>
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={fallbackSrc}
+          alt={name}
+          draggable={false}
+          className="size-full object-cover transition-transform duration-300 ease-out group-hover/av:scale-110 group-hover/av:-rotate-2"
+        />
       )}
     </span>
   );

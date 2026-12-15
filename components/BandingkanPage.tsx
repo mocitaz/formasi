@@ -279,7 +279,7 @@ export function BandingkanPage({
 
       <div>
         {loading && (
-          <div className="rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
+          <div className="rounded-[24px] bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="skeleton h-40 rounded-2xl" />
@@ -289,30 +289,28 @@ export function BandingkanPage({
         )}
 
         {!loading && ready && items.length === 0 && (
-          <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
-            <div className="rounded-2xl bg-white px-6 py-12 text-center">
-              <span className="mx-auto inline-flex size-11 items-center justify-center rounded-2xl bg-[#F5F5F7] text-ink">
-                <Scale aria-hidden className="size-5" />
-              </span>
-              <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.02em] text-ink">
-                Belum ada formasi untuk dibandingkan
-              </h2>
-              <p className="mx-auto mt-1 max-w-md text-[13px] text-muted">
-                Klik ikon timbangan pada 2–{MAX_COMPARE} formasi di hasil pencarian atau halaman detail.
-              </p>
-              <Link
-                href="/cari"
-                className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-xl bg-ink px-4 text-[13px] font-semibold text-white transition-colors hover:bg-ink/85"
-              >
-                Pilih Formasi <ArrowRight aria-hidden className="size-3.5" />
-              </Link>
-            </div>
+          <section className="rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+              <Scale aria-hidden className="size-5.5" />
+            </span>
+            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+              Belum ada formasi untuk dibandingkan
+            </h2>
+            <p className="mx-auto mt-1 max-w-md text-[13px] text-[#64748B]">
+              Klik ikon timbangan pada 2–{MAX_COMPARE} formasi di hasil pencarian atau halaman detail untuk menyandingkannya.
+            </p>
+            <Link
+              href="/cari"
+              className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(220,38,38,0.65)] transition-all hover:-translate-y-0.5 hover:bg-[#B91C1C]"
+            >
+              Pilih Formasi <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
           </section>
         )}
 
         {!loading && items.length > 0 && (
-          <div className="rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
-            <div className="overflow-x-auto rounded-2xl bg-white [scrollbar-width:thin]">
+          <div className="overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <div className="overflow-x-auto [scrollbar-width:thin]">
               <table className="w-full border-collapse text-[13px]">
                 <thead>
                   <tr className="align-top">

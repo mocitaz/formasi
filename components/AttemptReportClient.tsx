@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   Award,
@@ -11,30 +12,29 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
-  Compass,
   CreditCard,
   Download,
-  FileCheck2,
   FileText,
   History,
   Home,
   LayoutDashboard,
+  LogOut,
   Menu,
   Play,
   Printer,
   Scale,
-  Search,
   ShieldCheck,
   Target,
   UserCog,
   X,
   XCircle,
-  Zap,
 } from "lucide-react";
 import { ExamDiagnosisPanel } from "./ExamDiagnosisPanel";
+import { InstansiLogo } from "./InstansiLogo";
 import { Logo } from "./Logo";
 import { QuestionContent } from "./QuestionContent";
 import { UserAvatar } from "./UserAvatar";
+import { invalidateShortlistAuth } from "@/lib/shortlist";
 import { computeSubTopicRadar } from "@/lib/tryout/analytics";
 import { buildCertificateSvg } from "@/lib/tryout/certificate-svg";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
@@ -49,26 +49,38 @@ function fmtClock(sec: number) {
   return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
 }
 
-const TIER_SHORT: Record<string, string> = {
-  FREE: "Starter",
-  ECERAN: "Tiket Tryout Nasional",
-  SKD_INTENSIF: "SKD Intensif",
-  ALL_ACCESS: "All-Access",
-};
-
 export function AttemptReportClient({
   user,
   attempt,
   questions,
   pkgTitle,
   prediction,
+  instansiLogo = null,
+  instansiSingkatan = null,
 }: {
-  user: { name: string; email: string; avatarUrl: string | null; activeTier: string; role: string };
+  user?: { name: string; email: string; avatarUrl: string | null; activeTier: string; role: string };
   attempt: AttemptRecord;
   questions: BankQuestion[];
   pkgTitle: string;
   prediction: SafeZonePrediction;
+  instansiLogo?: string | null;
+  instansiSingkatan?: string | null;
 }) {
+  const router = useRouter();
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [logoutBusy, setLogoutBusy] = useState(false);
+
+  const logout = async () => {
+    setLogoutBusy(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      invalidateShortlistAuth(null);
+      router.push("/");
+      router.refresh();
+    } finally {
+      setLogoutBusy(false);
+    }
+  };
   const isSkb = attempt.examType === "SKB" || (attempt.scoreSkb ?? 0) > 0;
   const [tab, setTab] = useState<"diagnosis" | "review">("diagnosis");
   const [reviewFilter, setReviewFilter] = useState<"ALL" | "WRONG" | "TWK" | "TIU" | "TKP">("ALL");
@@ -186,142 +198,124 @@ export function AttemptReportClient({
   };
 
   const renderSidebar = () => (
-    <div className="flex h-full flex-col bg-white px-3.5 py-4">
-      <div className="flex h-10 items-center justify-between px-1.5">
+    <div className="flex h-full flex-col bg-white px-4 py-5">
+      <div className="flex h-10 items-center justify-between px-1">
         <Link href="/" className="inline-flex items-center">
           <Logo size="sm" />
         </Link>
         <Link
           href="/"
           title="Kembali ke beranda publik"
-          className="inline-flex size-8 items-center justify-center rounded-full bg-[#F3F5F9] text-[#64748B] transition-colors hover:bg-[#E7EBF2] hover:text-[#0F172A]"
+          className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F4F5F7] text-[#64748B] transition-colors hover:bg-[#EAECEF] hover:text-[#0F172A]"
         >
           <Home aria-hidden className="size-3.5" />
         </Link>
       </div>
 
-      <nav aria-label="Menu Dashboard" className="mt-4 flex-1 space-y-1 overflow-y-auto pr-0.5">
-        <Link
-          href="/dashboard"
-          className="flex h-9 items-center gap-2.5 rounded-full px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
-        >
-          <LayoutDashboard aria-hidden className="size-4 shrink-0 text-[#64748B]" />
-          <span className="truncate">Beranda</span>
-        </Link>
-        <Link
-          href="/dashboard?tab=buku-salah"
-          className="flex h-9 items-center gap-2.5 rounded-full px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
-        >
-          <BookmarkCheck aria-hidden className="size-4 shrink-0 text-[#64748B]" />
-          <span className="truncate">Buku Salah</span>
-        </Link>
-
-        <div className="pt-1.5">
-          <div className="flex h-9 items-center gap-2.5 px-3 text-[13px] font-medium text-[#334155]">
-            <FileCheck2 aria-hidden className="size-4 shrink-0 text-[#64748B]" />
-            <span className="truncate">Tryout &amp; Nilai</span>
-          </div>
-          <ul className="ml-5 mt-1 space-y-0.5 border-l border-[#ECEFF4] pl-2.5">
-            <li>
-              <Link
-                href="/dashboard?tab=tryout"
-                className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
-              >
-                <Play aria-hidden className="size-3.5 shrink-0" />
-                <span className="truncate">Katalog Tryout</span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/dashboard?tab=riwayat"
-                className="flex h-8 items-center gap-2 rounded-full bg-[#DC2626] px-3 text-[12.5px] font-medium text-white shadow-[0_4px_12px_rgba(220,38,38,0.18)]"
-              >
-                <History aria-hidden className="size-3.5 shrink-0" />
-                <span className="truncate">Riwayat &amp; Rapor</span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/latihan"
-                className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
-              >
-                <Zap aria-hidden className="size-3.5 shrink-0" />
-                <span className="truncate">Latihan Harian</span>
-              </Link>
-            </li>
-          </ul>
+      <nav aria-label="Menu Dashboard" className="mt-6 flex-1 space-y-5 overflow-y-auto pr-0.5">
+        <div className="space-y-1">
+          <p className="px-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">Utama</p>
+          <Link
+            href="/dashboard"
+            className="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
+          >
+            <LayoutDashboard aria-hidden className="size-4 shrink-0" />
+            <span className="truncate">Beranda</span>
+          </Link>
+          <Link
+            href="/dashboard?tab=buku-salah"
+            className="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
+          >
+            <BookmarkCheck aria-hidden className="size-4 shrink-0" />
+            <span className="truncate">Buku Salah</span>
+          </Link>
         </div>
 
-        <div className="space-y-1 pt-2">
+        <div className="space-y-1">
+          <p className="px-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">
+            Tryout &amp; Nilai
+          </p>
+          <Link
+            href="/dashboard?tab=tryout"
+            className="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
+          >
+            <Play aria-hidden className="size-4 shrink-0" />
+            <span className="truncate">Katalog Tryout</span>
+          </Link>
+          <Link
+            href="/dashboard?tab=riwayat"
+            className="flex h-9.5 items-center gap-2.5 rounded-xl bg-[#0F172A] px-3 text-[13px] font-medium text-white shadow-[0_6px_16px_-10px_rgba(15,23,42,0.5)]"
+          >
+            <History aria-hidden className="size-4 shrink-0" />
+            <span className="truncate">Riwayat &amp; Rapor</span>
+          </Link>
+        </div>
+
+        <div className="space-y-1">
+          <p className="px-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">Formasi</p>
+          <Link
+            href="/dashboard?tab=tersimpan"
+            className="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
+          >
+            <Bookmark aria-hidden className="size-4 shrink-0" />
+            <span className="truncate">Tersimpan</span>
+          </Link>
+          <Link
+            href="/dashboard?tab=bandingkan"
+            className="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
+          >
+            <Scale aria-hidden className="size-4 shrink-0" />
+            <span className="truncate">Bandingkan</span>
+          </Link>
+        </div>
+
+        <div className="space-y-1">
+          <p className="px-3 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">Akun</p>
           <Link
             href="/dashboard?tab=transaksi"
-            className="flex h-9 items-center gap-2.5 rounded-full px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+            className="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
           >
-            <CreditCard aria-hidden className="size-4 shrink-0 text-[#64748B]" />
+            <CreditCard aria-hidden className="size-4 shrink-0" />
             <span className="truncate">Paket</span>
           </Link>
           <Link
             href="/dashboard?tab=profil"
-            className="flex h-9 items-center gap-2.5 rounded-full px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+            className="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
           >
-            <UserCog aria-hidden className="size-4 shrink-0 text-[#64748B]" />
+            <UserCog aria-hidden className="size-4 shrink-0" />
             <span className="truncate">Profil &amp; Target</span>
           </Link>
-        </div>
-
-        <div className="pt-1.5">
-          <div className="flex h-9 items-center gap-2.5 px-3 text-[13px] font-medium text-[#334155]">
-            <Compass aria-hidden className="size-4 shrink-0 text-[#64748B]" />
-            <span className="truncate">Formasi CPNS</span>
-          </div>
-          <ul className="ml-5 mt-1 space-y-0.5 border-l border-[#ECEFF4] pl-2.5">
-            <li>
-              <Link
-                href="/cari"
-                className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
-              >
-                <Search aria-hidden className="size-3.5 shrink-0" />
-                <span className="truncate">Cari Formasi</span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/dashboard?tab=tersimpan"
-                className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
-              >
-                <Bookmark aria-hidden className="size-3.5 shrink-0" />
-                <span className="truncate">Tersimpan</span>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/dashboard?tab=bandingkan"
-                className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
-              >
-                <Scale aria-hidden className="size-3.5 shrink-0" />
-                <span className="truncate">Bandingkan</span>
-              </Link>
-            </li>
-          </ul>
+          {user && (user.role === "ADMIN" || user.role === "EDITOR") ? (
+            <Link
+              href="/admin"
+              className="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-[#475569] transition-colors hover:bg-[#F5F6F8] hover:text-[#0F172A]"
+            >
+              <ShieldCheck aria-hidden className="size-4 shrink-0" />
+              <span className="truncate">Admin Panel</span>
+            </Link>
+          ) : null}
         </div>
       </nav>
 
-      <div className="mt-3 border-t border-[#F1F3F7] pt-3">
-        <Link
-          href="/dashboard?tab=profil"
-          className="flex items-center gap-2.5 rounded-2xl bg-[#F6F7FA] px-2.5 py-2 transition-colors hover:bg-[#ECEFF4]"
-        >
-          <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="sm" tone="dark" className="size-8" />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-[12.5px] font-semibold leading-tight text-[#0F172A]">
-              {user.name}
+      {user ? (
+        <div className="mt-4 border-t border-black/[0.06] pt-3.5">
+          <button
+            type="button"
+            onClick={() => setConfirmLogout(true)}
+            title="Klik untuk keluar dari akun"
+            className="group flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition-colors hover:bg-[#F4F5F7]"
+          >
+            <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="sm" />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[12.5px] font-semibold text-[#0F172A]">{user.name}</p>
+              <p className="truncate text-[11px] text-[#64748B]">{user.email}</p>
+            </div>
+            <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-[#94A3B8] transition-colors group-hover:bg-white group-hover:text-[#DC2626]">
+              <LogOut aria-hidden className="size-3.5" />
             </span>
-            <span className="block truncate text-[11px] text-[#64748B]">
-              {TIER_SHORT[user.activeTier] ?? "Starter"}
-            </span>
-          </span>
-        </Link>
-      </div>
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 
@@ -481,7 +475,7 @@ export function AttemptReportClient({
       </div>
 
       {/* ==================== TAMPILAN WEB INTERAKTIF (DISEMBUNYIKAN SAAT CETAK) ==================== */}
-      <div className="flex min-h-dvh bg-[#F3F5F9] text-[#0F172A] print:hidden">
+      <div className="flex min-h-dvh bg-[#F4F5F7] text-[#0F172A] print:hidden">
       {/* Sidebar Desktop */}
       <aside className="sticky top-0 hidden h-dvh w-[252px] shrink-0 border-r border-black/[0.04] bg-white lg:block print:hidden">
         {renderSidebar()}
@@ -543,7 +537,7 @@ export function AttemptReportClient({
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href="/dashboard?tab=riwayat"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[12.5px] font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12.5px] font-medium text-[#0F172A] transition-colors hover:bg-slate-50"
               >
                 <ArrowLeft aria-hidden className="size-3.5" />
                 <span>Riwayat</span>
@@ -551,7 +545,7 @@ export function AttemptReportClient({
               <button
                 type="button"
                 onClick={downloadFormalCertificate}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-[#1E293B]"
               >
                 <Download aria-hidden className="size-3.5" />
                 <span>Sertifikat PNG</span>
@@ -560,7 +554,7 @@ export function AttemptReportClient({
                 <button
                   type="button"
                   onClick={() => setPrintMenuOpen((v) => !v)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[12.5px] font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12.5px] font-medium text-[#0F172A] transition-colors hover:bg-slate-50"
                 >
                   <Printer aria-hidden className="size-3.5" />
                   <span>Cetak</span>
@@ -595,7 +589,7 @@ export function AttemptReportClient({
               </div>
               <Link
                 href="/tryout"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-red-50 px-3.5 text-[12.5px] font-semibold text-[#DC2626] transition-colors hover:bg-red-100"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#FEF2F2] px-4 text-[12.5px] font-medium text-[#DC2626] ring-1 ring-[#FECACA]/70 transition-colors hover:bg-[#FEE2E2]"
               >
                 <Play aria-hidden className="size-3.5" />
                 <span>Tryout Lain</span>
@@ -604,64 +598,84 @@ export function AttemptReportClient({
           </header>
 
       {/* Header Rapor */}
-      <div className="rounded-[24px] border border-slate-200/80 bg-white p-6 sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
+      <div className="rounded-[24px] bg-white p-6 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04] sm:p-7">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-bold ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-medium ${
                   isSkb
                     ? "bg-amber-50 text-amber-800"
                     : attempt.passedPg
                       ? "bg-emerald-50 text-emerald-700"
-                      : "bg-red-50 text-[#DC2626]"
+                      : "bg-[#FEF2F2] text-[#DC2626]"
                 }`}
               >
-                {attempt.passedPg || isSkb ? <CheckCircle2 className="size-4" /> : <XCircle className="size-4" />}
-                {isSkb ? "SELESAI SIMULASI SKB CAT" : attempt.passedPg ? "LOLOS PASSING GRADE" : "BELUM LOLOS PASSING GRADE"}
+                {attempt.passedPg || isSkb ? <CheckCircle2 className="size-3.5" /> : <XCircle className="size-3.5" />}
+                {isSkb ? "Selesai Simulasi SKB CAT" : attempt.passedPg ? "Lolos Passing Grade" : "Belum Lolos Passing Grade"}
               </span>
-              <span className="rounded-full bg-[#F5F5F7] px-3 py-1 font-mono text-[11.5px] font-semibold text-muted">
+              <span className="rounded-full bg-[#F4F5F7] px-3 py-1 font-mono text-[11.5px] font-medium text-[#64748B]">
                 {certNo}
               </span>
             </div>
-            <h1 className="mt-3 text-[22px] font-semibold tracking-[-0.03em] text-ink sm:text-[26px]">{pkgTitle}</h1>
-            <p className="mt-1 text-[13px] text-muted">
-              Peserta: <strong className="text-ink">{attempt.userName}</strong> · Target:{" "}
-              <strong className="text-ink">{attempt.instansiNama ?? "Nasional"}</strong> · Waktu:{" "}
-              <strong className="text-ink tabular-nums">{fmtClock(attempt.durationSec)}</strong> ·{" "}
-              {new Date(attempt.submittedAt).toLocaleDateString("id-ID", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-                timeZone: "Asia/Jakarta",
-              })}
-            </p>
+
+            <h2 className="mt-3 text-[20px] font-semibold tracking-[-0.025em] text-[#0F172A] sm:text-[23px]">
+              {pkgTitle}
+            </h2>
+
+            {/* Target Instansi dengan Logo Kementerian/Badan Resmi */}
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-[12.5px] text-[#64748B]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#F5F6F8] py-1 pl-1.5 pr-3 text-[#0F172A] ring-1 ring-slate-200/70">
+                {instansiLogo ? (
+                  <InstansiLogo
+                    logo={instansiLogo}
+                    nama={attempt.instansiNama ?? prediction.instansiNama}
+                    singkatan={instansiSingkatan ?? attempt.instansiNama ?? "Nasional"}
+                    size={22}
+                  />
+                ) : (
+                  <span className="inline-flex size-5.5 items-center justify-center rounded-full bg-white text-[#DC2626]">
+                    <Target aria-hidden className="size-3" />
+                  </span>
+                )}
+                <span className="font-medium">{attempt.instansiNama ?? prediction.instansiNama}</span>
+              </span>
+              <span>
+                Peserta: <strong className="font-medium text-[#0F172A]">{attempt.userName}</strong>
+              </span>
+              <span className="tabular-nums">
+                Durasi: <strong className="font-medium text-[#0F172A]">{fmtClock(attempt.durationSec)}</strong>
+              </span>
+              <span>{formattedDate}</span>
+            </div>
           </div>
-          <div className="text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Skor Kumulatif</p>
-            <p className="text-[42px] font-bold leading-none tracking-[-0.04em] text-[#DC2626] tabular-nums">
+
+          <div className="shrink-0 rounded-2xl bg-[#FAFAFB] px-5 py-3.5 text-left ring-1 ring-slate-200/70 sm:text-right">
+            <p className="text-[11.5px] font-medium text-[#64748B]">Skor Kumulatif</p>
+            <p className="mt-0.5 text-[36px] font-semibold leading-none tracking-[-0.04em] text-[#DC2626] tabular-nums">
               {attempt.scoreTotal}
             </p>
+            <p className="mt-1 text-[11px] text-[#94A3B8] tabular-nums">dari maks {maxPossibleScore}</p>
           </div>
         </div>
 
         {isSkb ? (
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl bg-[#F5F5F7] p-4">
-              <p className="text-[12px] font-semibold text-muted">Skor SKB CAT</p>
-              <p className="mt-1 text-[24px] font-bold text-ink tabular-nums">{attempt.scoreSkb ?? attempt.scoreTotal}</p>
+            <div className="rounded-2xl bg-[#F5F6F8] p-4 ring-1 ring-slate-200/60">
+              <p className="text-[12px] font-medium text-[#64748B]">Skor SKB CAT</p>
+              <p className="mt-1 text-[22px] font-semibold text-[#0F172A] tabular-nums">{attempt.scoreSkb ?? attempt.scoreTotal}</p>
             </div>
-            <div className="rounded-2xl bg-[#F5F5F7] p-4">
-              <p className="text-[12px] font-semibold text-muted">Konversi Skala 100</p>
-              <p className="mt-1 text-[24px] font-bold text-ink tabular-nums">
+            <div className="rounded-2xl bg-[#F5F6F8] p-4 ring-1 ring-slate-200/60">
+              <p className="text-[12px] font-medium text-[#64748B]">Konversi Skala 100</p>
+              <p className="mt-1 text-[22px] font-semibold text-[#0F172A] tabular-nums">
                 {questions.length > 0
                   ? (((attempt.scoreSkb ?? attempt.scoreTotal) / (questions.length * 5)) * 100).toFixed(1)
                   : "0.0"}
               </p>
             </div>
-            <div className="rounded-2xl bg-[#F5F5F7] p-4">
-              <p className="text-[12px] font-semibold text-muted">Kontribusi Nilai Akhir (60%)</p>
-              <p className="mt-1 text-[24px] font-bold text-emerald-700 tabular-nums">
+            <div className="rounded-2xl bg-[#F5F6F8] p-4 ring-1 ring-slate-200/60">
+              <p className="text-[12px] font-medium text-[#64748B]">Kontribusi Nilai Akhir (60%)</p>
+              <p className="mt-1 text-[22px] font-semibold text-emerald-700 tabular-nums">
                 {questions.length > 0
                   ? (((attempt.scoreSkb ?? attempt.scoreTotal) / (questions.length * 5)) * 60).toFixed(1)
                   : "0.0"}
@@ -669,52 +683,86 @@ export function AttemptReportClient({
             </div>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {[
-              { label: "TWK", score: attempt.scoreTwk, pg: "PG 65" },
-              { label: "TIU", score: attempt.scoreTiu, pg: "PG 80" },
-              { label: "TKP", score: attempt.scoreTkp, pg: "PG 166" },
-            ].map((s) => (
-              <div key={s.label} className="rounded-2xl bg-[#F5F5F7] p-4">
-                <div className="flex items-center justify-between text-[12px] font-semibold text-muted">
-                  <span>{s.label}</span>
-                  <span>{s.pg}</span>
+              { label: "TWK", name: "Wawasan Kebangsaan", score: attempt.scoreTwk, pg: 65, max: 150 },
+              { label: "TIU", name: "Intelegensia Umum", score: attempt.scoreTiu, pg: 80, max: 175 },
+              { label: "TKP", name: "Karakteristik Pribadi", score: attempt.scoreTkp, pg: 166, max: 225 },
+            ].map((s) => {
+              const ok = s.score >= s.pg;
+              const pct = Math.min(100, Math.round((s.score / s.max) * 100));
+              const diff = s.score - s.pg;
+              return (
+                <div key={s.label} className="rounded-2xl bg-[#F5F6F8] p-4 ring-1 ring-slate-200/60">
+                  <div className="flex items-center justify-between text-[12px]">
+                    <span className="font-semibold text-[#0F172A]">
+                      {s.label} <span className="font-normal text-[#94A3B8]">· PG {s.pg}</span>
+                    </span>
+                    <span className={`text-[11px] font-medium ${ok ? "text-emerald-700" : "text-[#DC2626]"}`}>
+                      {ok ? `+${diff} PG` : `Kurang ${Math.abs(diff)}`}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 flex items-baseline gap-1.5">
+                    <p className="text-[24px] font-semibold leading-none text-[#0F172A] tabular-nums">{s.score}</p>
+                    <span className="text-[11.5px] text-[#94A3B8] tabular-nums">/ {s.max}</span>
+                  </div>
+                  <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white">
+                    <div
+                      className={`h-full rounded-full transition-all ${ok ? "bg-emerald-500" : "bg-[#DC2626]"}`}
+                      style={{ width: `${Math.max(4, pct)}%` }}
+                    />
+                  </div>
                 </div>
-                <p className="mt-1 text-[24px] font-bold text-ink tabular-nums">{s.score}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
 
-      {/* Prediktor Zona Aman Top 3x Kuota BKN (Keunggulan Unik Formasi) */}
+      {/* Prediktor Zona Aman Top 3x Kuota BKN (dengan Logo Kementerian/Badan) */}
       {!isSkb && (
-        <div className="rounded-[24px] border border-[#EDEDF0] bg-gradient-to-br from-white via-[#FAFAFB] to-[#F5F5F7] p-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1 text-[11px] font-bold text-[#DC2626]">
-                <Target aria-hidden className="size-3.5" /> PREDIKTOR ZONA AMAN TOP 3× KUOTA
-              </span>
-              <h2 className="mt-2.5 text-[17px] font-semibold tracking-[-0.02em] text-ink">
-                Analisis Daya Saing: {prediction.instansiNama}
-              </h2>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{prediction.summary}</p>
-              <p className="mt-2 text-[11.5px] text-muted">
-                Sumber data keketatan: Publikasi data pelamar ({prediction.updatedLabel})
-                {prediction.isProjected ? " · Skor paket diagnostik diproyeksikan proporsional ke skala 550." : ""}
-              </p>
+        <div className="rounded-[24px] bg-white p-6 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 max-w-2xl items-start gap-3.5">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#F5F6F8] p-1.5 ring-1 ring-slate-200/70">
+                {instansiLogo ? (
+                  <InstansiLogo
+                    logo={instansiLogo}
+                    nama={prediction.instansiNama}
+                    singkatan={instansiSingkatan ?? prediction.instansiNama}
+                    size={34}
+                  />
+                ) : (
+                  <Target aria-hidden className="size-5 text-[#DC2626]" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11px] font-medium text-[#DC2626]">
+                  Prediktor Zona Aman Top 3× Kuota
+                </span>
+                <h2 className="mt-1.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                  Analisis Daya Saing · {prediction.instansiNama}
+                </h2>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#64748B]">{prediction.summary}</p>
+                <p className="mt-1.5 text-[11.5px] text-[#94A3B8]">
+                  Sumber data keketatan: Publikasi pelamar ({prediction.updatedLabel})
+                  {prediction.isProjected ? " · Skor diagnostik diproyeksikan proporsional ke skala 550." : ""}
+                </p>
+              </div>
             </div>
-            <div className="grid grid-cols-2 gap-2.5 sm:min-w-[260px]">
-              <div className="rounded-2xl bg-white p-3.5 ring-1 ring-[#EDEDF0]">
-                <p className="text-[11px] font-medium text-muted">Proyeksi Skala 550</p>
-                <p className="mt-1 text-[22px] font-bold text-ink tabular-nums">{prediction.projectedSkd550}</p>
+            <div className="grid shrink-0 grid-cols-2 gap-3 sm:min-w-[260px]">
+              <div className="rounded-2xl bg-[#F5F6F8] p-3.5 ring-1 ring-slate-200/60">
+                <p className="text-[11px] font-medium text-[#64748B]">Proyeksi Skala 550</p>
+                <p className="mt-1 text-[21px] font-semibold leading-none text-[#0F172A] tabular-nums">
+                  {prediction.projectedSkd550}
+                </p>
                 <span
-                  className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[10.5px] font-bold ${
+                  className={`mt-2 inline-block rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
                     prediction.status === "ZONA_AMAN"
                       ? "bg-emerald-50 text-emerald-700"
                       : prediction.status === "PERBATASAN"
                         ? "bg-amber-100 text-amber-900"
-                        : "bg-red-50 text-[#DC2626]"
+                        : "bg-[#FEF2F2] text-[#DC2626]"
                   }`}
                 >
                   {prediction.status === "ZONA_AMAN"
@@ -724,12 +772,12 @@ export function AttemptReportClient({
                       : "Perlu Ditingkatkan"}
                 </span>
               </div>
-              <div className="rounded-2xl bg-white p-3.5 ring-1 ring-[#EDEDF0]">
-                <p className="text-[11px] font-medium text-muted">Target Aman Top 3×</p>
-                <p className="mt-1 text-[20px] font-bold text-[#DC2626] tabular-nums">
+              <div className="rounded-2xl bg-[#F5F6F8] p-3.5 ring-1 ring-slate-200/60">
+                <p className="text-[11px] font-medium text-[#64748B]">Target Aman Top 3×</p>
+                <p className="mt-1 text-[20px] font-semibold leading-none text-[#DC2626] tabular-nums">
                   {prediction.safeScoreMin}–{prediction.safeScoreMax}
                 </p>
-                <p className="mt-1 text-[11px] text-muted tabular-nums">
+                <p className="mt-2 text-[11px] text-[#64748B] tabular-nums">
                   {prediction.ratio
                     ? `Rasio ~1:${num(prediction.ratio)}`
                     : prediction.pelamar
@@ -743,21 +791,22 @@ export function AttemptReportClient({
       )}
 
       {/* Tabs Diagnosis & Pembahasan */}
-      <div className="inline-flex flex-wrap gap-1 rounded-2xl bg-[#F5F5F7] p-1 print:hidden">
+      <div className="inline-flex flex-wrap gap-1 rounded-full bg-white p-1 shadow-[0_4px_14px_-10px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.04] print:hidden">
         <button
           type="button"
           onClick={() => setTab("diagnosis")}
-          className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold ${
-            tab === "diagnosis" ? "bg-white text-ink shadow-xs" : "text-muted"
+          className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium transition-all ${
+            tab === "diagnosis" ? "bg-[#DC2626] text-white" : "text-[#64748B] hover:text-[#0F172A]"
           }`}
         >
-          <BarChart3 aria-hidden className="size-4 text-[#DC2626]" /> Diagnosis &amp; Kartu Skor
+          <BarChart3 aria-hidden className={`size-4 ${tab === "diagnosis" ? "text-white" : "text-[#94A3B8]"}`} />
+          Diagnosis &amp; Kartu Skor
         </button>
         <button
           type="button"
           onClick={() => setTab("review")}
-          className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[13.5px] font-semibold ${
-            tab === "review" ? "bg-white text-ink shadow-xs" : "text-muted"
+          className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium transition-all ${
+            tab === "review" ? "bg-[#DC2626] text-white" : "text-[#64748B] hover:text-[#0F172A]"
           }`}
         >
           <ShieldCheck aria-hidden className="size-4 text-emerald-600" /> Pembahasan Lengkap ({questions.length} Soal)
@@ -857,6 +906,61 @@ export function AttemptReportClient({
         </div>
       </div>
       </div>
+
+      {confirmLogout ? (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px] print:hidden"
+          onClick={() => !logoutBusy && setConfirmLogout(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rapor-logout-title"
+            className="w-full max-w-[380px] rounded-2xl border border-black/[0.06] bg-white p-6 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.28)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="inline-flex size-10 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
+                <LogOut aria-hidden className="size-4.5" />
+              </div>
+              <button
+                type="button"
+                disabled={logoutBusy}
+                onClick={() => setConfirmLogout(false)}
+                aria-label="Tutup dialog"
+                className="inline-flex size-8 items-center justify-center rounded-lg text-[#94A3B8] transition-colors hover:bg-[#F4F5F7] hover:text-[#0F172A]"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+            <h2 id="rapor-logout-title" className="mt-4 text-[16px] font-semibold text-[#0F172A]">
+              Keluar dari akun?
+            </h2>
+            <p className="mt-1 text-[13px] leading-relaxed text-[#64748B]">
+              Sesi kamu di perangkat ini akan diakhiri. Kamu bisa masuk kembali kapan saja dengan akun yang sama.
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                disabled={logoutBusy}
+                onClick={() => setConfirmLogout(false)}
+                className="inline-flex h-9 items-center justify-center rounded-xl border border-black/[0.08] bg-white px-4 text-[12.5px] font-medium text-[#0F172A] transition-colors hover:bg-[#F4F5F7]"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={logoutBusy}
+                onClick={() => void logout()}
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-60"
+              >
+                <LogOut aria-hidden className="size-3.5" />
+                {logoutBusy ? "Keluar..." : "Ya, Keluar"}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }
