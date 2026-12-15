@@ -9,10 +9,17 @@ export const revalidate = 3600;
 
 export default async function Image() {
   const meta = await getMeta();
+  const parts = meta
+    ? [
+        `${num(meta.rows)} formasi`,
+        meta.counts.prodi > 0 ? `${num(meta.counts.prodi)} jurusan` : null,
+        `${num(meta.counts.instansi)} instansi`,
+      ].filter(Boolean)
+    : [];
   return ogImage({
-    eyebrow: "Portal CPNS · Formasi, Jadwal & Simulasi CAT 2026",
+    eyebrow: "Formasi, Jadwal & Simulasi CAT 2026",
     title: "Cari formasi & tembus CAT 2026.",
-    subtitle: meta ? `${num(meta.rows)} formasi · ${num(meta.counts.prodi)} jurusan · ${num(meta.counts.instansi)} instansi` : undefined,
+    subtitle: parts.length ? parts.join(" · ") : undefined,
     stat: meta ? { value: num(meta.totalKuota), label: "kuota CPNS" } : undefined,
   });
 }
