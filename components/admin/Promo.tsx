@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { Megaphone, Plus, Tag, Ticket, Trash2 } from "lucide-react";
 import { num } from "@/lib/format";
 import type { DashboardAnnouncement, VoucherRecord } from "@/lib/tryout/runtime";
+import { Figures } from "./Figures";
 import { Button, callApi, ConfirmDialog, Dialog, Empty, Field, IconButton, Input, Panel, PanelHeader, Select, Switch, Textarea, type Notify } from "./ui";
 
 export function Promo({
@@ -23,6 +24,9 @@ export function Promo({
   const [deleting, setDeleting] = useState<VoucherRecord | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const activeVouchers = vouchers.filter((v) => v.isActive).length;
+  const totalUses = vouchers.reduce((s, v) => s + v.usedCount, 0);
+
   const send = async (payload: Record<string, unknown>, okMessage: string) => {
     setBusy(true);
     const r = await callApi<{ vouchers: VoucherRecord[] }>("/api/admin/growth", "POST", payload);
@@ -37,55 +41,108 @@ export function Promo({
   };
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-2">
-      <Panel>
-        <PanelHeader
-          title="Voucher"
-          action={
-            <Button variant="primary" size="sm" onClick={() => setCreating(true)}>
-              <Plus aria-hidden className="size-4" /> Buat voucher
-            </Button>
-          }
+    <div className="space-y-4">
+      <Figures
+        items={[
+          {
+            label: "Voucher Aktif",
+            value: num(activeVouchers),
+            note: `dari ${num(vouchers.length)} kode voucher`,
+            icon: Tag,
+            hero: true,
+          },
+          {
+            label: "Total Klaim Voucher",
+            value: num(totalUses),
+            note: "dipakai di halaman checkout",
+            tone: "emerald",
+            icon: Ticket,
+          },
+          {
+            label: "Banner Pengumuman",
+            value: announcement.isActive ? "Tampil" : "Nonaktif",
+            note: "baris info di dashboard peserta",
+            tone: announcement.isActive ? "emerald" : "neutral",
+            icon: Megaphone,
+          },
+        ]}
+      />
+
+      <div className="grid items-stretch gap-4 xl:grid-cols-2">
+        <Panel>
+          <PanelHeader
+            title="Daftar Voucher"
+            desc="Kode potongan harga yang bisa dimasukkan peserta di checkout."
+            action={
+              <Button variant="dark" size="sm" onClick={() => setCreating(true)}>
+                <Plus aria-hidden className="size-3.5" /> Buat Voucher
+              </Button>
+            }
+          />
+          {vouchers.length === 0 ? (
+            <Empty title="Belum ada voucher">Buat voucher pertama untuk kampanye promo atau diskon musiman.</Empty>
+          ) : (
+            <ul className="divide-y divide-black/[0.05]">
+              {vouchers.map((v) => {
+                const spent = v.maxUses > 0 && v.usedCount >= v.maxUses;
+                const pct = v.maxUses > 0 ? Math.min(100, Math.round((v.usedCount / v.maxUses) * 100)) : 0;
+                return (
+                  <li key={v.id} className="flex items-center gap-3.5 px-5 py-4 transition-colors hover:bg-[#F8F9FA] sm:px-6">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-lg bg-[#0F172A] px-2.5 py-0.5 font-mono text-[12px] font-semibold text-white">
+                          {v.code}
+                        </span>
+                        <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#DC2626]">
+                          Diskon {v.discountType === "PERCENT" ? `${v.value}%` : `Rp${num(v.value)}`}
+                        </span>
+                        {spent && (
+                          <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
+                            Kuota habis
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1.5 text-[12px] text-[#64748B] tabular-nums">
+                        {v.minOrderIdr > 0 ? `Min. belanja Rp${num(v.minOrderIdr)} · ` : ""}
+                        Terpakai <strong className="font-semibold text-[#0F172A]">{num(v.usedCount)}</strong>
+                        {v.maxUses > 0 ? ` / ${num(v.maxUses)}` : " · tanpa batas"}
+                      </p>
+                      {v.maxUses > 0 && (
+                        <div className="mt-2 h-1.5 w-full max-w-[200px] overflow-hidden rounded-full bg-black/[0.06]">
+                          <div className="h-full rounded-full bg-[#DC2626]" style={{ width: `${pct}%` }} />
+                        </div>
+                      )}
+                    </div>
+                    <Switch
+                      label={`Aktifkan voucher ${v.code}`}
+                      checked={v.isActive}
+                      disabled={busy}
+                      onChange={(on) => void send({ type: "toggle_voucher", id: v.id, isActive: on }, `Voucher ${v.code} ${on ? "aktif" : "nonaktif"}.`)}
+                    />
+                    <IconButton
+                      label={`Hapus voucher ${v.code}`}
+                      className="hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                      onClick={() => setDeleting(v)}
+                    >
+                      <Trash2 />
+                    </IconButton>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Panel>
+
+        <AnnouncementForm announcement={announcement} onSaved={onAnnouncement} notify={notify} />
+      </div>
+
+      {creating && (
+        <VoucherForm
+          busy={busy}
+          onClose={() => setCreating(false)}
+          onSubmit={async (p) => (await send({ type: "create_voucher", ...p }, `Voucher ${p.code} dibuat dan aktif.`)) && setCreating(false)}
         />
-        {vouchers.length === 0 ? (
-          <Empty title="Belum ada voucher" />
-        ) : (
-          <ul className="divide-y divide-line">
-            {vouchers.map((v) => {
-              const spent = v.maxUses > 0 && v.usedCount >= v.maxUses;
-              return (
-                <li key={v.id} className="flex items-center gap-3 px-5 py-3.5">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm text-ink">
-                      <span className="num font-semibold">{v.code}</span>
-                      <span className="ml-2">diskon {v.discountType === "PERCENT" ? `${v.value}%` : `Rp${num(v.value)}`}</span>
-                    </p>
-                    <p className="mt-0.5 text-[13px] text-muted tabular-nums">
-                      {v.minOrderIdr > 0 ? `Minimal belanja Rp${num(v.minOrderIdr)} · ` : ""}
-                      Terpakai {num(v.usedCount)}
-                      {v.maxUses > 0 ? ` dari ${num(v.maxUses)}` : ", tanpa batas"}
-                      {spent && <span className="text-amber-800"> · Kuota habis</span>}
-                    </p>
-                  </div>
-                  <Switch
-                    label={`Aktifkan voucher ${v.code}`}
-                    checked={v.isActive}
-                    disabled={busy}
-                    onChange={(on) => void send({ type: "toggle_voucher", id: v.id, isActive: on }, `Voucher ${v.code} ${on ? "aktif" : "nonaktif"}.`)}
-                  />
-                  <IconButton label={`Hapus voucher ${v.code}`} className="hover:text-accent" onClick={() => setDeleting(v)}>
-                    <Trash2 />
-                  </IconButton>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Panel>
-
-      <AnnouncementForm announcement={announcement} onSaved={onAnnouncement} notify={notify} />
-
-      {creating && <VoucherForm busy={busy} onClose={() => setCreating(false)} onSubmit={async (p) => (await send({ type: "create_voucher", ...p }, `Voucher ${p.code} dibuat dan aktif.`)) && setCreating(false)} />}
+      )}
       {deleting && (
         <ConfirmDialog
           title={`Hapus voucher ${deleting.code}?`}
@@ -134,7 +191,7 @@ function VoucherForm({ busy, onClose, onSubmit }: { busy: boolean; onClose: () =
         }}
       >
         <Field label="Kode" className="sm:col-span-2">
-          <Input required minLength={3} maxLength={32} value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/\s/g, ""))} placeholder="CPNS2026" className="num" />
+          <Input required minLength={3} maxLength={32} value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/\s/g, ""))} placeholder="CPNS2026" className="font-mono" />
         </Field>
         <Field label="Jenis diskon">
           <Select value={discountType} onChange={(e) => setDiscountType(e.target.value as "PERCENT" | "FIXED")}>
@@ -181,16 +238,16 @@ function AnnouncementForm({ announcement, onSaved, notify }: { announcement: Das
   return (
     <Panel>
       <PanelHeader
-        title="Pengumuman dashboard"
-        desc="Satu baris di bagian atas dashboard peserta."
+        title="Pengumuman Dashboard"
+        desc="Satu baris pengumuman di bagian atas dashboard peserta."
         action={
-          <span className="flex items-center gap-2 text-[13px] text-muted">
+          <span className="flex items-center gap-2.5 rounded-full bg-[#F8F9FA] px-3 py-1.5 text-[12px] font-medium text-[#475569]">
             {form.isActive ? "Tampil" : "Disembunyikan"}
             <Switch label="Tampilkan pengumuman" checked={form.isActive} onChange={(isActive) => set({ isActive })} />
           </span>
         }
       />
-      <form onSubmit={(e) => void submit(e)} className="grid gap-4 p-5 sm:grid-cols-2">
+      <form onSubmit={(e) => void submit(e)} className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
         <Field label="Judul" className="sm:col-span-2" hint="Tampil tebal di depan isi pesan.">
           <Input required minLength={3} maxLength={120} value={form.title} onChange={(e) => set({ title: e.target.value })} />
         </Field>
@@ -203,9 +260,9 @@ function AnnouncementForm({ announcement, onSaved, notify }: { announcement: Das
         <Field label="Tujuan tombol">
           <Input required maxLength={120} value={form.ctaHref} onChange={(e) => set({ ctaHref: e.target.value })} placeholder="/tryout" />
         </Field>
-        <div>
+        <div className="sm:col-span-2">
           <Button type="submit" variant="dark" disabled={!dirty || busy}>
-            {busy ? "Menyimpan…" : "Simpan pengumuman"}
+            {busy ? "Menyimpan…" : "Simpan Pengumuman"}
           </Button>
         </div>
       </form>

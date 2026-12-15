@@ -239,32 +239,53 @@ export function QuestionEditor({
   };
 
   return (
-    <div ref={formRef}>
-      <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-white px-4 py-2.5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        <Button variant="ghost" onClick={onBack} className="-ml-2">
+    <div ref={formRef} className="pt-4">
+      <div className="sticky top-3 z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-black/[0.06] bg-white/95 px-4 py-2.5 shadow-[0_14px_32px_-18px_rgba(15,23,42,0.2)] backdrop-blur-md">
+        <Button variant="ghost" size="sm" onClick={onBack} className="-ml-1">
           <ArrowLeft aria-hidden className="size-4" /> <span className="max-sm:sr-only">Bank soal</span>
         </Button>
+        <div className="h-5 w-px bg-black/[0.08] max-sm:hidden" />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[15px] font-semibold text-ink">{question ? "Edit soal" : "Soal baru"}</h1>
-          <p className="truncate text-xs text-muted" aria-live="polite">
-            {question && <span className="num max-sm:hidden">{question.id} · </span>}
-            {saving ? "Menyimpan…" : dirty ? <span className="font-medium text-amber-800">Belum disimpan</span> : question ? "Tersimpan" : "Belum ada isian"}
-          </p>
+          <div className="flex items-center gap-2">
+            <h1 className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+              {question ? "Edit Soal" : "Tulis Soal Baru"}
+            </h1>
+            <span
+              aria-live="polite"
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                saving
+                  ? "bg-[#F4F5F7] text-[#475569]"
+                  : dirty
+                    ? "bg-amber-50 text-amber-800"
+                    : question
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-[#F4F5F7] text-[#64748B]"
+              }`}
+            >
+              <span
+                className={`size-1.5 rounded-full ${
+                  saving ? "bg-[#94A3B8]" : dirty ? "bg-amber-500" : question ? "bg-emerald-500" : "bg-[#CBD5E1]"
+                }`}
+              />
+              {saving ? "Menyimpan…" : dirty ? "Belum disimpan" : question ? "Tersimpan" : "Draf baru"}
+            </span>
+          </div>
+          {question && <p className="mt-0.5 truncate font-mono text-[11px] text-[#94A3B8] max-sm:hidden">{question.id}</p>}
         </div>
         {question && position && (
-          <div className="flex items-center text-[13px] text-muted tabular-nums max-md:hidden">
-            <IconButton label="Soal sebelumnya" disabled={!prevId} onClick={() => prevId && onOpen(prevId)}>
+          <div className="flex items-center gap-1 rounded-xl bg-[#F4F5F7] px-1.5 py-0.5 text-[12px] font-medium text-[#475569] tabular-nums max-md:hidden">
+            <IconButton label="Soal sebelumnya" disabled={!prevId} onClick={() => prevId && onOpen(prevId)} className="!size-7">
               <ChevronLeft />
             </IconButton>
-            {position}
-            <IconButton label="Soal berikutnya" disabled={!nextId} onClick={() => nextId && onOpen(nextId)}>
+            <span className="px-1">{position}</span>
+            <IconButton label="Soal berikutnya" disabled={!nextId} onClick={() => nextId && onOpen(nextId)} className="!size-7">
               <ChevronRight />
             </IconButton>
           </div>
         )}
         <div className="flex items-center gap-2">
           {question && (
-            <Button variant="ghost" onClick={() => setHistory(true)}>
+            <Button variant="ghost" size="sm" onClick={() => setHistory(true)}>
               Riwayat
             </Button>
           )}
@@ -273,7 +294,7 @@ export function QuestionEditor({
               <Badge tone={STATUS_TONE[question.status]}>{STATUS_LABEL[question.status]}</Badge>
             </span>
           ) : (
-            <Select aria-label="Status soal" value={draft.status} onChange={(e) => set({ status: e.target.value as ContentStatus })} className="!h-9 !w-auto !rounded-full">
+            <Select aria-label="Status soal" value={draft.status} onChange={(e) => set({ status: e.target.value as ContentStatus })} className="!h-8.5 !w-auto !rounded-xl">
               {(Object.keys(STATUS_LABEL) as ContentStatus[])
                 .filter((v) => isAdmin || EDITOR_STATUSES.includes(v))
                 .map((v) => (
@@ -283,8 +304,8 @@ export function QuestionEditor({
                 ))}
             </Select>
           )}
-          <Button variant="primary" disabled={saving || (!dirty && Boolean(question))} onClick={() => void save()} title="Ctrl/⌘ + S">
-            {proposing ? "Ajukan perubahan" : "Simpan"}
+          <Button variant="primary" size="sm" disabled={saving || (!dirty && Boolean(question))} onClick={() => void save()} title="Ctrl/⌘ + S">
+            {proposing ? "Ajukan Perubahan" : "Simpan"}
           </Button>
         </div>
       </div>
@@ -378,7 +399,7 @@ export function QuestionEditor({
             <div
               role="toolbar"
               aria-label="Format teks"
-              className="sticky top-[57px] z-10 flex items-center gap-0.5 overflow-x-auto rounded-t-[20px] border-b border-line bg-surface px-3 py-1.5"
+              className="sticky top-[74px] z-10 flex items-center gap-1 overflow-x-auto rounded-t-[24px] border-b border-black/[0.05] bg-[#F8F9FA] px-4 py-2"
             >
               {SNIPPETS.map((s) => (
                 <button
@@ -392,13 +413,13 @@ export function QuestionEditor({
                     const el = lastField.current ?? formRef.current?.querySelector<HTMLTextAreaElement>('[data-field="stem"]');
                     if (el) insertAtCursor(el, s);
                   }}
-                  className={`h-8 min-w-8 shrink-0 rounded-md px-2 text-sm text-slate-700 hover:bg-slate-200 ${s.label === "B" ? "font-bold" : ""}`}
+                  className={`h-8 min-w-8 shrink-0 rounded-lg px-2 text-sm text-[#334155] transition-colors hover:bg-white hover:text-[#0F172A] hover:shadow-xs ${s.label === "B" ? "font-bold" : ""}`}
                 >
                   {s.label}
                 </button>
               ))}
-              <span className="ml-2 text-xs whitespace-nowrap text-muted max-sm:hidden">
-                Rumus ditulis di antara <code className="num">$…$</code>
+              <span className="ml-2 text-xs whitespace-nowrap text-[#94A3B8] max-sm:hidden">
+                Rumus ditulis di antara <code className="font-mono text-[#475569]">$…$</code>
               </span>
             </div>
 
@@ -511,22 +532,22 @@ export function QuestionEditor({
           </Panel>
         </div>
 
-        <div className="space-y-4 xl:sticky xl:top-[76px] xl:max-h-[calc(100dvh-92px)] xl:overflow-y-auto">
+        <div className="space-y-4 xl:sticky xl:top-[82px] xl:max-h-[calc(100dvh-98px)] xl:overflow-y-auto">
           {showIssues && (
-            <Panel className="px-5 py-3.5">
+            <Panel className="px-5 py-4">
               {issues.length === 0 ? (
-                <p className="flex items-center gap-2 text-[13.5px] text-emerald-800">
-                  <CheckCircle2 aria-hidden className="size-4" /> Isian lengkap, soal siap tayang.
+                <p className="flex items-center gap-2 text-[13px] font-medium text-emerald-700">
+                  <CheckCircle2 aria-hidden className="size-4 text-emerald-600" /> Isian lengkap, soal siap tayang.
                 </p>
               ) : (
-                <ul className="space-y-1.5">
+                <ul className="space-y-2">
                   {issues.map((i) => (
                     <li key={i.message}>
-                      <button type="button" onClick={() => focusField(i.field)} className="flex items-start gap-2 text-left text-[13.5px] text-ink hover:underline">
+                      <button type="button" onClick={() => focusField(i.field)} className="flex items-start gap-2 text-left text-[13px] text-[#0F172A] hover:underline">
                         {i.level === "error" ? (
-                          <CircleAlert aria-label="Wajib diperbaiki" className="mt-0.5 size-4 shrink-0 text-accent" />
+                          <CircleAlert aria-label="Wajib diperbaiki" className="mt-0.5 size-4 shrink-0 text-[#DC2626]" />
                         ) : (
-                          <AlertTriangle aria-label="Peringatan" className="mt-0.5 size-4 shrink-0 text-amber-700" />
+                          <AlertTriangle aria-label="Peringatan" className="mt-0.5 size-4 shrink-0 text-amber-600" />
                         )}
                         {i.message}
                       </button>
@@ -537,14 +558,19 @@ export function QuestionEditor({
             </Panel>
           )}
           <Panel>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-2.5">
-              <h2 className="text-sm font-semibold text-ink">Tampilan peserta</h2>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.05] px-5 py-3">
+              <div>
+                <h2 className="text-[14px] font-semibold text-[#0F172A]">Pratinjau Layar CAT</h2>
+                <p className="text-[11.5px] text-[#64748B]">
+                  {draft.category} · {draft.subTopic}
+                </p>
+              </div>
               <Segmented
                 label="Mode pratinjau"
                 value={view}
                 onChange={setView}
                 options={[
-                  { value: "ujian", label: "Saat ujian" },
+                  { value: "ujian", label: "Saat Ujian" },
                   { value: "pembahasan", label: "Pembahasan" },
                 ]}
               />

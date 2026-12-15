@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { CreditCard, PackageCheck, ShieldCheck } from "lucide-react";
 import { PaymentBrandLogo } from "@/components/PaymentLogos";
 import { num } from "@/lib/format";
 import type { PaymentProviderName } from "@/lib/payment/adapter";
 import type { AdminProduct } from "@/lib/tryout/bank";
+import { Figures } from "./Figures";
 import { ProductHistory } from "./History";
 import { Badge, Button, callApi, Field, Input, Panel, PanelHeader, Switch, type Notify } from "./ui";
 
@@ -12,8 +14,8 @@ export type GatewayMethod = { code: string; label: string; group: "qris" | "va" 
 
 const GROUPS = [
   { id: "qris", title: "QRIS" },
-  { id: "va", title: "Virtual account" },
-  { id: "ewallet", title: "Dompet digital" },
+  { id: "va", title: "Virtual Account" },
+  { id: "ewallet", title: "Dompet Digital" },
 ] as const;
 
 export function Pricing({
@@ -35,6 +37,8 @@ export function Pricing({
 }) {
   const [busyCode, setBusyCode] = useState<string | null>(null);
   const isLive = provider === "borderpay" && live;
+  const activeProducts = products.filter((p) => p.isActive).length;
+  const enabledMethods = methods.filter((m) => m.gatewayEnabled && m.adminEnabled).length;
 
   const toggle = async (m: GatewayMethod, enabled: boolean) => {
     setBusyCode(m.code);
@@ -46,56 +50,93 @@ export function Pricing({
   };
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[1.3fr_1fr]">
-      <Panel>
-        <PanelHeader title="Produk" desc="Harga baru berlaku untuk pesanan berikutnya." />
-        <div className="divide-y divide-line">
-          {products.map((p) => (
-            <ProductForm
-              key={p.id}
-              product={p}
-              onSaved={(saved) => onProducts(products.map((x) => (x.id === saved.id ? saved : x)))}
-              notify={notify}
-            />
-          ))}
-        </div>
-      </Panel>
+    <div className="space-y-4">
+      <Figures
+        items={[
+          {
+            label: "Produk Aktif Dijual",
+            value: num(activeProducts),
+            note: `dari ${num(products.length)} paket produk`,
+            icon: PackageCheck,
+            hero: true,
+          },
+          {
+            label: "Metode Bayar Aktif",
+            value: num(enabledMethods),
+            note: `dari ${num(methods.length)} kanal checkout`,
+            tone: "emerald",
+            icon: CreditCard,
+          },
+          {
+            label: "Gateway Pembayaran",
+            value: provider === "borderpay" ? (live ? "Live" : "Uji Coba") : provider === "sandbox" ? "Simulasi" : provider,
+            note: provider === "borderpay" ? "BorderPay terhubung" : "mode lokal / simulasi",
+            tone: isLive ? "emerald" : "neutral",
+            icon: ShieldCheck,
+          },
+        ]}
+      />
 
-      <Panel>
-        <PanelHeader
-          title="Metode pembayaran"
-          desc={`${methods.filter((m) => m.gatewayEnabled && m.adminEnabled).length} dari ${methods.length} tampil di checkout.`}
-          action={<Badge tone={isLive ? "green" : "amber"}>{provider === "borderpay" ? (live ? "BorderPay live" : "BorderPay uji coba") : provider === "sandbox" ? "Simulasi" : provider}</Badge>}
-        />
-        {GROUPS.map((g) => {
-          const items = methods.filter((m) => m.group === g.id);
-          if (items.length === 0) return null;
-          return (
-            <div key={g.id} className="border-b border-line last:border-b-0">
-              <h3 className="px-5 pt-3.5 text-[13px] font-medium text-muted">{g.title}</h3>
-              <ul className="pb-2">
-                {items.map((m) => (
-                  <li key={m.code} className="flex items-center justify-between gap-3 px-5 py-2">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <PaymentBrandLogo code={m.code} className="h-6 w-[56px] shrink-0" />
-                      <div className="min-w-0">
-                        <p className="truncate text-[13.5px] text-ink">{m.label}</p>
-                        {!m.gatewayEnabled && <p className="text-xs text-muted">Nonaktif di akun BorderPay</p>}
+      <div className="grid items-stretch gap-4 xl:grid-cols-[1.35fr_1fr]">
+        <Panel>
+          <PanelHeader title="Daftar Produk & Harga" desc="Perubahan harga langsung berlaku untuk pesanan berikutnya." />
+          <div className="divide-y divide-black/[0.05]">
+            {products.map((p) => (
+              <ProductForm
+                key={p.id}
+                product={p}
+                onSaved={(saved) => onProducts(products.map((x) => (x.id === saved.id ? saved : x)))}
+                notify={notify}
+              />
+            ))}
+          </div>
+        </Panel>
+
+        <Panel>
+          <PanelHeader
+            title="Metode Pembayaran"
+            desc={`${enabledMethods} dari ${methods.length} kanal tampil di checkout.`}
+            action={
+              <Badge tone={isLive ? "green" : "amber"}>
+                {provider === "borderpay" ? (live ? "BorderPay Live" : "BorderPay Uji Coba") : provider === "sandbox" ? "Simulasi" : provider}
+              </Badge>
+            }
+          />
+          {GROUPS.map((g) => {
+            const items = methods.filter((m) => m.group === g.id);
+            if (items.length === 0) return null;
+            return (
+              <div key={g.id} className="border-b border-black/[0.05] last:border-b-0">
+                <h3 className="px-5 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8] sm:px-6">
+                  {g.title}
+                </h3>
+                <ul className="pb-2.5">
+                  {items.map((m) => (
+                    <li
+                      key={m.code}
+                      className="flex items-center justify-between gap-3 px-5 py-2.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <PaymentBrandLogo code={m.code} className="h-6 w-[56px] shrink-0" />
+                        <div className="min-w-0">
+                          <p className="truncate text-[13px] font-medium text-[#0F172A]">{m.label}</p>
+                          {!m.gatewayEnabled && <p className="text-[11.5px] text-[#94A3B8]">Nonaktif di akun BorderPay</p>}
+                        </div>
                       </div>
-                    </div>
-                    <Switch
-                      label={`Tampilkan ${m.label} di checkout`}
-                      checked={m.gatewayEnabled && m.adminEnabled}
-                      disabled={!m.gatewayEnabled || busyCode === m.code}
-                      onChange={(v) => void toggle(m, v)}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </Panel>
+                      <Switch
+                        label={`Tampilkan ${m.label} di checkout`}
+                        checked={m.gatewayEnabled && m.adminEnabled}
+                        disabled={!m.gatewayEnabled || busyCode === m.code}
+                        onChange={(v) => void toggle(m, v)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </Panel>
+      </div>
     </div>
   );
 }
@@ -132,19 +173,26 @@ function ProductForm({ product, onSaved, notify }: { product: AdminProduct; onSa
   };
 
   return (
-    <form onSubmit={(e) => void submit(e)} className="p-5">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h3 className="text-sm font-semibold text-ink">{product.name}</h3>
-          <p className="mt-0.5 text-[13px] text-muted">{product.description}</p>
+    <form onSubmit={(e) => void submit(e)} className="p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-[14.5px] font-semibold text-[#0F172A]">{product.name}</h3>
+            {discount > 0 && (
+              <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#DC2626]">
+                Hemat {discount}%
+              </span>
+            )}
+          </div>
+          <p className="mt-1 text-[12.5px] text-[#64748B]">{product.description}</p>
         </div>
-        <span className="flex shrink-0 items-center gap-2 text-[13px] text-muted">
-          {active ? "Dijual" : "Tidak dijual"}
+        <span className="flex shrink-0 items-center gap-2.5 rounded-full bg-[#F8F9FA] px-3 py-1.5 text-[12px] font-medium text-[#475569]">
+          {active ? "Dijual" : "Nonaktif"}
           <Switch label={`Jual ${product.name}`} checked={active} onChange={setActive} />
         </span>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
-        <Field label="Harga (Rp)" hint={price && `Rp${num(next.priceIdr)}${discount ? `, ${discount}% di bawah harga coret` : ""}`}>
+      <div className="mt-4 grid gap-3.5 sm:grid-cols-3">
+        <Field label="Harga (Rp)" hint={price && `Rp${num(next.priceIdr)}`}>
           <Input type="number" required min={0} step={1} value={price} onChange={(e) => setPrice(e.target.value)} className="tabular-nums" />
         </Field>
         <Field label="Harga coret (Rp)" hint="0 bila tidak dipakai">
@@ -154,12 +202,12 @@ function ProductForm({ product, onSaved, notify }: { product: AdminProduct; onSa
           <Input type="number" required min={1} max={1095} step={1} value={days} onChange={(e) => setDays(e.target.value)} className="tabular-nums" />
         </Field>
       </div>
-      <div className="mt-3 flex gap-2">
+      <div className="mt-4 flex items-center gap-2">
         <Button type="submit" variant="dark" size="sm" disabled={!dirty || busy}>
-          {busy ? "Menyimpan…" : "Simpan"}
+          {busy ? "Menyimpan…" : "Simpan Perubahan"}
         </Button>
         <Button variant="ghost" size="sm" onClick={() => setHistory(true)}>
-          Riwayat harga
+          Riwayat Harga
         </Button>
       </div>
       {history && <ProductHistory product={product} onUse={fill} onClose={() => setHistory(false)} />}

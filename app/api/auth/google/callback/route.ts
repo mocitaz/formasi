@@ -57,11 +57,13 @@ export async function GET(req: Request) {
   const existing = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
 
   let userId: string;
+  let userRole = "USER";
   if (existing.length > 0) {
     if (existing[0].status === "SUSPENDED") {
       return NextResponse.redirect(new URL("/masuk?error=account_suspended", SITE_URL));
     }
     userId = existing[0].id;
+    userRole = existing[0].role;
     if (!existing[0].googleId || (!existing[0].avatarUrl && profile.picture)) {
       await db
         .update(schema.users)
@@ -88,5 +90,6 @@ export async function GET(req: Request) {
   }
 
   await createSession(userId);
-  return NextResponse.redirect(new URL("/dashboard", SITE_URL));
+  const dest = userRole === "ADMIN" || userRole === "EDITOR" ? "/admin" : "/dashboard";
+  return NextResponse.redirect(new URL(dest, SITE_URL));
 }

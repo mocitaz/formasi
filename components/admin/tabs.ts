@@ -1,4 +1,20 @@
-export type TabId = "overview" | "questions" | "review" | "packages" | "quality" | "analysis" | "orders" | "pricing" | "promo" | "users" | "analytics" | "audit";
+export type TabId =
+  | "overview"
+  | "questions"
+  | "review"
+  | "packages"
+  | "quality"
+  | "analysis"
+  | "sessions"
+  | "orders"
+  | "pricing"
+  | "promo"
+  | "users"
+  | "analytics"
+  | "seo"
+  | "formasiRadar"
+  | "chatInsights"
+  | "audit";
 
 /** Nama di alamat (`/admin?tab=…`), supaya halaman bisa dimuat ulang, ditandai, dan dikirim ke rekan. */
 export const TAB_SLUG: Record<TabId, string> = {
@@ -8,15 +24,19 @@ export const TAB_SLUG: Record<TabId, string> = {
   packages: "paket",
   quality: "laporan",
   analysis: "analisis",
+  sessions: "sesi-tryout",
   orders: "pesanan",
   pricing: "harga",
   promo: "promo",
   users: "pengguna",
   analytics: "pengunjung",
+  seo: "seo",
+  formasiRadar: "formasi-sync",
+  chatInsights: "chat-insights",
   audit: "riwayat",
 };
 
-export const ADMIN_ONLY: TabId[] = ["orders", "pricing", "promo", "users", "analytics", "audit"];
+export const ADMIN_ONLY: TabId[] = ["sessions", "orders", "pricing", "promo", "users", "analytics", "seo", "formasiRadar", "chatInsights", "audit"];
 
 export function resolveTab(slug: string | null, isAdmin: boolean): TabId {
   const found = (Object.keys(TAB_SLUG) as TabId[]).find((t) => TAB_SLUG[t] === slug);

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default async function MasukPage() {
   const user = await getCurrentUser();
-  if (user) redirect("/dashboard");
+  if (user) redirect(user.role === "ADMIN" || user.role === "EDITOR" ? "/admin" : "/dashboard");
   const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim());
   const emailOtpEnabled = isDbConfigured() && isEmailConfigured();
   return (

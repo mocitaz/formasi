@@ -96,10 +96,23 @@ export function isBotUserAgent(ua: string): boolean {
   return BOT_UA_RE.test(ua);
 }
 
-export function detectDevice(ua: string): DeviceKind {
+export function detectDevice(
+  ua: string,
+  hints?: { secChMobile?: string | null; viewportWidth?: number | null; maxTouchPoints?: number | null },
+): DeviceKind {
   const lower = ua.toLowerCase();
+  const touchPoints = typeof hints?.maxTouchPoints === "number" ? hints.maxTouchPoints : 0;
+  const vw = typeof hints?.viewportWidth === "number" && hints.viewportWidth > 0 ? hints.viewportWidth : 0;
+
+  // iPadOS 13+ mengirim UA Macintosh desktop, namun punya multi-touch (> 1)
+  if (/macintosh/i.test(lower) && touchPoints > 1) return "tablet";
   if (/ipad|tablet|playbook|silk|(android(?!.*mobi))/i.test(lower)) return "tablet";
+  if (hints?.secChMobile === "?1") return "mobile";
   if (/mobi|iphone|ipod|android|blackberry|opera mini|iemobile/i.test(lower)) return "mobile";
+  if (touchPoints > 0 && vw > 0) {
+    if (vw <= 640) return "mobile";
+    if (vw <= 1024) return "tablet";
+  }
   return "desktop";
 }
 
@@ -120,27 +133,80 @@ export function normalizePathname(raw: string): string | null {
   return normalized.slice(0, 180);
 }
 
-export function normalizeReferrer(raw: string | null | undefined, ownHost?: string): string {
-  if (!raw) return "Direct";
-  try {
-    const u = new URL(raw);
-    const host = u.hostname.replace(/^www\./i, "").toLowerCase();
-    if (!host) return "Direct";
-    if (ownHost && host === ownHost.replace(/^www\./i, "").toLowerCase()) return "Internal";
-    if (host === "portalcpns.com" || host === "localhost" || host === "127.0.0.1") return "Internal";
-    if (host.includes("google.")) return "Google";
-    if (host === "t.co" || host === "x.com" || host === "twitter.com") return "X / Twitter";
-    if (host.includes("threads.net") || host.includes("threads.com")) return "Threads";
-    if (host.includes("instagram.com")) return "Instagram";
-    if (host.includes("tiktok.com")) return "TikTok";
-    if (host.includes("facebook.com") || host.includes("fb.com") || host.includes("m.facebook.com")) return "Facebook";
-    if (host.includes("youtube.com") || host.includes("youtu.be")) return "YouTube";
-    if (host.includes("whatsapp.com")) return "WhatsApp";
-    if (host.includes("bing.com")) return "Bing";
-    return host.slice(0, 60);
-  } catch {
-    return "Direct";
+function mapKnownSource(raw: string): string | null {
+  const s = raw.trim().toLowerCase();
+  if (!s) return null;
+  if (s === "ig" || s.includes("instagram")) return "Instagram";
+  if (s.includes("threads") || s.includes("barcelona")) return "Threads";
+  if (s === "wa" || s.includes("whatsapp")) return "WhatsApp";
+  if (s === "tt" || s.includes("tiktok")) return "TikTok";
+  if (s === "fb" || s.includes("facebook")) return "Facebook";
+  if (s === "yt" || s.includes("youtube") || s === "youtu.be") return "YouTube";
+  if (s === "tg" || s.includes("telegram") || s === "t.me") return "Telegram";
+  if (s === "x" || s === "twitter" || s === "t.co") return "X / Twitter";
+  if (s.includes("google")) return "Google";
+  if (s.includes("bing")) return "Bing";
+  if (s.includes("yahoo")) return "Yahoo";
+  if (s.includes("duckduckgo")) return "DuckDuckGo";
+  if (s.includes("chatgpt") || s.includes("openai")) return "ChatGPT";
+  if (s.includes("perplexity")) return "Perplexity";
+  if (s.includes("linkedin")) return "LinkedIn";
+  if (s.includes("line")) return "LINE";
+  return null;
+}
+
+export function normalizeReferrer(
+  raw: string | null | undefined,
+  ownHost?: string,
+  search?: string | null,
+  ua?: string | null,
+): string {
+  // 1. Cek parameter UTM / click ID terlebih dahulu (paling akurat untuk link bio IG, WA, TikTok, Ads)
+  if (search) {
+    try {
+      const sp = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+      const utm = sp.get("utm_source") || sp.get("ref") || sp.get("src");
+      if (utm) {
+        const mapped = mapKnownSource(utm);
+        if (mapped) return mapped;
+        return utm.trim().slice(0, 40);
+      }
+      if (sp.has("igshid")) return "Instagram";
+      if (sp.has("fbclid")) return "Facebook";
+      if (sp.has("gclid") || sp.has("gbraid") || sp.has("wbraid")) return "Google";
+      if (sp.has("ttclid")) return "TikTok";
+    } catch {
+      /* abaikan query tidak valid */
+    }
   }
+
+  // 2. Cek document.referrer
+  if (raw) {
+    try {
+      const u = new URL(raw);
+      const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+      if (host) {
+        if (ownHost && host === ownHost.replace(/^www\./i, "").toLowerCase()) return "Internal";
+        if (host === "portalcpns.com" || host === "localhost" || host === "127.0.0.1") return "Internal";
+        const mapped = mapKnownSource(host);
+        if (mapped) return mapped;
+        return host.slice(0, 60);
+      }
+    } catch {
+      /* lanjut ke fallback UA */
+    }
+  }
+
+  // 3. Fallback In-App Browser UA (IG, Threads, FB, TikTok, LINE sering mengosongkan document.referrer)
+  if (ua) {
+    if (/Instagram/i.test(ua)) return "Instagram";
+    if (/Barcelona/i.test(ua)) return "Threads";
+    if (/FBAN|FBAV|FB_IAB/i.test(ua)) return "Facebook";
+    if (/BytedanceWebview|musical_ly|TikTok/i.test(ua)) return "TikTok";
+    if (/Line\//i.test(ua)) return "LINE";
+  }
+
+  return "Direct";
 }
 
 export function computeVisitorHash(ip: string, ua: string, nowMs = Date.now()): string {

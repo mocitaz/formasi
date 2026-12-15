@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, Pencil, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock3, Layers, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
 import { num } from "@/lib/format";
 import { assembleSkd } from "@/lib/tryout/assemble";
 import { SKD_COMPOSITION, type BankQuestion, type ContentStatus, type TryoutPackage } from "@/lib/tryout/taxonomy";
-import { CATEGORIES, STATUS_LABEL, STATUS_TONE } from "./labels";
+import { Figures } from "./Figures";
+import { CATEGORIES, STATUS_LABEL } from "./labels";
 import { Trash } from "./History";
-import { Badge, Button, callApi, ConfirmDialog, Dialog, Empty, Field, IconButton, Input, Panel, PanelHeader, Select, TD, Textarea, TH, type Notify } from "./ui";
+import { Button, callApi, ConfirmDialog, Dialog, Empty, Field, IconButton, Input, Panel, PanelHeader, Select, TD, Textarea, TH, type Notify } from "./ui";
 
 const SKD_CATS = ["TWK", "TIU", "TKP"] as const;
 
@@ -48,6 +49,18 @@ export function Packages({
   const [trash, setTrash] = useState(false);
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
 
+  const stats = useMemo(() => {
+    let published = 0;
+    let free = 0;
+    let problems = 0;
+    for (const p of packages) {
+      if (p.status === "PUBLISHED") published++;
+      if (p.isFree) free++;
+      if (describePackage(p, byId).problems.length > 0) problems++;
+    }
+    return { published, free, paid: packages.length - free, problems };
+  }, [packages, byId]);
+
   const onDelete = async () => {
     if (!deleting) return;
     setBusy(true);
@@ -60,17 +73,55 @@ export function Packages({
   };
 
   return (
-    <>
+    <div className="space-y-5">
+      <Figures
+        items={[
+          {
+            label: "Total Paket Tryout",
+            value: num(packages.length),
+            note: `${num(stats.published)} aktif tayang`,
+            icon: Layers,
+            hero: true,
+          },
+          {
+            label: "Paket Gratis",
+            value: num(stats.free),
+            note: "terbuka untuk semua peserta",
+            tone: "emerald",
+            icon: Sparkles,
+          },
+          {
+            label: "Paket Premium",
+            value: num(stats.paid),
+            note: "khusus akun berbayar",
+            icon: CheckCircle2,
+          },
+          {
+            label: "Perlu Perhatian",
+            value: num(stats.problems),
+            note: stats.problems > 0 ? "periksa komposisi soal" : "semua paket sehat",
+            tone: stats.problems > 0 ? "crimson" : "emerald",
+            icon: AlertTriangle,
+          },
+        ]}
+      />
+
       <Panel>
         <PanelHeader
-          title={`${packages.length} paket`}
-          desc={isAdmin ? "Hanya paket berstatus Tayang yang dilihat peserta." : "Anda bisa mengubah judul dan deskripsi. Akses, status, dan penghapusan diatur admin."}
+          title={`Daftar Paket (${num(packages.length)})`}
+          desc={
+            isAdmin
+              ? "Hanya paket berstatus Tayang yang tampil di katalog tryout peserta."
+              : "Anda bisa mengubah judul dan deskripsi. Akses, status, dan penghapusan diatur admin."
+          }
           action={
             isAdmin && (
-              <div className="flex gap-2">
-                <Button onClick={() => setTrash(true)}>Terhapus</Button>
-                <Button variant="primary" onClick={() => setEditing("new")}>
-                  <Plus aria-hidden className="size-4" /> Rakit paket SKD
+              <div className="flex items-center gap-2">
+                <Button variant="outline" onClick={() => setTrash(true)}>
+                  Terhapus
+                </Button>
+                <Button variant="dark" onClick={() => setEditing("new")}>
+                  <Plus aria-hidden className="size-3.5" /> Rakit Paket SKD
                 </Button>
               </div>
             )
@@ -79,33 +130,80 @@ export function Packages({
         {packages.length === 0 ? (
           <Empty title="Belum ada paket">Rakit paket pertama dari soal yang sudah tayang.</Empty>
         ) : (
-          <ul className="divide-y divide-line">
+          <ul className="divide-y divide-black/[0.05]">
             {packages.map((p) => {
               const info = describePackage(p, byId);
               return (
-                <li key={p.id} className="flex items-start gap-4 px-5 py-4">
+                <li
+                  key={p.id}
+                  className="flex items-start justify-between gap-4 px-5 py-4.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                >
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <h3 className="text-sm font-semibold text-ink">{p.title}</h3>
-                      <Badge tone={STATUS_TONE[p.status]}>{STATUS_LABEL[p.status]}</Badge>
-                      {p.isFree && <Badge tone="blue">Gratis</Badge>}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-[14.5px] font-semibold tracking-[-0.01em] text-[#0F172A]">{p.title}</h3>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                          p.status === "PUBLISHED"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : p.status === "REVIEW"
+                              ? "bg-amber-50 text-amber-800"
+                              : "bg-[#F4F5F7] text-[#64748B]"
+                        }`}
+                      >
+                        <span
+                          className={`size-1.5 rounded-full ${
+                            p.status === "PUBLISHED"
+                              ? "bg-emerald-500"
+                              : p.status === "REVIEW"
+                                ? "bg-amber-500"
+                                : "bg-[#94A3B8]"
+                          }`}
+                        />
+                        {STATUS_LABEL[p.status]}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                          p.isFree ? "bg-[#FEF2F2] text-[#DC2626]" : "bg-[#F4F5F7] text-[#334155]"
+                        }`}
+                      >
+                        {p.isFree ? "Gratis" : "Premium"}
+                      </span>
                     </div>
-                    <p className="mt-1 max-w-3xl text-[13.5px] text-muted">{p.description}</p>
-                    <p className="mt-1.5 text-[13px] text-slate-600 tabular-nums">
-                      {info.total} soal{info.composition.includes("·") && ` (${info.composition})`} · {p.durationMinutes} menit
-                    </p>
-                    {info.problems.map((t) => (
-                      <p key={t} className="mt-1 flex items-center gap-1.5 text-[13px] text-amber-800">
-                        <AlertTriangle aria-hidden className="size-3.5 shrink-0" /> {t}
-                      </p>
-                    ))}
+                    <p className="mt-1.5 max-w-3xl text-[13px] leading-relaxed text-[#64748B]">{p.description}</p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[12px] text-[#475569] tabular-nums">
+                      <span className="rounded-lg bg-[#F4F5F7] px-2.5 py-1 font-medium text-[#0F172A]">
+                        {info.total} soal
+                      </span>
+                      {info.composition && (
+                        <span className="rounded-lg bg-[#F4F5F7] px-2.5 py-1 text-[#475569]">{info.composition}</span>
+                      )}
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-[#F4F5F7] px-2.5 py-1 text-[#475569]">
+                        <Clock3 aria-hidden className="size-3 text-[#64748B]" /> {p.durationMinutes} menit
+                      </span>
+                    </div>
+                    {info.problems.length > 0 && (
+                      <div className="mt-2.5 space-y-1">
+                        {info.problems.map((t) => (
+                          <p
+                            key={t}
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-1.5 text-[12px] font-medium text-amber-900"
+                          >
+                            <AlertTriangle aria-hidden className="size-3.5 shrink-0 text-amber-600" /> {t}
+                          </p>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  <div className="flex shrink-0 gap-1">
+                  <div className="flex shrink-0 items-center gap-1">
                     <IconButton label={`Edit ${p.title}`} onClick={() => setEditing(p)}>
                       <Pencil />
                     </IconButton>
                     {isAdmin && (
-                      <IconButton label={`Hapus ${p.title}`} className="hover:text-accent" onClick={() => setDeleting(p)}>
+                      <IconButton
+                        label={`Hapus ${p.title}`}
+                        className="hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                        onClick={() => setDeleting(p)}
+                      >
                         <Trash2 />
                       </IconButton>
                     )}
@@ -134,12 +232,12 @@ export function Packages({
       )}
       {deleting && (
         <ConfirmDialog title="Hapus paket ini?" confirmLabel="Hapus paket" danger busy={busy} onConfirm={() => void onDelete()} onClose={() => setDeleting(null)}>
-          <strong className="text-ink">{deleting.title}</strong> hilang dari daftar tryout peserta. Soalnya tetap ada di bank soal dan tidak masuk latihan publik.
+          <strong className="text-[#0F172A]">{deleting.title}</strong> hilang dari daftar tryout peserta. Soalnya tetap ada di bank soal dan tidak masuk latihan publik.
           Paket bisa dipulihkan dari tombol Terhapus.
         </ConfirmDialog>
       )}
       {trash && <Trash kind="PACKAGE" onClose={() => setTrash(false)} onRestored={onRestored} notify={notify} />}
-    </>
+    </div>
   );
 }
 
@@ -227,9 +325,9 @@ function PackageForm({
           </div>
         )}
         {!pkg && (
-          <div className="rounded-2xl border border-line">
+          <div className="overflow-hidden rounded-2xl border border-black/[0.06]">
             <table className="w-full text-[13px] tabular-nums">
-              <thead className="border-b border-line">
+              <thead className="border-b border-black/[0.06] bg-[#F8F9FA]">
                 <tr>
                   <th className={TH}>Kategori</th>
                   <th className={`${TH} !text-right`}>Dibutuhkan</th>
@@ -237,10 +335,10 @@ function PackageForm({
                   <th className={`${TH} !text-right`}>Bisa dirakit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-black/[0.05]">
                 {plan.picks.map((p) => (
                   <tr key={p.category}>
-                    <td className={`${TD} !py-2`}>{p.category}</td>
+                    <td className={`${TD} !py-2 font-medium`}>{p.category}</td>
                     <td className={`${TD} !py-2 text-right`}>{p.need}</td>
                     <td className={`${TD} !py-2 text-right ${p.unused < p.need ? "font-semibold text-amber-800" : ""}`}>{num(p.unused)}</td>
                     <td className={`${TD} !py-2 text-right ${p.available < p.need ? "font-semibold text-amber-800" : ""}`}>{num(p.available)}</td>
@@ -248,7 +346,7 @@ function PackageForm({
                 ))}
               </tbody>
             </table>
-            <p className="border-t border-line px-4 py-2.5 text-[13px] text-muted">
+            <p className="border-t border-black/[0.06] bg-[#F8F9FA] px-4 py-2.5 text-[12.5px] text-[#64748B]">
               {plan.reused === 0
                 ? `${plan.questionIds.length} soal, semuanya belum dipakai paket lain, dengan subtopik tersebar merata.`
                 : `${plan.questionIds.length} soal dengan subtopik tersebar merata. ${plan.reused} di antaranya terpaksa dipakai ulang karena soal yang belum dipakai tidak cukup.`}{" "}

@@ -27,6 +27,9 @@ export async function POST(request: Request) {
     const body = (await request.json().catch(() => null)) as {
       path?: unknown;
       referrer?: unknown;
+      search?: unknown;
+      viewportWidth?: unknown;
+      maxTouchPoints?: unknown;
     } | null;
 
     if (!body || typeof body.path !== "string") {
@@ -40,8 +43,17 @@ export async function POST(request: Request) {
 
     const visitorHash = computeVisitorHash(ip, ua);
     const host = request.headers.get("host")?.split(":")[0] ?? undefined;
-    const referrer = normalizeReferrer(typeof body.referrer === "string" ? body.referrer : null, host);
-    const device = detectDevice(ua);
+    const referrer = normalizeReferrer(
+      typeof body.referrer === "string" ? body.referrer : null,
+      host,
+      typeof body.search === "string" ? body.search : null,
+      ua,
+    );
+    const device = detectDevice(ua, {
+      secChMobile: request.headers.get("sec-ch-ua-mobile"),
+      viewportWidth: typeof body.viewportWidth === "number" ? body.viewportWidth : null,
+      maxTouchPoints: typeof body.maxTouchPoints === "number" ? body.maxTouchPoints : null,
+    });
 
     await recordPageView({
       path: normalizedPath,

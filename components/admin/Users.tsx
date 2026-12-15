@@ -1,10 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Copy, Plus } from "lucide-react";
+import { Check, Copy, Crown, Plus, ShieldCheck, UserCheck, Users, UserX } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
 import { num, tanggal } from "@/lib/format";
 import type { ManagedUser } from "@/lib/tryout/runtime";
+import { Figures } from "./Figures";
 import { JALUR_LABEL, ROLE_LABEL, TIER_LABEL } from "./labels";
 import { Badge, Button, callApi, ConfirmDialog, Dialog, Empty, Field, Input, paginate, Pagination, Panel, SearchInput, Segmented, Select, TD, TH, type Notify } from "./ui";
 
@@ -42,93 +43,193 @@ export function UsersView({
   const { rows, page, pages } = paginate(filtered, pageNo, PAGE_SIZE);
   const selected = users.find((u) => u.id === openId);
   const count = (r: ManagedUser["role"]) => num(users.filter((u) => u.role === r).length);
+  const regularUsers = users.filter((u) => u.role === "USER").length;
+  const paidUsers = users.filter((u) => u.role === "USER" && u.activeTier !== "FREE").length;
+  const staffCount = users.filter((u) => u.role === "ADMIN" || u.role === "EDITOR").length;
+  const suspendedCount = users.filter((u) => u.status === "SUSPENDED").length;
 
   return (
-    <>
+    <div className="space-y-5">
+      <Figures
+        items={[
+          {
+            label: "Total Pengguna",
+            value: num(users.length),
+            note: `${num(regularUsers)} akun peserta`,
+            icon: Users,
+            hero: true,
+            onClick: () => {
+              setRole("ALL");
+              setTier("ALL");
+              setPageNo(1);
+            },
+          },
+          {
+            label: "Akun Berbayar",
+            value: num(paidUsers),
+            note: "paket aktif / intensif",
+            tone: "emerald",
+            icon: Crown,
+            onClick: () => {
+              setRole("USER");
+              setTier("PAID");
+              setPageNo(1);
+            },
+          },
+          {
+            label: "Tim Admin & Editor",
+            value: num(staffCount),
+            note: `${count("ADMIN")} admin · ${count("EDITOR")} editor`,
+            icon: ShieldCheck,
+            onClick: () => {
+              setRole("EDITOR");
+              setTier("ALL");
+              setPageNo(1);
+            },
+          },
+          {
+            label: "Status Akun",
+            value: num(suspendedCount),
+            note: suspendedCount > 0 ? "akun dinonaktifkan" : "semua akun aktif",
+            tone: suspendedCount > 0 ? "crimson" : "emerald",
+            icon: suspendedCount > 0 ? UserX : UserCheck,
+          },
+        ]}
+      />
+
       <Panel>
-        <div className="flex flex-wrap items-center gap-3 border-b border-line p-4">
-          <Segmented
-            label="Peran"
-            value={role}
-            onChange={(v) => {
-              setRole(v);
-              setPageNo(1);
-            }}
-            options={[
-              { value: "ALL" as const, label: `Semua ${num(users.length)}` },
-              { value: "USER" as const, label: `Peserta ${count("USER")}` },
-              { value: "EDITOR" as const, label: `Editor ${count("EDITOR")}` },
-              { value: "ADMIN" as const, label: `Admin ${count("ADMIN")}` },
-            ]}
-          />
-          <SearchInput
-            value={search}
-            onChange={(v) => {
-              setSearch(v);
-              setPageNo(1);
-            }}
-            placeholder="Cari nama, email, atau instansi"
-            className="min-w-56 flex-1"
-          />
-          <Select
-            aria-label="Paket"
-            value={tier}
-            onChange={(e) => {
-              setTier(e.target.value as typeof tier);
-              setPageNo(1);
-            }}
-            className="!w-40"
-          >
-            <option value="ALL">Semua paket</option>
-            <option value="PAID">Semua berbayar</option>
-            {Object.entries(TIER_LABEL).map(([v, l]) => (
-              <option key={v} value={v}>
-                {l}
-              </option>
-            ))}
-          </Select>
-          <Button variant="primary" onClick={() => setCreating(true)}>
-            <Plus aria-hidden className="size-4" /> Tambah pengguna
-          </Button>
+        <div className="space-y-3.5 border-b border-black/[0.05] p-5 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Segmented
+              label="Peran"
+              value={role}
+              onChange={(v) => {
+                setRole(v);
+                setPageNo(1);
+              }}
+              options={[
+                { value: "ALL" as const, label: `Semua ${num(users.length)}` },
+                { value: "USER" as const, label: `Peserta ${count("USER")}` },
+                { value: "EDITOR" as const, label: `Editor ${count("EDITOR")}` },
+                { value: "ADMIN" as const, label: `Admin ${count("ADMIN")}` },
+              ]}
+            />
+            <Button variant="dark" onClick={() => setCreating(true)}>
+              <Plus aria-hidden className="size-3.5" /> Tambah Pengguna
+            </Button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <SearchInput
+              value={search}
+              onChange={(v) => {
+                setSearch(v);
+                setPageNo(1);
+              }}
+              placeholder="Cari nama, email, atau target instansi..."
+              className="min-w-60 flex-1"
+            />
+            <Select
+              aria-label="Paket"
+              value={tier}
+              onChange={(e) => {
+                setTier(e.target.value as typeof tier);
+                setPageNo(1);
+              }}
+              className="sm:!w-48"
+            >
+              <option value="ALL">Semua paket</option>
+              <option value="PAID">Semua berbayar</option>
+              {Object.entries(TIER_LABEL).map(([v, l]) => (
+                <option key={v} value={v}>
+                  {l}
+                </option>
+              ))}
+            </Select>
+          </div>
         </div>
+
         {rows.length === 0 ? (
           <Empty title="Tidak ada pengguna yang cocok" />
         ) : (
           <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[760px] text-[13.5px]">
-              <thead className="border-b border-line bg-surface">
+            <table className="w-full min-w-[840px] table-fixed text-[13px]">
+              <colgroup>
+                <col className="w-[34%]" />
+                <col className="w-[13%]" />
+                <col className="w-[18%]" />
+                <col className="w-[12%]" />
+                <col className="w-[14%]" />
+                <col className="w-[9%]" />
+              </colgroup>
+              <thead className="border-b border-black/[0.05] bg-[#F8F9FA]">
                 <tr>
-                  <th className={TH}>Pengguna</th>
-                  <th className={TH}>Peran</th>
-                  <th className={TH}>Paket</th>
-                  <th className={`${TH} !text-right`}>Tryout</th>
-                  <th className={TH}>Terdaftar</th>
-                  <th className={TH}>
+                  <th className={`${TH} !pl-6`}>Pengguna</th>
+                  <th className={`${TH} !px-4`}>Peran</th>
+                  <th className={`${TH} !px-4`}>Paket</th>
+                  <th className={`${TH} !px-4 !text-center`}>Tryout</th>
+                  <th className={`${TH} !px-5`}>Terdaftar</th>
+                  <th className={`${TH} !pr-6 !text-right`}>
                     <span className="sr-only">Aksi</span>
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-line">
+              <tbody className="divide-y divide-black/[0.05]">
                 {rows.map((u) => (
-                  <tr key={u.id} className="hover:bg-surface">
-                    <td className={TD}>
+                  <tr key={u.id} className="group transition-colors hover:bg-[#F8F9FA]">
+                    <td className={`${TD} !py-3.5 !pl-6`}>
                       <div className="flex items-center gap-3">
-                        <UserAvatar name={u.name} avatarUrl={u.avatarUrl} size="sm" tone="soft" className="size-8" />
+                        <UserAvatar name={u.name} avatarUrl={u.avatarUrl} size="sm" />
                         <div className="min-w-0">
-                          <p className="flex items-center gap-2 text-ink">
-                            {u.name}
-                            {u.status === "SUSPENDED" && <Badge tone="red">Dinonaktifkan</Badge>}
+                          <p className="flex items-center gap-2 font-semibold text-[#0F172A]">
+                            <span className="truncate">{u.name}</span>
+                            {u.status === "SUSPENDED" && <Badge tone="red">Nonaktif</Badge>}
                           </p>
-                          <p className="text-xs text-muted">{u.email}</p>
+                          <p className="mt-0.5 truncate text-[11.5px] text-[#64748B]">{u.email}</p>
                         </div>
                       </div>
                     </td>
-                    <td className={`${TD} text-ink`}>{ROLE_LABEL[u.role]}</td>
-                    <td className={`${TD} ${u.activeTier === "FREE" ? "text-muted" : "text-ink"}`}>{TIER_LABEL[u.activeTier]}</td>
-                    <td className={`${TD} text-right text-ink tabular-nums`}>{num(u.attemptsCount)}</td>
-                    <td className={`${TD} whitespace-nowrap text-muted`}>{tanggal(u.createdAt)}</td>
-                    <td className={`${TD} text-right`}>
-                      <Button size="sm" aria-label={`Kelola ${u.name}`} onClick={() => setOpenId(u.id)}>
+                    <td className={`${TD} !px-4 !py-3.5`}>
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                          u.role === "ADMIN"
+                            ? "bg-[#0F172A] text-white"
+                            : u.role === "EDITOR"
+                              ? "bg-[#FEF2F2] text-[#DC2626]"
+                              : "bg-[#F4F5F7] text-[#475569]"
+                        }`}
+                      >
+                        {ROLE_LABEL[u.role]}
+                      </span>
+                    </td>
+                    <td className={`${TD} !px-4 !py-3.5`}>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11.5px] font-medium ${
+                          u.activeTier === "FREE"
+                            ? "bg-[#F4F5F7] text-[#64748B]"
+                            : "bg-emerald-50 text-emerald-700"
+                        }`}
+                      >
+                        <span
+                          className={`size-1.5 rounded-full ${u.activeTier === "FREE" ? "bg-[#94A3B8]" : "bg-emerald-500"}`}
+                        />
+                        {TIER_LABEL[u.activeTier]}
+                      </span>
+                    </td>
+                    <td className={`${TD} !px-4 !py-3.5 text-center tabular-nums`}>
+                      <span
+                        className={`inline-flex min-w-10 items-center justify-center rounded-lg px-2.5 py-1 text-[12px] font-semibold ${
+                          u.attemptsCount > 0 ? "bg-[#F4F5F7] text-[#0F172A]" : "text-[#94A3B8]"
+                        }`}
+                      >
+                        {num(u.attemptsCount)}×
+                      </span>
+                    </td>
+                    <td className={`${TD} !px-5 !py-3.5 whitespace-nowrap text-[12.5px] text-[#64748B] tabular-nums`}>
+                      {tanggal(u.createdAt)}
+                    </td>
+                    <td className={`${TD} !py-3.5 !pr-6 text-right`}>
+                      <Button size="sm" variant="outline" aria-label={`Kelola ${u.name}`} onClick={() => setOpenId(u.id)}>
                         Kelola
                       </Button>
                     </td>
@@ -171,7 +272,7 @@ export function UsersView({
         />
       )}
       {credential && <CredentialDialog credential={credential} onClose={() => setCredential(null)} />}
-    </>
+    </div>
   );
 }
 

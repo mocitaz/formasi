@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+const SESSION_SOURCE_KEY = "pcpns_landing_search";
+
 export function PageViewTracker() {
   const pathname = usePathname();
   const lastSentRef = useRef<{ path: string; ts: number } | null>(null);
@@ -18,9 +20,25 @@ export function PageViewTracker() {
     }
     lastSentRef.current = { path: pathname, ts: now };
 
+    let search = "";
+    try {
+      const currentSearch = window.location.search || "";
+      if (/(utm_source|fbclid|gclid|ttclid|igshid|ref=|src=)/i.test(currentSearch)) {
+        search = currentSearch;
+        window.sessionStorage.setItem(SESSION_SOURCE_KEY, currentSearch);
+      } else {
+        search = window.sessionStorage.getItem(SESSION_SOURCE_KEY) || "";
+      }
+    } catch {
+      /* abaikan bila sessionStorage diblokir */
+    }
+
     const payload = JSON.stringify({
       path: pathname,
       referrer: typeof document !== "undefined" ? document.referrer || "" : "",
+      search,
+      viewportWidth: typeof window !== "undefined" ? window.innerWidth : undefined,
+      maxTouchPoints: typeof navigator !== "undefined" ? navigator.maxTouchPoints : undefined,
     });
 
     try {

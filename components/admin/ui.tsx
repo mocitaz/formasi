@@ -29,16 +29,16 @@ export async function callApi<T = Record<string, unknown>>(
 }
 
 const BUTTON = {
-  primary: "bg-[#DC2626] text-white hover:bg-[#B91C1C]",
-  dark: "bg-[#0F172A] text-white hover:bg-[#1E293B]",
-  outline: "bg-[#F3F5F9] text-[#0F172A] hover:bg-[#E7EBF3]",
-  ghost: "text-[#475569] hover:bg-[#F3F5F9] hover:text-[#0F172A]",
-  danger: "bg-red-50 text-[#DC2626] hover:bg-red-100",
+  primary: "bg-[#DC2626] text-white shadow-[0_6px_16px_-8px_rgba(220,38,38,0.55)] hover:bg-[#B91C1C]",
+  dark: "bg-[#0F172A] text-white shadow-[0_6px_16px_-8px_rgba(15,23,42,0.45)] hover:bg-[#1E293B]",
+  outline: "border border-black/[0.08] bg-white text-[#0F172A] shadow-[0_2px_6px_-4px_rgba(15,23,42,0.08)] hover:bg-[#F5F6F8]",
+  ghost: "text-[#475569] hover:bg-[#F4F5F7] hover:text-[#0F172A]",
+  danger: "bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEE2E2]",
 } as const;
 
 export function buttonClass(variant: keyof typeof BUTTON = "outline", size: "sm" | "md" = "md"): string {
-  return `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-    size === "sm" ? "h-8 px-3.5 text-[12px]" : "h-9 px-4 text-[12.5px]"
+  return `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl font-medium whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
+    size === "sm" ? "h-7.5 px-2.5 text-[11.5px]" : "h-8.5 px-3.5 text-[12px]"
   } ${BUTTON[variant]}`;
 }
 
@@ -58,33 +58,39 @@ export function IconButton({ label, className = "", ...props }: React.ButtonHTML
       aria-label={label}
       title={label}
       {...props}
-      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full text-[#64748B] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A] disabled:cursor-not-allowed disabled:opacity-40 [&>svg]:size-4 ${className}`}
+      className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl text-[#64748B] transition-colors hover:bg-[#F4F5F7] hover:text-[#0F172A] disabled:cursor-not-allowed disabled:opacity-40 [&>svg]:size-4 ${className}`}
     />
   );
 }
 
 const TONE: Record<Tone, string> = {
-  neutral: "bg-[#F3F5F9] text-[#475569]",
+  neutral: "bg-[#F4F5F7] text-[#475569]",
   green: "bg-emerald-50 text-emerald-700",
   amber: "bg-amber-50 text-amber-800",
-  red: "bg-red-50 text-[#DC2626]",
-  blue: "bg-[#EAEFF6] text-[#0F172A]",
+  red: "bg-[#FEF2F2] text-[#DC2626]",
+  blue: "bg-[#F1F5F9] text-[#0F172A]",
 };
 
 export function Badge({ tone = "neutral", children }: { tone?: Tone; children: React.ReactNode }) {
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap ${TONE[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap ${TONE[tone]}`}>{children}</span>;
 }
 
 export function Panel({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <section className={`min-w-0 overflow-clip rounded-[20px] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] ${className}`}>{children}</section>;
+  return (
+    <section
+      className={`min-w-0 overflow-clip rounded-[20px] border border-black/[0.05] bg-white shadow-[0_6px_20px_-16px_rgba(15,23,42,0.12)] ${className}`}
+    >
+      {children}
+    </section>
+  );
 }
 
 export function PanelHeader({ title, desc, action }: { title: React.ReactNode; desc?: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-5 py-3">
+    <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black/[0.05] px-5 py-3">
       <div className="min-w-0">
-        <h2 className="text-[15px] font-semibold text-ink">{title}</h2>
-        {desc && <p className="mt-0.5 text-[13px] text-muted">{desc}</p>}
+        <h2 className="text-[14.5px] font-semibold tracking-[-0.015em] text-[#0F172A]">{title}</h2>
+        {desc && <p className="mt-0.5 text-[12px] text-[#64748B]">{desc}</p>}
       </div>
       {action}
     </div>
@@ -101,14 +107,14 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
 }
 
 const CONTROL =
-  "w-full rounded-xl bg-[#F3F5F9] text-[13px] text-[#0F172A] placeholder:text-[#64748B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/40 disabled:text-[#64748B] disabled:opacity-70";
+  "w-full rounded-xl border border-black/[0.07] bg-[#F8F9FA] text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] transition-colors focus:border-[#0F172A]/25 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10 disabled:text-[#64748B] disabled:opacity-60";
 
 export function Input({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`${CONTROL} h-10 px-3.5 ${className}`} />;
+  return <input {...props} className={`${CONTROL} h-9 px-3 ${className}`} />;
 }
 
 export function Select({ className = "", ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select {...props} className={`${CONTROL} h-10 px-3 ${className}`} />;
+  return <select {...props} className={`${CONTROL} h-9 px-3 ${className}`} />;
 }
 
 export function Textarea({ className = "", ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -136,7 +142,7 @@ export function SearchInput({ value, onChange, placeholder, className = "" }: { 
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className={`${CONTROL} h-10 !rounded-full pl-10 pr-4`}
+        className={`${CONTROL} h-9 !rounded-full pl-9 pr-3.5`}
       />
     </div>
   );
@@ -156,7 +162,7 @@ export function Segmented<T extends string>({
   disabled?: boolean;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-[#F3F5F9] p-1">
+    <div role="group" aria-label={label} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#F4F5F7] p-1">
       {options.map((o) => (
         <button
           key={o.value}
@@ -164,8 +170,10 @@ export function Segmented<T extends string>({
           disabled={disabled}
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`h-8 shrink-0 rounded-full px-3.5 text-[12.5px] font-medium whitespace-nowrap tabular-nums transition-colors ${
-            value === o.value ? "bg-[#DC2626] text-white" : "text-[#475569] hover:text-[#0F172A]"
+          className={`h-7.5 shrink-0 rounded-full px-3 text-[11.5px] font-medium whitespace-nowrap tabular-nums transition-all ${
+            value === o.value
+              ? "bg-[#0F172A] text-white shadow-xs"
+              : "text-[#64748B] hover:text-[#0F172A]"
           }`}
         >
           {o.label}

@@ -153,6 +153,8 @@ export async function checkRateLimitAsync(
  * terdekat; elemen pertama bisa dipalsukan pengirim sehingga tidak dipakai.
  */
 export function clientIp(req: Request): string {
+  const cf = req.headers.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
   const real = req.headers.get("x-real-ip")?.trim();
   if (real) return real;
   return req.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";

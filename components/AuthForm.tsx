@@ -180,7 +180,10 @@ export function AuthForm({
         return;
       }
       invalidateShortlistAuth();
-      router.push(nextPath);
+      const role = data.user?.role;
+      const isStaff = role === "ADMIN" || role === "EDITOR";
+      const target = !sp.get("next") && isStaff ? "/admin" : nextPath;
+      router.push(target);
       router.refresh();
     } catch {
       setError("Gagal terhubung ke server. Periksa koneksi internetmu.");

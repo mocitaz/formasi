@@ -1,15 +1,17 @@
 "use client";
 
-import { useMemo, useState, useRef } from "react";
+import { useCallback, useMemo, useState, useRef } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
+  Activity,
   BookOpen,
   ChartNoAxesColumn,
   CircleAlert,
   CircleCheck,
   ClipboardCheck,
   CreditCard,
+  Database,
   ExternalLink,
   Flag,
   History,
@@ -17,7 +19,9 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquareText,
   Receipt,
+  Search,
   Tag,
   TrendingUp,
   Users,
@@ -38,6 +42,8 @@ import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
 import { Analytics } from "./Analytics";
 import { AuditLog } from "./AuditLog";
 import { BulkImport } from "./BulkImport";
+import { ChatInsights } from "./ChatInsights";
+import { FormasiRadar } from "./FormasiRadar";
 import { ItemAnalysis } from "./ItemAnalysis";
 import { ROLE_LABEL } from "./labels";
 import { Orders } from "./Orders";
@@ -49,6 +55,8 @@ import { QuestionEditor } from "./QuestionEditor";
 import { EMPTY_FILTER, filterQuestions, QuestionList, type QuestionFilter } from "./QuestionList";
 import { Reports, type QuestionReport } from "./Reports";
 import { returnedItems, Review, reviewQueue } from "./Review";
+import { SeoMonitor } from "./SeoMonitor";
+import { TryoutMonitor } from "./TryoutMonitor";
 import { ADMIN_ONLY, resolveTab, TAB_SLUG, type TabId } from "./tabs";
 import { callApi, ConfirmDialog, IconButton, type Notify } from "./ui";
 import { UsersView } from "./Users";
@@ -85,6 +93,7 @@ const NAV: { heading: string | null; items: { id: TabId; label: string; icon: ty
       { id: "questions", label: "Bank soal", icon: BookOpen },
       { id: "review", label: "Tinjauan", icon: ClipboardCheck },
       { id: "packages", label: "Paket tryout", icon: Layers },
+      { id: "sessions", label: "Pantau tryout", icon: Activity },
       { id: "quality", label: "Laporan soal", icon: Flag },
       { id: "analysis", label: "Analisis soal", icon: ChartNoAxesColumn },
     ],
@@ -102,6 +111,9 @@ const NAV: { heading: string | null; items: { id: TabId; label: string; icon: ty
     items: [
       { id: "users", label: "Pengguna", icon: Users },
       { id: "analytics", label: "Pengunjung", icon: TrendingUp },
+      { id: "seo", label: "Pantau SEO", icon: Search },
+      { id: "formasiRadar", label: "Radar formasi", icon: Database },
+      { id: "chatInsights", label: "Insight AI Chat", icon: MessageSquareText },
       { id: "audit", label: "Riwayat tindakan", icon: History },
     ],
   },
@@ -115,11 +127,15 @@ const DESC: Record<TabId, string> = {
   packages: "Susunan tryout yang dikerjakan peserta.",
   quality: "Soal yang dilaporkan peserta.",
   analysis: "Soal yang hasil pengerjaannya janggal.",
+  sessions: "Pantau peserta yang sedang ujian, hasil selesai, nilai, waktu pengerjaan, dan rincian soal salah.",
   orders: "Pembayaran dan akses paket peserta.",
   pricing: "Harga, masa aktif, dan metode bayar di checkout.",
   promo: "Voucher dan pengumuman di dashboard peserta.",
   users: "Akun peserta dan staf.",
   analytics: "Kunjungan ke situs.",
+  seo: "Kesehatan indeks, sitemap, SERP preview, trafik organik, dan Google Search Console.",
+  formasiRadar: "Status sinkronisasi dataset BKN, kelengkapan surat edaran instansi, dan pembaruan formasi.",
+  chatInsights: "Pertanyaan peserta ke asisten AI Zoey untuk riset konten viral & artikel SEO.",
   audit: "Siapa mengubah apa, dan kapan.",
 };
 
@@ -151,11 +167,11 @@ export function AdminPanel(props: Props) {
   const [toast, setToast] = useState<{ message: string; tone: "ok" | "error" } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const notify: Notify = (message, tone = "ok") => {
+  const notify: Notify = useCallback((message, tone = "ok") => {
     clearTimeout(toastTimer.current);
     setToast({ message, tone });
     toastTimer.current = setTimeout(() => setToast(null), tone === "error" ? 8000 : 4000);
-  };
+  }, []);
 
   // pushState langsung: data sudah ada di browser, jadi pindah menu tidak perlu meminta halaman lagi ke server
   const navigate = (next: TabId, id?: string, replace = false) => {
@@ -216,18 +232,35 @@ export function AdminPanel(props: Props) {
   };
 
   const rail = (
-    <div className="flex h-full flex-col">
-      <div className="flex h-14 shrink-0 items-center gap-2.5 px-5">
-        <Logo size="sm" />
-        <span className="text-[13px] text-muted">{ROLE_LABEL[currentUser.role]}</span>
+    <div className="flex h-full flex-col bg-white px-3.5 py-4">
+      <div className="flex h-9 shrink-0 items-center justify-between px-1">
+        <div className="flex items-center gap-2">
+          <Logo size="sm" />
+          <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 text-[10px] font-semibold text-[#475569]">
+            {ROLE_LABEL[currentUser.role]}
+          </span>
+        </div>
+        <Link
+          href="/"
+          target="_blank"
+          title="Lihat situs publik"
+          className="inline-flex size-7.5 items-center justify-center rounded-lg bg-[#F4F5F7] text-[#64748B] transition-colors hover:bg-[#EAECEF] hover:text-[#0F172A]"
+        >
+          <ExternalLink aria-hidden className="size-3.5" />
+        </Link>
       </div>
-      <nav aria-label="Menu admin" className="flex-1 space-y-5 overflow-y-auto px-3 py-3">
+
+      <nav aria-label="Menu admin" className="mt-4 flex-1 space-y-3.5 overflow-y-auto pr-0.5">
         {NAV.map((g) => {
           const items = g.items.filter((i) => isAdmin || !ADMIN_ONLY.includes(i.id));
           if (items.length === 0) return null;
           return (
-            <div key={g.heading ?? "utama"}>
-              {g.heading && <p className="mb-1 px-3 text-[11.5px] font-medium text-[#64748B]">{g.heading}</p>}
+            <div key={g.heading ?? "utama"} className="space-y-0.5">
+              {g.heading && (
+                <p className="px-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">
+                  {g.heading}
+                </p>
+              )}
               <ul className="space-y-0.5">
                 {items.map(({ id, label, icon: Icon }) => {
                   const active = tab === id;
@@ -237,14 +270,20 @@ export function AdminPanel(props: Props) {
                         type="button"
                         aria-current={active ? "page" : undefined}
                         onClick={() => navigate(id)}
-                        className={`flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-left text-[13px] transition-all ${
-                          active ? "bg-[#DC2626] font-medium text-white shadow-[0_4px_12px_rgba(220,38,38,0.18)]" : "text-[#475569] hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+                        className={`flex h-8.5 w-full items-center gap-2.5 rounded-xl px-2.5 text-left text-[12.5px] transition-all ${
+                          active
+                            ? "bg-[#0F172A] font-medium text-white shadow-[0_6px_14px_-10px_rgba(15,23,42,0.5)]"
+                            : "font-medium text-[#475569] hover:bg-[#F4F5F7] hover:text-[#0F172A]"
                         }`}
                       >
-                        <Icon aria-hidden className="size-4 shrink-0" />
+                        <Icon aria-hidden className="size-3.5 shrink-0" />
                         <span className="flex-1 truncate">{label}</span>
                         {Boolean(waiting[id]) && (
-                          <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${active ? "bg-white/20 text-white" : "bg-[#FEE2E2] text-[#DC2626]"}`}>
+                          <span
+                            className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
+                              active ? "bg-white/15 text-white" : "bg-[#FEF2F2] text-[#DC2626]"
+                            }`}
+                          >
                             {num(waiting[id])}
                             <span className="sr-only"> menunggu</span>
                           </span>
@@ -258,28 +297,35 @@ export function AdminPanel(props: Props) {
           );
         })}
       </nav>
-      <div className="shrink-0 border-t border-line p-3">
-        {mode === "local_preview" && <p className="mb-2 rounded-2xl bg-amber-50 px-3 py-2 text-xs text-amber-950">Mode lokal, data tidak masuk ke produksi.</p>}
-        <Link href="/" target="_blank" className="flex h-9 items-center gap-2.5 rounded-full px-3 text-[13px] text-[#475569] hover:bg-[#F3F5F9] hover:text-[#0F172A]">
-          <ExternalLink aria-hidden className="size-4" /> Lihat situs
-        </Link>
-        <div className="mt-1 flex items-center gap-2.5 rounded-2xl bg-[#F6F7FA] py-1.5 pr-1 pl-2.5">
-          <UserAvatar name={currentUser.name} avatarUrl={currentUser.avatarUrl} size="sm" tone="soft" />
+
+      <div className="mt-3 shrink-0 border-t border-black/[0.06] pt-3">
+        {mode === "local_preview" && (
+          <p className="mb-2 rounded-xl bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-900">
+            Mode lokal · data tidak ke produksi
+          </p>
+        )}
+        <button
+          type="button"
+          onClick={() => setLoggingOut("ask")}
+          title="Klik untuk keluar dari akun"
+          className="group flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-[#F4F5F7]"
+        >
+          <UserAvatar name={currentUser.name} avatarUrl={currentUser.avatarUrl} size="sm" />
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-[13px] font-medium text-ink">{currentUser.name}</p>
-            <p className="truncate text-xs text-muted">{currentUser.email}</p>
+            <p className="truncate text-[12px] font-semibold text-[#0F172A]">{currentUser.name}</p>
+            <p className="truncate text-[10.5px] text-[#64748B]">{currentUser.email}</p>
           </div>
-          <IconButton label="Keluar" onClick={() => setLoggingOut("ask")}>
-            <LogOut />
-          </IconButton>
-        </div>
+          <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-[#94A3B8] transition-colors group-hover:bg-white group-hover:text-[#DC2626]">
+            <LogOut aria-hidden className="size-3.5" />
+          </span>
+        </button>
       </div>
     </div>
   );
 
   return (
-    <div className="flex min-h-dvh bg-[#F3F5F9] text-[#0F172A] [--color-line:#EDF0F5]">
-      <aside className="sticky top-0 hidden h-dvh w-[252px] shrink-0 border-r border-black/[0.04] bg-white lg:block">{rail}</aside>
+    <div className="flex min-h-dvh bg-[#F5F6F8] text-[#0F172A] [--color-line:#EDF0F5]">
+      <aside className="sticky top-0 hidden h-dvh w-[238px] shrink-0 border-r border-black/[0.04] bg-white lg:block">{rail}</aside>
 
       {menuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" onKeyDown={(e) => e.key === "Escape" && setMenuOpen(false)}>
@@ -294,7 +340,7 @@ export function AdminPanel(props: Props) {
       )}
 
       <div className="min-w-0 flex-1">
-        <div className="mx-auto w-full max-w-[1220px] px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1260px] px-4 pb-14 sm:px-6 lg:px-7">
           {questionId && (editing || questionId === "baru") ? (
             <QuestionEditor
               // Usulan yang baru terkirim menjadi titik awal editor, jadi formulirnya dibuka ulang
@@ -318,19 +364,56 @@ export function AdminPanel(props: Props) {
             />
           ) : (
             <>
-              <header className="flex items-start gap-3 px-1 pt-5 pb-4">
-                <button
-                  type="button"
-                  onClick={() => setMenuOpen(true)}
-                  aria-label="Buka menu"
-                  className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0F172A] shadow-[0_1px_5px_rgba(15,23,42,0.05)] lg:hidden"
-                >
-                  <Menu className="size-4" />
-                </button>
-                <div>
-                  <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-[#0F172A] sm:text-[24px]">{LABEL[tab]}</h1>
-                  <p className="mt-0.5 text-[13px] text-[#64748B]">{DESC[tab]}</p>
+              <header className="flex flex-wrap items-center justify-between gap-3 px-0.5 pt-4.5 pb-4">
+                <div className="flex items-start gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setMenuOpen(true)}
+                    aria-label="Buka menu"
+                    className="mt-0.5 inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F172A] shadow-[0_4px_14px_-10px_rgba(15,23,42,0.18)] lg:hidden"
+                  >
+                    <Menu className="size-4" />
+                  </button>
+                  <div>
+                    {tab === "overview" ? (
+                      <>
+                        <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#0F172A] sm:text-[22px]">
+                          Halo, {currentUser.name.split(" ")[0]}
+                        </h1>
+                        <p className="mt-0.5 text-[12.5px] text-[#64748B]">
+                          {isAdmin
+                            ? "Pantau performa operasional, transaksi, dan bank soal Portal CPNS."
+                            : "Kelola bank soal, tinjauan revisi, dan kualitas paket tryout."}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <h1 className="text-[19px] font-semibold tracking-[-0.025em] text-[#0F172A] sm:text-[21px]">
+                          {LABEL[tab]}
+                        </h1>
+                        <p className="mt-0.5 text-[12.5px] text-[#64748B]">{DESC[tab]}</p>
+                      </>
+                    )}
+                  </div>
                 </div>
+                {tab === "overview" && (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setImporting(true)}
+                      className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-black/[0.08] bg-white px-3 text-[12px] font-medium text-[#0F172A] shadow-[0_2px_8px_-6px_rgba(15,23,42,0.12)] transition-colors hover:bg-[#F8F9FA]"
+                    >
+                      Impor Soal
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openQuestion("baru")}
+                      className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-medium text-white shadow-[0_8px_18px_-10px_rgba(15,23,42,0.5)] transition-colors hover:bg-[#1E293B]"
+                    >
+                      + Tulis Soal
+                    </button>
+                  </div>
+                )}
               </header>
               <div>
                 {questionId && <p className="mb-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950">Soal {questionId} tidak ada lagi di bank soal.</p>}
@@ -397,6 +480,7 @@ export function AdminPanel(props: Props) {
                   />
                 )}
                 {tab === "analysis" && <ItemAnalysis initial={props.initialAnalysis} questions={questions} onOpenQuestion={openQuestion} />}
+                {tab === "sessions" && <TryoutMonitor notify={notify} />}
                 {tab === "orders" && orderTotals && (
                   <Orders
                     orders={orders}
@@ -423,6 +507,9 @@ export function AdminPanel(props: Props) {
                 {tab === "promo" && announcement && <Promo vouchers={vouchers} announcement={announcement} onVouchers={setVouchers} onAnnouncement={setAnnouncement} notify={notify} />}
                 {tab === "users" && <UsersView users={users} currentUserId={currentUser.id} onChange={setUsers} notify={notify} />}
                 {tab === "analytics" && props.initialAnalytics && <Analytics initial={props.initialAnalytics} notify={notify} />}
+                {tab === "seo" && <SeoMonitor notify={notify} />}
+                {tab === "formasiRadar" && <FormasiRadar notify={notify} />}
+                {tab === "chatInsights" && <ChatInsights notify={notify} />}
                 {tab === "audit" && <AuditLog initial={props.initialAuditLogs} />}
               </div>
             </>

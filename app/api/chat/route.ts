@@ -4,6 +4,7 @@ import pelamarData from "@/data/pelamar.json";
 import { INSTANSI_EDARAN_LIST, TIMELINE_META, TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
 import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
+import { recordChatInsight } from "@/lib/chat/insights";
 import { getDataset } from "@/lib/data";
 import { gajiRange, num, usiaRange } from "@/lib/format";
 import { cekKesiapan, JAWABAN_KOSONG, ringkasKesiapan, syaratFormasi } from "@/lib/kesiapan";
@@ -896,6 +897,12 @@ export async function POST(req: Request) {
             }),
           });
           emit("done", { model: activeModel });
+          void recordChatInsight({
+            question: lastUserText,
+            pathname: parsed.data.pathname,
+            toolsUsed: [...toolsCalled],
+            success: emittedAnyText,
+          });
           controller.close();
           return;
         }

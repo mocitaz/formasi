@@ -1,15 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Eye, Image as ImageIcon, Plus, Trash2, Upload } from "lucide-react";
+import { BookOpen, CheckCircle2, Clock3, Eye, Image as ImageIcon, Plus, Sparkles, Trash2, Upload } from "lucide-react";
 import { QuestionContent } from "@/components/QuestionContent";
 import { num } from "@/lib/format";
 import { isLive } from "@/lib/tryout/roles";
 import { SUBTOPICS_BY_CATEGORY, type BankQuestion, type ContentStatus, type Difficulty, type QuestionCategory, type TryoutPackage } from "@/lib/tryout/taxonomy";
-import { CATEGORIES, DIFFICULTY_LABEL, STATUS_LABEL, STATUS_TONE } from "./labels";
+import { Figures } from "./Figures";
+import { CATEGORIES, DIFFICULTY_LABEL, STATUS_LABEL } from "./labels";
 import { Trash } from "./History";
 import { QuestionPreview } from "./QuestionPreview";
-import { Badge, Button, callApi, ConfirmDialog, Dialog, Empty, IconButton, paginate, Pagination, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
+import { Button, callApi, ConfirmDialog, Dialog, Empty, IconButton, paginate, Pagination, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
 
 export type QuestionFilter = {
   category: "ALL" | QuestionCategory;
@@ -69,14 +70,26 @@ export function QuestionList({
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
-    for (const q of questions) c[q.category] = (c[q.category] ?? 0) + 1;
-    return c;
+    let published = 0;
+    let draft = 0;
+    let review = 0;
+    let practice = 0;
+    for (const q of questions) {
+      c[q.category] = (c[q.category] ?? 0) + 1;
+      if (q.status === "PUBLISHED") published++;
+      else if (q.status === "DRAFT") draft++;
+      else if (q.status === "REVIEW") review++;
+      if (q.practice) practice++;
+    }
+    return { byCat: c, published, draft, review, practice };
   }, [questions]);
+
   const filtered = useMemo(() => filterQuestions(questions, filter), [questions, filter]);
   const { rows, page, pages } = paginate(filtered, filter.page, PAGE_SIZE);
   const set = (patch: Partial<QuestionFilter>) => onFilter({ ...filter, page: 1, ...patch });
   const isFiltered = filter.category !== "ALL" || filter.subTopic || filter.difficulty || filter.status || filter.practice || filter.search;
   const usedIn = deleting ? packages.filter((p) => p.questionIds.includes(deleting.id)) : [];
+  const pubPct = questions.length > 0 ? Math.round((counts.published / questions.length) * 100) : 0;
 
   const onDelete = async () => {
     if (!deleting) return;
@@ -90,9 +103,47 @@ export function QuestionList({
   };
 
   return (
-    <>
+    <div className="space-y-5">
+      {/* Row 1: Bento KPI Summary */}
+      <Figures
+        items={[
+          {
+            label: "Total Bank Soal",
+            value: num(questions.length),
+            note: `${pubPct}% sudah tayang`,
+            icon: BookOpen,
+            hero: true,
+            onClick: () => onFilter(EMPTY_FILTER),
+          },
+          {
+            label: "Soal Tayang",
+            value: num(counts.published),
+            note: "aktif di simulasi",
+            tone: "emerald",
+            icon: CheckCircle2,
+            onClick: () => set({ status: "PUBLISHED" }),
+          },
+          {
+            label: "Draf & Tinjauan",
+            value: num(counts.draft + counts.review),
+            note: `${num(counts.draft)} draf · ${num(counts.review)} tinjauan`,
+            tone: counts.review > 0 ? "crimson" : "neutral",
+            icon: Clock3,
+            onClick: () => set({ status: counts.review > 0 ? "REVIEW" : "DRAFT" }),
+          },
+          {
+            label: "Latihan Publik",
+            value: num(counts.practice),
+            note: "tampil di /latihan",
+            icon: Sparkles,
+            onClick: () => set({ practice: "YES" }),
+          },
+        ]}
+      />
+
+      {/* Row 2: Filterable Modern Question Table */}
       <Panel>
-        <div className="space-y-3 border-b border-line p-4">
+        <div className="space-y-3.5 border-b border-black/[0.05] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Segmented
               label="Kategori soal"
@@ -100,32 +151,47 @@ export function QuestionList({
               onChange={(category) => set({ category, subTopic: "" })}
               options={[
                 { value: "ALL" as const, label: `Semua ${num(questions.length)}` },
-                ...CATEGORIES.map((c) => ({ value: c, label: `${c} ${num(counts[c] ?? 0)}` })),
+                ...CATEGORIES.map((c) => ({ value: c, label: `${c} ${num(counts.byCat[c] ?? 0)}` })),
               ]}
             />
-            <div className="flex gap-2">
-              {isAdmin && <Button onClick={() => setTrash(true)}>Terhapus</Button>}
-              <Button onClick={onImport}>
-                <Upload aria-hidden className="size-4" /> Impor
+            <div className="flex flex-wrap items-center gap-2">
+              {isAdmin && (
+                <Button variant="outline" onClick={() => setTrash(true)}>
+                  Terhapus
+                </Button>
+              )}
+              <Button variant="outline" onClick={onImport}>
+                <Upload aria-hidden className="size-3.5" /> Impor
               </Button>
-              <Button variant="primary" onClick={() => onOpen("baru")}>
-                <Plus aria-hidden className="size-4" /> Tulis soal
+              <Button variant="dark" onClick={() => onOpen("baru")}>
+                <Plus aria-hidden className="size-3.5" /> Tulis Soal
               </Button>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <SearchInput value={filter.search} onChange={(search) => set({ search })} placeholder="Cari teks soal, subtopik, atau ID" className="min-w-56 flex-1" />
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <SearchInput
+              value={filter.search}
+              onChange={(search) => set({ search })}
+              placeholder="Cari teks soal, subtopik, atau ID..."
+              className="min-w-56 flex-1"
+            />
             <Select
               aria-label="Subtopik"
               value={filter.subTopic}
               disabled={filter.category === "ALL"}
               onChange={(e) => set({ subTopic: e.target.value })}
-              className="sm:w-52"
+              className="sm:w-48"
             >
               <option value="">{filter.category === "ALL" ? "Pilih kategori dulu" : "Semua subtopik"}</option>
               {filter.category !== "ALL" && SUBTOPICS_BY_CATEGORY[filter.category].map((s) => <option key={s}>{s}</option>)}
             </Select>
-            <Select aria-label="Kesulitan" value={filter.difficulty} onChange={(e) => set({ difficulty: e.target.value as Difficulty | "" })} className="flex-1 sm:w-40 sm:flex-none">
+            <Select
+              aria-label="Kesulitan"
+              value={filter.difficulty}
+              onChange={(e) => set({ difficulty: e.target.value as Difficulty | "" })}
+              className="flex-1 sm:w-38 sm:flex-none"
+            >
               <option value="">Semua kesulitan</option>
               {Object.entries(DIFFICULTY_LABEL).map(([v, l]) => (
                 <option key={v} value={v}>
@@ -133,7 +199,12 @@ export function QuestionList({
                 </option>
               ))}
             </Select>
-            <Select aria-label="Status" value={filter.status} onChange={(e) => set({ status: e.target.value as ContentStatus | "" })} className="flex-1 sm:w-40 sm:flex-none">
+            <Select
+              aria-label="Status"
+              value={filter.status}
+              onChange={(e) => set({ status: e.target.value as ContentStatus | "" })}
+              className="flex-1 sm:w-38 sm:flex-none"
+            >
               <option value="">Semua status</option>
               {Object.entries(STATUS_LABEL).map(([v, l]) => (
                 <option key={v} value={v}>
@@ -141,7 +212,12 @@ export function QuestionList({
                 </option>
               ))}
             </Select>
-            <Select aria-label="Latihan publik" value={filter.practice} onChange={(e) => set({ practice: e.target.value as QuestionFilter["practice"] })} className="sm:w-44">
+            <Select
+              aria-label="Latihan publik"
+              value={filter.practice}
+              onChange={(e) => set({ practice: e.target.value as QuestionFilter["practice"] })}
+              className="sm:w-40"
+            >
               <option value="">Semua penggunaan</option>
               <option value="YES">Latihan publik</option>
               <option value="NO">Bukan latihan</option>
@@ -157,43 +233,61 @@ export function QuestionList({
         {rows.length === 0 ? (
           <Empty title="Tidak ada soal yang cocok">Ubah kata kunci atau reset filter untuk melihat semua soal.</Empty>
         ) : (
-          <ul className="divide-y divide-line">
+          <ul className="divide-y divide-black/[0.05]">
             {rows.map((q) => (
-              <li key={q.id} className="group relative flex items-start gap-4 px-5 py-3.5 hover:bg-surface">
-                <span className="w-9 shrink-0 pt-px text-[13px] font-semibold text-slate-600">{q.category}</span>
+              <li
+                key={q.id}
+                className="group relative flex items-start gap-4 px-5 py-4 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+              >
+                <span className="mt-0.5 inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F4F5F7] text-[11.5px] font-semibold text-[#0F172A]">
+                  {q.category}
+                </span>
                 <div className="min-w-0 flex-1">
                   <button type="button" onClick={() => onOpen(q.id)} className="block w-full text-left after:absolute after:inset-0">
-                    <QuestionContent text={q.stem} className="line-clamp-2 text-sm text-ink" />
+                    <QuestionContent text={q.stem} className="line-clamp-2 text-[13.5px] leading-relaxed font-medium text-[#0F172A]" />
                   </button>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-muted">
-                    <span>{q.subTopic}</span>
-                    <span aria-hidden>·</span>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-[#64748B]">
+                    <span className="font-medium text-[#475569]">{q.subTopic}</span>
+                    <span aria-hidden className="text-[#CBD5E1]">·</span>
                     <span>{DIFFICULTY_LABEL[q.difficulty]}</span>
                     {q.practice && (
-                      <>
-                        <span aria-hidden>·</span>
-                        <span>Latihan publik</span>
-                      </>
+                      <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 text-[11px] font-medium text-[#334155]">
+                        Latihan publik
+                      </span>
                     )}
                     {q.imageUrl && (
-                      <>
-                        <span aria-hidden>·</span>
-                        <span className="inline-flex items-center gap-1">
-                          <ImageIcon aria-hidden className="size-3.5" /> Bergambar
-                        </span>
-                      </>
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#F4F5F7] px-2 py-0.5 text-[11px] font-medium text-[#334155]">
+                        <ImageIcon aria-hidden className="size-3" /> Bergambar
+                      </span>
                     )}
-                  </p>
+                  </div>
                 </div>
-                <div className="relative z-10 flex shrink-0 items-center gap-1">
-                  <span className="mr-1 max-sm:hidden">
-                    <Badge tone={STATUS_TONE[q.status]}>{STATUS_LABEL[q.status]}</Badge>
+                <div className="relative z-10 flex shrink-0 items-center gap-1.5">
+                  <span
+                    className={`mr-1.5 hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium sm:inline-flex ${
+                      q.status === "PUBLISHED"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : q.status === "REVIEW"
+                          ? "bg-amber-50 text-amber-800"
+                          : "bg-[#F4F5F7] text-[#64748B]"
+                    }`}
+                  >
+                    <span
+                      className={`size-1.5 rounded-full ${
+                        q.status === "PUBLISHED"
+                          ? "bg-emerald-500"
+                          : q.status === "REVIEW"
+                            ? "bg-amber-500"
+                            : "bg-[#94A3B8]"
+                      }`}
+                    />
+                    {STATUS_LABEL[q.status]}
                   </span>
                   <IconButton label="Lihat soal" onClick={() => setPreview(q)}>
                     <Eye />
                   </IconButton>
                   {canDelete(q) && (
-                    <IconButton label="Hapus soal" onClick={() => setDeleting(q)} className="hover:text-accent">
+                    <IconButton label="Hapus soal" onClick={() => setDeleting(q)} className="hover:bg-[#FEF2F2] hover:text-[#DC2626]">
                       <Trash2 />
                     </IconButton>
                   )}
@@ -223,9 +317,9 @@ export function QuestionList({
 
       {deleting && (
         <ConfirmDialog title="Hapus soal ini?" confirmLabel="Hapus soal" danger busy={busy} onConfirm={() => void onDelete()} onClose={() => setDeleting(null)}>
-          <p className="line-clamp-3 rounded-2xl bg-surface px-3 py-2 text-ink">{deleting.stem}</p>
+          <p className="line-clamp-3 rounded-2xl bg-[#F8F9FA] px-3.5 py-2.5 text-[#0F172A]">{deleting.stem}</p>
           {usedIn.length > 0 && (
-            <p className="mt-3 text-ink">
+            <p className="mt-3 text-[#0F172A]">
               Soal ini juga akan keluar dari {usedIn.length} paket: <strong>{usedIn.map((p) => p.title).join(", ")}</strong>.
             </p>
           )}
@@ -233,6 +327,6 @@ export function QuestionList({
         </ConfirmDialog>
       )}
       {trash && <Trash kind="QUESTION" onClose={() => setTrash(false)} onRestored={onRestored} notify={notify} />}
-    </>
+    </div>
   );
 }
