@@ -19,7 +19,11 @@ const PostSchema = z.discriminatedUnion("action", [
 
 function resolveOrigin(req: Request): string {
   const url = new URL(req.url);
-  return `${url.protocol}//${url.host}`;
+  if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
+    return `${url.protocol}//${url.host}`;
+  }
+  const port = process.env.PORT || "3000";
+  return `http://127.0.0.1:${port}`;
 }
 
 export const GET = staffRoute("ADMIN", async ({ req }) => {
