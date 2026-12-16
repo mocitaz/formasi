@@ -179,6 +179,7 @@ type OpenAIToolCall = {
   id: string;
   type: "function";
   function: { name: string; arguments: string };
+  extra_content?: Record<string, unknown>;
 };
 
 type OpenAIMessage =
@@ -590,7 +591,10 @@ async function pipeOpenAIStream(
   const decoder = new TextDecoder();
   let buffer = "";
   let emittedAnyText = false;
-  const tcMap = new Map<number, { id: string; name: string; arguments: string }>();
+  const tcMap = new Map<
+    number,
+    { id: string; name: string; arguments: string; extra_content?: Record<string, unknown> }
+  >();
 
   while (true) {
     const { done, value } = await reader.read();
@@ -614,6 +618,7 @@ async function pipeOpenAIStream(
                 index?: number;
                 id?: string;
                 function?: { name?: string; arguments?: string };
+                extra_content?: Record<string, unknown>;
               }[];
             };
           }[];
@@ -633,6 +638,7 @@ async function pipeOpenAIStream(
             if (tc.id) prev.id = tc.id;
             if (tc.function?.name) prev.name += tc.function.name;
             if (tc.function?.arguments) prev.arguments += tc.function.arguments;
+            if (tc.extra_content) prev.extra_content = tc.extra_content;
             tcMap.set(i, prev);
           }
         }
@@ -649,6 +655,7 @@ async function pipeOpenAIStream(
       id: tc.id,
       type: "function",
       function: { name: tc.name, arguments: tc.arguments },
+      ...(tc.extra_content ? { extra_content: tc.extra_content } : {}),
     }));
 
   return { toolCalls, emittedAnyText };
@@ -862,6 +869,7 @@ export async function POST(req: Request) {
               activeModel = fallbackModel;
               res = await aiStreamFetch(endpoint, apiKey, activeModel, messages, step < 2, useGemini);
             } else {
+              console.error("[Zoey AI] Upstream error:", activeModel, res.status, errText.slice(0, 400));
               emit("error", { message: "Layanan Zoey sedang sibuk sebentar. Coba kirim ulang ya!" });
               controller.close();
               return;
