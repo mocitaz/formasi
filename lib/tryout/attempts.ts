@@ -10,6 +10,7 @@ import {
   type ExamSessionRecord,
 } from "./runtime";
 import { selectQuestionsForSession } from "./selector";
+import { sendTryoutResultEmail } from "@/lib/email/brevo";
 import {
   compareBknRank,
   evaluateSkdPassingGrade,
@@ -343,6 +344,21 @@ export async function submitExamSession(input: {
     if (user) user.attemptsCount = (user.attemptsCount ?? 0) + 1;
     await writeRuntimeStore(runtime);
   }
+
+  void sendTryoutResultEmail({
+    toEmail: record.userEmail,
+    toName: record.userName,
+    attemptId: record.id,
+    packageTitle: pkg.title,
+    examType: pkg.examType,
+    scoreTotal: record.scoreTotal,
+    scoreTwk: record.scoreTwk,
+    scoreTiu: record.scoreTiu,
+    scoreTkp: record.scoreTkp,
+    scoreSkb: scores.SKB,
+    passedPg: record.passedPg,
+    durationSec: record.durationSec,
+  });
 
   return {
     attempt: record,

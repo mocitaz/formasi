@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { destroyOtherSessions, getCurrentUser, hashPassword, verifyPassword } from "@/lib/auth/session";
+import { sendPasswordChangedEmail } from "@/lib/email/brevo";
 import { checkRateLimitAsync } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { readRuntimeStore, writeRuntimeStore } from "@/lib/tryout/runtime";
@@ -94,7 +95,10 @@ export async function PATCH(req: Request) {
       passwordHash: nextHash,
     };
     await writeRuntimeStore(runtime);
-    if (wantsPasswordChange) await destroyOtherSessions(user.id);
+    if (wantsPasswordChange) {
+    await destroyOtherSessions(user.id);
+    void sendPasswordChangedEmail({ toEmail: user.email, toName: user.name, method: "change" });
+  }
   const updated = await getCurrentUser();
     return NextResponse.json({ user: updated, passwordChanged: wantsPasswordChange });
   }
@@ -123,7 +127,10 @@ export async function PATCH(req: Request) {
     })
     .where(eq(schema.users.id, user.id));
 
-  if (wantsPasswordChange) await destroyOtherSessions(user.id);
+  if (wantsPasswordChange) {
+    await destroyOtherSessions(user.id);
+    void sendPasswordChangedEmail({ toEmail: user.email, toName: user.name, method: "change" });
+  }
   const updated = await getCurrentUser();
   return NextResponse.json({ user: updated, passwordChanged: wantsPasswordChange });
 }

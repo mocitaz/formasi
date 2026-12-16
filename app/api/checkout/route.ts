@@ -7,6 +7,7 @@ import { readBankStore } from "@/lib/tryout/bank";
 import { SITE_URL } from "@/lib/site";
 import { appendAuditLog } from "@/lib/tryout/runtime";
 import { attachOrderPaymentData, createOrder, findOrderById, updateOrderStatus } from "@/lib/tryout/orders";
+import { sendOrderPendingEmail } from "@/lib/email/brevo";
 
 const CreateOrderSchema = z.object({
   productId: z.string().min(1),
@@ -103,6 +104,17 @@ export async function POST(req: Request) {
           customerPays: payment.customerPays,
         };
         await attachOrderPaymentData(order.id, paymentData);
+        const methodLabel = options.find((o) => o.code === parsed.data.paymentMethod)?.label || parsed.data.paymentMethod;
+        void sendOrderPendingEmail({
+          toEmail: user.email,
+          toName: user.name,
+          orderCode: order.orderCode,
+          productName: order.productName,
+          amountIdr: order.amountIdr,
+          paymentMethodLabel: methodLabel,
+          checkoutUrl: payment.checkoutUrl || returnUrl,
+          expiresAt: payment.expiresAt || undefined,
+        });
         return NextResponse.json(
           { order: { ...order, paymentData }, provider: "borderpay", payment },
           { status: 201 },
@@ -115,6 +127,21 @@ export async function POST(req: Request) {
         );
       }
     }
+
+    const methodLabel = options.find((o) => o.code === parsed.data.paymentMethod)?.label || parsed.data.paymentMethod;
+    const baseUrl = SITE_URL.replace(/\/$/, "");
+    const fallbackUrl = parsed.data.productSlug
+      ? `${baseUrl}/checkout/${encodeURIComponent(parsed.data.productSlug)}?order=${encodeURIComponent(order.orderCode)}`
+      : `${baseUrl}/dashboard?tab=paket`;
+    void sendOrderPendingEmail({
+      toEmail: user.email,
+      toName: user.name,
+      orderCode: order.orderCode,
+      productName: order.productName,
+      amountIdr: order.amountIdr,
+      paymentMethodLabel: methodLabel,
+      checkoutUrl: fallbackUrl,
+    });
 
     return NextResponse.json({ order, provider }, { status: 201 });
   } catch (e) {

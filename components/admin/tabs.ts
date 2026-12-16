@@ -14,6 +14,7 @@ export type TabId =
   | "seo"
   | "formasiRadar"
   | "chatInsights"
+  | "emailCenter"
   | "audit";
 
 /** Nama di alamat (`/admin?tab=…`), supaya halaman bisa dimuat ulang, ditandai, dan dikirim ke rekan. */
@@ -33,10 +34,11 @@ export const TAB_SLUG: Record<TabId, string> = {
   seo: "seo",
   formasiRadar: "formasi-sync",
   chatInsights: "chat-insights",
+  emailCenter: "email",
   audit: "riwayat",
 };
 
-export const ADMIN_ONLY: TabId[] = ["sessions", "orders", "pricing", "promo", "users", "analytics", "seo", "formasiRadar", "chatInsights", "audit"];
+export const ADMIN_ONLY: TabId[] = ["sessions", "orders", "pricing", "promo", "users", "analytics", "seo", "formasiRadar", "chatInsights", "emailCenter", "audit"];
 
 export function resolveTab(slug: string | null, isAdmin: boolean): TabId {
   const found = (Object.keys(TAB_SLUG) as TabId[]).find((t) => TAB_SLUG[t] === slug);

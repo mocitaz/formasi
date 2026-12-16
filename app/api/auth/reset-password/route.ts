@@ -5,6 +5,7 @@ import { hashPassword } from "@/lib/auth/session";
 import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { verifyAndConsumeOtp } from "@/lib/email/otp";
+import { sendPasswordChangedEmail } from "@/lib/email/brevo";
 
 const ResetSchema = z.object({
   email: z.string().trim().email("Format email tidak valid").toLowerCase(),
@@ -39,7 +40,11 @@ export async function POST(req: Request) {
   }
 
   const db = getDb();
-  const rows = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, email)).limit(1);
+  const rows = await db
+    .select({ id: schema.users.id, name: schema.users.name })
+    .from(schema.users)
+    .where(eq(schema.users.email, email))
+    .limit(1);
   if (rows.length === 0) {
     return NextResponse.json({ error: "Akun tidak ditemukan." }, { status: 404 });
   }
@@ -52,6 +57,12 @@ export async function POST(req: Request) {
 
   // Cabut seluruh sesi lama demi keamanan
   await db.delete(schema.sessions).where(eq(schema.sessions.userId, rows[0].id));
+
+  void sendPasswordChangedEmail({
+    toEmail: email,
+    toName: rows[0].name || email,
+    method: "reset",
+  });
 
   return NextResponse.json({ ok: true, message: "Password berhasil diperbarui. Silakan masuk dengan password baru." });
 }

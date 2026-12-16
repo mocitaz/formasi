@@ -18,6 +18,7 @@ import {
   Layers,
   LayoutDashboard,
   LogOut,
+  Mail,
   Menu,
   MessageSquareText,
   Receipt,
@@ -43,6 +44,7 @@ import { Analytics } from "./Analytics";
 import { AuditLog } from "./AuditLog";
 import { BulkImport } from "./BulkImport";
 import { ChatInsights } from "./ChatInsights";
+import { EmailCenter } from "./EmailCenter";
 import { FormasiRadar } from "./FormasiRadar";
 import { ItemAnalysis } from "./ItemAnalysis";
 import { ROLE_LABEL } from "./labels";
@@ -114,6 +116,7 @@ const NAV: { heading: string | null; items: { id: TabId; label: string; icon: ty
       { id: "seo", label: "Pantau SEO", icon: Search },
       { id: "formasiRadar", label: "Radar formasi", icon: Database },
       { id: "chatInsights", label: "Insight AI Chat", icon: MessageSquareText },
+      { id: "emailCenter", label: "Email Center", icon: Mail },
       { id: "audit", label: "Riwayat tindakan", icon: History },
     ],
   },
@@ -136,6 +139,7 @@ const DESC: Record<TabId, string> = {
   seo: "Kesehatan indeks, sitemap, SERP preview, trafik organik, dan Google Search Console.",
   formasiRadar: "Status sinkronisasi dataset BKN, kelengkapan surat edaran instansi, dan pembaruan formasi.",
   chatInsights: "Pertanyaan peserta ke asisten AI Zoey untuk riset konten viral & artikel SEO.",
+  emailCenter: "Pratinjau seluruh template email transaksional dan kirim uji coba via Brevo.",
   audit: "Siapa mengubah apa, dan kapan.",
 };
 
@@ -510,6 +514,7 @@ export function AdminPanel(props: Props) {
                 {tab === "seo" && <SeoMonitor notify={notify} />}
                 {tab === "formasiRadar" && <FormasiRadar notify={notify} />}
                 {tab === "chatInsights" && <ChatInsights notify={notify} />}
+                {tab === "emailCenter" && <EmailCenter notify={notify} />}
                 {tab === "audit" && <AuditLog initial={props.initialAuditLogs} />}
               </div>
             </>

@@ -543,19 +543,21 @@ async function runTool(
   return JSON.stringify({ error: "Tool tidak dikenal" });
 }
 
-function openAIStreamFetch(
+function aiStreamFetch(
+  endpoint: string,
   apiKey: string,
   model: string,
   messages: OpenAIMessage[],
   useTools: boolean,
+  isGemini: boolean,
 ) {
   const payload: Record<string, unknown> = {
     model,
     messages,
-    max_completion_tokens: 850,
     stream: true,
+    ...(isGemini ? { max_tokens: 850 } : { max_completion_tokens: 850 }),
   };
-  if (/^gpt-[56]/i.test(model)) {
+  if (!isGemini && /^gpt-[56]/i.test(model)) {
     payload.reasoning_effort = "none";
   }
   if (useTools) {
@@ -563,7 +565,7 @@ function openAIStreamFetch(
     payload.tool_choice = "auto";
   }
 
-  return fetch("https://api.openai.com/v1/chat/completions", {
+  return fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -811,16 +813,24 @@ export async function POST(req: Request) {
     );
   }
 
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  const openaiKey = process.env.OPENAI_API_KEY?.trim();
+  const useGemini = Boolean(geminiKey);
+  const apiKey = geminiKey || openaiKey;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "OPENAI_API_KEY belum dipasang di .env.local." },
+      { error: "GEMINI_API_KEY atau OPENAI_API_KEY belum dipasang di .env.local." },
       { status: 503 },
     );
   }
 
-  const primaryModel = process.env.OPENAI_MODEL?.trim() || "gpt-6-luna";
-  const fallbackModel = "gpt-4o-mini";
+  const endpoint = useGemini
+    ? "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    : "https://api.openai.com/v1/chat/completions";
+  const primaryModel = useGemini
+    ? process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite"
+    : process.env.OPENAI_MODEL?.trim() || "gpt-6-luna";
+  const fallbackModel = useGemini ? "gemini-4-hydrogen" : "gpt-4o-mini";
 
   const { contextNote, activeFormasiId } = await buildDynamicContext(parsed.data.pathname);
   const recentMessages = parsed.data.messages.slice(-6);
@@ -844,13 +854,13 @@ export async function POST(req: Request) {
 
       try {
         for (let step = 0; step < 3; step++) {
-          let res = await openAIStreamFetch(apiKey, activeModel, messages, step < 2);
+          let res = await aiStreamFetch(endpoint, apiKey, activeModel, messages, step < 2, useGemini);
 
-          if (!res.ok && activeModel !== fallbackModel && (res.status === 404 || res.status === 400)) {
+          if (!res.ok && activeModel !== fallbackModel && (res.status === 404 || res.status === 400 || res.status === 429)) {
             const errText = await res.text().catch(() => "");
-            if (/model|not found|does not exist|unsupported|reasoning_effort/i.test(errText)) {
+            if (res.status === 429 || /model|not found|does not exist|unsupported|reasoning_effort/i.test(errText)) {
               activeModel = fallbackModel;
-              res = await openAIStreamFetch(apiKey, activeModel, messages, step < 2);
+              res = await aiStreamFetch(endpoint, apiKey, activeModel, messages, step < 2, useGemini);
             } else {
               emit("error", { message: "Layanan Zoey sedang sibuk sebentar. Coba kirim ulang ya!" });
               controller.close();
@@ -861,9 +871,13 @@ export async function POST(req: Request) {
           if (!res.ok) {
             emit("error", {
               message:
-                res.status === 401
-                  ? "API key OpenAI tidak valid. Periksa OPENAI_API_KEY di server."
-                  : "Layanan Zoey sedang gangguan sementara. Coba lagi ya!",
+                res.status === 401 || res.status === 403
+                  ? useGemini
+                    ? "API key Gemini tidak valid atau tidak memiliki akses. Periksa GEMINI_API_KEY di server."
+                    : "API key OpenAI tidak valid. Periksa OPENAI_API_KEY di server."
+                  : res.status === 429
+                    ? "Kuota AI sedang padat sebentar. Coba kirim ulang beberapa detik lagi ya!"
+                    : "Layanan Zoey sedang gangguan sementara. Coba lagi ya!",
             });
             controller.close();
             return;
