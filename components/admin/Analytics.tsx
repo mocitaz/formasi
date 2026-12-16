@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   ArrowUpRight,
@@ -10,6 +10,7 @@ import {
   Globe,
   MessageCircle,
   Monitor,
+  Radio,
   RefreshCw,
   Search,
   Share2,
@@ -17,8 +18,9 @@ import {
   Sparkles,
   Tablet,
   TrendingUp,
+  X,
 } from "lucide-react";
-import type { VisitorAnalyticsSummary } from "@/lib/analytics/store";
+import type { RecentVisitorEvent, VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num } from "@/lib/format";
 import { Figures } from "./Figures";
 import { Button, callApi, Empty, Panel, PanelHeader, Segmented, type Notify } from "./ui";
@@ -37,7 +39,8 @@ const DEVICES = [
 
 function sourceMeta(source: string) {
   const s = source.toLowerCase();
-  if (s === "direct") return { label: "Langsung (Direct)", icon: Compass, badge: "bg-[#F4F5F7] text-[#0F172A]" };
+  if (s === "internal") return { label: "Navigasi Web", icon: Compass, badge: "bg-[#F8FAFC] text-[#64748B]" };
+  if (s === "direct") return { label: "Langsung", icon: Compass, badge: "bg-[#F4F5F7] text-[#0F172A]" };
   if (s.includes("google") || s.includes("bing") || s.includes("yahoo") || s.includes("duckduckgo"))
     return { label: source, icon: Search, badge: "bg-[#FEF2F2] text-[#DC2626]" };
   if (s.includes("chatgpt") || s.includes("perplexity"))
@@ -47,6 +50,101 @@ function sourceMeta(source: string) {
   if (s.includes("instagram") || s.includes("threads") || s.includes("tiktok") || s.includes("facebook") || s.includes("twitter") || s.includes("youtube"))
     return { label: source, icon: Share2, badge: "bg-[#FEF2F2] text-[#DC2626]" };
   return { label: source, icon: Globe, badge: "bg-[#F4F5F7] text-[#475569]" };
+}
+
+type FeedFilter = "all" | "active" | "core" | "social";
+
+const FEED_FILTERS: { value: FeedFilter; label: string }[] = [
+  { value: "all", label: "Semua" },
+  { value: "active", label: "Aktif < 5 mnt" },
+  { value: "core", label: "Tryout & Formasi" },
+  { value: "social", label: "Dari Medsos" },
+];
+
+const TAG_DOT_COLORS = [
+  "bg-[#DC2626]",
+  "bg-[#0F172A]",
+  "bg-emerald-600",
+  "bg-amber-600",
+  "bg-sky-600",
+  "bg-violet-600",
+  "bg-rose-500",
+  "bg-teal-600",
+];
+
+function tagDotClass(tag: string): string {
+  let hash = 0;
+  for (let i = 0; i < tag.length; i += 1) hash = (hash * 31 + tag.charCodeAt(i)) >>> 0;
+  return TAG_DOT_COLORS[hash % TAG_DOT_COLORS.length];
+}
+
+function titleCaseSlug(slug: string): string {
+  return decodeURIComponent(slug)
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .slice(0, 36);
+}
+
+function describePagePath(rawPath: string): { label: string; group: string } {
+  const p = rawPath.split("?")[0] || "/";
+  if (p === "/") return { label: "Membuka Beranda", group: "Beranda" };
+  if (p.startsWith("/cari")) return { label: "Mencari Formasi CPNS", group: "Formasi" };
+  if (p.startsWith("/formasi/")) return { label: "Melihat Detail Formasi", group: "Formasi" };
+  if (p === "/instansi") return { label: "Membuka Direktori Instansi", group: "Formasi" };
+  if (p.startsWith("/instansi/")) {
+    const slug = p.slice("/instansi/".length).split("/")[0];
+    return { label: `Cek Instansi · ${titleCaseSlug(slug)}`, group: "Formasi" };
+  }
+  if (p.startsWith("/jurusan")) return { label: "Cek Formasi per Jurusan", group: "Formasi" };
+  if (p.startsWith("/jabatan")) return { label: "Cek Formasi per Jabatan", group: "Formasi" };
+  if (p.startsWith("/lokasi")) return { label: "Cek Formasi per Lokasi", group: "Formasi" };
+  if (p.startsWith("/bandingkan")) return { label: "Membandingkan Formasi", group: "Formasi" };
+  if (p.startsWith("/rekomendasi")) return { label: "Cek Rekomendasi Formasi", group: "Formasi" };
+  if (p.startsWith("/tryout")) return { label: "Membuka Tryout CAT", group: "Tryout" };
+  if (p.startsWith("/latihan")) return { label: "Latihan Soal Harian", group: "Tryout" };
+  if (p.startsWith("/statistik")) return { label: "Memantau Statistik BKN", group: "Statistik" };
+  if (p.startsWith("/informasi") || p.startsWith("/timeline")) return { label: "Cek Jadwal & Surat Edaran", group: "Informasi" };
+  if (p.startsWith("/panduan")) return { label: "Membaca Panduan CPNS", group: "Panduan" };
+  if (p.startsWith("/paket") || p.startsWith("/checkout")) return { label: "Melihat Paket / Checkout", group: "Paket" };
+  if (p.startsWith("/dashboard")) return { label: "Membuka Dashboard Peserta", group: "Akun" };
+  if (p.startsWith("/masuk") || p.startsWith("/daftar")) return { label: "Halaman Masuk / Daftar", group: "Akun" };
+  if (p.startsWith("/sanggah")) return { label: "Buka Panduan Sanggah", group: "Informasi" };
+  if (p.startsWith("/faq")) return { label: "Membuka Pusat Bantuan", group: "Informasi" };
+  return { label: "Mengunjungi Halaman", group: "Lainnya" };
+}
+
+function isSocialReferrer(source: string): boolean {
+  const s = source.toLowerCase();
+  return /threads|instagram|tiktok|facebook|twitter|youtube|whatsapp|telegram|line/i.test(s);
+}
+
+function isCorePath(p: string): boolean {
+  return /^\/(tryout|latihan|cari|formasi|instansi|jurusan|jabatan|lokasi|bandingkan|rekomendasi)/i.test(p);
+}
+
+function formatRelativeId(iso: string, refMs: number): string {
+  const ts = new Date(iso).getTime();
+  if (!Number.isFinite(ts)) return "-";
+  const diffSec = Math.max(0, Math.floor((refMs - ts) / 1000));
+  if (diffSec < 45) return "Baru saja";
+  const mins = Math.floor(diffSec / 60);
+  if (mins < 60) return `${mins} mnt lalu`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs} jam lalu`;
+  const days = Math.floor(hrs / 24);
+  return `${days} hr lalu`;
+}
+
+function formatWibClock(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return (
+    new Intl.DateTimeFormat("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Jakarta",
+    }).format(d) + " WIB"
+  );
 }
 
 /** Smooth cubic bezier SVG path through (x, y) points. */
@@ -68,14 +166,41 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
   const [metric, setMetric] = useState<"both" | "unique" | "views">("both");
   const [loading, setLoading] = useState(false);
   const [hoverDevice, setHoverDevice] = useState<string | null>(null);
+  const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [liveRefresh, setLiveRefresh] = useState(false);
 
-  const load = async (days: number) => {
-    setLoading(true);
+  const load = async (days: number, silent = false) => {
+    if (!silent) setLoading(true);
     const r = await callApi<VisitorAnalyticsSummary>(`/api/admin/analytics?days=${days}`);
-    setLoading(false);
-    if (!r.ok) return notify(r.error, "error");
+    if (!silent) setLoading(false);
+    if (!r.ok) {
+      if (!silent) notify(r.error, "error");
+      return;
+    }
     setData(r.data);
   };
+
+  useEffect(() => {
+    if (!liveRefresh) return;
+    const id = window.setInterval(() => {
+      void load(data.days, true);
+    }, 15_000);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveRefresh, data.days]);
+
+  const recentFeed: RecentVisitorEvent[] = useMemo(() => data.recentActivity ?? [], [data.recentActivity]);
+  const filteredFeed = useMemo(() => {
+    return recentFeed.filter((ev) => {
+      if (selectedTag && ev.visitorTag !== selectedTag) return false;
+      if (feedFilter === "active") return ev.isActive5m;
+      if (feedFilter === "core") return isCorePath(ev.path);
+      if (feedFilter === "social") return isSocialReferrer(ev.referrer);
+      return true;
+    });
+  }, [recentFeed, feedFilter, selectedTag]);
+  const refTimeMs = useMemo(() => new Date(data.generatedAt).getTime() || Date.now(), [data.generatedAt]);
 
   const deviceTotal = data.devices.mobile + data.devices.desktop + data.devices.tablet;
   const totalPageViews = useMemo(() => Math.max(1, data.topPages.reduce((s, p) => s + p.views, 0)), [data.topPages]);
@@ -359,8 +484,173 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
         </div>
       </div>
 
+      {/* Log Aktivitas Pengunjung Terbaru (50 Terbaru, Tanpa IP Mentah) */}
+      <Panel>
+        <PanelHeader
+          title={
+            <span className="inline-flex items-center gap-2">
+              <span>Log Aktivitas Pengunjung</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 tabular-nums">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
+                {num(data.activeNow5m)} aktif &lt; 5 mnt
+              </span>
+            </span>
+          }
+          desc="50 kunjungan halaman terbaru secara anonim (tanpa IP). Klik ID tamu untuk melacak jejak halamannya."
+          action={
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setLiveRefresh((v) => !v)}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-3 text-[12px] font-medium transition-all ${
+                  liveRefresh
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-black/[0.08] bg-white text-[#475569] hover:bg-[#F5F6F8] hover:text-[#0F172A]"
+                }`}
+              >
+                <Radio aria-hidden className={`size-3.5 ${liveRefresh ? "animate-pulse text-emerald-600" : ""}`} />
+                {liveRefresh ? "Live 15 dtk" : "Auto-refresh"}
+              </button>
+              <Button size="sm" variant="outline" onClick={() => void load(data.days)} disabled={loading}>
+                <RefreshCw aria-hidden className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
+                Muat ulang
+              </Button>
+            </div>
+          }
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-black/[0.05] px-5 py-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {FEED_FILTERS.map((f) => {
+              const active = feedFilter === f.value;
+              return (
+                <button
+                  key={f.value}
+                  type="button"
+                  onClick={() => setFeedFilter(f.value)}
+                  className={`rounded-lg px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                    active
+                      ? "bg-[#0F172A] text-white"
+                      : "bg-[#F4F5F7] text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+            {selectedTag && (
+              <button
+                type="button"
+                onClick={() => setSelectedTag(null)}
+                className="inline-flex items-center gap-1 rounded-lg bg-[#FEF2F2] px-2.5 py-1 text-[12px] font-semibold text-[#DC2626] hover:bg-[#FEE2E2]"
+              >
+                <span>Filter: Tamu #{selectedTag}</span>
+                <X className="size-3" />
+              </button>
+            )}
+          </div>
+          <span className="text-[11.5px] font-medium text-[#64748B] tabular-nums">
+            Menampilkan {filteredFeed.length} dari {recentFeed.length} log terbaru
+          </span>
+        </div>
+
+        {filteredFeed.length === 0 ? (
+          <div className="p-6">
+            <Empty title="Belum ada aktivitas yang cocok dengan filter ini" />
+          </div>
+        ) : (
+          <div className="max-h-[460px] overflow-x-auto overflow-y-auto">
+            <table className="w-full min-w-[680px] border-collapse text-left text-[12.5px]">
+              <thead className="sticky top-0 z-10 border-b border-black/[0.06] bg-[#FAFBFD] text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+                <tr>
+                  <th className="w-[128px] px-5 py-2.5">Waktu</th>
+                  <th className="w-[138px] px-3 py-2.5">Pengunjung</th>
+                  <th className="px-3 py-2.5">Aktivitas &amp; Halaman</th>
+                  <th className="w-[140px] px-3 py-2.5">Sumber</th>
+                  <th className="w-[116px] px-5 py-2.5 text-right">Perangkat</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/[0.045]">
+                {filteredFeed.map((ev, idx) => {
+                  const pageInfo = describePagePath(ev.path);
+                  const src = sourceMeta(ev.referrer);
+                  const SrcIcon = src.icon;
+                  const DevIcon = ev.device === "mobile" ? Smartphone : ev.device === "tablet" ? Tablet : Monitor;
+                  const devLabel = ev.device === "mobile" ? "Ponsel" : ev.device === "tablet" ? "Tablet" : "Komputer";
+                  const isPicked = selectedTag === ev.visitorTag;
+
+                  return (
+                    <tr
+                      key={`${ev.visitorTag}-${ev.createdAt}-${idx}`}
+                      className={`transition-colors hover:bg-[#F8FAFC] ${isPicked ? "bg-[#FFF7F7]" : ""}`}
+                    >
+                      <td className="px-5 py-2.5 align-middle whitespace-nowrap">
+                        <div className="flex items-center gap-1.5 font-medium text-[#0F172A] tabular-nums">
+                          <span
+                            className={`size-1.5 shrink-0 rounded-full ${
+                              ev.isActive5m ? "bg-emerald-500" : "bg-[#CBD5E1]"
+                            }`}
+                          />
+                          <span>{formatRelativeId(ev.createdAt, refTimeMs)}</span>
+                        </div>
+                        <div className="mt-0.5 pl-3 text-[10.5px] text-[#94A3B8] tabular-nums">
+                          {formatWibClock(ev.createdAt)}
+                        </div>
+                      </td>
+
+                      <td className="px-3 py-2.5 align-middle whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedTag((prev) => (prev === ev.visitorTag ? null : ev.visitorTag))}
+                          title="Klik untuk filter aktivitas tamu ini"
+                          className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 font-mono text-[11.5px] font-semibold transition-colors ${
+                            isPicked
+                              ? "border-[#DC2626]/30 bg-[#FEF2F2] text-[#DC2626]"
+                              : "border-black/[0.07] bg-white text-[#334155] hover:border-black/[0.15] hover:text-[#0F172A]"
+                          }`}
+                        >
+                          <span className={`size-2 rounded-full ${tagDotClass(ev.visitorTag)}`} />
+                          Tamu #{ev.visitorTag}
+                        </button>
+                      </td>
+
+                      <td className="max-w-[320px] px-3 py-2.5 align-middle">
+                        <div className="truncate font-semibold text-[#0F172A]">{pageInfo.label}</div>
+                        <a
+                          href={ev.path}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-0.5 inline-flex max-w-full items-center gap-1 truncate font-mono text-[11px] text-[#64748B] hover:text-[#DC2626]"
+                        >
+                          <span className="truncate">{ev.path}</span>
+                          <ArrowUpRight className="size-3 shrink-0 opacity-60" />
+                        </a>
+                      </td>
+
+                      <td className="px-3 py-2.5 align-middle whitespace-nowrap">
+                        <span className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] font-medium ${src.badge}`}>
+                          <SrcIcon aria-hidden className="size-3 shrink-0" />
+                          <span className="max-w-[100px] truncate">{src.label}</span>
+                        </span>
+                      </td>
+
+                      <td className="px-5 py-2.5 text-right align-middle whitespace-nowrap">
+                        <span className="inline-flex items-center justify-end gap-1.5 text-[12px] font-medium text-[#475569]">
+                          <DevIcon aria-hidden className="size-3.5 text-[#64748B]" />
+                          {devLabel}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Panel>
+
       <p className="px-1 text-[12px] text-[#64748B]">
-        Zona waktu mengikuti WIB. Bot, crawler, dan akses halaman admin tidak dihitung. IP asli pengunjung dibaca melalui header Cloudflare (<code className="rounded bg-black/[0.04] px-1 py-0.5 text-[11px]">CF-Connecting-IP</code>).
+        Zona waktu mengikuti WIB. Bot, crawler, dan akses halaman admin tidak dihitung. IP asli pengunjung hanya di-hash secara anonim untuk menghitung pengunjung unik.
       </p>
     </div>
   );

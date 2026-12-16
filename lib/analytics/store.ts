@@ -25,6 +25,15 @@ export type ReferrerMetric = {
   uniqueVisitors: number;
 };
 
+export type RecentVisitorEvent = {
+  visitorTag: string;
+  path: string;
+  referrer: string;
+  device: DeviceKind;
+  createdAt: string;
+  isActive5m: boolean;
+};
+
 export type VisitorAnalyticsSummary = {
   storageMode: "postgres" | "local";
   days: number;
@@ -45,6 +54,7 @@ export type VisitorAnalyticsSummary = {
     desktop: number;
     tablet: number;
   };
+  recentActivity: RecentVisitorEvent[];
   generatedAt: string;
 };
 
@@ -312,7 +322,7 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
     await ensurePgTable();
     const db = getDb();
 
-    const [summaryRes, activeRes, dailyRes, pagesRes, refRes, devRes] = await Promise.all([
+    const [summaryRes, activeRes, dailyRes, pagesRes, refRes, devRes, recentRes] = await Promise.all([
       db.execute<{
         all_views: string;
         all_unique: string;
@@ -380,6 +390,18 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
         WHERE created_at >= ${rangeStartIso}::timestamptz
         GROUP BY device
       `),
+      db.execute<{
+        path: string;
+        visitor_hash: string;
+        referrer: string;
+        device: string;
+        created_at: string | Date;
+      }>(sql`
+        SELECT path, visitor_hash, referrer, device, created_at
+        FROM app_page_views
+        ORDER BY created_at DESC
+        LIMIT 50
+      `),
     ]);
 
     const s = summaryRes[0];
@@ -422,6 +444,19 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
         uniqueVisitors: Number(r.uniq || 0),
       })),
       devices,
+      recentActivity: recentRes.map((r) => {
+        const iso = r.created_at instanceof Date ? r.created_at.toISOString() : new Date(r.created_at).toISOString();
+        const ts = new Date(iso).getTime();
+        const dev: DeviceKind = r.device === "mobile" ? "mobile" : r.device === "tablet" ? "tablet" : "desktop";
+        return {
+          visitorTag: String(r.visitor_hash || "0000").slice(0, 4).toLowerCase(),
+          path: r.path,
+          referrer: r.referrer || "Direct",
+          device: dev,
+          createdAt: iso,
+          isActive5m: Number.isFinite(ts) && ts >= nowMs - 5 * 60_000,
+        };
+      }),
       generatedAt: new Date(nowMs).toISOString(),
     };
   }
@@ -523,6 +558,20 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
       desktop: deviceSets.desktop.size,
       tablet: deviceSets.tablet.size,
     },
+    recentActivity: records
+      .slice(-50)
+      .reverse()
+      .map((r) => {
+        const ts = new Date(r.createdAt).getTime();
+        return {
+          visitorTag: String(r.visitorHash || "0000").slice(0, 4).toLowerCase(),
+          path: r.path,
+          referrer: r.referrer || "Direct",
+          device: r.device,
+          createdAt: r.createdAt,
+          isActive5m: Number.isFinite(ts) && ts >= fiveMinsMs,
+        };
+      }),
     generatedAt: new Date(nowMs).toISOString(),
   };
 }
