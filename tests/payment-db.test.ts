@@ -7,7 +7,14 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
  */
 const url = process.env.TEST_DATABASE_URL;
 
-vi.mock("@/lib/email/brevo", () => ({ sendOrderPaidEmail: vi.fn(async () => ({ ok: true })) }));
+vi.mock("@/lib/email/brevo", () => ({
+  sendOrderPaidEmail: vi.fn(async () => ({ ok: true })),
+  sendOrderPendingEmail: vi.fn(async () => ({ ok: true })),
+  sendTryoutResultEmail: vi.fn(async () => ({ ok: true })),
+  sendPasswordChangedEmail: vi.fn(async () => ({ ok: true })),
+  sendWelcomeEmail: vi.fn(async () => ({ ok: true })),
+  sendOtpEmail: vi.fn(async () => ({ ok: true })),
+}));
 
 describe.skipIf(!url)("PostgreSQL", () => {
   beforeAll(() => {
