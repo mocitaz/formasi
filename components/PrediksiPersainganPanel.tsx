@@ -87,27 +87,29 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
   return (
     <section
       aria-labelledby="prediksi-persaingan-heading"
-      className="overflow-hidden rounded-[20px] border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+      className="flex flex-col rounded-[24px] bg-[#F5F5F7] p-3"
     >
-      {/* Header Editorial Bersih */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#F0F0F3] px-4 py-3.5 sm:px-5">
+      {/* Header Selaras dengan Panel Standar (#F5F5F7) */}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-2 pb-2.5 pt-1">
         <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-          <h2 id="prediksi-persaingan-heading" className="text-[15px] font-bold tracking-[-0.02em] text-ink">
+          <h2 id="prediksi-persaingan-heading" className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
             Analisis Persaingan &amp; Data Pelamar
           </h2>
           <span className={`text-[12.5px] font-bold ${z.text}`}>{z.label}</span>
         </div>
-        <span className="text-[11px] font-medium text-muted tabular-nums">
+        <span className="text-[11.5px] text-muted tabular-nums">
           Data BKN · {data.updatedLabel}
         </span>
       </div>
 
-      {/* 3 Tab Ringkas — Mobile Scrollable Tanpa Scrollbar Kasar */}
-      <div
-        role="tablist"
-        aria-label="Tampilan analisis persaingan"
-        className="flex items-center gap-1 overflow-x-auto whitespace-nowrap border-b border-[#F0F0F3] bg-[#FAFAFB] px-3 pt-1.5 [scrollbar-width:none] sm:px-5 [&::-webkit-scrollbar]:hidden"
-      >
+      {/* Isi Kartu Putih (Selaras dengan Panel lain) */}
+      <div className="overflow-hidden rounded-2xl bg-white">
+        {/* 3 Tab Ringkas — Mobile Scrollable Tanpa Scrollbar Kasar */}
+        <div
+          role="tablist"
+          aria-label="Tampilan analisis persaingan"
+          className="flex items-center gap-1 overflow-x-auto whitespace-nowrap border-b border-[#F0F0F3] bg-[#FAFAFB] px-3 pt-1.5 [scrollbar-width:none] sm:px-5 [&::-webkit-scrollbar]:hidden"
+        >
         <button
           type="button"
           role="tab"
@@ -319,21 +321,21 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
       {/* TAB 2: KENAPA SEGINI? (2 KOLOM FAKTOR + SIMULASI LOLOS SKB) */}
       {tab === "faktor" && (
         <div className="space-y-4 p-4 sm:p-5">
-          {/* Simulasi Cepat Lolos SKB */}
-          <div className="space-y-3 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-3.5 sm:p-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="text-[12.5px] text-slate-600 tabular-nums">
-                <span className="font-bold text-ink">Simulasi Lolos SKB</span> ·{" "}
+          {/* Simulasi Cepat Lolos SKB (Kompak) */}
+          <div className="space-y-2 rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-3 py-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[11.5px]">
+              <div className="text-slate-600 tabular-nums">
+                <span className="font-semibold text-ink">Simulasi SKB</span> ·{" "}
                 <strong className="font-bold text-ink">{num(data.skb.slotSkb)} besar</strong>{" "}
                 <span className="text-muted">
                   (3× kuota{data.skb.peluangLolosSkbPct !== null ? ` · ~${fmtDec(data.skb.peluangLolosSkbPct)}% pelamar` : ""})
                 </span>
               </div>
-              <span className={`text-[12px] font-bold ${skdVerdict.cls}`}>{skdVerdict.label}</span>
+              <span className={`font-bold ${skdVerdict.cls}`}>{skdVerdict.label}</span>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div className="flex flex-1 items-center gap-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <div className="flex flex-1 items-center gap-2.5">
                 <label htmlFor="skd-sim-slider" className="sr-only">
                   Geser target skor SKD
                 </label>
@@ -345,19 +347,19 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
                   step={5}
                   value={skdScore}
                   onChange={(e) => setSkdScore(Number(e.target.value))}
-                  className="h-2 w-full cursor-pointer accent-[#DC2626]"
+                  className="h-1.5 w-full cursor-pointer accent-[#DC2626]"
                 />
-                <span className="w-[82px] shrink-0 text-right text-[15px] font-extrabold text-ink tabular-nums">
-                  {skdScore} <span className="text-[11.5px] font-medium text-muted">/ 550</span>
+                <span className="w-[70px] shrink-0 text-right text-[13px] font-bold text-ink tabular-nums">
+                  {skdScore} <span className="text-[10.5px] font-normal text-muted">/ 550</span>
                 </span>
               </div>
 
               <Link
                 href="/tryout"
-                className="inline-flex min-h-[40px] w-full shrink-0 items-center justify-center gap-1 rounded-xl bg-ink px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-slate-800 sm:w-auto sm:text-[12px]"
+                className="inline-flex min-h-[34px] w-full shrink-0 items-center justify-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-slate-800 sm:w-auto"
               >
-                Uji di Tryout CAT
-                <ArrowUpRight aria-hidden className="size-3.5" />
+                Uji Tryout CAT
+                <ArrowUpRight aria-hidden className="size-3" />
               </Link>
             </div>
           </div>
@@ -457,7 +459,7 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
           </div>
         </div>
       )}
-      {/* Disclaimer Kuning Transparan (Selalu Terlihat di Bawah Panel) */}
+      {/* Disclaimer Kuning Transparan (Selalu Terlihat di Bawah Kartu Putih) */}
       <div className="flex items-start gap-2.5 border-t border-amber-200/80 bg-amber-50/75 px-4 py-2.5 text-[11.5px] leading-snug text-amber-900 sm:px-5">
         <AlertCircle aria-hidden className="mt-0.5 size-3.5 shrink-0 text-amber-600" />
         <p>
@@ -465,6 +467,7 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
           <strong>estimasi/prediksi model</strong> dari data resmi tingkat instansi BKN —{" "}
           <strong>bukan data pelamar resmi per formasi</strong>. Gunakan sebagai bahan pertimbangan, bukan patokan mutlak.
         </p>
+      </div>
       </div>
     </section>
   );
