@@ -2,6 +2,7 @@ import sinonimJson from "@/data/sinonim.json";
 import wilayahJson from "@/data/wilayah.json";
 import logoMapJson from "@/data/logo-map.json";
 import logoOverridesJson from "@/data/logo-overrides.json";
+import { resolveProvinsiFromLokasi } from "./lokasi-provinsi";
 import type { FormasiRaw } from "./schema";
 import type { Formasi, Jenjang, Lokasi, ProdiRef } from "./types";
 
@@ -224,18 +225,8 @@ const WILAYAH = wilayahJson as unknown as WilayahJson;
 export const PROVINSI = WILAYAH.provinsi.map((p) => ({ ...p, slug: slugify(p.nama) }));
 export const REGIONAL_GROUPS = [...new Set(WILAYAH.provinsi.map((p) => p.regional))];
 
-const PROV_HINTS: { needle: string; provinsi: string }[] = [
-  ...WILAYAH.provinsi.map((p) => ({ needle: p.nama.toUpperCase(), provinsi: p.nama })),
-  ...Object.entries(WILAYAH.alias).map(([k, v]) => ({ needle: k.toUpperCase(), provinsi: v })),
-].sort((a, b) => b.needle.length - a.needle.length);
-
 function findProvinsiHint(text: string): string | null {
-  const up = text.toUpperCase();
-  for (const h of PROV_HINTS) {
-    const re = new RegExp(`(^|[^A-Z])${h.needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Z]|$)`);
-    if (re.test(up)) return h.provinsi;
-  }
-  return null;
+  return resolveProvinsiFromLokasi(text);
 }
 
 export function mapLokasi(raw: string): Lokasi {
@@ -244,7 +235,7 @@ export function mapLokasi(raw: string): Lokasi {
 
   // Kab./Kota
   if (/^(KAB\.|KABUPATEN|KOTA)\s/.test(up)) {
-    const prov = WILAYAH.kabkota[up] ?? null;
+    const prov = WILAYAH.kabkota[up] ?? findProvinsiHint(nama);
     const reg = prov ? (WILAYAH.provinsi.find((p) => p.nama === prov)?.regional ?? null) : null;
     const pretty = nama.replace(/^(Kab\.|Kota)\s+(\S)/i, (_m, a: string, b: string) => `${a} ${b.toUpperCase()}`);
     return {

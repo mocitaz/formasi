@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Building2, Check, ChevronDown, GraduationCap, MapPin, RotateCcw, Search, ShieldCheck, Wallet, X } from "lucide-react";
+import { Building2, Check, ChevronDown, GraduationCap, Landmark, Lock, MapPin, RotateCcw, Search, ShieldCheck, Wallet, X } from "lucide-react";
 import { InstansiLogo } from "./InstansiLogo";
 import { EXCLUDE_SYARAT_OPTS, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters } from "@/lib/search-engine";
 import { jenjangLabel, num } from "@/lib/format";
@@ -21,17 +21,20 @@ type Props = {
   instansiMap: Map<string, InstansiMeta>;
   gajiOpts: GajiOpt[];
   hasFilters: boolean;
+  /** Jika user sudah memilih jurusan/prodi spesifik, jenjang otomatis terkunci mengikuti jurusan. */
+  lockedJenjang?: string | null;
   onPick: (k: string, v: string) => void;
   onClear: (k: string) => void;
   onToggleBebas: (k: ExcludeSyaratKey) => void;
   onReset: () => void;
 };
 
-type MenuId = "instansi" | "lokasi" | "jenjang" | "gaji" | "bebas";
+type MenuId = "instansi" | "unit" | "lokasi" | "jenjang" | "gaji" | "bebas";
 
-export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFilters, onPick, onClear, onToggleBebas, onReset }: Props) {
+export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFilters, lockedJenjang, onPick, onClear, onToggleBebas, onReset }: Props) {
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [instansiQ, setInstansiQ] = useState("");
+  const [unitQ, setUnitQ] = useState("");
   const [lokasiQ, setLokasiQ] = useState("");
   const wrapRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -55,7 +58,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
 
   // Auto-focus kolom pencarian di dalam dropdown
   useEffect(() => {
-    if (openMenu === "instansi" || openMenu === "lokasi") {
+    if (openMenu === "instansi" || openMenu === "unit" || openMenu === "lokasi") {
       requestAnimationFrame(() => searchInputRef.current?.focus());
     }
   }, [openMenu]);
@@ -64,12 +67,17 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
     setOpenMenu((cur) => {
       const next = cur === id ? null : id;
       if (next === "instansi") setInstansiQ("");
+      if (next === "unit") setUnitQ("");
       if (next === "lokasi") setLokasiQ("");
       return next;
     });
   };
 
   const activeInstansi = filters.instansi ? instansiMap.get(filters.instansi) : undefined;
+  const activeUnitLabel = useMemo(() => {
+    if (!filters.unit) return null;
+    return facets.unit.find((o) => o.value === filters.unit)?.label ?? filters.unit;
+  }, [filters.unit, facets.unit]);
   const activeLokasiLabel = useMemo(() => {
     if (!filters.lokasi) return null;
     return facets.lokasi.find((o) => o.value === filters.lokasi)?.label ?? filters.lokasi;
@@ -92,11 +100,19 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
     });
   }, [facets.instansi, instansiQ, instansiMap]);
 
+  const filteredUnit = useMemo(() => {
+    const q = unitQ.trim().toLowerCase();
+    if (!q) return facets.unit;
+    return facets.unit.filter((o) => o.label.toLowerCase().includes(q) || o.value.includes(q));
+  }, [facets.unit, unitQ]);
+
   const filteredLokasi = useMemo(() => {
     const q = lokasiQ.trim().toLowerCase();
     if (!q) return facets.lokasi;
     return facets.lokasi.filter((o) => o.label.toLowerCase().includes(q) || o.value.includes(q));
   }, [facets.lokasi, lokasiQ]);
+
+  const unitEnabled = Boolean(activeInstansi) && facets.unit.length > 0;
 
   const bebasCount = (filters.bebas?.length ?? 0) + (filters.disabilitas === "ya" ? 1 : 0);
 
@@ -235,7 +251,107 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
           )}
         </div>
 
-        {/* 2. Dropdown Provinsi */}
+        {/* 2. Dropdown Unit / Biro / Ditjen (cascading — aktif setelah pilih instansi) */}
+        <div className="relative">
+          <div className="inline-flex items-center">
+            <button
+              type="button"
+              disabled={!unitEnabled}
+              aria-expanded={openMenu === "unit"}
+              aria-haspopup="listbox"
+              title={activeInstansi ? "Filter direktorat, biro, kanwil, atau unit kerja" : "Pilih instansi terlebih dahulu"}
+              onClick={() => unitEnabled && toggle("unit")}
+              className={`inline-flex h-9 max-w-[230px] items-center gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all sm:max-w-[270px] ${
+                !unitEnabled
+                  ? "cursor-not-allowed border-transparent bg-white/55 text-muted/70"
+                  : activeUnitLabel
+                    ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                    : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
+              }`}
+            >
+              <Landmark aria-hidden className={`size-4 shrink-0 ${activeUnitLabel ? "text-[#DC2626]" : "text-muted/80"}`} />
+              <span className="min-w-0 truncate">
+                {activeUnitLabel ?? (activeInstansi ? "Unit / Biro" : "Unit / Biro")}
+              </span>
+              {!activeUnitLabel && (
+                <ChevronDown
+                  aria-hidden
+                  className={`size-3.5 shrink-0 text-muted/75 transition-transform ${openMenu === "unit" ? "rotate-180" : ""}`}
+                />
+              )}
+            </button>
+            {activeUnitLabel && unitEnabled && (
+              <button
+                type="button"
+                aria-label="Hapus filter unit kerja"
+                onClick={() => {
+                  onClear("unit");
+                  setOpenMenu(null);
+                }}
+                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+              >
+                <X aria-hidden className="size-3.5" />
+              </button>
+            )}
+          </div>
+
+          {openMenu === "unit" && unitEnabled && (
+            <div className="absolute left-0 top-full z-40 mt-2 w-[min(370px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white shadow-[0_20px_48px_-16px_rgba(15,23,42,0.28)] animate-fade">
+              <div className="border-b border-[#F0F0F3] p-2.5">
+                <div className="flex items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 py-2">
+                  <Search aria-hidden className="size-4 shrink-0 text-muted" />
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    value={unitQ}
+                    onChange={(e) => setUnitQ(e.target.value)}
+                    placeholder={`Cari unit / biro / ditjen di ${activeInstansi?.singkatan || activeInstansi?.nama}…`}
+                    className="min-w-0 flex-1 bg-transparent text-[13px] text-ink placeholder:text-muted focus:outline-none"
+                  />
+                  {unitQ && (
+                    <button type="button" onClick={() => setUnitQ("")} className="text-muted hover:text-ink" aria-label="Bersihkan pencarian">
+                      <X aria-hidden className="size-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+              <ul role="listbox" aria-label="Daftar unit kerja" className="max-h-72 overflow-y-auto p-1.5 [scrollbar-width:thin]">
+                {filters.unit && !unitQ && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClear("unit");
+                        setOpenMenu(null);
+                      }}
+                      className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium text-[#DC2626] transition-colors hover:bg-red-50"
+                    >
+                      <RotateCcw aria-hidden className="size-4 shrink-0" />
+                      Semua unit kerja
+                    </button>
+                  </li>
+                )}
+                {filteredUnit.length === 0 ? (
+                  <li className="px-3 py-6 text-center text-[13px] text-muted">Unit kerja tidak ditemukan.</li>
+                ) : (
+                  filteredUnit.map((o) => (
+                    <SimpleOptionRow
+                      key={o.value}
+                      option={o}
+                      active={filters.unit === o.value}
+                      onSelect={() => {
+                        onPick("unit", o.value);
+                        setOpenMenu(null);
+                      }}
+                    />
+                  ))
+                )}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {/* 3. Dropdown Provinsi */}
         {facets.lokasi.length > 0 && (
           <div className="relative">
             <div className="inline-flex items-center">
@@ -244,10 +360,10 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
                 aria-expanded={openMenu === "lokasi"}
                 aria-haspopup="listbox"
                 onClick={() => toggle("lokasi")}
-                className={`inline-flex h-10 max-w-[200px] items-center gap-2 rounded-xl border px-3 text-[13px] font-medium transition-all ${
+                className={`inline-flex h-9 max-w-[200px] items-center gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
                   activeLokasiLabel
                     ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
-                    : "border-transparent bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#DCDCE0]"
+                    : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
                 }`}
               >
                 <MapPin aria-hidden className={`size-4 shrink-0 ${activeLokasiLabel ? "text-[#DC2626]" : "text-muted"}`} />
@@ -313,63 +429,77 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
           </div>
         )}
 
-        {/* 3. Dropdown Jenjang */}
-        {facets.jenjang.length > 0 && (
+        {/* 4. Dropdown Jenjang (otomatis terkunci jika jurusan sudah terdeteksi) */}
+        {(facets.jenjang.length > 0 || lockedJenjang) && (
           <div className="relative">
-            <div className="inline-flex items-center">
+            {lockedJenjang ? (
               <button
                 type="button"
-                aria-expanded={openMenu === "jenjang"}
-                aria-haspopup="listbox"
-                onClick={() => toggle("jenjang")}
-                className={`inline-flex h-10 items-center gap-2 rounded-xl border px-3 text-[13px] font-medium transition-all ${
-                  filters.jenjang
-                    ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
-                    : "border-transparent bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#DCDCE0]"
-                }`}
+                disabled
+                title="Jenjang otomatis mengikuti jurusan yang dipilih"
+                className="inline-flex h-9 cursor-not-allowed items-center gap-1.5 rounded-xl border border-transparent bg-white/60 px-3 text-[12.5px] font-medium text-muted"
               >
-                <GraduationCap aria-hidden className={`size-4 shrink-0 ${filters.jenjang ? "text-[#DC2626]" : "text-muted"}`} />
-                <span>{filters.jenjang ? jenjangLabel(filters.jenjang) : "Jenjang"}</span>
-                {!filters.jenjang && (
-                  <ChevronDown aria-hidden className={`size-3.5 shrink-0 text-muted transition-transform ${openMenu === "jenjang" ? "rotate-180" : ""}`} />
-                )}
+                <Lock aria-hidden className="size-3.5 shrink-0 text-muted/80" />
+                <span>{jenjangLabel(lockedJenjang)}</span>
               </button>
-              {filters.jenjang && (
-                <button
-                  type="button"
-                  aria-label="Hapus filter jenjang"
-                  onClick={() => {
-                    onClear("jenjang");
-                    setOpenMenu(null);
-                  }}
-                  className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
-                >
-                  <X aria-hidden className="size-3.5" />
-                </button>
-              )}
-            </div>
-
-            {openMenu === "jenjang" && (
-              <div className="absolute left-0 top-full z-40 mt-2 w-56 overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white p-1.5 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.28)] animate-fade">
-                <ul role="listbox" aria-label="Daftar jenjang" className="max-h-64 overflow-y-auto [scrollbar-width:thin]">
-                  {facets.jenjang.map((o) => (
-                    <SimpleOptionRow
-                      key={o.value}
-                      option={{ ...o, label: jenjangLabel(o.label) }}
-                      active={filters.jenjang === o.value}
-                      onSelect={() => {
-                        onPick("jenjang", o.value);
+            ) : (
+              <>
+                <div className="inline-flex items-center">
+                  <button
+                    type="button"
+                    aria-expanded={openMenu === "jenjang"}
+                    aria-haspopup="listbox"
+                    onClick={() => toggle("jenjang")}
+                    className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
+                      filters.jenjang
+                        ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                        : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
+                    }`}
+                  >
+                    <GraduationCap aria-hidden className={`size-4 shrink-0 ${filters.jenjang ? "text-[#DC2626]" : "text-muted"}`} />
+                    <span>{filters.jenjang ? jenjangLabel(filters.jenjang) : "Jenjang"}</span>
+                    {!filters.jenjang && (
+                      <ChevronDown aria-hidden className={`size-3.5 shrink-0 text-muted transition-transform ${openMenu === "jenjang" ? "rotate-180" : ""}`} />
+                    )}
+                  </button>
+                  {filters.jenjang && (
+                    <button
+                      type="button"
+                      aria-label="Hapus filter jenjang"
+                      onClick={() => {
+                        onClear("jenjang");
                         setOpenMenu(null);
                       }}
-                    />
-                  ))}
-                </ul>
-              </div>
+                      className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                    >
+                      <X aria-hidden className="size-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                {openMenu === "jenjang" && (
+                  <div className="absolute left-0 top-full z-40 mt-2 w-56 overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white p-1.5 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.28)] animate-fade">
+                    <ul role="listbox" aria-label="Daftar jenjang" className="max-h-64 overflow-y-auto [scrollbar-width:thin]">
+                      {facets.jenjang.map((o) => (
+                        <SimpleOptionRow
+                          key={o.value}
+                          option={{ ...o, label: jenjangLabel(o.label) }}
+                          active={filters.jenjang === o.value}
+                          onSelect={() => {
+                            onPick("jenjang", o.value);
+                            setOpenMenu(null);
+                          }}
+                        />
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </>
             )}
           </div>
         )}
 
-        {/* 4. Dropdown Gaji minimal */}
+        {/* 5. Dropdown Gaji minimal */}
         <div className="relative">
           <div className="inline-flex items-center">
             <button
@@ -377,10 +507,10 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
               aria-expanded={openMenu === "gaji"}
               aria-haspopup="listbox"
               onClick={() => toggle("gaji")}
-              className={`inline-flex h-10 items-center gap-2 rounded-xl border px-3 text-[13px] font-medium transition-all ${
+              className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
                 activeGajiLabel
                   ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
-                  : "border-transparent bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#DCDCE0]"
+                  : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
               }`}
             >
               <Wallet aria-hidden className={`size-4 shrink-0 ${activeGajiLabel ? "text-[#DC2626]" : "text-muted"}`} />
@@ -432,17 +562,17 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
           )}
         </div>
 
-        {/* 5. Multi-select Bebas syarat */}
+        {/* 6. Multi-select Bebas syarat */}
         <div className="relative">
           <button
             type="button"
             aria-expanded={openMenu === "bebas"}
             aria-haspopup="menu"
             onClick={() => toggle("bebas")}
-            className={`inline-flex h-10 items-center gap-2 rounded-xl border px-3 text-[13px] font-medium transition-all ${
+            className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
               bebasCount > 0
                 ? "border-[#DC2626]/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
-                : "border-transparent bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#DCDCE0]"
+                : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
             }`}
           >
             <ShieldCheck aria-hidden className={`size-4 shrink-0 ${bebasCount > 0 ? "text-[#DC2626]" : "text-muted"}`} />
@@ -518,7 +648,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, gajiOpts, hasFi
               onReset();
               setOpenMenu(null);
             }}
-            className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-[13px] font-medium text-[#DC2626] transition-colors hover:bg-red-50"
+            className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-[12.5px] font-medium text-[#DC2626] transition-colors hover:bg-red-50"
           >
             <RotateCcw aria-hidden className="size-3.5" />
             Reset

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Download, Link2, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Download, Link2, Lock, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { BannerLinks, PageBanner } from "./PageBanner";
 import { FormasiCard } from "./FormasiCard";
@@ -17,7 +17,7 @@ import { formatIpk } from "@/lib/syarat";
 
 type Lib = typeof import("@/lib/search-engine");
 
-const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "bebas", "gaji", "usia", "ipk"] as const;
+const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "unit", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "bebas", "gaji", "usia", "ipk"] as const;
 const VALID_BEBAS = new Set<string>(EXCLUDE_SYARAT_OPTS.map((o) => o.key));
 const SORTS: { v: SortKey; label: string }[] = [
   { v: "relevan", label: "Paling relevan" },
@@ -36,6 +36,7 @@ const GAJI_OPTS = [
 const FACET_TITLES: { key: keyof Facets; title: string; fmt?: (v: string) => string; searchable?: string }[] = [
   { key: "jenjang", title: "Jenjang", fmt: jenjangLabel },
   { key: "instansi", title: "Instansi", searchable: "Cari instansi…" },
+  { key: "unit", title: "Unit / Biro", searchable: "Cari unit / biro / ditjen…" },
   { key: "lokasi", title: "Provinsi", searchable: "Cari provinsi…" },
   { key: "penempatan", title: "Tipe penempatan" },
   { key: "pengadaan", title: "Jenis pengadaan" },
@@ -107,10 +108,33 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     if (!eng) return null;
     const { engine, lib } = eng;
     const outcome = lib.searchFormasi(engine, q);
+
+    // Deteksi jenjang otomatis jika user memilih jurusan / kueri berjenjang tunggal
+    let lockedJenjang: string | null = null;
+    if (filters.jurusan) {
+      const pi = engine.prodiBySlug.get(filters.jurusan);
+      if (pi !== undefined) lockedJenjang = engine.data.prodi[pi][2];
+    } else if (q.trim()) {
+      if (outcome.parsed.jenjang.length === 1) {
+        lockedJenjang = outcome.parsed.jenjang[0];
+      } else if (outcome.hits.length > 0 && outcome.hits.every((h) => h.t === "jurusan" && h.jenjang)) {
+        const uniq = new Set(outcome.hits.map((h) => h.jenjang!));
+        if (uniq.size === 1) lockedJenjang = [...uniq][0];
+      }
+    }
+
+    // Jika jenjang terkunci dari jurusan, abaikan filter jenjang manual yang mungkin usang
+    // Jika instansi tidak dipilih, abaikan filter unit yang mungkin usang
+    const effectiveFilters: Filters = {
+      ...filters,
+      ...(lockedJenjang ? { jenjang: undefined } : {}),
+      ...(!filters.instansi ? { unit: undefined } : {}),
+    };
+
     const all = [...outcome.matches.values()];
-    const filtered = all.filter((m) => lib.matchesFilter(engine, engine.data.formasi[m.idx], m.idx, filters));
-    const facets = lib.computeFacets(engine, all, filters);
-    const jurPi = filters.jurusan ? engine.prodiBySlug.get(filters.jurusan) : undefined;
+    const filtered = all.filter((m) => lib.matchesFilter(engine, engine.data.formasi[m.idx], m.idx, effectiveFilters));
+    const facets = lib.computeFacets(engine, all, effectiveFilters);
+    const jurPi = effectiveFilters.jurusan ? engine.prodiBySlug.get(effectiveFilters.jurusan) : undefined;
     const isWild = (m: Match) => m.viaWildcard || (jurPi !== undefined && !engine.data.formasi[m.idx].p.includes(jurPi));
     const sorted = lib.sortMatches(engine, filtered, sort);
     const hasProdiIntent = outcome.hits.some((h) => h.t === "jurusan") || outcome.parsed.jenjang.length > 0 || jurPi !== undefined;
@@ -119,7 +143,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     const kuota = filtered.reduce((a, m) => a + engine.data.formasi[m.idx].n, 0);
     const instansi = new Set(filtered.map((m) => engine.data.formasi[m.idx].i)).size;
     const wildJenjang = [...new Set(wild.flatMap((m) => engine.data.formasi[m.idx].w))];
-    return { outcome, direct, wild, facets, kuota, instansi, total: filtered.length, wildJenjang };
+    return { outcome, direct, wild, facets, kuota, instansi, total: filtered.length, wildJenjang, lockedJenjang };
   }, [eng, q, filters, sort]);
 
   const highlight = useMemo(() => {
@@ -145,8 +169,12 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     if (filters.instansi) {
       const meta = instansiMap.get(filters.instansi);
       chips.push({ key: "instansi", label: meta?.singkatan || meta?.nama || filters.instansi, instansi: meta });
+      if (filters.unit) {
+        const uLabel = eng.engine.formasiUnit.find((u) => u.slug === filters.unit)?.label ?? filters.unit;
+        chips.push({ key: "unit", label: `Unit: ${uLabel}` });
+      }
     }
-    if (filters.jenjang) chips.push({ key: "jenjang", label: `Jenjang: ${jenjangLabel(filters.jenjang)}` });
+    if (filters.jenjang && !result?.lockedJenjang) chips.push({ key: "jenjang", label: `Jenjang: ${jenjangLabel(filters.jenjang)}` });
     if (filters.jurusan) {
       const pi = prodiBySlug.get(filters.jurusan);
       chips.push({ key: "jurusan", label: `Jurusan: ${pi !== undefined ? data.prodi[pi][1] : filters.jurusan}` });
@@ -181,7 +209,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     if (filters.usia) chips.push({ key: "usia", label: `Umur saya: ${filters.usia}` });
     if (filters.ipk) chips.push({ key: "ipk", label: `IPK saya: ${formatIpk(filters.ipk)}` });
     return chips;
-  }, [eng, filters, instansiMap]);
+  }, [eng, filters, instansiMap, result?.lockedJenjang]);
 
   const hasFilters = FILTER_KEYS.some((k) => filters[k] !== undefined);
   const resetAllFilters = useCallback(() => setParams(Object.fromEntries(FILTER_KEYS.map((k) => [k, null]))), [setParams]);
@@ -215,12 +243,33 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     [filters.bebas, setParams],
   );
 
+  const handlePick = useCallback(
+    (k: string, v: string) => {
+      const nextVal = filters[k as keyof Filters] === v ? null : v;
+      if (k === "instansi") {
+        setParams({ instansi: nextVal, unit: null });
+      } else {
+        setParams({ [k]: nextVal });
+      }
+    },
+    [filters, setParams],
+  );
+
+  const handleClear = useCallback(
+    (k: string) => {
+      if (k === "instansi") setParams({ instansi: null, unit: null });
+      else setParams({ [k]: null });
+    },
+    [setParams],
+  );
+
   const facetPanel = result && (
     <FacetPanel
       facets={result.facets}
       filters={filters}
       instansiMap={instansiMap}
-      onPick={(k, v) => setParams({ [k]: filters[k as keyof Filters] === v ? null : v })}
+      lockedJenjang={result.lockedJenjang}
+      onPick={handlePick}
       onToggleBebas={toggleBebas}
       onUsia={(v) => setParams({ usia: v })}
       onIpk={(v) => setParams({ ipk: v })}
@@ -282,10 +331,18 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             defaultValue={q}
             version={version}
             onSubmitQuery={(v) => setParams({ q: v || null, sort: null })}
-            onSelectHit={(hit) => setParams({ [hit.t]: hit.slug, q: null, sort: null })}
+            onSelectHit={(hit) =>
+              setParams({
+                [hit.t]: hit.slug,
+                ...(hit.t === "jurusan" ? { jenjang: null } : {}),
+                ...(hit.t === "instansi" ? { unit: null } : {}),
+                q: null,
+                sort: null,
+              })
+            }
           />
         </div>
-        {jenjangQuick.length > 1 && (
+        {!result?.lockedJenjang && jenjangQuick.length > 1 && (
           <BannerLinks label="Jenjang:">
             {jenjangQuick.map((o) => {
               const on = filters.jenjang === o.value;
@@ -314,8 +371,9 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           instansiMap={instansiMap}
           gajiOpts={GAJI_OPTS}
           hasFilters={hasFilters}
-          onPick={(k, v) => setParams({ [k]: filters[k as keyof Filters] === v ? null : v })}
-          onClear={(k) => setParams({ [k]: null })}
+          lockedJenjang={result.lockedJenjang}
+          onPick={handlePick}
+          onClear={handleClear}
           onToggleBebas={toggleBebas}
           onReset={resetAllFilters}
         />
@@ -411,7 +469,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                   <button
                     type="button"
                     onClick={() =>
-                      c.key.startsWith("bebas:") ? toggleBebas(c.key.slice(6) as ExcludeSyaratKey) : setParams({ [c.key]: null })
+                      c.key.startsWith("bebas:") ? toggleBebas(c.key.slice(6) as ExcludeSyaratKey) : handleClear(c.key)
                     }
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-red-50 px-2.5 text-[12px] font-medium text-[#B91C1C] transition-colors hover:bg-red-100"
                     aria-label={`Hapus filter ${c.label}`}
@@ -452,14 +510,15 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           {err && <p className="mt-6 text-sm text-accent">Gagal memuat data: {err}</p>}
 
           {!result && !err && (
-            <div className="mt-3 overflow-hidden rounded-[24px] border border-[#EDEDF0] bg-white">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="flex gap-4 border-b border-[#F0F0F3] px-5 py-4 last:border-b-0">
-                  <div className="skeleton size-11 rounded-xl" />
-                  <div className="flex-1 space-y-2">
-                    <div className="skeleton h-4 w-1/2" />
-                    <div className="skeleton h-3 w-3/4" />
+            <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="flex items-center gap-4 border-b border-[#F0F0F3] px-4 py-3.5 last:border-b-0 sm:px-5">
+                  <div className="skeleton size-10 shrink-0 rounded-xl" />
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="skeleton h-4 w-2/5" />
+                    <div className="skeleton h-3 w-3/5" />
                   </div>
+                  <div className="skeleton h-8 w-12 shrink-0 rounded-lg" />
                 </div>
               ))}
             </div>
@@ -468,7 +527,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           {result && eng && (
             <>
               {result.direct.length > 0 && (
-                <div className="mt-3 overflow-hidden rounded-[24px] border border-[#EDEDF0] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
                   {result.direct.slice(0, limit).map((m) => (
                     <FormasiCard key={m.idx} inset f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} highlight={highlight} viaJobdesc={m.viaJobdesc} />
                   ))}
@@ -523,7 +582,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                     </h2>
                     <span className="shrink-0 text-[13px] text-muted tabular-nums">{num(result.wild.length)} formasi</span>
                   </div>
-                  <div className="mt-3 overflow-hidden rounded-[24px] border border-[#EDEDF0] bg-white">
+                  <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
                     {result.wild.slice(0, Math.max(PAGE, limit - result.direct.length)).map((m) => (
                       <FormasiCard key={m.idx} inset f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} wildcardHit />
                     ))}
@@ -579,6 +638,7 @@ function FacetPanel({
   facets,
   filters,
   instansiMap,
+  lockedJenjang,
   onPick,
   onToggleBebas,
   onUsia,
@@ -589,6 +649,7 @@ function FacetPanel({
   facets: Facets;
   filters: Filters;
   instansiMap: Map<string, InstansiMeta>;
+  lockedJenjang?: string | null;
   onPick: (k: string, v: string) => void;
   onToggleBebas: (k: ExcludeSyaratKey) => void;
   onUsia: (v: string | null) => void;
@@ -610,18 +671,39 @@ function FacetPanel({
           </button>
         )}
       </div>
-      {FACET_TITLES.map(({ key, title, fmt, searchable }) => (
-        <FacetGroup
-          key={key}
-          title={title}
-          options={facets[key]}
-          active={filters[key] as string | undefined}
-          fmt={fmt}
-          searchable={searchable}
-          instansiMap={key === "instansi" ? instansiMap : undefined}
-          onPick={(v) => onPick(key, v)}
-        />
-      ))}
+      {FACET_TITLES.map(({ key, title, fmt, searchable }) => {
+        if (key === "jenjang" && lockedJenjang) {
+          return (
+            <div key={key} className="rounded-2xl bg-white p-3">
+              <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</p>
+              <div className="mt-2 flex items-center gap-2 rounded-lg bg-[#F5F5F7] px-2.5 py-2 text-[12.5px] font-medium text-muted">
+                <Lock aria-hidden className="size-3.5 shrink-0 text-muted/80" />
+                <span className="truncate">{jenjangLabel(lockedJenjang)} · dari jurusan</span>
+              </div>
+            </div>
+          );
+        }
+        if (key === "unit" && !filters.instansi) {
+          return (
+            <div key={key} className="rounded-2xl bg-white/75 p-3">
+              <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</p>
+              <p className="mt-1.5 px-1 text-[12px] text-muted/80">Pilih instansi terlebih dahulu</p>
+            </div>
+          );
+        }
+        return (
+          <FacetGroup
+            key={key}
+            title={title}
+            options={facets[key]}
+            active={filters[key] as string | undefined}
+            fmt={fmt}
+            searchable={searchable}
+            instansiMap={key === "instansi" ? instansiMap : undefined}
+            onPick={(v) => onPick(key, v)}
+          />
+        );
+      })}
       {facets.disabilitas.length > 0 && (
         <FacetGroup
           title="Aksesibilitas"

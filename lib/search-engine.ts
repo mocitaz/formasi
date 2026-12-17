@@ -1,5 +1,6 @@
 import MiniSearch, { type SearchResult } from "minisearch";
 import aliasJson from "@/data/alias.json";
+import { resolveProvinsiFromLokasi } from "./lokasi-provinsi";
 import { MINISEARCH_OPTIONS, TYPE_BOOST, type EntityDoc, type EntityType, type FormasiLite, type PenempatanTipe, type SearchIndexFile } from "./search-config";
 import type { Jenjang } from "./types";
 
@@ -81,6 +82,108 @@ export function expandAlias(text: string): string[] {
 /* Engine                                                              */
 /* ------------------------------------------------------------------ */
 
+export type UnitKerja = { slug: string; label: string };
+
+const UPPER_ACRONYMS = new Set([
+  "RI",
+  "BKKBN",
+  "UIN",
+  "IAIN",
+  "STAIN",
+  "BSSN",
+  "BPS",
+  "BPK",
+  "BPKP",
+  "BGN",
+  "SDM",
+  "UPT",
+  "TI",
+  "IT",
+  "RS",
+  "RSUD",
+  "RSUP",
+  "RSPTN",
+  "DJBC",
+  "DJP",
+  "DJKN",
+  "DJPB",
+  "DJPK",
+  "DJSPSK",
+  "SETJEN",
+  "ITJEN",
+  "BATII",
+  "CHU",
+  "CHG",
+  "PSTI",
+  "PDDI",
+  "DKI",
+  "DIY",
+  "NTB",
+  "NTT",
+  "NKRI",
+  "I",
+  "II",
+  "III",
+  "IV",
+  "V",
+  "VI",
+  "VII",
+  "VIII",
+  "IX",
+  "X",
+]);
+const LOWER_CONJ = new Set(["dan", "atau", "di", "ke", "dari", "pada", "untuk", "yang"]);
+
+function formatUnitLabel(raw: string): string {
+  const letters = raw.replace(/[^a-zA-Z]/g, "");
+  if (letters.length < 4 || raw !== raw.toUpperCase()) return raw;
+  return raw
+    .split(/\s+/)
+    .map((word, idx) => {
+      const m = word.match(/^([^a-zA-Z0-9]*)([a-zA-Z0-9]+)([^a-zA-Z0-9]*)$/);
+      if (!m) return word;
+      const [, pre, core, post] = m;
+      if (UPPER_ACRONYMS.has(core)) return `${pre}${core}${post}`;
+      const low = core.toLowerCase();
+      if (idx > 0 && LOWER_CONJ.has(low)) return `${pre}${low}${post}`;
+      return `${pre}${low.charAt(0).toUpperCase()}${low.slice(1)}${post}`;
+    })
+    .join(" ");
+}
+
+function slugifyUnit(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Ekstrak unit kerja Eselon I / Direktorat / Biro / Universitas / Kanwil
+ * dari string lokasi penempatan SSCASN.
+ */
+export function extractUnitKerja(lokasi: string, instansiNama: string): UnitKerja {
+  const raw = lokasi.trim();
+  const parts = raw
+    .split(/\s*\|\s*/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const normInst = instansiNama.trim().toLowerCase().replace(/\s+/g, " ");
+  let seg = parts[0] ?? raw;
+  for (const p of parts) {
+    if (/^\d+$/.test(p)) continue;
+    if (p.toLowerCase().replace(/\s+/g, " ") === normInst) continue;
+    seg = p;
+    break;
+  }
+  if (seg.toLowerCase().startsWith(`${normInst} - `)) {
+    seg = seg.slice(instansiNama.trim().length + 3).trim();
+  }
+  seg = seg.replace(/-\d+$/, "").trim();
+  const label = formatUnitLabel(seg || raw);
+  return { slug: slugifyUnit(label) || "umum", label };
+}
+
 export type Engine = {
   data: SearchIndexFile;
   ms: MiniSearch<EntityDoc>;
@@ -88,6 +191,9 @@ export type Engine = {
   instansiBySlug: Map<string, number>;
   provinsiBySlug: Map<string, number>;
   formasiJenjang: Set<Jenjang>[];
+  formasiUnit: UnitKerja[];
+  /** Indeks provinsi per formasi (diperkaya dari lokasi penempatan bila pv dari index kosong). */
+  formasiProvinsi: number[][];
 };
 
 export function createEngine(data: SearchIndexFile): Engine {
@@ -97,6 +203,15 @@ export function createEngine(data: SearchIndexFile): Engine {
     for (const p of f.p) s.add(data.prodi[p][2]);
     return s;
   });
+  const formasiUnit = data.formasi.map((f) => extractUnitKerja(f.l, data.instansi[f.i]?.[1] ?? ""));
+  const provByNama = new Map(data.provinsi.map((p, i) => [p[1], i]));
+  const formasiProvinsi = data.formasi.map((f) => {
+    if (f.pv.length > 1) return f.pv;
+    const hit = resolveProvinsiFromLokasi(f.l);
+    if (!hit) return f.pv;
+    const pi = provByNama.get(hit);
+    return pi !== undefined ? [pi] : f.pv;
+  });
   return {
     data,
     ms,
@@ -104,6 +219,8 @@ export function createEngine(data: SearchIndexFile): Engine {
     instansiBySlug: new Map(data.instansi.map((p, i) => [p[0], i])),
     provinsiBySlug: new Map(data.provinsi.map((p, i) => [p[0], i])),
     formasiJenjang,
+    formasiUnit,
+    formasiProvinsi,
   };
 }
 
@@ -233,6 +350,7 @@ export type Filters = {
   jabatan?: string;
   jenjang?: string;
   instansi?: string;
+  unit?: string;
   lokasi?: string;
   penempatan?: PenempatanTipe;
   pengadaan?: string;
@@ -290,7 +408,7 @@ function formasiFromEntities(engine: Engine, hits: EntityHit[], jenjangQ: Jenjan
       else if (h.t === "instansi") ok = data.instansi[f.i][0] === h.slug;
       else if (h.t === "lokasi") {
         const pv = engine.provinsiBySlug.get(h.slug);
-        ok = f.ls === h.slug || (pv !== undefined && f.pv.includes(pv));
+        ok = f.ls === h.slug || (pv !== undefined && engine.formasiProvinsi[idx].includes(pv));
       }
       if (ok && (!jenjangQ.length || jenjangQ.some((j) => engine.formasiJenjang[idx].has(j)))) add(idx, h.score);
     });
@@ -415,9 +533,10 @@ export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filte
   if (filters.jabatan && skip !== "jabatan" && f.js !== filters.jabatan) return false;
   if (filters.jenjang && skip !== "jenjang" && !engine.formasiJenjang[idx].has(filters.jenjang as Jenjang)) return false;
   if (filters.instansi && skip !== "instansi" && data.instansi[f.i][0] !== filters.instansi) return false;
+  if (filters.unit && skip !== "unit" && engine.formasiUnit[idx].slug !== filters.unit) return false;
   if (filters.lokasi && skip !== "lokasi") {
     const pv = engine.provinsiBySlug.get(filters.lokasi);
-    if (f.ls !== filters.lokasi && !(pv !== undefined && f.pv.includes(pv))) return false;
+    if (f.ls !== filters.lokasi && !(pv !== undefined && engine.formasiProvinsi[idx].includes(pv))) return false;
   }
   if (filters.penempatan && skip !== "penempatan" && f.lt !== filters.penempatan) return false;
   if (filters.pengadaan && skip !== "pengadaan" && f.pg !== filters.pengadaan) return false;
@@ -469,7 +588,7 @@ export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match
 }
 
 export type FacetOption = { value: string; label: string; count: number };
-export type Facets = Record<"jenjang" | "instansi" | "lokasi" | "penempatan" | "pengadaan" | "jenis" | "str" | "disabilitas", FacetOption[]>;
+export type Facets = Record<"jenjang" | "instansi" | "unit" | "lokasi" | "penempatan" | "pengadaan" | "jenis" | "str" | "disabilitas", FacetOption[]>;
 
 const JENJANG_FACET_ORDER: Jenjang[] = ["SLTA", "D-I", "D-II", "D-III", "D-IV", "S-1", "S-2", "S-3", "PROFESI", "DOKTER", "SPESIALIS", "SUBSPESIALIS", "LAINNYA"];
 const PENEMPATAN_LABEL: Record<PenempatanTipe, string> = {
@@ -492,7 +611,15 @@ export function computeFacets(engine: Engine, matches: Match[], filters: Filters
   };
   const jen = count("jenjang", (_f, idx) => [...engine.formasiJenjang[idx]]);
   const ins = count("instansi", (f) => [data.instansi[f.i][0]]);
-  const lok = count("lokasi", (f) => f.pv.map((p) => data.provinsi[p][0]));
+  const unitLabels = new Map<string, string>();
+  const unit = filters.instansi
+    ? count("unit", (_f, idx) => {
+        const u = engine.formasiUnit[idx];
+        if (!unitLabels.has(u.slug)) unitLabels.set(u.slug, u.label);
+        return [u.slug];
+      })
+    : new Map<string, number>();
+  const lok = count("lokasi", (_f, idx) => engine.formasiProvinsi[idx].map((p) => data.provinsi[p][0]));
   const pen = count("penempatan", (f) => [f.lt]);
   const pg = count("pengadaan", (f) => [f.pg]);
   const jf = count("jenis", (f) => [f.jf]);
@@ -505,6 +632,7 @@ export function computeFacets(engine: Engine, matches: Match[], filters: Filters
       (a, b) => JENJANG_FACET_ORDER.indexOf(a.value as Jenjang) - JENJANG_FACET_ORDER.indexOf(b.value as Jenjang),
     ),
     instansi: toOpts(ins, (k) => data.instansi[engine.instansiBySlug.get(k)!][1]).sort((a, b) => b.count - a.count),
+    unit: toOpts(unit, (k) => unitLabels.get(k) ?? k).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
     lokasi: toOpts(lok, (k) => data.provinsi[engine.provinsiBySlug.get(k)!][1]).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),
     penempatan: toOpts(pen, (k) => PENEMPATAN_LABEL[k as PenempatanTipe] ?? k).sort(
       (a, b) => PENEMPATAN_ORDER.indexOf(a.value as PenempatanTipe) - PENEMPATAN_ORDER.indexOf(b.value as PenempatanTipe),

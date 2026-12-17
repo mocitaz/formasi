@@ -38,6 +38,27 @@ function fmtDec(v: number) {
   return v.toFixed(1).replace(".", ",");
 }
 
+/** Bulatkan ke bilangan bulat jika >= 10 atau bulat sempurna agar gampang dibaca */
+function fmtOrang(v: number) {
+  if (v >= 10 || Math.abs(v - Math.round(v)) < 0.05) {
+    return num(Math.max(1, Math.round(v)));
+  }
+  return v.toFixed(1).replace(".", ",");
+}
+
+function fmtPeluangPct(rasio: number) {
+  const pct = Math.min(100, 100 / Math.max(1, rasio));
+  if (pct >= 10) return `${Math.round(pct)}%`;
+  if (pct >= 1) return `${pct.toFixed(1).replace(".", ",")}%`;
+  return "<1%";
+}
+
+function fmtPeluangRange(rasioMin: number, rasioMax: number) {
+  const low = fmtPeluangPct(rasioMax);
+  const high = fmtPeluangPct(rasioMin);
+  return low === high ? low : `${low}–${high}`;
+}
+
 export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) {
   const [tab, setTab] = useState<TabKey>("ringkasan");
   const [skdScore, setSkdScore] = useState<number>(() => Math.min(480, Math.max(330, data.skb.targetSkdMin)));
@@ -74,6 +95,7 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
   }, [skdScore, data.skb.targetSkdMin, data.skb.targetSkdMax]);
 
   const instShort = data.instansi.singkatan || data.instansi.nama;
+  const kuotaFormasi = Math.max(1, Math.round(data.skb.slotSkb / 3));
   const firstTren = data.instansi.tren.length >= 2 ? data.instansi.tren[0] : null;
   const lastTren = data.instansi.tren.length >= 2 ? data.instansi.tren[data.instansi.tren.length - 1] : null;
   const projInstansiPelamar =
@@ -183,11 +205,21 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
                   <span className="text-[12.5px] font-semibold text-slate-600 sm:text-[13px]">pelamar</span>
                 </div>
                 <p className="text-[12.5px] text-slate-600 tabular-nums">
-                  Rasio{" "}
-                  <strong className="font-bold text-ink">
-                    {fmtDec(data.estimasi.rasioMin!)}–{fmtDec(data.estimasi.rasioMax!)}×
-                  </strong>{" "}
-                  / kursi
+                  {kuotaFormasi > 1 ? (
+                    <>
+                      ~<strong className="font-bold text-ink">
+                        {fmtOrang(data.estimasi.rasioMin!)}–{fmtOrang(data.estimasi.rasioMax!)}
+                      </strong>{" "}
+                      orang / kursi
+                    </>
+                  ) : (
+                    <>
+                      Peluang lulus{" "}
+                      <strong className="font-bold text-ink">
+                        ~{fmtPeluangRange(data.estimasi.rasioMin!, data.estimasi.rasioMax!)}
+                      </strong>
+                    </>
+                  )}
                   {data.estimasi.pelamarSubmitMid !== null && (
                     <span className="text-muted">
                       {" "}· ~<strong className="font-semibold text-slate-700">{num(data.estimasi.pelamarSubmitMid)}</strong> sudah submit
@@ -221,10 +253,10 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2 text-[12.5px] text-slate-600 tabular-nums">
                     <span>
-                      Rasio <strong className="font-bold text-ink">{fmtDec(data.instansi.rasio!)}×</strong> / kursi
-                      {data.instansi.deltaRatio !== null && data.instansi.deltaRatio > 0 && (
+                      ~<strong className="font-bold text-ink">{fmtOrang(data.instansi.rasio!)}</strong> orang / kursi
+                      {data.instansi.deltaRatio !== null && data.instansi.deltaRatio >= 0.5 && (
                         <span className="ml-1 text-[11.5px] font-semibold text-[#DC2626]">
-                          (+{fmtDec(data.instansi.deltaRatio)}×)
+                          (+{fmtOrang(data.instansi.deltaRatio)})
                         </span>
                       )}
                     </span>
@@ -440,8 +472,8 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
                         {alt.instansiSingkatan || alt.instansi}
                       </span>
                     </div>
-                    <span className="shrink-0 text-[12px] font-bold text-emerald-700 tabular-nums">
-                      {fmtDec(alt.estRasioMin)}–{fmtDec(alt.estRasioMax)}×
+                    <span className="shrink-0 text-[11.5px] font-bold text-emerald-700 tabular-nums">
+                      ~{fmtOrang(alt.estRasioMin)}–{fmtOrang(alt.estRasioMax)}/kursi
                     </span>
                   </div>
                   <p className="mt-2 line-clamp-2 text-[13px] font-semibold leading-snug text-ink group-hover:text-emerald-800">

@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { createEngine, expandAlias, matchesFilter, parseQuery, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
+import { resolveProvinsiFromLokasi } from "@/lib/lokasi-provinsi";
+import { computeFacets, createEngine, expandAlias, extractUnitKerja, matchesFilter, parseQuery, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
 import type { SearchIndexFile } from "@/lib/search-config";
 import { createFixtureSearchIndex } from "./fixtures";
 
@@ -183,5 +184,60 @@ describe("relevansi pencarian", () => {
     const last = engine.data.formasi[sorted[sorted.length - 1].idx];
     expect(first.w.length).toBe(0);
     expect(first.n / Math.max(1, first.p.length)).toBeGreaterThanOrEqual(last.w.length > 0 ? 0 : last.n / Math.max(1, last.p.length));
+  });
+
+  it("extractUnitKerja dan filter unit kerja aktif hanya saat instansi dipilih", () => {
+    expect(extractUnitKerja("Badan Teknologi, Informasi, dan Intelijen Keuangan (BATII)-2", "Kementerian Keuangan").label).toBe(
+      "Badan Teknologi, Informasi, dan Intelijen Keuangan (BATII)",
+    );
+    expect(extractUnitKerja("4855 | Universitas Hasanuddin | Rumah Sakit Pendidikan", "Kemdiktisaintek").label).toBe("Universitas Hasanuddin");
+    expect(extractUnitKerja("Kementerian Kehutanan | Direktorat Jenderal Penegakan Hukum Kehutanan | Balai", "Kementerian Kehutanan").label).toBe(
+      "Direktorat Jenderal Penegakan Hukum Kehutanan",
+    );
+    expect(extractUnitKerja("Kementerian Hukum - Unit Utama", "Kementerian Hukum").label).toBe("Unit Utama");
+
+    const { matches } = searchFormasi(engine, "");
+    const all = [...matches.values()];
+    const noInst = computeFacets(engine, all, {});
+    expect(noInst.unit).toEqual([]);
+
+    const firstInstSlug = engine.data.instansi[0][0];
+    const withInst = computeFacets(engine, all, { instansi: firstInstSlug });
+    expect(withInst.unit.length).toBeGreaterThan(0);
+    const chosenUnit = withInst.unit[0].value;
+    const filteredByUnit = all.filter((m) => matchesFilter(engine, engine.data.formasi[m.idx], m.idx, { instansi: firstInstSlug, unit: chosenUnit }));
+    expect(filteredByUnit.length).toBe(withInst.unit[0].count);
+  });
+
+  it("resolveProvinsiFromLokasi memprioritaskan segmen paling spesifik dan bebas false positive", () => {
+    // Segmen anak (RSUD penempatan) harus menang atas segmen induk (RSUP pengampu)
+    expect(
+      resolveProvinsiFromLokasi(
+        "Kementerian Kesehatan | Direktorat Jenderal Kesehatan Lanjutan | Rumah Sakit Umum Pusat Dr. Sitanala Tangerang | RS UMUM DAERAH KEPULAUAN SERIBU",
+      ),
+    ).toBe("DKI Jakarta");
+    expect(
+      resolveProvinsiFromLokasi(
+        "Kementerian Kesehatan | Direktorat Jenderal Kesehatan Lanjutan | Rumah Sakit Umum Pusat Dr. Wahidin Sudirohusodo Makassar | RS UMUM DAERAH KABUPATEN KOLAKA TIMUR",
+      ),
+    ).toBe("Sulawesi Tenggara");
+    expect(
+      resolveProvinsiFromLokasi(
+        "Kementerian Kesehatan | Direktorat Jenderal Kesehatan Lanjutan | Rumah Sakit Umum Pusat Prof. Dr. I. G. N. G Ngoerah | RS UMUM DAERAH BORONG",
+      ),
+    ).toBe("Nusa Tenggara Timur");
+
+    // Tidak salah cocok pada nama geografis mirip ("Batang")
+    expect(resolveProvinsiFromLokasi("Kementerian Kehutanan | Balai Taman Nasional Batang Gadis")).toBe("Sumatera Utara");
+    expect(resolveProvinsiFromLokasi("Kementerian Kelautan dan Perikanan | PELABUHAN PERIKANAN PANTAI TELUK BATANG")).toBe("Kalimantan Barat");
+    expect(resolveProvinsiFromLokasi("Badan Gizi Nasional | KPPG Kelas II Batang")).toBe("Jawa Tengah");
+
+    // PTN, UIN, dan RSUP tanpa kata provinsi tetap akurat
+    expect(resolveProvinsiFromLokasi("4855 | Universitas Hasanuddin | Rumah Sakit Pendidikan")).toBe("Sulawesi Selatan");
+    expect(resolveProvinsiFromLokasi("Kementerian Agama | UIN Sunan Gunung Djati Bandung")).toBe("Jawa Barat");
+    expect(resolveProvinsiFromLokasi("Kementerian Kesehatan | RUMAH SAKIT UMUM PUSAT PEKANBARU")).toBe("Riau");
+
+    // Unit pusat nasional tidak dipaksa masuk DKI Jakarta
+    expect(resolveProvinsiFromLokasi("Direktorat Jenderal Pajak (DJP)")).toBeNull();
   });
 });
