@@ -10,6 +10,8 @@ import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { CekSiapDaftar } from "@/components/CekSiapDaftar";
+import { PrediksiPersainganPanel } from "@/components/PrediksiPersainganPanel";
+import { getPrediksiFormasi } from "@/lib/prediksi-formasi";
 import { syaratFormasi } from "@/lib/kesiapan";
 import { FormasiActions } from "@/components/FormasiActions";
 import { TargetFormasiButton } from "@/components/TargetFormasiButton";
@@ -170,6 +172,7 @@ export default async function FormasiPage({ params }: Props) {
   const tags = extractSyaratKritis(docs);
   const ramah = f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS";
   const similarList = [...sameJabatan, ...sameInstansiProdi].slice(0, 6);
+  const prediksi = getPrediksiFormasi(ds, f);
 
   return (
     <div className="bg-white pb-28 md:pb-20">
@@ -187,7 +190,7 @@ export default async function FormasiPage({ params }: Props) {
                 "radial-gradient(62% 110% at 90% 15%, rgba(147, 197, 253, 0.45) 0%, rgba(191, 219, 254, 0.25) 48%, transparent 76%), radial-gradient(45% 85% at 6% 100%, rgba(254, 226, 226, 0.28) 0%, transparent 65%), linear-gradient(105deg, #F8FAFD 0%, #EEF4FC 55%, #E3EEFC 100%)",
             }}
           />
-          <div className="relative px-5 py-5 sm:px-8 sm:py-6">
+          <div className="relative px-4 py-4 sm:px-8 sm:py-6">
             {/* Baris 1: Breadcrumb (Kiri) · Aksi Ringan Simpan & Bagikan (Kanan) */}
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="min-w-0 text-[12px] font-medium text-muted">
@@ -248,37 +251,39 @@ export default async function FormasiPage({ params }: Props) {
                 </div>
               </div>
 
-              {/* Kanan: Kuota Ringkas + Tombol Aksi Utama Sejajar */}
-              <div className="flex shrink-0 flex-col gap-2.5 lg:items-end">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">
+              {/* Kanan: Kuota Ringkas + Tombol Aksi Utama (Kompak di Mobile, Sejajar di Desktop) */}
+              <div className="flex shrink-0 flex-row flex-wrap items-center justify-between gap-3 border-t border-slate-300/50 pt-3.5 sm:border-t-0 sm:pt-0 lg:flex-col lg:items-end lg:gap-2.5">
+                <div className="flex items-baseline gap-1.5 sm:gap-2">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[10.5px]">
                     Kuota
                   </span>
-                  <span className="font-mono text-[30px] font-bold leading-none tracking-[-0.035em] text-[#DC2626] tabular-nums sm:text-[32px]">
+                  <span className="font-mono text-[26px] font-bold leading-none tracking-[-0.035em] text-[#DC2626] tabular-nums sm:text-[32px]">
                     {num(f.jumlah)}
                   </span>
-                  <span className="text-[13px] font-medium text-slate-600">formasi</span>
+                  <span className="text-[12.5px] font-medium text-slate-600 sm:text-[13px]">formasi</span>
                 </div>
 
                 <div className="no-print flex flex-wrap items-center gap-2">
                   <TargetFormasiButton formasiId={f.id} instansiSlug={f.instansi.slug} instansiNama={f.instansi.nama} />
-                  <SscasnButton copyText={f.jabatan.nama} />
+                  <span className="hidden sm:inline-flex">
+                    <SscasnButton copyText={f.jabatan.nama} />
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Baris 3: 4 Kolom Fakta Simetris dengan Garis Hairline */}
-            <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-slate-300/60 pt-4.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-300/60">
+            {/* Baris 3: 4 Kolom Fakta (2 Kolom Kompak di Mobile, 4 Kolom di Desktop) */}
+            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3.5 border-t border-slate-300/60 pt-4 sm:mt-5 sm:gap-4 sm:pt-4.5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-300/60">
               {facts.map((x, idx) => (
                 <div
                   key={x.label}
-                  className={`min-w-0 ${idx === 0 ? "lg:pr-5" : idx === facts.length - 1 ? "lg:pl-5" : "lg:px-5"}`}
+                  className={`min-w-0 ${idx === 0 ? "col-span-2 sm:col-span-1 lg:pr-5" : idx === facts.length - 1 ? "col-span-2 sm:col-span-1 lg:pl-5" : "lg:px-5"}`}
                 >
                   <dt className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
                     {x.icon}
                     <span>{x.label}</span>
                   </dt>
-                  <dd className="mt-1.5 text-[13.5px] font-semibold leading-snug text-ink">{x.value}</dd>
+                  <dd className="mt-1 text-[13px] font-semibold leading-snug text-ink sm:mt-1.5 sm:text-[13.5px]">{x.value}</dd>
                 </div>
               ))}
             </dl>
@@ -286,17 +291,10 @@ export default async function FormasiPage({ params }: Props) {
         </header>
       </div>
 
-      <div className="container-page pt-7">
+      <div className="container-page pt-4 sm:pt-7">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]">
           <div className="min-w-0 space-y-4">
-            {Date.now() <= PENDAFTARAN_WINDOW.end.getTime() && (
-              <CekSiapDaftar
-                formasiId={f.id}
-                syarat={syaratFormasi(f)}
-                dokumen={wajib.filter((p) => !p.khusus || p.khusus === f.jenisFormasi).map((p) => cleanDocText(p.nama))}
-                linkInstansi={hasEdaran ? `/informasi?instansi=${f.instansi.slug}` : "/informasi"}
-              />
-            )}
+            <PrediksiPersainganPanel data={prediksi} />
             <Panel title="Kualifikasi pendidikan" aside={prodiShown.length ? `${prodiShown.length} prodi` : undefined}>
               {f.terbukaSemuaJurusan.length > 0 && (
                 <p className="flex items-center gap-2 border-b border-[#F0F0F3] bg-red-50/60 px-4 py-2.5 text-[12.5px] font-semibold text-[#B91C1C] sm:px-5">
@@ -506,6 +504,15 @@ export default async function FormasiPage({ params }: Props) {
                 </dl>
               </Panel>
 
+              {Date.now() <= PENDAFTARAN_WINDOW.end.getTime() && (
+                <CekSiapDaftar
+                  formasiId={f.id}
+                  syarat={syaratFormasi(f)}
+                  dokumen={wajib.filter((p) => !p.khusus || p.khusus === f.jenisFormasi).map((p) => cleanDocText(p.nama))}
+                  linkInstansi={hasEdaran ? `/informasi?instansi=${f.instansi.slug}` : "/informasi"}
+                />
+              )}
+
               <div className="space-y-2 rounded-[24px] bg-[#F5F5F7] p-3">
                 {hasEdaran && (
                   <Link
@@ -585,7 +592,7 @@ export default async function FormasiPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line/80 bg-white/95 p-3 backdrop-blur-md sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2.5 border-t border-line/80 bg-white/95 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
         <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} shortPath={`/f/${f.id.replace(/-/g, "").slice(0, 8)}`} compact className="shrink-0" />
         <SscasnButton copyText={f.jabatan.nama} className="flex-1" />
       </div>
