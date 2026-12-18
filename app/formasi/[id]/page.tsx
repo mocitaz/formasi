@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { SEO_LABEL, SITE_URL } from "@/lib/site";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth/session";
 import { FormasiCard } from "@/components/FormasiCard";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { AlertTriangle, ArrowUpRight, Calendar, ChevronDown, ChevronRight, FileText, GraduationCap, Layers, MapPin, Wallet } from "lucide-react";
@@ -25,13 +26,8 @@ import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { cleanDocText, extractAngkaSyarat, extractSyaratKritis, formatIpk, formatTinggiDetail } from "@/lib/syarat";
 import type { Formasi } from "@/lib/types";
 
-export const revalidate = 3600;
-export const dynamicParams = true;
-
-export async function generateStaticParams() {
-  const ds = await getDataset();
-  return [...ds.list].sort((a, b) => b.jumlah - a.jumlah).slice(0, 50).map((f) => ({ id: f.id }));
-}
+// Halaman detail formasi wajib login → render per-request (tidak di-cache statis).
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -105,7 +101,8 @@ function jobPosting(f: Formasi) {
 
 
 export default async function FormasiPage({ params }: Props) {
-  const { id } = await params;
+  const [{ id }, user] = await Promise.all([params, getCurrentUser()]);
+  if (!user) redirect(`/daftar?next=${encodeURIComponent(`/formasi/${id}`)}`);
   const ds = await getDataset();
   const f = ds.byId.get(id);
   if (!f) notFound();
