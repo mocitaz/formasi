@@ -7,7 +7,7 @@ import pelamarHistoryJson from "@/data/pelamar-history.json";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
-import { PelamarTable, type PelamarRow } from "@/components/PelamarTable";
+import { PelamarTable, type PelamarRow, type PelamarSortMode } from "@/components/PelamarTable";
 import {
   PelamarTrenPanel,
   type TrenInstansiSeries,
@@ -54,6 +54,64 @@ export default async function StatistikPage() {
   const byName = new Map(ds.instansi.map((i) => [i.nama.trim().toLowerCase(), i]));
   const bySlug = new Map(ds.instansi.map((i) => [i.slug, i]));
 
+  const prevSnap =
+    PELAMAR_HISTORY.snapshots.length >= 2
+      ? PELAMAR_HISTORY.snapshots[PELAMAR_HISTORY.snapshots.length - 2]
+      : null;
+
+  // Hitung peringkat snapshot sebelumnya persis mengikuti comparator PelamarTable
+  const prevRanksByName = new Map<string, Record<PelamarSortMode, number>>();
+  if (prevSnap) {
+    const prevEnriched = prevSnap.instansi.map((item) => {
+      const key = item.nama.trim().toLowerCase();
+      const baseKey = key.includes("/") ? key.split("/")[0].trim() : key;
+      const info = instansiInfo(item.nama);
+      const live = byName.get(key) ?? byName.get(baseKey) ?? bySlug.get(info.slug) ?? null;
+      const kuota = live?.totalKuota ?? 0;
+      return {
+        key,
+        kuota,
+        pelamar: item.pelamar,
+        submit: item.submit,
+        peluangSubmitPct: kuota > 0 && item.submit > 0 ? Math.min(100, (kuota / item.submit) * 100) : null,
+        peluangPelamarPct: kuota > 0 && item.pelamar > 0 ? Math.min(100, (kuota / item.pelamar) * 100) : null,
+        rasioPelamarKuota: kuota > 0 ? item.pelamar / kuota : null,
+        submitRatePct: item.pelamar > 0 ? (item.submit / item.pelamar) * 100 : 0,
+      };
+    });
+
+    const sortPeluang = [...prevEnriched].sort(
+      (a, b) =>
+        (b.peluangSubmitPct ?? -1) - (a.peluangSubmitPct ?? -1) ||
+        (b.peluangPelamarPct ?? -1) - (a.peluangPelamarPct ?? -1) ||
+        b.kuota - a.kuota,
+    );
+    const sortKetat = [...prevEnriched].sort(
+      (a, b) => (b.rasioPelamarKuota ?? -1) - (a.rasioPelamarKuota ?? -1) || b.pelamar - a.pelamar,
+    );
+    const sortPelamar = [...prevEnriched].sort((a, b) => b.pelamar - a.pelamar);
+    const sortSubmit = [...prevEnriched].sort((a, b) => b.submit - a.submit);
+    const sortSubmitRate = [...prevEnriched].sort(
+      (a, b) => b.submitRatePct - a.submitRatePct || b.submit - a.submit,
+    );
+
+    const rPeluang = new Map(sortPeluang.map((x, i) => [x.key, i + 1]));
+    const rKetat = new Map(sortKetat.map((x, i) => [x.key, i + 1]));
+    const rPelamar = new Map(sortPelamar.map((x, i) => [x.key, i + 1]));
+    const rSubmit = new Map(sortSubmit.map((x, i) => [x.key, i + 1]));
+    const rSubmitRate = new Map(sortSubmitRate.map((x, i) => [x.key, i + 1]));
+
+    for (const x of prevEnriched) {
+      prevRanksByName.set(x.key, {
+        peluang: rPeluang.get(x.key) ?? prevEnriched.length,
+        ketat: rKetat.get(x.key) ?? prevEnriched.length,
+        pelamar: rPelamar.get(x.key) ?? prevEnriched.length,
+        submit: rSubmit.get(x.key) ?? prevEnriched.length,
+        submitRate: rSubmitRate.get(x.key) ?? prevEnriched.length,
+      });
+    }
+  }
+
   const pelamarRows: PelamarRow[] = PELAMAR_DATA.instansi.map((item) => {
     const key = item.nama.trim().toLowerCase();
     const baseKey = key.includes("/") ? key.split("/")[0].trim() : key;
@@ -86,6 +144,7 @@ export default async function StatistikPage() {
       rasioPelamarKuota,
       rasioSubmitKuota,
       submitRatePct,
+      prevRanks: prevRanksByName.get(key),
     };
   });
 
@@ -343,7 +402,7 @@ export default async function StatistikPage() {
           <strong>{submitRate}%</strong>
         </span>
       </div>
-      <PelamarTable rows={pelamarRows} />
+      <PelamarTable rows={pelamarRows} prevLabel={prevSnap?.shortLabel} />
     </div>
   );
 

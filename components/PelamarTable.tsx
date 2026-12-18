@@ -7,6 +7,8 @@ import { InstansiLogo } from "./InstansiLogo";
 import { useSlidingIndicator } from "./SlidingPill";
 import { num } from "@/lib/format";
 
+export type PelamarSortMode = "peluang" | "ketat" | "pelamar" | "submit" | "submitRate";
+
 export type PelamarRow = {
   nama: string;
   slug: string;
@@ -27,9 +29,11 @@ export type PelamarRow = {
   rasioSubmitKuota: number | null;
   /** Persentase pelamar yang sudah submit (submit / pelamar * 100). */
   submitRatePct: number;
+  /** Peringkat pada snapshot BKN sebelumnya untuk tiap mode urutan. */
+  prevRanks?: Record<PelamarSortMode, number>;
 };
 
-type SortMode = "peluang" | "ketat" | "pelamar" | "submit" | "submitRate";
+type SortMode = PelamarSortMode;
 
 const SORTS: { id: SortMode; label: string }[] = [
   { id: "peluang", label: "Peluang tertinggi (%)" },
@@ -49,18 +53,13 @@ function badgeFor(rasio: number | null) {
   return { label: "Ketat", cls: "bg-red-50 text-[#B91C1C]" };
 }
 
-export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
+export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabel?: string }) {
   const [sort, setSort] = useState<SortMode>("peluang");
   const [q, setQ] = useState("");
   const sortIndicator = useSlidingIndicator(sort);
 
-  const sorted = useMemo(() => {
-    const query = q.trim().toLowerCase();
-    const filtered = query
-      ? rows.filter((r) => r.nama.toLowerCase().includes(query) || r.singkatan.toLowerCase().includes(query))
-      : rows;
-
-    return [...filtered].sort((a, b) => {
+  const ranked = useMemo(() => {
+    const fullSorted = [...rows].sort((a, b) => {
       if (sort === "peluang") {
         // Prioritaskan yang punya data kuota live, lalu peluang % tertinggi (submit & pelamar)
         const ap = a.peluangSubmitPct ?? -1;
@@ -76,6 +75,20 @@ export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
       if (sort === "submit") return b.submit - a.submit;
       return b.submitRatePct - a.submitRatePct || b.submit - a.submit;
     });
+
+    const withRank = fullSorted.map((row, idx) => {
+      const rank = idx + 1;
+      const prev = row.prevRanks?.[sort];
+      const delta = prev !== undefined ? prev - rank : 0;
+      return { row, rank, delta };
+    });
+
+    const query = q.trim().toLowerCase();
+    return query
+      ? withRank.filter(
+          ({ row }) => row.nama.toLowerCase().includes(query) || row.singkatan.toLowerCase().includes(query),
+        )
+      : withRank;
   }, [rows, sort, q]);
 
   return (
@@ -156,19 +169,41 @@ export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F5F5F7]">
-              {sorted.map((r, i) => {
+              {ranked.map(({ row: r, rank, delta }) => {
                 const badge = badgeFor(r.rasioPelamarKuota);
-                const rankTop = i < 3;
+                const rankTop = rank <= 3;
                 return (
                   <tr key={r.nama} className="group transition-colors hover:bg-[#FAFAFB]">
-                    <td className="py-3 pl-4 pr-2 align-middle">
-                      <span
-                        className={`inline-flex size-[26px] items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${
-                          rankTop ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"
-                        }`}
-                      >
-                        {i + 1}
-                      </span>
+                    <td className="whitespace-nowrap py-3 pl-4 pr-2 align-middle">
+                      <div className="inline-flex items-center gap-1.5">
+                        <span
+                          className={`inline-flex size-[26px] items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${
+                            rankTop ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"
+                          }`}
+                        >
+                          {rank}
+                        </span>
+                        {prevLabel && (
+                          <span
+                            title={
+                              delta > 0
+                                ? `Naik ${delta} peringkat dibanding ${prevLabel}`
+                                : delta < 0
+                                  ? `Turun ${Math.abs(delta)} peringkat dibanding ${prevLabel}`
+                                  : `Tetap di peringkat #${rank} dibanding ${prevLabel}`
+                            }
+                            className={`inline-flex min-w-[22px] items-center text-[10.5px] font-bold tabular-nums ${
+                              delta > 0
+                                ? "text-emerald-600"
+                                : delta < 0
+                                  ? "text-[#DC2626]"
+                                  : "text-slate-300"
+                            }`}
+                          >
+                            {delta > 0 ? `▲${delta}` : delta < 0 ? `▼${Math.abs(delta)}` : "–"}
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="min-w-[175px] max-w-[260px] px-3 py-3 align-middle sm:min-w-[220px] sm:max-w-[320px]">
                       {r.hasLiveFormasi ? (
@@ -227,7 +262,7 @@ export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
                   </tr>
                 );
               })}
-              {!sorted.length && (
+              {!ranked.length && (
                 <tr>
                   <td colSpan={7} className="px-4 py-8 text-center text-[13px] text-muted">
                     Instansi tidak ditemukan.
@@ -241,7 +276,13 @@ export function PelamarTable({ rows }: { rows: PelamarRow[] }) {
         <div className="border-t border-[#F0F0F3] bg-[#FAFAFB] px-4 py-3 text-[11.5px] leading-relaxed text-muted">
           <strong className="font-semibold text-ink">Cara membaca rasio &amp; peluang:</strong> Persentase peluang dihitung dari{" "}
           <code className="rounded bg-white px-1 py-0.5 text-[11px] text-ink">min(100%, Kuota ÷ Submit × 100%)</code>, sementara rasio{" "}
-          <span className="font-medium text-ink">pelamar</span> &amp; <span className="font-medium text-ink">submit</span> menunjukkan rata-rata pesaing per 1 kursi kuota di instansi tersebut. Tingkat persaingan asli tetap berbeda per jabatan &amp; lokasi.
+          <span className="font-medium text-ink">pelamar</span> &amp; <span className="font-medium text-ink">submit</span> menunjukkan rata-rata pesaing per 1 kursi kuota di instansi tersebut.
+          {prevLabel && (
+            <>
+              {" "}Tanda <span className="font-semibold text-emerald-600">▲</span>/<span className="font-semibold text-[#DC2626]">▼</span> menunjukkan perubahan peringkat dibanding data BKN{" "}
+              <span className="font-medium text-ink">{prevLabel}</span>.
+            </>
+          )}
         </div>
       </div>
     </div>
