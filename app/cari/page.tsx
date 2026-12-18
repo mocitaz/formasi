@@ -14,10 +14,23 @@ import Link from "next/link";
 
 export const revalidate = 3600;
 
+const CARI_TITLE = `Cari Formasi ${SEO_LABEL} per Jurusan & Instansi`;
+const CARI_DESC = `Cari 28.000+ formasi ${SEO_LABEL} dari jurusan, jabatan, instansi, unit biro, atau provinsi. Filter jenjang, bebas TOEFL/tinggi badan, dan cek analisis persaingan.`;
+
 export const metadata: Metadata = {
-  title: `Cari formasi ${SEO_LABEL}`,
-  description: `Cari formasi ${SEO_LABEL} dari jurusan, jabatan, instansi, atau lokasi. Filter jenjang, instansi, provinsi, jenis pengadaan, dan jenis formasi.`,
+  title: CARI_TITLE,
+  description: CARI_DESC,
   alternates: { canonical: "/cari" },
+  openGraph: {
+    title: CARI_TITLE,
+    description: CARI_DESC,
+    url: "/cari",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: CARI_TITLE,
+    description: CARI_DESC,
+  },
 };
 
 const CARI_FAQ: FaqItem[] = [

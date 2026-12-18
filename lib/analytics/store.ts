@@ -13,9 +13,31 @@ export type DailyTrafficPoint = {
   pageViews: number;
 };
 
+export type HourlyTrafficPoint = {
+  hourKey: string; // YYYY-MM-DD HH (WIB)
+  label: string; // e.g. "14:00"
+  uniqueVisitors: number;
+  pageViews: number;
+};
+
 export type TopPageMetric = {
   path: string;
   views: number;
+  uniqueVisitors: number;
+};
+
+export type TopPageGroupMetric = {
+  group: string;
+  label: string;
+  samplePath: string;
+  views: number;
+  uniqueVisitors: number;
+};
+
+export type FunnelStepMetric = {
+  key: "visit" | "explore" | "engage" | "convert";
+  label: string;
+  desc: string;
   uniqueVisitors: number;
 };
 
@@ -40,14 +62,23 @@ export type VisitorAnalyticsSummary = {
   activeNow5m: number;
   todayUnique: number;
   todayViews: number;
+  yesterdayUnique: number;
+  yesterdayViews: number;
   last7dUnique: number;
   last7dViews: number;
+  prev7dUnique: number;
+  prev7dViews: number;
   last30dUnique: number;
   last30dViews: number;
+  rangeUnique: number;
+  rangeViews: number;
   allTimeUnique: number;
   allTimeViews: number;
   daily: DailyTrafficPoint[];
+  hourly: HourlyTrafficPoint[];
   topPages: TopPageMetric[];
+  topPageGroups: TopPageGroupMetric[];
+  funnel: FunnelStepMetric[];
   topReferrers: ReferrerMetric[];
   devices: {
     mobile: number;
@@ -74,6 +105,8 @@ const BOT_UA_RE =
   /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegrambot|discordbot|headless|lighthouse|pagespeed|curl\/|wget\/|python-requests|go-http-client|uptime|pingdom|ahrefs|semrush|mj12bot|yandex|baidu/i;
 
 const recentHits = new Map<string, number>();
+const summaryCache = new Map<number, { expiresAt: number; data: VisitorAnalyticsSummary }>();
+const SUMMARY_CACHE_TTL_MS = 10_000;
 let tableEnsured = false;
 
 const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
@@ -85,6 +118,35 @@ function toWibDateKey(ms: number): string {
   const m = String(d.getUTCMonth() + 1).padStart(2, "0");
   const day = String(d.getUTCDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
+}
+
+function wibDayStartMs(dateKey: string): number {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  return Date.UTC(y, (m || 1) - 1, d || 1) - WIB_OFFSET_MS;
+}
+
+function toWibHourKey(ms: number): string {
+  const d = new Date(ms + WIB_OFFSET_MS);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  const hh = String(d.getUTCHours()).padStart(2, "0");
+  return `${y}-${m}-${day} ${hh}`;
+}
+
+function buildHourlyRangeKeys(hours = 24, nowMs = Date.now()): { keys: string[]; startMs: number } {
+  const currentHourStartMs = Math.floor(nowMs / 3_600_000) * 3_600_000;
+  const startMs = currentHourStartMs - (hours - 1) * 3_600_000;
+  const keys: string[] = [];
+  for (let i = 0; i < hours; i += 1) {
+    keys.push(toWibHourKey(startMs + i * 3_600_000));
+  }
+  return { keys, startMs };
+}
+
+function formatWibHourLabel(hourKey: string): string {
+  const hh = hourKey.split(" ")[1] ?? "00";
+  return `${hh}:00`;
 }
 
 function formatWibShortLabel(dateKey: string): string {
@@ -99,6 +161,96 @@ function buildDateRangeKeys(days: number, nowMs = Date.now()): string[] {
     keys.push(toWibDateKey(nowMs - i * 86_400_000));
   }
   return keys;
+}
+
+const PAGE_GROUP_META: Record<string, { label: string; samplePath: string }> = {
+  beranda: { label: "Beranda", samplePath: "/" },
+  cari: { label: "Pencarian Formasi", samplePath: "/cari" },
+  detail_formasi: { label: "Detail Formasi & Persaingan", samplePath: "/cari" },
+  instansi: { label: "Halaman Instansi", samplePath: "/instansi" },
+  direktori: { label: "Direktori Jurusan / Jabatan / Lokasi", samplePath: "/jurusan" },
+  statistik: { label: "Statistik Pelamar BKN", samplePath: "/statistik" },
+  padanan: { label: "Padanan Kualifikasi Pendidikan", samplePath: "/padanan" },
+  tryout: { label: "Tryout CAT & Latihan Soal", samplePath: "/tryout" },
+  paket: { label: "Halaman Paket & Checkout", samplePath: "/paket" },
+  akun: { label: "Akun, Masuk & Dashboard", samplePath: "/dashboard" },
+  informasi: { label: "Panduan, Jadwal & FAQ", samplePath: "/informasi" },
+  lainnya: { label: "Halaman Lainnya", samplePath: "/" },
+};
+
+export function classifyPageGroup(rawPath: string): string {
+  const p = rawPath.split("?")[0] || "/";
+  if (p === "/") return "beranda";
+  if (p.startsWith("/cari") || p.startsWith("/bandingkan") || p.startsWith("/rekomendasi")) return "cari";
+  if (p.startsWith("/formasi/")) return "detail_formasi";
+  if (p.startsWith("/instansi")) return "instansi";
+  if (p.startsWith("/jurusan") || p.startsWith("/jabatan") || p.startsWith("/lokasi")) return "direktori";
+  if (p.startsWith("/statistik")) return "statistik";
+  if (p.startsWith("/padanan")) return "padanan";
+  if (p.startsWith("/tryout") || p.startsWith("/latihan")) return "tryout";
+  if (p.startsWith("/paket") || p.startsWith("/checkout")) return "paket";
+  if (p.startsWith("/dashboard") || p.startsWith("/masuk") || p.startsWith("/daftar")) return "akun";
+  if (p.startsWith("/informasi") || p.startsWith("/timeline") || p.startsWith("/panduan") || p.startsWith("/sanggah") || p.startsWith("/faq"))
+    return "informasi";
+  return "lainnya";
+}
+
+function isExplorePath(p: string): boolean {
+  return (
+    p.startsWith("/cari") ||
+    p.startsWith("/formasi/") ||
+    p.startsWith("/instansi") ||
+    p.startsWith("/jurusan") ||
+    p.startsWith("/jabatan") ||
+    p.startsWith("/lokasi") ||
+    p.startsWith("/bandingkan") ||
+    p.startsWith("/rekomendasi") ||
+    p.startsWith("/statistik") ||
+    p.startsWith("/padanan")
+  );
+}
+
+function isEngagePath(p: string): boolean {
+  return (
+    p.startsWith("/tryout") ||
+    p.startsWith("/latihan") ||
+    p.startsWith("/daftar") ||
+    p.startsWith("/masuk") ||
+    p.startsWith("/dashboard")
+  );
+}
+
+function isConvertPath(p: string): boolean {
+  return p.startsWith("/paket") || p.startsWith("/checkout");
+}
+
+function buildFunnel(visit: number, explore: number, engage: number, convert: number): FunnelStepMetric[] {
+  return [
+    {
+      key: "visit",
+      label: "Pengunjung",
+      desc: "Total pengunjung unik",
+      uniqueVisitors: visit,
+    },
+    {
+      key: "explore",
+      label: "Eksplorasi Formasi",
+      desc: "Cari, detail formasi, instansi, statistik, padanan",
+      uniqueVisitors: explore,
+    },
+    {
+      key: "engage",
+      label: "Tryout & Akun",
+      desc: "Buka tryout, latihan, daftar/masuk, dashboard",
+      uniqueVisitors: engage,
+    },
+    {
+      key: "convert",
+      label: "Minat Paket",
+      desc: "Membuka halaman paket atau checkout",
+      uniqueVisitors: convert,
+    },
+  ];
 }
 
 export function isBotUserAgent(ua: string): boolean {
@@ -308,41 +460,87 @@ export async function recordPageView(input: {
   return true;
 }
 
-export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorAnalyticsSummary> {
+export async function getVisitorAnalyticsSummary(
+  rawDays = 14,
+  options?: { forceRefresh?: boolean },
+): Promise<VisitorAnalyticsSummary> {
   const days = Math.max(7, Math.min(30, Math.round(rawDays)));
   const nowMs = Date.now();
+
+  if (!options?.forceRefresh) {
+    const cached = summaryCache.get(days);
+    if (cached && cached.expiresAt > nowMs) {
+      return cached.data;
+    }
+  }
+
   const dateKeys = buildDateRangeKeys(days, nowMs);
   const todayKey = toWibDateKey(nowMs);
-  const sevenDaysAgoIso = new Date(nowMs - 7 * 86_400_000).toISOString();
-  const thirtyDaysAgoIso = new Date(nowMs - 30 * 86_400_000).toISOString();
-  const fiveMinsAgoIso = new Date(nowMs - 5 * 60_000).toISOString();
-  const rangeStartIso = new Date(nowMs - days * 86_400_000).toISOString();
+  const yesterdayKey = toWibDateKey(nowMs - 86_400_000);
+
+  const todayStartMs = wibDayStartMs(todayKey);
+  const yesterdayStartMs = wibDayStartMs(yesterdayKey);
+  const sevenDaysStartMs = wibDayStartMs(toWibDateKey(nowMs - 6 * 86_400_000));
+  const prev7dStartMs = wibDayStartMs(toWibDateKey(nowMs - 13 * 86_400_000));
+  const thirtyDaysStartMs = wibDayStartMs(toWibDateKey(nowMs - 29 * 86_400_000));
+  const rangeStartMs = wibDayStartMs(dateKeys[0]);
+  const fiveMinsMs = nowMs - 5 * 60_000;
+  const { keys: hourKeys, startMs: hourlyStartMs } = buildHourlyRangeKeys(24, nowMs);
+
+  const todayStartIso = new Date(todayStartMs).toISOString();
+  const yesterdayStartIso = new Date(yesterdayStartMs).toISOString();
+  const sevenDaysStartIso = new Date(sevenDaysStartMs).toISOString();
+  const prev7dStartIso = new Date(prev7dStartMs).toISOString();
+  const thirtyDaysStartIso = new Date(thirtyDaysStartMs).toISOString();
+  const rangeStartIso = new Date(rangeStartMs).toISOString();
+  const fiveMinsAgoIso = new Date(fiveMinsMs).toISOString();
+  const hourlyStartIso = new Date(hourlyStartMs).toISOString();
 
   if (isDbConfigured()) {
     await ensurePgTable();
     const db = getDb();
 
-    const [summaryRes, activeRes, dailyRes, pagesRes, refRes, devRes, recentRes] = await Promise.all([
+    const [
+      summaryRes,
+      activeRes,
+      dailyRes,
+      hourlyRes,
+      pagesRes,
+      groupsRes,
+      funnelRes,
+      refRes,
+      devRes,
+      recentRes,
+    ] = await Promise.all([
       db.execute<{
-        all_views: string;
-        all_unique: string;
         d30_views: string;
         d30_unique: string;
         d7_views: string;
         d7_unique: string;
+        prev7_views: string;
+        prev7_unique: string;
         today_views: string;
         today_unique: string;
+        yest_views: string;
+        yest_unique: string;
+        range_views: string;
+        range_unique: string;
       }>(sql`
         SELECT
-          COUNT(*)::text AS all_views,
-          COUNT(DISTINCT visitor_hash)::text AS all_unique,
-          COUNT(*) FILTER (WHERE created_at >= ${thirtyDaysAgoIso}::timestamptz)::text AS d30_views,
-          COUNT(DISTINCT visitor_hash) FILTER (WHERE created_at >= ${thirtyDaysAgoIso}::timestamptz)::text AS d30_unique,
-          COUNT(*) FILTER (WHERE created_at >= ${sevenDaysAgoIso}::timestamptz)::text AS d7_views,
-          COUNT(DISTINCT visitor_hash) FILTER (WHERE created_at >= ${sevenDaysAgoIso}::timestamptz)::text AS d7_unique,
-          COUNT(*) FILTER (WHERE to_char(created_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD') = ${todayKey})::text AS today_views,
-          COUNT(DISTINCT visitor_hash) FILTER (WHERE to_char(created_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD') = ${todayKey})::text AS today_unique
+          COUNT(*)::text AS d30_views,
+          COUNT(DISTINCT visitor_hash)::text AS d30_unique,
+          COUNT(*) FILTER (WHERE created_at >= ${sevenDaysStartIso}::timestamptz)::text AS d7_views,
+          COUNT(DISTINCT visitor_hash) FILTER (WHERE created_at >= ${sevenDaysStartIso}::timestamptz)::text AS d7_unique,
+          COUNT(*) FILTER (WHERE created_at >= ${prev7dStartIso}::timestamptz AND created_at < ${sevenDaysStartIso}::timestamptz)::text AS prev7_views,
+          COUNT(DISTINCT visitor_hash) FILTER (WHERE created_at >= ${prev7dStartIso}::timestamptz AND created_at < ${sevenDaysStartIso}::timestamptz)::text AS prev7_unique,
+          COUNT(*) FILTER (WHERE created_at >= ${todayStartIso}::timestamptz)::text AS today_views,
+          COUNT(DISTINCT visitor_hash) FILTER (WHERE created_at >= ${todayStartIso}::timestamptz)::text AS today_unique,
+          COUNT(*) FILTER (WHERE created_at >= ${yesterdayStartIso}::timestamptz AND created_at < ${todayStartIso}::timestamptz)::text AS yest_views,
+          COUNT(DISTINCT visitor_hash) FILTER (WHERE created_at >= ${yesterdayStartIso}::timestamptz AND created_at < ${todayStartIso}::timestamptz)::text AS yest_unique,
+          COUNT(*) FILTER (WHERE created_at >= ${rangeStartIso}::timestamptz)::text AS range_views,
+          COUNT(DISTINCT visitor_hash) FILTER (WHERE created_at >= ${rangeStartIso}::timestamptz)::text AS range_unique
         FROM app_page_views
+        WHERE created_at >= ${thirtyDaysStartIso}::timestamptz
       `),
       db.execute<{ active_5m: string }>(sql`
         SELECT COUNT(DISTINCT visitor_hash)::text AS active_5m
@@ -359,6 +557,16 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
         GROUP BY 1
         ORDER BY 1 ASC
       `),
+      db.execute<{ hour_key: string; views: string; uniq: string }>(sql`
+        SELECT
+          to_char(created_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD HH24') AS hour_key,
+          COUNT(*)::text AS views,
+          COUNT(DISTINCT visitor_hash)::text AS uniq
+        FROM app_page_views
+        WHERE created_at >= ${hourlyStartIso}::timestamptz
+        GROUP BY 1
+        ORDER BY 1 ASC
+      `),
       db.execute<{ path: string; views: string; uniq: string }>(sql`
         SELECT
           path,
@@ -368,7 +576,49 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
         WHERE created_at >= ${rangeStartIso}::timestamptz
         GROUP BY path
         ORDER BY COUNT(*) DESC
-        LIMIT 10
+        LIMIT 15
+      `),
+      db.execute<{ grp: string; views: string; uniq: string }>(sql`
+        SELECT
+          CASE
+            WHEN path = '/' THEN 'beranda'
+            WHEN path LIKE '/cari%' OR path LIKE '/bandingkan%' OR path LIKE '/rekomendasi%' THEN 'cari'
+            WHEN path LIKE '/formasi/%' THEN 'detail_formasi'
+            WHEN path LIKE '/instansi%' THEN 'instansi'
+            WHEN path LIKE '/jurusan%' OR path LIKE '/jabatan%' OR path LIKE '/lokasi%' THEN 'direktori'
+            WHEN path LIKE '/statistik%' THEN 'statistik'
+            WHEN path LIKE '/padanan%' THEN 'padanan'
+            WHEN path LIKE '/tryout%' OR path LIKE '/latihan%' THEN 'tryout'
+            WHEN path LIKE '/paket%' OR path LIKE '/checkout%' THEN 'paket'
+            WHEN path LIKE '/dashboard%' OR path LIKE '/masuk%' OR path LIKE '/daftar%' THEN 'akun'
+            WHEN path LIKE '/informasi%' OR path LIKE '/timeline%' OR path LIKE '/panduan%' OR path LIKE '/sanggah%' OR path LIKE '/faq%' THEN 'informasi'
+            ELSE 'lainnya'
+          END AS grp,
+          COUNT(*)::text AS views,
+          COUNT(DISTINCT visitor_hash)::text AS uniq
+        FROM app_page_views
+        WHERE created_at >= ${rangeStartIso}::timestamptz
+        GROUP BY 1
+        ORDER BY COUNT(*) DESC
+      `),
+      db.execute<{ visit: string; explore: string; engage: string; convert: string }>(sql`
+        SELECT
+          COUNT(DISTINCT visitor_hash)::text AS visit,
+          COUNT(DISTINCT visitor_hash) FILTER (
+            WHERE path LIKE '/cari%' OR path LIKE '/formasi/%' OR path LIKE '/instansi%'
+               OR path LIKE '/jurusan%' OR path LIKE '/jabatan%' OR path LIKE '/lokasi%'
+               OR path LIKE '/bandingkan%' OR path LIKE '/rekomendasi%'
+               OR path LIKE '/statistik%' OR path LIKE '/padanan%'
+          )::text AS explore,
+          COUNT(DISTINCT visitor_hash) FILTER (
+            WHERE path LIKE '/tryout%' OR path LIKE '/latihan%'
+               OR path LIKE '/daftar%' OR path LIKE '/masuk%' OR path LIKE '/dashboard%'
+          )::text AS engage,
+          COUNT(DISTINCT visitor_hash) FILTER (
+            WHERE path LIKE '/paket%' OR path LIKE '/checkout%'
+          )::text AS convert
+        FROM app_page_views
+        WHERE created_at >= ${rangeStartIso}::timestamptz
       `),
       db.execute<{ source: string; views: string; uniq: string }>(sql`
         SELECT
@@ -379,8 +629,8 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
         WHERE created_at >= ${rangeStartIso}::timestamptz
           AND referrer <> 'Internal'
         GROUP BY referrer
-        ORDER BY COUNT(*) DESC
-        LIMIT 6
+        ORDER BY COUNT(DISTINCT visitor_hash) DESC, COUNT(*) DESC
+        LIMIT 8
       `),
       db.execute<{ device: string; uniq: string }>(sql`
         SELECT
@@ -405,8 +655,12 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
     ]);
 
     const s = summaryRes[0];
+    const f = funnelRes[0];
     const dailyMap = new Map(
       dailyRes.map((r) => [r.day_key, { views: Number(r.views || 0), uniq: Number(r.uniq || 0) }]),
+    );
+    const hourlyMap = new Map(
+      hourlyRes.map((r) => [r.hour_key, { views: Number(r.views || 0), uniq: Number(r.uniq || 0) }]),
     );
     const devices = { mobile: 0, desktop: 0, tablet: 0 };
     for (const row of devRes) {
@@ -415,29 +669,57 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
       else devices.desktop += Number(row.uniq || 0);
     }
 
-    return {
+    const result: VisitorAnalyticsSummary = {
       storageMode: "postgres",
       days,
       activeNow5m: Number(activeRes[0]?.active_5m || 0),
       todayUnique: Number(s?.today_unique || 0),
       todayViews: Number(s?.today_views || 0),
+      yesterdayUnique: Number(s?.yest_unique || 0),
+      yesterdayViews: Number(s?.yest_views || 0),
       last7dUnique: Number(s?.d7_unique || 0),
       last7dViews: Number(s?.d7_views || 0),
+      prev7dUnique: Number(s?.prev7_unique || 0),
+      prev7dViews: Number(s?.prev7_views || 0),
       last30dUnique: Number(s?.d30_unique || 0),
       last30dViews: Number(s?.d30_views || 0),
-      allTimeUnique: Number(s?.all_unique || 0),
-      allTimeViews: Number(s?.all_views || 0),
+      rangeUnique: Number(s?.range_unique || 0),
+      rangeViews: Number(s?.range_views || 0),
+      allTimeUnique: Number(s?.d30_unique || 0),
+      allTimeViews: Number(s?.d30_views || 0),
       daily: dateKeys.map((dk) => ({
         date: dk,
         label: formatWibShortLabel(dk),
         uniqueVisitors: dailyMap.get(dk)?.uniq ?? 0,
         pageViews: dailyMap.get(dk)?.views ?? 0,
       })),
+      hourly: hourKeys.map((hk) => ({
+        hourKey: hk,
+        label: formatWibHourLabel(hk),
+        uniqueVisitors: hourlyMap.get(hk)?.uniq ?? 0,
+        pageViews: hourlyMap.get(hk)?.views ?? 0,
+      })),
       topPages: pagesRes.map((r) => ({
         path: r.path,
         views: Number(r.views || 0),
         uniqueVisitors: Number(r.uniq || 0),
       })),
+      topPageGroups: groupsRes.map((r) => {
+        const meta = PAGE_GROUP_META[r.grp] ?? PAGE_GROUP_META.lainnya;
+        return {
+          group: r.grp,
+          label: meta.label,
+          samplePath: meta.samplePath,
+          views: Number(r.views || 0),
+          uniqueVisitors: Number(r.uniq || 0),
+        };
+      }),
+      funnel: buildFunnel(
+        Number(f?.visit || 0),
+        Number(f?.explore || 0),
+        Number(f?.engage || 0),
+        Number(f?.convert || 0),
+      ),
       topReferrers: refRes.map((r) => ({
         source: r.source,
         views: Number(r.views || 0),
@@ -454,32 +736,43 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
           referrer: r.referrer || "Direct",
           device: dev,
           createdAt: iso,
-          isActive5m: Number.isFinite(ts) && ts >= nowMs - 5 * 60_000,
+          isActive5m: Number.isFinite(ts) && ts >= fiveMinsMs,
         };
       }),
       generatedAt: new Date(nowMs).toISOString(),
     };
+
+    summaryCache.set(days, { expiresAt: nowMs + SUMMARY_CACHE_TTL_MS, data: result });
+    return result;
   }
 
   // Fallback lokal (.data/page-views.json)
   const records = await readLocalRecords();
-  const fiveMinsMs = nowMs - 5 * 60_000;
-  const sevenDaysMs = nowMs - 7 * 86_400_000;
-  const thirtyDaysMs = nowMs - 30 * 86_400_000;
-  const rangeStartMs = nowMs - days * 86_400_000;
 
   const allUniq = new Set<string>();
   const d30Uniq = new Set<string>();
   const d7Uniq = new Set<string>();
+  const prev7Uniq = new Set<string>();
   const todayUniq = new Set<string>();
+  const yestUniq = new Set<string>();
+  const rangeUniq = new Set<string>();
   const active5m = new Set<string>();
+
+  const funnelExplore = new Set<string>();
+  const funnelEngage = new Set<string>();
+  const funnelConvert = new Set<string>();
 
   let d30Views = 0;
   let d7Views = 0;
+  let prev7Views = 0;
   let todayViews = 0;
+  let yestViews = 0;
+  let rangeViews = 0;
 
   const dailyBuckets = new Map<string, { views: number; uniq: Set<string> }>();
+  const hourlyBuckets = new Map<string, { views: number; uniq: Set<string> }>();
   const pageBuckets = new Map<string, { views: number; uniq: Set<string> }>();
+  const groupBuckets = new Map<string, { views: number; uniq: Set<string> }>();
   const refBuckets = new Map<string, { views: number; uniq: Set<string> }>();
   const deviceSets = { mobile: new Set<string>(), desktop: new Set<string>(), tablet: new Set<string>() };
 
@@ -490,20 +783,37 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
     const dk = toWibDateKey(ts);
 
     if (ts >= fiveMinsMs) active5m.add(r.visitorHash);
-    if (ts >= thirtyDaysMs) {
+    if (ts >= thirtyDaysStartMs) {
       d30Views += 1;
       d30Uniq.add(r.visitorHash);
     }
-    if (ts >= sevenDaysMs) {
+    if (ts >= sevenDaysStartMs) {
       d7Views += 1;
       d7Uniq.add(r.visitorHash);
+    } else if (ts >= prev7dStartMs) {
+      prev7Views += 1;
+      prev7Uniq.add(r.visitorHash);
     }
-    if (dk === todayKey) {
+    if (ts >= todayStartMs) {
       todayViews += 1;
       todayUniq.add(r.visitorHash);
+    } else if (ts >= yesterdayStartMs) {
+      yestViews += 1;
+      yestUniq.add(r.visitorHash);
+    }
+
+    if (ts >= hourlyStartMs) {
+      const hk = toWibHourKey(ts);
+      const hbkt = hourlyBuckets.get(hk) ?? { views: 0, uniq: new Set<string>() };
+      hbkt.views += 1;
+      hbkt.uniq.add(r.visitorHash);
+      hourlyBuckets.set(hk, hbkt);
     }
 
     if (ts >= rangeStartMs) {
+      rangeViews += 1;
+      rangeUniq.add(r.visitorHash);
+
       const dbkt = dailyBuckets.get(dk) ?? { views: 0, uniq: new Set<string>() };
       dbkt.views += 1;
       dbkt.uniq.add(r.visitorHash);
@@ -513,6 +823,16 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
       pbkt.views += 1;
       pbkt.uniq.add(r.visitorHash);
       pageBuckets.set(r.path, pbkt);
+
+      const grp = classifyPageGroup(r.path);
+      const gbkt = groupBuckets.get(grp) ?? { views: 0, uniq: new Set<string>() };
+      gbkt.views += 1;
+      gbkt.uniq.add(r.visitorHash);
+      groupBuckets.set(grp, gbkt);
+
+      if (isExplorePath(r.path)) funnelExplore.add(r.visitorHash);
+      if (isEngagePath(r.path)) funnelEngage.add(r.visitorHash);
+      if (isConvertPath(r.path)) funnelConvert.add(r.visitorHash);
 
       if (r.referrer !== "Internal") {
         const rbkt = refBuckets.get(r.referrer) ?? { views: 0, uniq: new Set<string>() };
@@ -527,16 +847,22 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
     }
   }
 
-  return {
+  const result: VisitorAnalyticsSummary = {
     storageMode: "local",
     days,
     activeNow5m: active5m.size,
     todayUnique: todayUniq.size,
     todayViews,
+    yesterdayUnique: yestUniq.size,
+    yesterdayViews: yestViews,
     last7dUnique: d7Uniq.size,
     last7dViews: d7Views,
+    prev7dUnique: prev7Uniq.size,
+    prev7dViews: prev7Views,
     last30dUnique: d30Uniq.size,
     last30dViews: d30Views,
+    rangeUnique: rangeUniq.size,
+    rangeViews,
     allTimeUnique: allUniq.size,
     allTimeViews: records.length,
     daily: dateKeys.map((dk) => ({
@@ -545,14 +871,33 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
       uniqueVisitors: dailyBuckets.get(dk)?.uniq.size ?? 0,
       pageViews: dailyBuckets.get(dk)?.views ?? 0,
     })),
+    hourly: hourKeys.map((hk) => ({
+      hourKey: hk,
+      label: formatWibHourLabel(hk),
+      uniqueVisitors: hourlyBuckets.get(hk)?.uniq.size ?? 0,
+      pageViews: hourlyBuckets.get(hk)?.views ?? 0,
+    })),
     topPages: [...pageBuckets.entries()]
       .map(([p, v]) => ({ path: p, views: v.views, uniqueVisitors: v.uniq.size }))
       .sort((a, b) => b.views - a.views)
-      .slice(0, 10),
+      .slice(0, 15),
+    topPageGroups: [...groupBuckets.entries()]
+      .map(([grp, v]) => {
+        const meta = PAGE_GROUP_META[grp] ?? PAGE_GROUP_META.lainnya;
+        return {
+          group: grp,
+          label: meta.label,
+          samplePath: meta.samplePath,
+          views: v.views,
+          uniqueVisitors: v.uniq.size,
+        };
+      })
+      .sort((a, b) => b.views - a.views),
+    funnel: buildFunnel(rangeUniq.size, funnelExplore.size, funnelEngage.size, funnelConvert.size),
     topReferrers: [...refBuckets.entries()]
       .map(([source, v]) => ({ source, views: v.views, uniqueVisitors: v.uniq.size }))
-      .sort((a, b) => b.views - a.views)
-      .slice(0, 6),
+      .sort((a, b) => b.uniqueVisitors - a.uniqueVisitors || b.views - a.views)
+      .slice(0, 8),
     devices: {
       mobile: deviceSets.mobile.size,
       desktop: deviceSets.desktop.size,
@@ -574,4 +919,7 @@ export async function getVisitorAnalyticsSummary(rawDays = 14): Promise<VisitorA
       }),
     generatedAt: new Date(nowMs).toISOString(),
   };
+
+  summaryCache.set(days, { expiresAt: nowMs + SUMMARY_CACHE_TTL_MS, data: result });
+  return result;
 }

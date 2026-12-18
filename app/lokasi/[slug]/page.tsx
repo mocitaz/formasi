@@ -6,13 +6,13 @@ import { FormasiCard } from "@/components/FormasiCard";
 import { PageBanner } from "@/components/PageBanner";
 import { Panel } from "@/components/Panel";
 import { RankList } from "@/components/RankList";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { provinsiSlug } from "@/lib/aggregate";
 import { toCard } from "@/lib/card";
 import { formasiForLokasi, getDataset, groupCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { prettyJabatan } from "@/lib/normalize";
-import { SEO_LABEL } from "@/lib/site";
+import { SEO_LABEL, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -30,10 +30,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ds = await getDataset();
   const l = ds.lokasiBySlug.get(slug);
   if (!l) return { title: "Lokasi tidak ditemukan" };
+  const rawTitle = `Formasi ${SEO_LABEL} ${judul(l)} (${num(l.totalKuota)} Kuota)`;
+  const title = rawTitle.length > 52 ? `${rawTitle.slice(0, 49).trimEnd()}…` : rawTitle;
+  const description = `Daftar ${num(l.totalFormasi)} formasi (${num(l.totalKuota)} kuota) ${SEO_LABEL} penempatan ${judul(l)}. Data resmi SSCASN BKN diperbarui tiap jam.`;
   return {
-    title: `Formasi ${SEO_LABEL} di ${judul(l)}: ${num(l.totalFormasi)} formasi, ${num(l.totalKuota)} kuota`,
-    description: `Daftar formasi ${SEO_LABEL} dengan lokasi ${judul(l)}. Data SSCASN BKN diperbarui tiap jam.`,
+    title,
+    description,
     alternates: { canonical: `/lokasi/${l.slug}` },
+    openGraph: { title, description, url: `/lokasi/${l.slug}` },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -62,8 +67,19 @@ export default async function LokasiPage({ params }: Props) {
         ? "Mencakup seluruh formasi kabupaten/kota di provinsi ini serta formasi regional yang melingkupinya."
         : `Daftar formasi penempatan ${judul(l)} dari data resmi SSCASN BKN, diperbarui otomatis setiap jam.`;
 
+  const lokasiJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Formasi", item: `${SITE_URL}/cari` },
+      { "@type": "ListItem", position: 3, name: judul(l), item: `${SITE_URL}/lokasi/${l.slug}` },
+    ],
+  };
+
   return (
     <div className="container-page pb-20 pt-5 sm:pt-6">
+      <JsonLd data={lokasiJsonLd} />
       <PageBanner
         eyebrow={
           <Breadcrumbs

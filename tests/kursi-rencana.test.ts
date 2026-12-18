@@ -70,6 +70,8 @@ describe("Sitemap", () => {
     const ds = { list: [f("1", "2026-11-01T00:00:00Z"), f("2", "2026-12-01T00:00:00Z")], instansi: [{ slug: "x" }] } as unknown as Dataset;
     expect(buildSitemap("instansi", ds, [])).toEqual([{ path: "/instansi/x", lastmod: "2026-12-01T00:00:00Z" }]);
     expect(buildSitemap("halaman", ds, []).every((e) => !e.lastmod)).toBe(true);
-    expect(sitemapIndexXml()).toContain("/sitemaps/formasi.xml");
+    expect(sitemapIndexXml()).toContain("/sitemaps/instansi.xml");
+    expect(sitemapIndexXml()).toContain("/sitemaps/jurusan.xml");
+    expect(sitemapIndexXml()).not.toContain("/sitemaps/formasi.xml");
   });
 });

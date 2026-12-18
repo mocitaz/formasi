@@ -75,6 +75,7 @@ const GLOBAL_JSON_LD = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/icon.svg`,
+      sameAs: ["https://www.instagram.com/dariportalcpns", "https://www.threads.com/@dariportalcpns"],
       description:
         "Platform belajar independen untuk pencarian formasi CPNS 2026, jadwal seleksi, rangkuman surat edaran instansi, dan simulasi CAT SKD/SKB.",
     },

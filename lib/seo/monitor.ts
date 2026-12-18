@@ -103,7 +103,6 @@ const SITEMAP_LABELS: Record<SitemapName, string> = {
   jurusan: "Direktori Jurusan",
   jabatan: "Direktori Jabatan",
   lokasi: "Direktori Lokasi",
-  formasi: "Detail Formasi 2026",
 };
 
 const KEY_AUDIT_PATHS = ["/", "/tryout", "/cari", "/informasi", "/statistik", "/panduan", "/instansi", "/jurusan"];

@@ -16,12 +16,12 @@ import {
 } from "@/components/PelamarTrenPanel";
 import { Reveal } from "@/components/Reveal";
 import { StatistikTabs } from "@/components/StatistikTabs";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { provinsiSlug } from "@/lib/aggregate";
 import { getDataset, groupCount, sumKuota } from "@/lib/data";
 import { gajiRange, jenjangLabel, num } from "@/lib/format";
 import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
-import { SEO_LABEL } from "@/lib/site";
+import { SEO_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { JENJANG_ORDER, type Jenjang } from "@/lib/types";
 
 export const revalidate = 3600;
@@ -40,10 +40,23 @@ type PelamarHistoryFile = {
 const PELAMAR_DATA = pelamarJson as PelamarFile;
 const PELAMAR_HISTORY = pelamarHistoryJson as PelamarHistoryFile;
 
+const STAT_TITLE = `Statistik Pelamar & Rasio Persaingan ${SEO_LABEL}`;
+const STAT_DESC = `Data resmi jumlah pelamar, submit, rasio persaingan 23 instansi pusat (${PELAMAR_DATA.updatedLabel}), kisaran gaji tertinggi, dan sebaran kuota ${SEO_LABEL}.`;
+
 export const metadata: Metadata = {
-  title: `Statistik Pelamar, Persaingan, Gaji & Kuota ${SEO_LABEL}`,
-  description: `Statistik lengkap ${SEO_LABEL}: jumlah pelamar & submit per instansi (data BKN per ${PELAMAR_DATA.updatedLabel}), rasio persaingan, kisaran gaji tertinggi, dan sebaran kuota.`,
+  title: STAT_TITLE,
+  description: STAT_DESC,
   alternates: { canonical: "/statistik" },
+  openGraph: {
+    title: STAT_TITLE,
+    description: STAT_DESC,
+    url: "/statistik",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: STAT_TITLE,
+    description: STAT_DESC,
+  },
 };
 
 export default async function StatistikPage() {
@@ -678,8 +691,33 @@ export default async function StatistikPage() {
     </div>
   );
 
+  const statistikJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Statistik Pelamar & Persaingan", item: `${SITE_URL}/statistik` },
+        ],
+      },
+      {
+        "@type": "Dataset",
+        name: `Statistik Jumlah Pelamar, Submit & Rasio Persaingan ${SEO_LABEL}`,
+        description: `Rekapitulasi data resmi BKN untuk ${pelamarRows.length} instansi pusat (${num(totalPelamar)} pelamar, ${num(totalSubmit)} submit, rasio rata-rata ${avgRasio}×) per ${PELAMAR_DATA.updatedLabel}.`,
+        url: `${SITE_URL}/statistik`,
+        dateModified: PELAMAR_DATA.updatedAt,
+        inLanguage: "id-ID",
+        creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+        isAccessibleForFree: true,
+        keywords: ["jumlah pelamar CPNS 2026", "rasio persaingan CPNS 2026", "statistik BKN CPNS 2026", "submit SSCASN 2026"],
+      },
+    ],
+  };
+
   return (
     <div className="bg-white">
+      <JsonLd data={statistikJsonLd} />
       <PageBanner
         fullBleed
         eyebrow={<Breadcrumbs items={[{ label: "Statistik" }]} />}

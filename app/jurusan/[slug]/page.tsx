@@ -45,19 +45,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = resolve(await getDataset(), slug);
   if (!r) return { title: "Jurusan tidak ditemukan" };
   if (r.kind === "wildcard") {
+    const rawTitle = `Formasi ${SEO_LABEL} Semua Jurusan ${jenjangLabel(r.jenjang)} (${num(sumKuota(r.list))} Kuota)`;
+    const title = rawTitle.length > 52 ? `${rawTitle.slice(0, 49).trimEnd()}…` : rawTitle;
+    const description = `Daftar ${num(r.list.length)} formasi (${num(sumKuota(r.list))} kuota) ${SEO_LABEL} yang terbuka untuk lulusan ${jenjangLabel(r.jenjang)} semua jurusan.`;
     return {
-      title: `Formasi ${SEO_LABEL} untuk Semua Jurusan ${jenjangLabel(r.jenjang)}: ${num(r.list.length)} formasi, ${num(sumKuota(r.list))} kuota`,
-      description: `Formasi ${SEO_LABEL} yang terbuka untuk lulusan ${jenjangLabel(r.jenjang)} jurusan apa pun.`,
+      title,
+      description,
       alternates: { canonical: `/jurusan/${slug}` },
+      openGraph: { title, description, url: `/jurusan/${slug}` },
+      twitter: { card: "summary_large_image", title, description },
     };
   }
   const name = titleCase(r.prodi.label);
+  const rawTitle = `Formasi ${SEO_LABEL} ${name} (${num(sumKuota(r.direct))} Kuota)`;
+  const title = rawTitle.length > 52 ? `${rawTitle.slice(0, 49).trimEnd()}…` : rawTitle;
+  const rawDesc = `Lulusan ${name} bisa melamar ${num(r.direct.length)} formasi di ${num(r.prodi.instansi.length)} instansi (${num(
+    sumKuota(r.direct),
+  )} kuota)${r.wildcard.length ? `, plus ${num(r.wildcard.length)} formasi semua jurusan ${jenjangLabel(r.prodi.jenjang)}` : ""}.`;
+  const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trimEnd()}…` : rawDesc;
   return {
-    title: `Formasi ${SEO_LABEL} ${name}: ${num(r.direct.length)} formasi, ${num(sumKuota(r.direct))} kuota`,
-    description: `Lulusan ${name} bisa melamar ${num(r.direct.length)} formasi di ${num(r.prodi.instansi.length)} instansi (total ${num(
-      sumKuota(r.direct),
-    )} kuota), plus ${num(r.wildcard.length)} formasi terbuka semua jurusan ${jenjangLabel(r.prodi.jenjang)}.`,
+    title,
+    description,
     alternates: { canonical: `/jurusan/${r.prodi.slug}` },
+    openGraph: { title, description, url: `/jurusan/${r.prodi.slug}` },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 

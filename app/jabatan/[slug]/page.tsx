@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { SEO_LABEL } from "@/lib/site";
+import { SEO_LABEL, SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreakdownTable, FormasiList } from "@/components/FormasiList";
-import { Breadcrumbs, SectionTitle, Stat, StatStrip } from "@/components/ui";
+import { Breadcrumbs, JsonLd, SectionTitle, Stat, StatStrip } from "@/components/ui";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { titleCase } from "@/lib/normalize";
@@ -21,10 +21,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const j = (await getDataset()).jabatanBySlug.get(slug);
   if (!j) return { title: "Jabatan tidak ditemukan" };
+  const rawTitle = `Formasi ${j.nama} ${SEO_LABEL} (${num(j.totalKuota)} Kuota)`;
+  const title = rawTitle.length > 52 ? `${rawTitle.slice(0, 49).trimEnd()}…` : rawTitle;
+  const rawDesc = `Semua formasi ${j.nama} di ${j.instansi.slice(0, 4).join(", ")}: total ${num(j.totalKuota)} kuota di ${num(j.lokasiCount)} lokasi. Data resmi SSCASN BKN.`;
+  const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trimEnd()}…` : rawDesc;
   return {
-    title: `Formasi ${j.nama} ${SEO_LABEL}: ${num(j.totalFormasi)} formasi, ${num(j.totalKuota)} kuota`,
-    description: `Semua formasi ${j.nama} di ${j.instansi.join(", ")}: total ${num(j.totalKuota)} kuota di ${num(j.lokasiCount)} lokasi. Data SSCASN BKN.`,
+    title,
+    description,
     alternates: { canonical: `/jabatan/${j.slug}` },
+    openGraph: { title, description, url: `/jabatan/${j.slug}` },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -39,8 +45,19 @@ export default async function JabatanPage({ params }: Props) {
   const lokasi = groupCount(list, (f) => `${f.lokasi.tipe === "unit" ? "" : f.lokasi.slug}|${f.lokasi.nama}`);
   const instansi = groupCount(list, (f) => `${f.instansi.slug}|${f.instansi.nama}`);
 
+  const jabatanJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Jabatan", item: `${SITE_URL}/jabatan` },
+      { "@type": "ListItem", position: 3, name: j.nama, item: `${SITE_URL}/jabatan/${j.slug}` },
+    ],
+  };
+
   return (
     <div className="container-page py-6">
+      <JsonLd data={jabatanJsonLd} />
       <Breadcrumbs items={[{ href: "/jabatan", label: "Jabatan" }, { label: j.nama }]} />
       <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">{j.nama}</h1>
       <p className="mt-1 text-sm text-muted">

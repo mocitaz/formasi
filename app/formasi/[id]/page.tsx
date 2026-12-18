@@ -47,6 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `/formasi/${f.id}` },
+    openGraph: { title, description, url: `/formasi/${f.id}` },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 

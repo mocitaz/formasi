@@ -5,8 +5,11 @@ import type { TryoutPackage } from "./tryout/taxonomy";
 import type { Formasi } from "./types";
 import { wildcardSlug } from "./wildcard";
 
-/** Nama berkas sitemap per jenis halaman. Dipisah supaya laporan indeks di Search Console terbaca per jenis. */
-export const SITEMAP_NAMES = ["halaman", "tryout", "instansi", "jurusan", "jabatan", "lokasi", "formasi"] as const;
+/**
+ * Nama berkas sitemap per jenis halaman publik (200 OK, tanpa login gate).
+ * `/formasi/[id]` sengaja tidak dimasukkan karena wajib login (307 ke /daftar) agar tidak memboroskan crawl budget Googlebot.
+ */
+export const SITEMAP_NAMES = ["halaman", "tryout", "instansi", "jurusan", "jabatan", "lokasi"] as const;
 export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 export type SitemapEntry = { path: string; lastmod?: string };
@@ -54,8 +57,6 @@ export function buildSitemap(name: SitemapName, ds: Dataset, packages: TryoutPac
       const last = latestBy(ds.list, (f) => [f.lokasi.slug]);
       return ds.lokasi.filter((l) => l.tipe !== "unit").map((l) => ({ path: `/lokasi/${l.slug}`, lastmod: last.get(l.slug) }));
     }
-    case "formasi":
-      return ds.list.map((f) => ({ path: `/formasi/${f.id}`, lastmod: f.lastChanged }));
   }
 }
 
