@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-18T17:45:00+07:00",
+  "updatedLabel": "18 Desember 2026",
+  "items": [
+    {
+      "slug": "kementerian-kesehatan",
+      "status": "resmi",
+      "sumberLabel": "Laman Pengumuman Resmi Kemenkes",
+      "sumberUrl": "https://casn.kemkes.go.id/Pengumuman.rpd",
+      "catatan": "Tersedia informasi padanan/penyetaraan kualifikasi pendidikan resmi di portal CASN Kemenkes."
+    },
+    {
+      "slug": "badan-pusat-statistik",
+      "status": "resmi",
+      "sumberLabel": "PDF Resmi Padanan BPS",
+      "sumberUrl": "https://casn.bps.go.id/assets/docs/2026/20261212-3bd343bdc202c8e181ee7603.pdf",
+      "catatan": "Tersedia dokumen PDF resmi dari BPS terkait kualifikasi pendidikan & padanan prodi CPNS 2026."
+    },
+    {
+      "slug": "kementerian-keuangan",
+      "status": "resmi",
+      "sumberLabel": "Portal Formasi & Padanan Kemenkeu",
+      "sumberUrl": "https://rekrutmen.kemenkeu.go.id/formasi",
+      "catatan": "Kemenkeu merilis tabel PDF resmi Daftar Padanan Kualifikasi Pendidikan per jabatan & unit (diperbarui berkala)."
+    },
+    {
+      "slug": "badan-pemeriksa-keuangan",
+      "status": "resmi",
+      "sumberLabel": "PDF Pengumuman Resmi BPK",
+      "sumberUrl": "https://rekrutmen-asn.bpk.go.id/wp-content/uploads/2026/12/2-S.Peng-Pengumuman-Tentang-Kualifikasi-Pendidikan-pada-Pengadaan-CPNS-BPK-TA-2026-SIGNED.pdf",
+      "catatan": "Pengumuman resmi bertanda tangan terkait ketentuan & padanan kualifikasi pendidikan CPNS BPK 2026."
+    },
+    {
+      "slug": "kementerian-hukum",
+      "status": "info",
+      "sumberLabel": "Postingan Instagram Resmi Kemenkum",
+      "sumberUrl": "https://www.instagram.com/p/Dg0ElEPmCaw/?img_index=1",
+      "catatan": "Ada informasi penyetaraan di akun Instagram resmi, namun masih ambigu dan belum diterbitkan SK/PDF tertulis di casn.kemenkum.go.id. Konfirmasi ke helpdesk resmi sebelum submit."
+    }
+  ]
+}
