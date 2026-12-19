@@ -28,6 +28,9 @@ export function getDb(): AppDb {
       max: 10,
       idle_timeout: 20,
       connect_timeout: 10,
+      max_lifetime: 1800,
+      // Batasi query lambat maksimal 8 detik agar tidak menggantung event loop hingga 504 Cloudflare
+      connection: { statement_timeout: 8000 },
       // "already exists, skipping" dari ensureRuntimeSchema bukan masalah, jangan penuhi log PM2
       onnotice: () => {},
     });

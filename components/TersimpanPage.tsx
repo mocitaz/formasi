@@ -11,6 +11,7 @@ import {
   Bookmark,
   Check,
   ChevronRight,
+  FileDown,
   Link2,
   MapPin,
   Pencil,
@@ -26,7 +27,7 @@ import {
 import { InstansiLogo } from "./InstansiLogo";
 import { RadarFormasi } from "./RadarFormasi";
 import { Breadcrumbs } from "./ui";
-import { rasioTier, type InstansiCompareStat } from "@/lib/bandingkan-pdf";
+import { exportTersimpanPdf, rasioTier, type InstansiCompareStat } from "@/lib/bandingkan-pdf";
 import { lokasiLabel } from "@/lib/card";
 import { gajiRange, num } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
@@ -89,6 +90,7 @@ export function TersimpanPage({
 
   const [items, setItems] = useState<Formasi[]>([]);
   const [instansiStats, setInstansiStats] = useState<Record<string, InstansiCompareStat>>({});
+  const [pelamarUpdatedLabel, setPelamarUpdatedLabel] = useState<string | null>(null);
   const [fetchedKey, setFetchedKey] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -163,9 +165,10 @@ export function TersimpanPage({
     setLoading(true);
     fetch(`/api/formasi?ids=${encodeURIComponent(idsKey)}&stats=1`, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((j: { data?: Formasi[]; instansiStats?: Record<string, InstansiCompareStat> }) => {
+      .then((j: { data?: Formasi[]; pelamarUpdatedLabel?: string | null; instansiStats?: Record<string, InstansiCompareStat> }) => {
         setItems(j.data ?? []);
         setInstansiStats(j.instansiStats ?? {});
+        setPelamarUpdatedLabel(j.pelamarUpdatedLabel ?? null);
         setFetchedKey(idsKey);
       })
       .catch((err) => {
@@ -304,6 +307,21 @@ export function TersimpanPage({
                       : `Bandingkan (${Math.min(MAX_COMPARE, items.length)})`}
                   </Link>
                 )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    exportTersimpanPdf({
+                      items: displayedItems,
+                      stats: instansiStats,
+                      metaMap,
+                      pelamarUpdatedLabel,
+                    })
+                  }
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-[#0F172A] shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-[#FEF2F2]/60 hover:text-[#DC2626] hover:ring-[#DC2626]/30"
+                >
+                  <FileDown aria-hidden className="size-3.5 text-[#DC2626]" />
+                  Unduh PDF
+                </button>
                 <button
                   type="button"
                   onClick={shareLink}

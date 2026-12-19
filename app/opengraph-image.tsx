@@ -5,7 +5,7 @@ import { OG_SIZE, ogImage } from "@/lib/og";
 export const alt = "Portal CPNS: Formasi, Jadwal & Simulasi CAT CPNS 2026";
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export default async function Image() {
   const meta = await getMeta();

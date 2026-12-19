@@ -45,9 +45,14 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "private, no-store, max-age=0" }],
       },
       {
+        // OpenGraph image dirender lewat Satori/Resvg (berat CPU): wajib di-cache Cloudflare agar tidak membebani VPS
+        source: "/:path*opengraph-image",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000" }],
+      },
+      {
         // Biarkan Next.js ISR meng-cache di VPS, tapi cegah CDN/edge (DNSCloud) menahan HTML lama
         // yang menunjuk ke hash CSS/JS build sebelumnya (penyebab 404 setelah deploy).
-        source: "/((?!_next/static|_next/image|logo|images|brand|hero|api|data|terbaru/feed\\.xml|icon\\.svg|favicon\\.ico|llms\\.txt|sitemap\\.xml|sitemaps|dashboard|admin|checkout|masuk|daftar|lupa-password|tersimpan).*)",
+        source: "/((?!_next/static|_next/image|logo|images|brand|hero|api|data|terbaru/feed\\.xml|icon\\.svg|favicon\\.ico|llms\\.txt|sitemap\\.xml|sitemaps|dashboard|admin|checkout|masuk|daftar|lupa-password|tersimpan|.*opengraph-image|.*twitter-image).*)",
         headers: [{ key: "Cache-Control", value: "public, max-age=0, s-maxage=0, must-revalidate" }],
       },
     ];

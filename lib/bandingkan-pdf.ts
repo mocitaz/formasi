@@ -61,7 +61,6 @@ export function computeRationalVerdict(
     let score = 0;
     const reasons: string[] = [];
 
-    // 1. Margin lolos SKB (3x kuota) — bobot tinggi
     if (f.jumlah === maxKuota && new Set(items.map((x) => x.jumlah)).size > 1) {
       score += 30;
       reasons.push(`margin lolos SKB paling lega (${num(f.jumlah * 3)} besar dari ${num(f.jumlah)} kuota)`);
@@ -69,7 +68,6 @@ export function computeRationalVerdict(
       score += Math.round((f.jumlah / maxKuota) * 20);
     }
 
-    // 2. Rasio pelamar instansi (semakin rendah semakin baik) — bobot tinggi
     if (st?.rasio !== null && st?.rasio !== undefined && minRasio !== null) {
       if (st.rasio === minRasio && new Set(validRasios).size > 1) {
         score += 32;
@@ -79,7 +77,6 @@ export function computeRationalVerdict(
       }
     }
 
-    // 3. Indeks kuota per jurusan (semakin sedikit prodi pesaing per kursi semakin baik)
     const pIdx = prodiIndices[i];
     if (pIdx === maxProdiIdx && new Set(prodiIndices).size > 1) {
       score += 22;
@@ -88,14 +85,12 @@ export function computeRationalVerdict(
       score += Math.round((pIdx / maxProdiIdx) * 14);
     }
 
-    // 4. Penghasilan tertinggi
     const g = f.gaji.max ?? f.gaji.min ?? 0;
     if (g > 0 && g === maxGaji && new Set(items.map((x) => x.gaji.max ?? x.gaji.min ?? 0)).size > 1) {
       score += 10;
       reasons.push("kisaran penghasilan tertinggi");
     }
 
-    // 5. Bonus 100% CAT (lebih objektif tanpa subjektivitas Non-CAT)
     if (st?.skbMode === "CAT_ONLY") {
       score += 6;
       reasons.push("SKB 100% CAT BKN");
@@ -120,23 +115,302 @@ function esc(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
-/**
- * Buka dialog Cetak / Simpan sebagai PDF dengan template editorial bergaya konten Threads Portal CPNS
- * (header gelap bergradasi merah-navy, kartu kesimpulan rasional, tabel perbandingan bersih, dan footer resmi).
- */
-export function exportBandingkanPdf(params: {
+function resolveLogoUrl(logo: string | null | undefined, origin: string): string {
+  if (!logo) return "";
+  if (logo.startsWith("http") || logo.startsWith("data:")) return logo;
+  return `${origin}${logo}`;
+}
+
+/** Logo 3×3 titik khas Portal CPNS (sama persis dengan template IG/Threads). */
+const PORTAL_DOT_LOGO_SVG = `
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="5" cy="5" r="3" fill="#475569"/>
+  <circle cx="14" cy="5" r="3" fill="#475569"/>
+  <circle cx="23" cy="5" r="3" fill="#475569"/>
+  <circle cx="5" cy="14" r="3" fill="#475569"/>
+  <circle cx="14" cy="14" r="3" fill="#475569"/>
+  <circle cx="23" cy="14" r="3" fill="#475569"/>
+  <circle cx="5" cy="23" r="3" fill="#DC2626"/>
+  <circle cx="14" cy="23" r="3" fill="#DC2626"/>
+  <circle cx="23" cy="23" r="3" fill="#475569"/>
+</svg>`;
+
+/** Shared CSS bergaya editorial IG/Threads Portal CPNS (putih bersih, header brand 3×3, tabel solid dark-slate, footer diagonal merah). */
+const SHARED_PDF_CSS = `
+  @page { size: A4 landscape; margin: 7.5mm 9.5mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: #0F172A;
+    background: #FFFFFF;
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+  .page-wrap {
+    display: flex;
+    flex-direction: column;
+    min-height: 193mm;
+    background: #FFFFFF;
+  }
+  .doc-header { flex-shrink: 0; }
+  .doc-main { flex: 1 0 auto; }
+  .doc-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .data-table thead { display: table-header-group; }
+  .data-table tr { break-inside: avoid; page-break-inside: avoid; }
+
+  /* 1. Top Brand Bar (persis header IG/Threads Portal CPNS) */
+  .brand-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .brand-left { display: flex; align-items: center; gap: 10px; }
+  .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.025em; color: #0F172A; line-height: 1.1; }
+  .brand-sub { font-size: 10px; color: #64748B; font-weight: 500; margin-top: 2px; }
+  .brand-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #334155;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+  .brand-right .dot { width: 6px; height: 6px; border-radius: 999px; background: #DC2626; display: inline-block; }
+
+  /* 2. Editorial Title + Right Hero Callout */
+  .hero-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin: 8px 0 8px;
+  }
+  .hero-title { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; color: #0F172A; line-height: 1.12; margin: 0; }
+  .hero-sub { font-size: 11px; color: #64748B; margin: 4px 0 0; }
+  .hero-callout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .callout-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.1em; color: #64748B; text-transform: uppercase; }
+  .callout-val { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: #DC2626; line-height: 1.1; margin-top: 1px; }
+  .callout-sub { font-size: 10px; font-weight: 600; color: #334155; margin-top: 1px; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .callout-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    padding: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  /* 3. Clean Swiss Data Table (solid dark slate header seperti IG/Threads) */
+  .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .data-table thead th {
+    background: #18181B;
+    color: #FFFFFF;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .data-table thead th + th { border-left: 1px solid rgba(255,255,255,0.1); }
+  .data-table thead th.col-winner { background: #271316; }
+
+  .opt-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
+  .opt-code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 9px; font-weight: 700; color: #A1A1AA; letter-spacing: 0.1em; }
+  .win-chip { background: #DC2626; color: #FFFFFF; font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.03em; }
+
+  .inst-head { display: flex; align-items: flex-start; gap: 8px; }
+  .inst-logo-sm { width: 28px; height: 28px; object-fit: contain; border-radius: 7px; background: #FFFFFF; padding: 2px; flex-shrink: 0; }
+  .inst-mono-sm { width: 28px; height: 28px; border-radius: 7px; background: #FFFFFF; color: #0F172A; font-size: 9px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .jab-head { font-size: 12px; font-weight: 700; color: #FFFFFF; line-height: 1.25; letter-spacing: -0.01em; }
+  .ins-head { font-size: 9.5px; color: #CBD5E1; font-weight: 500; margin-top: 2px; }
+
+  .data-table tbody tr.grp-row td {
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-top: 1px solid #E2E8F0;
+  }
+  .data-table tbody th.row-lbl {
+    width: 140px;
+    background: #FFFFFF;
+    padding: 5.5px 10px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #475569;
+    border-top: 1px solid #F1F5F9;
+  }
+  .data-table tbody td {
+    padding: 5.5px 10px;
+    vertical-align: top;
+    border-top: 1px solid #F1F5F9;
+    border-left: 1px solid #F1F5F9;
+    background: #FFFFFF;
+  }
+  .data-table tbody td.td-winner { background: #FFFDFD; }
+
+  .num-big { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .sub-txt { font-size: 9.5px; color: #64748B; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .muted { color: #94A3B8; }
+  .hl-red { color: #DC2626; }
+  .hl-green { color: #047857; }
+  .pill { display: inline-block; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
+  .rank-sq {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .rank-top { background: #DC2626; color: #FFFFFF; }
+  .rank-std { background: #F1F5F9; color: #475569; }
+  .pin-tag { display: inline-block; background: #FEF3C7; color: #92400E; font-size: 8.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 4px; }
+
+  /* 4. Signature Diagonal Crimson Footer (persis footer IG/Threads Portal CPNS) */
+  .summary-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    color: #64748B;
+    margin-top: 9px;
+    padding: 0 2px;
+  }
+  .editorial-footer {
+    margin-top: 8px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    min-height: 54px;
+  }
+  .footer-left {
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #FFFFFF;
+    z-index: 2;
+  }
+  .footer-hashtag { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: #0F172A; }
+  .footer-links { font-size: 10px; font-weight: 600; color: #475569; margin-top: 2px; }
+  .footer-links span { color: #DC2626; font-weight: 700; }
+
+  .footer-right {
+    position: relative;
+    flex: 1;
+    max-width: 62%;
+    background: linear-gradient(105deg, #991B1B 0%, #DC2626 60%, #B91C1C 100%);
+    color: #FFFFFF;
+    padding: 10px 18px 10px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: right;
+    clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .footer-cta { font-size: 12.5px; font-weight: 800; letter-spacing: -0.015em; color: #FFFFFF; }
+  .footer-url { font-size: 10px; color: #FEE2E2; margin-top: 1px; font-weight: 600; }
+  .footer-disc { font-size: 8.5px; color: rgba(255,255,255,0.78); margin-top: 2px; }
+`;
+
+function renderHeaderBar(updatedLabel: string | null): string {
+  return `
+    <div class="brand-bar">
+      <div class="brand-left">
+        ${PORTAL_DOT_LOGO_SVG}
+        <div>
+          <div class="brand-name">Portal CPNS</div>
+          <div class="brand-sub">Formasi &amp; Simulasi CAT 2026</div>
+        </div>
+      </div>
+      <div class="brand-right">
+        <span class="dot"></span>
+        <span>Data Resmi BKN · ${esc(updatedLabel ?? "CPNS 2026")}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderEditorialFooter(ctaTitle: string, pathUrl: string, leftSummary: string, rightSummary: string): string {
+  return `
+    <div class="doc-footer">
+      <div class="summary-strip" style="margin-top:0;">
+        <div>${leftSummary}</div>
+        <div>${rightSummary}</div>
+      </div>
+      <footer class="editorial-footer">
+        <div class="footer-left">
+          <div class="footer-hashtag">#WaktunyaCPNS</div>
+          <div class="footer-links"><span>portalcpns.com</span> · @dariportalcpns</div>
+        </div>
+        <div class="footer-right">
+          <div class="footer-cta">${esc(ctaTitle)}</div>
+          <div class="footer-url">Buka lengkap di ${esc(pathUrl)}</div>
+          <div class="footer-disc">Platform independen persiapan seleksi CPNS 2026 · Pendaftaran resmi hanya di sscasn.bkn.go.id</div>
+        </div>
+      </footer>
+    </div>
+  `;
+}
+
+export function buildBandingkanPdfHtml(params: {
   items: Formasi[];
   stats: Record<string, InstansiCompareStat>;
   verdict: RationalVerdict | null;
   pelamarUpdatedLabel: string | null;
-}) {
-  const { items, stats, verdict, pelamarUpdatedLabel } = params;
-  if (!items.length || typeof window === "undefined") return;
-
-  const origin = window.location.origin;
+  origin: string;
+}): string {
+  const { items, stats, verdict, pelamarUpdatedLabel, origin } = params;
   const nowLabel = new Intl.DateTimeFormat("id-ID", {
     day: "numeric",
-    month: "long",
+    month: "short",
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
@@ -152,18 +426,18 @@ export function exportBandingkanPdf(params: {
   const colHeaders = items
     .map((f, idx) => {
       const isWinner = verdict?.winner.id === f.id;
-      const logoUrl = f.instansi.logo ? (f.instansi.logo.startsWith("http") ? f.instansi.logo : `${origin}${f.instansi.logo}`) : "";
+      const logoUrl = resolveLogoUrl(f.instansi.logo, origin);
       return `
-        <th class="col-head ${isWinner ? "col-winner" : ""}">
-          <div class="col-top">
-            <span class="opt-num">OPSI ${idx + 1}</span>
-            ${isWinner ? `<span class="win-pill">★ Paling Rasional</span>` : ""}
+        <th class="${isWinner ? "col-winner" : ""}">
+          <div class="opt-bar">
+            <span class="opt-code">OPSI 0${idx + 1}</span>
+            ${isWinner ? `<span class="win-chip">★ PALING RASIONAL</span>` : ""}
           </div>
-          <div class="inst-row">
-            ${logoUrl ? `<img src="${esc(logoUrl)}" alt="" class="inst-logo" />` : `<span class="inst-mono">${esc(f.instansi.singkatan || "RI")}</span>`}
-            <div class="inst-meta">
-              <div class="jab-title">${esc(prettyJabatan(f.jabatan.nama))}</div>
-              <div class="inst-name">${esc(f.instansi.nama)}</div>
+          <div class="inst-head">
+            ${logoUrl ? `<img src="${esc(logoUrl)}" alt="" class="inst-logo-sm" />` : `<span class="inst-mono-sm">${esc(f.instansi.singkatan || "RI")}</span>`}
+            <div>
+              <div class="jab-head">${esc(prettyJabatan(f.jabatan.nama))}</div>
+              <div class="ins-head">${esc(f.instansi.nama)}</div>
             </div>
           </div>
         </th>
@@ -171,22 +445,31 @@ export function exportBandingkanPdf(params: {
     })
     .join("");
 
-  const buildRow = (label: string, cells: string[]) => `
+  const groupRow = (title: string) =>
+    `<tr class="grp-row"><td colspan="${1 + items.length}">${esc(title)}</td></tr>`;
+
+  const dataRow = (label: string, cells: string[]) => `
     <tr>
-      <th class="row-label">${esc(label)}</th>
-      ${cells.map((c) => `<td>${c}</td>`).join("")}
+      <th class="row-lbl">${esc(label)}</th>
+      ${cells
+        .map((c, idx) => {
+          const isWinner = verdict?.winner.id === items[idx].id;
+          return `<td class="${isWinner ? "td-winner" : ""}">${c}</td>`;
+        })
+        .join("")}
     </tr>
   `;
 
-  const rowsHtml = [
-    buildRow(
-      "Kuota & Lolos SKB (3×)",
+  const tbodyHtml = [
+    groupRow("Peluang & Persaingan"),
+    dataRow(
+      "Kuota & Lolos SKB",
       items.map((f) => {
         const best = items.length > 1 && new Set(items.map((x) => x.jumlah)).size > 1 && f.jumlah === maxKuota;
-        return `<strong class="${best ? "hl-red" : ""}" style="font-size:15px">${num(f.jumlah)} kursi</strong><div class="sub">Lolos SKB: <b>${num(f.jumlah * 3)} besar</b>${best ? ` · <span class="hl-red">Terbanyak</span>` : ""}</div>`;
+        return `<span class="num-big ${best ? "hl-red" : ""}">${num(f.jumlah)} kursi</span><div class="sub-txt">SKB (3×): <b>${num(f.jumlah * 3)} besar</b>${best ? ` · <span class="hl-red">Terbanyak</span>` : ""}</div>`;
       }),
     ),
-    buildRow(
+    dataRow(
       "Rasio Instansi (BKN)",
       items.map((f) => {
         const st = stats[f.instansi.slug];
@@ -194,46 +477,50 @@ export function exportBandingkanPdf(params: {
         const tier = rasioTier(st.rasio);
         const best = minRasio !== null && st.rasio === minRasio;
         return `
-          <strong class="${best ? "hl-green" : ""}">${st.rasio.toFixed(1).replace(".", ",")}×</strong>
-          <span class="badge" style="background:${tier.badgeBg};color:${tier.badgeText}">${esc(tier.label)}</span>
-          <div class="sub">${num(st.pelamar)} pelamar · ${st.submitPct?.toFixed(1).replace(".", ",") ?? "0"}% submit</div>
+          <span class="num-big ${best ? "hl-green" : ""}">${st.rasio.toFixed(1).replace(".", ",")}×</span>
+          <span class="pill" style="background:${tier.badgeBg};color:${tier.badgeText}">${esc(tier.label)}</span>
+          <div class="sub-txt">${num(st.pelamar)} pelamar · ${st.submitPct?.toFixed(1).replace(".", ",") ?? "0"}% submit</div>
         `;
       }),
     ),
-    buildRow(
+    dataRow(
       "Persaingan Jurusan",
       items.map((f) => {
         const ratio = f.prodi.length > 0 ? f.jumlah / f.prodi.length : f.jumlah;
-        return `<strong>${num(f.prodi.length)} prodi</strong><div class="sub">${ratio >= 1 ? `${ratio.toFixed(1).replace(".", ",")} kursi / prodi` : `1 kursi dibagi ${Math.ceil(f.prodi.length / Math.max(1, f.jumlah))} prodi`}</div>`;
+        return `<b>${num(f.prodi.length)} prodi diterima</b><div class="sub-txt">${ratio >= 1 ? `${ratio.toFixed(1).replace(".", ",")} kursi / prodi` : `1 kursi dibagi ~${Math.ceil(f.prodi.length / Math.max(1, f.jumlah))} prodi`}</div>`;
       }),
     ),
-    buildRow(
+
+    groupRow("Benefit & Penempatan"),
+    dataRow(
       "Penghasilan / Bulan",
       items.map((f) => {
         const g = f.gaji.max ?? f.gaji.min ?? 0;
         const best = items.length > 1 && g > 0 && g === maxGaji && new Set(items.map((x) => x.gaji.max ?? x.gaji.min ?? 0)).size > 1;
-        return `<strong class="${best ? "hl-green" : ""}">${esc(gajiRange(f.gaji.min, f.gaji.max) ?? "–")}</strong>${best ? `<div class="sub hl-green">Tertinggi</div>` : ""}`;
+        return `<b class="${best ? "hl-green" : ""}">${esc(gajiRange(f.gaji.min, f.gaji.max) ?? "–")}</b>${best ? `<div class="sub-txt hl-green">Gaji tertinggi</div>` : ""}`;
       }),
     ),
-    buildRow(
-      "Penempatan & Jenis",
+    dataRow(
+      "Lokasi & Jenis",
       items.map(
         (f) =>
-          `<strong>${esc(lokasiLabel(f.lokasi.nama, f.instansi.nama))}</strong><div class="sub">${esc(titleCase(f.jenisFormasi))} · Usia ${esc(usiaRange(f.usia.min, f.usia.max) ?? "–")}</div>`,
+          `<b>${esc(lokasiLabel(f.lokasi.nama, f.instansi.nama))}</b><div class="sub-txt">${esc(titleCase(f.jenisFormasi))} · Usia ${esc(usiaRange(f.usia.min, f.usia.max) ?? "–")}</div>`,
       ),
     ),
-    buildRow(
-      "Syarat IPK, TOEFL & Tinggi",
+
+    groupRow("Syarat & Kualifikasi"),
+    dataRow(
+      "IPK, TOEFL & Tinggi",
       items.map((f) => {
         const angka = extractAngkaSyarat(f.persyaratan, f.jenisFormasi);
         const ipk = angka.ipkMin ? `IPK ≥ ${formatIpk(angka.ipkMin)}` : "IPK: cek SE";
         const tinggi = formatTinggiDetail(angka) ?? "Tinggi: –";
         const toefl = extractToeflSummary(f);
-        return `<div><b>${esc(ipk)}</b></div><div class="sub">Bahasa: ${esc(toefl)}</div><div class="sub">${esc(tinggi)}</div>`;
+        return `<div><b>${esc(ipk)}</b> · Bahasa: ${esc(toefl)}</div><div class="sub-txt">${esc(tinggi)}</div>`;
       }),
     ),
-    buildRow(
-      "Padanan & Komposisi SKB",
+    dataRow(
+      "Padanan & SKB",
       items.map((f) => {
         const st = stats[f.instansi.slug];
         const padText =
@@ -242,139 +529,209 @@ export function exportBandingkanPdf(params: {
             : st?.padananStatus === "info"
               ? "Info Padanan IG Resmi"
               : "Wajib sesuai ijazah";
-        return `<div><b>${esc(padText)}</b></div><div class="sub">SKB: ${esc(st?.skbLabel ?? "CAT BKN")}</div>`;
+        return `<div><b>${esc(padText)}</b></div><div class="sub-txt">SKB: ${esc(st?.skbLabel ?? "CAT BKN")}</div>`;
       }),
     ),
-    buildRow(
-      "Dokumen & Syarat Kritis",
+    dataRow(
+      "Dokumen & Kritis",
       items.map((f) => {
         const wajib = f.persyaratan.filter((p) => p.wajib).length;
-        const tags = extractSyaratKritis(f.persyaratan).slice(0, 4);
-        return `<div><b>${wajib} dokumen wajib</b>${f.butuhStr ? ` · <span class="hl-red">Wajib STR</span>` : ""}</div><div class="sub">${tags.length ? esc(tags.map((t) => t.label).join(", ")) : "Standar SSCASN"}</div>`;
+        const tags = extractSyaratKritis(f.persyaratan).slice(0, 3);
+        return `<div><b>${wajib} dokumen wajib</b>${f.butuhStr ? ` · <span class="hl-red">Wajib STR</span>` : ""}</div><div class="sub-txt">${tags.length ? esc(tags.map((t) => t.label).join(", ")) : "Standar SSCASN"}</div>`;
       }),
     ),
   ].join("");
 
-  const verdictHtml = verdict
+  const win = verdict?.winner ?? items[0];
+  const winLogo = resolveLogoUrl(win.instansi.logo, origin);
+  const heroCallout = verdict
     ? `
-      <div class="verdict-card">
-        <div class="verdict-kicker">KESIMPULAN RASIONAL BERBASIS DATA</div>
-        <div class="verdict-title">Paling realistis: ${esc(prettyJabatan(verdict.winner.jabatan.nama))} — ${esc(verdict.winner.instansi.nama)}</div>
-        <div class="verdict-body">
-          ${verdict.reasons.length ? `Unggul karena ${esc(verdict.reasons.join(", "))}.` : "Memiliki kombinasi kuota, sebaran prodi, dan rasio instansi paling seimbang."}
-          Tetap sesuaikan dengan domisili/homebase, kesiapan syarat khusus, dan preferensi SKB Non-CAT.
+      <div class="hero-callout">
+        <div>
+          <div class="callout-kicker">Rekomendasi Rasional #1</div>
+          <div class="callout-val">${num(win.jumlah)} Kuota · SKB ${num(win.jumlah * 3)}</div>
+          <div class="callout-sub">${esc(prettyJabatan(win.jabatan.nama))} · ${esc(win.instansi.singkatan || win.instansi.nama)}</div>
         </div>
+        ${winLogo ? `<img src="${esc(winLogo)}" alt="" class="callout-logo" />` : ""}
       </div>
     `
     : "";
 
-  const html = `<!doctype html>
+  const leftSummary = verdict
+    ? `<strong>Kesimpulan:</strong> ${esc(prettyJabatan(win.jabatan.nama))} (${esc(win.instansi.nama)}) paling seimbang secara data.`
+    : `Total <strong>${items.length}</strong> formasi dibandingkan.`;
+
+  return `<!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8" />
   <title>Perbandingan Formasi CPNS 2026 — Portal CPNS</title>
-  <style>
-    @page { size: A4 landscape; margin: 10mm 11mm; }
-    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; color: #0F172A; background: #FFFFFF; font-size: 11.5px; line-height: 1.42; }
-    .pdf-header {
-      background: linear-gradient(135deg, #0B1221 0%, #1E293B 55%, #7F1D1D 100%);
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .brand-eyebrow { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FCA5A5; }
-    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-top: 2px; }
-    .brand-sub { font-size: 11px; color: #CBD5E1; margin-top: 2px; }
-    .header-meta { text-align: right; font-size: 10.5px; color: #E2E8F0; }
-    .header-pill { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 3px 10px; font-weight: 700; font-size: 10px; color: #FFFFFF; margin-bottom: 4px; }
-
-    .verdict-card {
-      background: linear-gradient(135deg, #FEF2F2 0%, #FFFFFF 65%, #F8FAFC 100%);
-      border: 1px solid #FECACA;
-      border-left: 4px solid #DC2626;
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
-    }
-    .verdict-kicker { font-size: 9px; font-weight: 800; letter-spacing: 0.12em; color: #DC2626; }
-    .verdict-title { font-size: 13.5px; font-weight: 800; color: #0F172A; margin-top: 2px; }
-    .verdict-body { font-size: 11px; color: #475569; margin-top: 2px; }
-
-    table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; }
-    thead th { background: #F8FAFC; border-bottom: 1px solid #E2E8F0; padding: 10px 12px; text-align: left; vertical-align: top; }
-    thead th + th, tbody td { border-left: 1px solid #E2E8F0; }
-    .col-winner { background: #FFF7F7 !important; }
-    .col-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
-    .opt-num { font-size: 9px; font-weight: 800; letter-spacing: 0.1em; color: #64748B; }
-    .win-pill { font-size: 9px; font-weight: 700; background: #DC2626; color: #FFFFFF; padding: 2px 7px; border-radius: 999px; }
-    .inst-row { display: flex; align-items: flex-start; gap: 8px; }
-    .inst-logo { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: #FFFFFF; border: 1px solid #E2E8F0; padding: 2px; flex-shrink: 0; }
-    .inst-mono { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; background: #0F172A; color: #FFF; font-size: 9px; font-weight: 800; flex-shrink: 0; }
-    .jab-title { font-size: 12.5px; font-weight: 800; color: #0F172A; line-height: 1.25; }
-    .inst-name { font-size: 10px; color: #64748B; margin-top: 2px; }
-
-    tbody th.row-label { width: 145px; background: #FAFAFB; padding: 8px 12px; text-align: left; vertical-align: top; font-size: 10.5px; font-weight: 700; color: #475569; border-top: 1px solid #E2E8F0; }
-    tbody td { padding: 8px 12px; vertical-align: top; border-top: 1px solid #E2E8F0; background: #FFFFFF; }
-    .sub { font-size: 10px; color: #64748B; margin-top: 2px; }
-    .muted { color: #94A3B8; }
-    .hl-red { color: #DC2626; }
-    .hl-green { color: #047857; }
-    .badge { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
-
-    .pdf-footer {
-      margin-top: 12px;
-      padding-top: 8px;
-      border-top: 1px solid #E2E8F0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 9.5px;
-      color: #64748B;
-    }
-    .footer-brand { font-weight: 700; color: #0F172A; }
-    .footer-brand span { color: #DC2626; }
-  </style>
+  <style>${SHARED_PDF_CSS}</style>
 </head>
 <body>
-  <header class="pdf-header">
-    <div>
-      <div class="brand-eyebrow">PORTAL CPNS · ANALISIS KOMPARASI FORMASI 2026</div>
-      <div class="brand-title">Perbandingan ${items.length} Formasi Target CPNS 2026</div>
-      <div class="brand-sub">Data formasi SSCASN BKN &amp; statistik pelamar resmi untuk membantu keputusan pendaftaran paling rasional.</div>
+  <div class="page-wrap">
+    <div class="doc-header">
+      ${renderHeaderBar(pelamarUpdatedLabel)}
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">Perbandingan ${items.length} Formasi CPNS 2026</h1>
+          <p class="hero-sub">Komparasi kuota, margin lolos SKB 3×, rasio pelamar BKN, gaji, dan syarat administrasi secara berdampingan.</p>
+        </div>
+        ${heroCallout}
+      </div>
     </div>
-    <div class="header-meta">
-      <div class="header-pill">portalcpns.com/bandingkan</div>
-      <div>Update BKN: ${esc(pelamarUpdatedLabel ?? "Terbaru")}</div>
-      <div>Dicetak: ${esc(nowLabel)} WIB</div>
-    </div>
-  </header>
 
-  ${verdictHtml}
+    <main class="doc-main">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:145px;vertical-align:bottom;">ASPEK</th>
+            ${colHeaders}
+          </tr>
+        </thead>
+        <tbody>
+          ${tbodyHtml}
+        </tbody>
+      </table>
+    </main>
 
-  <table>
-    <thead>
-      <tr>
-        <th style="width:145px;vertical-align:bottom;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#64748B;">Aspek Perbandingan</th>
-        ${colHeaders}
-      </tr>
-    </thead>
-    <tbody>
-      ${rowsHtml}
-    </tbody>
-  </table>
-
-  <footer class="pdf-footer">
-    <div class="footer-brand">Portal<span>CPNS</span> · portalcpns.com · @dariportalcpns</div>
-    <div>Sumber: SSCASN &amp; Statistik Resmi BKN (${esc(pelamarUpdatedLabel ?? "2026")}). Situs independen — pendaftaran resmi hanya di sscasn.bkn.go.id.</div>
-  </footer>
+    ${renderEditorialFooter(
+      "Bandingkan Formasi & Simulasi CAT",
+      "portalcpns.com/bandingkan",
+      leftSummary,
+      `Dicetak ${esc(nowLabel)} WIB`,
+    )}
+  </div>
 </body>
 </html>`;
+}
 
+export function buildTersimpanPdfHtml(params: {
+  items: Formasi[];
+  stats: Record<string, InstansiCompareStat>;
+  metaMap?: Record<string, { pinned?: boolean; note?: string }>;
+  pelamarUpdatedLabel: string | null;
+  origin: string;
+}): string {
+  const { items, stats, metaMap = {}, pelamarUpdatedLabel, origin } = params;
+  const nowLabel = new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date());
+
+  const totalKuota = items.reduce((a, f) => a + f.jumlah, 0);
+  const instansiCount = new Set(items.map((f) => f.instansi.slug)).size;
+
+  const rowsHtml = items
+    .map((f, idx) => {
+      const st = stats[f.instansi.slug];
+      const tier = rasioTier(st?.rasio ?? null);
+      const logoUrl = resolveLogoUrl(f.instansi.logo, origin);
+      const meta = metaMap[f.id];
+      const isTop = idx < 3 || Boolean(meta?.pinned);
+      return `
+        <tr>
+          <td style="width:36px;text-align:center;border-left:none;">
+            <span class="rank-sq ${isTop ? "rank-top" : "rank-std"}">${idx + 1}</span>
+          </td>
+          <td>
+            <div style="display:flex;align-items:flex-start;gap:8px;">
+              ${logoUrl ? `<img src="${esc(logoUrl)}" alt="" class="inst-logo-sm" style="border:1px solid #E2E8F0;" />` : `<span class="inst-mono-sm" style="border:1px solid #E2E8F0;">${esc(f.instansi.singkatan || "RI")}</span>`}
+              <div>
+                <div style="font-size:11.5px;font-weight:700;color:#0F172A;line-height:1.25;">
+                  ${esc(prettyJabatan(f.jabatan.nama))}
+                  ${meta?.pinned ? `<span class="pin-tag">★ PRIORITAS</span>` : ""}
+                </div>
+                <div class="sub-txt">${esc(f.instansi.nama)} · ${esc(titleCase(f.jenisFormasi))}</div>
+                ${meta?.note ? `<div class="sub-txt" style="color:#B45309;font-weight:600;">Catatan: ${esc(meta.note)}</div>` : ""}
+              </div>
+            </div>
+          </td>
+          <td style="width:165px;">
+            <div style="font-weight:600;color:#0F172A;">${esc(lokasiLabel(f.lokasi.nama, f.instansi.nama))}</div>
+            <div class="sub-txt">${num(f.prodi.length)} prodi diterima</div>
+          </td>
+          <td style="width:110px;text-align:right;">
+            <div class="num-big" style="font-size:13px;">${num(f.jumlah)}</div>
+            <div class="sub-txt">SKB ${num(f.jumlah * 3)} besar</div>
+          </td>
+          <td style="width:130px;text-align:right;">
+            ${
+              st && st.rasio !== null && st.pelamar !== null
+                ? `<div class="num-big" style="font-size:13px;color:${tier.badgeText};">${st.rasio.toFixed(1).replace(".", ",")}×</div>
+                   <div><span class="pill" style="background:${tier.badgeBg};color:${tier.badgeText};margin-left:0;">${esc(tier.label)}</span></div>`
+                : `<span class="muted">Belum rilis</span>`
+            }
+          </td>
+          <td style="width:130px;text-align:right;">
+            <div style="font-weight:700;color:#0F172A;font-variant-numeric:tabular-nums;">${esc(gajiRange(f.gaji.min, f.gaji.max) ?? "–")}</div>
+            <div class="sub-txt">Usia ${esc(usiaRange(f.usia.min, f.usia.max) ?? "–")}</div>
+          </td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  return `<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Formasi Tersimpan CPNS 2026 — Portal CPNS</title>
+  <style>${SHARED_PDF_CSS}</style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="doc-header">
+      ${renderHeaderBar(pelamarUpdatedLabel)}
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">Shortlist Formasi Tersimpan</h1>
+          <p class="hero-sub">Rekap ${num(items.length)} kandidat formasi pilihan lintas ${num(instansiCount)} instansi lengkap dengan rasio pelamar BKN &amp; estimasi lolos SKB 3×.</p>
+        </div>
+        <div class="hero-callout">
+          <div>
+            <div class="callout-kicker">Total Kuota Kandidat</div>
+            <div class="callout-val">${num(totalKuota)} Kursi</div>
+            <div class="callout-sub">${num(items.length)} Formasi · SKB ~${num(totalKuota * 3)} Besar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="doc-main">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:36px;text-align:center;">#</th>
+            <th>FORMASI &amp; INSTANSI</th>
+            <th style="width:165px;">PENEMPATAN</th>
+            <th style="width:110px;text-align:right;">KUOTA</th>
+            <th style="width:130px;text-align:right;">RASIO BKN</th>
+            <th style="width:130px;text-align:right;">PENGHASILAN</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+    </main>
+
+    ${renderEditorialFooter(
+      "Cari Formasi & Tryout CAT Gratis",
+      "portalcpns.com/tersimpan",
+      `Total: <strong>${num(items.length)}</strong> formasi tersimpan · <strong>${num(totalKuota)}</strong> kuota · <strong>${num(instansiCount)}</strong> instansi`,
+      `Dicetak ${esc(nowLabel)} WIB`,
+    )}
+  </div>
+</body>
+</html>`;
+}
+
+function openPrintIframe(html: string) {
+  if (typeof window === "undefined") return;
   const iframe = document.createElement("iframe");
   iframe.style.position = "fixed";
   iframe.style.right = "0";
@@ -405,7 +762,6 @@ export function exportBandingkanPdf(params: {
     }
   };
 
-  // Tunggu logo instansi selesai dimuat sebelum buka dialog Print/PDF
   const imgs = Array.from(doc.images);
   if (imgs.length === 0) {
     window.setTimeout(triggerPrint, 120);
@@ -434,4 +790,26 @@ export function exportBandingkanPdf(params: {
     if (remaining <= 0) finish();
     else window.setTimeout(finish, 1200);
   }
+}
+
+export function exportBandingkanPdf(params: {
+  items: Formasi[];
+  stats: Record<string, InstansiCompareStat>;
+  verdict: RationalVerdict | null;
+  pelamarUpdatedLabel: string | null;
+}) {
+  if (!params.items.length || typeof window === "undefined") return;
+  const html = buildBandingkanPdfHtml({ ...params, origin: window.location.origin });
+  openPrintIframe(html);
+}
+
+export function exportTersimpanPdf(params: {
+  items: Formasi[];
+  stats: Record<string, InstansiCompareStat>;
+  metaMap?: Record<string, { pinned?: boolean; note?: string }>;
+  pelamarUpdatedLabel: string | null;
+}) {
+  if (!params.items.length || typeof window === "undefined") return;
+  const html = buildTersimpanPdfHtml({ ...params, origin: window.location.origin });
+  openPrintIframe(html);
 }

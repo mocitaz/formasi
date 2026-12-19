@@ -48,11 +48,18 @@ function tierMeta(tier?: string) {
   }
 }
 
+const NAV_AUTH_TTL_MS = 60_000;
+let cachedNavAuth: { user: MiniUser | null; expiresAt: number } | null = null;
+
 export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) => void } = {}) {
   const pathname = usePathname();
   const router = useRouter();
-  const [user, setUser] = useState<MiniUser | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  const [user, setUser] = useState<MiniUser | null>(() =>
+    cachedNavAuth && cachedNavAuth.expiresAt > Date.now() ? cachedNavAuth.user : null,
+  );
+  const [loaded, setLoaded] = useState<boolean>(() =>
+    Boolean(cachedNavAuth && cachedNavAuth.expiresAt > Date.now()),
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -61,12 +68,26 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
   onAuthChangeRef.current = onAuthChange;
 
   useEffect(() => {
+    const forceRefresh =
+      pathname.startsWith("/dashboard") ||
+      pathname.startsWith("/checkout") ||
+      pathname === "/masuk" ||
+      pathname === "/daftar";
+
+    if (!forceRefresh && cachedNavAuth && cachedNavAuth.expiresAt > Date.now()) {
+      setUser(cachedNavAuth.user);
+      setLoaded(true);
+      onAuthChangeRef.current?.(Boolean(cachedNavAuth.user));
+      return;
+    }
+
     let alive = true;
     fetch("/api/auth/me", { credentials: "same-origin" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (alive) {
           const nextUser = d?.user ?? null;
+          cachedNavAuth = { user: nextUser, expiresAt: Date.now() + NAV_AUTH_TTL_MS };
           setUser(nextUser);
           onAuthChangeRef.current?.(Boolean(nextUser));
           invalidateShortlistAuth(nextUser?.email ?? null);
@@ -107,8 +128,9 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
     setLoggingOut(true);
     try {
       await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+      cachedNavAuth = { user: null, expiresAt: Date.now() + NAV_AUTH_TTL_MS };
       setUser(null);
-      onAuthChange?.(false);
+      onAuthChangeRef.current?.(false);
       invalidateShortlistAuth(null);
       setMenuOpen(false);
       router.refresh();

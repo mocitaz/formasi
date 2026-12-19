@@ -15,6 +15,38 @@ type Og = {
 
 let cachedHeroBgUri: string | null = null;
 
+const MAX_OG_CACHE = 40;
+const OG_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const MAX_CONCURRENT_OG = 2;
+
+const ogBufferCache = new Map<string, { buf: ArrayBuffer; expiresAt: number }>();
+const ogInFlight = new Map<string, Promise<ArrayBuffer>>();
+let ogActiveCount = 0;
+const ogWaitQueue: (() => void)[] = [];
+
+async function withOgSlot<T>(fn: () => Promise<T>): Promise<T> {
+  if (ogActiveCount >= MAX_CONCURRENT_OG) {
+    await new Promise<void>((resolve) => ogWaitQueue.push(resolve));
+  }
+  ogActiveCount += 1;
+  try {
+    return await fn();
+  } finally {
+    ogActiveCount -= 1;
+    const next = ogWaitQueue.shift();
+    if (next) next();
+  }
+}
+
+function pngResponse(buf: ArrayBuffer): Response {
+  return new Response(buf, {
+    headers: {
+      "Content-Type": "image/png",
+      "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
+    },
+  });
+}
+
 function getHeroBgDataUri(): string {
   if (cachedHeroBgUri) return cachedHeroBgUri;
   const p = path.join(process.cwd(), "public", "brand", "og-hero-bg.jpg");
@@ -25,9 +57,42 @@ function getHeroBgDataUri(): string {
 
 /**
  * OpenGraph Link Preview (1200×630) bergaya Hero Landing Page Portal CPNS.
- * Dipakai saat share link di WhatsApp, Threads, X, Telegram, dll.
+ * Dilengkapi in-memory LRU cache, single-flight dedup (anti stampede crawler Threads/WA),
+ * dan batas konkurensi (maks 2 render serentak) agar CPU & RAM VPS tetap adem.
  */
-export function ogImage({ eyebrow, title, subtitle, stat, badge, meta }: Og) {
+export async function ogImage(input: Og): Promise<Response> {
+  const key = JSON.stringify(input);
+  const now = Date.now();
+  const cached = ogBufferCache.get(key);
+  if (cached && cached.expiresAt > now) {
+    // Refresh urutan LRU
+    ogBufferCache.delete(key);
+    ogBufferCache.set(key, cached);
+    return pngResponse(cached.buf);
+  }
+
+  let pending = ogInFlight.get(key);
+  if (!pending) {
+    pending = withOgSlot(async () => {
+      const res = renderOgImageResponse(input);
+      const buf = await res.arrayBuffer();
+      if (ogBufferCache.size >= MAX_OG_CACHE) {
+        const oldestKey = ogBufferCache.keys().next().value;
+        if (oldestKey !== undefined) ogBufferCache.delete(oldestKey);
+      }
+      ogBufferCache.set(key, { buf, expiresAt: Date.now() + OG_CACHE_TTL_MS });
+      return buf;
+    }).finally(() => {
+      ogInFlight.delete(key);
+    });
+    ogInFlight.set(key, pending);
+  }
+
+  const buf = await pending;
+  return pngResponse(buf);
+}
+
+function renderOgImageResponse({ eyebrow, title, subtitle, stat, badge, meta }: Og) {
   const heroBg = getHeroBgDataUri();
   const dots: { x: number; y: number; last: boolean }[] = [];
   for (let y = 0; y < 3; y++) {
