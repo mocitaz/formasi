@@ -25,7 +25,6 @@ import {
   Ruler,
   Scale,
   ShieldCheck,
-  Sparkles,
   Tag,
   Trash2,
   Trophy,
@@ -649,34 +648,81 @@ export function BandingkanPage({
       )}
 
       {/* Kartu Kesimpulan Rasional Otomatis */}
-      {!loading && verdict && items.length >= 2 && (
-        <section className="rounded-[22px] border border-[#FECACA]/80 bg-gradient-to-br from-[#FEF2F2]/80 via-white to-[#F8FAFC] p-4 shadow-[0_10px_28px_-22px_rgba(220,38,38,0.3)] sm:p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0 flex-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC2626] px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.04em] text-white uppercase">
-                <Sparkles aria-hidden className="size-3" />
-                Kesimpulan Rasional Berbasis Data
-              </span>
-              <h2 className="mt-2 text-[16px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] sm:text-[17.5px]">
-                Paling realistis: {prettyJabatan(verdict.winner.jabatan.nama)} ({verdict.winner.instansi.nama})
-              </h2>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-slate-600">
-                {verdict.reasons.length > 0
-                  ? `Unggul karena ${verdict.reasons.join(", ")}. `
-                  : "Memiliki keseimbangan kuota, sebaran jurusan, dan rasio instansi terbaik di antara opsi yang dibandingkan. "}
-                Tetap pertimbangkan domisili/homebase dan kesiapan syarat khusus sebelum finalisasi.
-              </p>
+      {!loading && verdict && items.length >= 2 && (() => {
+        const win = verdict.winner;
+        const winStat = instansiStats[win.instansi.slug];
+        return (
+          <section className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0B1221] via-[#121C30] to-[#26121A] p-5 text-white shadow-[0_20px_50px_-24px_rgba(11,18,33,0.65)] sm:p-6">
+            {/* Subtle crimson ambient glow */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-[#DC2626]/25 blur-3xl"
+            />
+
+            <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 flex-1 items-start gap-4">
+                <div className="hidden size-13 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-sm sm:flex">
+                  <InstansiLogo
+                    nama={win.instansi.nama}
+                    logo={win.instansi.logo}
+                    singkatan={win.instansi.singkatan}
+                    size={38}
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10.5px] font-bold tracking-[0.14em] text-[#FCA5A5] uppercase">
+                    Kesimpulan Rasional Berbasis Data
+                  </p>
+                  <h2 className="mt-1.5 text-[18px] font-bold leading-snug tracking-[-0.02em] text-white sm:text-[20px]">
+                    {prettyJabatan(win.jabatan.nama)}
+                  </h2>
+                  <p className="mt-0.5 text-[13px] font-medium text-slate-300">
+                    {win.instansi.nama} · {lokasiLabel(win.lokasi.nama, win.instansi.nama)}
+                  </p>
+
+                  {/* Highlight Chips */}
+                  <div className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] font-medium">
+                    <span className="rounded-full bg-white/[0.1] px-2.5 py-1 text-white ring-1 ring-white/15 tabular-nums">
+                      {num(win.jumlah)} kuota · SKB {num(win.jumlah * 3)} besar
+                    </span>
+                    <span className="rounded-full bg-white/[0.1] px-2.5 py-1 text-slate-200 ring-1 ring-white/15 tabular-nums">
+                      {num(win.prodi.length)} prodi
+                    </span>
+                    {winStat?.rasio !== null && winStat?.rasio !== undefined && (
+                      <span className="rounded-full bg-emerald-500/20 px-2.5 py-1 text-emerald-200 ring-1 ring-emerald-400/30 tabular-nums">
+                        Rasio BKN {winStat.rasio.toFixed(1).replace(".", ",")}×
+                      </span>
+                    )}
+                    {gajiRange(win.gaji.min, win.gaji.max) && (
+                      <span className="rounded-full bg-white/[0.08] px-2.5 py-1 text-slate-200 ring-1 ring-white/10 tabular-nums">
+                        {gajiRange(win.gaji.min, win.gaji.max)}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-2.5 text-[12px] leading-relaxed text-slate-400">
+                    {verdict.reasons.length > 0
+                      ? `Paling realistis karena ${verdict.reasons.join(", ")}. `
+                      : "Kombinasi kuota, sebaran jurusan, dan rasio instansi paling seimbang. "}
+                    Tetap sesuaikan dengan domisili dan kesiapan syarat khusus.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+                <Link
+                  href={`/formasi/${win.id}`}
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#DC2626] px-4.5 text-[12.5px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(220,38,38,0.75)] transition-all hover:-translate-y-0.5 hover:bg-[#EF4444]"
+                >
+                  Lihat Pemenang
+                  <ArrowRight aria-hidden className="size-3.5" />
+                </Link>
+              </div>
             </div>
-            <Link
-              href={`/formasi/${verdict.winner.id}`}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 self-start rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#DC2626]"
-            >
-              Lihat Pemenang
-              <ArrowRight aria-hidden className="size-3.5" />
-            </Link>
-          </div>
-        </section>
-      )}
+          </section>
+        );
+      })()}
 
       {/* Indikator slot */}
       {items.length > 0 && (
