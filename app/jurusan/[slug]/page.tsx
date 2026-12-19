@@ -24,7 +24,18 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 
-function resolve(ds: Dataset, slug: string) {
+function resolveSummary(ds: Dataset, slug: string) {
+  const wj = wildcardFromSlug(slug);
+  if (wj) {
+    const w = ds.wildcard.find((x) => x.jenjang === wj);
+    return w ? ({ kind: "wildcard", jenjang: wj, totalFormasi: w.totalFormasi, totalKuota: w.totalKuota } as const) : null;
+  }
+  const p = ds.prodiBySlug.get(slug);
+  if (!p) return null;
+  return { kind: "prodi", prodi: p } as const;
+}
+
+function resolveFull(ds: Dataset, slug: string) {
   const wj = wildcardFromSlug(slug);
   if (wj) {
     const list = ds.list.filter((f) => f.terbukaSemuaJurusan.includes(wj));
@@ -38,12 +49,12 @@ function resolve(ds: Dataset, slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const r = resolve(await getDataset(), slug);
+  const r = resolveSummary(await getDataset(), slug);
   if (!r) return { title: "Jurusan tidak ditemukan" };
   if (r.kind === "wildcard") {
-    const rawTitle = `Formasi ${SEO_LABEL} Semua Jurusan ${jenjangLabel(r.jenjang)} (${num(sumKuota(r.list))} Kuota)`;
+    const rawTitle = `Formasi ${SEO_LABEL} Semua Jurusan ${jenjangLabel(r.jenjang)} (${num(r.totalKuota)} Kuota)`;
     const title = rawTitle.length > 52 ? `${rawTitle.slice(0, 49).trimEnd()}…` : rawTitle;
-    const description = `Daftar ${num(r.list.length)} formasi (${num(sumKuota(r.list))} kuota) ${SEO_LABEL} yang terbuka untuk lulusan ${jenjangLabel(r.jenjang)} semua jurusan.`;
+    const description = `Daftar ${num(r.totalFormasi)} formasi (${num(r.totalKuota)} kuota) ${SEO_LABEL} yang terbuka untuk lulusan ${jenjangLabel(r.jenjang)} semua jurusan.`;
     return {
       title,
       description,
@@ -55,11 +66,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
   const name = titleCase(r.prodi.label);
-  const rawTitle = `Formasi ${SEO_LABEL} ${name} (${num(sumKuota(r.direct))} Kuota)`;
+  const rawTitle = `Formasi ${SEO_LABEL} ${name} (${num(r.prodi.totalKuota)} Kuota)`;
   const title = rawTitle.length > 52 ? `${rawTitle.slice(0, 49).trimEnd()}…` : rawTitle;
-  const rawDesc = `Lulusan ${name} bisa melamar ${num(r.direct.length)} formasi di ${num(r.prodi.instansi.length)} instansi (${num(
-    sumKuota(r.direct),
-  )} kuota)${r.wildcard.length ? `, plus ${num(r.wildcard.length)} formasi semua jurusan ${jenjangLabel(r.prodi.jenjang)}` : ""}.`;
+  const rawDesc = `Lulusan ${name} bisa melamar ${num(r.prodi.totalFormasi)} formasi di ${num(r.prodi.instansi.length)} instansi (${num(
+    r.prodi.totalKuota,
+  )} kuota).`;
   const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trimEnd()}…` : rawDesc;
   return {
     title,
@@ -173,16 +184,16 @@ function WildcardPage({ jenjang, list }: { jenjang: Jenjang; list: Dataset["list
 export default async function JurusanPage({ params }: Props) {
   const [{ slug }, user] = await Promise.all([params, getCurrentUser()]);
   const ds = await getDataset();
-  const r = resolve(ds, slug);
-  if (!r) notFound();
 
   if (!user) {
-    const isWild = r.kind === "wildcard";
-    const title = isWild ? `Semua Jurusan ${jenjangLabel(r.jenjang)}` : titleCase(r.prodi.label);
-    const formasiCount = isWild ? r.list.length : r.direct.length;
-    const kuotaCount = isWild ? sumKuota(r.list) : sumKuota(r.direct);
-    const instansiCount = isWild ? new Set(r.list.map((f) => f.instansi.slug)).size : r.prodi.instansi.length;
-    const subLabel = `${num(formasiCount)} formasi · ${num(instansiCount)} instansi`;
+    const s = resolveSummary(ds, slug);
+    if (!s) notFound();
+    const isWild = s.kind === "wildcard";
+    const title = isWild ? `Semua Jurusan ${jenjangLabel(s.jenjang)}` : titleCase(s.prodi.label);
+    const formasiCount = isWild ? s.totalFormasi : s.prodi.totalFormasi;
+    const kuotaCount = isWild ? s.totalKuota : s.prodi.totalKuota;
+    const instansiCount = isWild ? ds.instansi.length : s.prodi.instansi.length;
+    const subLabel = isWild ? `${num(formasiCount)} formasi terbuka` : `${num(formasiCount)} formasi · ${num(instansiCount)} instansi`;
     return (
       <div className="relative min-h-[75vh]">
         <div className="container-page py-8 sm:py-10 select-none pointer-events-none" aria-hidden="true">
@@ -234,6 +245,8 @@ export default async function JurusanPage({ params }: Props) {
     );
   }
 
+  const r = resolveFull(ds, slug);
+  if (!r) notFound();
   if (r.kind === "wildcard") return <WildcardPage jenjang={r.jenjang} list={r.list} />;
 
   const { prodi, direct, wildcard } = r;
