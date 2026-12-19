@@ -25,6 +25,7 @@ const EXCLUDED_PREFIXES = [
   "/error",
   "/tryout/",
   "/latihan/",
+  "/formasi/",
 ];
 
 type TimeLeft = {

@@ -114,6 +114,33 @@ export function diffFromDefault(def: LocalBankStore, store: LocalBankStore): Per
   };
 }
 
+const LEGACY_PRODUCT_NAMES = new Set([
+  "Tiket Tryout Nasional",
+  "SKD Intensif",
+  "SKB Intensif",
+]);
+
+const LEGACY_PRODUCT_DESC_RE =
+  /^(1× Tryout Nasional SKD|8 Tryout SKD Full CAT|Semua fitur SKD Intensif \+ 8 Tryout SKB)/i;
+
+function mergeProductsWithDefault(
+  defProducts: LocalBankStore["products"],
+  savedProducts?: LocalBankStore["products"],
+): LocalBankStore["products"] {
+  if (!savedProducts || savedProducts.length === 0) return defProducts;
+  const defById = new Map(defProducts.map((p) => [p.id, p]));
+  return savedProducts.map((sp) => {
+    const dp = defById.get(sp.id);
+    if (!dp) return sp;
+    // Pertahankan 100% harga, harga coret, durasi, dan status aktif dari database/admin.
+    // Hanya migrasikan nama & deskripsi bawaan lama yang belum diubah manual oleh admin.
+    const nextName = LEGACY_PRODUCT_NAMES.has(sp.name.trim()) ? dp.name : sp.name;
+    const nextDesc = LEGACY_PRODUCT_DESC_RE.test(sp.description.trim()) ? dp.description : sp.description;
+    if (nextName === sp.name && nextDesc === sp.description) return sp;
+    return { ...sp, name: nextName, description: nextDesc };
+  });
+}
+
 export function mergeWithModularDefault(def: LocalBankStore, parsed: PersistedBankStore): LocalBankStore {
   const existingQ = parsed.questions ?? [];
   const existingP = parsed.packages ?? [];
@@ -159,7 +186,7 @@ export function mergeWithModularDefault(def: LocalBankStore, parsed: PersistedBa
   return {
     questions: mergedQ,
     packages: mergedP,
-    products: parsed.products ?? def.products,
+    products: mergeProductsWithDefault(def.products, parsed.products),
     paymentMethods: parsed.paymentMethods ?? def.paymentMethods,
     // Paket bawaan yang terhapus sebelum penguncian ini ada ikut dikunci
     lockedQuestionIds: [

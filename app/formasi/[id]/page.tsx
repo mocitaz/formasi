@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { SEO_LABEL, SITE_URL } from "@/lib/site";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
+import { FormasiAuthModal } from "@/components/FormasiAuthModal";
 import { FormasiCard } from "@/components/FormasiCard";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { AlertTriangle, ArrowUpRight, Calendar, ChevronDown, ChevronRight, FileText, GraduationCap, Layers, MapPin, Wallet } from "lucide-react";
@@ -104,10 +105,60 @@ function jobPosting(f: Formasi) {
 
 export default async function FormasiPage({ params }: Props) {
   const [{ id }, user] = await Promise.all([params, getCurrentUser()]);
-  if (!user) redirect(`/daftar?next=${encodeURIComponent(`/formasi/${id}`)}`);
   const ds = await getDataset();
   const f = ds.byId.get(id);
   if (!f) notFound();
+
+  if (!user) {
+    const jab = prettyJabatan(f.jabatan.nama);
+    const lokasi = lokasiLabel(f.lokasi.nama, f.instansi.nama);
+    return (
+      <div className="relative min-h-[75vh]">
+        <div className="container-page py-8 sm:py-10 select-none pointer-events-none" aria-hidden="true">
+          <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+            <div className="flex items-start gap-4">
+              <InstansiLogo nama={f.instansi.nama} logo={f.instansi.logo} singkatan={f.instansi.singkatan} size={52} />
+              <div className="min-w-0 flex-1">
+                <p className="text-[12.5px] font-semibold text-slate-500">{f.instansi.nama}</p>
+                <h1 className="mt-1 text-[22px] font-bold tracking-[-0.02em] text-ink sm:text-[26px]">{jab}</h1>
+                <p className="mt-1.5 text-[13px] text-slate-500">{lokasi}</p>
+              </div>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-3 blur-[5px] sm:grid-cols-4">
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Kebutuhan</p>
+                <p className="mt-1 text-[18px] font-bold text-ink">{num(f.jumlah)} kursi</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Estimasi Rasio</p>
+                <p className="mt-1 text-[18px] font-bold text-ink">~XX org / kursi</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Rentang Gaji</p>
+                <p className="mt-1 text-[16px] font-bold text-ink">{gajiRange(f.gaji.min, f.gaji.max)}</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Kualifikasi</p>
+                <p className="mt-1 text-[16px] font-bold text-ink">{f.prodi.length} prodi</p>
+              </div>
+            </div>
+            <div className="mt-6 space-y-3 blur-[6px] opacity-65">
+              <div className="h-24 rounded-2xl bg-slate-100" />
+              <div className="h-32 rounded-2xl bg-slate-100" />
+            </div>
+          </div>
+        </div>
+        <FormasiAuthModal
+          formasiId={f.id}
+          jabatan={jab}
+          instansi={f.instansi.nama}
+          instansiLogo={f.instansi.logo}
+          instansiSingkatan={f.instansi.singkatan}
+          kuota={f.jumlah}
+        />
+      </div>
+    );
+  }
 
   const prodiSlugs = new Set(f.prodi.map((p) => p.slug));
   const sameJabatan = ds.list.filter((x) => x.id !== f.id && x.jabatan.slug === f.jabatan.slug).slice(0, 4);

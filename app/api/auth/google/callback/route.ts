@@ -90,6 +90,12 @@ export async function GET(req: Request) {
   }
 
   await createSession(userId);
-  const dest = userRole === "ADMIN" || userRole === "EDITOR" ? "/admin" : "/dashboard";
+  const savedNext = store.get("formasi_oauth_next")?.value?.trim() ?? "";
+  store.delete("formasi_oauth_next");
+  const safeNext =
+    savedNext.startsWith("/") && !savedNext.startsWith("//") && !savedNext.startsWith("/\\")
+      ? savedNext
+      : null;
+  const dest = safeNext ?? (userRole === "ADMIN" || userRole === "EDITOR" ? "/admin" : "/dashboard");
   return NextResponse.redirect(new URL(dest, SITE_URL));
 }

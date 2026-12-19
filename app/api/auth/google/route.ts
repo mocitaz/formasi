@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { SITE_URL } from "@/lib/site";
 
-export async function GET() {
+export async function GET(req: Request) {
   const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
   if (!clientId) {
     return NextResponse.json(
@@ -21,6 +21,19 @@ export async function GET() {
     path: "/",
     maxAge: 600,
   });
+
+  const nextParam = new URL(req.url).searchParams.get("next")?.trim() ?? "";
+  if (nextParam.startsWith("/") && !nextParam.startsWith("//") && !nextParam.startsWith("/\\")) {
+    store.set("formasi_oauth_next", nextParam, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 600,
+    });
+  } else {
+    store.delete("formasi_oauth_next");
+  }
 
   const redirectUri = `${SITE_URL.replace(/\/$/, "")}/api/auth/google/callback`;
   const params = new URLSearchParams({
