@@ -1,5 +1,6 @@
 import MiniSearch, { type SearchResult } from "minisearch";
 import aliasJson from "@/data/alias.json";
+import pelamarData from "@/data/pelamar.json";
 import { resolveProvinsiFromLokasi } from "./lokasi-provinsi";
 import { MINISEARCH_OPTIONS, TYPE_BOOST, type EntityDoc, type EntityType, type FormasiLite, type PenempatanTipe, type SearchIndexFile } from "./search-config";
 import type { Jenjang } from "./types";
@@ -194,7 +195,13 @@ export type Engine = {
   formasiUnit: UnitKerja[];
   /** Indeks provinsi per formasi (diperkaya dari lokasi penempatan bila pv dari index kosong). */
   formasiProvinsi: number[][];
+  /** Rasio pelamar BKN per instansi (indeks sejajar data.instansi). Null bila instansi belum ada di data BKN. */
+  instansiRasio: (number | null)[];
 };
+
+function normInstansiKey(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
 
 export function createEngine(data: SearchIndexFile): Engine {
   const ms = MiniSearch.loadJS<EntityDoc>(data.index as Parameters<typeof MiniSearch.loadJS>[0], MINISEARCH_OPTIONS);
@@ -212,6 +219,21 @@ export function createEngine(data: SearchIndexFile): Engine {
     const pi = provByNama.get(hit);
     return pi !== undefined ? [pi] : f.pv;
   });
+
+  // Hitung rasio pelamar BKN per instansi (pelamar / total kuota instansi)
+  const kuotaByInst = new Array<number>(data.instansi.length).fill(0);
+  for (const f of data.formasi) kuotaByInst[f.i] = (kuotaByInst[f.i] ?? 0) + f.n;
+  const pelamarByNama = new Map<string, number>();
+  for (const row of pelamarData.instansi) {
+    pelamarByNama.set(normInstansiKey(row.nama), row.pelamar);
+  }
+  const instansiRasio: (number | null)[] = data.instansi.map(([, nama], idx) => {
+    const pel = pelamarByNama.get(normInstansiKey(nama));
+    const kuota = kuotaByInst[idx] ?? 0;
+    if (pel == null || kuota <= 0) return null;
+    return pel / kuota;
+  });
+
   return {
     data,
     ms,
@@ -221,6 +243,7 @@ export function createEngine(data: SearchIndexFile): Engine {
     formasiJenjang,
     formasiUnit,
     formasiProvinsi,
+    instansiRasio,
   };
 }
 
@@ -346,7 +369,8 @@ export function hasSyaratBlock(f: FormasiLite, key: ExcludeSyaratKey): boolean {
 }
 
 export type Filters = {
-  jurusan?: string;
+  /** Satu atau lebih slug jurusan (multi-filter OR). */
+  jurusan?: string[];
   jabatan?: string;
   jenjang?: string;
   instansi?: string;
@@ -524,11 +548,18 @@ export function searchFormasi(engine: Engine, q: string): SearchOutcome {
 
 export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filters: Filters, skip?: keyof Filters): boolean {
   const { data } = engine;
-  if (filters.jurusan && skip !== "jurusan") {
-    const pi = engine.prodiBySlug.get(filters.jurusan);
-    if (pi === undefined) return false;
-    const j = data.prodi[pi][2];
-    if (!f.p.includes(pi) && !f.w.includes(j)) return false;
+  if (filters.jurusan?.length && skip !== "jurusan") {
+    let matched = false;
+    for (const slug of filters.jurusan) {
+      const pi = engine.prodiBySlug.get(slug);
+      if (pi === undefined) continue;
+      const j = data.prodi[pi][2];
+      if (f.p.includes(pi) || f.w.includes(j)) {
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) return false;
   }
   if (filters.jabatan && skip !== "jabatan" && f.js !== filters.jabatan) return false;
   if (filters.jenjang && skip !== "jenjang" && !engine.formasiJenjang[idx].has(filters.jenjang as Jenjang)) return false;
@@ -563,12 +594,13 @@ export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filte
   return true;
 }
 
-export type SortKey = "relevan" | "kuota" | "eksklusif" | "gaji" | "usia" | "terbaru";
+export type SortKey = "relevan" | "kuota" | "longgar" | "eksklusif" | "gaji" | "usia" | "terbaru";
 
 const exclusivityScore = (f: FormasiLite) => (f.w.length > 0 ? -1 : f.n / Math.max(1, f.p.length));
 
 export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match[] {
   const F = engine.data.formasi;
+  const R = engine.instansiRasio;
   const by: Record<SortKey, (a: Match, b: Match) => number> = {
     relevan: (a, b) =>
       Number(a.viaWildcard) - Number(b.viaWildcard) ||
@@ -576,6 +608,11 @@ export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match
       b.score - a.score ||
       F[b.idx].n - F[a.idx].n,
     kuota: (a, b) => F[b.idx].n - F[a.idx].n,
+    longgar: (a, b) => {
+      const ra = R[F[a.idx].i] ?? Number.POSITIVE_INFINITY;
+      const rb = R[F[b.idx].i] ?? Number.POSITIVE_INFINITY;
+      return ra - rb || F[b.idx].n - F[a.idx].n;
+    },
     eksklusif: (a, b) =>
       exclusivityScore(F[b.idx]) - exclusivityScore(F[a.idx]) ||
       F[a.idx].p.length - F[b.idx].p.length ||

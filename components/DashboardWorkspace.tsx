@@ -758,7 +758,7 @@ export function DashboardWorkspace({
                           </>
                         ) : (
                           <>
-                            Siap latihan hari ini? Pilih simulasi CAT 110 soal atau mini-drill cepat untuk menjaga ritme
+                            Siap latihan hari ini? Pilih simulasi CAT 110 soal SKD atau paket SKB untuk menjaga ritme
                             belajarmu.
                           </>
                         )}
@@ -773,10 +773,10 @@ export function DashboardWorkspace({
                           Mulai Tryout
                         </Link>
                         <Link
-                          href="/latihan"
+                          href="/tryout"
                           className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#F4F7FB] px-4.5 text-[13px] font-medium text-[#334155] transition-colors hover:bg-[#E9EFF8] hover:text-[#0F172A]"
                         >
-                          Latihan Harian
+                          Semua Paket Tryout
                           <ArrowRight aria-hidden className="size-3.5" />
                         </Link>
                       </div>
@@ -881,9 +881,9 @@ export function DashboardWorkspace({
                       </div>
                     </button>
 
-                    {/* Card 2: Latihan Harian */}
+                    {/* Card 2: Aktivitas Tryout */}
                     <Link
-                      href="/latihan"
+                      href="/tryout"
                       className="group relative flex min-h-[152px] flex-col justify-between overflow-hidden rounded-[22px] bg-white p-4.5 text-left text-[#0F172A] shadow-[0_8px_24px_-18px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04] transition-all hover:-translate-y-0.5 hover:ring-slate-300"
                     >
                       <div className="flex items-center justify-between gap-2">

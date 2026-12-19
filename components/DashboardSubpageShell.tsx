@@ -23,7 +23,6 @@ import {
   ShieldCheck,
   UserCog,
   X,
-  Zap,
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { UserAvatar } from "@/components/UserAvatar";
@@ -176,16 +175,6 @@ export function DashboardSubpageShell({
                       {attemptCount}
                     </span>
                   ) : null}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/latihan"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
-                >
-                  <Zap aria-hidden className="size-3.5 shrink-0" />
-                  <span className="truncate">Latihan Harian</span>
                 </Link>
               </li>
             </ul>

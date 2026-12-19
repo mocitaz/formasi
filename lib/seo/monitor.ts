@@ -99,8 +99,6 @@ const ALL_ORGANIC_SOURCES = [...SEARCH_SOURCES, ...AI_SOURCES];
 const SITEMAP_LABELS: Record<SitemapName, string> = {
   halaman: "Halaman Utama & Panduan",
   tryout: "Paket Tryout CAT",
-  instansi: "Direktori Instansi",
-  jurusan: "Direktori Jurusan",
   jabatan: "Direktori Jabatan",
   lokasi: "Direktori Lokasi",
 };

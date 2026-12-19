@@ -332,7 +332,7 @@ export function SandboxCheckoutClient({
   return (
     <div className="grid min-h-dvh bg-white lg:grid-cols-12">
       {/* KOLOM KIRI: Stripe / ChatGPT Style Order Summary (Soft Cool Surface) */}
-      <aside className="flex flex-col justify-between border-b border-[#E6EAF0] bg-[#F7F9FC] px-6 py-8 sm:px-10 sm:py-12 lg:col-span-5 lg:border-b-0 lg:border-r lg:px-12 lg:py-14">
+      <aside className="flex flex-col justify-between border-b border-[#E6EAF0] bg-[#F7F9FC] px-4 py-5 sm:px-10 sm:py-12 lg:col-span-5 lg:border-b-0 lg:border-r lg:px-12 lg:py-14">
         <div className="mx-auto w-full max-w-[420px] lg:ml-auto lg:mr-0">
           {/* Top Bar: Back + Logo */}
           <div className="flex items-center justify-between gap-3">
@@ -353,13 +353,13 @@ export function SandboxCheckoutClient({
           </div>
 
           {/* Hero Harga ala Stripe / ChatGPT Checkout */}
-          <div className="mt-10">
-            <p className="text-[13px] font-medium text-slate-500">Berlangganan {product.name}</p>
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="text-[40px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
+          <div className="mt-5 sm:mt-10">
+            <p className="text-[12.5px] font-medium text-slate-500 sm:text-[13px]">Berlangganan {product.name}</p>
+            <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 sm:mt-2">
+              <span className="text-[32px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[40px]">
                 Rp{num(effectivePrice)}
               </span>
-              <span className="text-[13px] text-slate-500">
+              <span className="text-[12.5px] text-slate-500 sm:text-[13px]">
                 sekali bayar · {product.durationDays} hari
               </span>
             </div>
@@ -371,7 +371,7 @@ export function SandboxCheckoutClient({
           </div>
 
           {/* Itemized Product Card */}
-          <div className="mt-7 rounded-2xl border border-[#E5E9F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="mt-4 rounded-2xl border border-[#E5E9F0] bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:mt-7 sm:p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#DC2626]">
@@ -471,8 +471,8 @@ export function SandboxCheckoutClient({
             </div>
           </div>
 
-          {/* Jaminan singkat */}
-          <ul className="mt-8 space-y-2 border-t border-[#E5E9F0] pt-6 text-[12px] text-slate-500">
+          {/* Jaminan singkat (disembunyikan di mobile agar langsung dekat metode bayar) */}
+          <ul className="mt-8 hidden space-y-2 border-t border-[#E5E9F0] pt-6 text-[12px] text-slate-500 sm:block">
             <li className="flex items-center gap-2">
               <Check aria-hidden className="size-3.5 shrink-0 text-emerald-600" />
               Akses paket langsung terbuka otomatis setelah lunas
@@ -502,7 +502,7 @@ export function SandboxCheckoutClient({
       </aside>
 
       {/* KOLOM KANAN: Payment Form & Live Status (Pure White) */}
-      <section className="flex flex-col justify-between bg-white px-6 py-8 sm:px-10 sm:py-12 lg:col-span-7 lg:px-14 lg:py-14">
+      <section className="flex flex-col justify-between bg-white px-4 pt-5 pb-28 sm:px-10 sm:py-12 lg:col-span-7 lg:px-14 lg:py-14">
         <div className="mx-auto w-full max-w-[480px] lg:ml-0 lg:mr-auto">
           {/* Bagian 1: Informasi Akun (Read-only sleek field) */}
           <div>
@@ -528,7 +528,7 @@ export function SandboxCheckoutClient({
               </p>
             </div>
           ) : !order ? (
-            <form onSubmit={createOrder} className="mt-7 space-y-6">
+            <form id="checkout-pay-form" onSubmit={createOrder} className="mt-5 space-y-5 sm:mt-7 sm:space-y-6">
               <div>
                 <h2 className="text-[13px] font-semibold text-ink">Metode pembayaran</h2>
 
@@ -577,14 +577,14 @@ export function SandboxCheckoutClient({
                             type="button"
                             disabled={!m.enabled}
                             onClick={() => setSelectedMethod(m.code)}
-                            className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all ${
+                            className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
                               selected
                                 ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
                                 : "border-[#E5E7EB] bg-white hover:border-slate-300"
                             }`}
                           >
-                            <div className="flex min-w-0 items-center gap-3.5">
-                              <PaymentBrandLogo code="QRIS" className="h-8 w-[84px] shrink-0" />
+                            <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
+                              <PaymentBrandLogo code="QRIS" className="h-7 w-[68px] shrink-0 sm:h-8 sm:w-[84px]" />
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">
                                   <p className="text-[14px] font-semibold text-ink">QRIS Instan</p>
@@ -742,6 +742,25 @@ export function SandboxCheckoutClient({
                   Portal CPNS. Pembayaran menggunakan{" "}
                   <span className="font-medium text-slate-600">{selectedMethodObj?.label ?? selectedMethod}</span>.
                 </p>
+              </div>
+
+              {/* Sticky Mobile Pay Bar (khusus < lg:, desktop tetap pakai tombol form di atas) */}
+              <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-[#E5E7EB] bg-white/95 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.12)] backdrop-blur-md lg:hidden">
+                <div className="min-w-0">
+                  <p className="text-[10.5px] font-medium text-slate-500">Total bayar</p>
+                  <p className="truncate text-[17px] font-bold leading-tight tracking-[-0.02em] text-ink tabular-nums">
+                    Rp{num(effectivePrice)}
+                  </p>
+                </div>
+                <button
+                  type="submit"
+                  form="checkout-pay-form"
+                  disabled={busy || !selectedMethodObj?.enabled}
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#DC2626] px-5 text-[13.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(220,38,38,0.7)] transition-colors hover:bg-[#B91C1C] disabled:opacity-50"
+                >
+                  <Lock aria-hidden className="size-3.5" />
+                  <span>{busy ? "Memproses…" : "Bayar Sekarang"}</span>
+                </button>
               </div>
             </form>
           ) : order.status === "PENDING" ? (

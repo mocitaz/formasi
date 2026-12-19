@@ -37,6 +37,7 @@ import { UserAvatar } from "./UserAvatar";
 import { invalidateShortlistAuth } from "@/lib/shortlist";
 import { computeSubTopicRadar } from "@/lib/tryout/analytics";
 import { buildCertificateSvg } from "@/lib/tryout/certificate-svg";
+import { exportRaporTryoutPdf, exportSertifikatPdf } from "@/lib/tryout-pdf";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
 import type { SafeZonePrediction } from "@/lib/tryout/predictor";
@@ -85,7 +86,6 @@ export function AttemptReportClient({
   const [tab, setTab] = useState<"diagnosis" | "review">("diagnosis");
   const [reviewFilter, setReviewFilter] = useState<"ALL" | "WRONG" | "TWK" | "TIU" | "TKP">("ALL");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [printMode, setPrintMode] = useState<"certificate" | "report">("report");
   const [printMenuOpen, setPrintMenuOpen] = useState(false);
   const printMenuRef = useRef<HTMLDivElement>(null);
 
@@ -114,12 +114,27 @@ export function AttemptReportClient({
   }, [printMenuOpen]);
 
   const triggerPrint = (modeToPrint: "certificate" | "report") => {
-    setPrintMode(modeToPrint);
     setPrintMenuOpen(false);
-    // Tunggu 1 frame agar DOM print template & @page orientation ter-render sebelum dialog print terbuka
-    window.setTimeout(() => {
-      window.print();
-    }, 80);
+    const payload = {
+      attempt,
+      pkgTitle,
+      certNo,
+      formattedDate,
+      durationFormatted: fmtClock(attempt.durationSec),
+      isSkb,
+      questionCount: questions.length,
+      skbScore,
+      maxPossibleScore,
+      skbScale100,
+      skbWeight60,
+      prediction,
+      subTopicRadar,
+    };
+    if (modeToPrint === "certificate") {
+      exportSertifikatPdf(payload);
+    } else {
+      exportRaporTryoutPdf(payload);
+    }
   };
 
   const filteredReview = questions.filter((q) => {
@@ -321,161 +336,7 @@ export function AttemptReportClient({
 
   return (
     <>
-      <style>{`@media print { @page { size: ${printMode === "certificate" ? "A4 landscape" : "A4 portrait"}; margin: ${printMode === "certificate" ? "8mm" : "12mm"}; } body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }`}</style>
-
-      {/* ==================== TEMPLATE CETAK RESMI (KONSISTEN DI SEMUA TAB) ==================== */}
-      <div className="hidden print:block print:bg-white print:text-[#0F172A]">
-        {printMode === "certificate" ? (
-          /* TEMPLATE 1: SERTIFIKAT RESMI A4 LANDSCAPE (VEKTOR 100% IDENTIK DENGAN PNG) */
-          <div
-            className="mx-auto w-full [&>svg]:h-auto [&>svg]:w-full"
-            dangerouslySetInnerHTML={{ __html: certificateSvg }}
-          />
-        ) : (
-          /* TEMPLATE 2: RAPOR EVALUASI LENGKAP A4 PORTRAIT */
-          <div className="mx-auto max-w-[186mm] space-y-5 text-[11.5px] leading-relaxed text-[#0F172A]">
-            {/* Kop Rapor */}
-            <div className="flex items-start justify-between border-b-2 border-[#0F172A] pb-3">
-              <div>
-                <Logo size="sm" />
-                <p className="mt-1 text-[10px] text-slate-500">
-                  Laporan Evaluasi Hasil Simulasi CAT CPNS 2026 · portalcpns.com
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Nomor Rapor / Sertifikat</p>
-                <p className="font-mono text-[12px] font-bold text-[#0F172A]">{certNo}</p>
-                <p className="text-[10px] text-slate-500">{formattedDate}</p>
-              </div>
-            </div>
-
-            {/* Biodata & Ringkasan Skor */}
-            <div className="grid grid-cols-3 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <div className="col-span-2 space-y-1">
-                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Identitas &amp; Paket Ujian</p>
-                <p className="text-[15px] font-bold text-[#0F172A]">{pkgTitle}</p>
-                <p className="text-[11px] text-slate-600">
-                  Peserta: <strong className="text-[#0F172A]">{attempt.userName}</strong> ({attempt.userEmail})
-                </p>
-                <p className="text-[11px] text-slate-600">
-                  Target Instansi: <strong className="text-[#0F172A]">{attempt.instansiNama ?? "Nasional"}</strong> · Jalur:{" "}
-                  <strong className="text-[#0F172A]">{attempt.jalurKebutuhan}</strong> · Durasi:{" "}
-                  <strong className="text-[#0F172A]">{fmtClock(attempt.durationSec)}</strong>
-                </p>
-              </div>
-              <div className="flex flex-col items-end justify-center border-l border-slate-200 pl-4 text-right">
-                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Skor Kumulatif</p>
-                <p className="text-[32px] font-extrabold leading-none text-[#DC2626] tabular-nums">{attempt.scoreTotal}</p>
-                <p className={`mt-1 text-[10px] font-bold ${isSkb || attempt.passedPg ? "text-emerald-700" : "text-[#DC2626]"}`}>
-                  {isSkb ? "SELESAI SIMULASI SKB" : attempt.passedPg ? "LOLOS PASSING GRADE" : "BELUM PASSING GRADE"}
-                </p>
-              </div>
-            </div>
-
-            {/* Rincian Subtes */}
-            <div>
-              <h2 className="mb-2 text-[12px] font-bold uppercase tracking-wider text-[#0F172A]">1. Ringkasan Skor per Subtes</h2>
-              <table className="w-full border-collapse overflow-hidden rounded-lg border border-slate-200 text-[11px]">
-                <thead>
-                  <tr className="bg-slate-100 text-left text-[10px] font-bold uppercase text-slate-600">
-                    <th className="border-b border-slate-200 px-3 py-2">Subtes</th>
-                    <th className="border-b border-slate-200 px-3 py-2 text-right">Skor</th>
-                    <th className="border-b border-slate-200 px-3 py-2 text-right">Ambang Batas / Acuan</th>
-                    <th className="border-b border-slate-200 px-3 py-2 text-right">Keterangan</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200">
-                  {isSkb ? (
-                    <>
-                      <tr>
-                        <td className="px-3 py-2 font-semibold">SKB CAT ({questions.length} Soal)</td>
-                        <td className="px-3 py-2 text-right font-bold tabular-nums">{skbScore}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">Maks {maxPossibleScore}</td>
-                        <td className="px-3 py-2 text-right font-semibold text-emerald-700">Skala 100: {skbScale100}</td>
-                      </tr>
-                      <tr>
-                        <td className="px-3 py-2 font-semibold">Kontribusi Nilai Akhir (Bobot 60%)</td>
-                        <td className="px-3 py-2 text-right font-bold tabular-nums">{skbWeight60}</td>
-                        <td className="px-3 py-2 text-right">Maks 60.0</td>
-                        <td className="px-3 py-2 text-right text-slate-600">Integrasi SKD 40% + SKB 60%</td>
-                      </tr>
-                    </>
-                  ) : (
-                    [
-                      { name: "Tes Wawasan Kebangsaan (TWK)", val: attempt.scoreTwk, pg: 65 },
-                      { name: "Tes Intelegensia Umum (TIU)", val: attempt.scoreTiu, pg: 80 },
-                      { name: "Tes Karakteristik Pribadi (TKP)", val: attempt.scoreTkp, pg: 166 },
-                    ].map((row) => (
-                      <tr key={row.name}>
-                        <td className="px-3 py-2 font-semibold">{row.name}</td>
-                        <td className="px-3 py-2 text-right font-bold tabular-nums">{row.val}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">PG {row.pg}</td>
-                        <td className={`px-3 py-2 text-right font-semibold ${row.val >= row.pg ? "text-emerald-700" : "text-[#DC2626]"}`}>
-                          {row.val >= row.pg ? "Memenuhi PG" : `Kurang ${row.pg - row.val} poin`}
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Prediktor Zona Aman */}
-            {!isSkb && (
-              <div className="rounded-xl border border-slate-200 p-3.5">
-                <h2 className="text-[11.5px] font-bold uppercase tracking-wider text-[#0F172A]">
-                  2. Prediksi Daya Saing Top 3× Kuota ({prediction.instansiNama})
-                </h2>
-                <p className="mt-1 text-[11px] text-slate-600">{prediction.summary}</p>
-                <p className="mt-1.5 text-[10.5px] font-semibold text-[#0F172A]">
-                  Proyeksi Skala 550: {prediction.projectedSkd550} · Target Aman Top 3×: {prediction.safeScoreMin}–{prediction.safeScoreMax}
-                </p>
-              </div>
-            )}
-
-            {/* Tabel Evaluasi Subtopik */}
-            {subTopicRadar.length > 0 && (
-              <div>
-                <h2 className="mb-2 text-[12px] font-bold uppercase tracking-wider text-[#0F172A]">
-                  {isSkb ? "2." : "3."} Evaluasi Penguasaan per Subtopik (Diurutkan dari Prioritas Perbaikan)
-                </h2>
-                <table className="w-full border-collapse overflow-hidden rounded-lg border border-slate-200 text-[10.5px]">
-                  <thead>
-                    <tr className="bg-slate-100 text-left text-[9.5px] font-bold uppercase text-slate-600">
-                      <th className="border-b border-slate-200 px-2.5 py-1.5">Kategori</th>
-                      <th className="border-b border-slate-200 px-2.5 py-1.5">Subtopik</th>
-                      <th className="border-b border-slate-200 px-2.5 py-1.5 text-right">Soal</th>
-                      <th className="border-b border-slate-200 px-2.5 py-1.5 text-right">Skor</th>
-                      <th className="border-b border-slate-200 px-2.5 py-1.5 text-right">Akurasi</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {subTopicRadar.slice(0, 14).map((item) => (
-                      <tr key={`${item.category}-${item.subTopic}`}>
-                        <td className="px-2.5 py-1.5 font-bold">{item.category}</td>
-                        <td className="px-2.5 py-1.5">{item.subTopic}</td>
-                        <td className="px-2.5 py-1.5 text-right tabular-nums">{item.total}</td>
-                        <td className="px-2.5 py-1.5 text-right tabular-nums">{item.earnedScore}/{item.maxScore}</td>
-                        <td className={`px-2.5 py-1.5 text-right font-bold tabular-nums ${item.accuracyPct >= 75 ? "text-emerald-700" : item.accuracyPct >= 50 ? "text-amber-700" : "text-[#DC2626]"}`}>
-                          {item.accuracyPct}%
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-
-            <div className="flex items-center justify-between border-t border-slate-200 pt-3 text-[9.5px] text-slate-500">
-              <span>Dicetak dari Portal CPNS (portalcpns.com) · Simulasi Independen Acuan PermenPANRB 18/2026</span>
-              <span className="font-mono font-semibold text-[#0F172A]">{certNo}</span>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* ==================== TAMPILAN WEB INTERAKTIF (DISEMBUNYIKAN SAAT CETAK) ==================== */}
-      <div className="flex min-h-dvh bg-[#F4F5F7] text-[#0F172A] print:hidden">
+      <div className="flex min-h-dvh bg-[#F4F5F7] text-[#0F172A]">
       {/* Sidebar Desktop */}
       <aside className="sticky top-0 hidden h-dvh w-[252px] shrink-0 border-r border-black/[0.04] bg-white lg:block print:hidden">
         {renderSidebar()}
@@ -545,32 +406,32 @@ export function AttemptReportClient({
               <button
                 type="button"
                 onClick={downloadFormalCertificate}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-[#1E293B]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-[#0F172A] shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-slate-50"
               >
-                <Download aria-hidden className="size-3.5" />
+                <Download aria-hidden className="size-3.5 text-slate-500" />
                 <span>Sertifikat PNG</span>
               </button>
               <div ref={printMenuRef} className="relative">
                 <button
                   type="button"
                   onClick={() => setPrintMenuOpen((v) => !v)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12.5px] font-medium text-[#0F172A] transition-colors hover:bg-slate-50"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-[#0F172A] shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-[#FEF2F2]/60 hover:text-[#DC2626] hover:ring-[#DC2626]/30"
                 >
-                  <Printer aria-hidden className="size-3.5" />
-                  <span>Cetak</span>
+                  <Printer aria-hidden className="size-3.5 text-[#DC2626]" />
+                  <span>Unduh PDF</span>
                   <ChevronDown aria-hidden className="size-3.5 text-slate-400" />
                 </button>
                 {printMenuOpen && (
-                  <div className="absolute right-0 top-11 z-40 w-60 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.22)]">
+                  <div className="absolute left-0 top-11 z-40 w-[min(16rem,calc(100vw-2rem))] rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.22)] sm:left-auto sm:right-0 sm:w-64">
                     <button
                       type="button"
                       onClick={() => triggerPrint("certificate")}
-                      className="flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-slate-50"
+                      className="flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-[#FEF2F2]/60"
                     >
                       <Award aria-hidden className="mt-0.5 size-4 shrink-0 text-[#DC2626]" />
                       <div>
-                        <p className="text-[12.5px] font-semibold text-ink">Cetak Sertifikat</p>
-                        <p className="text-[11px] text-slate-500">Template A4 Landscape · No. Sertifikat</p>
+                        <p className="text-[12.5px] font-semibold text-ink">Sertifikat Resmi (PDF)</p>
+                        <p className="text-[11px] text-slate-500">1 Halaman A4 Landscape · No. Sertifikat</p>
                       </div>
                     </button>
                     <button
@@ -580,8 +441,8 @@ export function AttemptReportClient({
                     >
                       <FileText aria-hidden className="mt-0.5 size-4 shrink-0 text-slate-600" />
                       <div>
-                        <p className="text-[12.5px] font-semibold text-ink">Cetak Rapor Evaluasi</p>
-                        <p className="text-[11px] text-slate-500">Template A4 Portrait · Skor &amp; Subtopik</p>
+                        <p className="text-[12.5px] font-semibold text-ink">Rapor Evaluasi (PDF)</p>
+                        <p className="text-[11px] text-slate-500">A4 Portrait · Skor, Zona Aman &amp; Subtopik</p>
                       </div>
                     </button>
                   </div>
@@ -589,7 +450,7 @@ export function AttemptReportClient({
               </div>
               <Link
                 href="/tryout"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#FEF2F2] px-4 text-[12.5px] font-medium text-[#DC2626] ring-1 ring-[#FECACA]/70 transition-colors hover:bg-[#FEE2E2]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(220,38,38,0.6)] transition-colors hover:bg-[#B91C1C]"
               >
                 <Play aria-hidden className="size-3.5" />
                 <span>Tryout Lain</span>

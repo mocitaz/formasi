@@ -65,13 +65,15 @@ describe("Rencana belajar", () => {
 });
 
 describe("Sitemap", () => {
-  it("memakai tanggal perubahan formasi terbaru dan tidak mengarang tanggal halaman statis", () => {
-    const f = (id: string, lastChanged: string) => ({ id, lastChanged, instansi: { slug: "x" } });
-    const ds = { list: [f("1", "2026-11-01T00:00:00Z"), f("2", "2026-12-01T00:00:00Z")], instansi: [{ slug: "x" }] } as unknown as Dataset;
-    expect(buildSitemap("instansi", ds, [])).toEqual([{ path: "/instansi/x", lastmod: "2026-12-01T00:00:00Z" }]);
+  it("memakai tanggal perubahan formasi terbaru dan hanya memasukkan halaman publik tanpa login gate", () => {
+    const f = (id: string, lastChanged: string) => ({ id, lastChanged, jabatan: { slug: "x" } });
+    const ds = { list: [f("1", "2026-11-01T00:00:00Z"), f("2", "2026-12-01T00:00:00Z")], jabatan: [{ slug: "x" }] } as unknown as Dataset;
+    expect(buildSitemap("jabatan", ds, [])).toEqual([{ path: "/jabatan/x", lastmod: "2026-12-01T00:00:00Z" }]);
     expect(buildSitemap("halaman", ds, []).every((e) => !e.lastmod)).toBe(true);
-    expect(sitemapIndexXml()).toContain("/sitemaps/instansi.xml");
-    expect(sitemapIndexXml()).toContain("/sitemaps/jurusan.xml");
+    expect(sitemapIndexXml()).toContain("/sitemaps/halaman.xml");
+    expect(sitemapIndexXml()).toContain("/sitemaps/jabatan.xml");
     expect(sitemapIndexXml()).not.toContain("/sitemaps/formasi.xml");
+    expect(sitemapIndexXml()).not.toContain("/sitemaps/instansi.xml");
+    expect(sitemapIndexXml()).not.toContain("/sitemaps/jurusan.xml");
   });
 });

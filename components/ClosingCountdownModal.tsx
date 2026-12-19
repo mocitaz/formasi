@@ -26,6 +26,8 @@ const EXCLUDED_PREFIXES = [
   "/tryout/",
   "/latihan/",
   "/formasi/",
+  "/instansi/",
+  "/jurusan/",
 ];
 
 type TimeLeft = {
@@ -141,11 +143,11 @@ export function ClosingCountdownModal() {
       onClick={dismiss}
     >
       {/* Wrapper supaya tombol close & elemen 3D bisa keluar rapi dari tepi banner */}
-      <div className="relative w-full max-w-[680px]" onClick={(e) => e.stopPropagation()}>
+      <div className="relative w-full max-w-[360px] sm:max-w-[680px]" onClick={(e) => e.stopPropagation()}>
         {/* 3D Floating Alert Triangle keluar di pojok kiri atas banner */}
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-7 -left-5 z-30 -rotate-12 drop-shadow-[0_14px_22px_rgba(0,0,0,0.42)] sm:-top-8 sm:-left-7"
+          className="pointer-events-none absolute -top-5 -left-3 z-30 -rotate-12 drop-shadow-[0_14px_22px_rgba(0,0,0,0.42)] sm:-top-8 sm:-left-7"
         >
           <svg
             width="74"
@@ -153,7 +155,7 @@ export function ClosingCountdownModal() {
             viewBox="0 0 84 78"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="h-[60px] w-[64px] sm:h-[70px] sm:w-[74px]"
+            className="h-[48px] w-[52px] sm:h-[70px] sm:w-[74px]"
           >
             <defs>
               <linearGradient id="triSide3d" x1="12" y1="68" x2="76" y2="74" gradientUnits="userSpaceOnUse">
@@ -204,7 +206,7 @@ export function ClosingCountdownModal() {
           type="button"
           onClick={dismiss}
           aria-label="Tutup banner"
-          className="absolute -top-3.5 -right-2.5 z-30 inline-flex size-8 items-center justify-center rounded-full bg-white text-[#0F172A] shadow-[0_6px_20px_rgba(0,0,0,0.35)] transition-transform hover:scale-105 hover:bg-[#FEF2F2] hover:text-[#DC2626] sm:-top-3.5 sm:-right-3.5"
+          className="absolute -top-3 -right-2.5 z-30 inline-flex size-9 items-center justify-center rounded-full bg-white text-[#0F172A] shadow-[0_6px_20px_rgba(0,0,0,0.35)] transition-transform hover:scale-105 hover:bg-[#FEF2F2] hover:text-[#DC2626] sm:-top-3.5 sm:-right-3.5 sm:size-8"
         >
           <X className="size-4 stroke-[2.5]" />
         </button>
@@ -239,10 +241,10 @@ export function ClosingCountdownModal() {
 
           <div className="relative z-10 flex flex-col sm:min-h-[296px] sm:flex-row sm:items-stretch">
             {/* Left Content Area */}
-            <div className="flex flex-1 flex-col justify-center px-6 pt-8 pb-5 sm:max-w-[58%] sm:py-7 sm:pr-4 sm:pl-10">
+            <div className="flex flex-1 flex-col items-center justify-center px-5 pt-7 pb-6 text-center sm:max-w-[58%] sm:items-start sm:py-7 sm:pr-4 sm:pl-10 sm:text-left">
               {/* Brand Lockup + Deadline */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 text-[12.5px] font-bold tracking-[-0.01em] text-white">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start sm:gap-2.5">
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[-0.01em] text-white sm:text-[12.5px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/brand/formasi-symbol-white.svg"
@@ -253,14 +255,14 @@ export function ClosingCountdownModal() {
                   <span>Portal CPNS</span>
                 </span>
                 <span aria-hidden className="h-3 w-px bg-white/30" />
-                <span className="text-[11px] font-semibold tracking-[0.06em] text-white/85 uppercase">
+                <span className="text-[10.5px] font-semibold tracking-[0.06em] text-white/85 uppercase sm:text-[11px]">
                   Tutup 21 Des · 23.59 WIB
                 </span>
               </div>
 
               <h2
                 id="closing-modal-title"
-                className="mt-3 text-[24px] leading-[1.12] font-extrabold tracking-[-0.03em] text-white sm:text-[28px]"
+                className="mt-3 text-[22px] leading-[1.14] font-extrabold tracking-[-0.03em] text-white sm:text-[28px] sm:leading-[1.12]"
               >
                 Jangan lupa daftar,
                 <br />
@@ -268,10 +270,10 @@ export function ClosingCountdownModal() {
               </h2>
 
               {/* Bold Campaign Countdown */}
-              <div className="mt-5 flex items-center gap-1.5">
+              <div className="mt-5 flex items-center justify-center gap-1.5 sm:justify-start">
                 {units.map((u, idx) => (
                   <div key={u.label} className="flex items-center gap-1.5">
-                    <div className="min-w-[54px] rounded-xl bg-[#0F172A]/45 px-2 py-2 text-center ring-1 ring-white/15 backdrop-blur-sm tabular-nums sm:min-w-[58px]">
+                    <div className="min-w-[56px] rounded-xl bg-[#0F172A]/45 px-2 py-2.5 text-center ring-1 ring-white/15 backdrop-blur-sm tabular-nums sm:min-w-[58px] sm:py-2">
                       <div className="text-[21px] leading-none font-extrabold tracking-[-0.02em] text-white sm:text-[23px]">
                         {u.value}
                       </div>
@@ -280,7 +282,7 @@ export function ClosingCountdownModal() {
                       </div>
                     </div>
                     {idx < units.length - 1 && (
-                      <span aria-hidden className="text-[17px] font-bold text-white/55">
+                      <span aria-hidden className="text-[16px] font-bold text-white/55 sm:text-[17px]">
                         :
                       </span>
                     )}
@@ -289,11 +291,11 @@ export function ClosingCountdownModal() {
               </div>
 
               {/* Single Crisp Banner CTA */}
-              <div className="mt-5 flex items-center gap-3">
+              <div className="mt-5 flex w-full items-center justify-center sm:w-auto sm:justify-start">
                 <Link
                   href="/cari"
                   onClick={dismiss}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 text-[13.5px] font-bold text-[#0F172A] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] transition-all hover:bg-[#FFF5F5] hover:text-[#DC2626]"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-5 text-[13.5px] font-bold text-[#0F172A] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] transition-all hover:bg-[#FFF5F5] hover:text-[#DC2626] sm:w-auto"
                 >
                   <span>Cek Formasi Sekarang</span>
                   <ArrowRight aria-hidden className="size-4" />
@@ -301,8 +303,8 @@ export function ClosingCountdownModal() {
               </div>
             </div>
 
-            {/* Right Full-Height People Visual (digeser ke kanan supaya lega dari kotak Detik) */}
-            <div className="relative flex items-end justify-center px-4 sm:w-[42%] sm:px-0">
+            {/* Right Full-Height People Visual (hanya tampil di desktop/tablet) */}
+            <div className="relative hidden items-end justify-center sm:flex sm:w-[42%] sm:px-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/hero/cpns-duo-banner.webp"

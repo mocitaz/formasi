@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Download, Link2, Lock, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Link2, Lock, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { SearchBox } from "./SearchBox";
-import { BannerLinks, PageBanner } from "./PageBanner";
+import { PageBanner } from "./PageBanner";
 import { FormasiCard } from "./FormasiCard";
 import { InstansiLogo } from "./InstansiLogo";
-import { CariQuickFilters, type InstansiMeta } from "./CariQuickFilters";
+import { CariQuickFilters, type InstansiMeta, type ProdiMeta } from "./CariQuickFilters";
 import { FormasiHubTabs } from "./FormasiHubTabs";
 import { loadEngine } from "@/lib/search-client";
 import { EXCLUDE_SYARAT_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type Match, type SortKey } from "@/lib/search-engine";
@@ -22,6 +22,7 @@ const VALID_BEBAS = new Set<string>(EXCLUDE_SYARAT_OPTS.map((o) => o.key));
 const SORTS: { v: SortKey; label: string }[] = [
   { v: "relevan", label: "Paling relevan" },
   { v: "kuota", label: "Kuota terbanyak" },
+  { v: "longgar", label: "Persaingan paling longgar" },
   { v: "eksklusif", label: "Paling eksklusif" },
   { v: "gaji", label: "Gaji tertinggi" },
   { v: "usia", label: "Usia maks. tertinggi" },
@@ -53,7 +54,9 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
   const sp = useSearchParams();
   const [eng, setEng] = useState<{ engine: Engine; lib: Lib } | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [retryKey, setRetryKey] = useState(0);
   const [limit, setLimit] = useState(PAGE);
+  const [resultTab, setResultTab] = useState<"direct" | "wild">("direct");
   const [sheet, setSheet] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -63,7 +66,10 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     for (const k of FILTER_KEYS) {
       const v = sp.get(k);
       if (!v) continue;
-      if (k === "usia" || k === "gaji") {
+      if (k === "jurusan") {
+        const list = [...new Set(v.split(",").map((s) => s.trim()).filter(Boolean))];
+        if (list.length) f.jurusan = list;
+      } else if (k === "usia" || k === "gaji") {
         const n = Number(v);
         if (Number.isFinite(n) && n > 0) f[k] = n;
       } else if (k === "ipk") {
@@ -86,10 +92,25 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
   const sort: SortKey = sortParam && SORTS.some((s) => s.v === sortParam) ? sortParam : q ? "relevan" : "kuota";
 
   useEffect(() => {
-    loadEngine(version).then(setEng, (e: Error) => setErr(e.message));
-  }, [version]);
+    let active = true;
+    setErr(null);
+    loadEngine(version).then(
+      (loaded) => {
+        if (active) setEng(loaded);
+      },
+      (e: Error) => {
+        if (active) setErr(e.message);
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [version, retryKey]);
 
-  useEffect(() => setLimit(PAGE), [sp]);
+  useEffect(() => {
+    setLimit(PAGE);
+    setResultTab("direct");
+  }, [sp]);
 
   const setParams = useCallback(
     (patch: Record<string, string | null>) => {
@@ -111,9 +132,13 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 
     // Deteksi jenjang otomatis jika user memilih jurusan / kueri berjenjang tunggal
     let lockedJenjang: string | null = null;
-    if (filters.jurusan) {
-      const pi = engine.prodiBySlug.get(filters.jurusan);
-      if (pi !== undefined) lockedJenjang = engine.data.prodi[pi][2];
+    if (filters.jurusan?.length) {
+      const uniq = new Set<string>();
+      for (const slug of filters.jurusan) {
+        const pi = engine.prodiBySlug.get(slug);
+        if (pi !== undefined) uniq.add(engine.data.prodi[pi][2]);
+      }
+      if (uniq.size === 1) lockedJenjang = [...uniq][0];
     } else if (q.trim()) {
       if (outcome.parsed.jenjang.length === 1) {
         lockedJenjang = outcome.parsed.jenjang[0];
@@ -134,22 +159,25 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     const all = [...outcome.matches.values()];
     const filtered = all.filter((m) => lib.matchesFilter(engine, engine.data.formasi[m.idx], m.idx, effectiveFilters));
     const facets = lib.computeFacets(engine, all, effectiveFilters);
-    const jurPi = effectiveFilters.jurusan ? engine.prodiBySlug.get(effectiveFilters.jurusan) : undefined;
-    const isWild = (m: Match) => m.viaWildcard || (jurPi !== undefined && !engine.data.formasi[m.idx].p.includes(jurPi));
+    const jurPis = (effectiveFilters.jurusan ?? [])
+      .map((slug) => engine.prodiBySlug.get(slug))
+      .filter((pi): pi is number => pi !== undefined);
+    const isWild = (m: Match) =>
+      m.viaWildcard || (jurPis.length > 0 && !jurPis.some((pi) => engine.data.formasi[m.idx].p.includes(pi)));
     const sorted = lib.sortMatches(engine, filtered, sort);
-    const hasProdiIntent = outcome.hits.some((h) => h.t === "jurusan") || outcome.parsed.jenjang.length > 0 || jurPi !== undefined;
+    const hasProdiIntent = outcome.hits.some((h) => h.t === "jurusan") || outcome.parsed.jenjang.length > 0 || jurPis.length > 0;
     const direct = hasProdiIntent ? sorted.filter((m) => !isWild(m)) : sorted;
     const wild = hasProdiIntent ? sorted.filter(isWild) : [];
     const kuota = filtered.reduce((a, m) => a + engine.data.formasi[m.idx].n, 0);
     const instansi = new Set(filtered.map((m) => engine.data.formasi[m.idx].i)).size;
     const wildJenjang = [...new Set(wild.flatMap((m) => engine.data.formasi[m.idx].w))];
-    return { outcome, direct, wild, facets, kuota, instansi, total: filtered.length, wildJenjang, lockedJenjang };
+    return { outcome, all, effectiveFilters, direct, wild, facets, kuota, instansi, total: filtered.length, wildJenjang, lockedJenjang };
   }, [eng, q, filters, sort]);
 
   const highlight = useMemo(() => {
     const s = new Set<string>();
     if (eng && result) for (const m of result.direct.slice(0, limit)) for (const p of m.matchedProdi) s.add(eng.engine.data.prodi[p][0]);
-    if (filters.jurusan) s.add(filters.jurusan);
+    if (filters.jurusan?.length) for (const slug of filters.jurusan) s.add(slug);
     return s;
   }, [eng, result, filters.jurusan, limit]);
 
@@ -160,6 +188,11 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
       m.set(slug, { slug, nama, singkatan, logo });
     }
     return m;
+  }, [eng]);
+
+  const prodiOptions = useMemo<ProdiMeta[]>(() => {
+    if (!eng) return [];
+    return eng.engine.data.prodi.map(([slug, label]) => ({ slug, label }));
   }, [eng]);
 
   const activeChips = useMemo(() => {
@@ -175,9 +208,11 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
       }
     }
     if (filters.jenjang && !result?.lockedJenjang) chips.push({ key: "jenjang", label: `Jenjang: ${jenjangLabel(filters.jenjang)}` });
-    if (filters.jurusan) {
-      const pi = prodiBySlug.get(filters.jurusan);
-      chips.push({ key: "jurusan", label: `Jurusan: ${pi !== undefined ? data.prodi[pi][1] : filters.jurusan}` });
+    if (filters.jurusan?.length) {
+      for (const slug of filters.jurusan) {
+        const pi = prodiBySlug.get(slug);
+        chips.push({ key: `jurusan:${slug}`, label: `Jurusan: ${pi !== undefined ? data.prodi[pi][1] : slug}` });
+      }
     }
     if (filters.jabatan) chips.push({ key: "jabatan", label: `Jabatan: ${data.formasi.find((f) => f.js === filters.jabatan)?.j ?? filters.jabatan}` });
     if (filters.lokasi) {
@@ -211,18 +246,58 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     return chips;
   }, [eng, filters, instansiMap, result?.lockedJenjang]);
 
-  const hasFilters = FILTER_KEYS.some((k) => filters[k] !== undefined);
+  const hasFilters = FILTER_KEYS.some((k) => {
+    const v = filters[k];
+    return Array.isArray(v) ? v.length > 0 : v !== undefined;
+  });
   const resetAllFilters = useCallback(() => setParams(Object.fromEntries(FILTER_KEYS.map((k) => [k, null]))), [setParams]);
 
-  const csvHref = useMemo(() => {
-    const p = new URLSearchParams();
-    for (const k of ["jurusan", "jabatan", "instansi", "lokasi", "pengadaan", "jenis"] as const) {
-      const v = filters[k];
-      if (v) p.set(k, v);
+  const toggleJurusan = useCallback(
+    (slug: string) => {
+      const cur = filters.jurusan ?? [];
+      const next = cur.includes(slug) ? cur.filter((x) => x !== slug) : [...cur, slug];
+      setParams({ jurusan: next.length ? next.join(",") : null, ...(next.length ? { jenjang: null } : {}) });
+    },
+    [filters.jurusan, setParams],
+  );
+
+  const addJurusan = useCallback(
+    (slug: string) => {
+      const cur = filters.jurusan ?? [];
+      const next = cur.includes(slug) ? cur : [...cur, slug];
+      setParams({ jurusan: next.join(","), jenjang: null, q: null, sort: null });
+    },
+    [filters.jurusan, setParams],
+  );
+
+  // Saran pintar saat hasil 0: cari filter tunggal yang jika dilepas menghasilkan formasi terbanyak
+  const relaxSuggestions = useMemo(() => {
+    if (!eng || !result || result.total > 0 || activeChips.length === 0) return [];
+    const { engine, lib } = eng;
+    const out: { key: string; label: string; count: number }[] = [];
+    for (const chip of activeChips) {
+      let relaxed: Filters;
+      if (chip.key.startsWith("jurusan:")) {
+        const target = chip.key.slice(8);
+        const rem = (result.effectiveFilters.jurusan ?? []).filter((s) => s !== target);
+        relaxed = { ...result.effectiveFilters, jurusan: rem.length ? rem : undefined };
+      } else if (chip.key.startsWith("bebas:")) {
+        const target = chip.key.slice(6) as ExcludeSyaratKey;
+        const rem = (result.effectiveFilters.bebas ?? []).filter((b) => b !== target);
+        relaxed = { ...result.effectiveFilters, bebas: rem.length ? rem : undefined };
+      } else if (chip.key === "instansi") {
+        relaxed = { ...result.effectiveFilters, instansi: undefined, unit: undefined };
+      } else {
+        relaxed = { ...result.effectiveFilters, [chip.key]: undefined };
+      }
+      let count = 0;
+      for (const m of result.all) {
+        if (lib.matchesFilter(engine, engine.data.formasi[m.idx], m.idx, relaxed)) count += 1;
+      }
+      if (count > 0) out.push({ key: chip.key, label: chip.label, count });
     }
-    const qs = p.toString();
-    return qs ? `/api/formasi/csv?${qs}` : "/api/formasi/csv";
-  }, [filters]);
+    return out.sort((a, b) => b.count - a.count).slice(0, 3);
+  }, [eng, result, activeChips]);
 
   const copyLink = async () => {
     try {
@@ -278,8 +353,15 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     />
   );
 
-  const jenjangQuick = result ? result.facets.jenjang.slice(0, 5) : [];
-  const shownCount = result ? Math.min(limit, result.direct.length) : 0;
+  const activeList = result
+    ? resultTab === "wild" && result.wild.length > 0
+      ? result.wild
+      : result.direct.length > 0
+        ? result.direct
+        : result.wild
+    : [];
+  const showingWildTab = result ? (resultTab === "wild" && result.wild.length > 0) || (result.direct.length === 0 && result.wild.length > 0) : false;
+  const shownCount = Math.min(limit, activeList.length);
 
   return (
     <div className="bg-white">
@@ -331,35 +413,20 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             defaultValue={q}
             version={version}
             onSubmitQuery={(v) => setParams({ q: v || null, sort: null })}
-            onSelectHit={(hit) =>
-              setParams({
-                [hit.t]: hit.slug,
-                ...(hit.t === "jurusan" ? { jenjang: null } : {}),
-                ...(hit.t === "instansi" ? { unit: null } : {}),
-                q: null,
-                sort: null,
-              })
-            }
+            onSelectHit={(hit) => {
+              if (hit.t === "jurusan") {
+                addJurusan(hit.slug);
+              } else {
+                setParams({
+                  [hit.t]: hit.slug,
+                  ...(hit.t === "instansi" ? { unit: null } : {}),
+                  q: null,
+                  sort: null,
+                });
+              }
+            }}
           />
         </div>
-        {!result?.lockedJenjang && jenjangQuick.length > 1 && (
-          <BannerLinks label="Jenjang:">
-            {jenjangQuick.map((o) => {
-              const on = filters.jenjang === o.value;
-              return (
-                <button
-                  key={o.value}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setParams({ jenjang: on ? null : o.value })}
-                  className={`font-semibold underline-offset-4 transition-colors ${on ? "text-[#DC2626] underline decoration-2" : "text-ink hover:text-[#DC2626]"}`}
-                >
-                  {jenjangLabel(o.label)}
-                </button>
-              );
-            })}
-          </BannerLinks>
-        )}
       </PageBanner>
 
       <div className="container-page space-y-6 pb-24 pt-6">
@@ -369,10 +436,12 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           facets={result.facets}
           filters={filters}
           instansiMap={instansiMap}
+          prodiOptions={prodiOptions}
           gajiOpts={GAJI_OPTS}
           hasFilters={hasFilters}
           lockedJenjang={result.lockedJenjang}
           onPick={handlePick}
+          onToggleJurusan={toggleJurusan}
           onClear={handleClear}
           onToggleBebas={toggleBebas}
           onReset={resetAllFilters}
@@ -395,15 +464,15 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         </aside>
 
         <section aria-labelledby="hasil" className="min-w-0">
-          {/* Toolbar sticky */}
-          <div className="sticky top-16 z-10 -mx-4 flex items-center justify-between gap-3 border-b border-[#F0F0F3] bg-white/90 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
+          {/* Toolbar sticky (tepat di bawah Header h-[72px], tanpa celah) */}
+          <div className="sticky top-[72px] z-10 -mx-4 flex items-center justify-between gap-3 border-b border-[#F0F0F3] bg-white/95 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
             <p className="min-w-0 whitespace-nowrap text-[13px] text-muted">
               {result ? (
                 <>
                   <span className="hidden sm:inline">
                     Menampilkan <span className="font-semibold text-ink tabular-nums">{num(shownCount)}</span> dari{" "}
                   </span>
-                  <span className="font-semibold text-ink tabular-nums">{num(result.direct.length)}</span>
+                  <span className="font-semibold text-ink tabular-nums">{num(activeList.length)}</span>
                   <span className="sm:hidden"> hasil</span>
                 </>
               ) : (
@@ -432,7 +501,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                   id="sort"
                   value={sort}
                   onChange={(e) => setParams({ sort: e.target.value })}
-                  className="h-9 max-w-[150px] cursor-pointer appearance-none truncate rounded-xl bg-[#F5F5F7] pl-8 pr-8 font-medium sm:max-w-none text-ink transition-colors hover:bg-[#EDEDF0] focus:outline-none"
+                  className="h-9 max-w-[165px] cursor-pointer appearance-none truncate rounded-xl bg-[#F5F5F7] pl-8 pr-8 font-medium sm:max-w-none text-ink transition-colors hover:bg-[#EDEDF0] focus:outline-none"
                 >
                   {SORTS.filter((s) => q || s.v !== "relevan").map((s) => (
                     <option key={s.v} value={s.v}>
@@ -442,15 +511,6 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 </select>
                 <ChevronDown aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
               </div>
-              <a
-                href={csvHref}
-                download
-                title="Unduh data formasi dalam format CSV"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#F5F5F7] px-3 font-medium text-ink transition-colors hover:bg-[#EDEDF0]"
-              >
-                <Download aria-hidden className="size-3.5" />
-                <span className="sr-only lg:not-sr-only">CSV</span>
-              </a>
               <button
                 type="button"
                 onClick={copyLink}
@@ -463,13 +523,17 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           </div>
 
           {activeChips.length > 0 && (
-            <ul className="mt-2 flex flex-wrap items-center gap-1.5">
+            <ul className="mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0">
               {activeChips.map((c) => (
-                <li key={c.key}>
+                <li key={c.key} className="shrink-0">
                   <button
                     type="button"
                     onClick={() =>
-                      c.key.startsWith("bebas:") ? toggleBebas(c.key.slice(6) as ExcludeSyaratKey) : handleClear(c.key)
+                      c.key.startsWith("jurusan:")
+                        ? toggleJurusan(c.key.slice(8))
+                        : c.key.startsWith("bebas:")
+                          ? toggleBebas(c.key.slice(6) as ExcludeSyaratKey)
+                          : handleClear(c.key)
                     }
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-red-50 px-2.5 text-[12px] font-medium text-[#B91C1C] transition-colors hover:bg-red-100"
                     aria-label={`Hapus filter ${c.label}`}
@@ -507,7 +571,18 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             </p>
           )}
 
-          {err && <p className="mt-6 text-sm text-accent">Gagal memuat data: {err}</p>}
+          {err && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50/70 px-4 py-3.5 text-[13px] text-[#991B1B]">
+              <span>Gagal memuat indeks formasi: {err}</span>
+              <button
+                type="button"
+                onClick={() => setRetryKey((k) => k + 1)}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#DC2626] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              >
+                <RotateCcw aria-hidden className="size-3.5" /> Coba lagi
+              </button>
+            </div>
+          )}
 
           {!result && !err && (
             <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white">
@@ -526,36 +601,109 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 
           {result && eng && (
             <>
-              {result.direct.length > 0 && (
-                <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-                  {result.direct.slice(0, limit).map((m) => (
-                    <FormasiCard key={m.idx} inset f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} highlight={highlight} viaJobdesc={m.viaJobdesc} />
-                  ))}
+              {/* Tab switch langsung untuk Cocok Jurusan vs Terbuka Semua Jurusan */}
+              {result.wild.length > 0 && result.direct.length > 0 && (
+                <div className="mt-3 grid w-full grid-cols-2 rounded-xl bg-[#F5F5F7] p-1 text-[12px] font-medium sm:inline-flex sm:w-auto sm:text-[12.5px]" role="tablist" aria-label="Kategori hasil jurusan">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={!showingWildTab}
+                    onClick={() => {
+                      setResultTab("direct");
+                      setLimit(PAGE);
+                    }}
+                    className={`rounded-lg px-3 py-1.5 transition-all ${
+                      !showingWildTab ? "bg-white font-semibold text-ink shadow-2xs" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    Cocok Jurusan <span className="ml-1 tabular-nums text-muted">({num(result.direct.length)})</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={showingWildTab}
+                    onClick={() => {
+                      setResultTab("wild");
+                      setLimit(PAGE);
+                    }}
+                    className={`rounded-lg px-3 py-1.5 transition-all ${
+                      showingWildTab ? "bg-white font-semibold text-[#DC2626] shadow-2xs" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    Terbuka Semua {result.wildJenjang.map(jenjangLabel).join("/")}{" "}
+                    <span className="ml-1 tabular-nums opacity-75">({num(result.wild.length)})</span>
+                  </button>
                 </div>
               )}
-              {result.direct.length > limit && (
+
+              {activeList.length > 0 && (
+                <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                  {activeList.slice(0, limit).map((m) => {
+                    const row = eng.engine.data.formasi[m.idx];
+                    return (
+                      <FormasiCard
+                        key={m.idx}
+                        inset
+                        f={liteToCard(eng.engine.data, row, eng.engine.instansiRasio[row.i])}
+                        highlight={showingWildTab ? undefined : highlight}
+                        wildcardHit={showingWildTab}
+                        viaJobdesc={m.viaJobdesc}
+                      />
+                    );
+                  })}
+                </div>
+              )}
+              {activeList.length > limit && (
                 <button
                   type="button"
                   onClick={() => setLimit((l) => l + PAGE)}
                   className="group mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-2xl bg-[#F5F5F7] text-[14px] font-medium text-ink transition-colors hover:bg-[#EDEDF0]"
                 >
-                  Tampilkan {Math.min(PAGE, result.direct.length - limit)} lagi
-                  <span className="text-muted">· sisa {num(result.direct.length - limit)}</span>
+                  Tampilkan {Math.min(PAGE, activeList.length - limit)} lagi
+                  <span className="text-muted">· sisa {num(activeList.length - limit)}</span>
                   <ChevronDown aria-hidden className="size-4 transition-transform group-hover:translate-y-0.5" />
                 </button>
               )}
               {result.total === 0 && (
-                <div className="mt-3 rounded-[24px] bg-[#F5F5F7] px-6 py-12 text-center">
+                <div className="mt-3 rounded-[24px] border border-[#E8E8ED] bg-white px-6 py-10 text-center">
                   <SearchX aria-hidden className="mx-auto size-8 text-[#C7C7CC]" />
-                  <p className="mt-3 text-[15px] font-semibold text-ink">Tidak ada formasi yang cocok</p>
-                  <p className="mt-1 text-[13px] text-muted">Coba kata lain (mis. &ldquo;akuntansi&rdquo;, &ldquo;pranata komputer&rdquo;, &ldquo;jaksa&rdquo;) atau longgarkan filter.</p>
+                  <p className="mt-3 text-[15px] font-semibold text-ink">Tidak ada formasi yang cocok dengan kombinasi filter ini</p>
+                  <p className="mt-1 text-[13px] text-muted">
+                    {relaxSuggestions.length > 0
+                      ? "Lepas salah satu filter di bawah tanpa harus mengulang dari awal:"
+                      : "Coba kata lain (mis. “akuntansi”, “pranata komputer”, “jaksa”) atau longgarkan filter."}
+                  </p>
+                  {relaxSuggestions.length > 0 && (
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                      {relaxSuggestions.map((s) => (
+                        <button
+                          key={s.key}
+                          type="button"
+                          onClick={() =>
+                            s.key.startsWith("jurusan:")
+                              ? toggleJurusan(s.key.slice(8))
+                              : s.key.startsWith("bebas:")
+                                ? toggleBebas(s.key.slice(6) as ExcludeSyaratKey)
+                                : handleClear(s.key)
+                          }
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#FAFAFB] px-3.5 text-[12.5px] font-medium text-ink transition-colors hover:border-[#DC2626]/40 hover:bg-red-50/40 hover:text-[#B91C1C]"
+                        >
+                          <X aria-hidden className="size-3.5 text-[#DC2626]" />
+                          <span>Lepas {s.label}</span>
+                          <span className="rounded-md bg-white px-1.5 py-0.5 text-[11px] font-semibold text-muted tabular-nums ring-1 ring-slate-200/80">
+                            {num(s.count)} formasi
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   {(hasFilters || q) && (
                     <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                       {hasFilters && (
                         <button
                           type="button"
                           onClick={resetAllFilters}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-ink px-4 text-[13px] font-medium text-white transition-colors hover:bg-ink/85"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
                         >
                           <RotateCcw aria-hidden className="size-3.5" /> Reset semua filter
                         </button>
@@ -564,7 +712,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                         <button
                           type="button"
                           onClick={() => setParams({ q: null, sort: null })}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-4 text-[13px] font-medium text-ink shadow-sm transition-colors hover:bg-[#EDEDF0]"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-white px-4 text-[13px] font-medium text-ink transition-colors hover:bg-[#F5F5F7]"
                         >
                           <X aria-hidden className="size-3.5" /> Hapus kata kunci
                         </button>
@@ -572,37 +720,6 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                     </div>
                   )}
                 </div>
-              )}
-
-              {result.wild.length > 0 && (limit >= result.direct.length || result.direct.length === 0) && (
-                <div className="mt-10">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-ink">
-                      Juga terbuka untuk semua jurusan {result.wildJenjang.map(jenjangLabel).join(", ")}
-                    </h2>
-                    <span className="shrink-0 text-[13px] text-muted tabular-nums">{num(result.wild.length)} formasi</span>
-                  </div>
-                  <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-                    {result.wild.slice(0, Math.max(PAGE, limit - result.direct.length)).map((m) => (
-                      <FormasiCard key={m.idx} inset f={liteToCard(eng.engine.data, eng.engine.data.formasi[m.idx])} wildcardHit />
-                    ))}
-                  </div>
-                  {result.wild.length > Math.max(PAGE, limit - result.direct.length) && (
-                    <button
-                      type="button"
-                      onClick={() => setLimit((l) => l + PAGE)}
-                      className="mt-4 h-12 w-full rounded-2xl bg-[#F5F5F7] text-[14px] font-medium text-ink transition-colors hover:bg-[#EDEDF0]"
-                    >
-                      Tampilkan lebih banyak
-                    </button>
-                  )}
-                </div>
-              )}
-              {result.wild.length > 0 && limit < result.direct.length && (
-                <p className="mt-4 text-[13px] text-muted">
-                  + <span className="font-semibold text-ink tabular-nums">{num(result.wild.length)}</span> formasi terbuka semua jurusan{" "}
-                  {result.wildJenjang.map(jenjangLabel).join(", ")} di bawah daftar ini.
-                </p>
               )}
             </>
           )}
@@ -621,7 +738,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">{facetPanel}</div>
-            <div className="border-t border-[#E5E5EA] bg-white/80 p-4 backdrop-blur">
+            <div className="border-t border-[#E5E5EA] bg-white/90 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
               <button type="button" onClick={() => setSheet(false)} className="h-12 w-full rounded-2xl bg-[#DC2626] text-[15px] font-semibold text-white">
                 Lihat {result ? num(result.total) : ""} formasi
               </button>

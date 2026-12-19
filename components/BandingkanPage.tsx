@@ -526,7 +526,7 @@ export function BandingkanPage({
             </span>
           )}
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 [&>*]:shrink-0">
             {items.length >= 2 && (
               <button
                 type="button"

@@ -14,7 +14,6 @@ export function getDefaultIndexNowPaths(): string[] {
   return [
     "/",
     "/tryout",
-    "/latihan",
     "/cari",
     "/informasi",
     "/statistik",

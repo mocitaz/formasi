@@ -152,10 +152,84 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
         </div>
       </div>
 
-      {/* Tabel */}
-      <p className="mt-2 px-1 text-[11.5px] text-muted sm:hidden">Geser tabel ke samping untuk melihat seluruh kolom &rarr;</p>
-      <div className="mt-1.5 overflow-hidden rounded-2xl bg-white sm:mt-2">
-        <div className="overflow-x-auto">
+      {/* Daftar Kartu Khusus Mobile (Tanpa Geser Horizontal) */}
+      <div className="mt-2 space-y-2 sm:hidden">
+        {ranked.map(({ row: r, rank, delta }) => {
+          const badge = badgeFor(r.rasioPelamarKuota);
+          const rankTop = rank <= 3;
+          const cardBody = (
+            <div className="rounded-2xl bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-black/[0.04]">
+              <div className="flex items-start gap-2.5">
+                <div className="flex flex-col items-center gap-0.5 pt-0.5">
+                  <span
+                    className={`inline-flex size-6 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ${
+                      rankTop ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"
+                    }`}
+                  >
+                    {rank}
+                  </span>
+                  {prevLabel && delta !== 0 && (
+                    <span
+                      className={`text-[9.5px] font-bold tabular-nums ${
+                        delta > 0 ? "text-emerald-600" : "text-[#DC2626]"
+                      }`}
+                    >
+                      {delta > 0 ? `▲${delta}` : `▼${Math.abs(delta)}`}
+                    </span>
+                  )}
+                </div>
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">
+                  <InstansiLogo nama={r.nama} logo={r.logo} singkatan={r.singkatan} size={24} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="line-clamp-2 text-[13.5px] font-semibold leading-snug text-ink">{r.nama}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                    <span className={`rounded px-1.5 py-0.5 font-semibold ${badge.cls}`}>{badge.label}</span>
+                    {r.peluangSubmitPct !== null && r.rasioPelamarKuota !== null && (
+                      <span className="font-semibold text-ink tabular-nums">
+                        {ratioFmt(r.rasioPelamarKuota)} · peluang {pctFmt(r.peluangSubmitPct)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {r.hasLiveFormasi && <ChevronRight aria-hidden className="mt-1 size-4 shrink-0 text-[#C7C7CC]" />}
+              </div>
+
+              <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-[#F8FAFC] px-3 py-2 text-[11px] tabular-nums">
+                <div>
+                  <span className="block text-[10px] text-muted">Kuota</span>
+                  <span className="font-semibold text-ink">{r.kuota > 0 ? num(r.kuota) : "–"}</span>
+                </div>
+                <div>
+                  <span className="block text-[10px] text-muted">Pelamar</span>
+                  <span className="font-semibold text-ink">{num(r.pelamar)}</span>
+                </div>
+                <div className="text-right">
+                  <span className="block text-[10px] text-muted">Submit</span>
+                  <span className="font-semibold text-ink">{pctFmt(r.submitRatePct)}</span>
+                </div>
+              </div>
+            </div>
+          );
+
+          return r.hasLiveFormasi ? (
+            <Link key={r.nama} href={`/instansi/${r.slug}`} prefetch={false} className="block">
+              {cardBody}
+            </Link>
+          ) : (
+            <div key={r.nama}>{cardBody}</div>
+          );
+        })}
+        {!ranked.length && (
+          <div className="rounded-2xl bg-white px-4 py-8 text-center text-[13px] text-muted">
+            Instansi tidak ditemukan.
+          </div>
+        )}
+      </div>
+
+      {/* Tabel (Desktop & Tablet — 100% Tetap Sama) */}
+      <div className="mt-2 overflow-hidden rounded-2xl bg-white">
+        <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-left text-[13px]">
             <thead className="border-b border-[#F0F0F3] text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
               <tr>

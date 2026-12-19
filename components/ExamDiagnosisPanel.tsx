@@ -292,11 +292,11 @@ export function ExamDiagnosisPanel({
             </div>
             {weakest && (
               <Link
-                href={`/latihan?subTopic=${encodeURIComponent(weakest.subTopic)}`}
+                href="/tryout"
                 className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
               >
                 <Flame aria-hidden className="size-3.5" />
-                <span className="max-w-[170px] truncate">Latih {weakest.subTopic}</span>
+                <span className="max-w-[170px] truncate">Latih di Tryout CAT</span>
                 <ArrowRight aria-hidden className="size-3" />
               </Link>
             )}

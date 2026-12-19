@@ -252,8 +252,8 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
         ],
       },
     ],
-    ctaLabel: "Latihan Per Subtopik (1.270+ Soal)",
-    ctaHref: "/latihan",
+    ctaLabel: "Mulai Tryout SKD Gratis (110 Soal)",
+    ctaHref: "/tryout",
   },
   {
     slug: "tips-lulus-seleksi-administrasi-sscasn",
@@ -326,8 +326,157 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
         ],
       },
     ],
-    ctaLabel: "Coba Tryout SKB 8 Rumpun Spesialis",
+    ctaLabel: "Coba 15 Paket Tryout SKB (13 Rumpun)",
     ctaHref: "/tryout",
+  },
+  {
+    slug: "penerimaan-rekrutmen-cpns-2026-lengkap",
+    title: "Penerimaan & Rekrutmen CPNS 2026: Rincian 142.954 Kuota, 23 Instansi, Syarat & Jadwal",
+    description:
+      "Panduan lengkap penerimaan dan rekrutmen CPNS 2026: rincian 142.954 kuota pada 23 instansi pusat, jadwal 27 tahapan BKN, syarat administrasi, dan simulasi CAT SKD/SKB.",
+    category: "Formasi & Syarat",
+    readMinutes: 5,
+    updatedAt: "2026-12-19",
+    keywords: [
+      "penerimaan CPNS 2026",
+      "rekrutmen CPNS 2026",
+      "kuota CPNS 2026",
+      "daftar instansi CPNS 2026",
+      "syarat pendaftaran CPNS 2026",
+      "PortalCPNS",
+    ],
+    summary:
+      "Rekrutmen CPNS 2026 membuka 142.954 kuota pada 28.683 formasi di 23 instansi pusat, dengan 2.521.247 pelamar tercatat per update resmi BKN 19 Desember 2026.",
+    sections: [
+      {
+        heading: "1. Gambaran Umum Penerimaan CPNS 2026",
+        paragraphs: [
+          "Seleksi penerimaan CPNS 2026 mengacu pada PermenPANRB No. 18/2026 dan KepmenPANRB No. 674/2026. Pendaftaran resmi dilakukan terpusat melalui portal SSCASN BKN (sscasn.bkn.go.id) untuk 23 kementerian/lembaga pusat dengan total 142.954 kebutuhan kursi.",
+        ],
+        bullets: [
+          "Total formasi aktif tercatat: 28.683 baris formasi lintas jenjang SLTA/SMA, D-III, D-IV, S-1, Profesi, hingga S-2/S-3.",
+          "Batas usia umum: 18–35 tahun (maksimal 40 tahun untuk jabatan dokter spesialis/dosen S-3 tertentu; beberapa instansi menetapkan batas khusus lulusan SLTA).",
+          "Setiap pelamar hanya dapat mendaftar pada 1 instansi dan 1 jabatan dalam satu periode seleksi.",
+        ],
+      },
+      {
+        heading: "2. Tahapan Utama Rekrutmen CPNS 2026",
+        paragraphs: [
+          "Rangkaian seleksi terdiri dari 27 tahapan resmi BKN mulai dari pengumuman, seleksi administrasi, masa sanggah, SKD CAT, SKB CAT/Non-CAT, hingga integrasi nilai akhir 40% SKD + 60% SKB dan penetapan NIP.",
+        ],
+        bullets: [
+          "Seleksi Administrasi & Masa Sanggah: verifikasi kesesuaian ijazah, transkrip + bukti akreditasi saat lulus, dan dokumen wajib surat edaran instansi.",
+          "SKD CAT BKN (bobot 40%): 110 soal dalam 100 menit (TWK 65, TIU 80, TKP 166 untuk jalur Umum); maksimal 3× kuota terbaik melaju ke SKB.",
+          "SKB (bobot 60%): kombinasi SKB CAT BKN dan SKB tambahan instansi (psikotes, wawancara, kesamaptaan, atau praktik kerja sesuai instansi).",
+        ],
+      },
+      {
+        heading: "3. Cara Memilih Formasi yang Paling Rasional",
+        paragraphs: [
+          "Jangan hanya melihat total kuota besar tanpa memperhitungkan rasio pelamar dan jumlah jurusan pesaing. Bandingkan margin lolos SKB (3× kuota), kesesuaian nama prodi (atau cek daftar SK padanan jurusan instansi), dan syarat khusus seperti tinggi badan atau TOEFL sebelum finalisasi.",
+        ],
+      },
+    ],
+    ctaLabel: "Cari Formasi & Cek Jadwal 23 Instansi",
+    ctaHref: "/informasi",
+  },
+  {
+    slug: "daftar-kuota-cpns-2026-terbanyak",
+    title: "Daftar Kuota CPNS 2026 Terbanyak per Instansi & Rasio Pelamar Resmi BKN",
+    description:
+      "Peringkat lengkap instansi dengan kuota CPNS 2026 terbanyak sekaligus perbandingan rasio pelamar per kursi berdasarkan data resmi BKN terbaru.",
+    category: "Formasi & Syarat",
+    readMinutes: 4,
+    updatedAt: "2026-12-19",
+    keywords: [
+      "kuota CPNS 2026",
+      "daftar kuota CPNS 2026 terbanyak",
+      "rasio pelamar CPNS 2026",
+      "instansi sepi peminat CPNS 2026",
+      "statistik pelamar BKN 2026",
+    ],
+    summary:
+      "Kuota terbesar CPNS 2026 berada di Kementerian Kehutanan (70.000 kursi), Kementerian Kesehatan (12.612 kursi), dan Kementerian Imigrasi & Pemasyarakatan (10.629 kursi), namun peluang terbaik ditentukan oleh rasio pelamar per kursi.",
+    sections: [
+      {
+        heading: "1. Instansi dengan Kuota CPNS 2026 Terbesar",
+        paragraphs: [
+          "Berdasarkan sinkronisasi data publik SSCASN untuk 23 instansi pusat, lima instansi menyumbang lebih dari 70% total kuota penerimaan CPNS 2026:",
+        ],
+        bullets: [
+          "Kementerian Kehutanan: 70.000 kuota — rasio BKN 19 Des sekitar 5,6× (salah satu paling longgar).",
+          "Kementerian Kesehatan: 12.612 kuota — rasio BKN 19 Des sekitar 5,0× (peluang tertinggi secara rasio).",
+          "Kementerian Imigrasi & Pemasyarakatan: 10.629 kuota — rasio sekitar 31,0×.",
+          "Kemendiktisaintek: 10.456 kuota — rasio sekitar 10,7×.",
+          "Badan Pusat Statistik (BPS): 7.285 kuota — rasio sekitar 31,8× (SKB 100% CAT BKN).",
+        ],
+      },
+      {
+        heading: "2. Mengapa Rasio Instansi Penting Dibaca Bersama Jumlah Prodi",
+        paragraphs: [
+          "BKN hanya merilis statistik pelamar dan submit di tingkat instansi, bukan per formasi. Karena itu, membaca rasio instansi tetap harus dipadukan dengan lebar gerbang kualifikasi pendidikan (misal 3 prodi vs 30 prodi) serta kuota masing-masing unit penempatan.",
+        ],
+      },
+      {
+        heading: "3. Pantau Tren Pelamar Harian & Bandingkan Formasi",
+        paragraphs: [
+          "Gunakan halaman Statistik Pelamar untuk memantau persentase submit dan lonjakan harian tiap instansi, lalu sandingkan hingga 4 formasi kandidat di fitur Bandingkan untuk melihat margin lolos SKB 3× dan syarat kritisnya.",
+        ],
+      },
+    ],
+    ctaLabel: "Buka Statistik Pelamar & Kuota 23 Instansi",
+    ctaHref: "/statistik",
+  },
+  {
+    slug: "formasi-kuota-cpns-2026-lulusan-sma-slta",
+    title: "Formasi & Kuota CPNS 2026 Lulusan SMA/SLTA Sederajat: Instansi, Syarat & Peluang",
+    description:
+      "Daftar instansi pembuka formasi dan kuota CPNS 2026 untuk lulusan SMA/SMK/SLTA sederajat, lengkap dengan syarat usia, tinggi badan, dan strategi lolos CAT SKD.",
+    category: "Formasi & Syarat",
+    readMinutes: 4,
+    updatedAt: "2026-12-19",
+    keywords: [
+      "formasi CPNS 2026 SMA",
+      "CPNS 2026 lulusan SLTA",
+      "kuota CPNS 2026 SMA sederajat",
+      "rekrutmen CPNS 2026 SMA SMK",
+      "syarat CPNS SMA 2026",
+    ],
+    summary:
+      "Lulusan SMA/SMK/MA sederajat memiliki peluang besar di CPNS 2026 pada formasi operasional lapangan seperti Polhut Pemula, Pengaman Pemasyarakatan, Petugas Bea Cukai, hingga teknisi pertanian dan kelautan.",
+    sections: [
+      {
+        heading: "1. Instansi Utama Pembuka Formasi Lulusan SMA/SLTA 2026",
+        paragraphs: [
+          "Sebagian besar kuota lulusan SMA/SMK/SLTA terkonsentrasi di instansi pusat yang membutuhkan tenaga operasional dan pengawasan lapangan:",
+        ],
+        bullets: [
+          "Kementerian Kehutanan: Polisi Kehutanan (Polhut) Pemula & Manggala Agni Pemula — kuota sangat besar, perhatikan syarat fisik/kesamaptaan.",
+          "Kementerian Imigrasi & Pemasyarakatan: Pengaman Pemasyarakatan Pemula & Pemeriksa Keimigrasian Pemula — wajib cek syarat tinggi badan dan tidak buta warna.",
+          "Kementerian Keuangan (DJBC) & Kementerian Pertanian / KKP: jabatan pelaksana teknis operasional sesuai kualifikasi SMK/SLTA terkait.",
+          "Kejaksaan RI & BIN / BSSN: formasi pengamanan, pengelola penanganan perkara, dan asisten teknis tertentu.",
+        ],
+      },
+      {
+        heading: "2. Syarat Kritis yang Sering Menjadi Penyebab TMS Lulusan SLTA",
+        paragraphs: [
+          "Pelamar lulusan SMA/SLTA wajib membaca surat edaran masing-masing instansi dengan teliti karena beberapa ketentuan berbeda dari formasi sarjana:",
+        ],
+        bullets: [
+          "Batas usia khusus: beberapa instansi menetapkan batas maksimal 22–28 tahun untuk jabatan SLTA tertentu (tidak selalu 35 tahun).",
+          "Tinggi badan & kesehatan: cek syarat tinggi minimal pria/wanita, bebas buta warna, dan status belum menikah jika disyaratkan.",
+          "Nilai ijazah/rapor: unggah scan berwarna ijazah asli beserta daftar nilai di halaman belakang sesuai ketentuan ukuran SSCASN.",
+        ],
+      },
+      {
+        heading: "3. Cara Filter Cepat Formasi SLTA Tanpa Syarat Tinggi Badan",
+        paragraphs: [
+          "Di PortalCPNS, Anda dapat langsung menyaring jenjang SLTA di halaman Cari Formasi, lalu mengaktifkan filter bebas syarat tinggi badan atau bebas sertifikat khusus agar langsung menemukan formasi yang paling cocok dengan profil Anda.",
+        ],
+      },
+    ],
+    ctaLabel: "Cari Semua Formasi CPNS 2026 Jenjang SLTA",
+    ctaHref: "/cari?jenjang=SLTA",
   },
 ];
 

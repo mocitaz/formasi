@@ -283,7 +283,7 @@ export function TersimpanPage({
             ) : null}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 [&>*]:shrink-0">
             {items.length > 0 ? (
               <>
                 {hasSharedIds && (
@@ -516,7 +516,7 @@ export function TersimpanPage({
                 </div>
 
                 {items.length >= 2 && (
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 [&>*]:shrink-0">
                     {instansiOptions.length >= 2 && (
                       <select
                         aria-label="Filter instansi"

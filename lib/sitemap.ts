@@ -3,19 +3,19 @@ import type { Dataset } from "./data";
 import { SITE_URL } from "./site";
 import type { TryoutPackage } from "./tryout/taxonomy";
 import type { Formasi } from "./types";
-import { wildcardSlug } from "./wildcard";
 
 /**
  * Nama berkas sitemap per jenis halaman publik (200 OK, tanpa login gate).
- * `/formasi/[id]` sengaja tidak dimasukkan karena wajib login (307 ke /daftar) agar tidak memboroskan crawl budget Googlebot.
+ * `/formasi/[id]`, `/instansi/[slug]`, dan `/jurusan/[slug]` sengaja tidak dimasukkan karena
+ * memerlukan login (modal auth) agar crawl budget Googlebot fokus pada halaman publik terindeks.
  */
-export const SITEMAP_NAMES = ["halaman", "tryout", "instansi", "jurusan", "jabatan", "lokasi"] as const;
+export const SITEMAP_NAMES = ["halaman", "tryout", "jabatan", "lokasi"] as const;
 export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 export type SitemapEntry = { path: string; lastmod?: string };
 
 const STATIC_PATHS = [
-  "/", "/informasi", "/tryout", "/latihan", "/skb", "/cari", "/statistik", "/rekomendasi", "/paket",
+  "/", "/informasi", "/tryout", "/skb", "/cari", "/padanan", "/statistik", "/rekomendasi", "/paket",
   "/instansi", "/jurusan", "/jabatan", "/panduan", "/sanggah", "/faq", "/tentang",
 ];
 
@@ -38,17 +38,6 @@ export function buildSitemap(name: SitemapName, ds: Dataset, packages: TryoutPac
       return [...STATIC_PATHS, ...PANDUAN_ARTICLES.map((a) => `/panduan/${a.slug}`)].map((path) => ({ path }));
     case "tryout":
       return packages.filter((p) => p.status === "PUBLISHED").map((p) => ({ path: `/tryout/${p.slug}` }));
-    case "instansi": {
-      const last = latestBy(ds.list, (f) => [f.instansi.slug]);
-      return ds.instansi.map((i) => ({ path: `/instansi/${i.slug}`, lastmod: last.get(i.slug) }));
-    }
-    case "jurusan": {
-      const last = latestBy(ds.list, (f) => [...f.prodi.map((p) => p.slug), ...f.terbukaSemuaJurusan.map(wildcardSlug)]);
-      return [...ds.wildcard.map((w) => wildcardSlug(w.jenjang)), ...ds.prodi.map((p) => p.slug)].map((slug) => ({
-        path: `/jurusan/${slug}`,
-        lastmod: last.get(slug),
-      }));
-    }
     case "jabatan": {
       const last = latestBy(ds.list, (f) => [f.jabatan.slug]);
       return ds.jabatan.map((j) => ({ path: `/jabatan/${j.slug}`, lastmod: last.get(j.slug) }));

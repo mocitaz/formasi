@@ -5,19 +5,31 @@ import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { ArrowUpRight, Building2, Clock, RefreshCw } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
-import { Breadcrumbs } from "@/components/ui";
+import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { getDataset, sumKuota } from "@/lib/data";
 import { gajiRange, num } from "@/lib/format";
 import { getUpcomingInstansi, TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
 import { getInstansiLink } from "@/lib/instansi-links";
-import { SEO_LABEL } from "@/lib/site";
+import { SEO_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: `Daftar Instansi ${SEO_LABEL}`,
-  description: `Daftar lengkap instansi pembuka formasi ${SEO_LABEL}: total kuota, jumlah jabatan, kisaran gaji, dan tautan portal resmi.`,
+  title: `Daftar Instansi & Kuota Rekrutmen ${SEO_LABEL}`,
+  description: `Daftar lengkap 23 instansi pusat pembuka penerimaan & rekrutmen ${SEO_LABEL}: rincian kuota CPNS 2026, jumlah jabatan, kisaran gaji, dan tautan portal resmi.`,
+  keywords: [
+    "daftar instansi CPNS 2026",
+    "kuota CPNS 2026",
+    "rekrutmen CPNS 2026",
+    "penerimaan CPNS 2026",
+    "formasi instansi pusat CPNS 2026",
+  ],
   alternates: { canonical: "/instansi" },
+  openGraph: {
+    title: `Daftar Instansi & Kuota Rekrutmen ${SEO_LABEL}`,
+    description: `Rincian kuota CPNS 2026 di 23 instansi pusat, jumlah jabatan, kisaran gaji, dan tautan portal resmi.`,
+    url: "/instansi",
+  },
 };
 
 export default async function InstansiDirectoryPage() {
@@ -38,8 +50,20 @@ export default async function InstansiDirectoryPage() {
   const upcoming = getUpcomingInstansi(ds.instansi);
   const released = ds.instansi.length;
 
+  const instansiDatasetLd = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: `Daftar Instansi & Kuota Rekrutmen ${SEO_LABEL}`,
+    description: `Rincian ${num(totalKuota)} kuota dan ${num(ds.list.length)} formasi penerimaan CPNS 2026 pada ${num(released)} instansi pusat berdasarkan data publik SSCASN BKN.`,
+    url: `${SITE_URL}/instansi`,
+    inLanguage: "id-ID",
+    creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    keywords: ["kuota CPNS 2026", "penerimaan CPNS 2026", "rekrutmen CPNS 2026", "daftar instansi CPNS 2026"],
+  };
+
   return (
     <div className="bg-white">
+      <JsonLd data={instansiDatasetLd} />
       <PageBanner
         fullBleed
         eyebrow={<Breadcrumbs items={[{ label: "Instansi" }]} />}

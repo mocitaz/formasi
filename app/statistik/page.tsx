@@ -40,12 +40,20 @@ type PelamarHistoryFile = {
 const PELAMAR_DATA = pelamarJson as PelamarFile;
 const PELAMAR_HISTORY = pelamarHistoryJson as PelamarHistoryFile;
 
-const STAT_TITLE = `Statistik Pelamar & Rasio Persaingan ${SEO_LABEL}`;
-const STAT_DESC = `Data resmi jumlah pelamar, submit, rasio persaingan 23 instansi pusat (${PELAMAR_DATA.updatedLabel}), kisaran gaji tertinggi, dan sebaran kuota ${SEO_LABEL}.`;
+const STAT_TITLE = `Statistik Pelamar, Kuota & Rasio Persaingan ${SEO_LABEL}`;
+const STAT_DESC = `Data resmi jumlah pelamar, submit, rincian kuota CPNS 2026, dan rasio persaingan 23 instansi pusat (${PELAMAR_DATA.updatedLabel}) untuk penerimaan & rekrutmen ${SEO_LABEL}.`;
 
 export const metadata: Metadata = {
   title: STAT_TITLE,
   description: STAT_DESC,
+  keywords: [
+    "statistik pelamar CPNS 2026",
+    "kuota CPNS 2026",
+    "rasio persaingan CPNS 2026",
+    "penerimaan CPNS 2026",
+    "rekrutmen CPNS 2026",
+    "jumlah pelamar BKN 2026",
+  ],
   alternates: { canonical: "/statistik" },
   openGraph: {
     title: STAT_TITLE,
@@ -710,7 +718,15 @@ export default async function StatistikPage() {
         inLanguage: "id-ID",
         creator: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
         isAccessibleForFree: true,
-        keywords: ["jumlah pelamar CPNS 2026", "rasio persaingan CPNS 2026", "statistik BKN CPNS 2026", "submit SSCASN 2026"],
+        keywords: [
+          "jumlah pelamar CPNS 2026",
+          "kuota CPNS 2026",
+          "penerimaan CPNS 2026",
+          "rekrutmen CPNS 2026",
+          "rasio persaingan CPNS 2026",
+          "statistik BKN CPNS 2026",
+          "submit SSCASN 2026",
+        ],
       },
     ],
   };

@@ -28,7 +28,20 @@ export const metadata: Metadata = {
   title: `Daftar Padanan & Penyetaraan Jurusan ${SEO_LABEL}`,
   description:
     "Cek daftar 23 instansi pusat CPNS 2026 yang menerbitkan SK atau pengumuman resmi padanan (penyetaraan) kualifikasi pendidikan program studi serumpun.",
-  robots: { index: false, follow: false },
+  keywords: [
+    "padanan jurusan CPNS 2026",
+    "penyetaraan prodi CPNS 2026",
+    "SK padanan kualifikasi pendidikan CPNS",
+    "daftar instansi padanan jurusan CPNS",
+    "PortalCPNS",
+  ],
+  alternates: { canonical: "/padanan" },
+  openGraph: {
+    title: `Daftar Padanan & Penyetaraan Jurusan ${SEO_LABEL}`,
+    description:
+      "Cek daftar 23 instansi pusat CPNS 2026 yang menerbitkan SK atau pengumuman resmi padanan (penyetaraan) kualifikasi pendidikan program studi serumpun.",
+    url: "/padanan",
+  },
 };
 
 const STATUS_ORDER: Record<PadananStatus, number> = {

@@ -10,7 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Search,
-  Zap,
 } from "lucide-react";
 import { QuestionContent } from "./QuestionContent";
 import type { MistakeItem } from "./CatExamRoom";
@@ -172,12 +171,6 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
               className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(220,38,38,0.65)] transition-all hover:-translate-y-0.5 hover:bg-[#B91C1C]"
             >
               Mulai Tryout <ArrowRight aria-hidden className="size-3.5" />
-            </Link>
-            <Link
-              href="/latihan"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#F4F7FB] px-5 text-[13px] font-medium text-[#334155] transition-colors hover:bg-[#E9EFF8] hover:text-[#0F172A]"
-            >
-              <Zap aria-hidden className="size-3.5 text-[#DC2626]" /> Latihan Harian
             </Link>
           </div>
         </div>

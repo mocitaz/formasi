@@ -21,6 +21,8 @@ export type CardFormasi = {
   ipkMin?: number | null;
   tinggiMin?: string | null;
   jumlah: number;
+  /** Rasio pelamar BKN instansi (opsional, untuk badge ringkas Longgar/Sedang/Ketat). */
+  rasio?: number | null;
 };
 
 /** Lokasi unit kerja sering diawali nama instansi; ringkas agar kartu terbaca. */
@@ -61,7 +63,7 @@ export function toCard(f: Formasi): CardFormasi {
   };
 }
 
-export function liteToCard(data: SearchIndexFile, f: FormasiLite): CardFormasi {
+export function liteToCard(data: SearchIndexFile, f: FormasiLite, rasio?: number | null): CardFormasi {
   const [slug, nama, singkatan, logo] = data.instansi[f.i];
   return {
     id: f.id,
@@ -80,5 +82,6 @@ export function liteToCard(data: SearchIndexFile, f: FormasiLite): CardFormasi {
     ipkMin: f.ipk ?? null,
     tinggiMin: f.tb ?? null,
     jumlah: f.n,
+    ...(rasio !== undefined ? { rasio } : {}),
   };
 }

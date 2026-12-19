@@ -3,11 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, GraduationCap } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
 
 type Props = {
-  formasiId: string;
+  formasiId?: string;
+  nextPath?: string;
+  backHref?: string;
+  heading?: string;
+  showLogo?: boolean;
   jabatan: string;
   instansi: string;
   instansiLogo?: string | null;
@@ -17,6 +21,10 @@ type Props = {
 
 export function FormasiAuthModal({
   formasiId,
+  nextPath,
+  backHref = "/cari",
+  heading = "Buka Detail Formasi",
+  showLogo = true,
   jabatan,
   instansi,
   instansiLogo,
@@ -31,7 +39,7 @@ export function FormasiAuthModal({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const nextUrl = `/formasi/${formasiId}`;
+  const nextUrl = nextPath ?? (formasiId ? `/formasi/${formasiId}` : "/cari");
   const encodedNext = encodeURIComponent(nextUrl);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -71,7 +79,7 @@ export function FormasiAuthModal({
             Portal CPNS
           </span>
           <Link
-            href="/cari"
+            href={backHref}
             className="inline-flex items-center gap-1 rounded-full bg-slate-100/90 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 transition-colors hover:bg-slate-200/80 hover:text-[#0F172A]"
           >
             <ArrowLeft aria-hidden className="size-3" />
@@ -85,20 +93,26 @@ export function FormasiAuthModal({
             id="formasi-auth-title"
             className="text-[22px] leading-tight font-bold tracking-[-0.025em] text-[#0F172A]"
           >
-            Buka Detail Formasi
+            {heading}
           </h2>
           <p className="mt-1.5 text-[13px] text-slate-500">
             Masuk atau buat akun gratis untuk melihat data lengkapnya.
           </p>
 
-          {/* Compact Formasi Context Card */}
+          {/* Compact Context Card */}
           <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] px-3.5 py-2.5 text-left">
-            <InstansiLogo
-              nama={instansi}
-              logo={instansiLogo ?? null}
-              singkatan={instansiSingkatan || instansi.slice(0, 3).toUpperCase()}
-              size={36}
-            />
+            {showLogo ? (
+              <InstansiLogo
+                nama={instansi}
+                logo={instansiLogo ?? null}
+                singkatan={instansiSingkatan || instansi.slice(0, 3).toUpperCase()}
+                size={36}
+              />
+            ) : (
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
+                <GraduationCap aria-hidden className="size-4.5" />
+              </span>
+            )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-semibold text-[#0F172A]">{jabatan}</p>
               <p className="truncate text-[11.5px] text-slate-500">{instansi}</p>

@@ -10,7 +10,7 @@ import { useSlidingIndicator } from "./SlidingPill";
 
 const BASE_NAV = [
   { href: "/tryout", label: "Tryout", match: ["/tryout", "/skb"] },
-  { href: "/latihan", label: "Latihan", match: ["/latihan"] },
+  // { href: "/latihan", label: "Latihan", match: ["/latihan"] }, // Disembunyikan sementara
   { href: "/cari", label: "Formasi", match: ["/cari", "/instansi", "/jurusan", "/jabatan", "/formasi", "/lokasi"] },
   { href: "/informasi", label: "Informasi", match: ["/informasi", "/timeline"] },
   { href: "/statistik", label: "Statistik", match: ["/statistik", "/pelamar"] },

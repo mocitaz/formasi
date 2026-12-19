@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { FormasiAuthModal } from "@/components/FormasiAuthModal";
 import { FormasiCard } from "@/components/FormasiCard";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { AlertTriangle, ArrowUpRight, Calendar, ChevronDown, ChevronRight, FileText, GraduationCap, Layers, MapPin, Wallet } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Calendar, ChevronDown, ChevronRight, FileText, GraduationCap, Layers, MapPin, Scale, Wallet } from "lucide-react";
 import { Panel } from "@/components/Panel";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
@@ -16,6 +16,8 @@ import { PrediksiPersainganPanel } from "@/components/PrediksiPersainganPanel";
 import { getPrediksiFormasi } from "@/lib/prediksi-formasi";
 import { syaratFormasi } from "@/lib/kesiapan";
 import { FormasiActions } from "@/components/FormasiActions";
+import { FormasiBackButton } from "@/components/FormasiBackButton";
+import { ProdiFilterList } from "@/components/ProdiFilterList";
 import { TargetFormasiButton } from "@/components/TargetFormasiButton";
 import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
 import { lokasiLabel, toCard } from "@/lib/card";
@@ -47,6 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    // Halaman detail formasi memerlukan login (modal auth), sehingga hindari soft-404/thin-content di Googlebot.
+    robots: { index: false, follow: true },
     alternates: { canonical: `/formasi/${f.id}` },
     openGraph: { title, description, url: `/formasi/${f.id}` },
     twitter: { card: "summary_large_image", title, description },
@@ -175,7 +179,6 @@ export default async function FormasiPage({ params }: Props) {
   const generalDocs = docs.filter((p) => !p.scope);
   const angkaSyarat = extractAngkaSyarat(docs, f.jenisFormasi);
   const tinggiDetail = formatTinggiDetail(angkaSyarat);
-  const PRODI_SHOWN = 12;
   const lokasi = lokasiLabel(f.lokasi.nama, f.instansi.nama);
   // "SLTA Sederajat" sudah tercakup kalimat "semua jurusan SMA/SLTA"; jangan ditulis dua kali.
   const prodiShown = f.terbukaSemuaJurusan.includes("SLTA") ? f.prodi.filter((p) => !/sederajat/.test(p.slug)) : f.prodi;
@@ -241,36 +244,41 @@ export default async function FormasiPage({ params }: Props) {
             }}
           />
           <div className="relative px-4 py-4 sm:px-8 sm:py-6">
-            {/* Baris 1: Breadcrumb (Kiri) · Aksi Ringan Simpan & Bagikan (Kanan) */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="min-w-0 text-[12px] font-medium text-muted">
-                <Breadcrumbs
-                  items={[
-                    { href: `/instansi/${f.instansi.slug}`, label: f.instansi.singkatan || f.instansi.nama },
-                    { label: prettyJabatan(f.jabatan.nama) },
-                  ]}
-                />
+            {/* Baris 1: Kembali + Breadcrumb (Kiri) · Aksi Ringan Simpan & Bagikan (Kanan) */}
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="flex min-w-0 items-center gap-2 text-[12px] font-medium text-muted">
+                <FormasiBackButton />
+                <div className="hidden min-w-0 truncate sm:block">
+                  <Breadcrumbs
+                    items={[
+                      { href: `/instansi/${f.instansi.slug}`, label: f.instansi.singkatan || f.instansi.nama },
+                      { label: prettyJabatan(f.jabatan.nama) },
+                    ]}
+                  />
+                </div>
               </div>
               <div className="no-print flex items-center gap-2">
-                <FormasiActions id={f.id} variant="detail" />
+                <span className="hidden sm:inline-flex">
+                  <FormasiActions id={f.id} variant="detail" />
+                </span>
                 <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} shortPath={`/f/${f.id.replace(/-/g, "").slice(0, 8)}`} />
               </div>
             </div>
 
             {/* Baris 2: Identitas Formasi (Kiri) · Kuota + Aksi Utama (Kanan) — Rapat & Sejajar Atas */}
-            <div className="mt-4 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-              <div className="flex min-w-0 items-center gap-4">
-                <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-2 shadow-2xs sm:size-16">
+            <div className="mt-3.5 flex flex-col justify-between gap-4 sm:mt-4 sm:gap-5 lg:flex-row lg:items-center">
+              <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-2xs sm:size-16 sm:p-2">
                   <InstansiLogo nama={f.instansi.nama} logo={f.instansi.logo} singkatan={f.instansi.singkatan} size={42} />
                 </span>
                 <div className="min-w-0">
                   <Link
                     href={`/instansi/${f.instansi.slug}`}
-                    className="inline-block text-[13px] font-medium text-slate-600 transition-colors hover:text-[#DC2626]"
+                    className="inline-block text-[12.5px] font-medium text-slate-600 transition-colors hover:text-[#DC2626] sm:text-[13px]"
                   >
                     {f.instansi.nama}
                   </Link>
-                  <h1 className="mt-0.5 text-[22px] font-bold leading-[1.18] tracking-[-0.03em] text-ink sm:text-[27px]">
+                  <h1 className="mt-0.5 text-[19px] font-bold leading-[1.2] tracking-[-0.025em] text-ink sm:text-[27px] sm:leading-[1.18] sm:tracking-[-0.03em]">
                     {prettyJabatan(f.jabatan.nama)}
                   </h1>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
@@ -358,18 +366,15 @@ export default async function FormasiPage({ params }: Props) {
                   <span className="block text-[12.5px] text-muted">Kualifikasi pendidikan lihat pengumuman resmi.</span>
                 </p>
               ) : (
-                prodiShown.length > 0 && <ProdiList prodi={prodiShown.slice(0, PRODI_SHOWN)} />
-              )}
-              {prodiShown.length > PRODI_SHOWN && (
-                <details className="group/more">
-                  <summary className="flex h-11 cursor-pointer list-none items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-ink transition-colors hover:bg-[#FAFAFB] group-open/more:hidden">
-                    Tampilkan {prodiShown.length - PRODI_SHOWN} prodi lainnya
-                    <ChevronDown aria-hidden className="size-4" />
-                  </summary>
-                  <div className="border-t border-[#F0F0F3]">
-                    <ProdiList prodi={prodiShown.slice(PRODI_SHOWN)} />
-                  </div>
-                </details>
+                prodiShown.length > 0 && (
+                  <ProdiFilterList
+                    prodi={prodiShown.map((p) => ({
+                      slug: p.slug,
+                      label: titleCase(p.label),
+                      rawTitle: [p.raw, ...p.rawLain].join(" / "),
+                    }))}
+                  />
+                )
               )}
               {f.pendidikanRaw && (
                 <details className="group/raw border-t border-[#F0F0F3]">
@@ -422,7 +427,7 @@ export default async function FormasiPage({ params }: Props) {
                                 {i + 1}
                               </span>
                               <span className="min-w-0 flex-1 text-ink">
-                                <span className="line-clamp-1 font-medium group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
+                                <span className="line-clamp-2 font-medium sm:line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
                                 <span className="mt-1 flex flex-wrap items-center gap-1.5">
                                   <span className="rounded bg-red-100/80 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#B91C1C]">
                                     {p.scope === "lokasi" ? "Khusus lokasi ini" : "Khusus jabatan ini"}
@@ -430,8 +435,11 @@ export default async function FormasiPage({ params }: Props) {
                                   {p.khusus && <span className="text-[11.5px] text-muted">Formasi {titleCase(p.khusus)}</span>}
                                 </span>
                               </span>
-                              <span className={`shrink-0 pt-px text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
-                                {p.wajib ? "Wajib" : "Opsional"}
+                              <span className="flex shrink-0 items-center gap-1.5 pt-px">
+                                <span className={`text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                                  {p.wajib ? "Wajib" : "Opsional"}
+                                </span>
+                                <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
                               </span>
                             </summary>
                           </details>
@@ -458,11 +466,14 @@ export default async function FormasiPage({ params }: Props) {
                                     {scopedDocs.length + i + 1}
                                   </span>
                                   <span className="min-w-0 flex-1 text-ink">
-                                    <span className="line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
+                                    <span className="line-clamp-2 sm:line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
                                     {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
                                   </span>
-                                  <span className={`shrink-0 pt-px text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
-                                    {p.wajib ? "Wajib" : "Opsional"}
+                                  <span className="flex shrink-0 items-center gap-1.5 pt-px">
+                                    <span className={`text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                                      {p.wajib ? "Wajib" : "Opsional"}
+                                    </span>
+                                    <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
                                   </span>
                                 </summary>
                               </details>
@@ -487,11 +498,14 @@ export default async function FormasiPage({ params }: Props) {
                               {i + 1}
                             </span>
                             <span className="min-w-0 flex-1 text-ink">
-                              <span className="line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
+                              <span className="line-clamp-2 sm:line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
                               {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
                             </span>
-                            <span className={`shrink-0 pt-px text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
-                              {p.wajib ? "Wajib" : "Opsional"}
+                            <span className="flex shrink-0 items-center gap-1.5 pt-px">
+                              <span className={`text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                                {p.wajib ? "Wajib" : "Opsional"}
+                              </span>
+                              <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
                             </span>
                           </summary>
                         </details>
@@ -609,9 +623,23 @@ export default async function FormasiPage({ params }: Props) {
               </Link>
             }
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 md:[&>article:nth-child(odd)]:border-r md:[&>article:nth-child(odd)]:border-[#F0F0F3] md:[&>article:nth-last-child(2):nth-child(odd)]:border-b-0">
+            <div className="grid grid-cols-1 divide-y divide-[#F0F0F3] md:grid-cols-2 md:divide-y-0">
               {similarList.map((x) => (
-                <FormasiCard key={x.id} inset f={toCard(x)} highlight={[...prodiSlugs]} />
+                <div
+                  key={x.id}
+                  className="flex flex-col justify-between border-[#F0F0F3] md:border-b md:odd:border-r"
+                >
+                  <FormasiCard inset f={toCard(x)} highlight={[...prodiSlugs]} />
+                  <div className="flex items-center justify-end border-t border-[#F5F5F7] bg-[#FAFAFB]/70 px-4 py-2 sm:px-5">
+                    <Link
+                      href={`/dashboard?tab=bandingkan&ids=${encodeURIComponent(`${f.id},${x.id}`)}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1 text-[11.5px] font-semibold text-ink transition-colors hover:border-[#DC2626]/40 hover:bg-[#FEF2F2]/60 hover:text-[#DC2626]"
+                    >
+                      <Scale aria-hidden className="size-3 text-[#DC2626]" />
+                      <span>Bandingkan dengan ini</span>
+                    </Link>
+                  </div>
+                </div>
               ))}
             </div>
           </Panel>
@@ -642,32 +670,10 @@ export default async function FormasiPage({ params }: Props) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2.5 border-t border-line/80 bg-white/95 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
-        <CopyLinkButton title={prettyJabatan(f.jabatan.nama)} shortPath={`/f/${f.id.replace(/-/g, "").slice(0, 8)}`} compact className="shrink-0" />
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line/80 bg-white/95 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
+        <FormasiActions id={f.id} variant="detail" />
         <SscasnButton copyText={f.jabatan.nama} className="flex-1" />
       </div>
     </div>
-  );
-}
-
-function ProdiList({ prodi }: { prodi: Formasi["prodi"] }) {
-  return (
-    <ul className={`grid grid-cols-1 ${prodi.length > 1 ? "sm:grid-cols-2" : ""}`}>
-      {prodi.map((p) => (
-        <li key={p.slug} className={`border-b border-[#F5F5F7] ${prodi.length > 1 ? "sm:odd:border-r sm:odd:border-r-[#F5F5F7]" : ""}`}>
-          <Link
-            href={`/jurusan/${p.slug}`}
-            title={`Teks SSCASN: ${[p.raw, ...p.rawLain].join(" / ")}`}
-            className="group flex h-11 items-center justify-between gap-3 px-4 text-[13px] text-ink transition-colors hover:bg-[#FAFAFB] sm:px-5"
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <GraduationCap aria-hidden className="size-3.5 shrink-0 text-muted group-hover:text-[#DC2626]" />
-              <span className="min-w-0 truncate font-medium group-hover:text-[#DC2626]">{titleCase(p.label)}</span>
-            </span>
-            <ChevronRight aria-hidden className="size-4 shrink-0 text-[#C7C7CC] transition-all group-hover:translate-x-0.5 group-hover:text-ink" />
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }

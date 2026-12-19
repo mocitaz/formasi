@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Briefcase, ChevronDown, FileText, MapPin, Search, Users } from "lucide-react";
+import { FormasiAuthModal } from "@/components/FormasiAuthModal";
 import { FormasiList } from "@/components/FormasiList";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { PageBanner } from "@/components/PageBanner";
@@ -11,18 +12,15 @@ import { RankList } from "@/components/RankList";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
 import { provinsiSlug } from "@/lib/aggregate";
+import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { SITE_URL } from "@/lib/site";
 
-export const revalidate = 3600;
-export const dynamicParams = true;
-
-export async function generateStaticParams() {
-  return (await getDataset()).instansi.map((i) => ({ slug: i.slug }));
-}
+// Halaman detail instansi wajib login (popup modal) → render per-request.
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -41,6 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    // Halaman detail instansi memerlukan login (modal auth), sehingga hindari soft-404/thin-content di Googlebot.
+    robots: { index: false, follow: true },
     alternates: { canonical: `/instansi/${i.slug}` },
     openGraph: { title, description, url: `/instansi/${i.slug}` },
     twitter: { card: "summary_large_image", title, description },
@@ -48,10 +48,63 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function InstansiPage({ params }: Props) {
-  const { slug } = await params;
+  const [{ slug }, user] = await Promise.all([params, getCurrentUser()]);
   const ds = await getDataset();
   const inst = ds.instansiBySlug.get(slug);
   if (!inst) notFound();
+
+  if (!user) {
+    return (
+      <div className="relative min-h-[75vh]">
+        <div className="container-page py-8 sm:py-10 select-none pointer-events-none" aria-hidden="true">
+          <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+            <div className="flex items-start gap-4">
+              <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={52} />
+              <div className="min-w-0 flex-1">
+                <p className="text-[12.5px] font-semibold text-slate-500">Instansi CPNS 2026</p>
+                <h1 className="mt-1 text-[22px] font-bold tracking-[-0.02em] text-ink sm:text-[26px]">{inst.nama}</h1>
+                <p className="mt-1.5 text-[13px] text-slate-500">
+                  {num(inst.totalFormasi)} formasi · {num(inst.jabatanCount)} jabatan
+                </p>
+              </div>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-3 blur-[5px] sm:grid-cols-4">
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Total Kuota</p>
+                <p className="mt-1 text-[18px] font-bold text-ink">{num(inst.totalKuota)} kursi</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Formasi</p>
+                <p className="mt-1 text-[18px] font-bold text-ink">{num(inst.totalFormasi)} formasi</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Jabatan</p>
+                <p className="mt-1 text-[16px] font-bold text-ink">{num(inst.jabatanCount)} jabatan</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Status Data</p>
+                <p className="mt-1 text-[16px] font-bold text-ink">SSCASN BKN</p>
+              </div>
+            </div>
+            <div className="mt-6 space-y-3 blur-[6px] opacity-65">
+              <div className="h-24 rounded-2xl bg-slate-100" />
+              <div className="h-32 rounded-2xl bg-slate-100" />
+            </div>
+          </div>
+        </div>
+        <FormasiAuthModal
+          nextPath={`/instansi/${inst.slug}`}
+          backHref="/instansi"
+          heading="Buka Detail Instansi"
+          jabatan={inst.nama}
+          instansi={`${num(inst.totalFormasi)} formasi · ${num(inst.jabatanCount)} jabatan`}
+          instansiLogo={inst.logo}
+          instansiSingkatan={inst.singkatan}
+          kuota={inst.totalKuota}
+        />
+      </div>
+    );
+  }
 
   const list = ds.list.filter((f) => f.instansi.slug === slug);
   const jabatan = groupCount(list, (f) => `${f.jabatan.slug}|${f.jabatan.nama}`);

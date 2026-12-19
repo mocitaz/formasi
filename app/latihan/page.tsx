@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BookOpen, FileCheck2, Flame } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
@@ -14,6 +15,9 @@ import { drillPool } from "@/lib/tryout/drill";
 
 export const dynamic = "force-dynamic";
 
+/** Toggle cepat untuk menyembunyikan halaman /latihan sementara tanpa menghapus kode. */
+const LATIHAN_PUBLIC_ENABLED = false;
+
 export const metadata: Metadata = {
   title: "Latihan Soal SKD CPNS 2026 Gratis — Mini-Drill TWK, TIU, TKP",
   description:
@@ -25,6 +29,7 @@ export const metadata: Metadata = {
     "soal TKP CPNS 2026",
     "mini drill SKD",
   ],
+  robots: LATIHAN_PUBLIC_ENABLED ? undefined : { index: false, follow: false },
   alternates: { canonical: "/latihan" },
 };
 
@@ -52,6 +57,9 @@ const LATIHAN_FAQ: FaqItem[] = [
 ];
 
 export default async function LatihanPage() {
+  if (!LATIHAN_PUBLIC_ENABLED) {
+    redirect("/tryout");
+  }
   const [store, user] = await Promise.all([readBankStore(), getCurrentUser()]);
   const counts = { TWK: 0, TIU: 0, TKP: 0 };
   for (const q of drillPool(store)) if (q.category !== "SKB") counts[q.category] += 1;

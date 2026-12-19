@@ -84,9 +84,9 @@ export default async function Home() {
     <div className="bg-white">
       {/* 1. FRAMED CINEMATIC HERO — KONTEN PERSIS CENTER TENGAH, SUBJEK UTUH DI KIRI-KANAN BAWAH */}
       <div className="container-page pt-2">
-        <section className="relative z-20 flex min-h-[540px] flex-col items-center justify-center rounded-[28px] bg-[#0B2A5B] shadow-[0_24px_60px_-30px_rgba(15,23,42,0.32)] sm:min-h-[590px] lg:min-h-[630px]">
+        <section className="relative z-20 flex min-h-[460px] flex-col items-center justify-center rounded-[24px] bg-[#0B2A5B] shadow-[0_24px_60px_-30px_rgba(15,23,42,0.32)] sm:min-h-[590px] sm:rounded-[28px] lg:min-h-[630px]">
           {/* Wrapper latar ter-clip rounded-[28px] agar dropdown SearchBox tidak terpotong */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] sm:rounded-[28px]">
             <Image
               src={horizonHeroImg}
               alt="Peserta seleksi CPNS 2026 siap menghadapi ujian CAT"
@@ -109,35 +109,35 @@ export default async function Home() {
           </div>
 
           {/* Layout Hero: Judul & Subjudul Presisi di Atas, CTA + Search Seimbang di Bawah-Tengah */}
-          <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-5 pb-8 pt-12 text-center sm:px-8 sm:pb-10 sm:pt-14 lg:pt-16">
+          <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-4 pb-6 pt-9 text-center sm:px-8 sm:pb-10 sm:pt-14 lg:pt-16">
             {/* Blok Atas: Judul & Subjudul */}
             <div>
-              <h1 className="text-[28px] font-medium leading-[1.1] tracking-[-0.03em] text-white drop-shadow-[0_2px_14px_rgba(11,15,25,0.22)] sm:text-[42px] lg:text-[48px]">
+              <h1 className="text-[26px] font-medium leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_2px_14px_rgba(11,15,25,0.22)] sm:text-[42px] sm:leading-[1.1] lg:text-[48px]">
                 Wujudkan Langkahmu Jadi ASN.
                 <br />
                 Semua di Satu Tempat.
               </h1>
 
-              <p className="mt-2.5 max-w-2xl text-[13.5px] leading-relaxed text-white/92 sm:text-[15px]">
+              <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-white/92 sm:mt-2.5 sm:text-[15px]">
                 Simulasi CAT, jadwal resmi, dan data BKN untuk persiapan CPNS 2026.
               </p>
             </div>
 
             {/* Blok Bawah-Tengah Seimbang: CTA + SearchBox + Coba Cepat */}
-            <div className="mb-10 mt-auto flex w-full flex-col items-center pt-4 sm:mb-14 lg:mb-16">
-              <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mb-5 mt-auto flex w-full flex-col items-center pt-4 sm:mb-14 lg:mb-16">
+              <div className="grid w-full max-w-md grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-2.5">
                 <Link
                   href="/tryout"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white shadow-[0_14px_30px_-10px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] sm:min-w-[184px]"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white shadow-[0_14px_30px_-10px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] sm:min-w-[184px] sm:gap-2 sm:px-5 sm:text-[13px]"
                 >
-                  <Play aria-hidden className="size-3.5 fill-current" />
-                  Mulai Tryout Gratis
+                  <Play aria-hidden className="size-3.5 shrink-0 fill-current" />
+                  <span className="truncate">Tryout Gratis</span>
                 </Link>
                 <Link
                   href="/cari"
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white/94 px-5 text-[13px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white sm:min-w-[184px]"
+                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white/94 px-3.5 text-[12.5px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white sm:min-w-[184px] sm:px-5 sm:text-[13px]"
                 >
-                  Jelajahi Formasi <ArrowRight aria-hidden className="size-3.5" />
+                  <span className="truncate">Jelajahi Formasi</span> <ArrowRight aria-hidden className="size-3.5 shrink-0" />
                 </Link>
               </div>
 

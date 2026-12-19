@@ -40,7 +40,7 @@ function buildTierFeatures(counts: {
     SKD_INTENSIF: [
       `Semua ${skdTotal} Paket SKD Full CAT & Diagnostik terbuka penuh`,
       "+4 Paket SKB Premium pilihanmu (100 Soal · 90 Menit)",
-      "Mini-Drill & Buku Salah tanpa batas",
+      "Buku Salah & evaluasi subtopik tanpa batas",
       "Prediktor Zona Aman Top 3× kuota & Analitik Waktu per Butir",
     ],
     ALL_ACCESS: [
@@ -117,38 +117,38 @@ export default async function PaketPage() {
 
   return (
     <div className="bg-white">
-      <div className="container-page pb-24 pt-12 sm:pt-16 lg:pt-20">
+      <div className="container-page pb-16 pt-7 sm:pb-24 sm:pt-16 lg:pt-20">
         {/* 1. CENTERED SAAS PRICING HEADER (NO BANNER) */}
         <header className="mx-auto max-w-2xl text-center">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-ink/70">
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-ink/70 sm:text-[12px]">
             Paket Belajar CPNS 2026
           </p>
-          <h1 className="mt-3 text-[32px] font-bold leading-[1.12] tracking-[-0.035em] text-ink sm:text-[42px]">
+          <h1 className="mt-2.5 text-[26px] font-bold leading-[1.14] tracking-[-0.03em] text-ink sm:mt-3 sm:text-[42px] sm:leading-[1.12] sm:tracking-[-0.035em]">
             Pilih paket sesuai targetmu.
           </h1>
-          <p className="mx-auto mt-3.5 max-w-xl text-[14.5px] leading-relaxed text-slate-500 sm:text-[15.5px]">
+          <p className="mx-auto mt-2.5 max-w-xl text-[13.5px] leading-relaxed text-slate-500 sm:mt-3.5 sm:text-[15.5px]">
             Sekali bayar tanpa langganan ribet. Akses langsung terbuka otomatis setelah pembayaran via QRIS, Virtual
             Account, atau Dompet Digital.
           </p>
         </header>
 
-        {/* 2. PRICING GRID (4 KOLOM CLEAN SAAS) */}
-        <section className="mt-12 sm:mt-14" aria-label="Daftar paket belajar">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {/* 2. PRICING GRID (4 KOLOM CLEAN SAAS — Mobile tampilkan Populer di urutan pertama) */}
+        <section className="mt-8 sm:mt-14" aria-label="Daftar paket belajar">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
             {/* Starter Gratis */}
-            <article className="flex flex-col rounded-[26px] border border-[#E5E7EB] bg-white p-5 transition-colors hover:border-slate-300">
+            <article className="flex flex-col rounded-[22px] border border-[#E5E7EB] bg-white p-4 transition-colors hover:border-slate-300 sm:rounded-[26px] sm:p-5">
               <div className="px-1 pt-1">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-[16px] font-bold tracking-[-0.02em] text-ink">Starter</h2>
                   <span className="text-[11.5px] font-semibold text-emerald-700">Gratis</span>
                 </div>
-                <p className="mt-1.5 min-h-[36px] text-[12.5px] leading-snug text-slate-500">
+                <p className="mt-1.5 text-[12.5px] leading-snug text-slate-500 sm:min-h-[36px]">
                   Coba langsung formasi, statistik BKN, dan simulasi dasar.
                 </p>
 
-                <div className="mt-5">
+                <div className="mt-4 sm:mt-5">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-[34px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
+                    <span className="text-[28px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[34px]">
                       Rp0
                     </span>
                     <span className="text-[12px] font-medium text-slate-400">/ selamanya</span>
@@ -158,17 +158,17 @@ export default async function PaketPage() {
 
                 <Link
                   href="/tryout"
-                  className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                  className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC] sm:mt-5"
                 >
                   Mulai Gratis
                 </Link>
               </div>
 
-              <div className="mt-5 flex-1 rounded-[18px] bg-[#F7F9FC] p-4">
-                <ul className="space-y-2.5 text-[12.5px] leading-snug text-slate-700">
+              <div className="mt-4 flex-1 rounded-[16px] bg-[#F7F9FC] p-3.5 sm:mt-5 sm:rounded-[18px] sm:p-4">
+                <ul className="space-y-2 text-[12.5px] leading-snug text-slate-700 sm:space-y-2.5">
                   {[
                     `${counts.skdFree} Tryout SKD gratis & ${counts.skbFree} Tryout SKB gratis`,
-                    "Mini-Drill harian & Buku Salah",
+                    "Buku Salah & evaluasi subtopik",
                     "Cari 28.000+ formasi & statistik BKN",
                     "Simpan target formasi di Dashboard",
                   ].map((f) => (
@@ -194,9 +194,9 @@ export default async function PaketPage() {
               return (
                 <article
                   key={p.id}
-                  className={`flex flex-col rounded-[26px] p-5 transition-all ${
+                  className={`flex flex-col rounded-[22px] p-4 transition-all sm:rounded-[26px] sm:p-5 ${
                     highlight
-                      ? "border border-[#C7D9F2] bg-gradient-to-b from-[#EFF5FD] via-[#F5F9FF] to-[#EFF5FD] text-ink shadow-[0_20px_50px_-30px_rgba(37,99,235,0.22)] ring-1 ring-[#C7D9F2]/60"
+                      ? "order-first border border-[#C7D9F2] bg-gradient-to-b from-[#EFF5FD] via-[#F5F9FF] to-[#EFF5FD] text-ink shadow-[0_20px_50px_-30px_rgba(37,99,235,0.22)] ring-1 ring-[#C7D9F2]/60 md:order-none"
                       : "border border-[#E5E7EB] bg-white text-ink hover:border-slate-300"
                   }`}
                 >
@@ -219,9 +219,9 @@ export default async function PaketPage() {
                       {subtitle}
                     </p>
 
-                    <div className="mt-5">
+                    <div className="mt-4 sm:mt-5">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-[34px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
+                        <span className="text-[28px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[34px]">
                           Rp{num(p.priceIdr)}
                         </span>
                         <span className="text-[12px] font-medium text-slate-400">

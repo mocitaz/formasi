@@ -323,13 +323,13 @@ export function DashboardClient({
               </div>
             </Link>
             <Link
-              href="/latihan"
+              href="/skb"
               className="flex flex-col justify-between rounded-2xl border border-[#EDEDF0] bg-white p-4 transition-colors hover:border-ink/25"
             >
-              <BookOpenCheck aria-hidden className="size-5 text-emerald-600" />
+              <BookOpenCheck aria-hidden className="size-5 text-[#DC2626]" />
               <div className="mt-3">
-                <p className="text-[14px] font-semibold text-ink">Mini-Drill</p>
-                <p className="text-[12px] text-muted">10 soal · 10 menit</p>
+                <p className="text-[14px] font-semibold text-ink">SKB 40/60</p>
+                <p className="text-[12px] text-muted">Checklist &amp; kalkulator</p>
               </div>
             </Link>
           </div>

@@ -4,8 +4,9 @@ import { SSCASN_URL } from "@/lib/site";
 
 const MAIN_LINKS = [
   { href: "/tryout", label: "Tryout" },
-  { href: "/latihan", label: "Latihan" },
+  // { href: "/latihan", label: "Latihan" }, // Disembunyikan sementara
   { href: "/cari", label: "Formasi" },
+  { href: "/padanan", label: "Padanan" },
   { href: "/informasi", label: "Informasi" },
   { href: "/statistik", label: "Statistik" },
   { href: "/panduan", label: "Panduan" },
@@ -35,7 +36,7 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="mt-4 text-[13.5px] leading-relaxed text-slate-600">
-              Platform belajar independen untuk riset formasi SSCASN, pantauan statistik pelamar BKN, dan simulasi CAT CPNS 2026.
+              <strong className="font-semibold text-ink">PortalCPNS</strong> (portalcpns.com) adalah platform belajar independen untuk riset formasi SSCASN, pantauan statistik pelamar BKN, dan simulasi CAT CPNS 2026.
             </p>
 
             {/* Tombol Pill Sosial (ala referensi, light mode) */}

@@ -85,7 +85,7 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
         {fullMsg && (
           <span
             role="status"
-            className="absolute right-0 top-11 z-20 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-[11px] font-medium text-white shadow-md"
+            className="absolute bottom-11 left-0 z-20 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-[11px] font-medium text-white shadow-md sm:bottom-auto sm:left-auto sm:right-0 sm:top-11"
           >
             Maks. {MAX_COMPARE} formasi
           </span>

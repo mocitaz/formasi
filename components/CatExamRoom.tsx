@@ -1214,7 +1214,7 @@ export function CatExamRoom({
         )}
         {/* Topbar Ujian Minimalis — Hanya Identitas + Ukuran Teks & Layar Penuh (Desktop) */}
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-          <div className="mx-auto flex h-14 max-w-[1300px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
+          <div className="mx-auto flex h-12 max-w-[1300px] items-center justify-between gap-2 px-3 sm:h-14 sm:gap-3 sm:px-6">
             {/* Kiri: Identitas Ujian */}
             <div className="flex min-w-0 items-center gap-2.5">
               <svg aria-hidden viewBox="0 0 18 18" className="hidden size-4 shrink-0 sm:block">
@@ -1299,7 +1299,7 @@ export function CatExamRoom({
           </div>
         </header>
 
-        <div className="mx-auto w-full max-w-[1300px] flex-1 space-y-4 px-4 pb-8 pt-5 sm:px-6 lg:pt-6">
+        <div className="mx-auto w-full max-w-[1300px] flex-1 space-y-4 px-3.5 pb-24 pt-3.5 sm:px-6 sm:pt-5 lg:pb-8 lg:pt-6">
           {/* Error Submit Banner + Retry */}
           {submitError && (
             <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-[#B91C1C]">
@@ -1704,16 +1704,44 @@ export function CatExamRoom({
           </div>
         </div>
 
-        {/* Tombol Floating Navigasi Soal khusus Mobile */}
-        <div className="fixed inset-x-0 bottom-4 z-30 flex justify-center px-4 lg:hidden">
+        {/* Sticky Action Bar Navigasi Soal khusus Mobile (< lg, desktop 100% tetap sidebar) */}
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t border-slate-200/90 bg-white/95 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.12)] backdrop-blur-md lg:hidden">
+          <button
+            type="button"
+            disabled={currentIdx === 0}
+            onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+            aria-label="Soal sebelumnya"
+            className="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50 disabled:opacity-40"
+          >
+            <ChevronLeft aria-hidden className="size-4" />
+            <span className="hidden xs:inline">Prev</span>
+          </button>
           <button
             type="button"
             onClick={() => setMobileNavOpen(true)}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-semibold text-white shadow-xl"
+            className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-3 text-[12.5px] font-semibold text-white shadow-sm"
           >
-            <LayoutGrid aria-hidden className="size-4 text-red-400" />
-            Daftar Nomor ({answeredCount}/{questions.length})
+            <LayoutGrid aria-hidden className="size-3.5 text-red-400" />
+            <span className="truncate">Nomor ({answeredCount}/{questions.length})</span>
           </button>
+          {currentIdx < questions.length - 1 ? (
+            <button
+              type="button"
+              onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
+              className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            >
+              <span>Lanjut</span>
+              <ChevronRight aria-hidden className="size-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmSubmit(true)}
+              className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            >
+              <span>Selesai</span>
+            </button>
+          )}
         </div>
 
         {/* Drawer Navigasi Nomor Mobile */}
@@ -1723,7 +1751,7 @@ export function CatExamRoom({
             onClick={() => setMobileNavOpen(false)}
           >
             <div
-              className="max-h-[80vh] w-full overflow-y-auto rounded-t-[28px] bg-white p-5 shadow-2xl"
+              className="max-h-[80vh] w-full overflow-y-auto rounded-t-[28px] bg-white px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between pb-3">

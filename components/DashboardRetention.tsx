@@ -102,8 +102,8 @@ export function DashboardRetention({
               <div className="h-full rounded-full bg-[#DC2626] transition-all" style={{ width: `${Math.max(4, dailyPct)}%` }} />
             </div>
           </div>
-          <Link href="/latihan" className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-[#DC2626] hover:underline">
-            Lanjutkan Mini-Drill hari ini →
+          <Link href="/tryout" className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-[#DC2626] hover:underline">
+            Lanjutkan Tryout CAT hari ini →
           </Link>
         </div>
 

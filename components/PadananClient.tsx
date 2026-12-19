@@ -83,9 +83,13 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
   return (
     <div className="space-y-5">
       {/* Toolbar: Filter status + Search */}
-      <div className="rounded-[24px] bg-[#F5F5F7] p-3">
-        <div className="flex flex-col gap-2.5 rounded-2xl bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
-          <div role="tablist" aria-label="Filter status padanan" className="flex flex-wrap items-center gap-1.5">
+      <div className="rounded-[20px] bg-[#F5F5F7] p-2 sm:rounded-[24px] sm:p-3">
+        <div className="flex flex-col gap-2.5 rounded-2xl bg-white p-2.5 sm:flex-row sm:items-center sm:justify-between sm:p-3">
+          <div
+            role="tablist"
+            aria-label="Filter status padanan"
+            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0"
+          >
             {tabs.map((t) => {
               const on = filter === t.key;
               return (
@@ -95,7 +99,7 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
                   role="tab"
                   aria-selected={on}
                   onClick={() => setFilter(t.key)}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-colors ${
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-colors ${
                     on ? "bg-ink text-white" : "bg-[#F5F5F7] text-ink/75 hover:bg-[#EDEDF0] hover:text-ink"
                   }`}
                 >
@@ -142,7 +146,7 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
                 return (
                   <li
                     key={r.slug}
-                    className={`flex flex-col gap-3 px-4 py-4 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 ${
+                    className={`flex flex-col gap-2.5 px-3.5 py-3.5 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 sm:py-4 ${
                       isAvailable ? "bg-emerald-50/[0.22] hover:bg-emerald-50/[0.4]" : isInfo ? "bg-amber-50/[0.25] hover:bg-amber-50/[0.45]" : "hover:bg-[#FAFAFB]"
                     }`}
                   >

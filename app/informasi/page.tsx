@@ -12,11 +12,14 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Jadwal CPNS 2026 & Surat Edaran 23 Instansi",
+  title: "Penerimaan & Jadwal Rekrutmen CPNS 2026 — Surat Edaran 23 Instansi",
   description:
-    "Jadwal resmi 27 tahapan CPNS 2026 (pendaftaran, SKD, SKB hingga NIP), syarat khusus, bobot SKB, dan unduh PDF surat edaran 23 instansi.",
+    "Jadwal resmi 27 tahapan penerimaan & rekrutmen CPNS 2026 (pendaftaran, SKD, SKB hingga NIP), rincian kuota 23 instansi, syarat khusus, dan unduh PDF surat edaran.",
   keywords: [
+    "penerimaan CPNS 2026",
+    "rekrutmen CPNS 2026",
     "jadwal CPNS 2026",
+    "kuota CPNS 2026",
     "timeline CPNS 2026",
     "pendaftaran CPNS 2026",
     "jadwal SKD CPNS 2026",
@@ -25,6 +28,12 @@ export const metadata: Metadata = {
     "PDF pengumuman CPNS 2026",
   ],
   alternates: { canonical: "/informasi" },
+  openGraph: {
+    title: "Penerimaan & Jadwal Rekrutmen CPNS 2026 — Surat Edaran 23 Instansi",
+    description:
+      "Jadwal resmi 27 tahapan penerimaan & rekrutmen CPNS 2026, syarat khusus, bobot SKB, dan unduh PDF surat edaran 23 instansi.",
+    url: "/informasi",
+  },
 };
 
 export default async function InformasiPage() {
@@ -96,26 +105,26 @@ export default async function InformasiPage() {
         title="Informasi & Jadwal CPNS 2026."
         desc="Pantau 27 tahapan resmi BKN dan baca rangkuman surat edaran tiap instansi."
       >
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-4 grid w-full grid-cols-2 gap-2 sm:mt-5 sm:flex sm:w-auto sm:flex-wrap">
           <a
             href={TIMELINE_META.pdfPath}
             download
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:gap-2 sm:px-5 sm:text-[13px]"
           >
-            <Download aria-hidden className="size-3.5" />
-            Unduh Jadwal BKN
+            <Download aria-hidden className="size-3.5 shrink-0" />
+            <span className="truncate">Jadwal BKN</span>
           </a>
           <a
             href="#rangkuman-instansi"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50"
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 sm:px-4 sm:text-[13px]"
           >
-            <FileText aria-hidden className="size-3.5 text-muted" />
-            Rangkuman {instansiList.length} Instansi
+            <FileText aria-hidden className="size-3.5 shrink-0 text-muted" />
+            <span className="truncate">{instansiList.length} Instansi</span>
           </a>
         </div>
       </PageBanner>
 
-      <div className="container-page space-y-14 pb-20 pt-10 sm:space-y-16 lg:pb-24">
+      <div className="container-page space-y-10 pb-16 pt-6 sm:space-y-16 sm:pb-20 sm:pt-10 lg:pb-24">
         <Suspense fallback={<div className="skeleton h-96 w-full rounded-2xl" />}>
           <TimelineHubClient meta={TIMELINE_META} stages={TIMELINE_STAGES} instansiList={instansiList} />
         </Suspense>

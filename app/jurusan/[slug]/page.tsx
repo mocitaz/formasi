@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, Building2, CheckCircle2, FileCheck2, GraduationCap, Layers, Play, Search, Users } from "lucide-react";
+import { FormasiAuthModal } from "@/components/FormasiAuthModal";
 import { FormasiList } from "@/components/FormasiList";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
@@ -9,6 +10,7 @@ import { Panel } from "@/components/Panel";
 import { RankList } from "@/components/RankList";
 import { Breadcrumbs } from "@/components/ui";
 import { provinsiSlug } from "@/lib/aggregate";
+import { getCurrentUser } from "@/lib/auth/session";
 import { formasiForProdi, getDataset, groupCount, sumKuota, type Dataset } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
@@ -17,14 +19,8 @@ import { SEO_LABEL } from "@/lib/site";
 import type { Jenjang } from "@/lib/types";
 import { wildcardFromSlug, wildcardSlug } from "@/lib/wildcard";
 
-export const revalidate = 3600;
-export const dynamicParams = true;
-
-export async function generateStaticParams() {
-  const ds = await getDataset();
-  const topProdi = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 100);
-  return [...topProdi.map((p) => ({ slug: p.slug })), ...ds.wildcard.map((w) => ({ slug: wildcardSlug(w.jenjang) }))];
-}
+// Halaman detail jurusan wajib login (popup modal) → render per-request.
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -51,6 +47,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title,
       description,
+      // Halaman detail jurusan memerlukan login (modal auth), sehingga hindari soft-404/thin-content di Googlebot.
+      robots: { index: false, follow: true },
       alternates: { canonical: `/jurusan/${slug}` },
       openGraph: { title, description, url: `/jurusan/${slug}` },
       twitter: { card: "summary_large_image", title, description },
@@ -66,6 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    // Halaman detail jurusan memerlukan login (modal auth), sehingga hindari soft-404/thin-content di Googlebot.
+    robots: { index: false, follow: true },
     alternates: { canonical: `/jurusan/${r.prodi.slug}` },
     openGraph: { title, description, url: `/jurusan/${r.prodi.slug}` },
     twitter: { card: "summary_large_image", title, description },
@@ -171,10 +171,69 @@ function WildcardPage({ jenjang, list }: { jenjang: Jenjang; list: Dataset["list
 }
 
 export default async function JurusanPage({ params }: Props) {
-  const { slug } = await params;
+  const [{ slug }, user] = await Promise.all([params, getCurrentUser()]);
   const ds = await getDataset();
   const r = resolve(ds, slug);
   if (!r) notFound();
+
+  if (!user) {
+    const isWild = r.kind === "wildcard";
+    const title = isWild ? `Semua Jurusan ${jenjangLabel(r.jenjang)}` : titleCase(r.prodi.label);
+    const formasiCount = isWild ? r.list.length : r.direct.length;
+    const kuotaCount = isWild ? sumKuota(r.list) : sumKuota(r.direct);
+    const instansiCount = isWild ? new Set(r.list.map((f) => f.instansi.slug)).size : r.prodi.instansi.length;
+    const subLabel = `${num(formasiCount)} formasi · ${num(instansiCount)} instansi`;
+    return (
+      <div className="relative min-h-[75vh]">
+        <div className="container-page py-8 sm:py-10 select-none pointer-events-none" aria-hidden="true">
+          <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+            <div className="flex items-start gap-4">
+              <span className="inline-flex size-13 shrink-0 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+                <GraduationCap aria-hidden className="size-6" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[12.5px] font-semibold text-slate-500">Direktori Jurusan CPNS 2026</p>
+                <h1 className="mt-1 text-[22px] font-bold tracking-[-0.02em] text-ink sm:text-[26px]">{title}</h1>
+                <p className="mt-1.5 text-[13px] text-slate-500">{subLabel}</p>
+              </div>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-3 blur-[5px] sm:grid-cols-4">
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Total Kuota</p>
+                <p className="mt-1 text-[18px] font-bold text-ink">{num(kuotaCount)} kursi</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Formasi Cocok</p>
+                <p className="mt-1 text-[18px] font-bold text-ink">{num(formasiCount)} formasi</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Instansi</p>
+                <p className="mt-1 text-[16px] font-bold text-ink">{num(instansiCount)} instansi</p>
+              </div>
+              <div className="rounded-2xl bg-slate-50 p-4">
+                <p className="text-[11px] text-slate-400">Sumber Data</p>
+                <p className="mt-1 text-[16px] font-bold text-ink">SSCASN BKN</p>
+              </div>
+            </div>
+            <div className="mt-6 space-y-3 blur-[6px] opacity-65">
+              <div className="h-24 rounded-2xl bg-slate-100" />
+              <div className="h-32 rounded-2xl bg-slate-100" />
+            </div>
+          </div>
+        </div>
+        <FormasiAuthModal
+          nextPath={`/jurusan/${slug}`}
+          backHref="/jurusan"
+          heading="Buka Detail Jurusan"
+          showLogo={false}
+          jabatan={title}
+          instansi={subLabel}
+          kuota={kuotaCount}
+        />
+      </div>
+    );
+  }
+
   if (r.kind === "wildcard") return <WildcardPage jenjang={r.jenjang} list={r.list} />;
 
   const { prodi, direct, wildcard } = r;
