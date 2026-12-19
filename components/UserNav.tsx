@@ -42,13 +42,13 @@ function tierMeta(tier?: string) {
     case "SKD_INTENSIF":
       return { label: "CASN Pro", tone: "text-[#DC2626]", isPaid: true };
     case "ECERAN":
-      return { label: "Tiket Nasional", tone: "text-sky-700", isPaid: true };
+      return { label: "CASN Basic", tone: "text-sky-700", isPaid: true };
     default:
       return { label: "Starter Gratis", tone: "text-slate-500", isPaid: false };
   }
 }
 
-export function UserNav() {
+export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) => void } = {}) {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<MiniUser | null>(null);
@@ -57,6 +57,8 @@ export function UserNav() {
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const onAuthChangeRef = useRef(onAuthChange);
+  onAuthChangeRef.current = onAuthChange;
 
   useEffect(() => {
     let alive = true;
@@ -64,8 +66,10 @@ export function UserNav() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (alive) {
-          setUser(d?.user ?? null);
-          invalidateShortlistAuth(d?.user?.email ?? null);
+          const nextUser = d?.user ?? null;
+          setUser(nextUser);
+          onAuthChangeRef.current?.(Boolean(nextUser));
+          invalidateShortlistAuth(nextUser?.email ?? null);
         }
       })
       .catch(() => {})
@@ -104,6 +108,7 @@ export function UserNav() {
     try {
       await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
       setUser(null);
+      onAuthChange?.(false);
       invalidateShortlistAuth(null);
       setMenuOpen(false);
       router.refresh();

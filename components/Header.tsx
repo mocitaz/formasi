@@ -8,7 +8,7 @@ import { Logo } from "./Logo";
 import { UserNav } from "./UserNav";
 import { useSlidingIndicator } from "./SlidingPill";
 
-const NAV = [
+const BASE_NAV = [
   { href: "/tryout", label: "Tryout", match: ["/tryout", "/skb"] },
   { href: "/latihan", label: "Latihan", match: ["/latihan"] },
   { href: "/cari", label: "Formasi", match: ["/cari", "/instansi", "/jurusan", "/jabatan", "/formasi", "/lokasi"] },
@@ -17,15 +17,20 @@ const NAV = [
   { href: "/paket", label: "Paket", match: ["/paket"] },
 ];
 
+const DASHBOARD_NAV_ITEM = { href: "/dashboard", label: "Dashboard", match: ["/dashboard"] };
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+
+  const navItems = isLoggedIn ? [DASHBOARD_NAV_ITEM, ...BASE_NAV] : BASE_NAV;
 
   const isNavActive = (prefixes: string[]) =>
     prefixes.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
-  const activeNavHref = NAV.find((n) => isNavActive(n.match))?.href ?? null;
+  const activeNavHref = navItems.find((n) => isNavActive(n.match))?.href ?? null;
   const indicator = useSlidingIndicator(hoveredHref ?? activeNavHref);
 
   return (
@@ -57,7 +62,7 @@ export function Header() {
               }}
             />
           )}
-          {NAV.map((n) => {
+          {navItems.map((n) => {
             const active = isNavActive(n.match);
             return (
               <Link
@@ -77,7 +82,7 @@ export function Header() {
 
         {/* Aksi kanan */}
         <div className="flex items-center gap-2">
-          <UserNav />
+          <UserNav onAuthChange={setIsLoggedIn} />
           <button
             type="button"
             aria-label={open ? "Tutup menu" : "Buka menu"}
@@ -94,7 +99,7 @@ export function Header() {
       {open && (
         <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white px-4 pb-6 pt-3 shadow-lg animate-fade md:hidden">
           <nav aria-label="Menu mobile" className="flex flex-col gap-1">
-            {NAV.map((n) => {
+            {navItems.map((n) => {
               const active = isNavActive(n.match);
               return (
                 <Link
