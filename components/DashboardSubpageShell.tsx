@@ -32,7 +32,7 @@ import type { SessionUser } from "@/lib/auth/session";
 const TIER_SHORT: Record<SessionUser["activeTier"], string> = {
   FREE: "Starter",
   ECERAN: "Tiket Tryout",
-  SKD_INTENSIF: "SKD Intensif",
+  SKD_INTENSIF: "CASN Pro",
   ALL_ACCESS: "All-Access",
 };
 

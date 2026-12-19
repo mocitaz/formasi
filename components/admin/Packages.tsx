@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, CheckCircle2, Clock3, Layers, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, CheckCircle2, Clock3, Layers, ListOrdered, Pencil, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { num } from "@/lib/format";
-import { assembleSkd } from "@/lib/tryout/assemble";
+import { assembleSkd, sortPackageQuestionIds, type PackageSortMode } from "@/lib/tryout/assemble";
 import { SKD_COMPOSITION, type BankQuestion, type ContentStatus, type TryoutPackage } from "@/lib/tryout/taxonomy";
 import { Figures } from "./Figures";
 import { CATEGORIES, STATUS_LABEL } from "./labels";
@@ -17,12 +17,14 @@ export function describePackage(pkg: TryoutPackage, byId: Map<string, BankQuesti
   const count = (c: string) => items.filter((q) => q.category === c).length;
   const composition = CATEGORIES.filter((c) => count(c) > 0).map((c) => `${count(c)} ${c}`).join(" · ");
   const unpublished = items.filter((q) => q.status !== "PUBLISHED").length;
+  const leakedPractice = items.filter((q) => q.practice === true).length;
   const problems: string[] = [];
   if (items.length === 0) problems.push("Paket kosong, tidak tampil ke peserta");
   if (pkg.examType === "SKD" && items.length >= 90 && SKD_CATS.some((c) => count(c) !== SKD_COMPOSITION[c].count)) {
     problems.push("Komposisi tidak sesuai 30 TWK, 35 TIU, 45 TKP");
   }
   if (unpublished) problems.push(`${unpublished} soal di dalamnya belum tayang`);
+  if (leakedPractice) problems.push(`${leakedPractice} soal latihan publik masuk paket — segera rapikan!`);
   return { total: items.length, composition, problems };
 }
 
@@ -44,10 +46,29 @@ export function Packages({
   notify: Notify;
 }) {
   const [editing, setEditing] = useState<TryoutPackage | "new" | null>(null);
+  const [ordering, setOrdering] = useState<TryoutPackage | null>(null);
   const [deleting, setDeleting] = useState<TryoutPackage | null>(null);
   const [busy, setBusy] = useState(false);
+  const [tidyingAll, setTidyingAll] = useState(false);
   const [trash, setTrash] = useState(false);
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
+
+  const onTidyAll = async () => {
+    setTidyingAll(true);
+    const r = await callApi<{ packages: TryoutPackage[]; updatedCount: number; removedPracticeTotal: number }>(
+      "/api/admin/packages",
+      "PATCH",
+      { action: "tidy_all", sortMode: "bkn_progressive" },
+    );
+    setTidyingAll(false);
+    if (!r.ok) return notify(r.error, "error");
+    onChange(r.data.packages);
+    notify(
+      r.data.updatedCount > 0
+        ? `${r.data.updatedCount} paket dirapikan ke urutan standar BKN.${r.data.removedPracticeTotal ? ` ${r.data.removedPracticeTotal} soal latihan dibuang.` : ""}`
+        : "Semua paket sudah tersusun rapi sesuai standar BKN.",
+    );
+  };
 
   const stats = useMemo(() => {
     let published = 0;
@@ -116,7 +137,11 @@ export function Packages({
           }
           action={
             isAdmin && (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button variant="outline" disabled={tidyingAll} onClick={() => void onTidyAll()}>
+                  <ArrowUpDown aria-hidden className="size-3.5" />
+                  {tidyingAll ? "Merapikan…" : "Rapikan Semua"}
+                </Button>
                 <Button variant="outline" onClick={() => setTrash(true)}>
                   Terhapus
                 </Button>
@@ -195,6 +220,11 @@ export function Packages({
                     )}
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
+                    {isAdmin && (
+                      <IconButton label={`Rapikan susunan ${p.title}`} onClick={() => setOrdering(p)}>
+                        <ListOrdered />
+                      </IconButton>
+                    )}
                     <IconButton label={`Edit ${p.title}`} onClick={() => setEditing(p)}>
                       <Pencil />
                     </IconButton>
@@ -226,6 +256,18 @@ export function Packages({
           onSaved={(saved) => {
             onChange(editing === "new" ? [saved, ...packages] : packages.map((p) => (p.id === saved.id ? saved : p)));
             setEditing(null);
+          }}
+          notify={notify}
+        />
+      )}
+      {ordering && (
+        <PackageOrderDialog
+          pkg={ordering}
+          byId={byId}
+          onClose={() => setOrdering(null)}
+          onSaved={(saved) => {
+            onChange(packages.map((p) => (p.id === saved.id ? saved : p)));
+            setOrdering(null);
           }}
           notify={notify}
         />
@@ -355,6 +397,178 @@ function PackageForm({
           </div>
         )}
       </form>
+    </Dialog>
+  );
+}
+
+const SORT_PRESETS: { value: PackageSortMode; label: string; desc: string }[] = [
+  { value: "bkn_progressive", label: "Standar BKN (Subtopik + Mudah→HOTS)", desc: "TWK → TIU (Verbal, Numerik, Figural) → TKP, progresif" },
+  { value: "bkn_subtopic", label: "Urut Subtopik Resmi", desc: "TWK → TIU → TKP dikelompokkan per subtopik" },
+  { value: "bkn_difficulty", label: "Urut Kesulitan (Mudah→HOTS)", desc: "TWK → TIU → TKP dari Mudah ke HOTS" },
+];
+
+function PackageOrderDialog({
+  pkg,
+  byId,
+  onClose,
+  onSaved,
+  notify,
+}: {
+  pkg: TryoutPackage;
+  byId: Map<string, BankQuestion>;
+  onClose: () => void;
+  onSaved: (p: TryoutPackage) => void;
+  notify: Notify;
+}) {
+  const [ids, setIds] = useState<string[]>(pkg.questionIds);
+  const [mode, setMode] = useState<PackageSortMode>("bkn_progressive");
+  const [busy, setBusy] = useState(false);
+
+  const items = useMemo(() => ids.map((id) => ({ id, q: byId.get(id) ?? null })), [ids, byId]);
+
+  const applyPreset = (nextMode: PackageSortMode) => {
+    setMode(nextMode);
+    const res = sortPackageQuestionIds(ids, byId, nextMode);
+    setIds(res.questionIds);
+    notify(
+      `Susunan dirapikan (${SORT_PRESETS.find((x) => x.value === nextMode)?.label}).${
+        res.removedPractice > 0 ? ` ${res.removedPractice} soal latihan dibuang.` : ""
+      }`,
+    );
+  };
+
+  const move = (idx: number, delta: -1 | 1) => {
+    const target = idx + delta;
+    if (target < 0 || target >= ids.length) return;
+    setIds((prev) => {
+      const next = [...prev];
+      [next[idx], next[target]] = [next[target], next[idx]];
+      return next;
+    });
+  };
+
+  const removeAt = (idx: number) => {
+    setIds((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const save = async () => {
+    setBusy(true);
+    const r = await callApi<{ package: TryoutPackage }>("/api/admin/packages", "PATCH", {
+      id: pkg.id,
+      questionIds: ids,
+    });
+    setBusy(false);
+    if (!r.ok) return notify(r.error, "error");
+    notify(`Susunan ${r.data.package.questionIds.length} soal pada "${pkg.title}" berhasil disimpan.`);
+    onSaved(r.data.package);
+  };
+
+  return (
+    <Dialog
+      title={`Susunan Soal — ${pkg.title}`}
+      onClose={() => !busy && onClose()}
+      footer={
+        <>
+          <Button disabled={busy} onClick={onClose}>
+            Batal
+          </Button>
+          <Button variant="primary" disabled={busy || ids.length === 0} onClick={() => void save()}>
+            {busy ? "Menyimpan…" : `Simpan Susunan (${ids.length} soal)`}
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-4">
+        <div className="rounded-2xl border border-black/[0.06] bg-[#F8FAFC] p-3.5">
+          <p className="text-[12px] font-semibold text-[#0F172A]">Rapikan Otomatis (Anti-Duplikat &amp; Tolak Soal Latihan)</p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {SORT_PRESETS.map((preset) => (
+              <button
+                key={preset.value}
+                type="button"
+                onClick={() => applyPreset(preset.value)}
+                title={preset.desc}
+                className={`rounded-xl border px-3 py-1.5 text-[12px] font-medium transition-colors ${
+                  mode === preset.value
+                    ? "border-[#0F172A] bg-[#0F172A] text-white"
+                    : "border-black/[0.08] bg-white text-[#334155] hover:bg-[#F1F5F9]"
+                }`}
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="max-h-[380px] overflow-y-auto rounded-2xl border border-black/[0.06]">
+          <ul className="divide-y divide-black/[0.05] text-[12.5px]">
+            {items.map(({ id, q }, idx) => (
+              <li key={id} className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-[#F8FAFC]">
+                <span className="w-7 shrink-0 text-right font-mono text-[11px] font-semibold text-[#64748B] tabular-nums">
+                  {idx + 1}.
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      {q?.category ?? "?"}
+                    </span>
+                    <span className="rounded bg-[#F4F5F7] px-1.5 py-0.5 text-[10.5px] font-medium text-[#475569]">
+                      {q?.subTopic ?? "Tidak ditemukan"}
+                    </span>
+                    {q?.difficulty && (
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                          q.difficulty === "HOTS"
+                            ? "bg-[#FEF2F2] text-[#DC2626]"
+                            : q.difficulty === "MEDIUM"
+                              ? "bg-amber-50 text-amber-800"
+                              : "bg-emerald-50 text-emerald-700"
+                        }`}
+                      >
+                        {q.difficulty}
+                      </span>
+                    )}
+                    {q?.practice && (
+                      <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        LATIHAN (HARUS DIBUANG)
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 truncate text-[12px] text-[#475569]">{q?.stem ?? id}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-0.5">
+                  <button
+                    type="button"
+                    disabled={idx === 0}
+                    onClick={() => move(idx, -1)}
+                    aria-label="Naikkan"
+                    className="rounded-lg p-1 text-[#64748B] hover:bg-black/[0.05] hover:text-[#0F172A] disabled:opacity-30"
+                  >
+                    <ArrowUp className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx === items.length - 1}
+                    onClick={() => move(idx, 1)}
+                    aria-label="Turunkan"
+                    className="rounded-lg p-1 text-[#64748B] hover:bg-black/[0.05] hover:text-[#0F172A] disabled:opacity-30"
+                  >
+                    <ArrowDown className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removeAt(idx)}
+                    aria-label="Keluarkan dari paket"
+                    className="rounded-lg p-1 text-[#94A3B8] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </Dialog>
   );
 }

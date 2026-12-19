@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { assembleSkd } from "./assemble";
+import { assembleSkd, sortPackageQuestionIds, type PackageSortMode } from "./assemble";
 import { mutateBank, type AdminProduct, type LocalBankStore, type PaymentMethodConfig } from "./bank";
 import { firstError } from "./question-check";
 import { deleteRevisions, findRevision, listRevisions, rejectRevision, type ContentRevision } from "./revisions";
@@ -206,16 +206,74 @@ export async function createPackage(
 
 export async function updatePackage(
   id: string,
-  patch: Partial<Pick<TryoutPackage, "title" | "description" | "isFree" | "status">>,
+  patch: Partial<Pick<TryoutPackage, "title" | "description" | "isFree" | "status" | "questionIds">> & {
+    sortMode?: PackageSortMode;
+  },
   staff: Staff,
 ): Promise<TryoutPackage> {
-  if (patch.isFree !== undefined || patch.status !== undefined) adminOnly(staff, "mengubah akses dan status paket");
+  const touchesAdminFields =
+    patch.isFree !== undefined ||
+    patch.status !== undefined ||
+    patch.questionIds !== undefined ||
+    patch.sortMode !== undefined;
+  if (touchesAdminFields) adminOnly(staff, "mengubah akses, status, atau susunan soal paket");
+
   return mutateBank(({ store, log }) => {
     const idx = store.packages.findIndex((p) => p.id === id);
     if (idx < 0) throw new ContentError("Paket tidak ditemukan.", 404);
-    log({ kind: "PACKAGE", action: "UPDATE", snapshot: store.packages[idx], actor: staff.email });
-    store.packages[idx] = { ...store.packages[idx], ...patch };
+    const cur = store.packages[idx];
+    const byId = new Map(store.questions.map((q) => [q.id, q]));
+
+    let nextQuestionIds = cur.questionIds;
+    if (patch.questionIds !== undefined) {
+      const seen = new Set<string>();
+      const cleaned: string[] = [];
+      for (const qid of patch.questionIds) {
+        if (seen.has(qid)) continue;
+        seen.add(qid);
+        const q = byId.get(qid);
+        if (!q) continue;
+        if (q.practice === true) {
+          throw new ContentError(`Soal latihan publik (${qid}) tidak boleh dimasukkan ke paket tryout.`, 400);
+        }
+        cleaned.push(qid);
+      }
+      nextQuestionIds = cleaned;
+    }
+
+    if (patch.sortMode) {
+      nextQuestionIds = sortPackageQuestionIds(nextQuestionIds, byId, patch.sortMode).questionIds;
+    }
+
+    log({ kind: "PACKAGE", action: "UPDATE", snapshot: cur, actor: staff.email });
+    const { sortMode: _ignored, ...rest } = patch;
+    void _ignored;
+    store.packages[idx] = { ...cur, ...rest, questionIds: nextQuestionIds };
     return store.packages[idx];
+  });
+}
+
+export async function tidyAllPackages(
+  mode: PackageSortMode,
+  staff: Staff,
+): Promise<{ packages: TryoutPackage[]; updatedCount: number; removedPracticeTotal: number }> {
+  adminOnly(staff, "merapikan susunan semua paket");
+  return mutateBank(({ store, log }) => {
+    const byId = new Map(store.questions.map((q) => [q.id, q]));
+    let updatedCount = 0;
+    let removedPracticeTotal = 0;
+    store.packages = store.packages.map((pkg) => {
+      const res = sortPackageQuestionIds(pkg.questionIds, byId, mode);
+      removedPracticeTotal += res.removedPractice;
+      const changed =
+        res.questionIds.length !== pkg.questionIds.length ||
+        res.questionIds.some((qid, i) => qid !== pkg.questionIds[i]);
+      if (!changed) return pkg;
+      updatedCount += 1;
+      log({ kind: "PACKAGE", action: "UPDATE", snapshot: pkg, actor: staff.email });
+      return { ...pkg, questionIds: res.questionIds };
+    });
+    return { packages: store.packages, updatedCount, removedPracticeTotal };
   });
 }
 

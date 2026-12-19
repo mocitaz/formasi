@@ -12,7 +12,7 @@ import { findExamSession, findUserAttemptForPackage } from "@/lib/tryout/attempt
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages, type BankQuestion, type TryoutPackage } from "@/lib/tryout/taxonomy";
 
-const TIER_LABEL = { FREE: "Gratis", ECERAN: "Tiket Tryout Nasional", SKD_INTENSIF: "SKD Intensif", ALL_ACCESS: "All-Access" } as const;
+const TIER_LABEL = { FREE: "Gratis", ECERAN: "CASN Basic", SKD_INTENSIF: "CASN Pro", ALL_ACCESS: "All-Access CASN" } as const;
 
 export const dynamic = "force-dynamic";
 
@@ -69,9 +69,8 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
   // Paywall enforcement untuk paket berbayar
   if (!existingAttempt && !session && !canAccess(pkg)) {
     const unlocksPackage = (tier: string) => {
-      if (pkg.examType === "SKB") return tier === "ALL_ACCESS";
-      if (pkg.isScheduled) return tier === "ECERAN" || tier === "SKD_INTENSIF" || tier === "ALL_ACCESS";
-      return tier === "SKD_INTENSIF" || tier === "ALL_ACCESS";
+      if (pkg.examType === "SKB") return tier === "ECERAN" || tier === "SKD_INTENSIF" || tier === "ALL_ACCESS";
+      return tier === "ECERAN" || tier === "SKD_INTENSIF" || tier === "ALL_ACCESS";
     };
     const activeProducts = [...store.products]
       .filter((p) => p.isActive && unlocksPackage(p.tier))

@@ -23,18 +23,21 @@ describe("akses paket per tier", () => {
     expect(canAccessPackage(user("FREE"), akbar)).toBe(false);
     expect(canAccessPackage(null, akbar)).toBe(false);
   });
-  it("ECERAN hanya membuka satu Tryout Akbar", () => {
+  it("CASN Basic (ECERAN) membuka 2 SKD premium pilihan + 2 SKB premium pilihan", () => {
     expect(canAccessPackage(user("ECERAN"), akbar)).toBe(true);
-    expect(canAccessPackage(user("ECERAN"), simulasi)).toBe(false);
-    expect(canAccessPackage(user("ECERAN"), skb)).toBe(false);
-    const used = { slots: 1, startedAkbarIds: [akbar.id] };
+    expect(canAccessPackage(user("ECERAN"), simulasi)).toBe(true);
+    expect(canAccessPackage(user("ECERAN"), skb)).toBe(true);
+    const used = { skdSlots: 2, skbSlots: 2, startedSkdIds: [akbar.id, simulasi.id], startedSkbIds: [skb.id] };
     expect(canAccessPackage(user("ECERAN"), akbar, used)).toBe(true);
     expect(canAccessPackage(user("ECERAN"), akbar4, used)).toBe(false);
-    expect(canAccessPackage(user("ECERAN"), akbar4, { ...used, slots: 2 })).toBe(true);
+    expect(canAccessPackage(user("ECERAN"), akbar4, { ...used, skdSlots: 3 })).toBe(true);
+    expect(canAccessPackage(user("ECERAN"), { ...skb, id: "pkg-skb-keuangan" }, used)).toBe(true);
+    expect(canAccessPackage(user("ECERAN"), { ...skb, id: "pkg-skb-keuangan" }, { ...used, startedSkbIds: [skb.id, "pkg-skb-statistika"] })).toBe(false);
   });
-  it("SKD_INTENSIF tanpa SKB, ALL_ACCESS semuanya", () => {
+  it("CASN Pro (SKD_INTENSIF) membuka semua SKD + 4 SKB pilihan, ALL_ACCESS membuka semuanya", () => {
     expect(canAccessPackage(user("SKD_INTENSIF"), simulasi)).toBe(true);
-    expect(canAccessPackage(user("SKD_INTENSIF"), skb)).toBe(false);
+    expect(canAccessPackage(user("SKD_INTENSIF"), skb)).toBe(true);
+    expect(canAccessPackage(user("SKD_INTENSIF"), { ...skb, id: "pkg-skb-5" }, { skbSlots: 4, startedSkbIds: ["s1", "s2", "s3", "s4"] })).toBe(false);
     expect(canAccessPackage(user("ALL_ACCESS"), skb)).toBe(true);
   });
 });

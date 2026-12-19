@@ -6,41 +6,51 @@ import { PaymentBrandLogo } from "@/components/PaymentLogos";
 import { num } from "@/lib/format";
 import { SEO_LABEL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
+import { publicPackages } from "@/lib/tryout/taxonomy";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: `Paket Tryout & Belajar ${SEO_LABEL}`,
-  description: `Pilihan paket Tryout CAT CPNS 2026: Starter Gratis, Tiket Tryout Nasional, SKD Intensif, hingga All-Access CASN. Aktivasi instan via QRIS & Virtual Account.`,
+  description: `Pilihan paket Tryout CAT CPNS 2026: Starter Gratis, CASN Basic (SKD + SKB), CASN Pro, hingga All-Access CASN. Aktivasi instan via QRIS & Virtual Account.`,
   alternates: { canonical: "/paket" },
 };
 
 const TIER_SUBTITLE: Record<string, string> = {
-  ECERAN: "Pas untuk uji kesiapan di satu sesi Tryout Nasional.",
-  SKD_INTENSIF: "Pilihan utama untuk menembus ambang batas & Top 3× kuota.",
-  ALL_ACCESS: "Persiapan lengkap dari tahap SKD hingga SKB spesialis.",
+  ECERAN: "Level 1 — Uji kemampuan di paket premium SKD & SKB pilihanmu.",
+  SKD_INTENSIF: "Level 2 — Semua SKD terbuka penuh + 4 paket SKB pilihan.",
+  ALL_ACCESS: "Level 3 — Akses total seluruh 32 paket SKD & SKB tanpa batas.",
 };
 
-const TIER_FEATURES: Record<string, string[]> = {
-  ECERAN: [
-    "1× Tiket Tryout Nasional SKD (110 Soal · 100 Menit)",
-    "Ranking Nasional & Instansi (Tie-Breaker BKN)",
-    "Pembahasan lengkap TKP 5→1 & Trik TIU",
-    "Rapor permanen & Kartu Skor formal PNG",
-  ],
-  SKD_INTENSIF: [
-    "Semua 8 Tryout SKD Full CAT + 1 Diagnostik",
-    "Mini-Drill & Buku Salah tanpa batas",
-    "Prediktor Zona Aman Top 3× kuota BKN",
-    "Radar Kelemahan & Analitik Waktu per Butir",
-  ],
-  ALL_ACCESS: [
-    "Seluruh fitur paket SKD Intensif (8 Tryout SKD)",
-    "8 Tryout SKB Spesialis lintas rumpun jabatan",
-    "Checklist SKB Non-CAT & Kalkulator 40/60",
-    "Masa aktif penuh 1 tahun (365 hari)",
-  ],
-};
+function buildTierFeatures(counts: {
+  skdFull: number;
+  skdDiag: number;
+  skbFull: number;
+  skbDiag: number;
+}): Record<string, string[]> {
+  const skdTotal = counts.skdFull + counts.skdDiag;
+  const skbTotal = counts.skbFull + counts.skbDiag;
+  return {
+    ECERAN: [
+      "+2 Paket SKD Premium pilihanmu (110 Soal · 100 Menit)",
+      "+2 Paket SKB Premium pilihanmu (100 Soal · 90 Menit)",
+      "Soal Figural visual opsi gambar A–E & pembahasan TKP 5→1",
+      "Ranking Nasional, Rapor permanen & Kartu Skor PNG",
+    ],
+    SKD_INTENSIF: [
+      `Semua ${skdTotal} Paket SKD Full CAT & Diagnostik terbuka penuh`,
+      "+4 Paket SKB Premium pilihanmu (100 Soal · 90 Menit)",
+      "Mini-Drill & Buku Salah tanpa batas",
+      "Prediktor Zona Aman Top 3× kuota & Analitik Waktu per Butir",
+    ],
+    ALL_ACCESS: [
+      `Seluruh ${skdTotal} Paket SKD + seluruh ${skbTotal} Paket SKB (32 Paket)`,
+      "Akses penuh 13 rumpun SKB 2026 (Auditor, Polhut, Ners, Kebijakan, dll.)",
+      "Checklist SKB Non-CAT & Kalkulator Skor 40/60",
+      "Masa aktif penuh 1 tahun (365 hari)",
+    ],
+  };
+}
 
 const SHOWCASE_CHANNELS = [
   "QRIS",
@@ -56,31 +66,51 @@ const SHOWCASE_CHANNELS = [
   "EWALLET_SHOPEEPAY",
 ];
 
-const PAKET_FAQS: FaqItem[] = [
-  {
-    q: "Apakah paket di Portal CPNS memakai sistem langganan atau sekali bayar?",
-    a: "Semua paket di Portal CPNS bersifat sekali bayar tanpa auto-debit dan tanpa perpanjangan otomatis. Anda hanya membayar satu kali sesuai masa aktif paket yang dipilih.",
-  },
-  {
-    q: "Seberapa cepat paket aktif setelah saya menyelesaikan pembayaran?",
-    a: "Akses paket aktif secara otomatis dalam hitungan detik setelah pembayaran melalui QRIS, Virtual Account, atau Dompet Digital terverifikasi oleh sistem.",
-  },
-  {
-    q: "Apa perbedaan utama SKD Intensif dan All-Access CASN?",
-    a: "SKD Intensif fokus penuh pada persiapan Seleksi Kompetensi Dasar (8 Tryout SKD Full CAT + analitik lengkap selama 180 hari). All-Access CASN mencakup seluruh fitur SKD Intensif ditambah 8 Tryout SKB Spesialis per rumpun jabatan dengan masa aktif 365 hari.",
-  },
-  {
-    q: "Bagaimana cara menggunakan kode promo atau voucher diskon?",
-    a: "Klik paket yang diinginkan untuk masuk ke halaman checkout, lalu buka kolom Kode Promo / Voucher di sisi kiri untuk memasukkan kode dan melihat potongan harga secara langsung.",
-  },
-  {
-    q: "Apakah saya harus bayar dulu sebelum bisa mencoba fitur Portal CPNS?",
-    a: "Tidak. Dengan paket Starter (Rp0), Anda sudah bisa mencari 28.000+ formasi SSCASN, memantau statistik pelamar BKN, mencoba Tryout SKD & SKB gratis, serta memakai Mini-Drill tanpa syarat share ke grup.",
-  },
-];
+function buildPaketFaqs(counts: {
+  skdFull: number;
+  skbFull: number;
+  skdFree: number;
+  skbFree: number;
+}): FaqItem[] {
+  return [
+    {
+      q: "Apakah paket di Portal CPNS memakai sistem langganan atau sekali bayar?",
+      a: "Semua paket di Portal CPNS bersifat sekali bayar tanpa auto-debit dan tanpa perpanjangan otomatis. Anda hanya membayar satu kali sesuai masa aktif paket yang dipilih.",
+    },
+    {
+      q: "Seberapa cepat paket aktif setelah saya menyelesaikan pembayaran?",
+      a: "Akses paket aktif secara otomatis dalam hitungan detik setelah pembayaran melalui QRIS, Virtual Account, atau Dompet Digital terverifikasi oleh sistem.",
+    },
+    {
+      q: "Apa perbedaan CASN Basic, CASN Pro, dan All-Access CASN?",
+      a: `CASN Basic (30 hari) membuka +2 paket SKD Premium dan +2 paket SKB Premium pilihanmu di luar paket gratis. CASN Pro (180 hari) membuka seluruh ${counts.skdFull} Tryout SKD Full CAT ditambah +4 paket SKB Premium pilihanmu. Sedangkan All-Access CASN (365 hari) membuka seluruh paket SKD dan seluruh ${counts.skbFull} Tryout SKB Full CAT (100 soal · 90 menit) lintas 13 rumpun jabatan tanpa batas.`,
+    },
+    {
+      q: "Bagaimana cara menggunakan kode promo atau voucher diskon?",
+      a: "Klik paket yang diinginkan untuk masuk ke halaman checkout, lalu buka kolom Kode Promo / Voucher di sisi kiri untuk memasukkan kode dan melihat potongan harga secara langsung.",
+    },
+    {
+      q: "Apakah saya harus bayar dulu sebelum bisa mencoba fitur Portal CPNS?",
+      a: `Tidak. Dengan paket Starter (Rp0), Anda langsung mendapatkan ${counts.skdFree} Paket Tryout SKD gratis dan ${counts.skbFree} Paket Tryout SKB gratis, mencari 28.000+ formasi SSCASN, memantau statistik pelamar BKN, serta memakai Mini-Drill tanpa syarat share ke grup.`,
+    },
+  ];
+}
 
 export default async function PaketPage() {
   const store = await readBankStore();
+  const livePackages = publicPackages(store);
+  const skdPkgs = livePackages.filter((p) => p.examType === "SKD");
+  const skbPkgs = livePackages.filter((p) => p.examType === "SKB");
+  const counts = {
+    skdFull: skdPkgs.filter((p) => p.questionIds.length >= 90).length,
+    skdDiag: skdPkgs.filter((p) => p.questionIds.length < 90).length,
+    skdFree: skdPkgs.filter((p) => p.isFree).length,
+    skbFull: skbPkgs.filter((p) => p.questionIds.length >= 90).length,
+    skbDiag: skbPkgs.filter((p) => p.questionIds.length < 90).length,
+    skbFree: skbPkgs.filter((p) => p.isFree).length,
+  };
+  const tierFeatures = buildTierFeatures(counts);
+  const paketFaqs = buildPaketFaqs(counts);
   const activeProducts = store.products.filter((p) => p.isActive);
   const enabledCodes = new Set(store.paymentMethods.filter((m) => m.enabled).map((m) => m.code));
   const visibleChannels = SHOWCASE_CHANNELS.filter((c) => enabledCodes.size === 0 || enabledCodes.has(c));
@@ -137,7 +167,7 @@ export default async function PaketPage() {
               <div className="mt-5 flex-1 rounded-[18px] bg-[#F7F9FC] p-4">
                 <ul className="space-y-2.5 text-[12.5px] leading-snug text-slate-700">
                   {[
-                    "Tryout SKD & SKB Diagnostik gratis",
+                    `${counts.skdFree} Tryout SKD gratis & ${counts.skbFree} Tryout SKB gratis`,
                     "Mini-Drill harian & Buku Salah",
                     "Cari 28.000+ formasi & statistik BKN",
                     "Simpan target formasi di Dashboard",
@@ -154,7 +184,7 @@ export default async function PaketPage() {
             {/* Paket Berbayar */}
             {activeProducts.map((p) => {
               const highlight = p.tier === "SKD_INTENSIF";
-              const features = TIER_FEATURES[p.tier] ?? [p.description];
+              const features = tierFeatures[p.tier] ?? [p.description];
               const subtitle = TIER_SUBTITLE[p.tier] ?? p.description;
               const savePct =
                 p.strikePriceIdr && p.strikePriceIdr > p.priceIdr
@@ -304,7 +334,7 @@ export default async function PaketPage() {
           <PageFaq
             title="Pertanyaan seputar paket & pembayaran"
             subtitle="Ringkasan informasi aktivasi, masa aktif, dan cara upgrade paket belajar."
-            items={PAKET_FAQS}
+            items={paketFaqs}
             withJsonLd
           />
         </div>

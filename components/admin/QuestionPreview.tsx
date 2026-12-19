@@ -10,25 +10,44 @@ export function QuestionPreview({ q, answers }: { q: Previewable; answers: boole
   return (
     <div className="text-ink">
       <QuestionContent text={q.stem || "Teks soal akan tampil di sini."} imageUrl={q.imageUrl} className="text-[15px] wrap-anywhere" />
-      <ul className="mt-5 space-y-2">
+      <ul className={q.options.some((o) => Boolean(o.imageUrl)) ? "mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-5" : "mt-5 space-y-2"}>
         {q.options.map((o) => {
           const best = answers && o.score === 5;
+          const isImgGrid = q.options.some((x) => Boolean(x.imageUrl));
           return (
             <li key={o.key} className={`rounded-2xl border px-3 py-2.5 text-sm ${best ? "border-emerald-300 bg-emerald-50" : "border-line bg-white"}`}>
-              <div className="flex items-start gap-3">
-                <span
-                  className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                    best ? "bg-emerald-700 text-white" : "border border-slate-300 text-slate-600"
-                  }`}
-                >
-                  {o.key}
-                </span>
-                <QuestionContent text={o.text || "…"} className="min-w-0 flex-1 wrap-anywhere" />
-                {answers && (q.category === "TKP" || best) && (
-                  <span className="shrink-0 text-xs font-medium text-slate-600 tabular-nums">{q.category === "TKP" ? `${o.score} poin` : "Kunci"}</span>
-                )}
-              </div>
-              {answers && o.rationale && <p className="mt-1.5 pl-9 text-[13px] text-muted">{o.rationale}</p>}
+              {isImgGrid ? (
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                        best ? "bg-emerald-700 text-white" : "border border-slate-300 text-slate-600"
+                      }`}
+                    >
+                      {o.key}
+                    </span>
+                    {answers && best && <span className="text-[11px] font-semibold text-emerald-700">Kunci</span>}
+                  </div>
+                  <QuestionContent text={o.text} imageUrl={o.imageUrl} compact className="w-full" />
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={`inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+                        best ? "bg-emerald-700 text-white" : "border border-slate-300 text-slate-600"
+                      }`}
+                    >
+                      {o.key}
+                    </span>
+                    <QuestionContent text={o.text || "…"} imageUrl={o.imageUrl} compact className="min-w-0 flex-1 wrap-anywhere" />
+                    {answers && (q.category === "TKP" || best) && (
+                      <span className="shrink-0 text-xs font-medium text-slate-600 tabular-nums">{q.category === "TKP" ? `${o.score} poin` : "Kunci"}</span>
+                    )}
+                  </div>
+                  {answers && o.rationale && <p className="mt-1.5 pl-9 text-[13px] text-muted">{o.rationale}</p>}
+                </>
+              )}
             </li>
           );
         })}

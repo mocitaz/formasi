@@ -54,6 +54,20 @@ function daysUntil(targetMs: number, nowMs: number): number {
   return Math.max(0, Math.ceil((targetMs - nowMs) / 86_400_000));
 }
 
+function pad2(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
+function formatCountdownToClose(endMs: number, nowMs: number): string {
+  const diffSec = Math.max(0, Math.floor((endMs - nowMs) / 1000));
+  const days = Math.floor(diffSec / 86400);
+  const hours = Math.floor((diffSec % 86400) / 3600);
+  const minutes = Math.floor((diffSec % 3600) / 60);
+  const seconds = diffSec % 60;
+  const clock = `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+  return days > 0 ? `${days}h ${clock}` : clock;
+}
+
 export function TimelineHubClient({
   meta,
   stages,
@@ -68,6 +82,7 @@ export function TimelineHubClient({
   const initialSlug = sp.get("instansi") ?? "";
 
   const [nowMs, setNowMs] = useState<number>(() => parseWibStart(meta.tanggalSurat || "2026-12-13").getTime());
+  const [hydrated, setHydrated] = useState(false);
   const [phaseFilter, setPhaseFilter] = useState<"ALL" | TimelinePhase>("ALL");
   const [highlightOnly, setHighlightOnly] = useState(false);
 
@@ -98,21 +113,26 @@ export function TimelineHubClient({
     );
   }, [instansiList, pickerQuery]);
 
-  // Sinkronkan waktu real-time di klien setelah hidrasi agar tidak terjadi SSR mismatch
+  // Sinkronkan waktu real-time per detik di klien setelah hidrasi agar countdown akurat tanpa SSR mismatch
   useEffect(() => {
+    setHydrated(true);
     setNowMs(Date.now());
-    const id = setInterval(() => setNowMs(Date.now()), 60_000);
+    const id = setInterval(() => setNowMs(Date.now()), 1_000);
     return () => clearInterval(id);
   }, []);
 
   const enrichedStages = useMemo(
     () =>
-      stages.map((s) => ({
-        ...s,
-        status: getStageStatus(s, nowMs),
-        daysToStart: daysUntil(parseWibStart(s.startDate).getTime(), nowMs),
-        daysToEnd: daysUntil(parseWibEnd(s.endDate).getTime(), nowMs),
-      })),
+      stages.map((s) => {
+        const endMs = parseWibEnd(s.endDate).getTime();
+        return {
+          ...s,
+          status: getStageStatus(s, nowMs),
+          daysToStart: daysUntil(parseWibStart(s.startDate).getTime(), nowMs),
+          daysToEnd: daysUntil(endMs, nowMs),
+          countdownToClose: formatCountdownToClose(endMs, nowMs),
+        };
+      }),
     [stages, nowMs],
   );
 
@@ -198,9 +218,12 @@ export function TimelineHubClient({
                     </span>
                     <span aria-hidden className="text-slate-300">·</span>
                     <span className="font-semibold text-ink">{activeStages[0].kegiatan}</span>
-                    <span className="font-mono font-semibold text-[#DC2626] tabular-nums">
-                      (H-{activeStages[0].daysToEnd})
-                    </span>
+                    {hydrated && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF2F2] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#DC2626] ring-1 ring-[#DC2626]/15 tabular-nums">
+                        <Clock aria-hidden className="size-3" />
+                        Tutup {activeStages[0].countdownToClose}
+                      </span>
+                    )}
                   </>
                 ) : null}
               </div>
@@ -298,9 +321,17 @@ export function TimelineHubClient({
                           Selesai
                         </span>
                       ) : s.status === "BERLANGSUNG" ? (
-                        <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#DC2626] tabular-nums">
-                          Aktif · H-{s.daysToEnd}
-                        </span>
+                        <div className="flex flex-col items-end gap-1">
+                          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#DC2626]">
+                            <span className="size-1.5 animate-pulse rounded-full bg-[#DC2626]" />
+                            Aktif
+                          </span>
+                          {hydrated && (
+                            <span className="inline-flex items-center rounded-md bg-[#FEF2F2] px-2 py-0.5 font-mono text-[10.5px] font-bold text-[#DC2626] ring-1 ring-[#DC2626]/15 tabular-nums">
+                              {s.countdownToClose}
+                            </span>
+                          )}
+                        </div>
                       ) : (
                         <span className="font-mono text-[10.5px] font-semibold text-muted tabular-nums">
                           H-{s.daysToStart}

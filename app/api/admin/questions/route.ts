@@ -10,7 +10,7 @@ const ImageUrl = z.string().regex(/^(\/(?!\/)|https:\/\/)/, "Alamat gambar harus
 
 const OptionSchema = z.object({
   key: z.enum(["A", "B", "C", "D", "E"]),
-  text: z.string().min(1),
+  text: z.string().default(""),
   score: z.number().int().min(0).max(5),
   imageUrl: ImageUrl,
   rationale: z.string().nullable().optional(),

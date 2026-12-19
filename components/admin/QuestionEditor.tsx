@@ -481,11 +481,29 @@ export function QuestionEditor({
                             data-field={i === 0 ? "options" : undefined}
                             rows={1}
                             aria-label={`Teks opsi ${o.key}`}
-                            placeholder={`Teks opsi ${o.key}`}
+                            placeholder={`Teks opsi ${o.key} (boleh kosong jika pakai gambar)`}
                             value={o.text}
                             onChange={(e) => setOption(i, { text: e.target.value })}
                             className="!min-h-9 !py-1.5"
                           />
+                          <div className="flex items-center gap-2">
+                            <Input
+                              aria-label={`URL gambar opsi ${o.key}`}
+                              placeholder={`URL gambar opsi ${o.key} (opsional, mis. /images/soal/...)`}
+                              value={o.imageUrl ?? ""}
+                              onChange={(e) => setOption(i, { imageUrl: e.target.value.trim() || null })}
+                              className="!h-8 text-[12px]"
+                            />
+                            {o.imageUrl && (
+                              <button
+                                type="button"
+                                onClick={() => setOption(i, { imageUrl: null })}
+                                className="shrink-0 rounded-lg border border-black/[0.08] px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-red-50 hover:text-red-600"
+                              >
+                                Hapus
+                              </button>
+                            )}
+                          </div>
                           {tkp && (
                             <Textarea
                               {...track}

@@ -1,21 +1,31 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { badRequest, staffRoute } from "@/lib/auth/admin-api";
-import { createPackage, deletePackage, updatePackage } from "@/lib/tryout/content";
+import { createPackage, deletePackage, tidyAllPackages, updatePackage } from "@/lib/tryout/content";
 import { appendAuditLog } from "@/lib/tryout/runtime";
 
 const Title = z.string().trim().min(3, "Judul paket minimal 3 karakter").max(120);
 const Description = z.string().trim().min(5, "Deskripsi minimal 5 karakter").max(300);
 const Status = z.enum(["DRAFT", "REVIEW", "PUBLISHED", "ARCHIVED"]);
 
+const SortMode = z.enum(["bkn_progressive", "bkn_subtopic", "bkn_difficulty"]);
+
 const CreateSchema = z.object({ title: Title, description: Description, isFree: z.boolean().default(false), status: Status.default("DRAFT") });
-const PatchSchema = z.object({
-  id: z.string().min(1),
-  isFree: z.boolean().optional(),
-  status: Status.optional(),
-  title: Title.optional(),
-  description: Description.optional(),
-});
+const PatchSchema = z.union([
+  z.object({
+    action: z.literal("tidy_all"),
+    sortMode: SortMode.default("bkn_progressive"),
+  }),
+  z.object({
+    id: z.string().min(1),
+    isFree: z.boolean().optional(),
+    status: Status.optional(),
+    title: Title.optional(),
+    description: Description.optional(),
+    questionIds: z.array(z.string().min(1)).max(200).optional(),
+    sortMode: SortMode.optional(),
+  }),
+]);
 
 export const POST = staffRoute("ADMIN", async ({ req, staff }) => {
   const parsed = CreateSchema.safeParse(await req.json().catch(() => null));
@@ -25,10 +35,15 @@ export const POST = staffRoute("ADMIN", async ({ req, staff }) => {
   return NextResponse.json({ package: pkg }, { status: 201 });
 });
 
-// Editor boleh mengubah judul dan deskripsi; akses dan status ditolak di updatePackage
+// Editor boleh mengubah judul dan deskripsi; akses, status, dan susunan soal ditolak di updatePackage
 export const PATCH = staffRoute("STAFF", async ({ req, staff }) => {
   const parsed = PatchSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return badRequest(parsed.error.issues[0]?.message ?? "Data paket tidak valid.");
+  if ("action" in parsed.data) {
+    const res = await tidyAllPackages(parsed.data.sortMode, staff);
+    await appendAuditLog(staff.email, "TIDY_PACKAGES", "semua paket", `${res.updatedCount} paket dirapikan (${parsed.data.sortMode})`);
+    return NextResponse.json(res);
+  }
   const { id, ...patch } = parsed.data;
   const pkg = await updatePackage(id, patch, staff);
   await appendAuditLog(staff.email, "UPDATE_PACKAGE", pkg.slug, `"${pkg.title}", ${pkg.isFree ? "gratis" : "berbayar"}, ${pkg.status === "PUBLISHED" ? "tayang" : "tidak tayang"}`);

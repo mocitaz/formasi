@@ -50,14 +50,18 @@ export function QuestionContent({
   text,
   imageUrl,
   className = "",
+  compact = false,
 }: {
   text: string;
   imageUrl?: string | null;
   className?: string;
+  compact?: boolean;
 }) {
   const [zoomed, setZoomed] = useState(false);
+  const hasText = text.trim().length > 0;
 
   const rendered = useMemo(() => {
+    if (!hasText) return null;
     const lines = text.split("\n");
     return lines.map((line, li) => {
       const segs = tokenizeMath(line);
@@ -83,13 +87,23 @@ export function QuestionContent({
         </span>
       );
     });
-  }, [text]);
+  }, [text, hasText]);
 
   return (
     <div className={className}>
-      <div className="leading-relaxed">{rendered}</div>
-      {imageUrl && (
-        <div className="mt-4">
+      {hasText && <div className="leading-relaxed">{rendered}</div>}
+      {imageUrl && compact && (
+        <div className={hasText ? "mt-2" : ""}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={imageUrl}
+            alt="Gambar opsi jawaban"
+            className="mx-auto max-h-[116px] w-full rounded-lg bg-white object-contain"
+          />
+        </div>
+      )}
+      {imageUrl && !compact && (
+        <div className={hasText ? "mt-4" : ""}>
           <button
             type="button"
             onClick={() => setZoomed(true)}

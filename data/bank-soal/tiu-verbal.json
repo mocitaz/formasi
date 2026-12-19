@@ -4358,5 +4358,3525 @@
     "quickTip": "Uji dua cabang dari syarat eksklusif 'salah satu dari K atau M', lalu cari kandidat yang tidak muncul di semua cabang valid.",
     "reference": "Kisi-kisi TIU Verbal Analitis CAT BKN",
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-110",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "Kalimat berikut yang memiliki pola hubungan logis paling setara dengan: \"Arsitek merancang denah bangunan sebelum konstruksi dimulai.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kasir menghitung uang kembalian saat pembeli membayar.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Kurir mengantarkan paket ke alamat tujuan tepat waktu.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Nelayan menjemur ikan hasil tangkapan di tepi pantai.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Montir memarkir mobil di garasi setelah servis selesai.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Koreografer menyusun rangkaian gerak sebelum pementasan tari.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan profesi kreatif dan rancangan/pola sebelum eksekusi. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-111",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat berikut yang memiliki pola hubungan logis paling setara dengan: \"Kompas membantu nakhoda menentukan arah pelayaran di laut lepas.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kertas membantu penulis menyimpan buku di lemari.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Tinta membantu pembaca memahami isi surat kabar.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Peta membantu pelukis mencampur warna cat air.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Helm membantu pengendara mempercepat laju motor.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Stetoskop membantu dokter mendengarkan detak jantung pasien.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan alat bantu utama — profesi — fungsi spesifiknya. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-112",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat berikut yang memiliki pola hubungan logis paling setara dengan: \"Kekeringan panjang menyebabkan hasil panen padi menurun drastis.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Libur panjang menurunkan jumlah wisatawan di pantai.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Listrik padam membuat lampu jalan menyala terang.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Hujan deras menyuburkan batu kerikil di sungai.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Kemacetan parah mengakibatkan waktu tempuh perjalanan melonjak tajam.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Olahraga teratur memicu kelelahan kronis berkepanjangan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan sebab negatif ekstrem terhadap dampak langsung. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-113",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat berikut yang memiliki pola hubungan logis paling setara dengan: \"Katalog memuat daftar koleksi buku yang tersimpan di perpustakaan.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kuitansi mencatat jumlah pelanggan yang datang ke toko.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Ijazah berisi jadwal pelajaran siswa setiap semester.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Menu menyajikan daftar hidangan yang tersedia di restoran.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Kalender menampilkan nama kota di seluruh dunia.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Kamus menyimpan riwayat hidup pengarang terkenal.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan daftar referensi terstruktur — objek — lokasi. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-114",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "Kalimat berikut yang memiliki pola hubungan logis paling setara dengan: \"Vaksinasi diberikan untuk mencegah penularan penyakit menular.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Enkripsi diterapkan untuk mencegah kebocoran data sensitif.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Alarm kebakaran dibunyikan agar api segera membesar.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Pagar besi dipasang untuk memperluas halaman rumah.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Asuransi dibeli untuk menghentikan terjadinya bencana alam.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Obat bius diberikan agar pasien cepat sembuh total.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan tindakan preventif terhadap risiko yang dicegah. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-115",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat berikut yang memiliki pola hubungan logis paling setara dengan: \"Akar menyerap unsur hara dari tanah untuk pertumbuhan pohon.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kabel menghasilkan arus listrik dari udara bebas.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Jendela menyaring suara bising menjadi gelombang radio.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Baterai membakar bahan bakar untuk memutar roda.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Panel surya menyerap energi cahaya untuk menghasilkan listrik.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Daun menyimpan air hujan di bawah permukaan tanah.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan komponen penyerap — sumber input — tujuan fungsional. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-116",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat berikut yang memiliki pola hubungan logis paling setara dengan: \"Editor menyunting naskah sebelum buku dicetak oleh penerbit.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Penonton bertepuk tangan setelah film selesai diputar.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pembaca membeli buku setelah dicetak oleh penerbit.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Pelanggan memesan makanan sebelum koki membeli bahan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sopir mengisi bensin setelah kendaraan tiba di tujuan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Auditor memeriksa laporan keuangan sebelum dipublikasikan perusahaan.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan pemeriksa kualitas — objek — tahap sebelum rilis. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-117",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat berikut yang memiliki pola hubungan logis paling setara dengan: \"Bait tersusun atas beberapa baris yang membentuk sebuah puisi.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Huruf tersusun atas beberapa kata yang membentuk buku.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Bab tersusun atas beberapa sampul yang membentuk novel.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Paragraf tersusun atas beberapa kalimat yang membentuk sebuah artikel.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Judul tersusun atas beberapa daftar isi yang membentuk laporan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Tanda baca tersusun atas beberapa koma yang membentuk kamus.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan hierarki bagian menengah — unsur penyusun — karya utuh. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-118",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "Pilihlah kalimat yang menunjukkan relasi makna sejajar dengan pernyataan: \"Arsitek merancang denah bangunan sebelum konstruksi dimulai.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Koreografer menyusun rangkaian gerak sebelum pementasan tari.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Kasir menghitung uang kembalian saat pembeli membayar.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Nelayan menjemur ikan hasil tangkapan di tepi pantai.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Montir memarkir mobil di garasi setelah servis selesai.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Kurir mengantarkan paket ke alamat tujuan tepat waktu.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan profesi kreatif dan rancangan/pola sebelum eksekusi. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-119",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pilihlah kalimat yang menunjukkan relasi makna sejajar dengan pernyataan: \"Kompas membantu nakhoda menentukan arah pelayaran di laut lepas.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kertas membantu penulis menyimpan buku di lemari.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Peta membantu pelukis mencampur warna cat air.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Stetoskop membantu dokter mendengarkan detak jantung pasien.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Helm membantu pengendara mempercepat laju motor.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Tinta membantu pembaca memahami isi surat kabar.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan alat bantu utama — profesi — fungsi spesifiknya. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-120",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pilihlah kalimat yang menunjukkan relasi makna sejajar dengan pernyataan: \"Kekeringan panjang menyebabkan hasil panen padi menurun drastis.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Olahraga teratur memicu kelelahan kronis berkepanjangan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Libur panjang menurunkan jumlah wisatawan di pantai.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Kemacetan parah mengakibatkan waktu tempuh perjalanan melonjak tajam.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Listrik padam membuat lampu jalan menyala terang.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hujan deras menyuburkan batu kerikil di sungai.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan sebab negatif ekstrem terhadap dampak langsung. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-121",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Pilihlah kalimat yang menunjukkan relasi makna sejajar dengan pernyataan: \"Katalog memuat daftar koleksi buku yang tersimpan di perpustakaan.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kuitansi mencatat jumlah pelanggan yang datang ke toko.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Kalender menampilkan nama kota di seluruh dunia.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Menu menyajikan daftar hidangan yang tersedia di restoran.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Kamus menyimpan riwayat hidup pengarang terkenal.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Ijazah berisi jadwal pelajaran siswa setiap semester.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan daftar referensi terstruktur — objek — lokasi. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-122",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "Pilihlah kalimat yang menunjukkan relasi makna sejajar dengan pernyataan: \"Vaksinasi diberikan untuk mencegah penularan penyakit menular.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Alarm kebakaran dibunyikan agar api segera membesar.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Asuransi dibeli untuk menghentikan terjadinya bencana alam.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Pagar besi dipasang untuk memperluas halaman rumah.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Obat bius diberikan agar pasien cepat sembuh total.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Enkripsi diterapkan untuk mencegah kebocoran data sensitif.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan tindakan preventif terhadap risiko yang dicegah. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-123",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pilihlah kalimat yang menunjukkan relasi makna sejajar dengan pernyataan: \"Akar menyerap unsur hara dari tanah untuk pertumbuhan pohon.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Daun menyimpan air hujan di bawah permukaan tanah.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Jendela menyaring suara bising menjadi gelombang radio.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Kabel menghasilkan arus listrik dari udara bebas.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Panel surya menyerap energi cahaya untuk menghasilkan listrik.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Baterai membakar bahan bakar untuk memutar roda.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan komponen penyerap — sumber input — tujuan fungsional. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-124",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pilihlah kalimat yang menunjukkan relasi makna sejajar dengan pernyataan: \"Editor menyunting naskah sebelum buku dicetak oleh penerbit.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sopir mengisi bensin setelah kendaraan tiba di tujuan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pelanggan memesan makanan sebelum koki membeli bahan.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Pembaca membeli buku setelah dicetak oleh penerbit.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Auditor memeriksa laporan keuangan sebelum dipublikasikan perusahaan.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Penonton bertepuk tangan setelah film selesai diputar.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan pemeriksa kualitas — objek — tahap sebelum rilis. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-125",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Pilihlah kalimat yang menunjukkan relasi makna sejajar dengan pernyataan: \"Bait tersusun atas beberapa baris yang membentuk sebuah puisi.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Huruf tersusun atas beberapa kata yang membentuk buku.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Paragraf tersusun atas beberapa kalimat yang membentuk sebuah artikel.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Bab tersusun atas beberapa sampul yang membentuk novel.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Judul tersusun atas beberapa daftar isi yang membentuk laporan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Tanda baca tersusun atas beberapa koma yang membentuk kamus.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan hierarki bagian menengah — unsur penyusun — karya utuh. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-126",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "Tentukan kalimat yang memiliki struktur analogi identik dengan: \"Arsitek merancang denah bangunan sebelum konstruksi dimulai.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Nelayan menjemur ikan hasil tangkapan di tepi pantai.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Kasir menghitung uang kembalian saat pembeli membayar.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Montir memarkir mobil di garasi setelah servis selesai.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Koreografer menyusun rangkaian gerak sebelum pementasan tari.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Kurir mengantarkan paket ke alamat tujuan tepat waktu.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan profesi kreatif dan rancangan/pola sebelum eksekusi. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-127",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan kalimat yang memiliki struktur analogi identik dengan: \"Kompas membantu nakhoda menentukan arah pelayaran di laut lepas.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Stetoskop membantu dokter mendengarkan detak jantung pasien.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Helm membantu pengendara mempercepat laju motor.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Peta membantu pelukis mencampur warna cat air.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Kertas membantu penulis menyimpan buku di lemari.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Tinta membantu pembaca memahami isi surat kabar.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan alat bantu utama — profesi — fungsi spesifiknya. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-128",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan kalimat yang memiliki struktur analogi identik dengan: \"Kekeringan panjang menyebabkan hasil panen padi menurun drastis.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Olahraga teratur memicu kelelahan kronis berkepanjangan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Kemacetan parah mengakibatkan waktu tempuh perjalanan melonjak tajam.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Libur panjang menurunkan jumlah wisatawan di pantai.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Listrik padam membuat lampu jalan menyala terang.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hujan deras menyuburkan batu kerikil di sungai.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan sebab negatif ekstrem terhadap dampak langsung. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-129",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan kalimat yang memiliki struktur analogi identik dengan: \"Katalog memuat daftar koleksi buku yang tersimpan di perpustakaan.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Menu menyajikan daftar hidangan yang tersedia di restoran.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Kuitansi mencatat jumlah pelanggan yang datang ke toko.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Kalender menampilkan nama kota di seluruh dunia.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Ijazah berisi jadwal pelajaran siswa setiap semester.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Kamus menyimpan riwayat hidup pengarang terkenal.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan daftar referensi terstruktur — objek — lokasi. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-130",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "Tentukan kalimat yang memiliki struktur analogi identik dengan: \"Vaksinasi diberikan untuk mencegah penularan penyakit menular.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pagar besi dipasang untuk memperluas halaman rumah.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Obat bius diberikan agar pasien cepat sembuh total.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Alarm kebakaran dibunyikan agar api segera membesar.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Enkripsi diterapkan untuk mencegah kebocoran data sensitif.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Asuransi dibeli untuk menghentikan terjadinya bencana alam.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan tindakan preventif terhadap risiko yang dicegah. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-131",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan kalimat yang memiliki struktur analogi identik dengan: \"Akar menyerap unsur hara dari tanah untuk pertumbuhan pohon.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Baterai membakar bahan bakar untuk memutar roda.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Jendela menyaring suara bising menjadi gelombang radio.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Panel surya menyerap energi cahaya untuk menghasilkan listrik.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Kabel menghasilkan arus listrik dari udara bebas.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Daun menyimpan air hujan di bawah permukaan tanah.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan komponen penyerap — sumber input — tujuan fungsional. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-132",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan kalimat yang memiliki struktur analogi identik dengan: \"Editor menyunting naskah sebelum buku dicetak oleh penerbit.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Penonton bertepuk tangan setelah film selesai diputar.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pembaca membeli buku setelah dicetak oleh penerbit.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sopir mengisi bensin setelah kendaraan tiba di tujuan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Auditor memeriksa laporan keuangan sebelum dipublikasikan perusahaan.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Pelanggan memesan makanan sebelum koki membeli bahan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan pemeriksa kualitas — objek — tahap sebelum rilis. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-133",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan kalimat yang memiliki struktur analogi identik dengan: \"Bait tersusun atas beberapa baris yang membentuk sebuah puisi.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Bab tersusun atas beberapa sampul yang membentuk novel.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Judul tersusun atas beberapa daftar isi yang membentuk laporan.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Tanda baca tersusun atas beberapa koma yang membentuk kamus.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Paragraf tersusun atas beberapa kalimat yang membentuk sebuah artikel.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Huruf tersusun atas beberapa kata yang membentuk buku.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan hierarki bagian menengah — unsur penyusun — karya utuh. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-134",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "Pernyataan manakah yang paling tepat menganalogikan hubungan pada kalimat: \"Arsitek merancang denah bangunan sebelum konstruksi dimulai.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kurir mengantarkan paket ke alamat tujuan tepat waktu.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Kasir menghitung uang kembalian saat pembeli membayar.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Nelayan menjemur ikan hasil tangkapan di tepi pantai.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Montir memarkir mobil di garasi setelah servis selesai.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Koreografer menyusun rangkaian gerak sebelum pementasan tari.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan profesi kreatif dan rancangan/pola sebelum eksekusi. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-135",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pernyataan manakah yang paling tepat menganalogikan hubungan pada kalimat: \"Kompas membantu nakhoda menentukan arah pelayaran di laut lepas.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Stetoskop membantu dokter mendengarkan detak jantung pasien.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Helm membantu pengendara mempercepat laju motor.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Peta membantu pelukis mencampur warna cat air.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Tinta membantu pembaca memahami isi surat kabar.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Kertas membantu penulis menyimpan buku di lemari.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan alat bantu utama — profesi — fungsi spesifiknya. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-136",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pernyataan manakah yang paling tepat menganalogikan hubungan pada kalimat: \"Kekeringan panjang menyebabkan hasil panen padi menurun drastis.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kemacetan parah mengakibatkan waktu tempuh perjalanan melonjak tajam.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Libur panjang menurunkan jumlah wisatawan di pantai.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Olahraga teratur memicu kelelahan kronis berkepanjangan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Listrik padam membuat lampu jalan menyala terang.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hujan deras menyuburkan batu kerikil di sungai.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan sebab negatif ekstrem terhadap dampak langsung. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-137",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Pernyataan manakah yang paling tepat menganalogikan hubungan pada kalimat: \"Katalog memuat daftar koleksi buku yang tersimpan di perpustakaan.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kuitansi mencatat jumlah pelanggan yang datang ke toko.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Ijazah berisi jadwal pelajaran siswa setiap semester.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Kalender menampilkan nama kota di seluruh dunia.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Kamus menyimpan riwayat hidup pengarang terkenal.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Menu menyajikan daftar hidangan yang tersedia di restoran.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan daftar referensi terstruktur — objek — lokasi. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-138",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "Pernyataan manakah yang paling tepat menganalogikan hubungan pada kalimat: \"Vaksinasi diberikan untuk mencegah penularan penyakit menular.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pagar besi dipasang untuk memperluas halaman rumah.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Enkripsi diterapkan untuk mencegah kebocoran data sensitif.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Obat bius diberikan agar pasien cepat sembuh total.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Asuransi dibeli untuk menghentikan terjadinya bencana alam.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Alarm kebakaran dibunyikan agar api segera membesar.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan tindakan preventif terhadap risiko yang dicegah. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-139",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pernyataan manakah yang paling tepat menganalogikan hubungan pada kalimat: \"Akar menyerap unsur hara dari tanah untuk pertumbuhan pohon.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Kabel menghasilkan arus listrik dari udara bebas.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Jendela menyaring suara bising menjadi gelombang radio.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Daun menyimpan air hujan di bawah permukaan tanah.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Baterai membakar bahan bakar untuk memutar roda.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Panel surya menyerap energi cahaya untuk menghasilkan listrik.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan komponen penyerap — sumber input — tujuan fungsional. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-140",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pernyataan manakah yang paling tepat menganalogikan hubungan pada kalimat: \"Editor menyunting naskah sebelum buku dicetak oleh penerbit.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pembaca membeli buku setelah dicetak oleh penerbit.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pelanggan memesan makanan sebelum koki membeli bahan.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sopir mengisi bensin setelah kendaraan tiba di tujuan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Penonton bertepuk tangan setelah film selesai diputar.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Auditor memeriksa laporan keuangan sebelum dipublikasikan perusahaan.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan pemeriksa kualitas — objek — tahap sebelum rilis. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-141",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Pernyataan manakah yang paling tepat menganalogikan hubungan pada kalimat: \"Bait tersusun atas beberapa baris yang membentuk sebuah puisi.\"",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Judul tersusun atas beberapa daftar isi yang membentuk laporan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Paragraf tersusun atas beberapa kalimat yang membentuk sebuah artikel.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Bab tersusun atas beberapa sampul yang membentuk novel.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Tanda baca tersusun atas beberapa koma yang membentuk kamus.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Huruf tersusun atas beberapa kata yang membentuk buku.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kunci hubungan pada kalimat acuan adalah hubungan hierarki bagian menengah — unsur penyusun — karya utuh. Hanya opsi kunci yang mempertahankan pola relasi dan arah sebab-akibat/fungsi yang sama persis.",
+    "quickTip": "Ubah kalimat soal menjadi rumus relasi singkat (misal: A mencegah B), lalu uji satu per satu ke opsi.",
+    "reference": "Kisi-kisi TIU Verbal Analogi Kalimat PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-142",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai Kementerian Keuangan yang lolos seleksi administrasi wajib mengikuti tes CAT. Sebagian peserta dari Bandung tidak mengikuti tes CAT. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Semua peserta dari Bandung tidak lolos seleksi administrasi Kementerian Keuangan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Sebagian pegawai Kementerian Keuangan berasal dari Bandung.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Semua yang mengikuti tes CAT adalah peserta dari Bandung.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Tidak ada peserta dari Bandung yang lolos seleksi administrasi.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian peserta dari Bandung tidak lolos seleksi administrasi Kementerian Keuangan.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan modus tollens ($p \\to q$ dan $\\exists \\neg q \\implies \\exists \\neg p$). Karena ada sebagian peserta yang tidak mengikuti tes CAT, maka sebagian tersebut pasti tidak lolos seleksi administrasi.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-143",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran Kementerian Keuangan disetujui bulan ini, maka sistem layanan digital diluncurkan tahun ini. Jika sistem layanan digital diluncurkan tahun ini, maka antrean loket berkurang. Ternyata antrean loket tidak berkurang. Kesimpulan yang sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Anggaran Kementerian Keuangan tidak disetujui bulan ini.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Jika antrean berkurang, anggaran pasti disetujui.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Anggaran Kementerian Keuangan disetujui bulan depan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sistem layanan digital tetap diluncurkan tahun ini.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian antrean loket berkurang tahun depan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Rantai silogisme $p \\to q$ dan $q \\to r$ menghasilkan $p \\to r$. Karena $\\neg r$ terjadi, dengan modus tollens disimpulkan $\\neg p$ (anggaran tidak disetujui bulan ini).",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-144",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua analis kebijakan di Kementerian Keuangan menguasai analisis data. Sebagian pegawai yang menguasai analisis data ditempatkan di Bandung. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Semua pegawai di Bandung adalah analis kebijakan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Semua analis kebijakan di Kementerian Keuangan ditempatkan di Bandung.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Tidak ada analis kebijakan yang ditempatkan di Bandung.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian analis kebijakan di Kementerian Keuangan pasti ditempatkan di Bandung.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian pegawai yang ditempatkan di Bandung menguasai analisis data.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari premis kedua (Sebagian A adalah B), konversi sahnya adalah Sebagian B adalah A. Tidak dapat dipastikan apakah irisan tersebut termasuk analis kebijakan atau bukan.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-145",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak benar bahwa pelamar Kementerian Keuangan wajib melampirkan sertifikat TOEFL dan surat keterangan sehat khusus. Pernyataan yang ekuivalen secara logika adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pelamar Kementerian Keuangan tidak wajib melampirkan sertifikat TOEFL dan tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pelamar Kementerian Keuangan wajib melampirkan salah satu saja tanpa pengecualian.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Jika melampirkan TOEFL maka wajib melampirkan surat sehat khusus.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Semua pelamar Kementerian Keuangan dilarang melampirkan sertifikat TOEFL.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Pelamar Kementerian Keuangan tidak wajib melampirkan sertifikat TOEFL atau tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Hukum De Morgan, negasi dari konjungsi $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ (kata hubung 'dan' berubah menjadi 'atau').",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-146",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai Badan Pusat Statistik yang lolos seleksi administrasi wajib mengikuti tes CAT. Sebagian peserta dari Surabaya tidak mengikuti tes CAT. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Semua yang mengikuti tes CAT adalah peserta dari Surabaya.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Sebagian pegawai Badan Pusat Statistik berasal dari Surabaya.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Tidak ada peserta dari Surabaya yang lolos seleksi administrasi.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Semua peserta dari Surabaya tidak lolos seleksi administrasi Badan Pusat Statistik.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian peserta dari Surabaya tidak lolos seleksi administrasi Badan Pusat Statistik.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan modus tollens ($p \\to q$ dan $\\exists \\neg q \\implies \\exists \\neg p$). Karena ada sebagian peserta yang tidak mengikuti tes CAT, maka sebagian tersebut pasti tidak lolos seleksi administrasi.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-147",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran Badan Pusat Statistik disetujui bulan ini, maka sistem layanan digital diluncurkan tahun ini. Jika sistem layanan digital diluncurkan tahun ini, maka antrean loket berkurang. Ternyata antrean loket tidak berkurang. Kesimpulan yang sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Anggaran Badan Pusat Statistik tidak disetujui bulan ini.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Sebagian antrean loket berkurang tahun depan.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Jika antrean berkurang, anggaran pasti disetujui.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Anggaran Badan Pusat Statistik disetujui bulan depan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sistem layanan digital tetap diluncurkan tahun ini.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Rantai silogisme $p \\to q$ dan $q \\to r$ menghasilkan $p \\to r$. Karena $\\neg r$ terjadi, dengan modus tollens disimpulkan $\\neg p$ (anggaran tidak disetujui bulan ini).",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-148",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua analis kebijakan di Badan Pusat Statistik menguasai analisis data. Sebagian pegawai yang menguasai analisis data ditempatkan di Surabaya. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tidak ada analis kebijakan yang ditempatkan di Surabaya.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Sebagian pegawai yang ditempatkan di Surabaya menguasai analisis data.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Semua analis kebijakan di Badan Pusat Statistik ditempatkan di Surabaya.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Semua pegawai di Surabaya adalah analis kebijakan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian analis kebijakan di Badan Pusat Statistik pasti ditempatkan di Surabaya.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari premis kedua (Sebagian A adalah B), konversi sahnya adalah Sebagian B adalah A. Tidak dapat dipastikan apakah irisan tersebut termasuk analis kebijakan atau bukan.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-149",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak benar bahwa pelamar Badan Pusat Statistik wajib melampirkan sertifikat TOEFL dan surat keterangan sehat khusus. Pernyataan yang ekuivalen secara logika adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Jika melampirkan TOEFL maka wajib melampirkan surat sehat khusus.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pelamar Badan Pusat Statistik tidak wajib melampirkan sertifikat TOEFL dan tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Pelamar Badan Pusat Statistik wajib melampirkan salah satu saja tanpa pengecualian.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Pelamar Badan Pusat Statistik tidak wajib melampirkan sertifikat TOEFL atau tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Semua pelamar Badan Pusat Statistik dilarang melampirkan sertifikat TOEFL.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Hukum De Morgan, negasi dari konjungsi $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ (kata hubung 'dan' berubah menjadi 'atau').",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-150",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai Kementerian Kesehatan yang lolos seleksi administrasi wajib mengikuti tes CAT. Sebagian peserta dari Semarang tidak mengikuti tes CAT. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Semua yang mengikuti tes CAT adalah peserta dari Semarang.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Semua peserta dari Semarang tidak lolos seleksi administrasi Kementerian Kesehatan.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sebagian peserta dari Semarang tidak lolos seleksi administrasi Kementerian Kesehatan.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian pegawai Kementerian Kesehatan berasal dari Semarang.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Tidak ada peserta dari Semarang yang lolos seleksi administrasi.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan modus tollens ($p \\to q$ dan $\\exists \\neg q \\implies \\exists \\neg p$). Karena ada sebagian peserta yang tidak mengikuti tes CAT, maka sebagian tersebut pasti tidak lolos seleksi administrasi.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-151",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran Kementerian Kesehatan disetujui bulan ini, maka sistem layanan digital diluncurkan tahun ini. Jika sistem layanan digital diluncurkan tahun ini, maka antrean loket berkurang. Ternyata antrean loket tidak berkurang. Kesimpulan yang sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Anggaran Kementerian Kesehatan tidak disetujui bulan ini.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Jika antrean berkurang, anggaran pasti disetujui.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sebagian antrean loket berkurang tahun depan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sistem layanan digital tetap diluncurkan tahun ini.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Anggaran Kementerian Kesehatan disetujui bulan depan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Rantai silogisme $p \\to q$ dan $q \\to r$ menghasilkan $p \\to r$. Karena $\\neg r$ terjadi, dengan modus tollens disimpulkan $\\neg p$ (anggaran tidak disetujui bulan ini).",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-152",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua analis kebijakan di Kementerian Kesehatan menguasai analisis data. Sebagian pegawai yang menguasai analisis data ditempatkan di Semarang. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tidak ada analis kebijakan yang ditempatkan di Semarang.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Semua analis kebijakan di Kementerian Kesehatan ditempatkan di Semarang.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sebagian pegawai yang ditempatkan di Semarang menguasai analisis data.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian analis kebijakan di Kementerian Kesehatan pasti ditempatkan di Semarang.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Semua pegawai di Semarang adalah analis kebijakan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari premis kedua (Sebagian A adalah B), konversi sahnya adalah Sebagian B adalah A. Tidak dapat dipastikan apakah irisan tersebut termasuk analis kebijakan atau bukan.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-153",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak benar bahwa pelamar Kementerian Kesehatan wajib melampirkan sertifikat TOEFL dan surat keterangan sehat khusus. Pernyataan yang ekuivalen secara logika adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pelamar Kementerian Kesehatan wajib melampirkan salah satu saja tanpa pengecualian.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pelamar Kementerian Kesehatan tidak wajib melampirkan sertifikat TOEFL atau tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Jika melampirkan TOEFL maka wajib melampirkan surat sehat khusus.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Pelamar Kementerian Kesehatan tidak wajib melampirkan sertifikat TOEFL dan tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Semua pelamar Kementerian Kesehatan dilarang melampirkan sertifikat TOEFL.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Hukum De Morgan, negasi dari konjungsi $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ (kata hubung 'dan' berubah menjadi 'atau').",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-154",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai Kementerian Kehutanan yang lolos seleksi administrasi wajib mengikuti tes CAT. Sebagian peserta dari Medan tidak mengikuti tes CAT. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tidak ada peserta dari Medan yang lolos seleksi administrasi.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Sebagian peserta dari Medan tidak lolos seleksi administrasi Kementerian Kehutanan.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Semua yang mengikuti tes CAT adalah peserta dari Medan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Semua peserta dari Medan tidak lolos seleksi administrasi Kementerian Kehutanan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian pegawai Kementerian Kehutanan berasal dari Medan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan modus tollens ($p \\to q$ dan $\\exists \\neg q \\implies \\exists \\neg p$). Karena ada sebagian peserta yang tidak mengikuti tes CAT, maka sebagian tersebut pasti tidak lolos seleksi administrasi.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-155",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran Kementerian Kehutanan disetujui bulan ini, maka sistem layanan digital diluncurkan tahun ini. Jika sistem layanan digital diluncurkan tahun ini, maka antrean loket berkurang. Ternyata antrean loket tidak berkurang. Kesimpulan yang sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sebagian antrean loket berkurang tahun depan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Jika antrean berkurang, anggaran pasti disetujui.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Anggaran Kementerian Kehutanan disetujui bulan depan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sistem layanan digital tetap diluncurkan tahun ini.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Anggaran Kementerian Kehutanan tidak disetujui bulan ini.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Rantai silogisme $p \\to q$ dan $q \\to r$ menghasilkan $p \\to r$. Karena $\\neg r$ terjadi, dengan modus tollens disimpulkan $\\neg p$ (anggaran tidak disetujui bulan ini).",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-156",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua analis kebijakan di Kementerian Kehutanan menguasai analisis data. Sebagian pegawai yang menguasai analisis data ditempatkan di Medan. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tidak ada analis kebijakan yang ditempatkan di Medan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Sebagian analis kebijakan di Kementerian Kehutanan pasti ditempatkan di Medan.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Semua analis kebijakan di Kementerian Kehutanan ditempatkan di Medan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian pegawai yang ditempatkan di Medan menguasai analisis data.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Semua pegawai di Medan adalah analis kebijakan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari premis kedua (Sebagian A adalah B), konversi sahnya adalah Sebagian B adalah A. Tidak dapat dipastikan apakah irisan tersebut termasuk analis kebijakan atau bukan.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-157",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak benar bahwa pelamar Kementerian Kehutanan wajib melampirkan sertifikat TOEFL dan surat keterangan sehat khusus. Pernyataan yang ekuivalen secara logika adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pelamar Kementerian Kehutanan tidak wajib melampirkan sertifikat TOEFL atau tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Semua pelamar Kementerian Kehutanan dilarang melampirkan sertifikat TOEFL.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Pelamar Kementerian Kehutanan tidak wajib melampirkan sertifikat TOEFL dan tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Jika melampirkan TOEFL maka wajib melampirkan surat sehat khusus.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Pelamar Kementerian Kehutanan wajib melampirkan salah satu saja tanpa pengecualian.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Hukum De Morgan, negasi dari konjungsi $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ (kata hubung 'dan' berubah menjadi 'atau').",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-158",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai BPKP yang lolos seleksi administrasi wajib mengikuti tes CAT. Sebagian peserta dari Makassar tidak mengikuti tes CAT. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tidak ada peserta dari Makassar yang lolos seleksi administrasi.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Semua yang mengikuti tes CAT adalah peserta dari Makassar.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sebagian peserta dari Makassar tidak lolos seleksi administrasi BPKP.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Semua peserta dari Makassar tidak lolos seleksi administrasi BPKP.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian pegawai BPKP berasal dari Makassar.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan modus tollens ($p \\to q$ dan $\\exists \\neg q \\implies \\exists \\neg p$). Karena ada sebagian peserta yang tidak mengikuti tes CAT, maka sebagian tersebut pasti tidak lolos seleksi administrasi.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-159",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran BPKP disetujui bulan ini, maka sistem layanan digital diluncurkan tahun ini. Jika sistem layanan digital diluncurkan tahun ini, maka antrean loket berkurang. Ternyata antrean loket tidak berkurang. Kesimpulan yang sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Jika antrean berkurang, anggaran pasti disetujui.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Anggaran BPKP tidak disetujui bulan ini.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Sistem layanan digital tetap diluncurkan tahun ini.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian antrean loket berkurang tahun depan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Anggaran BPKP disetujui bulan depan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Rantai silogisme $p \\to q$ dan $q \\to r$ menghasilkan $p \\to r$. Karena $\\neg r$ terjadi, dengan modus tollens disimpulkan $\\neg p$ (anggaran tidak disetujui bulan ini).",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-160",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua analis kebijakan di BPKP menguasai analisis data. Sebagian pegawai yang menguasai analisis data ditempatkan di Makassar. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sebagian analis kebijakan di BPKP pasti ditempatkan di Makassar.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Sebagian pegawai yang ditempatkan di Makassar menguasai analisis data.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Tidak ada analis kebijakan yang ditempatkan di Makassar.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Semua analis kebijakan di BPKP ditempatkan di Makassar.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Semua pegawai di Makassar adalah analis kebijakan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari premis kedua (Sebagian A adalah B), konversi sahnya adalah Sebagian B adalah A. Tidak dapat dipastikan apakah irisan tersebut termasuk analis kebijakan atau bukan.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-161",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak benar bahwa pelamar BPKP wajib melampirkan sertifikat TOEFL dan surat keterangan sehat khusus. Pernyataan yang ekuivalen secara logika adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pelamar BPKP tidak wajib melampirkan sertifikat TOEFL dan tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Jika melampirkan TOEFL maka wajib melampirkan surat sehat khusus.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Pelamar BPKP tidak wajib melampirkan sertifikat TOEFL atau tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Pelamar BPKP wajib melampirkan salah satu saja tanpa pengecualian.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Semua pelamar BPKP dilarang melampirkan sertifikat TOEFL.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Hukum De Morgan, negasi dari konjungsi $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ (kata hubung 'dan' berubah menjadi 'atau').",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-162",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai Kementerian Hukum yang lolos seleksi administrasi wajib mengikuti tes CAT. Sebagian peserta dari Yogyakarta tidak mengikuti tes CAT. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sebagian pegawai Kementerian Hukum berasal dari Yogyakarta.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Semua peserta dari Yogyakarta tidak lolos seleksi administrasi Kementerian Hukum.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Tidak ada peserta dari Yogyakarta yang lolos seleksi administrasi.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian peserta dari Yogyakarta tidak lolos seleksi administrasi Kementerian Hukum.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Semua yang mengikuti tes CAT adalah peserta dari Yogyakarta.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan modus tollens ($p \\to q$ dan $\\exists \\neg q \\implies \\exists \\neg p$). Karena ada sebagian peserta yang tidak mengikuti tes CAT, maka sebagian tersebut pasti tidak lolos seleksi administrasi.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-163",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran Kementerian Hukum disetujui bulan ini, maka sistem layanan digital diluncurkan tahun ini. Jika sistem layanan digital diluncurkan tahun ini, maka antrean loket berkurang. Ternyata antrean loket tidak berkurang. Kesimpulan yang sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sistem layanan digital tetap diluncurkan tahun ini.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Anggaran Kementerian Hukum tidak disetujui bulan ini.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Anggaran Kementerian Hukum disetujui bulan depan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Jika antrean berkurang, anggaran pasti disetujui.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian antrean loket berkurang tahun depan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Rantai silogisme $p \\to q$ dan $q \\to r$ menghasilkan $p \\to r$. Karena $\\neg r$ terjadi, dengan modus tollens disimpulkan $\\neg p$ (anggaran tidak disetujui bulan ini).",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-164",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua analis kebijakan di Kementerian Hukum menguasai analisis data. Sebagian pegawai yang menguasai analisis data ditempatkan di Yogyakarta. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sebagian pegawai yang ditempatkan di Yogyakarta menguasai analisis data.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Tidak ada analis kebijakan yang ditempatkan di Yogyakarta.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Semua pegawai di Yogyakarta adalah analis kebijakan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian analis kebijakan di Kementerian Hukum pasti ditempatkan di Yogyakarta.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Semua analis kebijakan di Kementerian Hukum ditempatkan di Yogyakarta.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari premis kedua (Sebagian A adalah B), konversi sahnya adalah Sebagian B adalah A. Tidak dapat dipastikan apakah irisan tersebut termasuk analis kebijakan atau bukan.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-165",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak benar bahwa pelamar Kementerian Hukum wajib melampirkan sertifikat TOEFL dan surat keterangan sehat khusus. Pernyataan yang ekuivalen secara logika adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pelamar Kementerian Hukum wajib melampirkan salah satu saja tanpa pengecualian.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Semua pelamar Kementerian Hukum dilarang melampirkan sertifikat TOEFL.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Jika melampirkan TOEFL maka wajib melampirkan surat sehat khusus.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Pelamar Kementerian Hukum tidak wajib melampirkan sertifikat TOEFL atau tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Pelamar Kementerian Hukum tidak wajib melampirkan sertifikat TOEFL dan tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Hukum De Morgan, negasi dari konjungsi $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ (kata hubung 'dan' berubah menjadi 'atau').",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-166",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai Badan Gizi Nasional yang lolos seleksi administrasi wajib mengikuti tes CAT. Sebagian peserta dari Palembang tidak mengikuti tes CAT. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tidak ada peserta dari Palembang yang lolos seleksi administrasi.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Sebagian pegawai Badan Gizi Nasional berasal dari Palembang.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Semua yang mengikuti tes CAT adalah peserta dari Palembang.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian peserta dari Palembang tidak lolos seleksi administrasi Badan Gizi Nasional.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Semua peserta dari Palembang tidak lolos seleksi administrasi Badan Gizi Nasional.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan modus tollens ($p \\to q$ dan $\\exists \\neg q \\implies \\exists \\neg p$). Karena ada sebagian peserta yang tidak mengikuti tes CAT, maka sebagian tersebut pasti tidak lolos seleksi administrasi.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-167",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran Badan Gizi Nasional disetujui bulan ini, maka sistem layanan digital diluncurkan tahun ini. Jika sistem layanan digital diluncurkan tahun ini, maka antrean loket berkurang. Ternyata antrean loket tidak berkurang. Kesimpulan yang sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sistem layanan digital tetap diluncurkan tahun ini.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Anggaran Badan Gizi Nasional tidak disetujui bulan ini.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Jika antrean berkurang, anggaran pasti disetujui.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Anggaran Badan Gizi Nasional disetujui bulan depan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian antrean loket berkurang tahun depan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Rantai silogisme $p \\to q$ dan $q \\to r$ menghasilkan $p \\to r$. Karena $\\neg r$ terjadi, dengan modus tollens disimpulkan $\\neg p$ (anggaran tidak disetujui bulan ini).",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-168",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua analis kebijakan di Badan Gizi Nasional menguasai analisis data. Sebagian pegawai yang menguasai analisis data ditempatkan di Palembang. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sebagian pegawai yang ditempatkan di Palembang menguasai analisis data.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Semua pegawai di Palembang adalah analis kebijakan.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Semua analis kebijakan di Badan Gizi Nasional ditempatkan di Palembang.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Tidak ada analis kebijakan yang ditempatkan di Palembang.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sebagian analis kebijakan di Badan Gizi Nasional pasti ditempatkan di Palembang.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari premis kedua (Sebagian A adalah B), konversi sahnya adalah Sebagian B adalah A. Tidak dapat dipastikan apakah irisan tersebut termasuk analis kebijakan atau bukan.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-169",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak benar bahwa pelamar Badan Gizi Nasional wajib melampirkan sertifikat TOEFL dan surat keterangan sehat khusus. Pernyataan yang ekuivalen secara logika adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pelamar Badan Gizi Nasional tidak wajib melampirkan sertifikat TOEFL atau tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Pelamar Badan Gizi Nasional tidak wajib melampirkan sertifikat TOEFL dan tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Semua pelamar Badan Gizi Nasional dilarang melampirkan sertifikat TOEFL.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Jika melampirkan TOEFL maka wajib melampirkan surat sehat khusus.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Pelamar Badan Gizi Nasional wajib melampirkan salah satu saja tanpa pengecualian.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Hukum De Morgan, negasi dari konjungsi $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ (kata hubung 'dan' berubah menjadi 'atau').",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-170",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "EASY",
+    "stem": "Semua pegawai Kemdiktisaintek yang lolos seleksi administrasi wajib mengikuti tes CAT. Sebagian peserta dari Denpasar tidak mengikuti tes CAT. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Semua peserta dari Denpasar tidak lolos seleksi administrasi Kemdiktisaintek.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Tidak ada peserta dari Denpasar yang lolos seleksi administrasi.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sebagian peserta dari Denpasar tidak lolos seleksi administrasi Kemdiktisaintek.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian pegawai Kemdiktisaintek berasal dari Denpasar.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Semua yang mengikuti tes CAT adalah peserta dari Denpasar.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan modus tollens ($p \\to q$ dan $\\exists \\neg q \\implies \\exists \\neg p$). Karena ada sebagian peserta yang tidak mengikuti tes CAT, maka sebagian tersebut pasti tidak lolos seleksi administrasi.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-171",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Jika anggaran Kemdiktisaintek disetujui bulan ini, maka sistem layanan digital diluncurkan tahun ini. Jika sistem layanan digital diluncurkan tahun ini, maka antrean loket berkurang. Ternyata antrean loket tidak berkurang. Kesimpulan yang sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sebagian antrean loket berkurang tahun depan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Anggaran Kemdiktisaintek tidak disetujui bulan ini.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Anggaran Kemdiktisaintek disetujui bulan depan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sistem layanan digital tetap diluncurkan tahun ini.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Jika antrean berkurang, anggaran pasti disetujui.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Rantai silogisme $p \\to q$ dan $q \\to r$ menghasilkan $p \\to r$. Karena $\\neg r$ terjadi, dengan modus tollens disimpulkan $\\neg p$ (anggaran tidak disetujui bulan ini).",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-172",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua analis kebijakan di Kemdiktisaintek menguasai analisis data. Sebagian pegawai yang menguasai analisis data ditempatkan di Denpasar. Kesimpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sebagian analis kebijakan di Kemdiktisaintek pasti ditempatkan di Denpasar.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Semua analis kebijakan di Kemdiktisaintek ditempatkan di Denpasar.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Semua pegawai di Denpasar adalah analis kebijakan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sebagian pegawai yang ditempatkan di Denpasar menguasai analisis data.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Tidak ada analis kebijakan yang ditempatkan di Denpasar.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari premis kedua (Sebagian A adalah B), konversi sahnya adalah Sebagian B adalah A. Tidak dapat dipastikan apakah irisan tersebut termasuk analis kebijakan atau bukan.",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-173",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Tidak benar bahwa pelamar Kemdiktisaintek wajib melampirkan sertifikat TOEFL dan surat keterangan sehat khusus. Pernyataan yang ekuivalen secara logika adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Semua pelamar Kemdiktisaintek dilarang melampirkan sertifikat TOEFL.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pelamar Kemdiktisaintek wajib melampirkan salah satu saja tanpa pengecualian.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Pelamar Kemdiktisaintek tidak wajib melampirkan sertifikat TOEFL dan tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Pelamar Kemdiktisaintek tidak wajib melampirkan sertifikat TOEFL atau tidak wajib melampirkan surat keterangan sehat khusus.",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Jika melampirkan TOEFL maka wajib melampirkan surat sehat khusus.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Hukum De Morgan, negasi dari konjungsi $\\neg(p \\land q) \\equiv \\neg p \\lor \\neg q$ (kata hubung 'dan' berubah menjadi 'atau').",
+    "quickTip": "Ingat: 'Semua' + 'Sebagian' tidak boleh menghasilkan simpulan 'Semua'; negasi 'dan' menjadi 'atau'.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-174",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima peserta seleksi (Andi, Budi, Citra, Dina, dan Eka) mendapat giliran wawancara berurutan nomor 1 sampai 5 dengan aturan: (1) Andi tepat setelah Dina; (2) Citra berada tepat di tengah (nomor 3); (3) Budi mendapat giliran paling akhir; (4) Eka tampil setelah Citra. Siapakah yang mendapat giliran nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Budi",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Eka",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Andi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Citra",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Dina",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Susun slot 1–5: nomor 3 = Citra, nomor 5 = Budi. Karena Eka setelah Citra dan slot 5 sudah diisi Budi, maka nomor 4 = Eka. Sisa slot 1–2 diisi Dina lalu Andi. Urutan lengkap: Dina, Andi, Citra, Eka, Budi.",
+    "quickTip": "Isi dulu posisi pasti (tengah dan akhir), lalu tempatkan pasangan berurutan.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-175",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Dalam simulasi CAT SKD, skor lima peserta (Fajar, Gita, Hadi, Intan, Joko) berbeda semua: skor Fajar lebih tinggi dari Joko tetapi lebih rendah dari Hadi; skor Gita lebih tinggi dari Intan tetapi lebih rendah dari Joko. Siapakah yang menempati peringkat ke-3 tertinggi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Intan",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Fajar",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Hadi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Gita",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Joko",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gabungkan pertidaksamaan: $Hadi > Fajar > Joko$ dan $Joko > Gita > Intan$. Urutan lengkap dari tertinggi ke terendah adalah Hadi (1), Fajar (2), Joko (3), Gita (4), Intan (5).",
+    "quickTip": "Tulis rantai pertidaksamaan dari terbesar ke terkecil dalam satu baris lurus.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-176",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Lima pegawai (Kiki, Lutfi, Mira, Nando, Oki) duduk mengelilingi meja bundar menghadap ke tengah. Lutfi duduk tepat di sebelah kanan Kiki. Nando duduk tepat di antara Mira dan Oki. Jika Oki duduk tepat di sebelah kiri Kiki, siapakah yang duduk tepat di sebelah kanan Lutfi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Nando",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Mira",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Lutfi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Oki",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Kiki",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Jika kita urutkan berlawanan arah kiri-kanan menghadap tengah: kiri Kiki adalah Oki, kanan Kiki adalah Lutfi. Karena Nando di antara Mira dan Oki, posisi di samping Oki (menjauhi Kiki) adalah Nando, lalu di antara Nando dan Lutfi adalah Mira. Maka di sebelah kanan Lutfi duduk Mira.",
+    "quickTip": "Gambar lingkaran 5 titik cepat di kertas buram, kunci posisi 1 orang di bawah lalu isi kiri dan kanannya.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-177",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima peserta seleksi (Putri, Qori, Raka, Sinta, dan Tono) mendapat giliran wawancara berurutan nomor 1 sampai 5 dengan aturan: (1) Putri tepat setelah Sinta; (2) Raka berada tepat di tengah (nomor 3); (3) Qori mendapat giliran paling akhir; (4) Tono tampil setelah Raka. Siapakah yang mendapat giliran nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Qori",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Raka",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Putri",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Sinta",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Tono",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Susun slot 1–5: nomor 3 = Raka, nomor 5 = Qori. Karena Tono setelah Raka dan slot 5 sudah diisi Qori, maka nomor 4 = Tono. Sisa slot 1–2 diisi Sinta lalu Putri. Urutan lengkap: Sinta, Putri, Raka, Tono, Qori.",
+    "quickTip": "Isi dulu posisi pasti (tengah dan akhir), lalu tempatkan pasangan berurutan.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-178",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Dalam simulasi CAT SKD, skor lima peserta (Andi, Budi, Citra, Dina, Eka) berbeda semua: skor Andi lebih tinggi dari Eka tetapi lebih rendah dari Citra; skor Budi lebih tinggi dari Dina tetapi lebih rendah dari Eka. Siapakah yang menempati peringkat ke-3 tertinggi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Eka",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Citra",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Budi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Dina",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Andi",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gabungkan pertidaksamaan: $Citra > Andi > Eka$ dan $Eka > Budi > Dina$. Urutan lengkap dari tertinggi ke terendah adalah Citra (1), Andi (2), Eka (3), Budi (4), Dina (5).",
+    "quickTip": "Tulis rantai pertidaksamaan dari terbesar ke terkecil dalam satu baris lurus.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-179",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Lima pegawai (Fajar, Gita, Hadi, Intan, Joko) duduk mengelilingi meja bundar menghadap ke tengah. Gita duduk tepat di sebelah kanan Fajar. Intan duduk tepat di antara Hadi dan Joko. Jika Joko duduk tepat di sebelah kiri Fajar, siapakah yang duduk tepat di sebelah kanan Gita?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Fajar",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Hadi",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Intan",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Gita",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Joko",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Jika kita urutkan berlawanan arah kiri-kanan menghadap tengah: kiri Fajar adalah Joko, kanan Fajar adalah Gita. Karena Intan di antara Hadi dan Joko, posisi di samping Joko (menjauhi Fajar) adalah Intan, lalu di antara Intan dan Gita adalah Hadi. Maka di sebelah kanan Gita duduk Hadi.",
+    "quickTip": "Gambar lingkaran 5 titik cepat di kertas buram, kunci posisi 1 orang di bawah lalu isi kiri dan kanannya.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-180",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima peserta seleksi (Kiki, Lutfi, Mira, Nando, dan Oki) mendapat giliran wawancara berurutan nomor 1 sampai 5 dengan aturan: (1) Kiki tepat setelah Nando; (2) Mira berada tepat di tengah (nomor 3); (3) Lutfi mendapat giliran paling akhir; (4) Oki tampil setelah Mira. Siapakah yang mendapat giliran nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Mira",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Kiki",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Nando",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Oki",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Lutfi",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Susun slot 1–5: nomor 3 = Mira, nomor 5 = Lutfi. Karena Oki setelah Mira dan slot 5 sudah diisi Lutfi, maka nomor 4 = Oki. Sisa slot 1–2 diisi Nando lalu Kiki. Urutan lengkap: Nando, Kiki, Mira, Oki, Lutfi.",
+    "quickTip": "Isi dulu posisi pasti (tengah dan akhir), lalu tempatkan pasangan berurutan.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-181",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Dalam simulasi CAT SKD, skor lima peserta (Putri, Qori, Raka, Sinta, Tono) berbeda semua: skor Putri lebih tinggi dari Tono tetapi lebih rendah dari Raka; skor Qori lebih tinggi dari Sinta tetapi lebih rendah dari Tono. Siapakah yang menempati peringkat ke-3 tertinggi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tono",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Putri",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sinta",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Qori",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Raka",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gabungkan pertidaksamaan: $Raka > Putri > Tono$ dan $Tono > Qori > Sinta$. Urutan lengkap dari tertinggi ke terendah adalah Raka (1), Putri (2), Tono (3), Qori (4), Sinta (5).",
+    "quickTip": "Tulis rantai pertidaksamaan dari terbesar ke terkecil dalam satu baris lurus.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-182",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Lima pegawai (Andi, Budi, Citra, Dina, Eka) duduk mengelilingi meja bundar menghadap ke tengah. Budi duduk tepat di sebelah kanan Andi. Dina duduk tepat di antara Citra dan Eka. Jika Eka duduk tepat di sebelah kiri Andi, siapakah yang duduk tepat di sebelah kanan Budi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Citra",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Eka",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Andi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Budi",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Dina",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Jika kita urutkan berlawanan arah kiri-kanan menghadap tengah: kiri Andi adalah Eka, kanan Andi adalah Budi. Karena Dina di antara Citra dan Eka, posisi di samping Eka (menjauhi Andi) adalah Dina, lalu di antara Dina dan Budi adalah Citra. Maka di sebelah kanan Budi duduk Citra.",
+    "quickTip": "Gambar lingkaran 5 titik cepat di kertas buram, kunci posisi 1 orang di bawah lalu isi kiri dan kanannya.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-183",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima peserta seleksi (Fajar, Gita, Hadi, Intan, dan Joko) mendapat giliran wawancara berurutan nomor 1 sampai 5 dengan aturan: (1) Fajar tepat setelah Intan; (2) Hadi berada tepat di tengah (nomor 3); (3) Gita mendapat giliran paling akhir; (4) Joko tampil setelah Hadi. Siapakah yang mendapat giliran nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Intan",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Joko",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Hadi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Gita",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Fajar",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Susun slot 1–5: nomor 3 = Hadi, nomor 5 = Gita. Karena Joko setelah Hadi dan slot 5 sudah diisi Gita, maka nomor 4 = Joko. Sisa slot 1–2 diisi Intan lalu Fajar. Urutan lengkap: Intan, Fajar, Hadi, Joko, Gita.",
+    "quickTip": "Isi dulu posisi pasti (tengah dan akhir), lalu tempatkan pasangan berurutan.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-184",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Dalam simulasi CAT SKD, skor lima peserta (Kiki, Lutfi, Mira, Nando, Oki) berbeda semua: skor Kiki lebih tinggi dari Oki tetapi lebih rendah dari Mira; skor Lutfi lebih tinggi dari Nando tetapi lebih rendah dari Oki. Siapakah yang menempati peringkat ke-3 tertinggi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Nando",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Mira",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Kiki",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Oki",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Lutfi",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gabungkan pertidaksamaan: $Mira > Kiki > Oki$ dan $Oki > Lutfi > Nando$. Urutan lengkap dari tertinggi ke terendah adalah Mira (1), Kiki (2), Oki (3), Lutfi (4), Nando (5).",
+    "quickTip": "Tulis rantai pertidaksamaan dari terbesar ke terkecil dalam satu baris lurus.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-185",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Lima pegawai (Putri, Qori, Raka, Sinta, Tono) duduk mengelilingi meja bundar menghadap ke tengah. Qori duduk tepat di sebelah kanan Putri. Sinta duduk tepat di antara Raka dan Tono. Jika Tono duduk tepat di sebelah kiri Putri, siapakah yang duduk tepat di sebelah kanan Qori?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Putri",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Raka",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Sinta",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Tono",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Qori",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Jika kita urutkan berlawanan arah kiri-kanan menghadap tengah: kiri Putri adalah Tono, kanan Putri adalah Qori. Karena Sinta di antara Raka dan Tono, posisi di samping Tono (menjauhi Putri) adalah Sinta, lalu di antara Sinta dan Qori adalah Raka. Maka di sebelah kanan Qori duduk Raka.",
+    "quickTip": "Gambar lingkaran 5 titik cepat di kertas buram, kunci posisi 1 orang di bawah lalu isi kiri dan kanannya.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-186",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima peserta seleksi (Andi, Budi, Citra, Dina, dan Eka) mendapat giliran wawancara berurutan nomor 1 sampai 5 dengan aturan: (1) Andi tepat setelah Dina; (2) Citra berada tepat di tengah (nomor 3); (3) Budi mendapat giliran paling akhir; (4) Eka tampil setelah Citra. Siapakah yang mendapat giliran nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Eka",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Citra",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Budi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Dina",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Andi",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Susun slot 1–5: nomor 3 = Citra, nomor 5 = Budi. Karena Eka setelah Citra dan slot 5 sudah diisi Budi, maka nomor 4 = Eka. Sisa slot 1–2 diisi Dina lalu Andi. Urutan lengkap: Dina, Andi, Citra, Eka, Budi.",
+    "quickTip": "Isi dulu posisi pasti (tengah dan akhir), lalu tempatkan pasangan berurutan.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-187",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Dalam simulasi CAT SKD, skor lima peserta (Fajar, Gita, Hadi, Intan, Joko) berbeda semua: skor Fajar lebih tinggi dari Joko tetapi lebih rendah dari Hadi; skor Gita lebih tinggi dari Intan tetapi lebih rendah dari Joko. Siapakah yang menempati peringkat ke-3 tertinggi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Gita",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Fajar",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Hadi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Intan",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Joko",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gabungkan pertidaksamaan: $Hadi > Fajar > Joko$ dan $Joko > Gita > Intan$. Urutan lengkap dari tertinggi ke terendah adalah Hadi (1), Fajar (2), Joko (3), Gita (4), Intan (5).",
+    "quickTip": "Tulis rantai pertidaksamaan dari terbesar ke terkecil dalam satu baris lurus.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-188",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Lima pegawai (Kiki, Lutfi, Mira, Nando, Oki) duduk mengelilingi meja bundar menghadap ke tengah. Lutfi duduk tepat di sebelah kanan Kiki. Nando duduk tepat di antara Mira dan Oki. Jika Oki duduk tepat di sebelah kiri Kiki, siapakah yang duduk tepat di sebelah kanan Lutfi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Oki",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Kiki",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Nando",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Lutfi",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Mira",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Jika kita urutkan berlawanan arah kiri-kanan menghadap tengah: kiri Kiki adalah Oki, kanan Kiki adalah Lutfi. Karena Nando di antara Mira dan Oki, posisi di samping Oki (menjauhi Kiki) adalah Nando, lalu di antara Nando dan Lutfi adalah Mira. Maka di sebelah kanan Lutfi duduk Mira.",
+    "quickTip": "Gambar lingkaran 5 titik cepat di kertas buram, kunci posisi 1 orang di bawah lalu isi kiri dan kanannya.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-189",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima peserta seleksi (Putri, Qori, Raka, Sinta, dan Tono) mendapat giliran wawancara berurutan nomor 1 sampai 5 dengan aturan: (1) Putri tepat setelah Sinta; (2) Raka berada tepat di tengah (nomor 3); (3) Qori mendapat giliran paling akhir; (4) Tono tampil setelah Raka. Siapakah yang mendapat giliran nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Sinta",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Qori",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Putri",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Raka",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Tono",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Susun slot 1–5: nomor 3 = Raka, nomor 5 = Qori. Karena Tono setelah Raka dan slot 5 sudah diisi Qori, maka nomor 4 = Tono. Sisa slot 1–2 diisi Sinta lalu Putri. Urutan lengkap: Sinta, Putri, Raka, Tono, Qori.",
+    "quickTip": "Isi dulu posisi pasti (tengah dan akhir), lalu tempatkan pasangan berurutan.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-190",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Dalam simulasi CAT SKD, skor lima peserta (Andi, Budi, Citra, Dina, Eka) berbeda semua: skor Andi lebih tinggi dari Eka tetapi lebih rendah dari Citra; skor Budi lebih tinggi dari Dina tetapi lebih rendah dari Eka. Siapakah yang menempati peringkat ke-3 tertinggi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Andi",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Eka",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Citra",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Budi",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Dina",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gabungkan pertidaksamaan: $Citra > Andi > Eka$ dan $Eka > Budi > Dina$. Urutan lengkap dari tertinggi ke terendah adalah Citra (1), Andi (2), Eka (3), Budi (4), Dina (5).",
+    "quickTip": "Tulis rantai pertidaksamaan dari terbesar ke terkecil dalam satu baris lurus.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-191",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Lima pegawai (Fajar, Gita, Hadi, Intan, Joko) duduk mengelilingi meja bundar menghadap ke tengah. Gita duduk tepat di sebelah kanan Fajar. Intan duduk tepat di antara Hadi dan Joko. Jika Joko duduk tepat di sebelah kiri Fajar, siapakah yang duduk tepat di sebelah kanan Gita?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Fajar",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Hadi",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Joko",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Intan",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Gita",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Jika kita urutkan berlawanan arah kiri-kanan menghadap tengah: kiri Fajar adalah Joko, kanan Fajar adalah Gita. Karena Intan di antara Hadi dan Joko, posisi di samping Joko (menjauhi Fajar) adalah Intan, lalu di antara Intan dan Gita adalah Hadi. Maka di sebelah kanan Gita duduk Hadi.",
+    "quickTip": "Gambar lingkaran 5 titik cepat di kertas buram, kunci posisi 1 orang di bawah lalu isi kiri dan kanannya.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-192",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima peserta seleksi (Kiki, Lutfi, Mira, Nando, dan Oki) mendapat giliran wawancara berurutan nomor 1 sampai 5 dengan aturan: (1) Kiki tepat setelah Nando; (2) Mira berada tepat di tengah (nomor 3); (3) Lutfi mendapat giliran paling akhir; (4) Oki tampil setelah Mira. Siapakah yang mendapat giliran nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Lutfi",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Mira",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Kiki",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Oki",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Nando",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Susun slot 1–5: nomor 3 = Mira, nomor 5 = Lutfi. Karena Oki setelah Mira dan slot 5 sudah diisi Lutfi, maka nomor 4 = Oki. Sisa slot 1–2 diisi Nando lalu Kiki. Urutan lengkap: Nando, Kiki, Mira, Oki, Lutfi.",
+    "quickTip": "Isi dulu posisi pasti (tengah dan akhir), lalu tempatkan pasangan berurutan.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-193",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Dalam simulasi CAT SKD, skor lima peserta (Putri, Qori, Raka, Sinta, Tono) berbeda semua: skor Putri lebih tinggi dari Tono tetapi lebih rendah dari Raka; skor Qori lebih tinggi dari Sinta tetapi lebih rendah dari Tono. Siapakah yang menempati peringkat ke-3 tertinggi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Qori",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Putri",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Tono",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Sinta",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Raka",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gabungkan pertidaksamaan: $Raka > Putri > Tono$ dan $Tono > Qori > Sinta$. Urutan lengkap dari tertinggi ke terendah adalah Raka (1), Putri (2), Tono (3), Qori (4), Sinta (5).",
+    "quickTip": "Tulis rantai pertidaksamaan dari terbesar ke terkecil dalam satu baris lurus.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-194",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Lima pegawai (Andi, Budi, Citra, Dina, Eka) duduk mengelilingi meja bundar menghadap ke tengah. Budi duduk tepat di sebelah kanan Andi. Dina duduk tepat di antara Citra dan Eka. Jika Eka duduk tepat di sebelah kiri Andi, siapakah yang duduk tepat di sebelah kanan Budi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Budi",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Eka",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Citra",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Dina",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Andi",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Jika kita urutkan berlawanan arah kiri-kanan menghadap tengah: kiri Andi adalah Eka, kanan Andi adalah Budi. Karena Dina di antara Citra dan Eka, posisi di samping Eka (menjauhi Andi) adalah Dina, lalu di antara Dina dan Budi adalah Citra. Maka di sebelah kanan Budi duduk Citra.",
+    "quickTip": "Gambar lingkaran 5 titik cepat di kertas buram, kunci posisi 1 orang di bawah lalu isi kiri dan kanannya.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-195",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Lima peserta seleksi (Fajar, Gita, Hadi, Intan, dan Joko) mendapat giliran wawancara berurutan nomor 1 sampai 5 dengan aturan: (1) Fajar tepat setelah Intan; (2) Hadi berada tepat di tengah (nomor 3); (3) Gita mendapat giliran paling akhir; (4) Joko tampil setelah Hadi. Siapakah yang mendapat giliran nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Fajar",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Intan",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Hadi",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Joko",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Gita",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Susun slot 1–5: nomor 3 = Hadi, nomor 5 = Gita. Karena Joko setelah Hadi dan slot 5 sudah diisi Gita, maka nomor 4 = Joko. Sisa slot 1–2 diisi Intan lalu Fajar. Urutan lengkap: Intan, Fajar, Hadi, Joko, Gita.",
+    "quickTip": "Isi dulu posisi pasti (tengah dan akhir), lalu tempatkan pasangan berurutan.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-196",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Dalam simulasi CAT SKD, skor lima peserta (Kiki, Lutfi, Mira, Nando, Oki) berbeda semua: skor Kiki lebih tinggi dari Oki tetapi lebih rendah dari Mira; skor Lutfi lebih tinggi dari Nando tetapi lebih rendah dari Oki. Siapakah yang menempati peringkat ke-3 tertinggi?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Oki",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Nando",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Mira",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Lutfi",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Kiki",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gabungkan pertidaksamaan: $Mira > Kiki > Oki$ dan $Oki > Lutfi > Nando$. Urutan lengkap dari tertinggi ke terendah adalah Mira (1), Kiki (2), Oki (3), Lutfi (4), Nando (5).",
+    "quickTip": "Tulis rantai pertidaksamaan dari terbesar ke terkecil dalam satu baris lurus.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-197",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Lima pegawai (Putri, Qori, Raka, Sinta, Tono) duduk mengelilingi meja bundar menghadap ke tengah. Qori duduk tepat di sebelah kanan Putri. Sinta duduk tepat di antara Raka dan Tono. Jika Tono duduk tepat di sebelah kiri Putri, siapakah yang duduk tepat di sebelah kanan Qori?",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tono",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Raka",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Putri",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Qori",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Sinta",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Jika kita urutkan berlawanan arah kiri-kanan menghadap tengah: kiri Putri adalah Tono, kanan Putri adalah Qori. Karena Sinta di antara Raka dan Tono, posisi di samping Tono (menjauhi Putri) adalah Sinta, lalu di antara Sinta dan Qori adalah Raka. Maka di sebelah kanan Qori duduk Raka.",
+    "quickTip": "Gambar lingkaran 5 titik cepat di kertas buram, kunci posisi 1 orang di bawah lalu isi kiri dan kanannya.",
+    "reference": "Kisi-kisi TIU Verbal Analitis PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
   }
 ]

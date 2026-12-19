@@ -284,18 +284,27 @@ export function InteractiveDrill({
                 <QuestionContent text={current.stem} imageUrl={current.imageUrl} />
               </div>
 
-              <ul className="mt-4 space-y-2">
+              <ul
+                className={
+                  current.options.some((o) => Boolean(o.imageUrl))
+                    ? "mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5"
+                    : "mt-4 space-y-2"
+                }
+              >
                 {current.options.map((opt) => {
                   const isPicked = picked === opt.key;
                   const showResult = Boolean(picked);
                   const isBest = opt.score === 5;
+                  const isImgGrid = current.options.some((o) => Boolean(o.imageUrl));
                   return (
                     <li key={opt.key}>
                       <button
                         type="button"
                         disabled={showResult}
                         onClick={() => onPick(opt.key)}
-                        className={`flex w-full items-start justify-between gap-3 rounded-xl border p-3 text-left text-[13.5px] transition-all ${
+                        className={`flex h-full w-full rounded-xl border p-3 text-left text-[13.5px] transition-all ${
+                          isImgGrid ? "flex-col items-stretch gap-2" : "items-start justify-between gap-3"
+                        } ${
                           showResult && isBest
                             ? "border-emerald-400 bg-emerald-50/70"
                             : showResult && isPicked && !isBest
@@ -303,21 +312,39 @@ export function InteractiveDrill({
                               : "border-[#EDEDF0] bg-[#FAFAFB] hover:border-ink/30 hover:bg-white"
                         }`}
                       >
-                        <div className="flex items-start gap-2.5">
-                          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-white text-[12px] font-bold text-ink ring-1 ring-line">
-                            {opt.key}
-                          </span>
-                          <div>
-                            <QuestionContent text={opt.text} />
-                            {showResult && opt.rationale && (
-                              <p className="mt-1 text-[12px] text-muted">{opt.rationale}</p>
+                        {isImgGrid ? (
+                          <>
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-white text-[12px] font-bold text-ink ring-1 ring-line">
+                                {opt.key}
+                              </span>
+                              {showResult && (
+                                <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold tabular-nums ring-1 ring-line">
+                                  {isBest ? "Benar" : `Poin ${opt.score}`}
+                                </span>
+                              )}
+                            </div>
+                            <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact className="w-full" />
+                          </>
+                        ) : (
+                          <>
+                            <div className="flex items-start gap-2.5">
+                              <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-white text-[12px] font-bold text-ink ring-1 ring-line">
+                                {opt.key}
+                              </span>
+                              <div>
+                                <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact />
+                                {showResult && opt.rationale && (
+                                  <p className="mt-1 text-[12px] text-muted">{opt.rationale}</p>
+                                )}
+                              </div>
+                            </div>
+                            {showResult && (
+                              <span className="shrink-0 rounded bg-white px-2 py-0.5 text-[11px] font-bold tabular-nums ring-1 ring-line">
+                                Poin {opt.score}
+                              </span>
                             )}
-                          </div>
-                        </div>
-                        {showResult && (
-                          <span className="shrink-0 rounded bg-white px-2 py-0.5 text-[11px] font-bold tabular-nums ring-1 ring-line">
-                            Poin {opt.score}
-                          </span>
+                          </>
                         )}
                       </button>
                     </li>

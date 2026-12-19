@@ -86,6 +86,13 @@ export const SKD_COMPOSITION = {
   durationNetraMinutes: 130,
 } as const;
 
+export const SKB_COMPOSITION = {
+  totalQuestions: 100,
+  totalMaxScore: 500,
+  durationNormalMinutes: 90,
+  durationNetraMinutes: 120,
+} as const;
+
 /** Tambahan waktu disabilitas netra mengikuti rasio resmi 130/100 menit, juga untuk paket mini. */
 export function extendedDurationMinutes(minutes: number): number {
   return Math.round((minutes * SKD_COMPOSITION.durationNetraMinutes) / SKD_COMPOSITION.durationNormalMinutes);
@@ -114,6 +121,7 @@ export const SUBTOPICS_BY_CATEGORY: Record<QuestionCategory, string[]> = {
     "Anti-Radikalisme",
   ],
   SKB: [
+    "Penelaah Teknis Kebijakan & Administrasi Publik",
     "Hukum & Peraturan Perundang-undangan",
     "Keuangan Negara & APBN",
     "Statistika & Analisis Data",
@@ -122,6 +130,10 @@ export const SUBTOPICS_BY_CATEGORY: Record<QuestionCategory, string[]> = {
     "Keimigrasian & Pemasyarakatan",
     "Kesehatan Masyarakat",
     "Pendidikan & Pedagogik",
+    "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "Pertanian, Pangan & Penyuluhan",
+    "Kelautan, Perikanan & Pengawasan SDKP",
+    "Arsiparis, Pengadministrasi & Pranata Humas",
   ],
 };
 

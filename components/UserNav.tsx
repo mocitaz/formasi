@@ -40,7 +40,7 @@ function tierMeta(tier?: string) {
     case "ALL_ACCESS":
       return { label: "All-Access CASN", tone: "text-emerald-700", isPaid: true };
     case "SKD_INTENSIF":
-      return { label: "SKD Intensif", tone: "text-[#DC2626]", isPaid: true };
+      return { label: "CASN Pro", tone: "text-[#DC2626]", isPaid: true };
     case "ECERAN":
       return { label: "Tiket Nasional", tone: "text-sky-700", isPaid: true };
     default:

@@ -1,6 +1,96 @@
-import { SKD_COMPOSITION, type BankQuestion, type TryoutPackage } from "./taxonomy";
+import {
+  SKD_COMPOSITION,
+  SUBTOPICS_BY_CATEGORY,
+  type BankQuestion,
+  type Difficulty,
+  type QuestionCategory,
+  type TryoutPackage,
+} from "./taxonomy";
 
 const CATS = ["TWK", "TIU", "TKP"] as const;
+
+const CATEGORY_ORDER: Record<QuestionCategory, number> = {
+  TWK: 0,
+  TIU: 1,
+  TKP: 2,
+  SKB: 3,
+};
+
+const DIFFICULTY_ORDER: Record<Difficulty, number> = {
+  EASY: 0,
+  MEDIUM: 1,
+  HOTS: 2,
+};
+
+export type PackageSortMode = "bkn_progressive" | "bkn_subtopic" | "bkn_difficulty";
+
+function subtopicRank(q: BankQuestion): number {
+  const list = SUBTOPICS_BY_CATEGORY[q.category] ?? [];
+  const idx = list.indexOf(q.subTopic);
+  return idx >= 0 ? idx : 999;
+}
+
+/**
+ * Merapikan susunan ID soal dalam sebuah paket agar sesuai standar CAT BKN (TWK → TIU → TKP → SKB),
+ * bebas duplikat, dan otomatis membuang soal latihan publik (`practice: true`) agar kunci tidak bocor.
+ */
+export function sortPackageQuestionIds(
+  questionIds: string[],
+  byId: Map<string, BankQuestion>,
+  mode: PackageSortMode = "bkn_progressive",
+): { questionIds: string[]; removedPractice: number; removedMissing: number } {
+  const seen = new Set<string>();
+  const valid: BankQuestion[] = [];
+  let removedPractice = 0;
+  let removedMissing = 0;
+
+  for (const id of questionIds) {
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const q = byId.get(id);
+    if (!q) {
+      removedMissing += 1;
+      continue;
+    }
+    if (q.practice === true) {
+      removedPractice += 1;
+      continue;
+    }
+    valid.push(q);
+  }
+
+  valid.sort((a, b) => {
+    const catDiff = (CATEGORY_ORDER[a.category] ?? 9) - (CATEGORY_ORDER[b.category] ?? 9);
+    if (catDiff !== 0) return catDiff;
+
+    if (mode === "bkn_difficulty") {
+      const dDiff = (DIFFICULTY_ORDER[a.difficulty] ?? 1) - (DIFFICULTY_ORDER[b.difficulty] ?? 1);
+      if (dDiff !== 0) return dDiff;
+      const sDiff = subtopicRank(a) - subtopicRank(b);
+      if (sDiff !== 0) return sDiff;
+      return a.id.localeCompare(b.id);
+    }
+
+    if (mode === "bkn_subtopic") {
+      const sDiff = subtopicRank(a) - subtopicRank(b);
+      if (sDiff !== 0) return sDiff;
+      return a.id.localeCompare(b.id);
+    }
+
+    // Default "bkn_progressive": urut subtopik resmi (Verbal → Numerik → Figural untuk TIU), lalu Mudah → Sedang → HOTS
+    const sDiff = subtopicRank(a) - subtopicRank(b);
+    if (sDiff !== 0) return sDiff;
+    const dDiff = (DIFFICULTY_ORDER[a.difficulty] ?? 1) - (DIFFICULTY_ORDER[b.difficulty] ?? 1);
+    if (dDiff !== 0) return dDiff;
+    return a.id.localeCompare(b.id);
+  });
+
+  return {
+    questionIds: valid.map((q) => q.id),
+    removedPractice,
+    removedMissing,
+  };
+}
 
 /**
  * Rakit isi paket SKD 30 TWK + 35 TIU + 45 TKP dari soal tayang. Soal yang paling jarang dipakai paket lain didahulukan,
@@ -30,6 +120,8 @@ export function assembleSkd(questions: BankQuestion[], packages: TryoutPackage[]
     return { category, need, available: pool.length, unused: pool.filter((q) => used(q) === 0).length, ids: chosen.map((q) => q.id) };
   });
 
-  const questionIds = picks.flatMap((p) => p.ids);
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const rawIds = picks.flatMap((p) => p.ids);
+  const { questionIds } = sortPackageQuestionIds(rawIds, byId, "bkn_progressive");
   return { picks, questionIds, reused: questionIds.filter((id) => (usage.get(id) ?? 0) > 0).length };
 }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" width="620" height="160"><rect width="620" height="160" rx="16" fill="#FFFFFF"/><rect x="20" y="12" width="120" height="120" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/><g transform="translate(20,12)">
+    <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+    <path d="M 60 60 L 60.0 26.0 A 34 34 0 0 1 94.0 60.0 Z" fill="#0F172A" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="26" y1="60" x2="94" y2="60" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="60" y1="26" x2="60" y2="94" stroke="#94A3B8" stroke-width="1.2"/>
+    <circle cx="98" cy="98" r="7.5" fill="#0F172A" stroke="#0F172A" stroke-width="2.2"/>
+  </g><text x="80" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#475569">(1)</text><line x1="148" y1="72" x2="162" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/><polygon points="168,72 160,67 160,77" fill="#94A3B8"/><rect x="174" y="12" width="120" height="120" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/><g transform="translate(174,12)">
+    <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+    <path d="M 60 60 L 94.0 60.0 A 34 34 0 0 1 60.0 94.0 Z" fill="#0F172A" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="26" y1="60" x2="94" y2="60" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="60" y1="26" x2="60" y2="94" stroke="#94A3B8" stroke-width="1.2"/>
+    <circle cx="22" cy="98" r="7.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  </g><text x="234" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#475569">(2)</text><line x1="302" y1="72" x2="316" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/><polygon points="322,72 314,67 314,77" fill="#94A3B8"/><rect x="328" y="12" width="120" height="120" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/><g transform="translate(328,12)">
+    <circle cx="60" cy="60" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+    <path d="M 60 60 L 60.0 94.0 A 34 34 0 0 1 26.0 60.0 Z" fill="#0F172A" stroke="#0F172A" stroke-width="1.8"/>
+    <line x1="26" y1="60" x2="94" y2="60" stroke="#94A3B8" stroke-width="1.2"/>
+    <line x1="60" y1="26" x2="60" y2="94" stroke="#94A3B8" stroke-width="1.2"/>
+    <circle cx="22" cy="22" r="7.5" fill="#0F172A" stroke="#0F172A" stroke-width="2.2"/>
+  </g><text x="388" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#475569">(3)</text><line x1="456" y1="72" x2="470" y2="72" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/><polygon points="476,72 468,67 468,77" fill="#94A3B8"/><rect x="482" y="12" width="120" height="120" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="6 5"/><text x="542" y="84" text-anchor="middle" font-family="system-ui,sans-serif" font-size="34" font-weight="800" fill="#DC2626">?</text><text x="542" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#DC2626">(4)</text></svg>

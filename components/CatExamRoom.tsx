@@ -1401,11 +1401,74 @@ export function CatExamRoom({
                   <QuestionContent text={currentQ.stem} imageUrl={currentQ.imageUrl} />
                 </div>
 
-                <ul className="mt-6 space-y-2.5">
+                <ul
+                  className={
+                    currentQ.options.some((o) => Boolean(o.imageUrl))
+                      ? "mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5"
+                      : "mt-6 space-y-2.5"
+                  }
+                >
                   {currentQ.options.map((opt) => {
                     const picked = selectedOpt === opt.key;
                     const isCrossed = crossedOpts.includes(opt.key);
                     const studyOpt = isStudyRevealed ? studyData?.options.find((o) => o.key === opt.key) : null;
+                    const isImgGrid = currentQ.options.some((o) => Boolean(o.imageUrl));
+                    if (isImgGrid) {
+                      return (
+                        <li key={opt.key} className="group relative">
+                          <div
+                            className={`flex h-full flex-col rounded-2xl border p-2.5 transition-all ${
+                              picked
+                                ? "border-[#DC2626] bg-red-50/55 ring-2 ring-[#DC2626]/20"
+                                : "border-slate-200/85 bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
+                            }`}
+                          >
+                            <div className="mb-2 flex items-center justify-between">
+                              <span
+                                className={`inline-flex size-6 items-center justify-center rounded-lg text-[12px] font-bold transition-colors ${
+                                  picked
+                                    ? "bg-[#DC2626] text-white"
+                                    : "bg-[#F3F5F9] text-ink group-hover:bg-slate-200/80"
+                                }`}
+                              >
+                                {opt.key}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => toggleCross(currentQ.id, opt.key)}
+                                title={isCrossed ? "Batalkan coretan opsi" : "Coret opsi (eliminasi)"}
+                                aria-label={`Coret opsi ${opt.key}`}
+                                className={`inline-flex size-6 items-center justify-center rounded-md transition-all ${
+                                  isCrossed
+                                    ? "bg-slate-800 text-white"
+                                    : "text-slate-300 hover:bg-slate-100 hover:text-slate-700"
+                                }`}
+                              >
+                                <Strikethrough className="size-3" />
+                              </button>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => pickOption(opt.key)}
+                              onContextMenu={(e) => {
+                                e.preventDefault();
+                                toggleCross(currentQ.id, opt.key);
+                              }}
+                              className={`flex flex-1 flex-col items-center justify-center text-center ${
+                                isCrossed ? "opacity-35 grayscale" : ""
+                              }`}
+                            >
+                              <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact className="w-full" />
+                              {studyOpt && (
+                                <p className="mt-1.5 text-[11px] font-semibold text-emerald-700">
+                                  Poin {studyOpt.score}
+                                </p>
+                              )}
+                            </button>
+                          </div>
+                        </li>
+                      );
+                    }
                     return (
                       <li key={opt.key} className="group relative">
                         <div
@@ -1436,7 +1499,7 @@ export function CatExamRoom({
                               {opt.key}
                             </span>
                             <div className="min-w-0 flex-1 pt-0.5">
-                              <QuestionContent text={opt.text} imageUrl={opt.imageUrl} />
+                              <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact />
                               {studyOpt && (
                                 <p className="mt-1.5 text-[12px] font-semibold text-emerald-700">
                                   Poin {studyOpt.score} {studyOpt.rationale ? `— ${studyOpt.rationale}` : ""}

@@ -35,10 +35,10 @@ export const ORDER_TONE: Record<SandboxOrder["status"], Tone> = {
 
 export const ROLE_LABEL: Record<ManagedUser["role"], string> = { USER: "Peserta", EDITOR: "Editor", ADMIN: "Admin" };
 export const TIER_LABEL: Record<ManagedUser["activeTier"], string> = {
-  FREE: "Gratis",
-  ECERAN: "Tiket Tryout Nasional",
-  SKD_INTENSIF: "SKD Intensif",
-  ALL_ACCESS: "All-Access",
+  FREE: "Starter Gratis",
+  ECERAN: "CASN Basic",
+  SKD_INTENSIF: "CASN Pro",
+  ALL_ACCESS: "All-Access CASN",
 };
 export const JALUR_LABEL: Record<JalurKebutuhan, string> = {
   UMUM: "Umum",

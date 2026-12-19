@@ -149,14 +149,14 @@ const TIER_META: Record<SessionUser["activeTier"], { label: string; short: strin
     perks: ["Tryout SKD & SKB Diagnostik", "Latihan Harian & Buku Salah", "Pencarian Formasi & Statistik"],
   },
   ECERAN: {
-    label: "Tiket Tryout Nasional",
+    label: "CASN Basic",
     short: "Tiket Tryout",
     desc: "Akses 1× Tryout Nasional SKD dengan peringkat simulasi Tie-Breaker dan rapor skor PNG.",
     perks: ["1× Tryout Nasional Terjadwal", "Ranking Instansi Target", "Rapor Permanen & Kartu Skor PNG"],
   },
   SKD_INTENSIF: {
-    label: "SKD Intensif 2026",
-    short: "SKD Intensif",
+    label: "CASN Pro 2026",
+    short: "CASN Pro",
     desc: "Akses penuh seluruh paket Tryout SKD Full CAT, Radar Kelemahan, dan Prediktor Zona Aman 3×.",
     perks: ["Semua Paket SKD Full CAT", "Radar Kelemahan & Pace", "Prediktor Top 3× Kuota"],
   },
@@ -1387,7 +1387,7 @@ export function DashboardWorkspace({
                     >
                       <span className="min-w-0">
                         <span className="block text-[12px] font-semibold">Buka 8 Tryout Full CAT</span>
-                        <span className="block text-[10.5px] text-white/70">Upgrade ke SKD Intensif</span>
+                        <span className="block text-[10.5px] text-white/70">Upgrade ke CASN Pro</span>
                       </span>
                       <ArrowRight aria-hidden className="size-3.5 shrink-0 text-white/80" />
                     </button>

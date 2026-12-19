@@ -5478,5 +5478,4485 @@
     "quickTip": "Untuk soal berpapasan beda waktu berangkat: kurangi jarak awal dengan jarak tempuh kendaraan pertama, lalu bagi dengan jumlah kecepatan ($v_A + v_B$).",
     "reference": "Kisi-kisi TIU Numerik Soal Cerita CAT BKN",
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-138",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $\\dfrac{37^2 - 13^2}{37 - 13} + 15$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$68$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$55$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$65$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$39$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$75$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$. Maka $\\dfrac{37^2 - 13^2}{37 - 13} = 37 + 13 = 50$. Ditambah 15 hasilnya $65$.",
+    "quickTip": "Jangan kuadratkan angka besar; langsung pakai $(a^2-b^2)/(a-b) = a+b$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-139",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $37,5\\% \\times 128 + 45$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$48$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$93$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$85$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$108$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$101$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Ubah persen istimewa $37,5\\% = 3/8$. Sehingga $3/8 \\times 128 = 48$, lalu $48 + 45 = 93$.",
+    "quickTip": "Hafalkan pecahan istimewa: $12,5\\%=1/8$, $37,5\\%=3/8$, $62,5\\%=5/8$, $16\\frac{2}{3}\\%=1/6$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-140",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $21 \\times 50 + 21 \\times 39 - 21 \\times 27$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$1.323$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$1.344$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$2.436$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$1.302$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$1.281$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Faktorkan angka 21: $21 \\times (50 + 39 - 27) = 21 \\times 62 = 1.302$.",
+    "quickTip": "Keluarkan faktor persekutuan dengan sifat distributif agar cukup sekali mengalikan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-141",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\sqrt{196} + \\sqrt{100} - \\sqrt[3]{343}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$31$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$21$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$17$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$19$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$15$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "$\\sqrt{196} = 14$, $\\sqrt{100} = 10$, dan $\\sqrt[3]{343} = 7$. Maka $14 + 10 - 7 = 17$.",
+    "quickTip": "Cek digit satuan bilangan kuadrat/kubik untuk menebak akar secara instan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-142",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $\\dfrac{49^2 - 21^2}{49 - 21} + 35$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$63$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$95$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$108$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$115$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$105$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$. Maka $\\dfrac{49^2 - 21^2}{49 - 21} = 49 + 21 = 70$. Ditambah 35 hasilnya $105$.",
+    "quickTip": "Jangan kuadratkan angka besar; langsung pakai $(a^2-b^2)/(a-b) = a+b$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-143",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $33\\frac{1}{3}\\% \\times 96 + 30$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$77$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$62$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$59$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$65$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$32$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Ubah persen istimewa $33\\frac{1}{3}\\% = 1/3$. Sehingga $1/3 \\times 96 = 32$, lalu $32 + 30 = 62$.",
+    "quickTip": "Hafalkan pecahan istimewa: $12,5\\%=1/8$, $37,5\\%=3/8$, $62,5\\%=5/8$, $16\\frac{2}{3}\\%=1/6$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-144",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $29 \\times 54 + 29 \\times 43 - 29 \\times 31$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$3.712$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$1.943$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$1.885$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$1.914$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$1.972$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Faktorkan angka 29: $29 \\times (54 + 43 - 31) = 29 \\times 66 = 1.914$.",
+    "quickTip": "Keluarkan faktor persekutuan dengan sifat distributif agar cukup sekali mengalikan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-145",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\sqrt{324} + \\sqrt{196} - \\sqrt[3]{125}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$25$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$29$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$37$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$27$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$31$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "$\\sqrt{324} = 18$, $\\sqrt{196} = 14$, dan $\\sqrt[3]{125} = 5$. Maka $18 + 14 - 5 = 27$.",
+    "quickTip": "Cek digit satuan bilangan kuadrat/kubik untuk menebak akar secara instan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-146",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $\\dfrac{61^2 - 29^2}{61 - 29} + 20$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$100$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$110$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$52$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$120$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$113$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$. Maka $\\dfrac{61^2 - 29^2}{61 - 29} = 61 + 29 = 90$. Ditambah 20 hasilnya $110$.",
+    "quickTip": "Jangan kuadratkan angka besar; langsung pakai $(a^2-b^2)/(a-b) = a+b$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-147",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $16\\frac{2}{3}\\% \\times 288 + 90$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$144$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$138$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$132$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$153$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$48$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Ubah persen istimewa $16\\frac{2}{3}\\% = 1/6$. Sehingga $1/6 \\times 288 = 48$, lalu $48 + 90 = 138$.",
+    "quickTip": "Hafalkan pecahan istimewa: $12,5\\%=1/8$, $37,5\\%=3/8$, $62,5\\%=5/8$, $16\\frac{2}{3}\\%=1/6$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-148",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $37 \\times 58 + 37 \\times 47 - 37 \\times 28$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$2.923$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$2.812$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$4.921$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$2.849$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$2.886$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Faktorkan angka 37: $37 \\times (58 + 47 - 28) = 37 \\times 77 = 2.849$.",
+    "quickTip": "Keluarkan faktor persekutuan dengan sifat distributif agar cukup sekali mengalikan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-149",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\sqrt{484} + \\sqrt{81} - \\sqrt[3]{729}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$22$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$26$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$20$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$40$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$24$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "$\\sqrt{484} = 22$, $\\sqrt{81} = 9$, dan $\\sqrt[3]{729} = 9$. Maka $22 + 9 - 9 = 22$.",
+    "quickTip": "Cek digit satuan bilangan kuadrat/kubik untuk menebak akar secara instan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-150",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $\\dfrac{73^2 - 19^2}{73 - 19} + 40$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$135$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$142$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$132$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$122$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$94$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$. Maka $\\dfrac{73^2 - 19^2}{73 - 19} = 73 + 19 = 92$. Ditambah 40 hasilnya $132$.",
+    "quickTip": "Jangan kuadratkan angka besar; langsung pakai $(a^2-b^2)/(a-b) = a+b$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-151",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $37,5\\% \\times 512 + 75$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$282$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$192$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$259$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$275$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$267$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Ubah persen istimewa $37,5\\% = 3/8$. Sehingga $3/8 \\times 512 = 192$, lalu $192 + 75 = 267$.",
+    "quickTip": "Hafalkan pecahan istimewa: $12,5\\%=1/8$, $37,5\\%=3/8$, $62,5\\%=5/8$, $16\\frac{2}{3}\\%=1/6$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-152",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $19 \\times 62 + 19 \\times 40 - 19 \\times 25$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$1.444$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$1.463$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$1.482$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$2.413$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$1.501$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Faktorkan angka 19: $19 \\times (62 + 40 - 25) = 19 \\times 77 = 1.463$.",
+    "quickTip": "Keluarkan faktor persekutuan dengan sifat distributif agar cukup sekali mengalikan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-153",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\sqrt{196} + \\sqrt{169} - \\sqrt[3]{343}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$18$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$22$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$24$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$34$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$20$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "$\\sqrt{196} = 14$, $\\sqrt{169} = 13$, dan $\\sqrt[3]{343} = 7$. Maka $14 + 13 - 7 = 20$.",
+    "quickTip": "Cek digit satuan bilangan kuadrat/kubik untuk menebak akar secara instan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-154",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $\\dfrac{85^2 - 27^2}{85 - 27} + 25$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$127$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$83$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$147$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$140$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$137$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$. Maka $\\dfrac{85^2 - 27^2}{85 - 27} = 85 + 27 = 112$. Ditambah 25 hasilnya $137$.",
+    "quickTip": "Jangan kuadratkan angka besar; langsung pakai $(a^2-b^2)/(a-b) = a+b$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-155",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $33\\frac{1}{3}\\% \\times 60 + 60$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$80$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$83$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$20$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$95$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$77$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Ubah persen istimewa $33\\frac{1}{3}\\% = 1/3$. Sehingga $1/3 \\times 60 = 20$, lalu $20 + 60 = 80$.",
+    "quickTip": "Hafalkan pecahan istimewa: $12,5\\%=1/8$, $37,5\\%=3/8$, $62,5\\%=5/8$, $16\\frac{2}{3}\\%=1/6$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-156",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $27 \\times 66 + 27 \\times 44 - 27 \\times 29$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$3.753$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$2.187$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$2.214$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$2.160$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$2.241$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Faktorkan angka 27: $27 \\times (66 + 44 - 29) = 27 \\times 81 = 2.187$.",
+    "quickTip": "Keluarkan faktor persekutuan dengan sifat distributif agar cukup sekali mengalikan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-157",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\sqrt{324} + \\sqrt{64} - \\sqrt[3]{125}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$19$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$31$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$21$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$23$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$25$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "$\\sqrt{324} = 18$, $\\sqrt{64} = 8$, dan $\\sqrt[3]{125} = 5$. Maka $18 + 8 - 5 = 21$.",
+    "quickTip": "Cek digit satuan bilangan kuadrat/kubik untuk menebak akar secara instan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-158",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $\\dfrac{97^2 - 17^2}{97 - 17} + 45$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$162$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$125$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$159$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$149$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$169$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$. Maka $\\dfrac{97^2 - 17^2}{97 - 17} = 97 + 17 = 114$. Ditambah 45 hasilnya $159$.",
+    "quickTip": "Jangan kuadratkan angka besar; langsung pakai $(a^2-b^2)/(a-b) = a+b$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-159",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $16\\frac{2}{3}\\% \\times 216 + 45$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$75$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$87$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$36$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$96$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$81$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Ubah persen istimewa $16\\frac{2}{3}\\% = 1/6$. Sehingga $1/6 \\times 216 = 36$, lalu $36 + 45 = 81$.",
+    "quickTip": "Hafalkan pecahan istimewa: $12,5\\%=1/8$, $37,5\\%=3/8$, $62,5\\%=5/8$, $16\\frac{2}{3}\\%=1/6$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-160",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $35 \\times 70 + 35 \\times 37 - 35 \\times 26$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$2.800$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$2.870$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$2.835$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$4.655$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$2.905$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Faktorkan angka 35: $35 \\times (70 + 37 - 26) = 35 \\times 81 = 2.835$.",
+    "quickTip": "Keluarkan faktor persekutuan dengan sifat distributif agar cukup sekali mengalikan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-161",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\sqrt{484} + \\sqrt{144} - \\sqrt[3]{729}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$25$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$23$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$27$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$43$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$29$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "$\\sqrt{484} = 22$, $\\sqrt{144} = 12$, dan $\\sqrt[3]{729} = 9$. Maka $22 + 12 - 9 = 25$.",
+    "quickTip": "Cek digit satuan bilangan kuadrat/kubik untuk menebak akar secara instan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-162",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $\\dfrac{109^2 - 25^2}{109 - 25} + 30$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$154$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$114$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$167$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$174$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$164$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$. Maka $\\dfrac{109^2 - 25^2}{109 - 25} = 109 + 25 = 134$. Ditambah 30 hasilnya $164$.",
+    "quickTip": "Jangan kuadratkan angka besar; langsung pakai $(a^2-b^2)/(a-b) = a+b$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-163",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $37,5\\% \\times 416 + 30$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$186$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$201$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$194$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$178$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$156$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Ubah persen istimewa $37,5\\% = 3/8$. Sehingga $3/8 \\times 416 = 156$, lalu $156 + 30 = 186$.",
+    "quickTip": "Hafalkan pecahan istimewa: $12,5\\%=1/8$, $37,5\\%=3/8$, $62,5\\%=5/8$, $16\\frac{2}{3}\\%=1/6$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-164",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $17 \\times 74 + 17 \\times 41 - 17 \\times 30$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$1.445$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$1.428$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$1.462$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$1.479$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$2.465$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Faktorkan angka 17: $17 \\times (74 + 41 - 30) = 17 \\times 85 = 1.445$.",
+    "quickTip": "Keluarkan faktor persekutuan dengan sifat distributif agar cukup sekali mengalikan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-165",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\sqrt{196} + \\sqrt{49} - \\sqrt[3]{343}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$16$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$12$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$14$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$28$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$18$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "$\\sqrt{196} = 14$, $\\sqrt{49} = 7$, dan $\\sqrt[3]{343} = 7$. Maka $14 + 7 - 7 = 14$.",
+    "quickTip": "Cek digit satuan bilangan kuadrat/kubik untuk menebak akar secara instan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-166",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $\\dfrac{121^2 - 15^2}{121 - 15} + 15$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$141$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$161$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$154$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$121$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$151$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$. Maka $\\dfrac{121^2 - 15^2}{121 - 15} = 121 + 15 = 136$. Ditambah 15 hasilnya $151$.",
+    "quickTip": "Jangan kuadratkan angka besar; langsung pakai $(a^2-b^2)/(a-b) = a+b$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-167",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $33\\frac{1}{3}\\% \\times 204 + 90$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$158$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$155$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$161$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$68$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$173$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Ubah persen istimewa $33\\frac{1}{3}\\% = 1/3$. Sehingga $1/3 \\times 204 = 68$, lalu $68 + 90 = 158$.",
+    "quickTip": "Hafalkan pecahan istimewa: $12,5\\%=1/8$, $37,5\\%=3/8$, $62,5\\%=5/8$, $16\\frac{2}{3}\\%=1/6$.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-168",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $25 \\times 78 + 25 \\times 45 - 25 \\times 27$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$2.400$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$2.375$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$3.750$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$2.425$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$2.450$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Faktorkan angka 25: $25 \\times (78 + 45 - 27) = 25 \\times 96 = 2.400$.",
+    "quickTip": "Keluarkan faktor persekutuan dengan sifat distributif agar cukup sekali mengalikan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-169",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\sqrt{324} + \\sqrt{121} - \\sqrt[3]{125}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$26$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$34$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$28$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$22$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$24$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "$\\sqrt{324} = 18$, $\\sqrt{121} = 11$, dan $\\sqrt[3]{125} = 5$. Maka $18 + 11 - 5 = 24$.",
+    "quickTip": "Cek digit satuan bilangan kuadrat/kubik untuk menebak akar secara instan.",
+    "reference": "Kisi-kisi TIU Numerik Berhitung PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-170",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 7,\\; 12,\\; 19,\\; 28,\\; 39,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$52$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$54$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$57$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$50$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$56$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah $3, 5, 7, 9, 11$ (naik $+2$). Suku berikutnya $= 39 + 13 = 52$.",
+    "quickTip": "Jika selisih tingkat pertama belum konstan, langsung cek selisih tingkat kedua.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-171",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $8,\\; 59,\\; 13,\\; 55,\\; 18,\\; 51,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$26$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$21$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$23$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$28$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$47$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Deret terdiri dari 2 larik berselang: larik ganjil naik $+5$ ($8, 13, 18, \\dots$) dan larik genap turun $-4$. Suku ke-7 berada di larik ganjil: $18 + 5 = 23$.",
+    "quickTip": "Bila angka naik-turun bergantian, segera uji pola 2 larik (lompat 1 suku).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-172",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 11,\\; 25,\\; 53,\\; 109,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$218$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$223$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$225$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$221$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$219$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Setiap suku mengikuti pola $\\times 2 + 3$. Maka suku berikutnya adalah $109 \\times 2 + 3 = 221$.",
+    "quickTip": "Ketika rasio antar suku mendekati 2, uji pola $\\times 2 \\pm k$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-173",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Lanjutkan deret angka berikut: $6,\\; 8,\\; 15,\\; 24,\\; 40,\\; 65,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$103$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$108$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$107$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$106$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$105$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pola penjumlahan dua suku sebelumnya ditambah 1: $U_n = U_{n-1} + U_{n-2} + 1$. Jadi suku selanjutnya $= 65 + 40 + 1 = 106$.",
+    "quickTip": "Jika pertumbuhan cepat tapi bukan perkalian tetap, cek penjumlahan 2 suku sebelumnya (Fibonacci).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-174",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Lanjutkan deret angka berikut: $8,\\; 15,\\; 25,\\; 38,\\; 54,\\; 73,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$99$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$93$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$98$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$95$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$92$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah $7, 10, 13, 16, 19$ (naik $+3$). Suku berikutnya $= 73 + 22 = 95$.",
+    "quickTip": "Jika selisih tingkat pertama belum konstan, langsung cek selisih tingkat kedua.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-175",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $12,\\; 55,\\; 17,\\; 51,\\; 22,\\; 47,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$32$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$25$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$43$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$30$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$27$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Deret terdiri dari 2 larik berselang: larik ganjil naik $+5$ ($12, 17, 22, \\dots$) dan larik genap turun $-4$. Suku ke-7 berada di larik ganjil: $22 + 5 = 27$.",
+    "quickTip": "Bila angka naik-turun bergantian, segera uji pola 2 larik (lompat 1 suku).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-176",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 9,\\; 19,\\; 39,\\; 79,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$159$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$163$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$161$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$158$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$157$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Setiap suku mengikuti pola $\\times 2 + 1$. Maka suku berikutnya adalah $79 \\times 2 + 1 = 159$.",
+    "quickTip": "Ketika rasio antar suku mendekati 2, uji pola $\\times 2 \\pm k$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-177",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Lanjutkan deret angka berikut: $5,\\; 6,\\; 13,\\; 21,\\; 36,\\; 59,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$95$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$99$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$97$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$94$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$102$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pola penjumlahan dua suku sebelumnya ditambah 2: $U_n = U_{n-1} + U_{n-2} + 2$. Jadi suku selanjutnya $= 59 + 36 + 2 = 97$.",
+    "quickTip": "Jika pertumbuhan cepat tapi bukan perkalian tetap, cek penjumlahan 2 suku sebelumnya (Fibonacci).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-178",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Lanjutkan deret angka berikut: $12,\\; 18,\\; 28,\\; 42,\\; 60,\\; 82,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$108$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$113$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$106$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$104$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$112$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah $6, 10, 14, 18, 22$ (naik $+4$). Suku berikutnya $= 82 + 26 = 108$.",
+    "quickTip": "Jika selisih tingkat pertama belum konstan, langsung cek selisih tingkat kedua.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-179",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $7,\\; 51,\\; 12,\\; 47,\\; 17,\\; 43,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$27$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$25$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$22$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$20$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$39$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Deret terdiri dari 2 larik berselang: larik ganjil naik $+5$ ($7, 12, 17, \\dots$) dan larik genap turun $-4$. Suku ke-7 berada di larik ganjil: $17 + 5 = 22$.",
+    "quickTip": "Bila angka naik-turun bergantian, segera uji pola 2 larik (lompat 1 suku).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-180",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 10,\\; 22,\\; 46,\\; 94,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$190$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$192$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$188$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$195$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$194$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Setiap suku mengikuti pola $\\times 2 + 2$. Maka suku berikutnya adalah $94 \\times 2 + 2 = 190$.",
+    "quickTip": "Ketika rasio antar suku mendekati 2, uji pola $\\times 2 \\pm k$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-181",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 10,\\; 17,\\; 30,\\; 50,\\; 83,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$136$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$141$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$139$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$138$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$133$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pola penjumlahan dua suku sebelumnya ditambah 3: $U_n = U_{n-1} + U_{n-2} + 3$. Jadi suku selanjutnya $= 83 + 50 + 3 = 136$.",
+    "quickTip": "Jika pertumbuhan cepat tapi bukan perkalian tetap, cek penjumlahan 2 suku sebelumnya (Fibonacci).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-182",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Lanjutkan deret angka berikut: $5,\\; 10,\\; 17,\\; 26,\\; 37,\\; 50,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$70$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$63$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$67$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$69$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$65$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah $5, 7, 9, 11, 13$ (naik $+2$). Suku berikutnya $= 50 + 15 = 65$.",
+    "quickTip": "Jika selisih tingkat pertama belum konstan, langsung cek selisih tingkat kedua.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-183",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $11,\\; 59,\\; 16,\\; 55,\\; 21,\\; 51,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$47$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$31$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$24$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$29$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$26$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Deret terdiri dari 2 larik berselang: larik ganjil naik $+5$ ($11, 16, 21, \\dots$) dan larik genap turun $-4$. Suku ke-7 berada di larik ganjil: $21 + 5 = 26$.",
+    "quickTip": "Bila angka naik-turun bergantian, segera uji pola 2 larik (lompat 1 suku).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-184",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 11,\\; 25,\\; 53,\\; 109,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$221$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$218$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$219$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$225$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$223$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Setiap suku mengikuti pola $\\times 2 + 3$. Maka suku berikutnya adalah $109 \\times 2 + 3 = 221$.",
+    "quickTip": "Ketika rasio antar suku mendekati 2, uji pola $\\times 2 \\pm k$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-185",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Lanjutkan deret angka berikut: $3,\\; 8,\\; 12,\\; 21,\\; 34,\\; 56,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$91$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$92$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$93$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$90$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$88$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pola penjumlahan dua suku sebelumnya ditambah 1: $U_n = U_{n-1} + U_{n-2} + 1$. Jadi suku selanjutnya $= 56 + 34 + 1 = 91$.",
+    "quickTip": "Jika pertumbuhan cepat tapi bukan perkalian tetap, cek penjumlahan 2 suku sebelumnya (Fibonacci).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-186",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Lanjutkan deret angka berikut: $9,\\; 13,\\; 20,\\; 30,\\; 43,\\; 59,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$81$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$78$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$75$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$76$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$82$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah $4, 7, 10, 13, 16$ (naik $+3$). Suku berikutnya $= 59 + 19 = 78$.",
+    "quickTip": "Jika selisih tingkat pertama belum konstan, langsung cek selisih tingkat kedua.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-187",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $15,\\; 55,\\; 20,\\; 51,\\; 25,\\; 47,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$30$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$28$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$43$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$35$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$33$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Deret terdiri dari 2 larik berselang: larik ganjil naik $+5$ ($15, 20, 25, \\dots$) dan larik genap turun $-4$. Suku ke-7 berada di larik ganjil: $25 + 5 = 30$.",
+    "quickTip": "Bila angka naik-turun bergantian, segera uji pola 2 larik (lompat 1 suku).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-188",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 9,\\; 19,\\; 39,\\; 79,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$159$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$158$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$157$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$161$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$163$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Setiap suku mengikuti pola $\\times 2 + 1$. Maka suku berikutnya adalah $79 \\times 2 + 1 = 159$.",
+    "quickTip": "Ketika rasio antar suku mendekati 2, uji pola $\\times 2 \\pm k$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-189",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Lanjutkan deret angka berikut: $7,\\; 6,\\; 15,\\; 23,\\; 40,\\; 65,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$112$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$109$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$105$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$104$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$107$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pola penjumlahan dua suku sebelumnya ditambah 2: $U_n = U_{n-1} + U_{n-2} + 2$. Jadi suku selanjutnya $= 65 + 40 + 2 = 107$.",
+    "quickTip": "Jika pertumbuhan cepat tapi bukan perkalian tetap, cek penjumlahan 2 suku sebelumnya (Fibonacci).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-190",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Lanjutkan deret angka berikut: $13,\\; 16,\\; 23,\\; 34,\\; 49,\\; 68,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$91$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$89$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$87$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$96$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$95$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah $3, 7, 11, 15, 19$ (naik $+4$). Suku berikutnya $= 68 + 23 = 91$.",
+    "quickTip": "Jika selisih tingkat pertama belum konstan, langsung cek selisih tingkat kedua.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-191",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $10,\\; 51,\\; 15,\\; 47,\\; 20,\\; 43,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$25$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$28$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$39$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$30$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$23$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Deret terdiri dari 2 larik berselang: larik ganjil naik $+5$ ($10, 15, 20, \\dots$) dan larik genap turun $-4$. Suku ke-7 berada di larik ganjil: $20 + 5 = 25$.",
+    "quickTip": "Bila angka naik-turun bergantian, segera uji pola 2 larik (lompat 1 suku).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-192",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 10,\\; 22,\\; 46,\\; 94,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$190$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$194$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$188$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$195$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$192$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Setiap suku mengikuti pola $\\times 2 + 2$. Maka suku berikutnya adalah $94 \\times 2 + 2 = 190$.",
+    "quickTip": "Ketika rasio antar suku mendekati 2, uji pola $\\times 2 \\pm k$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-193",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Lanjutkan deret angka berikut: $6,\\; 10,\\; 19,\\; 32,\\; 54,\\; 89,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$143$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$148$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$149$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$151$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$146$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pola penjumlahan dua suku sebelumnya ditambah 3: $U_n = U_{n-1} + U_{n-2} + 3$. Jadi suku selanjutnya $= 89 + 54 + 3 = 146$.",
+    "quickTip": "Jika pertumbuhan cepat tapi bukan perkalian tetap, cek penjumlahan 2 suku sebelumnya (Fibonacci).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-194",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Lanjutkan deret angka berikut: $6,\\; 13,\\; 22,\\; 33,\\; 46,\\; 61,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$76$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$78$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$82$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$83$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$80$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah $7, 9, 11, 13, 15$ (naik $+2$). Suku berikutnya $= 61 + 17 = 78$.",
+    "quickTip": "Jika selisih tingkat pertama belum konstan, langsung cek selisih tingkat kedua.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-195",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $14,\\; 59,\\; 19,\\; 55,\\; 24,\\; 51,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$27$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$29$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$47$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$32$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$34$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Deret terdiri dari 2 larik berselang: larik ganjil naik $+5$ ($14, 19, 24, \\dots$) dan larik genap turun $-4$. Suku ke-7 berada di larik ganjil: $24 + 5 = 29$.",
+    "quickTip": "Bila angka naik-turun bergantian, segera uji pola 2 larik (lompat 1 suku).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-196",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 11,\\; 25,\\; 53,\\; 109,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$218$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$223$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$221$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$219$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$225$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Setiap suku mengikuti pola $\\times 2 + 3$. Maka suku berikutnya adalah $109 \\times 2 + 3 = 221$.",
+    "quickTip": "Ketika rasio antar suku mendekati 2, uji pola $\\times 2 \\pm k$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-197",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Lanjutkan deret angka berikut: $5,\\; 8,\\; 14,\\; 23,\\; 38,\\; 62,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$100$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$98$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$102$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$101$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$103$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pola penjumlahan dua suku sebelumnya ditambah 1: $U_n = U_{n-1} + U_{n-2} + 1$. Jadi suku selanjutnya $= 62 + 38 + 1 = 101$.",
+    "quickTip": "Jika pertumbuhan cepat tapi bukan perkalian tetap, cek penjumlahan 2 suku sebelumnya (Fibonacci).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-198",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "EASY",
+    "stem": "Lanjutkan deret angka berikut: $10,\\; 16,\\; 25,\\; 37,\\; 52,\\; 70,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$94$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$95$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$89$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$88$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$91$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Selisih antar suku berturut-turut adalah $6, 9, 12, 15, 18$ (naik $+3$). Suku berikutnya $= 70 + 21 = 91$.",
+    "quickTip": "Jika selisih tingkat pertama belum konstan, langsung cek selisih tingkat kedua.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-199",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $9,\\; 55,\\; 14,\\; 51,\\; 19,\\; 47,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$29$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$24$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$27$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$43$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$22$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Deret terdiri dari 2 larik berselang: larik ganjil naik $+5$ ($9, 14, 19, \\dots$) dan larik genap turun $-4$. Suku ke-7 berada di larik ganjil: $19 + 5 = 24$.",
+    "quickTip": "Bila angka naik-turun bergantian, segera uji pola 2 larik (lompat 1 suku).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-200",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 9,\\; 19,\\; 39,\\; 79,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$159$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$161$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$157$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$163$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$158$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Setiap suku mengikuti pola $\\times 2 + 1$. Maka suku berikutnya adalah $79 \\times 2 + 1 = 159$.",
+    "quickTip": "Ketika rasio antar suku mendekati 2, uji pola $\\times 2 \\pm k$.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-201",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Lanjutkan deret angka berikut: $4,\\; 6,\\; 12,\\; 20,\\; 34,\\; 56,\\; \\dots$",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$90$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$94$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$97$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$89$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$92$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pola penjumlahan dua suku sebelumnya ditambah 2: $U_n = U_{n-1} + U_{n-2} + 2$. Jadi suku selanjutnya $= 56 + 34 + 2 = 92$.",
+    "quickTip": "Jika pertumbuhan cepat tapi bukan perkalian tetap, cek penjumlahan 2 suku sebelumnya (Fibonacci).",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-202",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $X = 35\\% \\times 240$ dan $Y = \\dfrac{3}{8} \\times 240$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Bandingkan langsung koefisiennya tanpa menghitung angka penuh: $35\\% = 0,35$ sedangkan $\\dfrac{3}{8} = 0,375$. Karena $0,35 < 0,375$ dan pengalinya positif, maka $X < Y$.",
+    "quickTip": "Jika pengali sama dan positif, cukup bandingkan persentase/pecahannya saja.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-203",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $p > 0$, $X = 4p + 6$, dan $Y = 4p + 3$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Hitung selisih $X - Y = (4p + 6) - (4p + 3) = 3 > 0$. Maka pasti berlaku $X > Y$ untuk semua nilai $p$.",
+    "quickTip": "Uji hubungan cepat dengan menghitung selisih $X - Y$.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-204",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah mobil menempuh jarak 180 km dengan kecepatan 60 km/jam dalam waktu $X$ jam, sedangkan bus menempuh jarak 180 km dengan kecepatan 55 km/jam dalam waktu $Y$ jam. Hubungan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu $X = \\dfrac{180}{60} = 3$ jam, sedangkan $Y = \\dfrac{180}{55} = 3,27$ jam. Karena jarak sama dan kecepatan mobil lebih tinggi, waktu tempuh $X$ lebih singkat ($X < Y$).",
+    "quickTip": "Jarak sama → kecepatan lebih besar berarti waktu tempuh lebih kecil.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-205",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $X = 35\\% \\times 300$ dan $Y = \\dfrac{3}{8} \\times 300$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Bandingkan langsung koefisiennya tanpa menghitung angka penuh: $35\\% = 0,35$ sedangkan $\\dfrac{3}{8} = 0,375$. Karena $0,35 < 0,375$ dan pengalinya positif, maka $X < Y$.",
+    "quickTip": "Jika pengali sama dan positif, cukup bandingkan persentase/pecahannya saja.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-206",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $X^2 = 64$ dan $Y = 8$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari $X^2 = 64$, nilai $X$ bisa $+8$ (sehingga $X = Y$) atau $-8$ (sehingga $X < Y$). Karena ada dua kemungkinan hubungan, hubungan $X$ dan $Y$ tidak dapat ditentukan.",
+    "quickTip": "Waspadai persamaan kuadrat tanpa syarat $X > 0$: akar selalu punya nilai positif dan negatif.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-207",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah mobil menempuh jarak 180 km dengan kecepatan 60 km/jam dalam waktu $X$ jam, sedangkan bus menempuh jarak 180 km dengan kecepatan 55 km/jam dalam waktu $Y$ jam. Hubungan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu $X = \\dfrac{180}{60} = 3$ jam, sedangkan $Y = \\dfrac{180}{55} = 3,27$ jam. Karena jarak sama dan kecepatan mobil lebih tinggi, waktu tempuh $X$ lebih singkat ($X < Y$).",
+    "quickTip": "Jarak sama → kecepatan lebih besar berarti waktu tempuh lebih kecil.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-208",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $X = 35\\% \\times 360$ dan $Y = \\dfrac{3}{8} \\times 360$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Bandingkan langsung koefisiennya tanpa menghitung angka penuh: $35\\% = 0,35$ sedangkan $\\dfrac{3}{8} = 0,375$. Karena $0,35 < 0,375$ dan pengalinya positif, maka $X < Y$.",
+    "quickTip": "Jika pengali sama dan positif, cukup bandingkan persentase/pecahannya saja.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-209",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $p > 0$, $X = 5p + 8$, dan $Y = 5p + 5$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X < Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Hitung selisih $X - Y = (5p + 8) - (5p + 5) = 3 > 0$. Maka pasti berlaku $X > Y$ untuk semua nilai $p$.",
+    "quickTip": "Uji hubungan cepat dengan menghitung selisih $X - Y$.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-210",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah mobil menempuh jarak 180 km dengan kecepatan 60 km/jam dalam waktu $X$ jam, sedangkan bus menempuh jarak 180 km dengan kecepatan 55 km/jam dalam waktu $Y$ jam. Hubungan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu $X = \\dfrac{180}{60} = 3$ jam, sedangkan $Y = \\dfrac{180}{55} = 3,27$ jam. Karena jarak sama dan kecepatan mobil lebih tinggi, waktu tempuh $X$ lebih singkat ($X < Y$).",
+    "quickTip": "Jarak sama → kecepatan lebih besar berarti waktu tempuh lebih kecil.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-211",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $X = 35\\% \\times 420$ dan $Y = \\dfrac{3}{8} \\times 420$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Bandingkan langsung koefisiennya tanpa menghitung angka penuh: $35\\% = 0,35$ sedangkan $\\dfrac{3}{8} = 0,375$. Karena $0,35 < 0,375$ dan pengalinya positif, maka $X < Y$.",
+    "quickTip": "Jika pengali sama dan positif, cukup bandingkan persentase/pecahannya saja.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-212",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $X^2 = 64$ dan $Y = 8$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari $X^2 = 64$, nilai $X$ bisa $+8$ (sehingga $X = Y$) atau $-8$ (sehingga $X < Y$). Karena ada dua kemungkinan hubungan, hubungan $X$ dan $Y$ tidak dapat ditentukan.",
+    "quickTip": "Waspadai persamaan kuadrat tanpa syarat $X > 0$: akar selalu punya nilai positif dan negatif.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-213",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah mobil menempuh jarak 180 km dengan kecepatan 60 km/jam dalam waktu $X$ jam, sedangkan bus menempuh jarak 180 km dengan kecepatan 55 km/jam dalam waktu $Y$ jam. Hubungan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu $X = \\dfrac{180}{60} = 3$ jam, sedangkan $Y = \\dfrac{180}{55} = 3,27$ jam. Karena jarak sama dan kecepatan mobil lebih tinggi, waktu tempuh $X$ lebih singkat ($X < Y$).",
+    "quickTip": "Jarak sama → kecepatan lebih besar berarti waktu tempuh lebih kecil.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-214",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $X = 35\\% \\times 480$ dan $Y = \\dfrac{3}{8} \\times 480$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Bandingkan langsung koefisiennya tanpa menghitung angka penuh: $35\\% = 0,35$ sedangkan $\\dfrac{3}{8} = 0,375$. Karena $0,35 < 0,375$ dan pengalinya positif, maka $X < Y$.",
+    "quickTip": "Jika pengali sama dan positif, cukup bandingkan persentase/pecahannya saja.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-215",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $p > 0$, $X = 6p + 6$, dan $Y = 6p + 3$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X > Y$",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Hitung selisih $X - Y = (6p + 6) - (6p + 3) = 3 > 0$. Maka pasti berlaku $X > Y$ untuk semua nilai $p$.",
+    "quickTip": "Uji hubungan cepat dengan menghitung selisih $X - Y$.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-216",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah mobil menempuh jarak 180 km dengan kecepatan 60 km/jam dalam waktu $X$ jam, sedangkan bus menempuh jarak 180 km dengan kecepatan 55 km/jam dalam waktu $Y$ jam. Hubungan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu $X = \\dfrac{180}{60} = 3$ jam, sedangkan $Y = \\dfrac{180}{55} = 3,27$ jam. Karena jarak sama dan kecepatan mobil lebih tinggi, waktu tempuh $X$ lebih singkat ($X < Y$).",
+    "quickTip": "Jarak sama → kecepatan lebih besar berarti waktu tempuh lebih kecil.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-217",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $X = 35\\% \\times 540$ dan $Y = \\dfrac{3}{8} \\times 540$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Bandingkan langsung koefisiennya tanpa menghitung angka penuh: $35\\% = 0,35$ sedangkan $\\dfrac{3}{8} = 0,375$. Karena $0,35 < 0,375$ dan pengalinya positif, maka $X < Y$.",
+    "quickTip": "Jika pengali sama dan positif, cukup bandingkan persentase/pecahannya saja.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-218",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $X^2 = 64$ dan $Y = 8$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari $X^2 = 64$, nilai $X$ bisa $+8$ (sehingga $X = Y$) atau $-8$ (sehingga $X < Y$). Karena ada dua kemungkinan hubungan, hubungan $X$ dan $Y$ tidak dapat ditentukan.",
+    "quickTip": "Waspadai persamaan kuadrat tanpa syarat $X > 0$: akar selalu punya nilai positif dan negatif.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-219",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah mobil menempuh jarak 180 km dengan kecepatan 60 km/jam dalam waktu $X$ jam, sedangkan bus menempuh jarak 180 km dengan kecepatan 55 km/jam dalam waktu $Y$ jam. Hubungan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu $X = \\dfrac{180}{60} = 3$ jam, sedangkan $Y = \\dfrac{180}{55} = 3,27$ jam. Karena jarak sama dan kecepatan mobil lebih tinggi, waktu tempuh $X$ lebih singkat ($X < Y$).",
+    "quickTip": "Jarak sama → kecepatan lebih besar berarti waktu tempuh lebih kecil.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-220",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $X = 35\\% \\times 600$ dan $Y = \\dfrac{3}{8} \\times 600$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Bandingkan langsung koefisiennya tanpa menghitung angka penuh: $35\\% = 0,35$ sedangkan $\\dfrac{3}{8} = 0,375$. Karena $0,35 < 0,375$ dan pengalinya positif, maka $X < Y$.",
+    "quickTip": "Jika pengali sama dan positif, cukup bandingkan persentase/pecahannya saja.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-221",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $p > 0$, $X = 7p + 8$, dan $Y = 7p + 5$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Hitung selisih $X - Y = (7p + 8) - (7p + 5) = 3 > 0$. Maka pasti berlaku $X > Y$ untuk semua nilai $p$.",
+    "quickTip": "Uji hubungan cepat dengan menghitung selisih $X - Y$.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-222",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah mobil menempuh jarak 180 km dengan kecepatan 60 km/jam dalam waktu $X$ jam, sedangkan bus menempuh jarak 180 km dengan kecepatan 55 km/jam dalam waktu $Y$ jam. Hubungan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu $X = \\dfrac{180}{60} = 3$ jam, sedangkan $Y = \\dfrac{180}{55} = 3,27$ jam. Karena jarak sama dan kecepatan mobil lebih tinggi, waktu tempuh $X$ lebih singkat ($X < Y$).",
+    "quickTip": "Jarak sama → kecepatan lebih besar berarti waktu tempuh lebih kecil.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-223",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "EASY",
+    "stem": "Diketahui $X = 35\\% \\times 660$ dan $Y = \\dfrac{3}{8} \\times 660$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Bandingkan langsung koefisiennya tanpa menghitung angka penuh: $35\\% = 0,35$ sedangkan $\\dfrac{3}{8} = 0,375$. Karena $0,35 < 0,375$ dan pengalinya positif, maka $X < Y$.",
+    "quickTip": "Jika pengali sama dan positif, cukup bandingkan persentase/pecahannya saja.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-224",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui $X^2 = 64$ dan $Y = 8$. Hubungan yang tepat antara $X$ dan $Y$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Dari $X^2 = 64$, nilai $X$ bisa $+8$ (sehingga $X = Y$) atau $-8$ (sehingga $X < Y$). Karena ada dua kemungkinan hubungan, hubungan $X$ dan $Y$ tidak dapat ditentukan.",
+    "quickTip": "Waspadai persamaan kuadrat tanpa syarat $X > 0$: akar selalu punya nilai positif dan negatif.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-225",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Sebuah mobil menempuh jarak 180 km dengan kecepatan 60 km/jam dalam waktu $X$ jam, sedangkan bus menempuh jarak 180 km dengan kecepatan 55 km/jam dalam waktu $Y$ jam. Hubungan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "$X = Y$",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "$X < Y$",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "$X > Y$",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "$2X = Y$",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu $X = \\dfrac{180}{60} = 3$ jam, sedangkan $Y = \\dfrac{180}{55} = 3,27$ jam. Karena jarak sama dan kecepatan mobil lebih tinggi, waktu tempuh $X$ lebih singkat ($X < Y$).",
+    "quickTip": "Jarak sama → kecepatan lebih besar berarti waktu tempuh lebih kecil.",
+    "reference": "Kisi-kisi TIU Perbandingan Kuantitatif PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-226",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Tim A dapat menyelesaikan verifikasi berkas CPNS dalam 6 hari, sedangkan Tim B membutuhkan 12 hari. Jika kedua tim bekerja bersama-sama sejak awal, pekerjaan selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "9 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "5 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "3 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "6 hari",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "4 hari",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan rumus kerja bersama: $t = \\dfrac{a \\times b}{a + b} = \\dfrac{6 \\times 12}{18} = 4$ hari.",
+    "quickTip": "Dua pekerja bersama: langsung pakai $t = (a \\times b)/(a + b)$.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-227",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 15 orang pegawai dalam 24 hari. Jika pimpinan menugaskan 18 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "18 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "24 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "24 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "20 hari",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "22 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 15 \\times 24 = 18 \\times h_2 \\Rightarrow h_2 = 20$ hari.",
+    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-228",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Sebuah toko buku memberikan diskon 20% untuk paket buku CPNS seharga Rp300.000, lalu tambahan diskon 10% bagi pembayaran non-tunai. Total yang harus dibayar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Rp226.000",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Rp225.000",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Rp240.000",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Rp216.000",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Rp210.000",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Harga setelah diskon 20%: $80\\% \\times \\text{Rp}300.000 = \\text{Rp}240.000$. Setelah diskon tambahan 10%: $90\\% \\times \\text{Rp}240.000 = \\text{Rp}216.000$.",
+    "quickTip": "Diskon 20% + 10% BUKAN 30%, melainkan $0,8 \\times 0,9 = 0,72$ (diskon efektif 28%).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-229",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Kota P dan Kota Q berjarak 420 km. Pada pukul 07.00 WIB, mobil A berangkat dari P ke Q dengan kecepatan 40 km/jam dan mobil B berangkat dari Q ke P dengan kecepatan 30 km/jam. Keduanya berpapasan pada pukul...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "13.30 WIB",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "12.00 WIB",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "12.30 WIB",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "14.00 WIB",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "13.00 WIB",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu berpapasan $t = \\dfrac{S}{v_1 + v_2} = \\dfrac{420}{40 + 30} = 6$ jam. Sehingga bertemu pada $07.00 + 6\\text{ jam} = 13.00 WIB$.",
+    "quickTip": "Berpapasan (berlawanan arah) → jumlahkan kedua kecepatan lalu bagi jarak.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-230",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Tim A dapat menyelesaikan verifikasi berkas CPNS dalam 20 hari, sedangkan Tim B membutuhkan 30 hari. Jika kedua tim bekerja bersama-sama sejak awal, pekerjaan selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "14 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "12 hari",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "25 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "13 hari",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "11 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan rumus kerja bersama: $t = \\dfrac{a \\times b}{a + b} = \\dfrac{20 \\times 30}{50} = 12$ hari.",
+    "quickTip": "Dua pekerja bersama: langsung pakai $t = (a \\times b)/(a + b)$.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-231",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 24 orang pegawai dalam 15 hari. Jika pimpinan menugaskan 30 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "12 hari",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "14 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "10 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "16 hari",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "15 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 24 \\times 15 = 30 \\times h_2 \\Rightarrow h_2 = 12$ hari.",
+    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-232",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Sebuah toko buku memberikan diskon 20% untuk paket buku CPNS seharga Rp200.000, lalu tambahan diskon 10% bagi pembayaran non-tunai. Total yang harus dibayar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Rp160.000",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Rp150.000",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Rp154.000",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Rp140.000",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Rp144.000",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Harga setelah diskon 20%: $80\\% \\times \\text{Rp}200.000 = \\text{Rp}160.000$. Setelah diskon tambahan 10%: $90\\% \\times \\text{Rp}160.000 = \\text{Rp}144.000$.",
+    "quickTip": "Diskon 20% + 10% BUKAN 30%, melainkan $0,8 \\times 0,9 = 0,72$ (diskon efektif 28%).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-233",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Kota P dan Kota Q berjarak 420 km. Pada pukul 08.00 WIB, mobil A berangkat dari P ke Q dengan kecepatan 40 km/jam dan mobil B berangkat dari Q ke P dengan kecepatan 30 km/jam. Keduanya berpapasan pada pukul...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "13.00 WIB",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "14.00 WIB",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "13.30 WIB",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "14.30 WIB",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "15.00 WIB",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu berpapasan $t = \\dfrac{S}{v_1 + v_2} = \\dfrac{420}{40 + 30} = 6$ jam. Sehingga bertemu pada $08.00 + 6\\text{ jam} = 14.00 WIB$.",
+    "quickTip": "Berpapasan (berlawanan arah) → jumlahkan kedua kecepatan lalu bagi jarak.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-234",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Tim A dapat menyelesaikan verifikasi berkas CPNS dalam 12 hari, sedangkan Tim B membutuhkan 24 hari. Jika kedua tim bekerja bersama-sama sejak awal, pekerjaan selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "8 hari",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "10 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "7 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "18 hari",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "9 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan rumus kerja bersama: $t = \\dfrac{a \\times b}{a + b} = \\dfrac{12 \\times 24}{36} = 8$ hari.",
+    "quickTip": "Dua pekerja bersama: langsung pakai $t = (a \\times b)/(a + b)$.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-235",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 16 orang pegawai dalam 15 hari. Jika pimpinan menugaskan 20 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "12 hari",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "15 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "14 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "10 hari",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "16 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 16 \\times 15 = 20 \\times h_2 \\Rightarrow h_2 = 12$ hari.",
+    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-236",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah toko buku memberikan diskon 20% untuk paket buku CPNS seharga Rp400.000, lalu tambahan diskon 10% bagi pembayaran non-tunai. Total yang harus dibayar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Rp280.000",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Rp320.000",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Rp288.000",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Rp298.000",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Rp300.000",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Harga setelah diskon 20%: $80\\% \\times \\text{Rp}400.000 = \\text{Rp}320.000$. Setelah diskon tambahan 10%: $90\\% \\times \\text{Rp}320.000 = \\text{Rp}288.000$.",
+    "quickTip": "Diskon 20% + 10% BUKAN 30%, melainkan $0,8 \\times 0,9 = 0,72$ (diskon efektif 28%).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-237",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Kota P dan Kota Q berjarak 420 km. Pada pukul 09.00 WIB, mobil A berangkat dari P ke Q dengan kecepatan 40 km/jam dan mobil B berangkat dari Q ke P dengan kecepatan 30 km/jam. Keduanya berpapasan pada pukul...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "16.00 WIB",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "14.30 WIB",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "15.00 WIB",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "15.30 WIB",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "14.00 WIB",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu berpapasan $t = \\dfrac{S}{v_1 + v_2} = \\dfrac{420}{40 + 30} = 6$ jam. Sehingga bertemu pada $09.00 + 6\\text{ jam} = 15.00 WIB$.",
+    "quickTip": "Berpapasan (berlawanan arah) → jumlahkan kedua kecepatan lalu bagi jarak.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-238",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Tim A dapat menyelesaikan verifikasi berkas CPNS dalam 6 hari, sedangkan Tim B membutuhkan 12 hari. Jika kedua tim bekerja bersama-sama sejak awal, pekerjaan selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "9 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "6 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "3 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "4 hari",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "5 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan rumus kerja bersama: $t = \\dfrac{a \\times b}{a + b} = \\dfrac{6 \\times 12}{18} = 4$ hari.",
+    "quickTip": "Dua pekerja bersama: langsung pakai $t = (a \\times b)/(a + b)$.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-239",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 15 orang pegawai dalam 24 hari. Jika pimpinan menugaskan 18 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "24 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "22 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "18 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "20 hari",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "24 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 15 \\times 24 = 18 \\times h_2 \\Rightarrow h_2 = 20$ hari.",
+    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-240",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Sebuah toko buku memberikan diskon 20% untuk paket buku CPNS seharga Rp300.000, lalu tambahan diskon 10% bagi pembayaran non-tunai. Total yang harus dibayar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Rp226.000",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Rp240.000",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Rp216.000",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Rp210.000",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Rp225.000",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Harga setelah diskon 20%: $80\\% \\times \\text{Rp}300.000 = \\text{Rp}240.000$. Setelah diskon tambahan 10%: $90\\% \\times \\text{Rp}240.000 = \\text{Rp}216.000$.",
+    "quickTip": "Diskon 20% + 10% BUKAN 30%, melainkan $0,8 \\times 0,9 = 0,72$ (diskon efektif 28%).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-241",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Kota P dan Kota Q berjarak 420 km. Pada pukul 07.00 WIB, mobil A berangkat dari P ke Q dengan kecepatan 40 km/jam dan mobil B berangkat dari Q ke P dengan kecepatan 30 km/jam. Keduanya berpapasan pada pukul...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "13.00 WIB",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "12.30 WIB",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "13.30 WIB",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "14.00 WIB",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "12.00 WIB",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu berpapasan $t = \\dfrac{S}{v_1 + v_2} = \\dfrac{420}{40 + 30} = 6$ jam. Sehingga bertemu pada $07.00 + 6\\text{ jam} = 13.00 WIB$.",
+    "quickTip": "Berpapasan (berlawanan arah) → jumlahkan kedua kecepatan lalu bagi jarak.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-242",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Tim A dapat menyelesaikan verifikasi berkas CPNS dalam 20 hari, sedangkan Tim B membutuhkan 30 hari. Jika kedua tim bekerja bersama-sama sejak awal, pekerjaan selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "25 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "12 hari",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "11 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "14 hari",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "13 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan rumus kerja bersama: $t = \\dfrac{a \\times b}{a + b} = \\dfrac{20 \\times 30}{50} = 12$ hari.",
+    "quickTip": "Dua pekerja bersama: langsung pakai $t = (a \\times b)/(a + b)$.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-243",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 24 orang pegawai dalam 15 hari. Jika pimpinan menugaskan 30 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "14 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "12 hari",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "15 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "16 hari",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "10 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 24 \\times 15 = 30 \\times h_2 \\Rightarrow h_2 = 12$ hari.",
+    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-244",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Sebuah toko buku memberikan diskon 20% untuk paket buku CPNS seharga Rp200.000, lalu tambahan diskon 10% bagi pembayaran non-tunai. Total yang harus dibayar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Rp154.000",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Rp150.000",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Rp160.000",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Rp144.000",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Rp140.000",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Harga setelah diskon 20%: $80\\% \\times \\text{Rp}200.000 = \\text{Rp}160.000$. Setelah diskon tambahan 10%: $90\\% \\times \\text{Rp}160.000 = \\text{Rp}144.000$.",
+    "quickTip": "Diskon 20% + 10% BUKAN 30%, melainkan $0,8 \\times 0,9 = 0,72$ (diskon efektif 28%).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-245",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Kota P dan Kota Q berjarak 420 km. Pada pukul 08.00 WIB, mobil A berangkat dari P ke Q dengan kecepatan 40 km/jam dan mobil B berangkat dari Q ke P dengan kecepatan 30 km/jam. Keduanya berpapasan pada pukul...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "13.30 WIB",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "13.00 WIB",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "14.30 WIB",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "14.00 WIB",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "15.00 WIB",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu berpapasan $t = \\dfrac{S}{v_1 + v_2} = \\dfrac{420}{40 + 30} = 6$ jam. Sehingga bertemu pada $08.00 + 6\\text{ jam} = 14.00 WIB$.",
+    "quickTip": "Berpapasan (berlawanan arah) → jumlahkan kedua kecepatan lalu bagi jarak.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-246",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Tim A dapat menyelesaikan verifikasi berkas CPNS dalam 12 hari, sedangkan Tim B membutuhkan 24 hari. Jika kedua tim bekerja bersama-sama sejak awal, pekerjaan selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "9 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "10 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "7 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "8 hari",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "18 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Gunakan rumus kerja bersama: $t = \\dfrac{a \\times b}{a + b} = \\dfrac{12 \\times 24}{36} = 8$ hari.",
+    "quickTip": "Dua pekerja bersama: langsung pakai $t = (a \\times b)/(a + b)$.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-247",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "EASY",
+    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 16 orang pegawai dalam 15 hari. Jika pimpinan menugaskan 20 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "12 hari",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "10 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "14 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "15 hari",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "16 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 16 \\times 15 = 20 \\times h_2 \\Rightarrow h_2 = 12$ hari.",
+    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-248",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah toko buku memberikan diskon 20% untuk paket buku CPNS seharga Rp400.000, lalu tambahan diskon 10% bagi pembayaran non-tunai. Total yang harus dibayar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Rp320.000",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Rp298.000",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Rp300.000",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Rp280.000",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Rp288.000",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Harga setelah diskon 20%: $80\\% \\times \\text{Rp}400.000 = \\text{Rp}320.000$. Setelah diskon tambahan 10%: $90\\% \\times \\text{Rp}320.000 = \\text{Rp}288.000$.",
+    "quickTip": "Diskon 20% + 10% BUKAN 30%, melainkan $0,8 \\times 0,9 = 0,72$ (diskon efektif 28%).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-249",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Kota P dan Kota Q berjarak 420 km. Pada pukul 09.00 WIB, mobil A berangkat dari P ke Q dengan kecepatan 40 km/jam dan mobil B berangkat dari Q ke P dengan kecepatan 30 km/jam. Keduanya berpapasan pada pukul...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "15.30 WIB",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "14.00 WIB",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "15.00 WIB",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "16.00 WIB",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "14.30 WIB",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Waktu berpapasan $t = \\dfrac{S}{v_1 + v_2} = \\dfrac{420}{40 + 30} = 6$ jam. Sehingga bertemu pada $09.00 + 6\\text{ jam} = 15.00 WIB$.",
+    "quickTip": "Berpapasan (berlawanan arah) → jumlahkan kedua kecepatan lalu bagi jarak.",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
   }
 ]

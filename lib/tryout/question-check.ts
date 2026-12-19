@@ -22,10 +22,12 @@ export function checkQuestion(q: Checkable): QuestionIssue[] {
   if (q.stem.trim().length < 5) error("stem", "Teks soal belum diisi.");
   else if (hasUnclosedMath(q.stem)) warning("stem", "Ada tanda $ yang belum ditutup di teks soal.");
 
-  const empty = q.options.filter((o) => !o.text.trim()).map((o) => o.key);
-  if (empty.length) error("options", `Opsi ${empty.join(", ")} belum diisi.`);
+  const empty = q.options.filter((o) => !o.text.trim() && !o.imageUrl?.trim()).map((o) => o.key);
+  if (empty.length) error("options", `Opsi ${empty.join(", ")} belum diisi (teks atau gambar).`);
   const texts = q.options.map((o) => o.text.trim()).filter(Boolean);
-  if (new Set(texts).size !== texts.length) warning("options", "Ada dua opsi dengan teks yang sama.");
+  if (texts.length > 0 && new Set(texts).size !== texts.length) warning("options", "Ada dua opsi dengan teks yang sama.");
+  const imgs = q.options.map((o) => o.imageUrl?.trim()).filter(Boolean);
+  if (imgs.length > 0 && new Set(imgs).size !== imgs.length) warning("options", "Ada dua opsi dengan gambar yang sama.");
   const unclosed = q.options.filter((o) => hasUnclosedMath(o.text)).map((o) => o.key);
   if (unclosed.length) warning("options", `Ada tanda $ yang belum ditutup di opsi ${unclosed.join(", ")}.`);
 

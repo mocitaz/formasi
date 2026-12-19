@@ -858,10 +858,17 @@ export function AttemptReportClient({
                   <QuestionContent text={q.stem} imageUrl={q.imageUrl} />
                 </div>
 
-                <ul className="mt-4 space-y-1.5">
+                <ul
+                  className={
+                    q.options.some((o) => Boolean(o.imageUrl))
+                      ? "mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5"
+                      : "mt-4 space-y-1.5"
+                  }
+                >
                   {q.options.map((opt) => {
                     const isUserPick = userAns?.selected === opt.key;
                     const isBest = opt.score === 5;
+                    const isImgGrid = q.options.some((o) => Boolean(o.imageUrl));
                     return (
                       <li
                         key={opt.key}
@@ -873,16 +880,30 @@ export function AttemptReportClient({
                               : "border-[#F0F0F3] bg-[#FAFAFB]"
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div className="flex items-start gap-2">
-                            <span className="font-bold text-ink">{opt.key}.</span>
-                            <QuestionContent text={opt.text} />
+                        {isImgGrid ? (
+                          <div className="flex flex-col gap-2">
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="font-bold text-ink">{opt.key}</span>
+                              <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold tabular-nums ring-1 ring-line">
+                                {isBest ? "Kunci" : isUserPick ? "Pilihanmu" : `Poin ${opt.score}`}
+                              </span>
+                            </div>
+                            <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact />
                           </div>
-                          <span className="shrink-0 rounded bg-white px-2 py-0.5 text-[11px] font-bold tabular-nums ring-1 ring-line">
-                            Poin {opt.score} {isUserPick ? "· Pilihanmu" : ""}
-                          </span>
-                        </div>
-                        {opt.rationale && <p className="mt-1 pl-5 text-[12px] text-muted">{opt.rationale}</p>}
+                        ) : (
+                          <>
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="flex items-start gap-2">
+                                <span className="font-bold text-ink">{opt.key}.</span>
+                                <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact />
+                              </div>
+                              <span className="shrink-0 rounded bg-white px-2 py-0.5 text-[11px] font-bold tabular-nums ring-1 ring-line">
+                                Poin {opt.score} {isUserPick ? "· Pilihanmu" : ""}
+                              </span>
+                            </div>
+                            {opt.rationale && <p className="mt-1 pl-5 text-[12px] text-muted">{opt.rationale}</p>}
+                          </>
+                        )}
                       </li>
                     );
                   })}

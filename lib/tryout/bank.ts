@@ -50,12 +50,16 @@ const BANK_MODULE_FILES = [
   "tkp-1.json",
   "tkp-2.json",
   "skb.json",
+  "skb-2.json",
+  "skb-3.json",
 ] as const;
 
 let cachedModularDefault: LocalBankStore | null = null;
+let cachedDefaultQuestionStable: Map<string, string> | null = null;
 let bankTableEnsured = false;
 let pgBankCache: { store: LocalBankStore; expiresAt: number } | null = null;
-const PG_BANK_CACHE_TTL_MS = 15_000;
+// Mutasi lewat mutateBank() selalu langsung menyegarkan pgBankCache, sehingga TTL 5 menit aman dan jauh meringankan CPU Postgres.
+const PG_BANK_CACHE_TTL_MS = 300_000;
 
 async function ensureBankStateTable(): Promise<void> {
   if (bankTableEnsured || !isDbConfigured()) return;
@@ -84,6 +88,13 @@ function stable(v: unknown): string {
  * soal di repo tetap sampai ke produksi, dan soal bawaan yang dihapus admin tidak muncul lagi.
  */
 export function diffFromDefault(def: LocalBankStore, store: LocalBankStore): PersistedBankStore {
+  const changedQuestions = () => {
+    const baseById =
+      cachedModularDefault && def.questions.length === cachedModularDefault.questions.length
+        ? (cachedDefaultQuestionStable ??= new Map(def.questions.map((x) => [x.id, stable(x)])))
+        : new Map(def.questions.map((x) => [x.id, stable(x)]));
+    return store.questions.filter((x) => baseById.get(x.id) !== stable(x));
+  };
   const changed = <T extends { id: string }>(base: T[], cur: T[]) => {
     const baseById = new Map(base.map((x) => [x.id, stable(x)]));
     return cur.filter((x) => baseById.get(x.id) !== stable(x));
@@ -93,7 +104,7 @@ export function diffFromDefault(def: LocalBankStore, store: LocalBankStore): Per
     return base.filter((x) => !ids.has(x.id)).map((x) => x.id);
   };
   return {
-    questions: changed(def.questions, store.questions),
+    questions: changedQuestions(),
     packages: changed(def.packages, store.packages),
     products: store.products,
     paymentMethods: store.paymentMethods,
