@@ -31,7 +31,7 @@ if [ "${MB:-0}" -lt "$MIN_MB" ]; then
 fi
 
 rm -rf .next-build
-NEXT_DIST_DIR=.next-build NODE_OPTIONS="--max-old-space-size=1536" pnpm build
+SKIP_BUILD_CHECKS=1 NEXT_DIST_DIR=.next-build NODE_OPTIONS="--max-old-space-size=1024" pnpm build
 
 # Aset build sebelumnya ikut disimpan agar tab/CDN yang masih memegang HTML lama tidak kena 404.
 # Yang lebih tua dari 14 hari dibuang.

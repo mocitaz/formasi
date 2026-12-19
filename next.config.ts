@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
   // Deploy membangun ke folder terpisah lalu menukarnya, supaya situs tetap hidup selama build
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Saat build di VPS (SKIP_BUILD_CHECKS=1), lint & typecheck sudah diverifikasi di job CI `check`
+  // agar VPS ber-RAM terbatas tidak kena OOM/SIGKILL saat fase typecheck ulang.
+  eslint: { ignoreDuringBuilds: process.env.SKIP_BUILD_CHECKS === "1" },
+  typescript: { ignoreBuildErrors: process.env.SKIP_BUILD_CHECKS === "1" },
   poweredByHeader: false,
   images: {
     formats: ["image/webp"],
