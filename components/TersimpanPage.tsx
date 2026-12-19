@@ -296,7 +296,7 @@ export function TersimpanPage({
                 {items.length >= 2 && (
                   <Link
                     href={compareHref}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#DC2626]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(220,38,38,0.6)] transition-colors hover:bg-[#B91C1C]"
                   >
                     <Scale aria-hidden className="size-3.5" />
                     {!hasSharedIds && selectedInSaved.length >= 2
@@ -715,11 +715,15 @@ export function TersimpanPage({
                                 onClick={() => toggleCompare(f.id)}
                                 className={`inline-flex h-8 items-center gap-1 rounded-xl px-2.5 text-[11.5px] font-semibold transition-colors disabled:opacity-45 ${
                                   isCompared
-                                    ? "bg-[#0F172A] text-white hover:bg-[#1E293B]"
-                                    : "bg-slate-100/80 text-[#0F172A] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                                    ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100"
+                                    : "bg-white text-slate-700 ring-1 ring-slate-200/90 hover:bg-[#FEF2F2]/60 hover:text-[#DC2626] hover:ring-[#DC2626]/30"
                                 }`}
                               >
-                                {isCompared ? <Check aria-hidden className="size-3.5 text-emerald-400" /> : <Scale aria-hidden className="size-3.5" />}
+                                {isCompared ? (
+                                  <Check aria-hidden className="size-3.5 text-emerald-600" />
+                                ) : (
+                                  <Scale aria-hidden className="size-3.5 text-slate-400" />
+                                )}
                                 <span>{isCompared ? "Dibandingkan" : "Bandingkan"}</span>
                               </button>
 

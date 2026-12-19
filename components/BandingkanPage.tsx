@@ -209,12 +209,14 @@ export function BandingkanPage({
   );
 
   const rows: {
+    group: "Peluang & Persaingan" | "Benefit & Penempatan" | "Syarat & Kualifikasi";
     label: string;
     icon: React.ReactNode;
     diffKey: (f: Formasi) => string;
     cell: (f: Formasi) => React.ReactNode;
   }[] = [
     {
+      group: "Peluang & Persaingan",
       label: "Kuota & Lolos SKB",
       icon: <Users aria-hidden className="size-3.5" />,
       diffKey: (f) => String(f.jumlah),
@@ -235,6 +237,7 @@ export function BandingkanPage({
       ),
     },
     {
+      group: "Peluang & Persaingan",
       label: "Rasio Instansi (BKN)",
       icon: <BarChart3 aria-hidden className="size-3.5" />,
       diffKey: (f) => {
@@ -270,6 +273,7 @@ export function BandingkanPage({
       },
     },
     {
+      group: "Peluang & Persaingan",
       label: "Persaingan Jurusan",
       icon: <GraduationCap aria-hidden className="size-3.5" />,
       diffKey: (f) => `${f.prodi.length}|${f.jumlah}`,
@@ -292,6 +296,7 @@ export function BandingkanPage({
       },
     },
     {
+      group: "Benefit & Penempatan",
       label: "Penghasilan / bulan",
       icon: <Wallet aria-hidden className="size-3.5" />,
       diffKey: (f) => `${f.gaji.min ?? 0}-${f.gaji.max ?? 0}`,
@@ -309,6 +314,7 @@ export function BandingkanPage({
       },
     },
     {
+      group: "Benefit & Penempatan",
       label: "Lokasi",
       icon: <MapPin aria-hidden className="size-3.5" />,
       diffKey: (f) => `${f.lokasi.nama}|${f.lokasi.provinsi ?? ""}`,
@@ -320,6 +326,7 @@ export function BandingkanPage({
       ),
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "IPK Minimal",
       icon: <Award aria-hidden className="size-3.5" />,
       diffKey: (f) => String(extractAngkaSyarat(f.persyaratan, f.jenisFormasi).ipkMin ?? "none"),
@@ -333,6 +340,7 @@ export function BandingkanPage({
       },
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "TOEFL / Bahasa",
       icon: <Languages aria-hidden className="size-3.5" />,
       diffKey: (f) => extractToeflSummary(f),
@@ -345,6 +353,7 @@ export function BandingkanPage({
       },
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "Tinggi Badan",
       icon: <Ruler aria-hidden className="size-3.5" />,
       diffKey: (f) => formatTinggiDetail(extractAngkaSyarat(f.persyaratan, f.jenisFormasi)) ?? "none",
@@ -358,18 +367,21 @@ export function BandingkanPage({
       },
     },
     {
+      group: "Benefit & Penempatan",
       label: "Usia",
       icon: <Cake aria-hidden className="size-3.5" />,
       diffKey: (f) => `${f.usia.min ?? ""}-${f.usia.max ?? ""}`,
       cell: (f) => <span className="tabular-nums text-ink">{usiaRange(f.usia.min, f.usia.max) ?? "–"}</span>,
     },
     {
+      group: "Benefit & Penempatan",
       label: "Jenis formasi",
       icon: <Tag aria-hidden className="size-3.5" />,
       diffKey: (f) => f.jenisFormasi,
       cell: (f) => <span className="text-ink">{titleCase(f.jenisFormasi)}</span>,
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "Padanan Jurusan",
       icon: <GitCompareArrows aria-hidden className="size-3.5" />,
       diffKey: (f) => instansiStats[f.instansi.slug]?.padananStatus ?? "tidak_tersedia",
@@ -403,6 +415,7 @@ export function BandingkanPage({
       },
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "Komposisi SKB",
       icon: <ShieldCheck aria-hidden className="size-3.5" />,
       diffKey: (f) => instansiStats[f.instansi.slug]?.skbLabel ?? "std",
@@ -417,6 +430,7 @@ export function BandingkanPage({
       },
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "Butuh STR",
       icon: <BadgeCheck aria-hidden className="size-3.5" />,
       diffKey: (f) => String(Boolean(f.butuhStr)),
@@ -430,6 +444,7 @@ export function BandingkanPage({
         ),
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "Ramah disabilitas",
       icon: <Accessibility aria-hidden className="size-3.5" />,
       diffKey: (f) => String(f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS"),
@@ -443,12 +458,14 @@ export function BandingkanPage({
         ),
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "Dokumen wajib",
       icon: <FileText aria-hidden className="size-3.5" />,
       diffKey: (f) => String(f.persyaratan.filter((p) => p.wajib).length),
       cell: (f) => <span className="tabular-nums text-ink">{f.persyaratan.filter((p) => p.wajib).length} dokumen</span>,
     },
     {
+      group: "Syarat & Kualifikasi",
       label: "Syarat kritis",
       icon: <AlertTriangle aria-hidden className="size-3.5" />,
       diffKey: (f) => extractSyaratKritis(f.persyaratan).map((t) => t.id).join(","),
@@ -516,7 +533,7 @@ export function BandingkanPage({
                 onClick={() => setOnlyDiff((v) => !v)}
                 className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium transition-colors ${
                   onlyDiff
-                    ? "bg-[#0F172A] text-white"
+                    ? "bg-[#FEF2F2] text-[#DC2626] ring-1 ring-[#FECACA]"
                     : "bg-white text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 hover:bg-[#F3F5F9]"
                 }`}
               >
@@ -536,9 +553,9 @@ export function BandingkanPage({
                     pelamarUpdatedLabel,
                   })
                 }
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#DC2626]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-[#0F172A] shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-[#FEF2F2]/60 hover:text-[#DC2626] hover:ring-[#DC2626]/30"
               >
-                <FileDown aria-hidden className="size-3.5" />
+                <FileDown aria-hidden className="size-3.5 text-[#DC2626]" />
                 Unduh PDF
               </button>
             )}
@@ -884,28 +901,50 @@ export function BandingkanPage({
                   </tr>
                 </thead>
                 <tbody>
-                  {visibleRows.map((r) => (
-                    <tr key={r.label} className="border-t border-[#F0F0F3] transition-colors hover:bg-[#FAFAFB]">
-                      <th scope="row" className="sticky left-0 z-10 bg-white px-3 py-3.5 text-left align-top font-medium text-muted sm:px-4">
-                        <span className="inline-flex items-center gap-2">
-                          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#F5F5F7] text-ink/70">
-                            {r.icon}
-                          </span>
-                          <span>{r.label}</span>
-                        </span>
-                      </th>
-                      {items.map((f) => (
-                        <td key={f.id} className="border-l border-[#F0F0F3] px-4 py-3.5 align-top">
-                          {r.cell(f)}
-                        </td>
-                      ))}
-                      {Array.from({ length: emptySlots }, (_, k) => (
-                        <td key={`e-${k}`} className="border-l border-[#F0F0F3] px-4 py-3.5 text-[#D1D1D6]">
-                          –
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
+                  {(["Peluang & Persaingan", "Benefit & Penempatan", "Syarat & Kualifikasi"] as const).map((groupName) => {
+                    const groupRows = visibleRows.filter((r) => r.group === groupName);
+                    if (groupRows.length === 0) return null;
+                    return [
+                      <tr key={`grp-${groupName}`} className="border-t border-slate-100 bg-slate-50/75">
+                        <th
+                          colSpan={1 + items.length + emptySlots}
+                          className="px-4 py-2 text-left text-[10.5px] font-bold tracking-[0.11em] text-slate-400 uppercase"
+                        >
+                          {groupName}
+                        </th>
+                      </tr>,
+                      ...groupRows.map((r) => (
+                        <tr key={r.label} className="border-t border-slate-100 transition-colors hover:bg-[#FAFAFB]">
+                          <th scope="row" className="sticky left-0 z-10 bg-white px-3 py-3.5 text-left align-top font-medium text-slate-600 sm:px-4">
+                            <span className="inline-flex items-center gap-2">
+                              <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-lg bg-slate-100/90 text-slate-600">
+                                {r.icon}
+                              </span>
+                              <span>{r.label}</span>
+                            </span>
+                          </th>
+                          {items.map((f) => {
+                            const isWinner = verdict?.winner.id === f.id;
+                            return (
+                              <td
+                                key={f.id}
+                                className={`border-l border-slate-100 px-4 py-3.5 align-top ${
+                                  isWinner ? "bg-[#FFFDFD]" : ""
+                                }`}
+                              >
+                                {r.cell(f)}
+                              </td>
+                            );
+                          })}
+                          {Array.from({ length: emptySlots }, (_, k) => (
+                            <td key={`e-${k}`} className="border-l border-slate-100 px-4 py-3.5 text-slate-300">
+                              –
+                            </td>
+                          ))}
+                        </tr>
+                      )),
+                    ];
+                  })}
                   <tr className="border-t border-[#F0F0F3]">
                     <th scope="row" className="sticky left-0 z-10 bg-white px-4 py-4 text-left align-top font-medium text-muted">
                       Tindakan
