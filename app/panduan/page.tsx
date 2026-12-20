@@ -9,9 +9,9 @@ import { PANDUAN_ARTICLES } from "@/data/panduan-cpns";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Panduan & Strategi CPNS 2026 — Passing Grade, SKD, SKB & SSCASN",
+  title: "Panduan & Strategi Lolos CPNS 2026 (SKD & SKB)",
   description:
-    "Kumpulan panduan lengkap CPNS 2026: Passing Grade SKD, rumus integrasi SKD–SKB 40:60, syarat TOEFL 23 instansi, strategi manajemen waktu CAT 100 menit, dan checklist SSCASN.",
+    "Kumpulan panduan lengkap CPNS 2026: Passing Grade SKD, integrasi SKD–SKB 40:60, syarat TOEFL 23 instansi, strategi CAT 100 menit, dan checklist SSCASN.",
   keywords: [
     "panduan CPNS 2026",
     "passing grade SKD CPNS 2026",

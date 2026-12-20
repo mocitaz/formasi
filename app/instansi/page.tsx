@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     title: `Daftar Instansi & Kuota Rekrutmen ${SEO_LABEL}`,
     description: `Rincian kuota CPNS 2026 di 23 instansi pusat, jumlah jabatan, kisaran gaji, dan tautan portal resmi.`,
     url: "/instansi",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Daftar Instansi & Kuota ${SEO_LABEL}` }],
   },
 };
 

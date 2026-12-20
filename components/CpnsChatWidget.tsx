@@ -18,9 +18,11 @@ type ChatMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
+  statusText?: string;
   links?: LinkCard[];
   followups?: string[];
   isError?: boolean;
+  retryText?: string;
 };
 
 const STORAGE_KEY = "portalcpns:chat:v1";
@@ -42,6 +44,46 @@ function getQuickPrompts(pathname: string): string[] {
       "Bandingkan passing grade SKD 2026",
     ];
   }
+  if (pathname.startsWith("/cari")) {
+    return [
+      "Cari formasi S-1 Informatika atau Sistem Informasi",
+      "Formasi CPNS 2026 yang terbuka semua jurusan",
+      "Bandingkan Pranata Komputer BPS vs Kemenimipas",
+      "Bagaimana cara cek padanan nama jurusan di SSCASN?",
+    ];
+  }
+  if (pathname.startsWith("/statistik")) {
+    return [
+      "Instansi mana dengan rasio pelamar paling longgar?",
+      "Bagaimana strategi memilih formasi berdasarkan rasio?",
+      "Bandingkan passing grade SKD Umum vs Cumlaude",
+      "Rekomendasikan tryout SKD gratis untuk pemula",
+    ];
+  }
+  if (pathname.startsWith("/informasi")) {
+    return [
+      "Kapan batas akhir pendaftaran SSCASN 2026?",
+      "Instansi mana saja yang mewajibkan TOEFL?",
+      "Syarat swafoto & pasfoto resmi SSCASN 2026",
+      "Rangkum jadwal SKD dan SKB CPNS 2026",
+    ];
+  }
+  if (pathname.startsWith("/paket")) {
+    return [
+      "Apa saja fitur tryout gratis di Portal CPNS?",
+      "Bagaimana sistem penilaian & pembahasan SKD?",
+      "Bandingkan passing grade SKD 2026 tiap jalur",
+      "Kapan jadwal pelaksanaan SKD CPNS 2026?",
+    ];
+  }
+  if (pathname.startsWith("/padanan")) {
+    return [
+      "Kenapa nama prodi di ijazah harus sama persis di SSCASN?",
+      "Cari formasi untuk jurusan S-1 Manajemen",
+      "Formasi CPNS 2026 yang terbuka untuk semua jurusan S-1",
+      "Tips aman lolos seleksi administrasi tanpa TMS",
+    ];
+  }
   if (pathname.startsWith("/sanggah")) {
     return [
       "Kapan jadwal masa sanggah CPNS 2026?",
@@ -58,60 +100,115 @@ function getQuickPrompts(pathname: string): string[] {
   ];
 }
 
-function renderInline(text: string): ReactNode[] {
-  const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
-  const parts = text.split(tokenRegex);
-  return parts.map((part, idx) => {
-    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      return (
-        <strong key={idx} className="font-semibold text-[#0F172A]">
-          {part.slice(2, -2)}
-        </strong>
-      );
+function normalizeInlineMarkdown(raw: string, isStreaming: boolean): string {
+  // Rapikan spasi di dalam tanda bintang yang sering ditulis model: "** teks **" -> "**teks**"
+  let out = raw.replace(/\*\*\s+([^*\n]+?)\s+\*\*/g, "**$1**");
+  if (!isStreaming) {
+    // Jika ada ** tidak berpasangan (ganjil), hapus ** nyasar agar tidak tampil mentah
+    const boldTokens = out.match(/\*\*/g);
+    if (boldTokens && boldTokens.length % 2 === 1) {
+      const lastIdx = out.lastIndexOf("**");
+      if (lastIdx !== -1) out = out.slice(0, lastIdx) + out.slice(lastIdx + 2);
     }
-    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
-      return (
+  }
+  return out;
+}
+
+function renderInline(text: string, isStreaming = false, depth = 0): ReactNode[] {
+  const safe = depth === 0 ? normalizeInlineMarkdown(text, isStreaming) : text;
+  if (depth > 3) return [safe];
+
+  // Urutan penting: ***bold italic*** -> **bold** -> ~~strike~~ -> `code` -> [link](href) -> *italic*
+  const tokenRegex =
+    /(\*\*\*[^*\n]+?\*\*\*|\*\*(?:[^*\n]|\*(?!\*))+?\*\*|~~[^~\n]+?~~|`[^`\n]+?`|\[[^\]]+?\]\([^)]+?\)|(?<!\*)\*(?!\s)(?:[^*\n]+?)(?<!\s)\*(?!\*))/g;
+  const parts = safe.split(tokenRegex);
+  const out: ReactNode[] = [];
+
+  for (let i = 0; i < parts.length; i += 2) {
+    const plain = parts[i];
+    if (plain) {
+      out.push(<span key={`t-${i}`}>{plain}</span>);
+    }
+    const token = parts[i + 1];
+    if (!token) continue;
+
+    if (token.startsWith("***") && token.endsWith("***") && token.length > 6) {
+      out.push(
+        <strong key={`bi-${i}`} className="font-semibold italic text-[#0F172A]">
+          {renderInline(token.slice(3, -3), isStreaming, depth + 1)}
+        </strong>,
+      );
+      continue;
+    }
+    if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
+      out.push(
+        <strong key={`b-${i}`} className="font-semibold text-[#0F172A]">
+          {renderInline(token.slice(2, -2), isStreaming, depth + 1)}
+        </strong>,
+      );
+      continue;
+    }
+    if (token.startsWith("~~") && token.endsWith("~~") && token.length > 4) {
+      out.push(
+        <del key={`s-${i}`} className="text-[#94A3B8]">
+          {renderInline(token.slice(2, -2), isStreaming, depth + 1)}
+        </del>,
+      );
+      continue;
+    }
+    if (token.startsWith("`") && token.endsWith("`") && token.length > 2) {
+      out.push(
         <code
-          key={idx}
+          key={`c-${i}`}
           className="rounded-md bg-[#EEF2F6] px-1.5 py-0.5 font-mono text-[11.5px] text-[#0F172A]"
         >
-          {part.slice(1, -1)}
-        </code>
+          {token.slice(1, -1)}
+        </code>,
       );
+      continue;
     }
-    const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
     if (linkMatch) {
       const [, label, href] = linkMatch;
-      const isInternal = href.startsWith("/");
-      if (isInternal) {
-        return (
+      if (href.startsWith("/")) {
+        out.push(
           <Link
-            key={idx}
+            key={`l-${i}`}
             href={href}
             className="font-medium text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2 hover:decoration-[#2563EB]"
           >
             {label}
-          </Link>
+          </Link>,
         );
+      } else if (/^https?:\/\//i.test(href)) {
+        out.push(
+          <a
+            key={`a-${i}`}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2 hover:decoration-[#2563EB]"
+          >
+            {label}
+          </a>,
+        );
+      } else {
+        out.push(<span key={`x-${i}`}>{label}</span>);
       }
-      const isSafeExternal = /^https?:\/\//i.test(href);
-      if (!isSafeExternal) {
-        return <span key={idx}>{label}</span>;
-      }
-      return (
-        <a
-          key={idx}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2 hover:decoration-[#2563EB]"
-        >
-          {label}
-        </a>
-      );
+      continue;
     }
-    return <span key={idx}>{part}</span>;
-  });
+    if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
+      out.push(
+        <em key={`em-${i}`} className="italic text-[#334155]">
+          {renderInline(token.slice(1, -1), isStreaming, depth + 1)}
+        </em>,
+      );
+      continue;
+    }
+    out.push(<span key={`f-${i}`}>{token}</span>);
+  }
+
+  return out;
 }
 
 function parseTableRow(line: string): string[] {
@@ -128,8 +225,8 @@ function isTableSeparator(line: string): boolean {
   return /^\|?[\s:-]+\|[\s|:-]+$/.test(t);
 }
 
-/** Renderer Markdown ringan & rapi: mendukung tabel, heading, daftar angka/bullet, bold, code, dan link. */
-function RichMarkdown({ text }: { text: string }) {
+/** Renderer Markdown ringan & rapi: mendukung tabel, heading, blockquote, divider, daftar bertingkat, bold/italic, code, dan link. */
+function RichMarkdown({ text, isStreaming = false }: { text: string; isStreaming?: boolean }) {
   const lines = text.split("\n");
   const blocks: ReactNode[] = [];
   let i = 0;
@@ -140,6 +237,35 @@ function RichMarkdown({ text }: { text: string }) {
 
     if (!trimmed) {
       i += 1;
+      continue;
+    }
+
+    // Horizontal rule (--- / ***)
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      blocks.push(<hr key={`hr-${i}`} className="my-2 border-t border-slate-200/80" />);
+      i += 1;
+      continue;
+    }
+
+    // Blockquote (> ...)
+    if (/^>\s?/.test(trimmed)) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
+        i += 1;
+      }
+      blocks.push(
+        <blockquote
+          key={`bq-${i}`}
+          className="my-1.5 rounded-r-xl border-l-[3px] border-[#2563EB]/60 bg-[#F8FAFC] px-3 py-2 text-[12px] leading-[1.55] text-[#334155]"
+        >
+          {quoteLines.map((ql, qi) => (
+            <p key={qi} className={qi > 0 ? "mt-1" : ""}>
+              {renderInline(ql, isStreaming)}
+            </p>
+          ))}
+        </blockquote>,
+      );
       continue;
     }
 
@@ -165,7 +291,7 @@ function RichMarkdown({ text }: { text: string }) {
                     key={hi}
                     className="whitespace-nowrap px-2.5 py-2 font-semibold text-[#334155]"
                   >
-                    {renderInline(h)}
+                    {renderInline(h, isStreaming)}
                   </th>
                 ))}
               </tr>
@@ -175,7 +301,7 @@ function RichMarkdown({ text }: { text: string }) {
                 <tr key={ri} className="hover:bg-[#FAFBFC]">
                   {headers.map((_, ci) => (
                     <td key={ci} className="px-2.5 py-1.5 align-top text-[#1E293B] tabular-nums">
-                      {renderInline(row[ci] ?? "")}
+                      {renderInline(row[ci] ?? "", isStreaming)}
                     </td>
                   ))}
                 </tr>
@@ -192,26 +318,37 @@ function RichMarkdown({ text }: { text: string }) {
     if (headingMatch) {
       blocks.push(
         <p key={`h-${i}`} className="pt-1 text-[13px] font-semibold tracking-[-0.01em] text-[#0F172A]">
-          {renderInline(headingMatch[1])}
+          {renderInline(headingMatch[1], isStreaming)}
         </p>,
       );
       i += 1;
       continue;
     }
 
-    // Unordered list block
+    // Unordered list block (mendukung sub-bullet bertingkat via indentasi)
     if (/^[-*•]\s+/.test(trimmed)) {
-      const items: string[] = [];
+      const items: { text: string; nested: boolean }[] = [];
       while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^[-*•]\s+/, ""));
+        const leadingSpaces = lines[i].match(/^(\s*)/)?.[1].length ?? 0;
+        items.push({
+          text: lines[i].trim().replace(/^[-*•]\s+/, ""),
+          nested: leadingSpaces >= 2,
+        });
         i += 1;
       }
       blocks.push(
         <ul key={`ul-${i}`} className="space-y-1.5">
           {items.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-2">
-              <span aria-hidden className="mt-[7px] size-1.5 shrink-0 rounded-full bg-[#2563EB]/65" />
-              <span className="min-w-0 flex-1">{renderInline(item)}</span>
+            <li key={idx} className={`flex items-start gap-2 ${item.nested ? "pl-4" : ""}`}>
+              <span
+                aria-hidden
+                className={
+                  item.nested
+                    ? "mt-[7px] size-1 shrink-0 rounded-full border border-[#64748B]"
+                    : "mt-[7px] size-1.5 shrink-0 rounded-full bg-[#2563EB]/65"
+                }
+              />
+              <span className="min-w-0 flex-1 leading-[1.55]">{renderInline(item.text, isStreaming)}</span>
             </li>
           ))}
         </ul>,
@@ -234,7 +371,7 @@ function RichMarkdown({ text }: { text: string }) {
               <span className="mt-[1px] shrink-0 text-[11.5px] font-semibold tabular-nums text-[#2563EB]">
                 {item.num}.
               </span>
-              <span className="min-w-0 flex-1">{renderInline(item.text)}</span>
+              <span className="min-w-0 flex-1 leading-[1.55]">{renderInline(item.text, isStreaming)}</span>
             </li>
           ))}
         </ol>,
@@ -245,7 +382,7 @@ function RichMarkdown({ text }: { text: string }) {
     // Regular paragraph
     blocks.push(
       <p key={`p-${i}`} className="leading-[1.55]">
-        {renderInline(trimmed)}
+        {renderInline(trimmed, isStreaming)}
       </p>,
     );
     i += 1;
@@ -293,7 +430,8 @@ export function CpnsChatWidget() {
   const [busy, setBusy] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const stickToBottomRef = useRef(true);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const hydratedRef = useRef(false);
   const quickPrompts = getQuickPrompts(pathname);
@@ -361,10 +499,17 @@ export function CpnsChatWidget() {
   }, [messages]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !stickToBottomRef.current) return;
     const el = scrollRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [open, messages, busy]);
+
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 112)}px`;
+  }, [input]);
 
   useEffect(() => {
     if (!open) return;
@@ -395,12 +540,17 @@ export function CpnsChatWidget() {
     }
   }
 
-  async function sendMessage(rawText: string) {
+  async function sendMessage(rawText: string, replaceErrorId?: string) {
     const text = rawText.trim();
     if (!text || busy) return;
 
     const controller = new AbortController();
     abortRef.current = controller;
+    stickToBottomRef.current = true;
+
+    const baseMessages = replaceErrorId
+      ? messages.filter((m) => m.id !== replaceErrorId)
+      : messages;
 
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
@@ -408,7 +558,9 @@ export function CpnsChatWidget() {
       content: text,
     };
     const assistantId = `a-${Date.now() + 1}`;
-    const nextHistory = [...messages, userMsg];
+    const alreadyHasSameUserTail =
+      replaceErrorId && baseMessages[baseMessages.length - 1]?.role === "user" && baseMessages[baseMessages.length - 1]?.content === text;
+    const nextHistory = alreadyHasSameUserTail ? baseMessages : [...baseMessages, userMsg];
     setMessages([...nextHistory, { id: assistantId, role: "assistant", content: "" }]);
     setInput("");
     setBusy(true);
@@ -435,8 +587,10 @@ export function CpnsChatWidget() {
             m.id === assistantId
               ? {
                   ...m,
-                  content: data.error || "Layanan Zoey sedang sibuk sebentar. Coba kirim ulang ya!",
+                  content: data.error || "Layanan Zoey sedang sibuk sebentar. Silakan coba kirim ulang.",
+                  statusText: undefined,
                   isError: true,
+                  retryText: text,
                 }
               : m,
           ),
@@ -478,10 +632,16 @@ export function CpnsChatWidget() {
               items?: string[];
               message?: string;
             };
-            if (currentEvent === "delta" && payload.text) {
+            if (currentEvent === "status" && payload.text) {
               setMessages((prev) =>
                 prev.map((m) =>
-                  m.id === assistantId ? { ...m, content: m.content + payload.text } : m,
+                  m.id === assistantId ? { ...m, statusText: payload.text } : m,
+                ),
+              );
+            } else if (currentEvent === "delta" && payload.text) {
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === assistantId ? { ...m, content: m.content + payload.text, statusText: undefined } : m,
                 ),
               );
             } else if (currentEvent === "links" && Array.isArray(payload.links)) {
@@ -498,8 +658,10 @@ export function CpnsChatWidget() {
                   m.id === assistantId
                     ? {
                         ...m,
-                        content: payload.message || "Gagal memproses balasan. Coba lagi ya!",
+                        content: payload.message || "Gagal memproses balasan. Silakan coba lagi.",
+                        statusText: undefined,
                         isError: true,
+                        retryText: text,
                       }
                     : m,
                 ),
@@ -515,7 +677,7 @@ export function CpnsChatWidget() {
         setMessages((prev) =>
           prev.map((m) =>
             m.id === assistantId && !m.content.trim()
-              ? { ...m, content: "Dihentikan." }
+              ? { ...m, content: "Dihentikan.", statusText: undefined }
               : m,
           ),
         );
@@ -526,7 +688,9 @@ export function CpnsChatWidget() {
               ? {
                   ...m,
                   content: "Koneksi terputus. Pastikan internet aktif lalu coba kirim ulang.",
+                  statusText: undefined,
                   isError: true,
+                  retryText: text,
                 }
               : m,
           ),
@@ -552,16 +716,16 @@ export function CpnsChatWidget() {
   }
 
   return (
-    <div className="no-print fixed bottom-4 right-4 z-40 flex flex-col items-end sm:bottom-5 sm:right-5">
+    <div className="no-print fixed bottom-3 right-2.5 z-40 flex flex-col items-end sm:bottom-5 sm:right-5">
       {/* Popup Chat Clean Soft-White Muse-Style */}
       {open && (
         <section
           role="dialog"
           aria-label="Zoey — Asisten Portal CPNS 2026"
-          className={`relative mb-3 mt-8 flex flex-col rounded-[28px] border border-slate-200/80 bg-[#FAFBFD] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.22)] transition-[width,max-width,height] duration-200 ease-out ${
+          className={`relative mb-2.5 mt-7 flex flex-col rounded-[24px] border border-slate-200/80 bg-[#FAFBFD] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.22)] transition-[width,max-width,height] duration-200 ease-out sm:mb-3 sm:mt-8 sm:rounded-[28px] ${
             expanded
-              ? "h-[min(680px,calc(100dvh-132px))] w-[calc(100vw-28px)] max-w-[640px]"
-              : "h-[min(570px,calc(100dvh-148px))] w-[calc(100vw-28px)] max-w-[420px]"
+              ? "h-[min(680px,calc(100dvh-116px))] w-[calc(100vw-20px)] max-w-[640px] sm:h-[min(680px,calc(100dvh-132px))] sm:w-[calc(100vw-28px)]"
+              : "h-[min(560px,calc(100dvh-116px))] w-[calc(100vw-20px)] max-w-[420px] sm:h-[min(570px,calc(100dvh-148px))] sm:w-[calc(100vw-28px)]"
           }`}
         >
           {/* Muse-style Compact Top-Center Keyhole Badge */}
@@ -620,14 +784,22 @@ export function CpnsChatWidget() {
           </header>
 
           {/* Body */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto bg-[#F5F7FB] px-4 pb-4 pt-3">
+          <div
+            ref={scrollRef}
+            onScroll={() => {
+              const el = scrollRef.current;
+              if (!el) return;
+              stickToBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+            }}
+            className="flex-1 overflow-y-auto bg-[#F5F7FB] px-3.5 pb-4 pt-3 sm:px-4"
+          >
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center px-1 text-center">
                 <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0F172A]">
-                  Halo, saya Zoey
+                  Halo, aku Zoey
                 </h3>
                 <p className="mt-1.5 max-w-[300px] text-[12.5px] leading-relaxed text-[#64748B]">
-                  Asisten Portal CPNS 2026 untuk pencarian formasi, cek syarat administrasi, surat edaran instansi, dan jadwal resmi BKN.
+                  Asisten Portal CPNS 2026 untuk cari formasi, cek syarat administrasi, surat edaran instansi, dan jadwal resmi BKN.
                 </p>
 
                 <div className={`mt-5 grid w-full gap-2 ${expanded ? "grid-cols-2" : "grid-cols-1"}`}>
@@ -649,31 +821,49 @@ export function CpnsChatWidget() {
               </div>
             ) : (
               <div className="space-y-4">
-                {messages.map((m) => {
+                {messages.map((m, idx) => {
+                  const isLast = idx === messages.length - 1;
                   const isEmptyStreaming = m.role === "assistant" && !m.content && !m.isError;
+                  const isMessageStreaming = busy && isLast && m.role === "assistant" && !m.isError;
                   return (
                     <div
                       key={m.id}
                       className={`flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`}
                     >
                       {isEmptyStreaming ? (
-                        <div className="inline-flex items-center gap-1.5 rounded-[20px] rounded-bl-md border border-slate-200/70 bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                          <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70 [animation-delay:-0.2s]" />
-                          <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70 [animation-delay:-0.1s]" />
-                          <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70" />
+                        <div className="inline-flex items-center gap-2 rounded-[20px] rounded-bl-md border border-slate-200/70 bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                          <span className="inline-flex items-center gap-1">
+                            <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70 [animation-delay:-0.2s]" />
+                            <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70 [animation-delay:-0.1s]" />
+                            <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70" />
+                          </span>
+                          {m.statusText && (
+                            <span className="text-[12px] font-medium text-[#64748B]">{m.statusText}</span>
+                          )}
                         </div>
                       ) : (
                         <div
                           className={`text-[13px] ${
                             m.role === "user"
-                              ? "max-w-[82%] rounded-[20px] rounded-br-[6px] bg-[#2563EB] px-3.5 py-2.5 leading-relaxed text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.42)]"
+                              ? "max-w-[84%] rounded-[20px] rounded-br-[6px] bg-[#2563EB] px-3.5 py-2.5 leading-relaxed text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.42)] whitespace-pre-wrap"
                               : m.isError
                                 ? "max-w-[94%] rounded-[20px] rounded-bl-[6px] border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 leading-relaxed text-[#991B1B]"
                                 : "max-w-[96%] rounded-[20px] rounded-bl-[6px] border border-slate-200/70 bg-white px-3.5 py-2.5 text-[#1E293B] shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)]"
                           }`}
                         >
-                          {m.role === "user" ? m.content : <RichMarkdown text={m.content} />}
+                          {m.role === "user" ? m.content : <RichMarkdown text={m.content} isStreaming={isMessageStreaming} />}
                         </div>
+                      )}
+
+                      {m.isError && m.retryText && !busy && (
+                        <button
+                          type="button"
+                          onClick={() => void sendMessage(m.retryText!, m.id)}
+                          className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-[#DC2626] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:bg-red-50"
+                        >
+                          <RotateCcw aria-hidden className="size-3" />
+                          <span>Coba lagi</span>
+                        </button>
                       )}
 
                       {m.role === "assistant" && !m.isError && m.content.trim().length > 0 && !(busy && m.id === messages[messages.length - 1]?.id) && (
@@ -767,16 +957,22 @@ export function CpnsChatWidget() {
             }}
             className="rounded-b-[28px] border-t border-slate-200/70 bg-[#FAFBFD] px-3 pb-2.5 pt-2.5"
           >
-            <div className="flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white py-1.5 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all focus-within:border-[#2563EB]/45 focus-within:ring-2 focus-within:ring-[#2563EB]/12">
-              <input
+            <div className="flex items-end gap-2 rounded-2xl border border-slate-200/90 bg-white py-1.5 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all focus-within:border-[#2563EB]/45 focus-within:ring-2 focus-within:ring-[#2563EB]/12">
+              <textarea
                 ref={inputRef}
-                type="text"
+                rows={1}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    void sendMessage(input);
+                  }
+                }}
                 maxLength={500}
                 disabled={busy}
                 placeholder="Tanya Zoey soal formasi, syarat, atau jadwal…"
-                className="min-w-0 flex-1 bg-transparent text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none disabled:opacity-60"
+                className="max-h-[112px] min-h-[24px] min-w-0 flex-1 resize-none bg-transparent py-1 text-[13px] leading-[1.45] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none disabled:opacity-60"
               />
               {busy ? (
                 <button
@@ -826,11 +1022,11 @@ export function CpnsChatWidget() {
             onClick={dismissPromo}
             className="block transition-opacity hover:opacity-85"
           >
-            Psst! Ada{" "}
-            <span className="font-semibold text-[#DC2626]">2 Tryout SKD Full 110 Soal GRATIS</span>{" "}
-            nih — coba tes kesiapanmu sekarang?{" "}
+            Tersedia{" "}
+            <span className="font-semibold text-[#DC2626]">2 Tryout SKD Full 110 Soal gratis</span>{" "}
+            untuk mengukur kesiapanmu sekarang.{" "}
             <span className="font-semibold text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2">
-              Coba →
+              Mulai →
             </span>
           </Link>
           <span

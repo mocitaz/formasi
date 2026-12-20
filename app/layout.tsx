@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} — Simulasi CAT, Jadwal & Formasi CPNS 2026`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: `Cari formasi CPNS 2026 per jurusan & instansi, pantau jadwal & surat edaran resmi, serta latihan simulasi CAT SKD & SKB gratis di ${SITE_NAME} (PortalCPNS — portalcpns.com).`,
+  description: `Cari formasi CPNS 2026 per jurusan & instansi, pantau jadwal & edaran resmi, serta simulasi CAT SKD & SKB gratis di ${SITE_NAME} (portalcpns.com).`,
   keywords: [
     "PortalCPNS",
     "portalcpns.com",

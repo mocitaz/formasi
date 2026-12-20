@@ -12,9 +12,9 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Penerimaan & Jadwal Rekrutmen CPNS 2026 — Surat Edaran 23 Instansi",
+  title: "Jadwal & Surat Edaran CPNS 2026 (23 Instansi)",
   description:
-    "Jadwal resmi 27 tahapan penerimaan & rekrutmen CPNS 2026 (pendaftaran, SKD, SKB hingga NIP), rincian kuota 23 instansi, syarat khusus, dan unduh PDF surat edaran.",
+    "Jadwal resmi 27 tahapan CPNS 2026 (pendaftaran, SKD, SKB hingga NIP), kuota 23 instansi, syarat khusus, dan unduh PDF surat edaran.",
   keywords: [
     "penerimaan CPNS 2026",
     "rekrutmen CPNS 2026",
@@ -29,10 +29,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/informasi" },
   openGraph: {
-    title: "Penerimaan & Jadwal Rekrutmen CPNS 2026 — Surat Edaran 23 Instansi",
+    title: "Jadwal & Surat Edaran CPNS 2026 (23 Instansi)",
     description:
-      "Jadwal resmi 27 tahapan penerimaan & rekrutmen CPNS 2026, syarat khusus, bobot SKB, dan unduh PDF surat edaran 23 instansi.",
+      "Jadwal resmi 27 tahapan CPNS 2026, syarat khusus, bobot SKB, dan unduh PDF surat edaran 23 instansi.",
     url: "/informasi",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Jadwal & Surat Edaran CPNS 2026" }],
   },
 };
 

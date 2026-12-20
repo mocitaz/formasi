@@ -81,6 +81,13 @@ function isBrandQuery(q: string): boolean {
   return BRAND_PATTERNS.some((re) => re.test(q));
 }
 
+function isNoiseOrDorkQuery(q: string): boolean {
+  const s = q.trim();
+  if (!s || s.length < 4 || s.length > 90) return true;
+  if (/(-?site:|inurl:|intitle:|filetype:|"|\bhttps?:\/\/)/i.test(s)) return true;
+  return false;
+}
+
 function toTitleCaseId(raw: string): string {
   const UPPER = new Set(["cpns", "casn", "skd", "skb", "bkn", "cat", "pns", "asn", "s1", "d3", "d4", "sma", "smk", "kemenhut", "kementan", "kemendikdasmen", "kemenkes", "kemenkeu", "kemenkumham", "bps", "bpk", "kpk"]);
   const LOWER = new Set(["dan", "di", "ke", "dari", "untuk", "yang", "pada", "atau", "dengan"]);
@@ -125,7 +132,7 @@ function buildContentIdeas(queries: GscQueryRow[], quickWins: GscQueryRow[]): Se
   const byQuery = new Map<string, GscQueryRow>();
   for (const row of [...quickWins, ...queries]) {
     const key = row.query.trim().toLowerCase();
-    if (!key || isBrandQuery(key)) continue;
+    if (!key || isBrandQuery(key) || isNoiseOrDorkQuery(key)) continue;
     const prev = byQuery.get(key);
     if (!prev || row.impressions > prev.impressions) {
       byQuery.set(key, row);
@@ -280,7 +287,7 @@ export function buildSeoAdvisor(summary: Omit<SeoMonitorSummary, "advisor">): Se
 
     // Quick wins analysis
     const page1LowCtr = [...quickWins, ...topQueries]
-      .filter((q) => !isBrandQuery(q.query) && q.position <= 10.5 && q.impressions >= 15 && q.ctr < 3)
+      .filter((q) => !isBrandQuery(q.query) && !isNoiseOrDorkQuery(q.query) && q.position <= 10.5 && q.impressions >= 15 && q.ctr < 3)
       .sort((a, b) => b.impressions - a.impressions);
 
     const uniquePage1LowCtr = page1LowCtr.filter(
@@ -288,7 +295,7 @@ export function buildSeoAdvisor(summary: Omit<SeoMonitorSummary, "advisor">): Se
     );
 
     const nearPage1 = topQueries
-      .filter((q) => !isBrandQuery(q.query) && q.position > 10.5 && q.position <= 20 && q.impressions >= 15)
+      .filter((q) => !isBrandQuery(q.query) && !isNoiseOrDorkQuery(q.query) && q.position > 10.5 && q.position <= 20 && q.impressions >= 15)
       .sort((a, b) => b.impressions - a.impressions);
 
     if (uniquePage1LowCtr.length > 0) {

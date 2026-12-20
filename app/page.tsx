@@ -23,7 +23,10 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  openGraph: { url: "/" },
+  openGraph: {
+    url: "/",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Portal CPNS 2026" }],
+  },
 };
 
 const SHADES = ["#DC2626", "#0F172A", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"];

@@ -41,7 +41,7 @@ const PELAMAR_DATA = pelamarJson as PelamarFile;
 const PELAMAR_HISTORY = pelamarHistoryJson as PelamarHistoryFile;
 
 const STAT_TITLE = `Statistik Pelamar, Kuota & Rasio Persaingan ${SEO_LABEL}`;
-const STAT_DESC = `Data resmi jumlah pelamar, submit, rincian kuota CPNS 2026, dan rasio persaingan 23 instansi pusat (${PELAMAR_DATA.updatedLabel}) untuk penerimaan & rekrutmen ${SEO_LABEL}.`;
+const STAT_DESC = `Data resmi jumlah pelamar, submit, kuota ${SEO_LABEL}, dan rasio persaingan 23 instansi pusat (${PELAMAR_DATA.updatedLabel}) — update BKN.`;
 
 export const metadata: Metadata = {
   title: STAT_TITLE,
@@ -59,6 +59,7 @@ export const metadata: Metadata = {
     title: STAT_TITLE,
     description: STAT_DESC,
     url: "/statistik",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: STAT_TITLE }],
   },
   twitter: {
     card: "summary_large_image",
