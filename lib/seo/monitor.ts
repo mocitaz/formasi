@@ -7,6 +7,7 @@ import { getDb, isDbConfigured } from "@/lib/db";
 import { SITE_URL } from "@/lib/site";
 import { buildSitemap, SITEMAP_NAMES, type SitemapName } from "@/lib/sitemap";
 import { readBankStore } from "@/lib/tryout/bank";
+import { buildSeoAdvisor, type SeoAdvisorReport } from "./advisor";
 
 export type SeoSitemapItem = {
   name: SitemapName;
@@ -89,6 +90,7 @@ export type SeoMonitorSummary = {
     topLandingPages: SeoOrganicLanding[];
   };
   gsc: GscSummary;
+  advisor: SeoAdvisorReport;
   generatedAt: string;
 };
 
@@ -562,7 +564,7 @@ export async function getSeoMonitorSummary({
   const infraBonus = (tech.robotsOk ? 5 : 0) + (tech.sitemapOk ? 5 : 0);
   const healthScore = Math.min(100, Math.round(avgAudit * 0.9 + infraBonus));
 
-  return {
+  const baseSummary: Omit<SeoMonitorSummary, "advisor"> = {
     siteUrl: SITE_URL,
     days: safeDays,
     healthScore,
@@ -574,5 +576,10 @@ export async function getSeoMonitorSummary({
     organic,
     gsc,
     generatedAt: new Date().toISOString(),
+  };
+
+  return {
+    ...baseSummary,
+    advisor: buildSeoAdvisor(baseSummary),
   };
 }

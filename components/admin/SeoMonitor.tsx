@@ -4,18 +4,23 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   ArrowUpRight,
+  Check,
   CheckCircle2,
+  Copy,
   FileCode2,
   Globe,
+  Lightbulb,
   Monitor,
   RefreshCw,
   Search,
   ShieldCheck,
   Smartphone,
   Sparkles,
+  Target,
   TrendingUp,
 } from "lucide-react";
 import { num } from "@/lib/format";
+import type { SeoAiStrategy } from "@/lib/seo/advisor";
 import type { SeoMonitorSummary, SeoPageAudit } from "@/lib/seo/monitor";
 import { Figures } from "./Figures";
 import { Badge, Button, callApi, Empty, Input, Panel, Segmented, type Notify } from "./ui";
@@ -26,12 +31,12 @@ const RANGES = [
   { value: "30", label: "30 hari" },
 ] as const;
 
-type SectionTab = "audit" | "sitemap" | "organic" | "gsc";
+type SectionTab = "advisor" | "audit" | "sitemap" | "organic" | "gsc";
 
 export function SeoMonitor({ notify }: { notify: Notify }) {
   const [data, setData] = useState<SeoMonitorSummary | null>(null);
   const [days, setDays] = useState<7 | 14 | 30>(14);
-  const [section, setSection] = useState<SectionTab>("audit");
+  const [section, setSection] = useState<SectionTab>("advisor");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,6 +47,9 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
   const [pingingIndexNow, setPingingIndexNow] = useState(false);
   const [indexNowPath, setIndexNowPath] = useState("");
   const [gscTab, setGscTab] = useState<"queries" | "quickwins">("queries");
+  const [aiStrategy, setAiStrategy] = useState<SeoAiStrategy | null>(null);
+  const [loadingAi, setLoadingAi] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const load = useCallback(
     async (targetDays: number, refresh = false) => {
@@ -85,6 +93,24 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
     if (!r.ok) return notify(r.error, "error");
     notify(r.data.result.message);
     if (customPath) setIndexNowPath("");
+  };
+
+  const requestAiStrategy = async () => {
+    setLoadingAi(true);
+    const r = await callApi<{ strategy: SeoAiStrategy }>("/api/admin/seo", "POST", {
+      action: "ai_strategy",
+      days,
+    });
+    setLoadingAi(false);
+    if (!r.ok) return notify(r.error, "error");
+    setAiStrategy(r.data.strategy);
+    notify("Strategi SEO AI selesai dibuat.");
+  };
+
+  const copyText = (id: string, text: string) => {
+    void navigator.clipboard?.writeText(text);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1800);
   };
 
   const maxSitemapCount = useMemo(() => Math.max(1, ...(data?.sitemaps.map((s) => s.count) ?? [1])), [data]);
@@ -171,6 +197,10 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
             value={section}
             onChange={setSection}
             options={[
+              {
+                value: "advisor",
+                label: `Rekomendasi (${data.advisor.gaps.length})`,
+              },
               { value: "audit", label: "Audit & SERP" },
               { value: "sitemap", label: `Sitemap (${data.sitemaps.length})` },
               { value: "organic", label: "Organik & AI" },
@@ -179,7 +209,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
           />
 
           <div className="flex flex-wrap items-center gap-2">
-            {section === "organic" || section === "gsc" ? (
+            {section === "advisor" || section === "organic" || section === "gsc" ? (
               <Segmented
                 label="Rentang"
                 value={String(days) as "7" | "14" | "30"}
@@ -197,6 +227,352 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
             </Button>
           </div>
         </div>
+
+        {/* SUB-TAB 0: REKOMENDASI & PENILAIAN OTOMATIS */}
+        {section === "advisor" && (
+          <div className="space-y-6 p-5 sm:p-6">
+            {/* Header Penilaian & 4 Pilar */}
+            <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
+              <div className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-[#F8F9FA] p-5">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#64748B]">
+                      Rapor SEO Sistem
+                    </span>
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-bold ${
+                        data.advisor.overallScore >= 80
+                          ? "bg-emerald-50 text-emerald-700"
+                          : data.advisor.overallScore >= 60
+                            ? "bg-amber-50 text-amber-700"
+                            : "bg-[#FEF2F2] text-[#DC2626]"
+                      }`}
+                    >
+                      Grade {data.advisor.grade}
+                    </span>
+                  </div>
+                  <div className="mt-2 flex items-baseline gap-1.5">
+                    <span className="text-[36px] font-bold leading-none tracking-tight text-[#0F172A] tabular-nums">
+                      {data.advisor.overallScore}
+                    </span>
+                    <span className="text-[13px] font-medium text-[#64748B]">/ 100</span>
+                  </div>
+                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#475569]">{data.advisor.verdict}</p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-black/[0.05] pt-3.5 text-[11px] font-semibold">
+                  {data.advisor.summaryCounts.kritis > 0 && (
+                    <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[#DC2626]">
+                      {data.advisor.summaryCounts.kritis} Kritis
+                    </span>
+                  )}
+                  {data.advisor.summaryCounts.penting > 0 && (
+                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-amber-700">
+                      {data.advisor.summaryCounts.penting} Penting
+                    </span>
+                  )}
+                  {data.advisor.summaryCounts.peluang > 0 && (
+                    <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-sky-700">
+                      {data.advisor.summaryCounts.peluang} Peluang
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                {data.advisor.pillars.map((p) => (
+                  <div
+                    key={p.key}
+                    className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12.5px] font-semibold text-[#0F172A]">{p.label}</span>
+                      <span
+                        className={`text-[13px] font-bold tabular-nums ${
+                          p.status === "optimal"
+                            ? "text-emerald-700"
+                            : p.status === "perlu_perhatian"
+                              ? "text-amber-700"
+                              : "text-[#DC2626]"
+                        }`}
+                      >
+                        {p.score}/100
+                      </span>
+                    </div>
+                    <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[#F1F5F9]">
+                      <div
+                        className={`h-full rounded-full transition-all ${
+                          p.status === "optimal"
+                            ? "bg-emerald-500"
+                            : p.status === "perlu_perhatian"
+                              ? "bg-amber-500"
+                              : "bg-[#DC2626]"
+                        }`}
+                        style={{ width: `${Math.max(4, p.score)}%` }}
+                      />
+                    </div>
+                    <p className="mt-2 text-[11.5px] text-[#64748B]">{p.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Banner AI Strategist On-Demand */}
+            <div className="rounded-2xl border border-black/[0.06] bg-gradient-to-r from-[#F8FAFC] to-white p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white">
+                    <Sparkles className="size-4" />
+                  </div>
+                  <div>
+                    <p className="text-[13.5px] font-semibold text-[#0F172A]">Konsultan Strategi SEO AI (Gemini)</p>
+                    <p className="text-[12px] text-[#64748B]">
+                      Minta rencana aksi 7 hari, saran rewrite judul/deskripsi CTR tinggi, dan ide konten spesifik dari data GSC terbaru.
+                    </p>
+                  </div>
+                </div>
+                <Button variant="dark" size="sm" disabled={loadingAi} onClick={() => void requestAiStrategy()}>
+                  <Sparkles aria-hidden className={`size-3.5 ${loadingAi ? "animate-pulse" : ""}`} />
+                  {loadingAi ? "Menganalisis data…" : aiStrategy ? "Analisis Ulang AI" : "Minta Strategi AI"}
+                </Button>
+              </div>
+
+              {aiStrategy && (
+                <div className="mt-4 space-y-4 border-t border-black/[0.06] pt-4">
+                  <p className="text-[13px] leading-relaxed text-[#1E293B]">{aiStrategy.summary}</p>
+
+                  {aiStrategy.priorities.length > 0 && (
+                    <div>
+                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-[#64748B]">
+                        Prioritas Aksi 7 Hari
+                      </p>
+                      <div className="grid gap-3 md:grid-cols-2">
+                        {aiStrategy.priorities.map((pr, idx) => (
+                          <div key={idx} className="rounded-xl border border-black/[0.06] bg-white p-3.5">
+                            <p className="text-[13px] font-semibold text-[#0F172A]">
+                              {idx + 1}. {pr.title}
+                            </p>
+                            <p className="mt-1 text-[12px] text-[#64748B]">{pr.why}</p>
+                            <ul className="mt-2 space-y-1 text-[12px] text-[#334155]">
+                              {pr.steps.map((st, sIdx) => (
+                                <li key={sIdx} className="flex items-start gap-1.5">
+                                  <span className="mt-1.5 size-1 shrink-0 rounded-full bg-[#0F172A]" />
+                                  <span>{st}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            <p className="mt-2 text-[11.5px] font-medium text-emerald-700">Dampak: {pr.expectedImpact}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {aiStrategy.titleRewrites.length > 0 && (
+                    <div>
+                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-[#64748B]">
+                        Saran Rewrite Title &amp; Meta Description
+                      </p>
+                      <div className="space-y-2.5">
+                        {aiStrategy.titleRewrites.map((rw, idx) => (
+                          <div key={idx} className="rounded-xl border border-black/[0.06] bg-white p-3.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-[11.5px] font-semibold text-[#DC2626]">{rw.target}</span>
+                              <button
+                                type="button"
+                                onClick={() => copyText(`rw-${idx}`, `${rw.suggestedTitle}\n${rw.suggestedDescription}`)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] px-2 py-0.5 text-[11px] font-medium text-[#475569] hover:bg-[#F8F9FA]"
+                              >
+                                {copiedId === `rw-${idx}` ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
+                                Salin
+                              </button>
+                            </div>
+                            <p className="mt-1 text-[13px] font-semibold text-[#1A0DAB]">{rw.suggestedTitle}</p>
+                            <p className="mt-0.5 text-[12px] text-[#4D5156]">{rw.suggestedDescription}</p>
+                            <p className="mt-1.5 text-[11.5px] text-[#64748B]">{rw.reason}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {aiStrategy.contentIdeas.length > 0 && (
+                    <div>
+                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-[#64748B]">
+                        Ide Konten Rekomendasi AI
+                      </p>
+                      <div className="grid gap-3 md:grid-cols-3">
+                        {aiStrategy.contentIdeas.map((ci, idx) => (
+                          <div key={idx} className="rounded-xl border border-black/[0.06] bg-white p-3.5">
+                            <p className="text-[12.5px] font-semibold text-[#0F172A]">{ci.title}</p>
+                            <p className="mt-1 font-mono text-[11px] text-[#DC2626]">KW: {ci.keyword}</p>
+                            <p className="mt-1.5 text-[11.5px] text-[#64748B]">{ci.angle}</p>
+                            {ci.outline?.length > 0 && (
+                              <ul className="mt-2 space-y-0.5 border-t border-black/[0.05] pt-2 text-[11.5px] text-[#475569]">
+                                {ci.outline.map((h2, hIdx) => (
+                                  <li key={hIdx}>• {h2}</li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Celah & Saran Aksi Otomatis */}
+            <div>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Target className="size-4 text-[#DC2626]" />
+                  <h3 className="text-[13.5px] font-semibold text-[#0F172A]">
+                    Celah Terdeteksi &amp; Saran Perbaikan ({data.advisor.gaps.length})
+                  </h3>
+                </div>
+                <span className="text-[11.5px] text-[#64748B]">Otomatis dari audit teknis, organik &amp; GSC</span>
+              </div>
+
+              {data.advisor.gaps.length === 0 ? (
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 text-[13px] text-emerald-900">
+                  Tidak ada celah kritis atau penting yang terdeteksi saat ini. Pertahankan ritme pembaruan konten dan ping IndexNow!
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {data.advisor.gaps.map((g) => (
+                    <div
+                      key={g.id}
+                      className="rounded-2xl border border-black/[0.06] bg-white p-4 transition-colors hover:border-black/[0.12]"
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
+                              g.severity === "kritis"
+                                ? "bg-[#FEF2F2] text-[#DC2626]"
+                                : g.severity === "penting"
+                                  ? "bg-amber-50 text-amber-700"
+                                  : "bg-sky-50 text-sky-700"
+                            }`}
+                          >
+                            {g.severity}
+                          </span>
+                          <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
+                            {g.category}
+                          </span>
+                          <h4 className="text-[13.5px] font-semibold text-[#0F172A]">{g.title}</h4>
+                        </div>
+
+                        {g.actionKind === "audit_serp" && g.targetPath && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setSection("audit");
+                              void runUrlAudit(g.targetPath!);
+                            }}
+                          >
+                            Cek di SERP <ArrowUpRight className="size-3.5" />
+                          </Button>
+                        )}
+                        {g.actionKind === "ping_indexnow" && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={pingingIndexNow}
+                            onClick={() => void triggerIndexNow()}
+                          >
+                            {pingingIndexNow ? "Mengirim…" : "Ping IndexNow"}
+                          </Button>
+                        )}
+                        {g.actionKind === "open_gsc" && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setGscTab("quickwins");
+                              setSection("gsc");
+                            }}
+                          >
+                            Lihat di GSC <ArrowUpRight className="size-3.5" />
+                          </Button>
+                        )}
+                      </div>
+
+                      <p className="mt-2 text-[12.5px] text-[#475569]">
+                        <span className="font-semibold text-[#0F172A]">Temuan:</span> {g.finding}
+                      </p>
+                      <p className="mt-1 text-[12.5px] text-[#334155]">
+                        <span className="font-semibold text-[#0F172A]">Saran aksi:</span> {g.action}
+                      </p>
+                      <p className="mt-1.5 text-[12px] font-medium text-emerald-700">Estimasi dampak: {g.impact}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Ide Konten & Halaman Baru Otomatis dari Data GSC */}
+            <div>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Lightbulb className="size-4 text-amber-600" />
+                  <h3 className="text-[13.5px] font-semibold text-[#0F172A]">
+                    Ide Konten &amp; Halaman Baru dari Query GSC ({data.advisor.contentIdeas.length})
+                  </h3>
+                </div>
+                <span className="text-[11.5px] text-[#64748B]">Disusun dari pencarian riil dengan impresi tertinggi</span>
+              </div>
+
+              {data.advisor.contentIdeas.length === 0 ? (
+                <div className="rounded-2xl border border-black/[0.06] bg-[#F8F9FA] p-5 text-[12.5px] text-[#64748B]">
+                  Belum ada query non-brand dengan impresi cukup di rentang {days} hari ini. Coba ganti rentang ke 30 hari.
+                </div>
+              ) : (
+                <div className="grid gap-3 md:grid-cols-2">
+                  {data.advisor.contentIdeas.map((idea) => (
+                    <div
+                      key={idea.id}
+                      className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-4"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
+                            {idea.format}
+                          </span>
+                          <span className="text-[11.5px] font-semibold text-emerald-700 tabular-nums">
+                            +{num(idea.potentialClicks)} klik/{days}h
+                          </span>
+                        </div>
+                        <p className="mt-2 text-[13.5px] font-semibold leading-snug text-[#0F172A]">
+                          {idea.suggestedTitle}
+                        </p>
+                        <p className="mt-1 font-mono text-[11.5px] text-[#64748B]">{idea.suggestedSlug}</p>
+                        <p className="mt-2 text-[12px] leading-relaxed text-[#475569]">{idea.reason}</p>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.05] pt-2.5 text-[11.5px] text-[#64748B] tabular-nums">
+                        <span>
+                          KW: <strong className="text-[#0F172A]">{idea.keyword}</strong> · {num(idea.impressions)} impr · #{idea.position}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => copyText(idea.id, `${idea.suggestedTitle}\nSlug: ${idea.suggestedSlug}\nKeyword: ${idea.keyword}`)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] px-2 py-0.5 text-[11px] font-medium text-[#475569] hover:bg-[#F8F9FA]"
+                        >
+                          {copiedId === idea.id ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
+                          Salin Ide
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* SUB-TAB 1: AUDIT & SERP PREVIEW (Symmetrical 2-Column Split) */}
         {section === "audit" && (
