@@ -65,7 +65,7 @@ export function StatistikTabs({
         >
           <Users aria-hidden className={`size-3.5 ${active === "pelamar" ? "text-[#DC2626]" : "text-muted"}`} />
           <span>Pelamar &amp; Persaingan</span>
-          <span className="rounded-md bg-[#F5F5F7] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-muted tabular-nums">
+          <span className="rounded-md bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
             {pelamarCount}
           </span>
         </button>
@@ -81,7 +81,7 @@ export function StatistikTabs({
         >
           <TrendingUp aria-hidden className={`size-3.5 ${active === "tren" ? "text-[#DC2626]" : "text-muted"}`} />
           <span>Tren &amp; Peringkat</span>
-          <span className="rounded-md bg-[#F5F5F7] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-muted tabular-nums">
+          <span className="rounded-md bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
             {trenCount} rilis
           </span>
         </button>

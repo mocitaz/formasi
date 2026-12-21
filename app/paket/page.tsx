@@ -119,38 +119,38 @@ export default async function PaketPage() {
 
   return (
     <div className="bg-white">
-      <div className="container-page pb-16 pt-7 sm:pb-24 sm:pt-16 lg:pt-20">
-        {/* 1. CENTERED SAAS PRICING HEADER (NO BANNER) */}
+      <div className="container-page pb-16 pt-6 sm:pb-24 sm:pt-12 lg:pt-14">
+        {/* 1. CENTERED SAAS PRICING HEADER */}
         <header className="mx-auto max-w-2xl text-center">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-ink/70 sm:text-[12px]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
             Paket Belajar CPNS 2026
           </p>
-          <h1 className="mt-2.5 text-[26px] font-bold leading-[1.14] tracking-[-0.03em] text-ink sm:mt-3 sm:text-[42px] sm:leading-[1.12] sm:tracking-[-0.035em]">
+          <h1 className="mt-2 text-[24px] font-extrabold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[38px]">
             Pilih paket sesuai targetmu.
           </h1>
-          <p className="mx-auto mt-2.5 max-w-xl text-[13.5px] leading-relaxed text-slate-500 sm:mt-3.5 sm:text-[15.5px]">
+          <p className="mx-auto mt-2.5 max-w-xl text-[13.5px] leading-relaxed text-slate-500 sm:text-[15px]">
             Sekali bayar tanpa langganan ribet. Akses langsung terbuka otomatis setelah pembayaran via QRIS, Virtual
             Account, atau Dompet Digital.
           </p>
         </header>
 
-        {/* 2. PRICING GRID (4 KOLOM CLEAN SAAS — Mobile tampilkan Populer di urutan pertama) */}
-        <section className="mt-8 sm:mt-14" aria-label="Daftar paket belajar">
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {/* 2. PRICING GRID (4 KOLOM CLEAN FLAT HAIRLINE — Mobile tampilkan Populer di urutan pertama) */}
+        <section className="mt-7 sm:mt-11" aria-label="Daftar paket belajar">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {/* Starter Gratis */}
-            <article className="flex flex-col rounded-[22px] border border-[#E5E7EB] bg-white p-4 transition-colors hover:border-slate-300 sm:rounded-[26px] sm:p-5">
-              <div className="px-1 pt-1">
+            <article className="flex flex-col divide-y divide-slate-100 overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)] transition-colors hover:border-slate-300">
+              <div className="p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-[16px] font-bold tracking-[-0.02em] text-ink">Starter</h2>
-                  <span className="text-[11.5px] font-semibold text-emerald-700">Gratis</span>
+                  <h2 className="text-[15.5px] font-bold tracking-[-0.02em] text-ink">Starter</h2>
+                  <span className="rounded-full bg-[#0D9488] px-2.5 py-0.5 text-[10px] font-bold text-white">Gratis</span>
                 </div>
                 <p className="mt-1.5 text-[12.5px] leading-snug text-slate-500 sm:min-h-[36px]">
                   Coba langsung formasi, statistik BKN, dan simulasi dasar.
                 </p>
 
-                <div className="mt-4 sm:mt-5">
+                <div className="mt-4">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-[28px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[34px]">
+                    <span className="text-[28px] font-extrabold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[32px]">
                       Rp0
                     </span>
                     <span className="text-[12px] font-medium text-slate-400">/ selamanya</span>
@@ -160,22 +160,22 @@ export default async function PaketPage() {
 
                 <Link
                   href="/tryout"
-                  className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC] sm:mt-5"
+                  className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-xl border border-slate-200/90 bg-white text-[13px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-[#FAFAFB]"
                 >
                   Mulai Gratis
                 </Link>
               </div>
 
-              <div className="mt-4 flex-1 rounded-[16px] bg-[#F7F9FC] p-3.5 sm:mt-5 sm:rounded-[18px] sm:p-4">
-                <ul className="space-y-2 text-[12.5px] leading-snug text-slate-700 sm:space-y-2.5">
+              <div className="flex-1 bg-[#FAFBFD] p-5">
+                <ul className="space-y-2.5 text-[12.5px] leading-snug text-slate-600">
                   {[
                     `${counts.skdFree} Tryout SKD gratis & ${counts.skbFree} Tryout SKB gratis`,
                     "Buku Salah & evaluasi subtopik",
                     "Cari 28.000+ formasi & statistik BKN",
                     "Simpan target formasi di Dashboard",
                   ].map((f) => (
-                    <li key={f} className="flex items-start gap-2.5">
-                      <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-ink" />
+                    <li key={f} className="flex items-start gap-2">
+                      <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-slate-500" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -199,27 +199,27 @@ export default async function PaketPage() {
               return (
                 <article
                   key={p.id}
-                  className={`flex flex-col rounded-[22px] p-4 transition-all sm:rounded-[26px] sm:p-5 ${
+                  className={`flex flex-col divide-y divide-slate-100 overflow-hidden rounded-[20px] transition-colors ${
                     highlight
-                      ? "order-first border border-[#C7D9F2] bg-gradient-to-b from-[#EFF5FD] via-[#F5F9FF] to-[#EFF5FD] text-ink shadow-[0_20px_50px_-30px_rgba(37,99,235,0.22)] ring-1 ring-[#C7D9F2]/60 md:order-none"
-                      : "border border-[#E5E7EB] bg-white text-ink hover:border-slate-300"
+                      ? "order-first border border-[#C7D9F2] bg-gradient-to-b from-[#F4F8FF] via-white to-white text-ink shadow-[0_14px_36px_-22px_rgba(37,99,235,0.22)] md:order-none"
+                      : "border border-slate-200/85 bg-white text-ink shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)] hover:border-slate-300"
                   }`}
                 >
-                  <div className="px-1 pt-1">
+                  <div className="p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <h2 className="text-[16px] font-bold tracking-[-0.02em] text-ink">
+                      <h2 className="text-[15.5px] font-bold tracking-[-0.02em] text-ink">
                         {p.name}
                       </h2>
                       {upgrade.isUpgrade ? (
-                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.04em] text-emerald-700 ring-1 ring-emerald-200/80">
-                          Harga Upgrade Spesial
+                        <span className="rounded-full bg-[#0D9488] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                          Harga Upgrade
                         </span>
                       ) : upgrade.isCurrentTier ? (
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.04em] text-ink">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold text-ink">
                           Paket Aktif
                         </span>
                       ) : highlight ? (
-                        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#DC2626]">
+                        <span className="rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10px] font-bold text-white">
                           Populer
                         </span>
                       ) : (
@@ -232,9 +232,9 @@ export default async function PaketPage() {
                       {subtitle}
                     </p>
 
-                    <div className="mt-4 sm:mt-5">
+                    <div className="mt-4">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-[28px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[34px]">
+                        <span className="text-[28px] font-extrabold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[32px]">
                           Rp{num(displayPrice)}
                         </span>
                         <span className="text-[12px] font-medium text-slate-400">
@@ -245,7 +245,7 @@ export default async function PaketPage() {
                         {upgrade.isUpgrade ? (
                           <>
                             <span className="line-through text-slate-400">Rp{num(p.priceIdr)}</span>
-                            <span className="ml-1.5 font-semibold text-emerald-700">
+                            <span className="ml-1.5 font-semibold text-[#0F766E]">
                               Potongan Rp{num(upgrade.creditIdr)} ({upgrade.fromTierName})
                             </span>
                           </>
@@ -253,7 +253,7 @@ export default async function PaketPage() {
                           <>
                             <span className="line-through text-slate-400">Rp{num(strikePrice)}</span>
                             {savePct > 0 && (
-                              <span className="ml-1.5 font-semibold text-emerald-700">
+                              <span className="ml-1.5 font-semibold text-[#0F766E]">
                                 Hemat {savePct}%
                               </span>
                             )}
@@ -267,17 +267,17 @@ export default async function PaketPage() {
                     {upgrade.isCurrentOrLower ? (
                       <Link
                         href="/dashboard"
-                        className="mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                        className="mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200/90 bg-white text-[13px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB]"
                       >
-                        {upgrade.isCurrentTier ? "Paket Aktifmu · Ke Dashboard" : "Sudah Termasuk di Paketmu"}
+                        {upgrade.isCurrentTier ? "Paket Aktifmu · Dashboard" : "Sudah Termasuk"}
                       </Link>
                     ) : (
                       <Link
                         href={`/checkout/${p.slug}`}
-                        className={`mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition-colors ${
+                        className={`mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl text-[13px] font-semibold transition-colors ${
                           highlight || upgrade.isUpgrade
-                            ? "bg-[#DC2626] text-white shadow-[0_12px_28px_-14px_rgba(220,38,38,0.65)] hover:bg-[#B91C1C]"
-                            : "bg-ink text-white hover:bg-ink/85"
+                            ? "bg-[#DC2626] text-white hover:bg-[#B91C1C]"
+                            : "bg-ink text-white hover:bg-slate-800"
                         }`}
                       >
                         {upgrade.isUpgrade ? "Upgrade Sekarang" : "Pilih Paket"}{" "}
@@ -286,19 +286,13 @@ export default async function PaketPage() {
                     )}
                   </div>
 
-                  <div
-                    className={`mt-5 flex-1 rounded-[18px] p-4 ${
-                      highlight
-                        ? "border border-[#DDE7F6] bg-white text-slate-700"
-                        : "bg-[#F7F9FC] text-slate-700"
-                    }`}
-                  >
-                    <ul className="space-y-2.5 text-[12.5px] leading-snug">
+                  <div className={`flex-1 p-5 ${highlight ? "bg-white" : "bg-[#FAFBFD]"}`}>
+                    <ul className="space-y-2.5 text-[12.5px] leading-snug text-slate-600">
                       {features.map((f) => (
-                        <li key={f} className="flex items-start gap-2.5">
+                        <li key={f} className="flex items-start gap-2">
                           <Check
                             aria-hidden
-                            className={`mt-0.5 size-3.5 shrink-0 ${highlight ? "text-[#DC2626]" : "text-ink"}`}
+                            className={`mt-0.5 size-3.5 shrink-0 ${highlight ? "text-[#2563EB]" : "text-slate-500"}`}
                           />
                           <span>{f}</span>
                         </li>
@@ -312,44 +306,44 @@ export default async function PaketPage() {
         </section>
 
         {/* 3. JAMINAN & LOGO METODE PEMBAYARAN */}
-        <section className="mt-14 rounded-[26px] border border-[#E8EDF4] bg-[#F8FAFC] px-6 py-7 sm:px-8">
-          <div className="grid grid-cols-1 gap-6 border-b border-[#E5E9F0] pb-6 md:grid-cols-3">
-            <div className="flex items-start gap-3">
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-ink ring-1 ring-slate-200/80">
-                <ShieldCheck aria-hidden className="size-4.5 text-emerald-600" />
+        <section className="mt-10 overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
+          <div className="grid grid-cols-1 divide-y divide-slate-100 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="flex items-start gap-3 p-5">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#0D9488]">
+                <ShieldCheck aria-hidden className="size-4" />
               </span>
               <div>
-                <p className="text-[13.5px] font-semibold text-ink">Sekali bayar, tanpa auto-debit</p>
-                <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
+                <p className="text-[13px] font-bold text-ink">Sekali bayar, tanpa auto-debit</p>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Tidak ada tagihan berulang. Perpanjang hanya saat kamu butuh.
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-ink ring-1 ring-slate-200/80">
-                <Zap aria-hidden className="size-4.5 text-[#DC2626]" />
+            <div className="flex items-start gap-3 p-5">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
+                <Zap aria-hidden className="size-4" />
               </span>
               <div>
-                <p className="text-[13.5px] font-semibold text-ink">Aktivasi instan 24/7</p>
-                <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
-                  Seluruh soal & fitur langsung terbuka otomatis begitu lunas.
+                <p className="text-[13px] font-bold text-ink">Aktivasi instan 24/7</p>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
+                  Seluruh soal &amp; fitur langsung terbuka otomatis begitu lunas.
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-ink ring-1 ring-slate-200/80">
-                <Lock aria-hidden className="size-4.5 text-ink" />
+            <div className="flex items-start gap-3 p-5">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-ink">
+                <Lock aria-hidden className="size-4" />
               </span>
               <div>
-                <p className="text-[13.5px] font-semibold text-ink">Transaksi terenkripsi</p>
-                <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
+                <p className="text-[13px] font-bold text-ink">Transaksi terenkripsi</p>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Gunakan kode promo langsung di halaman checkout yang aman.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 bg-[#FAFBFD] px-5 py-4 sm:flex-row">
             <p className="text-[12px] font-medium text-slate-500">Didukung pembayaran resmi:</p>
             <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end">
               {visibleChannels.map((code) => (

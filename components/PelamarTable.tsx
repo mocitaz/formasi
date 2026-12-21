@@ -47,10 +47,11 @@ const pctFmt = (v: number) => `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}%`.replac
 const ratioFmt = (v: number) => `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}×`.replace(".", ",");
 
 function badgeFor(rasio: number | null) {
-  if (rasio === null) return { label: "Menunggu data kuota", cls: "bg-[#F5F5F7] text-muted" };
-  if (rasio < 5) return { label: "Longgar", cls: "bg-emerald-50 text-emerald-700" };
-  if (rasio <= 20) return { label: "Sedang", cls: "bg-amber-50 text-amber-800" };
-  return { label: "Ketat", cls: "bg-red-50 text-[#B91C1C]" };
+  if (rasio === null) return { label: "Menunggu kuota", cls: "bg-slate-100 text-slate-500" };
+  if (rasio < 15) return { label: "Longgar", cls: "bg-[#0D9488] text-white" };
+  if (rasio < 40) return { label: "Sedang", cls: "bg-[#2563EB] text-white" };
+  if (rasio < 80) return { label: "Ketat", cls: "bg-[#D97706] text-white" };
+  return { label: "Sangat ketat", cls: "bg-[#DC2626] text-white" };
 }
 
 export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabel?: string }) {
@@ -92,9 +93,9 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
   }, [rows, sort, q]);
 
   return (
-    <div className="rounded-[24px] bg-[#F5F5F7] p-3">
+    <div className="space-y-3 sm:space-y-0 sm:overflow-hidden sm:rounded-[20px] sm:border sm:border-slate-200/85 sm:bg-white sm:shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
       {/* Toolbar */}
-      <div className="rounded-2xl bg-white p-3">
+      <div className="rounded-2xl border border-slate-200/85 bg-[#FAFBFD] p-3 sm:rounded-none sm:border-0 sm:border-b sm:border-slate-100 sm:px-4 sm:py-3">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div
             role="tablist"
@@ -153,12 +154,12 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
       </div>
 
       {/* Daftar Kartu Khusus Mobile (Tanpa Geser Horizontal) */}
-      <div className="mt-2 space-y-2 sm:hidden">
+      <div className="space-y-2.5 sm:hidden">
         {ranked.map(({ row: r, rank, delta }) => {
           const badge = badgeFor(r.rasioPelamarKuota);
           const rankTop = rank <= 3;
           const cardBody = (
-            <div className="rounded-2xl bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-black/[0.04]">
+            <div className="rounded-2xl border border-slate-200/85 bg-white p-3.5">
               <div className="flex items-start gap-2.5">
                 <div className="flex flex-col items-center gap-0.5 pt-0.5">
                   <span
@@ -227,11 +228,11 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
         )}
       </div>
 
-      {/* Tabel (Desktop & Tablet — 100% Tetap Sama) */}
-      <div className="mt-2 overflow-hidden rounded-2xl bg-white">
+      {/* Tabel (Desktop & Tablet) */}
+      <div className="overflow-hidden bg-white">
         <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-left text-[13px]">
-            <thead className="border-b border-[#F0F0F3] text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+            <thead className="border-b border-slate-100 bg-[#FAFBFD] text-[10.5px] font-semibold uppercase tracking-[0.06em] text-slate-500">
               <tr>
                 <th className="py-3 pl-4 pr-2 font-semibold">#</th>
                 <th className="px-3 py-3 font-semibold">Instansi</th>

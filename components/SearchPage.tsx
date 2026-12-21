@@ -60,7 +60,23 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
   const [retryKey, setRetryKey] = useState(0);
   const [limit, setLimit] = useState(PAGE);
   const [resultTab, setResultTab] = useState<"direct" | "wild">("direct");
-  const [viewMode, setViewMode] = useState<"card" | "row">("card");
+  const [viewMode, setViewModeState] = useState<"card" | "row">("card");
+  useEffect(() => {
+    try {
+      const saved = window.sessionStorage.getItem("pcpns_cari_view_mode");
+      if (saved === "row" || saved === "card") setViewModeState(saved);
+    } catch {
+      /* abaikan */
+    }
+  }, []);
+  const setViewMode = useCallback((mode: "card" | "row") => {
+    setViewModeState(mode);
+    try {
+      window.sessionStorage.setItem("pcpns_cari_view_mode", mode);
+    } catch {
+      /* abaikan */
+    }
+  }, []);
   const [sheet, setSheet] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -130,6 +146,21 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     },
     [sp, router, pathname],
   );
+
+  // Simpan jurusan/kueri terakhir agar di halaman detail /formasi/[id] prodi yang dicari selalu tampil paling depan
+  useEffect(() => {
+    try {
+      const slugs = filters.jurusan ?? [];
+      const query = q.trim();
+      if (slugs.length > 0 || query) {
+        window.sessionStorage.setItem("pcpns_last_search_prodi", JSON.stringify({ slugs, q: query }));
+      } else {
+        window.sessionStorage.removeItem("pcpns_last_search_prodi");
+      }
+    } catch {
+      /* abaikan bila sessionStorage tidak tersedia */
+    }
+  }, [filters.jurusan, q]);
 
   const result = useMemo(() => {
     if (!eng) return null;

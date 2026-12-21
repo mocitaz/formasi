@@ -187,9 +187,9 @@ export function TimelineHubClient({
             >
               Jadwal Seleksi CPNS 2026
             </h2>
-            <p className="mt-1 text-[13px] text-muted">
+            <p className="mt-1 text-[13px] text-slate-500">
               Surat Kepala BKN Nomor {meta.nomorSurat} ({meta.tanggalSurat}) ·{" "}
-              <span className="font-mono font-semibold text-ink tabular-nums">
+              <span className="font-semibold text-ink tabular-nums">
                 {completedCount}/{stages.length}
               </span>{" "}
               tahap selesai.
@@ -198,29 +198,28 @@ export function TimelineHubClient({
           <a
             href={meta.pdfPath}
             download
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-full border border-slate-200 bg-white px-4 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-xl border border-slate-200/90 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-[#FAFAFB]"
           >
-            <Download aria-hidden className="size-3.5 text-[#DC2626]" />
+            <Download aria-hidden className="size-3.5 text-slate-500" />
             Unduh PDF Jadwal BKN
           </a>
         </div>
 
-        <div className="overflow-hidden rounded-[24px] border border-slate-200/85 bg-white shadow-[0_12px_32px_-26px_rgba(15,23,42,0.12)]">
+        <div className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
           {/* Bar Status Berlangsung & Tahap Berikutnya */}
           {(activeStages.length > 0 || nextUpcoming) && (
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-[#F8FAFC] px-5 py-3 text-[12.5px] sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-[#FAFBFD] px-4 py-3 text-[12.5px] sm:px-5">
               <div className="flex flex-wrap items-center gap-2">
                 {activeStages[0] ? (
                   <>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#DC2626]">
-                      <span className="size-1.5 rounded-full bg-[#DC2626]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D9488] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+                      <span className="size-1.5 rounded-full bg-white" />
                       Sedang Berlangsung
                     </span>
-                    <span aria-hidden className="text-slate-300">·</span>
                     <span className="font-semibold text-ink">{activeStages[0].kegiatan}</span>
                     {hydrated && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF2F2] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#DC2626] ring-1 ring-[#DC2626]/15 tabular-nums">
-                        <Clock aria-hidden className="size-3" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-ink tabular-nums">
+                        <Clock aria-hidden className="size-3 text-slate-500" />
                         Tutup {activeStages[0].countdownToClose}
                       </span>
                     )}
@@ -228,11 +227,11 @@ export function TimelineHubClient({
                 ) : null}
               </div>
               {nextUpcoming ? (
-                <div className="flex items-center gap-1.5 text-[12px] text-muted">
+                <div className="flex items-center gap-1.5 text-[12px] text-slate-500">
                   <Clock aria-hidden className="size-3.5" />
                   <span>
                     Berikutnya: <strong className="font-semibold text-ink">{nextUpcoming.kegiatan}</strong> ·{" "}
-                    <span className="font-mono tabular-nums">H-{nextUpcoming.daysToStart}</span>
+                    <span className="font-semibold text-ink tabular-nums">H-{nextUpcoming.daysToStart}</span>
                   </span>
                 </div>
               ) : null}
@@ -397,19 +396,19 @@ export function TimelineHubClient({
 
         {/* Viewer Pratinjau Dokumen Bergaya PDF */}
         {!selectedInstansi ? (
-          <div className="rounded-[24px] border border-dashed border-slate-300/90 bg-[#F8FAFC] px-6 py-14 text-center">
-            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-[#DC2626] shadow-2xs">
+          <div className="rounded-[20px] border border-dashed border-slate-300/90 bg-[#FAFBFD] px-5 py-12 text-center">
+            <span className="mx-auto inline-flex size-11 items-center justify-center rounded-2xl border border-slate-200/85 bg-white text-slate-600 shadow-2xs">
               <FileText aria-hidden className="size-5" />
             </span>
-            <h3 className="mt-4 text-[16px] font-semibold text-ink">Pilih instansi untuk melihat dokumen edaran</h3>
-            <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-relaxed text-muted">
+            <h3 className="mt-3.5 text-[15.5px] font-bold text-ink">Pilih instansi untuk melihat dokumen edaran</h3>
+            <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-relaxed text-slate-500">
               Buka daftar {instansiList.length} kementerian dan lembaga untuk melihat pratinjau lembar surat edaran resmi, syarat khusus, bobot SKB, dan tautan PDF aslinya.
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={() => setPickerOpen(true)}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#0F172A] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
               >
                 <Building2 aria-hidden className="size-4" />
                 Pilih Instansi ({instansiList.length})
@@ -418,30 +417,30 @@ export function TimelineHubClient({
           </div>
         ) : (
           /* Bingkai PDF Reader */
-          <div className="overflow-hidden rounded-[24px] border border-slate-200/90 bg-[#EEF2F7]">
+          <div className="overflow-hidden rounded-[20px] border border-slate-200/90 bg-[#EEF2F7]">
             {/* PDF Toolbar Atas */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 bg-[#F8FAFC] px-4 py-3 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 bg-white px-4 py-3 sm:px-5">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-red-50 text-[#DC2626]">
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9] text-slate-600">
                   <FileText aria-hidden className="size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate font-mono text-[12px] font-semibold text-ink">
-                    PENGUMUMAN-CPNS-2026-{selectedInstansi.singkatan.toUpperCase().replace(/[^A-Z0-9]+/g, "-")}.pdf
+                  <p className="truncate text-[12.5px] font-bold text-ink">
+                    Surat Edaran Resmi — {selectedInstansi.singkatan}
                   </p>
-                  <p className="text-[11px] text-muted">Pratinjau rangkuman surat edaran resmi</p>
+                  <p className="text-[11px] text-slate-500">Pratinjau rangkuman surat edaran CPNS 2026</p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
                 {selectedInstansi.pdfPath ? (
                   <a
                     href={selectedInstansi.pdfPath}
                     download
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                    className="inline-flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B] sm:flex-none"
                   >
                     <Download aria-hidden className="size-3.5" />
-                    Unduh PDF Asli
+                    Unduh PDF
                   </a>
                 ) : null}
                 {selectedInstansi.situsResmi ? (
@@ -449,24 +448,24 @@ export function TimelineHubClient({
                     href={selectedInstansi.situsResmi}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
+                    className="inline-flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB] sm:flex-none"
                   >
                     Situs Resmi
-                    <ExternalLink aria-hidden className="size-3.5 text-muted" />
+                    <ExternalLink aria-hidden className="size-3.5 text-slate-400" />
                   </a>
                 ) : null}
                 <Link
-                  href={`/cari?instansi=${selectedInstansi.slug}`}
-                  className="inline-flex h-9 items-center gap-1 rounded-full bg-[#0F172A] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                  href={`/instansi/${selectedInstansi.slug}`}
+                  className="inline-flex h-8.5 flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB] sm:flex-none"
                 >
-                  Lihat Formasi <ArrowRight aria-hidden className="size-3.5" />
+                  Halaman Instansi <ArrowRight aria-hidden className="size-3.5" />
                 </Link>
               </div>
             </div>
 
             {/* Lembar Kertas Dokumen A4-Style */}
-            <div className="p-4 sm:p-7 lg:p-9">
-              <article className="mx-auto max-w-[920px] rounded-xl border border-slate-200/90 bg-white px-6 py-7 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.22)] sm:px-10 sm:py-9">
+            <div className="p-2.5 sm:p-6">
+              <article className="mx-auto max-w-[920px] rounded-xl border border-slate-200/90 bg-white px-4 py-5 shadow-[0_18px_44px_-24px_rgba(15,23,42,0.2)] sm:px-9 sm:py-8">
                 {/* KOP SURAT DOKUMEN */}
                 <header className="border-b-2 border-[#0F172A] pb-5">
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

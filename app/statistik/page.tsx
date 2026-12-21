@@ -411,17 +411,17 @@ export default async function StatistikPage() {
 
   const pelamarPanel = (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F5F5F7] px-4 py-3 text-[12.5px] text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/85 bg-[#FAFBFD] px-4 py-2.5 text-[12.5px] text-slate-600">
         <span className="inline-flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/bkn-logo.svg" alt="BKN" className="size-6 rounded-lg bg-white p-0.5" />
+          <img src="/brand/bkn-logo.svg" alt="BKN" className="size-6 rounded-lg border border-slate-200/80 bg-white p-0.5" />
           <span>
             Update BKN: <strong className="font-semibold text-ink">{PELAMAR_DATA.updatedLabel}</strong>
           </span>
         </span>
         <span className="tabular-nums text-ink">
-          Rasio rata-rata <strong className="text-[#DC2626]">{avgRasio}×</strong> · Submit{" "}
-          <strong>{submitRate}%</strong>
+          Rasio rata-rata <strong className="font-bold text-ink">{avgRasio}×</strong> · Submit{" "}
+          <strong className="font-bold text-ink">{submitRate}%</strong>
         </span>
       </div>
       <PelamarTable rows={pelamarRows} prevLabel={prevSnap?.shortLabel} />
@@ -429,38 +429,39 @@ export default async function StatistikPage() {
   );
 
   const nasionalPanel = (
-    <div className="space-y-6">
-      <section className="rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-          <div className="rounded-2xl bg-white p-5">
-            <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
-              <Wallet aria-hidden className="size-4 text-ink" /> Gaji tertinggi / bulan
-            </div>
-            <p className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-ink tabular-nums">
-              {gajiRange(null, highestGaji) ?? "–"}
-            </p>
-            <p className="mt-0.5 text-[12px] text-muted">Median {gajiRange(null, medianGaji) ?? "–"}</p>
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="rounded-[18px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]">
+          <div className="flex items-center justify-between text-[11.5px] font-medium text-slate-500">
+            <span>Gaji tertinggi / bulan</span>
+            <Wallet aria-hidden className="size-3.5 text-slate-400" />
           </div>
-          <div className="rounded-2xl bg-white p-5">
-            <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
-              <BarChart3 aria-hidden className="size-4 text-[#DC2626]" /> Formasi butuh STR
-            </div>
-            <p className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-ink tabular-nums">
-              {num(butuhStr.length)}
-            </p>
-            <p className="mt-0.5 text-[12px] text-muted">Tenaga kesehatan tersertifikasi</p>
-          </div>
-          <div className="rounded-2xl bg-white p-5">
-            <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
-              <CheckCircle2 aria-hidden className="size-4 text-[#475569]" /> Ramah disabilitas
-            </div>
-            <p className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-ink tabular-nums">
-              {num(ramahDis.length)}
-            </p>
-            <p className="mt-0.5 text-[12px] text-muted">Dari {num(ds.list.length)} total formasi</p>
-          </div>
+          <p className="mt-2 text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums">
+            {gajiRange(null, highestGaji) ?? "–"}
+          </p>
+          <p className="mt-1.5 text-[11.5px] text-slate-500">Median {gajiRange(null, medianGaji) ?? "–"}</p>
         </div>
-      </section>
+        <div className="rounded-[18px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]">
+          <div className="flex items-center justify-between text-[11.5px] font-medium text-slate-500">
+            <span>Formasi butuh STR</span>
+            <BarChart3 aria-hidden className="size-3.5 text-slate-400" />
+          </div>
+          <p className="mt-2 text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums">
+            {num(butuhStr.length)}
+          </p>
+          <p className="mt-1.5 text-[11.5px] text-slate-500">Tenaga kesehatan tersertifikasi</p>
+        </div>
+        <div className="rounded-[18px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]">
+          <div className="flex items-center justify-between text-[11.5px] font-medium text-slate-500">
+            <span>Ramah disabilitas</span>
+            <CheckCircle2 aria-hidden className="size-3.5 text-emerald-600" />
+          </div>
+          <p className="mt-2 text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums">
+            {num(ramahDis.length)}
+          </p>
+          <p className="mt-1.5 text-[11.5px] text-slate-500">Dari {num(ds.list.length)} total formasi</p>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Reveal className="h-full">
@@ -646,13 +647,13 @@ export default async function StatistikPage() {
                         </span>
                         <span className="text-right">
                           <span
-                            className={`block font-mono text-[13px] font-bold tabular-nums ${
-                              rasio <= 10 ? "text-emerald-600" : rasio >= 50 ? "text-[#DC2626]" : "text-ink"
+                            className={`block text-[13px] font-extrabold tabular-nums ${
+                              rasio < 15 ? "text-[#0F766E]" : rasio < 40 ? "text-[#1D4ED8]" : rasio < 80 ? "text-[#B45309]" : "text-[#DC2626]"
                             }`}
                           >
-                            {rasio.toFixed(1).replace(".", ",")}×
+                            1:{rasio >= 10 ? num(Math.round(rasio)) : rasio.toFixed(1).replace(".", ",")}
                           </span>
-                          <span className="block text-[10.5px] text-muted tabular-nums">
+                          <span className="block text-[10.5px] text-slate-500 tabular-nums">
                             {num(row.pelamar ?? 0)} pelamar
                           </span>
                         </span>
@@ -743,13 +744,13 @@ export default async function StatistikPage() {
       >
         <dl className="mt-5 grid max-w-lg grid-cols-3 divide-x divide-slate-300/60">
           {[
-            { k: "Total pelamar", v: num(totalPelamar), red: true },
+            { k: "Total pelamar", v: num(totalPelamar), accent: true },
             { k: "Sudah submit", v: num(totalSubmit) },
             { k: "Total kuota", v: num(totalKuota) },
           ].map((m, i) => (
             <div key={m.k} className={i === 0 ? "pr-3 sm:pr-5" : "px-3 sm:px-5"}>
-              <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">{m.k}</dt>
-              <dd className={`mt-1 font-mono text-[17px] font-bold leading-none tracking-[-0.03em] tabular-nums sm:text-[24px] ${m.red ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
+              <dt className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-slate-500">{m.k}</dt>
+              <dd className={`mt-1 text-[17px] font-extrabold leading-none tracking-[-0.03em] tabular-nums sm:text-[24px] ${m.accent ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
             </div>
           ))}
         </dl>
@@ -795,12 +796,12 @@ export default async function StatistikPage() {
 
 function Panel({ title, aside, children }: { title: string; aside?: string; children: React.ReactNode }) {
   return (
-    <section className="flex h-full flex-col rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
-      <div className="flex items-baseline justify-between gap-3 px-1 pb-3">
-        <h2 className="text-[15.5px] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
-        {aside && <span className="truncate text-[12px] text-muted">{aside}</span>}
+    <section className="flex h-full flex-col overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
+      <div className="flex items-baseline justify-between gap-3 border-b border-slate-100 bg-[#FAFBFD] px-4 py-3 sm:px-5">
+        <h2 className="text-[14.5px] font-bold tracking-[-0.02em] text-ink">{title}</h2>
+        {aside && <span className="truncate text-[11.5px] font-medium text-slate-500">{aside}</span>}
       </div>
-      <div className="flex-1 overflow-hidden rounded-2xl bg-white">{children}</div>
+      <div className="flex-1">{children}</div>
     </section>
   );
 }

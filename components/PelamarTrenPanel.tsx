@@ -205,96 +205,94 @@ export function PelamarTrenPanel({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Summary Strip — seragam dengan Tab 1 & Tab 2 */}
-      <section className="rounded-[26px] bg-[#F5F5F7] p-4 sm:p-5">
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl bg-white p-5">
-            <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
-              <TrendingUp aria-hidden className="size-4 text-[#DC2626]" />
-              Pertumbuhan ({firstSnap.shortLabel} → {lastSnap.shortLabel})
-            </div>
-            <p className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-ink tabular-nums">
-              {(lastSnap.totalPelamar / firstSnap.totalPelamar).toFixed(1).replace(".", ",")}× lipat
-            </p>
-            <p className="mt-0.5 text-[12px] text-muted tabular-nums">
-              {num(firstSnap.totalPelamar)} → {num(lastSnap.totalPelamar)} pelamar
-            </p>
+    <div className="space-y-5">
+      {/* 4 Kartu Metrik Ringkas (Selaras dengan /instansi/[slug] & /formasi/[id]) */}
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+        <div className="rounded-[18px] border border-slate-200/85 bg-white p-3.5 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] sm:p-4">
+          <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500 sm:text-[11.5px]">
+            <span className="truncate">Pertumbuhan ({firstSnap.shortLabel} → {lastSnap.shortLabel})</span>
+            <TrendingUp aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />
           </div>
-
-          <div className="rounded-2xl bg-white p-5">
-            <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
-              <LineChart aria-hidden className="size-4 text-ink" />
-              Lonjakan Rilis Terakhir
-            </div>
-            <p className="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-ink tabular-nums">
-              +{num(lastNationalDelta)}
-            </p>
-            <p className="mt-0.5 text-[12px] text-muted">
-              {prevSnap.shortLabel} → {lastSnap.shortLabel} ({snapshots.length} rilis BKN)
-            </p>
-          </div>
-
-          {biggestClimber && (
-            <div className="rounded-2xl bg-white p-5">
-              <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
-                <ArrowUpRight aria-hidden className="size-4 text-emerald-700" />
-                Naik Peringkat Tertinggi
-              </div>
-              <div className="mt-2 flex items-center gap-2.5">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">
-                  <InstansiLogo
-                    nama={biggestClimber.nama}
-                    logo={biggestClimber.logo}
-                    singkatan={biggestClimber.singkatan}
-                    size={22}
-                  />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-[16px] font-semibold tracking-[-0.02em] text-ink">
-                    {biggestClimber.singkatan}
-                  </p>
-                  <p className="text-[12px] font-medium text-emerald-700 tabular-nums">
-                    #{biggestClimber.modeStartRank} → #{biggestClimber.modeEndRank} (+{biggestClimber.modeDelta} posisi)
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {fastestLast && (
-            <div className="rounded-2xl bg-white p-5">
-              <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
-                <Flame aria-hidden className="size-4 text-[#DC2626]" />
-                Lonjakan Tercepat ({prevSnap.shortLabel}→{lastSnap.shortLabel})
-              </div>
-              <div className="mt-2 flex items-center gap-2.5">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7]">
-                  <InstansiLogo
-                    nama={fastestLast.nama}
-                    logo={fastestLast.logo}
-                    singkatan={fastestLast.singkatan}
-                    size={22}
-                  />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-[16px] font-semibold tracking-[-0.02em] text-ink">
-                    {fastestLast.singkatan}
-                  </p>
-                  <p className="text-[12px] font-medium text-[#DC2626] tabular-nums">
-                    +{fmtDec(fastestLast.lastPelamarPct ?? 0)}% (+{num(fastestLast.lastPelamarDelta)})
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+          <p className="mt-1.5 text-[18px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums sm:mt-2 sm:text-[22px]">
+            {(lastSnap.totalPelamar / firstSnap.totalPelamar).toFixed(1).replace(".", ",")}× lipat
+          </p>
+          <p className="mt-1.5 truncate text-[11px] text-slate-500 tabular-nums">
+            {num(firstSnap.totalPelamar)} → {num(lastSnap.totalPelamar)}
+          </p>
         </div>
-      </section>
+
+        <div className="rounded-[18px] border border-slate-200/85 bg-white p-3.5 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] sm:p-4">
+          <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500 sm:text-[11.5px]">
+            <span className="truncate">Lonjakan Terakhir</span>
+            <LineChart aria-hidden className="size-3.5 shrink-0 text-slate-400" />
+          </div>
+          <p className="mt-1.5 text-[18px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums sm:mt-2 sm:text-[22px]">
+            +{num(lastNationalDelta)}
+          </p>
+          <p className="mt-1.5 truncate text-[11px] text-slate-500">
+            {prevSnap.shortLabel} → {lastSnap.shortLabel} ({snapshots.length} rilis)
+          </p>
+        </div>
+
+        {biggestClimber && (
+          <div className="rounded-[18px] border border-slate-200/85 bg-white p-3.5 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] sm:p-4">
+            <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500 sm:text-[11.5px]">
+              <span className="truncate">Naik Tertinggi</span>
+              <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-[#0D9488]" />
+            </div>
+            <div className="mt-1.5 flex items-center gap-2 sm:mt-2">
+              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white sm:size-8">
+                <InstansiLogo
+                  nama={biggestClimber.nama}
+                  logo={biggestClimber.logo}
+                  singkatan={biggestClimber.singkatan}
+                  size={20}
+                />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[14px] font-bold leading-tight text-ink sm:text-[15px]">
+                  {biggestClimber.singkatan}
+                </p>
+                <p className="mt-0.5 truncate text-[11px] font-semibold text-[#0F766E] tabular-nums">
+                  #{biggestClimber.modeStartRank} → #{biggestClimber.modeEndRank} (+{biggestClimber.modeDelta})
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {fastestLast && (
+          <div className="rounded-[18px] border border-slate-200/85 bg-white p-3.5 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] sm:p-4">
+            <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500 sm:text-[11.5px]">
+              <span className="truncate">Lonjakan Tercepat</span>
+              <Flame aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />
+            </div>
+            <div className="mt-1.5 flex items-center gap-2 sm:mt-2">
+              <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white sm:size-8">
+                <InstansiLogo
+                  nama={fastestLast.nama}
+                  logo={fastestLast.logo}
+                  singkatan={fastestLast.singkatan}
+                  size={20}
+                />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[14px] font-bold leading-tight text-ink sm:text-[15px]">
+                  {fastestLast.singkatan}
+                </p>
+                <p className="mt-0.5 truncate text-[11px] font-semibold text-[#DC2626] tabular-nums">
+                  +{fmtDec(fastestLast.lastPelamarPct ?? 0)}% (+{num(fastestLast.lastPelamarDelta)})
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Satu Komponen Utama — Portal CPNS Bump Flow Chart */}
-      <div className="rounded-[24px] bg-[#F5F5F7] p-3">
+      <div className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
         {/* Toolbar */}
-        <div className="rounded-2xl bg-white p-3">
+        <div className="border-b border-slate-100 bg-[#FAFBFD] p-3 sm:px-4">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <div
               role="tablist"

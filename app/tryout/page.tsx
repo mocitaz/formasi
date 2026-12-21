@@ -186,18 +186,18 @@ export default async function TryoutPage() {
       </PageBanner>
 
       <div className="container-page space-y-10 pb-16 pt-6 sm:space-y-16 sm:pb-20 sm:pt-12 lg:pb-24">
-        {/* 2. PILIH PAKET TRYOUT CAT (Grid 3 Kolom — Custom 3D Icon, Text-Only Status, Clean Footer) */}
+        {/* 2. PILIH PAKET TRYOUT CAT (Grid 3 Kolom — Selaras dengan /cari & /instansi) */}
         <section>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-6 sm:gap-3">
-            <h2 className="text-[20px] font-semibold tracking-[-0.025em] text-ink sm:text-[26px]">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-5 sm:gap-3">
+            <h2 className="text-[19px] font-bold tracking-[-0.025em] text-ink sm:text-[24px]">
               Pilih Paket Tryout CAT
             </h2>
-            <span className="font-mono text-[12px] font-medium text-muted tabular-nums">
+            <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11.5px] font-semibold text-slate-600 tabular-nums">
               {activePackages.length} paket aktif
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
             {activePackages.map((pkg) => {
               const stat = userPkgStats.get(pkg.slug);
               const isSkb = pkg.examType === "SKB";
@@ -209,16 +209,16 @@ export default async function TryoutPage() {
                     ? "/tryout/icon-starter.webp"
                     : "/tryout/icon-hots.webp";
 
-              const statusTextClass =
+              const statusPillClass =
                 stat?.passedAny && !isSkb
-                  ? "text-emerald-600"
+                  ? "bg-[#0D9488] text-white"
                   : pkg.isFree
-                    ? "text-emerald-600"
+                    ? "bg-[#0D9488] text-white"
                     : pkg.isScheduled
-                      ? "text-[#DC2626]"
+                      ? "bg-[#DC2626] text-white"
                       : isSkb
-                        ? "text-amber-700"
-                        : "text-slate-500";
+                        ? "bg-[#D97706] text-white"
+                        : "bg-[#2563EB] text-white";
 
               const statusLabel =
                 stat?.passedAny && !isSkb
@@ -250,51 +250,51 @@ export default async function TryoutPage() {
               return (
                 <article
                   key={pkg.id}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_24px_48px_-28px_rgba(15,23,42,0.18)] sm:rounded-[24px] sm:p-6"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] transition-colors duration-150 hover:border-slate-300 hover:bg-[#FAFAFB] sm:p-5"
                 >
                   <div>
-                    {/* Baris Atas: Custom 3D Icon Image + Text-Only Colored Status */}
+                    {/* Baris Atas: Custom 3D Icon Image + Solid Status Badge */}
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-100 bg-[#F8FAFC] p-1.5 transition-transform duration-200 group-hover:scale-105 sm:size-14 sm:rounded-2xl">
+                      <div className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1.5 sm:size-12">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={iconSrc}
                           alt=""
-                          width={48}
-                          height={48}
+                          width={44}
+                          height={44}
                           className="size-full object-contain"
                         />
                       </div>
 
                       <span
-                        className={`pt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] ${statusTextClass}`}
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${statusPillClass}`}
                       >
                         {statusLabel}
                       </span>
                     </div>
 
                     {/* Kategori, Judul & Deskripsi */}
-                    <div className="mt-3.5 sm:mt-5">
-                      <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-muted">
+                    <div className="mt-3.5">
+                      <p className="text-[11px] font-semibold text-slate-400">
                         {categoryLabel}
                       </p>
-                      <h3 className="mt-1 text-[17px] font-semibold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-[#DC2626]">
+                      <h3 className="mt-0.5 text-[16px] font-bold leading-snug tracking-[-0.02em] text-ink">
                         {pkg.title}
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-muted">
+                      <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-slate-500">
                         {pkg.description}
                       </p>
                     </div>
 
-                    {/* Baris Metadata Ringkas (Bersih tanpa tumpukan kotak abu) */}
-                    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted tabular-nums">
-                      <span className="inline-flex items-center gap-1.5 font-medium text-ink/80">
-                        <FileCheck2 aria-hidden className="size-3.5 text-muted" />
+                    {/* Baris Metadata Ringkas */}
+                    <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-slate-500 tabular-nums">
+                      <span className="inline-flex items-center gap-1 font-semibold text-slate-700">
+                        <FileCheck2 aria-hidden className="size-3.5 text-slate-400" />
                         {pkg.questionIds.length} soal
                       </span>
                       <span aria-hidden className="text-slate-300">·</span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock aria-hidden className="size-3.5 text-muted" />
+                      <span className="inline-flex items-center gap-1">
+                        <Clock aria-hidden className="size-3.5 text-slate-400" />
                         {pkg.durationMinutes} menit
                       </span>
                       <span aria-hidden className="text-slate-300">·</span>
@@ -302,24 +302,24 @@ export default async function TryoutPage() {
                     </div>
                   </div>
 
-                  {/* Footer Hairline: Metrik Kiri + Tombol Aksi Pill Kanan */}
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                  {/* Footer Hairline: Metrik Kiri + Tombol Aksi Kanan */}
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
                     <div className="min-w-0">
                       {user && stat ? (
                         <>
-                          <p className="font-mono text-[14.5px] font-bold leading-tight text-ink tabular-nums">
+                          <p className="text-[14px] font-extrabold leading-tight text-ink tabular-nums">
                             Skor {stat.bestScore}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-muted tabular-nums">
+                          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
                             {stat.count}× percobaan
                           </p>
                         </>
                       ) : (
                         <>
-                          <p className="text-[13.5px] font-semibold leading-tight text-ink tabular-nums">
+                          <p className="text-[13px] font-bold leading-tight text-ink tabular-nums">
                             {isSkb ? "Format SKB" : "Skor maks 550"}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-muted tabular-nums">
+                          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
                             {isSkb ? "Simulasi bidang" : "PG 65 / 80 / 166"}
                           </p>
                         </>
@@ -330,21 +330,21 @@ export default async function TryoutPage() {
                       stat ? (
                         <Link
                           href={`/dashboard/riwayat/${stat.latestAttemptId}`}
-                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-4 text-[12.5px] font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-teal-50 px-3.5 text-[12.5px] font-semibold text-[#0F766E] transition-colors hover:bg-teal-100"
                         >
                           <CheckCircle2 aria-hidden className="size-3.5" /> Rapor
                         </Link>
                       ) : !canAccess(pkg) && user ? (
                         <Link
                           href={`/tryout/${pkg.slug}`}
-                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-red-50 px-4 text-[12.5px] font-semibold text-[#DC2626] transition-colors hover:bg-red-100"
+                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50"
                         >
-                          <Lock aria-hidden className="size-3.5" /> Buka
+                          <Lock aria-hidden className="size-3.5 text-slate-500" /> Buka
                         </Link>
                       ) : (
                         <Link
                           href={`/tryout/${pkg.slug}`}
-                          className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-[12.5px] font-semibold text-white transition-colors ${
+                          className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-[12.5px] font-semibold text-white transition-colors ${
                             pkg.isFree
                               ? "bg-[#DC2626] hover:bg-[#B91C1C]"
                               : "bg-[#0F172A] hover:bg-[#1E293B]"
@@ -354,7 +354,7 @@ export default async function TryoutPage() {
                         </Link>
                       )
                     ) : (
-                      <span className="text-[12px] font-medium text-muted">Segera</span>
+                      <span className="text-[12px] font-medium text-slate-400">Segera</span>
                     )}
                   </div>
                 </article>
@@ -365,72 +365,68 @@ export default async function TryoutPage() {
 
         {/* 3. STRUKTUR UJIAN SKD CAT 2026 */}
         <section>
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div className="flex items-center gap-3.5">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand/bkn-logo.svg"
                 alt="Logo BKN"
-                className="size-12 shrink-0 object-contain sm:size-13"
+                className="size-10 shrink-0 object-contain sm:size-11"
               />
               <div>
-                <h2 className="text-[20px] font-semibold tracking-[-0.025em] text-ink sm:text-[22px]">
+                <h2 className="text-[18px] font-bold tracking-[-0.025em] text-ink sm:text-[21px]">
                   Struktur Ujian SKD CAT 2026
                 </h2>
-                <p className="text-[12.5px] text-muted">
+                <p className="text-[12px] text-slate-500">
                   PermenPANRB 18/2026 &amp; KepmenPANRB 674/2026 · 110 Soal · 100 Menit · Skor Maks 550
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
             {SKD_RULES.map((r) => {
               const Icon = r.icon;
               const pgPct = Math.round((r.pg / r.maxScore) * 100);
               return (
                 <div
                   key={r.code}
-                  className="relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-slate-200/80 bg-white p-6"
-                  style={{
-                    background:
-                      "radial-gradient(95% 75% at 100% 100%, rgba(241, 245, 249, 0.9) 0%, rgba(248, 250, 252, 0.45) 45%, #ffffff 78%)",
-                  }}
+                  className="flex flex-col justify-between rounded-[20px] border border-slate-200/85 bg-white p-5 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex size-10 items-center justify-center rounded-full border border-slate-200/80 bg-white text-ink shadow-2xs">
+                      <span className="inline-flex size-9 items-center justify-center rounded-xl bg-[#F1F5F9] text-ink">
                         <Icon aria-hidden className="size-4" />
                       </span>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted tabular-nums">
+                      <span className="rounded-full bg-[#F8FAFC] px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80 tabular-nums">
                         {r.soal} soal · {r.sharePct}%
                       </span>
                     </div>
 
                     <p
-                      className={`mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] ${
-                        r.code === "TKP" ? "text-[#DC2626]" : "text-ink/70"
+                      className={`mt-4 text-[11px] font-bold uppercase tracking-[0.08em] ${
+                        r.code === "TKP" ? "text-[#DC2626]" : "text-slate-500"
                       }`}
                     >
                       {r.code}
                     </p>
-                    <h3 className="mt-1 text-[18px] font-semibold leading-snug tracking-[-0.02em] text-ink">
+                    <h3 className="mt-0.5 text-[16.5px] font-bold leading-snug tracking-[-0.02em] text-ink">
                       {r.full}
                     </h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{r.focus}</p>
+                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-500">{r.focus}</p>
                   </div>
 
-                  <div className="mt-6 border-t border-slate-200/70 pt-4">
+                  <div className="mt-5 border-t border-slate-100 pt-3.5">
                     <div className="flex items-center justify-between text-[12px]">
-                      <span className="text-muted">Passing grade umum</span>
-                      <span className="font-mono font-semibold text-ink tabular-nums">
-                        {r.pg} <span className="font-normal text-muted">/ {r.maxScore}</span>
+                      <span className="text-slate-500">Passing grade umum</span>
+                      <span className="font-bold text-ink tabular-nums">
+                        {r.pg} <span className="font-normal text-slate-400">/ {r.maxScore}</span>
                       </span>
                     </div>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/70">
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                       <div className={`h-full rounded-full ${r.barClass}`} style={{ width: `${pgPct}%` }} />
                     </div>
-                    <p className="mt-2 text-[11.5px] text-muted">{r.bobot}</p>
+                    <p className="mt-2 text-[11.5px] text-slate-500">{r.bobot}</p>
                   </div>
                 </div>
               );

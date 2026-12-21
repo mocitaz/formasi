@@ -5,14 +5,13 @@ import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { FormasiAuthModal } from "@/components/FormasiAuthModal";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { AlertTriangle, Briefcase, Calendar, ChevronDown, FileCheck2, GraduationCap, Layers, MapPin, Wallet } from "lucide-react";
+import { Briefcase, Calendar, ChevronDown, FileCheck2, GraduationCap, Layers, MapPin, Wallet } from "lucide-react";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
 import { PrediksiPersainganPanel } from "@/components/PrediksiPersainganPanel";
 import { getPrediksiFormasi } from "@/lib/prediksi-formasi";
 import { FormasiActions } from "@/components/FormasiActions";
-import { FormasiBackButton } from "@/components/FormasiBackButton";
 import { ProdiFilterList } from "@/components/ProdiFilterList";
 import { TargetFormasiButton } from "@/components/TargetFormasiButton";
 import { lokasiLabel } from "@/lib/card";
@@ -169,7 +168,6 @@ export default async function FormasiPage({ params }: Props) {
   const lokasi = lokasiLabel(f.lokasi.nama, f.instansi.nama);
   // "SLTA Sederajat" sudah tercakup kalimat "semua jurusan SMA/SLTA"; jangan ditulis dua kali.
   const prodiShown = f.terbukaSemuaJurusan.includes("SLTA") ? f.prodi.filter((p) => !/sederajat/.test(p.slug)) : f.prodi;
-  const JOBDESC_MAX = 360;
   const facts: { label: string; value: React.ReactNode; icon: React.ReactNode }[] = [
     {
       label: "Lokasi Penempatan",
@@ -228,18 +226,15 @@ export default async function FormasiPage({ params }: Props) {
             }}
           />
           <div className="relative px-4 py-4 sm:px-8 sm:py-6">
-            {/* Baris 1: Kembali + Breadcrumb (Kiri) · Aksi Ringan Simpan & Bagikan (Kanan) */}
+            {/* Baris 1: Breadcrumb (Kiri) · Aksi Ringan Simpan & Bagikan (Kanan) */}
             <div className="flex items-center justify-between gap-2.5">
-              <div className="flex min-w-0 items-center gap-2 text-[12px] font-medium text-muted">
-                <FormasiBackButton />
-                <div className="hidden min-w-0 truncate sm:block">
-                  <Breadcrumbs
-                    items={[
-                      { href: `/instansi/${f.instansi.slug}`, label: f.instansi.singkatan || f.instansi.nama },
-                      { label: prettyJabatan(f.jabatan.nama) },
-                    ]}
-                  />
-                </div>
+              <div className="min-w-0 truncate text-[12px] font-medium text-muted">
+                <Breadcrumbs
+                  items={[
+                    { href: `/instansi/${f.instansi.slug}`, label: f.instansi.singkatan || f.instansi.nama },
+                    { label: prettyJabatan(f.jabatan.nama) },
+                  ]}
+                />
               </div>
               <div className="no-print flex items-center gap-2">
                 <span className="hidden sm:inline-flex">
@@ -265,28 +260,24 @@ export default async function FormasiPage({ params }: Props) {
                   <h1 className="mt-0.5 text-[17px] font-bold leading-[1.24] tracking-[-0.02em] text-ink sm:text-[21px] sm:leading-[1.22] sm:tracking-[-0.025em]">
                     {prettyJabatan(f.jabatan.nama)}
                   </h1>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
-                    <span className="text-ink">{f.jabatan.kode}</span>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] font-medium text-slate-500 tabular-nums">
+                    <span className="font-semibold text-ink">{f.jabatan.kode}</span>
                     <span aria-hidden className="text-slate-300">·</span>
                     <span>{f.jenisPengadaan}</span>
                     <span aria-hidden className="text-slate-300">·</span>
-                    <span className="font-sans font-medium normal-case tracking-normal text-slate-600">
-                      {titleCase(f.jenisFormasi)}
-                    </span>
+                    <span className="text-slate-600">{titleCase(f.jenisFormasi)}</span>
                     <span aria-hidden className="text-slate-300">·</span>
-                    <span className="font-sans font-normal normal-case tracking-normal text-muted">
-                      {f.event.nama.replace(/^Seleksi\s+/i, "")}
-                    </span>
+                    <span>{f.event.nama.replace(/^Seleksi\s+/i, "")}</span>
                     {f.butuhStr && (
                       <>
                         <span aria-hidden className="text-slate-300">·</span>
-                        <span className="text-amber-700">Butuh STR</span>
+                        <span className="font-semibold text-amber-700">Butuh STR</span>
                       </>
                     )}
                     {ramah && (
                       <>
                         <span aria-hidden className="text-slate-300">·</span>
-                        <span className="text-emerald-600">Ramah Disabilitas</span>
+                        <span className="font-semibold text-emerald-600">Ramah Disabilitas</span>
                       </>
                     )}
                   </div>
@@ -296,13 +287,13 @@ export default async function FormasiPage({ params }: Props) {
               {/* Kanan: Kuota Ringkas + Tombol Aksi Utama (Kompak di Mobile, Sejajar di Desktop) */}
               <div className="flex shrink-0 flex-row flex-wrap items-center justify-between gap-3 border-t border-slate-300/50 pt-3.5 sm:border-t-0 sm:pt-0 lg:flex-col lg:items-end lg:gap-2.5">
                 <div className="flex items-baseline gap-1.5 sm:gap-2">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[10.5px]">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
                     Kuota
                   </span>
-                  <span className="font-mono text-[21px] font-bold leading-none tracking-[-0.03em] text-[#DC2626] tabular-nums sm:text-[24px]">
+                  <span className="text-[21px] font-extrabold leading-none tracking-[-0.03em] text-[#DC2626] tabular-nums sm:text-[24px]">
                     {num(f.jumlah)}
                   </span>
-                  <span className="text-[12.5px] font-medium text-slate-600 sm:text-[13px]">formasi</span>
+                  <span className="text-[12.5px] font-medium text-slate-600">formasi</span>
                 </div>
 
                 <div className="no-print flex flex-wrap items-center gap-2">
@@ -321,7 +312,7 @@ export default async function FormasiPage({ params }: Props) {
                   key={x.label}
                   className={`min-w-0 ${idx === 0 ? "col-span-2 sm:col-span-1 lg:pr-5" : idx === facts.length - 1 ? "col-span-2 sm:col-span-1 lg:pl-5" : "lg:px-5"}`}
                 >
-                  <dt className="flex items-center gap-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-muted sm:text-[10px]">
+                  <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500">
                     {x.icon}
                     <span>{x.label}</span>
                   </dt>
@@ -334,40 +325,37 @@ export default async function FormasiPage({ params }: Props) {
       </div>
 
       <div className="container-page space-y-4 pt-4 sm:space-y-5 sm:pt-5">
-        {/* 1. Analisis Persaingan & Data Pelamar — Full Width */}
-        <PrediksiPersainganPanel data={prediksi} />
-
-        {/* 2. Kualifikasi Pendidikan & Dokumen Persyaratan — 2 Kolom Sama Tinggi, Bersih & Simetris */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {/* Kiri: Kualifikasi Pendidikan */}
-          <section className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3.5 sm:px-5">
-              <h2 className="flex items-center gap-2 text-[14.5px] font-bold tracking-[-0.02em] text-ink">
-                <GraduationCap aria-hidden className="size-4 text-slate-500" />
-                <span>Kualifikasi Pendidikan</span>
-              </h2>
-              {prodiShown.length > 0 && (
-                <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
-                  {num(prodiShown.length)} prodi
-                </span>
-              )}
-            </div>
-
-            <div className="flex flex-1 flex-col">
-              {f.terbukaSemuaJurusan.length > 0 && (
-                <div className="flex items-center gap-2.5 border-b border-slate-100 bg-teal-50/50 px-4 py-3 text-[13px] font-semibold text-teal-900 sm:px-5">
-                  <Layers aria-hidden className="size-4 shrink-0 text-[#0D9488]" />
-                  <span>Terbuka untuk semua jurusan {f.terbukaSemuaJurusan.map(jenjangLabel).join(", ")}</span>
+        {/* 1. RINGKASAN SYARAT & DOKUMEN (1 KARTU RINGKAS 2 KOLOM — DI ATAS ANALISIS) */}
+        <section
+          aria-label="Kualifikasi, uraian tugas, dan dokumen persyaratan"
+          className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]"
+        >
+          <div className="grid grid-cols-1 divide-y divide-slate-100 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+            {/* Kolom Kiri (50%): Kualifikasi + Uraian Tugas */}
+            <div className="min-w-0 space-y-3.5 p-4 sm:p-5">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="flex items-center gap-1.5 text-[13px] font-bold tracking-[-0.015em] text-ink">
+                    <GraduationCap aria-hidden className="size-3.5 text-slate-400" />
+                    <span>Kualifikasi Pendidikan</span>
+                  </h2>
+                  {f.terbukaSemuaJurusan.length > 0 ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-[10.5px] font-semibold text-[#0F766E]">
+                      <Layers aria-hidden className="size-3" />
+                      Semua {f.terbukaSemuaJurusan.map(jenjangLabel).join("/")}
+                    </span>
+                  ) : prodiShown.length > 0 ? (
+                    <span className="text-[11px] font-semibold text-slate-500 tabular-nums">
+                      {num(prodiShown.length)} prodi
+                    </span>
+                  ) : null}
                 </div>
-              )}
 
-              {f.mapel ? (
-                <p className="px-4 py-4 text-[13.5px] text-ink sm:px-5">
-                  Mapel <strong className="font-semibold">{titleCase(f.mapel)}</strong>
-                  <span className="mt-0.5 block text-[12px] text-slate-500">Kualifikasi pendidikan lihat pengumuman resmi.</span>
-                </p>
-              ) : (
-                prodiShown.length > 0 && (
+                {f.mapel ? (
+                  <p className="mt-2 text-[12.5px] text-slate-700">
+                    Mapel <strong className="font-semibold text-ink">{titleCase(f.mapel)}</strong>
+                  </p>
+                ) : prodiShown.length > 0 ? (
                   <ProdiFilterList
                     prodi={prodiShown.map((p) => ({
                       slug: p.slug,
@@ -375,191 +363,122 @@ export default async function FormasiPage({ params }: Props) {
                       rawTitle: [p.raw, ...p.rawLain].join(" / "),
                     }))}
                   />
-                )
-              )}
+                ) : null}
 
-              {f.pendidikanRaw && (
-                <details className="group/raw mt-auto border-t border-slate-100">
-                  <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-[12px] font-medium text-slate-500 transition-colors hover:bg-[#FAFAFB] hover:text-ink sm:px-5">
-                    <span>Teks asli kualifikasi SSCASN</span>
-                    <ChevronDown aria-hidden className="size-3.5 transition-transform group-open/raw:rotate-180" />
-                  </summary>
-                  <p className="mx-4 mb-3.5 rounded-xl bg-[#F8FAFC] p-3 text-[12px] leading-relaxed text-slate-700 sm:mx-5">
-                    {f.pendidikanRaw}
-                  </p>
-                </details>
+                {f.pendidikanRaw && (
+                  <details className="group/raw mt-2.5">
+                    <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-[11.5px] font-medium text-slate-400 transition-colors hover:text-ink">
+                      <span>Teks asli SSCASN</span>
+                      <ChevronDown aria-hidden className="size-3 transition-transform group-open/raw:rotate-180" />
+                    </summary>
+                    <p className="mt-1.5 rounded-lg bg-[#F8FAFC] p-2.5 text-[11.5px] leading-relaxed text-slate-600">
+                      {f.pendidikanRaw}
+                    </p>
+                  </details>
+                )}
+              </div>
+
+              {f.jobdesc && (
+                <div className="border-t border-slate-100 pt-3">
+                  <h2 className="flex items-center gap-1.5 text-[13px] font-bold tracking-[-0.015em] text-ink">
+                    <Briefcase aria-hidden className="size-3.5 text-slate-400" />
+                    <span>Uraian Tugas</span>
+                  </h2>
+                  <div className="mt-1.5 text-[12.5px] leading-relaxed text-slate-600">
+                    {f.jobdesc.length <= 220 ? (
+                      <p>{f.jobdesc}</p>
+                    ) : (
+                      <details className="group/jd">
+                        <summary className="cursor-pointer list-none group-open/jd:hidden">
+                          {f.jobdesc.slice(0, 220).replace(/\s+\S*$/, "")}…{" "}
+                          <span className="font-semibold text-ink underline underline-offset-2">Selengkapnya</span>
+                        </summary>
+                        <p>{f.jobdesc}</p>
+                      </details>
+                    )}
+                  </div>
+                </div>
               )}
             </div>
-          </section>
 
-          {/* Kanan: Dokumen Persyaratan */}
-          <section className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3.5 sm:px-5">
-              <h2 className="flex items-center gap-2 text-[14.5px] font-bold tracking-[-0.02em] text-ink">
-                <FileCheck2 aria-hidden className="size-4 text-slate-500" />
-                <span>Dokumen Persyaratan</span>
-              </h2>
-              <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
-                {wajib.length} wajib{opsional.length ? ` · ${opsional.length} opsional` : ""}
-              </span>
-            </div>
-
-            <div className="flex-1">
-              {(tags.length > 0 || angkaSyarat.ipkMin !== null || tinggiDetail) && (
-                <div className="flex flex-wrap items-center gap-1.5 border-b border-[#F0F0F3] px-4 py-3 sm:px-5" aria-label="Ringkasan syarat kritis">
-                  <AlertTriangle aria-hidden className="size-3.5 text-amber-600" />
+            {/* Kolom Kanan (50%): Dokumen Persyaratan Ringkas */}
+            <div className="min-w-0 p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="flex items-center gap-1.5 text-[13px] font-bold tracking-[-0.015em] text-ink">
+                  <FileCheck2 aria-hidden className="size-3.5 text-slate-400" />
+                  <span>Dokumen Persyaratan</span>
+                </h2>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10.5px] font-semibold text-slate-600 tabular-nums">
+                    {wajib.length} wajib{opsional.length ? ` · ${opsional.length} opsional` : ""}
+                  </span>
                   {angkaSyarat.ipkMin !== null && (
-                    <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 text-[11.5px] font-semibold text-indigo-800 tabular-nums">
+                    <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10.5px] font-semibold text-indigo-800 tabular-nums">
                       IPK ≥ {formatIpk(angkaSyarat.ipkMin)}
                     </span>
                   )}
                   {tinggiDetail && (
-                    <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11.5px] font-semibold text-amber-900 tabular-nums">
-                      Tinggi: {tinggiDetail}
+                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10.5px] font-semibold text-amber-900 tabular-nums">
+                      Tinggi {tinggiDetail}
                     </span>
                   )}
-                  {tags.map((t) => (
-                    <span key={t.id} className={`rounded-md px-1.5 py-0.5 text-[11.5px] font-medium ${t.tone === "warn" ? "bg-amber-50 text-amber-800" : "bg-[#F5F5F7] text-muted"}`}>
+                  {tags.slice(0, 2).map((t) => (
+                    <span
+                      key={t.id}
+                      className={`rounded-full px-2 py-0.5 text-[10.5px] font-medium ${t.tone === "warn" ? "bg-amber-50 text-amber-800" : "bg-[#F5F5F7] text-slate-500"}`}
+                    >
                       {t.label}
                     </span>
                   ))}
                 </div>
-              )}
-              {scopedDocs.length > 0 ? (
-                <div>
-                  <div className="flex items-center justify-between border-b border-amber-100 bg-amber-50/60 px-4 py-2 text-[11.5px] font-semibold text-amber-900 sm:px-5">
-                    <span>Syarat khusus jabatan / lokasi ini</span>
-                    <span className="tabular-nums">{scopedDocs.length} dokumen</span>
-                  </div>
-                  <ol>
-                    {scopedDocs.map((p, i) => {
-                      const text = cleanDocText(p.nama);
-                      return (
-                        <li key={`s-${i}`} className="border-b border-[#F5F5F7] bg-amber-50/15 last:border-b-0">
-                          <details className="group/doc">
-                            <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
-                              <span
-                                className={`mt-px inline-flex size-[21px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-slate-800 text-white" : "bg-[#F5F5F7] text-muted"}`}
-                              >
-                                {i + 1}
-                              </span>
-                              <span className="min-w-0 flex-1 text-ink">
-                                <span className="line-clamp-2 font-medium sm:line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
-                                <span className="mt-1 flex flex-wrap items-center gap-1.5">
-                                  <span className="rounded bg-amber-100/80 px-1.5 py-0.5 text-[10.5px] font-semibold text-amber-900">
-                                    {p.scope === "lokasi" ? "Khusus lokasi ini" : "Khusus jabatan ini"}
-                                  </span>
-                                  {p.khusus && <span className="text-[11.5px] text-muted">Formasi {titleCase(p.khusus)}</span>}
-                                </span>
-                              </span>
-                              <span className="flex shrink-0 items-center gap-1.5 pt-px">
-                                <span className={`text-[10.5px] font-semibold uppercase tracking-[0.04em] ${p.wajib ? "text-slate-700" : "text-muted"}`}>
-                                  {p.wajib ? "Wajib" : "Opsional"}
-                                </span>
-                                <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
-                              </span>
-                            </summary>
-                          </details>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                  {generalDocs.length > 0 && (
-                    <>
-                      <div className="flex items-center justify-between border-y border-[#F0F0F3] bg-[#FAFAFB] px-4 py-2 text-[11.5px] font-semibold text-muted sm:px-5">
-                        <span>Dokumen umum instansi</span>
-                        <span className="tabular-nums">{generalDocs.length} dokumen</span>
-                      </div>
-                      <ol>
-                        {generalDocs.map((p, i) => {
-                          const text = cleanDocText(p.nama);
-                          return (
-                            <li key={`g-${i}`} className="border-b border-[#F5F5F7] last:border-b-0">
-                              <details className="group/doc">
-                                <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
-                                  <span
-                                    className={`mt-px inline-flex size-[21px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-slate-800 text-white" : "bg-[#F5F5F7] text-muted"}`}
-                                  >
-                                    {scopedDocs.length + i + 1}
-                                  </span>
-                                  <span className="min-w-0 flex-1 text-ink">
-                                    <span className="line-clamp-2 sm:line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
-                                    {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
-                                  </span>
-                                  <span className="flex shrink-0 items-center gap-1.5 pt-px">
-                                    <span className={`text-[10.5px] font-semibold uppercase tracking-[0.04em] ${p.wajib ? "text-slate-700" : "text-muted"}`}>
-                                      {p.wajib ? "Wajib" : "Opsional"}
-                                    </span>
-                                    <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
-                                  </span>
-                                </summary>
-                              </details>
-                            </li>
-                          );
-                        })}
-                      </ol>
-                    </>
-                  )}
-                </div>
-              ) : (
-                <ol>
-                  {docs.map((p, i) => {
-                    const text = cleanDocText(p.nama);
-                    return (
-                      <li key={i} className="border-b border-[#F5F5F7] last:border-b-0">
-                        <details className="group/doc">
-                          <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
-                            <span
-                              className={`mt-px inline-flex size-[21px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-slate-800 text-white" : "bg-[#F5F5F7] text-muted"}`}
-                            >
-                              {i + 1}
-                            </span>
-                            <span className="min-w-0 flex-1 text-ink">
-                              <span className="line-clamp-2 sm:line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
-                              {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
-                            </span>
-                            <span className="flex shrink-0 items-center gap-1.5 pt-px">
-                              <span className={`text-[10.5px] font-semibold uppercase tracking-[0.04em] ${p.wajib ? "text-slate-700" : "text-muted"}`}>
-                                {p.wajib ? "Wajib" : "Opsional"}
-                              </span>
-                              <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
-                            </span>
-                          </summary>
-                        </details>
-                      </li>
-                    );
-                  })}
-                  {!docs.length && <li className="px-5 py-4 text-[13px] text-muted">Tidak dicantumkan.</li>}
-                </ol>
-              )}
-            </div>
-          </section>
-        </div>
+              </div>
 
-        {/* 3. Uraian Tugas — Kartu Penuh Ringkas & Rapi */}
-        {f.jobdesc && (
-          <section className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
-            <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3 sm:px-5">
-              <Briefcase aria-hidden className="size-4 text-slate-500" />
-              <h2 className="text-[14.5px] font-bold tracking-[-0.02em] text-ink">Uraian Tugas</h2>
+              <ol className="mt-2.5 divide-y divide-slate-100">
+                {[...scopedDocs, ...generalDocs].map((p, i) => {
+                  const text = cleanDocText(p.nama);
+                  const isScoped = p.scope === "jabatan" || p.scope === "lokasi";
+                  return (
+                    <li key={i}>
+                      <details className="group/doc">
+                        <summary className="flex cursor-pointer list-none items-start gap-2.5 py-2 text-[12.5px] transition-colors hover:text-ink">
+                          <span
+                            className={`mt-0.5 inline-flex size-[18px] shrink-0 items-center justify-center rounded-full text-[10px] font-bold tabular-nums ${
+                              p.wajib ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-500"
+                            }`}
+                          >
+                            {i + 1}
+                          </span>
+                          <span className="min-w-0 flex-1 text-slate-700">
+                            <span className="line-clamp-1 font-medium text-ink group-open/doc:line-clamp-none group-open/doc:leading-relaxed">
+                              {text}
+                            </span>
+                          </span>
+                          <span className="flex shrink-0 items-center gap-1.5 pt-0.5">
+                            {isScoped && (
+                              <span className="hidden rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 sm:inline">
+                                Khusus
+                              </span>
+                            )}
+                            <span className={`text-[10px] font-semibold uppercase tracking-[0.04em] ${p.wajib ? "text-slate-700" : "text-slate-400"}`}>
+                              {p.wajib ? "Wajib" : "Opsional"}
+                            </span>
+                            <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
+                          </span>
+                        </summary>
+                      </details>
+                    </li>
+                  );
+                })}
+                {!docs.length && <li className="py-3 text-[12.5px] text-slate-500">Tidak dicantumkan.</li>}
+              </ol>
             </div>
-            <div className="px-4 py-3.5 text-[13.5px] leading-relaxed text-slate-700 sm:px-5">
-              {f.jobdesc.length <= JOBDESC_MAX ? (
-                <p>{f.jobdesc}</p>
-              ) : (
-                <details className="group/jd">
-                  <summary className="cursor-pointer list-none group-open/jd:hidden">
-                    {f.jobdesc.slice(0, JOBDESC_MAX).replace(/\s+\S*$/, "")}…{" "}
-                    <span className="font-semibold text-ink underline underline-offset-2">Baca selengkapnya</span>
-                  </summary>
-                  <p>{f.jobdesc}</p>
-                </details>
-              )}
-            </div>
-          </section>
-        )}
+          </div>
+        </section>
 
-        <p className="text-[12px] text-slate-500">
+        {/* 2. Analisis Persaingan & Data Pelamar — Full Width */}
+        <PrediksiPersainganPanel data={prediksi} />
+
+        <p className="text-center text-[11.5px] text-slate-500">
           Sumber data:{" "}
           <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="font-medium text-slate-700 underline underline-offset-2 hover:text-ink" rel="noopener">
             SSCASN BKN
@@ -567,7 +486,7 @@ export default async function FormasiPage({ params }: Props) {
           . Selalu verifikasi ulang di portal resmi sebelum mendaftar.
         </p>
 
-        <div className="pt-4">
+        <div className="pt-2">
           <PageFaq
             title={`Pertanyaan seputar ${prettyJabatan(f.jabatan.nama)}`}
             items={[
