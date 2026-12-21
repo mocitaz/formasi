@@ -715,8 +715,14 @@ export function CpnsChatWidget() {
     }
   }
 
+  const bottomOffsetCls = pathname?.startsWith("/dashboard")
+    ? "bottom-[74px] lg:bottom-5"
+    : pathname?.startsWith("/formasi/")
+      ? "bottom-[72px] sm:bottom-5"
+      : "bottom-4 sm:bottom-5";
+
   return (
-    <div className="no-print fixed bottom-3 right-2.5 z-40 flex flex-col items-end sm:bottom-5 sm:right-5">
+    <div className={`no-print fixed right-3 z-40 flex flex-col items-end sm:right-5 ${bottomOffsetCls}`}>
       {/* Popup Chat Clean Soft-White Muse-Style */}
       {open && (
         <section

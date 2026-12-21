@@ -253,7 +253,7 @@ export function DashboardWorkspace({
   const switchTab = (next: TabId) => {
     setMobileOpen(false);
     const url = next === "ringkasan" ? "/dashboard" : `/dashboard?tab=${next}`;
-    router.replace(url, { scroll: false });
+    router.push(url, { scroll: false });
   };
 
   const handleHeroSearch = (e: React.FormEvent) => {
@@ -391,6 +391,14 @@ export function DashboardWorkspace({
     selectedTrendIdx !== null && trendPoints[selectedTrendIdx]
       ? trendPoints[selectedTrendIdx]
       : trendPoints[trendPoints.length - 1] ?? null;
+
+  // Smart Next Tryout: pilih paket terbuka pertama yang belum dikerjakan (hindari hardcode ke diagnostik-1)
+  const nextTryoutPkg = useMemo(() => {
+    const attemptedSlugs = new Set(userAttempts.map((a) => a.packageSlug));
+    const unlockedUntried = packages.find((p) => p.unlocked && p.questionCount > 0 && !attemptedSlugs.has(p.slug));
+    if (unlockedUntried) return unlockedUntried;
+    return packages.find((p) => p.unlocked && p.questionCount > 0) ?? packages[0] ?? null;
+  }, [packages, userAttempts]);
 
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [logoutBusy, setLogoutBusy] = useState(false);
@@ -631,43 +639,84 @@ export function DashboardWorkspace({
     </div>
   );
 
-  // Clean Minimal Sub-Tab Header (khusus sub-tab page user — bersih tanpa blok merah berulang)
-  const renderSubTabHeader = (title: string, subtitle: string) => (
+  // Clean Minimal Sub-Tab Header + Optional Paired Sub-Tab Switcher (sinkron dengan 5 menu Bottom Nav mobile)
+  const renderSubTabHeader = (
+    title: string,
+    subtitle: string,
+    switcher?: Array<{ id: TabId; label: string; count?: number }>,
+  ) => (
     <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2.5">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-label="Buka navigasi"
-          className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F172A] shadow-[0_4px_14px_-10px_rgba(15,23,42,0.18)] lg:hidden"
+          className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-ink transition-colors hover:bg-[#FAFAFB] lg:hidden"
         >
           <Menu className="size-4" />
         </button>
-        <div>
-          <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#94A3B8]">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
             <button
               type="button"
               onClick={() => switchTab("ringkasan")}
-              className="transition-colors hover:text-[#0F172A]"
+              className="transition-colors hover:text-ink"
             >
               Beranda
             </button>
             <ChevronRight aria-hidden className="size-3" />
-            <span className="text-[#475569]">{title}</span>
+            <span className="truncate text-slate-600">{title}</span>
           </div>
-          <h1 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-[#0F172A] sm:text-[22px]">
+          <h1 className="mt-0.5 text-[18px] font-bold tracking-[-0.02em] text-ink sm:text-[21px]">
             {title}
           </h1>
-          <p className="mt-0.5 text-[13px] text-[#64748B]">{subtitle}</p>
+          <p className="mt-0.5 text-[12.5px] text-slate-500">{subtitle}</p>
         </div>
       </div>
+
+      {switcher && switcher.length > 0 ? (
+        <div
+          role="tablist"
+          aria-label={`Navigasi ${title}`}
+          className="grid w-full grid-cols-2 gap-1 rounded-xl border border-slate-200/85 bg-white p-1 sm:inline-flex sm:w-auto sm:shrink-0"
+        >
+          {switcher.map((item) => {
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => switchTab(item.id)}
+                className={`inline-flex h-8.5 items-center justify-center gap-1.5 rounded-lg px-3.5 text-[12px] font-semibold transition-colors ${
+                  active
+                    ? "bg-[#0F172A] text-white"
+                    : "text-slate-600 hover:bg-[#FAFAFB] hover:text-ink"
+                }`}
+              >
+                <span className="truncate">{item.label}</span>
+                {typeof item.count === "number" && item.count > 0 ? (
+                  <span
+                    className={`rounded-md px-1.5 py-px text-[10px] font-bold tabular-nums ${
+                      active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+                    }`}
+                  >
+                    {item.count}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
     </header>
   );
 
   return (
-    <div className="flex min-h-dvh bg-[#F3F5F9] text-[#0F172A]">
+    <div className="flex min-h-dvh bg-[#FAFBFD] text-[#0F172A]">
       {/* Fixed Left Sidebar (Desktop) */}
-      <aside className="sticky top-0 hidden h-dvh w-[252px] shrink-0 border-r border-black/[0.04] bg-white lg:block">
+      <aside className="sticky top-0 hidden h-dvh w-[252px] shrink-0 border-r border-slate-200/80 bg-white lg:block">
         {renderSidebar()}
       </aside>
 
@@ -679,12 +728,12 @@ export function DashboardWorkspace({
             onClick={() => setMobileOpen(false)}
             aria-hidden
           />
-          <aside className="relative z-10 flex h-full w-[260px] max-w-[82vw] flex-col bg-white shadow-2xl">
+          <aside className="relative z-10 flex h-full w-[264px] max-w-[82vw] flex-col bg-white shadow-2xl">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Tutup menu"
-              className="absolute right-3 top-4 inline-flex size-8 items-center justify-center rounded-full bg-[#F3F5F9] text-[#475569]"
+              className="absolute right-3 top-4 inline-flex size-8 items-center justify-center rounded-full bg-slate-100 text-[#475569]"
             >
               <X className="size-4" />
             </button>
@@ -693,93 +742,146 @@ export function DashboardWorkspace({
         </div>
       ) : null}
 
-      {/* Main Content Canvas */}
-      <div className="min-w-0 flex-1 bg-[#F4F5F7] px-4 py-5 sm:px-7 sm:py-7">
-        <div className="mx-auto w-full max-w-[1320px] space-y-6">
-          {/* ================= TAB 1: BERANDA / CLASSROOM LEARNING HUB ================= */}
+      {/* Main Content Canvas (pb-24 di HP agar aman dari Fixed Bottom Nav) */}
+      <div className="min-w-0 flex-1 bg-[#FAFBFD] px-3.5 pb-24 pt-4 sm:px-7 sm:py-6 lg:pb-10">
+        <div className="mx-auto w-full max-w-[1280px] space-y-5">
+          {/* ================= TAB 1: BERANDA (MOBILE-FIRST & SELARAS DESIGN SYSTEM) ================= */}
           {activeTab === "ringkasan" ? (
-            <div className="grid grid-cols-1 items-start gap-7 xl:grid-cols-[minmax(0,1fr)_310px]">
-              {/* KOLOM TENGAH: RUANG BELAJAR UTAMA */}
-              <div className="min-w-0 space-y-6">
-                {/* 1. TOP UTILITY BAR (Mobile Menu + Search + Date) */}
-                <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_316px]">
+              {/* KOLOM UTAMA */}
+              <div className="min-w-0 space-y-4 sm:space-y-5">
+                {/* 1. MOBILE COMPACT HEADER (Avatar + Sapaan + Tier + Target Instansi) */}
+                <div className="flex items-center justify-between gap-2.5 lg:hidden">
                   <button
                     type="button"
-                    onClick={() => setMobileOpen(true)}
-                    aria-label="Buka navigasi"
-                    className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F172A] shadow-[0_4px_14px_-10px_rgba(15,23,42,0.16)] lg:hidden"
+                    onClick={() => switchTab("profil")}
+                    className="flex min-w-0 items-center gap-2.5 text-left"
                   >
-                    <Menu className="size-4" />
+                    <UserAvatar name={name.trim() || user.name} avatarUrl={avatarUrl} size="sm" />
+                    <div className="min-w-0">
+                      <p className="truncate text-[14.5px] font-bold leading-tight text-ink">
+                        Halo, {firstName}
+                      </p>
+                      <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+                        <span className="inline-flex rounded-full bg-[#0F172A] px-2 py-px text-[9.5px] font-bold text-white">
+                          {tierMeta.short}
+                        </span>
+                        <span className="truncate">{pgRule.label}</span>
+                      </p>
+                    </div>
                   </button>
 
-                  <form onSubmit={handleHeroSearch} className="relative min-w-[200px] flex-1">
-                    <Search
-                      aria-hidden
-                      className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-[#94A3B8]"
-                    />
-                    <input
-                      type="search"
-                      value={heroSearch}
-                      onChange={(e) => setHeroSearch(e.target.value)}
-                      placeholder="Cari tryout SKD, SKB, atau materi latihan…"
-                      className="h-10 w-full rounded-full bg-white pl-10 pr-4 text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] shadow-[0_4px_16px_-12px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.03] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/15"
-                    />
-                  </form>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => switchTab("profil")}
+                      className="inline-flex h-8.5 max-w-[138px] items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2.5 text-[11.5px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB]"
+                    >
+                      {selectedInstansi ? (
+                        <InstansiLogo
+                          logo={selectedInstansi.logo}
+                          nama={selectedInstansi.nama}
+                          singkatan={selectedInstansi.singkatan}
+                          size={18}
+                        />
+                      ) : (
+                        <Target aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />
+                      )}
+                      <span className="truncate">
+                        {selectedInstansi ? selectedInstansi.singkatan || selectedInstansi.nama : "Target"}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMobileOpen(true)}
+                      aria-label="Buka semua menu"
+                      className="inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-600 transition-colors hover:bg-[#FAFAFB] hover:text-ink"
+                    >
+                      <Menu className="size-4" />
+                    </button>
+                  </div>
                 </div>
 
-                {/* 2. CLASSROOM WELCOME BANNER (Soft & Crisp ala LearnThru) */}
-                <section className="relative overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.03]">
-                  <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[1.3fr_0.7fr]">
-                    <div className="p-6 sm:p-7">
-                      <h1 className="text-[21px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#0F172A] sm:text-[24px]">
-                        Halo, {firstName}
+                {/* Desktop Top Search Bar (disembunyikan di HP agar langsung masuk ke aksi utama) */}
+                <form onSubmit={handleHeroSearch} className="relative hidden lg:block">
+                  <Search
+                    aria-hidden
+                    className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+                  />
+                  <input
+                    type="search"
+                    value={heroSearch}
+                    onChange={(e) => setHeroSearch(e.target.value)}
+                    placeholder="Cari tryout SKD, SKB, atau materi latihan…"
+                    className="h-10 w-full rounded-xl border border-slate-200/85 bg-white pl-10 pr-4 text-[13px] text-ink placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none"
+                  />
+                </form>
+
+                {/* 2. HERO ACTION CARD — SMART NEXT STEP (Selaras banner /instansi/[slug]) */}
+                <section className="overflow-hidden rounded-[20px] border border-[#DCE7F5] bg-gradient-to-r from-[#F8FBFF] via-[#F2F7FE] to-[#EAF2FC]">
+                  <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-[1.35fr_0.65fr]">
+                    <div className="p-4 sm:p-6">
+                      <div className="hidden items-center gap-2 lg:flex">
+                        <span className="inline-flex rounded-full bg-[#0F172A] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                          {tierMeta.short}
+                        </span>
+                        <span className="text-[11.5px] font-medium text-slate-500">{pgRule.label}</span>
+                      </div>
+
+                      <h1 className="text-[18px] font-bold leading-snug tracking-[-0.025em] text-ink sm:text-[22px] lg:mt-2">
+                        {userAttempts.length === 0
+                          ? `Siap mulai simulasi pertamamu, ${firstName}?`
+                          : `Lanjutkan ritme belajarmu, ${firstName}`}
                       </h1>
-                      <p className="mt-2 max-w-[400px] text-[13.5px] leading-[1.6] text-[#64748B]">
+                      <p className="mt-1.5 max-w-[440px] text-[12.5px] leading-relaxed text-slate-600 sm:text-[13px]">
                         {announcement.isActive && announcement.message ? (
                           <>
-                            <span className="font-medium text-[#0F172A]">{announcement.title}</span> —{" "}
-                            {announcement.message}
+                            <span className="font-semibold text-ink">{announcement.title}</span> — {announcement.message}
                           </>
                         ) : selectedInstansi ? (
                           <>
-                            Target aktifmu{" "}
-                            <span className="font-medium text-[#0F172A]">{selectedInstansi.nama}</span> ({pgRule.label}
-                            ). Lanjutkan latihanmu hari ini.
+                            Target aktif:{" "}
+                            <span className="font-semibold text-ink">{selectedInstansi.nama}</span>.{" "}
+                            {nextTryoutPkg
+                              ? `Rekomendasi berikutnya: ${nextTryoutPkg.title}.`
+                              : "Jaga skor di atas passing grade tiap minggu."}
                           </>
                         ) : (
                           <>
-                            Siap latihan hari ini? Pilih simulasi CAT 110 soal SKD atau paket SKB untuk menjaga ritme
-                            belajarmu.
+                            {nextTryoutPkg
+                              ? `Rekomendasi berikutnya: ${nextTryoutPkg.title} (${nextTryoutPkg.questionCount} soal · ${nextTryoutPkg.durationMinutes} mnt).`
+                              : "Pilih simulasi CAT 110 soal SKD atau paket SKB untuk mengukur kesiapanmu."}
                           </>
                         )}
                       </p>
 
-                      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                      <div className="mt-4 flex flex-wrap items-center gap-2">
                         <Link
-                          href="/tryout/skd-2026-diagnostik-1"
-                          className="inline-flex h-10 items-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(220,38,38,0.65)] transition-all hover:-translate-y-0.5 hover:bg-[#B91C1C]"
+                          href={nextTryoutPkg ? `/tryout/${nextTryoutPkg.slug}` : "/tryout"}
+                          className="inline-flex h-9.5 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:flex-none"
                         >
                           <Play aria-hidden className="size-3.5 fill-current" />
-                          Mulai Tryout
+                          <span>{userAttempts.length === 0 ? "Mulai Tryout Gratis" : "Lanjut Tryout"}</span>
                         </Link>
-                        <Link
-                          href="/tryout"
-                          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#F4F7FB] px-4.5 text-[13px] font-medium text-[#334155] transition-colors hover:bg-[#E9EFF8] hover:text-[#0F172A]"
+                        <button
+                          type="button"
+                          onClick={() => switchTab("tryout")}
+                          className="inline-flex h-9.5 flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB] sm:flex-none"
                         >
-                          Semua Paket Tryout
+                          <span>Semua Paket</span>
                           <ArrowRight aria-hidden className="size-3.5" />
-                        </Link>
+                        </button>
                       </div>
                     </div>
 
                     {/* 3D Isometric Classroom Illustration */}
-                    <div className="hidden items-center justify-center p-4 sm:flex sm:pr-6">
+                    <div className="hidden items-center justify-center p-3 sm:flex sm:pr-5">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src="/dashboard/classroom-hero-3d.webp"
                         alt="Ilustrasi ruang belajar CPNS 2026"
                         draggable={false}
-                        className="h-[168px] w-auto select-none object-contain transition-transform duration-500 hover:scale-[1.03]"
+                        className="h-[148px] w-auto select-none object-contain"
                       />
                     </div>
                   </div>
@@ -787,28 +889,28 @@ export function DashboardWorkspace({
 
                 {/* Pending Payment Alert (jika ada transaksi PENDING) */}
                 {pendingOrders.length > 0 && (
-                  <section className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] bg-[#FFFBEB] px-5 py-3.5 ring-1 ring-amber-200/80">
+                  <section className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-amber-200/90 bg-[#FFFBEB] px-4 py-3">
                     <div className="min-w-0">
-                      <p className="text-[11.5px] font-semibold text-amber-800">
+                      <p className="text-[11px] font-bold text-amber-800">
                         Menunggu Pembayaran ({pendingOrders.length})
                       </p>
-                      <p className="mt-0.5 truncate text-[13px] font-medium text-[#0F172A]">
+                      <p className="mt-0.5 truncate text-[12.5px] font-semibold text-ink">
                         {pendingOrders[0].productName} ·{" "}
-                        <span className="tabular-nums text-[#DC2626]">Rp {num(pendingOrders[0].amountIdr)}</span>
+                        <span className="tabular-nums text-[#DC2626]">Rp{num(pendingOrders[0].amountIdr)}</span>
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       <Link
                         href={getOrderCheckoutHref(pendingOrders[0])}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+                        className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-[#DC2626] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
                       >
-                        Lanjutkan Bayar <ArrowRight aria-hidden className="size-3.5" />
+                        Bayar <ArrowRight aria-hidden className="size-3.5" />
                       </Link>
                       {pendingOrders.length > 1 && (
                         <button
                           type="button"
                           onClick={() => switchTab("transaksi")}
-                          className="inline-flex h-9 items-center rounded-full bg-white px-3.5 text-[12px] font-medium text-amber-900 ring-1 ring-amber-200 hover:bg-amber-50"
+                          className="inline-flex h-8.5 items-center rounded-xl border border-amber-200 bg-white px-3 text-[12px] font-semibold text-amber-900 hover:bg-amber-50"
                         >
                           Semua
                         </button>
@@ -817,163 +919,147 @@ export function DashboardWorkspace({
                   </section>
                 )}
 
-                {/* 3. RINGKASAN PROGRES (Uniform Soft Neutral + Crimson/Ink Accents) */}
-                <section>
-                  <div className="mb-3 flex items-center justify-between px-0.5">
-                    <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#0F172A]">
-                      Ringkasan Progres
-                    </h2>
+                {/* 3. SATU KARTU KPI FLAT HAIRLINE (3 KOLOM SEJAJAR DI HP & DESKTOP — HEMAT SCROLL!) */}
+                <section
+                  aria-label="Ringkasan progres belajar"
+                  className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]"
+                >
+                  <div className="grid grid-cols-3 divide-x divide-slate-100">
+                    {/* Kolom 1: Skor Terbaik */}
                     <button
                       type="button"
                       onClick={() => switchTab("riwayat")}
-                      className="text-[12.5px] font-medium text-[#64748B] transition-colors hover:text-[#DC2626]"
+                      className="flex flex-col justify-between p-3 text-left transition-colors hover:bg-[#FAFAFB] sm:p-4"
                     >
-                      Lihat rapor →
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-                    {/* Card 1: Skor Terbaik */}
-                    <button
-                      type="button"
-                      onClick={() => switchTab("riwayat")}
-                      className="group relative flex min-h-[152px] flex-col justify-between overflow-hidden rounded-[22px] bg-white p-4.5 text-left text-[#0F172A] shadow-[0_8px_24px_-18px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04] transition-all hover:-translate-y-0.5 hover:ring-slate-300"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#334155]">
-                          <Award aria-hidden className="size-3 text-[#DC2626]" />
-                          {bestPassed ? "Lolos PG" : userAttempts.length ? "Belum PG" : "Skor SKD"}
-                        </span>
-                        <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#F4F5F7] text-[#0F172A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#0F172A] group-hover:text-white">
-                          <ArrowUpRight aria-hidden className="size-3.5" />
-                        </span>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="truncate text-[10.5px] font-medium text-slate-500 sm:text-[11.5px]">Skor Terbaik</span>
+                        <Award aria-hidden className="hidden size-3.5 shrink-0 text-slate-400 sm:inline" />
                       </div>
-
-                      <div className="mt-4">
-                        <p className="text-[12px] font-medium text-[#64748B]">Skor Terbaik</p>
-                        <div className="mt-1 flex items-baseline gap-1.5">
-                          <span className="text-[26px] font-semibold leading-none tracking-[-0.03em] text-[#0F172A] tabular-nums">
-                            {bestScore > 0 ? bestScore : "0"}
-                          </span>
-                          <span className="text-[12px] text-[#64748B]">/ 550</span>
-                        </div>
-                        <div className="mt-3 flex items-center gap-2">
-                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#F1F3F5]">
-                            <div
-                              className="h-full rounded-full bg-[#DC2626] transition-all"
-                              style={{ width: `${Math.min(100, Math.round((bestScore / 550) * 100))}%` }}
-                            />
-                          </div>
-                          <span className="text-[11px] font-medium tabular-nums text-[#475569]">
-                            {Math.min(100, Math.round((bestScore / 550) * 100))}%
-                          </span>
-                        </div>
-                      </div>
+                      <p className="mt-1.5 text-[19px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums sm:text-[24px]">
+                        {bestScore > 0 ? bestScore : "0"}
+                        <span className="ml-0.5 text-[10.5px] font-medium text-slate-400 sm:text-[12px]">/550</span>
+                      </p>
+                      <p className="mt-1.5 truncate text-[10.5px] font-semibold sm:text-[11px]">
+                        <span className={bestPassed ? "text-[#0F766E]" : "text-slate-500"}>
+                          {bestPassed ? "Lolos PG" : userAttempts.length ? "Belum PG" : "Belum ujian"}
+                        </span>
+                      </p>
                     </button>
 
-                    {/* Card 2: Aktivitas Tryout */}
-                    <Link
-                      href="/tryout"
-                      className="group relative flex min-h-[152px] flex-col justify-between overflow-hidden rounded-[22px] bg-white p-4.5 text-left text-[#0F172A] shadow-[0_8px_24px_-18px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04] transition-all hover:-translate-y-0.5 hover:ring-slate-300"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#334155]">
-                          <Flame aria-hidden className="size-3 text-[#DC2626]" />
-                          {streak.streakDays} hari streak
-                        </span>
-                        <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#F4F5F7] text-[#0F172A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#0F172A] group-hover:text-white">
-                          <ArrowUpRight aria-hidden className="size-3.5" />
-                        </span>
-                      </div>
-
-                      <div className="mt-4">
-                        <p className="text-[12px] font-medium text-[#64748B]">Latihan Harian</p>
-                        <div className="mt-1 flex items-baseline gap-1.5">
-                          <span className="text-[26px] font-semibold leading-none tracking-[-0.03em] text-[#0F172A] tabular-nums">
-                            {streak.todayAnswered}
-                          </span>
-                          <span className="text-[12px] text-[#64748B]">/ {streak.dailyGoal} soal</span>
-                        </div>
-                        <div className="mt-3 flex items-center gap-2">
-                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#F1F3F5]">
-                            <div
-                              className="h-full rounded-full bg-[#DC2626] transition-all"
-                              style={{
-                                width: `${Math.min(100, Math.round((streak.todayAnswered / Math.max(1, streak.dailyGoal)) * 100))}%`,
-                              }}
-                            />
-                          </div>
-                          <span className="text-[11px] font-medium tabular-nums text-[#475569]">
-                            {Math.min(100, Math.round((streak.todayAnswered / Math.max(1, streak.dailyGoal)) * 100))}%
-                          </span>
-                        </div>
-                      </div>
-                    </Link>
-
-                    {/* Card 3: Sub-Tes SKD */}
+                    {/* Kolom 2: Streak & Harian */}
                     <button
                       type="button"
                       onClick={() => switchTab("tryout")}
-                      className="group relative flex min-h-[152px] flex-col justify-between overflow-hidden rounded-[22px] bg-white p-4.5 text-left text-[#0F172A] shadow-[0_8px_24px_-18px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04] transition-all hover:-translate-y-0.5 hover:ring-slate-300"
+                      className="flex flex-col justify-between p-3 text-left transition-colors hover:bg-[#FAFAFB] sm:p-4"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#334155]">
-                          <Target aria-hidden className="size-3 text-[#DC2626]" />
-                          {userAttempts.length} simulasi
-                        </span>
-                        <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#F4F5F7] text-[#0F172A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#0F172A] group-hover:text-white">
-                          <ArrowUpRight aria-hidden className="size-3.5" />
-                        </span>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="truncate text-[10.5px] font-medium text-slate-500 sm:text-[11.5px]">Streak</span>
+                        <Flame aria-hidden className="hidden size-3.5 shrink-0 text-[#DC2626] sm:inline" />
                       </div>
+                      <p className="mt-1.5 text-[19px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums sm:text-[24px]">
+                        {streak.streakDays}
+                        <span className="ml-0.5 text-[10.5px] font-medium text-slate-400 sm:text-[12px]">hr</span>
+                      </p>
+                      <p className="mt-1.5 truncate text-[10.5px] text-slate-500 tabular-nums sm:text-[11px]">
+                        {streak.todayAnswered}/{streak.dailyGoal} soal hari ini
+                      </p>
+                    </button>
 
-                      <div className="mt-4">
-                        <p className="text-[12px] font-medium text-[#64748B]">Sub-Tes SKD</p>
-                        <div className="mt-1 flex items-baseline gap-1.5">
-                          <span className="text-[26px] font-semibold leading-none tracking-[-0.03em] text-[#0F172A] tabular-nums">
-                            {latestSkd ? `${subtestPassedCount}/3` : "0/3"}
+                    {/* Kolom 3: Sub-Tes SKD */}
+                    <button
+                      type="button"
+                      onClick={() => switchTab("riwayat")}
+                      className="flex flex-col justify-between p-3 text-left transition-colors hover:bg-[#FAFAFB] sm:p-4"
+                    >
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="truncate text-[10.5px] font-medium text-slate-500 sm:text-[11.5px]">Sub-Tes SKD</span>
+                        <Target aria-hidden className="hidden size-3.5 shrink-0 text-slate-400 sm:inline" />
+                      </div>
+                      <p className="mt-1.5 text-[19px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums sm:text-[24px]">
+                        {latestSkd ? `${subtestPassedCount}/3` : "0/3"}
+                      </p>
+                      <div className="mt-1.5 flex items-center gap-1">
+                        {subtestChecks.map((s) => (
+                          <span
+                            key={s.code}
+                            className={`rounded px-1 py-px text-[9px] font-bold sm:px-1.5 sm:text-[10px] ${
+                              !latestSkd
+                                ? "bg-slate-100 text-slate-500"
+                                : s.ok
+                                  ? "bg-[#0D9488] text-white"
+                                  : "bg-[#DC2626] text-white"
+                            }`}
+                          >
+                            {s.code}
                           </span>
-                          <span className="text-[12px] text-[#64748B]">lolos PG</span>
-                        </div>
-                        <div className="mt-3 grid grid-cols-3 gap-1.5">
-                          {subtestChecks.map((s) => (
-                            <span
-                              key={s.code}
-                              className={`rounded-lg py-0.5 text-center text-[10.5px] font-semibold ${
-                                !latestSkd
-                                  ? "bg-[#F4F5F7] text-[#64748B]"
-                                  : s.ok
-                                    ? "bg-[#059669] text-white"
-                                    : "bg-[#FEF2F2] text-[#DC2626]"
-                              }`}
-                            >
-                              {s.code}
-                            </span>
-                          ))}
-                        </div>
+                        ))}
                       </div>
                     </button>
                   </div>
                 </section>
 
+                {/* 4. SHORTCUT CEPAT 4 KOLOM (KHUSUS HP — 1 TAP TANPA BUKA DRAWER) */}
+                <section aria-label="Pintasan cepat" className="grid grid-cols-4 gap-2 lg:hidden">
+                  <button
+                    type="button"
+                    onClick={() => switchTab("buku-salah")}
+                    className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200/85 bg-white px-2 py-2.5 text-center transition-colors hover:bg-[#FAFAFB]"
+                  >
+                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-amber-50 text-[#B45309]">
+                      <BookmarkCheck aria-hidden className="size-4" />
+                    </span>
+                    <span className="text-[10.5px] font-semibold text-ink">Buku Salah</span>
+                  </button>
+                  <Link
+                    href="/cari"
+                    className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200/85 bg-white px-2 py-2.5 text-center transition-colors hover:bg-[#FAFAFB]"
+                  >
+                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
+                      <Compass aria-hidden className="size-4" />
+                    </span>
+                    <span className="text-[10.5px] font-semibold text-ink">Cari Formasi</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => switchTab("bandingkan")}
+                    className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200/85 bg-white px-2 py-2.5 text-center transition-colors hover:bg-[#FAFAFB]"
+                  >
+                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-teal-50 text-[#0F766E]">
+                      <Scale aria-hidden className="size-4" />
+                    </span>
+                    <span className="text-[10.5px] font-semibold text-ink">Bandingkan</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => switchTab("transaksi")}
+                    className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200/85 bg-white px-2 py-2.5 text-center transition-colors hover:bg-[#FAFAFB]"
+                  >
+                    <span className="inline-flex size-8 items-center justify-center rounded-xl bg-slate-100 text-ink">
+                      <CreditCard aria-hidden className="size-4" />
+                    </span>
+                    <span className="text-[10.5px] font-semibold text-ink">Paket</span>
+                  </button>
+                </section>
+
                 {/* Radar Formasi (hanya muncul bila ada perubahan pada formasi tersimpan) */}
                 <RadarFormasi email={emailLower} />
 
-                {/* 4. SIMULASI & TRYOUT (Soft Airy Rows ala My Courses) */}
-                <section className="rounded-[24px] bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.03] sm:p-6">
-                  <div className="mb-3.5 flex items-center justify-between gap-2">
-                    <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                {/* 5. SIMULASI & TRYOUT (Flat Hairline Card — Selaras /cari & /tryout) */}
+                <section className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]">
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-[#FAFBFD] px-4 py-3 sm:px-5">
+                    <h2 className="text-[14px] font-bold tracking-[-0.02em] text-ink">
                       Simulasi &amp; Tryout
                     </h2>
                     <button
                       type="button"
                       onClick={() => switchTab("tryout")}
-                      className="inline-flex shrink-0 items-center gap-1 text-[12.5px] font-medium text-[#DC2626] hover:underline"
+                      className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-slate-600 transition-colors hover:text-ink"
                     >
                       Lihat semua <ChevronRight aria-hidden className="size-3.5" />
                     </button>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="divide-y divide-slate-100">
                     {packages.slice(0, 4).map((pkg) => {
                       const st = pkgStats.get(pkg.slug);
                       const isSkb = pkg.examType === "SKB";
@@ -984,51 +1070,44 @@ export function DashboardWorkspace({
                           : pkg.isFree
                             ? "/tryout/icon-starter.webp"
                             : "/tryout/icon-hots.webp";
-                      const thumbBg = isSkb
-                        ? "bg-[#F3F4F6]"
-                        : pkg.isFree
-                          ? "bg-[#ECFDF5]"
-                          : "bg-[#FEF2F2]";
 
                       return (
                         <Link
                           key={pkg.id}
                           href={pkg.unlocked ? `/tryout/${pkg.slug}` : "/paket"}
-                          className="group flex items-center gap-3.5 rounded-2xl bg-[#F8FAFC] px-4 py-3 transition-all hover:bg-[#F1F5FB]"
+                          className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#FAFAFB] sm:px-5"
                         >
-                          <span
-                            className={`inline-flex size-11 shrink-0 items-center justify-center rounded-xl ${thumbBg} p-1.5`}
-                          >
+                          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white p-1.5">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={iconSrc} alt="" className="size-7 object-contain" />
+                            <img src={iconSrc} alt="" className="size-6 object-contain" />
                           </span>
 
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-[13.5px] font-semibold text-[#0F172A] group-hover:text-[#DC2626]">
+                            <p className="truncate text-[13.5px] font-bold text-ink">
                               {pkg.title}
                             </p>
-                            <p className="mt-0.5 text-[12px] text-[#64748B] tabular-nums">
+                            <p className="mt-0.5 text-[11.5px] text-slate-500 tabular-nums">
                               {pkg.questionCount} soal · {pkg.durationMinutes} menit
                             </p>
                           </div>
 
                           <div className="flex shrink-0 items-center gap-2">
                             <span
-                              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                              className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tabular-nums ${
                                 !pkg.unlocked
-                                  ? "bg-white text-[#64748B] ring-1 ring-[#E2E8F0]"
+                                  ? "bg-slate-100 text-slate-600"
                                   : st
-                                    ? "bg-emerald-50 text-emerald-700"
+                                    ? "bg-[#0D9488] text-white"
                                     : pkg.isFree
-                                      ? "bg-emerald-50 text-emerald-700"
-                                      : "bg-[#FEF2F2] text-[#DC2626]"
+                                      ? "bg-[#0D9488] text-white"
+                                      : "bg-[#2563EB] text-white"
                               }`}
                             >
                               {!pkg.unlocked ? "Premium" : st ? `Skor ${st.best}` : pkg.isFree ? "Gratis" : "Terbuka"}
                             </span>
                             <ChevronRight
                               aria-hidden
-                              className="size-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0F172A]"
+                              className="size-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
                             />
                           </div>
                         </Link>
@@ -1037,228 +1116,219 @@ export function DashboardWorkspace({
                   </div>
                 </section>
 
-                {/* 5. PERKEMBANGAN SKOR (Soft Interactive Column Chart) */}
+                {/* 5. PERKEMBANGAN SKOR (Flat Hairline Interactive Column Chart) */}
                 {trendPoints.length > 0 ? (
-                  <section className="rounded-[24px] bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.03] sm:p-6">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
+                  <section className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3.5 sm:px-5">
                       <div>
-                        <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                        <h2 className="text-[14.5px] font-bold tracking-[-0.015em] text-ink">
                           Perkembangan Skor
                         </h2>
-                        <p className="mt-0.5 text-[12px] text-[#64748B]">
-                          Klik atau arahkan kursor ke batang untuk detail sub-tes
+                        <p className="mt-0.5 text-[11.5px] text-slate-500">
+                          Ketuk batang grafik untuk rincian TWK · TIU · TKP
                         </p>
                       </div>
 
-                      {/* Mini Stat Pills */}
-                      <div className="flex flex-wrap items-center gap-2">
-                        <div className="rounded-xl bg-[#F4F5F7] px-3 py-1 text-center">
-                          <p className="text-[10px] text-[#64748B]">Rata-rata</p>
-                          <p className="text-[13px] font-semibold tabular-nums text-[#0F172A]">
-                            {trendSummary.avg}
-                          </p>
-                        </div>
-                        <div className="rounded-xl bg-[#FEF2F2] px-3 py-1 text-center">
-                          <p className="text-[10px] text-[#DC2626]">Tertinggi</p>
-                          <p className="text-[13px] font-semibold tabular-nums text-[#DC2626]">
-                            {trendSummary.max}
-                          </p>
-                        </div>
+                      {/* Mini Stat Strip */}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-[#FAFBFD] px-2.5 py-1 text-[11px] font-medium text-slate-500">
+                          Rata-rata
+                          <strong className="font-bold text-ink tabular-nums">{trendSummary.avg}</strong>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-[#FAFBFD] px-2.5 py-1 text-[11px] font-medium text-slate-500">
+                          Tertinggi
+                          <strong className="font-bold text-[#0D9488] tabular-nums">{trendSummary.max}</strong>
+                        </span>
                         {trendSummary.delta !== null ? (
-                          <div
-                            className={`rounded-xl px-3 py-1 text-center ${
-                              trendSummary.delta >= 0 ? "bg-[#ECFDF5]" : "bg-[#FFF1F2]"
+                          <span
+                            className={`inline-flex items-center rounded-lg px-2.5 py-1 text-[11px] font-bold tabular-nums text-white ${
+                              trendSummary.delta >= 0 ? "bg-[#0D9488]" : "bg-[#DC2626]"
                             }`}
                           >
-                            <p
-                              className={`text-[10px] ${
-                                trendSummary.delta >= 0 ? "text-[#047857]" : "text-[#DC2626]"
-                              }`}
-                            >
-                              Tren
-                            </p>
-                            <p
-                              className={`text-[13px] font-semibold tabular-nums ${
-                                trendSummary.delta >= 0 ? "text-[#059669]" : "text-[#DC2626]"
-                              }`}
-                            >
-                              {trendSummary.delta >= 0 ? `+${trendSummary.delta}` : trendSummary.delta}
-                            </p>
-                          </div>
+                            {trendSummary.delta >= 0 ? `+${trendSummary.delta}` : trendSummary.delta}
+                          </span>
                         ) : null}
                       </div>
                     </div>
 
-                    {/* Interactive Rounded Bar Chart */}
-                    <div className="relative mt-6">
-                      {/* Garis Ambang 311 */}
-                      <div
-                        className="pointer-events-none absolute inset-x-0 z-10 flex items-center"
-                        style={{ bottom: `${Math.round((311 / 550) * 144) + 26}px` }}
-                      >
-                        <div className="h-px flex-1 border-t border-dashed border-[#DC2626]/40" />
-                        <span className="ml-2 rounded-full bg-[#FEF2F2] px-2 py-0.5 text-[10px] font-medium text-[#DC2626]">
-                          PG 311
-                        </span>
-                      </div>
-
-                      <div
-                        className="grid items-end gap-2.5 sm:gap-3"
-                        style={{
-                          gridTemplateColumns: `repeat(${Math.max(trendPoints.length, 4)}, minmax(0, 1fr))`,
-                        }}
-                      >
-                        {trendPoints.map((a, idx) => {
-                          const isActive = activeTrendAttempt?.id === a.id;
-                          const heightPx = Math.max(20, Math.round((Math.min(550, Math.max(0, a.scoreTotal)) / 550) * 144));
-                          return (
-                            <button
-                              key={a.id}
-                              type="button"
-                              onClick={() => setSelectedTrendIdx(idx)}
-                              onMouseEnter={() => setSelectedTrendIdx(idx)}
-                              className="group flex flex-col items-center focus:outline-none"
-                            >
-                              <div className="relative flex h-[170px] w-full flex-col items-center justify-end">
-                                <span
-                                  className={`mb-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums transition-all ${
-                                    isActive
-                                      ? a.passedPg
-                                        ? "bg-[#059669] text-white"
-                                        : "bg-[#0F172A] text-white"
-                                      : "bg-transparent text-[#64748B] group-hover:text-[#0F172A]"
-                                  }`}
-                                >
-                                  {a.scoreTotal}
-                                </span>
-
-                                <div className="relative flex h-[144px] w-full max-w-[40px] items-end rounded-2xl bg-[#F4F5F7] p-1">
-                                  <div
-                                    className={`w-full rounded-xl transition-all duration-300 ${
-                                      isActive
-                                        ? a.passedPg
-                                          ? "bg-gradient-to-t from-[#059669] to-[#34D399]"
-                                          : "bg-gradient-to-t from-[#DC2626] to-[#F87171]"
-                                        : a.passedPg
-                                          ? "bg-[#A7F3D0] group-hover:bg-[#6EE7B7]"
-                                          : "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
-                                    }`}
-                                    style={{ height: `${heightPx}px` }}
-                                  />
-                                </div>
-                              </div>
-
-                              <span
-                                className={`mt-2 text-[11px] font-medium tabular-nums ${
-                                  isActive ? "text-[#0F172A]" : "text-[#94A3B8]"
-                                }`}
-                              >
-                                {fmtDateCompact(a.submittedAt)}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Detail Bar Aktif */}
-                    {activeTrendAttempt ? (
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F5F6F8] px-4 py-3">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <p className="truncate text-[13px] font-semibold text-[#0F172A]">
-                              {packageTitles[activeTrendAttempt.packageSlug] ?? activeTrendAttempt.packageSlug}
-                            </p>
-                            <span
-                              className={`shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-medium ${
-                                activeTrendAttempt.passedPg
-                                  ? "bg-emerald-100 text-emerald-700"
-                                  : "bg-[#FEE2E2] text-[#DC2626]"
-                              }`}
-                            >
-                              {activeTrendAttempt.passedPg ? "Lolos PG" : "Belum PG"}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 text-[12px] tabular-nums text-[#64748B]">
-                            TWK {activeTrendAttempt.scoreTwk} · TIU {activeTrendAttempt.scoreTiu} · TKP{" "}
-                            {activeTrendAttempt.scoreTkp}
-                          </p>
+                    <div className="p-4 sm:p-5">
+                      {/* Interactive Rounded Bar Chart */}
+                      <div className="relative">
+                        {/* Garis Ambang 311 */}
+                        <div
+                          className="pointer-events-none absolute inset-x-0 z-10 flex items-center"
+                          style={{ bottom: `${Math.round((311 / 550) * 136) + 24}px` }}
+                        >
+                          <div className="h-px flex-1 border-t border-dashed border-[#DC2626]/40" />
+                          <span className="ml-2 rounded-full bg-[#DC2626] px-2 py-0.5 text-[9.5px] font-bold text-white">
+                            PG 311
+                          </span>
                         </div>
 
-                        <Link
-                          href={`/dashboard/riwayat/${activeTrendAttempt.id}`}
-                          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12px] font-medium text-[#0F172A] shadow-2xs ring-1 ring-[#E2E8F0] transition-colors hover:bg-[#F8FAFC]"
+                        <div
+                          className="grid items-end gap-2 sm:gap-3"
+                          style={{
+                            gridTemplateColumns: `repeat(${Math.max(trendPoints.length, 4)}, minmax(0, 1fr))`,
+                          }}
                         >
-                          Buka Rapor <ArrowRight aria-hidden className="size-3 text-[#DC2626]" />
-                        </Link>
+                          {trendPoints.map((a, idx) => {
+                            const isActive = activeTrendAttempt?.id === a.id;
+                            const heightPx = Math.max(
+                              18,
+                              Math.round((Math.min(550, Math.max(0, a.scoreTotal)) / 550) * 136),
+                            );
+                            return (
+                              <button
+                                key={a.id}
+                                type="button"
+                                onClick={() => setSelectedTrendIdx(idx)}
+                                onMouseEnter={() => setSelectedTrendIdx(idx)}
+                                className="group flex flex-col items-center focus:outline-none"
+                              >
+                                <div className="relative flex h-[160px] w-full flex-col items-center justify-end">
+                                  <span
+                                    className={`mb-1 rounded-full px-1.5 py-0.5 text-[10.5px] font-bold tabular-nums transition-all ${
+                                      isActive
+                                        ? a.passedPg
+                                          ? "bg-[#0D9488] text-white"
+                                          : "bg-[#0F172A] text-white"
+                                        : "bg-transparent text-slate-500 group-hover:text-ink"
+                                    }`}
+                                  >
+                                    {a.scoreTotal}
+                                  </span>
+
+                                  <div className="relative flex h-[136px] w-full max-w-[36px] items-end rounded-xl bg-slate-100 p-1">
+                                    <div
+                                      className={`w-full rounded-lg transition-all duration-300 ${
+                                        isActive
+                                          ? a.passedPg
+                                            ? "bg-[#0D9488]"
+                                            : "bg-[#DC2626]"
+                                          : a.passedPg
+                                            ? "bg-[#5EEAD4] group-hover:bg-[#14B8A6]"
+                                            : "bg-slate-300 group-hover:bg-slate-400"
+                                      }`}
+                                      style={{ height: `${heightPx}px` }}
+                                    />
+                                  </div>
+                                </div>
+
+                                <span
+                                  className={`mt-1.5 text-[10.5px] font-medium tabular-nums ${
+                                    isActive ? "font-semibold text-ink" : "text-slate-400"
+                                  }`}
+                                >
+                                  {fmtDateCompact(a.submittedAt)}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                    ) : null}
+
+                      {/* Detail Bar Aktif */}
+                      {activeTrendAttempt ? (
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-[#FAFBFD] px-3.5 py-3">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <p className="truncate text-[13px] font-bold text-ink">
+                                {packageTitles[activeTrendAttempt.packageSlug] ?? activeTrendAttempt.packageSlug}
+                              </p>
+                              <span
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold text-white ${
+                                  activeTrendAttempt.passedPg ? "bg-[#0D9488]" : "bg-[#DC2626]"
+                                }`}
+                              >
+                                {activeTrendAttempt.passedPg ? "Lolos PG" : "Belum PG"}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 text-[11.5px] font-medium tabular-nums text-slate-500">
+                              TWK {activeTrendAttempt.scoreTwk} · TIU {activeTrendAttempt.scoreTiu} · TKP{" "}
+                              {activeTrendAttempt.scoreTkp}
+                            </p>
+                          </div>
+
+                          <Link
+                            href={`/dashboard/riwayat/${activeTrendAttempt.id}`}
+                            className="inline-flex h-8 shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-[11.5px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB]"
+                          >
+                            Buka Rapor <ArrowRight aria-hidden className="size-3 text-slate-500" />
+                          </Link>
+                        </div>
+                      ) : null}
+                    </div>
                   </section>
                 ) : null}
               </div>
 
-              {/* KOLOM KANAN: CLEAN CLASSROOM STUDY RAIL */}
-              <aside className="space-y-5 xl:sticky xl:top-7">
+              {/* KOLOM KANAN: CLEAN STUDY RAIL (Flat Hairline Cards) */}
+              <aside className="space-y-4 xl:sticky xl:top-6">
                 {/* 1. Kartu Profil Peserta */}
-                <div className="rounded-[24px] bg-white p-5 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.03]">
-                  <div className="mx-auto flex justify-center">
+                <div className="rounded-[20px] border border-slate-200/85 bg-white p-5">
+                  <div className="flex items-center gap-3">
                     <UserAvatar
                       name={name.trim() || user.name}
                       avatarUrl={avatarUrl}
-                      size="lg"
-                      className="size-16 ring-4 ring-[#F3F4F6]"
+                      size="md"
+                      className="size-12 shrink-0 ring-2 ring-slate-100"
                     />
+                    <div className="min-w-0 flex-1">
+                      <h2 className="truncate text-[14.5px] font-bold tracking-[-0.015em] text-ink">
+                        {name.trim() || user.name}
+                      </h2>
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex rounded-full bg-[#0F172A] px-2 py-0.5 text-[10px] font-bold text-white">
+                          {tierMeta.short}
+                        </span>
+                        <span className="truncate text-[11.5px] text-slate-500">{pgRule.label}</span>
+                      </div>
+                    </div>
                   </div>
-                  <h2 className="mt-3 truncate text-[15px] font-semibold tracking-[-0.015em] text-[#0F172A]">
-                    {name.trim() || user.name}
-                  </h2>
-                  <p className="mt-0.5 text-[12px] text-[#64748B]">
-                    {pgRule.label} · <span className="font-medium text-[#DC2626]">{tierMeta.short}</span>
-                  </p>
 
                   {/* Target Instansi Ringkas */}
                   <button
                     type="button"
                     onClick={() => switchTab("profil")}
-                    className="mt-4 flex w-full items-center gap-2.5 rounded-2xl bg-[#F5F6F8] px-3.5 py-2.5 text-left transition-colors hover:bg-[#ECEEF2]"
+                    className="mt-4 flex w-full items-center gap-2.5 rounded-xl border border-slate-200/80 bg-[#FAFBFD] px-3 py-2.5 text-left transition-colors hover:bg-slate-100/70"
                   >
                     {selectedInstansi ? (
                       <InstansiLogo
                         logo={selectedInstansi.logo}
                         nama={selectedInstansi.nama}
                         singkatan={selectedInstansi.singkatan}
-                        size={30}
+                        size={28}
                       />
                     ) : (
-                      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
-                        <Target aria-hidden className="size-4" />
+                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-red-50 text-[#DC2626]">
+                        <Target aria-hidden className="size-3.5" />
                       </span>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] text-[#94A3B8]">Instansi Target</p>
-                      <p className="truncate text-[12.5px] font-semibold text-[#0F172A]">
+                      <p className="text-[10.5px] font-medium text-slate-400">Instansi Target</p>
+                      <p className="truncate text-[12.5px] font-bold text-ink">
                         {selectedInstansi ? selectedInstansi.singkatan || selectedInstansi.nama : "Pilih target instansi"}
                       </p>
                     </div>
-                    <Pencil aria-hidden className="size-3.5 shrink-0 text-[#94A3B8]" />
+                    <Pencil aria-hidden className="size-3.5 shrink-0 text-slate-400" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => switchTab("profil")}
-                    className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-full bg-[#0F172A] text-[12.5px] font-medium text-white transition-colors hover:bg-[#1E293B]"
+                    className="mt-3 inline-flex h-9 w-full items-center justify-center rounded-xl bg-[#0F172A] text-[12px] font-semibold text-white transition-colors hover:bg-slate-800"
                   >
-                    Kelola Profil
+                    Kelola Profil &amp; Target
                   </button>
                 </div>
 
                 {/* 2. Ambang Sub-Tes SKD */}
-                <div className="rounded-[24px] bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.03]">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-[14px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                <div className="rounded-[20px] border border-slate-200/85 bg-white p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-[14px] font-bold tracking-[-0.015em] text-ink">
                       Ambang Sub-Tes SKD
                     </h3>
-                    <span className="text-[11.5px] text-[#64748B]">{pgRule.label}</span>
+                    <span className="text-[11px] font-medium text-slate-500">{pgRule.label}</span>
                   </div>
 
                   <div className="mt-3.5 space-y-3">
@@ -1268,24 +1338,24 @@ export function DashboardWorkspace({
                       return (
                         <div key={s.code}>
                           <div className="flex items-center justify-between text-[12px]">
-                            <span className="font-medium text-[#0F172A]">
+                            <span className="font-semibold text-ink">
                               {s.code}{" "}
-                              <span className="font-normal text-[#94A3B8]">
+                              <span className="font-normal text-slate-400">
                                 {s.pg > 0 ? `· PG ${s.pg}` : ""}
                               </span>
                             </span>
-                            <span className="font-semibold tabular-nums text-[#0F172A]">
+                            <span className="font-bold tabular-nums text-ink">
                               {latestSkd ? s.score : 0}
-                              <span className="font-normal text-[#94A3B8]">/{s.max}</span>
+                              <span className="font-normal text-slate-400">/{s.max}</span>
                             </span>
                           </div>
-                          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]">
+                          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                             <div
                               className={`h-full rounded-full transition-all ${
                                 !latestSkd
-                                  ? "bg-[#CBD5E1]"
+                                  ? "bg-slate-300"
                                   : s.ok
-                                    ? "bg-[#059669]"
+                                    ? "bg-[#0D9488]"
                                     : "bg-[#DC2626]"
                               }`}
                               style={{ width: `${Math.max(latestSkd ? 6 : 0, pct)}%` }}
@@ -1293,11 +1363,11 @@ export function DashboardWorkspace({
                           </div>
                           {latestSkd && diff !== null ? (
                             <p
-                              className={`mt-1 text-[11px] font-medium ${
-                                diff >= 0 ? "text-[#059669]" : "text-[#DC2626]"
+                              className={`mt-1 text-[11px] font-semibold ${
+                                diff >= 0 ? "text-[#0D9488]" : "text-[#DC2626]"
                               }`}
                             >
-                              {diff >= 0 ? `Aman +${diff} poin di atas PG` : `Kurang ${Math.abs(diff)} poin lagi ke PG`}
+                              {diff >= 0 ? `Aman +${diff} poin di atas PG` : `Kurang ${Math.abs(diff)} poin ke PG`}
                             </p>
                           ) : null}
                         </div>
@@ -1308,22 +1378,22 @@ export function DashboardWorkspace({
                   <button
                     type="button"
                     onClick={() => switchTab("buku-salah")}
-                    className="mt-4 flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-[#FFF1F2] text-[12px] font-medium text-[#DC2626] transition-colors hover:bg-[#FFE4E6]"
+                    className="mt-4 flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200/90 bg-[#FAFBFD] text-[12px] font-semibold text-ink transition-colors hover:bg-slate-100/80"
                   >
-                    Review Buku Salah <ArrowRight aria-hidden className="size-3.5" />
+                    Review Buku Salah <ArrowRight aria-hidden className="size-3.5 text-slate-500" />
                   </button>
                 </div>
 
-                {/* 3. Pintasan Alat CPNS (Konten Dinamis & Fungsional di Pojok Kanan Bawah) */}
-                <div className="rounded-[24px] bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.03]">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-[14px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                {/* 3. Pintasan Alat CPNS */}
+                <div className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white">
+                  <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+                    <h3 className="text-[13.5px] font-bold tracking-[-0.015em] text-ink">
                       Alat Riset CPNS
                     </h3>
-                    <span className="text-[11px] font-medium text-[#94A3B8]">Akses cepat</span>
+                    <span className="text-[10.5px] font-medium text-slate-400">Akses cepat</span>
                   </div>
 
-                  <div className="mt-3 space-y-2">
+                  <div className="divide-y divide-slate-100">
                     {[
                       {
                         href: "/cari",
@@ -1349,20 +1419,20 @@ export function DashboardWorkspace({
                         <Link
                           key={tool.href}
                           href={tool.href}
-                          className="group flex items-center gap-3 rounded-2xl bg-[#F5F6F8] px-3 py-2.5 transition-colors hover:bg-[#ECEEF2]"
+                          className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#FAFAFB]"
                         >
-                          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F172A] shadow-2xs">
+                          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-[#FAFBFD] text-ink">
                             <ToolIcon aria-hidden className="size-3.5" />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[12.5px] font-semibold text-[#0F172A] group-hover:text-[#DC2626]">
+                            <span className="block truncate text-[12.5px] font-semibold text-ink">
                               {tool.title}
                             </span>
-                            <span className="block truncate text-[11px] text-[#64748B]">{tool.sub}</span>
+                            <span className="block truncate text-[11px] text-slate-500">{tool.sub}</span>
                           </span>
                           <ArrowUpRight
                             aria-hidden
-                            className="size-3.5 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F172A]"
+                            className="size-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
                           />
                         </Link>
                       );
@@ -1370,31 +1440,35 @@ export function DashboardWorkspace({
                   </div>
 
                   {user.activeTier === "FREE" ? (
-                    <button
-                      type="button"
-                      onClick={() => switchTab("transaksi")}
-                      className="mt-3 flex w-full items-center justify-between gap-2 rounded-2xl bg-[#0F172A] px-3.5 py-2.5 text-left text-white transition-colors hover:bg-[#1E293B]"
-                    >
-                      <span className="min-w-0">
-                        <span className="block text-[12px] font-semibold">Buka 8 Tryout Full CAT</span>
-                        <span className="block text-[10.5px] text-white/70">Upgrade ke CASN Pro</span>
-                      </span>
-                      <ArrowRight aria-hidden className="size-3.5 shrink-0 text-white/80" />
-                    </button>
-                  ) : savedIds.length > 0 ? (
-                    <button
-                      type="button"
-                      onClick={() => switchTab("tersimpan")}
-                      className="mt-3 flex w-full items-center justify-between gap-2 rounded-2xl bg-[#FAFAFB] px-3.5 py-2.5 text-left ring-1 ring-slate-200/80 transition-colors hover:bg-[#F4F5F7]"
-                    >
-                      <span className="min-w-0">
-                        <span className="block text-[12px] font-semibold text-[#0F172A]">
-                          {savedIds.length} Formasi Tersimpan
+                    <div className="border-t border-slate-100 p-3.5">
+                      <button
+                        type="button"
+                        onClick={() => switchTab("transaksi")}
+                        className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#0F172A] px-3.5 py-2.5 text-left text-white transition-colors hover:bg-slate-800"
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-[12px] font-bold">Buka Semua Tryout CAT</span>
+                          <span className="block text-[10.5px] text-white/70">Upgrade ke CASN Pro</span>
                         </span>
-                        <span className="block text-[10.5px] text-[#64748B]">Lihat shortlist &amp; bandingkan</span>
-                      </span>
-                      <ArrowRight aria-hidden className="size-3.5 shrink-0 text-[#64748B]" />
-                    </button>
+                        <ArrowRight aria-hidden className="size-3.5 shrink-0 text-white/80" />
+                      </button>
+                    </div>
+                  ) : savedIds.length > 0 ? (
+                    <div className="border-t border-slate-100 p-3.5">
+                      <button
+                        type="button"
+                        onClick={() => switchTab("tersimpan")}
+                        className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-[#FAFBFD] px-3.5 py-2.5 text-left transition-colors hover:bg-slate-100/80"
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-[12px] font-bold text-ink">
+                            {savedIds.length} Formasi Tersimpan
+                          </span>
+                          <span className="block text-[10.5px] text-slate-500">Lihat shortlist &amp; bandingkan</span>
+                        </span>
+                        <ArrowRight aria-hidden className="size-3.5 shrink-0 text-slate-500" />
+                      </button>
+                    </div>
                   ) : null}
                 </div>
               </aside>
@@ -1403,12 +1477,19 @@ export function DashboardWorkspace({
 
           {/* ================= TAB 2: KATALOG TRYOUT ================= */}
           {activeTab === "tryout" ? (
-            <div className="space-y-5">
-              {renderSubTabHeader("Katalog Tryout CAT", "Pilih simulasi SKD & SKB sesuai paket aktif. Urutan dimulai dari paket gratis.")}
+            <div className="space-y-4 sm:space-y-5">
+              {renderSubTabHeader(
+                "Katalog Tryout CAT",
+                "Pilih simulasi SKD & SKB sesuai paket aktif. Urutan dimulai dari paket gratis.",
+                [
+                  { id: "tryout", label: "Katalog Tryout", count: packages.length },
+                  { id: "buku-salah", label: "Buku Salah" },
+                ],
+              )}
 
-              {/* Toolbar Filter Segmented Pill + Search */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-white p-1 shadow-[0_4px_14px_-10px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.04]">
+              {/* Toolbar Filter + Search (Mobile Scrollable) */}
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-1 overflow-x-auto rounded-xl border border-slate-200/85 bg-white p-1">
                   {(
                     [
                       ["ALL", `Semua (${packages.length})`],
@@ -1421,10 +1502,10 @@ export function DashboardWorkspace({
                       key={key}
                       type="button"
                       onClick={() => setPkgFilter(key)}
-                      className={`h-8 rounded-full px-3.5 text-[12px] font-medium transition-all ${
+                      className={`h-8 shrink-0 rounded-lg px-3 text-[12px] font-semibold transition-colors ${
                         pkgFilter === key
-                          ? "bg-[#DC2626] text-white"
-                          : "text-[#64748B] hover:text-[#0F172A]"
+                          ? "bg-[#0F172A] text-white"
+                          : "text-slate-600 hover:bg-[#FAFAFB] hover:text-ink"
                       }`}
                     >
                       {label}
@@ -1432,25 +1513,25 @@ export function DashboardWorkspace({
                   ))}
                 </div>
                 <div className="relative w-full sm:w-64">
-                  <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-[#94A3B8]" />
+                  <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-400" />
                   <input
                     type="search"
                     value={pkgQuery}
                     onChange={(e) => setPkgQuery(e.target.value)}
                     placeholder="Cari paket tryout…"
-                    className="h-9.5 w-full rounded-full bg-white pl-9 pr-4 text-[12.5px] text-[#0F172A] shadow-[0_4px_14px_-10px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/15"
+                    className="h-9.5 w-full rounded-xl border border-slate-200/85 bg-white pl-9 pr-3.5 text-[12.5px] text-ink placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none"
                   />
                 </div>
               </div>
 
-              {/* Bold & Clean Tryout Cards Grid (selaras /tryout publik) */}
+              {/* Clean Flat Hairline Tryout Cards Grid */}
               {filteredPackages.length === 0 ? (
-                <div className="rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
-                  <p className="text-[14.5px] font-semibold text-[#0F172A]">Tidak ada paket yang cocok</p>
-                  <p className="mt-1 text-[12.5px] text-[#64748B]">Coba ganti filter atau kata kunci pencarian.</p>
+                <div className="rounded-[20px] border border-slate-200/85 bg-white px-6 py-12 text-center">
+                  <p className="text-[14.5px] font-bold text-ink">Tidak ada paket yang cocok</p>
+                  <p className="mt-1 text-[12.5px] text-slate-500">Coba ganti filter atau kata kunci pencarian.</p>
                 </div>
               ) : (
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-3.5 sm:grid-cols-2">
                   {filteredPackages.map((pkg) => {
                     const st = pkgStats.get(pkg.slug);
                     const isSkb = pkg.examType === "SKB";
@@ -1461,108 +1542,97 @@ export function DashboardWorkspace({
                         : pkg.isFree
                           ? "/tryout/icon-starter.webp"
                           : "/tryout/icon-hots.webp";
-                    const thumbBg = isSkb
-                      ? "bg-[#F3F4F6]"
-                      : pkg.isFree
-                        ? "bg-[#ECFDF5]"
-                        : "bg-[#FEF2F2]";
 
                     return (
                       <article
                         key={pkg.id}
-                        className="group flex flex-col justify-between rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.04] transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-22px_rgba(15,23,42,0.18)] hover:ring-slate-300 sm:p-6"
+                        className="group flex flex-col justify-between rounded-[20px] border border-slate-200/85 bg-white p-4 transition-colors hover:border-slate-300 hover:bg-[#FAFAFB]/60 sm:p-5"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-3">
-                            <div className="flex items-center gap-3.5">
-                              <span
-                                className={`inline-flex size-13 shrink-0 items-center justify-center rounded-2xl ${thumbBg} p-2`}
-                              >
+                            <div className="flex min-w-0 items-start gap-3">
+                              <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-[#FAFBFD] p-2">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={iconSrc} alt="" className="size-9 object-contain" />
+                                <img src={iconSrc} alt="" className="size-7 object-contain" />
                               </span>
-                              <div>
-                                <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-semibold">
-                                  <span className="text-[#64748B]">{pkg.examType}</span>
-                                  <span aria-hidden className="text-[#CBD5E1]">·</span>
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                                    {pkg.examType}
+                                  </span>
                                   <span
-                                    className={
+                                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold text-white ${
                                       pkg.isFree
-                                        ? "text-emerald-700"
+                                        ? "bg-[#0D9488]"
                                         : pkg.isScheduled
-                                          ? "text-[#DC2626]"
-                                          : "text-[#0F172A]"
-                                    }
+                                          ? "bg-[#DC2626]"
+                                          : isSkb
+                                            ? "bg-[#D97706]"
+                                            : "bg-[#2563EB]"
+                                    }`}
                                   >
                                     {pkg.isFree ? "Gratis" : pkg.isScheduled ? "Nasional" : "Premium"}
                                   </span>
                                 </div>
-                                <h2 className="mt-0.5 text-[16.5px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] group-hover:text-[#DC2626]">
+                                <h2 className="mt-1.5 text-[15px] font-bold leading-snug tracking-[-0.015em] text-ink">
                                   {pkg.title}
                                 </h2>
                               </div>
                             </div>
 
                             {!pkg.unlocked ? (
-                              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-medium text-[#64748B]">
+                              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-600">
                                 <Lock aria-hidden className="size-3" /> Terkunci
                               </span>
                             ) : st ? (
-                              <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 tabular-nums">
+                              <span className="shrink-0 rounded-full bg-[#0D9488] px-2.5 py-0.5 text-[10.5px] font-bold text-white tabular-nums">
                                 Skor {st.best}
                               </span>
                             ) : null}
                           </div>
 
-                          <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-[#64748B]">
+                          <p className="mt-2.5 line-clamp-2 text-[12.5px] leading-relaxed text-slate-500">
                             {pkg.description}
                           </p>
                         </div>
 
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                          <div className="flex items-center gap-3.5 text-[12px] font-medium text-[#64748B] tabular-nums">
-                            <span className="inline-flex items-center gap-1.5">
-                              <FileCheck2 aria-hidden className="size-3.5 text-[#94A3B8]" />
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-100 pt-3.5">
+                          <div className="flex items-center gap-3 text-[11.5px] font-medium text-slate-500 tabular-nums">
+                            <span className="inline-flex items-center gap-1">
+                              <FileCheck2 aria-hidden className="size-3.5 text-slate-400" />
                               {pkg.questionCount} soal
                             </span>
-                            <span className="inline-flex items-center gap-1.5">
-                              <Clock aria-hidden className="size-3.5 text-[#94A3B8]" />
-                              {pkg.durationMinutes} menit
+                            <span className="inline-flex items-center gap-1">
+                              <Clock aria-hidden className="size-3.5 text-slate-400" />
+                              {pkg.durationMinutes} mnt
                             </span>
                           </div>
 
                           <div className="flex items-center gap-2">
                             {st ? (
-                              <>
-                                <Link
-                                  href={`/dashboard/riwayat/${st.latestId}`}
-                                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-emerald-50 px-3.5 text-[12px] font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
-                                >
-                                  <CheckCircle2 aria-hidden className="size-3.5" />
-                                  Rapor
-                                </Link>
-                                <Link
-                                  href={`/tryout/${pkg.slug}`}
-                                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F4F5F7] px-3.5 text-[12px] font-semibold text-[#0F172A] transition-colors hover:bg-[#E5E7EB]"
-                                >
-                                  Ulangi
-                                </Link>
-                              </>
+                              <Link
+                                href={`/dashboard/riwayat/${st.latestId}`}
+                                className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-slate-800"
+                              >
+                                <CheckCircle2 aria-hidden className="size-3.5 text-[#5EEAD4]" />
+                                Buka Rapor
+                              </Link>
                             ) : pkg.unlocked ? (
                               <Link
                                 href={`/tryout/${pkg.slug}`}
-                                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4.5 text-[12.5px] font-semibold text-white shadow-[0_8px_18px_-10px_rgba(220,38,38,0.65)] transition-colors hover:bg-[#B91C1C]"
+                                className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
                               >
                                 <Play aria-hidden className="size-3 fill-current" />
                                 Mulai Tryout
                               </Link>
                             ) : (
-                              <Link
-                                href="/dashboard?tab=transaksi"
-                                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-4.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                              <button
+                                type="button"
+                                onClick={() => switchTab("transaksi")}
+                                className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-slate-800"
                               >
                                 <Lock aria-hidden className="size-3" /> Buka Akses
-                              </Link>
+                              </button>
                             )}
                           </div>
                         </div>
@@ -1576,51 +1646,54 @@ export function DashboardWorkspace({
 
           {/* ================= TAB 3: RIWAYAT & RAPOR ================= */}
           {activeTab === "riwayat" ? (
-            <div className="space-y-5">
+            <div className="space-y-4 sm:space-y-5">
               {renderSubTabHeader("Riwayat & Rapor Tryout", "Arsip seluruh simulasi, rincian skor sub-tes, dan sertifikat formal.")}
 
-              {/* 4 Ringkasan Stat Cards (selaras dengan Dashboard) */}
-              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-                {[
-                  {
-                    label: "Total Percobaan",
-                    val: String(userAttempts.length),
-                    sub: "Simulasi tersimpan",
-                  },
-                  {
-                    label: "Skor Terbaik",
-                    val: bestScore > 0 ? String(bestScore) : "0",
-                    sub: "Dari skala maks 550",
-                  },
-                  {
-                    label: "Lolos Passing Grade",
-                    val: String(userAttempts.filter((a) => a.passedPg).length),
-                    sub: userAttempts.length
-                      ? `${Math.round((userAttempts.filter((a) => a.passedPg).length / userAttempts.length) * 100)}% rasio lulus`
-                      : "Belum ada data",
-                  },
-                  {
-                    label: "Rata-Rata Skor",
-                    val: trendSummary.avg > 0 ? String(trendSummary.avg) : "0",
-                    sub: "Percobaan terakhir",
-                  },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-[20px] bg-white px-4 py-4 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]"
-                  >
-                    <p className="text-[12px] font-medium text-[#64748B]">{stat.label}</p>
-                    <p className="mt-1.5 text-[24px] font-semibold leading-none tracking-[-0.03em] text-[#0F172A] tabular-nums">
-                      {stat.val}
-                    </p>
-                    <p className="mt-1.5 truncate text-[11px] text-[#94A3B8]">{stat.sub}</p>
-                  </div>
-                ))}
-              </div>
+              {/* 1 Flat Hairline 4-Col KPI Card (selaras /formasi/[id]) */}
+              <section className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white">
+                <div className="grid grid-cols-2 divide-x divide-y divide-slate-100 sm:grid-cols-4 sm:divide-y-0">
+                  {[
+                    {
+                      label: "Total Percobaan",
+                      val: String(userAttempts.length),
+                      sub: "Simulasi tersimpan",
+                      tone: "text-ink",
+                    },
+                    {
+                      label: "Skor Terbaik",
+                      val: bestScore > 0 ? String(bestScore) : "0",
+                      sub: "Dari skala maks 550",
+                      tone: bestScore >= 311 ? "text-[#0D9488]" : "text-ink",
+                    },
+                    {
+                      label: "Lolos Passing Grade",
+                      val: String(userAttempts.filter((a) => a.passedPg).length),
+                      sub: userAttempts.length
+                        ? `${Math.round((userAttempts.filter((a) => a.passedPg).length / userAttempts.length) * 100)}% rasio lulus`
+                        : "Belum ada data",
+                      tone: "text-ink",
+                    },
+                    {
+                      label: "Rata-Rata Skor",
+                      val: trendSummary.avg > 0 ? String(trendSummary.avg) : "0",
+                      sub: "Percobaan terakhir",
+                      tone: "text-ink",
+                    },
+                  ].map((stat) => (
+                    <div key={stat.label} className="p-3.5 sm:p-4">
+                      <p className="text-[11px] font-medium text-slate-500">{stat.label}</p>
+                      <p className={`mt-1 text-[22px] font-bold leading-none tracking-[-0.03em] tabular-nums ${stat.tone}`}>
+                        {stat.val}
+                      </p>
+                      <p className="mt-1 truncate text-[11px] text-slate-400">{stat.sub}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
 
-              {/* Filter Segmented Pill + Search */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-white p-1 shadow-[0_4px_14px_-10px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.04]">
+              {/* Filter Bar + Search */}
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-1 overflow-x-auto rounded-xl border border-slate-200/85 bg-white p-1">
                   {(
                     [
                       ["ALL", "Semua"],
@@ -1633,10 +1706,10 @@ export function DashboardWorkspace({
                       key={key}
                       type="button"
                       onClick={() => setHistFilter(key)}
-                      className={`h-8 rounded-full px-3.5 text-[12px] font-medium transition-all ${
+                      className={`h-8 shrink-0 rounded-lg px-3 text-[12px] font-semibold transition-colors ${
                         histFilter === key
-                          ? "bg-[#DC2626] text-white"
-                          : "text-[#64748B] hover:text-[#0F172A]"
+                          ? "bg-[#0F172A] text-white"
+                          : "text-slate-600 hover:bg-[#FAFAFB] hover:text-ink"
                       }`}
                     >
                       {label}
@@ -1644,36 +1717,36 @@ export function DashboardWorkspace({
                   ))}
                 </div>
                 <div className="relative w-full sm:w-64">
-                  <Search aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-[#94A3B8]" />
+                  <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-400" />
                   <input
                     type="search"
                     value={histQuery}
                     onChange={(e) => setHistQuery(e.target.value)}
                     placeholder="Cari nama paket…"
-                    className="h-9.5 w-full rounded-full bg-white pl-9 pr-4 text-[12.5px] text-[#0F172A] shadow-[0_4px_14px_-10px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/15"
+                    className="h-9.5 w-full rounded-xl border border-slate-200/85 bg-white pl-9 pr-3.5 text-[12.5px] text-ink placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Daftar Riwayat & Rapor */}
-              <div className="overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+              <div className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white">
                 {filteredAttempts.length === 0 ? (
                   <div className="px-6 py-12 text-center">
-                    <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#F4F5F7] text-[#64748B]">
-                      <History aria-hidden className="size-5.5" />
+                    <span className="mx-auto inline-flex size-11 items-center justify-center rounded-xl border border-slate-200/80 bg-[#FAFBFD] text-slate-500">
+                      <History aria-hidden className="size-5" />
                     </span>
-                    <p className="mt-3 text-[14.5px] font-semibold text-[#0F172A]">
+                    <p className="mt-3 text-[14.5px] font-bold text-ink">
                       {userAttempts.length === 0 ? "Belum ada riwayat tryout" : "Tidak ada hasil yang cocok"}
                     </p>
-                    <p className="mt-1 text-[12.5px] text-[#64748B]">
+                    <p className="mx-auto mt-1 max-w-md text-[12.5px] text-slate-500">
                       {userAttempts.length === 0
                         ? "Selesaikan simulasi pertama untuk membuka rapor, analisis sub-tes, dan sertifikat PNG."
                         : "Ubah filter atau kata kunci pencarian."}
                     </p>
                     {userAttempts.length === 0 ? (
                       <Link
-                        href="/tryout/skd-2026-diagnostik-1"
-                        className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white hover:bg-[#B91C1C]"
+                        href={nextTryoutPkg ? `/tryout/${nextTryoutPkg.slug}` : "/tryout"}
+                        className="mt-4 inline-flex h-9.5 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
                       >
                         Mulai Tryout Gratis <ArrowRight aria-hidden className="size-3.5" />
                       </Link>
@@ -1684,36 +1757,38 @@ export function DashboardWorkspace({
                     {filteredAttempts.map((a) => (
                       <div
                         key={a.id}
-                        className="flex flex-col gap-3.5 px-5 py-4 transition-colors hover:bg-[#FAFAFB] sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-[#FAFAFB] sm:flex-row sm:items-center sm:justify-between sm:px-5"
                       >
-                        <div className="flex min-w-0 items-center gap-3.5">
+                        <div className="flex min-w-0 items-center gap-3">
                           <span
-                            className={`inline-flex size-12 shrink-0 flex-col items-center justify-center rounded-2xl tabular-nums ${
-                              a.passedPg ? "bg-emerald-50 text-emerald-800" : "bg-[#F4F5F7] text-[#0F172A]"
+                            className={`inline-flex size-11 shrink-0 flex-col items-center justify-center rounded-xl border tabular-nums ${
+                              a.passedPg
+                                ? "border-[#0D9488]/25 bg-[#F0FDFA] text-[#0F766E]"
+                                : "border-slate-200/80 bg-[#FAFBFD] text-ink"
                             }`}
                           >
-                            <span className="text-[15px] font-semibold leading-none">{a.scoreTotal}</span>
-                            <span className="mt-0.5 text-[9.5px] font-medium opacity-70">skor</span>
+                            <span className="text-[14.5px] font-bold leading-none">{a.scoreTotal}</span>
+                            <span className="mt-0.5 text-[9px] font-medium opacity-75">skor</span>
                           </span>
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <p className="truncate text-[14px] font-semibold text-[#0F172A]">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <p className="truncate text-[13.5px] font-bold text-ink">
                                 {packageTitles[a.packageSlug] ?? a.packageSlug}
                               </p>
-                              <span className="rounded-full bg-[#F4F5F7] px-2 py-0.5 text-[10.5px] font-medium text-[#64748B]">
+                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
                                 {a.mode === "EXAM" ? "Mode BKN" : "Mode Belajar"}
                               </span>
                             </div>
-                            <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11.5px] tabular-nums text-[#64748B]">
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] tabular-nums text-slate-500">
                               <span>{fmtDateShort(a.submittedAt)}</span>
-                              <span aria-hidden className="text-[#CBD5E1]">·</span>
-                              <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 font-medium text-[#334155]">
+                              <span aria-hidden className="text-slate-300">·</span>
+                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">
                                 TWK {a.scoreTwk}
                               </span>
-                              <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 font-medium text-[#334155]">
+                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">
                                 TIU {a.scoreTiu}
                               </span>
-                              <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 font-medium text-[#334155]">
+                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">
                                 TKP {a.scoreTkp}
                               </span>
                             </div>
@@ -1722,15 +1797,15 @@ export function DashboardWorkspace({
 
                         <div className="flex shrink-0 items-center justify-between gap-2.5 sm:justify-end">
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                              a.passedPg ? "bg-emerald-50 text-emerald-700" : "bg-[#FEF2F2] text-[#DC2626]"
+                            className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold text-white ${
+                              a.passedPg ? "bg-[#0D9488]" : "bg-[#DC2626]"
                             }`}
                           >
                             {a.passedPg ? "Lolos PG" : "Belum PG"}
                           </span>
                           <Link
                             href={`/dashboard/riwayat/${a.id}`}
-                            className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-[#0F172A] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#1E293B]"
+                            className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-slate-800"
                           >
                             Buka Rapor <ArrowRight aria-hidden className="size-3" />
                           </Link>
@@ -1746,7 +1821,14 @@ export function DashboardWorkspace({
           {/* ================= TAB 4: BUKU SALAH ================= */}
           {activeTab === "buku-salah" ? (
             <div className="space-y-4">
-              {renderSubTabHeader("Buku Salah Pribadi", "Pelajari kembali soal yang pernah salah agar tidak terulang.")}
+              {renderSubTabHeader(
+                "Buku Salah Pribadi",
+                "Pelajari kembali soal yang pernah salah agar tidak terulang.",
+                [
+                  { id: "tryout", label: "Katalog Tryout", count: packages.length },
+                  { id: "buku-salah", label: "Buku Salah" },
+                ],
+              )}
               <MistakeNotebook storageScope={emailLower} />
             </div>
           ) : null}
@@ -1754,7 +1836,14 @@ export function DashboardWorkspace({
           {/* ================= TAB 4B: FORMASI TERSIMPAN ================= */}
           {activeTab === "tersimpan" ? (
             <div className="space-y-4">
-              {renderSubTabHeader("Formasi Tersimpan", "Daftar shortlist formasi CASN 2026 yang tersimpan di akun Anda.")}
+              {renderSubTabHeader(
+                "Formasi Tersimpan",
+                "Daftar shortlist formasi CASN 2026 yang tersimpan di akun Anda.",
+                [
+                  { id: "tersimpan", label: "Tersimpan", count: savedIds.length },
+                  { id: "bandingkan", label: "Bandingkan", count: compareIds.length },
+                ],
+              )}
               <TersimpanPage embedded userEmail={emailLower} />
             </div>
           ) : null}
@@ -1762,166 +1851,212 @@ export function DashboardWorkspace({
           {/* ================= TAB 4C: BANDINGKAN FORMASI ================= */}
           {activeTab === "bandingkan" ? (
             <div className="space-y-4">
-              {renderSubTabHeader("Bandingkan Formasi", "Sandingkan kuota, gaji, syarat usia, dan dokumen hingga 4 formasi.")}
+              {renderSubTabHeader(
+                "Bandingkan Formasi",
+                "Sandingkan kuota, gaji, syarat usia, dan dokumen hingga 4 formasi.",
+                [
+                  { id: "tersimpan", label: "Tersimpan", count: savedIds.length },
+                  { id: "bandingkan", label: "Bandingkan", count: compareIds.length },
+                ],
+              )}
               <BandingkanPage embedded userEmail={emailLower} />
             </div>
           ) : null}
 
           {/* ================= TAB 5: PAKET & TAGIHAN ================= */}
-          {/* ================= TAB 5: PAKET & RIWAYAT TRANSAKSI ================= */}
           {activeTab === "transaksi" ? (
-            <div className="space-y-6">
-              {renderSubTabHeader("Paket & Tagihan", "Kelola akses paket belajarmu, pilih upgrade, dan pantau riwayat transaksi.")}
+            <div className="space-y-5">
+              {renderSubTabHeader(
+                "Paket & Tagihan",
+                "Kelola akses paket belajarmu, upgrade selisih harga, dan pantau transaksi.",
+                [
+                  { id: "profil", label: "Profil & Target" },
+                  { id: "transaksi", label: "Paket & Tagihan" },
+                ],
+              )}
 
-              {/* 1. ACTIVE PLAN SUMMARY CARD (Putih bersih, presisi, tanpa blok gelap) */}
-              <section className="rounded-[24px] bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04] sm:p-6">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="min-w-0 flex-1">
+              {/* 1. ACTIVE PLAN SUMMARY CARD (Flat Hairline) */}
+              <section className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white">
+                <div className="grid grid-cols-1 divide-y divide-slate-100 md:grid-cols-[1.4fr_0.6fr] md:divide-x md:divide-y-0">
+                  <div className="p-4 sm:p-5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
-                        <span className="size-1.5 rounded-full bg-emerald-500" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0D9488] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
                         Paket Aktif
                       </span>
-                      <span className="text-[12px] text-[#64748B] tabular-nums">
+                      <span className="text-[12px] font-medium text-slate-500 tabular-nums">
                         {unlockedCount} dari {packages.length} simulasi terbuka
                       </span>
                     </div>
-                    <h2 className="mt-2 text-[19px] font-semibold tracking-[-0.02em] text-[#0F172A] sm:text-[21px]">
+                    <h2 className="mt-2 text-[18px] font-bold tracking-[-0.02em] text-ink sm:text-[20px]">
                       {tierMeta.label}
                     </h2>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-[#64748B]">
+                    <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">
                       {tierMeta.perks.join(" · ")}
                     </p>
                     <div className="mt-3.5 flex max-w-xs items-center gap-2.5">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#F1F3F5]">
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-[#DC2626] transition-all"
+                          className="h-full rounded-full bg-[#0D9488] transition-all"
                           style={{
                             width: `${Math.min(100, Math.round((unlockedCount / Math.max(1, packages.length)) * 100))}%`,
                           }}
                         />
                       </div>
-                      <span className="text-[11px] font-medium tabular-nums text-[#64748B]">
+                      <span className="text-[11px] font-semibold tabular-nums text-slate-500">
                         {Math.min(100, Math.round((unlockedCount / Math.max(1, packages.length)) * 100))}% akses
                       </span>
                     </div>
                   </div>
 
-                  <div className="grid shrink-0 grid-cols-2 gap-3 sm:w-auto">
-                    <div className="rounded-2xl bg-[#F5F6F8] px-4 py-3 ring-1 ring-slate-200/60">
-                      <p className="text-[11px] font-medium text-[#64748B]">Transaksi</p>
-                      <p className="mt-1 text-[18px] font-semibold leading-none tabular-nums text-[#0F172A]">
+                  <div className="grid grid-cols-2 divide-x divide-slate-100 bg-[#FAFBFD]/60">
+                    <div className="flex flex-col justify-center p-4 sm:p-5">
+                      <p className="text-[11px] font-medium text-slate-500">Transaksi</p>
+                      <p className="mt-1 text-[20px] font-bold leading-none tabular-nums text-ink">
                         {userOrders.length}
                       </p>
+                      <p className="mt-1 text-[10.5px] text-slate-400">Riwayat tercatat</p>
                     </div>
-                    <div className="rounded-2xl bg-[#F5F6F8] px-4 py-3 ring-1 ring-slate-200/60">
-                      <p className="text-[11px] font-medium text-[#64748B]">Total Belanja</p>
-                      <p className="mt-1 text-[18px] font-semibold leading-none tabular-nums text-[#0F172A]">
+                    <div className="flex flex-col justify-center p-4 sm:p-5">
+                      <p className="text-[11px] font-medium text-slate-500">Total Belanja</p>
+                      <p className="mt-1 text-[18px] font-bold leading-none tabular-nums text-ink sm:text-[20px]">
                         Rp {num(totalSpent)}
                       </p>
+                      <p className="mt-1 text-[10.5px] text-slate-400">Pembayaran lunas</p>
                     </div>
                   </div>
                 </div>
               </section>
 
-              {/* 2. PILIHAN PAKET BELAJAR (Clean SaaS Pricing Cards selaras /paket) */}
+              {/* 2. PILIHAN PAKET BELAJAR (Flat Hairline + Prorated Upgrade Pricing) */}
               {products.length > 0 ? (
-                <section className="space-y-3.5">
-                  <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
+                <section className="space-y-3">
+                  <div className="flex flex-wrap items-end justify-between gap-2">
                     <div>
-                      <h2 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                      <h2 className="text-[15px] font-bold tracking-[-0.015em] text-ink">
                         Pilihan Paket Belajar
                       </h2>
-                      <p className="mt-0.5 text-[12.5px] text-[#64748B]">
-                        Sekali bayar tanpa perpanjangan otomatis · Aktivasi instan via QRIS &amp; Virtual Account
+                      <p className="mt-0.5 text-[12px] text-slate-500">
+                        Sekali bayar tanpa perpanjangan otomatis · Upgrade dari paket aktif cukup bayar selisihnya
                       </p>
                     </div>
                   </div>
 
-                  <div className="grid items-stretch gap-4 md:grid-cols-3">
+                  <div className="grid items-stretch gap-3.5 md:grid-cols-3">
                     {products.map((prod) => {
+                      const tierRankMap: Record<SessionUser["activeTier"], number> = {
+                        FREE: 0,
+                        ECERAN: 1,
+                        SKD_INTENSIF: 2,
+                        ALL_ACCESS: 3,
+                      };
+                      const currentRank = tierRankMap[user.activeTier] ?? 0;
+                      const targetRank = tierRankMap[prod.tier] ?? 0;
                       const isCurrent = user.activeTier === prod.tier;
+                      const isLower = currentRank > targetRank;
                       const isPopular = prod.tier === "SKD_INTENSIF";
+                      const currentProd = products.find((p) => p.tier === user.activeTier);
+                      const creditIdr =
+                        currentRank > 0 && targetRank > currentRank && currentProd
+                          ? Math.min(currentProd.priceIdr, Math.max(0, prod.priceIdr - 1000))
+                          : 0;
+                      const isUpgrade = creditIdr > 0;
+                      const displayPrice = Math.max(0, prod.priceIdr - creditIdr);
                       const perks = TIER_META[prod.tier].perks;
                       const savePct =
-                        prod.strikePriceIdr && prod.strikePriceIdr > prod.priceIdr
+                        !isUpgrade && prod.strikePriceIdr && prod.strikePriceIdr > prod.priceIdr
                           ? Math.round(((prod.strikePriceIdr - prod.priceIdr) / prod.strikePriceIdr) * 100)
                           : 0;
 
                       return (
                         <article
                           key={prod.id}
-                          className={`flex h-full flex-col rounded-[24px] bg-white p-5 shadow-[0_10px_28px_-22px_rgba(15,23,42,0.12)] transition-all hover:-translate-y-0.5 ${
+                          className={`flex h-full flex-col overflow-hidden rounded-[20px] border bg-white transition-colors ${
                             isPopular
-                              ? "ring-1.5 ring-[#DC2626]/40"
-                              : "ring-1 ring-black/[0.05] hover:ring-slate-300"
+                              ? "border-[#DC2626]/55"
+                              : "border-slate-200/85 hover:border-slate-300"
                           }`}
                         >
-                          <div className="px-0.5">
+                          <div className="p-4 sm:p-5">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
-                                Masa aktif {prod.durationDays} hari
+                              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10.5px] font-semibold text-slate-600">
+                                Aktif {prod.durationDays} hari
                               </span>
                               {isCurrent ? (
-                                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                                <span className="rounded-full bg-[#0D9488] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
                                   Sedang Aktif
                                 </span>
+                              ) : isUpgrade ? (
+                                <span className="rounded-full bg-[#0D9488] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+                                  Harga Upgrade
+                                </span>
                               ) : isPopular ? (
-                                <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11px] font-medium text-[#DC2626]">
+                                <span className="rounded-full bg-[#DC2626] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
                                   Paling Populer
                                 </span>
                               ) : savePct > 0 ? (
-                                <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] font-medium text-[#0F172A]">
+                                <span className="rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
                                   Hemat {savePct}%
                                 </span>
                               ) : null}
                             </div>
 
-                            <h3 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                            <h3 className="mt-3 text-[15.5px] font-bold tracking-[-0.015em] text-ink">
                               {prod.name}
                             </h3>
-                            <p className="mt-1 line-clamp-2 min-h-[34px] text-[12px] leading-relaxed text-[#64748B]">
+                            <p className="mt-1 line-clamp-2 min-h-[34px] text-[12px] leading-relaxed text-slate-500">
                               {prod.description}
                             </p>
 
-                            <div className="mt-4 flex items-baseline gap-2">
-                              <span className="text-[26px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-[#0F172A]">
-                                Rp {num(prod.priceIdr)}
+                            <div className="mt-3.5 flex items-baseline gap-2">
+                              <span className="text-[24px] font-bold leading-none tracking-[-0.03em] tabular-nums text-ink">
+                                Rp {num(displayPrice)}
                               </span>
-                              {prod.strikePriceIdr && prod.strikePriceIdr > prod.priceIdr ? (
-                                <span className="text-[12px] tabular-nums text-[#94A3B8] line-through">
+                              {isUpgrade ? (
+                                <span className="text-[12px] tabular-nums text-slate-400 line-through">
+                                  Rp {num(prod.priceIdr)}
+                                </span>
+                              ) : prod.strikePriceIdr && prod.strikePriceIdr > prod.priceIdr ? (
+                                <span className="text-[12px] tabular-nums text-slate-400 line-through">
                                   Rp {num(prod.strikePriceIdr)}
                                 </span>
                               ) : null}
                             </div>
-                            <p className="mt-1 text-[11px] text-[#94A3B8]">Sekali bayar · Akses langsung aktif</p>
+                            <p className="mt-1 text-[11px] text-slate-400">
+                              {isUpgrade
+                                ? `Potongan Rp ${num(creditIdr)} dari paket aktif`
+                                : "Sekali bayar · Akses langsung aktif"}
+                            </p>
 
                             <div className="mt-4">
                               {isCurrent ? (
-                                <span className="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#F4F5F7] text-[12.5px] font-medium text-[#64748B]">
+                                <span className="inline-flex h-9.5 w-full items-center justify-center rounded-xl bg-slate-100 text-[12px] font-semibold text-slate-500">
                                   Paket Saat Ini
+                                </span>
+                              ) : isLower ? (
+                                <span className="inline-flex h-9.5 w-full items-center justify-center rounded-xl bg-slate-100 text-[12px] font-semibold text-slate-500">
+                                  Sudah Tercakup
                                 </span>
                               ) : (
                                 <Link
                                   href={`/checkout/${prod.slug}`}
-                                  className={`inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full text-[12.5px] font-medium transition-colors ${
-                                    isPopular
-                                      ? "bg-[#DC2626] text-white shadow-[0_8px_20px_-10px_rgba(220,38,38,0.65)] hover:bg-[#B91C1C]"
-                                      : "bg-[#0F172A] text-white hover:bg-[#1E293B]"
+                                  className={`inline-flex h-9.5 w-full items-center justify-center gap-1.5 rounded-xl text-[12.5px] font-semibold transition-colors ${
+                                    isPopular || isUpgrade
+                                      ? "bg-[#DC2626] text-white hover:bg-[#B91C1C]"
+                                      : "bg-[#0F172A] text-white hover:bg-slate-800"
                                   }`}
                                 >
-                                  Pilih Paket <ArrowRight aria-hidden className="size-3.5" />
+                                  {isUpgrade ? "Upgrade Selisih" : "Pilih Paket"}
+                                  <ArrowRight aria-hidden className="size-3.5" />
                                 </Link>
                               )}
                             </div>
                           </div>
 
-                          {/* Soft Inner Feature Tray (ala /paket publik) */}
-                          <div className="mt-4 flex-1 rounded-[18px] bg-[#F7F8FA] p-4">
-                            <ul className="space-y-2.5 text-[12.5px] leading-snug text-[#334155]">
+                          <div className="flex-1 border-t border-slate-100 bg-[#FAFBFD]/70 p-4 sm:px-5">
+                            <ul className="space-y-2 text-[12px] leading-snug text-slate-700">
                               {perks.map((item) => (
                                 <li key={item} className="flex items-start gap-2">
-                                  <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-[#0F172A]" />
+                                  <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-[#0D9488]" />
                                   <span>{item}</span>
                                 </li>
                               ))}
@@ -1934,13 +2069,13 @@ export function DashboardWorkspace({
                 </section>
               ) : null}
 
-              {/* 3. RIWAYAT TRANSAKSI (Simpel, Rapi, Presisi) */}
+              {/* 3. RIWAYAT TRANSAKSI (Flat Hairline) */}
               <section className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-                  <h2 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-[15px] font-bold tracking-[-0.015em] text-ink">
                     Riwayat Transaksi
                   </h2>
-                  <div className="inline-flex items-center gap-1 rounded-full bg-white p-1 shadow-[0_4px_14px_-10px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.04]">
+                  <div className="inline-flex items-center gap-1 rounded-xl border border-slate-200/85 bg-white p-1">
                     {(
                       [
                         ["ALL", "Semua"],
@@ -1952,10 +2087,10 @@ export function DashboardWorkspace({
                         key={key}
                         type="button"
                         onClick={() => setOrderFilter(key)}
-                        className={`h-7.5 rounded-full px-3.5 text-[12px] font-medium transition-all ${
+                        className={`h-7.5 rounded-lg px-3 text-[11.5px] font-semibold transition-colors ${
                           orderFilter === key
-                            ? "bg-[#DC2626] text-white"
-                            : "text-[#64748B] hover:text-[#0F172A]"
+                            ? "bg-[#0F172A] text-white"
+                            : "text-slate-600 hover:bg-[#FAFAFB] hover:text-ink"
                         }`}
                       >
                         {label}
@@ -1964,16 +2099,16 @@ export function DashboardWorkspace({
                   </div>
                 </div>
 
-                <div className="overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+                <div className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white">
                   {filteredOrders.length === 0 ? (
                     <div className="px-6 py-11 text-center">
-                      <span className="mx-auto inline-flex size-11 items-center justify-center rounded-2xl bg-[#F4F5F7] text-[#64748B]">
+                      <span className="mx-auto inline-flex size-11 items-center justify-center rounded-xl border border-slate-200/80 bg-[#FAFBFD] text-slate-500">
                         <CreditCard aria-hidden className="size-5" />
                       </span>
-                      <p className="mt-3 text-[14px] font-semibold text-[#0F172A]">
+                      <p className="mt-3 text-[14px] font-bold text-ink">
                         {userOrders.length === 0 ? "Belum ada transaksi" : "Tidak ada transaksi pada filter ini"}
                       </p>
-                      <p className="mt-1 text-[12.5px] text-[#64748B]">
+                      <p className="mt-1 text-[12.5px] text-slate-500">
                         Riwayat pembayaran paket belajarmu akan tampil otomatis di sini.
                       </p>
                     </div>
@@ -1991,37 +2126,37 @@ export function DashboardWorkspace({
                         return (
                           <div
                             key={o.id}
-                            className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[#FAFAFB] sm:flex-row sm:items-center sm:justify-between"
+                            className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-[#FAFAFB] sm:flex-row sm:items-center sm:justify-between sm:px-5"
                           >
-                            <div className="flex min-w-0 items-center gap-3.5">
-                              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F4F5F7] text-[#334155]">
-                                <CreditCard aria-hidden className="size-4.5" />
+                            <div className="flex min-w-0 items-center gap-3">
+                              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-[#FAFBFD] text-slate-700">
+                                <CreditCard aria-hidden className="size-4" />
                               </span>
                               <div className="min-w-0">
-                                <p className="truncate text-[13.5px] font-semibold text-[#0F172A]">
+                                <p className="truncate text-[13.5px] font-bold text-ink">
                                   {o.productName}
                                 </p>
-                                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11.5px] text-[#64748B]">
-                                  <span className="font-mono">{o.orderCode}</span>
-                                  <span aria-hidden className="text-[#CBD5E1]">·</span>
+                                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11.5px] text-slate-500 tabular-nums">
+                                  <span className="font-semibold text-slate-600">{o.orderCode}</span>
+                                  <span aria-hidden className="text-slate-300">·</span>
                                   <span>{fmtDateShort(o.createdAt)}</span>
-                                  <span aria-hidden className="text-[#CBD5E1]">·</span>
+                                  <span aria-hidden className="text-slate-300">·</span>
                                   <span>{o.paymentMethod}</span>
                                 </p>
                               </div>
                             </div>
 
                             <div className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 sm:justify-end sm:gap-3">
-                              <span className="text-[14px] font-semibold tabular-nums text-[#0F172A]">
+                              <span className="text-[14px] font-bold tabular-nums text-ink">
                                 Rp {num(o.amountIdr)}
                               </span>
                               <span
-                                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                                className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${
                                   o.status === "PAID"
-                                    ? "bg-emerald-50 text-emerald-700"
+                                    ? "bg-[#0D9488] text-white"
                                     : o.status === "PENDING"
-                                      ? "bg-amber-50 text-amber-800"
-                                      : "bg-[#F4F5F7] text-[#64748B]"
+                                      ? "bg-[#D97706] text-white"
+                                      : "bg-slate-100 text-slate-600"
                                 }`}
                               >
                                 {statusLabel}
@@ -2029,7 +2164,7 @@ export function DashboardWorkspace({
                               {o.status === "PENDING" && (
                                 <Link
                                   href={getOrderCheckoutHref(o)}
-                                  className="inline-flex h-8 items-center gap-1 rounded-full bg-[#DC2626] px-3.5 text-[11.5px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+                                  className="inline-flex h-8 items-center gap-1 rounded-xl bg-[#DC2626] px-3.5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
                                 >
                                   Bayar <ArrowRight aria-hidden className="size-3" />
                                 </Link>
@@ -2045,12 +2180,16 @@ export function DashboardWorkspace({
             </div>
           ) : null}
 
-          {/* ================= TAB 6: PROFIL & TARGET (MYSTUFF-INSPIRED SETTINGS HUB) ================= */}
+          {/* ================= TAB 6: PROFIL & TARGET ================= */}
           {activeTab === "profil" ? (
-            <div className="space-y-5">
+            <div className="space-y-4 sm:space-y-5">
               {renderSubTabHeader(
                 "Profil & Target",
                 "Kelola biodata, target instansi & lowongan 2026, preferensi belajar, dan keamanan akun.",
+                [
+                  { id: "profil", label: "Profil & Target" },
+                  { id: "transaksi", label: "Paket & Tagihan" },
+                ],
               )}
               <DashboardProfileHub
                 user={user}
@@ -2072,6 +2211,71 @@ export function DashboardWorkspace({
           ) : null}
         </div>
       </div>
+
+      {/* Fixed Mobile Bottom Navigation Bar (5 Tujuan Inti) */}
+      <nav
+        aria-label="Navigasi bawah mobile"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1.5 lg:hidden"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-5 px-1">
+          {[
+            {
+              id: "ringkasan" as TabId,
+              label: "Beranda",
+              icon: LayoutDashboard,
+              active: activeTab === "ringkasan",
+            },
+            {
+              id: "tryout" as TabId,
+              label: "Tryout",
+              icon: Play,
+              active: activeTab === "tryout" || activeTab === "buku-salah",
+            },
+            {
+              id: "riwayat" as TabId,
+              label: "Riwayat",
+              icon: History,
+              active: activeTab === "riwayat",
+            },
+            {
+              id: "tersimpan" as TabId,
+              label: "Formasi",
+              icon: Bookmark,
+              active: activeTab === "tersimpan" || activeTab === "bandingkan",
+              badge: savedIds.length,
+            },
+            {
+              id: "profil" as TabId,
+              label: "Akun",
+              icon: UserCog,
+              active: activeTab === "profil" || activeTab === "transaksi",
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => switchTab(item.id)}
+                aria-current={item.active ? "page" : undefined}
+                className={`relative flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10.5px] font-semibold transition-colors ${
+                  item.active ? "text-[#DC2626]" : "text-slate-500 hover:text-ink"
+                }`}
+              >
+                <span className="relative inline-flex">
+                  <Icon aria-hidden className="size-4.5" />
+                  {item.badge ? (
+                    <span className="absolute -right-2 -top-1 inline-flex min-w-[14px] items-center justify-center rounded-full bg-[#DC2626] px-1 text-[9px] font-bold leading-tight text-white tabular-nums">
+                      {item.badge > 9 ? "9+" : item.badge}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="truncate">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       {/* Modal Konfirmasi Logout */}
       {confirmLogout && (
