@@ -878,10 +878,10 @@ export function DashboardWorkspace({
                     <div className="hidden items-center justify-center p-3 sm:flex sm:pr-5">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src="/dashboard/classroom-hero-3d.webp"
+                        src="/dashboard/classroom-hero-3d.webp?v=3"
                         alt="Ilustrasi ruang belajar CPNS 2026"
                         draggable={false}
-                        className="h-[148px] w-auto select-none object-contain"
+                        className="h-[154px] w-auto select-none object-contain drop-shadow-[0_12px_18px_rgba(15,23,42,0.10)]"
                       />
                     </div>
                   </div>
