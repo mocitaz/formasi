@@ -68,6 +68,11 @@ export default async function AttemptReportPage({
     kuotaInstansi: instMatch?.totalKuota ?? null,
   });
 
+  const proProduct =
+    bank.products.find((p) => p.isActive && p.tier === "SKD_INTENSIF") ??
+    bank.products.find((p) => p.isActive) ??
+    null;
+
   return (
     <AttemptReportClient
       user={{
@@ -83,6 +88,16 @@ export default async function AttemptReportPage({
       prediction={prediction}
       instansiLogo={instMatch?.logo ?? null}
       instansiSingkatan={instMatch?.singkatan ?? null}
+      proOffer={
+        proProduct
+          ? {
+              slug: proProduct.slug,
+              name: proProduct.name,
+              priceIdr: proProduct.priceIdr,
+              durationDays: proProduct.durationDays,
+            }
+          : null
+      }
     />
   );
 }

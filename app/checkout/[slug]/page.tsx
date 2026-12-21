@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { activePaymentProvider, checkoutPaymentOptions } from "@/lib/payment/adapter";
 import { readBankStore } from "@/lib/tryout/bank";
 import { findOrderByCode, listOrdersForUser } from "@/lib/tryout/orders";
+import { computeUpgradePricing } from "@/lib/tryout/upgrade";
 import type { SandboxOrder } from "@/lib/tryout/runtime";
 
 export const dynamic = "force-dynamic";
@@ -52,6 +53,7 @@ export default async function CheckoutPage({
   }
 
   const paymentOptions = await checkoutPaymentOptions(store.paymentMethods);
+  const upgradePricing = computeUpgradePricing(user.activeTier, product, store.products);
 
   return (
     <SandboxCheckoutClient
@@ -61,6 +63,7 @@ export default async function CheckoutPage({
       initialOrder={initialOrder}
       initialOrderCode={initialOrder?.orderCode ?? requestedCode}
       defaultUser={{ name: user.name, email: user.email, avatarUrl: user.avatarUrl }}
+      upgradePricing={upgradePricing}
     />
   );
 }

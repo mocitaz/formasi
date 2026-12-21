@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarClock, Flame, Megaphone, TrendingUp } from "lucide-react";
 import type { AttemptRecord, DashboardAnnouncement } from "@/lib/tryout/runtime";
 import { SKB_WINDOW, SKD_WINDOW } from "@/lib/jadwal";
+import { computeDailyStreak } from "@/lib/tryout/streak";
 import type { DailyStreakData } from "./InteractiveDrill";
 
 const STREAK_KEY_PREFIX = "formasi_daily_streak_v1";
@@ -25,28 +26,17 @@ export function DashboardRetention({
   attempts: AttemptRecord[];
   storageScope?: string;
 }) {
-  const [streak, setStreak] = useState<DailyStreakData>({
-    lastDate: "",
-    streakDays: 0,
-    todayAnswered: 0,
-    dailyGoal: 10,
-  });
+  const [streak, setStreak] = useState<DailyStreakData>(() => computeDailyStreak(attempts));
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(`${STREAK_KEY_PREFIX}:${storageScope}`);
-      if (raw) {
-        const parsed = JSON.parse(raw) as DailyStreakData;
-        const today = new Date().toISOString().slice(0, 10);
-        setStreak({
-          ...parsed,
-          todayAnswered: parsed.lastDate === today ? parsed.todayAnswered : 0,
-        });
-      }
+      const parsed = raw ? (JSON.parse(raw) as DailyStreakData) : null;
+      setStreak(computeDailyStreak(attempts, parsed));
     } catch {
-      /* abaikan */
+      setStreak(computeDailyStreak(attempts));
     }
-  }, [storageScope]);
+  }, [storageScope, attempts]);
 
   const skdDays = useMemo(() => daysUntil(SKD_TARGET_DATE), []);
   const skbDays = useMemo(() => daysUntil(SKB_TARGET_DATE), []);

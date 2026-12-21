@@ -368,11 +368,29 @@ export function hasSyaratBlock(f: FormasiLite, key: ExcludeSyaratKey): boolean {
   return false;
 }
 
+export type PeluangKey = "longgar" | "sedang" | "ketat" | "sangat-ketat";
+
+export const PELUANG_OPTS: { key: PeluangKey; label: string; shortLabel: string }[] = [
+  { key: "longgar", label: "Longgar · Peluang besar (<1:15)", shortLabel: "Longgar (<1:15)" },
+  { key: "sedang", label: "Sedang (1:15 – 1:40)", shortLabel: "Sedang" },
+  { key: "ketat", label: "Ketat (1:40 – 1:80)", shortLabel: "Ketat" },
+  { key: "sangat-ketat", label: "Sangat ketat (≥1:80)", shortLabel: "Sangat ketat" },
+];
+
+export function peluangBucket(rasio: number | null | undefined): PeluangKey | null {
+  if (rasio == null || !Number.isFinite(rasio)) return null;
+  if (rasio < 15) return "longgar";
+  if (rasio < 40) return "sedang";
+  if (rasio < 80) return "ketat";
+  return "sangat-ketat";
+}
+
 export type Filters = {
   /** Satu atau lebih slug jurusan (multi-filter OR). */
   jurusan?: string[];
   jabatan?: string;
   jenjang?: string;
+  peluang?: PeluangKey;
   instansi?: string;
   unit?: string;
   lokasi?: string;
@@ -569,6 +587,9 @@ export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filte
     const pv = engine.provinsiBySlug.get(filters.lokasi);
     if (f.ls !== filters.lokasi && !(pv !== undefined && engine.formasiProvinsi[idx].includes(pv))) return false;
   }
+  if (filters.peluang && skip !== "peluang") {
+    if (peluangBucket(engine.instansiRasio[f.i]) !== filters.peluang) return false;
+  }
   if (filters.penempatan && skip !== "penempatan" && f.lt !== filters.penempatan) return false;
   if (filters.pengadaan && skip !== "pengadaan" && f.pg !== filters.pengadaan) return false;
   if (filters.jenis && skip !== "jenis" && f.jf !== filters.jenis) return false;
@@ -594,7 +615,7 @@ export function matchesFilter(engine: Engine, f: FormasiLite, idx: number, filte
   return true;
 }
 
-export type SortKey = "relevan" | "kuota" | "longgar" | "eksklusif" | "gaji" | "usia" | "terbaru";
+export type SortKey = "relevan" | "kuota" | "longgar" | "ketat" | "eksklusif" | "gaji" | "usia" | "terbaru";
 
 const exclusivityScore = (f: FormasiLite) => (f.w.length > 0 ? -1 : f.n / Math.max(1, f.p.length));
 
@@ -613,6 +634,11 @@ export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match
       const rb = R[F[b.idx].i] ?? Number.POSITIVE_INFINITY;
       return ra - rb || F[b.idx].n - F[a.idx].n;
     },
+    ketat: (a, b) => {
+      const ra = R[F[a.idx].i] ?? -1;
+      const rb = R[F[b.idx].i] ?? -1;
+      return rb - ra || F[b.idx].n - F[a.idx].n;
+    },
     eksklusif: (a, b) =>
       exclusivityScore(F[b.idx]) - exclusivityScore(F[a.idx]) ||
       F[a.idx].p.length - F[b.idx].p.length ||
@@ -625,7 +651,10 @@ export function sortMatches(engine: Engine, list: Match[], sort: SortKey): Match
 }
 
 export type FacetOption = { value: string; label: string; count: number };
-export type Facets = Record<"jenjang" | "instansi" | "unit" | "lokasi" | "penempatan" | "pengadaan" | "jenis" | "str" | "disabilitas", FacetOption[]>;
+export type Facets = Record<"jenjang" | "peluang" | "instansi" | "unit" | "lokasi" | "penempatan" | "pengadaan" | "jenis" | "str" | "disabilitas", FacetOption[]>;
+
+const PELUANG_ORDER: PeluangKey[] = ["longgar", "sedang", "ketat", "sangat-ketat"];
+const PELUANG_LABEL: Record<PeluangKey, string> = Object.fromEntries(PELUANG_OPTS.map((o) => [o.key, o.label])) as Record<PeluangKey, string>;
 
 const JENJANG_FACET_ORDER: Jenjang[] = ["SLTA", "D-I", "D-II", "D-III", "D-IV", "S-1", "S-2", "S-3", "PROFESI", "DOKTER", "SPESIALIS", "SUBSPESIALIS", "LAINNYA"];
 const PENEMPATAN_LABEL: Record<PenempatanTipe, string> = {
@@ -647,6 +676,10 @@ export function computeFacets(engine: Engine, matches: Match[], filters: Filters
     return m;
   };
   const jen = count("jenjang", (_f, idx) => [...engine.formasiJenjang[idx]]);
+  const pel = count("peluang", (f) => {
+    const b = peluangBucket(engine.instansiRasio[f.i]);
+    return b ? [b] : [];
+  });
   const ins = count("instansi", (f) => [data.instansi[f.i][0]]);
   const unitLabels = new Map<string, string>();
   const unit = filters.instansi
@@ -667,6 +700,9 @@ export function computeFacets(engine: Engine, matches: Match[], filters: Filters
   return {
     jenjang: toOpts(jen, (k) => k).sort(
       (a, b) => JENJANG_FACET_ORDER.indexOf(a.value as Jenjang) - JENJANG_FACET_ORDER.indexOf(b.value as Jenjang),
+    ),
+    peluang: toOpts(pel, (k) => PELUANG_LABEL[k as PeluangKey] ?? k).sort(
+      (a, b) => PELUANG_ORDER.indexOf(a.value as PeluangKey) - PELUANG_ORDER.indexOf(b.value as PeluangKey),
     ),
     instansi: toOpts(ins, (k) => data.instansi[engine.instansiBySlug.get(k)!][1]).sort((a, b) => b.count - a.count),
     unit: toOpts(unit, (k) => unitLabels.get(k) ?? k).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)),

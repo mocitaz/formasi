@@ -23,8 +23,8 @@ export const TIMELINE_STAGES: TimelineStage[] = [
     kegiatan: "Pendaftaran Seleksi",
     phase: "Pendaftaran",
     startDate: "2026-11-27",
-    endDate: "2026-12-21",
-    jadwalText: "27 November s.d. 21 Desember 2026",
+    endDate: "2026-12-27",
+    jadwalText: "27 November s.d. 27 Desember 2026",
     isHighlight: true,
   },
   {
@@ -314,7 +314,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Swafoto berpakaian formal & sopan saat pembuatan akun SSCASN.",
       "Khusus Disabilitas: Surat Keterangan Dokter RS Pemerintah (Format Lampiran I) & tautan video singkat 2–3 menit.",
     ],
-    jadwalKhusus: "Pendaftaran dimulai 30 November s.d. 21 Desember 2026 (Seleksi Administrasi 30 Nov 2026 s.d. 4 Jan 2027); tahapan selanjutnya mengikuti jadwal induk BKN.",
+    jadwalKhusus: "Pendaftaran dimulai 30 November s.d. 27 Desember 2026 (Seleksi Administrasi 30 Nov 2026 s.d. 4 Jan 2027); tahapan selanjutnya mengikuti jadwal induk BKN.",
   },
   {
     slug: "kementerian-imigrasi-dan-pemasyarakatan",
@@ -334,7 +334,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Pelamar yang pernah mendapat persetujuan NIP 2024 lalu mengundurkan diri tidak dapat mendaftar di Kemenimipas TA 2026.",
     ],
     persyaratanKhusus: [
-      "Usia 18–35 tahun terhitung per 21 Desember 2026.",
+      "Usia 18–35 tahun terhitung per 27 Desember 2026.",
       "Lulusan D-III s.d. S-2/Dokter IPK minimal 2,75 dari PT/prodi terakreditasi; atau lulusan SLTA/sederajat.",
       "Tinggi badan minimal: SLTA pria 168 cm / wanita 160 cm; D-III s.d. S-2 pria 160 cm / wanita 155 cm (dikecualikan Disabilitas).",
       "Tidak bertato/bekas tato; pria tidak bertindik; wanita maksimal 1 tindik di masing-masing telinga (kecuali ketentuan adat).",
@@ -370,7 +370,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
     situsResmi: "https://osdm.kemdiktisaintek.go.id/pengadaan",
     rangkumanEksekutif: [
       "Membuka 10.456 formasi CPNS TA 2026 yang mayoritas adalah JF Dosen (8.291 formasi) serta formasi SMA Unggul Garuda Baru (434 formasi).",
-      "Pengumuman (3–17 Des 2026) dan pendaftaran online (5–21 Des 2026) dibuka lebih lambat dibanding jadwal induk BKN.",
+      "Pengumuman (3–17 Des 2026) dan pendaftaran online (5–27 Des 2026) dibuka lebih lambat dibanding jadwal induk BKN.",
       "SKB Tambahan berbeda per jabatan: Dosen (Wawancara & Microteaching daring), Guru SMA Garuda (Psikotes, Microteaching, Wawancara), Tendik/Nakes SMA Garuda (Psikotes & Wawancara).",
       "Nilai SKD TA 2024 dapat digunakan; wajib bersedia tidak pindah instansi/mutasi antarsatuan kerja minimal 5 tahun.",
     ],
@@ -394,7 +394,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Khusus SMA Unggul Garuda Baru: sertifikat bahasa Inggris TOEFL iBT / IELTS / PTE Academic.",
       "Dokumen kebutuhan khusus: akreditasi A/Unggul (Cum Laude), surat dokter & video aktivitas (Disabilitas), akta lahir & surat kepala suku (Papua).",
     ],
-    jadwalKhusus: "Pengumuman 03 s.d. 17 Desember 2026, Pendaftaran online 05 s.d. 21 Desember 2026, Seleksi Administrasi 05 Des 2026 s.d. 04 Jan 2027. Tahapan SKD s.d. NIP mengikuti jadwal induk BKN.",
+    jadwalKhusus: "Pengumuman 03 s.d. 17 Desember 2026, Pendaftaran online 05 s.d. 27 Desember 2026, Seleksi Administrasi 05 Des 2026 s.d. 04 Jan 2027. Tahapan SKD s.d. NIP mengikuti jadwal induk BKN.",
   },
   {
     slug: "badan-pusat-statistik",
@@ -510,7 +510,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Sertifikat Bahasa Inggris resmi beserta Certificate of Authenticity (CoA) yang diunggah di https://rekrutmen.mahkamahagung.go.id/cpns2026 setelah dinyatakan lulus SKD.",
       "STR aktif (khusus Perawat Terampil), Surat Keterangan Belum Menikah & sertifikat bela diri jika ada (khusus Petugas Pengamanan Persidangan), serta dokumen khusus Disabilitas (surat dokter + video 1–2 menit) / Papua.",
     ],
-    jadwalKhusus: "Pengumuman 27 Nov – 09 Des 2026, Pendaftaran 27 Nov – 21 Des 2026, Seleksi Administrasi 30 Nov 2026 – 04 Jan 2027. Tahapan SKD (02–21 Feb 2027), SKB CAT (30 Mar–06 Apr 2027), SKB Non-CAT (03–12 Apr 2027), hingga Usul NIP (08–22 Mei 2027) mengikuti jadwal induk BKN.",
+    jadwalKhusus: "Pengumuman 27 Nov – 09 Des 2026, Pendaftaran 27 Nov – 27 Des 2026, Seleksi Administrasi 30 Nov 2026 – 04 Jan 2027. Tahapan SKD (02–21 Feb 2027), SKB CAT (30 Mar–06 Apr 2027), SKB Non-CAT (03–12 Apr 2027), hingga Usul NIP (08–22 Mei 2027) mengikuti jadwal induk BKN.",
   },
   {
     slug: "kementerian-pendidikan-dasar-dan-menengah",
@@ -527,7 +527,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Membuka 3.187 formasi CPNS TA 2026 meliputi 1.460 formasi Sekolah Nasional Terintegrasi (SNT) dan 1.727 formasi UUP/UPT, termasuk 64 formasi Disabilitas.",
       "JF Guru wajib memiliki Sertifikat Pendidik (Serdik) linier terdaftar di Kemendikdasmen, IPK ≥ 3,25, dan Bahasa Inggris aktif.",
       "SKB JF Guru terdiri atas CAT BKN 50%, Praktik Mengajar 35%, dan Kemampuan Bahasa Inggris 15%; jabatan selain Guru hanya SKB CAT BKN.",
-      "Pendaftaran dimulai 30 November s.d. 21 Desember 2026; wajib mengabdi minimal 5 tahun tanpa pindah instansi.",
+      "Pendaftaran dimulai 30 November s.d. 27 Desember 2026; wajib mengabdi minimal 5 tahun tanpa pindah instansi.",
     ],
     persyaratanKhusus: [
       "Usia 18–35 tahun 0 bulan 0 hari per tanggal pendaftaran daring di SSCASN.",
@@ -548,7 +548,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Khusus guru non-ASN swasta: surat persetujuan tertulis ketua yayasan.",
       "Khusus Asisten Apoteker Terampil: STR masih berlaku; Khusus Disabilitas: surat dokter RS Pemerintah & tautan video singkat.",
     ],
-    jadwalKhusus: "Pengumuman 30 November s.d. 14 Desember 2026, Pendaftaran 30 November s.d. 21 Desember 2026, Seleksi Administrasi 30 Nov 2026 s.d. 4 Jan 2027. Tahapan SKD s.d. NIP mengikuti jadwal induk BKN.",
+    jadwalKhusus: "Pengumuman 30 November s.d. 14 Desember 2026, Pendaftaran 30 November s.d. 27 Desember 2026, Seleksi Administrasi 30 Nov 2026 s.d. 4 Jan 2027. Tahapan SKD s.d. NIP mengikuti jadwal induk BKN.",
   },
   {
     slug: "badan-pengawasan-keuangan-dan-pembangunan",
@@ -624,7 +624,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Khusus Awak Kapal Patroli: sertifikat Basic Safety Training (BST) masih berlaku.",
       "Dokumen kebutuhan khusus: akreditasi A/Unggul (Cum Laude), surat dokter & video aktivitas (Disabilitas), akta lahir & surat kepala suku/MRP (Papua).",
     ],
-    jadwalKhusus: "Pendaftaran dibuka 29 November s.d. 21 Desember 2026 (Seleksi Administrasi 30 Nov 2026 s.d. 4 Jan 2027); tahapan SKD s.d. NIP mengikuti jadwal induk BKN.",
+    jadwalKhusus: "Pendaftaran dibuka 29 November s.d. 27 Desember 2026 (Seleksi Administrasi 30 Nov 2026 s.d. 4 Jan 2027); tahapan SKD s.d. NIP mengikuti jadwal induk BKN.",
   },
   {
     slug: "kejaksaan-republik-indonesia",
@@ -776,7 +776,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Sertifikat TOEFL (ITP/prediction) ≥ 450 atau IELTS ≥ 5,0 maksimal 2 tahun terakhir (kecuali Papua).",
       "Dokumen kebutuhan khusus: akreditasi A/Unggul & predikat cum laude, surat dokter & video singkat (Disabilitas), akta lahir & surat kepala suku (Papua).",
     ],
-    jadwalKhusus: "Mengikuti jadwal induk BKN tanpa SKB Non-CAT (bagian E.1 mencantumkan pendaftaran mulai 28 Nov s.d. 21 Des 2026; tabel jadwal mencantumkan 27 Nov s.d. 21 Des 2026).",
+    jadwalKhusus: "Mengikuti jadwal induk BKN tanpa SKB Non-CAT (bagian E.1 mencantumkan pendaftaran mulai 28 Nov s.d. 27 Des 2026; tabel jadwal mencantumkan 27 Nov s.d. 27 Des 2026).",
   },
   {
     slug: "kementerian-hak-asasi-manusia",
@@ -851,7 +851,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Scan berwarna Transkrip Nilai asli dan bukti akreditasi PT/prodi.",
       "Dokumen kebutuhan khusus: surat dokter RS Pemerintah & video singkat (Disabilitas), akta lahir & surat kepala suku (Papua).",
     ],
-    jadwalKhusus: "Mengikuti jadwal induk BKN tanpa SKB Non-CAT (Pengumuman Seleksi 27 Nov s.d. 11 Des 2026; Pendaftaran 27 Nov s.d. 21 Des 2026).",
+    jadwalKhusus: "Mengikuti jadwal induk BKN tanpa SKB Non-CAT (Pengumuman Seleksi 27 Nov s.d. 11 Des 2026; Pendaftaran 27 Nov s.d. 27 Des 2026).",
   },
   {
     slug: "badan-pemeriksa-keuangan",
@@ -1005,7 +1005,7 @@ export const INSTANSI_EDARAN_LIST: InstansiEdaranInfo[] = [
       "Scan asli Sertifikat TOEFL/TOEIC/IELTS dan/atau sertifikat bahasa asing sesuai ketentuan jabatan.",
       "Dokumen khusus: STR (Nakes), surat dokter & video 1–3 menit (Disabilitas), akta lahir & surat kepala suku (Papua).",
     ],
-    jadwalKhusus: "Mengikuti jadwal induk BKN (Pendaftaran 27 Nov s.d. 21 Des 2026 pukul 23.59 WIB; SKB Non-CAT 3 s.d. 12 April 2027).",
+    jadwalKhusus: "Mengikuti jadwal induk BKN (Pendaftaran 27 Nov s.d. 27 Des 2026 pukul 23.59 WIB; SKB Non-CAT 3 s.d. 12 April 2027).",
   },
   {
     slug: "kementerian-kelautan-dan-perikanan",

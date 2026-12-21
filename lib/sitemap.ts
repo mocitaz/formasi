@@ -6,17 +6,16 @@ import type { Formasi } from "./types";
 
 /**
  * Nama berkas sitemap per jenis halaman publik (200 OK, tanpa login gate).
- * `/formasi/[id]`, `/instansi/[slug]`, dan `/jurusan/[slug]` sengaja tidak dimasukkan karena
- * memerlukan login (modal auth) agar crawl budget Googlebot fokus pada halaman publik terindeks.
+ * Hanya `/formasi/[id]` yang masih memerlukan login (modal auth).
  */
-export const SITEMAP_NAMES = ["halaman", "tryout", "jabatan", "lokasi"] as const;
+export const SITEMAP_NAMES = ["halaman", "tryout", "instansi", "jabatan", "lokasi"] as const;
 export type SitemapName = (typeof SITEMAP_NAMES)[number];
 
 export type SitemapEntry = { path: string; lastmod?: string };
 
 const STATIC_PATHS = [
   "/", "/informasi", "/tryout", "/skb", "/cari", "/padanan", "/statistik", "/rekomendasi", "/paket",
-  "/instansi", "/jurusan", "/jabatan", "/panduan", "/sanggah", "/faq", "/tentang",
+  "/instansi", "/jabatan", "/panduan", "/sanggah", "/faq", "/tentang",
 ];
 
 /** Tanggal perubahan terbaru per kunci. Halaman agregat hanya "berubah" saat salah satu formasinya berubah. */
@@ -38,6 +37,10 @@ export function buildSitemap(name: SitemapName, ds: Dataset, packages: TryoutPac
       return [...STATIC_PATHS, ...PANDUAN_ARTICLES.map((a) => `/panduan/${a.slug}`)].map((path) => ({ path }));
     case "tryout":
       return packages.filter((p) => p.status === "PUBLISHED").map((p) => ({ path: `/tryout/${p.slug}` }));
+    case "instansi": {
+      const last = latestBy(ds.list, (f) => [f.instansi.slug]);
+      return ds.instansi.map((i) => ({ path: `/instansi/${i.slug}`, lastmod: last.get(i.slug) }));
+    }
     case "jabatan": {
       const last = latestBy(ds.list, (f) => [f.jabatan.slug]);
       return ds.jabatan.map((j) => ({ path: `/jabatan/${j.slug}`, lastmod: last.get(j.slug) }));

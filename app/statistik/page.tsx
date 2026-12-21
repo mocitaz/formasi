@@ -554,7 +554,7 @@ export default async function StatistikPage() {
             <ol>
               {topProdi.map((p, i) => (
                 <li key={p.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/jurusan/${p.slug}`} prefetch={false} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
+                  <Link href={`/cari?jurusan=${p.slug}`} prefetch={false} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
                     <span
                       className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}
                     >

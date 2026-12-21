@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpDown, Check, CheckCircle2, ChevronDown, Link2, Lock, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpDown, Check, CheckCircle2, ChevronDown, LayoutGrid, Link2, List, Lock, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { PageBanner } from "./PageBanner";
 import { FormasiCard } from "./FormasiCard";
@@ -10,19 +10,21 @@ import { InstansiLogo } from "./InstansiLogo";
 import { CariQuickFilters, type InstansiMeta, type ProdiMeta } from "./CariQuickFilters";
 import { FormasiHubTabs } from "./FormasiHubTabs";
 import { loadEngine } from "@/lib/search-client";
-import { EXCLUDE_SYARAT_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type Match, type SortKey } from "@/lib/search-engine";
+import { EXCLUDE_SYARAT_OPTS, PELUANG_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type Match, type PeluangKey, type SortKey } from "@/lib/search-engine";
 import { liteToCard } from "@/lib/card";
 import { jenjangLabel, num } from "@/lib/format";
 import { formatIpk } from "@/lib/syarat";
 
 type Lib = typeof import("@/lib/search-engine");
 
-const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "instansi", "unit", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "bebas", "gaji", "usia", "ipk"] as const;
+const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "peluang", "instansi", "unit", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "bebas", "gaji", "usia", "ipk"] as const;
 const VALID_BEBAS = new Set<string>(EXCLUDE_SYARAT_OPTS.map((o) => o.key));
+const VALID_PELUANG = new Set<string>(PELUANG_OPTS.map((o) => o.key));
 const SORTS: { v: SortKey; label: string }[] = [
   { v: "relevan", label: "Paling relevan" },
   { v: "kuota", label: "Kuota terbanyak" },
   { v: "longgar", label: "Persaingan paling longgar" },
+  { v: "ketat", label: "Persaingan paling ketat" },
   { v: "eksklusif", label: "Paling eksklusif" },
   { v: "gaji", label: "Gaji tertinggi" },
   { v: "usia", label: "Usia maks. tertinggi" },
@@ -35,6 +37,7 @@ const GAJI_OPTS = [
   { value: "15000000", label: "≥ Rp 15 jt" },
 ];
 const FACET_TITLES: { key: keyof Facets; title: string; fmt?: (v: string) => string; searchable?: string }[] = [
+  { key: "peluang", title: "Tingkat peluang (BKN)" },
   { key: "jenjang", title: "Jenjang", fmt: jenjangLabel },
   { key: "instansi", title: "Instansi", searchable: "Cari instansi…" },
   { key: "unit", title: "Unit / Biro", searchable: "Cari unit / biro / ditjen…" },
@@ -57,6 +60,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
   const [retryKey, setRetryKey] = useState(0);
   const [limit, setLimit] = useState(PAGE);
   const [resultTab, setResultTab] = useState<"direct" | "wild">("direct");
+  const [viewMode, setViewMode] = useState<"card" | "row">("card");
   const [sheet, setSheet] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -75,6 +79,8 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
       } else if (k === "ipk") {
         const n = Number(v.replace(",", "."));
         if (Number.isFinite(n) && n >= 2 && n <= 4) f.ipk = Math.round(n * 100) / 100;
+      } else if (k === "peluang") {
+        if (VALID_PELUANG.has(v)) f.peluang = v as PeluangKey;
       } else if (k === "penempatan") {
         if (v === "pusat" || v === "regional" || v === "daerah") f.penempatan = v;
       } else if (k === "str") {
@@ -206,6 +212,10 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         const uLabel = eng.engine.formasiUnit.find((u) => u.slug === filters.unit)?.label ?? filters.unit;
         chips.push({ key: "unit", label: `Unit: ${uLabel}` });
       }
+    }
+    if (filters.peluang) {
+      const pOpt = PELUANG_OPTS.find((o) => o.key === filters.peluang);
+      chips.push({ key: "peluang", label: `Peluang: ${pOpt?.shortLabel ?? filters.peluang}` });
     }
     if (filters.jenjang && !result?.lockedJenjang) chips.push({ key: "jenjang", label: `Jenjang: ${jenjangLabel(filters.jenjang)}` });
     if (filters.jurusan?.length) {
@@ -361,7 +371,6 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         : result.wild
     : [];
   const showingWildTab = result ? (resultTab === "wild" && result.wild.length > 0) || (result.direct.length === 0 && result.wild.length > 0) : false;
-  const shownCount = Math.min(limit, activeList.length);
 
   return (
     <div className="bg-white">
@@ -444,6 +453,8 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           onToggleJurusan={toggleJurusan}
           onClear={handleClear}
           onToggleBebas={toggleBebas}
+          onUsia={(v) => setParams({ usia: v })}
+          onIpk={(v) => setParams({ ipk: v })}
           onReset={resetAllFilters}
         />
       ) : (
@@ -456,42 +467,62 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-[264px_1fr]">
-        <aside className="hidden md:block" aria-label="Filter">
-          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[24px] bg-[#F5F5F7] p-3.5 [scrollbar-width:thin]">
-            {facetPanel ?? <FacetSkeleton />}
-          </div>
-        </aside>
-
-        <section aria-labelledby="hasil" className="min-w-0">
+      <section aria-labelledby="hasil" className="min-w-0">
           {/* Toolbar sticky (tepat di bawah Header h-[72px], tanpa celah) */}
           <div className="sticky top-[72px] z-10 -mx-4 flex items-center justify-between gap-3 border-b border-[#F0F0F3] bg-white/95 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
-            <p className="min-w-0 whitespace-nowrap text-[13px] text-muted">
+            <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-muted tabular-nums">
               {result ? (
                 <>
-                  <span className="hidden sm:inline">
-                    Menampilkan <span className="font-semibold text-ink tabular-nums">{num(shownCount)}</span> dari{" "}
+                  <span>
+                    <strong className="font-semibold text-ink">{num(activeList.length)}</strong> formasi
                   </span>
-                  <span className="font-semibold text-ink tabular-nums">{num(activeList.length)}</span>
-                  <span className="sm:hidden"> hasil</span>
+                  <span aria-hidden className="text-slate-300">·</span>
+                  <span>
+                    <strong className="font-semibold text-ink">{num(result.kuota)}</strong> kuota
+                  </span>
+                  <span aria-hidden className="hidden text-slate-300 sm:inline">·</span>
+                  <span className="hidden sm:inline">
+                    <strong className="font-semibold text-ink">{num(result.instansi)}</strong> instansi
+                  </span>
                 </>
               ) : (
                 <>Memuat {totalRows ? `${num(totalRows)} formasi` : "data"}…</>
               )}
             </p>
             <div className="flex shrink-0 items-center gap-1.5 text-[13px]">
-              <button
-                type="button"
-                onClick={() => setSheet(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#F5F5F7] px-3 font-medium text-ink md:hidden"
+              {/* View Switcher: Grid Kartu ↔ Daftar Ringkas */}
+              <div
+                role="group"
+                aria-label="Mode tampilan"
+                className="inline-flex h-9 items-center rounded-xl bg-[#F5F5F7] p-1"
               >
-                <SlidersHorizontal aria-hidden className="size-3.5" /> Filter
-                {activeChips.length > 0 && (
-                  <span className="inline-flex size-4 items-center justify-center rounded-full bg-[#DC2626] text-[10px] font-semibold text-white tabular-nums">
-                    {activeChips.length}
-                  </span>
-                )}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("card")}
+                  aria-pressed={viewMode === "card"}
+                  title="Tampilan Grid Kartu"
+                  className={`inline-flex size-7 items-center justify-center rounded-lg transition-all ${
+                    viewMode === "card"
+                      ? "bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.1)]"
+                      : "text-muted hover:text-ink"
+                  }`}
+                >
+                  <LayoutGrid aria-hidden className="size-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("row")}
+                  aria-pressed={viewMode === "row"}
+                  title="Tampilan Daftar Ringkas"
+                  className={`inline-flex size-7 items-center justify-center rounded-lg transition-all ${
+                    viewMode === "row"
+                      ? "bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.1)]"
+                      : "text-muted hover:text-ink"
+                  }`}
+                >
+                  <List aria-hidden className="size-3.5" />
+                </button>
+              </div>
               <label className="sr-only" htmlFor="sort">
                 Urutkan
               </label>
@@ -585,15 +616,21 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           )}
 
           {!result && !err && (
-            <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="flex items-center gap-4 border-b border-[#F0F0F3] px-4 py-3.5 last:border-b-0 sm:px-5">
-                  <div className="skeleton size-10 shrink-0 rounded-xl" />
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="skeleton h-4 w-2/5" />
-                    <div className="skeleton h-3 w-3/5" />
+            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 9 }).map((_, i) => (
+                <div key={i} className="flex h-[212px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white p-4.5">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="skeleton h-8 w-28 rounded-xl" />
+                      <div className="skeleton h-5 w-16 rounded-full" />
+                    </div>
+                    <div className="skeleton h-5 w-4/5 rounded-lg" />
+                    <div className="skeleton h-3.5 w-3/5 rounded-lg" />
                   </div>
-                  <div className="skeleton h-8 w-12 shrink-0 rounded-lg" />
+                  <div className="flex items-end justify-between border-t border-slate-100 pt-3">
+                    <div className="skeleton h-4 w-24 rounded-lg" />
+                    <div className="skeleton h-6 w-12 rounded-lg" />
+                  </div>
                 </div>
               ))}
             </div>
@@ -636,23 +673,41 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 </div>
               )}
 
-              {activeList.length > 0 && (
-                <div className="mt-3 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-                  {activeList.slice(0, limit).map((m) => {
-                    const row = eng.engine.data.formasi[m.idx];
-                    return (
-                      <FormasiCard
-                        key={m.idx}
-                        inset
-                        f={liteToCard(eng.engine.data, row, eng.engine.instansiRasio[row.i])}
-                        highlight={showingWildTab ? undefined : highlight}
-                        wildcardHit={showingWildTab}
-                        viaJobdesc={m.viaJobdesc}
-                      />
-                    );
-                  })}
-                </div>
-              )}
+              {activeList.length > 0 &&
+                (viewMode === "card" ? (
+                  <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                    {activeList.slice(0, limit).map((m) => {
+                      const row = eng.engine.data.formasi[m.idx];
+                      return (
+                        <FormasiCard
+                          key={m.idx}
+                          variant="card"
+                          f={liteToCard(eng.engine.data, row, eng.engine.instansiRasio[row.i])}
+                          highlight={showingWildTab ? undefined : highlight}
+                          wildcardHit={showingWildTab}
+                          viaJobdesc={m.viaJobdesc}
+                        />
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="mt-4 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+                    {activeList.slice(0, limit).map((m) => {
+                      const row = eng.engine.data.formasi[m.idx];
+                      return (
+                        <FormasiCard
+                          key={m.idx}
+                          inset
+                          variant="row"
+                          f={liteToCard(eng.engine.data, row, eng.engine.instansiRasio[row.i])}
+                          highlight={showingWildTab ? undefined : highlight}
+                          wildcardHit={showingWildTab}
+                          viaJobdesc={m.viaJobdesc}
+                        />
+                      );
+                    })}
+                  </div>
+                ))}
               {activeList.length > limit && (
                 <button
                   type="button"
@@ -724,22 +779,21 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             </>
           )}
         </section>
-      </div>
 
       {sheet && (
-        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Filter">
+        <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Filter Lanjutan">
           <button type="button" aria-label="Tutup filter" className="absolute inset-0 bg-ink/40 backdrop-blur-[2px] animate-fade" onClick={() => setSheet(false)} />
-          <div className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-[28px] bg-[#F5F5F7] animate-fade">
-            <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[#D1D1D6]" />
-            <div className="flex items-center justify-between px-5 pb-2 pt-3">
-              <span className="text-[17px] font-semibold tracking-[-0.02em]">Filter</span>
-              <button type="button" onClick={() => setSheet(false)} className="inline-flex size-8 items-center justify-center rounded-full bg-white" aria-label="Tutup">
+          <div className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-[28px] bg-[#F5F5F7] shadow-2xl animate-fade md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[390px] md:rounded-none md:rounded-l-[24px]">
+            <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[#D1D1D6] md:hidden" />
+            <div className="flex items-center justify-between px-5 pb-2 pt-3 md:border-b md:border-[#E5E5EA] md:bg-white md:py-4">
+              <span className="text-[17px] font-semibold tracking-[-0.02em]">Semua Filter</span>
+              <button type="button" onClick={() => setSheet(false)} className="inline-flex size-8 items-center justify-center rounded-full bg-white hover:bg-slate-100 md:bg-[#F5F5F7]" aria-label="Tutup">
                 <X className="size-4" />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">{facetPanel}</div>
-            <div className="border-t border-[#E5E5EA] bg-white/90 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
-              <button type="button" onClick={() => setSheet(false)} className="h-12 w-full rounded-2xl bg-[#DC2626] text-[15px] font-semibold text-white">
+            <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 md:pt-3">{facetPanel}</div>
+            <div className="border-t border-[#E5E5EA] bg-white/95 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
+              <button type="button" onClick={() => setSheet(false)} className="h-11 w-full rounded-2xl bg-[#DC2626] text-[14px] font-semibold text-white transition-colors hover:bg-[#B91C1C]">
                 Lihat {result ? num(result.total) : ""} formasi
               </button>
             </div>
@@ -1090,21 +1144,6 @@ function FacetGroup({
           {all ? "Lebih sedikit" : `Semua ${options.length} pilihan`}
         </button>
       )}
-    </div>
-  );
-}
-
-function FacetSkeleton() {
-  return (
-    <div className="space-y-2">
-      {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="space-y-1.5 rounded-2xl bg-white p-3">
-          <div className="skeleton h-3 w-20" />
-          <div className="skeleton h-7" />
-          <div className="skeleton h-7" />
-          <div className="skeleton h-7" />
-        </div>
-      ))}
     </div>
   );
 }

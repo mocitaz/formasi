@@ -5,6 +5,8 @@ import { sendOrderPaidEmail } from "@/lib/email/brevo";
 import { TIER_RANK, tierDurationDays, type PaidTier } from "./access";
 import { calculateVoucherDiscount } from "./analytics";
 import { readBankStore } from "./bank";
+import { computeUpgradePricing } from "./upgrade";
+import type { Tier } from "./access";
 import { findVoucherByCode } from "./growth";
 import {
   mapOrderRow,
@@ -134,17 +136,19 @@ export async function createOrder(input: {
   userName: string;
   userEmail: string;
   voucherCode?: string | null;
+  userActiveTier?: Tier;
 }): Promise<SandboxOrder> {
   const bank = await readBankStore();
   const product = bank.products.find((p) => p.id === input.productId || p.slug === input.productId);
   if (!product || !product.isActive) throw new Error("Produk tidak ditemukan atau sudah tidak dijual.");
 
-  let amountIdr = product.priceIdr;
+  const upgrade = computeUpgradePricing(input.userActiveTier, product, bank.products);
+  let amountIdr = upgrade.finalPriceIdr;
   let voucherId: string | null = null;
   if (input.voucherCode?.trim()) {
     const voucher = await findVoucherByCode(input.voucherCode);
     if (!voucher) throw new Error("Kode voucher tidak ditemukan.");
-    const calc = calculateVoucherDiscount(voucher, product.priceIdr);
+    const calc = calculateVoucherDiscount(voucher, upgrade.finalPriceIdr);
     if (!calc.ok) throw new Error(calc.error);
     if (await hasUsedVoucher(input.userEmail, voucher.id)) throw new Error(VOUCHER_USED);
     amountIdr = calc.finalIdr;

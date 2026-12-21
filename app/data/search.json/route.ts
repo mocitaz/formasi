@@ -1,9 +1,23 @@
-import { getDataset } from "@/lib/data";
+import { NextRequest } from "next/server";
+import { getDataset, getMeta } from "@/lib/data";
 import { buildSearchIndex } from "@/lib/search-index";
 import { readBuffer, writeJSON } from "@/lib/storage";
 
 // Index pencarian untuk klien. URL memuat ?v=<hash> sehingga aman di-cache CDN lama.
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const meta = await getMeta();
+  const etag = meta?.hash ? `"search-${meta.hash}"` : null;
+  if (etag && req.headers.get("if-none-match") === etag) {
+    return new Response(null, {
+      status: 304,
+      headers: {
+        ETag: etag,
+        "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+        Vary: "Accept-Encoding",
+      },
+    });
+  }
+
   let buf = await readBuffer("index/search.json");
 
   // Auto-build on-demand jika file index belum ada (mis. lokal/fresh clone tanpa sync ulang)
@@ -22,7 +36,9 @@ export async function GET() {
   return new Response(new Uint8Array(buf), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+      Vary: "Accept-Encoding",
+      ...(etag ? { ETag: etag } : {}),
     },
   });
 }

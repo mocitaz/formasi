@@ -81,7 +81,7 @@ export function ProdiFilterList({ prodi }: { prodi: ProdiItem[] }) {
               className={`border-b border-[#F5F5F7] ${visible.length > 1 ? "sm:odd:border-r sm:odd:border-r-[#F5F5F7]" : ""}`}
             >
               <Link
-                href={`/jurusan/${p.slug}`}
+                href={`/cari?jurusan=${p.slug}`}
                 title={`Teks SSCASN: ${p.rawTitle}`}
                 className="group flex h-11 items-center justify-between gap-3 px-4 text-[13px] text-ink transition-colors hover:bg-[#FAFAFB] sm:px-5"
               >

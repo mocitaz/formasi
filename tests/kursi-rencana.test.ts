@@ -71,9 +71,9 @@ describe("Sitemap", () => {
     expect(buildSitemap("jabatan", ds, [])).toEqual([{ path: "/jabatan/x", lastmod: "2026-12-01T00:00:00Z" }]);
     expect(buildSitemap("halaman", ds, []).every((e) => !e.lastmod)).toBe(true);
     expect(sitemapIndexXml()).toContain("/sitemaps/halaman.xml");
+    expect(sitemapIndexXml()).toContain("/sitemaps/instansi.xml");
+    expect(sitemapIndexXml()).not.toContain("/sitemaps/jurusan.xml");
     expect(sitemapIndexXml()).toContain("/sitemaps/jabatan.xml");
     expect(sitemapIndexXml()).not.toContain("/sitemaps/formasi.xml");
-    expect(sitemapIndexXml()).not.toContain("/sitemaps/instansi.xml");
-    expect(sitemapIndexXml()).not.toContain("/sitemaps/jurusan.xml");
   });
 });

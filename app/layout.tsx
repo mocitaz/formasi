@@ -9,7 +9,6 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   display: "swap",
 });
-import { ClosingCountdownModal } from "@/components/ClosingCountdownModal";
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { SiteChrome } from "@/components/SiteChrome";
 import { JsonLd } from "@/components/ui";
@@ -125,7 +124,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Lewati ke konten
         </a>
         <PageViewTracker />
-        <ClosingCountdownModal />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

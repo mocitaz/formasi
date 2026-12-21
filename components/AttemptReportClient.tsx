@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowRight,
   Award,
   BarChart3,
   Bookmark,
@@ -24,6 +25,7 @@ import {
   Printer,
   Scale,
   ShieldCheck,
+  Sparkles,
   Target,
   UserCog,
   X,
@@ -58,6 +60,7 @@ export function AttemptReportClient({
   prediction,
   instansiLogo = null,
   instansiSingkatan = null,
+  proOffer = null,
 }: {
   user?: { name: string; email: string; avatarUrl: string | null; activeTier: string; role: string };
   attempt: AttemptRecord;
@@ -66,6 +69,7 @@ export function AttemptReportClient({
   prediction: SafeZonePrediction;
   instansiLogo?: string | null;
   instansiSingkatan?: string | null;
+  proOffer?: { slug: string; name: string; priceIdr: number; durationDays: number } | null;
 }) {
   const router = useRouter();
   const [confirmLogout, setConfirmLogout] = useState(false);
@@ -646,6 +650,44 @@ export function AttemptReportClient({
                       : "Skala Nasional"}
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Contextual Upgrade Card khusus pengguna FREE di momen evaluasi rapor */}
+      {user?.activeTier === "FREE" && user.role === "USER" && (
+        <div className="rounded-[24px] border border-[#C7D9F2] bg-gradient-to-r from-[#EFF5FD] via-[#F8FBFF] to-white p-5 shadow-[0_12px_32px_-24px_rgba(37,99,235,0.25)] print:hidden sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#DC2626] ring-1 ring-red-200/70">
+                <Sparkles aria-hidden className="size-3" />
+                Tingkatkan Peluang Lolos 2026
+              </span>
+              <h2 className="mt-2 text-[16px] font-semibold tracking-[-0.02em] text-[#0F172A] sm:text-[17px]">
+                {!isSkb && prediction.projectedSkd550 < prediction.safeScoreMin
+                  ? `Butuh +${prediction.safeScoreMin - prediction.projectedSkd550} poin lagi ke Zona Aman ${prediction.instansiNama}`
+                  : "Pertajam konsistensi skor dengan seluruh paket SKD HOTS & SKB"}
+              </h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-[#475569]">
+                Buka akses penuh seluruh paket Tryout CAT SKD HOTS, Tryout Nasional, dan simulasi SKB rumpun jabatan
+                {proOffer ? ` mulai Rp${num(proOffer.priceIdr)} sekali bayar (${proOffer.durationDays} hari).` : " sekali bayar tanpa langganan."}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <Link
+                href={proOffer ? `/checkout/${proOffer.slug}` : "/paket"}
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(220,38,38,0.65)] transition-colors hover:bg-[#B91C1C]"
+              >
+                <span>{proOffer ? `Aktifkan ${proOffer.name}` : "Buka Paket Premium"}</span>
+                <ArrowRight aria-hidden className="size-3.5" />
+              </Link>
+              <Link
+                href="/paket"
+                className="inline-flex h-10 items-center justify-center rounded-full border border-slate-200 bg-white px-4 text-[12.5px] font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
+              >
+                Lihat Semua Paket
+              </Link>
             </div>
           </div>
         </div>

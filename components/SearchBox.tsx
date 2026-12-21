@@ -4,13 +4,12 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { InstansiLogo } from "./InstansiLogo";
-import { loadEngine } from "@/lib/search-client";
 import type { EntityHit, Suggestions } from "@/lib/search-engine";
 import type { EntityType } from "@/lib/search-config";
 import { num } from "@/lib/format";
 
 const GROUPS: { key: EntityType; label: string; base: string }[] = [
-  { key: "jurusan", label: "Jurusan", base: "/jurusan/" },
+  { key: "jurusan", label: "Jurusan", base: "/cari?jurusan=" },
   { key: "jabatan", label: "Jabatan", base: "/jabatan/" },
   { key: "instansi", label: "Instansi", base: "/instansi/" },
   { key: "lokasi", label: "Lokasi", base: "/lokasi/" },
@@ -38,7 +37,6 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
   const [active, setActive] = useState(-1);
   const [sugg, setSugg] = useState<Suggestions | null>(null);
   const [instansiBySlug, setInstansiBySlug] = useState<Map<string, [string, string, string, string | null]> | null>(null);
-  const [loading, setLoading] = useState(false);
   const [ph, setPh] = useState(0);
 
   useEffect(() => setQ(defaultValue), [defaultValue]);
@@ -63,29 +61,38 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const warm = () => {
-    if (loading) return;
-    setLoading(true);
-    loadEngine(version).finally(() => setLoading(false));
-  };
-
+  // Autocomplete lewat endpoint server ringan (/api/suggest, <5 KB) agar HP tidak mengunduh 25 MB search.json
   useEffect(() => {
-    let cancelled = false;
-    if (q.trim().length < 2) {
+    const trimmed = q.trim();
+    if (trimmed.length < 2) {
       setSugg(null);
       return;
     }
-    loadEngine(version)
-      .then(({ engine, lib }) => {
-        if (!cancelled) {
-          setSugg(lib.suggest(engine, q));
-          setInstansiBySlug((cur) => cur ?? new Map(engine.data.instansi.map((row) => [row[0], row])));
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      const qs = new URLSearchParams({ q: trimmed });
+      if (version) qs.set("v", version);
+      fetch(`/api/suggest?${qs.toString()}`, { signal: controller.signal })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { suggestions?: Suggestions; instansi?: Record<string, [string, string, string, string | null]> } | null) => {
+          if (!data?.suggestions) return;
+          setSugg(data.suggestions);
+          if (data.instansi) {
+            setInstansiBySlug((cur) => {
+              const next = new Map(cur ?? []);
+              for (const [slug, row] of Object.entries(data.instansi!)) next.set(slug, row);
+              return next;
+            });
+          }
           setActive(-1);
-        }
-      })
-      .catch(() => !cancelled && setSugg(null));
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setSugg(null);
+        });
+    }, 120);
     return () => {
-      cancelled = true;
+      window.clearTimeout(timer);
+      controller.abort();
     };
   }, [q, version]);
 
@@ -176,7 +183,6 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
               setOpen(true);
             }}
             onFocus={() => {
-              warm();
               setOpen(true);
             }}
             onBlur={() => setTimeout(() => setOpen(false), 120)}

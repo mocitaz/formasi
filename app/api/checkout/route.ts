@@ -71,6 +71,7 @@ export async function POST(req: Request) {
       userName: user.name,
       userEmail: user.email,
       voucherCode: parsed.data.voucherCode ?? null,
+      userActiveTier: user.activeTier,
     });
 
     // Jika total 0 (voucher diskon 100%), langsung aktifkan tanpa perlu payment gateway

@@ -101,11 +101,12 @@ const ALL_ORGANIC_SOURCES = [...SEARCH_SOURCES, ...AI_SOURCES];
 const SITEMAP_LABELS: Record<SitemapName, string> = {
   halaman: "Halaman Utama & Panduan",
   tryout: "Paket Tryout CAT",
+  instansi: "Direktori Instansi",
   jabatan: "Direktori Jabatan",
   lokasi: "Direktori Lokasi",
 };
 
-const KEY_AUDIT_PATHS = ["/", "/tryout", "/cari", "/informasi", "/statistik", "/panduan", "/instansi", "/jurusan"];
+const KEY_AUDIT_PATHS = ["/", "/tryout", "/cari", "/informasi", "/statistik", "/panduan", "/instansi"];
 const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
 const MONTH_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 const LOCAL_PV_FILE = path.join(process.cwd(), ".data", "page-views.json");

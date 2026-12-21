@@ -72,7 +72,7 @@ export const GET = staffRoute("ADMIN", async () => {
 });
 
 export const POST = staffRoute("ADMIN", async () => {
-  const paths = ["/", "/cari", "/instansi", "/jurusan", "/jabatan", "/statistik", "/informasi", "/sitemap.xml"];
+  const paths = ["/", "/cari", "/instansi", "/jabatan", "/statistik", "/informasi", "/sitemap.xml"];
   for (const p of paths) {
     revalidatePath(p);
   }

@@ -91,7 +91,7 @@ const TRYOUT_FAQ: FaqItem[] = [
   },
   {
     q: "Apakah saya bisa mengulang paket tryout yang sama?",
-    a: "Bisa. Anda dapat mengerjakan ulang paket untuk mengevaluasi perkembangan skor dan melatih manajemen waktu. Skor terbaik serta riwayat setiap percobaan tetap tersimpan rapi di Dashboard Anda.",
+    a: "Setiap paket tryout dikerjakan 1 kali agar skor dan peringkat nasional tetap adil dan valid. Setelah selesai, rapor, analisis kelemahan, dan pembahasan lengkap seluruh soal dapat dibuka kembali kapan saja di Dashboard Anda.",
   },
   {
     q: "Apakah pembahasan dan Buku Salah langsung tersedia setelah selesai ujian?",

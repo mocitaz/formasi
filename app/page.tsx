@@ -16,7 +16,6 @@ import horizonHeroImg from "@/public/hero/cpns-horizon-hero.webp";
 import { getDataset, getMeta, dataVersion } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
-import { wildcardSlug } from "@/lib/wildcard";
 import { titleCase } from "@/lib/normalize";
 
 export const revalidate = 3600;
@@ -73,7 +72,7 @@ export default async function Home() {
   const jenjangSet = new Set(ds.prodi.map((p) => p.jenjang));
   const chips = [
     ...ds.wildcard.slice(0, 2).map((w) => ({
-      href: `/jurusan/${wildcardSlug(w.jenjang)}`,
+      href: `/cari?jenjang=${encodeURIComponent(w.jenjang)}`,
       label: `Semua Jurusan ${jenjangLabel(w.jenjang)}`,
     })),
     ...(["S-1", "D-III", "SLTA"] as const)
@@ -438,7 +437,7 @@ export default async function Home() {
               </p>
             </Link>
 
-            <Link href="/jurusan" className="group rounded-2xl bg-white p-5 transition-colors hover:bg-[#FAFAFB]">
+            <Link href="/cari" className="group rounded-2xl bg-white p-5 transition-colors hover:bg-[#FAFAFB]">
               <p className="text-[12px] font-medium text-muted">Jurusan kanonik 1-to-1</p>
               <CountUp
                 value={ds.prodi.length}
@@ -497,7 +496,7 @@ export default async function Home() {
                   <h3 className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
                     <Search aria-hidden className="size-4 text-muted" /> Jurusan Kuota Terbanyak
                   </h3>
-                  <Link href="/jurusan" className="text-[12px] font-semibold text-[#DC2626] hover:underline">
+                  <Link href="/cari" className="text-[12px] font-semibold text-[#DC2626] hover:underline">
                     Semua {num(ds.prodi.length)} →
                   </Link>
                 </div>
@@ -505,7 +504,7 @@ export default async function Home() {
                   {topProdi.map((p, i) => (
                     <li key={p.slug}>
                       <Link
-                        href={`/jurusan/${p.slug}`}
+                        href={`/cari?jurusan=${p.slug}`}
                         prefetch={false}
                         className="group grid grid-cols-[24px_1fr_auto] items-center gap-x-3 py-2.5 transition-colors hover:text-[#DC2626]"
                       >

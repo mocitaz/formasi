@@ -107,7 +107,7 @@ export default async function JabatanPage({ params }: Props) {
               <ul className="flex flex-wrap gap-1.5">
                 {prodi.map((p) => (
                   <li key={p.slug}>
-                    <Link href={`/jurusan/${p.slug}`} className="inline-block rounded-md border border-line bg-surface px-2 py-0.5 text-xs text-ink hover:border-ink/30">
+                    <Link href={`/cari?jurusan=${p.slug}`} className="inline-block rounded-md border border-line bg-surface px-2 py-0.5 text-xs text-ink hover:border-ink/30">
                       {titleCase(p.label)}
                     </Link>
                   </li>

@@ -9,7 +9,6 @@ import { Panel } from "@/components/Panel";
 import { getDataset, getMeta, dataVersion } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { titleCase } from "@/lib/normalize";
-import { wildcardSlug } from "@/lib/wildcard";
 import Link from "next/link";
 
 export const revalidate = 3600;
@@ -79,8 +78,8 @@ async function SearchFallback() {
   const ds = await getDataset();
   const topProdi = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 16);
   const groups = [
-    { judul: "Semua jurusan", items: ds.wildcard.map((w) => ({ href: `/jurusan/${wildcardSlug(w.jenjang)}`, label: jenjangLabel(w.jenjang) })) },
-    { judul: "Jurusan populer", items: topProdi.map((p) => ({ href: `/jurusan/${p.slug}`, label: titleCase(p.label) })) },
+    { judul: "Semua jurusan", items: ds.wildcard.map((w) => ({ href: `/cari?jenjang=${encodeURIComponent(w.jenjang)}`, label: jenjangLabel(w.jenjang) })) },
+    { judul: "Jurusan populer", items: topProdi.map((p) => ({ href: `/cari?jurusan=${p.slug}`, label: titleCase(p.label) })) },
     { judul: "Instansi", items: ds.instansi.slice(0, 24).map((i) => ({ href: `/instansi/${i.slug}`, label: i.nama })) },
     {
       judul: "Provinsi",

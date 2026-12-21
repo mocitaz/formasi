@@ -1045,10 +1045,10 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                     );
                   })}
                   <Link
-                    href={`/jurusan/${selectedProdi.slug}`}
+                    href={`/cari?jurusan=${selectedProdi.slug}`}
                     className="group ml-auto hidden shrink-0 items-center gap-1 self-center px-2 text-[12px] text-muted hover:text-ink sm:inline-flex"
                   >
-                    Halaman jurusan
+                    Lihat di Cari Formasi
                     <ChevronRight
                       aria-hidden
                       className="size-3.5 transition-transform group-hover:translate-x-0.5"

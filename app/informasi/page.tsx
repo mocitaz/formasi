@@ -73,7 +73,7 @@ export default async function InformasiPage() {
             name: "Kapan jadwal pendaftaran seleksi CPNS 2026?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Berdasarkan Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026, pendaftaran seleksi CPNS 2026 berlangsung pada 27 November s.d. 21 Desember 2026 melalui portal sscasn.bkn.go.id.",
+              text: "Berdasarkan Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026, pendaftaran seleksi CPNS 2026 berlangsung pada 27 November s.d. 27 Desember 2026 melalui portal sscasn.bkn.go.id.",
             },
           },
           {
@@ -137,7 +137,7 @@ export default async function InformasiPage() {
           items={[
             {
               q: "Kapan jadwal pendaftaran seleksi CPNS 2026 ditutup?",
-              a: "Berdasarkan Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026, pendaftaran seleksi CPNS 2026 berlangsung pada 27 November s.d. 21 Desember 2026 melalui portal resmi sscasn.bkn.go.id.",
+              a: "Berdasarkan Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026, pendaftaran seleksi CPNS 2026 berlangsung pada 27 November s.d. 27 Desember 2026 melalui portal resmi sscasn.bkn.go.id.",
             },
             {
               q: "Kapan pelaksanaan SKD CAT dan SKB CPNS 2026?",

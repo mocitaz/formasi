@@ -35,10 +35,11 @@ export function CopyLinkButton({ title, shortPath, compact = false, className = 
       <button
         type="button"
         onClick={onClick}
-        className={`relative inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-all duration-200 ease-out active:scale-[0.97] ${
+        aria-label={done ? "Tautan tersalin" : "Bagikan"}
+        className={`relative inline-flex size-8 items-center justify-center rounded-full border transition-all duration-200 ease-out active:scale-[0.97] ${
           done
-            ? "border-emerald-600 bg-emerald-600 text-white shadow-[0_10px_22px_-10px_rgba(5,150,105,0.65)]"
-            : "border-ink/12 bg-white/90 text-ink shadow-[0_2px_8px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_12px_24px_-10px_rgba(15,23,42,0.55)]"
+            ? "border-emerald-600 bg-emerald-600 text-white shadow-[0_8px_18px_-8px_rgba(5,150,105,0.65)]"
+            : "border-ink/12 bg-white/90 text-ink shadow-[0_2px_8px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_20px_-8px_rgba(15,23,42,0.5)]"
         }`}
       >
         {done ? (
@@ -46,16 +47,15 @@ export function CopyLinkButton({ title, shortPath, compact = false, className = 
         ) : (
           <Share2 aria-hidden className="size-3.5 shrink-0 transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-110" />
         )}
-        <span>{done ? "Tersalin!" : "Bagikan"}</span>
       </button>
 
       {!compact && shortPath && (
         <span
           role="tooltip"
-          className="pointer-events-none absolute -top-10 left-1/2 z-20 hidden -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 font-mono text-[11px] font-medium text-white opacity-0 shadow-lg transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 sm:block"
+          className="pointer-events-none absolute top-full right-0 z-30 mt-2 hidden -translate-y-1 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 font-mono text-[11px] font-medium text-white opacity-0 shadow-lg transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 sm:block"
         >
-          {done ? "Tautan ringkas tersalin" : shortPath}
-          <span aria-hidden className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rotate-45 bg-ink" />
+          <span aria-hidden className="absolute -top-1 right-3 size-2 rotate-45 bg-ink" />
+          {done ? "Tersalin!" : `Bagikan · ${shortPath}`}
         </span>
       )}
     </span>

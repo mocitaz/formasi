@@ -13,11 +13,11 @@ import type {
   ZonaPersaingan,
 } from "@/lib/prediksi-formasi";
 
-const ZONA_STYLE: Record<ZonaPersaingan, { label: string; text: string }> = {
-  LONGGAR: { label: "Relatif Longgar", text: "text-emerald-700" },
-  SEDANG: { label: "Persaingan Sedang", text: "text-sky-700" },
-  KETAT: { label: "Persaingan Ketat", text: "text-amber-700" },
-  SANGAT_KETAT: { label: "Sangat Ketat", text: "text-[#DC2626]" },
+const ZONA_STYLE: Record<ZonaPersaingan, { label: string; text: string; pill: string }> = {
+  LONGGAR: { label: "Longgar · Peluang Besar", text: "text-[#0F766E]", pill: "bg-[#0D9488] text-white" },
+  SEDANG: { label: "Persaingan Sedang", text: "text-[#1D4ED8]", pill: "bg-[#2563EB] text-white" },
+  KETAT: { label: "Persaingan Ketat", text: "text-[#B45309]", pill: "bg-[#D97706] text-white" },
+  SANGAT_KETAT: { label: "Sangat Ketat", text: "text-[#DC2626]", pill: "bg-[#DC2626] text-white" },
 };
 
 const MOMENTUM_STYLE: Record<MomentumTren, { label: string; text: string }> = {
@@ -109,23 +109,25 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
   return (
     <section
       aria-labelledby="prediksi-persaingan-heading"
-      className="flex flex-col rounded-[24px] bg-[#F5F5F7] p-3"
+      className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.06)]"
     >
-      {/* Header Selaras dengan Panel Standar (#F5F5F7) */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-2 pb-2.5 pt-1">
-        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-          <h2 id="prediksi-persaingan-heading" className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
+      {/* Header Bersih & Modern */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-slate-100 px-4 py-3.5 sm:px-5">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <h2 id="prediksi-persaingan-heading" className="text-[15px] font-bold tracking-[-0.02em] text-ink">
             Analisis Persaingan &amp; Data Pelamar
           </h2>
-          <span className={`text-[12.5px] font-bold ${z.text}`}>{z.label}</span>
+          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${z.pill}`}>
+            {z.label}
+          </span>
         </div>
-        <span className="text-[11.5px] text-muted tabular-nums">
+        <span className="text-[11.5px] font-medium text-slate-500 tabular-nums">
           Data BKN · {data.updatedLabel}
         </span>
       </div>
 
-      {/* Isi Kartu Putih (Selaras dengan Panel lain) */}
-      <div className="overflow-hidden rounded-2xl bg-white">
+      {/* Isi Kartu */}
+      <div>
         {/* 3 Tab Ringkas — Mobile Scrollable Tanpa Scrollbar Kasar */}
         <div
           role="tablist"

@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import type { AdminProduct } from "@/lib/tryout/bank";
 import type { SandboxOrder } from "@/lib/tryout/runtime";
+import type { UpgradePricing } from "@/lib/tryout/upgrade";
 import type {
   BorderPayPaymentResult,
   CheckoutPaymentOption,
@@ -45,6 +46,7 @@ export function SandboxCheckoutClient({
   initialOrder = null,
   initialOrderCode = null,
   defaultUser,
+  upgradePricing = null,
 }: {
   product: AdminProduct;
   methods: CheckoutPaymentOption[];
@@ -52,6 +54,7 @@ export function SandboxCheckoutClient({
   initialOrder?: SandboxOrder | null;
   initialOrderCode?: string | null;
   defaultUser: { name: string; email: string; avatarUrl?: string | null } | null;
+  upgradePricing?: UpgradePricing | null;
 }) {
   const router = useRouter();
   const isBorderPay = paymentProvider === "borderpay";
@@ -101,7 +104,8 @@ export function SandboxCheckoutClient({
 
   const buyerName = defaultUser?.name ?? "Peserta Portal CPNS";
   const buyerEmail = defaultUser?.email ?? "peserta@portalcpns.com";
-  const effectivePrice = appliedVoucher ? appliedVoucher.finalIdr : product.priceIdr;
+  const baseCheckoutPrice = upgradePricing?.isUpgrade ? upgradePricing.finalPriceIdr : product.priceIdr;
+  const effectivePrice = appliedVoucher ? appliedVoucher.finalIdr : baseCheckoutPrice;
 
   const switchTab = (next: MethodTab) => {
     setActiveTab(next);
@@ -233,7 +237,7 @@ export function SandboxCheckoutClient({
       const res = await fetch("/api/checkout/voucher", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: voucherInput.trim(), amountIdr: product.priceIdr }),
+        body: JSON.stringify({ code: voucherInput.trim(), amountIdr: baseCheckoutPrice }),
       });
       const d = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -354,7 +358,16 @@ export function SandboxCheckoutClient({
 
           {/* Hero Harga ala Stripe / ChatGPT Checkout */}
           <div className="mt-5 sm:mt-10">
-            <p className="text-[12.5px] font-medium text-slate-500 sm:text-[13px]">Berlangganan {product.name}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-[12.5px] font-medium text-slate-500 sm:text-[13px]">
+                {upgradePricing?.isUpgrade ? `Upgrade ke ${product.name}` : `Berlangganan ${product.name}`}
+              </p>
+              {upgradePricing?.isUpgrade && (
+                <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.04em] text-emerald-700 ring-1 ring-emerald-200/80">
+                  Harga Upgrade Spesial
+                </span>
+              )}
+            </div>
             <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 sm:mt-2">
               <span className="text-[32px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[40px]">
                 Rp{num(effectivePrice)}
@@ -363,10 +376,19 @@ export function SandboxCheckoutClient({
                 sekali bayar · {product.durationDays} hari
               </span>
             </div>
-            {product.strikePriceIdr && product.strikePriceIdr > product.priceIdr && !appliedVoucher && (
-              <p className="mt-1.5 text-[12px] text-slate-400 tabular-nums">
-                Harga normal <span className="line-through">Rp{num(product.strikePriceIdr)}</span>
+            {upgradePricing?.isUpgrade ? (
+              <p className="mt-1.5 text-[12px] text-emerald-700 tabular-nums">
+                Harga normal <span className="line-through text-slate-400">Rp{num(product.priceIdr)}</span> · Potongan{" "}
+                <strong>Rp{num(upgradePricing.creditIdr)}</strong> dari {upgradePricing.fromTierName} aktifmu
               </p>
+            ) : (
+              product.strikePriceIdr &&
+              product.strikePriceIdr > product.priceIdr &&
+              !appliedVoucher && (
+                <p className="mt-1.5 text-[12px] text-slate-400 tabular-nums">
+                  Harga normal <span className="line-through">Rp{num(product.strikePriceIdr)}</span>
+                </p>
+              )
             )}
           </div>
 
@@ -392,6 +414,13 @@ export function SandboxCheckoutClient({
               <span>Subtotal</span>
               <span className="font-medium tabular-nums text-ink">Rp{num(product.priceIdr)}</span>
             </div>
+
+            {upgradePricing?.isUpgrade && (
+              <div className="flex items-center justify-between text-emerald-700">
+                <span>Potongan Upgrade ({upgradePricing.fromTierName})</span>
+                <span className="font-semibold tabular-nums">-Rp{num(upgradePricing.creditIdr)}</span>
+              </div>
+            )}
 
             {!order && (
               <div>

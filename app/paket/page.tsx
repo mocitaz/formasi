@@ -3,10 +3,12 @@ import Link from "next/link";
 import { ArrowRight, Check, Lock, ShieldCheck, Zap } from "lucide-react";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { PaymentBrandLogo } from "@/components/PaymentLogos";
+import { getCurrentUser } from "@/lib/auth/session";
 import { num } from "@/lib/format";
 import { SEO_LABEL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages } from "@/lib/tryout/taxonomy";
+import { computeUpgradePricing } from "@/lib/tryout/upgrade";
 
 export const dynamic = "force-dynamic";
 
@@ -97,7 +99,7 @@ function buildPaketFaqs(counts: {
 }
 
 export default async function PaketPage() {
-  const store = await readBankStore();
+  const [store, user] = await Promise.all([readBankStore(), getCurrentUser()]);
   const livePackages = publicPackages(store);
   const skdPkgs = livePackages.filter((p) => p.examType === "SKD");
   const skbPkgs = livePackages.filter((p) => p.examType === "SKB");
@@ -183,12 +185,15 @@ export default async function PaketPage() {
 
             {/* Paket Berbayar */}
             {activeProducts.map((p) => {
-              const highlight = p.tier === "SKD_INTENSIF";
+              const upgrade = computeUpgradePricing(user?.activeTier, p, store.products);
+              const highlight = upgrade.isUpgrade ? p.tier === "SKD_INTENSIF" || user?.activeTier === "SKD_INTENSIF" : p.tier === "SKD_INTENSIF";
               const features = tierFeatures[p.tier] ?? [p.description];
               const subtitle = TIER_SUBTITLE[p.tier] ?? p.description;
+              const displayPrice = upgrade.isUpgrade ? upgrade.finalPriceIdr : p.priceIdr;
+              const strikePrice = upgrade.isUpgrade ? p.priceIdr : p.strikePriceIdr;
               const savePct =
-                p.strikePriceIdr && p.strikePriceIdr > p.priceIdr
-                  ? Math.round(((p.strikePriceIdr - p.priceIdr) / p.strikePriceIdr) * 100)
+                strikePrice && strikePrice > displayPrice
+                  ? Math.round(((strikePrice - displayPrice) / strikePrice) * 100)
                   : 0;
 
               return (
@@ -205,7 +210,15 @@ export default async function PaketPage() {
                       <h2 className="text-[16px] font-bold tracking-[-0.02em] text-ink">
                         {p.name}
                       </h2>
-                      {highlight ? (
+                      {upgrade.isUpgrade ? (
+                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.04em] text-emerald-700 ring-1 ring-emerald-200/80">
+                          Harga Upgrade Spesial
+                        </span>
+                      ) : upgrade.isCurrentTier ? (
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.04em] text-ink">
+                          Paket Aktif
+                        </span>
+                      ) : highlight ? (
                         <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#DC2626]">
                           Populer
                         </span>
@@ -222,16 +235,23 @@ export default async function PaketPage() {
                     <div className="mt-4 sm:mt-5">
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-[28px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[34px]">
-                          Rp{num(p.priceIdr)}
+                          Rp{num(displayPrice)}
                         </span>
                         <span className="text-[12px] font-medium text-slate-400">
                           / {p.durationDays} hr
                         </span>
                       </div>
                       <p className="mt-1.5 text-[11.5px] text-slate-500 tabular-nums">
-                        {p.strikePriceIdr && p.strikePriceIdr > p.priceIdr ? (
+                        {upgrade.isUpgrade ? (
                           <>
-                            <span className="line-through text-slate-400">Rp{num(p.strikePriceIdr)}</span>
+                            <span className="line-through text-slate-400">Rp{num(p.priceIdr)}</span>
+                            <span className="ml-1.5 font-semibold text-emerald-700">
+                              Potongan Rp{num(upgrade.creditIdr)} ({upgrade.fromTierName})
+                            </span>
+                          </>
+                        ) : strikePrice && strikePrice > displayPrice ? (
+                          <>
+                            <span className="line-through text-slate-400">Rp{num(strikePrice)}</span>
                             {savePct > 0 && (
                               <span className="ml-1.5 font-semibold text-emerald-700">
                                 Hemat {savePct}%
@@ -244,16 +264,26 @@ export default async function PaketPage() {
                       </p>
                     </div>
 
-                    <Link
-                      href={`/checkout/${p.slug}`}
-                      className={`mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition-colors ${
-                        highlight
-                          ? "bg-[#DC2626] text-white shadow-[0_12px_28px_-14px_rgba(220,38,38,0.65)] hover:bg-[#B91C1C]"
-                          : "bg-ink text-white hover:bg-ink/85"
-                      }`}
-                    >
-                      Pilih Paket <ArrowRight aria-hidden className="size-3.5" />
-                    </Link>
+                    {upgrade.isCurrentOrLower ? (
+                      <Link
+                        href="/dashboard"
+                        className="mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                      >
+                        {upgrade.isCurrentTier ? "Paket Aktifmu · Ke Dashboard" : "Sudah Termasuk di Paketmu"}
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/checkout/${p.slug}`}
+                        className={`mt-5 inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition-colors ${
+                          highlight || upgrade.isUpgrade
+                            ? "bg-[#DC2626] text-white shadow-[0_12px_28px_-14px_rgba(220,38,38,0.65)] hover:bg-[#B91C1C]"
+                            : "bg-ink text-white hover:bg-ink/85"
+                        }`}
+                      >
+                        {upgrade.isUpgrade ? "Upgrade Sekarang" : "Pilih Paket"}{" "}
+                        <ArrowRight aria-hidden className="size-3.5" />
+                      </Link>
+                    )}
                   </div>
 
                   <div

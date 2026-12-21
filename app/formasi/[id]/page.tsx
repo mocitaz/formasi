@@ -4,27 +4,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { FormasiAuthModal } from "@/components/FormasiAuthModal";
-import { FormasiCard } from "@/components/FormasiCard";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { AlertTriangle, ArrowUpRight, Calendar, ChevronDown, ChevronRight, FileText, GraduationCap, Layers, MapPin, Scale, Wallet } from "lucide-react";
-import { Panel } from "@/components/Panel";
+import { AlertTriangle, Briefcase, Calendar, ChevronDown, FileCheck2, GraduationCap, Layers, MapPin, Wallet } from "lucide-react";
 import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
-import { CekSiapDaftar } from "@/components/CekSiapDaftar";
 import { PrediksiPersainganPanel } from "@/components/PrediksiPersainganPanel";
 import { getPrediksiFormasi } from "@/lib/prediksi-formasi";
-import { syaratFormasi } from "@/lib/kesiapan";
 import { FormasiActions } from "@/components/FormasiActions";
 import { FormasiBackButton } from "@/components/FormasiBackButton";
 import { ProdiFilterList } from "@/components/ProdiFilterList";
 import { TargetFormasiButton } from "@/components/TargetFormasiButton";
-import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
-import { lokasiLabel, toCard } from "@/lib/card";
+import { lokasiLabel } from "@/lib/card";
 import { getDataset } from "@/lib/data";
-import { gajiRange, jenjangLabel, num, tanggal, usiaRange } from "@/lib/format";
+import { gajiRange, jenjangLabel, num, usiaRange } from "@/lib/format";
 import { PENDAFTARAN_WINDOW } from "@/lib/jadwal";
-import { getInstansiLink } from "@/lib/instansi-links";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { cleanDocText, extractAngkaSyarat, extractSyaratKritis, formatIpk, formatTinggiDetail } from "@/lib/syarat";
 import type { Formasi } from "@/lib/types";
@@ -164,13 +158,6 @@ export default async function FormasiPage({ params }: Props) {
     );
   }
 
-  const prodiSlugs = new Set(f.prodi.map((p) => p.slug));
-  const sameJabatan = ds.list.filter((x) => x.id !== f.id && x.jabatan.slug === f.jabatan.slug).slice(0, 4);
-  const sameInstansiProdi = prodiSlugs.size
-    ? ds.list
-        .filter((x) => x.id !== f.id && x.instansi.slug === f.instansi.slug && x.jabatan.slug !== f.jabatan.slug && x.prodi.some((p) => prodiSlugs.has(p.slug)))
-        .slice(0, 4)
-    : [];
   const wajib = f.persyaratan.filter((p) => p.wajib);
   const opsional = f.persyaratan.filter((p) => !p.wajib);
 
@@ -220,11 +207,8 @@ export default async function FormasiPage({ params }: Props) {
     },
   ];
 
-  const link = getInstansiLink(f.instansi.nama);
-  const hasEdaran = INSTANSI_EDARAN_LIST.some((e) => e.slug === f.instansi.slug);
   const tags = extractSyaratKritis(docs);
   const ramah = f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS";
-  const similarList = [...sameJabatan, ...sameInstansiProdi].slice(0, 6);
   const prediksi = getPrediksiFormasi(ds, f);
 
   return (
@@ -278,7 +262,7 @@ export default async function FormasiPage({ params }: Props) {
                   >
                     {f.instansi.nama}
                   </Link>
-                  <h1 className="mt-0.5 text-[19px] font-bold leading-[1.2] tracking-[-0.025em] text-ink sm:text-[27px] sm:leading-[1.18] sm:tracking-[-0.03em]">
+                  <h1 className="mt-0.5 text-[17px] font-bold leading-[1.24] tracking-[-0.02em] text-ink sm:text-[21px] sm:leading-[1.22] sm:tracking-[-0.025em]">
                     {prettyJabatan(f.jabatan.nama)}
                   </h1>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
@@ -315,7 +299,7 @@ export default async function FormasiPage({ params }: Props) {
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-[10.5px]">
                     Kuota
                   </span>
-                  <span className="font-mono text-[26px] font-bold leading-none tracking-[-0.035em] text-[#DC2626] tabular-nums sm:text-[32px]">
+                  <span className="font-mono text-[21px] font-bold leading-none tracking-[-0.03em] text-[#DC2626] tabular-nums sm:text-[24px]">
                     {num(f.jumlah)}
                   </span>
                   <span className="text-[12.5px] font-medium text-slate-600 sm:text-[13px]">formasi</span>
@@ -331,17 +315,17 @@ export default async function FormasiPage({ params }: Props) {
             </div>
 
             {/* Baris 3: 4 Kolom Fakta (2 Kolom Kompak di Mobile, 4 Kolom di Desktop) */}
-            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3.5 border-t border-slate-300/60 pt-4 sm:mt-5 sm:gap-4 sm:pt-4.5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-300/60">
+            <dl className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-slate-300/60 pt-3.5 sm:mt-5 sm:gap-4 sm:pt-4.5 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-slate-300/60">
               {facts.map((x, idx) => (
                 <div
                   key={x.label}
                   className={`min-w-0 ${idx === 0 ? "col-span-2 sm:col-span-1 lg:pr-5" : idx === facts.length - 1 ? "col-span-2 sm:col-span-1 lg:pl-5" : "lg:px-5"}`}
                 >
-                  <dt className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
+                  <dt className="flex items-center gap-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-muted sm:text-[10px]">
                     {x.icon}
                     <span>{x.label}</span>
                   </dt>
-                  <dd className="mt-1 text-[13px] font-semibold leading-snug text-ink sm:mt-1.5 sm:text-[13.5px]">{x.value}</dd>
+                  <dd className="mt-0.5 text-[12.5px] font-semibold leading-snug text-ink sm:mt-1.5 sm:text-[13.5px]">{x.value}</dd>
                 </div>
               ))}
             </dl>
@@ -349,21 +333,38 @@ export default async function FormasiPage({ params }: Props) {
         </header>
       </div>
 
-      <div className="container-page pt-4 sm:pt-7">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]">
-          <div className="min-w-0 space-y-4">
-            <PrediksiPersainganPanel data={prediksi} />
-            <Panel title="Kualifikasi pendidikan" aside={prodiShown.length ? `${prodiShown.length} prodi` : undefined}>
-              {f.terbukaSemuaJurusan.length > 0 && (
-                <p className="flex items-center gap-2 border-b border-[#F0F0F3] bg-red-50/60 px-4 py-2.5 text-[12.5px] font-semibold text-[#B91C1C] sm:px-5">
-                  <Layers aria-hidden className="size-4" />
-                  Terbuka untuk semua jurusan {f.terbukaSemuaJurusan.map(jenjangLabel).join(", ")}
-                </p>
+      <div className="container-page space-y-4 pt-4 sm:space-y-5 sm:pt-5">
+        {/* 1. Analisis Persaingan & Data Pelamar — Full Width */}
+        <PrediksiPersainganPanel data={prediksi} />
+
+        {/* 2. Kualifikasi Pendidikan & Dokumen Persyaratan — 2 Kolom Sama Tinggi, Bersih & Simetris */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {/* Kiri: Kualifikasi Pendidikan */}
+          <section className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3.5 sm:px-5">
+              <h2 className="flex items-center gap-2 text-[14.5px] font-bold tracking-[-0.02em] text-ink">
+                <GraduationCap aria-hidden className="size-4 text-slate-500" />
+                <span>Kualifikasi Pendidikan</span>
+              </h2>
+              {prodiShown.length > 0 && (
+                <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+                  {num(prodiShown.length)} prodi
+                </span>
               )}
+            </div>
+
+            <div className="flex flex-1 flex-col">
+              {f.terbukaSemuaJurusan.length > 0 && (
+                <div className="flex items-center gap-2.5 border-b border-slate-100 bg-teal-50/50 px-4 py-3 text-[13px] font-semibold text-teal-900 sm:px-5">
+                  <Layers aria-hidden className="size-4 shrink-0 text-[#0D9488]" />
+                  <span>Terbuka untuk semua jurusan {f.terbukaSemuaJurusan.map(jenjangLabel).join(", ")}</span>
+                </div>
+              )}
+
               {f.mapel ? (
                 <p className="px-4 py-4 text-[13.5px] text-ink sm:px-5">
                   Mapel <strong className="font-semibold">{titleCase(f.mapel)}</strong>
-                  <span className="block text-[12.5px] text-muted">Kualifikasi pendidikan lihat pengumuman resmi.</span>
+                  <span className="mt-0.5 block text-[12px] text-slate-500">Kualifikasi pendidikan lihat pengumuman resmi.</span>
                 </p>
               ) : (
                 prodiShown.length > 0 && (
@@ -376,18 +377,34 @@ export default async function FormasiPage({ params }: Props) {
                   />
                 )
               )}
+
               {f.pendidikanRaw && (
-                <details className="group/raw border-t border-[#F0F0F3]">
-                  <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-[12px] font-medium text-muted hover:text-ink sm:px-5">
-                    Teks asli SSCASN
+                <details className="group/raw mt-auto border-t border-slate-100">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-[12px] font-medium text-slate-500 transition-colors hover:bg-[#FAFAFB] hover:text-ink sm:px-5">
+                    <span>Teks asli kualifikasi SSCASN</span>
                     <ChevronDown aria-hidden className="size-3.5 transition-transform group-open/raw:rotate-180" />
                   </summary>
-                  <p className="mx-4 mb-4 rounded-xl bg-[#F5F5F7] p-3 font-mono text-[12px] leading-relaxed text-ink sm:mx-5">{f.pendidikanRaw}</p>
+                  <p className="mx-4 mb-3.5 rounded-xl bg-[#F8FAFC] p-3 text-[12px] leading-relaxed text-slate-700 sm:mx-5">
+                    {f.pendidikanRaw}
+                  </p>
                 </details>
               )}
-            </Panel>
+            </div>
+          </section>
 
-            <Panel title="Dokumen persyaratan" aside={`${wajib.length} wajib${opsional.length ? ` · ${opsional.length} opsional` : ""}`}>
+          {/* Kanan: Dokumen Persyaratan */}
+          <section className="flex flex-col overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-4 py-3.5 sm:px-5">
+              <h2 className="flex items-center gap-2 text-[14.5px] font-bold tracking-[-0.02em] text-ink">
+                <FileCheck2 aria-hidden className="size-4 text-slate-500" />
+                <span>Dokumen Persyaratan</span>
+              </h2>
+              <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+                {wajib.length} wajib{opsional.length ? ` · ${opsional.length} opsional` : ""}
+              </span>
+            </div>
+
+            <div className="flex-1">
               {(tags.length > 0 || angkaSyarat.ipkMin !== null || tinggiDetail) && (
                 <div className="flex flex-wrap items-center gap-1.5 border-b border-[#F0F0F3] px-4 py-3 sm:px-5" aria-label="Ringkasan syarat kritis">
                   <AlertTriangle aria-hidden className="size-3.5 text-amber-600" />
@@ -410,7 +427,7 @@ export default async function FormasiPage({ params }: Props) {
               )}
               {scopedDocs.length > 0 ? (
                 <div>
-                  <div className="flex items-center justify-between border-b border-red-100 bg-red-50/60 px-4 py-2 text-[11.5px] font-semibold text-[#B91C1C] sm:px-5">
+                  <div className="flex items-center justify-between border-b border-amber-100 bg-amber-50/60 px-4 py-2 text-[11.5px] font-semibold text-amber-900 sm:px-5">
                     <span>Syarat khusus jabatan / lokasi ini</span>
                     <span className="tabular-nums">{scopedDocs.length} dokumen</span>
                   </div>
@@ -418,25 +435,25 @@ export default async function FormasiPage({ params }: Props) {
                     {scopedDocs.map((p, i) => {
                       const text = cleanDocText(p.nama);
                       return (
-                        <li key={`s-${i}`} className="border-b border-[#F5F5F7] bg-red-50/20 last:border-b-0">
+                        <li key={`s-${i}`} className="border-b border-[#F5F5F7] bg-amber-50/15 last:border-b-0">
                           <details className="group/doc">
-                            <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-[13px] transition-colors hover:bg-red-50/40 sm:px-5">
+                            <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
                               <span
-                                className={`mt-px inline-flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                                className={`mt-px inline-flex size-[21px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-slate-800 text-white" : "bg-[#F5F5F7] text-muted"}`}
                               >
                                 {i + 1}
                               </span>
                               <span className="min-w-0 flex-1 text-ink">
                                 <span className="line-clamp-2 font-medium sm:line-clamp-1 group-open/doc:line-clamp-none group-open/doc:leading-relaxed">{text}</span>
                                 <span className="mt-1 flex flex-wrap items-center gap-1.5">
-                                  <span className="rounded bg-red-100/80 px-1.5 py-0.5 text-[10.5px] font-semibold text-[#B91C1C]">
+                                  <span className="rounded bg-amber-100/80 px-1.5 py-0.5 text-[10.5px] font-semibold text-amber-900">
                                     {p.scope === "lokasi" ? "Khusus lokasi ini" : "Khusus jabatan ini"}
                                   </span>
                                   {p.khusus && <span className="text-[11.5px] text-muted">Formasi {titleCase(p.khusus)}</span>}
                                 </span>
                               </span>
                               <span className="flex shrink-0 items-center gap-1.5 pt-px">
-                                <span className={`text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                                <span className={`text-[10.5px] font-semibold uppercase tracking-[0.04em] ${p.wajib ? "text-slate-700" : "text-muted"}`}>
                                   {p.wajib ? "Wajib" : "Opsional"}
                                 </span>
                                 <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
@@ -459,9 +476,9 @@ export default async function FormasiPage({ params }: Props) {
                           return (
                             <li key={`g-${i}`} className="border-b border-[#F5F5F7] last:border-b-0">
                               <details className="group/doc">
-                                <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
+                                <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
                                   <span
-                                    className={`mt-px inline-flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-ink text-white" : "bg-[#F5F5F7] text-muted"}`}
+                                    className={`mt-px inline-flex size-[21px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-slate-800 text-white" : "bg-[#F5F5F7] text-muted"}`}
                                   >
                                     {scopedDocs.length + i + 1}
                                   </span>
@@ -470,7 +487,7 @@ export default async function FormasiPage({ params }: Props) {
                                     {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
                                   </span>
                                   <span className="flex shrink-0 items-center gap-1.5 pt-px">
-                                    <span className={`text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                                    <span className={`text-[10.5px] font-semibold uppercase tracking-[0.04em] ${p.wajib ? "text-slate-700" : "text-muted"}`}>
                                       {p.wajib ? "Wajib" : "Opsional"}
                                     </span>
                                     <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
@@ -491,9 +508,9 @@ export default async function FormasiPage({ params }: Props) {
                     return (
                       <li key={i} className="border-b border-[#F5F5F7] last:border-b-0">
                         <details className="group/doc">
-                          <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
+                          <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-2.5 text-[13px] transition-colors hover:bg-[#FAFAFB] sm:px-5">
                             <span
-                              className={`mt-px inline-flex size-[22px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                              className={`mt-px inline-flex size-[21px] shrink-0 items-center justify-center rounded-full text-[10.5px] font-semibold tabular-nums ${p.wajib ? "bg-slate-800 text-white" : "bg-[#F5F5F7] text-muted"}`}
                             >
                               {i + 1}
                             </span>
@@ -502,7 +519,7 @@ export default async function FormasiPage({ params }: Props) {
                               {p.khusus && <span className="mt-1 hidden text-[12px] text-muted group-open/doc:block">Khusus formasi {titleCase(p.khusus)}</span>}
                             </span>
                             <span className="flex shrink-0 items-center gap-1.5 pt-px">
-                              <span className={`text-[11px] font-semibold uppercase tracking-[0.06em] ${p.wajib ? "text-[#DC2626]" : "text-muted"}`}>
+                              <span className={`text-[10.5px] font-semibold uppercase tracking-[0.04em] ${p.wajib ? "text-slate-700" : "text-muted"}`}>
                                 {p.wajib ? "Wajib" : "Opsional"}
                               </span>
                               <ChevronDown aria-hidden className="size-3.5 text-slate-400 transition-transform group-open/doc:rotate-180 group-open/doc:text-ink" />
@@ -515,137 +532,42 @@ export default async function FormasiPage({ params }: Props) {
                   {!docs.length && <li className="px-5 py-4 text-[13px] text-muted">Tidak dicantumkan.</li>}
                 </ol>
               )}
-            </Panel>
-
-            {f.jobdesc && (
-              <Panel title="Uraian tugas">
-                <div className="px-4 py-4 text-[13.5px] leading-relaxed text-ink sm:px-5">
-                  {f.jobdesc.length <= JOBDESC_MAX ? (
-                    <p className="max-w-2xl">{f.jobdesc}</p>
-                  ) : (
-                    <details className="group/jd max-w-2xl">
-                      <summary className="cursor-pointer list-none group-open/jd:hidden">
-                        {f.jobdesc.slice(0, JOBDESC_MAX).replace(/\s+\S*$/, "")}… <span className="font-medium text-[#DC2626] hover:underline">Baca selengkapnya</span>
-                      </summary>
-                      <p>{f.jobdesc}</p>
-                    </details>
-                  )}
-                </div>
-              </Panel>
-            )}
-          </div>
-
-          <aside className="min-w-0">
-            <div className="space-y-4 lg:sticky lg:top-20">
-              <Panel title="Detail & verifikasi">
-                <dl>
-                  {(
-                    [
-                      ...(angkaSyarat.ipkMin !== null ? ([["IPK minimal", <span key="ipk" className="font-semibold text-indigo-700 tabular-nums">≥ {formatIpk(angkaSyarat.ipkMin)}</span>]] as [string, React.ReactNode][]) : []),
-                      ...(tinggiDetail ? ([["Tinggi badan", <span key="tb" className="font-semibold text-amber-800 tabular-nums">{tinggiDetail}</span>]] as [string, React.ReactNode][]) : []),
-                      ["Butuh STR", f.butuhStr ? <span className="text-amber-700">Ya, wajib STR</span> : "Tidak dicantumkan"],
-                      ["Ramah disabilitas", ramah ? <span className="text-emerald-700">Ya</span> : f.disabilitas === false ? "Tidak" : "Tidak dicantumkan"],
-                      ["Pertama terlihat", tanggal(f.firstSeen)],
-                      ["Riwayat kuota", f.riwayatKuota.length ? f.riwayatKuota.map((r) => `${num(r.from)} → ${num(r.to)} (${tanggal(r.at)})`).join(", ") : "Belum berubah"],
-                      [
-                        "Lokasi di SSCASN",
-                        f.lokasi.tipe === "unit" ? (
-                          <>
-                            {f.lokasi.nama}
-                            <span className="mt-1 block text-[11.5px] font-normal text-muted">Kode unit kerja dari SSCASN. Lokasi penempatan lihat pengumuman resmi instansi.</span>
-                          </>
-                        ) : (
-                          f.lokasi.nama
-                        ),
-                      ],
-                    ] as [string, React.ReactNode][]
-                  ).map(([k, v]) => (
-                    <div key={k} className="border-b border-[#F5F5F7] px-4 py-3 last:border-b-0">
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{k}</dt>
-                      <dd className="mt-1 text-[13px] font-medium text-ink">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </Panel>
-
-              {Date.now() <= PENDAFTARAN_WINDOW.end.getTime() && (
-                <CekSiapDaftar
-                  formasiId={f.id}
-                  syarat={syaratFormasi(f)}
-                  dokumen={wajib.filter((p) => !p.khusus || p.khusus === f.jenisFormasi).map((p) => cleanDocText(p.nama))}
-                  linkInstansi={hasEdaran ? `/informasi?instansi=${f.instansi.slug}` : "/informasi"}
-                />
-              )}
-
-              <div className="space-y-2 rounded-[24px] bg-[#F5F5F7] p-3">
-                {hasEdaran && (
-                  <Link
-                    href={`/informasi?instansi=${f.instansi.slug}`}
-                    className="no-print group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-[13px] font-semibold text-[#DC2626] transition-colors hover:bg-red-50/40"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <FileText aria-hidden className="size-4 shrink-0" />
-                      <span className="truncate">Rangkuman &amp; PDF Edaran</span>
-                    </span>
-                    <ChevronRight aria-hidden className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                )}
-                {link && (
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="no-print group flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 text-[13px] font-medium text-ink transition-colors hover:text-[#DC2626]"
-                  >
-                    <span className="truncate">{link.label}</span>
-                    <ArrowUpRight aria-hidden className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                )}
-                <p className="px-2 pt-1 text-[12px] leading-relaxed text-muted">
-                  Data:{" "}
-                  <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="underline underline-offset-2 hover:text-ink" rel="noopener">
-                    SSCASN BKN
-                  </a>
-                  . Selalu cek ulang di situs resmi sebelum mendaftar.
-                </p>
-              </div>
             </div>
-          </aside>
+          </section>
         </div>
 
-        {similarList.length > 0 && (
-          <Panel
-            className="mt-4"
-            title="Formasi serupa"
-            aside={
-              <Link href={`/jabatan/${f.jabatan.slug}`} className="font-medium text-[#DC2626] hover:underline">
-                Semua formasi jabatan ini
-              </Link>
-            }
-          >
-            <div className="grid grid-cols-1 divide-y divide-[#F0F0F3] md:grid-cols-2 md:divide-y-0">
-              {similarList.map((x) => (
-                <div
-                  key={x.id}
-                  className="flex flex-col justify-between border-[#F0F0F3] md:border-b md:odd:border-r"
-                >
-                  <FormasiCard inset f={toCard(x)} highlight={[...prodiSlugs]} />
-                  <div className="flex items-center justify-end border-t border-[#F5F5F7] bg-[#FAFAFB]/70 px-4 py-2 sm:px-5">
-                    <Link
-                      href={`/dashboard?tab=bandingkan&ids=${encodeURIComponent(`${f.id},${x.id}`)}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1 text-[11.5px] font-semibold text-ink transition-colors hover:border-[#DC2626]/40 hover:bg-[#FEF2F2]/60 hover:text-[#DC2626]"
-                    >
-                      <Scale aria-hidden className="size-3 text-[#DC2626]" />
-                      <span>Bandingkan dengan ini</span>
-                    </Link>
-                  </div>
-                </div>
-              ))}
+        {/* 3. Uraian Tugas — Kartu Penuh Ringkas & Rapi */}
+        {f.jobdesc && (
+          <section className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
+            <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3 sm:px-5">
+              <Briefcase aria-hidden className="size-4 text-slate-500" />
+              <h2 className="text-[14.5px] font-bold tracking-[-0.02em] text-ink">Uraian Tugas</h2>
             </div>
-          </Panel>
+            <div className="px-4 py-3.5 text-[13.5px] leading-relaxed text-slate-700 sm:px-5">
+              {f.jobdesc.length <= JOBDESC_MAX ? (
+                <p>{f.jobdesc}</p>
+              ) : (
+                <details className="group/jd">
+                  <summary className="cursor-pointer list-none group-open/jd:hidden">
+                    {f.jobdesc.slice(0, JOBDESC_MAX).replace(/\s+\S*$/, "")}…{" "}
+                    <span className="font-semibold text-ink underline underline-offset-2">Baca selengkapnya</span>
+                  </summary>
+                  <p>{f.jobdesc}</p>
+                </details>
+              )}
+            </div>
+          </section>
         )}
 
-        <div className="mt-12">
+        <p className="text-[12px] text-slate-500">
+          Sumber data:{" "}
+          <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="font-medium text-slate-700 underline underline-offset-2 hover:text-ink" rel="noopener">
+            SSCASN BKN
+          </a>
+          . Selalu verifikasi ulang di portal resmi sebelum mendaftar.
+        </p>
+
+        <div className="pt-4">
           <PageFaq
             title={`Pertanyaan seputar ${prettyJabatan(f.jabatan.nama)}`}
             items={[

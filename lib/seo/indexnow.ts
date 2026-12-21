@@ -19,7 +19,6 @@ export function getDefaultIndexNowPaths(): string[] {
     "/statistik",
     "/paket",
     "/instansi",
-    "/jurusan",
     "/jabatan",
     "/panduan",
     ...PANDUAN_ARTICLES.map((a) => `/panduan/${a.slug}`),

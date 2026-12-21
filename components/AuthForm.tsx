@@ -242,7 +242,7 @@ export function AuthForm({
           <div className="mt-6">
             {googleEnabled ? (
               <a
-                href="/api/auth/google"
+                href={sp.get("next") ? `/api/auth/google?next=${encodeURIComponent(nextPath)}` : "/api/auth/google"}
                 className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[14px] font-semibold text-ink shadow-[0_2px_10px_-4px_rgba(15,23,42,0.12)] transition-all hover:border-slate-300 hover:bg-slate-50/80 active:scale-[0.99]"
               >
                 <GoogleIcon />

@@ -35,6 +35,7 @@ import {
 import type { SessionUser } from "@/lib/auth/session";
 import type { AttemptRecord, DashboardAnnouncement, SandboxOrder } from "@/lib/tryout/runtime";
 import type { SeatStanding } from "@/lib/tryout/seat";
+import { computeDailyStreak } from "@/lib/tryout/streak";
 import type { DailyStreakData } from "./InteractiveDrill";
 import { BandingkanPage } from "./BandingkanPage";
 import { DashboardProfileHub } from "./DashboardProfileHub";
@@ -223,29 +224,18 @@ export function DashboardWorkspace({
   const [heroSearch, setHeroSearch] = useState("");
   const [selectedTrendIdx, setSelectedTrendIdx] = useState<number | null>(null);
 
-  // Streak state (terisolasi per akun)
-  const [streak, setStreak] = useState<DailyStreakData>({
-    lastDate: "",
-    streakDays: 0,
-    todayAnswered: 0,
-    dailyGoal: 10,
-  });
+  // Streak state (dihitung dari riwayat Tryout CAT nyata + fallback localStorage per akun)
+  const [streak, setStreak] = useState<DailyStreakData>(() => computeDailyStreak(userAttempts));
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(`${STREAK_KEY_PREFIX}:${emailLower}`);
-      if (raw) {
-        const parsed = JSON.parse(raw) as DailyStreakData;
-        const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
-        setStreak({
-          ...parsed,
-          todayAnswered: parsed.lastDate === today ? parsed.todayAnswered : 0,
-        });
-      }
+      const parsed = raw ? (JSON.parse(raw) as DailyStreakData) : null;
+      setStreak(computeDailyStreak(userAttempts, parsed));
     } catch {
-      /* abaikan */
+      setStreak(computeDailyStreak(userAttempts));
     }
-  }, [emailLower]);
+  }, [emailLower, userAttempts]);
 
   // Filter Tryout, Riwayat & Transaksi
   const [pkgFilter, setPkgFilter] = useState<"ALL" | "SKD" | "SKB" | "UNLOCKED">("ALL");
