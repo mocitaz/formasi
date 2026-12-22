@@ -3,12 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
-  ArrowRight,
   ArrowUpRight,
   CalendarDays,
   Compass,
   Eye,
-  Filter,
   Globe,
   MessageCircle,
   Monitor,
@@ -24,6 +22,7 @@ import {
 } from "lucide-react";
 import type { RecentVisitorEvent, VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num } from "@/lib/format";
+import { ConversionPanel } from "./ConversionPanel";
 import { Figures } from "./Figures";
 import { Button, callApi, Empty, Panel, PanelHeader, Segmented, type Notify } from "./ui";
 
@@ -223,8 +222,8 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
   useEffect(() => {
     if (!liveRefresh) return;
     const id = window.setInterval(() => {
-      void load(data.days, { silent: true, forceRefresh: true });
-    }, 15_000);
+      if (!document.hidden) void load(data.days, { silent: true });
+    }, 60_000);
     return () => window.clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveRefresh, data.days]);
@@ -302,8 +301,6 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
   }, [data.devices, deviceTotal]);
 
   const activeDeviceSeg = donutSegments.find((s) => s.key === hoverDevice) ?? null;
-  const funnelSteps = data.funnel ?? [];
-  const funnelBase = Math.max(1, funnelSteps[0]?.uniqueVisitors ?? 0);
 
   return (
     <div className="space-y-4">
@@ -385,82 +382,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
         <DailyChart data={data} metric={metric} mode={range === "24h" ? "hourly" : "daily"} />
       </Panel>
 
-      {/* Conversion Funnel */}
-      {funnelSteps.length > 0 && (
-        <Panel>
-          <PanelHeader
-            title="Alur Pengunjung (Funnel)"
-            desc={`Perjalanan pengunjung unik ${data.days} hari terakhir dari masuk hingga cek paket`}
-            action={
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F5F7] px-2.5 py-1 text-[11px] font-semibold text-[#475569] tabular-nums">
-                <Filter aria-hidden className="size-3" />
-                {num(data.rangeUnique || funnelBase)} pengunjung unik
-              </span>
-            }
-          />
-          <div className="grid gap-3 px-5 py-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-            {funnelSteps.map((step, idx) => {
-              const ofTotalPct = funnelSteps[0].uniqueVisitors > 0 ? Math.round((step.uniqueVisitors / funnelBase) * 100) : 0;
-              const prevStep = idx > 0 ? funnelSteps[idx - 1] : null;
-              const stepConvPct =
-                prevStep && prevStep.uniqueVisitors > 0
-                  ? Math.min(100, Math.round((step.uniqueVisitors / prevStep.uniqueVisitors) * 100))
-                  : null;
-              const barColor =
-                idx === 0
-                  ? "bg-[#0F172A]"
-                  : idx === 1
-                    ? "bg-[#DC2626]"
-                    : idx === 2
-                      ? "bg-amber-500"
-                      : "bg-emerald-600";
-
-              return (
-                <div
-                  key={step.key}
-                  className="relative flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-[#FAFBFD] p-4"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[#475569]">
-                        <span className="inline-flex size-5 items-center justify-center rounded-md bg-white text-[10.5px] font-bold text-[#0F172A] shadow-xs ring-1 ring-black/[0.06] tabular-nums">
-                          {idx + 1}
-                        </span>
-                        {step.label}
-                      </span>
-                      <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-[#0F172A] ring-1 ring-black/[0.06] tabular-nums">
-                        {ofTotalPct}%
-                      </span>
-                    </div>
-
-                    <div className="mt-2.5 flex items-baseline justify-between gap-2">
-                      <p className="text-[20px] leading-none font-semibold tracking-[-0.02em] text-[#0F172A] tabular-nums">
-                        {num(step.uniqueVisitors)}
-                      </p>
-                      {stepConvPct !== null && (
-                        <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#64748B] tabular-nums">
-                          <ArrowRight aria-hidden className="size-3 text-[#94A3B8]" />
-                          {stepConvPct}% dr tahap {idx}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="mt-3">
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/[0.06]">
-                      <div
-                        className={`h-full rounded-full transition-all duration-300 ${barColor}`}
-                        style={{ width: `${Math.max(step.uniqueVisitors > 0 ? 4 : 0, ofTotalPct)}%` }}
-                      />
-                    </div>
-                    <p className="mt-2 text-[11px] leading-snug text-[#64748B]">{step.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Panel>
-      )}
+      <ConversionPanel data={data.conversion} days={data.days} local={data.storageMode === "local"} />
 
       {/* Bottom Bento Row: Top Pages (Group / URL) + Referrers + Device Donut */}
       <div className="grid items-stretch gap-4 xl:grid-cols-[1.4fr_1fr]">
@@ -750,7 +672,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                 }`}
               >
                 <Radio aria-hidden className={`size-3.5 ${liveRefresh ? "animate-pulse text-emerald-600" : ""}`} />
-                {liveRefresh ? "Live 15 dtk" : "Auto-refresh"}
+                {liveRefresh ? "Live 1 menit" : "Auto-refresh"}
               </button>
               <Button
                 size="sm"

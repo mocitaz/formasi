@@ -6,8 +6,21 @@ import {
   verifyMidtransSignature,
   verifyXenditCallbackToken,
 } from "@/lib/payment/adapter";
-import { findOrderByCode, updateOrderStatus } from "@/lib/tryout/orders";
-import { appendAuditLog } from "@/lib/tryout/runtime";
+import { findOrderByCode } from "@/lib/tryout/orders";
+import { applyGatewayStatus, PaymentMismatch } from "@/lib/payment/reconcile";
+import type { PaymentProviderName } from "@/lib/payment/adapter";
+
+async function confirm(code: string, provider: PaymentProviderName, status: "PAID" | "EXPIRED" | "CANCELLED", amount: number | null, referenceId = code) {
+  const order = await findOrderByCode(code);
+  if (!order) return NextResponse.json({ ok: true, ignored: "order_not_found" });
+  try {
+    await applyGatewayStatus(order, { provider, referenceId, status, amount }, "webhook:" + provider);
+    return NextResponse.json({ ok: true });
+  } catch (e) {
+    if (e instanceof PaymentMismatch) return NextResponse.json({ error: e.message }, { status: 400 });
+    throw e;
+  }
+}
 
 function parseNumericAmount(value: unknown): number | null {
   if (typeof value === "number" && Number.isFinite(value)) return value;
@@ -56,7 +69,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, ignored: "missing_reference_id" });
     }
 
-    let eventName = String(bpEventHeader ?? body.event ?? "").toLowerCase();
+    let verifiedId = referenceId;
+    let eventName = String(body.event ?? bpEventHeader ?? "").toLowerCase();
     let remoteStatus = String(dataObj.status ?? "").toLowerCase();
     let paidAmount = parseNumericAmount(dataObj.order_amount ?? dataObj.amount);
 
@@ -68,40 +82,16 @@ export async function POST(req: Request) {
       }
       remoteStatus = verified.status;
       eventName = "";
-      if (verified.amount > 0) paidAmount = verified.amount;
+      paidAmount = verified.amount;
+      verifiedId = verified.referenceId;
     }
 
-    const isPaid = eventName === "payment.paid" || remoteStatus === "paid";
-    const isExpired = eventName === "payment.expired" || remoteStatus === "expired";
-    const isFailed = eventName === "payment.failed" || remoteStatus === "failed";
+    const isPaid = (!remoteStatus && eventName === "payment.paid") || remoteStatus === "paid";
+    const isExpired = (!remoteStatus && eventName === "payment.expired") || remoteStatus === "expired";
+    const isFailed = (!remoteStatus && eventName === "payment.failed") || remoteStatus === "failed";
 
-    const target = await findOrderByCode(referenceId);
-    if (!target) {
-      return NextResponse.json({ ok: true, ignored: "order_not_found" });
-    }
-
-    // Sesuai dokumen BorderPay: jika sempat expired lalu paid, anggap paid sebagai status final
-    if (isPaid) {
-      if (paidAmount !== null && paidAmount < target.amountIdr) {
-        await appendAuditLog(
-          "webhook:borderpay",
-          "PAYMENT_AMOUNT_MISMATCH",
-          target.orderCode,
-          `Paid=${paidAmount} < Expected=${target.amountIdr}`,
-        );
-        return NextResponse.json({ error: "Nominal pembayaran tidak sesuai dengan nilai order." }, { status: 400 });
-      }
-      await updateOrderStatus(target.id, "PAID");
-      await appendAuditLog("webhook:borderpay", "PAYMENT_WEBHOOK", target.orderCode, "Status -> PAID");
-    } else if (isExpired && target.status !== "PAID") {
-      await updateOrderStatus(target.id, "EXPIRED");
-      await appendAuditLog("webhook:borderpay", "PAYMENT_WEBHOOK", target.orderCode, "Status -> EXPIRED");
-    } else if (isFailed && target.status !== "PAID") {
-      await updateOrderStatus(target.id, "CANCELLED");
-      await appendAuditLog("webhook:borderpay", "PAYMENT_WEBHOOK", target.orderCode, "Status -> CANCELLED");
-    }
-
-    return NextResponse.json({ ok: true });
+    const next = isPaid ? "PAID" : isExpired ? "EXPIRED" : isFailed ? "CANCELLED" : null;
+    return next ? confirm(referenceId, "borderpay", next, paidAmount, verifiedId) : NextResponse.json({ ok: true });
   }
 
   // 2. Midtrans Webhook
@@ -124,25 +114,7 @@ export async function POST(req: Request) {
             ? "CANCELLED"
             : null;
 
-    if (nextStatus) {
-      const target = await findOrderByCode(body.order_id);
-      if (target) {
-        if (nextStatus === "PAID") {
-          const gross = parseNumericAmount(body.gross_amount);
-          if (gross !== null && gross < target.amountIdr) {
-            await appendAuditLog(
-              "webhook:midtrans",
-              "PAYMENT_AMOUNT_MISMATCH",
-              target.orderCode,
-              `Gross=${gross} < Expected=${target.amountIdr}`,
-            );
-            return NextResponse.json({ error: "Nominal pembayaran Midtrans tidak sesuai." }, { status: 400 });
-          }
-        }
-        await updateOrderStatus(target.id, nextStatus);
-        await appendAuditLog("webhook:midtrans", "PAYMENT_WEBHOOK", target.orderCode, `Status -> ${nextStatus}`);
-      }
-    }
+    if (nextStatus) return confirm(body.order_id, "midtrans", nextStatus, parseNumericAmount(body.gross_amount));
     return NextResponse.json({ ok: true });
   }
 
@@ -155,25 +127,7 @@ export async function POST(req: Request) {
     const orderCode = String(body.external_id ?? "");
     const xStatus = String(body.status ?? "").toUpperCase();
     const nextStatus = xStatus === "PAID" || xStatus === "SETTLED" ? "PAID" : xStatus === "EXPIRED" ? "EXPIRED" : null;
-    if (nextStatus && orderCode) {
-      const target = await findOrderByCode(orderCode);
-      if (target) {
-        if (nextStatus === "PAID") {
-          const paid = parseNumericAmount(body.paid_amount ?? body.amount);
-          if (paid !== null && paid < target.amountIdr) {
-            await appendAuditLog(
-              "webhook:xendit",
-              "PAYMENT_AMOUNT_MISMATCH",
-              target.orderCode,
-              `Paid=${paid} < Expected=${target.amountIdr}`,
-            );
-            return NextResponse.json({ error: "Nominal pembayaran Xendit tidak sesuai." }, { status: 400 });
-          }
-        }
-        await updateOrderStatus(target.id, nextStatus);
-        await appendAuditLog("webhook:xendit", "PAYMENT_WEBHOOK", target.orderCode, `Status -> ${nextStatus}`);
-      }
-    }
+    if (nextStatus && orderCode) return confirm(orderCode, "xendit", nextStatus, parseNumericAmount(body.paid_amount ?? body.amount));
     return NextResponse.json({ ok: true });
   }
 

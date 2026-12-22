@@ -46,7 +46,7 @@ const ActionSchema = z.union([
 const EDITOR_ACTIONS = ["resolve_report"];
 
 export const GET = staffRoute("ADMIN", async () => {
-  const { vouchers, announcement, auditLogs } = await readRuntimeStore({ attempts: false });
+  const { vouchers, announcement, auditLogs } = await readRuntimeStore({ only: ["vouchers", "announcement", "auditLogs"] });
   return NextResponse.json({ vouchers, announcement, auditLogs });
 });
 
@@ -76,28 +76,28 @@ export const POST = staffRoute("STAFF", async ({ req, staff }) => {
     });
     if (!created) return NextResponse.json({ error: "Kode voucher sudah ada." }, { status: 409 });
     await appendAuditLog(actor, "CREATE_VOUCHER", upper, `Diskon ${d.discountType === "PERCENT" ? `${d.value}%` : `Rp${d.value}`}`);
-    const latest = await readRuntimeStore({ attempts: false });
+    const latest = await readRuntimeStore({ only: ["vouchers", "announcement", "auditLogs"] });
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs }, { status: 201 });
   }
 
   if (d.type === "toggle_voucher") {
     await setVoucherActive(d.id, d.isActive);
     await appendAuditLog(actor, "TOGGLE_VOUCHER", d.id, `Status aktif: ${d.isActive}`);
-    const latest = await readRuntimeStore({ attempts: false });
+    const latest = await readRuntimeStore({ only: ["vouchers", "announcement", "auditLogs"] });
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs });
   }
 
   if (d.type === "delete_voucher") {
     await deleteVoucher(d.id);
     await appendAuditLog(actor, "DELETE_VOUCHER", d.id, "Voucher dihapus oleh admin");
-    const latest = await readRuntimeStore({ attempts: false });
+    const latest = await readRuntimeStore({ only: ["vouchers", "announcement", "auditLogs"] });
     return NextResponse.json({ vouchers: latest.vouchers, auditLogs: latest.auditLogs });
   }
 
   if (d.type === "resolve_report") {
     await resolveQuestionReport(d.id);
     await appendAuditLog(actor, "RESOLVE_REPORT", d.id, "Laporan soal ditandai selesai");
-    const latest = await readRuntimeStore({ attempts: false });
+    const latest = await readRuntimeStore({ only: ["reports"] });
     return NextResponse.json({ reports: staff.role === "ADMIN" ? latest.reports : hideReporter(latest.reports) });
   }
 
@@ -110,6 +110,6 @@ export const POST = staffRoute("STAFF", async ({ req, staff }) => {
     isActive: d.isActive,
   });
   await appendAuditLog(actor, "UPDATE_ANNOUNCEMENT", "dashboard-banner", `${d.title} (${d.isActive ? "AKTIF" : "NONAKTIF"})`);
-  const latest = await readRuntimeStore({ attempts: false });
+  const latest = await readRuntimeStore({ only: ["announcement", "auditLogs"] });
   return NextResponse.json({ announcement: latest.announcement, auditLogs: latest.auditLogs });
 });

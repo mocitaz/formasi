@@ -40,15 +40,17 @@ import { UserAvatar } from "./UserAvatar";
 type MethodTab = "qris" | "va" | "ewallet";
 
 export function SandboxCheckoutClient({
-  product,
+  product: catalogProduct,
+  canReorder = true,
   methods,
   paymentProvider = "sandbox",
   initialOrder = null,
   initialOrderCode = null,
   defaultUser,
-  upgradePricing = null,
+  upgradePricing: catalogPricing = null,
 }: {
   product: AdminProduct;
+  canReorder?: boolean;
   methods: CheckoutPaymentOption[];
   paymentProvider?: PaymentProviderName;
   initialOrder?: SandboxOrder | null;
@@ -57,8 +59,7 @@ export function SandboxCheckoutClient({
   upgradePricing?: UpgradePricing | null;
 }) {
   const router = useRouter();
-  const isBorderPay = paymentProvider === "borderpay";
-  const isSandbox = paymentProvider === "sandbox";
+
 
   const qrisMethods = methods.filter((m) => m.group === "qris");
   const vaMethods = methods.filter((m) => m.group === "va");
@@ -76,6 +77,13 @@ export function SandboxCheckoutClient({
   const [voucherErr, setVoucherErr] = useState<string | null>(null);
 
   const [order, setOrder] = useState<SandboxOrder | null>(initialOrder);
+  const provider = order?.snapshot?.provider ?? paymentProvider;
+  const isBorderPay = provider === "borderpay";
+  const isSandbox = provider === "sandbox";
+  const product = order?.snapshot?.product ?? (order
+    ? { ...catalogProduct, name: order.productName, tier: order.tier, priceIdr: order.amountIdr, strikePriceIdr: undefined, description: "" }
+    : catalogProduct);
+  const upgradePricing = order ? order.snapshot?.pricing : catalogPricing;
   const [bpPayment, setBpPayment] = useState<BorderPayPaymentResult | null>(() => {
     const pd = initialOrder?.paymentData;
     if (!initialOrder || !pd) return null;
@@ -105,7 +113,12 @@ export function SandboxCheckoutClient({
   const buyerName = defaultUser?.name ?? "Peserta Portal CPNS";
   const buyerEmail = defaultUser?.email ?? "peserta@portalcpns.com";
   const baseCheckoutPrice = upgradePricing?.isUpgrade ? upgradePricing.finalPriceIdr : product.priceIdr;
-  const effectivePrice = appliedVoucher ? appliedVoucher.finalIdr : baseCheckoutPrice;
+  const effectivePrice = order?.amountIdr ?? appliedVoucher?.finalIdr ?? baseCheckoutPrice;
+  const fee = Math.max(0, (order?.paymentData?.customerPays ?? bpPayment?.customerPays ?? effectivePrice) - effectivePrice);
+
+  const restartCheckout = () => {
+    window.location.replace(canReorder ? `/checkout/${encodeURIComponent(catalogProduct.slug)}` : "/paket");
+  };
 
   const switchTab = (next: MethodTab) => {
     setActiveTab(next);
@@ -124,7 +137,10 @@ export function SandboxCheckoutClient({
         const res = await fetch(`/api/checkout/status?orderCode=${encodeURIComponent(orderCode)}`, {
           cache: "no-store",
         });
-        if (!res.ok) return;
+        if (!res.ok) {
+          if (!silent) setErr((await res.json()).error ?? "Gagal mengecek pembayaran.");
+          return;
+        }
         const d = (await res.json()) as { order?: SandboxOrder };
         if (d.order) {
           setOrder(d.order);
@@ -370,10 +386,10 @@ export function SandboxCheckoutClient({
             </div>
             <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 sm:mt-2">
               <span className="text-[32px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums sm:text-[40px]">
-                Rp{num(effectivePrice)}
+                Rp{num(effectivePrice + fee)}
               </span>
               <span className="text-[12.5px] text-slate-500 sm:text-[13px]">
-                sekali bayar · {product.durationDays} hari
+                sekali bayar{(!order || order.snapshot) && ` · ${product.durationDays} hari`}
               </span>
             </div>
             {upgradePricing?.isUpgrade ? (
@@ -422,6 +438,12 @@ export function SandboxCheckoutClient({
               </div>
             )}
 
+            {!!order?.snapshot?.voucherDiscountIdr && (
+              <div className="flex justify-between text-emerald-700">
+                <span>Voucher {order.snapshot.voucherCode}</span>
+                <span>-Rp{num(order.snapshot.voucherDiscountIdr)}</span>
+              </div>
+            )}
             {!order && (
               <div>
                 {appliedVoucher ? (
@@ -489,17 +511,22 @@ export function SandboxCheckoutClient({
 
             <div className="flex items-center justify-between text-slate-600">
               <span>Biaya layanan</span>
-              <span className="font-medium text-emerald-700">Gratis</span>
+              <span className="font-medium text-emerald-700">{fee ? `Rp${num(fee)}` : "Gratis"}</span>
             </div>
 
             <div className="flex items-baseline justify-between border-t border-[#E2E8F0] pt-3.5">
               <span className="text-[14px] font-semibold text-ink">Total dibayar hari ini</span>
               <span className="text-[18px] font-bold tracking-[-0.02em] tabular-nums text-ink">
-                Rp{num(effectivePrice)}
+                Rp{num(effectivePrice + fee)}
               </span>
             </div>
           </div>
 
+          {order && order.status !== "PAID" && (err || order.paymentIssue) && (
+            <p role="alert" className="mt-3 text-sm text-amber-800">
+              {err || "Pembayaran perlu diperiksa. Jika sudah membayar, hubungi admin dan jangan membayar ulang."}
+            </p>
+          )}
           {/* Jaminan singkat (disembunyikan di mobile agar langsung dekat metode bayar) */}
           <ul className="mt-8 hidden space-y-2 border-t border-[#E5E9F0] pt-6 text-[12px] text-slate-500 sm:block">
             <li className="flex items-center gap-2">
@@ -778,7 +805,7 @@ export function SandboxCheckoutClient({
                 <div className="min-w-0">
                   <p className="text-[10.5px] font-medium text-slate-500">Total bayar</p>
                   <p className="truncate text-[17px] font-bold leading-tight tracking-[-0.02em] text-ink tabular-nums">
-                    Rp{num(effectivePrice)}
+                    Rp{num(effectivePrice + fee)}
                   </p>
                 </div>
                 <button
@@ -938,18 +965,15 @@ export function SandboxCheckoutClient({
                       <button
                         type="button"
                         onClick={async () => {
-                          if (order) {
-                            await fetch("/api/checkout", {
-                              method: "PATCH",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify({ orderId: order.id, status: "CANCELLED" }),
-                            }).catch(() => {});
-                          }
-                          if (typeof window !== "undefined") {
-                            window.history.replaceState(null, "", `/checkout/${encodeURIComponent(product.slug)}`);
-                          }
-                          setOrder(null);
-                          setBpPayment(null);
+                          const response = await fetch("/api/checkout", {
+                            method: "PATCH",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ orderId: order.id, status: "CANCELLED" }),
+                          }).catch(() => null);
+                          const result = response?.ok ? await response.json().catch(() => null) : null;
+                          if (result?.order?.status === "CANCELLED") restartCheckout();
+                          else if (result?.order) setOrder(result.order);
+                          else setErr("Pembatalan belum terkonfirmasi. Periksa status sebelum membuat tagihan baru.");
                         }}
                         className="font-medium text-slate-400 underline decoration-slate-300 underline-offset-4 hover:text-ink"
                       >
@@ -1018,7 +1042,9 @@ export function SandboxCheckoutClient({
                   Pembayaran berhasil
                 </h2>
                 <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-slate-600">
-                  Paket sudah aktif otomatis di akun Anda. Bukti transaksi juga telah dikirim ke email Anda.
+                  {order.paymentIssue === "BUYER_MISSING"
+                    ? "Pembayaran diterima. Akun pembeli belum ditemukan. Hubungi admin dengan kode pesanan ini."
+                    : "Pembayaran diterima. Lihat status akses paket di dashboard."}
                 </p>
               </div>
 
@@ -1052,7 +1078,7 @@ export function SandboxCheckoutClient({
                   </div>
                   <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <span className="text-slate-500">Status</span>
-                    <span className="font-semibold text-emerald-700">Lunas · Aktif {product.durationDays} hari</span>
+                    <span className="font-semibold text-emerald-700">Lunas{order.snapshot && ` · Durasi paket ${product.durationDays} hari`}</span>
                   </div>
                   <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <span className="text-slate-500">Total dibayar</span>
@@ -1097,13 +1123,7 @@ export function SandboxCheckoutClient({
               <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">
                 <button
                   type="button"
-                  onClick={() => {
-                    if (typeof window !== "undefined") {
-                      window.history.replaceState(null, "", `/checkout/${encodeURIComponent(product.slug)}`);
-                    }
-                    setOrder(null);
-                    setBpPayment(null);
-                  }}
+                  onClick={restartCheckout}
                   className="inline-flex h-11 items-center justify-center rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
                 >
                   Buat Transaksi Baru

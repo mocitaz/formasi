@@ -4,29 +4,13 @@ import { useMemo, useState } from "react";
 import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, CheckCircle2, Clock3, Layers, ListOrdered, Pencil, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { num } from "@/lib/format";
 import { assembleSkd, sortPackageQuestionIds, type PackageSortMode } from "@/lib/tryout/assemble";
-import { SKD_COMPOSITION, type BankQuestion, type ContentStatus, type TryoutPackage } from "@/lib/tryout/taxonomy";
+import { type ContentStatus, type TryoutPackage } from "@/lib/tryout/taxonomy";
 import { Figures } from "./Figures";
-import { CATEGORIES, STATUS_LABEL } from "./labels";
+import { describePackage } from "@/lib/admin/package-info";
+import type { PackageQuestion } from "@/lib/tryout/assemble";
+import { STATUS_LABEL } from "./labels";
 import { Trash } from "./History";
 import { Button, callApi, ConfirmDialog, Dialog, Empty, Field, IconButton, Input, Panel, PanelHeader, Select, TD, Textarea, TH, type Notify } from "./ui";
-
-const SKD_CATS = ["TWK", "TIU", "TKP"] as const;
-
-export function describePackage(pkg: TryoutPackage, byId: Map<string, BankQuestion>) {
-  const items = pkg.questionIds.map((id) => byId.get(id)).filter((q): q is BankQuestion => Boolean(q));
-  const count = (c: string) => items.filter((q) => q.category === c).length;
-  const composition = CATEGORIES.filter((c) => count(c) > 0).map((c) => `${count(c)} ${c}`).join(" · ");
-  const unpublished = items.filter((q) => q.status !== "PUBLISHED").length;
-  const leakedPractice = items.filter((q) => q.practice === true).length;
-  const problems: string[] = [];
-  if (items.length === 0) problems.push("Paket kosong, tidak tampil ke peserta");
-  if (pkg.examType === "SKD" && items.length >= 90 && SKD_CATS.some((c) => count(c) !== SKD_COMPOSITION[c].count)) {
-    problems.push("Komposisi tidak sesuai 30 TWK, 35 TIU, 45 TKP");
-  }
-  if (unpublished) problems.push(`${unpublished} soal di dalamnya belum tayang`);
-  if (leakedPractice) problems.push(`${leakedPractice} soal latihan publik masuk paket — segera rapikan!`);
-  return { total: items.length, composition, problems };
-}
 
 export function Packages({
   packages,
@@ -38,7 +22,7 @@ export function Packages({
   notify,
 }: {
   packages: TryoutPackage[];
-  questions: BankQuestion[];
+  questions: PackageQuestion[];
   lockedIds: string[];
   isAdmin: boolean;
   onRestored: () => Promise<void>;
@@ -295,7 +279,7 @@ function PackageForm({
 }: {
   pkg: TryoutPackage | null;
   packages: TryoutPackage[];
-  questions: BankQuestion[];
+  questions: PackageQuestion[];
   lockedIds: string[];
   isAdmin: boolean;
   onClose: () => void;
@@ -415,7 +399,7 @@ function PackageOrderDialog({
   notify,
 }: {
   pkg: TryoutPackage;
-  byId: Map<string, BankQuestion>;
+  byId: Map<string, PackageQuestion>;
   onClose: () => void;
   onSaved: (p: TryoutPackage) => void;
   notify: Notify;

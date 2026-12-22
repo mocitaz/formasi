@@ -11,30 +11,33 @@ Next.js 15 (App Router) · TypeScript strict · Tailwind CSS v4 · Lucide · Gei
 ## Cara kerja
 
 ```
-GitHub Actions (5 * * * *)  ──►  pnpm sync  ──►  API SSCASN (1 request)
+Cron VPS atau Actions Blob  ──►  pnpm sync  ──►  API SSCASN
                                     │
                                     ├─ validasi Zod, tolak jika baris < 50% snapshot lama
                                     ├─ normalisasi: pecah " | ", jenjang, sinonim, SEMUA JURUSAN, mapel guru, provinsi
-                                    ├─ hash SHA-256 → sama? hanya meta.checkedAt diperbarui
-                                    ├─ tulis ke Vercel Blob (lihat tabel di bawah) + diff
+                                    ├─ hash SHA-256 → sama? perbarui status dan log saja
+                                    ├─ tulis versi baru → verifikasi semua file → ganti manifest
                                     └─ POST /api/revalidate  ──►  revalidateTag("formasi")
-Next.js (ISR) membaca Blob → halaman statis di CDN; pencarian berjalan di browser (index/search.json).
+Next.js (ISR) membaca manifest → halaman statis di CDN; pencarian berjalan di browser (index/search.json).
 ```
 
 Browser pengguna tidak pernah memanggil API BKN.
 
-| File di Blob | Isi |
-| --- | --- |
-| `meta.json` | hash, status (`ok`/`stale`), waktu sync, jumlah baris & kuota |
-| `snapshot/latest.json` | semua formasi ternormalisasi (teks persyaratan di-dedupe) |
-| `snapshot/<YYYY-MM-DDTHH>.json.gz` | respons mentah BKN per jam (arsip) |
-| `changes.json` | 500 perubahan terakhir (baru / dihapus / kuota) |
-| `index/search.json` | index MiniSearch + data ringkas untuk filter di klien |
-| `agg/{jurusan,jabatan,instansi,lokasi}.json` | agregat siap pakai |
-| `qa.json`, `sync-log.json` | laporan QA normalisasi & riwayat 72 sync terakhir |
-| `logo/<instansi>.webp` | logo instansi (diunduh sekali) |
+Tanpa `BLOB_READ_WRITE_TOKEN`, penyimpanan BKN menggunakan `.data/`. Di Vercel Blob, susunan kuncinya sama. Pembaca mengambil `meta.release` dari `manifest.json` untuk menentukan folder versi. Jika manifest belum ada, pembaca tetap mendukung susunan lama.
 
-Tanpa `BLOB_READ_WRITE_TOKEN`, semua file ditulis ke folder lokal `.data/` (untuk pengembangan).
+| File | Isi |
+| --- | --- |
+| `manifest.json` | Versi aktif, metadata, status, 72 entri log terakhir dan versi sebelumnya yang masih dilayani |
+| `releases/<id>/meta.json` | Metadata saat versi diterbitkan |
+| `releases/<id>/snapshot/latest.json` | Formasi ternormalisasi dengan deduplikasi teks persyaratan |
+| `snapshot/<id>.json.gz` | Arsip sumber BKN setelah filter event |
+| `releases/<id>/changes.json` | 500 perubahan terakhir |
+| `releases/<id>/index/search.json` | Indeks MiniSearch dan data ringkas untuk filter |
+| `releases/<id>/agg/{jurusan,jabatan,instansi,lokasi}.json` | Agregat |
+| `releases/<id>/qa.json` | Laporan normalisasi |
+| `logo/<instansi>.webp` | Cache logo bersama |
+
+Sinkronisasi mengambil lock sebelum menghubungi BKN. Di Blob, lock berlaku 30 menit dan pembaruan manifest bersyarat pada ETag. Versi yang gagal diverifikasi tidak diaktifkan. Pembersihan otomatis folder versi hanya berlaku untuk penyimpanan lokal. Pantau penggunaan ruang Blob dan arsip sumber secara terpisah.
 
 ## Setup lokal
 
@@ -78,20 +81,21 @@ API SSCASN memuat beberapa event sekaligus (mis. CASN Nasional, CASN Sekolah Rak
    lalu Redeploy. (Tanpa data, situs menampilkan "Data belum tersedia".)
 5. Di GitHub repo → **Settings → Secrets and variables → Actions**:
    - Secrets: `BLOB_READ_WRITE_TOKEN`, `REVALIDATE_SECRET`, `ALERT_WEBHOOK_URL` (opsional)
-   - Variables: `NEXT_PUBLIC_SITE_URL`, `SOURCE_URL` (opsional)
+   - Variables: `BKN_SYNC_TARGET=blob` jika menjadwalkan sinkronisasi lewat GitHub, `NEXT_PUBLIC_SITE_URL`, `SOURCE_URL` (opsional)
 
    Workflow `.github/workflows/sync.yml` lalu berjalan tiap jam di menit ke-5 (GitHub bisa terlambat beberapa menit).
 
-### Penjadwal: GitHub Actions vs Vercel Cron
+### Pilih satu penjadwal per penyimpanan
 
-- **GitHub Actions (default, gratis)**: cron per jam. Jalankan manual lewat tab Actions → "Sync formasi" → Run workflow.
-- **Vercel Cron**: `vercel.json` berisi cron harian `5 0 * * *` ke `/api/cron/sync` sebagai cadangan (Vercel Hobby hanya mengizinkan cron harian). Di Vercel Pro, ubah jadwal ke `5 * * * *` (atau `*/30 * * * *` saat musim pendaftaran ramai) dan matikan workflow GitHub agar tidak dobel.
+- **VPS lokal** menjalankan `pnpm sync` lewat cron VPS tiap jam. Biarkan `BKN_SYNC_TARGET` kosong atau isi `vps`. Lihat [alur deployment dan rollback](DEPLOY-VPS.md#4-deploy-otomatis-github-actions--vps).
+- **GitHub Actions untuk Blob** memakai `BKN_SYNC_TARGET=blob` dan secret `BLOB_READ_WRITE_TOKEN`. Workflow berjalan pada `main`, tiap jam atau lewat tombol Run workflow. Nonaktifkan jadwal di `vercel.json` bila memakai penjadwal ini.
+- **Vercel Cron** menggunakan jadwal harian di `vercel.json` untuk `/api/cron/sync`. Biarkan `BKN_SYNC_TARGET` kosong jika memilih jalur ini.
 
 ## Sync manual
 
 ```bash
 pnpm sync           # laporan: jumlah baris, total kuota, prodi per jenjang, daftar prodi LAINNYA
-pnpm sync --force   # tulis ulang semua file walau hash sama
+pnpm sync --force   # buat versi baru walau hash sama
 ```
 
 Atau trigger endpoint (butuh `CRON_SECRET`):

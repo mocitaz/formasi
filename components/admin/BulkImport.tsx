@@ -64,7 +64,7 @@ export function parseImport(text: string, existingIds: Set<string>): Parsed {
   return { items, problems, overwrites };
 }
 
-export function BulkImport({ isAdmin, questions, onClose, onImported, notify }: { isAdmin: boolean; questions: BankQuestion[]; onClose: () => void; onImported: () => Promise<void>; notify: Notify }) {
+export function BulkImport({ isAdmin, questions, onClose, onImported, notify }: { isAdmin: boolean; questions: { id: string }[]; onClose: () => void; onImported: () => Promise<void>; notify: Notify }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const ids = useMemo(() => new Set(questions.map((q) => q.id)), [questions]);

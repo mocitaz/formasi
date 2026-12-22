@@ -1,26 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Check, Copy, Crown, Plus, ShieldCheck, UserCheck, Users, UserX } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
 import { num, tanggal } from "@/lib/format";
 import type { ManagedUser } from "@/lib/tryout/runtime";
 import { Figures } from "./Figures";
 import { JALUR_LABEL, ROLE_LABEL, TIER_LABEL } from "./labels";
-import { Badge, Button, callApi, ConfirmDialog, Dialog, Empty, Field, Input, paginate, Pagination, Panel, SearchInput, Segmented, Select, TD, TH, type Notify } from "./ui";
+import { Badge, Button, callApi, ConfirmDialog, Dialog, Empty, Field, Input, Pagination, Panel, SearchInput, Segmented, Select, TD, TH, type Notify } from "./ui";
 
-const PAGE_SIZE = 25;
+import type { userPage } from "@/lib/auth/admin-users";
+import { PAGE_SIZE } from "@/lib/admin/page";
+import { useAdminPage } from "./useAdminPage";
 type Credential = { email: string; password: string };
 
 export function UsersView({
-  users,
   currentUserId,
-  onChange,
   notify,
 }: {
-  users: ManagedUser[];
   currentUserId?: string;
-  onChange: (u: ManagedUser[]) => void;
   notify: Notify;
 }) {
   const [search, setSearch] = useState("");
@@ -31,22 +29,17 @@ export function UsersView({
   const [openId, setOpenId] = useState<string | null>(null);
   const [credential, setCredential] = useState<Credential | null>(null);
 
-  const filtered = useMemo(() => {
-    const s = search.trim().toLowerCase();
-    return users.filter(
-      (u) =>
-        (role === "ALL" || u.role === role) &&
-        (tier === "ALL" || (tier === "PAID" ? u.activeTier !== "FREE" : u.activeTier === tier)) &&
-        (!s || u.name.toLowerCase().includes(s) || u.email.toLowerCase().includes(s) || Boolean(u.targetInstansiNama?.toLowerCase().includes(s))),
-    );
-  }, [users, search, role, tier]);
-  const { rows, page, pages } = paginate(filtered, pageNo, PAGE_SIZE);
-  const selected = users.find((u) => u.id === openId);
-  const count = (r: ManagedUser["role"]) => num(users.filter((u) => u.role === r).length);
-  const regularUsers = users.filter((u) => u.role === "USER").length;
-  const paidUsers = users.filter((u) => u.role === "USER" && u.activeTier !== "FREE").length;
-  const staffCount = users.filter((u) => u.role === "ADMIN" || u.role === "EDITOR").length;
-  const suspendedCount = users.filter((u) => u.status === "SUSPENDED").length;
+  const params = new URLSearchParams({ search, role, tier, page: String(pageNo) });
+  const { data, message, reload } = useAdminPage<Awaited<ReturnType<typeof userPage>>>("/api/admin/users?" + params);
+  if (!data) return message;
+  const { users: rows, stats, page, pages, total } = data;
+  const selected = rows.find(u => u.id === openId);
+  const count = (r: ManagedUser["role"]) => num(stats[r]);
+  const regularUsers = stats.USER;
+  const paidUsers = stats.paid;
+  const staffCount = stats.ADMIN + stats.EDITOR;
+  const suspendedCount = stats.suspended;
+  const all = stats.USER + staffCount;
 
   return (
     <div className="space-y-5">
@@ -54,7 +47,7 @@ export function UsersView({
         items={[
           {
             label: "Total Pengguna",
-            value: num(users.length),
+            value: num(all),
             note: `${num(regularUsers)} akun peserta`,
             icon: Users,
             hero: true,
@@ -108,7 +101,7 @@ export function UsersView({
                 setPageNo(1);
               }}
               options={[
-                { value: "ALL" as const, label: `Semua ${num(users.length)}` },
+                { value: "ALL" as const, label: `Semua ${num(all)}` },
                 { value: "USER" as const, label: `Peserta ${count("USER")}` },
                 { value: "EDITOR" as const, label: `Editor ${count("EDITOR")}` },
                 { value: "ADMIN" as const, label: `Admin ${count("ADMIN")}` },
@@ -149,7 +142,7 @@ export function UsersView({
           </div>
         </div>
 
-        {rows.length === 0 ? (
+        {message ?? (rows.length === 0 ? (
           <Empty title="Tidak ada pengguna yang cocok" />
         ) : (
           <div className="relative overflow-x-auto">
@@ -238,15 +231,15 @@ export function UsersView({
               </tbody>
             </table>
           </div>
-        )}
-        <Pagination page={page} pages={pages} total={filtered.length} size={PAGE_SIZE} unit="pengguna" onPage={setPageNo} />
+        ))}
+        <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="pengguna" onPage={setPageNo} />
       </Panel>
 
       {creating && (
         <CreateUser
           onClose={() => setCreating(false)}
           onCreated={(u, password) => {
-            onChange([u, ...users]);
+            reload();
             setCreating(false);
             setCredential({ email: u.email, password });
           }}
@@ -259,9 +252,9 @@ export function UsersView({
           user={selected}
           isSelf={selected.id === currentUserId}
           onClose={() => setOpenId(null)}
-          onSaved={(u) => onChange(users.map((x) => (x.id === u.id ? u : x)))}
+          onSaved={reload}
           onDeleted={() => {
-            onChange(users.filter((x) => x.id !== selected.id));
+            reload();
             setOpenId(null);
           }}
           onPassword={(password) => {

@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { AlertTriangle, BarChart3, CheckCircle2, ShieldAlert } from "lucide-react";
 import { num } from "@/lib/format";
 import { MIN_SAMPLE, type ItemAnalysis as Analysis, type ItemVerdict } from "@/lib/tryout/item-analysis";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 import { Figures } from "./Figures";
 import type { Tone } from "./labels";
-import { Badge, Button, callApi, Empty, paginate, Pagination, Panel, PanelHeader, Segmented } from "./ui";
+import { Badge, Button, Empty, paginate, Pagination, Panel, PanelHeader, Segmented } from "./ui";
 
 const VERDICT: Record<ItemVerdict, { label: string; tone: Tone; hint: string }> = {
   KEY_SUSPECT: { label: "Kunci dicurigai", tone: "red", hint: "Peserta skor tertinggi pun lebih banyak memilih opsi lain." },
@@ -23,27 +23,13 @@ export function ItemAnalysis({
   onOpenQuestion,
 }: {
   initial: Analysis;
-  questions: BankQuestion[];
+  questions: Pick<BankQuestion, "id" | "category" | "stem" | "subTopic">[];
   onOpenQuestion: (id: string) => void;
 }) {
-  const [data, setData] = useState(initial);
-  const [error, setError] = useState<string | null>(null);
+  const data = initial;
   const [view, setView] = useState<"flagged" | "all">("flagged");
   const [pageNo, setPageNo] = useState(1);
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
-
-  // Dihitung ulang tiap menu dibuka, jadi hasilnya mengikuti kunci yang baru diperbaiki
-  useEffect(() => {
-    let alive = true;
-    void callApi<Analysis>("/api/admin/analysis").then((r) => {
-      if (!alive) return;
-      if (r.ok) setData(r.data);
-      else setError(r.error);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
 
   const flagged = data.items.filter((i) => i.verdicts.length > 0);
   const keySuspectCount = flagged.filter((i) => i.verdicts.includes("KEY_SUSPECT")).length;
@@ -99,7 +85,7 @@ export function ItemAnalysis({
       <Panel>
         <PanelHeader
           title={`Analisis Butir Soal (${num(data.attempts)} Tryout)`}
-          desc={`Soal dinilai secara psikometrik setelah dikerjakan minimal ${MIN_SAMPLE} peserta.`}
+          desc={`Soal dinilai secara psikometrik setelah dikerjakan minimal ${MIN_SAMPLE} peserta. Hasil diperbarui setiap 5 menit saat panel digunakan.`}
           action={
             <Segmented
               label="Soal yang ditampilkan"
@@ -115,11 +101,6 @@ export function ItemAnalysis({
             />
           }
         />
-        {error && (
-          <p className="border-b border-black/[0.05] bg-amber-50 px-5 py-2.5 text-[12.5px] font-medium text-amber-950 sm:px-6">
-            Angka ini mungkin belum terbaru. {error}
-          </p>
-        )}
         {rows.length === 0 ? (
           <Empty title={data.items.length === 0 ? "Belum ada soal yang dikerjakan" : "Tidak ada soal yang perlu diperiksa"} />
         ) : (

@@ -1,3 +1,4 @@
+import { majorHref, selectedMajors, focusPairs, kementan } from "@/lib/seo/formasi";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +24,7 @@ import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
-import { SITE_URL } from "@/lib/site";
+import { SEO_LABEL, SITE_URL } from "@/lib/site";
 import { predictBknSafeZone } from "@/lib/tryout/predictor";
 import type { Jenjang } from "@/lib/types";
 
@@ -127,12 +128,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!i) return { title: "Instansi tidak ditemukan" };
   const edaran = INSTANSI_EDARAN_LIST.find((e) => e.slug === i.slug);
   const instName = i.singkatan || i.nama;
-  const rawTitle = `Formasi CPNS 2026 ${instName} (${num(i.totalKuota)} Kuota)`;
-  const title = rawTitle.length > 48 ? `${rawTitle.slice(0, 45).trimEnd()}…` : rawTitle;
-  const rawDesc = `Rincian ${num(i.totalFormasi)} formasi (${num(i.totalKuota)} kuota) CPNS 2026 di ${i.nama}: rasio pelamar BKN, ${num(i.jabatanCount)} jabatan, syarat khusus, ${
-    edaran ? "bobot SKB & PDF surat edaran resmi." : "dan data resmi SSCASN BKN."
-  }`;
-  const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trimEnd()}…` : rawDesc;
+  const title = slug === kementan
+    ? `CASN Kementerian Pertanian (Kementan) – Formasi ${SEO_LABEL}`
+    : `Formasi ${SEO_LABEL} ${instName} (${num(i.totalKuota)} Kuota)`;
+  const description = `Cek ${num(i.totalKuota)} kuota untuk ${num(i.jabatanCount)} jabatan di ${i.nama}. Lihat jurusan, lokasi penempatan${edaran ? ", surat edaran resmi," : ""} dan rincian formasi SSCASN BKN.`;
   return {
     title,
     description,
@@ -150,6 +149,7 @@ export default async function InstansiPage({ params }: Props) {
 
   const list = ds.list.filter((f) => f.instansi.slug === slug);
   const jabatan = groupCount(list, (f) => `${f.jabatan.slug}|${f.jabatan.nama}`);
+  const majors = selectedMajors();
   const prodi = prodiCount(list).slice(0, 15);
   const pengadaan = groupCount(list, (f) => f.jenisPengadaan);
   const provinsiAllList = groupCount(
@@ -165,6 +165,8 @@ export default async function InstansiPage({ params }: Props) {
     return { key: s, href: `/jabatan/${s}`, label: prettyJabatan(n), value: v.kuota, sub: `${num(v.formasi)} formasi` };
   });
 
+  const focus = focusPairs.find((pair) => pair.agency === slug);
+  const featured = focus && jabItems.find((item) => item.key === focus.job);
   const totalKuota = sumKuota(list);
   const nasionalKuota = Math.max(1, sumKuota(ds.list));
   const share = ((totalKuota / nasionalKuota) * 100).toFixed(1).replace(".", ",");
@@ -306,8 +308,18 @@ export default async function InstansiPage({ params }: Props) {
                 </div>
 
                 <h1 className="mt-1.5 text-[18px] font-bold leading-tight tracking-[-0.025em] text-ink sm:text-[26px]">
-                  {inst.nama}
+                  {slug === kementan && "Formasi CASN "}{inst.nama}
                 </h1>
+                {featured && (
+                  <Link className="text-sm text-primary underline" href={featured.href}>
+                    {featured.label} di {shortName} · {num(featured.value)} kuota
+                  </Link>
+                )}
+                {slug === kementan && ds.prodiBySlug.has("s1-pertanian") && (
+                  <Link className="text-sm text-primary underline" href={majorHref("s1-pertanian", majors)}>
+                    Cari formasi untuk lulusan S-1 Pertanian di semua instansi
+                  </Link>
+                )}
 
                 <p className="mt-1 text-[11.5px] text-slate-500 tabular-nums">
                   {num(list.length)} formasi · {num(jabatan.length)} jabatan · {num(lokasiCount)} lokasi
@@ -675,7 +687,7 @@ export default async function InstansiPage({ params }: Props) {
                   rank={false}
                   items={prodi.slice(0, 10).map((p) => ({
                     key: p.slug,
-                    href: `/cari?jurusan=${p.slug}`,
+                    href: majorHref(p.slug, majors),
                     label: titleCase(p.label),
                     value: p.kuota,
                   }))}

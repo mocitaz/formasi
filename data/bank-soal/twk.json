@@ -18285,38 +18285,38 @@
     "category": "TWK",
     "subTopic": "Pilar Negara",
     "difficulty": "HOTS",
-    "stem": "Apabila sebuah Peraturan Daerah yang mengatur retribusi layanan dalam rapat koordinasi lintas sektor antar-kementerian dinilai bertentangan dengan Undang-Undang di atasnya, lembaga negara yang berwenang melakukan uji materiil (judicial review) adalah...",
+    "stem": "Panitia festival antardaerah ingin menampilkan persatuan melalui satu pertunjukan bersama. Sebagian anggota mengusulkan agar semua kelompok menanggalkan ciri daerahnya, sementara yang lain ingin tampil terpisah tanpa tema bersama. Rancangan mana yang paling mencerminkan Bhinneka Tunggal Ika?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Mahkamah Agung (MA) sesuai Pasal 24A UUD 1945.",
+        "text": "Merangkai segmen khas daerah dalam satu cerita dengan penutup bersama.",
         "score": 5,
         "key": "A"
       },
       {
-        "text": "Dewan Perwakilan Rakyat (DPR) melalui rapat paripurna.",
+        "text": "Mengundi satu tradisi untuk dibawakan semua kelompok secara bergiliran.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Mahkamah Konstitusi (MK) karena menyangkut hak konstitusional warga.",
+        "text": "Mengganti seluruh unsur tradisi dengan koreografi seragam yang baru.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Komisi Yudisial (KY) sebagai pengawas hakim.",
+        "text": "Memberi tiap kelompok panggung sendiri tanpa kaitan dengan tema festival.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Badan Pemeriksa Keuangan (BPK) karena terkait retribusi daerah.",
+        "text": "Memilih tradisi daerah dengan peserta terbanyak sebagai pola tunggal pertunjukan.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Berdasarkan Pasal 24A ayat (1) UUD 1945, Mahkamah Agung berwenang menguji peraturan perundang-undangan di bawah Undang-Undang terhadap Undang-Undang. Sedangkan MK menguji UU terhadap UUD 1945.",
-    "quickTip": "Ingat beda MK vs MA: MK = UU vs UUD 1945; MA = Peraturan di bawah UU (PP/Perpres/Perda) vs UU.",
-    "reference": "Kisi-kisi TWK Pilar Negara PermenPAN-RB CPNS 2026",
+    "explanation": "Bhinneka Tunggal Ika memadukan keberagaman dan persatuan. Alur bersama dan penutup kolaboratif membangun kesatuan, sementara segmen khas menjaga identitas tiap daerah. Panggung terpisah hanya memenuhi unsur keberagaman.",
+    "quickTip": "Uji dua unsur sekaligus, yaitu ruang bagi perbedaan dan tujuan bersama.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {

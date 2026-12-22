@@ -1,3 +1,4 @@
+import { recordRegistration } from "@/lib/analytics/events";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { eq } from "drizzle-orm";
@@ -86,6 +87,7 @@ export async function GET(req: Request) {
       })
       .returning({ id: schema.users.id, name: schema.users.name });
     userId = created.id;
+    await recordRegistration(created.id);
     void sendWelcomeEmail({ toEmail: email, toName: created.name });
   }
 

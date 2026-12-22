@@ -1,31 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Clock3, History, Users } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
 import { num, relatif, tanggalJam } from "@/lib/format";
 import type { AdminAuditLog } from "@/lib/tryout/runtime";
 import { Figures } from "./Figures";
 import { AUDIT_LABEL, readableDetail } from "./labels";
-import { callApi, Empty, Panel, PanelHeader, SearchInput, TD, TH } from "./ui";
+import { Empty, Panel, PanelHeader, SearchInput, TD, TH } from "./ui";
 
 export function AuditLog({ initial }: { initial: AdminAuditLog[] }) {
-  const [logs, setLogs] = useState(initial);
+  const logs = initial;
   const [search, setSearch] = useState("");
-  const [error, setError] = useState<string | null>(null);
-
-  // Tindakan selama sesi ini dicatat server, jadi ambil versi terbaru tiap kali menu dibuka
-  useEffect(() => {
-    let alive = true;
-    void callApi<{ auditLogs: AdminAuditLog[] }>("/api/admin/growth").then((r) => {
-      if (!alive) return;
-      if (r.ok) setLogs(r.data.auditLogs);
-      else setError(r.error);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
 
   const uniqueActors = useMemo(() => new Set(logs.map((l) => l.actor)).size, [logs]);
   const filtered = useMemo(() => {
@@ -80,11 +66,6 @@ export function AuditLog({ initial }: { initial: AdminAuditLog[] }) {
             />
           }
         />
-        {error && (
-          <p className="border-b border-black/[0.05] bg-amber-50 px-5 py-2.5 text-[12.5px] font-medium text-amber-950 sm:px-6">
-            Daftar ini mungkin belum terbaru. {error}
-          </p>
-        )}
         {filtered.length === 0 ? (
           <Empty title={logs.length === 0 ? "Belum ada tindakan" : "Tidak ada log yang cocok"} />
         ) : (

@@ -71,6 +71,16 @@ export function ensureRuntimeSchema(): Promise<void> {
         submitted_at timestamptz
       );
     `);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_question_versions (
+      id text PRIMARY KEY, snapshot jsonb NOT NULL
+    )`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_question_sets (
+      id text PRIMARY KEY, versions jsonb NOT NULL
+    )`);
+    await db.execute(sql`ALTER TABLE app_exam_sessions ADD COLUMN IF NOT EXISTS draft jsonb,
+      ADD COLUMN IF NOT EXISTS draft_revision integer NOT NULL DEFAULT 0`);
+    await db.execute(sql`ALTER TABLE app_exam_sessions ADD COLUMN IF NOT EXISTS question_set_id text REFERENCES app_question_sets(id)`);
+    await db.execute(sql`ALTER TABLE app_attempts ADD COLUMN IF NOT EXISTS exam_session_id text REFERENCES app_exam_sessions(id)`);
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS app_saved_formasi (
         user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -81,6 +91,16 @@ export function ensureRuntimeSchema(): Promise<void> {
       );
     `);
     await db.execute(sql`ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS app_order_id text;`);
+    await db.execute(sql`ALTER TABLE app_orders
+      ADD COLUMN IF NOT EXISTS order_snapshot jsonb,
+      ADD COLUMN IF NOT EXISTS payment_issue text,
+      ADD COLUMN IF NOT EXISTS reconcile_at timestamptz,
+      ADD COLUMN IF NOT EXISTS admin_closed boolean NOT NULL DEFAULT false`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS users_admin_recent_idx ON users (created_at, id)`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_orders_admin_recent_idx ON app_orders (created_at, id)`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_attempts_admin_recent_idx ON app_attempts (submitted_at, id)`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_orders_reconcile_idx ON app_orders (reconcile_at)`);
+    await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS entitlements_app_order_unique ON user_entitlements (app_order_id)`);
     await db.execute(sql`
       CREATE TABLE IF NOT EXISTS app_content_revisions (
         id text PRIMARY KEY,
@@ -110,6 +130,20 @@ export function ensureRuntimeSchema(): Promise<void> {
     await db.execute(
       sql`CREATE UNIQUE INDEX IF NOT EXISTS app_exam_sessions_user_pkg_idx ON app_exam_sessions (user_email, package_id);`,
     );
+    await db.execute(sql`ALTER TABLE app_exam_sessions ADD COLUMN IF NOT EXISTS free_user_id uuid`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_exam_started_idx ON app_exam_sessions (started_at)`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_attempts_rank_idx ON app_attempts
+      (package_id, passed_pg DESC, score_total DESC, score_tkp DESC, score_tiu DESC, score_twk DESC,
+       duration_sec, id, instansi_slug) WHERE is_first_attempt`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_attempts_session_idx ON app_attempts (exam_session_id)`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_orders_paid_at_idx ON app_orders (paid_at)`);
+    await ensurePageViewSchema();
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_conversion_events (
+      id text PRIMARY KEY, kind text NOT NULL, visitor_hash text, account_id uuid,
+      attempt_id text, channel text, created_at timestamptz NOT NULL DEFAULT now()
+    )`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_conversion_time_idx ON app_conversion_events (created_at)`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_conversion_account_idx ON app_conversion_events (account_id, kind, created_at)`);
   })().catch((err) => {
     globalForDb.__runtimeSchemaEnsured = undefined;
     throw err;
@@ -118,3 +152,22 @@ export function ensureRuntimeSchema(): Promise<void> {
 }
 
 export { schema };
+
+
+export async function ensurePageViewSchema() {
+  const db = getDb();
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS app_page_views (
+      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      path text NOT NULL,
+      visitor_hash text NOT NULL,
+      referrer text NOT NULL DEFAULT 'Direct',
+      device text NOT NULL DEFAULT 'desktop',
+      created_at timestamptz NOT NULL DEFAULT now()
+    );
+  `);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS app_pv_created_idx ON app_page_views (created_at);`);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS app_pv_path_idx ON app_page_views (path);`);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS app_pv_visitor_idx ON app_page_views (created_at, visitor_hash);`);
+  await db.execute(sql`CREATE INDEX IF NOT EXISTS app_pv_first_touch_idx ON app_page_views (visitor_hash, created_at)`);
+}

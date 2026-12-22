@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
-import { getPackageAccess } from "@/lib/tryout/access";
+import { getPackageAccess, hadExamAccess } from "@/lib/tryout/access";
+import { ExamFlowError, pinLegacySession, sessionQuestions } from "@/lib/tryout/question-versions";
 import { findExamSession } from "@/lib/tryout/attempts";
 import { readBankStore } from "@/lib/tryout/bank";
 
@@ -32,17 +33,21 @@ export async function POST(req: Request) {
   }
 
   // Akses bisa dicabut di tengah sesi, misalnya karena pesanannya dibatalkan
-  if (!(await getPackageAccess(user))(pkg)) {
+  if (!(await getPackageAccess(user))(pkg) && !(await hadExamAccess(user, session.startedAt))) {
     return NextResponse.json({ error: "Paket ini tidak lagi termasuk dalam langganan Anda." }, { status: 403 });
   }
 
-  const q = store.questions.find((x) => x.id === parsed.data.questionId);
-  if (!q) return NextResponse.json({ error: "Soal tidak ditemukan." }, { status: 404 });
-
-  return NextResponse.json({
-    options: q.options,
-    explanation: q.explanation,
-    quickTip: q.quickTip ?? null,
-    reference: q.reference ?? null,
-  });
+  try {
+    const pinned = await pinLegacySession(session, store.questions);
+    const [q] = await sessionQuestions(pinned, parsed.data.questionId);
+    return NextResponse.json({
+      options: q.options,
+      explanation: q.explanation,
+      quickTip: q.quickTip ?? null,
+      reference: q.reference ?? null,
+    });
+  } catch (e) {
+    if (e instanceof ExamFlowError) return NextResponse.json({ error: e.message }, { status: e.status });
+    throw e;
+  }
 }

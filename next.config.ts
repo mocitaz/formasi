@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
 
+// Nilai di-inline saat build. Proses lama tidak boleh mengaku sebagai rilis baru
+// hanya karena variabel lingkungan PM2 atau direktori .next berubah.
+const release = process.env.FORMASI_RELEASE_ID;
+if (release && !/^[a-f0-9]{40}-[a-z0-9-]{1,64}$/.test(release)) throw new Error("FORMASI_RELEASE_ID tidak valid");
+
 const nextConfig: NextConfig = {
+  env: { FORMASI_BUILD_ID: release ?? "local" },
+  ...(release ? { generateBuildId: () => release } : {}),
   output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
-  // Deploy membangun ke folder terpisah lalu menukarnya, supaya situs tetap hidup selama build
+  // Mendukung build terpisah saat pengujian.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // Saat build di VPS (SKIP_BUILD_CHECKS=1), lint & typecheck sudah diverifikasi di job CI `check`
   // agar VPS ber-RAM terbatas tidak kena OOM/SIGKILL saat fase typecheck ulang.

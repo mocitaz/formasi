@@ -1,8 +1,11 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
+  workflow_call:
+    outputs:
+      sha:
+        description: Commit yang lolos semua pemeriksaan
+        value: ${{ jobs.check.outputs.sha }}
   pull_request:
     branches: [main]
 
@@ -12,6 +15,8 @@ concurrency:
 
 jobs:
   check:
+    outputs:
+      sha: ${{ steps.revision.outputs.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
@@ -27,6 +32,16 @@ jobs:
       TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/uji
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verifikasi revisi dan skrip rilis
+        id: revision
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          bash -n scripts/deploy-build.sh
+          node --check scripts/deploy-smoke.mjs
+          echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@v6
         with:
           version: 10
@@ -35,6 +50,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm bank:validate --strict
       - name: Next Typegen
         run: pnpm exec next typegen
       - name: Lint & Typecheck
@@ -43,9 +59,13 @@ jobs:
         run: pnpm db:push --force
         env:
           DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+      - run: pnpm db:ensure
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
       - name: Unit & Integration Tests
         run: pnpm test
       - name: Production Build
         run: pnpm build
         env:
           NEXT_PUBLIC_SITE_URL: https://portalcpns.com
+          FORMASI_RELEASE_ID: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}

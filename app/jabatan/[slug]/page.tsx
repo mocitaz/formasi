@@ -1,3 +1,4 @@
+import { majorHref, selectedMajors, focusPairs } from "@/lib/seo/formasi";
 import type { Metadata } from "next";
 import { SEO_LABEL, SITE_URL } from "@/lib/site";
 import Link from "next/link";
@@ -19,12 +20,17 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const j = (await getDataset()).jabatanBySlug.get(slug);
+  const ds = await getDataset();
+  const j = ds.jabatanBySlug.get(slug);
   if (!j) return { title: "Jabatan tidak ditemukan" };
-  const rawTitle = `Formasi ${j.nama} ${SEO_LABEL} (${num(j.totalKuota)} Kuota)`;
-  const title = rawTitle.length > 52 ? `${rawTitle.slice(0, 49).trimEnd()}…` : rawTitle;
-  const rawDesc = `Semua formasi ${j.nama} di ${j.instansi.slice(0, 4).join(", ")}: total ${num(j.totalKuota)} kuota di ${num(j.lokasiCount)} lokasi. Data resmi SSCASN BKN.`;
-  const description = rawDesc.length > 158 ? `${rawDesc.slice(0, 155).trimEnd()}…` : rawDesc;
+  const focus = focusPairs.find((pair) => pair.job === slug);
+  const agency = focus && ds.instansiBySlug.get(focus.agency);
+  const featured = agency && j.instansi.includes(agency.nama) ? agency : null;
+  const title = `Formasi ${j.nama} ${SEO_LABEL}`;
+  const scope = featured
+    ? `Cek formasi ${j.nama} di ${featured.nama}${featured.singkatan ? ` (${featured.singkatan})` : ""}.`
+    : `Cek jurusan dan penempatan ${j.nama}.`;
+  const description = `${scope} Bandingkan ${num(j.totalKuota)} kuota nasional di ${num(j.lokasiCount)} lokasi berdasarkan data SSCASN BKN.`;
   return {
     title,
     description,
@@ -40,6 +46,10 @@ export default async function JabatanPage({ params }: Props) {
   const j = ds.jabatanBySlug.get(slug);
   if (!j) notFound();
   const list = ds.list.filter((f) => f.jabatan.slug === slug);
+  const focus = focusPairs.find((pair) => pair.job === slug);
+  const matches = focus ? list.filter((f) => f.instansi.slug === focus.agency) : [];
+  const agency = matches[0]?.instansi;
+  const majors = selectedMajors();
   const prodi = prodiCount(list);
   const terbuka = [...new Set(list.flatMap((f) => f.terbukaSemuaJurusan))];
   const lokasi = groupCount(list, (f) => `${f.lokasi.tipe === "unit" ? "" : f.lokasi.slug}|${f.lokasi.nama}`);
@@ -59,7 +69,7 @@ export default async function JabatanPage({ params }: Props) {
     <div className="container-page py-6">
       <JsonLd data={jabatanJsonLd} />
       <Breadcrumbs items={[{ href: "/jabatan", label: "Jabatan" }, { label: j.nama }]} />
-      <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">{j.nama}</h1>
+      <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em]">Formasi {j.nama} {SEO_LABEL}</h1>
       <p className="mt-1 text-sm text-muted">
         Kode <span className="num">{j.kode.join(", ")}</span>
         {j.mapel && <> · Mapel {j.mapel}</>}
@@ -71,6 +81,29 @@ export default async function JabatanPage({ params }: Props) {
         <Stat label="Lokasi" value={num(j.lokasiCount)} />
         <Stat label="Prodi diterima" value={num(prodi.length)} sub={terbuka.length ? `+ semua jurusan ${terbuka.join(", ")}` : undefined} />
       </StatStrip>
+
+      {agency && (
+        <section className="mt-6 rounded-xl border border-line bg-surface p-5 text-sm">
+          <h2 className="text-lg font-semibold">
+            {j.nama} di <Link className="text-primary" href={`/instansi/${agency.slug}`}>{agency.nama}</Link>
+            {agency.singkatan && ` (${agency.singkatan})`}
+          </h2>
+          <p className="my-2">
+            Dari {num(j.totalKuota)} kuota nasional, {num(sumKuota(matches))} kuota tersedia di
+            {" "}{agency.singkatan || agency.nama} dalam {num(matches.length)} formasi.
+          </p>
+          <Link className="text-primary underline" href={`/cari?jabatan=${slug}&instansi=${agency.slug}`}>
+            Periksa syarat pendidikan dan lokasi tiap formasi
+          </Link>
+        </section>
+      )}
+
+      <nav aria-label="Persiapan seleksi" className="mt-6 flex flex-wrap gap-4 text-sm text-primary underline">
+        <Link href="/panduan/tips-lulus-seleksi-administrasi-sscasn">Seleksi administrasi</Link>
+        <Link href="/panduan/persiapan-skb-cpns-dan-bobot-tambahan">Persiapan SKB</Link>
+        <Link href="/tryout">Latihan SKD</Link>
+        <Link href="/informasi">Jadwal dan pengumuman</Link>
+      </nav>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[2fr_1fr]">
         <section>
@@ -107,7 +140,7 @@ export default async function JabatanPage({ params }: Props) {
               <ul className="flex flex-wrap gap-1.5">
                 {prodi.map((p) => (
                   <li key={p.slug}>
-                    <Link href={`/cari?jurusan=${p.slug}`} className="inline-block rounded-md border border-line bg-surface px-2 py-0.5 text-xs text-ink hover:border-ink/30">
+                    <Link href={majorHref(p.slug, majors)} className="inline-block rounded-md border border-line bg-surface px-2 py-0.5 text-xs text-ink hover:border-ink/30">
                       {titleCase(p.label)}
                     </Link>
                   </li>

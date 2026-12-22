@@ -1,0 +1,61 @@
+import type { SeatStanding } from "@/lib/tryout/seat";
+
+export type DashboardInstansiOption = {
+  slug: string;
+  nama: string;
+  singkatan: string;
+  logo: string | null;
+  totalKuota: number;
+  jumlahFormasi: number;
+};
+
+export type DashboardPackageItem = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  examType: "SKD" | "SKB" | "DRILL";
+  durationMinutes: number;
+  questionCount: number;
+  isFree: boolean;
+  isScheduled: boolean;
+  unlocked: boolean;
+};
+
+export type DashboardProductItem = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  priceIdr: number;
+  strikePriceIdr?: number;
+  durationDays: number;
+  tier: "ECERAN" | "SKD_INTENSIF" | "ALL_ACCESS";
+};
+
+export type DashboardSeatInfo = {
+  formasiId: string;
+  jabatan: string;
+  instansiSlug: string;
+  instansiNama: string;
+  lokasi: string;
+  kuota: number;
+  gajiMin: number | null;
+  gajiMax: number | null;
+  standing: SeatStanding;
+};
+
+export type DashboardProdiOption = {
+  jenjang: string;
+  label: string;
+  nama: string;
+  totalKuota: number;
+};
+
+export type TabId = "ringkasan" | "tryout" | "riwayat" | "buku-salah" | "tersimpan" | "bandingkan" | "transaksi" | "profil";
+
+export type PackageFilter = "ALL" | "SKD" | "SKB" | "UNLOCKED";
+export type HistoryFilter = "ALL" | "SKD" | "SKB" | "LOLOS";
+export type OrderFilter = "ALL" | "PAID" | "PENDING";
+export type TrendSummary = { avg: number; max: number; delta: number | null };
+export type PackageStats = Map<string, { count: number; best: number; passed: boolean; latestId: string }>;

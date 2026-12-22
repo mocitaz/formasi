@@ -1,3 +1,5 @@
+import { readSearchAnalytics, type GscQueryRow } from "./gsc";
+export type { GscQueryRow } from "./gsc";
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -50,14 +52,6 @@ export type SeoOrganicSource = {
   views: number;
 };
 
-export type GscQueryRow = {
-  query: string;
-  clicks: number;
-  impressions: number;
-  ctr: number;
-  position: number;
-};
-
 export type GscSummary =
   | { configured: false; siteUrl: string }
   | {
@@ -70,6 +64,9 @@ export type GscSummary =
       position: number;
       topQueries: GscQueryRow[];
       quickWins: GscQueryRow[];
+      majorQueries: GscQueryRow[];
+      startDate?: string;
+      endDate?: string;
       error?: string;
     };
 
@@ -419,7 +416,7 @@ async function fetchGscSummary(days: number, forceRefresh: boolean): Promise<Gsc
   const rawCred = process.env.GSC_SERVICE_ACCOUNT_JSON?.trim();
   if (!rawCred) return { configured: false, siteUrl };
 
-  if (!forceRefresh && gscCache && gscCache.days === days && Date.now() - gscCache.at < 6 * 3600_000) {
+  if (!forceRefresh && gscCache && gscCache.data.siteUrl === siteUrl && gscCache.days === days && Date.now() - gscCache.at < 6 * 3600_000) {
     return gscCache.data;
   }
 
@@ -458,60 +455,10 @@ async function fetchGscSummary(days: number, forceRefresh: boolean): Promise<Gsc
       throw new Error(tokenJson.error_description || "Gagal autentikasi OAuth Google.");
     }
 
-    const endDate = toWibDateKey(Date.now() - 2 * 86_400_000);
-    const startDate = toWibDateKey(Date.now() - (days + 2) * 86_400_000);
     const apiUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
-
-    const queryRes = await fetch(apiUrl, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${tokenJson.access_token}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        startDate,
-        endDate,
-        dimensions: ["query"],
-        rowLimit: 50,
-      }),
-      signal: AbortSignal.timeout(10000),
-    });
-    const queryJson = (await queryRes.json()) as {
-      rows?: { keys: string[]; clicks: number; impressions: number; ctr: number; position: number }[];
-      error?: { message?: string };
-    };
-    if (!queryRes.ok) {
-      throw new Error(queryJson.error?.message || `GSC API error (${queryRes.status})`);
-    }
-
-    const rows: GscQueryRow[] = (queryJson.rows ?? []).map((r) => ({
-      query: r.keys[0] ?? "",
-      clicks: Math.round(r.clicks),
-      impressions: Math.round(r.impressions),
-      ctr: Math.round(r.ctr * 1000) / 10,
-      position: Math.round(r.position * 10) / 10,
-    }));
-
-    const clicks = rows.reduce((s, r) => s + r.clicks, 0);
-    const impressions = rows.reduce((s, r) => s + r.impressions, 0);
-    const ctr = impressions > 0 ? Math.round((clicks / impressions) * 1000) / 10 : 0;
-    const position = rows.length > 0 ? Math.round((rows.reduce((s, r) => s + r.position, 0) / rows.length) * 10) / 10 : 0;
-
-    const quickWins = rows
-      .filter((r) => r.position >= 4 && r.position <= 15 && r.impressions >= 20)
-      .sort((a, b) => b.impressions - a.impressions)
-      .slice(0, 12);
-
     const data: GscSummary = {
-      configured: true,
-      siteUrl,
-      days,
-      clicks,
-      impressions,
-      ctr,
-      position,
-      topQueries: rows.slice(0, 20),
-      quickWins,
+      configured: true, siteUrl, days,
+      ...await readSearchAnalytics(apiUrl, tokenJson.access_token, days),
     };
     gscCache = { at: Date.now(), days, data };
     return data;
@@ -526,6 +473,7 @@ async function fetchGscSummary(days: number, forceRefresh: boolean): Promise<Gsc
       position: 0,
       topQueries: [],
       quickWins: [],
+      majorQueries: [],
       error: err instanceof Error ? err.message : "Gagal memuat data Google Search Console.",
     };
   }

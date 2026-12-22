@@ -50,10 +50,11 @@ const SECTIONS = [
   },
   {
     id: "cookie-analitik",
-    title: "Cookie Sesi & Analitik Non-Invasif",
+    title: "Cookie Sesi & Analitik",
     paragraphs: [
       "Portal CPNS menggunakan cookie esensial untuk mempertahankan sesi masuk pengguna serta preferensi filter pencarian secara lokal di browser.",
-      "Pengukuran trafik halaman dilakukan secara agregat dan dianonimkan (IP anonymization) untuk meningkatkan kecepatan akses serta kualitas konten tanpa melacak profil iklan lintas situs.",
+      "Cookie pcpns_visit menyimpan pengenal acak selama 90 hari untuk mengenali kunjungan berulang di browser ini. Anda dapat menghapus atau memblokirnya di pengaturan browser. Jika cookie tidak tersedia, trafik diperkirakan dengan pengenal harian dari alamat IP dan informasi browser.",
+      "Kami menghubungkan sumber kunjungan awal dan aktivitas pencarian dengan pendaftaran, aktivitas akun, tryout gratis, tampilan hasil, serta transaksi untuk mengukur penggunaan layanan. Laporan konversi menampilkan angka gabungan. Peristiwa pencarian tidak memuat isi kueri.",
     ],
   },
   {

@@ -1,3 +1,4 @@
+import { chatMetrics } from "./runtime";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { sql } from "drizzle-orm";
@@ -23,6 +24,7 @@ export type ChatLogRecord = {
 };
 
 export type ChatInsightsSummary = {
+  runtime: ReturnType<typeof chatMetrics>;
   days: number;
   totalQuestions: number;
   fallbackCount: number;
@@ -32,9 +34,10 @@ export type ChatInsightsSummary = {
   recentLogs: ChatLogRecord[];
 };
 
-const LOCAL_FILE = path.join(process.cwd(), ".data", "chat-logs.json");
+const localFile = () => path.join(process.cwd(), ".data", "chat-logs.json");
 const MAX_LOCAL = 3000;
-let tableEnsured = false;
+let tableReady: Promise<void> | undefined;
+let localQueue = Promise.resolve();
 
 export function classifyChatTopic(text: string): ChatTopic {
   const q = text.toLowerCase();
@@ -59,8 +62,14 @@ export function classifyChatTopic(text: string): ChatTopic {
   return "Lainnya";
 }
 
-async function ensurePgTable() {
-  if (tableEnsured || !isDbConfigured()) return;
+function ensurePgTable() {
+  return tableReady ??= createTable().catch(error => {
+    tableReady = undefined;
+    throw error;
+  });
+}
+
+async function createTable() {
   const db = getDb();
   await db.execute(sql`
     CREATE TABLE IF NOT EXISTS app_chat_logs (
@@ -74,7 +83,28 @@ async function ensurePgTable() {
     );
   `);
   await db.execute(sql`CREATE INDEX IF NOT EXISTS app_chat_logs_created_idx ON app_chat_logs (created_at);`);
-  tableEnsured = true;
+}
+
+async function appendLocal(record: ChatLogRecord) {
+  const file = localFile();
+  let list: ChatLogRecord[] = [];
+  try {
+    const parsed: unknown = JSON.parse(await fs.readFile(file, "utf8"));
+    if (!Array.isArray(parsed)) throw new Error("Format riwayat Zoey tidak valid");
+    list = parsed;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+  }
+  list.unshift(record);
+  if (list.length > MAX_LOCAL) list.length = MAX_LOCAL;
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  const tmp = file + "." + crypto.randomUUID() + ".tmp";
+  try {
+    await fs.writeFile(tmp, JSON.stringify(list), { flag: "wx", mode: 0o600 });
+    await fs.rename(tmp, file);
+  } finally {
+    await fs.unlink(tmp).catch(() => {});
+  }
 }
 
 export async function recordChatInsight(input: {
@@ -100,15 +130,7 @@ export async function recordChatInsight(input: {
       return;
     }
 
-    let list: ChatLogRecord[] = [];
-    try {
-      const raw = await fs.readFile(LOCAL_FILE, "utf8");
-      const parsed = JSON.parse(raw) as unknown;
-      if (Array.isArray(parsed)) list = parsed as ChatLogRecord[];
-    } catch {
-      list = [];
-    }
-    list.unshift({
+    const record = {
       id: `chat-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       question: cleanQ,
       topic,
@@ -116,10 +138,12 @@ export async function recordChatInsight(input: {
       toolsUsed: input.toolsUsed.slice(0, 5),
       success: input.success,
       createdAt: new Date().toISOString(),
+    };
+    // Jangan sampai dua balasan bersamaan menimpa riwayat yang dibaca sebelumnya.
+    localQueue = localQueue.then(() => appendLocal(record)).catch(() => {
+      console.warn("[Zoey] Riwayat lokal gagal disimpan");
     });
-    if (list.length > MAX_LOCAL) list = list.slice(0, MAX_LOCAL);
-    await fs.mkdir(path.dirname(LOCAL_FILE), { recursive: true });
-    await fs.writeFile(LOCAL_FILE, JSON.stringify(list), "utf8");
+    await localQueue;
   } catch {
     /* logging insight tidak boleh mengganggu chat user */
   }
@@ -163,7 +187,7 @@ export async function getChatInsightsSummary(rawDays = 14): Promise<ChatInsights
     }
   } else {
     try {
-      const raw = await fs.readFile(LOCAL_FILE, "utf8");
+      const raw = await fs.readFile(localFile(), "utf8");
       const parsed = JSON.parse(raw) as unknown;
       if (Array.isArray(parsed)) {
         const minMs = Date.now() - days * 86_400_000;
@@ -207,6 +231,7 @@ export async function getChatInsightsSummary(rawDays = 14): Promise<ChatInsights
     .slice(0, 20);
 
   return {
+    runtime: chatMetrics(),
     days,
     totalQuestions,
     fallbackCount,

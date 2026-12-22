@@ -1,11 +1,13 @@
-import { createHash } from "node:crypto";
-import { gzipSync } from "node:zlib";
+import { createHash, randomUUID } from "node:crypto";
+import { acquireSyncLock, BLOB_LEASE_MS } from "./lock";
+import { fileKey, pruneLocal, publish, readManifest, RETENTION_MS } from "./manifest";
+import { exists, stageRelease } from "./stage";
 import catalogJson from "@/data/instansi-2026.json";
 import { aggregateInstansi, aggregateJabatan, aggregateLokasi, aggregateProdi, aggregateWildcard } from "../aggregate";
 import { instansiInfo, normalizeFormasi } from "../normalize";
 import { EventResponseSchema, SourceResponseSchema, type EventItem, type FormasiRaw } from "../schema";
 import { buildSearchIndex } from "../search-index";
-import { readBuffer, readJSON, storageMode, write, writeJSON } from "../storage";
+import { readBuffer, readJSON, storageMode, write } from "../storage";
 import type { Change, Formasi, Meta, QaReport, SnapshotFile, SyncLogEntry } from "../types";
 import { packSnapshot, unpackSnapshot } from "../snapshot";
 
@@ -151,7 +153,13 @@ function stableStringify(v: unknown): string {
 
 export function hashData(rows: FormasiRaw[]): string {
   const sorted = [...rows].sort((a, b) => a.id.localeCompare(b.id));
-  return createHash("sha256").update(stableStringify(sorted)).digest("hex");
+  // Byte yang sama dengan stableStringify(sorted), tanpa menampung JSON seluruh sumber.
+  const hash = createHash("sha256").update("[");
+  sorted.forEach((row, i) => {
+    if (i) hash.update(",");
+    hash.update(stableStringify(row));
+  });
+  return hash.update("]").digest("hex");
 }
 
 const compositeKey = (f: Pick<Formasi, "jabatan" | "lokasi" | "jenisFormasi" | "instansi">) =>
@@ -165,6 +173,7 @@ export function diffAndCarry(prev: Formasi[], next: Formasi[], now: string): { l
     const k = compositeKey(f);
     prevByKey.set(k, prevByKey.has(k) ? null : f); // null = tidak unik
   }
+  const nextIds = new Set(next.map(f => f.id));
   const matched = new Set<string>();
   const changes: Change[] = [];
   const entry = (type: Change["type"], f: Formasi, before: number | null, after: number | null): Change => ({
@@ -182,7 +191,7 @@ export function diffAndCarry(prev: Formasi[], next: Formasi[], now: string): { l
     let old = prevById.get(f.id);
     if (!old) {
       const byKey = prevByKey.get(compositeKey(f));
-      if (byKey && !matched.has(byKey.id) && !next.some((n) => n.id === byKey.id)) old = byKey;
+      if (byKey && !matched.has(byKey.id) && !nextIds.has(byKey.id)) old = byKey;
     }
     if (!old) {
       if (prev.length) changes.push(entry("baru", f, null, f.jumlah));
@@ -315,16 +324,49 @@ function emptyMeta(source: string): Meta {
   };
 }
 
-export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalidate?: boolean } = {}): Promise<SyncResult> {
+type Options = { log?: Logger; force?: boolean; skipRevalidate?: boolean };
+
+export async function runSync(opts: Options = {}): Promise<SyncResult> {
   const log = opts.log ?? (() => {});
   const source = process.env.SOURCE_URL?.trim() || DEFAULT_SOURCE;
-  const t0 = Date.now();
+  let unlock: (() => Promise<void>) | undefined;
+  let meta = emptyMeta(source);
+  try {
+    const started = Date.now();
+    unlock = await acquireSyncLock();
+    const current = await readManifest();
+    meta = current.state.meta ?? meta;
+    return await syncLocked(opts, log, source, meta, current, started);
+  } catch (e) {
+    const error = (e as Error).message;
+    log(`GAGAL: ${error}`);
+    return { ok: false, changed: false, meta, diff: null, qa: null, error, revalidated: null };
+  } finally {
+    await unlock?.().catch(e => log(`Gagal melepas lock: ${e.message}`));
+  }
+}
+
+async function syncLocked(opts: Options, log: Logger, source: string, prevMeta: Meta,
+  { state, etag }: Awaited<ReturnType<typeof readManifest>>, t0: number): Promise<SyncResult> {
   const now = new Date().toISOString();
   log(`Sync ${now} · storage=${storageMode()} · sumber=${source}`);
 
-  const prevMeta = (await readJSON<Meta>("meta.json")) ?? emptyMeta(source);
-  const syncLog = (await readJSON<SyncLogEntry[]>("sync-log.json")) ?? [];
-  const pushLog = async (e: SyncLogEntry) => writeJSON("sync-log.json", [e, ...syncLog].slice(0, MAX_LOG));
+  const previous = (file: string) => fileKey(prevMeta.release, file);
+  const commit = async (meta: Meta, entry: SyncLogEntry) => {
+    const history = [...state.history];
+    if (prevMeta.release && prevMeta.release !== meta.release) {
+      history.unshift({ release: prevMeta.release, retiredAt: Date.now() });
+    }
+    const next = {
+      ...state, meta, log: [entry, ...state.log].slice(0, MAX_LOG),
+      history: history.filter((h, i) => !i || Date.now() - h.retiredAt < RETENTION_MS),
+    };
+    if (storageMode() === "blob" && Date.now() - t0 >= BLOB_LEASE_MS) {
+      throw new Error("Waktu penguncian Blob habis sebelum publikasi");
+    }
+    await publish(next, etag);
+    if (meta.release) await pruneLocal(next).catch(e => log(`Pembersihan ditunda: ${e.message}`));
+  };
 
   const fail = async (error: string): Promise<SyncResult> => {
     const meta: Meta = {
@@ -336,8 +378,7 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
       failStreak: prevMeta.failStreak + 1,
       durationMs: Date.now() - t0,
     };
-    await writeJSON("meta.json", meta);
-    await pushLog({ at: now, ok: false, changed: false, rows: null, totalKuota: null, durationMs: meta.durationMs!, error, diff: null });
+    await commit(meta, { at: now, ok: false, changed: false, rows: null, totalKuota: null, durationMs: meta.durationMs!, error, diff: null });
     log(`GAGAL: ${error}`);
     if (meta.failStreak >= 3) await alert(`[Formasi] Sync gagal ${meta.failStreak}x berturut-turut: ${error}`, log);
     return { ok: false, changed: false, meta, diff: null, qa: null, error, revalidated: null };
@@ -371,11 +412,11 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
 
   // 2. Hash
   const hash = hashData(rows);
-  const hasLatest = prevMeta.hash !== null && (await readBuffer("snapshot/latest.json")) !== null;
-  if (!opts.force && !filterChanged && hasLatest && hash === prevMeta.hash) {
+  if (new Set(rows.map(r => r.id)).size !== rows.length) return fail("ID formasi BKN berulang");
+  const hasLatest = prevMeta.hash !== null && await exists(previous("snapshot/latest.json"));
+  if (!opts.force && !filterChanged && prevMeta.release && hasLatest && hash === prevMeta.hash && await exists(previous("index/search.json"))) {
     const meta: Meta = { ...prevMeta, source, eventFilter, status: "ok", checkedAt: now, lastAttemptAt: now, lastError: null, failStreak: 0, durationMs: Date.now() - t0 };
-    await writeJSON("meta.json", meta);
-    await pushLog({ at: now, ok: true, changed: false, rows: meta.rows, totalKuota: meta.totalKuota, durationMs: meta.durationMs!, error: null, diff: null });
+    await commit(meta, { at: now, ok: true, changed: false, rows: meta.rows, totalKuota: meta.totalKuota, durationMs: meta.durationMs!, error: null, diff: null });
     log("  tidak ada perubahan (hash sama)");
     const revalidated = opts.skipRevalidate ? null : await revalidate(log);
     return { ok: true, changed: false, meta, diff: null, qa: null, error: null, revalidated };
@@ -386,7 +427,10 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
   const normalized = rows.map((r) => normalizeFormasi(r, { now, logoUrl: (slug) => logos.get(slug) ?? null }));
 
   // 4. Diff
-  const prevSnap = hasLatest && !filterChanged ? await readJSON<SnapshotFile>("snapshot/latest.json") : null;
+  const prevSnap = hasLatest && !filterChanged ? await readJSON<SnapshotFile>(previous("snapshot/latest.json")) : null;
+  if (prevSnap && (prevSnap.hash !== prevMeta.hash || prevSnap.formasi.length !== prevMeta.rows)) {
+    throw new Error("Snapshot lama tidak sesuai dengan metadata");
+  }
   const prevList = prevSnap ? unpackSnapshot(prevSnap) : [];
   const { list, changes } = diffAndCarry(prevList, normalized, now);
   list.sort((a, b) => b.jumlah - a.jumlah || a.jabatan.nama.localeCompare(b.jabatan.nama));
@@ -398,27 +442,35 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
   log(`  diff: +${diff.baru} baru, -${diff.dihapus} dihapus, ${diff.kuota} kuota berubah`);
 
   // 5. Tulis semua file
-  const prevChanges = filterChanged ? [] : ((await readJSON<Change[]>("changes.json")) ?? []);
+  const prevChanges = filterChanged ? [] : ((await readJSON<Change[]>(previous("changes.json"))) ?? []);
   const prodiAgg = aggregateProdi(list);
   const jabatanAgg = aggregateJabatan(list);
   const instansiAgg = aggregateInstansi(list);
   const lokasiAgg = aggregateLokasi(list);
   const qa = buildQa(list, now);
-  const hour = now.slice(0, 13).replace(/:/g, "");
-
-  await writeJSON("snapshot/latest.json", packSnapshot(list, hash, now));
-  // Arsip mentah hanya berisi event yang diizinkan.
-  await write(`snapshot/${hour}.json.gz`, gzipSync(JSON.stringify({ fetchedAt: now, source, eventFilter, data: rows })), "application/gzip", { immutable: true });
-  await writeJSON("changes.json", [...changes, ...prevChanges].slice(0, MAX_CHANGES));
-  await writeJSON("index/search.json", buildSearchIndex(list, hash, now));
-  await writeJSON("agg/jurusan.json", { generatedAt: now, wildcard: aggregateWildcard(list), prodi: prodiAgg });
-  await writeJSON("agg/jabatan.json", { generatedAt: now, jabatan: jabatanAgg });
-  await writeJSON("agg/instansi.json", { generatedAt: now, instansi: instansiAgg });
-  await writeJSON("agg/lokasi.json", { generatedAt: now, lokasi: lokasiAgg });
-  await writeJSON("qa.json", qa);
+  const release = randomUUID();
+  const stage = await stageRelease(release);
+  const snapshot = packSnapshot(list, hash, now);
+  if (snapshot.formasi.length !== rows.length || qa.totalKuota !== rows.reduce((n, r) => n + r.jumlah, 0)) {
+    throw new Error("Jumlah formasi atau kuota snapshot tidak sesuai sumber");
+  }
+  await stage.save("snapshot/latest.json", snapshot);
+  await stage.save("changes.json", [...changes, ...prevChanges].slice(0, MAX_CHANGES));
+  const index = buildSearchIndex(list, hash, now);
+  if (index.v !== hash || index.formasi.length !== list.length ||
+      index.formasi.some((f, i) => f.id !== list[i].id || f.n !== list[i].jumlah)) {
+    throw new Error("Indeks pencarian tidak sesuai snapshot");
+  }
+  await stage.save("index/search.json", index);
+  await stage.save("agg/jurusan.json", { generatedAt: now, wildcard: aggregateWildcard(list), prodi: prodiAgg });
+  await stage.save("agg/jabatan.json", { generatedAt: now, jabatan: jabatanAgg });
+  await stage.save("agg/instansi.json", { generatedAt: now, instansi: instansiAgg });
+  await stage.save("agg/lokasi.json", { generatedAt: now, lokasi: lokasiAgg });
+  await stage.save("qa.json", qa);
 
   const meta: Meta = {
     version: 1,
+    release,
     source,
     hash,
     status: "ok",
@@ -441,8 +493,10 @@ export async function runSync(opts: { log?: Logger; force?: boolean; skipRevalid
     eventFilter,
     events: [...new Set(list.map((f) => f.event.nama))].sort(),
   };
-  await writeJSON("meta.json", meta);
-  await pushLog({ at: now, ok: true, changed: true, rows: meta.rows, totalKuota: meta.totalKuota, durationMs: meta.durationMs!, error: null, diff });
+  await stage.save("meta.json", meta);
+  await stage.save("raw.json.gz", { fetchedAt: now, source, eventFilter, data: rows });
+  await stage.verify();
+  await commit(meta, { at: now, ok: true, changed: true, rows: meta.rows, totalKuota: meta.totalKuota, durationMs: meta.durationMs!, error: null, diff });
 
   const revalidated = opts.skipRevalidate ? null : await revalidate(log);
   const qaWarn: string[] = [];

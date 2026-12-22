@@ -1,10 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { resolveProvinsiFromLokasi } from "@/lib/lokasi-provinsi";
 import { computeFacets, createEngine, expandAlias, extractUnitKerja, matchesFilter, parseQuery, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
 import type { SearchIndexFile } from "@/lib/search-config";
-import { createFixtureSearchIndex } from "./fixtures";
+import { createFixtureSearchIndex, localSearchFile } from "./fixtures";
 
 describe("parseQuery", () => {
   it("mendeteksi token jenjang bebas urutan", () => {
@@ -21,7 +20,7 @@ describe("parseQuery", () => {
 });
 
 // Uji relevansi memakai data hasil `pnpm sync` (atau fixture sintetis saat CI).
-const file = path.join(process.cwd(), ".data/index/search.json");
+const file = localSearchFile();
 const hasData = existsSync(file);
 
 describe("relevansi pencarian", () => {

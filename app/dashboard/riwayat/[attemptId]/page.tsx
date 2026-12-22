@@ -4,6 +4,7 @@ import { AttemptReportClient } from "@/components/AttemptReportClient";
 import { ErrorStateView } from "@/components/ErrorStateView";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
+import { attemptQuestions, ExamFlowError } from "@/lib/tryout/question-versions";
 import { readBankStore } from "@/lib/tryout/bank";
 import { predictBknSafeZone } from "@/lib/tryout/predictor";
 import { findAttemptById } from "@/lib/tryout/attempts";
@@ -47,10 +48,13 @@ export default async function AttemptReportPage({
   }
 
   const pkg = bank.packages.find((p) => p.id === attempt.packageId || p.slug === attempt.packageSlug);
-  const qMap = new Map(bank.questions.map((q) => [q.id, q]));
-  const answerIds = Object.keys(attempt.answers);
-  const orderedIds = answerIds.length > 0 ? answerIds : (pkg?.questionIds ?? []);
-  const questions = orderedIds.map((id) => qMap.get(id)).filter((q): q is NonNullable<typeof q> => Boolean(q));
+  const questions = await attemptQuestions(attempt, bank.questions, pkg?.questionIds).catch(error => {
+    if (!(error instanceof ExamFlowError)) throw error;
+    // Tetap tampilkan nilai asli bila arsip rusak, tanpa menggantinya dengan soal terbaru.
+    console.error("[riwayat] Arsip tidak lengkap", attempt.id);
+    return [];
+  });
+  const questionCount = Object.keys(attempt.answers).length || questions.length;
 
   const instMatch = attempt.instansiSlug
     ? ds.instansi.find((i) => i.slug === attempt.instansiSlug)
@@ -62,7 +66,7 @@ export default async function AttemptReportPage({
 
   const prediction = predictBknSafeZone({
     scoreTotal: attempt.scoreTotal,
-    maxPossibleScore: questions.length * 5,
+    maxPossibleScore: questionCount * 5,
     passedPg: attempt.passedPg,
     instansiNama: attempt.instansiNama ?? instMatch?.nama ?? null,
     kuotaInstansi: instMatch?.totalKuota ?? null,
@@ -84,7 +88,7 @@ export default async function AttemptReportPage({
       }}
       attempt={attempt}
       questions={questions}
-      pkgTitle={pkg?.title ?? attempt.packageTitle ?? attempt.packageSlug}
+      pkgTitle={attempt.packageTitle || pkg?.title || attempt.packageSlug}
       prediction={prediction}
       instansiLogo={instMatch?.logo ?? null}
       instansiSingkatan={instMatch?.singkatan ?? null}

@@ -286,7 +286,7 @@ export function buildSeoAdvisor(summary: Omit<SeoMonitorSummary, "advisor">): Se
     gscDetail = `${clicks} klik · ${impressions} impresi · CTR ${ctrPct.toFixed(1)}% · rata-rata #${position}`;
 
     // Quick wins analysis
-    const page1LowCtr = [...quickWins, ...topQueries]
+    const page1LowCtr = quickWins
       .filter((q) => !isBrandQuery(q.query) && !isNoiseOrDorkQuery(q.query) && q.position <= 10.5 && q.impressions >= 15 && q.ctr < 3)
       .sort((a, b) => b.impressions - a.impressions);
 
@@ -301,9 +301,8 @@ export function buildSeoAdvisor(summary: Omit<SeoMonitorSummary, "advisor">): Se
     if (uniquePage1LowCtr.length > 0) {
       const topMiss = uniquePage1LowCtr[0];
       const totalMissedImpr = uniquePage1LowCtr.reduce((s, q) => s + q.impressions, 0);
-      const estGain = Math.max(5, Math.round(totalMissedImpr * 0.07));
       quickWinScore = Math.max(35, 85 - uniquePage1LowCtr.length * 10);
-      quickWinDetail = `${uniquePage1LowCtr.length} kata kunci halaman 1 punya CTR < 3% (${totalMissedImpr} impresi terbuang).`;
+      quickWinDetail = `${uniquePage1LowCtr.length} kata kunci halaman 1 punya CTR < 3% (${totalMissedImpr} impresi).`;
 
       gaps.push({
         id: "gap-ctr-page1",
@@ -311,13 +310,14 @@ export function buildSeoAdvisor(summary: Omit<SeoMonitorSummary, "advisor">): Se
         category: "CTR & SERP",
         title: `Celah CTR Halaman 1: "${topMiss.query}" (${topMiss.impressions} impresi, ${topMiss.ctr.toFixed(1)}% CTR)`,
         finding: `Ada ${uniquePage1LowCtr.length} kata kunci non-brand yang sudah tampil di halaman 1 Google (posisi #${topMiss.position}), tetapi kliknya masih di bawah 3%.`,
-        action: `Pertajam <title> & meta description halaman terkait agar memuat frasa exact-match "${topMiss.query}", angka kuota 2026, dan kata pemicu klik seperti "Syarat, Gaji & Rasio Pelamar".`,
-        impact: `Jika CTR naik ke 7–8%, potensi tambahan +${estGain} klik organik per ${summary.days} hari tanpa harus naik peringkat.`,
+        action: `Periksa apakah judul, deskripsi, dan rincian kuota di ${topMiss.path} menjawab pencarian "${topMiss.query}".`,
+        targetPath: topMiss.path,
+        impact: `Bandingkan CTR dan klik pada posisi serupa setelah ${summary.days} hari.`,
         actionKind: "open_gsc",
       });
     } else if (quickWins.length > 0) {
       quickWinScore = 72;
-      quickWinDetail = `${quickWins.length} kata kunci berada di zona dorong #4–#15.`;
+      quickWinDetail = `${quickWins.length} kata kunci berada di posisi #1–#15.`;
     } else {
       quickWinScore = 88;
       quickWinDetail = "Tidak ada celah CTR mencolok di halaman 1 pada rentang waktu ini.";

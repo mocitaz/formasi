@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getDataset } from "@/lib/data";
+import { dataVersion, getDataset, getMeta } from "@/lib/data";
 import { parseQuery, type EntityHit, type Suggestions } from "@/lib/search-engine";
 import { titleCase } from "@/lib/normalize";
 
@@ -43,7 +43,12 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const ds = await getDataset();
+  const meta = await getMeta();
+  const version = req.nextUrl.searchParams.get("v");
+  if (version && version !== dataVersion(meta)) {
+    return new NextResponse(null, { status: 410, headers: { "Cache-Control": "no-store" } });
+  }
+  const ds = await getDataset(meta);
   const parsed = parseQuery(rawQ);
   const variants = parsed.variants.length ? parsed.variants : [parsed.raw.toLowerCase()];
 

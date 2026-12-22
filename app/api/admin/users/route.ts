@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { staffRoute } from "@/lib/auth/admin-api";
-import { listManagedUsers, setPgUserTier } from "@/lib/auth/admin-users";
+import { getManagedUser, userPage, setPgUserTier } from "@/lib/auth/admin-users";
 import { hashPassword } from "@/lib/auth/session";
 import { ensureUserStatusColumn, getDb, isDbConfigured, schema, type DbOrTx } from "@/lib/db";
 import { appendAuditLog, readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
@@ -47,9 +47,8 @@ function stripPassword(u: ManagedUser) {
   return safe;
 }
 
-export const GET = staffRoute("ADMIN", async () => {
-  const users = await listManagedUsers();
-  return NextResponse.json({ users });
+export const GET = staffRoute("ADMIN", async ({ req }) => {
+  return NextResponse.json(await userPage(new URL(req.url).searchParams));
 });
 
 export const POST = staffRoute("ADMIN", async ({ req, user: me }) => {
@@ -147,8 +146,7 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
         .where(eq(schema.users.id, target.id));
       await db.delete(schema.sessions).where(eq(schema.sessions.userId, target.id));
       await appendAuditLog(me.email, "RESET_PASSWORD", target.email, "Password direset & sesi lama dicabut");
-      const users = await listManagedUsers();
-      const updated = users.find((u) => u.id === target.id);
+      const updated = await getManagedUser(target.id);
       return NextResponse.json({ user: updated, tempPassword });
     }
 
@@ -191,8 +189,7 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
         .filter(Boolean)
         .join(", ") || "Tidak ada perubahan",
     );
-    const users = await listManagedUsers();
-    const updated = users.find((u) => u.id === target.id);
+    const updated = await getManagedUser(target.id);
     return NextResponse.json({ user: updated });
   }
 

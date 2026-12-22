@@ -1,4 +1,4 @@
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, lte } from "drizzle-orm";
 import type { SessionUser } from "@/lib/auth/session";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { listStartedPackages } from "./attempts";
@@ -106,4 +106,15 @@ export async function getPackageAccess(user: SessionUser | null): Promise<(pkg: 
   };
 
   return (pkg) => canAccessPackage(user, pkg, usage);
+}
+
+/** Hak yang habis saat ujian berlangsung tetap berlaku untuk sesi itu. Pembatalan menghapus entitlement. */
+export async function hadExamAccess(user: Pick<SessionUser, "id">, startedAt: string) {
+  if (!isDbConfigured()) return true; // Mode file tidak menyimpan riwayat entitlement.
+  const t = schema.userEntitlements;
+  const start = new Date(startedAt);
+  const rows = await getDb().select({ id: t.id }).from(t)
+    .where(and(eq(t.userId, user.id), lte(t.startsAt, start), gt(t.expiresAt, start), lte(t.expiresAt, new Date())))
+    .limit(1);
+  return rows.length > 0;
 }

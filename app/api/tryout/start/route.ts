@@ -2,10 +2,12 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimitAsync } from "@/lib/cache/store";
-import { getPackageAccess } from "@/lib/tryout/access";
-import { ExamFlowError, startExamSession } from "@/lib/tryout/attempts";
+import { getPackageAccess, hadExamAccess } from "@/lib/tryout/access";
+import { draftState } from "@/lib/tryout/draft-store";
+import { ExamFlowError, findExamSession, startExamSession } from "@/lib/tryout/attempts";
 import { readBankStore } from "@/lib/tryout/bank";
-import { toSafeQuestion, type BankQuestion } from "@/lib/tryout/taxonomy";
+import { sessionQuestions } from "@/lib/tryout/question-versions";
+import { toSafeQuestion } from "@/lib/tryout/taxonomy";
 
 const StartSchema = z.object({
   packageSlug: z.string().min(1).max(200),
@@ -29,28 +31,31 @@ export async function POST(req: Request) {
   if (!pkg) return NextResponse.json({ error: "Paket tryout tidak ditemukan." }, { status: 404 });
   const canAccess = await getPackageAccess(user);
   if (!canAccess(pkg)) {
-    return NextResponse.json({ error: "Paket ini belum termasuk dalam langganan Anda." }, { status: 403 });
+    const existing = await findExamSession(user.email, pkg.id);
+    if (!existing || existing.submittedAt || !(await hadExamAccess(user, existing.startedAt))) {
+      return NextResponse.json({ error: "Paket ini belum termasuk dalam langganan Anda." }, { status: 403 });
+    }
   }
 
   try {
     const session = await startExamSession({
       userEmail: user.email,
+      userId: user.role === "USER" ? user.id : undefined,
       pkg,
       mode: parsed.data.mode,
       extendedTime: parsed.data.extendedTime,
     });
-    const qById = new Map(bank.questions.map((q) => [q.id, q]));
+    const questions = await sessionQuestions(session);
     return NextResponse.json({
       session: {
+        id: session.id,
+        ...draftState(session),
         mode: session.mode,
         durationSec: session.durationSec,
         // Selisih detik, bukan jam absolut, supaya jam perangkat yang meleset tidak mengubah sisa waktu
         elapsedSec: Math.max(0, Math.floor((Date.now() - new Date(session.startedAt).getTime()) / 1000)),
       },
-      questions: session.questionIds
-        .map((id) => qById.get(id))
-        .filter((q): q is BankQuestion => Boolean(q))
-        .map(toSafeQuestion),
+      questions: questions.map(toSafeQuestion),
     });
   } catch (e) {
     if (e instanceof ExamFlowError) return NextResponse.json({ error: e.message }, { status: e.status });

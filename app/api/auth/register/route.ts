@@ -1,3 +1,4 @@
+import { recordRegistration } from "@/lib/analytics/events";
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
@@ -96,6 +97,7 @@ export async function POST(req: Request) {
     .returning({ id: schema.users.id, email: schema.users.email, name: schema.users.name, role: schema.users.role });
 
   await createSession(created.id);
+  await recordRegistration(created.id);
   void sendWelcomeEmail({ toEmail: created.email, toName: created.name });
   return NextResponse.json({ user: created }, { status: 201 });
 }

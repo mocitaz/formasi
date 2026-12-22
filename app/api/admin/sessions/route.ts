@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
-import { desc, gte, isNull, and } from "drizzle-orm";
+import { eq, desc, gte, isNull, and } from "drizzle-orm";
 import { staffRoute } from "@/lib/auth/admin-api";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { findAttemptById } from "@/lib/tryout/attempts";
+import type { BankQuestion } from "@/lib/tryout/taxonomy";
+import { attemptQuestions, ExamFlowError } from "@/lib/tryout/question-versions";
 import { readBankStore } from "@/lib/tryout/bank";
 import { mapAttemptRow, readRuntimeStore, type AttemptRecord, type ExamSessionRecord } from "@/lib/tryout/runtime";
-import type { BankQuestion } from "@/lib/tryout/taxonomy";
 
 export const dynamic = "force-dynamic";
 
@@ -79,30 +80,21 @@ export type AdminAttemptDetail = {
   wrongItems: AdminAttemptWrongItem[];
 };
 
-function summarizeAttempt(a: AttemptRecord, qById: Map<string, BankQuestion>, pkgTitleById: Map<string, string>): AdminAttemptRow {
+function summarizeAttempt(a: AttemptRecord, pkgTitleById: Map<string, string>): AdminAttemptRow {
   const entries = Object.entries(a.answers ?? {});
   let answeredCount = 0;
   let wrongCount = 0;
   let unansweredCount = 0;
 
-  for (const [qId, ans] of entries) {
+  for (const [, ans] of entries) {
     const picked = ans?.selected ?? null;
-    const q = qById.get(qId);
     if (!picked) {
       unansweredCount += 1;
       continue;
     }
     answeredCount += 1;
-    if (q) {
-      const opt = q.options.find((o) => o.key === picked);
-      const maxScore = Math.max(...q.options.map((o) => o.score));
-      const score = opt?.score ?? ans.score ?? 0;
-      if (q.category === "TKP") {
-        if (score < 4) wrongCount += 1;
-      } else if (score < maxScore) {
-        wrongCount += 1;
-      }
-    }
+    // TWK/TIU/SKB bernilai 0 atau 5, TKP 4 dan 5 dianggap baik.
+    if (ans.score < 4) wrongCount += 1;
   }
 
   return {
@@ -134,7 +126,6 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
   const attemptId = sp.get("attemptId");
 
   const bank = await readBankStore();
-  const qById = new Map(bank.questions.map((q) => [q.id, q]));
   const pkgById = new Map(bank.packages.map((p) => [p.id, p]));
   const pkgTitleById = new Map(bank.packages.map((p) => [p.id, p.title]));
 
@@ -144,21 +135,24 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
     if (!found) {
       return NextResponse.json({ error: "Data pengerjaan tidak ditemukan." }, { status: 404 });
     }
-    const row = summarizeAttempt(found, qById, pkgTitleById);
+    const questions = await attemptQuestions(found, bank.questions).catch(error => {
+      if (error instanceof ExamFlowError) return null;
+      throw error;
+    });
+    if (!questions) return NextResponse.json({ error: "Arsip soal tidak lengkap. Skor asli tetap tersimpan." }, { status: 409 });
+    const row = summarizeAttempt(found, pkgTitleById);
     const catMap = new Map<string, { total: number; correct: number; wrong: number; unanswered: number; score: number }>();
     const wrongItems: AdminAttemptWrongItem[] = [];
 
-    const entries = Object.entries(found.answers ?? {});
-    entries.forEach(([qId, ans], idx) => {
+    questions.forEach((q, idx) => {
+      const ans = found.answers[q.id];
       const picked = ans?.selected ?? null;
-      const q = qById.get(qId);
-      if (!q) return;
       const bucket = catMap.get(q.category) ?? { total: 0, correct: 0, wrong: 0, unanswered: 0, score: 0 };
       bucket.total += 1;
 
       const bestOpt = [...q.options].sort((a, b) => b.score - a.score)[0];
       const userOpt = picked ? q.options.find((o) => o.key === picked) : undefined;
-      const userScore = userOpt?.score ?? ans?.score ?? 0;
+      const userScore = ans?.score ?? 0;
       bucket.score += userScore;
 
       if (!picked) {
@@ -245,17 +239,21 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
 
   if (isDbConfigured()) {
     const db = getDb();
-    const [liveRows, attRows, userRows] = await Promise.all([
+    const sessions = schema.appExamSessions;
+    const [liveRows, attRows] = await Promise.all([
       db
-        .select()
-        .from(schema.appExamSessions)
+        .select({
+          id: sessions.id, userEmail: sessions.userEmail, name: schema.users.name, packageId: sessions.packageId, mode: sessions.mode,
+          questionIds: sessions.questionIds, durationSec: sessions.durationSec, startedAt: sessions.startedAt,
+        })
+        .from(sessions)
+        .leftJoin(schema.users, eq(schema.users.email, sessions.userEmail))
         .where(and(isNull(schema.appExamSessions.submittedAt), gte(schema.appExamSessions.startedAt, fourHoursAgo)))
         .orderBy(desc(schema.appExamSessions.startedAt))
         .limit(80),
       db.select().from(schema.appAttempts).orderBy(desc(schema.appAttempts.submittedAt)).limit(200),
-      db.select({ email: schema.users.email, name: schema.users.name }).from(schema.users),
     ]);
-    for (const u of userRows) nameByEmail.set(u.email.toLowerCase(), u.name);
+    for (const s of liveRows) if (s.name) nameByEmail.set(s.userEmail.toLowerCase(), s.name);
     rawLive = liveRows.map((s) => ({
       id: s.id,
       userEmail: s.userEmail,
@@ -297,7 +295,7 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
     };
   });
 
-  const attempts = rawAttempts.map((a) => summarizeAttempt(a, qById, pkgTitleById));
+  const attempts = rawAttempts.map((a) => summarizeAttempt(a, pkgTitleById));
   const skdAttempts = attempts.filter((a) => a.examType !== "SKB");
   const passedCount = skdAttempts.filter((a) => a.passedPg).length;
   const passRatePct = skdAttempts.length > 0 ? Math.round((passedCount / skdAttempts.length) * 100) : 0;

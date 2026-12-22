@@ -18,7 +18,7 @@ export function Reports({
   notify,
 }: {
   reports: QuestionReport[];
-  questions: BankQuestion[];
+  questions: Pick<BankQuestion, "id" | "category" | "stem" | "subTopic">[];
   onReports: (r: QuestionReport[]) => void;
   onOpenQuestion: (id: string) => void;
   notify: Notify;

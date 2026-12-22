@@ -1,5 +1,7 @@
 "use client";
 
+import { sendInteraction } from "@/lib/analytics/browser";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpDown, Check, CheckCircle2, ChevronDown, LayoutGrid, Link2, List, Lock, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
@@ -116,6 +118,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
   useEffect(() => {
     let active = true;
     setErr(null);
+    setEng(null);
     loadEngine(version).then(
       (loaded) => {
         if (active) setEng(loaded);
@@ -146,6 +149,12 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     },
     [sp, router, pathname],
   );
+
+  useEffect(() => {
+    if (!eng || (!q.trim() && !Object.keys(filters).length)) return;
+    const timer = setTimeout(() => sendInteraction("formasi_search"), 300);
+    return () => clearTimeout(timer);
+  }, [eng, q, filters]);
 
   // Simpan jurusan/kueri terakhir agar di halaman detail /formasi/[id] prodi yang dicari selalu tampil paling depan
   useEffect(() => {

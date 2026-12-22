@@ -1,3 +1,4 @@
+import { BANK_MODULE_FILES } from "./bank-modules";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { eq, sql } from "drizzle-orm";
@@ -42,17 +43,6 @@ export type PersistedBankStore = Partial<LocalBankStore> & {
 
 const STORE_FILE = path.join(process.cwd(), ".data", "tryout-bank.json");
 const BANK_DIR = path.join(process.cwd(), "data", "bank-soal");
-const BANK_MODULE_FILES = [
-  "twk.json",
-  "tiu-verbal.json",
-  "tiu-numerik.json",
-  "tiu-figural.json",
-  "tkp-1.json",
-  "tkp-2.json",
-  "skb.json",
-  "skb-2.json",
-  "skb-3.json",
-] as const;
 
 let cachedModularDefault: LocalBankStore | null = null;
 let cachedDefaultQuestionStable: Map<string, string> | null = null;

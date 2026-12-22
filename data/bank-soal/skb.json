@@ -18635,38 +18635,38 @@
     "category": "SKB",
     "subTopic": "Hukum & Peraturan Perundang-undangan",
     "difficulty": "MEDIUM",
-    "stem": "Berdasarkan UU Nomor 1 Tahun 2023 tentang KUHP Nasional yang menjadi acuan penegakan hukum di Kementerian HAM, jenis pidana pokok yang BARU diperkenalkan untuk menggantikan pendekatan pemenjaraan jangka pendek adalah...",
+    "stem": "Dalam rancangan pedoman, “hari kerja” didefinisikan sebagai Senin sampai Jumat di luar hari libur. Penyusun ingin memberi pemohon tepat lima hari kerja untuk memperbaiki berkas, dengan hari kerja pertama setelah penerimaan pemberitahuan sebagai hari pertama. Rumusan mana yang sesuai?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Pidana denda wajib tanpa alternatif pembinaan.",
+        "text": "Perbaikan disampaikan paling lambat pada hari kerja kelima setelah pemberitahuan dikirim petugas.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Pidana pengawasan dan pidana kerja sosial.",
+        "text": "Batas perbaikan adalah hari kerja kelima setelah pemohon menerima pemberitahuan.",
         "score": 5,
         "key": "B"
       },
       {
-        "text": "Pidana kurungan badan minimal 10 tahun.",
+        "text": "Perbaikan disampaikan pada hari kerja kelima dengan tanggal penerimaan sebagai hari pertama.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Pidana pencabutan kewarganegaraan otomatis.",
+        "text": "Perbaikan disampaikan paling lambat lima hari kerja sejak tanggal penerbitan pemberitahuan.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Pidana pengasingan ke luar wilayah NKRI.",
+        "text": "Perbaikan disampaikan dalam lima hari kalender setelah pemberitahuan diterima pemohon.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Pasal 65 ayat (1) UU 1/2023 (KUHP Baru) mengatur 5 jenis pidana pokok: pidana penjara, pidana tutupan, pidana pengawasan, pidana denda, dan pidana kerja sosial.",
-    "quickTip": "KUHP Baru (UU 1/2023) menekankan keadilan restoratif lewat pidana pengawasan & kerja sosial.",
-    "reference": "UU Nomor 1 Tahun 2023 tentang KUHP",
+    "explanation": "Rumusan harus mempertahankan satuan hari kerja, peristiwa penerimaan, dan awal hitungan setelah penerimaan. Tanggal pengiriman atau penerbitan dapat mendahului saat pemohon menerima pemberitahuan.",
+    "quickTip": "Periksa satuan waktu, pemicu, dan batas akhir satu per satu.",
+    "reference": null,
     "skbTags": [
       "Hukum",
       "PUU",

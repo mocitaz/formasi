@@ -138,6 +138,24 @@ export function ChatInsights({ notify }: { notify: Notify }) {
         ]}
       />
 
+      <Panel>
+        <PanelHeader title="Kinerja Zoey" desc="Sejak proses server dimulai. Rentang tanggal di atas hanya berlaku untuk riwayat pertanyaan." />
+        <dl className="grid grid-cols-2 gap-4 px-5 py-4 text-xs text-slate-500 lg:grid-cols-4">
+          {[
+            ["Chat aktif", `${data.runtime.active} / ${data.runtime.capacity}`, `${num(data.runtime.rejected)} ditolak saat penuh`],
+            ["Durasi rata-rata", data.runtime.avgMs === null ? "—" : `${num(data.runtime.avgMs)} ms`, `${num(data.runtime.cancelled)} dibatalkan pengguna`],
+            ["Tingkat kegagalan", data.runtime.errorPct === null ? "—" : `${data.runtime.errorPct}%`, `${num(data.runtime.errors)} gagal, termasuk ${num(data.runtime.timeouts)} lewat batas waktu`],
+            ["Token dilaporkan", data.runtime.reportedTurns ? num(data.runtime.tokens) : "—", `${num(data.runtime.reportedTurns)} dari ${num(data.runtime.turns)} panggilan AI`],
+          ].map(([label, value, note]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd className="my-1 text-lg font-semibold tabular-nums text-slate-900">{value}</dd>
+              <dd>{note}</dd>
+            </div>
+          ))}
+        </dl>
+      </Panel>
+
       <div className="grid items-stretch gap-4 xl:grid-cols-[1.4fr_1fr]">
         {/* Top Questions for Content & SEO Research */}
         <Panel>

@@ -108,3 +108,13 @@ export async function rejectRevision(id: string, note: string, db?: DbOrTx): Pro
   if (!isDbConfigured()) return writeLocal((await readLocal()).map((r) => (r.id === id ? { ...r, action: "REJECTED", note } : r)));
   await (db ?? getDb()).update(schema.appContentRevisions).set({ action: "REJECTED", note }).where(eq(schema.appContentRevisions.id, id));
 }
+
+/** Ringkasan hanya memerlukan status dan ID, tanpa snapshot soal atau identitas pengusul. */
+export async function proposalIndex() {
+  if (!isDbConfigured()) return listRevisions({ kind: "QUESTION", actions: ["PENDING", "REJECTED"], limit: 300 });
+  await ensureRuntimeSchema();
+  const t = schema.appContentRevisions;
+  return getDb().select({ targetId: t.targetId, action: t.action }).from(t)
+    .where(and(eq(t.kind, "QUESTION"), inArray(t.action, ["PENDING", "REJECTED"])))
+    .orderBy(desc(t.createdAt)).limit(300);
+}

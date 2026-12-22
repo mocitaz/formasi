@@ -1,3 +1,6 @@
+import { cookies } from "next/headers";
+import { browserKey, recordInteraction } from "@/lib/analytics/events";
+import { VISITOR_COOKIE } from "@/lib/analytics/browser";
 import { NextResponse } from "next/server";
 import {
   computeVisitorHash,
@@ -26,6 +29,8 @@ export async function POST(request: Request) {
 
     const body = (await request.json().catch(() => null)) as {
       path?: unknown;
+      event?: unknown;
+      attemptId?: unknown;
       referrer?: unknown;
       search?: unknown;
       viewportWidth?: unknown;
@@ -41,7 +46,14 @@ export async function POST(request: Request) {
       return new NextResponse(null, { status: 204 });
     }
 
-    const visitorHash = computeVisitorHash(ip, ua);
+    const visitor = browserKey((await cookies()).get(VISITOR_COOKIE)?.value);
+    if (body.event !== undefined) {
+      if (body.event === "formasi_search" || body.event === "score_report_viewed" || body.event === "pricing_viewed") {
+        await recordInteraction(normalizedPath, visitor, body.event, body.attemptId);
+      }
+      return new NextResponse(null, { status: 204 });
+    }
+    const visitorHash = visitor ?? computeVisitorHash(ip, ua);
     const host = request.headers.get("host")?.split(":")[0] ?? undefined;
     const referrer = normalizeReferrer(
       typeof body.referrer === "string" ? body.referrer : null,
@@ -55,12 +67,13 @@ export async function POST(request: Request) {
       maxTouchPoints: typeof body.maxTouchPoints === "number" ? body.maxTouchPoints : null,
     });
 
-    await recordPageView({
+    const recorded = await recordPageView({
       path: normalizedPath,
       visitorHash,
       referrer,
       device,
     });
+    if (recorded) await recordInteraction(normalizedPath, visitor);
 
     return new NextResponse(null, { status: 204 });
   } catch {

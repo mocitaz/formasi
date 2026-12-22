@@ -7,7 +7,7 @@ import { gunzipSync } from "node:zlib";
  * selain itu folder lokal `.data/` (untuk pengembangan & uji).
  */
 
-const LOCAL_DIR = path.join(process.cwd(), ".data");
+export const localDir = () => path.join(process.cwd(), ".data");
 
 export function storageMode(): "blob" | "local" {
   return process.env.BLOB_READ_WRITE_TOKEN?.trim() ? "blob" : "local";
@@ -25,8 +25,9 @@ export function blobBaseUrl(): string | null {
 export async function readBuffer(pathname: string): Promise<Buffer | null> {
   if (storageMode() === "local") {
     try {
-      return await fs.readFile(path.join(LOCAL_DIR, pathname));
-    } catch {
+      return await fs.readFile(path.join(localDir(), pathname));
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
       return null;
     }
   }
@@ -54,16 +55,22 @@ export async function write(
   opts: { immutable?: boolean } = {},
 ): Promise<void> {
   if (storageMode() === "local") {
-    const file = path.join(LOCAL_DIR, pathname);
+    const file = path.join(localDir(), pathname);
     await fs.mkdir(path.dirname(file), { recursive: true });
-    await fs.writeFile(file, body);
+    const tmp = file + "." + crypto.randomUUID() + ".tmp";
+    try {
+      await fs.writeFile(tmp, body, { flag: "wx", flush: true });
+      await fs.rename(tmp, file);
+    } finally {
+      await fs.unlink(tmp).catch(() => {});
+    }
     return;
   }
   const { put } = await import("@vercel/blob");
   await put(pathname, body, {
     access: "public",
     addRandomSuffix: false,
-    allowOverwrite: true,
+    allowOverwrite: !opts.immutable,
     contentType,
     cacheControlMaxAge: opts.immutable ? 60 * 60 * 24 * 30 : 60,
   });

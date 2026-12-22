@@ -2857,38 +2857,38 @@
     "category": "SKB",
     "subTopic": "Statistika & Analisis Data",
     "difficulty": "MEDIUM",
-    "stem": "Dalam analisis regresi linear berganda di BPS Provinsi, apabila ditemukan nilai Variance Inflation Factor (VIF) > 10 pada dua variabel independen, pelanggaran asumsi klasik yang terjadi adalah...",
+    "stem": "Dalam survei layanan, 80 dari 100 responden perkotaan dan 30 dari 50 responden perdesaan menyatakan puas. Populasi pengguna terdiri atas 60% warga perkotaan dan 40% warga perdesaan. Jika proporsi kepuasan tiap kelompok dibobot menurut komposisi populasi, berapa estimasi kepuasan keseluruhan?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Autokorelasi serial pada data deret waktu.",
+        "text": "76%",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Underfitting akibat kekurangan variabel prediktor.",
+        "text": "74%",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Multikolinearitas tinggi antarvariabel independen.",
+        "text": "72%",
         "score": 5,
         "key": "C"
       },
       {
-        "text": "Heteroskedastisitas pada varians residual.",
+        "text": "73,33%",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Ketidaknormalan distribusi variabel dependen.",
+        "text": "70%",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "VIF > 10 (atau Tolerance < 0,1) menandakan korelasi linear yang sangat kuat antarvariabel bebas (multikolinearitas), yang membuat varians koefisien regresi membengkak.",
-    "quickTip": "VIF > 10 → Multikolinearitas; Durbin-Watson → Autokorelasi; Breusch-Pagan/Glejser → Heteroskedastisitas.",
-    "reference": "Ekonometrika & Kisi-kisi SKB Statistisi Ahli Pertama",
+    "explanation": "Tingkat kepuasan perkotaan 80% dan perdesaan 60%. Estimasi berbobot adalah 0,60 × 80% + 0,40 × 60% = 72%. Membagi 110 dengan 150 justru menggunakan komposisi sampel.",
+    "quickTip": "Gunakan proporsi populasi sebagai bobot setiap kelompok.",
+    "reference": null,
     "skbTags": [
       "Statistika",
       "BPS",
@@ -4513,38 +4513,38 @@
     "category": "SKB",
     "subTopic": "Teknologi Informasi & Keamanan Siber",
     "difficulty": "HOTS",
-    "stem": "Berdasarkan UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) yang diterapkan di BSSN, apabila terjadi kegagalan pelindungan data pribadi (data breach), pengendali data wajib menyampaikan pemberitahuan tertulis paling lambat...",
+    "stem": "Sebuah layanan mengirim notifikasi setiap kali status berkas berubah. Pesan dapat terkirim ulang dan tiba tidak berurutan. Tiap pesan memuat ID berkas, nomor versi yang meningkat per berkas, dan status lengkap. Dasbor hanya perlu menyimpan status terbaru. Aturan pembaruan mana yang tetap benar saat dua pekerja memproses pesan bersamaan?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Hanya jika diminta oleh subjek data yang terdampak.",
+        "text": "Simpan pesan hanya jika versinya tepat satu lebih tinggi dan buang semua pesan yang melompati versi.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "1 × 12 jam secara lisan tanpa dokumen tertulis.",
+        "text": "Bandingkan versi dengan nilai yang dibaca sebelumnya lalu tulis tanpa memeriksa ulang saat penyimpanan.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "14 hari kerja sejak insiden selesai diselidiki.",
+        "text": "Abaikan ID pesan yang pernah diterima dan simpan setiap pesan lain sesuai urutan kedatangan.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "30 hari kalender setelah audit tahunan selesai.",
+        "text": "Simpan pesan terakhir yang selesai diproses dan gunakan waktu penerimaan sebagai urutan perubahan.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "3 × 24 jam sejak diketahui adanya kegagalan pelindungan data pribadi.",
+        "text": "Secara atomik, tambahkan berkas baru atau perbarui hanya jika versi masuk lebih tinggi.",
         "score": 5,
         "key": "E"
       }
     ],
-    "explanation": "Pasal 46 ayat (1) UU 27/2022 mewajibkan Pengendali Data Pribadi memberitahu secara tertulis kepada Subjek Data dan lembaga pengawas paling lambat 3 × 24 jam.",
-    "quickTip": "Angka wajib hafal UU PDP 27/2022: notifikasi kebocoran data maksimal 3 × 24 jam.",
-    "reference": "UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+    "explanation": "Status lengkap versi 7 tetap sah meski versi 6 terlambat. Syarat versi yang diperiksa saat penulisan mencegah pekerja lain menimpa versi 7 dengan versi 6. Menyaring pesan duplikat saja tidak menangani urutan terbalik.",
+    "quickTip": "Uji pilihan dengan dua versi yang tiba terbalik dan ditulis serentak.",
+    "reference": null,
     "skbTags": [
       "TI",
       "Pranata Komputer",
@@ -5709,38 +5709,38 @@
     "category": "SKB",
     "subTopic": "Teknologi Informasi & Keamanan Siber",
     "difficulty": "HOTS",
-    "stem": "Dalam tata kelola Sistem Pemerintahan Berbasis Elektronik (SPBE) sesuai Perpres Nomor 95 Tahun 2018 di Tim CSIRT Pemerintah, tiga pilar utama keamanan informasi yang dikenal sebagai CIA Triad adalah...",
+    "stem": "Laporan bulanan sering berubah saat dibuka kembali karena pengguna memperbarui profil setelah akhir bulan. Laporan harus menampilkan alamat yang berlaku pada tanggal transaksi, termasuk jika ada beberapa perubahan dalam satu bulan. Rancangan data mana yang memenuhi kebutuhan tersebut?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Compliance, Inspection, dan Administration.",
+        "text": "Hubungkan transaksi lama dengan profil terkini lalu simpan salinan laporan saat pertama kali dibuka.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Confidentiality (Kerahasiaan), Integrity (Keutuhan), dan Availability (Ketersediaan).",
+        "text": "Simpan interval berlaku tiap alamat tanpa tumpang tindih dan cari alamat sesuai tanggal transaksi.",
         "score": 5,
         "key": "B"
       },
       {
-        "text": "Coding, Integration, dan Architecture.",
+        "text": "Simpan seluruh alamat tanpa tanggal berlaku dan pilih alamat terakhir menurut urutan abjad.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Capacity, Intensity, dan Accessibility.",
+        "text": "Ambil salinan profil setiap akhir bulan dan gunakan satu alamat untuk seluruh transaksi bulan tersebut.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Cloud, Internet, dan Automation.",
+        "text": "Simpan alamat terkini dan tanggal perubahan terakhir lalu gunakan alamat itu untuk seluruh transaksi.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "CIA Triad (Confidentiality, Integrity, Availability) adalah fondasi standar ISO/IEC 27001 dan keamanan SPBE di Indonesia.",
-    "quickTip": "CIA Triad = Confidentiality (rahasia), Integrity (utuh/tidak diubah), Availability (selalu tersedia).",
-    "reference": "Perpres Nomor 95 Tahun 2018 tentang SPBE & ISO/IEC 27001",
+    "explanation": "Dua transaksi dalam bulan yang sama dapat memerlukan alamat berbeda. Riwayat dengan batas mulai inklusif dan akhir eksklusif yang mencakup setiap tanggal transaksi memberikan satu alamat yang berlaku pada saat itu.",
+    "quickTip": "Uji rancangan dengan transaksi sebelum dan sesudah perpindahan di bulan yang sama.",
+    "reference": null,
     "skbTags": [
       "TI",
       "Pranata Komputer",
@@ -6077,38 +6077,38 @@
     "category": "SKB",
     "subTopic": "Teknologi Informasi & Keamanan Siber",
     "difficulty": "MEDIUM",
-    "stem": "Dalam tata kelola Sistem Pemerintahan Berbasis Elektronik (SPBE) sesuai Perpres Nomor 95 Tahun 2018 di Tim CSIRT Pemerintah, tiga pilar utama keamanan informasi yang dikenal sebagai CIA Triad adalah...",
+    "stem": "Tabel Permohonan memuat satu baris per permohonan. Tabel Riwayat memuat beberapa perubahan status untuk setiap permohonan dan bisa belum memiliki baris untuk permohonan baru. Kombinasi operasi SQL apa yang menghasilkan jumlah perubahan status per permohonan, termasuk nilai nol untuk yang baru? Kolom id_riwayat selalu terisi pada baris riwayat asli.",
     "imageUrl": null,
     "options": [
       {
-        "text": "Coding, Integration, dan Architecture.",
+        "text": "LEFT JOIN dari Permohonan, lalu COUNT(DISTINCT Permohonan.id) per ID permohonan.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Confidentiality (Kerahasiaan), Integrity (Keutuhan), dan Availability (Ketersediaan).",
+        "text": "LEFT JOIN dari Permohonan, lalu COUNT(Riwayat.id_riwayat) per ID permohonan.",
         "score": 5,
         "key": "B"
       },
       {
-        "text": "Cloud, Internet, dan Automation.",
+        "text": "INNER JOIN dari Permohonan, lalu COUNT(Riwayat.id_riwayat) per ID permohonan.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Compliance, Inspection, dan Administration.",
+        "text": "LEFT JOIN dari Permohonan, lalu COUNT(*) per ID permohonan.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Capacity, Intensity, dan Accessibility.",
+        "text": "INNER JOIN dari Permohonan, lalu COUNT(*) per ID permohonan.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "CIA Triad (Confidentiality, Integrity, Availability) adalah fondasi standar ISO/IEC 27001 dan keamanan SPBE di Indonesia.",
-    "quickTip": "CIA Triad = Confidentiality (rahasia), Integrity (utuh/tidak diubah), Availability (selalu tersedia).",
-    "reference": "Perpres Nomor 95 Tahun 2018 tentang SPBE & ISO/IEC 27001",
+    "explanation": "LEFT JOIN mempertahankan permohonan yang belum memiliki pasangan. Pada baris itu kolom id_riwayat bernilai NULL sehingga COUNT atas kolom tersebut menghasilkan nol. COUNT(*) tetap menghitung satu baris.",
+    "quickTip": "Pertahankan baris induk dan hitung kolom kunci dari tabel anak.",
+    "reference": null,
     "skbTags": [
       "TI",
       "Pranata Komputer",
@@ -8147,38 +8147,38 @@
     "category": "SKB",
     "subTopic": "Kehutanan & Lingkungan",
     "difficulty": "MEDIUM",
-    "stem": "Berdasarkan UU Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara dalam konteks pengelolaan SDM di Kementerian Kehutanan, nilai dasar ASN yang menjadi pedoman perilaku utama adalah...",
+    "stem": "Tim pemantauan hutan menargetkan pemeriksaan 80 petak berbeda. Regu utara memeriksa 38 petak dan regu selatan 34 petak. Enam petak diperiksa kedua regu. Berapa petak lagi yang perlu diperiksa agar target tercapai?",
     "imageUrl": null,
     "options": [
       {
-        "text": "SMART (Spesifik, Measurable, Achievable, Relevant, dan Time-bound).",
+        "text": "20 petak",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Disiplin ketat tanpa fleksibilitas pengembangan kompetensi pegawai.",
+        "text": "18 petak",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "ANEKA (Akuntabilitas, Nasionalisme, Etika Publik, Komitmen Mutu, dan Anti Korupsi).",
+        "text": "12 petak",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Panca Prasetya Korpri sebagai satu-satunya indikator penilaian kinerja SKP.",
+        "text": "8 petak",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "BerAKHLAK (Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif).",
+        "text": "14 petak",
         "score": 5,
         "key": "E"
       }
     ],
-    "explanation": "Pasal 4 UU Nomor 20 Tahun 2023 menetapkan Core Values ASN BerAKHLAK sebagai nilai dasar yang wajib diinternalisasi seluruh ASN.",
-    "quickTip": "UU ASN 20/2023 mengkodifikasi BerAKHLAK secara eksplisit dalam undang-undang.",
-    "reference": "UU Nomor 20 Tahun 2023 tentang ASN",
+    "explanation": "Jumlah petak unik adalah 38 + 34 − 6 = 66. Enam petak yang sama cukup dihitung sekali. Masih ada 80 − 66 = 14 petak untuk mencapai target.",
+    "quickTip": "Kurangi irisan satu kali saat menggabungkan dua daftar.",
+    "reference": null,
     "skbTags": [
       "Kehutanan",
       "Polhut",
@@ -12287,38 +12287,38 @@
     "category": "SKB",
     "subTopic": "Kehutanan & Lingkungan",
     "difficulty": "HOTS",
-    "stem": "Dalam tugas pengendalian kebakaran hutan dan lahan (Dalkarhutla) oleh Manggala Agni di Balai Gakkum Kehutanan, tiga unsur utama 'Segitiga Api' yang harus diputus salah satunya untuk memadamkan api adalah...",
+    "stem": "Evaluasi rehabilitasi hutan mensyaratkan sedikitnya 80% bibit awal masih hidup di seluruh areal dan sedikitnya 70% di setiap blok. Bibit pengganti tidak dihitung. Blok A memiliki 450 bibit awal yang hidup dari 500, blok B 120 dari 200. Apa kesimpulan yang tepat jika kedua blok ini mencakup seluruh areal?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Asap, bara, dan abu vulkanik.",
+        "text": "Sekitar 90% secara keseluruhan, tetapi program belum memenuhi syarat karena blok B.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Air, busa pemadam, dan sekat bakar.",
+        "text": "Sekitar 75% secara keseluruhan, sehingga kedua ambang dinyatakan gagal.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Sinar matahari, vegetasi basah, dan nitrogen.",
+        "text": "Sekitar 81,4% secara keseluruhan, sehingga kedua syarat sudah terpenuhi.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Bahan bakar (fuel), panas (heat), dan oksigen (oxygen).",
+        "text": "Sekitar 81,4% secara total, tetapi ambang blok B belum tercapai.",
         "score": 5,
         "key": "D"
       },
       {
-        "text": "Angin, kelembapan tanah, dan curah hujan.",
+        "text": "Sekitar 75% secara keseluruhan, sehingga hanya ambang seluruh areal yang gagal.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Prinsip dasar pemadaman karhutla adalah memutus segitiga api: menghilangkan bahan bakar (membuat sekat bakar), menurunkan panas (pendinginan air), atau mengisolasi oksigen.",
-    "quickTip": "Segitiga Api = Fuel (bahan bakar) + Heat (panas) + Oxygen (oksigen).",
-    "reference": "PermenLHK tentang Pengendalian Karhutla & Kisi-kisi SKB Manggala Agni",
+    "explanation": "Sebanyak 570 dari 700 bibit awal bertahan, yaitu sekitar 81,4%. Blok B hanya mencapai 120 ÷ 200 = 60%, di bawah 70%. Rata-rata sederhana 90% dan 60% mengabaikan ukuran blok.",
+    "quickTip": "Hitung persentase gabungan dari jumlah bibit, lalu periksa setiap blok.",
+    "reference": null,
     "skbTags": [
       "Kehutanan",
       "Polhut",
@@ -14449,38 +14449,38 @@
     "category": "SKB",
     "subTopic": "Kehutanan & Lingkungan",
     "difficulty": "EASY",
-    "stem": "Berdasarkan UU Nomor 41 Tahun 1999 tentang Kehutanan yang menjadi dasar tugas di Kementerian Kehutanan, pembagian fungsi pokok kawasan hutan Indonesia terdiri atas...",
+    "stem": "Pada peta inventarisasi hutan berskala 1 : 25.000, jarak lurus antara dua titik pengamatan adalah 4 cm. Berapa jarak horizontal kedua titik di lapangan?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Hutan Kota, Hutan Wisata, dan Hutan Industri.",
+        "text": "10 km",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Hutan Tropis, Hutan Mangrove, dan Hutan Sabana.",
+        "text": "2,5 km",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Hutan Primer, Hutan Sekunder, dan Hutan Tanaman.",
+        "text": "0,25 km",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Hutan Rakyat, Hutan Adat, dan Hutan Swasta.",
+        "text": "0,1 km",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Hutan Konservasi, Hutan Lindung, dan Hutan Produksi.",
+        "text": "1 km",
         "score": 5,
         "key": "E"
       }
     ],
-    "explanation": "Pasal 6 ayat (2) UU 41/1999 menetapkan 3 fungsi pokok hutan: Hutan Konservasi (pengawetan keanekaragaman hayati), Hutan Lindung (sistem penyangga kehidupan), dan Hutan Produksi (hasil hutan).",
-    "quickTip": "3 Fungsi Pokok Hutan UU 41/1999: Konservasi, Lindung, Produksi.",
-    "reference": "UU Nomor 41 Tahun 1999 tentang Kehutanan",
+    "explanation": "Jarak pada peta dikalikan penyebut skala menghasilkan 4 × 25.000 = 100.000 cm. Karena 100.000 cm sama dengan 1 km, jarak horizontalnya 1 km.",
+    "quickTip": "Samakan satuan sebelum mengubah sentimeter menjadi kilometer.",
+    "reference": null,
     "skbTags": [
       "Kehutanan",
       "Polhut",
@@ -14771,38 +14771,38 @@
     "category": "SKB",
     "subTopic": "Keimigrasian & Pemasyarakatan",
     "difficulty": "MEDIUM",
-    "stem": "Berdasarkan UU Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara dalam konteks pengelolaan SDM di Kantor Imigrasi, nilai dasar ASN yang menjadi pedoman perilaku utama adalah...",
+    "stem": "Kantor layanan paspor memiliki 48 pemohon terjadwal untuk verifikasi. Setiap loket memerlukan tepat 10 menit per pemohon. Tiga loket bekerja bersama selama satu jam pertama, kemudian satu loket dialihkan ke tugas lain. Semua pemohon sudah hadir dan tidak ada jeda. Berapa lama sejak pembukaan sampai verifikasi terakhir selesai?",
     "imageUrl": null,
     "options": [
       {
-        "text": "BerAKHLAK (Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif).",
+        "text": "3 jam 30 menit",
         "score": 5,
         "key": "A"
       },
       {
-        "text": "SMART (Spesifik, Measurable, Achievable, Relevant, dan Time-bound).",
+        "text": "4 jam 30 menit",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Panca Prasetya Korpri sebagai satu-satunya indikator penilaian kinerja SKP.",
+        "text": "4 jam",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "ANEKA (Akuntabilitas, Nasionalisme, Etika Publik, Komitmen Mutu, dan Anti Korupsi).",
+        "text": "3 jam",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Disiplin ketat tanpa fleksibilitas pengembangan kompetensi pegawai.",
+        "text": "2 jam 40 menit",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Pasal 4 UU Nomor 20 Tahun 2023 menetapkan Core Values ASN BerAKHLAK sebagai nilai dasar yang wajib diinternalisasi seluruh ASN.",
-    "quickTip": "UU ASN 20/2023 mengkodifikasi BerAKHLAK secara eksplisit dalam undang-undang.",
-    "reference": "UU Nomor 20 Tahun 2023 tentang ASN",
+    "explanation": "Tiga loket menyelesaikan 3 × 6 = 18 pemohon pada jam pertama. Sisa 30 pemohon dilayani dua loket dalam 15 putaran atau 150 menit. Totalnya 60 + 150 = 210 menit.",
+    "quickTip": "Bagi waktu kerja menurut perubahan jumlah loket.",
+    "reference": null,
     "skbTags": [
       "Imigrasi",
       "Pemasyarakatan",
@@ -20153,38 +20153,38 @@
     "category": "SKB",
     "subTopic": "Kesehatan Masyarakat",
     "difficulty": "MEDIUM",
-    "stem": "Dalam keselamatan pasien (Patient Safety) di Puskesmas, enam sasaran keselamatan pasien (SKP) yang wajib diterapkan tenaga kesehatan diawali dengan sasaran pertama yaitu...",
+    "stem": "Dalam pendataan kesehatan masyarakat, satu rumah tangga dihitung terjangkau bila menerima sedikitnya satu kunjungan. Dari 500 rumah tangga sasaran, petugas mencatat 420 kunjungan. Sebanyak 40 rumah tangga dikunjungi tepat dua kali, sisanya yang terjangkau dikunjungi sekali. Berapa cakupan rumah tangga?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Mendelegasikan seluruh verifikasi obat high-alert kepada keluarga pasien.",
+        "text": "92%",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Mengidentifikasi pasien dengan benar menggunakan minimal dua identitas (nama lengkap dan tanggal lahir/nomor rekam medis).",
+        "text": "76%",
         "score": 5,
         "key": "B"
       },
       {
-        "text": "Memberikan obat langsung tanpa konfirmasi nama pasien agar antrean cepat.",
+        "text": "84%",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Mengidentifikasi pasien cukup berdasarkan nomor kamar atau nomor tempat tidur.",
+        "text": "80%",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Mengurangi pencucian tangan untuk menghemat waktu antar-pasien.",
+        "text": "68%",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Sasaran Keselamatan Pasien (SKP) 1 mewajibkan identifikasi pasien secara akurat memakai minimal 2 identitas aktif (bukan nomor kamar/bed).",
-    "quickTip": "SKP 1 = Identifikasi benar (min. 2 identitas, JANGAN pakai nomor kamar!).",
-    "reference": "Permenkes Nomor 11 Tahun 2017 tentang Keselamatan Pasien",
+    "explanation": "Setiap rumah tangga yang dikunjungi dua kali menyumbang satu kunjungan tambahan. Rumah tangga unik berjumlah 420 − 40 = 380, sehingga cakupannya 380 ÷ 500 × 100% = 76%.",
+    "quickTip": "Bedakan jumlah kegiatan dan jumlah sasaran unik.",
+    "reference": null,
     "skbTags": [
       "Kesehatan",
       "Ners",
@@ -20199,38 +20199,38 @@
     "category": "SKB",
     "subTopic": "Kesehatan Masyarakat",
     "difficulty": "MEDIUM",
-    "stem": "Dalam Transformasi Sistem Kesehatan Indonesia yang dijalankan Balai Kekarantinaan Kesehatan, enam pilar utama transformasi kesehatan mencakup...",
+    "stem": "Tim evaluasi penyuluhan mengukur perubahan nilai pengetahuan pada peserta yang sama sebelum dan sesudah sesi. Dari 120 pendaftar, 100 mengisi tes awal, 95 mengisi tes akhir, dan 85 mengisi keduanya. Data mana yang tepat untuk menghitung rata-rata perubahan nilai individual tanpa mengisi nilai yang hilang?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Penghapusan program imunisasi dasar dan jaminan kesehatan nasional.",
+        "text": "Selisih nilai 120 pendaftar dengan isian kosong dianggap bernilai nol.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Sentralisasi seluruh dokter spesialis di ibu kota negara saja.",
+        "text": "Selisih nilai dari 95 pasangan yang dibentuk menurut peringkat masing-masing tes.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Layanan Primer, Layanan Rujukan, Sistem Ketahanan Kesehatan, Sistem Pembiayaan Kesehatan, SDM Kesehatan, dan Teknologi Kesehatan.",
+        "text": "Selisih nilai akhir dan awal per orang untuk 85 peserta dengan data lengkap.",
         "score": 5,
         "key": "C"
       },
       {
-        "text": "Hanya pembangunan rumah sakit baru dan penambahan jumlah apotek swasta.",
+        "text": "Nilai akhir 95 peserta dikurangi rata-rata awal seluruh pendaftar.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Pengurangan layanan puskesmas untuk memusatkan seluruh pasien di RS pusat.",
+        "text": "Selisih rata-rata 95 tes akhir dan rata-rata 100 tes awal dari seluruh pengisi.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Kemenkes RI menetapkan 6 Pilar Transformasi Kesehatan: Layanan Primer, Rujukan, Ketahanan, Pembiayaan, SDM, dan Teknologi Kesehatan (termasuk SATUSEHAT).",
-    "quickTip": "Hafalkan 6 Pilar Transformasi Kemenkes: Primer, Rujukan, Ketahanan, Pembiayaan, SDM, Teknologi.",
-    "reference": "UU Nomor 17 Tahun 2023 tentang Kesehatan & Renstra Kemenkes",
+    "explanation": "Perubahan individual memerlukan dua nilai dari orang yang sama. Hanya 85 peserta memiliki pasangan lengkap. Dua rata-rata dari kelompok berbeda dapat berubah karena perbedaan komposisi peserta.",
+    "quickTip": "Cocokkan identitas sebelum menghitung selisih nilai.",
+    "reference": null,
     "skbTags": [
       "Kesehatan",
       "Ners",

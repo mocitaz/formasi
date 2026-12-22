@@ -46,7 +46,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
   const [auditingUrl, setAuditingUrl] = useState(false);
   const [pingingIndexNow, setPingingIndexNow] = useState(false);
   const [indexNowPath, setIndexNowPath] = useState("");
-  const [gscTab, setGscTab] = useState<"queries" | "quickwins">("queries");
+  const [gscTab, setGscTab] = useState<"topQueries" | "quickWins" | "majorQueries">("topQueries");
   const [aiStrategy, setAiStrategy] = useState<SeoAiStrategy | null>(null);
   const [loadingAi, setLoadingAi] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -492,7 +492,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                             variant="outline"
                             size="sm"
                             onClick={() => {
-                              setGscTab("quickwins");
+                              setGscTab("quickWins");
                               setSection("gsc");
                             }}
                           >
@@ -940,7 +940,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                   <div>
                     <h3 className="text-[14.5px] font-semibold text-[#0F172A]">Hubungkan Google Search Console</h3>
                     <p className="mt-0.5 text-[12.5px] text-[#64748B]">
-                      Gratis dari Google — tampilkan kata kunci (query), klik, impresi, CTR, dan peluang Quick Wins (rank 4–15).
+                      Quick Wins menampilkan jabatan dan instansi dengan minimal 20 impresi, posisi 1–15, dan CTR di bawah 3%.
                     </p>
                   </div>
                   <Badge tone="neutral">Belum Terhubung</Badge>
@@ -999,15 +999,21 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     value={gscTab}
                     onChange={setGscTab}
                     options={[
-                      { value: "queries", label: `Top Keywords (${data.gsc.topQueries.length})` },
-                      { value: "quickwins", label: `Quick Wins (${data.gsc.quickWins.length})` },
+                      { value: "topQueries", label: `Top Keywords (${data.gsc.topQueries.length})` },
+                      { value: "quickWins", label: `Quick Wins (${data.gsc.quickWins.length})` },
+                      { value: "majorQueries", label: `Jurusan (${data.gsc.majorQueries.length})` },
                     ]}
                   />
                   <span className="text-[12px] text-[#64748B]">{data.gsc.siteUrl}</span>
                 </div>
 
-                {(gscTab === "queries" ? data.gsc.topQueries : data.gsc.quickWins).length === 0 ? (
-                  <Empty title={gscTab === "quickwins" ? "Belum ada keyword Quick Wins (rank 4–15)" : "Belum ada data keyword"} />
+                <p className="text-xs text-slate-500">
+                  {data.gsc.startDate} – {data.gsc.endDate} (Pasifik). Total mencakup seluruh properti.
+                  Sampel berdasarkan klik teratas, hingga 500 kueri dan 1.000 pasangan kueri dan halaman.
+                  {gscTab === "majorQueries" && " Tinjau kueri pendidikan dengan minimal 20 impresi sebelum membuat halaman jurusan."}
+                </p>
+                {data.gsc[gscTab].length === 0 ? (
+                  <Empty title="Belum ada kueri yang sesuai dalam sampel ini" />
                 ) : (
                   <div className="overflow-hidden rounded-2xl border border-black/[0.06]">
                     <table className="w-full min-w-[600px] text-[13px]">
@@ -1021,9 +1027,12 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-black/[0.05] tabular-nums">
-                        {(gscTab === "queries" ? data.gsc.topQueries : data.gsc.quickWins).map((q) => (
-                          <tr key={q.query} className="hover:bg-[#F8F9FA]">
-                            <td className="py-3 pl-5 font-medium text-[#0F172A]">{q.query}</td>
+                        {data.gsc[gscTab].map((q) => (
+                          <tr key={JSON.stringify([q.query, q.path])} className="hover:bg-[#F8F9FA]">
+                            <td className="py-3 pl-5 font-medium text-[#0F172A]">
+                              {q.query}
+                              {q.path && <a className="block text-xs text-blue-700 underline" href={q.path}>{q.path}</a>}
+                            </td>
                             <td className="px-4 py-3 text-right font-semibold text-[#0F172A]">{num(q.clicks)}</td>
                             <td className="px-4 py-3 text-right text-[#64748B]">{num(q.impressions)}</td>
                             <td className="px-4 py-3 text-right text-[#475569]">{q.ctr}%</td>

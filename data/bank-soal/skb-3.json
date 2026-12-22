@@ -1615,38 +1615,38 @@
     "category": "SKB",
     "subTopic": "Pendidikan & Pedagogik",
     "difficulty": "HOTS",
-    "stem": "Pada implementasi Kurikulum Merdeka yang dibina Kemdiktisaintek, asesmen yang dilakukan di awal pembelajaran untuk memetakan kesiapan, minat, dan kebutuhan belajar peserta didik disebut...",
+    "stem": "Tujuan pembelajaran adalah agar siswa dapat menilai kekuatan bukti dari dua sumber yang saling bertentangan. Pada tugas awal, siswa mampu merangkum isi kedua sumber tetapi memilih pendapat berdasarkan popularitas penulis. Kegiatan dan asesmen lanjutan mana yang paling selaras dengan tujuan itu?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Ujian standarisasi nasional berisiko tinggi.",
+        "text": "Siswa menyusun daftar istilah kedua sumber, lalu dinilai berdasarkan ketepatan definisi setiap istilah.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Evaluasi akreditasi sekolah oleh BAN-PDM.",
+        "text": "Siswa memperdebatkan kedua pandangan, lalu dinilai berdasarkan jumlah suara yang diperoleh timnya.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Penilaian kinerja kepala sekolah tahunan.",
+        "text": "Siswa menelusuri profil penulis, lalu dinilai berdasarkan jumlah penghargaan yang berhasil mereka temukan.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Asesmen sumatif akhir jenjang untuk penentuan kelulusan.",
+        "text": "Siswa membuat dua ringkasan baru, lalu dinilai berdasarkan kelengkapan gagasan dan kerapian tata letak.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Asesmen diagnostik (asesmen awal pembelajaran) sebagai bagian dari asesmen formatif.",
+        "text": "Siswa menilai data dan metode tiap sumber, lalu membela pilihan dengan bukti yang relevan dan cukup.",
         "score": 5,
         "key": "E"
       }
     ],
-    "explanation": "Asesmen diagnostik/awal membantu pendidik merancang pembelajaran berdiferensiasi sesuai tingkat capaian peserta didik.",
-    "quickTip": "Diagnostik = awal (petakan kebutuhan); Formatif = selama proses (perbaikan); Sumatif = akhir (nilai/kelulusan).",
-    "reference": "Permendikbudristek tentang Standar Penilaian & Kurikulum Merdeka",
+    "explanation": "Siswa perlu berlatih menilai apakah data dan metode mendukung suatu kesimpulan. Meminta mereka membela pilihan dengan bukti yang relevan dan cukup memperlihatkan cara mereka menimbang sumber. Popularitas penulis atau kefasihan merangkum tidak menunjukkan mutu evaluasi.",
+    "quickTip": "Cocokkan tindakan siswa dan kriteria penilaian dengan kemampuan yang dituju.",
+    "reference": null,
     "skbTags": [
       "Pendidikan",
       "Dosen",
@@ -3539,38 +3539,38 @@
     "category": "SKB",
     "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
     "difficulty": "MEDIUM",
-    "stem": "Saat auditor APIP menyusun temuan hasil pemeriksaan yang kuat dan dapat ditindaklanjuti, empat atribut wajib temuan audit (4C + Rekomendasi) terdiri atas...",
+    "stem": "Auditor ingin mengetahui apakah semua penerimaan barang yang tercatat pada berita acara gudang bulan Juni sudah masuk ke buku persediaan. Langkah pengujian mana yang langsung menjawab tujuan tersebut?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Opini Pribadi, Rumor, Dugaan Awal, dan Sanksi.",
+        "text": "Mencocokkan tanda tangan pejabat pada berita acara dengan daftar pejabat aktif.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Kondisi (Condition), Kriteria (Criteria), Sebab (Cause), dan Akibat (Effect/Consequence).",
+        "text": "Menelusuri setiap berita acara penerimaan Juni ke buku persediaan.",
         "score": 5,
         "key": "B"
       },
       {
-        "text": "Input, Proses, Output, dan Outcome.",
+        "text": "Menghitung ulang harga satuan pada setiap entri persediaan yang sudah dicatat.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Anggaran, Jadwal, Nama Pejabat, dan Foto Lokasi.",
+        "text": "Membandingkan nilai persediaan akhir Juni dengan anggaran pembelian tahunan.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Debet, Kredit, Saldo Awal, dan Saldo Akhir.",
+        "text": "Menelusuri setiap entri buku persediaan Juni ke berita acara penerimaan terkait.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Struktur temuan audit baku: Kondisi (fakta lapangan), Kriteria (aturan seharusnya), Sebab (akar penyimpangan), Akibat (dampak/kerugian), lalu diikuti Rekomendasi.",
-    "quickTip": "Atribut temuan audit = Kondisi, Kriteria, Sebab, Akibat + Rekomendasi.",
-    "reference": "Standar Audit Intern Pemerintah Indonesia (SAIPI) AAIPI",
+    "explanation": "Pengujian dimulai dari seluruh penerimaan yang diketahui melalui berita acara. Penelusuran ke buku akan menemukan penerimaan yang belum dicatat. Arah sebaliknya hanya mencakup entri yang sudah ada.",
+    "quickTip": "Untuk mencari transaksi yang hilang, mulai dari sumber yang mencatat kejadian awal.",
+    "reference": null,
     "skbTags": [
       "Auditor",
       "BPKP",
@@ -3586,38 +3586,38 @@
     "category": "SKB",
     "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
     "difficulty": "HOTS",
-    "stem": "Dalam sistem pengawasan keuangan negara di BPKP, perbedaan mendasar antara peran BPK dan BPKP/Inspektorat Jenderal (APIP) adalah...",
+    "stem": "Dalam audit perjalanan dinas, daftar A berisi 18 klaim tanpa bukti penginapan dan daftar B berisi 12 klaim dengan tanggal tidak sesuai. Lima ID klaim muncul di kedua daftar. Setiap klaim unik harus diklarifikasi sekali, tetapi setiap jenis masalah dicatat terpisah. Berapa jumlah klarifikasi dan catatan masalah yang harus dibuat?",
     "imageUrl": null,
     "options": [
       {
-        "text": "BPK hanya memeriksa BUMN, sedangkan BPKP hanya memeriksa desa.",
+        "text": "20 klarifikasi dan 25 catatan masalah",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Keduanya memiliki kewenangan penuntutan pidana yang sama dengan kejaksaan.",
+        "text": "30 klarifikasi dan 30 catatan masalah",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "BPK merupakan auditor eksternal yang independen di luar eksekutif, sedangkan BPKP dan Itjen adalah Aparat Pengawasan Intern Pemerintah (APIP) di bawah eksekutif.",
+        "text": "25 klarifikasi dan 30 catatan masalah",
         "score": 5,
         "key": "C"
       },
       {
-        "text": "BPK berada di bawah Menteri Keuangan, sedangkan BPKP berada di bawah DPR.",
+        "text": "30 klarifikasi dan 25 catatan masalah",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "BPK menerbitkan opini WTP secara internal, sedangkan Itjen melapor langsung ke MPR.",
+        "text": "25 klarifikasi dan 25 catatan masalah",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Berdasarkan UUD 1945 dan UU 15/2006, BPK adalah lembaga tinggi negara pemeriksa eksternal yang bebas dan mandiri, sedangkan BPKP/Itjen merupakan pengawas internal (APIP) berdasarkan PP 60/2008.",
-    "quickTip": "BPK = Auditor Eksternal (opini LKPP/LKPD); BPKP/Itjen = APIP (Auditor Internal).",
-    "reference": "UU Nomor 15 Tahun 2006 tentang BPK & PP Nomor 60 Tahun 2008 tentang SPIP",
+    "explanation": "Jumlah klaim unik adalah 18 + 12 − 5 = 25. Lima klaim yang beririsan masing-masing memiliki dua masalah. Jumlah catatan tetap 18 + 12 = 30 karena yang dihitung adalah jenis masalah per klaim.",
+    "quickTip": "Tentukan satuan hitung untuk setiap keluaran audit.",
+    "reference": null,
     "skbTags": [
       "Auditor",
       "BPKP",
@@ -3962,38 +3962,38 @@
     "category": "SKB",
     "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
     "difficulty": "MEDIUM",
-    "stem": "Dalam sistem pengawasan keuangan negara di BPKP, perbedaan mendasar antara peran BPK dan BPKP/Inspektorat Jenderal (APIP) adalah...",
+    "stem": "Dalam pemeriksaan tagihan, kontrak menetapkan pembayaran Rp75.000 per unit yang diterima dan lolos pemeriksaan. Dari 240 unit yang dikirim, 12 ditolak dan belum diganti. Jika seluruh 240 unit sudah dibayar, berapa kelebihan pembayaran tanpa pajak atau potongan lain?",
     "imageUrl": null,
     "options": [
       {
-        "text": "BPK menerbitkan opini WTP secara internal, sedangkan Itjen melapor langsung ke MPR.",
+        "text": "Rp18.000.000",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "BPK hanya memeriksa BUMN, sedangkan BPKP hanya memeriksa desa.",
+        "text": "Rp17.100.000",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "BPK berada di bawah Menteri Keuangan, sedangkan BPKP berada di bawah DPR.",
+        "text": "Rp825.000",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Keduanya memiliki kewenangan penuntutan pidana yang sama dengan kejaksaan.",
+        "text": "Rp75.000",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "BPK merupakan auditor eksternal yang independen di luar eksekutif, sedangkan BPKP dan Itjen adalah Aparat Pengawasan Intern Pemerintah (APIP) di bawah eksekutif.",
+        "text": "Rp900.000",
         "score": 5,
         "key": "E"
       }
     ],
-    "explanation": "Berdasarkan UUD 1945 dan UU 15/2006, BPK adalah lembaga tinggi negara pemeriksa eksternal yang bebas dan mandiri, sedangkan BPKP/Itjen merupakan pengawas internal (APIP) berdasarkan PP 60/2008.",
-    "quickTip": "BPK = Auditor Eksternal (opini LKPP/LKPD); BPKP/Itjen = APIP (Auditor Internal).",
-    "reference": "UU Nomor 15 Tahun 2006 tentang BPK & PP Nomor 60 Tahun 2008 tentang SPIP",
+    "explanation": "Hanya 228 unit memenuhi syarat. Selisih yang dibayar berlebih berasal dari 12 unit yang ditolak, yaitu 12 × Rp75.000 = Rp900.000. Rp17.100.000 adalah nilai yang layak dibayar.",
+    "quickTip": "Kalikan unit yang tidak memenuhi syarat dengan tarif kontrak.",
+    "reference": null,
     "skbTags": [
       "Auditor",
       "BPKP",
@@ -5701,38 +5701,38 @@
     "category": "SKB",
     "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
     "difficulty": "HOTS",
-    "stem": "Berdasarkan PP Nomor 60 Tahun 2008 tentang Sistem Pengendalian Intern Pemerintah (SPIP) yang diaudit Badan Pemeriksa Keuangan (BPK), lima unsur utama SPIP meliputi...",
+    "stem": "Sebuah unit menyatakan telah memperbaiki keterlambatan persetujuan belanja dengan pengingat otomatis mulai 1 April. Targetnya minimal 95% permintaan disetujui dalam dua hari kerja sejak diterima. Auditor memiliki catatan lengkap April sampai Juni dan kalender kerja. Pengujian mana yang paling langsung mengukur pencapaian target untuk permintaan April dan Mei?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Inspeksi Mendadak, Sanksi Pidana, Penyitaan, dan Lelang Aset.",
+        "text": "Bandingkan jumlah permintaan yang terlambat pada Maret dengan jumlah yang terlambat pada Mei tanpa melihat volumenya.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Lingkungan Pengendalian, Penilaian Risiko, Kegiatan Pengendalian, Informasi dan Komunikasi, serta Pemantauan Pengendalian Intern.",
+        "text": "Dari seluruh permintaan yang diterima April–Mei, hitung persentase yang disetujui dalam dua hari kerja sejak diterima.",
         "score": 5,
         "key": "B"
       },
       {
-        "text": "Penerimaan Pajak, Belanja Modal, Pembiayaan Utang, dan Transfer Daerah.",
+        "text": "Pilih permintaan yang disetujui pada April–Mei dan bagi jumlah persetujuan cepat dengan seluruh persetujuan periode itu.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Rekrutmen, Pelatihan, Promosi, Mutasi, dan Pensiun Pegawai.",
+        "text": "Hitung jumlah pengingat terkirim pada April–Mei lalu bagi dengan jumlah akun pejabat yang aktif.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Perencanaan, Penganggaran, Pelaksanaan, Pelaporan, dan Penghapusan Aset.",
+        "text": "Hitung rata-rata hari kerja sampai persetujuan seluruh permintaan yang sudah selesai selama April–Mei.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Pasal 3 ayat (1) PP 60/2008 mengadopsi kerangka COSO dengan 5 unsur SPIP: Lingkungan Pengendalian, Penilaian Risiko, Kegiatan Pengendalian, Informasi & Komunikasi, dan Pemantauan.",
-    "quickTip": "5 Unsur SPIP (COSO): Lingkungan, Risiko, Kegiatan, Info-Komunikasi, Pemantauan.",
-    "reference": "PP Nomor 60 Tahun 2008 tentang SPIP",
+    "explanation": "Target berbentuk proporsi dari seluruh permintaan yang diterima pada dua bulan tersebut. Data Juni memberi waktu pengamatan bagi permintaan akhir Mei. Permintaan yang masih tertunda setelah batas waktu tetap masuk penyebut.",
+    "quickTip": "Samakan periode penerimaan, satuan waktu, dan penyebut dengan rumusan target.",
+    "reference": null,
     "skbTags": [
       "Auditor",
       "BPKP",
@@ -5842,38 +5842,38 @@
     "category": "SKB",
     "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
     "difficulty": "MEDIUM",
-    "stem": "Dalam sistem pengawasan keuangan negara di BPKP, perbedaan mendasar antara peran BPK dan BPKP/Inspektorat Jenderal (APIP) adalah...",
+    "stem": "Auditor memeriksa 60 transaksi bernilai terbesar dari 600 transaksi karena waktu terbatas. Sembilan transaksi yang diperiksa tidak memiliki bukti persetujuan. Simpulan kuantitatif mana yang dapat dipastikan dari data itu saja?",
     "imageUrl": null,
     "options": [
       {
-        "text": "BPK menerbitkan opini WTP secara internal, sedangkan Itjen melapor langsung ke MPR.",
+        "text": "Sebanyak 90 transaksi dalam populasi pasti tidak memiliki bukti persetujuan.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "BPK hanya memeriksa BUMN, sedangkan BPKP hanya memeriksa desa.",
+        "text": "Sebanyak 15% dari nilai rupiah transaksi yang diperiksa tidak didukung persetujuan.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Keduanya memiliki kewenangan penuntutan pidana yang sama dengan kejaksaan.",
+        "text": "Tepat 1,5% dari seluruh transaksi tidak memiliki bukti persetujuan.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "BPK berada di bawah Menteri Keuangan, sedangkan BPKP berada di bawah DPR.",
+        "text": "Sebanyak 15% dari seluruh transaksi tidak memiliki bukti persetujuan.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "BPK merupakan auditor eksternal yang independen di luar eksekutif, sedangkan BPKP dan Itjen adalah Aparat Pengawasan Intern Pemerintah (APIP) di bawah eksekutif.",
+        "text": "Sebanyak 15% dari transaksi yang diperiksa tidak memiliki bukti persetujuan.",
         "score": 5,
         "key": "E"
       }
     ],
-    "explanation": "Berdasarkan UUD 1945 dan UU 15/2006, BPK adalah lembaga tinggi negara pemeriksa eksternal yang bebas dan mandiri, sedangkan BPKP/Itjen merupakan pengawas internal (APIP) berdasarkan PP 60/2008.",
-    "quickTip": "BPK = Auditor Eksternal (opini LKPP/LKPD); BPKP/Itjen = APIP (Auditor Internal).",
-    "reference": "UU Nomor 15 Tahun 2006 tentang BPK & PP Nomor 60 Tahun 2008 tentang SPIP",
+    "explanation": "Proporsi pada kelompok terperiksa adalah 9 ÷ 60 = 15%. Pemilihan berdasarkan nilai terbesar belum mewakili seluruh transaksi. Sembilan kasus memberi batas bawah 1,5% dari populasi, bukan angka akhir populasi.",
+    "quickTip": "Bedakan penyebut sampel, jumlah populasi, dan nilai uang.",
+    "reference": null,
     "skbTags": [
       "Auditor",
       "BPKP",
@@ -15105,38 +15105,38 @@
     "category": "SKB",
     "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
     "difficulty": "HOTS",
-    "stem": "Dalam operasi pengawasan sumber daya kelautan dan perikanan di Ditjen PSDKP, istilah IUU Fishing yang menjadi fokus pemberantasan KKP merupakan singkatan dari...",
+    "stem": "Dua armada mencatat hasil tangkapan dan jumlah perjalanan. Pada bulan pertama, armada A memperoleh 12 ton dari 6 perjalanan dan B memperoleh 8 ton dari 2 perjalanan. Bulan berikutnya A memperoleh 12 ton dari 8 perjalanan dan B memperoleh 12 ton dari 4 perjalanan. Jika indikator gabungan adalah total ton dibagi total perjalanan, bagaimana perubahannya dari bulan pertama?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Industrial, Urban, and Underwater Fishing.",
+        "text": "Tetap karena kenaikan hasil mengimbangi tambahan perjalanan.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Internal, Unlicensed, and Unregistered Farming.",
+        "text": "Naik 50% sejalan dengan jumlah perjalanan.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "International, Unlimited, and Universal Fishing.",
+        "text": "Turun 25% mengikuti rata-rata sederhana kedua armada.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Illegal, Unreported, and Unregulated Fishing (penangkapan ikan ilegal, tidak dilaporkan, dan tidak diatur).",
+        "text": "Turun 20% meskipun total tangkapan naik.",
         "score": 5,
         "key": "D"
       },
       {
-        "text": "Integrated, Unified, and Upgraded Fisheries.",
+        "text": "Naik 20% sejalan dengan total tangkapan.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "IUU Fishing merusak ekosistem laut dan merugikan negara secara ekonomi; diberantas melalui pengawasan kapal (VMS), patroli PSDKP, dan penegakan hukum UU Perikanan.",
-    "quickTip": "IUU = Illegal (melanggar hukum), Unreported (tidak lapor), Unregulated (tidak diatur).",
-    "reference": "UU Nomor 31 Tahun 2004 jo. UU Nomor 45 Tahun 2009 tentang Perikanan",
+    "explanation": "Bulan pertama menghasilkan 20 ÷ 8 = 2,5 ton per perjalanan. Bulan kedua menghasilkan 24 ÷ 12 = 2 ton per perjalanan. Penurunannya (2,5 − 2) ÷ 2,5 × 100% = 20%, sedangkan total ton naik dari 20 menjadi 24.",
+    "quickTip": "Gabungkan hasil dan perjalanan sebelum membagi, lalu gunakan bulan awal sebagai dasar persentase.",
+    "reference": null,
     "skbTags": [
       "Kelautan",
       "Perikanan",
@@ -17865,38 +17865,38 @@
     "category": "SKB",
     "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
     "difficulty": "HOTS",
-    "stem": "Dalam penyusutan arsip di Biro Humas Kementerian, instrumen resmi yang memuat jangka waktu penyimpanan dan keterangan nasib akhir arsip (musnah, permanen, atau dinilai kembali) disebut...",
+    "stem": "Unit arsip menerima dua seri berkas dari bidang berbeda. Keduanya memakai nomor urut yang sama setiap tahun. Sistem baru harus menjaga asal berkas, mempertahankan urutan asli dalam tiap seri, dan memungkinkan pencarian lintas bidang berdasarkan topik. Rancangan mana yang memenuhi ketiganya?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Lembar Disposisi Pimpinan.",
+        "text": "Simpan setiap seri sesuai urutan penerimaan dan sediakan pencarian hanya berdasarkan nama bidang.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Jadwal Retensi Arsip (JRA).",
+        "text": "Gunakan identitas bidang, seri, tahun dan nomor asli sebagai kunci gabungan serta indeks topik terpisah.",
         "score": 5,
         "key": "B"
       },
       {
-        "text": "Katalog Perpustakaan Instansi.",
+        "text": "Pisahkan berkas menurut bidang lalu urutkan ulang tiap seri berdasarkan topik tanpa menyimpan nomor asli.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Daftar Hadir Rapat Bulanan.",
+        "text": "Gunakan tahun dan nomor asli sebagai kunci tunggal lintas bidang serta simpan topik di kolom judul.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Buku Agenda Surat Keluar.",
+        "text": "Gabungkan berkas berdasarkan topik, urutkan menurut judul dan gunakan nomor baru sebagai satu-satunya identitas.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "JRA adalah daftar yang berisi sekurang-kurangnya jangka waktu penyimpanan atau retensi, jenis arsip, dan keterangan yang berisi rekomendasi penetapan suatu jenis arsip dimusnahkan, dinilai kembali, atau dipermanenkan.",
-    "quickTip": "4 Instrumen Kearsipan: Tata Naskah Dinas, Klasifikasi Arsip, JRA, dan SKKAD.",
-    "reference": "UU Nomor 43 Tahun 2009 & Aplikasi SRIKANDI ANRI",
+    "explanation": "Nomor yang berulang memerlukan konteks bidang, seri, dan tahun untuk membedakan berkas. Nomor asli mempertahankan urutan dalam seri, sedangkan indeks topik memungkinkan pencarian lintas bidang tanpa menyusun ulang berkas.",
+    "quickTip": "Pisahkan identitas dan susunan asli dari sarana pencarian tambahan.",
+    "reference": null,
     "skbTags": [
       "Arsiparis",
       "Pranata Humas",
@@ -18095,38 +18095,38 @@
     "category": "SKB",
     "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
     "difficulty": "HOTS",
-    "stem": "Berdasarkan UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik (UU KIP) yang menjadi acuan Pranata Humas & PPID di Unit Kearsipan, informasi mengenai bencana alam, wabah, atau gangguan layanan vital yang dapat mengancam hajat hidup orang banyak wajib diklasifikasikan sebagai...",
+    "stem": "Tim humas menerbitkan infografik yang menyatakan 90% usulan telah disetujui. Setelah diperiksa, 180 dari 200 usulan telah ditelaah, tetapi hanya 120 yang disetujui. Prosedur koreksi mewajibkan angka persetujuan terhadap seluruh usulan, penjelasan kesalahan, dan jejak revisi di kanal semula. Apa tindakan yang memenuhi semua ketentuan?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Informasi Rahasia Negara yang dilarang diakses publik.",
+        "text": "Kirim ralat kepada media berisi angka persetujuan 60% dan simpan penjelasan revisi hanya di arsip internal.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Informasi Berkala yang baru diumumkan 6 bulan sekali.",
+        "text": "Pertahankan angka 90% dengan mengganti istilah disetujui menjadi ditelaah dan tutup komentar pada unggahan awal.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Informasi yang Wajib Diumumkan Secara Serta Merta.",
+        "text": "Tautkan ralat bertanggal ke unggahan awal di kanal yang sama, jelaskan 90% sudah ditelaah dan 60% disetujui.",
         "score": 5,
         "key": "C"
       },
       {
-        "text": "Informasi yang Dikecualikan secara permanen.",
+        "text": "Terbitkan klarifikasi di kanal semula bahwa 66,7% dari usulan yang ditelaah disetujui tanpa menyebut total usulan.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Informasi Internal yang hanya dibagikan ke pejabat eselon I.",
+        "text": "Ganti angka di unggahan awal menjadi 60% dan hapus seluruh catatan versi sebelumnya agar hanya ada satu angka.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Pasal 10 UU 14/2008 mewajibkan Badan Publik mengumumkan secara serta merta informasi yang dapat mengancam hajat hidup orang banyak dan ketertiban umum.",
-    "quickTip": "Kategori UU KIP: Berkala (rutin), Serta Merta (darurat/mengancam hajat hidup), Setiap Saat (tersedia), Dikecualikan (uji konsekuensi).",
-    "reference": "UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+    "explanation": "Persetujuan terhadap seluruh usulan adalah 120 ÷ 200 = 60%. Angka 90% mengukur tahap telaah. Koreksi bertanggal yang terkait dengan unggahan awal menjelaskan kekeliruan dan menjaga jejak revisi di tempat pembaca menemukannya.",
+    "quickTip": "Periksa arti indikator, penyebut, dan keterlacakan koreksi.",
+    "reference": null,
     "skbTags": [
       "Arsiparis",
       "Pranata Humas",
@@ -19383,38 +19383,38 @@
     "category": "SKB",
     "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
     "difficulty": "MEDIUM",
-    "stem": "Berdasarkan UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik (UU KIP) yang menjadi acuan Pranata Humas & PPID di Unit Kearsipan, informasi mengenai bencana alam, wabah, atau gangguan layanan vital yang dapat mengancam hajat hidup orang banyak wajib diklasifikasikan sebagai...",
+    "stem": "Petugas humas menyiapkan rilis tentang 800 aduan yang diterima pada Mei. Hingga 31 Mei, 600 aduan tersebut telah ditutup. Pada periode yang sama tim juga menutup 100 aduan dari April. Kalimat mana yang tepat untuk menjelaskan tingkat penyelesaian aduan yang masuk pada Mei?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Informasi Rahasia Negara yang dilarang diakses publik.",
+        "text": "Selama Mei, 600 dari 700 aduan yang masuk pada Mei telah ditutup.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Informasi Berkala yang baru diumumkan 6 bulan sekali.",
+        "text": "Hingga 31 Mei, 700 dari 800 aduan yang masuk pada Mei telah ditutup.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Informasi yang Wajib Diumumkan Secara Serta Merta.",
+        "text": "Hingga 31 Mei, 75% dari 800 aduan yang diterima pada Mei telah ditutup.",
         "score": 5,
         "key": "C"
       },
       {
-        "text": "Informasi yang Dikecualikan secara permanen.",
+        "text": "Selama Mei, 75% dari seluruh aduan yang pernah diterima telah ditutup.",
         "score": 0,
         "key": "D"
       },
       {
-        "text": "Informasi Internal yang hanya dibagikan ke pejabat eselon I.",
+        "text": "Hingga 31 Mei, 87,5% dari 800 aduan yang diterima pada Mei telah ditutup.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Pasal 10 UU 14/2008 mewajibkan Badan Publik mengumumkan secara serta merta informasi yang dapat mengancam hajat hidup orang banyak dan ketertiban umum.",
-    "quickTip": "Kategori UU KIP: Berkala (rutin), Serta Merta (darurat/mengancam hajat hidup), Setiap Saat (tersedia), Dikecualikan (uji konsekuensi).",
-    "reference": "UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+    "explanation": "Pembilang dan penyebut harus berasal dari kelompok aduan yang sama. Sebanyak 600 dari 800 aduan Mei telah ditutup, setara 75%. Seratus aduan April hanya relevan untuk menghitung beban penyelesaian lintas bulan.",
+    "quickTip": "Cocokkan bulan penerimaan dengan kelompok yang dilaporkan.",
+    "reference": null,
     "skbTags": [
       "Arsiparis",
       "Pranata Humas",
@@ -20579,38 +20579,38 @@
     "category": "SKB",
     "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
     "difficulty": "HOTS",
-    "stem": "Berdasarkan UU Nomor 43 Tahun 2009 tentang Kearsipan yang dipedomani Arsiparis di Biro Umum & Arsip, arsip yang frekuensi penggunaannya tinggi dan/atau terus menerus dalam pelaksanaan kegiatan sehari-hari disebut...",
+    "stem": "Dalam migrasi arsip, manifest sumber mencatat 1.000 ID unik. Laporan tujuan mencatat 1.000 baris, tetapi hanya 998 ID unik. Semua ID tujuan terdapat pada manifest sumber. Tim harus memastikan setiap ID sumber muncul tepat sekali dan isi berkasnya sesuai. Apa langkah verifikasi yang memadai?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Arsip Terbuka yang dipublikasikan di papan pengumuman.",
+        "text": "Terima kesamaan jumlah baris dan periksa isi berkas hanya pada ID yang muncul berulang.",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "Arsip Statis yang disimpan permanen di ANRI.",
+        "text": "Urutkan kedua daftar berdasarkan nama berkas dan cocokkan jumlah total ukuran penyimpanan.",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "Arsip Inaktif yang sudah dipindahkan ke pusat arsip.",
+        "text": "Hapus dua baris berlebih dan gunakan jumlah baris tersisa sebagai dasar penerimaan migrasi.",
         "score": 0,
         "key": "C"
       },
       {
-        "text": "Arsip Aktif (bagian dari Arsip Dinamis).",
+        "text": "Cocokkan ID dan frekuensinya, perbaiki selisih, lalu cocokkan isi tiap berkas dengan sumber.",
         "score": 5,
         "key": "D"
       },
       {
-        "text": "Arsip Musnah yang telah habis masa retensinya.",
+        "text": "Tambahkan dua berkas sumber yang hilang dan terima hasil ketika jumlah ID unik mencapai 1.000.",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "UU 43/2009 membagi arsip dinamis menjadi Arsip Vital, Arsip Aktif (frekuensi pakai tinggi), dan Arsip Inaktif (frekuensi pakai menurun). Arsip bernilai guna kesejarahan menjadi Arsip Statis.",
-    "quickTip": "Aktif = sering dipakai; Inaktif = jarang dipakai; Vital = syarat keberlangsungan organisasi; Statis = nilai sejarah permanen.",
-    "reference": "UU Nomor 43 Tahun 2009 tentang Kearsipan",
+    "explanation": "Ada dua ID yang hilang dan dua kemunculan berlebih. Keduanya bisa berasal dari satu ID yang muncul tiga kali atau dua ID yang masing-masing muncul dua kali. Pemeriksaan frekuensi dan kecocokan isi dibutuhkan selain kesamaan himpunan ID.",
+    "quickTip": "Periksa kelengkapan, keunikan, dan kesesuaian isi secara terpisah.",
+    "reference": null,
     "skbTags": [
       "Arsiparis",
       "Pranata Humas",

@@ -289,3 +289,20 @@ Misal ingin menambah **1 paket penuh SKD baru (110 soal)** atau **kelipatannya**
 - [ ] Pembahasan (`explanation`) menjelaskan alasan logis/dasar hukumnya, bukan sekadar mengulang opsi benar.
 - [ ] Semua nama file di `imageUrl` / `opt*_img` cocok persis dengan file gambar di folder kiriman (huruf kecil + ekstensi).
 - [ ] Soal orisinal, sesuai EYD V, dan bebas konflik regulasi lama.
+
+## Lampiran teknis — Katalog paket bawaan
+
+Perintah berikut memeriksa file repository. Revisi editor di database produksi berada di luar cakupannya.
+
+| Perintah | Efek |
+| --- | --- |
+| `pnpm bank:validate` | Memeriksa soal, gambar, komposisi, durasi, referensi ID, dan kesesuaian katalog dengan rencana. |
+| `pnpm bank:validate --strict` | Juga gagal jika ada peringatan editorial. |
+| `pnpm bank:build-packages --dry-run` | Memeriksa rencana tanpa menulis file. Ini juga perilaku bawaan tanpa argumen. |
+| `pnpm bank:build-packages --write` | Membuat katalog jika belum ada atau menambahkan paket di akhir. Katalog identik dibiarkan utuh. |
+
+Untuk menambah paket penuh SKD atau SKB, daftarkan modul soal baru di `lib/tryout/bank-modules.ts` jika perlu. Tambahkan entri di akhir `scripts/package-plan.json`. Setiap baris dalam `questionIds` berisi ID yang dipisahkan spasi sesuai urutan kurasi. Gunakan ID soal terbit yang belum terpakai di paket lain. Jalankan dry-run, periksa hasilnya, lalu gunakan `--write` dan jalankan validasi serta `pnpm test`. Tinjau perubahan pada rencana dan `data/bank-soal/packages.json` bersama-sama.
+
+Generator menolak perubahan metadata, penghapusan dan pengurutan ulang paket lama, termasuk urutan ID soal. Tes regresi memeriksa checksum 32 paket awal. Perubahan disengaja pada paket lama memerlukan peninjauan tersendiri atas dampaknya terhadap sesi dan riwayat peserta.
+
+Opsi identik dengan skor sama serta pertanyaan dan opsi identik dalam paket yang sama menghasilkan peringatan editorial. Opsi identik dengan skor berbeda menggagalkan validasi. Pengulangan teks pertanyaan di seluruh bank hanya dihitung sebagai informasi karena opsi bisa berbeda. CI dan pemeriksaan pra-deploy menjalankan validasi ketat. Tes regresi juga mensyaratkan nol peringatan editorial.

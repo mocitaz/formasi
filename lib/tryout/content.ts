@@ -49,8 +49,8 @@ export type QuestionInput = Omit<BankQuestion, "id" | "createdAt" | "updatedAt" 
 const openProposals = async (questionId: string, db: Parameters<typeof listRevisions>[1]) =>
   (await listRevisions({ kind: "QUESTION", targetId: questionId, actions: ["PENDING", "REJECTED"] }, db)) as Proposal[];
 
-export async function listProposals(): Promise<Proposal[]> {
-  return (await listRevisions({ kind: "QUESTION", actions: ["PENDING", "REJECTED"], limit: 300 })) as Proposal[];
+export async function listProposals(targetId?: string): Promise<Proposal[]> {
+  return (await listRevisions({ kind: "QUESTION", actions: ["PENDING", "REJECTED"], targetId, limit: targetId ? 1 : 300 })) as Proposal[];
 }
 
 /**

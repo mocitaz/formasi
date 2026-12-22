@@ -101,7 +101,9 @@ export function AttemptReportClient({
     timeZone: "Asia/Jakarta",
   });
   const subTopicRadar = useMemo(() => computeSubTopicRadar(attempt, questions), [attempt, questions]);
-  const maxPossibleScore = Math.max(1, questions.length) * 5;
+  const questionCount = Object.keys(attempt.answers).length || questions.length;
+  const incomplete = questions.length < questionCount;
+  const maxPossibleScore = Math.max(1, questionCount) * 5;
   const skbScore = attempt.scoreSkb ?? attempt.scoreTotal;
   const skbScale100 = ((skbScore / maxPossibleScore) * 100).toFixed(1);
   const skbWeight60 = ((skbScore / maxPossibleScore) * 60).toFixed(1);
@@ -126,7 +128,7 @@ export function AttemptReportClient({
       formattedDate,
       durationFormatted: fmtClock(attempt.durationSec),
       isSkb,
-      questionCount: questions.length,
+      questionCount,
       skbScore,
       maxPossibleScore,
       skbScale100,
@@ -168,7 +170,7 @@ export function AttemptReportClient({
         skbScore,
         skbScale100,
         skbWeight60,
-        questionCount: questions.length,
+        questionCount,
       }),
     [
       certNo,
@@ -188,7 +190,7 @@ export function AttemptReportClient({
       skbScore,
       skbScale100,
       skbWeight60,
-      questions.length,
+      questionCount,
     ],
   );
 
@@ -533,16 +535,16 @@ export function AttemptReportClient({
             <div className="rounded-2xl bg-[#F5F6F8] p-4 ring-1 ring-slate-200/60">
               <p className="text-[12px] font-medium text-[#64748B]">Konversi Skala 100</p>
               <p className="mt-1 text-[22px] font-semibold text-[#0F172A] tabular-nums">
-                {questions.length > 0
-                  ? (((attempt.scoreSkb ?? attempt.scoreTotal) / (questions.length * 5)) * 100).toFixed(1)
+                {questionCount > 0
+                  ? (((attempt.scoreSkb ?? attempt.scoreTotal) / (questionCount * 5)) * 100).toFixed(1)
                   : "0.0"}
               </p>
             </div>
             <div className="rounded-2xl bg-[#F5F6F8] p-4 ring-1 ring-slate-200/60">
               <p className="text-[12px] font-medium text-[#64748B]">Kontribusi Nilai Akhir (60%)</p>
               <p className="mt-1 text-[22px] font-semibold text-emerald-700 tabular-nums">
-                {questions.length > 0
-                  ? (((attempt.scoreSkb ?? attempt.scoreTotal) / (questions.length * 5)) * 60).toFixed(1)
+                {questionCount > 0
+                  ? (((attempt.scoreSkb ?? attempt.scoreTotal) / (questionCount * 5)) * 60).toFixed(1)
                   : "0.0"}
               </p>
             </div>
@@ -693,6 +695,14 @@ export function AttemptReportClient({
         </div>
       )}
 
+      {(incomplete || !attempt.examSessionId) && (
+        <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600">
+          {incomplete
+            ? "Sebagian arsip soal tidak tersedia. Skor asli tetap tersimpan. Diagnosis lengkap belum dapat ditampilkan."
+            : "Ujian ini berlangsung sebelum versi soal diarsipkan. Pembahasan mengikuti bank soal saat ini dan bisa berbeda dari soal saat ujian. Skor asli tetap tersimpan."}
+        </p>
+      )}
+
       {/* Tabs Diagnosis & Pembahasan */}
       <div className="inline-flex flex-wrap gap-1 rounded-full bg-white p-1 shadow-[0_4px_14px_-10px_rgba(15,23,42,0.12)] ring-1 ring-black/[0.04] print:hidden">
         <button
@@ -712,11 +722,11 @@ export function AttemptReportClient({
             tab === "review" ? "bg-[#DC2626] text-white" : "text-[#64748B] hover:text-[#0F172A]"
           }`}
         >
-          <ShieldCheck aria-hidden className="size-4 text-emerald-600" /> Pembahasan Lengkap ({questions.length} Soal)
+          <ShieldCheck aria-hidden className="size-4 text-emerald-600" /> Pembahasan ({questions.length} Soal)
         </button>
       </div>
 
-      {tab === "diagnosis" && <ExamDiagnosisPanel attempt={attempt} questions={questions} pkgTitle={pkgTitle} />}
+      {tab === "diagnosis" && !incomplete && <ExamDiagnosisPanel attempt={attempt} questions={questions} pkgTitle={pkgTitle} />}
 
       {tab === "review" && (
         <div className="space-y-4">

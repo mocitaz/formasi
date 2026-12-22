@@ -1,6 +1,9 @@
+import { getPackageLeaderboard } from "./leaderboard";
 import crypto from "node:crypto";
-import { and, asc, count, desc, eq, gte, isNull } from "drizzle-orm";
+import { and, count, desc, eq, gte, isNull } from "drizzle-orm";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
+import { ExamFlowError, pinLegacySession, prepareQuestions, saveQuestionsLocal, saveQuestionsPg, sessionQuestions } from "./question-versions";
+import { draftState, DraftConflict, localExamWrite } from "./draft-store";
 import { readBankStore } from "./bank";
 import {
   mapAttemptRow,
@@ -12,7 +15,6 @@ import {
 import { selectQuestionsForSession } from "./selector";
 import { sendTryoutResultEmail } from "@/lib/email/brevo";
 import {
-  compareBknRank,
   evaluateSkdPassingGrade,
   extendedDurationMinutes,
   type BankQuestion,
@@ -23,14 +25,7 @@ import {
 /** Toleransi jaringan setelah waktu habis. Lewat dari ini skor tetap disimpan, tetapi tidak masuk peringkat. */
 export const SUBMIT_GRACE_SEC = 120;
 
-export class ExamFlowError extends Error {
-  constructor(
-    message: string,
-    readonly status: 404 | 409,
-  ) {
-    super(message);
-  }
-}
+export { ExamFlowError } from "./question-versions";
 
 const ALREADY_DONE = "Anda sudah menyelesaikan tryout ini. Setiap paket tryout hanya dapat dikerjakan 1 kali.";
 
@@ -86,54 +81,6 @@ export async function countAttemptsByEmail(): Promise<Map<string, number>> {
   return out;
 }
 
-/** Peringkat satu paket, tanpa memuat jawaban peserta. */
-export async function getPackageLeaderboard(packageId: string, limit = 2000) {
-  const t = schema.appAttempts;
-  const rows = isDbConfigured()
-    ? await getDb()
-        .select({
-          id: t.id,
-          userName: t.userName,
-          instansiSlug: t.instansiSlug,
-          instansiNama: t.instansiNama,
-          jalurKebutuhan: t.jalurKebutuhan,
-          scoreTwk: t.scoreTwk,
-          scoreTiu: t.scoreTiu,
-          scoreTkp: t.scoreTkp,
-          scoreTotal: t.scoreTotal,
-          passedPg: t.passedPg,
-          durationSec: t.durationSec,
-        })
-        .from(t)
-        .where(and(eq(t.packageId, packageId), eq(t.isFirstAttempt, true)))
-        .orderBy(
-          desc(t.passedPg),
-          desc(t.scoreTotal),
-          desc(t.scoreTkp),
-          desc(t.scoreTiu),
-          desc(t.scoreTwk),
-          asc(t.durationSec),
-        )
-        .limit(limit)
-    : (await readRuntimeStore()).attempts
-        .filter((a) => a.packageId === packageId && a.isFirstAttempt)
-        .sort(compareBknRank)
-        .slice(0, limit)
-        .map((a) => ({
-          id: a.id,
-          userName: a.userName,
-          instansiSlug: a.instansiSlug,
-          instansiNama: a.instansiNama,
-          jalurKebutuhan: a.jalurKebutuhan,
-          scoreTwk: a.scoreTwk,
-          scoreTiu: a.scoreTiu,
-          scoreTkp: a.scoreTkp,
-          scoreTotal: a.scoreTotal,
-          passedPg: a.passedPg,
-          durationSec: a.durationSec,
-        }));
-  return rows.map((r, i) => ({ rank: i + 1, ...r }));
-}
 
 /* ------------------------------ Sesi ujian ------------------------------ */
 
@@ -144,6 +91,9 @@ function mapSession(s: typeof schema.appExamSessions.$inferSelect): ExamSessionR
     packageId: s.packageId,
     mode: s.mode === "STUDY" ? "STUDY" : "EXAM",
     questionIds: s.questionIds,
+    draft: s.draft,
+    draftRevision: s.draftRevision,
+    questionSetId: s.questionSetId,
     durationSec: s.durationSec,
     startedAt: s.startedAt.toISOString(),
     submittedAt: s.submittedAt ? s.submittedAt.toISOString() : null,
@@ -193,12 +143,19 @@ export async function listStartedPackages(email: string, since: Date): Promise<s
  * Mulai ujian, atau kembalikan sesi yang masih berjalan. Mode, soal, dan jam mulai terkunci sejak pertama
  * kali dibuat, jadi memuat ulang halaman tidak mengulang waktu dan mode Belajar tidak bisa diganti ke Ujian.
  */
-export async function startExamSession(input: {
+type StartInput = {
+  userId?: string;
   userEmail: string;
   pkg: TryoutPackage;
   mode: "EXAM" | "STUDY";
   extendedTime: boolean;
-}): Promise<ExamSessionRecord> {
+};
+
+export async function startExamSession(input: StartInput): Promise<ExamSessionRecord> {
+  return isDbConfigured() ? startSession(input) : localExamWrite(() => startSession(input));
+}
+
+async function startSession(input: StartInput): Promise<ExamSessionRecord> {
   const { pkg } = input;
   const email = norm(input.userEmail);
   if (await findUserAttemptForPackage(email, pkg.id)) throw new ExamFlowError(ALREADY_DONE, 409);
@@ -206,7 +163,7 @@ export async function startExamSession(input: {
   const existing = await findExamSession(email, pkg.id);
   if (existing) {
     if (existing.submittedAt) throw new ExamFlowError(ALREADY_DONE, 409);
-    return existing;
+    return existing.questionSetId ? existing : pinLegacySession(existing, (await readBankStore()).questions);
   }
 
   const bank = await readBankStore();
@@ -220,7 +177,9 @@ export async function startExamSession(input: {
 
   const minutes =
     input.extendedTime && pkg.examType === "SKD" ? extendedDurationMinutes(pkg.durationMinutes) : pkg.durationMinutes;
+  const prepared = prepareQuestions(questions);
   const session: ExamSessionRecord = {
+    questionSetId: prepared.set.id,
     id: `ses-${crypto.randomBytes(12).toString("hex")}`,
     userEmail: email,
     packageId: pkg.id,
@@ -232,16 +191,23 @@ export async function startExamSession(input: {
   };
 
   if (isDbConfigured()) {
-    const rows = await getDb()
-      .insert(schema.appExamSessions)
-      .values({ ...session, startedAt: new Date(session.startedAt), submittedAt: null })
-      .onConflictDoNothing()
-      .returning({ id: schema.appExamSessions.id });
-    // Dua tab menekan Mulai bersamaan: pakai sesi yang lebih dulu tersimpan
-    return rows.length ? session : ((await findExamSession(email, pkg.id)) ?? session);
+    const created = await getDb().transaction(async tx => {
+      await saveQuestionsPg(tx, prepared);
+      return tx.insert(schema.appExamSessions)
+        .values({ ...session, startedAt: new Date(session.startedAt), submittedAt: null,
+          freeUserId: pkg.isFree ? input.userId : null })
+        .onConflictDoNothing()
+        .returning({ id: schema.appExamSessions.id });
+    });
+    if (created.length) return session;
+    // Dua tab bersamaan harus menerima urutan dan versi milik sesi yang menang.
+    const winner = await findExamSession(email, pkg.id);
+    if (!winner || winner.submittedAt) throw new ExamFlowError(ALREADY_DONE, 409);
+    return pinLegacySession(winner, bank.questions);
   }
 
   const runtime = await readRuntimeStore();
+  saveQuestionsLocal(runtime, prepared);
   runtime.examSessions = [...(runtime.examSessions ?? []), session];
   await writeRuntimeStore(runtime);
   return session;
@@ -265,7 +231,9 @@ export function gradeAnswers(questions: BankQuestion[], answers: SubmittedAnswer
 }
 
 /** Nilai jawaban memakai daftar soal, mode, dan waktu dari sesi server, lalu simpan hasilnya. */
-export async function submitExamSession(input: {
+type SubmitInput = {
+  sessionId?: string;
+  revision?: number;
   pkg: TryoutPackage;
   userName: string;
   userEmail: string;
@@ -273,19 +241,44 @@ export async function submitExamSession(input: {
   instansiNama: string | null;
   jalurKebutuhan: JalurKebutuhan;
   answers: SubmittedAnswers;
-}) {
+};
+
+export async function submitExamSession(input: SubmitInput) {
+  return isDbConfigured() ? submit(input) : localExamWrite(() => submit(input));
+}
+
+async function submit(input: SubmitInput) {
   const { pkg } = input;
   const email = norm(input.userEmail);
-  const session = await findExamSession(email, pkg.id);
+  let session = await findExamSession(email, pkg.id);
   if (!session) {
     throw new ExamFlowError("Sesi ujian tidak ditemukan. Muat ulang halaman lalu tekan Mulai Ujian.", 409);
   }
-  if (session.submittedAt) throw new ExamFlowError(ALREADY_DONE, 409);
+  if (input.sessionId && input.sessionId !== session.id) throw new ExamFlowError("Sesi sudah berubah.", 409);
+  const replay = async (current: ExamSessionRecord) => {
+    const saved = await findUserAttemptForPackage(email, pkg.id);
+    if (!saved || saved.examSessionId !== current.id) throw new ExamFlowError(ALREADY_DONE, 409);
+    const questions = await sessionQuestions(current);
+    const pg = evaluateSkdPassingGrade(saved.jalurKebutuhan, { twk: saved.scoreTwk, tiu: saved.scoreTiu, tkp: saved.scoreTkp });
+    const elapsed = Math.round((Date.parse(saved.submittedAt) - Date.parse(current.startedAt)) / 1000);
+    return {
+      replayed: true, attempt: saved, questions, ...await getPackageLeaderboard(saved),
+      pgSummary: pg.summary, isFullSkd: saved.examType !== "SKB" && questions.length >= 100,
+      onTime: elapsed <= current.durationSec + SUBMIT_GRACE_SEC,
+    };
+  };
+  if (session.submittedAt) return replay(session);
+  const revision = session.draftRevision ?? 0;
+  if ((input.revision ?? 0) !== revision) throw new DraftConflict(draftState(session));
 
-  const bank = await readBankStore();
-  const qById = new Map(bank.questions.map((q) => [q.id, q]));
-  const questions = session.questionIds.map((id) => qById.get(id)).filter((q): q is BankQuestion => Boolean(q));
-  const { scores, graded } = gradeAnswers(questions, input.answers);
+  if (!session.questionSetId) session = await pinLegacySession(session, (await readBankStore()).questions);
+  const questions = await sessionQuestions(session);
+  // Pertahankan pilihan checkpoint yang tidak ikut terkirim pada permintaan akhir.
+  const answers: SubmittedAnswers = { ...session.draft?.answers };
+  for (const [id, answer] of Object.entries(input.answers)) {
+    if (answer.selected || !answers[id]?.selected) answers[id] = answer;
+  }
+  const { scores, graded } = gradeAnswers(questions, answers);
 
   const now = new Date();
   const elapsedSec = Math.max(1, Math.round((now.getTime() - new Date(session.startedAt).getTime()) / 1000));
@@ -297,6 +290,7 @@ export async function submitExamSession(input: {
   const maxPossible = questions.length * 5;
 
   const record: AttemptRecord = {
+    examSessionId: session.id,
     id: `att-${crypto.randomBytes(8).toString("hex")}`,
     packageId: pkg.id,
     packageSlug: pkg.slug,
@@ -323,22 +317,30 @@ export async function submitExamSession(input: {
 
   if (isDbConfigured()) {
     const t = schema.appExamSessions;
-    await getDb().transaction(async (tx) => {
+    const inserted = await getDb().transaction(async (tx) => {
       const claimed = await tx
         .update(t)
-        .set({ submittedAt: now })
-        .where(and(eq(t.id, session.id), isNull(t.submittedAt)))
+        .set({ submittedAt: now, draft: null })
+        .where(and(eq(t.id, session.id), isNull(t.submittedAt), eq(t.draftRevision, revision)))
         .returning({ id: t.id });
-      if (claimed.length === 0) throw new ExamFlowError(ALREADY_DONE, 409);
+      if (claimed.length === 0) return false;
       await tx
         .insert(schema.appAttempts)
         .values({ ...record, examType: pkg.examType, scoreSkb: scores.SKB, submittedAt: now });
+      return true;
     });
+    if (!inserted) {
+      const current = await findExamSession(email, pkg.id);
+      if (!current || current.id !== session.id) throw new ExamFlowError("Sesi sudah berubah.", 409);
+      if (current.submittedAt) return replay(current);
+      throw new DraftConflict(draftState(current));
+    }
   } else {
     const runtime = await readRuntimeStore();
     const open = runtime.examSessions?.find((s) => s.id === session.id);
     if (!open || open.submittedAt) throw new ExamFlowError(ALREADY_DONE, 409);
     open.submittedAt = record.submittedAt;
+    open.draft = null;
     runtime.attempts.unshift(record);
     const user = runtime.users.find((u) => norm(u.email) === email);
     if (user) user.attemptsCount = (user.attemptsCount ?? 0) + 1;
@@ -361,9 +363,10 @@ export async function submitExamSession(input: {
   });
 
   return {
+    replayed: false,
     attempt: record,
     questions,
-    leaderboard: await getPackageLeaderboard(pkg.id),
+    ...await getPackageLeaderboard(record),
     pgSummary: pgEval.summary,
     isFullSkd,
     onTime,

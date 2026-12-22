@@ -1,3 +1,4 @@
+import { selectedMajors } from "./seo/formasi";
 import { PANDUAN_ARTICLES } from "@/data/panduan-cpns";
 import type { Dataset } from "./data";
 import { SITE_URL } from "./site";
@@ -33,8 +34,10 @@ function latestBy(list: Formasi[], keys: (f: Formasi) => Iterable<string>): Map<
 export function buildSitemap(name: SitemapName, ds: Dataset, packages: TryoutPackage[]): SitemapEntry[] {
   switch (name) {
     // Tanpa lastmod: kita tidak melacak kapan isinya berubah, dan tanggal karangan membuat Google mengabaikan semuanya
-    case "halaman":
-      return [...STATIC_PATHS, ...PANDUAN_ARTICLES.map((a) => `/panduan/${a.slug}`)].map((path) => ({ path }));
+    case "halaman": {
+      const majors = selectedMajors().filter((slug) => ds.prodiBySlug.has(slug)).map((slug) => `/jurusan/${slug}`);
+      return [...STATIC_PATHS, ...majors, ...PANDUAN_ARTICLES.map((a) => `/panduan/${a.slug}`)].map((path) => ({ path }));
+    }
     case "tryout":
       return packages.filter((p) => p.status === "PUBLISHED").map((p) => ({ path: `/tryout/${p.slug}` }));
     case "instansi": {

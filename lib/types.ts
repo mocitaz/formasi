@@ -99,6 +99,7 @@ export type Change = {
 export type SyncStatus = "ok" | "stale" | "empty";
 
 export type Meta = {
+  release?: string; // Kosong pada format lama sebelum manifest.
   version: 1;
   source: string;
   hash: string | null;

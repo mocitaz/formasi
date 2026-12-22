@@ -75,7 +75,8 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
       fetch(`/api/suggest?${qs.toString()}`, { signal: controller.signal })
         .then((r) => (r.ok ? r.json() : null))
         .then((data: { suggestions?: Suggestions; instansi?: Record<string, [string, string, string, string | null]> } | null) => {
-          if (!data?.suggestions) return;
+          if (controller.signal.aborted) return;
+          if (!data?.suggestions) return setSugg(null);
           setSugg(data.suggestions);
           if (data.instansi) {
             setInstansiBySlug((cur) => {

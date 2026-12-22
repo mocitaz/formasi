@@ -156,6 +156,8 @@ export function evaluateSkdPassingGrade(
   return { passed, total, summary: `${jalur === "DISABILITAS" ? "Disabilitas" : "Putra/Putri Papua"}: Kumulatif ≥ 286, TIU ≥ 60` };
 }
 
+export const LEADERBOARD_LIMIT = 50;
+
 export type RankEntry = {
   passedPg: boolean;
   scoreTotal: number;

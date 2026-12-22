@@ -7,6 +7,8 @@ import {
   type TryoutPackage,
 } from "./taxonomy";
 
+export type PackageQuestion = Pick<BankQuestion, "id" | "category" | "subTopic" | "difficulty" | "status" | "practice" | "stem">;
+
 const CATS = ["TWK", "TIU", "TKP"] as const;
 
 const CATEGORY_ORDER: Record<QuestionCategory, number> = {
@@ -24,7 +26,7 @@ const DIFFICULTY_ORDER: Record<Difficulty, number> = {
 
 export type PackageSortMode = "bkn_progressive" | "bkn_subtopic" | "bkn_difficulty";
 
-function subtopicRank(q: BankQuestion): number {
+function subtopicRank(q: PackageQuestion): number {
   const list = SUBTOPICS_BY_CATEGORY[q.category] ?? [];
   const idx = list.indexOf(q.subTopic);
   return idx >= 0 ? idx : 999;
@@ -36,11 +38,11 @@ function subtopicRank(q: BankQuestion): number {
  */
 export function sortPackageQuestionIds(
   questionIds: string[],
-  byId: Map<string, BankQuestion>,
+  byId: Map<string, PackageQuestion>,
   mode: PackageSortMode = "bkn_progressive",
 ): { questionIds: string[]; removedPractice: number; removedMissing: number } {
   const seen = new Set<string>();
-  const valid: BankQuestion[] = [];
+  const valid: PackageQuestion[] = [];
   let removedPractice = 0;
   let removedMissing = 0;
 
@@ -96,19 +98,19 @@ export function sortPackageQuestionIds(
  * Rakit isi paket SKD 30 TWK + 35 TIU + 45 TKP dari soal tayang. Soal yang paling jarang dipakai paket lain didahulukan,
  * lalu subtopik disebar merata. Soal latihan publik tidak ikut, karena kuncinya sudah terbuka. Hasilnya tetap untuk data yang sama, jadi pratinjau di admin sama dengan yang dibuat server.
  */
-export function assembleSkd(questions: BankQuestion[], packages: TryoutPackage[], locked: string[] = []) {
+export function assembleSkd(questions: PackageQuestion[], packages: TryoutPackage[], locked: string[] = []) {
   const usage = new Map<string, number>();
   for (const id of [...packages.flatMap((p) => p.questionIds), ...locked]) usage.set(id, (usage.get(id) ?? 0) + 1);
-  const used = (q: BankQuestion) => usage.get(q.id) ?? 0;
+  const used = (q: PackageQuestion) => usage.get(q.id) ?? 0;
 
   const picks = CATS.map((category) => {
     const need = SKD_COMPOSITION[category].count;
     const pool = questions.filter((q) => q.category === category && q.status === "PUBLISHED" && !q.practice);
-    const bySub = new Map<string, BankQuestion[]>();
+    const bySub = new Map<string, PackageQuestion[]>();
     for (const q of pool) bySub.set(q.subTopic, [...(bySub.get(q.subTopic) ?? []), q]);
     const subs = [...bySub.values()].map((list) => ({ list: list.sort((a, b) => used(a) - used(b) || a.id.localeCompare(b.id)), taken: 0 }));
 
-    const chosen: BankQuestion[] = [];
+    const chosen: PackageQuestion[] = [];
     while (chosen.length < need) {
       const next = subs
         .filter((s) => s.taken < s.list.length)

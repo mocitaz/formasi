@@ -79,7 +79,7 @@ export default async function DashboardPage() {
     readBankStore(),
     getPackageAccess(user),
     listAttemptsForUser(user.email),
-    listOrdersForUser(user.email),
+    listOrdersForUser(user.email, user.id),
     getAnnouncement(),
   ]);
 

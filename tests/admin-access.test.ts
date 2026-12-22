@@ -85,7 +85,8 @@ describe("batas wewenang editor", () => {
     expect((await store()).questions.find((x) => x.id === q.id)?.stem).toBe(q.stem);
     expect((await call("questions", "DELETE", undefined, `?id=${q.id}`)).status).toBe(403);
 
-    const proposal = ((await call("store", "GET")).json.proposals as { id: string }[])[0];
+    const proposal = (await call("store", "GET", undefined, "?id=" + encodeURIComponent(q.id))).json.proposal as { id: string; targetId: string };
+    expect(proposal.targetId).toBe(q.id);
     expect((await call("review", "POST", { target: "proposal", id: proposal.id, approve: true })).status).toBe(403);
     as("ADMIN");
     expect((await call("review", "POST", { target: "proposal", id: proposal.id, approve: true })).status).toBe(200);
@@ -176,5 +177,27 @@ describe("admin terakhir", () => {
     expect((await call("users", "PATCH", { id: admin.id, action: "update", role: "USER" })).status).toBe(400);
     expect((await call("users", "PATCH", { id: admin.id, action: "update", status: "SUSPENDED" })).status).toBe(400);
     expect((await call("users", "DELETE", undefined, `?id=${admin.id}`)).status).toBe(400);
+  });
+});
+
+describe("data panel per menu", () => {
+  it("membatasi daftar soal dan memuat satu soal saat membuka editor", async () => {
+    as("EDITOR");
+    const first = JSON.parse((await call("store", "GET")).text);
+    expect(first.result.rows).toHaveLength(25);
+    const id = first.result.rows[24].id;
+    const detail = JSON.parse((await call("store", "GET", undefined, "?id=" + encodeURIComponent(id))).text);
+    expect(detail.result.rows).toHaveLength(1);
+    expect(detail.result.siblings.next).toBe((await store()).questions[25].id);
+    expect(detail.packages.every((p: { questionIds: string[] }) => p.questionIds.every(key => key === id))).toBe(true);
+  });
+  it("ringkasan editor dan menu privat tidak mengirim data operasional", async () => {
+    const { panelData } = await import("@/lib/admin/panel");
+    const data = await panelData("overview", false);
+    expect(data.summary?.business).toBeNull();
+    expect(JSON.stringify(data)).not.toMatch(/answers|userEmail|priceIdr|gateway|paymentData|passwordHash|questionIds/);
+    for (const tab of ["users", "orders", "pricing", "promo", "analytics", "audit"] as const) {
+      expect(await panelData(tab, false)).toEqual({});
+    }
   });
 });

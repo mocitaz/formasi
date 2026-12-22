@@ -1,44 +1,44 @@
 import { NextRequest } from "next/server";
-import { getDataset, getMeta } from "@/lib/data";
+import { dataVersion, getDataset, getManifest } from "@/lib/data";
 import { buildSearchIndex } from "@/lib/search-index";
-import { readBuffer, writeJSON } from "@/lib/storage";
+import { readBuffer, readJSON } from "@/lib/storage";
+import { fileKey } from "@/lib/sync/manifest";
+import type { Meta } from "@/lib/types";
 
-// Index pencarian untuk klien. URL memuat ?v=<hash> sehingga aman di-cache CDN lama.
 export async function GET(req: NextRequest) {
-  const meta = await getMeta();
-  const etag = meta?.hash ? `"search-${meta.hash}"` : null;
-  if (etag && req.headers.get("if-none-match") === etag) {
-    return new Response(null, {
-      status: 304,
-      headers: {
-        ETag: etag,
-        "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
-        Vary: "Accept-Encoding",
-      },
-    });
-  }
-
-  let buf = await readBuffer("index/search.json");
-
-  // Auto-build on-demand jika file index belum ada (mis. lokal/fresh clone tanpa sync ulang)
-  if (!buf) {
-    const ds = await getDataset();
-    if (ds.list.length > 0) {
-      const idx = buildSearchIndex(ds.list, ds.hash ?? "local", new Date().toISOString());
-      await writeJSON("index/search.json", idx).catch(() => {
-        /* abaikan bila read-only filesystem */
-      });
-      buf = Buffer.from(JSON.stringify(idx), "utf8");
+  const { meta, history } = await getManifest();
+  const version = req.nextUrl.searchParams.get("v");
+  let release = meta?.release;
+  let selected = meta;
+  if (version && version !== dataVersion(meta)) {
+    const previous = history.find(h => h.release === version);
+    if (previous) {
+      release = previous.release;
+    } else {
+      // Tab yang dibuka sebelum migrasi masih boleh memakai indeks lama yang cocok.
+      selected = /^[a-f0-9]{12}-[a-z0-9]+$/.test(version) ? await readJSON<Meta>("meta.json") : null;
+      if (version !== dataVersion(selected)) {
+        return Response.json({ error: "Versi indeks tidak tersedia" }, { status: 410, headers: { "Cache-Control": "no-store" } });
+      }
+      release = undefined;
     }
   }
+  const key = version || dataVersion(meta);
+  const etag = key ? `"search-2-${key}"` : null;
+  const headers = {
+    "Cache-Control": version ? "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" : "public, no-cache",
+    Vary: "Accept-Encoding",
+    ...(etag ? { ETag: etag } : {}),
+  };
+  if (etag && req.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
 
-  if (!buf) return Response.json({ error: "Index belum tersedia" }, { status: 503 });
-  return new Response(new Uint8Array(buf), {
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
-      Vary: "Accept-Encoding",
-      ...(etag ? { ETag: etag } : {}),
-    },
-  });
+  let buf = await readBuffer(fileKey(release, "index/search.json"));
+  if (!buf && !release && selected?.hash) {
+    const ds = await getDataset(selected);
+    if (ds.list.length && ds.hash === selected.hash) {
+      buf = Buffer.from(JSON.stringify(buildSearchIndex(ds.list, ds.hash, selected.syncedAt ?? new Date().toISOString())));
+    }
+  }
+  if (!buf) return Response.json({ error: "Index belum tersedia" }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  return new Response(new Uint8Array(buf), { headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
 }

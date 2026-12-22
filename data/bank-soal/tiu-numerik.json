@@ -9045,21 +9045,21 @@
     "category": "TIU",
     "subTopic": "Numerik — Soal Cerita",
     "difficulty": "MEDIUM",
-    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 15 orang pegawai dalam 24 hari. Jika pimpinan menugaskan 18 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "stem": "Sebanyak 15 pegawai dapat mendigitalisasi satu kelompok arsip dalam 24 hari. Jika sejak awal ada 18 pegawai dengan produktivitas per orang yang sama, berapa hari yang dibutuhkan untuk pekerjaan tersebut?",
     "imageUrl": null,
     "options": [
       {
-        "text": "18 hari",
+        "text": "24 hari",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "24 hari",
+        "text": "22 hari",
         "score": 0,
         "key": "B"
       },
       {
-        "text": "24 hari",
+        "text": "21 hari",
         "score": 0,
         "key": "C"
       },
@@ -9069,14 +9069,14 @@
         "key": "D"
       },
       {
-        "text": "22 hari",
+        "text": "18 hari",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 15 \\times 24 = 18 \\times h_2 \\Rightarrow h_2 = 20$ hari.",
-    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
-    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "explanation": "Beban kerja tetap sebesar 15 × 24 = 360 orang-hari. Dengan 18 pegawai, waktu yang diperlukan adalah 360 ÷ 18 = 20 hari.",
+    "quickTip": "Kalikan jumlah pekerja dengan waktu awal, lalu bagi dengan jumlah pekerja baru.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -9525,16 +9525,16 @@
     "category": "TIU",
     "subTopic": "Numerik — Soal Cerita",
     "difficulty": "MEDIUM",
-    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 15 orang pegawai dalam 24 hari. Jika pimpinan menugaskan 18 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "stem": "Sebanyak 12 petugas dijadwalkan memeriksa seluruh formulir dalam 25 hari. Setelah 5 hari bekerja, 4 petugas tambahan bergabung. Jika laju kerja setiap orang sama dan tetap, berapa hari total sejak awal sampai pekerjaan selesai?",
     "imageUrl": null,
     "options": [
       {
-        "text": "24 hari",
+        "text": "21 hari",
         "score": 0,
         "key": "A"
       },
       {
-        "text": "22 hari",
+        "text": "19 hari",
         "score": 0,
         "key": "B"
       },
@@ -9549,14 +9549,14 @@
         "key": "D"
       },
       {
-        "text": "24 hari",
+        "text": "15 hari",
         "score": 0,
         "key": "E"
       }
     ],
-    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 15 \\times 24 = 18 \\times h_2 \\Rightarrow h_2 = 20$ hari.",
-    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
-    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "explanation": "Setelah 5 hari tersisa 12 × (25 − 5) = 240 orang-hari. Tim baru berisi 16 orang sehingga memerlukan 240 ÷ 16 = 15 hari lagi. Total waktunya 5 + 15 = 20 hari.",
+    "quickTip": "Hitung sisa pekerjaan saat jumlah petugas berubah. Tambahkan hari yang sudah berlalu untuk memperoleh waktu total.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {

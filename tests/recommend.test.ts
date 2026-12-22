@@ -1,12 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { INITIAL_PROFILE, detectAdaptiveQuestions, recommendFormasi, type UserProfile } from "@/lib/recommend";
 import { extractAngkaSyarat, extractSyaratRec, formatTinggiCompact, formatTinggiDetail } from "@/lib/syarat";
 import type { SearchIndexFile } from "@/lib/search-config";
-import { createFixtureSearchIndex } from "./fixtures";
+import { createFixtureSearchIndex, localSearchFile } from "./fixtures";
 
-const file = path.join(process.cwd(), ".data/index/search.json");
+const file = localSearchFile();
 const hasData = existsSync(file);
 
 const baseProfile = (prodiSlug: string): UserProfile => ({ ...INITIAL_PROFILE, prodiSlug, usia: 24 });

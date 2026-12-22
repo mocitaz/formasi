@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
-import { activePaymentProvider, getBorderPayPaymentStatus } from "@/lib/payment/adapter";
-import { findOrderByCode, updateOrderStatus } from "@/lib/tryout/orders";
+import { PaymentMismatch, reconcileOrder } from "@/lib/payment/reconcile";
+import { findOrderByCode } from "@/lib/tryout/orders";
 
 export const dynamic = "force-dynamic";
 
@@ -28,32 +28,16 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Order tidak ditemukan." }, { status: 404 });
   }
 
-  const isOwner = target.userEmail.toLowerCase() === user.email.toLowerCase();
+  const isOwner = target.snapshot?.buyerId ? target.snapshot.buyerId === user.id : target.userEmail.toLowerCase() === user.email.toLowerCase();
   if (!isOwner && user.role !== "ADMIN") {
     return NextResponse.json({ error: "Akses transaksi dibatasi." }, { status: 403 });
   }
 
-  // Sinkronisasi aktif ke BorderPay jika status lokal masih PENDING
-  if (target.status === "PENDING" && activePaymentProvider() === "borderpay") {
-    const bpStatus = await getBorderPayPaymentStatus(target.orderCode);
-    if (bpStatus) {
-      if (bpStatus.status === "paid") {
-        if (bpStatus.amount > 0 && bpStatus.amount < target.amountIdr) {
-          return NextResponse.json({ error: "Nominal pembayaran tidak sesuai dengan nilai order." }, { status: 400 });
-        }
-        const updated = await updateOrderStatus(target.id, "PAID");
-        return NextResponse.json({ order: updated ?? target, synced: true });
-      }
-      if (bpStatus.status === "expired") {
-        const updated = await updateOrderStatus(target.id, "EXPIRED");
-        return NextResponse.json({ order: updated ?? target, synced: true });
-      }
-      if (bpStatus.status === "failed") {
-        const updated = await updateOrderStatus(target.id, "CANCELLED");
-        return NextResponse.json({ order: updated ?? target, synced: true });
-      }
-    }
+  try {
+    const updated = await reconcileOrder(target, "checkout:status");
+    return NextResponse.json({ order: updated ?? target, synced: !!updated && updated.status !== target.status });
+  } catch (error) {
+    if (error instanceof PaymentMismatch) return NextResponse.json({ error: error.message }, { status: 400 });
+    throw error;
   }
-
-  return NextResponse.json({ order: target, synced: false });
 }

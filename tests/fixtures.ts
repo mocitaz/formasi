@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { fileKey } from "@/lib/sync/manifest";
 import { normalizeFormasi } from "@/lib/normalize";
 import type { FormasiRaw } from "@/lib/schema";
 import type { SearchIndexFile } from "@/lib/search-config";
@@ -29,7 +32,7 @@ function raw(patch: Partial<FormasiRaw> & Pick<FormasiRaw, "id" | "instansi" | "
   };
 }
 
-const FIXTURE_RAW: FormasiRaw[] = [
+export const FIXTURE_RAW: FormasiRaw[] = [
   raw({
     id: "f-inf-1",
     instansi: "Badan Siber dan Sandi Negara",
@@ -195,4 +198,11 @@ export function createFixtureSearchIndex(): SearchIndexFile {
   const list = FIXTURE_RAW.map((r) => normalizeFormasi(r, { now: NOW }));
   cached = buildSearchIndex(list, "fixture-hash-2026", NOW);
   return cached;
+}
+
+export function localSearchFile() {
+  const dir = path.join(process.cwd(), ".data");
+  const manifest = path.join(dir, "manifest.json");
+  const release = existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")).meta.release : undefined;
+  return path.join(dir, fileKey(release, "index/search.json"));
 }

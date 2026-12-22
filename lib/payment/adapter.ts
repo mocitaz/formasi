@@ -301,11 +301,18 @@ export async function createBorderPayPayment(input: {
     throw new Error(msg);
   }
 
+  const amount = Number(data.order_amount ?? data.amount ?? input.amountIdr);
+  const customerPays = Number(data.customer_pays ?? data.amount ?? input.amountIdr);
+  if ((data.reference_id != null && data.reference_id !== input.orderCode) ||
+      !Number.isSafeInteger(customerPays) || customerPays < input.amountIdr ||
+      (amount !== input.amountIdr && !(data.order_amount == null && data.customer_pays != null && amount === customerPays))) {
+    throw new Error("Rincian tagihan BorderPay tidak sesuai pesanan.");
+  }
   return {
-    referenceId: String(data.reference_id ?? input.orderCode),
+    referenceId: input.orderCode,
     status: String(data.status ?? "pending"),
-    amount: Number(data.amount ?? input.amountIdr),
-    customerPays: Number(data.customer_pays ?? data.amount ?? input.amountIdr),
+    amount,
+    customerPays,
     fee: Number(data.fee ?? 0),
     feeBorneBy: typeof data.fee_borne_by === "string" ? data.fee_borne_by : null,
     payUrl: typeof data.pay_url === "string" ? data.pay_url : null,
@@ -331,11 +338,12 @@ export async function getBorderPayPaymentStatus(referenceId: string): Promise<Bo
         Accept: "application/json",
       },
       cache: "no-store",
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return null;
     const data = (await res.json()) as Record<string, unknown>;
     return {
-      referenceId: String(data.reference_id ?? referenceId),
+      referenceId: String(data.reference_id ?? data.order_id ?? ""),
       status: String(data.status ?? "pending").toLowerCase(),
       amount: Number(data.order_amount ?? data.amount ?? 0),
       paidAt: typeof data.paid_at === "string" ? data.paid_at : null,

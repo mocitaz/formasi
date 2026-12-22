@@ -5,41 +5,20 @@ import { BookOpen, CheckCircle2, Clock3, Eye, Image as ImageIcon, Plus, Sparkles
 import { QuestionContent } from "@/components/QuestionContent";
 import { num } from "@/lib/format";
 import { isLive } from "@/lib/tryout/roles";
-import { SUBTOPICS_BY_CATEGORY, type BankQuestion, type ContentStatus, type Difficulty, type QuestionCategory, type TryoutPackage } from "@/lib/tryout/taxonomy";
+import { SUBTOPICS_BY_CATEGORY, type BankQuestion, type ContentStatus, type Difficulty, type TryoutPackage } from "@/lib/tryout/taxonomy";
 import { Figures } from "./Figures";
 import { CATEGORIES, DIFFICULTY_LABEL, STATUS_LABEL } from "./labels";
 import { Trash } from "./History";
 import { QuestionPreview } from "./QuestionPreview";
-import { Button, callApi, ConfirmDialog, Dialog, Empty, IconButton, paginate, Pagination, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
+import { Button, callApi, ConfirmDialog, Dialog, Empty, IconButton, Pagination, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
 
-export type QuestionFilter = {
-  category: "ALL" | QuestionCategory;
-  subTopic: string;
-  difficulty: "" | Difficulty;
-  status: "" | ContentStatus;
-  practice: "" | "YES" | "NO";
-  search: string;
-  page: number;
-};
-export const EMPTY_FILTER: QuestionFilter = { category: "ALL", subTopic: "", difficulty: "", status: "", practice: "", search: "", page: 1 };
-
-const PAGE_SIZE = 25;
-
-export function filterQuestions(questions: BankQuestion[], f: QuestionFilter): BankQuestion[] {
-  const s = f.search.trim().toLowerCase();
-  return questions.filter(
-    (q) =>
-      (f.category === "ALL" || q.category === f.category) &&
-      (!f.subTopic || q.subTopic === f.subTopic) &&
-      (!f.difficulty || q.difficulty === f.difficulty) &&
-      (!f.status || q.status === f.status) &&
-      (!f.practice || (f.practice === "YES") === Boolean(q.practice)) &&
-      (!s || q.stem.toLowerCase().includes(s) || q.subTopic.toLowerCase().includes(s) || q.id.toLowerCase().includes(s)),
-  );
-}
+import { PAGE_SIZE } from "@/lib/admin/page";
+import { EMPTY_FILTER, type questionPage, type QuestionFilter } from "@/lib/admin/questions";
+export type { QuestionFilter } from "@/lib/admin/questions";
 
 export function QuestionList({
-  questions,
+  result,
+  message,
   packages,
   filter,
   isAdmin,
@@ -50,7 +29,8 @@ export function QuestionList({
   onRestored,
   notify,
 }: {
-  questions: BankQuestion[];
+  message: React.ReactNode;
+  result: ReturnType<typeof questionPage>;
   packages: TryoutPackage[];
   filter: QuestionFilter;
   isAdmin: boolean;
@@ -68,28 +48,11 @@ export function QuestionList({
   const packaged = useMemo(() => new Set(packages.flatMap((p) => p.questionIds)), [packages]);
   const canDelete = (q: BankQuestion) => isAdmin || (!isLive(q.status) && !packaged.has(q.id));
 
-  const counts = useMemo(() => {
-    const c: Record<string, number> = {};
-    let published = 0;
-    let draft = 0;
-    let review = 0;
-    let practice = 0;
-    for (const q of questions) {
-      c[q.category] = (c[q.category] ?? 0) + 1;
-      if (q.status === "PUBLISHED") published++;
-      else if (q.status === "DRAFT") draft++;
-      else if (q.status === "REVIEW") review++;
-      if (q.practice) practice++;
-    }
-    return { byCat: c, published, draft, review, practice };
-  }, [questions]);
-
-  const filtered = useMemo(() => filterQuestions(questions, filter), [questions, filter]);
-  const { rows, page, pages } = paginate(filtered, filter.page, PAGE_SIZE);
+  const { rows, page, pages, counts, total } = result;
   const set = (patch: Partial<QuestionFilter>) => onFilter({ ...filter, page: 1, ...patch });
   const isFiltered = filter.category !== "ALL" || filter.subTopic || filter.difficulty || filter.status || filter.practice || filter.search;
   const usedIn = deleting ? packages.filter((p) => p.questionIds.includes(deleting.id)) : [];
-  const pubPct = questions.length > 0 ? Math.round((counts.published / questions.length) * 100) : 0;
+  const pubPct = counts.all > 0 ? Math.round((counts.published / counts.all) * 100) : 0;
 
   const onDelete = async () => {
     if (!deleting) return;
@@ -109,7 +72,7 @@ export function QuestionList({
         items={[
           {
             label: "Total Bank Soal",
-            value: num(questions.length),
+            value: num(counts.all),
             note: `${pubPct}% sudah tayang`,
             icon: BookOpen,
             hero: true,
@@ -150,7 +113,7 @@ export function QuestionList({
               value={filter.category}
               onChange={(category) => set({ category, subTopic: "" })}
               options={[
-                { value: "ALL" as const, label: `Semua ${num(questions.length)}` },
+                { value: "ALL" as const, label: `Semua ${num(counts.all)}` },
                 ...CATEGORIES.map((c) => ({ value: c, label: `${c} ${num(counts.byCat[c] ?? 0)}` })),
               ]}
             />
@@ -230,7 +193,7 @@ export function QuestionList({
           </div>
         </div>
 
-        {rows.length === 0 ? (
+        {message ?? (rows.length === 0 ? (
           <Empty title="Tidak ada soal yang cocok">Ubah kata kunci atau reset filter untuk melihat semua soal.</Empty>
         ) : (
           <ul className="divide-y divide-black/[0.05]">
@@ -295,8 +258,8 @@ export function QuestionList({
               </li>
             ))}
           </ul>
-        )}
-        <Pagination page={page} pages={pages} total={filtered.length} size={PAGE_SIZE} unit="soal" onPage={(p) => onFilter({ ...filter, page: p })} />
+        ))}
+        <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="soal" onPage={(p) => onFilter({ ...filter, page: p })} />
       </Panel>
 
       {preview && (

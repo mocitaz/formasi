@@ -1,8 +1,10 @@
+import type { ConversionSummary } from "./metrics";
+import { conversionSummary } from "./conversion";
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { sql } from "drizzle-orm";
-import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensurePageViewSchema, getDb, isDbConfigured, schema } from "@/lib/db";
 
 export type DeviceKind = "mobile" | "desktop" | "tablet";
 
@@ -31,13 +33,6 @@ export type TopPageGroupMetric = {
   label: string;
   samplePath: string;
   views: number;
-  uniqueVisitors: number;
-};
-
-export type FunnelStepMetric = {
-  key: "visit" | "explore" | "engage" | "convert";
-  label: string;
-  desc: string;
   uniqueVisitors: number;
 };
 
@@ -78,7 +73,7 @@ export type VisitorAnalyticsSummary = {
   hourly: HourlyTrafficPoint[];
   topPages: TopPageMetric[];
   topPageGroups: TopPageGroupMetric[];
-  funnel: FunnelStepMetric[];
+  conversion: ConversionSummary | null;
   topReferrers: ReferrerMetric[];
   devices: {
     mobile: number;
@@ -106,7 +101,7 @@ const BOT_UA_RE =
 
 const recentHits = new Map<string, number>();
 const summaryCache = new Map<number, { expiresAt: number; data: VisitorAnalyticsSummary }>();
-const SUMMARY_CACHE_TTL_MS = 10_000;
+const SUMMARY_CACHE_TTL_MS = 60_000;
 let tableEnsured = false;
 
 const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;
@@ -193,64 +188,6 @@ export function classifyPageGroup(rawPath: string): string {
   if (p.startsWith("/informasi") || p.startsWith("/timeline") || p.startsWith("/panduan") || p.startsWith("/sanggah") || p.startsWith("/faq"))
     return "informasi";
   return "lainnya";
-}
-
-function isExplorePath(p: string): boolean {
-  return (
-    p.startsWith("/cari") ||
-    p.startsWith("/formasi/") ||
-    p.startsWith("/instansi") ||
-    p.startsWith("/jurusan") ||
-    p.startsWith("/jabatan") ||
-    p.startsWith("/lokasi") ||
-    p.startsWith("/bandingkan") ||
-    p.startsWith("/rekomendasi") ||
-    p.startsWith("/statistik") ||
-    p.startsWith("/padanan")
-  );
-}
-
-function isEngagePath(p: string): boolean {
-  return (
-    p.startsWith("/tryout") ||
-    p.startsWith("/latihan") ||
-    p.startsWith("/daftar") ||
-    p.startsWith("/masuk") ||
-    p.startsWith("/dashboard")
-  );
-}
-
-function isConvertPath(p: string): boolean {
-  return p.startsWith("/paket") || p.startsWith("/checkout");
-}
-
-function buildFunnel(visit: number, explore: number, engage: number, convert: number): FunnelStepMetric[] {
-  return [
-    {
-      key: "visit",
-      label: "Pengunjung",
-      desc: "Total pengunjung unik",
-      uniqueVisitors: visit,
-    },
-    {
-      key: "explore",
-      label: "Eksplorasi Formasi",
-      desc: "Cari, detail formasi, instansi, statistik, padanan",
-      uniqueVisitors: explore,
-    },
-    {
-      key: "engage",
-      label: "Tryout & Akun",
-      desc: "Buka tryout, latihan, daftar/masuk, dashboard",
-      uniqueVisitors: engage,
-    },
-    {
-      key: "convert",
-      label: "Minat Paket",
-      desc: "Membuka halaman paket atau checkout",
-      uniqueVisitors: convert,
-    },
-  ];
 }
 
 export function isBotUserAgent(ua: string): boolean {
@@ -383,20 +320,7 @@ export function computeVisitorHash(ip: string, ua: string, nowMs = Date.now()): 
 
 async function ensurePgTable(): Promise<void> {
   if (tableEnsured || !isDbConfigured()) return;
-  const db = getDb();
-  await db.execute(sql`
-    CREATE TABLE IF NOT EXISTS app_page_views (
-      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-      path text NOT NULL,
-      visitor_hash text NOT NULL,
-      referrer text NOT NULL DEFAULT 'Direct',
-      device text NOT NULL DEFAULT 'desktop',
-      created_at timestamptz NOT NULL DEFAULT now()
-    );
-  `);
-  await db.execute(sql`CREATE INDEX IF NOT EXISTS app_pv_created_idx ON app_page_views (created_at);`);
-  await db.execute(sql`CREATE INDEX IF NOT EXISTS app_pv_path_idx ON app_page_views (path);`);
-  await db.execute(sql`CREATE INDEX IF NOT EXISTS app_pv_visitor_idx ON app_page_views (created_at, visitor_hash);`);
+  await ensurePageViewSchema();
   tableEnsured = true;
 }
 
@@ -460,7 +384,18 @@ export async function recordPageView(input: {
   return true;
 }
 
-export async function getVisitorAnalyticsSummary(
+const pendingSummaries = new Map<number, Promise<VisitorAnalyticsSummary>>();
+
+export function getVisitorAnalyticsSummary(rawDays = 14, options?: { forceRefresh?: boolean }) {
+  const days = Number.isFinite(rawDays) ? Math.max(7, Math.min(30, Math.round(rawDays))) : 14;
+  const pending = pendingSummaries.get(days);
+  if (pending) return pending;
+  const request = loadSummary(days, options).finally(() => pendingSummaries.delete(days));
+  pendingSummaries.set(days, request);
+  return request;
+}
+
+async function loadSummary(
   rawDays = 14,
   options?: { forceRefresh?: boolean },
 ): Promise<VisitorAnalyticsSummary> {
@@ -507,7 +442,7 @@ export async function getVisitorAnalyticsSummary(
       hourlyRes,
       pagesRes,
       groupsRes,
-      funnelRes,
+      conversion,
       refRes,
       devRes,
       recentRes,
@@ -601,25 +536,10 @@ export async function getVisitorAnalyticsSummary(
         GROUP BY 1
         ORDER BY COUNT(*) DESC
       `),
-      db.execute<{ visit: string; explore: string; engage: string; convert: string }>(sql`
-        SELECT
-          COUNT(DISTINCT visitor_hash)::text AS visit,
-          COUNT(DISTINCT visitor_hash) FILTER (
-            WHERE path LIKE '/cari%' OR path LIKE '/formasi/%' OR path LIKE '/instansi%'
-               OR path LIKE '/jurusan%' OR path LIKE '/jabatan%' OR path LIKE '/lokasi%'
-               OR path LIKE '/bandingkan%' OR path LIKE '/rekomendasi%'
-               OR path LIKE '/statistik%' OR path LIKE '/padanan%'
-          )::text AS explore,
-          COUNT(DISTINCT visitor_hash) FILTER (
-            WHERE path LIKE '/tryout%' OR path LIKE '/latihan%'
-               OR path LIKE '/daftar%' OR path LIKE '/masuk%' OR path LIKE '/dashboard%'
-          )::text AS engage,
-          COUNT(DISTINCT visitor_hash) FILTER (
-            WHERE path LIKE '/paket%' OR path LIKE '/checkout%'
-          )::text AS convert
-        FROM app_page_views
-        WHERE created_at >= ${rangeStartIso}::timestamptz
-      `),
+      conversionSummary(rangeStartIso, new Date(nowMs)).catch(() => {
+        console.warn("[analytics] Ringkasan konversi tidak tersedia.");
+        return null;
+      }),
       db.execute<{ source: string; views: string; uniq: string }>(sql`
         SELECT
           referrer AS source,
@@ -655,7 +575,6 @@ export async function getVisitorAnalyticsSummary(
     ]);
 
     const s = summaryRes[0];
-    const f = funnelRes[0];
     const dailyMap = new Map(
       dailyRes.map((r) => [r.day_key, { views: Number(r.views || 0), uniq: Number(r.uniq || 0) }]),
     );
@@ -714,12 +633,7 @@ export async function getVisitorAnalyticsSummary(
           uniqueVisitors: Number(r.uniq || 0),
         };
       }),
-      funnel: buildFunnel(
-        Number(f?.visit || 0),
-        Number(f?.explore || 0),
-        Number(f?.engage || 0),
-        Number(f?.convert || 0),
-      ),
+      conversion,
       topReferrers: refRes.map((r) => ({
         source: r.source,
         views: Number(r.views || 0),
@@ -731,7 +645,7 @@ export async function getVisitorAnalyticsSummary(
         const ts = new Date(iso).getTime();
         const dev: DeviceKind = r.device === "mobile" ? "mobile" : r.device === "tablet" ? "tablet" : "desktop";
         return {
-          visitorTag: String(r.visitor_hash || "0000").slice(0, 4).toLowerCase(),
+          visitorTag: String(r.visitor_hash || "0000").replace(/^v2:/, "").slice(0, 4).toLowerCase(),
           path: r.path,
           referrer: r.referrer || "Direct",
           device: dev,
@@ -758,9 +672,6 @@ export async function getVisitorAnalyticsSummary(
   const rangeUniq = new Set<string>();
   const active5m = new Set<string>();
 
-  const funnelExplore = new Set<string>();
-  const funnelEngage = new Set<string>();
-  const funnelConvert = new Set<string>();
 
   let d30Views = 0;
   let d7Views = 0;
@@ -830,10 +741,6 @@ export async function getVisitorAnalyticsSummary(
       gbkt.uniq.add(r.visitorHash);
       groupBuckets.set(grp, gbkt);
 
-      if (isExplorePath(r.path)) funnelExplore.add(r.visitorHash);
-      if (isEngagePath(r.path)) funnelEngage.add(r.visitorHash);
-      if (isConvertPath(r.path)) funnelConvert.add(r.visitorHash);
-
       if (r.referrer !== "Internal") {
         const rbkt = refBuckets.get(r.referrer) ?? { views: 0, uniq: new Set<string>() };
         rbkt.views += 1;
@@ -893,7 +800,7 @@ export async function getVisitorAnalyticsSummary(
         };
       })
       .sort((a, b) => b.views - a.views),
-    funnel: buildFunnel(rangeUniq.size, funnelExplore.size, funnelEngage.size, funnelConvert.size),
+    conversion: null,
     topReferrers: [...refBuckets.entries()]
       .map(([source, v]) => ({ source, views: v.views, uniqueVisitors: v.uniq.size }))
       .sort((a, b) => b.uniqueVisitors - a.uniqueVisitors || b.views - a.views)
@@ -909,7 +816,7 @@ export async function getVisitorAnalyticsSummary(
       .map((r) => {
         const ts = new Date(r.createdAt).getTime();
         return {
-          visitorTag: String(r.visitorHash || "0000").slice(0, 4).toLowerCase(),
+          visitorTag: String(r.visitorHash || "0000").replace(/^v2:/, "").slice(0, 4).toLowerCase(),
           path: r.path,
           referrer: r.referrer || "Direct",
           device: r.device,
@@ -922,4 +829,37 @@ export async function getVisitorAnalyticsSummary(
 
   summaryCache.set(days, { expiresAt: nowMs + SUMMARY_CACHE_TTL_MS, data: result });
   return result;
+}
+
+/** Ringkasan admin hanya memakai 10 titik grafik dan pengunjung unik 7 hari. */
+async function loadOverviewTraffic(now: number) {
+  if (!isDbConfigured()) {
+    const { todayUnique, last7dUnique, daily } = await getVisitorAnalyticsSummary(14);
+    return { todayUnique, last7dUnique, daily: daily.slice(-10).map(({ date, uniqueVisitors }) => ({ date, uniqueVisitors })) };
+  }
+  await ensurePgTable();
+  const days = buildDateRangeKeys(10, now);
+  const start = new Date(wibDayStartMs(days[0])).toISOString();
+  const week = new Date(wibDayStartMs(days[3])).toISOString();
+  const rows = await getDb().execute<{ day: string | null; visitors: number }>(sql`
+    SELECT day, CASE WHEN grouping(day) = 1
+      THEN count(DISTINCT visitor_hash) FILTER (WHERE created_at >= ${week}::timestamptz)
+      ELSE count(DISTINCT visitor_hash) END::int AS visitors
+    FROM (SELECT to_char(created_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD') AS day, created_at, visitor_hash
+          FROM app_page_views WHERE created_at >= ${start}::timestamptz) AS visits
+    GROUP BY GROUPING SETS ((day), ())
+  `);
+  const counts = new Map(rows.map(r => [r.day, r.visitors]));
+  const daily = days.map(date => ({ date, uniqueVisitors: counts.get(date) ?? 0 }));
+  return { daily, todayUnique: daily[9].uniqueVisitors, last7dUnique: counts.get(null) ?? 0 };
+}
+
+let traffic: { expires: number; value: ReturnType<typeof loadOverviewTraffic> } | undefined;
+export function getOverviewTraffic() {
+  const now = Date.now();
+  if (traffic && traffic.expires > now) return traffic.value;
+  const value = loadOverviewTraffic(now);
+  traffic = { expires: now + SUMMARY_CACHE_TTL_MS, value };
+  void value.catch(() => { if (traffic?.value === value) traffic = undefined; });
+  return value;
 }

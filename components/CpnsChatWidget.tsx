@@ -519,6 +519,7 @@ export function CpnsChatWidget() {
     window.addEventListener("keydown", onKeyDown);
     const t = window.setTimeout(() => inputRef.current?.focus(), 80);
     return () => {
+      abortRef.current?.abort();
       window.removeEventListener("keydown", onKeyDown);
       window.clearTimeout(t);
     };
@@ -542,7 +543,7 @@ export function CpnsChatWidget() {
 
   async function sendMessage(rawText: string, replaceErrorId?: string) {
     const text = rawText.trim();
-    if (!text || busy) return;
+    if (!text || busy || abortRef.current) return;
 
     const controller = new AbortController();
     abortRef.current = controller;
@@ -673,11 +674,11 @@ export function CpnsChatWidget() {
         }
       }
     } catch (err) {
-      if ((err as { name?: string })?.name === "AbortError") {
+      if (controller.signal.aborted || (err as { name?: string })?.name === "AbortError") {
         setMessages((prev) =>
           prev.map((m) =>
-            m.id === assistantId && !m.content.trim()
-              ? { ...m, content: "Dihentikan.", statusText: undefined }
+            m.id === assistantId
+              ? { ...m, content: m.content.trim() ? m.content : "Dihentikan.", statusText: undefined }
               : m,
           ),
         );
@@ -697,8 +698,10 @@ export function CpnsChatWidget() {
         );
       }
     } finally {
-      abortRef.current = null;
-      setBusy(false);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        setBusy(false);
+      }
     }
   }
 

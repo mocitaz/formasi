@@ -219,6 +219,10 @@ export default async function PanduanDetailPage({ params }: { params: Promise<{ 
             <div className="rounded-[20px] border border-[#E5E9F0] bg-white p-5">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-slate-500">Alat Persiapan</p>
               <div className="mt-3 space-y-2">
+                <div className="flex gap-4 text-sm text-primary underline">
+                  <Link href="/jabatan">Daftar jabatan</Link>
+                  <Link href="/instansi">Daftar instansi</Link>
+                </div>
                 <Link
                   href="/tryout"
                   className="flex items-center justify-between rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-3.5 py-2.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-white"

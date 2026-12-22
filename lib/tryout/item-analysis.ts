@@ -24,19 +24,40 @@ const pct = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
  * Hanya sesi Ujian yang dihitung, karena Mode Belajar memperlihatkan kunci. Jawaban dinilai dengan kunci yang berlaku
  * sekarang, jadi hasilnya ikut berubah setelah kunci diperbaiki.
  */
-export function analyzeItems(questions: BankQuestion[], attempts: Pick<AttemptRecord, "mode" | "scoreTotal" | "answers">[]): ItemAnalysis {
-  const exams = attempts.filter((a) => a.mode === "EXAM" && Object.keys(a.answers).length > 0);
-  const byQuestion = new Map<string, { selected: string | null; total: number }[]>();
-  for (const a of exams) {
-    // Skor paket berbeda ukuran disetarakan per soal
-    const total = a.scoreTotal / Object.keys(a.answers).length;
-    for (const [id, ans] of Object.entries(a.answers)) {
-      const list = byQuestion.get(id);
-      if (list) list.push({ selected: ans.selected, total });
-      else byQuestion.set(id, [{ selected: ans.selected, total }]);
-    }
-  }
+type SampleAttempt = Pick<AttemptRecord, "mode" | "scoreTotal" | "answers">;
+type Responses = Map<string, { selected: string | null; total: number }[]>;
 
+export function analyzeItems(questions: BankQuestion[], attempts: SampleAttempt[]): ItemAnalysis {
+  const sample = createItemSample();
+  for (const attempt of attempts) sample.add(attempt);
+  return sample.finish(questions);
+}
+
+/** Terima sesi bertahap agar JSON jawaban mentah tiap kelompok bisa dilepas. */
+export function createItemSample() {
+  const responses: Responses = new Map();
+  let attempts = 0;
+  return {
+    /** `skip`: jawaban atas soal yang isinya sudah diganti, tetapi tetap dihitung dalam skor per soal. */
+    add(a: SampleAttempt, skip?: ReadonlySet<string>) {
+      if (a.mode !== "EXAM") return;
+      const entries = Object.entries(a.answers);
+      if (!entries.length) return;
+      attempts++;
+      const total = a.scoreTotal / entries.length;
+      for (const [id, answer] of entries) {
+        if (skip?.has(id)) continue;
+        const list = responses.get(id);
+        const row = { selected: answer.selected, total };
+        if (list) list.push(row);
+        else responses.set(id, [row]);
+      }
+    },
+    finish: (questions: BankQuestion[]) => summarize(questions, responses, attempts),
+  };
+}
+
+function summarize(questions: BankQuestion[], byQuestion: Responses, attempts: number): ItemAnalysis {
   const items: ItemStat[] = [];
   for (const q of questions) {
     const rows = byQuestion.get(q.id);
@@ -63,5 +84,5 @@ export function analyzeItems(questions: BankQuestion[], attempts: Pick<AttemptRe
     }
     items.push({ questionId: q.id, sample: rows.length, correctPct, discrimination, choices, emptyPct: share(rows, null), verdicts });
   }
-  return { items, attempts: exams.length };
+  return { items, attempts };
 }

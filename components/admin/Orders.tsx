@@ -1,50 +1,56 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import { CheckCircle2, Clock3, Download, Wallet, XCircle } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
 import { num, tanggalJam } from "@/lib/format";
-import type { OrderTotals } from "@/lib/tryout/orders";
+import { PAGE_SIZE } from "@/lib/admin/page";
+import { useAdminPage } from "./useAdminPage";
+import type { adminOrderPage, OrderTotals } from "@/lib/tryout/orders";
 import type { SandboxOrder } from "@/lib/tryout/runtime";
 import { Figures } from "./Figures";
 import { ORDER_LABEL } from "./labels";
-import { Button, buttonClass, callApi, ConfirmDialog, Empty, paginate, Pagination, Panel, SearchInput, Segmented, TD, TH, type Notify } from "./ui";
+import { Button, buttonClass, callApi, ConfirmDialog, Empty, Pagination, Panel, SearchInput, Segmented, TD, TH, type Notify } from "./ui";
 
-const PAGE_SIZE = 25;
+const issues = {
+  BUYER_MISSING: "Akun pembeli tidak ditemukan",
+  AMOUNT_MISMATCH: "Nominal tidak cocok",
+  REFERENCE_MISMATCH: "Referensi tidak cocok",
+  UNCONFIRMED: "Pembayaran belum terkonfirmasi",
+};
 
-export function Orders({
-  orders,
-  totals,
-  onChange,
-  onRefresh,
-  notify,
-}: {
-  orders: SandboxOrder[];
-  totals: OrderTotals;
-  onChange: (o: SandboxOrder[], t: OrderTotals) => void;
-  onRefresh: () => Promise<void>;
-  notify: Notify;
-}) {
-  const [status, setStatus] = useState<"ALL" | SandboxOrder["status"]>("ALL");
+export function Orders({ notify }: { notify: Notify }) {
+  const [status, setStatus] = useState<"ALL" | "REVIEW" | SandboxOrder["status"]>("ALL");
   const [search, setSearch] = useState("");
   const [pageNo, setPageNo] = useState(1);
   const [pending, setPending] = useState<{ order: SandboxOrder; to: "PAID" | "CANCELLED" } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const filtered = useMemo(() => {
-    const s = search.trim().toLowerCase();
-    return orders.filter(
-      (o) =>
-        (status === "ALL" || o.status === status) &&
-        (!s || [o.orderCode, o.userName, o.userEmail, o.productName].some((v) => v.toLowerCase().includes(s))),
-    );
-  }, [orders, status, search]);
-  const { rows, page, pages } = paginate(filtered, pageNo, PAGE_SIZE);
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const params = new URLSearchParams({ status, search, from, to, page: String(pageNo) });
+  const { data, message, reload } = useAdminPage<Awaited<ReturnType<typeof adminOrderPage>> & { totals: OrderTotals }>("/api/admin/orders?" + params);
+  if (!data) return message;
+  const { orders: rows, review, total, page, pages, totals } = data;
   const all = Object.values(totals.count).reduce((a, n) => a + n, 0);
 
-  // Pembayaran masuk lewat webhook, jadi ambil kondisi terbaru tiap menu dibuka
-  const refresh = useRef(onRefresh);
-  useEffect(() => void refresh.current(), []);
+  const check = async (orderId: string) => {
+    setBusy(true);
+    try {
+      const r = await callApi<{ order: SandboxOrder; totals: OrderTotals }>("/api/admin/orders", "POST", { orderId });
+      if (!r.ok) {
+        notify(r.error, "error");
+        reload();
+        return;
+      }
+      const { order } = r.data;
+      reload();
+      if (order.paymentIssue) notify(issues[order.paymentIssue], "error");
+      else notify(`${order.orderCode} · ${ORDER_LABEL[order.status]}`);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const confirm = async () => {
     if (!pending) return;
@@ -58,9 +64,9 @@ export function Orders({
     if (!r.ok) {
       notify(r.error, "error");
       setPending(null);
-      return onRefresh();
+      return reload();
     }
-    onChange(orders.map((o) => (o.id === r.data.order.id ? r.data.order : o)), r.data.totals);
+    reload();
     notify(`Pesanan ${r.data.order.orderCode} sekarang ${ORDER_LABEL[r.data.order.status].toLowerCase()}.`);
     setPending(null);
   };
@@ -94,7 +100,7 @@ export function Orders({
           {
             label: "Pesanan Lunas",
             value: num(totals.count.PAID),
-            note: "akses paket aktif",
+            note: "pembayaran diterima",
             tone: "emerald",
             icon: CheckCircle2,
             onClick: () => {
@@ -125,6 +131,7 @@ export function Orders({
               setPageNo(1);
             }}
             options={[
+              { value: "REVIEW" as const, label: `Perlu ditinjau ${review}` },
               { value: "ALL" as const, label: `Semua ${num(all)}` },
               { value: "PENDING" as const, label: `Menunggu ${num(totals.count.PENDING)}` },
               { value: "PAID" as const, label: `Lunas ${num(totals.count.PAID)}` },
@@ -141,13 +148,19 @@ export function Orders({
             placeholder="Cari kode, nama, atau email..."
             className="min-w-56 flex-1"
           />
+          <label className="text-xs text-slate-600">Dibuat mulai (WIB)
+            <input className="ml-2 rounded-lg border p-2" type="date" value={from} max={to} onChange={e => { setFrom(e.target.value); setPageNo(1); }} />
+          </label>
+          <label className="text-xs text-slate-600">Sampai (WIB)
+            <input className="ml-2 rounded-lg border p-2" type="date" value={to} min={from} onChange={e => { setTo(e.target.value); setPageNo(1); }} />
+          </label>
           <a href="/api/admin/orders/csv" download className={buttonClass("outline")}>
-            <Download aria-hidden className="size-3.5" /> Unduh CSV
+            <Download aria-hidden className="size-3.5" /> Unduh semua CSV
           </a>
         </div>
 
-        {rows.length === 0 ? (
-          <Empty title={orders.length === 0 ? "Belum ada pesanan" : "Tidak ada pesanan yang cocok"} />
+        {message ?? (rows.length === 0 ? (
+          <Empty title={!all ? "Belum ada pesanan" : "Tidak ada pesanan yang cocok"} />
         ) : (
           <div className="relative overflow-x-auto">
             <table className="w-full min-w-[880px] table-fixed text-[13px]">
@@ -176,6 +189,7 @@ export function Orders({
                   <tr key={o.id} className="transition-colors hover:bg-[#F8F9FA]">
                     <td className={TD}>
                       <p className="font-mono text-[12.5px] font-semibold text-[#0F172A]">{o.orderCode}</p>
+                      {o.paymentIssue && <p className="text-xs text-amber-800">{issues[o.paymentIssue]}</p>}
                       <p className="mt-0.5 text-[11.5px] whitespace-nowrap text-[#94A3B8]">{tanggalJam(o.createdAt)}</p>
                     </td>
                     <td className={TD}>
@@ -189,6 +203,7 @@ export function Orders({
                     </td>
                     <td className={TD}>
                       <p className="font-medium text-[#0F172A]">{o.productName}</p>
+                      <p className="text-xs text-slate-500">{o.snapshot ? `${o.snapshot.product.durationDays} hari · ${o.snapshot.provider}` : "Pesanan lama"}</p>
                       <p className="mt-0.5 text-[11.5px] text-[#64748B]">{o.paymentMethod}</p>
                     </td>
                     <td className={`${TD} text-right font-semibold whitespace-nowrap text-[#0F172A] tabular-nums`}>
@@ -221,6 +236,12 @@ export function Orders({
                       </span>
                     </td>
                     <td className={`${TD} text-right`}>
+                      {!o.adminClosed && (o.status === "PAID" ? o.paymentIssue === "BUYER_MISSING" && o.snapshot?.buyerId
+                        : (!o.snapshot || o.snapshot.provider === "borderpay")) && (
+                        <Button size="sm" variant="ghost" disabled={busy} onClick={() => check(o.id)}>
+                          {o.status === "PAID" ? "Coba aktivasi" : "Cek pembayaran"}
+                        </Button>
+                      )}
                       {o.status === "PENDING" && (
                         <div className="inline-flex gap-1.5">
                           <Button size="sm" variant="ghost" onClick={() => setPending({ order: o, to: "CANCELLED" })}>
@@ -247,15 +268,9 @@ export function Orders({
               </tbody>
             </table>
           </div>
-        )}
-        <Pagination page={page} pages={pages} total={filtered.length} size={PAGE_SIZE} unit="pesanan" onPage={setPageNo} />
+        ))}
+        <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="pesanan" onPage={setPageNo} />
       </Panel>
-
-      {all > orders.length && (
-        <p className="px-1 text-[12.5px] text-[#64748B]">
-          Jumlah di atas menghitung semua pesanan. Tabel dan pencarian memuat {num(orders.length)} pesanan terbaru; unduh CSV untuk data lengkap.
-        </p>
-      )}
 
       {pending && (
         <ConfirmDialog

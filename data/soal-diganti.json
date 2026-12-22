@@ -1,0 +1,1814 @@
+[
+  {
+    "id": "q-twk-458",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "HOTS",
+    "stem": "Apabila sebuah Peraturan Daerah yang mengatur retribusi layanan dalam rapat koordinasi lintas sektor antar-kementerian dinilai bertentangan dengan Undang-Undang di atasnya, lembaga negara yang berwenang melakukan uji materiil (judicial review) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Mahkamah Agung (MA) sesuai Pasal 24A UUD 1945.",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "Dewan Perwakilan Rakyat (DPR) melalui rapat paripurna.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Mahkamah Konstitusi (MK) karena menyangkut hak konstitusional warga.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Komisi Yudisial (KY) sebagai pengawas hakim.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Badan Pemeriksa Keuangan (BPK) karena terkait retribusi daerah.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan Pasal 24A ayat (1) UUD 1945, Mahkamah Agung berwenang menguji peraturan perundang-undangan di bawah Undang-Undang terhadap Undang-Undang. Sedangkan MK menguji UU terhadap UUD 1945.",
+    "quickTip": "Ingat beda MK vs MA: MK = UU vs UUD 1945; MA = Peraturan di bawah UU (PP/Perpres/Perda) vs UU.",
+    "reference": "Kisi-kisi TWK Pilar Negara PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-227",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 15 orang pegawai dalam 24 hari. Jika pimpinan menugaskan 18 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "18 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "24 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "24 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "20 hari",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "22 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 15 \\times 24 = 18 \\times h_2 \\Rightarrow h_2 = 20$ hari.",
+    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-239",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah proyek digitalisasi arsip dapat diselesaikan oleh 15 orang pegawai dalam 24 hari. Jika pimpinan menugaskan 18 orang pegawai dengan kecepatan kerja sama, proyek selesai dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "24 hari",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "22 hari",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "18 hari",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "20 hari",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "24 hari",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Perbandingan berbalik nilai: $p_1 \\times h_1 = p_2 \\times h_2 \\Rightarrow 15 \\times 24 = 18 \\times h_2 \\Rightarrow h_2 = 20$ hari.",
+    "quickTip": "Pekerja makin banyak → hari makin sedikit (kalikan lurus, lalu bagi).",
+    "reference": "Kisi-kisi TIU Numerik Soal Cerita PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-472",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Saat jam istirahat baru saja dimulai di Mal Pelayanan Publik (MPP), seorang warga lansia datang dari desa jauh untuk mengurus dokumen penting yang harus diserahkan sore ini juga. Rekan loket lain sudah keluar makan siang. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Mempersilakan warga duduk di ruang tunggu ber-AC sambil menjelaskan jam buka kembali layanan secara sopan.",
+        "score": 3,
+        "rationale": "Sopan mengikuti SOP jam istirahat, tetapi kurang empati pada kondisi mendesak.",
+        "key": "A"
+      },
+      {
+        "text": "Menutup loket sesuai jadwal karena hak istirahat pegawai harus dipenuhi tanpa pengecualian.",
+        "score": 1,
+        "rationale": "Kaku dan mengabaikan semangat pelayanan prima ASN.",
+        "key": "B"
+      },
+      {
+        "text": "Membantu memeriksa kelengkapan berkasnya terlebih dahulu agar langsung diproses begitu loket dibuka kembali.",
+        "score": 4,
+        "rationale": "Responsif membantu sebagian proses, namun belum menuntaskan layanan segera.",
+        "key": "C"
+      },
+      {
+        "text": "Menyarankan warga untuk datang kembali besok pagi lebih awal supaya tidak terpotong jam istirahat.",
+        "score": 2,
+        "rationale": "Kurang solutif bagi warga yang sudah menempuh perjalanan jauh.",
+        "key": "D"
+      },
+      {
+        "text": "Segera melayani keperluan warga lansia tersebut dengan ramah hingga tuntas, lalu bergantian mengambil waktu istirahat setelahnya.",
+        "score": 5,
+        "rationale": "Berorientasi penuh pada kebutuhan masyarakat rentan tanpa mengabaikan profesionalitas.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Pelayanan publik menuntut empati, responsivitas, dan solusi nyata terutama bagi kelompok rentan (lansia/disabilitas) tanpa melanggar prosedur.",
+    "quickTip": "Pada TKP Pelayanan Publik, pilih aksi paling solutif, ramah, cepat, dan tetap taat SOP.",
+    "reference": "Kisi-kisi TKP Pelayanan Publik PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-474",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Saat jam istirahat baru saja dimulai di Dinas Kependudukan dan Pencatatan Sipil, seorang warga lansia datang dari desa jauh untuk mengurus dokumen penting yang harus diserahkan sore ini juga. Rekan loket lain sudah keluar makan siang. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Mempersilakan warga duduk di ruang tunggu ber-AC sambil menjelaskan jam buka kembali layanan secara sopan.",
+        "score": 3,
+        "rationale": "Sopan mengikuti SOP jam istirahat, tetapi kurang empati pada kondisi mendesak.",
+        "key": "A"
+      },
+      {
+        "text": "Segera melayani keperluan warga lansia tersebut dengan ramah hingga tuntas, lalu bergantian mengambil waktu istirahat setelahnya.",
+        "score": 5,
+        "rationale": "Berorientasi penuh pada kebutuhan masyarakat rentan tanpa mengabaikan profesionalitas.",
+        "key": "B"
+      },
+      {
+        "text": "Membantu memeriksa kelengkapan berkasnya terlebih dahulu agar langsung diproses begitu loket dibuka kembali.",
+        "score": 4,
+        "rationale": "Responsif membantu sebagian proses, namun belum menuntaskan layanan segera.",
+        "key": "C"
+      },
+      {
+        "text": "Menutup loket sesuai jadwal karena hak istirahat pegawai harus dipenuhi tanpa pengecualian.",
+        "score": 1,
+        "rationale": "Kaku dan mengabaikan semangat pelayanan prima ASN.",
+        "key": "D"
+      },
+      {
+        "text": "Menyarankan warga untuk datang kembali besok pagi lebih awal supaya tidak terpotong jam istirahat.",
+        "score": 2,
+        "rationale": "Kurang solutif bagi warga yang sudah menempuh perjalanan jauh.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Pelayanan publik menuntut empati, responsivitas, dan solusi nyata terutama bagi kelompok rentan (lansia/disabilitas) tanpa melanggar prosedur.",
+    "quickTip": "Pada TKP Pelayanan Publik, pilih aksi paling solutif, ramah, cepat, dan tetap taat SOP.",
+    "reference": "Kisi-kisi TKP Pelayanan Publik PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-532",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Unit Anda di Rumah Sakit Umum Daerah ditugaskan menyusun program layanan terintegrasi bersama dua dinas lain yang selama ini jarang berkoordinasi sehingga terjadi perbedaan format data. Tindakan Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tetap memakai format data unit sendiri karena sudah lama terbukti berjalan baik.",
+        "score": 2,
+        "rationale": "Ego sektoral yang menghambat integrasi.",
+        "key": "A"
+      },
+      {
+        "text": "Menyesuaikan format data unit sendiri agar cocok dengan salah satu dinas yang lebih besar.",
+        "score": 3,
+        "rationale": "Berusaha fleksibel tetapi belum menyatukan semua pihak.",
+        "key": "B"
+      },
+      {
+        "text": "Menghubungi perwakilan kedua dinas untuk menanyakan kendala format data mereka lalu melaporkannya ke atasan.",
+        "score": 4,
+        "rationale": "Komunikatif namun masih bergantung pada tindak lanjut atasan.",
+        "key": "C"
+      },
+      {
+        "text": "Menunggu surat keputusan resmi dari pimpinan pusat sebelum berkomunikasi dengan dinas lain.",
+        "score": 1,
+        "rationale": "Pasif dan memperlambat sinergi.",
+        "key": "D"
+      },
+      {
+        "text": "Menginisiasi rapat sinkronisasi lintas unit untuk menyepakati standar format data bersama dan membagi peran secara jelas.",
+        "score": 5,
+        "rationale": "Proaktif membangun kolaborasi lintas sektor dan menyamakan standar kerja.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Jejaring kerja menuntut kemampuan membangun sinergi lintas unit, komunikasi aktif, dan menghilangkan ego sektoral.",
+    "quickTip": "Cari kata kunci: inisiatif koordinasi, sinergi lintas unit, dan kesepakatan bersama.",
+    "reference": "Kisi-kisi TKP Jejaring Kerja PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-564",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Anda baru dimutasi ke Rumah Sakit Umum Daerah di daerah dengan adat dan gaya komunikasi masyarakat yang sangat berbeda dari daerah asal Anda. Beberapa warga tampak canggung saat berkomunikasi. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Menyarankan warga menyesuaikan diri dengan gaya komunikasi formal standar nasional.",
+        "score": 2,
+        "rationale": "Kurang peka terhadap konteks sosial budaya lokal.",
+        "key": "A"
+      },
+      {
+        "text": "Tetap menggunakan Bahasa Indonesia formal yang sopan sambil mengamati kebiasaan warga perlahan.",
+        "score": 3,
+        "rationale": "Aman dan sopan, tetapi kurang proaktif membangun keakraban.",
+        "key": "B"
+      },
+      {
+        "text": "Aktif mempelajari adat dan bahasa setempat serta menyesuaikan gaya komunikasi secara santun agar warga merasa dihargai.",
+        "score": 5,
+        "rationale": "Adaptif, inklusif, dan proaktif membangun kedekatan lintas budaya.",
+        "key": "C"
+      },
+      {
+        "text": "Meminta bantuan rekan kerja asli daerah setempat untuk mendampingi proses adaptasi komunikasi dengan warga.",
+        "score": 4,
+        "rationale": "Terbuka belajar dan mau berkolaborasi untuk menjembatani budaya.",
+        "key": "D"
+      },
+      {
+        "text": "Mengajukan pindah tugas ke bagian administrasi belakang agar tidak sering berinteraksi langsung.",
+        "score": 1,
+        "rationale": "Menghindari tantangan adaptasi budaya.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Kompetensi sosial budaya ASN tercermin dari kepekaan, keterbukaan belajar adat setempat, dan sikap inklusif tanpa membeda-bedakan.",
+    "quickTip": "Pilih opsi yang aktif beradaptasi, menghormati budaya lokal, dan merangkul keberagaman.",
+    "reference": "Kisi-kisi TKP Sosial Budaya PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-576",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "EASY",
+    "stem": "Anda baru dimutasi ke Mal Pelayanan Publik (MPP) di daerah dengan adat dan gaya komunikasi masyarakat yang sangat berbeda dari daerah asal Anda. Beberapa warga tampak canggung saat berkomunikasi. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tetap menggunakan Bahasa Indonesia formal yang sopan sambil mengamati kebiasaan warga perlahan.",
+        "score": 3,
+        "rationale": "Aman dan sopan, tetapi kurang proaktif membangun keakraban.",
+        "key": "A"
+      },
+      {
+        "text": "Aktif mempelajari adat dan bahasa setempat serta menyesuaikan gaya komunikasi secara santun agar warga merasa dihargai.",
+        "score": 5,
+        "rationale": "Adaptif, inklusif, dan proaktif membangun kedekatan lintas budaya.",
+        "key": "B"
+      },
+      {
+        "text": "Mengajukan pindah tugas ke bagian administrasi belakang agar tidak sering berinteraksi langsung.",
+        "score": 1,
+        "rationale": "Menghindari tantangan adaptasi budaya.",
+        "key": "C"
+      },
+      {
+        "text": "Meminta bantuan rekan kerja asli daerah setempat untuk mendampingi proses adaptasi komunikasi dengan warga.",
+        "score": 4,
+        "rationale": "Terbuka belajar dan mau berkolaborasi untuk menjembatani budaya.",
+        "key": "D"
+      },
+      {
+        "text": "Menyarankan warga menyesuaikan diri dengan gaya komunikasi formal standar nasional.",
+        "score": 2,
+        "rationale": "Kurang peka terhadap konteks sosial budaya lokal.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Kompetensi sosial budaya ASN tercermin dari kepekaan, keterbukaan belajar adat setempat, dan sikap inklusif tanpa membeda-bedakan.",
+    "quickTip": "Pilih opsi yang aktif beradaptasi, menghormati budaya lokal, dan merangkul keberagaman.",
+    "reference": "Kisi-kisi TKP Sosial Budaya PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-583",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Anda baru dimutasi ke Kantor Pelayanan Perbendaharaan Negara di daerah dengan adat dan gaya komunikasi masyarakat yang sangat berbeda dari daerah asal Anda. Beberapa warga tampak canggung saat berkomunikasi. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Tetap menggunakan Bahasa Indonesia formal yang sopan sambil mengamati kebiasaan warga perlahan.",
+        "score": 3,
+        "rationale": "Aman dan sopan, tetapi kurang proaktif membangun keakraban.",
+        "key": "A"
+      },
+      {
+        "text": "Mengajukan pindah tugas ke bagian administrasi belakang agar tidak sering berinteraksi langsung.",
+        "score": 1,
+        "rationale": "Menghindari tantangan adaptasi budaya.",
+        "key": "B"
+      },
+      {
+        "text": "Meminta bantuan rekan kerja asli daerah setempat untuk mendampingi proses adaptasi komunikasi dengan warga.",
+        "score": 4,
+        "rationale": "Terbuka belajar dan mau berkolaborasi untuk menjembatani budaya.",
+        "key": "C"
+      },
+      {
+        "text": "Aktif mempelajari adat dan bahasa setempat serta menyesuaikan gaya komunikasi secara santun agar warga merasa dihargai.",
+        "score": 5,
+        "rationale": "Adaptif, inklusif, dan proaktif membangun kedekatan lintas budaya.",
+        "key": "D"
+      },
+      {
+        "text": "Menyarankan warga menyesuaikan diri dengan gaya komunikasi formal standar nasional.",
+        "score": 2,
+        "rationale": "Kurang peka terhadap konteks sosial budaya lokal.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Kompetensi sosial budaya ASN tercermin dari kepekaan, keterbukaan belajar adat setempat, dan sikap inklusif tanpa membeda-bedakan.",
+    "quickTip": "Pilih opsi yang aktif beradaptasi, menghormati budaya lokal, dan merangkul keberagaman.",
+    "reference": "Kisi-kisi TKP Sosial Budaya PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-636",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Instansi di Rumah Sakit Umum Daerah baru saja menerapkan aplikasi arsip elektronik terbaru untuk menggantikan pencatatan manual. Beberapa pegawai senior merasa kesulitan dan ingin kembali ke cara lama. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Membantu menginputkan sebagian data rekan senior sambil sesekali menunjukkan langkah-langkahnya.",
+        "score": 4,
+        "rationale": "Membantu namun belum mendorong kemandirian penuh.",
+        "key": "A"
+      },
+      {
+        "text": "Fokus menyelesaikan pekerjaan sendiri dengan aplikasi baru sesuai arahan pimpinan.",
+        "score": 3,
+        "rationale": "Patuh pada sistem baru tetapi kurang peduli pada kendala tim.",
+        "key": "B"
+      },
+      {
+        "text": "Mempelajari aplikasi hingga mahir, membuat panduan ringkas bergambar, dan menawarkan pendampingan praktik bagi rekan senior.",
+        "score": 5,
+        "rationale": "Cepat menguasai teknologi sekaligus memberdayakan tim agar transformasi berjalan mulus.",
+        "key": "C"
+      },
+      {
+        "text": "Ikut memakai pencatatan manual sementara karena lebih cepat dibandingkan belajar aplikasi baru.",
+        "score": 1,
+        "rationale": "Menolak inovasi dan tidak mendukung digitalisasi.",
+        "key": "D"
+      },
+      {
+        "text": "Mengusulkan kepada pimpinan agar sistem manual tetap dipakai berdampingan tanpa batas waktu.",
+        "score": 2,
+        "rationale": "Menghambat efisiensi transformasi digital.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Aspek TIK menilai kesiapan ASN beradaptasi dengan teknologi baru, memanfaatkan perangkat digital secara produktif, dan membantu akselerasi adopsi di lingkungan kerja.",
+    "quickTip": "Pada TKP TIK, pilih yang cepat belajar teknologi + berbagi ilmu/panduan ke tim.",
+    "reference": "Kisi-kisi TKP Teknologi Informasi & Komunikasi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-645",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Instansi di Kantor Wilayah Imigrasi baru saja menerapkan aplikasi arsip elektronik terbaru untuk menggantikan pencatatan manual. Beberapa pegawai senior merasa kesulitan dan ingin kembali ke cara lama. Sikap Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Ikut memakai pencatatan manual sementara karena lebih cepat dibandingkan belajar aplikasi baru.",
+        "score": 1,
+        "rationale": "Menolak inovasi dan tidak mendukung digitalisasi.",
+        "key": "A"
+      },
+      {
+        "text": "Mengusulkan kepada pimpinan agar sistem manual tetap dipakai berdampingan tanpa batas waktu.",
+        "score": 2,
+        "rationale": "Menghambat efisiensi transformasi digital.",
+        "key": "B"
+      },
+      {
+        "text": "Mempelajari aplikasi hingga mahir, membuat panduan ringkas bergambar, dan menawarkan pendampingan praktik bagi rekan senior.",
+        "score": 5,
+        "rationale": "Cepat menguasai teknologi sekaligus memberdayakan tim agar transformasi berjalan mulus.",
+        "key": "C"
+      },
+      {
+        "text": "Membantu menginputkan sebagian data rekan senior sambil sesekali menunjukkan langkah-langkahnya.",
+        "score": 4,
+        "rationale": "Membantu namun belum mendorong kemandirian penuh.",
+        "key": "D"
+      },
+      {
+        "text": "Fokus menyelesaikan pekerjaan sendiri dengan aplikasi baru sesuai arahan pimpinan.",
+        "score": 3,
+        "rationale": "Patuh pada sistem baru tetapi kurang peduli pada kendala tim.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Aspek TIK menilai kesiapan ASN beradaptasi dengan teknologi baru, memanfaatkan perangkat digital secara produktif, dan membantu akselerasi adopsi di lingkungan kerja.",
+    "quickTip": "Pada TKP TIK, pilih yang cepat belajar teknologi + berbagi ilmu/panduan ke tim.",
+    "reference": "Kisi-kisi TKP Teknologi Informasi & Komunikasi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-649",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Menjelang batas akhir pelaporan kinerja triwulan di Kantor Pelayanan Pajak Pratama, Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat esok pagi. Sementara laporan utama Anda masih tersisa 30%. Langkah terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Meminta bantuan rekan kerja mengerjakan salah satu tugas agar keduanya selesai tepat waktu.",
+        "score": 3,
+        "rationale": "Berinisiatif delegasi, tapi belum memastikan beban kerja rekan dan izin atasan.",
+        "key": "A"
+      },
+      {
+        "text": "Mengerjakan keduanya secara tergesa-gesa meski data belum diverifikasi lengkap.",
+        "score": 1,
+        "rationale": "Mengorbankan akurasi dan integritas data.",
+        "key": "B"
+      },
+      {
+        "text": "Menyelesaikan bahan paparan rapat terlebih dahulu karena waktunya paling dekat, lalu lembur menuntaskan laporan utama.",
+        "score": 4,
+        "rationale": "Bertanggung jawab namun kurang koordinasi ekspektasi dengan atasan.",
+        "key": "C"
+      },
+      {
+        "text": "Menolak tugas mendadak tersebut karena sedang fokus menyelesaikan laporan triwulan.",
+        "score": 2,
+        "rationale": "Kurang fleksibel menghadapi dinamika prioritas organisasi.",
+        "key": "D"
+      },
+      {
+        "text": "Menyusun skala prioritas dan jadwal kerja terukur, mengomunikasikan estimasi waktu kepada atasan, lalu menuntaskan keduanya dengan kualitas terjaga.",
+        "score": 5,
+        "rationale": "Menunjukkan manajemen waktu, komunikasi profesional, dan komitmen target.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Profesionalisme ASN menuntut ketangguhan mengelola prioritas, komunikasi proaktif dengan pimpinan, dan menjaga akurasi hasil kerja di bawah tekanan.",
+    "quickTip": "Profesionalisme = prioritas jelas + komunikasi transparan + kualitas tetap terjaga.",
+    "reference": "Kisi-kisi TKP Profesionalisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-671",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Menjelang batas akhir pelaporan kinerja triwulan di Kantor Pelayanan Perbendaharaan Negara, Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat esok pagi. Sementara laporan utama Anda masih tersisa 30%. Langkah terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Menyelesaikan bahan paparan rapat terlebih dahulu karena waktunya paling dekat, lalu lembur menuntaskan laporan utama.",
+        "score": 4,
+        "rationale": "Bertanggung jawab namun kurang koordinasi ekspektasi dengan atasan.",
+        "key": "A"
+      },
+      {
+        "text": "Meminta bantuan rekan kerja mengerjakan salah satu tugas agar keduanya selesai tepat waktu.",
+        "score": 3,
+        "rationale": "Berinisiatif delegasi, tapi belum memastikan beban kerja rekan dan izin atasan.",
+        "key": "B"
+      },
+      {
+        "text": "Mengerjakan keduanya secara tergesa-gesa meski data belum diverifikasi lengkap.",
+        "score": 1,
+        "rationale": "Mengorbankan akurasi dan integritas data.",
+        "key": "C"
+      },
+      {
+        "text": "Menyusun skala prioritas dan jadwal kerja terukur, mengomunikasikan estimasi waktu kepada atasan, lalu menuntaskan keduanya dengan kualitas terjaga.",
+        "score": 5,
+        "rationale": "Menunjukkan manajemen waktu, komunikasi profesional, dan komitmen target.",
+        "key": "D"
+      },
+      {
+        "text": "Menolak tugas mendadak tersebut karena sedang fokus menyelesaikan laporan triwulan.",
+        "score": 2,
+        "rationale": "Kurang fleksibel menghadapi dinamika prioritas organisasi.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Profesionalisme ASN menuntut ketangguhan mengelola prioritas, komunikasi proaktif dengan pimpinan, dan menjaga akurasi hasil kerja di bawah tekanan.",
+    "quickTip": "Profesionalisme = prioritas jelas + komunikasi transparan + kualitas tetap terjaga.",
+    "reference": "Kisi-kisi TKP Profesionalisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-672",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Menjelang batas akhir pelaporan kinerja triwulan di Mal Pelayanan Publik (MPP), Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat esok pagi. Sementara laporan utama Anda masih tersisa 30%. Langkah terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Meminta bantuan rekan kerja mengerjakan salah satu tugas agar keduanya selesai tepat waktu.",
+        "score": 3,
+        "rationale": "Berinisiatif delegasi, tapi belum memastikan beban kerja rekan dan izin atasan.",
+        "key": "A"
+      },
+      {
+        "text": "Menyusun skala prioritas dan jadwal kerja terukur, mengomunikasikan estimasi waktu kepada atasan, lalu menuntaskan keduanya dengan kualitas terjaga.",
+        "score": 5,
+        "rationale": "Menunjukkan manajemen waktu, komunikasi profesional, dan komitmen target.",
+        "key": "B"
+      },
+      {
+        "text": "Menyelesaikan bahan paparan rapat terlebih dahulu karena waktunya paling dekat, lalu lembur menuntaskan laporan utama.",
+        "score": 4,
+        "rationale": "Bertanggung jawab namun kurang koordinasi ekspektasi dengan atasan.",
+        "key": "C"
+      },
+      {
+        "text": "Menolak tugas mendadak tersebut karena sedang fokus menyelesaikan laporan triwulan.",
+        "score": 2,
+        "rationale": "Kurang fleksibel menghadapi dinamika prioritas organisasi.",
+        "key": "D"
+      },
+      {
+        "text": "Mengerjakan keduanya secara tergesa-gesa meski data belum diverifikasi lengkap.",
+        "score": 1,
+        "rationale": "Mengorbankan akurasi dan integritas data.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Profesionalisme ASN menuntut ketangguhan mengelola prioritas, komunikasi proaktif dengan pimpinan, dan menjaga akurasi hasil kerja di bawah tekanan.",
+    "quickTip": "Profesionalisme = prioritas jelas + komunikasi transparan + kualitas tetap terjaga.",
+    "reference": "Kisi-kisi TKP Profesionalisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-690",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Menjelang batas akhir pelaporan kinerja triwulan di Dinas Kependudukan dan Pencatatan Sipil, Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat esok pagi. Sementara laporan utama Anda masih tersisa 30%. Langkah terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Menyusun skala prioritas dan jadwal kerja terukur, mengomunikasikan estimasi waktu kepada atasan, lalu menuntaskan keduanya dengan kualitas terjaga.",
+        "score": 5,
+        "rationale": "Menunjukkan manajemen waktu, komunikasi profesional, dan komitmen target.",
+        "key": "A"
+      },
+      {
+        "text": "Menolak tugas mendadak tersebut karena sedang fokus menyelesaikan laporan triwulan.",
+        "score": 2,
+        "rationale": "Kurang fleksibel menghadapi dinamika prioritas organisasi.",
+        "key": "B"
+      },
+      {
+        "text": "Meminta bantuan rekan kerja mengerjakan salah satu tugas agar keduanya selesai tepat waktu.",
+        "score": 3,
+        "rationale": "Berinisiatif delegasi, tapi belum memastikan beban kerja rekan dan izin atasan.",
+        "key": "C"
+      },
+      {
+        "text": "Menyelesaikan bahan paparan rapat terlebih dahulu karena waktunya paling dekat, lalu lembur menuntaskan laporan utama.",
+        "score": 4,
+        "rationale": "Bertanggung jawab namun kurang koordinasi ekspektasi dengan atasan.",
+        "key": "D"
+      },
+      {
+        "text": "Mengerjakan keduanya secara tergesa-gesa meski data belum diverifikasi lengkap.",
+        "score": 1,
+        "rationale": "Mengorbankan akurasi dan integritas data.",
+        "key": "E"
+      }
+    ],
+    "explanation": "Profesionalisme ASN menuntut ketangguhan mengelola prioritas, komunikasi proaktif dengan pimpinan, dan menjaga akurasi hasil kerja di bawah tekanan.",
+    "quickTip": "Profesionalisme = prioritas jelas + komunikasi transparan + kualitas tetap terjaga.",
+    "reference": "Kisi-kisi TKP Profesionalisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-741",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Di grup obrolan tidak resmi pegawai Kantor Wilayah Imigrasi, seorang rekan baru mulai sering membagikan artikel yang merendahkan ideologi Pancasila dan mengajak menolak upacara bendera. Respons paling tepat dari Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Keluar dari grup obrolan tersebut agar tidak terlibat dalam perdebatan sensitif.",
+        "score": 2,
+        "rationale": "Pasif dan membiarkan paham radikal menyebar di lingkungan kerja.",
+        "key": "A"
+      },
+      {
+        "text": "Menghubungi rekan tersebut secara pribadi untuk menanyakan maksud unggahannya dan menyarankan agar tidak dibagikan di grup kantor.",
+        "score": 3,
+        "rationale": "Preventif secara personal tetapi berisiko tidak terpantau oleh pimpinan.",
+        "key": "B"
+      },
+      {
+        "text": "Membiarkan saja karena setiap orang bebas membaca dan membagikan opini di luar jam dinas.",
+        "score": 1,
+        "rationale": "Abai terhadap ancaman radikalisme di tubuh ASN.",
+        "key": "C"
+      },
+      {
+        "text": "Mengingatkan secara santun dan tegas bahwa ASN terikat sumpah setia pada Pancasila dan UUD 1945, lalu melaporkan indikasi paparan tersebut kepada pimpinan/unit pembinaan SDM.",
+        "score": 5,
+        "rationale": "Tegas menegakkan ideologi negara, tetap santun, dan menempuh jalur pembinaan resmi.",
+        "key": "D"
+      },
+      {
+        "text": "Menyampaikan pesan penyeimbang di grup tentang komitmen kebangsaan ASN tanpa menyebut nama rekan tersebut.",
+        "score": 4,
+        "rationale": "Berani meluruskan narasi, namun belum memastikan adanya tindak lanjut pembinaan.",
+        "key": "E"
+      }
+    ],
+    "explanation": "ASN wajib menjadi garda terdepan penjaga Pancasila dan NKRI. Indikasi paparan paham radikal di lingkungan kerja harus disikapi tegas, edukatif, dan dilaporkan lewat jalur pembinaan resmi.",
+    "quickTip": "Anti-Radikalisme = tegas menolak paham ekstrem + edukasi/tabayyun santun + lapor jalur pembinaan resmi.",
+    "reference": "Kisi-kisi TKP Anti-Radikalisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-744",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Di grup obrolan tidak resmi pegawai Mal Pelayanan Publik (MPP), seorang rekan baru mulai sering membagikan artikel yang merendahkan ideologi Pancasila dan mengajak menolak upacara bendera. Respons paling tepat dari Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Mengingatkan secara santun dan tegas bahwa ASN terikat sumpah setia pada Pancasila dan UUD 1945, lalu melaporkan indikasi paparan tersebut kepada pimpinan/unit pembinaan SDM.",
+        "score": 5,
+        "rationale": "Tegas menegakkan ideologi negara, tetap santun, dan menempuh jalur pembinaan resmi.",
+        "key": "A"
+      },
+      {
+        "text": "Membiarkan saja karena setiap orang bebas membaca dan membagikan opini di luar jam dinas.",
+        "score": 1,
+        "rationale": "Abai terhadap ancaman radikalisme di tubuh ASN.",
+        "key": "B"
+      },
+      {
+        "text": "Keluar dari grup obrolan tersebut agar tidak terlibat dalam perdebatan sensitif.",
+        "score": 2,
+        "rationale": "Pasif dan membiarkan paham radikal menyebar di lingkungan kerja.",
+        "key": "C"
+      },
+      {
+        "text": "Menyampaikan pesan penyeimbang di grup tentang komitmen kebangsaan ASN tanpa menyebut nama rekan tersebut.",
+        "score": 4,
+        "rationale": "Berani meluruskan narasi, namun belum memastikan adanya tindak lanjut pembinaan.",
+        "key": "D"
+      },
+      {
+        "text": "Menghubungi rekan tersebut secara pribadi untuk menanyakan maksud unggahannya dan menyarankan agar tidak dibagikan di grup kantor.",
+        "score": 3,
+        "rationale": "Preventif secara personal tetapi berisiko tidak terpantau oleh pimpinan.",
+        "key": "E"
+      }
+    ],
+    "explanation": "ASN wajib menjadi garda terdepan penjaga Pancasila dan NKRI. Indikasi paparan paham radikal di lingkungan kerja harus disikapi tegas, edukatif, dan dilaporkan lewat jalur pembinaan resmi.",
+    "quickTip": "Anti-Radikalisme = tegas menolak paham ekstrem + edukasi/tabayyun santun + lapor jalur pembinaan resmi.",
+    "reference": "Kisi-kisi TKP Anti-Radikalisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-755",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Di grup obrolan tidak resmi pegawai Unit Layanan Terpadu Kementerian, seorang rekan baru mulai sering membagikan artikel yang merendahkan ideologi Pancasila dan mengajak menolak upacara bendera. Respons paling tepat dari Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Mengingatkan secara santun dan tegas bahwa ASN terikat sumpah setia pada Pancasila dan UUD 1945, lalu melaporkan indikasi paparan tersebut kepada pimpinan/unit pembinaan SDM.",
+        "score": 5,
+        "rationale": "Tegas menegakkan ideologi negara, tetap santun, dan menempuh jalur pembinaan resmi.",
+        "key": "A"
+      },
+      {
+        "text": "Keluar dari grup obrolan tersebut agar tidak terlibat dalam perdebatan sensitif.",
+        "score": 2,
+        "rationale": "Pasif dan membiarkan paham radikal menyebar di lingkungan kerja.",
+        "key": "B"
+      },
+      {
+        "text": "Menghubungi rekan tersebut secara pribadi untuk menanyakan maksud unggahannya dan menyarankan agar tidak dibagikan di grup kantor.",
+        "score": 3,
+        "rationale": "Preventif secara personal tetapi berisiko tidak terpantau oleh pimpinan.",
+        "key": "C"
+      },
+      {
+        "text": "Membiarkan saja karena setiap orang bebas membaca dan membagikan opini di luar jam dinas.",
+        "score": 1,
+        "rationale": "Abai terhadap ancaman radikalisme di tubuh ASN.",
+        "key": "D"
+      },
+      {
+        "text": "Menyampaikan pesan penyeimbang di grup tentang komitmen kebangsaan ASN tanpa menyebut nama rekan tersebut.",
+        "score": 4,
+        "rationale": "Berani meluruskan narasi, namun belum memastikan adanya tindak lanjut pembinaan.",
+        "key": "E"
+      }
+    ],
+    "explanation": "ASN wajib menjadi garda terdepan penjaga Pancasila dan NKRI. Indikasi paparan paham radikal di lingkungan kerja harus disikapi tegas, edukatif, dan dilaporkan lewat jalur pembinaan resmi.",
+    "quickTip": "Anti-Radikalisme = tegas menolak paham ekstrem + edukasi/tabayyun santun + lapor jalur pembinaan resmi.",
+    "reference": "Kisi-kisi TKP Anti-Radikalisme PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0406",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Berdasarkan UU Nomor 1 Tahun 2023 tentang KUHP Nasional yang menjadi acuan penegakan hukum di Kementerian HAM, jenis pidana pokok yang BARU diperkenalkan untuk menggantikan pendekatan pemenjaraan jangka pendek adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Pidana denda wajib tanpa alternatif pembinaan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Pidana pengawasan dan pidana kerja sosial.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Pidana kurungan badan minimal 10 tahun.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Pidana pencabutan kewarganegaraan otomatis.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Pidana pengasingan ke luar wilayah NKRI.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pasal 65 ayat (1) UU 1/2023 (KUHP Baru) mengatur 5 jenis pidana pokok: pidana penjara, pidana tutupan, pidana pengawasan, pidana denda, dan pidana kerja sosial.",
+    "quickTip": "KUHP Baru (UU 1/2023) menekankan keadilan restoratif lewat pidana pengawasan & kerja sosial.",
+    "reference": "UU Nomor 1 Tahun 2023 tentang KUHP",
+    "skbTags": [
+      "Hukum",
+      "PUU",
+      "Peradilan",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0563",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam analisis regresi linear berganda di BPS Provinsi, apabila ditemukan nilai Variance Inflation Factor (VIF) > 10 pada dua variabel independen, pelanggaran asumsi klasik yang terjadi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Autokorelasi serial pada data deret waktu.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Underfitting akibat kekurangan variabel prediktor.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Multikolinearitas tinggi antarvariabel independen.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Heteroskedastisitas pada varians residual.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Ketidaknormalan distribusi variabel dependen.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "VIF > 10 (atau Tolerance < 0,1) menandakan korelasi linear yang sangat kuat antarvariabel bebas (multikolinearitas), yang membuat varians koefisien regresi membengkak.",
+    "quickTip": "VIF > 10 → Multikolinearitas; Durbin-Watson → Autokorelasi; Breusch-Pagan/Glejser → Heteroskedastisitas.",
+    "reference": "Ekonometrika & Kisi-kisi SKB Statistisi Ahli Pertama",
+    "skbTags": [
+      "Statistika",
+      "BPS",
+      "Analisis Data",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0599",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Berdasarkan UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) yang diterapkan di BSSN, apabila terjadi kegagalan pelindungan data pribadi (data breach), pengendali data wajib menyampaikan pemberitahuan tertulis paling lambat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hanya jika diminta oleh subjek data yang terdampak.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "1 × 12 jam secara lisan tanpa dokumen tertulis.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "14 hari kerja sejak insiden selesai diselidiki.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "30 hari kalender setelah audit tahunan selesai.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "3 × 24 jam sejak diketahui adanya kegagalan pelindungan data pribadi.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pasal 46 ayat (1) UU 27/2022 mewajibkan Pengendali Data Pribadi memberitahu secara tertulis kepada Subjek Data dan lembaga pengawas paling lambat 3 × 24 jam.",
+    "quickTip": "Angka wajib hafal UU PDP 27/2022: notifikasi kebocoran data maksimal 3 × 24 jam.",
+    "reference": "UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+    "skbTags": [
+      "TI",
+      "Pranata Komputer",
+      "Keamanan Siber",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0625",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Dalam tata kelola Sistem Pemerintahan Berbasis Elektronik (SPBE) sesuai Perpres Nomor 95 Tahun 2018 di Tim CSIRT Pemerintah, tiga pilar utama keamanan informasi yang dikenal sebagai CIA Triad adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Compliance, Inspection, dan Administration.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Confidentiality (Kerahasiaan), Integrity (Keutuhan), dan Availability (Ketersediaan).",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Coding, Integration, dan Architecture.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Capacity, Intensity, dan Accessibility.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Cloud, Internet, dan Automation.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "CIA Triad (Confidentiality, Integrity, Availability) adalah fondasi standar ISO/IEC 27001 dan keamanan SPBE di Indonesia.",
+    "quickTip": "CIA Triad = Confidentiality (rahasia), Integrity (utuh/tidak diubah), Availability (selalu tersedia).",
+    "reference": "Perpres Nomor 95 Tahun 2018 tentang SPBE & ISO/IEC 27001",
+    "skbTags": [
+      "TI",
+      "Pranata Komputer",
+      "Keamanan Siber",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0633",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam tata kelola Sistem Pemerintahan Berbasis Elektronik (SPBE) sesuai Perpres Nomor 95 Tahun 2018 di Tim CSIRT Pemerintah, tiga pilar utama keamanan informasi yang dikenal sebagai CIA Triad adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Coding, Integration, dan Architecture.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Confidentiality (Kerahasiaan), Integrity (Keutuhan), dan Availability (Ketersediaan).",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Cloud, Internet, dan Automation.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Compliance, Inspection, dan Administration.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Capacity, Intensity, dan Accessibility.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "CIA Triad (Confidentiality, Integrity, Availability) adalah fondasi standar ISO/IEC 27001 dan keamanan SPBE di Indonesia.",
+    "quickTip": "CIA Triad = Confidentiality (rahasia), Integrity (utuh/tidak diubah), Availability (selalu tersedia).",
+    "reference": "Perpres Nomor 95 Tahun 2018 tentang SPBE & ISO/IEC 27001",
+    "skbTags": [
+      "TI",
+      "Pranata Komputer",
+      "Keamanan Siber",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0678",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Berdasarkan UU Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara dalam konteks pengelolaan SDM di Kementerian Kehutanan, nilai dasar ASN yang menjadi pedoman perilaku utama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "SMART (Spesifik, Measurable, Achievable, Relevant, dan Time-bound).",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Disiplin ketat tanpa fleksibilitas pengembangan kompetensi pegawai.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "ANEKA (Akuntabilitas, Nasionalisme, Etika Publik, Komitmen Mutu, dan Anti Korupsi).",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Panca Prasetya Korpri sebagai satu-satunya indikator penilaian kinerja SKP.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "BerAKHLAK (Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif).",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pasal 4 UU Nomor 20 Tahun 2023 menetapkan Core Values ASN BerAKHLAK sebagai nilai dasar yang wajib diinternalisasi seluruh ASN.",
+    "quickTip": "UU ASN 20/2023 mengkodifikasi BerAKHLAK secara eksplisit dalam undang-undang.",
+    "reference": "UU Nomor 20 Tahun 2023 tentang ASN",
+    "skbTags": [
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni",
+      "Kemampuan Umum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0768",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Dalam tugas pengendalian kebakaran hutan dan lahan (Dalkarhutla) oleh Manggala Agni di Balai Gakkum Kehutanan, tiga unsur utama 'Segitiga Api' yang harus diputus salah satunya untuk memadamkan api adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Asap, bara, dan abu vulkanik.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Air, busa pemadam, dan sekat bakar.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Sinar matahari, vegetasi basah, dan nitrogen.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Bahan bakar (fuel), panas (heat), dan oksigen (oxygen).",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Angin, kelembapan tanah, dan curah hujan.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Prinsip dasar pemadaman karhutla adalah memutus segitiga api: menghilangkan bahan bakar (membuat sekat bakar), menurunkan panas (pendinginan air), atau mengisolasi oksigen.",
+    "quickTip": "Segitiga Api = Fuel (bahan bakar) + Heat (panas) + Oxygen (oksigen).",
+    "reference": "PermenLHK tentang Pengendalian Karhutla & Kisi-kisi SKB Manggala Agni",
+    "skbTags": [
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0815",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Berdasarkan UU Nomor 41 Tahun 1999 tentang Kehutanan yang menjadi dasar tugas di Kementerian Kehutanan, pembagian fungsi pokok kawasan hutan Indonesia terdiri atas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Hutan Kota, Hutan Wisata, dan Hutan Industri.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Hutan Tropis, Hutan Mangrove, dan Hutan Sabana.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Hutan Primer, Hutan Sekunder, dan Hutan Tanaman.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Hutan Rakyat, Hutan Adat, dan Hutan Swasta.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Hutan Konservasi, Hutan Lindung, dan Hutan Produksi.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pasal 6 ayat (2) UU 41/1999 menetapkan 3 fungsi pokok hutan: Hutan Konservasi (pengawetan keanekaragaman hayati), Hutan Lindung (sistem penyangga kehidupan), dan Hutan Produksi (hasil hutan).",
+    "quickTip": "3 Fungsi Pokok Hutan UU 41/1999: Konservasi, Lindung, Produksi.",
+    "reference": "UU Nomor 41 Tahun 1999 tentang Kehutanan",
+    "skbTags": [
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0822",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Berdasarkan UU Nomor 20 Tahun 2023 tentang Aparatur Sipil Negara dalam konteks pengelolaan SDM di Kantor Imigrasi, nilai dasar ASN yang menjadi pedoman perilaku utama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "BerAKHLAK (Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, dan Kolaboratif).",
+        "score": 5,
+        "key": "A"
+      },
+      {
+        "text": "SMART (Spesifik, Measurable, Achievable, Relevant, dan Time-bound).",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Panca Prasetya Korpri sebagai satu-satunya indikator penilaian kinerja SKP.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "ANEKA (Akuntabilitas, Nasionalisme, Etika Publik, Komitmen Mutu, dan Anti Korupsi).",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Disiplin ketat tanpa fleksibilitas pengembangan kompetensi pegawai.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pasal 4 UU Nomor 20 Tahun 2023 menetapkan Core Values ASN BerAKHLAK sebagai nilai dasar yang wajib diinternalisasi seluruh ASN.",
+    "quickTip": "UU ASN 20/2023 mengkodifikasi BerAKHLAK secara eksplisit dalam undang-undang.",
+    "reference": "UU Nomor 20 Tahun 2023 tentang ASN",
+    "skbTags": [
+      "Imigrasi",
+      "Pemasyarakatan",
+      "Kemenimipas",
+      "Kemampuan Umum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0939",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam keselamatan pasien (Patient Safety) di Puskesmas, enam sasaran keselamatan pasien (SKP) yang wajib diterapkan tenaga kesehatan diawali dengan sasaran pertama yaitu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Mendelegasikan seluruh verifikasi obat high-alert kepada keluarga pasien.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Mengidentifikasi pasien dengan benar menggunakan minimal dua identitas (nama lengkap dan tanggal lahir/nomor rekam medis).",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Memberikan obat langsung tanpa konfirmasi nama pasien agar antrean cepat.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Mengidentifikasi pasien cukup berdasarkan nomor kamar atau nomor tempat tidur.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Mengurangi pencucian tangan untuk menghemat waktu antar-pasien.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Sasaran Keselamatan Pasien (SKP) 1 mewajibkan identifikasi pasien secara akurat memakai minimal 2 identitas aktif (bukan nomor kamar/bed).",
+    "quickTip": "SKP 1 = Identifikasi benar (min. 2 identitas, JANGAN pakai nomor kamar!).",
+    "reference": "Permenkes Nomor 11 Tahun 2017 tentang Keselamatan Pasien",
+    "skbTags": [
+      "Kesehatan",
+      "Ners",
+      "Medis",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-0940",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam Transformasi Sistem Kesehatan Indonesia yang dijalankan Balai Kekarantinaan Kesehatan, enam pilar utama transformasi kesehatan mencakup...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Penghapusan program imunisasi dasar dan jaminan kesehatan nasional.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Sentralisasi seluruh dokter spesialis di ibu kota negara saja.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Layanan Primer, Layanan Rujukan, Sistem Ketahanan Kesehatan, Sistem Pembiayaan Kesehatan, SDM Kesehatan, dan Teknologi Kesehatan.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Hanya pembangunan rumah sakit baru dan penambahan jumlah apotek swasta.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Pengurangan layanan puskesmas untuk memusatkan seluruh pasien di RS pusat.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Kemenkes RI menetapkan 6 Pilar Transformasi Kesehatan: Layanan Primer, Rujukan, Ketahanan, Pembiayaan, SDM, dan Teknologi Kesehatan (termasuk SATUSEHAT).",
+    "quickTip": "Hafalkan 6 Pilar Transformasi Kemenkes: Primer, Rujukan, Ketahanan, Pembiayaan, SDM, Teknologi.",
+    "reference": "UU Nomor 17 Tahun 2023 tentang Kesehatan & Renstra Kemenkes",
+    "skbTags": [
+      "Kesehatan",
+      "Ners",
+      "Medis",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Pada implementasi Kurikulum Merdeka yang dibina Kemdiktisaintek, asesmen yang dilakukan di awal pembelajaran untuk memetakan kesiapan, minat, dan kebutuhan belajar peserta didik disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Ujian standarisasi nasional berisiko tinggi.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Evaluasi akreditasi sekolah oleh BAN-PDM.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Penilaian kinerja kepala sekolah tahunan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Asesmen sumatif akhir jenjang untuk penentuan kelulusan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Asesmen diagnostik (asesmen awal pembelajaran) sebagai bagian dari asesmen formatif.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Asesmen diagnostik/awal membantu pendidik merancang pembelajaran berdiferensiasi sesuai tingkat capaian peserta didik.",
+    "quickTip": "Diagnostik = awal (petakan kebutuhan); Formatif = selama proses (perbaikan); Sumatif = akhir (nilai/kelulusan).",
+    "reference": "Permendikbudristek tentang Standar Penilaian & Kurikulum Merdeka",
+    "skbTags": [
+      "Pendidikan",
+      "Dosen",
+      "Pedagogik",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1077",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Saat auditor APIP menyusun temuan hasil pemeriksaan yang kuat dan dapat ditindaklanjuti, empat atribut wajib temuan audit (4C + Rekomendasi) terdiri atas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Opini Pribadi, Rumor, Dugaan Awal, dan Sanksi.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Kondisi (Condition), Kriteria (Criteria), Sebab (Cause), dan Akibat (Effect/Consequence).",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Input, Proses, Output, dan Outcome.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Anggaran, Jadwal, Nama Pejabat, dan Foto Lokasi.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Debet, Kredit, Saldo Awal, dan Saldo Akhir.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Struktur temuan audit baku: Kondisi (fakta lapangan), Kriteria (aturan seharusnya), Sebab (akar penyimpangan), Akibat (dampak/kerugian), lalu diikuti Rekomendasi.",
+    "quickTip": "Atribut temuan audit = Kondisi, Kriteria, Sebab, Akibat + Rekomendasi.",
+    "reference": "Standar Audit Intern Pemerintah Indonesia (SAIPI) AAIPI",
+    "skbTags": [
+      "Auditor",
+      "BPKP",
+      "BPK",
+      "Itjen",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1078",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Dalam sistem pengawasan keuangan negara di BPKP, perbedaan mendasar antara peran BPK dan BPKP/Inspektorat Jenderal (APIP) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "BPK hanya memeriksa BUMN, sedangkan BPKP hanya memeriksa desa.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Keduanya memiliki kewenangan penuntutan pidana yang sama dengan kejaksaan.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "BPK merupakan auditor eksternal yang independen di luar eksekutif, sedangkan BPKP dan Itjen adalah Aparat Pengawasan Intern Pemerintah (APIP) di bawah eksekutif.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "BPK berada di bawah Menteri Keuangan, sedangkan BPKP berada di bawah DPR.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "BPK menerbitkan opini WTP secara internal, sedangkan Itjen melapor langsung ke MPR.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan UUD 1945 dan UU 15/2006, BPK adalah lembaga tinggi negara pemeriksa eksternal yang bebas dan mandiri, sedangkan BPKP/Itjen merupakan pengawas internal (APIP) berdasarkan PP 60/2008.",
+    "quickTip": "BPK = Auditor Eksternal (opini LKPP/LKPD); BPKP/Itjen = APIP (Auditor Internal).",
+    "reference": "UU Nomor 15 Tahun 2006 tentang BPK & PP Nomor 60 Tahun 2008 tentang SPIP",
+    "skbTags": [
+      "Auditor",
+      "BPKP",
+      "BPK",
+      "Itjen",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1086",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam sistem pengawasan keuangan negara di BPKP, perbedaan mendasar antara peran BPK dan BPKP/Inspektorat Jenderal (APIP) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "BPK menerbitkan opini WTP secara internal, sedangkan Itjen melapor langsung ke MPR.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "BPK hanya memeriksa BUMN, sedangkan BPKP hanya memeriksa desa.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "BPK berada di bawah Menteri Keuangan, sedangkan BPKP berada di bawah DPR.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Keduanya memiliki kewenangan penuntutan pidana yang sama dengan kejaksaan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "BPK merupakan auditor eksternal yang independen di luar eksekutif, sedangkan BPKP dan Itjen adalah Aparat Pengawasan Intern Pemerintah (APIP) di bawah eksekutif.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan UUD 1945 dan UU 15/2006, BPK adalah lembaga tinggi negara pemeriksa eksternal yang bebas dan mandiri, sedangkan BPKP/Itjen merupakan pengawas internal (APIP) berdasarkan PP 60/2008.",
+    "quickTip": "BPK = Auditor Eksternal (opini LKPP/LKPD); BPKP/Itjen = APIP (Auditor Internal).",
+    "reference": "UU Nomor 15 Tahun 2006 tentang BPK & PP Nomor 60 Tahun 2008 tentang SPIP",
+    "skbTags": [
+      "Auditor",
+      "BPKP",
+      "BPK",
+      "Itjen",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1123",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Berdasarkan PP Nomor 60 Tahun 2008 tentang Sistem Pengendalian Intern Pemerintah (SPIP) yang diaudit Badan Pemeriksa Keuangan (BPK), lima unsur utama SPIP meliputi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Inspeksi Mendadak, Sanksi Pidana, Penyitaan, dan Lelang Aset.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Lingkungan Pengendalian, Penilaian Risiko, Kegiatan Pengendalian, Informasi dan Komunikasi, serta Pemantauan Pengendalian Intern.",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Penerimaan Pajak, Belanja Modal, Pembiayaan Utang, dan Transfer Daerah.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Rekrutmen, Pelatihan, Promosi, Mutasi, dan Pensiun Pegawai.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Perencanaan, Penganggaran, Pelaksanaan, Pelaporan, dan Penghapusan Aset.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pasal 3 ayat (1) PP 60/2008 mengadopsi kerangka COSO dengan 5 unsur SPIP: Lingkungan Pengendalian, Penilaian Risiko, Kegiatan Pengendalian, Informasi & Komunikasi, dan Pemantauan.",
+    "quickTip": "5 Unsur SPIP (COSO): Lingkungan, Risiko, Kegiatan, Info-Komunikasi, Pemantauan.",
+    "reference": "PP Nomor 60 Tahun 2008 tentang SPIP",
+    "skbTags": [
+      "Auditor",
+      "BPKP",
+      "BPK",
+      "Itjen",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1126",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam sistem pengawasan keuangan negara di BPKP, perbedaan mendasar antara peran BPK dan BPKP/Inspektorat Jenderal (APIP) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "BPK menerbitkan opini WTP secara internal, sedangkan Itjen melapor langsung ke MPR.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "BPK hanya memeriksa BUMN, sedangkan BPKP hanya memeriksa desa.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Keduanya memiliki kewenangan penuntutan pidana yang sama dengan kejaksaan.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "BPK berada di bawah Menteri Keuangan, sedangkan BPKP berada di bawah DPR.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "BPK merupakan auditor eksternal yang independen di luar eksekutif, sedangkan BPKP dan Itjen adalah Aparat Pengawasan Intern Pemerintah (APIP) di bawah eksekutif.",
+        "score": 5,
+        "key": "E"
+      }
+    ],
+    "explanation": "Berdasarkan UUD 1945 dan UU 15/2006, BPK adalah lembaga tinggi negara pemeriksa eksternal yang bebas dan mandiri, sedangkan BPKP/Itjen merupakan pengawas internal (APIP) berdasarkan PP 60/2008.",
+    "quickTip": "BPK = Auditor Eksternal (opini LKPP/LKPD); BPKP/Itjen = APIP (Auditor Internal).",
+    "reference": "UU Nomor 15 Tahun 2006 tentang BPK & PP Nomor 60 Tahun 2008 tentang SPIP",
+    "skbTags": [
+      "Auditor",
+      "BPKP",
+      "BPK",
+      "Itjen",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1327",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Dalam operasi pengawasan sumber daya kelautan dan perikanan di Ditjen PSDKP, istilah IUU Fishing yang menjadi fokus pemberantasan KKP merupakan singkatan dari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Industrial, Urban, and Underwater Fishing.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Internal, Unlicensed, and Unregistered Farming.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "International, Unlimited, and Universal Fishing.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Illegal, Unreported, and Unregulated Fishing (penangkapan ikan ilegal, tidak dilaporkan, dan tidak diatur).",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Integrated, Unified, and Upgraded Fisheries.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "IUU Fishing merusak ekosistem laut dan merugikan negara secara ekonomi; diberantas melalui pengawasan kapal (VMS), patroli PSDKP, dan penegakan hukum UU Perikanan.",
+    "quickTip": "IUU = Illegal (melanggar hukum), Unreported (tidak lapor), Unregulated (tidak diatur).",
+    "reference": "UU Nomor 31 Tahun 2004 jo. UU Nomor 45 Tahun 2009 tentang Perikanan",
+    "skbTags": [
+      "Kelautan",
+      "Perikanan",
+      "KKP",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1391",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Dalam penyusutan arsip di Biro Humas Kementerian, instrumen resmi yang memuat jangka waktu penyimpanan dan keterangan nasib akhir arsip (musnah, permanen, atau dinilai kembali) disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Lembar Disposisi Pimpinan.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Jadwal Retensi Arsip (JRA).",
+        "score": 5,
+        "key": "B"
+      },
+      {
+        "text": "Katalog Perpustakaan Instansi.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Daftar Hadir Rapat Bulanan.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Buku Agenda Surat Keluar.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "JRA adalah daftar yang berisi sekurang-kurangnya jangka waktu penyimpanan atau retensi, jenis arsip, dan keterangan yang berisi rekomendasi penetapan suatu jenis arsip dimusnahkan, dinilai kembali, atau dipermanenkan.",
+    "quickTip": "4 Instrumen Kearsipan: Tata Naskah Dinas, Klasifikasi Arsip, JRA, dan SKKAD.",
+    "reference": "UU Nomor 43 Tahun 2009 & Aplikasi SRIKANDI ANRI",
+    "skbTags": [
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1396",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Berdasarkan UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik (UU KIP) yang menjadi acuan Pranata Humas & PPID di Unit Kearsipan, informasi mengenai bencana alam, wabah, atau gangguan layanan vital yang dapat mengancam hajat hidup orang banyak wajib diklasifikasikan sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Informasi Rahasia Negara yang dilarang diakses publik.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Informasi Berkala yang baru diumumkan 6 bulan sekali.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Informasi yang Wajib Diumumkan Secara Serta Merta.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Informasi yang Dikecualikan secara permanen.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Informasi Internal yang hanya dibagikan ke pejabat eselon I.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pasal 10 UU 14/2008 mewajibkan Badan Publik mengumumkan secara serta merta informasi yang dapat mengancam hajat hidup orang banyak dan ketertiban umum.",
+    "quickTip": "Kategori UU KIP: Berkala (rutin), Serta Merta (darurat/mengancam hajat hidup), Setiap Saat (tersedia), Dikecualikan (uji konsekuensi).",
+    "reference": "UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+    "skbTags": [
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1424",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Berdasarkan UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik (UU KIP) yang menjadi acuan Pranata Humas & PPID di Unit Kearsipan, informasi mengenai bencana alam, wabah, atau gangguan layanan vital yang dapat mengancam hajat hidup orang banyak wajib diklasifikasikan sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Informasi Rahasia Negara yang dilarang diakses publik.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Informasi Berkala yang baru diumumkan 6 bulan sekali.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Informasi yang Wajib Diumumkan Secara Serta Merta.",
+        "score": 5,
+        "key": "C"
+      },
+      {
+        "text": "Informasi yang Dikecualikan secara permanen.",
+        "score": 0,
+        "key": "D"
+      },
+      {
+        "text": "Informasi Internal yang hanya dibagikan ke pejabat eselon I.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "Pasal 10 UU 14/2008 mewajibkan Badan Publik mengumumkan secara serta merta informasi yang dapat mengancam hajat hidup orang banyak dan ketertiban umum.",
+    "quickTip": "Kategori UU KIP: Berkala (rutin), Serta Merta (darurat/mengancam hajat hidup), Setiap Saat (tersedia), Dikecualikan (uji konsekuensi).",
+    "reference": "UU Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+    "skbTags": [
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-1450",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Berdasarkan UU Nomor 43 Tahun 2009 tentang Kearsipan yang dipedomani Arsiparis di Biro Umum & Arsip, arsip yang frekuensi penggunaannya tinggi dan/atau terus menerus dalam pelaksanaan kegiatan sehari-hari disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "text": "Arsip Terbuka yang dipublikasikan di papan pengumuman.",
+        "score": 0,
+        "key": "A"
+      },
+      {
+        "text": "Arsip Statis yang disimpan permanen di ANRI.",
+        "score": 0,
+        "key": "B"
+      },
+      {
+        "text": "Arsip Inaktif yang sudah dipindahkan ke pusat arsip.",
+        "score": 0,
+        "key": "C"
+      },
+      {
+        "text": "Arsip Aktif (bagian dari Arsip Dinamis).",
+        "score": 5,
+        "key": "D"
+      },
+      {
+        "text": "Arsip Musnah yang telah habis masa retensinya.",
+        "score": 0,
+        "key": "E"
+      }
+    ],
+    "explanation": "UU 43/2009 membagi arsip dinamis menjadi Arsip Vital, Arsip Aktif (frekuensi pakai tinggi), dan Arsip Inaktif (frekuensi pakai menurun). Arsip bernilai guna kesejarahan menjadi Arsip Statis.",
+    "quickTip": "Aktif = sering dipakai; Inaktif = jarang dipakai; Vital = syarat keberlangsungan organisasi; Statis = nilai sejarah permanen.",
+    "reference": "UU Nomor 43 Tahun 2009 tentang Kearsipan",
+    "skbTags": [
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi",
+      "Kemampuan Khusus"
+    ],
+    "status": "PUBLISHED"
+  }
+]

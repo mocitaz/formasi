@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   boolean,
   index,
@@ -11,6 +12,9 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import type { OrderSnapshot, PaymentIssue } from "../payment/snapshot";
+import type { ExamDraft } from "../tryout/exam-draft";
+import type { BankQuestion } from "../tryout/taxonomy";
 import type { JejakFormasi } from "../radar";
 
 export const userRoleEnum = pgEnum("user_role", ["USER", "EDITOR", "ADMIN"]);
@@ -60,6 +64,7 @@ export const users = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [
+    index("users_admin_recent_idx").on(t.createdAt, t.id),
     uniqueIndex("users_email_idx").on(t.email),
     uniqueIndex("users_google_id_idx").on(t.googleId),
     index("users_target_formasi_idx").on(t.targetFormasiId),
@@ -281,16 +286,51 @@ export const userEntitlements = pgTable(
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
-  (t) => [index("entitlements_user_idx").on(t.userId, t.expiresAt)],
+  (t) => [
+    index("entitlements_user_idx").on(t.userId, t.expiresAt),
+    uniqueIndex("entitlements_app_order_unique").on(t.appOrderId),
+  ],
 );
 
 /* ------------------------------------------------------------------ */
 /* Production Runtime Tables (ACID PostgreSQL, pengganti file JSON)    */
 /* ------------------------------------------------------------------ */
 
+/** Konten disimpan sekali per versi. Set dipakai bersama meskipun urutan ujian berbeda. */
+export const appQuestionVersions = pgTable("app_question_versions", {
+  id: text("id").primaryKey(),
+  snapshot: jsonb("snapshot").$type<BankQuestion>().notNull(),
+});
+
+export const appQuestionSets = pgTable("app_question_sets", {
+  id: text("id").primaryKey(),
+  versions: jsonb("versions").$type<Record<string, string>>().notNull(),
+});
+
+/** Sesi ujian di server: satu sesi per peserta per paket (dijaga unique index). */
+export const appExamSessions = pgTable(
+  "app_exam_sessions",
+  {
+    id: text("id").primaryKey(),
+    userEmail: text("user_email").notNull(),
+    packageId: text("package_id").notNull(),
+    mode: text("mode").default("EXAM").notNull(),
+    freeUserId: uuid("free_user_id"),
+    draft: jsonb("draft").$type<ExamDraft>(),
+    draftRevision: integer("draft_revision").notNull().default(0),
+    questionSetId: text("question_set_id").references(() => appQuestionSets.id),
+    questionIds: jsonb("question_ids").$type<string[]>().notNull(),
+    durationSec: integer("duration_sec").notNull(),
+    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+  },
+  (t) => [index("app_exam_started_idx").on(t.startedAt), uniqueIndex("app_exam_sessions_user_pkg_idx").on(t.userEmail, t.packageId)],
+);
+
 export const appAttempts = pgTable(
   "app_attempts",
   {
+    examSessionId: text("exam_session_id").references(() => appExamSessions.id),
     id: text("id").primaryKey(),
     packageId: text("package_id").notNull(),
     packageSlug: text("package_slug").notNull(),
@@ -317,7 +357,11 @@ export const appAttempts = pgTable(
     submittedAt: timestamp("submitted_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [
+    index("app_attempts_session_idx").on(t.examSessionId),
+    index("app_attempts_admin_recent_idx").on(t.submittedAt, t.id),
     index("app_attempts_email_idx").on(t.userEmail, t.submittedAt),
+    index("app_attempts_rank_idx").on(t.packageId, t.passedPg.desc().nullsFirst(), t.scoreTotal.desc().nullsFirst(), t.scoreTkp.desc().nullsFirst(),
+      t.scoreTiu.desc().nullsFirst(), t.scoreTwk.desc().nullsFirst(), t.durationSec, t.id, t.instansiSlug).where(sql`${t.isFirstAttempt}`),
     index("app_attempts_pkg_idx").on(t.packageId, t.scoreTotal),
   ],
 );
@@ -336,22 +380,6 @@ export const appSavedFormasi = pgTable(
   (t) => [primaryKey({ columns: [t.userId, t.formasiId] })],
 );
 
-/** Sesi ujian di server: satu sesi per peserta per paket (dijaga unique index). */
-export const appExamSessions = pgTable(
-  "app_exam_sessions",
-  {
-    id: text("id").primaryKey(),
-    userEmail: text("user_email").notNull(),
-    packageId: text("package_id").notNull(),
-    mode: text("mode").default("EXAM").notNull(),
-    questionIds: jsonb("question_ids").$type<string[]>().notNull(),
-    durationSec: integer("duration_sec").notNull(),
-    startedAt: timestamp("started_at", { withTimezone: true }).defaultNow().notNull(),
-    submittedAt: timestamp("submitted_at", { withTimezone: true }),
-  },
-  (t) => [uniqueIndex("app_exam_sessions_user_pkg_idx").on(t.userEmail, t.packageId)],
-);
-
 export const appOrders = pgTable(
   "app_orders",
   {
@@ -365,12 +393,19 @@ export const appOrders = pgTable(
     amountIdr: integer("amount_idr").notNull(),
     paymentMethod: text("payment_method").default("QRIS").notNull(),
     paymentData: jsonb("payment_data"),
+    snapshot: jsonb("order_snapshot").$type<OrderSnapshot>(),
+    paymentIssue: text("payment_issue").$type<PaymentIssue>(),
+    reconcileAt: timestamp("reconcile_at", { withTimezone: true }),
+    adminClosed: boolean("admin_closed").default(false).notNull(),
     voucherId: text("voucher_id"),
     status: orderStatusEnum("status").default("PENDING").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     paidAt: timestamp("paid_at", { withTimezone: true }),
   },
   (t) => [
+    index("app_orders_paid_at_idx").on(t.paidAt),
+    index("app_orders_admin_recent_idx").on(t.createdAt, t.id),
+    index("app_orders_reconcile_idx").on(t.reconcileAt),
     uniqueIndex("app_orders_code_idx").on(t.orderCode),
     index("app_orders_email_idx").on(t.userEmail, t.createdAt),
   ],
@@ -464,6 +499,7 @@ export const appPageViews = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [
+    index("app_pv_first_touch_idx").on(t.visitorHash, t.createdAt),
     index("app_pv_created_idx").on(t.createdAt),
     index("app_pv_path_idx").on(t.path),
     index("app_pv_visitor_idx").on(t.createdAt, t.visitorHash),
@@ -475,3 +511,17 @@ export const appBankState = pgTable("app_bank_state", {
   payload: jsonb("payload").notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+// Hanya sinyal yang tidak tersedia dari tayangan, sesi ujian, hasil dan transaksi.
+export const appConversionEvents = pgTable("app_conversion_events", {
+  id: text("id").primaryKey(),
+  kind: text("kind").notNull(),
+  visitorHash: text("visitor_hash"),
+  accountId: uuid("account_id"),
+  attemptId: text("attempt_id"),
+  channel: text("channel"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, t => [
+  index("app_conversion_time_idx").on(t.createdAt),
+  index("app_conversion_account_idx").on(t.accountId, t.kind, t.createdAt),
+]);

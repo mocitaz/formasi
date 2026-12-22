@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { fileKey, readManifest } from "./sync/manifest";
 import { unstable_cache } from "next/cache";
 import {
   aggregateInstansi,
@@ -12,27 +14,24 @@ import {
   type ProdiAgg,
   type WildcardAgg,
 } from "./aggregate";
-import { readJSON } from "./storage";
+import { readJSON, storageMode } from "./storage";
 import { unpackSnapshot } from "./snapshot";
-import type { Change, Formasi, Jenjang, Meta, SnapshotFile, SyncLogEntry } from "./types";
+import type { Change, Formasi, Jenjang, Meta, SnapshotFile } from "./types";
 
 export const DATA_TAG = "formasi";
 
-/** File kecil: di-cache Next dengan tag "formasi" (revalidateTag menyegarkan semua halaman). */
-export const getMeta = unstable_cache(async () => readJSON<Meta>("meta.json"), ["meta.json"], {
-  tags: [DATA_TAG],
-  revalidate: 3600,
+// Satu pembacaan per render. Di VPS baca pointer lokal langsung agar sync via CLI
+// terlihat tanpa menunggu cache Next kedaluwarsa. Blob tetap menggunakan tag ISR.
+const blobState = unstable_cache(async () => (await readManifest()).state, ["bkn-manifest-v1"], {
+  tags: [DATA_TAG], revalidate: 3600,
 });
-
-export const getChanges = unstable_cache(async () => (await readJSON<Change[]>("changes.json")) ?? [], ["changes.json"], {
-  tags: [DATA_TAG],
-  revalidate: 3600,
-});
-
-export const getSyncLog = unstable_cache(async () => (await readJSON<SyncLogEntry[]>("sync-log.json")) ?? [], ["sync-log.json"], {
-  tags: [DATA_TAG],
-  revalidate: 3600,
-});
+export const getManifest = cache(async () => storageMode() === "blob" ? blobState() : (await readManifest()).state);
+export const getMeta = async () => (await getManifest()).meta;
+export const getSyncLog = async () => (await getManifest()).log;
+export async function getChanges() {
+  const meta = await getMeta();
+  return (await readJSON<Change[]>(fileKey(meta?.release, "changes.json"))) ?? [];
+}
 
 export type Dataset = {
   hash: string | null;
@@ -75,15 +74,18 @@ const globalForData = globalThis as unknown as {
   __formasiDatasetMemo?: { hash: string | null; promise: Promise<Dataset> } | null;
 };
 
-export async function getDataset(): Promise<Dataset> {
-  const meta = await getMeta();
+export async function getDataset(pinned?: Meta | null): Promise<Dataset> {
+  const meta = pinned === undefined ? await getMeta() : pinned;
   const hash = meta?.hash ?? null;
   // Kunci memo = hash + waktu sync: `sync --force` (mis. logo baru) menulis ulang data walau hash sumber sama.
-  const key = hash ? `${hash}|${meta?.syncedAt ?? ""}` : null;
+  const key = dataVersion(meta);
   const memo = globalForData.__formasiDatasetMemo;
   if (memo && memo.hash === key) return memo.promise;
   const promise = (async () => {
-    const snap = hash ? await readJSON<SnapshotFile>("snapshot/latest.json") : null;
+    const snap = hash ? await readJSON<SnapshotFile>(fileKey(meta?.release, "snapshot/latest.json")) : null;
+    if (meta?.release && (!snap || snap.hash !== hash || snap.generatedAt !== meta.syncedAt || snap.formasi.length !== meta.rows)) {
+      throw new Error("Snapshot BKN tidak sesuai manifest");
+    }
     return build(snap ? unpackSnapshot(snap) : [], snap?.hash ?? null);
   })();
   globalForData.__formasiDatasetMemo = { hash: key, promise };
@@ -137,5 +139,6 @@ export function prodiCount(list: Formasi[]) {
 /** Penanda versi untuk URL index pencarian di klien (berubah saat data atau sync --force berubah). */
 export function dataVersion(meta: Meta | null): string | null {
   if (!meta?.hash) return null;
+  if (meta.release) return meta.release;
   return `${meta.hash.slice(0, 12)}-${meta.syncedAt ? Date.parse(meta.syncedAt).toString(36) : "0"}`;
 }

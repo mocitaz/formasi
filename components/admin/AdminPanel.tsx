@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useState, useRef } from "react";
+import { useCallback, useState, useRef } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -30,61 +31,43 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { UserAvatar } from "@/components/UserAvatar";
-import type { VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num } from "@/lib/format";
-import type { PaymentProviderName } from "@/lib/payment/adapter";
 import { invalidateShortlistAuth } from "@/lib/shortlist";
-import type { AdminProduct } from "@/lib/tryout/bank";
+import type { ManagedUser } from "@/lib/tryout/runtime";
 import type { Proposal } from "@/lib/tryout/content";
-import type { ItemAnalysis as ItemAnalysisData } from "@/lib/tryout/item-analysis";
-import type { OrderTotals } from "@/lib/tryout/orders";
-import type { AdminAuditLog, AttemptRecord, DashboardAnnouncement, ManagedUser, SandboxOrder, VoucherRecord } from "@/lib/tryout/runtime";
-import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
-import { Analytics } from "./Analytics";
-import { AuditLog } from "./AuditLog";
-import { BulkImport } from "./BulkImport";
-import { ChatInsights } from "./ChatInsights";
-import { EmailCenter } from "./EmailCenter";
-import { FormasiRadar } from "./FormasiRadar";
-import { ItemAnalysis } from "./ItemAnalysis";
-import { ROLE_LABEL } from "./labels";
-import { Orders } from "./Orders";
+import type { TryoutPackage } from "@/lib/tryout/taxonomy";
+import type { panelData } from "@/lib/admin/panel";
+import { EMPTY_FILTER, type questionPage, type QuestionFilter } from "@/lib/admin/questions";
+import { useAdminPage } from "./useAdminPage";
+import { CATEGORIES, STATUS_LABEL, ROLE_LABEL } from "./labels";
 import { Overview } from "./Overview";
-import { Packages } from "./Packages";
-import { Pricing, type GatewayMethod } from "./Pricing";
-import { Promo } from "./Promo";
-import { QuestionEditor } from "./QuestionEditor";
-import { EMPTY_FILTER, filterQuestions, QuestionList, type QuestionFilter } from "./QuestionList";
-import { Reports, type QuestionReport } from "./Reports";
+import { QuestionList } from "./QuestionList";
 import { returnedItems, Review, reviewQueue } from "./Review";
-import { SeoMonitor } from "./SeoMonitor";
-import { TryoutMonitor } from "./TryoutMonitor";
-import { ADMIN_ONLY, resolveTab, TAB_SLUG, type TabId } from "./tabs";
+import { ADMIN_ONLY, TAB_SLUG, type TabId } from "./tabs";
 import { callApi, ConfirmDialog, IconButton, type Notify } from "./ui";
-import { UsersView } from "./Users";
+
+const Analytics = dynamic(() => import("./Analytics").then(m => m.Analytics));
+const AuditLog = dynamic(() => import("./AuditLog").then(m => m.AuditLog));
+const BulkImport = dynamic(() => import("./BulkImport").then(m => m.BulkImport));
+const ChatInsights = dynamic(() => import("./ChatInsights").then(m => m.ChatInsights));
+const EmailCenter = dynamic(() => import("./EmailCenter").then(m => m.EmailCenter));
+const FormasiRadar = dynamic(() => import("./FormasiRadar").then(m => m.FormasiRadar));
+const ItemAnalysis = dynamic(() => import("./ItemAnalysis").then(m => m.ItemAnalysis));
+const Orders = dynamic(() => import("./Orders").then(m => m.Orders));
+const Packages = dynamic(() => import("./Packages").then(m => m.Packages));
+const Pricing = dynamic(() => import("./Pricing").then(m => m.Pricing));
+const Promo = dynamic(() => import("./Promo").then(m => m.Promo));
+const QuestionEditor = dynamic(() => import("./QuestionEditor").then(m => m.QuestionEditor));
+const Reports = dynamic(() => import("./Reports").then(m => m.Reports));
+const SeoMonitor = dynamic(() => import("./SeoMonitor").then(m => m.SeoMonitor));
+const TryoutMonitor = dynamic(() => import("./TryoutMonitor").then(m => m.TryoutMonitor));
+const UsersView = dynamic(() => import("./Users").then(m => m.UsersView));
 
 type Props = {
   mode: "db" | "local_preview";
   currentUser: { id: string; name: string; email: string; avatarUrl: string | null; role: ManagedUser["role"] };
-  /** Null untuk editor: data pengunjung dan penjualan tidak dikirim ke browsernya. */
-  initialAnalytics: VisitorAnalyticsSummary | null;
-  initialQuestions: BankQuestion[];
-  initialPackages: TryoutPackage[];
-  initialLockedIds: string[];
-  initialProposals: Proposal[];
-  initialAnalysis: ItemAnalysisData;
-  initialProducts: AdminProduct[];
-  gatewayPaymentMethods: GatewayMethod[];
-  paymentProvider: PaymentProviderName;
-  paymentLiveMode: boolean;
-  initialUsers: ManagedUser[];
-  initialOrders: SandboxOrder[];
-  initialOrderTotals: OrderTotals | null;
-  initialAttempts: AttemptRecord[];
-  initialVouchers: VoucherRecord[];
-  initialAnnouncement: DashboardAnnouncement | null;
-  initialAuditLogs: AdminAuditLog[];
-  initialReports: QuestionReport[];
+  tab: TabId;
+  data: Awaited<ReturnType<typeof panelData>>;
 };
 
 const NAV: { heading: string | null; items: { id: TabId; label: string; icon: typeof BookOpen }[] }[] = [
@@ -144,28 +127,26 @@ const DESC: Record<TabId, string> = {
 };
 
 export function AdminPanel(props: Props) {
-  const { mode, currentUser } = props;
+  const { mode, currentUser, tab, data } = props;
   const isAdmin = currentUser.role === "ADMIN";
   const router = useRouter();
   const params = useSearchParams();
-  const tab = resolveTab(params.get("tab"), isAdmin);
   const questionId = tab === "questions" ? params.get("id") : null;
 
-  const [questions, setQuestions] = useState(props.initialQuestions);
-  const [packages, setPackages] = useState(props.initialPackages);
-  const [lockedIds, setLockedIds] = useState(props.initialLockedIds);
-  const [proposals, setProposals] = useState(props.initialProposals);
-  const [products, setProducts] = useState(props.initialProducts);
-  const [methods, setMethods] = useState(props.gatewayPaymentMethods);
-  const [users, setUsers] = useState(props.initialUsers);
-  const [orders, setOrders] = useState(props.initialOrders);
-  const [orderTotals, setOrderTotals] = useState(props.initialOrderTotals);
-  const [vouchers, setVouchers] = useState(props.initialVouchers);
-  const [announcement, setAnnouncement] = useState(props.initialAnnouncement);
-  const [reports, setReports] = useState(props.initialReports);
-
-  const [filter, setFilter] = useState<QuestionFilter>(EMPTY_FILTER);
-  const [importing, setImporting] = useState(false);
+  const [products, setProducts] = useState(data.pricing?.products ?? []);
+  const [methods, setMethods] = useState(data.pricing?.methods ?? []);
+  const [vouchers, setVouchers] = useState(data.promo?.vouchers ?? []);
+  const [announcement, setAnnouncement] = useState(data.promo?.announcement);
+  const [reports, setReports] = useState(data.quality?.reports ?? []);
+  const [filter, setFilter] = useState<QuestionFilter>(() => ({
+    ...EMPTY_FILTER,
+    category: CATEGORIES.find(c => c === params.get("category")) ?? "ALL",
+    status: (Object.keys(STATUS_LABEL) as QuestionFilter["status"][]).find(s => s === params.get("status")) ?? "",
+  }));
+  const query = new URLSearchParams({ ...filter, page: String(filter.page), id: questionId ?? "" });
+  const bank = useAdminPage<{ result: ReturnType<typeof questionPage>; packages: TryoutPackage[]; proposal?: Proposal }>(
+    tab === "questions" ? "/api/admin/store?" + query : null);
+  const [importIds, setImportIds] = useState<{ id: string }[] | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState<"ask" | "busy" | null>(null);
   const [toast, setToast] = useState<{ message: string; tone: "ok" | "error" } | null>(null);
@@ -177,42 +158,33 @@ export function AdminPanel(props: Props) {
     toastTimer.current = setTimeout(() => setToast(null), tone === "error" ? 8000 : 4000);
   }, []);
 
-  // pushState langsung: data sudah ada di browser, jadi pindah menu tidak perlu meminta halaman lagi ke server
-  const navigate = (next: TabId, id?: string, replace = false) => {
-    const url = next === "overview" ? "/admin" : `/admin?tab=${TAB_SLUG[next]}${id ? `&id=${encodeURIComponent(id)}` : ""}`;
-    window.history[replace ? "replaceState" : "pushState"](null, "", url);
-    window.scrollTo({ top: 0, behavior: "instant" });
+  const navigate = (next: TabId, id?: string, replace = false, extra = "") => {
+    const url = next === "overview" ? "/admin" : `/admin?tab=${TAB_SLUG[next]}${id ? `&id=${encodeURIComponent(id)}` : ""}${extra}`;
+    // Daftar dan editor berbagi filter. Tab lain meminta data baru dari Server Component.
+    if (next === tab && tab === "questions") {
+      window.history[replace ? "replaceState" : "pushState"](null, "", url);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (next === tab) router.refresh();
+    else router.push(url);
     setMenuOpen(false);
   };
   const openQuestion = (id: string) => navigate("questions", id);
   const showQuestions = (f: Partial<QuestionFilter>) => {
-    setFilter({ ...EMPTY_FILTER, ...f });
-    navigate("questions");
+    const query = new URLSearchParams({ category: f.category ?? "ALL", status: f.status ?? "" });
+    navigate("questions", undefined, false, "&" + query);
   };
-
+  const openImport = async () => {
+    const r = await callApi<{ ids: string[] }>("/api/admin/store?ids=1");
+    if (!r.ok) return notify(r.error, "error");
+    setImportIds(r.data.ids.map(id => ({ id })));
+  };
   const refreshBank = async () => {
-    const r = await callApi<{ questions: BankQuestion[]; packages: TryoutPackage[]; lockedQuestionIds?: string[]; proposals: Proposal[] }>("/api/admin/store");
-    if (!r.ok) return notify(r.error, "error");
-    setQuestions(r.data.questions);
-    setPackages(r.data.packages);
-    setLockedIds(r.data.lockedQuestionIds ?? []);
-    setProposals(r.data.proposals);
+    if (tab === "questions") bank.reload();
+    else router.refresh();
   };
-  const refreshOrders = async () => {
-    const r = await callApi<{ orders: SandboxOrder[]; totals: OrderTotals }>("/api/admin/orders");
-    if (!r.ok) return notify(r.error, "error");
-    setOrders(r.data.orders);
-    setOrderTotals(r.data.totals);
-  };
-
-  const editing = questionId && questionId !== "baru" ? questions.find((q) => q.id === questionId) : undefined;
-  const siblings = useMemo(() => {
-    if (!editing) return null;
-    const inFilter = filterQuestions(questions, filter);
-    const list = inFilter.some((q) => q.id === editing.id) ? inFilter : questions;
-    const i = list.findIndex((q) => q.id === editing.id);
-    return { prev: list[i - 1]?.id, next: list[i + 1]?.id, position: `${num(i + 1)} dari ${num(list.length)}` };
-  }, [editing, questions, filter]);
+  const editing = bank.data?.result.rows.find(q => q.id === questionId);
+  const siblings = bank.data?.result.siblings;
+  const proposal = bank.data?.proposal;
 
   const logout = async () => {
     setLoggingOut("busy");
@@ -226,13 +198,11 @@ export function AdminPanel(props: Props) {
     router.refresh();
   };
 
-  const queueSize = reviewQueue(questions, proposals).length;
-  const returnedSize = returnedItems(questions, proposals).length;
-  const proposal = editing ? proposals.find((p) => p.targetId === editing.id) : undefined;
   const waiting: Partial<Record<TabId, number>> = {
-    quality: reports.filter((r) => !r.resolved).length,
-    review: isAdmin ? queueSize : returnedSize,
-    orders: orderTotals?.count.PENDING ?? 0,
+    quality: data.summary?.openReports ?? reports.filter(r => !r.resolved).length,
+    review: data.review ? (isAdmin ? reviewQueue(data.review.questions, data.review.proposals) : returnedItems(data.review.questions, data.review.proposals)).length
+      : isAdmin ? data.summary?.reviewCount : data.summary?.returnedCount,
+    orders: data.summary?.business?.totals.count.PENDING,
   };
 
   const rail = (
@@ -345,14 +315,14 @@ export function AdminPanel(props: Props) {
 
       <div className="min-w-0 flex-1">
         <div className="mx-auto w-full max-w-[1260px] px-4 pb-14 sm:px-6 lg:px-7">
-          {questionId && (editing || questionId === "baru") ? (
+          {questionId && bank.message ? bank.message : questionId && (editing || questionId === "baru") ? (
             <QuestionEditor
               // Usulan yang baru terkirim menjadi titik awal editor, jadi formulirnya dibuka ulang
               key={`${questionId}:${isAdmin ? "" : (proposal?.id ?? "")}`}
               isAdmin={isAdmin}
               proposal={proposal}
               question={editing ?? null}
-              packages={packages}
+              packages={bank.data?.packages ?? []}
               prevId={siblings?.prev}
               nextId={siblings?.next}
               position={siblings?.position}
@@ -360,9 +330,9 @@ export function AdminPanel(props: Props) {
               onBack={() => navigate("questions")}
               onReview={() => navigate("review")}
               onSaved={(q) => {
-                if (!q) return refreshBank();
-                setQuestions((prev) => (prev.some((x) => x.id === q.id) ? prev.map((x) => (x.id === q.id ? q : x)) : [q, ...prev]));
-                if (questionId === "baru") navigate("questions", q.id, true);
+                if (q && questionId === "baru") navigate("questions", q.id, true);
+                else if (q) bank.update(prev => ({ ...prev, result: { ...prev.result, rows: [q] } }));
+                else bank.reload();
               }}
               notify={notify}
             />
@@ -404,7 +374,7 @@ export function AdminPanel(props: Props) {
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setImporting(true)}
+                      onClick={openImport}
                       className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-black/[0.08] bg-white px-3 text-[12px] font-medium text-[#0F172A] shadow-[0_2px_8px_-6px_rgba(15,23,42,0.12)] transition-colors hover:bg-[#F8F9FA]"
                     >
                       Impor Soal
@@ -421,108 +391,61 @@ export function AdminPanel(props: Props) {
               </header>
               <div>
                 {questionId && <p className="mb-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950">Soal {questionId} tidak ada lagi di bank soal.</p>}
-                {tab === "overview" && (
-                  <Overview
-                    isAdmin={isAdmin}
-                    questions={questions}
-                    packages={packages}
-                    reports={reports}
-                    reviewCount={queueSize}
-                    returnedCount={returnedSize}
-                    flagCount={props.initialAnalysis.items.filter((i) => i.verdicts.length > 0).length}
-                    users={users}
-                    orders={orders}
-                    totals={orderTotals}
-                    attempts={props.initialAttempts}
-                    analytics={props.initialAnalytics}
+                {data.summary && (
+                  <Overview isAdmin={isAdmin} summary={data.summary}
                     go={(t) => navigate(t)}
                     showQuestions={showQuestions}
-                    onImport={() => setImporting(true)}
+                    onImport={openImport}
                     onNewQuestion={() => openQuestion("baru")}
                   />
                 )}
-                {tab === "questions" && (
+                {tab === "questions" && (bank.data && !questionId && !bank.data.result.siblings ? (
                   <QuestionList
-                    isAdmin={isAdmin}
-                    onRestored={refreshBank}
-                    questions={questions}
-                    packages={packages}
-                    filter={filter}
-                    onFilter={setFilter}
-                    onOpen={openQuestion}
-                    onImport={() => setImporting(true)}
-                    onDeleted={(id) => {
-                      setQuestions((prev) => prev.filter((q) => q.id !== id));
-                      setPackages((prev) => prev.map((p) => ({ ...p, questionIds: p.questionIds.filter((x) => x !== id) })));
-                    }}
-                    notify={notify}
+                    isAdmin={isAdmin} result={bank.data.result} packages={bank.data.packages}
+                    message={bank.message} filter={filter} onFilter={setFilter} onOpen={openQuestion}
+                    onImport={openImport} onDeleted={refreshBank} onRestored={refreshBank} notify={notify}
                   />
+                ) : bank.message ?? <button onClick={() => navigate("questions")}>Kembali ke daftar soal</button>)}
+                {data.catalog && (
+                  <Packages packages={data.catalog.packages} questions={data.catalog.items}
+                    lockedIds={data.catalog.lockedQuestionIds ?? []} isAdmin={isAdmin}
+                    onChange={refreshBank} onRestored={refreshBank} notify={notify} />
                 )}
-                {tab === "packages" && (
-                  <Packages
-                    packages={packages}
-                    questions={questions}
-                    lockedIds={lockedIds}
-                    isAdmin={isAdmin}
-                    onChange={setPackages}
-                    onRestored={refreshBank}
-                    notify={notify}
-                  />
+                {data.quality && (
+                  <Reports reports={reports} questions={data.quality.questions} onReports={setReports} onOpenQuestion={openQuestion} notify={notify} />
                 )}
-                {tab === "quality" && (
-                  <Reports reports={reports} questions={questions} onReports={setReports} onOpenQuestion={openQuestion} notify={notify} />
+                {data.review && (
+                  <Review isAdmin={isAdmin} {...data.review} onOpenQuestion={openQuestion} onDecided={refreshBank} notify={notify} />
                 )}
-                {tab === "review" && (
-                  <Review
-                    isAdmin={isAdmin}
-                    questions={questions}
-                    proposals={proposals}
-                    packages={packages}
-                    onOpenQuestion={openQuestion}
-                    onDecided={refreshBank}
-                    notify={notify}
-                  />
-                )}
-                {tab === "analysis" && <ItemAnalysis initial={props.initialAnalysis} questions={questions} onOpenQuestion={openQuestion} />}
+                {data.analysis && <ItemAnalysis initial={data.analysis} questions={data.items} onOpenQuestion={openQuestion} />}
                 {tab === "sessions" && <TryoutMonitor notify={notify} />}
-                {tab === "orders" && orderTotals && (
-                  <Orders
-                    orders={orders}
-                    totals={orderTotals}
-                    onChange={(o, t) => {
-                      setOrders(o);
-                      setOrderTotals(t);
-                    }}
-                    onRefresh={refreshOrders}
-                    notify={notify}
-                  />
-                )}
-                {tab === "pricing" && (
+                {tab === "orders" && <Orders notify={notify} />}
+                {data.pricing && (
                   <Pricing
                     products={products}
                     methods={methods}
-                    provider={props.paymentProvider}
-                    live={props.paymentLiveMode}
+                    provider={data.pricing.provider}
+                    live={data.pricing.live}
                     onProducts={setProducts}
                     onMethods={setMethods}
                     notify={notify}
                   />
                 )}
                 {tab === "promo" && announcement && <Promo vouchers={vouchers} announcement={announcement} onVouchers={setVouchers} onAnnouncement={setAnnouncement} notify={notify} />}
-                {tab === "users" && <UsersView users={users} currentUserId={currentUser.id} onChange={setUsers} notify={notify} />}
-                {tab === "analytics" && props.initialAnalytics && <Analytics initial={props.initialAnalytics} notify={notify} />}
+                {tab === "users" && <UsersView currentUserId={currentUser.id} notify={notify} />}
+                {tab === "analytics" && data.analytics && <Analytics initial={data.analytics} notify={notify} />}
                 {tab === "seo" && <SeoMonitor notify={notify} />}
                 {tab === "formasiRadar" && <FormasiRadar notify={notify} />}
                 {tab === "chatInsights" && <ChatInsights notify={notify} />}
                 {tab === "emailCenter" && <EmailCenter notify={notify} />}
-                {tab === "audit" && <AuditLog initial={props.initialAuditLogs} />}
+                {tab === "audit" && <AuditLog initial={data.auditLogs ?? []} />}
               </div>
             </>
           )}
         </div>
       </div>
 
-      {importing && <BulkImport isAdmin={isAdmin} questions={questions} onClose={() => setImporting(false)} onImported={refreshBank} notify={notify} />}
+      {importIds && <BulkImport isAdmin={isAdmin} questions={importIds} onClose={() => setImportIds(null)} onImported={refreshBank} notify={notify} />}
 
       {loggingOut && (
         <ConfirmDialog title="Keluar dari akun?" confirmLabel="Keluar" busy={loggingOut === "busy"} onConfirm={() => void logout()} onClose={() => setLoggingOut(null)}>

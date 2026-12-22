@@ -11,9 +11,16 @@ concurrency:
 
 jobs:
   sync:
+    # VPS memakai cron lokal. Runner GitHub tidak berbagi volume .data milik VPS.
+    if: vars.BKN_SYNC_TARGET == 'blob' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Pastikan tujuan penyimpanan tersedia
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+        run: |
+          [[ "$BLOB_READ_WRITE_TOKEN" =~ [^[:space:]] ]] || { echo "::error::Token Blob belum diatur"; exit 1; }
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
         with:

@@ -1,21 +1,11 @@
+import { after } from "next/server";
+import { itemSummary } from "@/lib/admin/analysis";
 import type { Metadata } from "next";
 import { AdminPanel } from "@/components/admin/AdminPanel";
 import { ErrorStateView } from "@/components/ErrorStateView";
-import { getVisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { checkAdminAccess } from "@/lib/auth/admin";
-import { listManagedUsers } from "@/lib/auth/admin-users";
-import {
-  activePaymentProvider,
-  fetchBorderPayMethods,
-  getCuratedPaymentOptions,
-  isBorderPayLiveKey,
-} from "@/lib/payment/adapter";
-import { readBankStore } from "@/lib/tryout/bank";
-import { listProposals } from "@/lib/tryout/content";
-import { analyzeItems } from "@/lib/tryout/item-analysis";
-import { getOrderTotals } from "@/lib/tryout/orders";
-import { hideReporter } from "@/lib/tryout/roles";
-import { readRuntimeStore } from "@/lib/tryout/runtime";
+import { panelData } from "@/lib/admin/panel";
+import { resolveTab } from "@/components/admin/tabs";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +14,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminPage() {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const access = await checkAdminAccess();
   if (!access.ok) {
     if (access.reason === "unauthenticated") {
@@ -58,52 +48,18 @@ export default async function AdminPage() {
     );
   }
 
-  // Editor hanya mengelola isi soal: data peserta, penjualan, harga, dan pengunjung tidak ikut dikirim ke browsernya
-  const isAdmin = access.user.role === "ADMIN";
-  const [store, runtime, visitorAnalytics, gatewayMethods] = await Promise.all([
-    readBankStore(),
-    readRuntimeStore(),
-    isAdmin ? getVisitorAnalyticsSummary(14) : null,
-    isAdmin && activePaymentProvider() === "borderpay" ? fetchBorderPayMethods() : Promise.resolve(getCuratedPaymentOptions()),
-  ]);
-  const provider = activePaymentProvider();
-  const overrides = new Map(store.paymentMethods.map((m) => [m.code, m.enabled]));
-  const gatewayPaymentMethods = gatewayMethods.map((m) => ({
-    code: m.code,
-    label: m.label,
-    group: m.group,
-    gatewayEnabled: m.gatewayEnabled ?? m.enabled,
-    adminEnabled: overrides.has(m.code) ? Boolean(overrides.get(m.code)) : true,
-  }));
-  const [users, proposals, orderTotals] = await Promise.all([isAdmin ? listManagedUsers() : [], listProposals(), isAdmin ? getOrderTotals() : null]);
+  const admin = access.user.role === "ADMIN";
+  const tab = resolveTab((await searchParams).tab ?? null, admin);
+  const { id, name, email, avatarUrl, role } = access.user;
+  const data = await panelData(tab, admin);
+  // Hitung setelah respons terkirim, tanpa cron atau pekerjaan saat panel tidak dipakai.
+  if (access.mode === "db" && data.summary?.business?.attempts.length && data.summary.flagCount === undefined) {
+    after(async () => {
+      try { await itemSummary(); }
+      catch { console.warn("[admin] Analisis soal akan dicoba lagi saat diminta."); }
+    });
+  }
   return (
-    <AdminPanel
-      mode={access.mode}
-      currentUser={{
-        id: access.user.id,
-        role: access.user.role,
-        name: access.user.name,
-        email: access.user.email,
-        avatarUrl: access.user.avatarUrl,
-      }}
-      initialAnalytics={visitorAnalytics}
-      initialQuestions={store.questions}
-      initialPackages={store.packages}
-      initialLockedIds={store.lockedQuestionIds ?? []}
-      initialProposals={proposals}
-      initialAnalysis={analyzeItems(store.questions, runtime.attempts)}
-      initialProducts={isAdmin ? store.products : []}
-      gatewayPaymentMethods={isAdmin ? gatewayPaymentMethods : []}
-      paymentProvider={provider}
-      paymentLiveMode={isBorderPayLiveKey()}
-      initialUsers={users}
-      initialOrders={isAdmin ? runtime.orders : []}
-      initialOrderTotals={orderTotals}
-      initialAttempts={isAdmin ? runtime.attempts.slice(0, 6).map((a) => ({ ...a, answers: {} })) : []}
-      initialVouchers={isAdmin ? runtime.vouchers : []}
-      initialAnnouncement={isAdmin ? runtime.announcement : null}
-      initialAuditLogs={isAdmin ? runtime.auditLogs : []}
-      initialReports={isAdmin ? runtime.reports : hideReporter(runtime.reports)}
-    />
+    <AdminPanel key={tab} tab={tab} mode={access.mode} currentUser={{ id, name, email, avatarUrl, role }} data={data} />
   );
 }

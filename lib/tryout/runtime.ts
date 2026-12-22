@@ -3,9 +3,12 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { desc } from "drizzle-orm";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
-import type { JalurKebutuhan } from "./taxonomy";
+import type { OrderSnapshot, PaymentIssue } from "../payment/snapshot";
+import type { ExamDraft } from "./exam-draft";
+import type { BankQuestion, JalurKebutuhan } from "./taxonomy";
 
 export type AttemptRecord = {
+  examSessionId?: string | null;
   id: string;
   packageId: string;
   packageSlug: string;
@@ -40,6 +43,9 @@ export type OrderPaymentData = {
 };
 
 export type SandboxOrder = {
+  snapshot?: OrderSnapshot | null;
+  paymentIssue?: PaymentIssue | null;
+  adminClosed?: boolean;
   id: string;
   orderCode: string;
   userEmail: string;
@@ -63,6 +69,9 @@ export type ExamSessionRecord = {
   packageId: string;
   mode: "EXAM" | "STUDY";
   questionIds: string[];
+  draft?: ExamDraft | null;
+  draftRevision?: number;
+  questionSetId?: string | null;
   durationSec: number;
   startedAt: string;
   submittedAt: string | null;
@@ -137,6 +146,8 @@ export type RuntimeStore = {
   auditLogs: AdminAuditLog[];
   /** Hanya dipakai mode lokal (tanpa DATABASE_URL). */
   examSessions?: ExamSessionRecord[];
+  questionSets?: Record<string, Record<string, string>>;
+  questionVersions?: Record<string, BankQuestion>;
 };
 
 const RUNTIME_FILE = path.join(process.cwd(), ".data", "tryout-runtime.json");
@@ -394,6 +405,7 @@ export function seedRuntime(): RuntimeStore {
 export function mapAttemptRow(a: typeof schema.appAttempts.$inferSelect): AttemptRecord {
   return {
     id: a.id,
+    examSessionId: a.examSessionId,
     packageId: a.packageId,
     packageSlug: a.packageSlug,
     packageTitle: a.packageTitle,
@@ -428,6 +440,9 @@ export function mapOrderRow(o: typeof schema.appOrders.$inferSelect): SandboxOrd
     tier: o.tier,
     amountIdr: o.amountIdr,
     paymentMethod: o.paymentMethod,
+    snapshot: o.snapshot ?? null,
+    paymentIssue: o.paymentIssue ?? null,
+    adminClosed: o.adminClosed,
     paymentData: (o.paymentData as OrderPaymentData | null) ?? null,
     status: o.status,
     voucherId: o.voucherId ?? null,
@@ -443,18 +458,19 @@ export function mapOrderRow(o: typeof schema.appOrders.$inferSelect): SandboxOrd
  * Kegagalan database sengaja dilempar: mengembalikan data kosong pernah membuat webhook mengabaikan
  * pembayaran dan voucher terhapus.
  */
-export async function readRuntimeStore(opts: { attempts?: boolean } = {}): Promise<RuntimeStore> {
+export async function readRuntimeStore(opts: { attempts?: boolean; only?: ("reports" | "vouchers" | "announcement" | "auditLogs")[] } = {}): Promise<RuntimeStore> {
   if (isDbConfigured()) {
     await ensureRuntimeSchema();
     const db = getDb();
     const def = seedRuntime();
+    const need = (key: NonNullable<typeof opts.only>[number]) => !opts.only || opts.only.includes(key);
     const [attemptRows, orderRows, voucherRows, reportRows, annRows, auditRows] = await Promise.all([
-      opts.attempts === false ? [] : db.select().from(schema.appAttempts).orderBy(desc(schema.appAttempts.submittedAt)).limit(2000),
-      db.select().from(schema.appOrders).orderBy(desc(schema.appOrders.createdAt)).limit(500),
-      db.select().from(schema.appVouchers).orderBy(desc(schema.appVouchers.createdAt)),
-      db.select().from(schema.appQuestionReports).orderBy(desc(schema.appQuestionReports.createdAt)).limit(500),
-      db.select().from(schema.appAnnouncements).limit(1),
-      db.select().from(schema.appAuditLogs).orderBy(desc(schema.appAuditLogs.createdAt)).limit(100),
+      opts.only || opts.attempts === false ? [] : db.select().from(schema.appAttempts).orderBy(desc(schema.appAttempts.submittedAt)).limit(2000),
+      opts.only ? [] : db.select().from(schema.appOrders).orderBy(desc(schema.appOrders.createdAt)).limit(500),
+      !need("vouchers") ? [] : db.select().from(schema.appVouchers).orderBy(desc(schema.appVouchers.createdAt)),
+      !need("reports") ? [] : db.select().from(schema.appQuestionReports).orderBy(desc(schema.appQuestionReports.createdAt)).limit(500),
+      !need("announcement") ? [] : db.select().from(schema.appAnnouncements).limit(1),
+      !need("auditLogs") ? [] : db.select().from(schema.appAuditLogs).orderBy(desc(schema.appAuditLogs.createdAt)).limit(100),
     ]);
 
     return {
@@ -519,6 +535,8 @@ export async function readRuntimeStore(opts: { attempts?: boolean } = {}): Promi
       announcement: parsed.announcement ?? def.announcement,
       auditLogs: parsed.auditLogs ?? def.auditLogs,
       examSessions: parsed.examSessions ?? [],
+      questionSets: parsed.questionSets,
+      questionVersions: parsed.questionVersions,
     };
   } catch {
     return seedRuntime();

@@ -61,7 +61,8 @@ function buildFaq(releasedCount: number, totalTarget: number, totalRows: number)
 }
 
 export default async function Home() {
-  const [ds, meta] = await Promise.all([getDataset(), getMeta()]);
+  const meta = await getMeta();
+  const ds = await getDataset(meta);
   const totalKuota = meta?.totalKuota ?? 0;
   const totalRows = meta?.rows ?? ds.list.length;
   const topProdi = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, 6);

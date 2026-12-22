@@ -2,7 +2,8 @@
  * Crawler formasi: `pnpm sync` (tambahkan `--force` untuk menulis ulang walau hash sama).
  * Membaca .env.local / .env bila ada.
  */
-import { existsSync } from "node:fs";
+import { closeSync, existsSync, openSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { runSync } from "@/lib/sync/run";
 
 for (const f of [".env.local", ".env"]) {
@@ -52,7 +53,26 @@ async function main() {
   }
 }
 
-main().catch((e) => {
+// Di Linux flock mengikuti deskripsi berkas yang dibagikan dengan proses anak.
+// Pegang fd selama sync agar deploy tidak menukar kode atau dependensi di tengah cron.
+async function runWithDeployLock() {
+  const file = ".git/formasi-deploy.lock";
+  if (process.platform !== "linux" || !existsSync(file)) return main();
+  const fd = openSync(file, "r");
+  try {
+    const lock = spawnSync("flock", ["-s", "-n", "-E", "75", "3"], { stdio: ["ignore", "ignore", "inherit", fd] });
+    if (lock.status === 75) {
+      console.log("Deploy VPS sedang berjalan. Sinkronisasi ditunda hingga jadwal berikutnya.");
+      return;
+    }
+    if (lock.status !== 0) throw lock.error ?? new Error("Gagal mengunci sinkronisasi VPS");
+    await main();
+  } finally {
+    closeSync(fd);
+  }
+}
+
+runWithDeployLock().catch((e) => {
   console.error(e);
   process.exit(1);
 });

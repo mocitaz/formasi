@@ -13100,43 +13100,43 @@
     "category": "TKP",
     "subTopic": "Pelayanan Publik",
     "difficulty": "MEDIUM",
-    "stem": "Saat jam istirahat baru saja dimulai di Mal Pelayanan Publik (MPP), seorang warga lansia datang dari desa jauh untuk mengurus dokumen penting yang harus diserahkan sore ini juga. Rekan loket lain sudah keluar makan siang. Sikap Anda adalah...",
+    "stem": "Seorang warga tuli menunjukkan pesan tertulis bahwa ia kesulitan mengikuti panggilan antrean suara. Nomornya masih tujuh giliran lagi dan layar antrean sedang diperbaiki. Apa tindakan Anda sebagai petugas ruang tunggu?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Mempersilakan warga duduk di ruang tunggu ber-AC sambil menjelaskan jam buka kembali layanan secara sopan.",
+        "text": "Menuliskan posisi antrean dan perkiraan waktu tunggu saat ini.",
         "score": 3,
-        "rationale": "Sopan mengikuti SOP jam istirahat, tetapi kurang empati pada kondisi mendesak.",
+        "rationale": "Informasi awal membantu, tetapi waktu layanan tiap orang bisa berbeda.",
         "key": "A"
       },
       {
-        "text": "Menutup loket sesuai jadwal karena hak istirahat pegawai harus dipenuhi tanpa pengecualian.",
+        "text": "Meminta warga kembali bersama pendamping yang dapat mendengar panggilan.",
         "score": 1,
-        "rationale": "Kaku dan mengabaikan semangat pelayanan prima ASN.",
+        "rationale": "Kunjungan ulang membebani warga padahal petugas bisa menyesuaikan cara panggilan.",
         "key": "B"
       },
       {
-        "text": "Membantu memeriksa kelengkapan berkasnya terlebih dahulu agar langsung diproses begitu loket dibuka kembali.",
+        "text": "Menawarkan untuk menghampirinya sendiri saat nomornya dipanggil.",
         "score": 4,
-        "rationale": "Responsif membantu sebagian proses, namun belum menuntaskan layanan segera.",
+        "rationale": "Bantuan langsung berguna, tetapi masih bergantung pada keberadaan Anda.",
         "key": "C"
       },
       {
-        "text": "Menyarankan warga untuk datang kembali besok pagi lebih awal supaya tidak terpotong jam istirahat.",
+        "text": "Menyarankan warga duduk dekat loket agar bisa mengamati pergantian peserta.",
         "score": 2,
-        "rationale": "Kurang solutif bagi warga yang sudah menempuh perjalanan jauh.",
+        "rationale": "Posisi duduk membantu pengamatan, tetapi warga tetap harus menebak gilirannya.",
         "key": "D"
       },
       {
-        "text": "Segera melayani keperluan warga lansia tersebut dengan ramah hingga tuntas, lalu bergantian mengambil waktu istirahat setelahnya.",
+        "text": "Menyepakati cara panggilan dengan warga dan petugas loket.",
         "score": 5,
-        "rationale": "Berorientasi penuh pada kebutuhan masyarakat rentan tanpa mengabaikan profesionalitas.",
+        "rationale": "Warga menentukan cara yang sesuai dan loket dapat menjalankannya meski petugas ruang tunggu berganti.",
         "key": "E"
       }
     ],
-    "explanation": "Pelayanan publik menuntut empati, responsivitas, dan solusi nyata terutama bagi kelompok rentan (lansia/disabilitas) tanpa melanggar prosedur.",
-    "quickTip": "Pada TKP Pelayanan Publik, pilih aksi paling solutif, ramah, cepat, dan tetap taat SOP.",
-    "reference": "Kisi-kisi TKP Pelayanan Publik PermenPAN-RB CPNS 2026",
+    "explanation": "Hambatan ada pada cara pemanggilan. Kesepakatan dengan warga dan loket membuatnya bisa mengikuti antrean secara mandiri tanpa mengubah urutan.",
+    "quickTip": "Cari penyesuaian yang disepakati pengguna dan dapat diteruskan antarpersonel.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -13190,43 +13190,43 @@
     "category": "TKP",
     "subTopic": "Pelayanan Publik",
     "difficulty": "HOTS",
-    "stem": "Saat jam istirahat baru saja dimulai di Dinas Kependudukan dan Pencatatan Sipil, seorang warga lansia datang dari desa jauh untuk mengurus dokumen penting yang harus diserahkan sore ini juga. Rekan loket lain sudah keluar makan siang. Sikap Anda adalah...",
+    "stem": "Loket Anda menerima keluhan tentang dua daftar persyaratan yang berbeda di situs dan papan layanan. Pemohon sudah datang dua kali, sedangkan Anda tidak berwenang menghapus persyaratan. Apa respons Anda?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Mempersilakan warga duduk di ruang tunggu ber-AC sambil menjelaskan jam buka kembali layanan secara sopan.",
+        "text": "Mencatat keluhan, memberikan nomor pelacakan, dan menjelaskan waktu respons unit.",
         "score": 3,
-        "rationale": "Sopan mengikuti SOP jam istirahat, tetapi kurang empati pada kondisi mendesak.",
+        "rationale": "Pengaduan bisa dipantau, tetapi bantuan langsung untuk berkas belum diupayakan.",
         "key": "A"
       },
       {
-        "text": "Segera melayani keperluan warga lansia tersebut dengan ramah hingga tuntas, lalu bergantian mengambil waktu istirahat setelahnya.",
+        "text": "Memastikan syarat resmi, membantu proses berkas, dan meminta koreksi informasi.",
         "score": 5,
-        "rationale": "Berorientasi penuh pada kebutuhan masyarakat rentan tanpa mengabaikan profesionalitas.",
+        "rationale": "Kebutuhan pemohon ditangani sesuai kewenangan dan sumber keluhan diperbaiki.",
         "key": "B"
       },
       {
-        "text": "Membantu memeriksa kelengkapan berkasnya terlebih dahulu agar langsung diproses begitu loket dibuka kembali.",
+        "text": "Mengonfirmasi daftar yang berlaku ke penanggung jawab lalu mendampingi pemohon memeriksa dokumen.",
         "score": 4,
-        "rationale": "Responsif membantu sebagian proses, namun belum menuntaskan layanan segera.",
+        "rationale": "Pemohon memperoleh kepastian, tetapi ketidaksesuaian informasi publik masih ada.",
         "key": "C"
       },
       {
-        "text": "Menutup loket sesuai jadwal karena hak istirahat pegawai harus dipenuhi tanpa pengecualian.",
+        "text": "Menjanjikan penerimaan berkas dengan daftar yang lebih pendek agar keluhan segera selesai.",
         "score": 1,
-        "rationale": "Kaku dan mengabaikan semangat pelayanan prima ASN.",
+        "rationale": "Janji melampaui kewenangan dan berisiko membuat berkas ditolak kemudian.",
         "key": "D"
       },
       {
-        "text": "Menyarankan warga untuk datang kembali besok pagi lebih awal supaya tidak terpotong jam istirahat.",
+        "text": "Menyarankan pemohon membawa semua dokumen dari kedua daftar agar kunjungan berikutnya lancar.",
         "score": 2,
-        "rationale": "Kurang solutif bagi warga yang sudah menempuh perjalanan jauh.",
+        "rationale": "Pemohon harus menanggung biaya tambahan untuk ketentuan yang belum pasti.",
         "key": "E"
       }
     ],
-    "explanation": "Pelayanan publik menuntut empati, responsivitas, dan solusi nyata terutama bagi kelompok rentan (lansia/disabilitas) tanpa melanggar prosedur.",
-    "quickTip": "Pada TKP Pelayanan Publik, pilih aksi paling solutif, ramah, cepat, dan tetap taat SOP.",
-    "reference": "Kisi-kisi TKP Pelayanan Publik PermenPAN-RB CPNS 2026",
+    "explanation": "Pemohon memerlukan kepastian persyaratan sekaligus bantuan atas berkasnya. Koreksi pada kanal informasi mencegah warga berikutnya mengalami masalah serupa.",
+    "quickTip": "Cari sumber yang berwenang, bantu kasus hari ini, lalu cegah pengulangan.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -15800,43 +15800,43 @@
     "category": "TKP",
     "subTopic": "Jejaring Kerja",
     "difficulty": "MEDIUM",
-    "stem": "Unit Anda di Rumah Sakit Umum Daerah ditugaskan menyusun program layanan terintegrasi bersama dua dinas lain yang selama ini jarang berkoordinasi sehingga terjadi perbedaan format data. Tindakan Anda adalah...",
+    "stem": "Dua unit mitra mengirim data penerima pelatihan dengan format yang berbeda setiap bulan. Tim Anda selalu menghabiskan satu hari untuk menyatukannya. Bagaimana Anda memperbaiki kerja sama ini?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Tetap memakai format data unit sendiri karena sudah lama terbukti berjalan baik.",
+        "text": "Meminta masing-masing mitra memilih format salah satu unit melalui surat terpisah.",
         "score": 2,
-        "rationale": "Ego sektoral yang menghambat integrasi.",
+        "rationale": "Pilihan kedua pihak bisa berbeda karena tidak ada kesepakatan bersama.",
         "key": "A"
       },
       {
-        "text": "Menyesuaikan format data unit sendiri agar cocok dengan salah satu dinas yang lebih besar.",
+        "text": "Membuat panduan konversi internal agar rekan dapat membantu menggabungkan data.",
         "score": 3,
-        "rationale": "Berusaha fleksibel tetapi belum menyatukan semua pihak.",
+        "rationale": "Beban tim terbagi, sementara pekerjaan konversi tetap berulang.",
         "key": "B"
       },
       {
-        "text": "Menghubungi perwakilan kedua dinas untuk menanyakan kendala format data mereka lalu melaporkannya ke atasan.",
+        "text": "Menyusun contoh format gabungan dan meminta masukan tertulis dari kedua unit.",
         "score": 4,
-        "rationale": "Komunikatif namun masih bergantung pada tindak lanjut atasan.",
+        "rationale": "Mitra dapat menyampaikan kebutuhan, tetapi belum ada uji penggunaan.",
         "key": "C"
       },
       {
-        "text": "Menunggu surat keputusan resmi dari pimpinan pusat sebelum berkomunikasi dengan dinas lain.",
+        "text": "Mengembalikan berkas yang berbeda dari format tim Anda tanpa pembahasan awal.",
         "score": 1,
-        "rationale": "Pasif dan memperlambat sinergi.",
+        "rationale": "Standar sepihak menghambat kontribusi mitra dan memperlambat pekerjaan.",
         "key": "D"
       },
       {
-        "text": "Menginisiasi rapat sinkronisasi lintas unit untuk menyepakati standar format data bersama dan membagi peran secara jelas.",
+        "text": "Menyepakati kolom inti dan menguji contoh berkas bersama kedua mitra.",
         "score": 5,
-        "rationale": "Proaktif membangun kolaborasi lintas sektor dan menyamakan standar kerja.",
+        "rationale": "Kebutuhan semua unit dipertimbangkan dan kendala teknis bisa ditemukan lebih awal.",
         "key": "E"
       }
     ],
-    "explanation": "Jejaring kerja menuntut kemampuan membangun sinergi lintas unit, komunikasi aktif, dan menghilangkan ego sektoral.",
-    "quickTip": "Cari kata kunci: inisiatif koordinasi, sinergi lintas unit, dan kesepakatan bersama.",
-    "reference": "Kisi-kisi TKP Jejaring Kerja PermenPAN-RB CPNS 2026",
+    "explanation": "Format bersama perlu dibangun dari kebutuhan pengirim dan penerima. Uji dengan beberapa baris data cukup untuk melihat apakah kesepakatan dapat diterapkan.",
+    "quickTip": "Cari kesepakatan yang bisa diuji sebelum siklus kerja berikutnya.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -17240,43 +17240,43 @@
     "category": "TKP",
     "subTopic": "Sosial Budaya",
     "difficulty": "HOTS",
-    "stem": "Anda baru dimutasi ke Rumah Sakit Umum Daerah di daerah dengan adat dan gaya komunikasi masyarakat yang sangat berbeda dari daerah asal Anda. Beberapa warga tampak canggung saat berkomunikasi. Sikap Anda adalah...",
+    "stem": "Musyawarah penataan pasar dijadwalkan saat banyak pedagang pendatang masih bekerja. Pengurus telah menyepakati tanggal, tetapi rancangan keputusan masih dapat diubah selama tiga hari. Bagaimana Anda menampung aspirasi secara adil?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Menyarankan warga menyesuaikan diri dengan gaya komunikasi formal standar nasional.",
+        "text": "Membagikan hasil musyawarah kepada pedagang yang absen setelah keputusan disahkan.",
         "score": 2,
-        "rationale": "Kurang peka terhadap konteks sosial budaya lokal.",
+        "rationale": "Informasi tersampaikan ketika peluang mengubah rancangan sudah lewat.",
         "key": "A"
       },
       {
-        "text": "Tetap menggunakan Bahasa Indonesia formal yang sopan sambil mengamati kebiasaan warga perlahan.",
+        "text": "Meminta perwakilan pasar menyampaikan persoalan umum pedagang yang absen.",
         "score": 3,
-        "rationale": "Aman dan sopan, tetapi kurang proaktif membangun keakraban.",
+        "rationale": "Pandangan sebagian pedagang terwakili secara tidak langsung.",
         "key": "B"
       },
       {
-        "text": "Aktif mempelajari adat dan bahasa setempat serta menyesuaikan gaya komunikasi secara santun agar warga merasa dihargai.",
+        "text": "Membuka sesi tambahan seusai jam dagang dan membawa masukan kedua sesi ke pembahasan akhir yang sama.",
         "score": 5,
-        "rationale": "Adaptif, inklusif, dan proaktif membangun kedekatan lintas budaya.",
+        "rationale": "Kelompok yang sulit hadir memiliki kesempatan setara untuk memengaruhi keputusan.",
         "key": "C"
       },
       {
-        "text": "Meminta bantuan rekan kerja asli daerah setempat untuk mendampingi proses adaptasi komunikasi dengan warga.",
+        "text": "Mengumpulkan tanggapan tertulis dari pedagang yang berhalangan dan membacakannya sebelum keputusan akhir.",
         "score": 4,
-        "rationale": "Terbuka belajar dan mau berkolaborasi untuk menjembatani budaya.",
+        "rationale": "Suara mereka masuk pembahasan meski kesempatan berdialog lebih terbatas.",
         "key": "D"
       },
       {
-        "text": "Mengajukan pindah tugas ke bagian administrasi belakang agar tidak sering berinteraksi langsung.",
+        "text": "Menganggap ketidakhadiran pedagang sebagai persetujuan atas rancangan awal.",
         "score": 1,
-        "rationale": "Menghindari tantangan adaptasi budaya.",
+        "rationale": "Kendala jam kerja disalahartikan sebagai persetujuan.",
         "key": "E"
       }
     ],
-    "explanation": "Kompetensi sosial budaya ASN tercermin dari kepekaan, keterbukaan belajar adat setempat, dan sikap inklusif tanpa membeda-bedakan.",
-    "quickTip": "Pilih opsi yang aktif beradaptasi, menghormati budaya lokal, dan merangkul keberagaman.",
-    "reference": "Kisi-kisi TKP Sosial Budaya PermenPAN-RB CPNS 2026",
+    "explanation": "Kesempatan menyampaikan pendapat perlu tersedia sebelum keputusan final. Jadwal alternatif yang terhubung dengan forum utama mengurangi hambatan tanpa membatalkan kesepakatan awal.",
+    "quickTip": "Perhatikan kapan dan bagaimana masukan digunakan.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -17780,43 +17780,43 @@
     "category": "TKP",
     "subTopic": "Sosial Budaya",
     "difficulty": "EASY",
-    "stem": "Anda baru dimutasi ke Mal Pelayanan Publik (MPP) di daerah dengan adat dan gaya komunikasi masyarakat yang sangat berbeda dari daerah asal Anda. Beberapa warga tampak canggung saat berkomunikasi. Sikap Anda adalah...",
+    "stem": "Dalam pertemuan warga, seorang peserta baru beberapa kali meminta penjelasan karena diskusi beralih ke bahasa daerah yang belum ia pahami. Anda memandu pertemuan. Apa yang Anda lakukan?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Tetap menggunakan Bahasa Indonesia formal yang sopan sambil mengamati kebiasaan warga perlahan.",
+        "text": "Menuliskan pokok keputusan dalam bahasa Indonesia di papan.",
         "score": 3,
-        "rationale": "Aman dan sopan, tetapi kurang proaktif membangun keakraban.",
+        "rationale": "Catatan membantu memahami hasil, tetapi alasan di baliknya bisa terlewat.",
         "key": "A"
       },
       {
-        "text": "Aktif mempelajari adat dan bahasa setempat serta menyesuaikan gaya komunikasi secara santun agar warga merasa dihargai.",
+        "text": "Memakai bahasa bersama, merangkum, dan meminta tanggapan.",
         "score": 5,
-        "rationale": "Adaptif, inklusif, dan proaktif membangun kedekatan lintas budaya.",
+        "rationale": "Peserta dapat mengejar informasi yang terlewat dan ikut memengaruhi keputusan.",
         "key": "B"
       },
       {
-        "text": "Mengajukan pindah tugas ke bagian administrasi belakang agar tidak sering berinteraksi langsung.",
+        "text": "Memintanya menyetujui hasil melalui wakil kelompok demi menjaga jadwal.",
         "score": 1,
-        "rationale": "Menghindari tantangan adaptasi budaya.",
+        "rationale": "Peserta kehilangan kesempatan menyampaikan pandangan pribadinya.",
         "key": "C"
       },
       {
-        "text": "Meminta bantuan rekan kerja asli daerah setempat untuk mendampingi proses adaptasi komunikasi dengan warga.",
+        "text": "Beralih ke bahasa Indonesia dan menawarkan penjelasan tambahan saat jeda.",
         "score": 4,
-        "rationale": "Terbuka belajar dan mau berkolaborasi untuk menjembatani budaya.",
+        "rationale": "Pembahasan berikutnya lebih mudah diikuti, tetapi bagian sebelumnya belum langsung jelas.",
         "key": "D"
       },
       {
-        "text": "Menyarankan warga menyesuaikan diri dengan gaya komunikasi formal standar nasional.",
+        "text": "Meminta peserta membaca notula terjemahan setelah pertemuan selesai.",
         "score": 2,
-        "rationale": "Kurang peka terhadap konteks sosial budaya lokal.",
+        "rationale": "Peserta baru memahami materi setelah kesempatan menanggapi berakhir.",
         "key": "E"
       }
     ],
-    "explanation": "Kompetensi sosial budaya ASN tercermin dari kepekaan, keterbukaan belajar adat setempat, dan sikap inklusif tanpa membeda-bedakan.",
-    "quickTip": "Pilih opsi yang aktif beradaptasi, menghormati budaya lokal, dan merangkul keberagaman.",
-    "reference": "Kisi-kisi TKP Sosial Budaya PermenPAN-RB CPNS 2026",
+    "explanation": "Bahasa pengantar yang dipahami bersama memberi setiap orang kesempatan berbicara. Rangkuman sebelum pengambilan keputusan memulihkan bagian diskusi yang terlewat.",
+    "quickTip": "Periksa apakah semua peserta bisa menanggapi sebelum keputusan diambil.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -18095,43 +18095,43 @@
     "category": "TKP",
     "subTopic": "Sosial Budaya",
     "difficulty": "MEDIUM",
-    "stem": "Anda baru dimutasi ke Kantor Pelayanan Perbendaharaan Negara di daerah dengan adat dan gaya komunikasi masyarakat yang sangat berbeda dari daerah asal Anda. Beberapa warga tampak canggung saat berkomunikasi. Sikap Anda adalah...",
+    "stem": "Tim lintas daerah akan mengadakan jamuan kerja. Dua anggota menyampaikan secara pribadi bahwa mereka memiliki pantangan makanan dan enggan membicarakan alasannya di depan tim. Anda mengurus konsumsi. Apa yang Anda lakukan?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Tetap menggunakan Bahasa Indonesia formal yang sopan sambil mengamati kebiasaan warga perlahan.",
+        "text": "Menyediakan beberapa pilihan menu dan membagikan daftar bahan sebelum acara.",
         "score": 3,
-        "rationale": "Aman dan sopan, tetapi kurang proaktif membangun keakraban.",
+        "rationale": "Informasi tersedia, namun belum dipastikan ada pilihan yang memenuhi kebutuhan keduanya.",
         "key": "A"
       },
       {
-        "text": "Mengajukan pindah tugas ke bagian administrasi belakang agar tidak sering berinteraksi langsung.",
+        "text": "Meminta keduanya menjelaskan pantangan di rapat agar tim menyepakati anggaran khusus.",
         "score": 1,
-        "rationale": "Menghindari tantangan adaptasi budaya.",
+        "rationale": "Permintaan ini mengabaikan keinginan mereka menjaga privasi.",
         "key": "B"
       },
       {
-        "text": "Meminta bantuan rekan kerja asli daerah setempat untuk mendampingi proses adaptasi komunikasi dengan warga.",
+        "text": "Mengonfirmasi menu alternatif secara pribadi dengan kedua anggota lalu memesankannya.",
         "score": 4,
-        "rationale": "Terbuka belajar dan mau berkolaborasi untuk menjembatani budaya.",
+        "rationale": "Kebutuhan yang sudah diketahui terpenuhi, tetapi anggota lain belum memiliki kesempatan serupa.",
         "key": "C"
       },
       {
-        "text": "Aktif mempelajari adat dan bahasa setempat serta menyesuaikan gaya komunikasi secara santun agar warga merasa dihargai.",
+        "text": "Mendata kebutuhan tiap orang secara privat dan menyiapkan menu berlabel bahan.",
         "score": 5,
-        "rationale": "Adaptif, inklusif, dan proaktif membangun kedekatan lintas budaya.",
+        "rationale": "Pilihan dapat diakses semua orang tanpa membuka alasan pribadi siapa pun.",
         "key": "D"
       },
       {
-        "text": "Menyarankan warga menyesuaikan diri dengan gaya komunikasi formal standar nasional.",
+        "text": "Menyarankan keduanya membawa bekal dan menawarkan penggantian biaya sesuai ketentuan.",
         "score": 2,
-        "rationale": "Kurang peka terhadap konteks sosial budaya lokal.",
+        "rationale": "Bantuan biaya tersedia, tetapi beban persiapan dialihkan kepada peserta.",
         "key": "E"
       }
     ],
-    "explanation": "Kompetensi sosial budaya ASN tercermin dari kepekaan, keterbukaan belajar adat setempat, dan sikap inklusif tanpa membeda-bedakan.",
-    "quickTip": "Pilih opsi yang aktif beradaptasi, menghormati budaya lokal, dan merangkul keberagaman.",
-    "reference": "Kisi-kisi TKP Sosial Budaya PermenPAN-RB CPNS 2026",
+    "explanation": "Kebutuhan konsumsi dapat dipenuhi tanpa meminta penjelasan tentang latar belakang pribadi. Cara yang inklusif memberi semua anggota ruang memilih dengan nyaman.",
+    "quickTip": "Tanyakan kebutuhan praktis secara privat dan berikan pilihan yang jelas.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -20480,43 +20480,43 @@
     "category": "TKP",
     "subTopic": "Teknologi Informasi & Komunikasi",
     "difficulty": "HOTS",
-    "stem": "Instansi di Rumah Sakit Umum Daerah baru saja menerapkan aplikasi arsip elektronik terbaru untuk menggantikan pencatatan manual. Beberapa pegawai senior merasa kesulitan dan ingin kembali ke cara lama. Sikap Anda adalah...",
+    "stem": "Setelah migrasi aplikasi, angka pada dasbor harian lebih tinggi daripada rekap sumber. Keduanya memuat tanggal yang sama dan rapat evaluasi tinggal satu jam lagi. Anda pengelola data yang dapat menandai angka sementara. Apa langkah Anda?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Membantu menginputkan sebagian data rekan senior sambil sesekali menunjukkan langkah-langkahnya.",
+        "text": "Menyandingkan kedua rekap dengan catatan selisih dan meminta pengelola aplikasi memeriksanya.",
         "score": 4,
-        "rationale": "Membantu namun belum mendorong kemandirian penuh.",
+        "rationale": "Perbedaan disampaikan terbuka, tetapi pemeriksaan yang bisa Anda lakukan belum dimulai.",
         "key": "A"
       },
       {
-        "text": "Fokus menyelesaikan pekerjaan sendiri dengan aplikasi baru sesuai arahan pimpinan.",
+        "text": "Membuka tiket gangguan berisi waktu kejadian dan tangkapan layar agregat.",
         "score": 3,
-        "rationale": "Patuh pada sistem baru tetapi kurang peduli pada kendala tim.",
+        "rationale": "Ada jejak penanganan teknis, namun peserta rapat masih bisa memakai angka yang keliru.",
         "key": "B"
       },
       {
-        "text": "Mempelajari aplikasi hingga mahir, membuat panduan ringkas bergambar, dan menawarkan pendampingan praktik bagi rekan senior.",
+        "text": "Menandai angka sementara, menelusuri ID dan waktu pembaruan, lalu melaporkan hasil.",
         "score": 5,
-        "rationale": "Cepat menguasai teknologi sekaligus memberdayakan tim agar transformasi berjalan mulus.",
+        "rationale": "Pengguna mengetahui batas data dan tim memperoleh petunjuk konkret tentang sumber selisih.",
         "key": "C"
       },
       {
-        "text": "Ikut memakai pencatatan manual sementara karena lebih cepat dibandingkan belajar aplikasi baru.",
+        "text": "Mengganti angka dasbor dengan rata-rata kedua rekap supaya rapat memiliki satu angka.",
         "score": 1,
-        "rationale": "Menolak inovasi dan tidak mendukung digitalisasi.",
+        "rationale": "Nilai rata-rata tidak berasal dari transaksi yang dapat ditelusuri.",
         "key": "D"
       },
       {
-        "text": "Mengusulkan kepada pimpinan agar sistem manual tetap dipakai berdampingan tanpa batas waktu.",
+        "text": "Memuat ulang dasbor secara berkala sampai rapat dimulai untuk melihat perubahan.",
         "score": 2,
-        "rationale": "Menghambat efisiensi transformasi digital.",
+        "rationale": "Pemantauan saja tidak menjelaskan penyebab selisih atau memberi peringatan kepada pengguna.",
         "key": "E"
       }
     ],
-    "explanation": "Aspek TIK menilai kesiapan ASN beradaptasi dengan teknologi baru, memanfaatkan perangkat digital secara produktif, dan membantu akselerasi adopsi di lingkungan kerja.",
-    "quickTip": "Pada TKP TIK, pilih yang cepat belajar teknologi + berbagi ilmu/panduan ke tim.",
-    "reference": "Kisi-kisi TKP Teknologi Informasi & Komunikasi PermenPAN-RB CPNS 2026",
+    "explanation": "Pada migrasi, perbedaan waktu pemutakhiran atau pencatatan ganda perlu diuji pada data yang sebanding. Tandai ketidakpastian sebelum angka digunakan untuk mengambil keputusan.",
+    "quickTip": "Pisahkan angka sementara dari angka terverifikasi dan telusuri selisihnya.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -20885,43 +20885,43 @@
     "category": "TKP",
     "subTopic": "Teknologi Informasi & Komunikasi",
     "difficulty": "HOTS",
-    "stem": "Instansi di Kantor Wilayah Imigrasi baru saja menerapkan aplikasi arsip elektronik terbaru untuk menggantikan pencatatan manual. Beberapa pegawai senior merasa kesulitan dan ingin kembali ke cara lama. Sikap Anda adalah...",
+    "stem": "Tim uji coba formulir digital melaporkan banyak peserta berhenti pada langkah unggah dokumen. Formulir berhasil di komputer kantor, tetapi mayoritas peserta memakai ponsel. Anda memiliki waktu dua hari untuk mengusulkan perbaikan. Apa tindakan Anda?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Ikut memakai pencatatan manual sementara karena lebih cepat dibandingkan belajar aplikasi baru.",
+        "text": "Menghapus respons yang belum selesai dari laporan agar hanya pengiriman lengkap yang dievaluasi.",
         "score": 1,
-        "rationale": "Menolak inovasi dan tidak mendukung digitalisasi.",
+        "rationale": "Data yang justru menunjukkan kendala pengguna hilang dari evaluasi.",
         "key": "A"
       },
       {
-        "text": "Mengusulkan kepada pimpinan agar sistem manual tetap dipakai berdampingan tanpa batas waktu.",
+        "text": "Menganjurkan peserta beralih ke komputer kantor selama masa uji coba.",
         "score": 2,
-        "rationale": "Menghambat efisiensi transformasi digital.",
+        "rationale": "Ada jalan sementara bagi sebagian orang, tetapi pengguna utama tetap menghadapi hambatan.",
         "key": "B"
       },
       {
-        "text": "Mempelajari aplikasi hingga mahir, membuat panduan ringkas bergambar, dan menawarkan pendampingan praktik bagi rekan senior.",
+        "text": "Mencoba unggahan di beberapa ponsel, memperbaiki kendala, lalu menguji ulang.",
         "score": 5,
-        "rationale": "Cepat menguasai teknologi sekaligus memberdayakan tim agar transformasi berjalan mulus.",
+        "rationale": "Pengujian menyerupai kondisi pengguna dan keberhasilan perbaikan dapat diukur.",
         "key": "C"
       },
       {
-        "text": "Membantu menginputkan sebagian data rekan senior sambil sesekali menunjukkan langkah-langkahnya.",
+        "text": "Mendampingi beberapa peserta mencoba formulir di ponsel dan mencatat tahap kegagalan untuk pengembang.",
         "score": 4,
-        "rationale": "Membantu namun belum mendorong kemandirian penuh.",
+        "rationale": "Pengamatan langsung memperjelas masalah, tetapi hasil perbaikan belum diuji.",
         "key": "D"
       },
       {
-        "text": "Fokus menyelesaikan pekerjaan sendiri dengan aplikasi baru sesuai arahan pimpinan.",
+        "text": "Menambahkan petunjuk format dan batas ukuran berkas di dekat tombol unggah.",
         "score": 3,
-        "rationale": "Patuh pada sistem baru tetapi kurang peduli pada kendala tim.",
+        "rationale": "Petunjuk berguna bila kendalanya format, tetapi penyebab sebenarnya belum diketahui.",
         "key": "E"
       }
     ],
-    "explanation": "Aspek TIK menilai kesiapan ASN beradaptasi dengan teknologi baru, memanfaatkan perangkat digital secara produktif, dan membantu akselerasi adopsi di lingkungan kerja.",
-    "quickTip": "Pada TKP TIK, pilih yang cepat belajar teknologi + berbagi ilmu/panduan ke tim.",
-    "reference": "Kisi-kisi TKP Teknologi Informasi & Komunikasi PermenPAN-RB CPNS 2026",
+    "explanation": "Pengujian pada perangkat yang dipakai peserta membantu membedakan kendala antarmuka dari kendala berkas. Ukur kembali proporsi unggahan berhasil setelah perubahan.",
+    "quickTip": "Reproduksi masalah pada perangkat pengguna lalu uji hasil perbaikannya.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -21065,43 +21065,43 @@
     "category": "TKP",
     "subTopic": "Profesionalisme",
     "difficulty": "MEDIUM",
-    "stem": "Menjelang batas akhir pelaporan kinerja triwulan di Kantor Pelayanan Pajak Pratama, Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat esok pagi. Sementara laporan utama Anda masih tersisa 30%. Langkah terbaik Anda adalah...",
+    "stem": "Setelah menyerahkan jadwal piket, Anda menyadari telah menempatkan seorang rekan di dua lokasi pada jam yang sama. Jadwal baru berlaku besok dan sudah dibagikan. Apa langkah Anda?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Meminta bantuan rekan kerja mengerjakan salah satu tugas agar keduanya selesai tepat waktu.",
+        "text": "Melaporkan benturan kepada koordinator disertai daftar petugas yang kosong.",
         "score": 3,
-        "rationale": "Berinisiatif delegasi, tapi belum memastikan beban kerja rekan dan izin atasan.",
+        "rationale": "Informasi berguna untuk keputusan, tetapi penyelesaiannya masih bergantung pada koordinator.",
         "key": "A"
       },
       {
-        "text": "Mengerjakan keduanya secara tergesa-gesa meski data belum diverifikasi lengkap.",
+        "text": "Menghapus satu penugasan dari berkas pribadi dan menunggu konfirmasi besok.",
         "score": 1,
-        "rationale": "Mengorbankan akurasi dan integritas data.",
+        "rationale": "Salinan yang beredar masih salah dan satu lokasi berisiko kosong.",
         "key": "B"
       },
       {
-        "text": "Menyelesaikan bahan paparan rapat terlebih dahulu karena waktunya paling dekat, lalu lembur menuntaskan laporan utama.",
+        "text": "Meminta persetujuan koordinator atas usulan tukar jadwal dan memberi tahu rekan yang terdampak.",
         "score": 4,
-        "rationale": "Bertanggung jawab namun kurang koordinasi ekspektasi dengan atasan.",
+        "rationale": "Ada solusi yang dikoordinasikan, tetapi salinan jadwal bersama belum diperbarui.",
         "key": "C"
       },
       {
-        "text": "Menolak tugas mendadak tersebut karena sedang fokus menyelesaikan laporan triwulan.",
+        "text": "Meminta rekan tersebut mengatur sendiri pertukaran dengan petugas lain.",
         "score": 2,
-        "rationale": "Kurang fleksibel menghadapi dinamika prioritas organisasi.",
+        "rationale": "Beban memperbaiki kesalahan penyusun beralih kepada rekan.",
         "key": "D"
       },
       {
-        "text": "Menyusun skala prioritas dan jadwal kerja terukur, mengomunikasikan estimasi waktu kepada atasan, lalu menuntaskan keduanya dengan kualitas terjaga.",
+        "text": "Mengakui kesalahan, memastikan pengganti, dan mengedarkan revisi bernomor.",
         "score": 5,
-        "rationale": "Menunjukkan manajemen waktu, komunikasi profesional, dan komitmen target.",
+        "rationale": "Benturan diselesaikan dan petugas tahu versi mana yang berlaku.",
         "key": "E"
       }
     ],
-    "explanation": "Profesionalisme ASN menuntut ketangguhan mengelola prioritas, komunikasi proaktif dengan pimpinan, dan menjaga akurasi hasil kerja di bawah tekanan.",
-    "quickTip": "Profesionalisme = prioritas jelas + komunikasi transparan + kualitas tetap terjaga.",
-    "reference": "Kisi-kisi TKP Profesionalisme PermenPAN-RB CPNS 2026",
+    "explanation": "Penyusun jadwal perlu memastikan kedua lokasi terisi dan semua pihak memakai revisi yang sama. Perbaikan pada salinan pribadi saja tidak mengubah penugasan di lapangan.",
+    "quickTip": "Tuntaskan dampak kesalahan sampai penerima memperoleh revisi.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -22055,43 +22055,43 @@
     "category": "TKP",
     "subTopic": "Profesionalisme",
     "difficulty": "HOTS",
-    "stem": "Menjelang batas akhir pelaporan kinerja triwulan di Kantor Pelayanan Perbendaharaan Negara, Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat esok pagi. Sementara laporan utama Anda masih tersisa 30%. Langkah terbaik Anda adalah...",
+    "stem": "Anda memimpin pemeriksaan mutu dokumen. Sehari sebelum tenggat, anggota tim menemukan pola kesalahan pada satu kelompok berkas yang sebelumnya dinyatakan selesai. Anda dapat membagi ulang tugas dan menyerahkan hasil secara bertahap. Apa keputusan Anda?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Menyelesaikan bahan paparan rapat terlebih dahulu karena waktunya paling dekat, lalu lembur menuntaskan laporan utama.",
+        "text": "Menahan kelompok bermasalah untuk diperiksa ulang sendiri dan menyerahkan hasil lain dengan catatan penundaan.",
         "score": 4,
-        "rationale": "Bertanggung jawab namun kurang koordinasi ekspektasi dengan atasan.",
+        "rationale": "Mutu dijaga, tetapi kapasitas tim belum digunakan untuk mempercepat koreksi.",
         "key": "A"
       },
       {
-        "text": "Meminta bantuan rekan kerja mengerjakan salah satu tugas agar keduanya selesai tepat waktu.",
+        "text": "Melaporkan temuan kepada atasan dan menunggu arahan tentang pembagian ulang pekerjaan.",
         "score": 3,
-        "rationale": "Berinisiatif delegasi, tapi belum memastikan beban kerja rekan dan izin atasan.",
+        "rationale": "Pelaporan tepat, tetapi kewenangan untuk segera bertindak belum dimanfaatkan.",
         "key": "B"
       },
       {
-        "text": "Mengerjakan keduanya secara tergesa-gesa meski data belum diverifikasi lengkap.",
+        "text": "Menyerahkan seluruh kelompok dengan status selesai untuk mempertahankan capaian tenggat.",
         "score": 1,
-        "rationale": "Mengorbankan akurasi dan integritas data.",
+        "rationale": "Status selesai mengabaikan bukti bahwa sebagian hasil masih diragukan.",
         "key": "C"
       },
       {
-        "text": "Menyusun skala prioritas dan jadwal kerja terukur, mengomunikasikan estimasi waktu kepada atasan, lalu menuntaskan keduanya dengan kualitas terjaga.",
+        "text": "Memetakan berkas terdampak, membagi tugas koreksi, dan menyerahkan hasil yang sudah teruji.",
         "score": 5,
-        "rationale": "Menunjukkan manajemen waktu, komunikasi profesional, dan komitmen target.",
+        "rationale": "Risiko ditangani secara terarah dengan tetap menjaga kemajuan dan keterbukaan.",
         "key": "D"
       },
       {
-        "text": "Menolak tugas mendadak tersebut karena sedang fokus menyelesaikan laporan triwulan.",
+        "text": "Memperbaiki contoh yang ditemukan dan menjadwalkan penelusuran pola setelah penyerahan akhir.",
         "score": 2,
-        "rationale": "Kurang fleksibel menghadapi dinamika prioritas organisasi.",
+        "rationale": "Kesalahan serupa masih mungkin terbawa ke hasil akhir.",
         "key": "E"
       }
     ],
-    "explanation": "Profesionalisme ASN menuntut ketangguhan mengelola prioritas, komunikasi proaktif dengan pimpinan, dan menjaga akurasi hasil kerja di bawah tekanan.",
-    "quickTip": "Profesionalisme = prioritas jelas + komunikasi transparan + kualitas tetap terjaga.",
-    "reference": "Kisi-kisi TKP Profesionalisme PermenPAN-RB CPNS 2026",
+    "explanation": "Temuan berpola perlu ditelusuri sampai cakupannya jelas. Penyerahan bertahap memungkinkan tim menjaga mutu tanpa menahan hasil yang sudah dapat dipertanggungjawabkan.",
+    "quickTip": "Bedakan bagian yang sudah teruji dari bagian yang masih perlu diperiksa.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -22100,43 +22100,43 @@
     "category": "TKP",
     "subTopic": "Profesionalisme",
     "difficulty": "HOTS",
-    "stem": "Menjelang batas akhir pelaporan kinerja triwulan di Mal Pelayanan Publik (MPP), Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat esok pagi. Sementara laporan utama Anda masih tersisa 30%. Langkah terbaik Anda adalah...",
+    "stem": "Laporan triwulan harus dikirim sore ini. Anda menemukan dua cabang menghitung kunjungan ulang dengan cara berbeda. Pimpinan mengizinkan laporan sementara asalkan keterbatasannya jelas. Apa yang Anda lakukan?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Meminta bantuan rekan kerja mengerjakan salah satu tugas agar keduanya selesai tepat waktu.",
+        "text": "Menyerahkan bagian yang sudah terverifikasi dan mencatat dua cabang sebagai data tertunda.",
         "score": 3,
-        "rationale": "Berinisiatif delegasi, tapi belum memastikan beban kerja rekan dan izin atasan.",
+        "rationale": "Bagian yang sah tetap tersedia, tetapi pembaca kehilangan informasi sementara yang berguna.",
         "key": "A"
       },
       {
-        "text": "Menyusun skala prioritas dan jadwal kerja terukur, mengomunikasikan estimasi waktu kepada atasan, lalu menuntaskan keduanya dengan kualitas terjaga.",
+        "text": "Meminta hitung ulang dengan acuan seragam dan menandai angka sementara saat tenggat.",
         "score": 5,
-        "rationale": "Menunjukkan manajemen waktu, komunikasi profesional, dan komitmen target.",
+        "rationale": "Ada upaya memperbaiki sumber selisih sekaligus menjaga ketepatan waktu.",
         "key": "B"
       },
       {
-        "text": "Menyelesaikan bahan paparan rapat terlebih dahulu karena waktunya paling dekat, lalu lembur menuntaskan laporan utama.",
+        "text": "Menyajikan angka kedua cabang secara terpisah dengan catatan definisi dan jadwal revisi.",
         "score": 4,
-        "rationale": "Bertanggung jawab namun kurang koordinasi ekspektasi dengan atasan.",
+        "rationale": "Penyajian transparan, tetapi kesempatan menyelaraskan angka hari ini belum dimanfaatkan.",
         "key": "C"
       },
       {
-        "text": "Menolak tugas mendadak tersebut karena sedang fokus menyelesaikan laporan triwulan.",
+        "text": "Menunggu kedua cabang menyepakati definisi sendiri sebelum mengirim seluruh laporan.",
         "score": 2,
-        "rationale": "Kurang fleksibel menghadapi dinamika prioritas organisasi.",
+        "rationale": "Koordinasi diserahkan ke cabang tanpa arahan atau kepastian memenuhi tenggat.",
         "key": "D"
       },
       {
-        "text": "Mengerjakan keduanya secara tergesa-gesa meski data belum diverifikasi lengkap.",
+        "text": "Menggabungkan angka apa adanya dan memberi judul total kunjungan unik.",
         "score": 1,
-        "rationale": "Mengorbankan akurasi dan integritas data.",
+        "rationale": "Label unik menyesatkan jika sebagian kunjungan ulang ikut terhitung.",
         "key": "E"
       }
     ],
-    "explanation": "Profesionalisme ASN menuntut ketangguhan mengelola prioritas, komunikasi proaktif dengan pimpinan, dan menjaga akurasi hasil kerja di bawah tekanan.",
-    "quickTip": "Profesionalisme = prioritas jelas + komunikasi transparan + kualitas tetap terjaga.",
-    "reference": "Kisi-kisi TKP Profesionalisme PermenPAN-RB CPNS 2026",
+    "explanation": "Angka hanya layak dijumlahkan bila definisinya sebanding. Upayakan penyelarasan sejak awal dan jelaskan status setiap angka yang masih sementara.",
+    "quickTip": "Jaga kesamaan definisi, keterlacakan revisi, dan tenggat.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -22910,43 +22910,43 @@
     "category": "TKP",
     "subTopic": "Profesionalisme",
     "difficulty": "MEDIUM",
-    "stem": "Menjelang batas akhir pelaporan kinerja triwulan di Dinas Kependudukan dan Pencatatan Sipil, Anda menerima tugas mendadak dari atasan untuk menyiapkan bahan paparan rapat esok pagi. Sementara laporan utama Anda masih tersisa 30%. Langkah terbaik Anda adalah...",
+    "stem": "Anda akan cuti mulai besok. Dua permohonan yang Anda tangani menunggu jawaban unit lain dan harus ditindaklanjuti selama cuti. Koordinator telah menunjuk pengganti. Apa persiapan Anda?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Menyusun skala prioritas dan jadwal kerja terukur, mengomunikasikan estimasi waktu kepada atasan, lalu menuntaskan keduanya dengan kualitas terjaga.",
+        "text": "Mengecek akses berkas, tenggat, dan langkah lanjut bersama pengganti.",
         "score": 5,
-        "rationale": "Menunjukkan manajemen waktu, komunikasi profesional, dan komitmen target.",
+        "rationale": "Pengganti mengetahui prioritas dan dapat langsung bertindak melalui akses resminya.",
         "key": "A"
       },
       {
-        "text": "Menolak tugas mendadak tersebut karena sedang fokus menyelesaikan laporan triwulan.",
+        "text": "Menawarkan diri menjawab pertanyaan pengganti lewat telepon selama cuti.",
         "score": 2,
-        "rationale": "Kurang fleksibel menghadapi dinamika prioritas organisasi.",
+        "rationale": "Pengganti harus mencari informasi saat masalah muncul dan bergantung pada Anda.",
         "key": "B"
       },
       {
-        "text": "Meminta bantuan rekan kerja mengerjakan salah satu tugas agar keduanya selesai tepat waktu.",
+        "text": "Memperbarui status kedua permohonan pada daftar pekerjaan rutin.",
         "score": 3,
-        "rationale": "Berinisiatif delegasi, tapi belum memastikan beban kerja rekan dan izin atasan.",
+        "rationale": "Catatan mutakhir tersedia tanpa arahan khusus untuk tenggat yang dekat.",
         "key": "C"
       },
       {
-        "text": "Menyelesaikan bahan paparan rapat terlebih dahulu karena waktunya paling dekat, lalu lembur menuntaskan laporan utama.",
+        "text": "Mengirim ringkasan status dan jadwal tindak lanjut melalui ruang kerja tim.",
         "score": 4,
-        "rationale": "Bertanggung jawab namun kurang koordinasi ekspektasi dengan atasan.",
+        "rationale": "Panduan tertulis bermanfaat, tetapi kesiapan pengganti belum dipastikan.",
         "key": "D"
       },
       {
-        "text": "Mengerjakan keduanya secara tergesa-gesa meski data belum diverifikasi lengkap.",
+        "text": "Memindahkan pengingat tindak lanjut ke hari pertama setelah cuti.",
         "score": 1,
-        "rationale": "Mengorbankan akurasi dan integritas data.",
+        "rationale": "Tenggat yang jatuh selama cuti akan terlewat.",
         "key": "E"
       }
     ],
-    "explanation": "Profesionalisme ASN menuntut ketangguhan mengelola prioritas, komunikasi proaktif dengan pimpinan, dan menjaga akurasi hasil kerja di bawah tekanan.",
-    "quickTip": "Profesionalisme = prioritas jelas + komunikasi transparan + kualitas tetap terjaga.",
-    "reference": "Kisi-kisi TKP Profesionalisme PermenPAN-RB CPNS 2026",
+    "explanation": "Serah terima yang efektif membuat pengganti dapat bertindak tanpa menunggu pemilik pekerjaan kembali. Pastikan informasi, akses, dan tanggung jawabnya jelas.",
+    "quickTip": "Uji kesiapan pengganti dengan menelusuri satu berkas bersama.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -25205,43 +25205,43 @@
     "category": "TKP",
     "subTopic": "Anti-Radikalisme",
     "difficulty": "HOTS",
-    "stem": "Di grup obrolan tidak resmi pegawai Kantor Wilayah Imigrasi, seorang rekan baru mulai sering membagikan artikel yang merendahkan ideologi Pancasila dan mengajak menolak upacara bendera. Respons paling tepat dari Anda adalah...",
+    "stem": "Seusai diskusi kebangsaan, beredar potongan rekaman yang disertai seruan memusuhi kelompok tertentu. Anda memegang rekaman lengkap yang menunjukkan bahwa pembicara justru menolak seruan itu. Sebagai pengelola komunikasi acara, apa langkah Anda?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Keluar dari grup obrolan tersebut agar tidak terlibat dalam perdebatan sensitif.",
+        "text": "Menunda klarifikasi sampai rapat evaluasi rutin untuk menghimpun semua reaksi.",
         "score": 2,
-        "rationale": "Pasif dan membiarkan paham radikal menyebar di lingkungan kerja.",
+        "rationale": "Penundaan memberi waktu bagi tafsir keliru untuk menyebar.",
         "key": "A"
       },
       {
-        "text": "Menghubungi rekan tersebut secara pribadi untuk menanyakan maksud unggahannya dan menyarankan agar tidak dibagikan di grup kantor.",
+        "text": "Meminta pengunggah mengoreksi keterangan dengan menunjukkan bagian rekaman yang relevan.",
         "score": 3,
-        "rationale": "Preventif secara personal tetapi berisiko tidak terpantau oleh pimpinan.",
+        "rationale": "Koreksi ditujukan pada sumber, namun penerima sebelumnya belum mendapat penjelasan.",
         "key": "B"
       },
       {
-        "text": "Membiarkan saja karena setiap orang bebas membaca dan membagikan opini di luar jam dinas.",
+        "text": "Mengunggah ulang potongan beserta seruannya untuk meminta peserta menilai sendiri maksud pembicara.",
         "score": 1,
-        "rationale": "Abai terhadap ancaman radikalisme di tubuh ASN.",
+        "rationale": "Pesan permusuhan kembali tersebar meski konteks lengkap sudah tersedia.",
         "key": "C"
       },
       {
-        "text": "Mengingatkan secara santun dan tegas bahwa ASN terikat sumpah setia pada Pancasila dan UUD 1945, lalu melaporkan indikasi paparan tersebut kepada pimpinan/unit pembinaan SDM.",
+        "text": "Menyimpan bukti, melapor ke moderator, dan mengklarifikasi konteks tanpa mengutip seruan.",
         "score": 5,
-        "rationale": "Tegas menegakkan ideologi negara, tetap santun, dan menempuh jalur pembinaan resmi.",
+        "rationale": "Konteks dipulihkan, penyebaran dibatasi dan ada tindak lanjut terhadap seruan.",
         "key": "D"
       },
       {
-        "text": "Menyampaikan pesan penyeimbang di grup tentang komitmen kebangsaan ASN tanpa menyebut nama rekan tersebut.",
+        "text": "Menerbitkan kutipan utuh yang relevan melalui kanal resmi dan membuka ruang pertanyaan.",
         "score": 4,
-        "rationale": "Berani meluruskan narasi, namun belum memastikan adanya tindak lanjut pembinaan.",
+        "rationale": "Koreksi menjangkau peserta, tetapi seruan yang beredar belum diteruskan kepada moderator.",
         "key": "E"
       }
     ],
-    "explanation": "ASN wajib menjadi garda terdepan penjaga Pancasila dan NKRI. Indikasi paparan paham radikal di lingkungan kerja harus disikapi tegas, edukatif, dan dilaporkan lewat jalur pembinaan resmi.",
-    "quickTip": "Anti-Radikalisme = tegas menolak paham ekstrem + edukasi/tabayyun santun + lapor jalur pembinaan resmi.",
-    "reference": "Kisi-kisi TKP Anti-Radikalisme PermenPAN-RB CPNS 2026",
+    "explanation": "Klarifikasi perlu menjangkau penerima informasi keliru tanpa memperluas jangkauan ajakan permusuhan. Moderator juga membutuhkan bukti untuk menangani unggahan awal.",
+    "quickTip": "Koreksi konteks dan hindari memperkuat pesan yang merugikan.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -25340,43 +25340,43 @@
     "category": "TKP",
     "subTopic": "Anti-Radikalisme",
     "difficulty": "MEDIUM",
-    "stem": "Di grup obrolan tidak resmi pegawai Mal Pelayanan Publik (MPP), seorang rekan baru mulai sering membagikan artikel yang merendahkan ideologi Pancasila dan mengajak menolak upacara bendera. Respons paling tepat dari Anda adalah...",
+    "stem": "Di ruang percakapan relawan, seseorang mengunggah ajakan mengusir peserta kegiatan karena keyakinannya. Anda moderator dan memiliki prosedur penanganan ajakan permusuhan. Bagaimana Anda merespons?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Mengingatkan secara santun dan tegas bahwa ASN terikat sumpah setia pada Pancasila dan UUD 1945, lalu melaporkan indikasi paparan tersebut kepada pimpinan/unit pembinaan SDM.",
+        "text": "Menyimpan bukti, membatasi sebaran, dan melapor sesuai prosedur.",
         "score": 5,
-        "rationale": "Tegas menegakkan ideologi negara, tetap santun, dan menempuh jalur pembinaan resmi.",
+        "rationale": "Penanganan membatasi dampak sekaligus memungkinkan tindak lanjut berbasis bukti.",
         "key": "A"
       },
       {
-        "text": "Membiarkan saja karena setiap orang bebas membaca dan membagikan opini di luar jam dinas.",
+        "text": "Mengadakan jajak pendapat untuk menentukan kelompok mana yang boleh mengikuti kegiatan.",
         "score": 1,
-        "rationale": "Abai terhadap ancaman radikalisme di tubuh ASN.",
+        "rationale": "Hak berpartisipasi justru digantungkan pada suara mayoritas.",
         "key": "B"
       },
       {
-        "text": "Keluar dari grup obrolan tersebut agar tidak terlibat dalam perdebatan sensitif.",
+        "text": "Meminta anggota lain menyampaikan keberatan sebelum memutuskan tindakan.",
         "score": 2,
-        "rationale": "Pasif dan membiarkan paham radikal menyebar di lingkungan kerja.",
+        "rationale": "Tindakan moderator tertunda meski isi ajakan sudah jelas.",
         "key": "C"
       },
       {
-        "text": "Menyampaikan pesan penyeimbang di grup tentang komitmen kebangsaan ASN tanpa menyebut nama rekan tersebut.",
+        "text": "Menyembunyikan pesan dan mengingatkan anggota tentang aturan partisipasi setara.",
         "score": 4,
-        "rationale": "Berani meluruskan narasi, namun belum memastikan adanya tindak lanjut pembinaan.",
+        "rationale": "Penyebaran terhenti, tetapi insiden belum ditindaklanjuti melalui prosedur laporan.",
         "key": "D"
       },
       {
-        "text": "Menghubungi rekan tersebut secara pribadi untuk menanyakan maksud unggahannya dan menyarankan agar tidak dibagikan di grup kantor.",
+        "text": "Menghubungi pengirim secara pribadi agar ia menarik unggahan tersebut.",
         "score": 3,
-        "rationale": "Preventif secara personal tetapi berisiko tidak terpantau oleh pimpinan.",
+        "rationale": "Dialog membuka peluang koreksi, tetapi pesan tetap terlihat selama menunggu.",
         "key": "E"
       }
     ],
-    "explanation": "ASN wajib menjadi garda terdepan penjaga Pancasila dan NKRI. Indikasi paparan paham radikal di lingkungan kerja harus disikapi tegas, edukatif, dan dilaporkan lewat jalur pembinaan resmi.",
-    "quickTip": "Anti-Radikalisme = tegas menolak paham ekstrem + edukasi/tabayyun santun + lapor jalur pembinaan resmi.",
-    "reference": "Kisi-kisi TKP Anti-Radikalisme PermenPAN-RB CPNS 2026",
+    "explanation": "Moderator dapat menindak ajakan permusuhan berdasarkan isi pesan tanpa memberi label pada kelompok tertentu. Bukti perlu dijaga seperlunya melalui saluran penanganan yang tersedia.",
+    "quickTip": "Fokus pada tindakan konkret dan batasi penyebaran pesan.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {
@@ -25835,43 +25835,43 @@
     "category": "TKP",
     "subTopic": "Anti-Radikalisme",
     "difficulty": "HOTS",
-    "stem": "Di grup obrolan tidak resmi pegawai Unit Layanan Terpadu Kementerian, seorang rekan baru mulai sering membagikan artikel yang merendahkan ideologi Pancasila dan mengajak menolak upacara bendera. Respons paling tepat dari Anda adalah...",
+    "stem": "Peserta pelatihan melaporkan bahwa ia ditekan untuk mengikuti pertemuan tertutup yang mengajak anggotanya menggunakan kekerasan. Ia takut identitasnya tersebar dan tidak ada ancaman langsung di lokasi. Sebagai pendamping dengan jalur pelaporan khusus, apa respons Anda?",
     "imageUrl": null,
     "options": [
       {
-        "text": "Mengingatkan secara santun dan tegas bahwa ASN terikat sumpah setia pada Pancasila dan UUD 1945, lalu melaporkan indikasi paparan tersebut kepada pimpinan/unit pembinaan SDM.",
+        "text": "Mendengarkan secara privat, menjelaskan batas kerahasiaan, dan mendampingi pelaporan.",
         "score": 5,
-        "rationale": "Tegas menegakkan ideologi negara, tetap santun, dan menempuh jalur pembinaan resmi.",
+        "rationale": "Peserta memperoleh dukungan dan informasi sensitif hanya diteruskan sesuai kebutuhan.",
         "key": "A"
       },
       {
-        "text": "Keluar dari grup obrolan tersebut agar tidak terlibat dalam perdebatan sensitif.",
+        "text": "Menunggu laporan serupa dari peserta lain sebelum menghubungi petugas.",
         "score": 2,
-        "rationale": "Pasif dan membiarkan paham radikal menyebar di lingkungan kerja.",
+        "rationale": "Penundaan membuat kekhawatiran yang sudah disampaikan belum tertangani.",
         "key": "B"
       },
       {
-        "text": "Menghubungi rekan tersebut secara pribadi untuk menanyakan maksud unggahannya dan menyarankan agar tidak dibagikan di grup kantor.",
+        "text": "Memberikan informasi kanal laporan resmi dan menawarkan waktu konsultasi lanjutan.",
         "score": 3,
-        "rationale": "Preventif secara personal tetapi berisiko tidak terpantau oleh pimpinan.",
+        "rationale": "Akses bantuan tersedia, namun peserta masih harus mengambil langkah pertama sendirian.",
         "key": "C"
       },
       {
-        "text": "Membiarkan saja karena setiap orang bebas membaca dan membagikan opini di luar jam dinas.",
+        "text": "Meminta peserta menceritakan pengalaman itu di forum kelas agar saksi lain muncul.",
         "score": 1,
-        "rationale": "Abai terhadap ancaman radikalisme di tubuh ASN.",
+        "rationale": "Pengungkapan terbuka mengabaikan kekhawatiran peserta tentang identitasnya.",
         "key": "D"
       },
       {
-        "text": "Menyampaikan pesan penyeimbang di grup tentang komitmen kebangsaan ASN tanpa menyebut nama rekan tersebut.",
+        "text": "Mengantar peserta ke petugas yang ditunjuk dan menyediakan ruang tunggu yang tenang.",
         "score": 4,
-        "rationale": "Berani meluruskan narasi, namun belum memastikan adanya tindak lanjut pembinaan.",
+        "rationale": "Rujukan tepat, tetapi peserta belum memahami bagaimana keterangannya akan ditangani.",
         "key": "E"
       }
     ],
-    "explanation": "ASN wajib menjadi garda terdepan penjaga Pancasila dan NKRI. Indikasi paparan paham radikal di lingkungan kerja harus disikapi tegas, edukatif, dan dilaporkan lewat jalur pembinaan resmi.",
-    "quickTip": "Anti-Radikalisme = tegas menolak paham ekstrem + edukasi/tabayyun santun + lapor jalur pembinaan resmi.",
-    "reference": "Kisi-kisi TKP Anti-Radikalisme PermenPAN-RB CPNS 2026",
+    "explanation": "Laporan mengenai tekanan untuk mendukung kekerasan perlu ditangani oleh petugas yang berwenang. Jelaskan siapa yang perlu mengetahui informasi agar peserta memahami prosesnya.",
+    "quickTip": "Pilih pendampingan privat dengan rujukan yang jelas.",
+    "reference": null,
     "status": "PUBLISHED"
   },
   {

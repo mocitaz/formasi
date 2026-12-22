@@ -21,15 +21,10 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
-import type { VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num, relatif } from "@/lib/format";
-import type { OrderTotals } from "@/lib/tryout/orders";
-import type { AttemptRecord, ManagedUser, SandboxOrder } from "@/lib/tryout/runtime";
-import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
-import { CATEGORIES, ORDER_LABEL } from "./labels";
-import { describePackage } from "./Packages";
+import type { OverviewData } from "@/lib/admin/overview";
+import { ORDER_LABEL } from "./labels";
 import type { QuestionFilter } from "./QuestionList";
-import type { QuestionReport } from "./Reports";
 import type { TabId } from "./tabs";
 
 function fmtShortDay(iso: string) {
@@ -58,34 +53,14 @@ const HATCH_ACTIVE_STYLE = {
 
 export function Overview({
   isAdmin,
-  questions,
-  packages,
-  reports,
-  reviewCount,
-  returnedCount,
-  flagCount,
-  users,
-  orders,
-  totals,
-  attempts,
-  analytics,
+  summary,
   go,
   showQuestions,
   onImport,
   onNewQuestion,
 }: {
   isAdmin: boolean;
-  questions: BankQuestion[];
-  packages: TryoutPackage[];
-  reports: QuestionReport[];
-  reviewCount: number;
-  returnedCount: number;
-  flagCount: number;
-  users: ManagedUser[];
-  orders: SandboxOrder[];
-  totals: OrderTotals | null;
-  attempts: AttemptRecord[];
-  analytics: VisitorAnalyticsSummary | null;
+  summary: OverviewData;
   go: (tab: TabId) => void;
   showQuestions: (f: Partial<QuestionFilter>) => void;
   onImport: () => void;
@@ -94,18 +69,9 @@ export function Overview({
   const [chartMetric, setChartMetric] = useState<"visitors" | "revenue">("visitors");
   const [selectedBarIdx, setSelectedBarIdx] = useState<number | null>(null);
 
-  const publishedCount = useMemo(() => questions.filter((q) => q.status === "PUBLISHED").length, [questions]);
-  const draftCount = useMemo(() => questions.filter((q) => q.status === "DRAFT").length, [questions]);
-  const publishedPackages = useMemo(() => packages.filter((p) => p.status === "PUBLISHED").length, [packages]);
-  const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
-  const openReports = useMemo(() => reports.filter((r) => !r.resolved).length, [reports]);
-  const brokenPackages = useMemo(
-    () => packages.filter((p) => p.status === "PUBLISHED" && describePackage(p, byId).problems.length > 0).length,
-    [packages, byId],
-  );
-
-  const regularUsers = useMemo(() => users.filter((u) => u.role === "USER"), [users]);
-  const paidUsers = useMemo(() => regularUsers.filter((u) => u.activeTier !== "FREE").length, [regularUsers]);
+  const { publishedCount, draftCount, publishedPackages, openReports, brokenPackages, categoryStats,
+    reviewCount, returnedCount, flagCount = 0, questionCount, packageCount, business } = summary;
+  const { regularUsers = 0, paidUsers = 0, orders = [], totals, attempts = [], analytics } = business ?? {};
 
   const todo = useMemo(
     () =>
@@ -170,18 +136,6 @@ export function Overview({
   const activeIdx = selectedBarIdx !== null && chartPoints[selectedBarIdx] ? selectedBarIdx : chartPoints.length - 1;
   const activePoint = chartPoints[activeIdx] ?? null;
 
-  // Editor category stats
-  const categoryStats = useMemo(
-    () =>
-      CATEGORIES.map((c) => {
-        const items = questions.filter((q) => q.category === c);
-        const pub = items.filter((q) => q.status === "PUBLISHED").length;
-        const draft = items.length - pub;
-        const pct = items.length > 0 ? Math.round((pub / items.length) * 100) : 0;
-        return { category: c, total: items.length, pub, draft, pct };
-      }),
-    [questions],
-  );
   const maxCatTotal = useMemo(() => Math.max(1, ...categoryStats.map((c) => c.total)), [categoryStats]);
 
   const kpiCards: {
@@ -205,7 +159,7 @@ export function Overview({
         },
         {
           label: "Peserta Terdaftar",
-          value: num(regularUsers.length),
+          value: num(regularUsers),
           badge: `${num(paidUsers)} akun berbayar`,
           badgeTone: "emerald",
           icon: Users,
@@ -222,7 +176,7 @@ export function Overview({
         {
           label: "Bank Soal Tayang",
           value: num(publishedCount),
-          badge: `dari ${num(questions.length)} soal`,
+          badge: `dari ${num(questionCount)} soal`,
           badgeTone: "neutral",
           icon: BookOpen,
           onClick: () => go("questions"),
@@ -232,7 +186,7 @@ export function Overview({
         {
           label: "Bank Soal Tayang",
           value: num(publishedCount),
-          badge: `dari ${num(questions.length)} soal`,
+          badge: `dari ${num(questionCount)} soal`,
           badgeTone: "hero",
           icon: BookOpen,
           hero: true,
@@ -249,14 +203,14 @@ export function Overview({
         {
           label: "Paket Tryout Aktif",
           value: num(publishedPackages),
-          badge: `dari ${num(packages.length)} paket`,
+          badge: `dari ${num(packageCount)} paket`,
           badgeTone: "neutral",
           icon: Layers,
           onClick: () => go("packages"),
         },
         {
           label: "Laporan Selesai",
-          value: num(reports.length - openReports),
+          value: num(summary.completedReports),
           badge: openReports > 0 ? `${num(openReports)} masih terbuka` : "semua beres",
           badgeTone: openReports > 0 ? "crimson" : "emerald",
           icon: Flag,
@@ -562,6 +516,11 @@ export function Overview({
               </span>
             </div>
 
+            {summary.flagCount === undefined && (
+              <button className="mt-3 text-xs text-slate-600 underline" onClick={() => go("analysis")}>
+                Buka analisis soal untuk melihat hasil terbaru
+              </button>
+            )}
             {todo.length === 0 ? (
               <div className="mt-4 flex items-center gap-2.5 rounded-2xl bg-emerald-50/70 px-4 py-3.5 text-[13px] font-medium text-emerald-800">
                 <CircleCheck aria-hidden className="size-4.5 shrink-0 text-emerald-600" />

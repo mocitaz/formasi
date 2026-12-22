@@ -9,6 +9,7 @@ import { getDataset } from "@/lib/data";
 import { nf } from "@/lib/format";
 import { getPackageAccess } from "@/lib/tryout/access";
 import { findExamSession, findUserAttemptForPackage } from "@/lib/tryout/attempts";
+import { sessionQuestions } from "@/lib/tryout/question-versions";
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages, type BankQuestion, type TryoutPackage } from "@/lib/tryout/taxonomy";
 
@@ -258,14 +259,14 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
 
   // Aturan ketat: setiap paket tryout hanya dapat dikerjakan 1 kali untuk semua tipe akun
   if (existingAttempt) {
-    const isSkbPkg = pkg.examType === "SKB" || (existingAttempt.scoreSkb ?? 0) > 0;
+    const isSkbPkg = (existingAttempt.examType ?? pkg.examType) === "SKB" || (existingAttempt.scoreSkb ?? 0) > 0;
     const completedDate = new Date(existingAttempt.submittedAt).toLocaleDateString("id-ID", {
       day: "numeric",
       month: "long",
       year: "numeric",
       timeZone: "Asia/Jakarta",
     });
-    const maxTotal = isSkbPkg ? 500 : 550;
+    const maxTotal = Object.keys(existingAttempt.answers).length * 5 || (isSkbPkg ? 500 : 550);
     const displayTotal = isSkbPkg ? (existingAttempt.scoreSkb ?? existingAttempt.scoreTotal) : existingAttempt.scoreTotal;
     const totalPct = Math.min(100, Math.round((displayTotal / maxTotal) * 100));
 
@@ -425,7 +426,10 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
   }
 
   // ZERO-LEAK: halaman ini hanya mengirim komposisi soal. Isi soal dikirim /api/tryout/start setelah peserta menekan Mulai.
-  const ds = await getDataset();
+  const [ds, outlineQuestions] = await Promise.all([
+    getDataset(),
+    session?.questionSetId && !session.submittedAt ? sessionQuestions(session) : pkgQuestions,
+  ]);
   const { questionIds: _questionIds, ...pkgInfo } = pkg;
   void _questionIds;
   const instansiOptions = ds.instansi.map((i) => ({
@@ -437,10 +441,11 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
   return (
     <CatExamRoom
       pkg={pkgInfo}
-      outline={pkgQuestions.map((q) => ({ category: q.category, subTopic: q.subTopic }))}
+      outline={outlineQuestions.map((q) => ({ category: q.category, subTopic: q.subTopic }))}
       activeSession={
         session && !session.submittedAt
           ? {
+              answeredCount: Object.values(session.draft?.answers ?? {}).filter(a => a.selected).length,
               mode: session.mode,
               remainingSec: Math.max(
                 0,

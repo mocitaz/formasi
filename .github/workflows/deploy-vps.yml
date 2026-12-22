@@ -11,69 +11,37 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: uji
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/uji
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 10
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec next typegen
-      - run: pnpm lint
-      - run: pnpm db:push --force
-        env:
-          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
-      - run: pnpm test
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
 
   deploy:
     needs: check
+    if: github.ref == 'refs/heads/main' && needs.check.outputs.sha == github.sha
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts
       - name: Deploy ke VPS via SSH
         env:
+          RELEASE_SHA: ${{ needs.check.outputs.sha }}
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
-          if [ -z "$VPS_SSH_KEY" ]; then
-            echo "VPS_SSH_KEY kosong, deploy dilewati."
-            exit 0
-          fi
+          set -euo pipefail
+          [[ "$RELEASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          test -n "$VPS_HOST" && test -n "$VPS_USER" && test -n "$VPS_SSH_KEY" || {
+            echo "::error::Konfigurasi SSH VPS belum lengkap."
+            exit 1
+          }
           mkdir -p ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "${VPS_USER}@${VPS_HOST}" '
-            set -e
-            export PATH="$HOME/.local/bin:$PATH"
-            cd "$HOME/formasi"
-            git pull --ff-only origin main
-            pnpm install --frozen-lockfile
-            # Sinkronisasi skema & bank soal PostgreSQL otomatis jika DATABASE_URL aktif di .env.local
-            if [ -f .env.local ] && grep -qE "^DATABASE_URL=postgres" .env.local; then
-              set -a && . ./.env.local && set +a
-              # Hanya menambah kolom/tabel. Berhenti di sini bila skema tertinggal, sebelum situs tersentuh
-              pnpm db:ensure
-              pnpm db:seed || echo "⚠️ db:seed gagal, lanjut deploy"
-            fi
-            pnpm sync -- --force || echo "⚠️ Sync saat deploy gagal, lanjut pakai data terakhir"
-            bash scripts/deploy-build.sh
-            echo "Deploy VPS berhasil!"
-          '
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes "${VPS_USER}@${VPS_HOST}" \
+            "cd ~/formasi && bash -s -- $RELEASE_SHA" < scripts/deploy-build.sh

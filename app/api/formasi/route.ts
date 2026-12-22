@@ -42,7 +42,8 @@ const PADANAN_BY_SLUG = new Map<string, PadananItem>(
  */
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
-  const [ds, meta] = await Promise.all([getDataset(), getMeta()]);
+  const meta = await getMeta();
+  const ds = await getDataset(meta);
   const idsParam = sp.get("ids");
   let list = ds.list;
   if (idsParam) {

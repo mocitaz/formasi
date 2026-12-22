@@ -72,6 +72,8 @@ export async function POST(req: Request) {
       userEmail: user.email,
       voucherCode: parsed.data.voucherCode ?? null,
       userActiveTier: user.activeTier,
+      buyerId: user.id,
+      provider,
     });
 
     // Jika total 0 (voucher diskon 100%), langsung aktifkan tanpa perlu payment gateway
@@ -169,13 +171,13 @@ export async function PATCH(req: Request) {
   // Proteksi IDOR: hanya pemilik order atau ADMIN yang boleh mengubah order
   const target = await findOrderById(parsed.data.orderId);
   if (!target) return NextResponse.json({ error: "Order tidak ditemukan." }, { status: 404 });
-  const isOwner = target.userEmail.toLowerCase() === user.email.toLowerCase();
+  const isOwner = target.snapshot?.buyerId ? target.snapshot.buyerId === user.id : target.userEmail.toLowerCase() === user.email.toLowerCase();
   if (!isOwner && user.role !== "ADMIN") {
     return NextResponse.json({ error: "Kamu tidak berhak mengubah transaksi ini." }, { status: 403 });
   }
 
   // Proteksi produksi: self-mark PAID hanya diizinkan pada mode SANDBOX di luar production
-  if (parsed.data.status === "PAID" && !isSandboxSelfPayAllowed() && user.role !== "ADMIN") {
+  if (parsed.data.status === "PAID" && (!isSandboxSelfPayAllowed() || (target.snapshot && target.snapshot.provider !== "sandbox")) && user.role !== "ADMIN") {
     return NextResponse.json(
       { error: "Konfirmasi pembayaran produksi diproses otomatis melalui webhook gateway." },
       { status: 403 },

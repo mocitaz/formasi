@@ -272,10 +272,14 @@ export function RekomendasiPage({ version }: { version: string | null }) {
     setProfile((p) => ({ ...p, [k]: v }));
 
   useEffect(() => {
+    let active = true;
+    setData(null);
+    setErr(null);
     loadEngine(version).then(
-      ({ engine }) => setData(engine.data),
-      (e: Error) => setErr(e.message),
+      ({ engine }) => { if (active) setData(engine.data); },
+      (e: Error) => { if (active) setErr(e.message); },
     );
+    return () => { active = false; };
   }, [version]);
 
   useEffect(() => setLimit(20), [profile, tier]);
