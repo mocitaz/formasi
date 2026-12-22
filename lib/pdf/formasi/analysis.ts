@@ -1,5 +1,5 @@
 import type { Formasi } from "@/lib/types";
-import { num } from "@/lib/format";
+import { fmtRasio, num } from "@/lib/format";
 
 export type InstansiCompareStat = {
   pelamar: number | null;
@@ -68,7 +68,7 @@ export function computeRationalVerdict(
     if (st?.rasio !== null && st?.rasio !== undefined && minRasio !== null) {
       if (st.rasio === minRasio && new Set(validRasios).size > 1) {
         score += 32;
-        reasons.push(`rasio instansi paling longgar (${st.rasio.toFixed(1).replace(".", ",")}× di data BKN)`);
+        reasons.push(`rasio instansi paling longgar (${fmtRasio(st.rasio)} di data BKN)`);
       } else if (st.rasio > 0) {
         score += Math.round((minRasio / st.rasio) * 22);
       }

@@ -33,8 +33,17 @@ async function resolveCurrentUserEmail(): Promise<string | null> {
   return authPromise;
 }
 
+// Bertambah setiap kali peserta baru masuk, supaya cache akun lain (mis. di header) tahu harus bertanya ulang
+let authEpoch = 0;
+export const getAuthEpoch = () => authEpoch;
+export function subscribeAuth(onChange: () => void) {
+  window.addEventListener(EVENT, onChange);
+  return () => window.removeEventListener(EVENT, onChange);
+}
+
 /** Panggil saat login/logout agar cache shortlist segera sinkron. */
 export function invalidateShortlistAuth(nextEmail?: string | null) {
+  if (nextEmail === undefined) authEpoch++;
   cachedEmail = nextEmail === undefined ? undefined : nextEmail ? nextEmail.toLowerCase() : null;
   if (typeof window !== "undefined") {
     window.dispatchEvent(new Event(EVENT));
@@ -144,6 +153,43 @@ function simpan(email: string, next: string[]) {
   void sinkron(email, { paksa: true });
 }
 
+/* ------------------------ Aksi yang menunggu masuk ------------------------ */
+
+const TUNDA_KEY = "formasi:aksi-tertunda:v1";
+const TUNDA_MS = 30 * 60_000;
+type AksiTertunda = { aksi: "simpan" | "banding"; id: string; sejak: number };
+
+/** Ingat tombol yang ditekan sebelum masuk. Hanya berlaku di tab ini selama 30 menit. */
+export function tundaAksi(aksi: AksiTertunda["aksi"], id: string) {
+  try {
+    window.sessionStorage.setItem(TUNDA_KEY, JSON.stringify({ aksi, id, sejak: Date.now() } satisfies AksiTertunda));
+  } catch {
+    /* abaikan bila sessionStorage tidak tersedia */
+  }
+}
+
+/** Jalankan aksi yang tertunda satu kali. Hanya menambah, tidak pernah menghapus yang sudah tersimpan. */
+function lanjutkanAksi(email: string) {
+  let t: AksiTertunda | null = null;
+  try {
+    const raw = window.sessionStorage.getItem(TUNDA_KEY);
+    if (!raw) return;
+    window.sessionStorage.removeItem(TUNDA_KEY);
+    t = JSON.parse(raw) as AksiTertunda;
+  } catch {
+    return;
+  }
+  if (typeof t?.id !== "string" || !(Date.now() - t.sejak < TUNDA_MS)) return;
+  if (t.aksi === "simpan") {
+    const cur = readList(keyFor(SAVED_PREFIX, email));
+    if (!cur.includes(t.id)) simpan(email, [t.id, ...cur]);
+  } else if (t.aksi === "banding") {
+    const k = keyFor(COMPARE_PREFIX, email);
+    const cur = readList(k);
+    if (!cur.includes(t.id) && cur.length < MAX_COMPARE) writeList(k, [...cur, t.id]);
+  }
+}
+
 /** Perubahan pada formasi tersimpan sejak terakhir ditandai dibaca. */
 export function useRadar(email: string) {
   const key = email.toLowerCase();
@@ -174,6 +220,7 @@ export function useShortlist(overrideEmail?: string | null) {
         setReady(true);
         return;
       }
+      lanjutkanAksi(email);
       setSaved(readList(keyFor(SAVED_PREFIX, email)));
       setCompare(readList(keyFor(COMPARE_PREFIX, email)));
       setReady(true);
@@ -189,16 +236,20 @@ export function useShortlist(overrideEmail?: string | null) {
       setUserEmail(normalizedOverride);
       setAuthReady(true);
       sync(normalizedOverride);
-    } else {
-      resolveCurrentUserEmail().then((email) => {
+    }
+    const resolve = () => {
+      void resolveCurrentUserEmail().then((email) => {
         if (!active) return;
         setUserEmail(email);
         setAuthReady(true);
         sync(email);
       });
-    }
+    };
+    if (!normalizedOverride) resolve();
 
     const onChange = () => {
+      // Baru masuk tanpa pindah halaman: akun belum diketahui, tanyakan ulang ke server
+      if (!normalizedOverride && cachedEmail === undefined) return resolve();
       const email = normalizedOverride ?? cachedEmail ?? null;
       setUserEmail(email);
       sync(email);

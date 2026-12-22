@@ -7,13 +7,20 @@ import type { SearchIndexFile } from "./search-config";
 const INDEX_SCHEMA = 2;
 
 let engineVersion: string | null = null;
+let engineLoaded = false;
 let enginePromise: Promise<{ engine: Engine; lib: typeof import("./search-engine") }> | null = null;
+
+/** True bila index versi ini sudah ada di memori tab. */
+export function isEngineLoaded(version?: string | null): boolean {
+  return engineLoaded && engineVersion === (version || null);
+}
 
 /** Muat index pencarian (sekali per tab). MiniSearch & index baru diunduh saat dibutuhkan. */
 export function loadEngine(version?: string | null) {
   const key = version || null;
   if (!enginePromise || engineVersion !== key) {
     engineVersion = key;
+    engineLoaded = false;
     enginePromise = (async () => {
       const [lib, res] = await Promise.all([
         import("./search-engine"),
@@ -25,9 +32,14 @@ export function loadEngine(version?: string | null) {
       return { engine: lib.createEngine(data), lib };
     })();
     const pending = enginePromise;
-    pending.catch(() => {
-      if (enginePromise === pending) enginePromise = null;
-    });
+    pending.then(
+      () => {
+        if (enginePromise === pending) engineLoaded = true;
+      },
+      () => {
+        if (enginePromise === pending) enginePromise = null;
+      },
+    );
   }
   return enginePromise;
 }

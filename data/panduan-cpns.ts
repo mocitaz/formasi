@@ -123,7 +123,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "2. Jenis Sertifikat yang Umumnya Diakui",
         paragraphs: [
-          "Bila instansi tujuan Anda mewajibkan kemampuan bahasa Inggris, pastikan masa berlaku sertifikat (umumnya maksimal 2 tahun sejak tanggal tes) masih aktif saat pendaftaran SSCASN.",
+          "Bila instansi tujuanmu mewajibkan kemampuan bahasa Inggris, pastikan masa berlaku sertifikat (umumnya maksimal 2 tahun sejak tanggal tes) masih aktif saat pendaftaran SSCASN.",
         ],
         bullets: [
           "TOEFL ITP / PBT / iBT dari lembaga resmi ETS atau pusat bahasa perguruan tinggi terakreditasi",
@@ -134,7 +134,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "3. Cara Cepat Cek Syarat 23 Instansi 2026",
         paragraphs: [
-          "Di Portal CPNS, Anda tidak perlu membuka puluhan halaman PDF satu per satu. Buka halaman Informasi & Jadwal CPNS 2026, pilih instansi incaran Anda, dan langsung baca rangkuman syarat khusus (usia, akreditasi, TOEFL, dan tes SKB tambahan) plus unduh PDF aslinya.",
+          "Di Portal CPNS, kamu tidak perlu membuka puluhan halaman PDF satu per satu. Buka halaman Informasi & Jadwal CPNS 2026, pilih instansi incaranmu, dan langsung baca rangkuman syarat khusus (usia, akreditasi, TOEFL, dan tes SKB tambahan) plus unduh PDF aslinya.",
         ],
       },
     ],
@@ -184,7 +184,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
     updatedAt: "2026-12-13",
     keywords: ["perbedaan formasi umum dan cumlaude CPNS", "syarat formasi cumlaude CPNS 2026", "jalur kebutuhan khusus CPNS"],
     summary:
-      "Memilih jalur kebutuhan yang tepat sangat memengaruhi tingkat persaingan dan ambang batas kelulusan SKD Anda.",
+      "Memilih jalur kebutuhan yang tepat sangat memengaruhi tingkat persaingan dan ambang batas kelulusan SKD kamu.",
     sections: [
       {
         heading: "1. Formasi Umum vs Kebutuhan Khusus Cumlaude",
@@ -322,7 +322,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "2. Strategi Belajar SKB Berbasis PermenPANRB Jabatan Fungsional",
         paragraphs: [
-          "Kisi-kisi SKB CAT disusun langsung oleh instansi pembina jabatan fungsional. Mulailah dari memahami peraturan perundang-undangan inti rumpun jabatan Anda (mis. UU Keuangan Negara untuk Kemenkeu/BPK, UU Kesehatan 17/2023 untuk Kemenkes, atau SPBE & keamanan siber untuk Pranata Komputer).",
+          "Kisi-kisi SKB CAT disusun langsung oleh instansi pembina jabatan fungsional. Mulailah dari memahami peraturan perundang-undangan inti rumpun jabatan kamu (mis. UU Keuangan Negara untuk Kemenkeu/BPK, UU Kesehatan 17/2023 untuk Kemenkes, atau SPBE & keamanan siber untuk Pranata Komputer).",
         ],
       },
     ],
@@ -471,7 +471,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "3. Cara Filter Cepat Formasi SLTA Tanpa Syarat Tinggi Badan",
         paragraphs: [
-          "Di PortalCPNS, Anda dapat langsung menyaring jenjang SLTA di halaman Cari Formasi, lalu mengaktifkan filter bebas syarat tinggi badan atau bebas sertifikat khusus agar langsung menemukan formasi yang paling cocok dengan profil Anda.",
+          "Di PortalCPNS, kamu dapat langsung menyaring jenjang SLTA di halaman Cari Formasi, lalu mengaktifkan filter bebas syarat tinggi badan atau bebas sertifikat khusus agar langsung menemukan formasi yang paling cocok dengan profilmu.",
         ],
       },
     ],

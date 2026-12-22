@@ -34,7 +34,7 @@ export async function POST(req: Request) {
 
   // Akses bisa dicabut di tengah sesi, misalnya karena pesanannya dibatalkan
   if (!(await getPackageAccess(user))(pkg) && !(await hadExamAccess(user, session.startedAt))) {
-    return NextResponse.json({ error: "Paket ini tidak lagi termasuk dalam langganan Anda." }, { status: 403 });
+    return NextResponse.json({ error: "Paket ini tidak lagi termasuk dalam langgananmu." }, { status: 403 });
   }
 
   try {

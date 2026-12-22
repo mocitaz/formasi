@@ -52,7 +52,14 @@ case "$1" in
     if [[ "$SCENARIO" == smoke ]]; then exit 1; fi ;;
   *) exit 92 ;;
 esac`);
-  stub("timeout", 'shift; exec "$@"');
+  // Batas 10 menit dipercepat hanya untuk skenario macet, tetap memakai timeout asli milik sistem.
+  stub("timeout", `
+if [[ "$1" == -k ]]; then
+  shift 3
+  if [[ "$SCENARIO" == hang ]]; then exec /usr/bin/timeout -k 1 1 "$@"; fi
+  exec "$@"
+fi
+shift; exec "$@"`);
   stub("flock", '[[ "$SCENARIO" != busy ]]');
   stub("curl", 'test "$(cat .next/BUILD_ID)" = legacy');
   stub("pnpm", `
@@ -61,6 +68,11 @@ case "$1" in
   build)
     test "$(cat .data/participant)" = "riwayat asli"
     if [[ "$SCENARIO" == build ]]; then exit 1; fi
+    if [[ "$SCENARIO" == hang ]]; then
+      echo $$ > "$HOME/build.pid"
+      trap "" TERM
+      while true; do sleep 0.2; done
+    fi
     if [[ "$SCENARIO" == advanced ]]; then echo newer > "$HOME/origin"; fi
     mkdir .next
     echo "$FORMASI_RELEASE_ID" >.next/BUILD_ID ;;
@@ -101,6 +113,20 @@ it.each(["busy", "dirty", "schema", "invalid", "advanced", "build", "start", "sm
     if (scenario === "smoke") expect(read("events")).toContain("start " + target);
   },
 );
+
+it("menghentikan build yang macet, termasuk yang mengabaikan TERM, lalu menyalakan rilis lama", () => {
+  expect(script).toContain("timeout -k 30 600 pnpm build");
+  const res = deploy("hang");
+  expect(res.error).toBeUndefined();
+  expect(res.status).not.toBe(0);
+  expect(res.stderr).toContain("Versi sebelumnya dipertahankan");
+  expect(read(".git/revision")).toBe(old);
+  expect(read("node_modules/revision")).toBe(old);
+  expect(read(".next/BUILD_ID")).toBe("legacy");
+  expect(read(".data/participant")).toBe("riwayat asli");
+  expect(read("events")).toBe("stop legacy\nstart legacy");
+  expect(() => process.kill(Number(read("build.pid")), 0)).toThrow();
+}, 12000);
 
 const smokeModule = "../scripts/deploy-smoke.mjs";
 it.each(["stale", "empty", "login", "checkout", "restart", "ok"])(

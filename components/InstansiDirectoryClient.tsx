@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Info, LayoutGrid, List, Search, X } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { gajiRange, num } from "@/lib/format";
+import { angkaRasio, fmtRasio, gajiRange, num } from "@/lib/format";
 
 export type PeluangTier = "longgar" | "sedang" | "ketat" | "sangat-ketat";
 
@@ -43,11 +43,6 @@ const TIER_FILTER_OPTIONS: { value: "all" | PeluangTier; label: string; activeCl
   { value: "ketat", label: "Ketat", activeCls: "bg-[#D97706] text-white" },
   { value: "sangat-ketat", label: "Sangat Ketat", activeCls: "bg-[#DC2626] text-white" },
 ];
-
-function fmtRatio(ratio: number): string {
-  if (ratio >= 10) return `1:${num(Math.round(ratio))}`;
-  return `1:${ratio.toFixed(1).replace(".", ",")}`;
-}
 
 export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[] }) {
   const [q, setQ] = useState("");
@@ -316,7 +311,7 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
                       {r.ratio != null && <Info aria-hidden className="hidden size-2.5 shrink-0 text-slate-400 transition-colors group-hover/ras:text-ink sm:inline" />}
                     </p>
                     <p className={`mt-0.5 truncate text-[11.5px] font-extrabold tabular-nums sm:text-[12px] ${tm ? tm.accent : "text-ink"}`}>
-                      {r.ratio != null ? fmtRatio(r.ratio) : "—"}
+                      {r.ratio != null ? fmtRasio(r.ratio) : "—"}
                     </p>
                     {r.ratio != null && r.pelamar != null && (
                       <div
@@ -324,18 +319,18 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
                         className="pointer-events-none invisible absolute top-full right-0 z-50 mt-2.5 hidden w-[244px] -translate-y-1 rounded-xl border border-slate-200/95 bg-white p-3 text-left opacity-0 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.22)] transition-all duration-150 group-hover/ras:visible group-hover/ras:translate-y-0 group-hover/ras:opacity-100 sm:block"
                       >
                         <span aria-hidden className="absolute -top-1.5 right-5 size-2.5 rotate-45 border-l border-t border-slate-200/95 bg-white" />
-                        <p className="text-[11px] font-bold text-ink">Kenapa rasionya {fmtRatio(r.ratio)}?</p>
+                        <p className="text-[11px] font-bold text-ink">Kenapa rasionya {fmtRasio(r.ratio)}?</p>
                         <p className="mt-1 text-[11px] leading-snug text-slate-600 tabular-nums">
                           <strong className="font-semibold text-ink">{num(r.pelamar)} pelamar</strong> ÷{" "}
                           <strong className="font-semibold text-ink">{num(r.totalKuota)} kuota</strong> = rata-rata{" "}
                           <strong className="font-semibold text-ink">
-                            {r.ratio >= 10 ? num(Math.round(r.ratio)) : r.ratio.toFixed(1).replace(".", ",")} orang/kursi
+                            {angkaRasio(r.ratio)} orang/kursi
                           </strong>.
                         </p>
                         {r.submit != null && (
                           <p className="mt-1.5 border-t border-slate-100 pt-1.5 text-[11px] leading-snug text-slate-600 tabular-nums">
                             Rasio efektif dari yang sudah submit final:{" "}
-                            <strong className="font-semibold text-ink">{fmtRatio(r.submit / Math.max(1, r.totalKuota))}</strong>.
+                            <strong className="font-semibold text-ink">{fmtRasio(r.submit / Math.max(1, r.totalKuota))}</strong>.
                           </p>
                         )}
                       </div>
@@ -393,7 +388,7 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
                     {gajiRange(r.gajiMin, r.gajiMax) ?? "—"}
                   </span>
                   <span className={`hidden text-right text-[12.5px] font-extrabold tabular-nums lg:block ${tm ? tm.accent : "text-ink"}`}>
-                    {r.ratio != null ? fmtRatio(r.ratio) : "—"}
+                    {r.ratio != null ? fmtRasio(r.ratio) : "—"}
                   </span>
                   <span className="text-right">
                     <span className="block text-[16px] font-extrabold leading-none text-ink tabular-nums">{num(r.totalKuota)}</span>

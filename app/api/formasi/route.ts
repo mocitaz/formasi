@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import pelamarJson from "@/data/pelamar.json";
 import padananJson from "@/data/padanan.json";
 import { getDataset, getMeta } from "@/lib/data";
+import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { matchLokasi } from "@/lib/aggregate";
 import { instansiInfo } from "@/lib/normalize";
 
@@ -36,11 +37,20 @@ const PADANAN_BY_SLUG = new Map<string, PadananItem>(
   (padananJson.items as PadananItem[]).map((item) => [item.slug, item]),
 );
 
+const MAX_LIMIT = 250;
+
 /**
  * JSON publik read-only.
- * Query: ids (koma), jurusan, jabatan, instansi, lokasi (slug), pengadaan, jenis, limit (maks 5000), offset.
+ * Query: ids (koma), jurusan, jabatan, instansi, lokasi (slug), pengadaan, jenis, limit (maks 250), offset.
  */
 export async function GET(req: NextRequest) {
+  const rl = await checkRateLimitAsync(`formasi:${clientIp(req)}`, 300, 60);
+  if (!rl.allowed) {
+    return Response.json(
+      { error: "Terlalu banyak permintaan. Coba lagi dalam satu menit." },
+      { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "60", "Access-Control-Allow-Origin": "*" } },
+    );
+  }
   const sp = req.nextUrl.searchParams;
   const meta = await getMeta();
   const ds = await getDataset(meta);
@@ -66,7 +76,7 @@ export async function GET(req: NextRequest) {
   const jenis = sp.get("jenis");
   if (jenis) list = list.filter((f) => f.jenisFormasi === jenis);
 
-  const limit = Math.min(5000, Math.max(1, Number(sp.get("limit")) || 100));
+  const limit = Math.min(MAX_LIMIT, Math.max(1, Number(sp.get("limit")) || 100));
   const offset = Math.max(0, Number(sp.get("offset")) || 0);
   const sliced = list.slice(offset, offset + limit);
 

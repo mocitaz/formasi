@@ -1,6 +1,6 @@
 "use client";
 
-import type { ExamPackage, QuestionOutline, ActiveExamSession, InstansiChoice, ExamUser, StudyCheckPayload, ExamResult } from "@/components/exam/types";
+import type { ExamPackage, ExamQuota, QuestionOutline, ActiveExamSession, InstansiChoice, ExamUser, StudyCheckPayload, ExamResult } from "@/components/exam/types";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import type { SafeQuestion, JalurKebutuhan } from "@/lib/tryout/taxonomy";
 import type { ExamAnswers, ExamDraft, DraftState } from "@/lib/tryout/exam-draft";
@@ -34,12 +34,14 @@ export type { MistakeItem } from "@/components/exam/mistakes";
 
 export function CatExamRoom({
   pkg,
+  quota,
   outline,
   activeSession,
   instansiOptions,
   defaultUser,
 }: {
   pkg: ExamPackage;
+  quota: ExamQuota;
   outline: QuestionOutline[];
   activeSession: ActiveExamSession | null;
   instansiOptions: InstansiChoice[];
@@ -249,6 +251,7 @@ export function CatExamRoom({
     return (
       <ExamLobby
         pkg={pkg}
+        quota={quota}
         defaultUser={defaultUser}
         isSkb={isSkb}
         copyBlockedNotice={copyBlockedNotice}

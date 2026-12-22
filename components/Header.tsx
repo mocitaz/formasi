@@ -17,6 +17,13 @@ const BASE_NAV = [
   { href: "/paket", label: "Paket", match: ["/paket"] },
 ];
 
+/** Hanya di menu HP: di desktop jumlah tautan utama sudah pas. */
+const MOBILE_EXTRA = [
+  { href: "/tersimpan", label: "Formasi Tersimpan", match: ["/tersimpan"] },
+  { href: "/padanan", label: "Padanan Jurusan", match: ["/padanan"] },
+  { href: "/panduan", label: "Panduan CPNS", match: ["/panduan"] },
+];
+
 const DASHBOARD_NAV_ITEM = { href: "/dashboard", label: "Dashboard", match: ["/dashboard"] };
 
 export function Header() {
@@ -99,7 +106,7 @@ export function Header() {
       {open && (
         <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white px-4 pb-6 pt-3 shadow-lg animate-fade md:hidden">
           <nav aria-label="Menu mobile" className="flex flex-col gap-1">
-            {navItems.map((n) => {
+            {[...BASE_NAV, ...MOBILE_EXTRA].map((n) => {
               const active = isNavActive(n.match);
               return (
                 <Link
@@ -115,20 +122,11 @@ export function Header() {
               );
             })}
             <Link
-              href="/panduan"
-              onClick={() => setOpen(false)}
-              className={`flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-[14.5px] font-medium transition-colors ${
-                pathname.startsWith("/panduan") ? "bg-surface font-semibold text-ink" : "text-muted hover:bg-surface hover:text-ink"
-              }`}
-            >
-              Panduan CPNS
-            </Link>
-            <Link
-              href="/dashboard"
+              href={isLoggedIn ? "/dashboard" : "/masuk"}
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-ink px-4 text-sm font-medium text-white"
             >
-              Masuk / Dashboard Saya
+              {isLoggedIn ? "Dashboard Saya" : "Masuk"}
             </Link>
           </nav>
         </div>

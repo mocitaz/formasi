@@ -1,5 +1,7 @@
 import Link from "next/link";
-import type { ExamPackage, ExamUser, QuestionOutline, ActiveExamSession, InstansiChoice, ExamMode } from "@/components/exam/types";
+import { useState } from "react";
+import { StartExamDialog } from "@/components/exam/StartExamDialog";
+import type { ExamPackage, ExamQuota, ExamUser, QuestionOutline, ActiveExamSession, InstansiChoice, ExamMode } from "@/components/exam/types";
 import { type JalurKebutuhan, extendedDurationMinutes } from "@/lib/tryout/taxonomy";
 import { JALUR_META } from "@/components/exam/rules";
 import { ArrowLeft, RotateCcw, Play, Clock, CheckCircle2, AlertTriangle, Keyboard, ChevronDown } from "lucide-react";
@@ -9,6 +11,7 @@ import { ExamFooter } from "@/components/exam/ExamFooter";
 
 type Props = {
   pkg: ExamPackage;
+  quota: ExamQuota;
   defaultUser: ExamUser;
   isSkb: boolean;
   copyBlockedNotice: boolean;
@@ -30,7 +33,7 @@ type Props = {
 };
 
 export function ExamLobby({
-  pkg, defaultUser, isSkb, copyBlockedNotice, outline,
+  pkg, quota, defaultUser, isSkb, copyBlockedNotice, outline,
   activeSession, instansiOptions, mode, setMode, jalur,
   setJalur, netraExtra, setNetraExtra, userName, instansiSlug,
   setInstansiSlug, starting, startError, beginExam,
@@ -38,6 +41,12 @@ export function ExamLobby({
   const effectiveDuration = !isSkb && netraExtra ? extendedDurationMinutes(pkg.durationMinutes) : pkg.durationMinutes;
   const timeIsUp = activeSession !== null && activeSession.remainingSec <= 0;
   const startLabel = timeIsUp ? "Kumpulkan Jawaban" : activeSession ? "Lanjutkan Ujian" : "Mulai Simulasi CAT Sekarang";
+  const [confirming, setConfirming] = useState(false);
+  // Sesi yang sudah berjalan langsung dilanjutkan; ujian baru dikonfirmasi dulu karena kesempatannya hanya satu
+  const requestStart = () => {
+    if (activeSession) void beginExam();
+    else setConfirming(true);
+  };
   const maxScore = outline.length * 5;
   const avgSecPerQ = outline.length > 0 ? Math.round((effectiveDuration * 60) / outline.length) : 0;
   const jalurMeta = JALUR_META[jalur];
@@ -534,18 +543,25 @@ export function ExamLobby({
                   </span>
                 </div>
 
-                {/* Tombol Mulai Utama */}
+                {quota && !activeSession && (
+                  <div className="mt-2 flex items-center justify-between text-[12px]">
+                    <span className="text-muted">Jatah premium</span>
+                    <span className="font-semibold text-ink tabular-nums">Sisa {quota.left} dari {quota.total} {quota.type}</span>
+                  </div>
+                )}
+
+                {/* Tombol Mulai Utama (desktop); di HP dan tablet tombolnya menempel di bawah layar */}
                 <button
                   type="button"
-                  onClick={() => void beginExam()}
+                  onClick={requestStart}
                   disabled={starting}
-                  className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 text-[14px] font-semibold text-white shadow-[0_14px_28px_-12px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] active:scale-[0.99] disabled:opacity-60"
+                  className="mt-4 hidden h-12 w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 text-[14px] lg:inline-flex font-semibold text-white shadow-[0_14px_28px_-12px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] active:scale-[0.99] disabled:opacity-60"
                 >
                   <Play aria-hidden className="size-4 fill-current" />
                   <span>{starting ? "Menyiapkan soal…" : startLabel}</span>
                 </button>
                 <p className="mt-2.5 text-center text-[11.5px] text-muted">
-                  {activeSession ? "Waktu mengikuti jam mulai di server." : "Waktu langsung berjalan begitu tombol ditekan."}
+                  {activeSession ? "Waktu mengikuti jam mulai di server." : "Ada konfirmasi dulu sebelum waktu berjalan."}
                 </p>
                 {startError && (
                   <p role="alert" className="mt-2.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-center text-[12.5px] text-[#B91C1C]">
@@ -557,7 +573,43 @@ export function ExamLobby({
           </aside>
         </div>
       </div>
-      <ExamFooter />
+      <ExamFooter compactPadding />
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+        <div className="mx-auto max-w-[560px]">
+          {startError && !confirming && (
+            <p role="alert" className="mb-2 text-center text-[12.5px] text-[#B91C1C]">{startError}</p>
+          )}
+          <p className="mb-2 text-center text-[11.5px] text-muted tabular-nums">
+            {activeSession
+              ? `${activeSession.answeredCount} dari ${outline.length} soal terjawab`
+              : `1 kesempatan · ${effectiveDuration} menit${quota ? ` · Sisa ${quota.left} dari ${quota.total} ${quota.type}` : ""}`}
+          </p>
+          <button
+            type="button"
+            onClick={requestStart}
+            disabled={starting}
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-60"
+          >
+            <Play aria-hidden className="size-4 fill-current" />
+            <span>{starting ? "Menyiapkan soal…" : startLabel}</span>
+          </button>
+        </div>
+      </div>
+
+      {confirming && (
+        <StartExamDialog
+          title={pkg.title}
+          questionCount={outline.length}
+          minutes={effectiveDuration}
+          mode={mode}
+          quota={quota}
+          starting={starting}
+          error={startError}
+          onCancel={() => setConfirming(false)}
+          onConfirm={() => void beginExam()}
+        />
+      )}
     </div>
   );
 }

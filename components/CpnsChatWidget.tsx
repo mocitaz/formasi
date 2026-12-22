@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCompareDockVisible } from "./CompareDock";
 import { ArrowUp, ArrowUpRight, Check, Copy, Maximize2, Minimize2, RotateCcw, Square, X } from "lucide-react";
 
 type LinkCard = {
@@ -435,6 +436,36 @@ export function CpnsChatWidget() {
   const abortRef = useRef<AbortController | null>(null);
   const hydratedRef = useRef(false);
   const quickPrompts = getQuickPrompts(pathname);
+  const dockVisible = useCompareDockVisible();
+  const [tucked, setTucked] = useState(false);
+  const [freeCounts, setFreeCounts] = useState<{ skdFull: number; skb: number } | null>(null);
+
+  // Di HP, maskot mengecil saat menggulir ke bawah agar tidak menutupi kuota & tombol; kembali saat digulir ke atas
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setTucked(y > last && y > 160);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!promoOpen || freeCounts) return;
+    const controller = new AbortController();
+    fetch("/api/tryout/gratis", { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (typeof d?.skdFull === "number" && typeof d?.skb === "number") setFreeCounts(d);
+      })
+      .catch(() => {
+        /* tanpa jumlah pun promo tetap benar */
+      });
+    return () => controller.abort();
+  }, [promoOpen, freeCounts]);
 
   const dismissPromo = () => {
     setPromoOpen(false);
@@ -721,8 +752,12 @@ export function CpnsChatWidget() {
   const bottomOffsetCls = pathname?.startsWith("/dashboard")
     ? "bottom-[74px] lg:bottom-5"
     : pathname?.startsWith("/formasi/")
-      ? "bottom-[72px] sm:bottom-5"
-      : "bottom-4 sm:bottom-5";
+      ? dockVisible
+        ? "bottom-[140px] sm:bottom-5"
+        : "bottom-[72px] sm:bottom-5"
+      : dockVisible
+        ? "bottom-[76px] sm:bottom-5"
+        : "bottom-4 sm:bottom-5";
 
   return (
     <div className={`no-print fixed right-3 z-40 flex flex-col items-end sm:right-5 ${bottomOffsetCls}`}>
@@ -1032,7 +1067,11 @@ export function CpnsChatWidget() {
             className="block transition-opacity hover:opacity-85"
           >
             Tersedia{" "}
-            <span className="font-semibold text-[#DC2626]">2 Tryout SKD Full 110 Soal gratis</span>{" "}
+            <span className="font-semibold text-[#DC2626]">
+              {freeCounts && freeCounts.skdFull > 0
+                ? `${freeCounts.skdFull} Tryout SKD penuh${freeCounts.skb > 0 ? ` dan ${freeCounts.skb} Tryout SKB` : ""} gratis`
+                : "Tryout SKD & SKB gratis"}
+            </span>{" "}
             untuk mengukur kesiapanmu sekarang.{" "}
             <span className="font-semibold text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2">
               Mulai →
@@ -1057,7 +1096,7 @@ export function CpnsChatWidget() {
         className={`group relative inline-flex items-center justify-center transition-all duration-200 active:scale-95 ${
           open
             ? "size-12 rounded-full bg-white text-[#0F172A] shadow-[0_10px_26px_-6px_rgba(15,23,42,0.22)] hover:-translate-y-0.5"
-            : "size-15 bg-transparent hover:-translate-y-1 sm:size-[68px]"
+            : `size-15 origin-bottom-right bg-transparent hover:-translate-y-1 sm:size-[68px] ${tucked && !promoOpen ? "max-sm:translate-x-2 max-sm:scale-[0.55]" : ""}`
         }`}
       >
         {!open && !promoOpen && (

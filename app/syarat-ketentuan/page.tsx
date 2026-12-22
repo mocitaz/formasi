@@ -82,7 +82,7 @@ const SECTIONS = [
     id: "kontak-resmi",
     title: "Kontak Resmi & Penyelesaian Pertanyaan",
     paragraphs: [
-      "Apabila Anda memiliki pertanyaan mengenai ketentuan ini, kendala transaksi pembayaran, atau permintaan klarifikasi konten, silakan hubungi tim pengelola melalui email resmi halo@portalcpns.com dengan menyertakan alamat email akun dan kode transaksi (jika relevan).",
+      "Apabila kamu memiliki pertanyaan mengenai ketentuan ini, kendala transaksi pembayaran, atau permintaan klarifikasi konten, silakan hubungi tim pengelola melalui email resmi halo@portalcpns.com dengan menyertakan alamat email akun dan kode transaksi (jika relevan).",
     ],
   },
 ];

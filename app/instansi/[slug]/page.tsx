@@ -21,7 +21,7 @@ import pelamarJson from "@/data/pelamar.json";
 import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
 import { provinsiSlug } from "@/lib/aggregate";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
-import { jenjangLabel, num } from "@/lib/format";
+import { fmtRasio, jenjangLabel, num } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
 import { SEO_LABEL, SITE_URL } from "@/lib/site";
@@ -64,10 +64,6 @@ const JENJANG_BAR_COLORS: Record<string, string> = {
   DOKTER: "#0F172A",
   LAINNYA: "#94A3B8",
 };
-
-function fmtRatio(r: number): string {
-  return r >= 10 ? `1:${Math.round(r)}` : `1:${r.toFixed(1).replace(".", ",")}`;
-}
 
 function competitionTier(ratio: number | null) {
   if (ratio == null || !Number.isFinite(ratio)) {
@@ -332,7 +328,7 @@ export default async function InstansiPage({ params }: Props) {
               <div className="px-2 text-center sm:px-4">
                 <p className="text-[9.5px] font-medium text-slate-500 sm:text-[10.5px]">Rasio Pelamar</p>
                 <p className={`mt-1 text-[16px] font-extrabold leading-none tabular-nums sm:text-[21px] ${tier.accentText}`}>
-                  {rawRatio != null ? fmtRatio(rawRatio) : "—"}
+                  {rawRatio != null ? fmtRasio(rawRatio) : "—"}
                 </p>
               </div>
               <div className="px-2 text-center sm:px-4">
@@ -393,10 +389,10 @@ export default async function InstansiPage({ params }: Props) {
                 </span>
               </div>
               <p className={`mt-1.5 text-[18px] font-extrabold leading-none tracking-[-0.03em] tabular-nums sm:mt-2 sm:text-[22px] ${tier.accentText}`}>
-                {submitRatio != null ? fmtRatio(submitRatio) : "—"}
+                {submitRatio != null ? fmtRasio(submitRatio) : "—"}
               </p>
               <p className="mt-1.5 truncate text-[10.5px] text-slate-500 tabular-nums sm:text-[11px]">
-                {rawRatio != null ? `Total ${fmtRatio(rawRatio)}` : "Submit ÷ Kuota"}
+                {rawRatio != null ? `Total ${fmtRasio(rawRatio)}` : "Submit ÷ Kuota"}
               </p>
             </div>
 
@@ -445,7 +441,7 @@ export default async function InstansiPage({ params }: Props) {
                       style={{ left: `${ratioGaugePct(rawRatio, maxGaugeRatio)}%` }}
                     >
                       <div className="whitespace-nowrap rounded-lg bg-[#0F172A] px-2.5 py-1 font-mono text-[10.5px] font-bold text-white shadow-md tabular-nums">
-                        {shortName} · {fmtRatio(rawRatio)}
+                        {shortName} · {fmtRasio(rawRatio)}
                       </div>
                       <div className="mx-auto h-0 w-0 border-x-[5px] border-t-[5px] border-x-transparent border-t-[#0F172A]" />
                     </div>
@@ -462,7 +458,7 @@ export default async function InstansiPage({ params }: Props) {
                         aria-hidden
                         className="pointer-events-none absolute -top-1 -bottom-1 w-[2px] -translate-x-1/2 rounded-full bg-[#0F172A]/45"
                         style={{ left: `${ratioGaugePct(medianRatio, maxGaugeRatio)}%` }}
-                        title={`Median Nasional: ${fmtRatio(medianRatio)}`}
+                        title={`Median Nasional: ${fmtRasio(medianRatio)}`}
                       />
                     </div>
 
@@ -515,7 +511,7 @@ export default async function InstansiPage({ params }: Props) {
                           />
                         </div>
                         <span className={`text-right font-mono text-[12.5px] font-bold tabular-nums ${row.valCls}`}>
-                          {fmtRatio(row.value)}
+                          {fmtRasio(row.value)}
                         </span>
                       </div>
                     ))}
@@ -719,7 +715,7 @@ export default async function InstansiPage({ params }: Props) {
                 q: `Berapa total kuota dan pelamar CPNS 2026 di ${inst.nama}?`,
                 a: `${inst.nama} membuka total ${num(totalKuota)} kuota pada ${num(list.length)} formasi (${num(jabatan.length)} jabatan) di ${num(lokasiCount)} lokasi.${
                   pelamar
-                    ? ` Berdasarkan statistik BKN (${pelamarJson.updatedLabel}), tercatat ${num(pelamar.pelamar)} pelamar dengan ${num(pelamar.submit)} sudah submit final (rasio ${rawRatio != null ? fmtRatio(rawRatio) : "—"}).`
+                    ? ` Berdasarkan statistik BKN (${pelamarJson.updatedLabel}), tercatat ${num(pelamar.pelamar)} pelamar dengan ${num(pelamar.submit)} sudah submit final (rasio ${rawRatio != null ? fmtRasio(rawRatio) : "—"}).`
                     : ""
                 }`,
               },

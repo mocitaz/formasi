@@ -5,11 +5,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, GraduationCap } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
+import { goBack } from "@/lib/nav-back";
+import { withNext } from "@/lib/next-path";
+import { invalidateShortlistAuth } from "@/lib/shortlist";
 
 type Props = {
   formasiId?: string;
   nextPath?: string;
-  backHref?: string;
   heading?: string;
   showLogo?: boolean;
   jabatan: string;
@@ -22,7 +24,6 @@ type Props = {
 export function FormasiAuthModal({
   formasiId,
   nextPath,
-  backHref = "/cari",
   heading = "Buka Detail Formasi",
   showLogo = true,
   jabatan,
@@ -58,6 +59,7 @@ export function FormasiAuthModal({
         setBusy(false);
         return;
       }
+      invalidateShortlistAuth();
       router.refresh();
     } catch {
       setError("Gagal terhubung ke server. Coba lagi.");
@@ -79,7 +81,11 @@ export function FormasiAuthModal({
             Portal CPNS
           </span>
           <Link
-            href={backHref}
+            href="/cari"
+            onClick={(e) => {
+              e.preventDefault();
+              goBack(router);
+            }}
             className="inline-flex items-center gap-1 rounded-full bg-slate-100/90 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 transition-colors hover:bg-slate-200/80 hover:text-[#0F172A]"
           >
             <ArrowLeft aria-hidden className="size-3" />
@@ -224,7 +230,7 @@ export function FormasiAuthModal({
                   <label htmlFor="modal-login-password" className="block text-[12px] font-semibold text-[#0F172A]">
                     Kata Sandi
                   </label>
-                  <Link href="/lupa-password" className="text-[11.5px] font-medium text-[#DC2626] hover:underline">
+                  <Link href={withNext("/lupa-password", nextUrl)} className="text-[11.5px] font-medium text-[#DC2626] hover:underline">
                     Lupa sandi?
                   </Link>
                 </div>

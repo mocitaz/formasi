@@ -78,7 +78,7 @@ export async function POST(req: Request) {
   const requireOtp = isEmailConfigured();
   if (requireOtp) {
     if (!otpCode) {
-      return NextResponse.json({ error: "Masukkan kode OTP 6 digit yang dikirim ke email Anda.", requireOtp: true }, { status: 400 });
+      return NextResponse.json({ error: "Masukkan kode OTP 6 digit yang dikirim ke emailmu.", requireOtp: true }, { status: 400 });
     }
     const verified = await verifyAndConsumeOtp({ email, purpose: "VERIFY_EMAIL", code: otpCode });
     if (!verified.ok) {

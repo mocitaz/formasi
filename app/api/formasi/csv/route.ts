@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { matchLokasi } from "@/lib/aggregate";
 import { getDataset } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
@@ -35,11 +36,20 @@ const HEADERS = [
   "url",
 ];
 
+const ROWS_PER_CHUNK = 250;
+
 /**
  * Unduh seluruh data formasi dalam format CSV (UTF-8 + BOM agar rapi di Excel).
  * Mendukung filter opsional yang sama dengan /api/formasi: ids, jurusan, jabatan, instansi, lokasi, pengadaan, jenis.
  */
 export async function GET(req: NextRequest) {
+  const rl = await checkRateLimitAsync(`formasi-csv:${clientIp(req)}`, 10, 600);
+  if (!rl.allowed) {
+    return Response.json(
+      { error: "Terlalu banyak unduhan. Coba lagi dalam 10 menit." },
+      { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "600", "Access-Control-Allow-Origin": "*" } },
+    );
+  }
   const sp = req.nextUrl.searchParams;
   const ds = await getDataset();
 
@@ -66,9 +76,7 @@ export async function GET(req: NextRequest) {
   if (jenis) list = list.filter((f) => f.jenisFormasi === jenis);
 
   const base = SITE_URL.replace(/\/+$/, "");
-  const lines: string[] = [HEADERS.join(",")];
-
-  for (const f of list) {
+  const toLine = (f: (typeof list)[number]) => {
     const angka = extractAngkaSyarat(f.persyaratan, f.jenisFormasi);
     const row = [
       f.id,
@@ -93,14 +101,30 @@ export async function GET(req: NextRequest) {
       f.terbukaSemuaJurusan.join(" | "),
       `${base}/formasi/${f.id}`,
     ];
-    lines.push(row.map(csvCell).join(","));
-  }
+    return row.map(csvCell).join(",");
+  };
 
   const slugPart = (jurusan || instansi || lokasi || jabatan || "casn-2026").replace(/[^a-z0-9-]/gi, "").slice(0, 48) || "casn-2026";
   const filename = `formasi-${slugPart}.csv`;
-  const csv = "\uFEFF" + lines.join("\r\n");
 
-  return new Response(csv, {
+  // Kirim bertahap mengikuti kecepatan klien. Memori per unduhan hanya satu potongan, bukan seluruh berkas,
+  // dan permintaan lain mendapat giliran di antara potongan.
+  const encoder = new TextEncoder();
+  let next = 0;
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(encoder.encode("\uFEFF" + HEADERS.join(",")));
+    },
+    async pull(controller) {
+      await new Promise((resolve) => setImmediate(resolve));
+      const rows = list.slice(next, next + ROWS_PER_CHUNK);
+      next += rows.length;
+      if (rows.length) controller.enqueue(encoder.encode(rows.map((f) => "\r\n" + toLine(f)).join("")));
+      if (next >= list.length) controller.close();
+    },
+  });
+
+  return new Response(body, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="${filename}"`,

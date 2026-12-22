@@ -36,6 +36,8 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [sugg, setSugg] = useState<Suggestions | null>(null);
+  /** Kata kunci hasil pembetulan salah ketik; saran yang tampil berasal dari sini, bukan dari ketikan asli. */
+  const [koreksi, setKoreksi] = useState<string | null>(null);
   const [instansiBySlug, setInstansiBySlug] = useState<Map<string, [string, string, string, string | null]> | null>(null);
   const [ph, setPh] = useState(0);
 
@@ -74,10 +76,11 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
       if (version) qs.set("v", version);
       fetch(`/api/suggest?${qs.toString()}`, { signal: controller.signal })
         .then((r) => (r.ok ? r.json() : null))
-        .then((data: { suggestions?: Suggestions; instansi?: Record<string, [string, string, string, string | null]> } | null) => {
+        .then((data: { suggestions?: Suggestions; koreksi?: string | null; instansi?: Record<string, [string, string, string, string | null]> } | null) => {
           if (controller.signal.aborted) return;
           if (!data?.suggestions) return setSugg(null);
           setSugg(data.suggestions);
+          setKoreksi(data.koreksi ?? null);
           if (data.instansi) {
             setInstansiBySlug((cur) => {
               const next = new Map(cur ?? []);
@@ -231,6 +234,19 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
           className="absolute inset-x-0 top-full z-50 mt-2 max-h-[65vh] overflow-y-auto rounded-2xl border border-line bg-white py-1.5 text-left shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] animate-fade"
         >
           {flat.length === 0 && <div className="px-4 py-3 text-sm text-muted">Tidak ada saran. Tekan Enter untuk mencari &ldquo;{q}&rdquo;.</div>}
+          {koreksi && (
+            <button
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                setQ(koreksi);
+                submit(koreksi);
+              }}
+              className="w-full border-b border-line px-4 py-2.5 text-left text-sm text-muted hover:bg-surface"
+            >
+              Maksud kamu <strong className="font-semibold text-primary">{koreksi}</strong>?
+            </button>
+          )}
           {GROUPS.map((g) =>
             sugg![g.key].length ? (
               <div key={g.key} role="group" aria-label={g.label}>
@@ -275,11 +291,12 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
               type="button"
               onMouseDown={(e) => {
                 e.preventDefault();
-                submit(q);
+                if (koreksi) setQ(koreksi);
+                submit(koreksi ?? q);
               }}
               className="mt-1 w-full border-t border-line px-4 py-2.5 text-left text-sm text-primary hover:bg-surface"
             >
-              Lihat semua formasi untuk &ldquo;{q}&rdquo; →
+              Lihat semua formasi untuk &ldquo;{koreksi ?? q}&rdquo; →
             </button>
           )}
         </div>

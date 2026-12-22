@@ -128,7 +128,7 @@ export default async function FormasiPage({ params }: Props) {
               </div>
               <div className="rounded-2xl bg-slate-50 p-4">
                 <p className="text-[11px] text-slate-400">Estimasi Rasio</p>
-                <p className="mt-1 text-[18px] font-bold text-ink">~XX org / kursi</p>
+                <p className="mt-1 text-[18px] font-bold text-ink">1:XX</p>
               </div>
               <div className="rounded-2xl bg-slate-50 p-4">
                 <p className="text-[11px] text-slate-400">Rentang Gaji</p>
@@ -500,11 +500,11 @@ export default async function FormasiPage({ params }: Props) {
               },
               {
                 q: "Di mana saya bisa melihat syarat khusus dan surat edaran resmi instansi ini?",
-                a: `Anda dapat membaca rangkuman syarat khusus di halaman ini dan memeriksa PDF surat edaran resmi ${f.instansi.nama} di menu Informasi atau langsung melalui portal resmi instansi.`,
+                a: `Kamu dapat membaca rangkuman syarat khusus di halaman ini dan memeriksa PDF surat edaran resmi ${f.instansi.nama} di menu Informasi atau langsung melalui portal resmi instansi.`,
               },
               {
                 q: "Bagaimana persiapan ujian untuk formasi ini?",
-                a: "Tahap pertama adalah SKD CAT (TWK, TIU, TKP — 110 soal 100 menit) dengan ambang batas resmi BKN, dilanjutkan SKB (bobot 60%). Anda bisa menyimpan formasi ini sebagai Target Formasi untuk latihan CAT di Portal CPNS.",
+                a: "Tahap pertama adalah SKD CAT (TWK, TIU, TKP — 110 soal 100 menit) dengan ambang batas resmi BKN, dilanjutkan SKB (bobot 60%). Kamu bisa menyimpan formasi ini sebagai Target Formasi untuk latihan CAT di Portal CPNS.",
               },
             ] satisfies FaqItem[]}
           />

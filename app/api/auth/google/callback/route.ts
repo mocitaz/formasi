@@ -7,6 +7,18 @@ import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db"
 import { sendWelcomeEmail } from "@/lib/email/brevo";
 import { SITE_URL } from "@/lib/site";
 
+const GOOGLE_TIMEOUT_MS = 15_000;
+
+/** Null bila Google tidak merespons, menolak, atau mengirim isi yang tidak terbaca. */
+async function googleJson<T>(url: string, init: RequestInit): Promise<T | null> {
+  try {
+    const res = await fetch(url, { ...init, signal: AbortSignal.timeout(GOOGLE_TIMEOUT_MS) });
+    return res.ok ? ((await res.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const code = searchParams.get("code");
@@ -27,7 +39,7 @@ export async function GET(req: Request) {
   }
 
   const redirectUri = `${SITE_URL.replace(/\/$/, "")}/api/auth/google/callback`;
-  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+  const tokens = await googleJson<{ access_token?: string }>("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
@@ -39,18 +51,15 @@ export async function GET(req: Request) {
     }),
   });
 
-  if (!tokenRes.ok) return NextResponse.redirect(new URL("/masuk?error=oauth_token", SITE_URL));
-  const tokens = (await tokenRes.json()) as { access_token?: string };
-  if (!tokens.access_token) return NextResponse.redirect(new URL("/masuk?error=oauth_token", SITE_URL));
+  if (!tokens?.access_token) return NextResponse.redirect(new URL("/masuk?error=oauth_token", SITE_URL));
 
-  const profileRes = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
-    headers: { Authorization: `Bearer ${tokens.access_token}` },
-  });
-  if (!profileRes.ok) return NextResponse.redirect(new URL("/masuk?error=oauth_profile", SITE_URL));
-  const profile = (await profileRes.json()) as { sub: string; email?: string; email_verified?: boolean | string; name?: string; picture?: string };
+  const profile = await googleJson<{ sub: string; email?: string; email_verified?: boolean | string; name?: string; picture?: string }>(
+    "https://www.googleapis.com/oauth2/v3/userinfo",
+    { headers: { Authorization: `Bearer ${tokens.access_token}` } },
+  );
 
   // Akun dicocokkan lewat email, jadi email yang belum diverifikasi Google tidak boleh dipakai masuk
-  if (!profile.email || String(profile.email_verified) !== "true") return NextResponse.redirect(new URL("/masuk?error=oauth_profile", SITE_URL));
+  if (!profile?.email || String(profile.email_verified) !== "true") return NextResponse.redirect(new URL("/masuk?error=oauth_profile", SITE_URL));
 
   await ensureUserStatusColumn();
   const db = getDb();

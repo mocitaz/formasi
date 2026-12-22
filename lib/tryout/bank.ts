@@ -50,6 +50,7 @@ let bankTableEnsured = false;
 let pgBankCache: { store: LocalBankStore; expiresAt: number } | null = null;
 // Mutasi lewat mutateBank() selalu langsung menyegarkan pgBankCache, sehingga TTL 5 menit aman dan jauh meringankan CPU Postgres.
 const PG_BANK_CACHE_TTL_MS = 300_000;
+const PG_BANK_RETRY_MS = 10_000;
 
 async function ensureBankStateTable(): Promise<void> {
   if (bankTableEnsured || !isDbConfigured()) return;
@@ -257,7 +258,17 @@ async function loadFile(def: LocalBankStore): Promise<LocalBankStore> {
   }
 }
 
-export async function readBankStore(): Promise<LocalBankStore> {
+export class BankUnavailableError extends Error {
+  constructor() {
+    super("Data harga sedang tidak dapat dimuat. Coba lagi beberapa saat lagi.");
+  }
+}
+
+/**
+ * Bila PostgreSQL gagal dibaca, pakai salinan terakhir. `required` (dipakai checkout) menolak bank bawaan,
+ * karena harga dan status produknya bisa berbeda dari yang diatur admin.
+ */
+export async function readBankStore(opts: { required?: boolean } = {}): Promise<LocalBankStore> {
   const def = await defaultStore();
   if (!isDbConfigured()) return loadFile(def);
   if (pgBankCache && pgBankCache.expiresAt > Date.now()) return pgBankCache.store;
@@ -267,7 +278,13 @@ export async function readBankStore(): Promise<LocalBankStore> {
     pgBankCache = { store, expiresAt: Date.now() + PG_BANK_CACHE_TTL_MS };
     return store;
   } catch (err) {
-    console.error("[bank] gagal membaca PostgreSQL, memakai bank bawaan:", err);
+    console.error(`[bank] gagal membaca PostgreSQL, memakai ${pgBankCache ? "salinan terakhir" : "bank bawaan"}:`, err);
+    if (pgBankCache) {
+      // Jeda singkat agar tiap permintaan tidak ikut menunggu database yang sedang bermasalah
+      pgBankCache.expiresAt = Math.max(pgBankCache.expiresAt, Date.now() + PG_BANK_RETRY_MS);
+      return pgBankCache.store;
+    }
+    if (opts.required) throw new BankUnavailableError();
     return def;
   }
 }

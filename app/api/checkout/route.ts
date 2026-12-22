@@ -3,7 +3,7 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { activePaymentProvider, checkoutPaymentOptions, createBorderPayPayment, isSandboxSelfPayAllowed } from "@/lib/payment/adapter";
-import { readBankStore } from "@/lib/tryout/bank";
+import { BankUnavailableError, readBankStore } from "@/lib/tryout/bank";
 import { SITE_URL } from "@/lib/site";
 import { appendAuditLog } from "@/lib/tryout/runtime";
 import { attachOrderPaymentData, createOrder, findOrderById, updateOrderStatus } from "@/lib/tryout/orders";
@@ -47,7 +47,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Data checkout tidak valid." }, { status: 400 });
   }
 
-  const options = await checkoutPaymentOptions((await readBankStore()).paymentMethods);
+  let options: Awaited<ReturnType<typeof checkoutPaymentOptions>>;
+  try {
+    options = await checkoutPaymentOptions((await readBankStore({ required: true })).paymentMethods);
+  } catch (e) {
+    if (!(e instanceof BankUnavailableError)) throw e;
+    return NextResponse.json({ error: e.message }, { status: 503, headers: { "Retry-After": "10" } });
+  }
   if (!options.some((o) => o.enabled && o.code === parsed.data.paymentMethod)) {
     return NextResponse.json({ error: "Metode pembayaran ini sedang tidak tersedia. Pilih metode lain." }, { status: 422 });
   }

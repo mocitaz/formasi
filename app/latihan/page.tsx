@@ -40,19 +40,19 @@ const LATIHAN_FAQ: FaqItem[] = [
   },
   {
     q: "Bagaimana cara kerja Buku Salah?",
-    a: "Setiap soal yang Anda jawab keliru (atau soal TKP dengan bobot di bawah 5) saat Tryout CAT otomatis masuk ke Buku Salah. Anda bisa memfilter per sub-tes, membuka kunci & pembahasan, lalu menandai Sudah Paham agar soal tersebut hilang dari daftar evaluasi.",
+    a: "Setiap soal yang kamu jawab keliru (atau soal TKP dengan bobot di bawah 5) saat Tryout CAT otomatis masuk ke Buku Salah. Kamu bisa memfilter per sub-tes, membuka kunci & pembahasan, lalu menandai Sudah Paham agar soal tersebut hilang dari daftar evaluasi.",
   },
   {
     q: "Apa itu Weakness Drill?",
-    a: "Weakness Drill adalah sesi latihan yang langsung memfokuskan 10 soal pada sub-topik terlemah Anda (misalnya Pilar Negara atau Silogisme) yang terdeteksi dari tab Diagnosis setelah menyelesaikan Tryout CAT.",
+    a: "Weakness Drill adalah sesi latihan yang langsung memfokuskan 10 soal pada sub-topik terlemahmu (misalnya Pilar Negara atau Silogisme) yang terdeteksi dari tab Diagnosis setelah menyelesaikan Tryout CAT.",
   },
   {
     q: "Apakah skor Mini-Drill mempengaruhi peringkat Tryout Nasional?",
-    a: "Tidak. Mini-Drill murni untuk latihan rutin, membangun Daily Streak harian, dan mematangkan konsep sebelum Anda mengambil paket Tryout CAT resmi.",
+    a: "Tidak. Mini-Drill murni untuk latihan rutin, membangun Daily Streak harian, dan mematangkan konsep sebelum kamu mengambil paket Tryout CAT resmi.",
   },
   {
     q: "Apakah saya perlu login atau share ke grup WhatsApp untuk latihan?",
-    a: "Tidak ada syarat share ke grup WhatsApp. Seluruh sesi Mini-Drill bisa langsung dicoba gratis; masuk dengan akun hanya diperlukan jika Anda ingin riwayat Buku Salah dan Daily Streak tersimpan terpisah untuk akun Anda.",
+    a: "Tidak ada syarat share ke grup WhatsApp. Seluruh sesi Mini-Drill bisa langsung dicoba gratis; masuk dengan akun hanya diperlukan jika kamu ingin riwayat Buku Salah dan Daily Streak tersimpan terpisah untuk akunmu.",
   },
 ];
 

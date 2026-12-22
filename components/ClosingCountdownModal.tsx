@@ -117,7 +117,7 @@ export function ClosingCountdownModal() {
 
   const countdownText =
     timeLeft.days > 0
-      ? `${timeLeft.days}h ${pad2(timeLeft.hours)}:${pad2(timeLeft.minutes)}:${pad2(timeLeft.seconds)}`
+      ? `${timeLeft.days} hari ${pad2(timeLeft.hours)}:${pad2(timeLeft.minutes)}:${pad2(timeLeft.seconds)}`
       : `${pad2(timeLeft.hours)}:${pad2(timeLeft.minutes)}:${pad2(timeLeft.seconds)}`;
 
   return (

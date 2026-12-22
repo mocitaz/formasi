@@ -77,7 +77,7 @@ function buildPaketFaqs(counts: {
   return [
     {
       q: "Apakah paket di Portal CPNS memakai sistem langganan atau sekali bayar?",
-      a: "Semua paket di Portal CPNS bersifat sekali bayar tanpa auto-debit dan tanpa perpanjangan otomatis. Anda hanya membayar satu kali sesuai masa aktif paket yang dipilih.",
+      a: "Semua paket di Portal CPNS bersifat sekali bayar tanpa auto-debit dan tanpa perpanjangan otomatis. Kamu hanya membayar satu kali sesuai masa aktif paket yang dipilih.",
     },
     {
       q: "Seberapa cepat paket aktif setelah saya menyelesaikan pembayaran?",
@@ -93,7 +93,7 @@ function buildPaketFaqs(counts: {
     },
     {
       q: "Apakah saya harus bayar dulu sebelum bisa mencoba fitur Portal CPNS?",
-      a: `Tidak. Dengan paket Starter (Rp0), Anda langsung mendapatkan ${counts.skdFree} Paket Tryout SKD gratis dan ${counts.skbFree} Paket Tryout SKB gratis, mencari 28.000+ formasi SSCASN, memantau statistik pelamar BKN, serta memakai Mini-Drill tanpa syarat share ke grup.`,
+      a: `Tidak. Dengan paket Starter (Rp0), kamu langsung mendapatkan ${counts.skdFree} Paket Tryout SKD gratis dan ${counts.skbFree} Paket Tryout SKB gratis, mencari 28.000+ formasi SSCASN, memantau statistik pelamar BKN, serta memakai Mini-Drill tanpa syarat share ke grup.`,
     },
   ];
 }

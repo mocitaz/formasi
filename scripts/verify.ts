@@ -22,7 +22,7 @@ type SiteRow = { id: string; jumlah: number; event: { nama: string } };
 const fmt = (n: number) => n.toLocaleString("id-ID");
 
 async function fetchAllSite(site: string): Promise<{ total: number; totalKuota: number; checkedAt: string | null; data: SiteRow[] }> {
-  const limit = 5000;
+  const limit = 250; // Batas maksimal /api/formasi
   let offset = 0;
   let total = 0;
   let totalKuota = 0;
@@ -31,6 +31,10 @@ async function fetchAllSite(site: string): Promise<{ total: number; totalKuota: 
   const t = Date.now();
   while (true) {
     const res = await fetch(`${site}/api/formasi?limit=${limit}&offset=${offset}&t=${t}`, { headers: { "Cache-Control": "no-cache" } });
+    if (res.status === 429) {
+      await new Promise((r) => setTimeout(r, 60_000));
+      continue;
+    }
     if (!res.ok) throw new Error(`Situs mengembalikan HTTP ${res.status}`);
     const json = (await res.json()) as { total: number; totalKuota: number; checkedAt: string | null; data: SiteRow[] };
     total = json.total;

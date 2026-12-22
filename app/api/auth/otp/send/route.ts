@@ -49,7 +49,7 @@ export async function POST(req: Request) {
     if (existing.length === 0) {
       return NextResponse.json({
         sent: true,
-        message: "Jika email terdaftar, kode OTP reset password telah dikirim ke inbox Anda.",
+        message: "Jika email terdaftar, kode OTP reset password telah dikirim ke inbox kamu.",
       });
     }
   }
@@ -77,7 +77,7 @@ export async function POST(req: Request) {
     validMinutes,
     message:
       purpose === "RESET_PASSWORD"
-        ? "Jika email terdaftar, kode OTP reset password telah dikirim ke inbox Anda."
-        : "Kode OTP 6 digit telah dikirim ke email Anda. Cek inbox atau folder Spam.",
+        ? "Jika email terdaftar, kode OTP reset password telah dikirim ke inbox kamu."
+        : "Kode OTP 6 digit telah dikirim ke emailmu. Cek inbox atau folder Spam.",
   });
 }

@@ -1,8 +1,7 @@
 import { NextRequest } from "next/server";
-import { dataVersion, getDataset, getManifest } from "@/lib/data";
-import { buildSearchIndex } from "@/lib/search-index";
-import { readBuffer, readJSON } from "@/lib/storage";
-import { fileKey } from "@/lib/sync/manifest";
+import { dataVersion, getManifest } from "@/lib/data";
+import { readSearchIndex } from "@/lib/search-server";
+import { readJSON } from "@/lib/storage";
 import type { Meta } from "@/lib/types";
 
 export async function GET(req: NextRequest) {
@@ -32,13 +31,7 @@ export async function GET(req: NextRequest) {
   };
   if (etag && req.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
 
-  let buf = await readBuffer(fileKey(release, "index/search.json"));
-  if (!buf && !release && selected?.hash) {
-    const ds = await getDataset(selected);
-    if (ds.list.length && ds.hash === selected.hash) {
-      buf = Buffer.from(JSON.stringify(buildSearchIndex(ds.list, ds.hash, selected.syncedAt ?? new Date().toISOString())));
-    }
-  }
+  const buf = await readSearchIndex(release, selected);
   if (!buf) return Response.json({ error: "Index belum tersedia" }, { status: 503, headers: { "Cache-Control": "no-store" } });
   return new Response(new Uint8Array(buf), { headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
 }

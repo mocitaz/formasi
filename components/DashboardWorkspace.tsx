@@ -51,6 +51,7 @@ import { InstansiLogo } from "@/components/InstansiLogo";
 import { num } from "@/lib/format";
 import { RadarFormasi } from "@/components/RadarFormasi";
 import { ScoreTrend } from "@/components/dashboard/ScoreTrend";
+import type { PackageQuota } from "@/lib/tryout/quota";
 import { TryoutCatalog } from "@/components/dashboard/TryoutCatalog";
 import { AttemptHistory } from "@/components/dashboard/AttemptHistory";
 import { MistakeNotebook } from "@/components/MistakeNotebook";
@@ -112,6 +113,7 @@ export function DashboardWorkspace({
   instansiOptions,
   prodiOptions,
   packages,
+  quota,
   products,
   userOrders,
   userAttempts,
@@ -123,6 +125,7 @@ export function DashboardWorkspace({
   instansiOptions: DashboardInstansiOption[];
   prodiOptions: DashboardProdiOption[];
   packages: DashboardPackageItem[];
+  quota: PackageQuota;
   products: DashboardProductItem[];
   userOrders: SandboxOrder[];
   userAttempts: AttemptRecord[];
@@ -541,7 +544,7 @@ export function DashboardWorkspace({
                       </p>
                       <p className="mt-1.5 truncate text-[10.5px] font-semibold sm:text-[11px]">
                         <span className={bestPassed ? "text-[#0F766E]" : "text-slate-500"}>
-                          {bestPassed ? "Lolos PG" : userAttempts.length ? "Belum PG" : "Belum ujian"}
+                          {bestPassed ? "Lolos PG" : latestSkd ? "Belum PG" : "Belum ujian SKD"}
                         </span>
                       </p>
                     </button>
@@ -954,6 +957,7 @@ export function DashboardWorkspace({
               )}
 
               <TryoutCatalog
+                quota={quota}
                 packages={packages}
                 unlockedCount={unlockedCount}
                 pkgFilter={pkgFilter}
@@ -1005,7 +1009,7 @@ export function DashboardWorkspace({
             <div className="space-y-4">
               {renderSubTabHeader(
                 "Formasi Tersimpan",
-                "Daftar shortlist formasi CASN 2026 yang tersimpan di akun Anda.",
+                "Daftar shortlist formasi CASN 2026 yang tersimpan di akunmu.",
                 [
                   { id: "tersimpan", label: "Tersimpan", count: savedIds.length },
                   { id: "bandingkan", label: "Bandingkan", count: compareIds.length },

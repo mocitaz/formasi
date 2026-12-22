@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft, CheckCircle2, Eye, EyeOff } from "lucide-react";
+import { withNext } from "@/lib/next-path";
 
 const SHOWCASE_SLIDES = [
   {
@@ -44,7 +45,8 @@ function FormasiLogoMark() {
   );
 }
 
-export function ResetPasswordForm({ emailReady }: { emailReady: boolean }) {
+export function ResetPasswordForm({ emailReady, next = null }: { emailReady: boolean; /** Halaman tujuan setelah masuk. */ next?: string | null }) {
+  const loginHref = withNext("/masuk", next);
   const [step, setStep] = useState<"email" | "verify" | "done">("email");
   const [email, setEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
@@ -87,7 +89,7 @@ export function ResetPasswordForm({ emailReady }: { emailReady: boolean }) {
         return;
       }
       setStep("verify");
-      setInfo(data.message ?? "Kode OTP reset password telah dikirim ke email Anda.");
+      setInfo(data.message ?? "Kode OTP reset password telah dikirim ke emailmu.");
       setCooldown(60);
     } catch {
       setError("Gagal terhubung ke server.");
@@ -132,7 +134,7 @@ export function ResetPasswordForm({ emailReady }: { emailReady: boolean }) {
       <div className="relative flex flex-col justify-between px-6 py-6 sm:px-12 sm:py-8">
         <div className="flex items-center justify-between">
           <Link
-            href="/masuk"
+            href={loginHref}
             className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12.5px] font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink"
           >
             <ArrowLeft aria-hidden className="size-3.5" />
@@ -156,7 +158,7 @@ export function ResetPasswordForm({ emailReady }: { emailReady: boolean }) {
                 Kata sandi untuk <strong className="text-ink">{email}</strong> berhasil diatur ulang. Silakan masuk menggunakan kata sandi barumu.
               </p>
               <Link
-                href="/masuk"
+                href={loginHref}
                 className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0F172A] text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-[#1E293B]"
               >
                 Masuk Sekarang
@@ -311,7 +313,7 @@ export function ResetPasswordForm({ emailReady }: { emailReady: boolean }) {
               <p className="mt-5 text-center text-[13px] text-slate-500">
                 Ingat kata sandimu?{" "}
                 <Link
-                  href="/masuk"
+                  href={loginHref}
                   className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:text-[#DC2626] hover:decoration-[#DC2626]"
                 >
                   Masuk sekarang

@@ -16,7 +16,7 @@ import { getDataset } from "@/lib/data";
 import { prettyJabatan } from "@/lib/normalize";
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages } from "@/lib/tryout/taxonomy";
-import { getPackageAccess } from "@/lib/tryout/access";
+import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { listAttemptsForUser } from "@/lib/tryout/attempts";
 import { getAnnouncement } from "@/lib/tryout/growth";
 import { listOrdersForUser } from "@/lib/tryout/orders";
@@ -74,10 +74,10 @@ export default async function DashboardPage() {
     );
   }
 
-  const [ds, bank, canAccess, userAttempts, userOrders, announcement] = await Promise.all([
+  const [ds, bank, { canAccess, quota }, userAttempts, userOrders, announcement] = await Promise.all([
     getDataset(),
     readBankStore(),
-    getPackageAccess(user),
+    getPackageAccessWithQuota(user),
     listAttemptsForUser(user.email),
     listOrdersForUser(user.email, user.id),
     getAnnouncement(),
@@ -173,6 +173,7 @@ export default async function DashboardPage() {
         instansiOptions={instansiOptions}
         prodiOptions={prodiOptions}
         packages={packages}
+        quota={quota}
         products={products}
         userOrders={userOrders}
         userAttempts={userAttempts}

@@ -7,7 +7,8 @@ import { TryoutLanding } from "@/components/TryoutLanding";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { nf } from "@/lib/format";
-import { getPackageAccess } from "@/lib/tryout/access";
+import { quotaForPackage } from "@/lib/tryout/quota";
+import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { findExamSession, findUserAttemptForPackage } from "@/lib/tryout/attempts";
 import { sessionQuestions } from "@/lib/tryout/question-versions";
 import { readBankStore } from "@/lib/tryout/bank";
@@ -52,10 +53,10 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
   const pkgQuestions = pkg.questionIds.map((id) => qById.get(id)).filter((q): q is BankQuestion => Boolean(q));
   if (!user) return <TryoutLanding pkg={pkg} questions={pkgQuestions} related={relatedPackages(packages, pkg)} />;
 
-  const [existingAttempt, session, canAccess] = await Promise.all([
+  const [existingAttempt, session, { canAccess, quota }] = await Promise.all([
     findUserAttemptForPackage(user.email, pkg.id),
     findExamSession(user.email, pkg.id),
-    getPackageAccess(user),
+    getPackageAccessWithQuota(user),
   ]);
 
   const pkgIconSrc =
@@ -441,6 +442,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
   return (
     <CatExamRoom
       pkg={pkgInfo}
+      quota={quotaForPackage(quota, pkg)}
       outline={outlineQuestions.map((q) => ({ category: q.category, subTopic: q.subTopic }))}
       activeSession={
         session && !session.submittedAt

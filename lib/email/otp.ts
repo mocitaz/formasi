@@ -121,7 +121,7 @@ export async function verifyAndConsumeOtp(input: {
     if (updatedWrong.length === 0) {
       return { ok: false, error: "Terlalu banyak percobaan salah atau OTP sudah tidak berlaku. Silakan minta kode baru." };
     }
-    return { ok: false, error: "Kode OTP salah. Periksa kembali email Anda." };
+    return { ok: false, error: "Kode OTP salah. Periksa kembali emailmu." };
   }
 
   const consumed = await db

@@ -146,7 +146,7 @@ function wrapEmailLayout(opts: {
                 &nbsp;·&nbsp; Platform Independen Persiapan Seleksi CPNS 2026
               </p>
               <p style="margin:0;">
-                Email ini dikirim secara otomatis. Jika Anda tidak merasa melakukan permintaan ini, silakan abaikan.
+                Email ini dikirim secara otomatis. Jika kamu tidak merasa melakukan permintaan ini, silakan abaikan.
               </p>
             </td>
           </tr>
@@ -170,12 +170,12 @@ export function renderOtpEmailHtml(input: {
     : `${input.code} — Kode Verifikasi Akun Portal CPNS`;
   const heading = isReset ? "Atur Ulang Password Akun" : "Verifikasi Alamat Email";
   const intro = isReset
-    ? "Kami menerima permintaan untuk mengatur ulang password akun Portal CPNS Anda. Gunakan kode verifikasi 6 digit di bawah ini untuk melanjutkan."
-    : "Satu langkah lagi untuk mengaktifkan akun Portal CPNS Anda. Masukkan kode verifikasi 6 digit berikut pada halaman pendaftaran.";
+    ? "Kami menerima permintaan untuk mengatur ulang password akun Portal CPNS kamu. Gunakan kode verifikasi 6 digit di bawah ini untuk melanjutkan."
+    : "Satu langkah lagi untuk mengaktifkan akun Portal CPNS kamu. Masukkan kode verifikasi 6 digit berikut pada halaman pendaftaran.";
 
   return wrapEmailLayout({
     title: subject,
-    preheader: `Kode verifikasi Anda adalah ${input.code}. Berlaku selama ${input.validMinutes} menit.`,
+    preheader: `Kode verifikasi kamu adalah ${input.code}. Berlaku selama ${input.validMinutes} menit.`,
     categoryLabel: "Keamanan Akun",
     assets: input.assets,
     bodyHtml: `
@@ -232,7 +232,7 @@ export function renderPasswordChangedEmailHtml(input: {
 
   return wrapEmailLayout({
     title: "Password Akun Portal CPNS Berhasil Diperbarui",
-    preheader: "Password akun Portal CPNS Anda baru saja diperbarui. Pastikan aktivitas ini dilakukan oleh Anda.",
+    preheader: "Password akun Portal CPNS kamu baru saja diperbarui. Pastikan aktivitas ini dilakukan olehmu.",
     categoryLabel: "Keamanan Akun",
     assets: input.assets,
     bodyHtml: `
@@ -240,10 +240,10 @@ export function renderPasswordChangedEmailHtml(input: {
         Konfirmasi Perubahan Keamanan
       </div>
       <h1 style="margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.3;color:#0F172A;">
-        Password Anda telah diperbarui
+        Passwordmu telah diperbarui
       </h1>
       <p style="margin:0 0 22px;font-size:14.5px;line-height:1.65;color:#475569;">
-        Halo <strong style="color:#0F172A;">${safeName}</strong>, password akun Portal CPNS Anda baru saja ${isReset ? "diatur ulang melalui verifikasi OTP" : "diperbarui dari halaman profil"}. Semua sesi login di perangkat lain telah otomatis dikeluarkan.
+        Halo <strong style="color:#0F172A;">${safeName}</strong>, password akun Portal CPNS kamu baru saja ${isReset ? "diatur ulang melalui verifikasi OTP" : "diperbarui dari halaman profil"}. Semua sesi login di perangkat lain telah otomatis dikeluarkan.
       </p>
 
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;font-size:13px;">
@@ -268,7 +268,7 @@ export function renderPasswordChangedEmailHtml(input: {
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;">
         <tr>
           <td style="border-left:2px solid #DC2626;padding-left:14px;font-size:12.5px;line-height:1.6;color:#475569;">
-            Jika Anda <strong style="color:#0F172A;">tidak merasa melakukan perubahan ini</strong>, segera reset ulang password Anda dan hubungi <a href="mailto:halo@portalcpns.com" style="color:#0F172A;font-weight:600;text-decoration:none;">halo@portalcpns.com</a>.
+            Jika kamu <strong style="color:#0F172A;">tidak merasa melakukan perubahan ini</strong>, segera reset ulang passwordmu dan hubungi <a href="mailto:halo@portalcpns.com" style="color:#0F172A;font-weight:600;text-decoration:none;">halo@portalcpns.com</a>.
           </td>
         </tr>
       </table>
@@ -335,15 +335,15 @@ export function renderWelcomeEmailHtml(input: {
 
   return wrapEmailLayout({
     title: subject,
-    preheader: "Akun Portal CPNS Anda sudah aktif. Mulai simulasi CAT gratis sekarang.",
+    preheader: "Akun Portal CPNS kamu sudah aktif. Mulai simulasi CAT gratis sekarang.",
     categoryLabel: "Selamat Datang",
     assets: input.assets,
     bodyHtml: `
       <h1 style="margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.3;color:#0F172A;">
-        Halo ${safeName}, akun Anda siap digunakan
+        Halo ${safeName}, akunmu siap digunakan
       </h1>
       <p style="margin:0 0 22px;font-size:14.5px;line-height:1.65;color:#475569;">
-        Terima kasih telah bergabung di <strong style="color:#0F172A;">Portal CPNS</strong>. Berikut fitur utama yang bisa langsung Anda pakai untuk persiapan seleksi CPNS 2026:
+        Terima kasih telah bergabung di <strong style="color:#0F172A;">Portal CPNS</strong>. Berikut fitur utama yang bisa langsung kamu pakai untuk persiapan seleksi CPNS 2026:
       </p>
 
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 26px;">
@@ -397,7 +397,7 @@ export function renderOrderPendingEmailHtml(input: {
 
   return wrapEmailLayout({
     title: subject,
-    preheader: `Tagihan ${formatted} untuk ${input.productName} menunggu pembayaran Anda.`,
+    preheader: `Tagihan ${formatted} untuk ${input.productName} menunggu pembayaranmu.`,
     categoryLabel: "Tagihan Menunggu",
     assets: input.assets,
     bodyHtml: `
@@ -405,10 +405,10 @@ export function renderOrderPendingEmailHtml(input: {
         Menunggu Pembayaran
       </div>
       <h1 style="margin:0 0 10px;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.3;color:#0F172A;">
-        Selesaikan pembayaran paket Anda
+        Selesaikan pembayaran paketmu
       </h1>
       <p style="margin:0 0 22px;font-size:14.5px;line-height:1.65;color:#475569;">
-        Halo <strong style="color:#0F172A;">${safeName}</strong>, pesanan paket belajar Anda sudah tercatat. Selesaikan pembayaran agar akses tryout langsung aktif otomatis.
+        Halo <strong style="color:#0F172A;">${safeName}</strong>, pesanan paket belajarmu sudah tercatat. Selesaikan pembayaran agar akses tryout langsung aktif otomatis.
       </p>
 
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;font-size:13.5px;">
@@ -480,7 +480,7 @@ export function renderOrderPaidEmailHtml(input: {
         Konfirmasi Tiket &amp; Pembayaran
       </h1>
       <p style="margin:0 0 22px;font-size:14.5px;line-height:1.65;color:#475569;">
-        Halo <strong style="color:#0F172A;">${escapeHtml(input.toName)}</strong>, pembayaran Anda telah diterima. Tiket paket tryout Anda sekarang sudah aktif dan siap dikerjakan.
+        Halo <strong style="color:#0F172A;">${escapeHtml(input.toName)}</strong>, pembayaranmu telah diterima. Tiket paket tryout kamu sekarang sudah aktif dan siap dikerjakan.
       </p>
 
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0 0 24px;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;font-size:13.5px;">
@@ -585,7 +585,7 @@ export function renderTryoutResultEmailHtml(input: {
 
   return wrapEmailLayout({
     title: `Rapor Tryout (${input.scoreTotal}) — ${input.packageTitle}`,
-    preheader: `Skor tryout Anda ${input.scoreTotal} (${statusLabel}). Review pembahasan & unduh sertifikat sekarang.`,
+    preheader: `Skor tryout kamu ${input.scoreTotal} (${statusLabel}). Review pembahasan & unduh sertifikat sekarang.`,
     categoryLabel: "Rapor Tryout CAT",
     assets: input.assets,
     bodyHtml: `
@@ -595,7 +595,7 @@ export function renderTryoutResultEmailHtml(input: {
         </span>
       </div>
       <h1 style="margin:0 0 8px;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.3;color:#0F172A;">
-        Hasil Simulasi Anda Sudah Siap
+        Hasil Simulasimu Sudah Siap
       </h1>
       <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#475569;">
         Halo <strong style="color:#0F172A;">${safeName}</strong>, berikut ringkasan skor dari sesi <strong style="color:#0F172A;">${escapeHtml(input.packageTitle)}</strong>.
@@ -786,8 +786,8 @@ export async function sendOtpEmail(input: {
     : `${input.code} — Kode Verifikasi Akun Portal CPNS`;
   const heading = isReset ? "Atur Ulang Password Akun" : "Verifikasi Alamat Email";
   const intro = isReset
-    ? "Kami menerima permintaan untuk mengatur ulang password akun Portal CPNS Anda. Gunakan kode verifikasi 6 digit berikut:"
-    : "Masukkan kode verifikasi 6 digit berikut untuk mengaktifkan akun Portal CPNS Anda:";
+    ? "Kami menerima permintaan untuk mengatur ulang password akun Portal CPNS kamu. Gunakan kode verifikasi 6 digit berikut:"
+    : "Masukkan kode verifikasi 6 digit berikut untuk mengaktifkan akun Portal CPNS kamu:";
 
   const html = renderOtpEmailHtml({
     code: input.code,
@@ -818,7 +818,7 @@ export async function sendPasswordChangedEmail(input: {
     toName: input.toName,
     method: input.method,
   });
-  const text = `Halo ${input.toName},\n\nPassword akun Portal CPNS Anda baru saja diperbarui. Semua sesi di perangkat lain telah dikeluarkan.\nJika bukan Anda, segera reset password di ${baseUrl}/lupa-password atau hubungi halo@portalcpns.com.`;
+  const text = `Halo ${input.toName},\n\nPassword akun Portal CPNS kamu baru saja diperbarui. Semua sesi di perangkat lain telah dikeluarkan.\nJika bukan kamu, segera reset password di ${baseUrl}/lupa-password atau hubungi halo@portalcpns.com.`;
 
   await sendBrevoEmail({
     toEmail: input.toEmail,
@@ -834,7 +834,7 @@ export async function sendWelcomeEmail(input: { toEmail: string; toName: string 
   const baseUrl = SITE_URL.replace(/\/$/, "");
   const subject = "Selamat Datang di Portal CPNS — Siap Hadapi Seleksi 2026";
   const html = renderWelcomeEmailHtml({ toName: input.toName });
-  const text = `Halo ${input.toName}!\n\nAkun Portal CPNS Anda sudah aktif.\nMulai tryout gratis: ${baseUrl}/tryout\nCari formasi CPNS 2026: ${baseUrl}/cari\n\n— Portal CPNS`;
+  const text = `Halo ${input.toName}!\n\nAkun Portal CPNS kamu sudah aktif.\nMulai tryout gratis: ${baseUrl}/tryout\nCari formasi CPNS 2026: ${baseUrl}/cari\n\n— Portal CPNS`;
 
   await sendBrevoEmail({
     toEmail: input.toEmail,

@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Building2, Check, ChevronDown, Gauge, GraduationCap, Landmark, Layers, Lock, MapPin, RotateCcw, Search, ShieldCheck, UserCheck, Wallet, X } from "lucide-react";
 import { InstansiLogo } from "./InstansiLogo";
-import { EXCLUDE_SYARAT_OPTS, PELUANG_OPTS, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type PeluangKey } from "@/lib/search-engine";
+import { EXCLUDE_SYARAT_OPTS, PELUANG_OPTS, parseQuery, scoreProdi, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type PeluangKey } from "@/lib/search-engine";
 import { jenjangLabel, num } from "@/lib/format";
 import { formatIpk } from "@/lib/syarat";
+import type { Jenjang } from "@/lib/types";
 
 export type InstansiMeta = {
   slug: string;
@@ -17,6 +18,7 @@ export type InstansiMeta = {
 export type ProdiMeta = {
   slug: string;
   label: string;
+  jenjang: Jenjang;
 };
 
 type GajiOpt = { value: string; label: string };
@@ -107,9 +109,13 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
   }, [selectedJurusanCount, filters.jurusan, prodiOptions]);
 
   const filteredProdi = useMemo(() => {
-    const q = jurusanQ.trim().toLowerCase();
-    const list = q
-      ? prodiOptions.filter((p) => p.label.toLowerCase().includes(q) || p.slug.includes(q))
+    const parsed = parseQuery(jurusanQ);
+    const list = parsed.raw
+      ? prodiOptions
+          .map((p) => ({ p, s: scoreProdi(parsed, p) }))
+          .filter((x) => x.s > 0)
+          .sort((a, b) => b.s - a.s)
+          .map((x) => x.p)
       : prodiOptions;
     // Prioritaskan jurusan yang sedang terpilih di bagian atas
     const selected: ProdiMeta[] = [];
@@ -983,7 +989,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                             on ? "bg-[#0F172A] text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EAEAEF]"
                           }`}
                         >
-                          {v}
+                          {formatIpk(Number(v))}
                         </button>
                       );
                     })}

@@ -4,20 +4,20 @@ export const TIER_META: Record<SessionUser["activeTier"], { label: string; short
   FREE: {
     label: "Starter (Gratis)",
     short: "Starter",
-    desc: "Akses Tryout Diagnostik SKD/SKB, Latihan Harian, Buku Salah, dan pencarian Formasi CPNS.",
-    perks: ["Tryout SKD & SKB Diagnostik", "Latihan Harian & Buku Salah", "Pencarian Formasi & Statistik"],
+    desc: "Akses semua paket tryout SKD & SKB gratis, Buku Salah, dan pencarian Formasi CPNS.",
+    perks: ["Semua Tryout SKD & SKB gratis", "Buku Salah & evaluasi subtopik", "Pencarian Formasi & Statistik"],
   },
   ECERAN: {
     label: "CASN Basic",
-    short: "Tiket Tryout",
-    desc: "Akses 1× Tryout Nasional SKD dengan peringkat simulasi Tie-Breaker dan rapor skor PNG.",
-    perks: ["1× Tryout Nasional Terjadwal", "Ranking Instansi Target", "Rapor Permanen & Kartu Skor PNG"],
+    short: "CASN Basic",
+    desc: "Buka 2 paket SKD Premium dan 2 paket SKB Premium pilihanmu, lengkap dengan ranking dan rapor.",
+    perks: ["2 Paket SKD Premium pilihanmu", "2 Paket SKB Premium pilihanmu", "Ranking, Rapor Permanen & Kartu Skor PNG"],
   },
   SKD_INTENSIF: {
     label: "CASN Pro 2026",
     short: "CASN Pro",
-    desc: "Akses penuh seluruh paket Tryout SKD Full CAT, Radar Kelemahan, dan Prediktor Zona Aman 3×.",
-    perks: ["Semua Paket SKD Full CAT", "Radar Kelemahan & Pace", "Prediktor Top 3× Kuota"],
+    desc: "Akses penuh seluruh paket Tryout SKD, 4 paket SKB Premium pilihanmu, dan Prediktor Zona Aman 3×.",
+    perks: ["Semua Paket SKD Full CAT", "4 Paket SKB Premium pilihanmu", "Buku Salah & Prediktor Top 3× Kuota"],
   },
   ALL_ACCESS: {
     label: "All-Access CASN 2026",

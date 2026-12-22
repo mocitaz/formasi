@@ -1,6 +1,7 @@
 "use client";
 
 import { ensureVisitorCookie } from "@/lib/analytics/browser";
+import { trackPath } from "@/lib/nav-back";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
@@ -11,6 +12,7 @@ export function PageViewTracker() {
 
   useEffect(() => {
     if (!pathname) return;
+    trackPath(pathname);
     if (pathname.startsWith("/admin") || pathname.startsWith("/api")) return;
 
     ensureVisitorCookie();

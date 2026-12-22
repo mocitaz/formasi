@@ -17,8 +17,9 @@ import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth/session";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
-import { publicPackages } from "@/lib/tryout/taxonomy";
-import { getPackageAccess } from "@/lib/tryout/access";
+import { publicPackages, SKD_COMPOSITION } from "@/lib/tryout/taxonomy";
+import { QuotaStrip } from "@/components/QuotaStrip";
+import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { listAttemptsForUser } from "@/lib/tryout/attempts";
 
 export const dynamic = "force-dynamic";
@@ -91,22 +92,22 @@ const TRYOUT_FAQ: FaqItem[] = [
   },
   {
     q: "Apakah saya bisa mengulang paket tryout yang sama?",
-    a: "Setiap paket tryout dikerjakan 1 kali agar skor dan peringkat nasional tetap adil dan valid. Setelah selesai, rapor, analisis kelemahan, dan pembahasan lengkap seluruh soal dapat dibuka kembali kapan saja di Dashboard Anda.",
+    a: "Setiap paket tryout dikerjakan 1 kali agar skor dan peringkat nasional tetap adil dan valid. Setelah selesai, rapor, analisis kelemahan, dan pembahasan lengkap seluruh soal dapat dibuka kembali kapan saja di dashboard kamu.",
   },
   {
     q: "Apakah pembahasan dan Buku Salah langsung tersedia setelah selesai ujian?",
-    a: "Langsung aktif begitu Anda menekan tombol selesai. Anda langsung mendapatkan rapor skor per subtes, pembahasan lengkap (termasuk bobot opsi 5→1 untuk TKP), serta penyimpanan otomatis soal yang salah ke fitur Buku Salah.",
+    a: "Langsung aktif begitu kamu menekan tombol selesai. Kamu langsung mendapatkan rapor skor per subtes, pembahasan lengkap (termasuk bobot opsi 5→1 untuk TKP), serta penyimpanan otomatis soal yang salah ke fitur Buku Salah.",
   },
   {
     q: "Bagaimana jika koneksi internet putus saat sedang mengerjakan tryout?",
-    a: "Jawaban Anda tersimpan otomatis secara berkala selama pengerjaan berlangsung. Jika koneksi terputus atau browser tertutup, Anda bisa membuka ulang halaman tryout untuk melanjutkan tanpa kehilangan progres sebelumnya.",
+    a: "Jawabanmu tersimpan otomatis secara berkala selama pengerjaan berlangsung. Jika koneksi terputus atau browser tertutup, kamu bisa membuka ulang halaman tryout untuk melanjutkan tanpa kehilangan progres sebelumnya.",
   },
 ];
 
 export default async function TryoutPage() {
   const [store, user] = await Promise.all([readBankStore(), getCurrentUser()]);
-  const [canAccess, userAttempts] = await Promise.all([
-    getPackageAccess(user),
+  const [{ canAccess, quota }, userAttempts] = await Promise.all([
+    getPackageAccessWithQuota(user),
     user ? listAttemptsForUser(user.email) : Promise.resolve([]),
   ]);
   const activePackages = [...publicPackages(store)].sort(
@@ -197,10 +198,16 @@ export default async function TryoutPage() {
             </span>
           </div>
 
+          <div className="mb-4 empty:hidden">
+            <QuotaStrip quota={quota} />
+          </div>
+
           <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
             {activePackages.map((pkg) => {
               const stat = userPkgStats.get(pkg.slug);
               const isSkb = pkg.examType === "SKB";
+              // Ambang 65/80/166 hanya berlaku untuk komposisi SKD penuh; paket pendek dihitung dari jumlah soalnya
+              const isFullSkd = !isSkb && pkg.questionIds.length === SKD_COMPOSITION.totalQuestions;
               const iconSrc = isSkb
                 ? "/tryout/icon-skb.webp"
                 : pkg.isScheduled
@@ -317,10 +324,10 @@ export default async function TryoutPage() {
                       ) : (
                         <>
                           <p className="text-[13px] font-bold leading-tight text-ink tabular-nums">
-                            {isSkb ? "Format SKB" : "Skor maks 550"}
+                            {isSkb ? "Format SKB" : `Skor maks ${isFullSkd ? SKD_COMPOSITION.totalMaxScore : pkg.questionIds.length * 5}`}
                           </p>
                           <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-                            {isSkb ? "Simulasi bidang" : "PG 65 / 80 / 166"}
+                            {isSkb ? "Simulasi bidang" : isFullSkd ? "PG 65 / 80 / 166" : "Diagnostik singkat"}
                           </p>
                         </>
                       )}

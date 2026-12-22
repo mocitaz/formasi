@@ -44,7 +44,8 @@ export function predictBknSafeZone(input: {
   const kuota = input.kuotaInstansi && input.kuotaInstansi > 0 ? input.kuotaInstansi : null;
   const pelamar = pel?.pelamar ?? null;
   const submit = pel?.submit ?? null;
-  const ratio = pelamar && kuota ? Math.max(1, Math.round(pelamar / kuota)) : null;
+  const exactRatio = pelamar && kuota ? Math.max(1, pelamar / kuota) : null;
+  const ratio = exactRatio === null ? null : Math.round(exactRatio);
 
   // Proyeksi ke skala 550 jika paket diagnostik mini
   const isProjected = input.maxPossibleScore > 0 && input.maxPossibleScore < 550;
@@ -101,7 +102,7 @@ export function predictBknSafeZone(input: {
     pelamar,
     submit,
     kuota,
-    ratio,
+    ratio: exactRatio,
     updatedLabel: pelamarData.updatedLabel,
     projectedSkd550,
     isProjected,

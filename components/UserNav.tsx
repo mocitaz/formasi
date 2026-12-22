@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -23,7 +23,7 @@ import {
   UserCog,
   Users,
 } from "lucide-react";
-import { invalidateShortlistAuth } from "@/lib/shortlist";
+import { getAuthEpoch, invalidateShortlistAuth, subscribeAuth } from "@/lib/shortlist";
 import { UserAvatar } from "./UserAvatar";
 
 type MiniUser = {
@@ -49,20 +49,21 @@ function tierMeta(tier?: string) {
 }
 
 const NAV_AUTH_TTL_MS = 60_000;
-let cachedNavAuth: { user: MiniUser | null; expiresAt: number } | null = null;
+let cachedNavAuth: { user: MiniUser | null; expiresAt: number; epoch: number } | null = null;
 
 export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) => void } = {}) {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<MiniUser | null>(() =>
-    cachedNavAuth && cachedNavAuth.expiresAt > Date.now() ? cachedNavAuth.user : null,
+    cachedNavAuth && cachedNavAuth.epoch === getAuthEpoch() && cachedNavAuth.expiresAt > Date.now() ? cachedNavAuth.user : null,
   );
   const [loaded, setLoaded] = useState<boolean>(() =>
-    Boolean(cachedNavAuth && cachedNavAuth.expiresAt > Date.now()),
+    Boolean(cachedNavAuth && cachedNavAuth.epoch === getAuthEpoch() && cachedNavAuth.expiresAt > Date.now()),
   );
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const authEpoch = useSyncExternalStore(subscribeAuth, getAuthEpoch, () => 0);
   const menuRef = useRef<HTMLDivElement>(null);
   const onAuthChangeRef = useRef(onAuthChange);
   onAuthChangeRef.current = onAuthChange;
@@ -74,7 +75,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
       pathname === "/masuk" ||
       pathname === "/daftar";
 
-    if (!forceRefresh && cachedNavAuth && cachedNavAuth.expiresAt > Date.now()) {
+    if (!forceRefresh && cachedNavAuth && cachedNavAuth.epoch === getAuthEpoch() && cachedNavAuth.expiresAt > Date.now()) {
       setUser(cachedNavAuth.user);
       setLoaded(true);
       onAuthChangeRef.current?.(Boolean(cachedNavAuth.user));
@@ -87,7 +88,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
       .then((d) => {
         if (alive) {
           const nextUser = d?.user ?? null;
-          cachedNavAuth = { user: nextUser, expiresAt: Date.now() + NAV_AUTH_TTL_MS };
+          cachedNavAuth = { user: nextUser, expiresAt: Date.now() + NAV_AUTH_TTL_MS, epoch: getAuthEpoch() };
           setUser(nextUser);
           onAuthChangeRef.current?.(Boolean(nextUser));
           invalidateShortlistAuth(nextUser?.email ?? null);
@@ -100,7 +101,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
     return () => {
       alive = false;
     };
-  }, [pathname]);
+  }, [pathname, authEpoch]);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -128,7 +129,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
     setLoggingOut(true);
     try {
       await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
-      cachedNavAuth = { user: null, expiresAt: Date.now() + NAV_AUTH_TTL_MS };
+      cachedNavAuth = { user: null, expiresAt: Date.now() + NAV_AUTH_TTL_MS, epoch: getAuthEpoch() };
       setUser(null);
       onAuthChangeRef.current?.(false);
       invalidateShortlistAuth(null);

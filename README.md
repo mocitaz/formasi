@@ -135,4 +135,4 @@ tests/                  Vitest
 
 `GET /api/formasi?jurusan=s1-akuntansi&lokasi=jawa-barat&instansi=…&jabatan=…&pengadaan=CPNS&jenis=UMUM&limit=100&offset=0`
 
-Read-only, `Cache-Control: s-maxage=3600, stale-while-revalidate=86400`, CORS terbuka.
+Read-only, `Cache-Control: s-maxage=3600, stale-while-revalidate=86400`, CORS terbuka. `limit` maksimal 250, gunakan `offset` untuk halaman berikutnya. Batas per IP: 300 permintaan per menit (JSON) dan 10 unduhan per 10 menit (`/api/formasi/csv`).

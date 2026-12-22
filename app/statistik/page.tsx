@@ -19,7 +19,7 @@ import { StatistikTabs } from "@/components/StatistikTabs";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { provinsiSlug } from "@/lib/aggregate";
 import { getDataset, groupCount, sumKuota } from "@/lib/data";
-import { gajiRange, jenjangLabel, num } from "@/lib/format";
+import { fmtRasio, gajiRange, jenjangLabel, num } from "@/lib/format";
 import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
 import { SEO_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { JENJANG_ORDER, type Jenjang } from "@/lib/types";
@@ -174,7 +174,7 @@ export default async function StatistikPage() {
   const totalSubmit = pelamarRows.reduce((a, r) => a + r.submit, 0);
   const totalKuotaPelamar = pelamarRows.reduce((a, r) => a + r.kuota, 0);
   const submitRate = totalPelamar > 0 ? ((totalSubmit / totalPelamar) * 100).toFixed(1).replace(".", ",") : "0";
-  const avgRasio = totalKuotaPelamar > 0 ? (totalPelamar / totalKuotaPelamar).toFixed(1).replace(".", ",") : "–";
+  const avgRasio = totalKuotaPelamar > 0 ? fmtRasio(totalPelamar / totalKuotaPelamar) : "–";
 
   // --- Data Tren & Peringkat Historis ---
   const trenSnapshots: TrenSnapshotMeta[] = PELAMAR_HISTORY.snapshots.map((snap) => ({
@@ -420,7 +420,7 @@ export default async function StatistikPage() {
           </span>
         </span>
         <span className="tabular-nums text-ink">
-          Rasio rata-rata <strong className="font-bold text-ink">{avgRasio}×</strong> · Submit{" "}
+          Rasio rata-rata <strong className="font-bold text-ink">{avgRasio}</strong> · Submit{" "}
           <strong className="font-bold text-ink">{submitRate}%</strong>
         </span>
       </div>
@@ -651,7 +651,7 @@ export default async function StatistikPage() {
                               rasio < 15 ? "text-[#0F766E]" : rasio < 40 ? "text-[#1D4ED8]" : rasio < 80 ? "text-[#B45309]" : "text-[#DC2626]"
                             }`}
                           >
-                            1:{rasio >= 10 ? num(Math.round(rasio)) : rasio.toFixed(1).replace(".", ",")}
+                            {fmtRasio(rasio)}
                           </span>
                           <span className="block text-[10.5px] text-slate-500 tabular-nums">
                             {num(row.pelamar ?? 0)} pelamar
@@ -714,7 +714,7 @@ export default async function StatistikPage() {
       {
         "@type": "Dataset",
         name: `Statistik Jumlah Pelamar, Submit & Rasio Persaingan ${SEO_LABEL}`,
-        description: `Rekapitulasi data resmi BKN untuk ${pelamarRows.length} instansi pusat (${num(totalPelamar)} pelamar, ${num(totalSubmit)} submit, rasio rata-rata ${avgRasio}×) per ${PELAMAR_DATA.updatedLabel}.`,
+        description: `Rekapitulasi data resmi BKN untuk ${pelamarRows.length} instansi pusat (${num(totalPelamar)} pelamar, ${num(totalSubmit)} submit, rasio rata-rata ${avgRasio}) per ${PELAMAR_DATA.updatedLabel}.`,
         url: `${SITE_URL}/statistik`,
         dateModified: PELAMAR_DATA.updatedAt,
         inLanguage: "id-ID",
@@ -776,12 +776,12 @@ export default async function StatistikPage() {
               a: "Data jumlah pelamar dan peserta yang sudah submit diambil dari rilis statistik resmi Badan Kepegawaian Negara (BKN) dan diperbarui berkala mengikuti setiap pengumuman terbaru BKN.",
             },
             {
-              q: "Bagaimana cara membaca rasio persaingan (misalnya 3,3× atau 109,1×)?",
-              a: "Rasio dihitung dari total pelamar dibagi total kuota formasi instansi. Semakin kecil angkanya (misalnya 2,9×–5×), semakin longgar persaingannya secara agregat. Namun tetap periksa persaingan spesifik di jabatan & prodi tujuan Anda.",
+              q: "Bagaimana cara membaca rasio persaingan (misalnya 1:3,3 atau 1:109)?",
+              a: "Rasio dihitung dari total pelamar dibagi total kuota formasi instansi. 1:3,3 berarti satu kursi diperebutkan sekitar 3,3 pelamar. Semakin kecil angkanya (misalnya 1:2,9 sampai 1:5), semakin longgar persaingannya secara agregat. Namun tetap periksa persaingan spesifik di jabatan & prodi tujuanmu.",
             },
             {
               q: "Apa fungsi tab Tren & Peringkat?",
-              a: "Tab Tren & Peringkat melacak pergerakan posisi 23 instansi dari rilis BKN pertama hingga terbaru dalam 5 sudut pandang (Peluang Tertinggi, Paling Ketat, Pelamar Terbanyak, Submit Terbanyak, dan % Submit Tertinggi) agar Anda bisa melihat instansi mana yang mendadak ramai atau tetap stabil.",
+              a: "Tab Tren & Peringkat melacak pergerakan posisi 23 instansi dari rilis BKN pertama hingga terbaru dalam 5 sudut pandang (Peluang Tertinggi, Paling Ketat, Pelamar Terbanyak, Submit Terbanyak, dan % Submit Tertinggi) agar kamu bisa melihat instansi mana yang mendadak ramai atau tetap stabil.",
             },
             {
               q: "Kenapa jumlah submit masih lebih kecil dari jumlah pelamar?",

@@ -37,6 +37,20 @@ import { Logo } from "./Logo";
 import { PaymentBrandLogo } from "./PaymentLogos";
 import { UserAvatar } from "./UserAvatar";
 
+/** Data URL diurai langsung (tanpa fetch) agar izin ketukan untuk navigator.share tidak hangus. */
+async function saveQrViaShare(dataUrl: string, name: string) {
+  const bytes = Uint8Array.from(atob(dataUrl.split(",")[1]), (c) => c.charCodeAt(0));
+  try {
+    await navigator.share({ files: [new File([bytes], name, { type: "image/png" })] });
+  } catch (e) {
+    if ((e as Error).name === "AbortError") return; // pengguna menutup lembar Bagikan
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = name;
+    a.click();
+  }
+}
+
 type MethodTab = "qris" | "va" | "ewallet";
 
 export function SandboxCheckoutClient({
@@ -103,6 +117,7 @@ export function SandboxCheckoutClient({
     };
   });
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+  const [shareQr, setShareQr] = useState(false);
   const [busy, setBusy] = useState(false);
   const [initialSyncing, setInitialSyncing] = useState(Boolean(initialOrderCode && !initialOrder));
   const [checkingStatus, setCheckingStatus] = useState(false);
@@ -189,7 +204,7 @@ export function SandboxCheckoutClient({
     let alive = true;
     QRCode.toDataURL(bpPayment.qrString, {
       width: 520,
-      margin: 2,
+      margin: 4, // zona kosong standar QR, dibutuhkan saat gambar dibaca dari galeri
       errorCorrectionLevel: "M",
       color: { dark: "#0F172A", light: "#FFFFFF" },
     })
@@ -239,6 +254,13 @@ export function SandboxCheckoutClient({
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, [bpPayment?.expiresAt, order]);
+
+  // Di iPhone, unduhan masuk ke app File dan tidak muncul di galeri. Lembar Bagikan punya "Simpan Gambar".
+  useEffect(() => {
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const probe = new File([], "qris.png", { type: "image/png" });
+    setShareQr(ios && Boolean(navigator.canShare?.({ files: [probe] })));
+  }, []);
 
   const copyText = (key: string, value: string) => {
     void navigator.clipboard?.writeText(value);
@@ -376,7 +398,7 @@ export function SandboxCheckoutClient({
           <div className="mt-5 sm:mt-10">
             <div className="flex flex-wrap items-center gap-2">
               <p className="text-[12.5px] font-medium text-slate-500 sm:text-[13px]">
-                {upgradePricing?.isUpgrade ? `Upgrade ke ${product.name}` : `Berlangganan ${product.name}`}
+                {upgradePricing?.isUpgrade ? `Upgrade ke ${product.name}` : `Beli ${product.name}`}
               </p>
               {upgradePricing?.isUpgrade && (
                 <span className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.04em] text-emerald-700 ring-1 ring-emerald-200/80">
@@ -412,10 +434,7 @@ export function SandboxCheckoutClient({
           <div className="mt-4 rounded-2xl border border-[#E5E9F0] bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:mt-7 sm:p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#DC2626]">
-                  {product.tier.replace("_", " ")}
-                </p>
-                <h1 className="mt-0.5 text-[15px] font-semibold text-ink">{product.name}</h1>
+                <h1 className="text-[15px] font-semibold text-ink">{product.name}</h1>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">{product.description}</p>
               </div>
               <span className="shrink-0 text-[14px] font-semibold tabular-nums text-ink">
@@ -647,7 +666,12 @@ export function SandboxCheckoutClient({
                                   <span className="text-[11px] font-semibold text-emerald-700">Tercepat</span>
                                 </div>
                                 <p className="mt-0.5 text-[12px] leading-snug text-slate-500">
-                                  Scan dari BCA Mobile, Livin&apos;, BRImo, GoPay, DANA, OVO, atau ShopeePay
+                                  <span className="lg:hidden">
+                                    Simpan QRIS, lalu unggah dari galeri di aplikasi bank atau e-wallet
+                                  </span>
+                                  <span className="hidden lg:inline">
+                                    Scan dari BCA Mobile, Livin&apos;, BRImo, GoPay, DANA, OVO, atau ShopeePay
+                                  </span>
                                 </p>
                               </div>
                             </div>
@@ -761,7 +785,7 @@ export function SandboxCheckoutClient({
                             className="h-10 w-full rounded-lg border border-[#D8DCE3] bg-white px-3 text-[13.5px] text-ink focus:border-[#0F172A] focus:outline-none"
                           />
                           <p className="mt-1.5 text-[11.5px] text-slate-500">
-                            Notifikasi konfirmasi pembayaran akan dikirim langsung ke aplikasi OVO Anda.
+                            Notifikasi konfirmasi pembayaran akan dikirim langsung ke aplikasi OVO kamu.
                           </p>
                         </div>
                       )}
@@ -791,7 +815,7 @@ export function SandboxCheckoutClient({
                 </button>
 
                 <p className="text-center text-[11.5px] leading-relaxed text-slate-400">
-                  Dengan menekan tombol bayar, Anda menyetujui{" "}
+                  Dengan menekan tombol bayar, kamu menyetujui{" "}
                   <Link href="/syarat-ketentuan" className="underline decoration-slate-300 underline-offset-2 hover:text-ink">
                     Syarat &amp; Ketentuan
                   </Link>{" "}
@@ -882,14 +906,25 @@ export function SandboxCheckoutClient({
                             className="size-[200px] object-contain sm:size-[220px]"
                           />
                         </div>
-                        <p className="mx-auto mt-3 max-w-xs text-[12px] leading-relaxed text-slate-500">
+                        <div className="mx-auto mt-4 w-full max-w-xs text-left lg:hidden">
+                          <p className="text-[12.5px] font-semibold text-ink">Bayar dari HP ini</p>
+                          <ol className="mt-1.5 list-decimal space-y-1 pl-4 text-[12.5px] leading-relaxed text-slate-600">
+                            <li>Ketuk Simpan QRIS{shareQr ? ", lalu pilih Simpan Gambar" : ""}.</li>
+                            <li>Buka menu QRIS di aplikasi bank atau e-wallet, lalu pilih gambar tadi dari galeri.</li>
+                            <li>Cocokkan nominalnya, bayar, lalu kembali ke halaman ini.</li>
+                          </ol>
+                          <p className="mt-2 text-[12px] leading-relaxed text-slate-500">
+                            Bisa juga dipindai dari HP lain. Paket aktif otomatis setelah lunas.
+                          </p>
+                        </div>
+                        <p className="mx-auto mt-3 hidden max-w-xs text-[12px] leading-relaxed text-slate-500 lg:block">
                           Scan dari BCA Mobile, Livin&apos;, BRImo, GoPay, DANA, OVO, atau ShopeePay. Paket aktif otomatis
                           setelah lunas.
                         </p>
                       </div>
                     ) : !bpPayment?.vaNumber ? (
                       <p className="mx-auto mt-3 max-w-sm text-[12.5px] leading-relaxed text-slate-500">
-                        Selesaikan pembayaran melalui halaman resmi BorderPay. Paket Anda langsung aktif otomatis begitu
+                        Selesaikan pembayaran melalui halaman resmi BorderPay. Paketmu langsung aktif otomatis begitu
                         pembayaran terkonfirmasi.
                       </p>
                     ) : null}
@@ -923,6 +958,11 @@ export function SandboxCheckoutClient({
                         <a
                           href={qrDataUrl}
                           download={`QRIS-${order.orderCode}.png`}
+                          onClick={(e) => {
+                            if (!shareQr) return;
+                            e.preventDefault();
+                            void saveQrViaShare(qrDataUrl, `QRIS-${order.orderCode}.png`);
+                          }}
                           className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
                         >
                           <Download aria-hidden className="size-4" />
@@ -1117,7 +1157,7 @@ export function SandboxCheckoutClient({
               <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed text-slate-500">
                 Transaksi <strong className="font-mono text-ink">{order.orderCode}</strong>{" "}
                 {order.status === "EXPIRED"
-                  ? "telah kedaluwarsa sebelum pembayaran diterima. Anda bisa membuat transaksi baru kapan saja."
+                  ? "telah kedaluwarsa sebelum pembayaran diterima. Kamu bisa membuat transaksi baru kapan saja."
                   : "dibatalkan. Silakan pilih metode pembayaran kembali untuk melanjutkan."}
               </p>
               <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row">

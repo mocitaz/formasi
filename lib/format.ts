@@ -4,6 +4,16 @@ export function num(n: number | null | undefined): string {
   return n === null || n === undefined ? "–" : nf.format(n);
 }
 
+/** Satu desimal dengan koma di bawah 100, bulat di atasnya: 7,3 · 14,4 · 109 */
+export function angkaRasio(r: number): string {
+  return r < 99.95 ? r.toFixed(1).replace(".", ",") : nf.format(Math.round(r));
+}
+
+/** Satu-satunya format rasio pelamar per kursi di seluruh situs dan PDF: 1:14,4 */
+export function fmtRasio(r: number): string {
+  return `1:${angkaRasio(r)}`;
+}
+
 function jt(n: number): string {
   const v = n / 1_000_000;
   return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");

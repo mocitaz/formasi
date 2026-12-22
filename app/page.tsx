@@ -71,14 +71,18 @@ export default async function Home() {
   const maxProdiKuota = Math.max(1, topProdi[0]?.totalKuota ?? 1);
 
   const jenjangSet = new Set(ds.prodi.map((p) => p.jenjang));
+  // Satu tujuan satu chip: jenjang yang sudah diwakili chip "Semua Jurusan" tidak diulang.
+  const prodiPopuler = [...ds.prodi].filter((p) => p.jenjang === "S-1").sort((a, b) => b.totalKuota - a.totalKuota)[0];
+  const semuaJurusan = new Set<string>(ds.wildcard.slice(0, 2).map((w) => w.jenjang));
   const chips = [
     ...ds.wildcard.slice(0, 2).map((w) => ({
       href: `/cari?jenjang=${encodeURIComponent(w.jenjang)}`,
       label: `Semua Jurusan ${jenjangLabel(w.jenjang)}`,
     })),
     ...(["S-1", "D-III", "SLTA"] as const)
-      .filter((j) => jenjangSet.has(j))
-      .map((j) => ({ href: `/cari?jenjang=${j}`, label: j })),
+      .filter((j) => jenjangSet.has(j) && !semuaJurusan.has(j))
+      .map((j) => ({ href: `/cari?jenjang=${j}`, label: jenjangLabel(j) })),
+    ...(prodiPopuler ? [{ href: `/cari?q=${encodeURIComponent(prodiPopuler.label)}`, label: titleCase(prodiPopuler.label) }] : []),
   ].slice(0, 5);
 
   const faq = buildFaq(ds.instansi.length, TOTAL_INSTANSI_TARGET, totalRows);

@@ -1,7 +1,7 @@
 import { getPackageLeaderboard } from "./leaderboard";
 import crypto from "node:crypto";
-import { and, count, desc, eq, gte, isNull } from "drizzle-orm";
-import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
+import { and, count, desc, eq, gte, isNull, sql } from "drizzle-orm";
+import { ensureRuntimeSchema, getDb, isDbConfigured, schema, type DbOrTx } from "@/lib/db";
 import { ExamFlowError, pinLegacySession, prepareQuestions, saveQuestionsLocal, saveQuestionsPg, sessionQuestions } from "./question-versions";
 import { draftState, DraftConflict, localExamWrite } from "./draft-store";
 import { readBankStore } from "./bank";
@@ -27,7 +27,7 @@ export const SUBMIT_GRACE_SEC = 120;
 
 export { ExamFlowError } from "./question-versions";
 
-const ALREADY_DONE = "Anda sudah menyelesaikan tryout ini. Setiap paket tryout hanya dapat dikerjakan 1 kali.";
+const ALREADY_DONE = "Kamu sudah menyelesaikan tryout ini. Setiap paket tryout hanya dapat dikerjakan 1 kali.";
 
 const norm = (email: string) => email.trim().toLowerCase();
 
@@ -117,7 +117,7 @@ export async function findExamSession(email: string, packageId: string): Promise
 }
 
 /** ID paket yang sudah dimulai user sejak tanggal tertentu (sesi baru maupun attempt lama). */
-export async function listStartedPackages(email: string, since: Date): Promise<string[]> {
+export async function listStartedPackages(email: string, since: Date, tx?: DbOrTx): Promise<string[]> {
   const key = norm(email);
   if (!isDbConfigured()) {
     const { attempts, examSessions = [] } = await readRuntimeStore();
@@ -128,8 +128,8 @@ export async function listStartedPackages(email: string, since: Date): Promise<s
       ]),
     ];
   }
-  await ensureRuntimeSchema();
-  const db = getDb();
+  if (!tx) await ensureRuntimeSchema();
+  const db = tx ?? getDb();
   const s = schema.appExamSessions;
   const a = schema.appAttempts;
   const [sessions, attempts] = await Promise.all([
@@ -149,7 +149,11 @@ type StartInput = {
   pkg: TryoutPackage;
   mode: "EXAM" | "STUDY";
   extendedTime: boolean;
+  /** Hitung ulang kuota tepat sebelum sesi baru disimpan. Dipanggil di bawah kunci per peserta. */
+  checkQuota?: (opts: { db?: DbOrTx; packages: TryoutPackage[] }) => Promise<boolean>;
 };
+
+export const QUOTA_DENIED = "Paket ini belum termasuk dalam langgananmu.";
 
 export async function startExamSession(input: StartInput): Promise<ExamSessionRecord> {
   return isDbConfigured() ? startSession(input) : localExamWrite(() => startSession(input));
@@ -192,6 +196,12 @@ async function startSession(input: StartInput): Promise<ExamSessionRecord> {
 
   if (isDbConfigured()) {
     const created = await getDb().transaction(async tx => {
+      if (input.checkQuota) {
+        // Permintaan paralel untuk paket berbeda harus bergiliran agar melihat sesi yang baru dibuat.
+        // Di dalam kunci hanya memakai `tx`, supaya tidak menunggu koneksi lain dari pool.
+        await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext('exam-quota'), hashtext(${email}))`);
+        if (!(await input.checkQuota({ db: tx, packages: bank.packages }))) throw new ExamFlowError(QUOTA_DENIED, 403);
+      }
       await saveQuestionsPg(tx, prepared);
       return tx.insert(schema.appExamSessions)
         .values({ ...session, startedAt: new Date(session.startedAt), submittedAt: null,
@@ -206,6 +216,8 @@ async function startSession(input: StartInput): Promise<ExamSessionRecord> {
     return pinLegacySession(winner, bank.questions);
   }
 
+  // Mode berkas sudah bergiliran lewat localExamWrite
+  if (input.checkQuota && !(await input.checkQuota({ packages: bank.packages }))) throw new ExamFlowError(QUOTA_DENIED, 403);
   const runtime = await readRuntimeStore();
   saveQuestionsLocal(runtime, prepared);
   runtime.examSessions = [...(runtime.examSessions ?? []), session];

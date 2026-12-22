@@ -65,7 +65,7 @@ function formatCountdownToClose(endMs: number, nowMs: number): string {
   const minutes = Math.floor((diffSec % 3600) / 60);
   const seconds = diffSec % 60;
   const clock = `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
-  return days > 0 ? `${days}h ${clock}` : clock;
+  return days > 0 ? `${days} hari ${clock}` : clock;
 }
 
 export function TimelineHubClient({

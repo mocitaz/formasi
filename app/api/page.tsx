@@ -22,7 +22,7 @@ const PARAMS = [
   { name: "pengadaan", contoh: "CPNS", desc: "Jenis pengadaan (mis. CPNS)." },
   { name: "jenis", contoh: "UMUM", desc: "Jenis formasi (UMUM, LULUSAN TERBAIK, PENYANDANG DISABILITAS, dll.)." },
   { name: "ids", contoh: "id1,id2,id3", desc: "Daftar ID formasi dipisahkan koma (maks. 100 ID)." },
-  { name: "limit", contoh: "100", desc: "Jumlah data per halaman (default 100, maksimal 5000)." },
+  { name: "limit", contoh: "100", desc: "Jumlah data per halaman (default 100, maksimal 250)." },
   { name: "offset", contoh: "0", desc: "Posisi awal pagination (default 0)." },
 ];
 

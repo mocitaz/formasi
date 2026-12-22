@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDataset } from "@/lib/data";
+import { parseQuery, scoreProdi } from "@/lib/search-engine";
 import { JENJANG_ORDER, type Jenjang } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -9,7 +10,7 @@ const VALID_JENJANG = new Set<string>(JENJANG_ORDER.filter((j) => j !== "LAINNYA
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const rawJenjang = (searchParams.get("jenjang") ?? "").trim().toUpperCase();
-  const q = (searchParams.get("q") ?? "").trim().toLowerCase();
+  const q = (searchParams.get("q") ?? "").trim().slice(0, 120);
   const limitParam = Number(searchParams.get("limit") ?? 60);
   const limit = Number.isFinite(limitParam) ? Math.min(Math.max(1, Math.floor(limitParam)), 100) : 60;
 
@@ -23,21 +24,14 @@ export async function GET(request: Request) {
   }
 
   if (q) {
-    list = list.filter(
-      (p) =>
-        p.nama.toLowerCase().includes(q) ||
-        p.label.toLowerCase().includes(q) ||
-        p.varian.some((v) => v.toLowerCase().includes(q)),
-    );
-    list.sort((a, b) => {
-      const aNama = a.nama.toLowerCase();
-      const bNama = b.nama.toLowerCase();
-      const aExact = aNama === q ? 0 : aNama.startsWith(q) ? 1 : 2;
-      const bExact = bNama === q ? 0 : bNama.startsWith(q) ? 1 : 2;
-      if (aExact !== bExact) return aExact - bExact;
-      if (b.totalKuota !== a.totalKuota) return b.totalKuota - a.totalKuota;
-      return a.nama.localeCompare(b.nama, "id");
-    });
+    // Jenjang dari pilihan form menang atas jenjang yang ikut diketik ("s1 informatika" saat memilih S-1)
+    const parsed = parseQuery(q);
+    if (jenjang) parsed.jenjang = [jenjang];
+    list = list
+      .map((p) => ({ p, s: scoreProdi(parsed, p) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || b.p.totalKuota - a.p.totalKuota || a.p.nama.localeCompare(b.p.nama, "id"))
+      .map((x) => x.p);
   } else {
     list = [...list].sort((a, b) => b.totalKuota - a.totalKuota || a.nama.localeCompare(b.nama, "id"));
   }

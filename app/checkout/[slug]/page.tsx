@@ -28,7 +28,7 @@ export default async function CheckoutPage({
   }
 
   const provider = activePaymentProvider();
-  const store = await readBankStore();
+  const store = await readBankStore({ required: true });
 
   const catalog = store.products.find((p) => p.slug === slug);
 

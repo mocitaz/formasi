@@ -1,8 +1,9 @@
 import { and, eq, gt, lte } from "drizzle-orm";
 import type { SessionUser } from "@/lib/auth/session";
-import { getDb, isDbConfigured, schema } from "@/lib/db";
+import { getDb, isDbConfigured, schema, type DbOrTx } from "@/lib/db";
 import { listStartedPackages } from "./attempts";
 import { readBankStore } from "./bank";
+import type { PackageQuota } from "./quota";
 import type { TryoutPackage } from "./taxonomy";
 
 export type Tier = SessionUser["activeTier"];
@@ -71,16 +72,17 @@ export function canAccessPackage(
   return false;
 }
 
-/** Siapkan pengecek akses untuk satu user. Menghitung kuota paket berbayar yang sudah dimulai untuk CASN Basic & CASN Pro. */
-export async function getPackageAccess(user: SessionUser | null): Promise<(pkg: PackageShape) => boolean> {
-  if (!user || user.role !== "USER" || (user.activeTier !== "ECERAN" && user.activeTier !== "SKD_INTENSIF")) {
-    return (pkg) => canAccessPackage(user, pkg);
-  }
+/** Hitung kuota paket berbayar yang sudah dimulai untuk CASN Basic & CASN Pro. Null bila aksesnya tidak dibatasi kuota. */
+async function getQuotaUsage(
+  user: SessionUser | null,
+  opts: { db?: DbOrTx; packages?: PackageShape[] } = {},
+): Promise<QuotaUsage | null> {
+  if (!user || user.role !== "USER" || (user.activeTier !== "ECERAN" && user.activeTier !== "SKD_INTENSIF")) return null;
 
   let entitlementCount = 1;
   let since = new Date(0);
   if (isDbConfigured()) {
-    const rows = await getDb()
+    const rows = await (opts.db ?? getDb())
       .select({ startsAt: schema.userEntitlements.startsAt })
       .from(schema.userEntitlements)
       .where(
@@ -94,18 +96,44 @@ export async function getPackageAccess(user: SessionUser | null): Promise<(pkg: 
     if (rows.length) since = new Date(Math.min(...rows.map((r) => r.startsAt.getTime())));
   }
 
-  const [{ packages }, started] = await Promise.all([readBankStore(), listStartedPackages(user.email, since)]);
+  const [packages, started] = await Promise.all([
+    opts.packages ?? readBankStore().then((bank) => bank.packages),
+    listStartedPackages(user.email, since, opts.db),
+  ]);
   const paidSkdIds = new Set(packages.filter((p) => !p.isFree && p.examType !== "SKB").map((p) => p.id));
   const paidSkbIds = new Set(packages.filter((p) => !p.isFree && p.examType === "SKB").map((p) => p.id));
 
-  const usage: QuotaUsage = {
+  return {
     skdSlots: user.activeTier === "ECERAN" ? BASIC_SKD_SLOTS * entitlementCount : undefined,
     skbSlots: (user.activeTier === "ECERAN" ? BASIC_SKB_SLOTS : PRO_SKB_SLOTS) * entitlementCount,
     startedSkdIds: started.filter((id) => paidSkdIds.has(id)),
     startedSkbIds: started.filter((id) => paidSkbIds.has(id)),
   };
+}
 
-  return (pkg) => canAccessPackage(user, pkg, usage);
+/** Siapkan pengecek akses untuk satu user. */
+export async function getPackageAccess(
+  user: SessionUser | null,
+  opts: { db?: DbOrTx; packages?: PackageShape[] } = {},
+): Promise<(pkg: PackageShape) => boolean> {
+  const usage = await getQuotaUsage(user, opts);
+  return (pkg) => canAccessPackage(user, pkg, usage ?? undefined);
+}
+
+/** Ubah pemakaian menjadi sisa jatah untuk ditampilkan. Jenis tanpa batas (mis. SKD di CASN Pro) tidak disertakan. */
+export function summarizeQuota(usage: QuotaUsage | null): PackageQuota {
+  const hitung = (total: number | undefined, started: string[] = []) =>
+    total === undefined ? undefined : { total, left: Math.max(0, total - started.length), startedIds: started };
+  return { SKD: hitung(usage?.skdSlots, usage?.startedSkdIds), SKB: hitung(usage?.skbSlots, usage?.startedSkbIds) };
+}
+
+/** Pengecek akses sekaligus sisa jatah, dengan satu kali baca pemakaian. */
+export async function getPackageAccessWithQuota(user: SessionUser | null) {
+  const usage = await getQuotaUsage(user);
+  return {
+    canAccess: (pkg: PackageShape) => canAccessPackage(user, pkg, usage ?? undefined),
+    quota: summarizeQuota(usage),
+  };
 }
 
 /** Hak yang habis saat ujian berlangsung tetap berlaku untuk sesi itu. Pembatalan menghapus entitlement. */

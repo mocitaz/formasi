@@ -1,9 +1,12 @@
 import Link from "next/link";
 import type { DashboardPackageItem, PackageFilter, PackageStats, TabId } from "@/components/dashboard/types";
 import { useMemo } from "react";
+import { QuotaStrip } from "@/components/QuotaStrip";
+import { quotaForPackage, type PackageQuota } from "@/lib/tryout/quota";
 import { Search, Lock, FileCheck2, Clock, CheckCircle2, Play } from "lucide-react";
 
 type Props = {
+  quota: PackageQuota;
   packages: DashboardPackageItem[];
   unlockedCount: number;
   pkgFilter: PackageFilter;
@@ -15,7 +18,7 @@ type Props = {
 };
 
 export function TryoutCatalog({
-  packages, unlockedCount, pkgFilter, setPkgFilter, pkgQuery,
+  quota, packages, unlockedCount, pkgFilter, setPkgFilter, pkgQuery,
   setPkgQuery, pkgStats, switchTab,
 }: Props) {
   const filteredPackages = useMemo(() => {
@@ -33,6 +36,8 @@ export function TryoutCatalog({
 
   return (
     <>
+      <QuotaStrip quota={quota} />
+
       {/* Toolbar Filter + Search (Mobile Scrollable) */}
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-1 overflow-x-auto rounded-xl border border-slate-200/85 bg-white p-1">
@@ -81,6 +86,7 @@ export function TryoutCatalog({
           {filteredPackages.map((pkg) => {
             const st = pkgStats.get(pkg.slug);
             const isSkb = pkg.examType === "SKB";
+            const slot = st ? null : quotaForPackage(quota, pkg);
             const iconSrc = isSkb
               ? "/tryout/icon-skb.webp"
               : pkg.isScheduled
@@ -128,7 +134,7 @@ export function TryoutCatalog({
 
                     {!pkg.unlocked ? (
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-600">
-                        <Lock aria-hidden className="size-3" /> Terkunci
+                        <Lock aria-hidden className="size-3" /> {slot ? "Jatah habis" : "Terkunci"}
                       </span>
                     ) : st ? (
                       <span className="shrink-0 rounded-full bg-[#0D9488] px-2.5 py-0.5 text-[10.5px] font-bold text-white tabular-nums">
@@ -152,6 +158,7 @@ export function TryoutCatalog({
                       <Clock aria-hidden className="size-3.5 text-slate-400" />
                       {pkg.durationMinutes} mnt
                     </span>
+                    {slot && pkg.unlocked && <span>Pakai 1 jatah {slot.type}</span>}
                   </div>
 
                   <div className="flex items-center gap-2">

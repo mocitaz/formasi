@@ -33,6 +33,8 @@ const JENJANG_TOKENS: Record<string, Jenjang> = {
   profesi: "PROFESI",
 };
 
+/** Istilah yang diganti penuh oleh targetnya: "sipir" tidak boleh ikut dicari apa adanya karena mirip "sipil". */
+const ALIAS_GANTI = new Set<string>(aliasJson._ganti);
 const ALIAS = Object.fromEntries(Object.entries(aliasJson).filter(([k]) => !k.startsWith("_"))) as Record<string, string[]>;
 
 export type ParsedQuery = { raw: string; jenjang: Jenjang[]; text: string; variants: string[] };
@@ -40,13 +42,16 @@ export type ParsedQuery = { raw: string; jenjang: Jenjang[]; text: string; varia
 export function parseQuery(q: string): ParsedQuery {
   const raw = q.trim();
   let s = ` ${raw.toLowerCase().replace(/[’`]/g, "'")} `;
-  // "s 1", "d 3", "diploma 3", "strata 1"
+  // Semua tulisan jenjang disamakan dulu: "s 1", "s.1", "S1-Informatika", "s1informatika", "D.III", "d iv", "diploma 3", "strata 1"
   s = s
-    .replace(/\b(?:strata|s)\s+([123])\b/g, "s$1")
-    .replace(/\bdiploma\s+(iii|3)\b/g, "d3")
-    .replace(/\bdiploma\s+(iv|4)\b/g, "d4")
-    .replace(/\bd\s+(3|4)\b/g, "d$1");
-  const tokens = s.split(/\s+/).filter(Boolean);
+    .replace(/(^|[^a-z0-9])(?:strata|s)[\s.-]*([123])(?![0-9])[.,:-]*/g, "$1s$2 ")
+    .replace(/(^|[^a-z0-9])(?:diploma|d)[\s.-]*(?:iii(?![a-z0-9])|3(?![0-9]))[.,:-]*/g, "$1d3 ")
+    .replace(/(^|[^a-z0-9])(?:diploma|d)[\s.-]*(?:iv(?![a-z0-9])|4(?![0-9]))[.,:-]*/g, "$1d4 ");
+  const tokens = s
+    .split(/\s+/)
+    // "sma/smk", "SLTA/SMA", "s1/d4": pecah hanya bila bagiannya memang jenjang, agar nama prodi bergaris miring tetap utuh
+    .flatMap((t) => (t.includes("/") && t.split("/").some((x) => JENJANG_TOKENS[x]) ? t.split("/") : [t]))
+    .filter((t) => /[a-z0-9]/.test(t));
   const jenjang = new Set<Jenjang>();
   const rest: string[] = [];
   for (const t of tokens) {
@@ -54,7 +59,8 @@ export function parseQuery(q: string): ParsedQuery {
     if (j) jenjang.add(j);
     else rest.push(t);
   }
-  const text = rest.join(" ");
+  // "SLTA/SMA sederajat": kata "sederajat" hanya keterangan jenjang
+  const text = (jenjang.has("SLTA") ? rest.filter((t) => t !== "sederajat") : rest).join(" ");
   const variants = expandAlias(text);
   return { raw, jenjang: [...jenjang], text, variants };
 }
@@ -63,14 +69,14 @@ export function parseQuery(q: string): ParsedQuery {
 export function expandAlias(text: string): string[] {
   if (!text) return [];
   const exact = ALIAS[text];
-  if (exact) return [...new Set([text, ...exact])];
+  if (exact) return [...new Set(ALIAS_GANTI.has(text) ? exact : [text, ...exact])];
   const tokens = text.split(" ");
   if (tokens.some((t) => ALIAS[t])) {
-    const out = new Set<string>([text]);
+    const out = new Set<string>(tokens.some((t) => ALIAS_GANTI.has(t)) ? [] : [text]);
     // ganti tiap token alias dengan target-targetnya
     let acc: string[] = [""];
     for (const t of tokens) {
-      const opts = ALIAS[t] ? [t, ...ALIAS[t]] : [t];
+      const opts = ALIAS[t] ? (ALIAS_GANTI.has(t) ? ALIAS[t] : [t, ...ALIAS[t]]) : [t];
       acc = acc.flatMap((a) => opts.map((o) => (a ? `${a} ${o}` : o))).slice(0, 12);
     }
     acc.forEach((a) => out.add(a));
@@ -269,6 +275,43 @@ function prodiNamaKey(label: string): string {
     .replace(/['’`]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/**
+ * Skor kecocokan teks untuk saran & dropdown: sama persis > awalan > kata utuh > potongan kata.
+ * Varian alias sedikit di bawah kueri asli.
+ */
+export function scoreText(haystackLower: string, variants: string[]): number {
+  let best = 0;
+  variants.forEach((v, vi) => {
+    if (!v) return;
+    let s = 0;
+    const idx = haystackLower.indexOf(v);
+    if (haystackLower === v) s = 100;
+    else if (idx === 0) s = 80;
+    else if (idx > 0) {
+      const awalKata = /[^a-z0-9]/.test(haystackLower[idx - 1]);
+      const akhirKata = idx + v.length === haystackLower.length || /[^a-z0-9]/.test(haystackLower[idx + v.length]);
+      s = awalKata ? (akhirKata ? 65 : 60) : 40;
+    } else {
+      const tokens = v.split(" ").filter((t) => t.length >= 2);
+      if (tokens.length > 1 && tokens.every((t) => haystackLower.includes(t))) s = 50;
+    }
+    best = Math.max(best, vi === 0 ? s : s * 0.97);
+  });
+  return best;
+}
+
+/**
+ * Skor prodi terhadap kueri bebas ("s1 informatika", "D.III Akuntansi"); 0 berarti tidak cocok.
+ * Jenjang dibandingkan terpisah dari nama, jadi "s1 informatika" menaruh S-1 Informatika di atas S-1 Teknik Informatika.
+ */
+export function scoreProdi(parsed: ParsedQuery, prodi: { label: string; jenjang: Jenjang; varian?: string[] }): number {
+  if (parsed.jenjang.length && !parsed.jenjang.includes(prodi.jenjang)) return 0;
+  if (!parsed.text) return parsed.jenjang.length ? 50 : 0;
+  const utama = scoreText(prodiNamaKey(prodi.label), parsed.variants);
+  if (utama || !prodi.varian?.length) return utama;
+  return Math.min(40, Math.max(...prodi.varian.map((v) => scoreText(prodiNamaKey(v), parsed.variants))));
 }
 
 /** Cari entitas untuk semua varian alias, ambil skor tertinggi per entitas. */
@@ -472,7 +515,24 @@ function formasiFromEntities(engine: Engine, hits: EntityHit[], jenjangQ: Jenjan
 }
 
 /** Semua formasi yang cocok dengan kueri bebas (belum difilter). */
-export type SearchOutcome = { matches: Map<number, Match>; parsed: ParsedQuery; hits: EntityHit[]; partial: boolean };
+export type SearchOutcome = { matches: Map<number, Match>; parsed: ParsedQuery; hits: EntityHit[]; partial: boolean; /** Kata yang tidak dipakai karena tidak ada formasi yang cocok dengannya. */ ignored?: string[] };
+
+/**
+ * Kata yang hanya muncul di nama unit penempatan ("bandung", "surabaya"). Unit tidak masuk indeks entitas,
+ * jadi dicocokkan langsung ke teks lokasi. Kata yang dikenal indeks (jurusan, jabatan, provinsi) tidak dianggap lokasi.
+ */
+function matchUnitLokasi(engine: Engine, token: string): Set<number> | null {
+  if (token.length < 4 || !/^[a-z]+$/.test(token) || ALIAS[token]) return null;
+  if (engine.ms.search(token, { prefix: true, fuzzy: false }).length) return null;
+  const re = new RegExp(`(?:^|[^a-z])${token}(?:$|[^a-z])`, "i");
+  const out = new Set<number>();
+  engine.data.formasi.forEach((f, idx) => {
+    if (re.test(f.l)) out.add(idx);
+  });
+  // Beberapa unit saja dan mirip kata di indeks: lebih mungkin salah ketik daripada nama kota
+  if (out.size < 5 && runMs(engine, token, "AND").length) return null;
+  return out.size ? out : null;
+}
 
 function matchJobdesc(engine: Engine, text: string, jenjangQ: Jenjang[]): Map<number, Match> {
   const out = new Map<number, Match>();
@@ -496,6 +556,20 @@ function matchJobdesc(engine: Engine, text: string, jenjangQ: Jenjang[]): Map<nu
 
 export function searchFormasi(engine: Engine, q: string): SearchOutcome {
   const parsed = parseQuery(q);
+  const kata = parsed.text.split(" ").filter(Boolean);
+  const lokasi = kata.map((t) => ({ t, idx: matchUnitLokasi(engine, t) })).filter((x): x is { t: string; idx: Set<number> } => x.idx !== null);
+  if (!lokasi.length) return searchParsed(engine, parsed);
+
+  const kataLokasi = new Set(lokasi.map((x) => x.t));
+  const text = kata.filter((t) => !kataLokasi.has(t)).join(" ");
+  const dasar = searchParsed(engine, { ...parsed, text, variants: expandAlias(text) });
+  const matches = new Map([...dasar.matches].filter(([idx]) => lokasi.every((x) => x.idx.has(idx))));
+  if (matches.size) return { ...dasar, matches, parsed };
+  // Kota dikenal, tetapi tidak ada formasi untuk kata lainnya di sana: tampilkan semua lokasi dan beri tahu.
+  return { ...dasar, parsed, ignored: [...(dasar.ignored ?? []), ...kataLokasi] };
+}
+
+function searchParsed(engine: Engine, parsed: ParsedQuery): SearchOutcome {
   const { data } = engine;
   if (!parsed.text && !parsed.jenjang.length) {
     const all = new Map<number, Match>();
@@ -531,12 +605,16 @@ export function searchFormasi(engine: Engine, q: string): SearchOutcome {
   if (tokens.length > 1) {
     let acc: Map<number, Match> | null = null;
     const allHits: EntityHit[] = [];
+    const ignored: string[] = [];
     for (const t of tokens) {
       const sub = { ...parsed, text: t, variants: expandAlias(t) };
       const h = searchEntities(engine, sub, "AND", { exactJurusan: true });
-      if (!h.length) continue;
+      const m = h.length ? formasiFromEntities(engine, h, parsed.jenjang) : matchJobdesc(engine, t, parsed.jenjang);
+      if (!m.size) {
+        ignored.push(t);
+        continue;
+      }
       allHits.push(...h);
-      const m = formasiFromEntities(engine, h, parsed.jenjang);
       if (!acc) acc = m;
       else {
         const next = new Map<number, Match>();
@@ -553,7 +631,7 @@ export function searchFormasi(engine: Engine, q: string): SearchOutcome {
         acc = next;
       }
     }
-    if (acc && acc.size) return { matches: acc, parsed, hits: allHits, partial: false };
+    if (acc && acc.size) return { matches: acc, parsed, hits: allHits, partial: false, ignored };
   }
 
   // Tidak ada irisan entitas: cek kecocokan di uraian tugas (mis. "investigatif", "forensik").
@@ -715,4 +793,52 @@ export function computeFacets(engine: Engine, matches: Match[], filters: Filters
     str: toOpts(str, (k) => (k === "ya" ? "Butuh STR" : "Tanpa STR")).sort((a, b) => (a.value === "tidak" ? -1 : 1) - (b.value === "tidak" ? -1 : 1)),
     disabilitas: toOpts(dis, () => "Ramah disabilitas"),
   };
+}
+
+/** Jalankan pencarian lengkap /cari: kata kunci, filter, urutan, dan pemisahan "terbuka semua jurusan". */
+export function runSearch(engine: Engine, q: string, filters: Filters, sort: SortKey) {
+  const outcome = searchFormasi(engine, q);
+
+  // Deteksi jenjang otomatis jika user memilih jurusan / kueri berjenjang tunggal
+  let lockedJenjang: string | null = null;
+  if (filters.jurusan?.length) {
+    const uniq = new Set<string>();
+    for (const slug of filters.jurusan) {
+      const pi = engine.prodiBySlug.get(slug);
+      if (pi !== undefined) uniq.add(engine.data.prodi[pi][2]);
+    }
+    if (uniq.size === 1) lockedJenjang = [...uniq][0];
+  } else if (q.trim()) {
+    if (outcome.parsed.jenjang.length === 1) {
+      lockedJenjang = outcome.parsed.jenjang[0];
+    } else if (outcome.hits.length > 0 && outcome.hits.every((h) => h.t === "jurusan" && h.jenjang)) {
+      const uniq = new Set(outcome.hits.map((h) => h.jenjang!));
+      if (uniq.size === 1) lockedJenjang = [...uniq][0];
+    }
+  }
+
+  // Jika jenjang terkunci dari jurusan, abaikan filter jenjang manual yang mungkin usang
+  // Jika instansi tidak dipilih, abaikan filter unit yang mungkin usang
+  const effectiveFilters: Filters = {
+    ...filters,
+    ...(lockedJenjang ? { jenjang: undefined } : {}),
+    ...(!filters.instansi ? { unit: undefined } : {}),
+  };
+
+  const all = [...outcome.matches.values()];
+  const filtered = all.filter((m) => matchesFilter(engine, engine.data.formasi[m.idx], m.idx, effectiveFilters));
+  const facets = computeFacets(engine, all, effectiveFilters);
+  const jurPis = (effectiveFilters.jurusan ?? [])
+    .map((slug) => engine.prodiBySlug.get(slug))
+    .filter((pi): pi is number => pi !== undefined);
+  const isWild = (m: Match) =>
+    m.viaWildcard || (jurPis.length > 0 && !jurPis.some((pi) => engine.data.formasi[m.idx].p.includes(pi)));
+  const sorted = sortMatches(engine, filtered, sort);
+  const hasProdiIntent = outcome.hits.some((h) => h.t === "jurusan") || outcome.parsed.jenjang.length > 0 || jurPis.length > 0;
+  const direct = hasProdiIntent ? sorted.filter((m) => !isWild(m)) : sorted;
+  const wild = hasProdiIntent ? sorted.filter(isWild) : [];
+  const kuota = filtered.reduce((a, m) => a + engine.data.formasi[m.idx].n, 0);
+  const instansi = new Set(filtered.map((m) => engine.data.formasi[m.idx].i)).size;
+  const wildJenjang = [...new Set(wild.flatMap((m) => engine.data.formasi[m.idx].w))];
+  return { outcome, all, effectiveFilters, direct, wild, facets, kuota, instansi, total: filtered.length, wildJenjang, lockedJenjang };
 }

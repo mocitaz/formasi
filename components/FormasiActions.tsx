@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Bookmark, Scale } from "lucide-react";
-import { MAX_COMPARE, useShortlist } from "@/lib/shortlist";
+import { MAX_COMPARE, tundaAksi, useShortlist } from "@/lib/shortlist";
 
-export function FormasiActions({ id, variant = "card" }: { id: string; variant?: "card" | "detail" }) {
+export function FormasiActions({ id, variant = "card" }: { id: string; variant?: "card" | "detail" | "row" }) {
   const router = useRouter();
   const pathname = usePathname();
   const { isLoggedIn, isSaved, isCompared, toggleSaved, toggleCompare } = useShortlist();
@@ -13,7 +13,9 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
   const saved = isSaved(id);
   const compared = isCompared(id);
 
-  const redirectToLogin = () => {
+  // Aksi diingat supaya langsung dijalankan setelah masuk, tanpa perlu ditekan lagi
+  const redirectToLogin = (aksi: "simpan" | "banding") => {
+    tundaAksi(aksi, id);
     const nextUrl =
       typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` : pathname || "/cari";
     router.push(`/masuk?next=${encodeURIComponent(nextUrl)}`);
@@ -24,7 +26,7 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
     e.stopPropagation();
     const res = toggleCompare(id);
     if (res === "auth_required") {
-      redirectToLogin();
+      redirectToLogin("banding");
       return;
     }
     if (res === "full") {
@@ -38,7 +40,7 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
     e.stopPropagation();
     const res = toggleSaved(id);
     if (res === "auth_required") {
-      redirectToLogin();
+      redirectToLogin("simpan");
     }
   };
 
@@ -95,14 +97,14 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
   }
 
   return (
-    <div className="relative z-10 mt-2 flex items-center justify-end gap-1.5">
+    <div className="relative z-10 flex shrink-0 items-center justify-end gap-1.5">
       <button
         type="button"
         onClick={onSave}
         aria-pressed={saved}
         aria-label={!isLoggedIn ? "Masuk untuk menyimpan formasi" : saved ? "Hapus dari tersimpan" : "Simpan formasi"}
         title={!isLoggedIn ? "Masuk untuk menyimpan formasi" : saved ? "Hapus dari tersimpan" : "Simpan formasi"}
-        className={`inline-flex size-7 items-center justify-center rounded-md border transition-colors ${
+        className={`inline-flex size-8 items-center justify-center rounded-lg border transition-colors ${
           saved ? "border-[#B91C1C]/40 bg-[#B91C1C]/5 text-[#B91C1C]" : "border-line text-muted hover:border-ink/30 hover:text-ink"
         }`}
       >
@@ -122,12 +124,20 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
                 ? "Hapus dari perbandingan"
                 : "Bandingkan formasi"
         }
-        className={`inline-flex size-7 items-center justify-center rounded-md border transition-colors ${
+        className={`size-8 items-center justify-center rounded-lg border transition-colors ${variant === "row" ? "hidden sm:inline-flex" : "inline-flex"} ${
           compared ? "border-ink bg-ink text-white" : "border-line text-muted hover:border-ink/30 hover:text-ink"
         }`}
       >
         <Scale aria-hidden className="size-3.5" />
       </button>
+      {fullMsg && (
+        <span
+          role="status"
+          className="absolute bottom-full right-0 z-20 mb-1.5 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-[11px] font-medium text-white shadow-md"
+        >
+          Maks. {MAX_COMPARE} formasi
+        </span>
+      )}
     </div>
   );
 }

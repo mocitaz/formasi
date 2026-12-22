@@ -11,27 +11,17 @@ import { FormasiCard } from "./FormasiCard";
 import { InstansiLogo } from "./InstansiLogo";
 import { CariQuickFilters, type InstansiMeta, type ProdiMeta } from "./CariQuickFilters";
 import { FormasiHubTabs } from "./FormasiHubTabs";
-import { loadEngine } from "@/lib/search-client";
-import { EXCLUDE_SYARAT_OPTS, PELUANG_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters, type Match, type PeluangKey, type SortKey } from "@/lib/search-engine";
+import { rememberSearchUrl } from "@/lib/nav-back";
+import { isEngineLoaded, loadEngine } from "@/lib/search-client";
+import { FILTER_KEYS, SORTS, parseFilters, parseSort } from "@/lib/search-params";
+import type { FirstResults } from "@/lib/search-server";
+import { EXCLUDE_SYARAT_OPTS, PELUANG_OPTS, type Engine, type ExcludeSyaratKey, type FacetOption, type Facets, type Filters } from "@/lib/search-engine";
 import { liteToCard } from "@/lib/card";
 import { jenjangLabel, num } from "@/lib/format";
 import { formatIpk } from "@/lib/syarat";
 
 type Lib = typeof import("@/lib/search-engine");
 
-const FILTER_KEYS = ["jurusan", "jabatan", "jenjang", "peluang", "instansi", "unit", "lokasi", "penempatan", "pengadaan", "jenis", "str", "disabilitas", "bebas", "gaji", "usia", "ipk"] as const;
-const VALID_BEBAS = new Set<string>(EXCLUDE_SYARAT_OPTS.map((o) => o.key));
-const VALID_PELUANG = new Set<string>(PELUANG_OPTS.map((o) => o.key));
-const SORTS: { v: SortKey; label: string }[] = [
-  { v: "relevan", label: "Paling relevan" },
-  { v: "kuota", label: "Kuota terbanyak" },
-  { v: "longgar", label: "Persaingan paling longgar" },
-  { v: "ketat", label: "Persaingan paling ketat" },
-  { v: "eksklusif", label: "Paling eksklusif" },
-  { v: "gaji", label: "Gaji tertinggi" },
-  { v: "usia", label: "Usia maks. tertinggi" },
-  { v: "terbaru", label: "Terbaru" },
-];
 const GAJI_OPTS = [
   { value: "5000000", label: "≥ Rp 5 jt" },
   { value: "8000000", label: "≥ Rp 8 jt" },
@@ -81,39 +71,43 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
   }, []);
   const [sheet, setSheet] = useState(false);
   const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!sheet) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSheet(false);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [sheet]);
 
   const q = sp.get("q") ?? "";
-  const filters: Filters = useMemo(() => {
-    const f: Filters = {};
-    for (const k of FILTER_KEYS) {
-      const v = sp.get(k);
-      if (!v) continue;
-      if (k === "jurusan") {
-        const list = [...new Set(v.split(",").map((s) => s.trim()).filter(Boolean))];
-        if (list.length) f.jurusan = list;
-      } else if (k === "usia" || k === "gaji") {
-        const n = Number(v);
-        if (Number.isFinite(n) && n > 0) f[k] = n;
-      } else if (k === "ipk") {
-        const n = Number(v.replace(",", "."));
-        if (Number.isFinite(n) && n >= 2 && n <= 4) f.ipk = Math.round(n * 100) / 100;
-      } else if (k === "peluang") {
-        if (VALID_PELUANG.has(v)) f.peluang = v as PeluangKey;
-      } else if (k === "penempatan") {
-        if (v === "pusat" || v === "regional" || v === "daerah") f.penempatan = v;
-      } else if (k === "str") {
-        if (v === "ya" || v === "tidak") f.str = v;
-      } else if (k === "disabilitas") {
-        if (v === "ya") f.disabilitas = "ya";
-      } else if (k === "bebas") {
-        const list = v.split(",").filter((x): x is ExcludeSyaratKey => VALID_BEBAS.has(x));
-        if (list.length) f.bebas = [...new Set(list)];
-      } else f[k] = v;
-    }
-    return f;
-  }, [sp]);
-  const sortParam = sp.get("sort") as SortKey | null;
-  const sort: SortKey = sortParam && SORTS.some((s) => s.v === sortParam) ? sortParam : q ? "relevan" : "kuota";
+  const filters: Filters = useMemo(() => parseFilters(sp), [sp]);
+  const sort = parseSort(sp, q);
+  const query = sp.toString();
+
+  // Selagi indeks lengkap diunduh, tampilkan 20 hasil pertama dari server
+  const [first, setFirst] = useState<{ query: string; data: FirstResults } | null>(null);
+  const ready = eng !== null;
+  useEffect(() => {
+    if (ready || isEngineLoaded(version)) return;
+    const controller = new AbortController();
+    const qs = new URLSearchParams(query);
+    if (version) qs.set("v", version);
+    fetch(`/api/cari?${qs.toString()}`, { signal: controller.signal })
+      .then((r) => (r.ok ? (r.json() as Promise<FirstResults>) : null))
+      .then((data) => {
+        if (data && !controller.signal.aborted) setFirst({ query, data });
+      })
+      .catch(() => {
+        /* indeks lengkap tetap menyusul */
+      });
+    return () => controller.abort();
+  }, [ready, query, version]);
 
   useEffect(() => {
     let active = true;
@@ -145,7 +139,8 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         else next.set(k, v);
       }
       const s = next.toString();
-      router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false });
+      // Tiap perubahan masuk riwayat, supaya tombol Back membatalkan filter terakhir dan bukan keluar dari pencarian
+      if (s !== sp.toString()) router.push(s ? `${pathname}?${s}` : pathname, { scroll: false });
     },
     [sp, router, pathname],
   );
@@ -155,6 +150,8 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     const timer = setTimeout(() => sendInteraction("formasi_search"), 300);
     return () => clearTimeout(timer);
   }, [eng, q, filters]);
+
+  useEffect(() => rememberSearchUrl(query ? `/cari?${query}` : "/cari"), [query]);
 
   // Simpan jurusan/kueri terakhir agar di halaman detail /formasi/[id] prodi yang dicari selalu tampil paling depan
   useEffect(() => {
@@ -173,51 +170,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 
   const result = useMemo(() => {
     if (!eng) return null;
-    const { engine, lib } = eng;
-    const outcome = lib.searchFormasi(engine, q);
-
-    // Deteksi jenjang otomatis jika user memilih jurusan / kueri berjenjang tunggal
-    let lockedJenjang: string | null = null;
-    if (filters.jurusan?.length) {
-      const uniq = new Set<string>();
-      for (const slug of filters.jurusan) {
-        const pi = engine.prodiBySlug.get(slug);
-        if (pi !== undefined) uniq.add(engine.data.prodi[pi][2]);
-      }
-      if (uniq.size === 1) lockedJenjang = [...uniq][0];
-    } else if (q.trim()) {
-      if (outcome.parsed.jenjang.length === 1) {
-        lockedJenjang = outcome.parsed.jenjang[0];
-      } else if (outcome.hits.length > 0 && outcome.hits.every((h) => h.t === "jurusan" && h.jenjang)) {
-        const uniq = new Set(outcome.hits.map((h) => h.jenjang!));
-        if (uniq.size === 1) lockedJenjang = [...uniq][0];
-      }
-    }
-
-    // Jika jenjang terkunci dari jurusan, abaikan filter jenjang manual yang mungkin usang
-    // Jika instansi tidak dipilih, abaikan filter unit yang mungkin usang
-    const effectiveFilters: Filters = {
-      ...filters,
-      ...(lockedJenjang ? { jenjang: undefined } : {}),
-      ...(!filters.instansi ? { unit: undefined } : {}),
-    };
-
-    const all = [...outcome.matches.values()];
-    const filtered = all.filter((m) => lib.matchesFilter(engine, engine.data.formasi[m.idx], m.idx, effectiveFilters));
-    const facets = lib.computeFacets(engine, all, effectiveFilters);
-    const jurPis = (effectiveFilters.jurusan ?? [])
-      .map((slug) => engine.prodiBySlug.get(slug))
-      .filter((pi): pi is number => pi !== undefined);
-    const isWild = (m: Match) =>
-      m.viaWildcard || (jurPis.length > 0 && !jurPis.some((pi) => engine.data.formasi[m.idx].p.includes(pi)));
-    const sorted = lib.sortMatches(engine, filtered, sort);
-    const hasProdiIntent = outcome.hits.some((h) => h.t === "jurusan") || outcome.parsed.jenjang.length > 0 || jurPis.length > 0;
-    const direct = hasProdiIntent ? sorted.filter((m) => !isWild(m)) : sorted;
-    const wild = hasProdiIntent ? sorted.filter(isWild) : [];
-    const kuota = filtered.reduce((a, m) => a + engine.data.formasi[m.idx].n, 0);
-    const instansi = new Set(filtered.map((m) => engine.data.formasi[m.idx].i)).size;
-    const wildJenjang = [...new Set(wild.flatMap((m) => engine.data.formasi[m.idx].w))];
-    return { outcome, all, effectiveFilters, direct, wild, facets, kuota, instansi, total: filtered.length, wildJenjang, lockedJenjang };
+    return eng.lib.runSearch(eng.engine, q, filters, sort);
   }, [eng, q, filters, sort]);
 
   const highlight = useMemo(() => {
@@ -238,7 +191,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
 
   const prodiOptions = useMemo<ProdiMeta[]>(() => {
     if (!eng) return [];
-    return eng.engine.data.prodi.map(([slug, label]) => ({ slug, label }));
+    return eng.engine.data.prodi.map(([slug, label, jenjang]) => ({ slug, label, jenjang }));
   }, [eng]);
 
   const activeChips = useMemo(() => {
@@ -412,6 +365,20 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     : [];
   const showingWildTab = result ? (resultTab === "wild" && result.wild.length > 0) || (result.direct.length === 0 && result.wild.length > 0) : false;
 
+  const preview = !result && first?.query === query ? first.data : null;
+  const summary = result ?? preview;
+  const listCount = result ? activeList.length : (preview?.count ?? 0);
+  const ignored = (result ? result.outcome.ignored : preview?.ignored) ?? [];
+  const cards =
+    result && eng
+      ? activeList.slice(0, limit).map((m) => {
+          const row = eng.engine.data.formasi[m.idx];
+          return { f: liteToCard(eng.engine.data, row, eng.engine.instansiRasio[row.i]), viaJobdesc: m.viaJobdesc };
+        })
+      : (preview?.cards ?? []);
+  const cardsWild = result ? showingWildTab : Boolean(preview?.wild);
+  const cardsHighlight = cardsWild ? undefined : result ? highlight : new Set([...(preview?.highlight ?? []), ...(filters.jurusan ?? [])]);
+
   return (
     <div className="bg-white">
       <PageBanner
@@ -433,26 +400,26 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           iconClass: "bg-emerald-500",
           title: (
             <>
-              <span className="tabular-nums">{num(result?.total ?? totalRows)}</span> formasi cocok
+              <span className="tabular-nums">{num(summary?.total ?? totalRows)}</span> formasi cocok
             </>
           ),
           tag: "Data SSCASN BKN",
           tagClass: "text-emerald-700",
           foot: [
             <>
-              <span className="font-semibold text-ink tabular-nums">{result ? num(result.kuota) : "–"}</span> kuota
+              <span className="font-semibold text-ink tabular-nums">{summary ? num(summary.kuota) : "–"}</span> kuota
             </>,
             <>
-              <span className="font-semibold text-ink tabular-nums">{result ? num(result.instansi) : "–"}</span> instansi
+              <span className="font-semibold text-ink tabular-nums">{summary ? num(summary.instansi) : "–"}</span> instansi
             </>,
           ],
         }}
         card2={{ icon: <SlidersHorizontal aria-hidden className="size-4" />, iconClass: "bg-ink", title: "Prodi 1-to-1", tag: "Anti-TMS", tagClass: "text-[#DC2626]" }}
         mobileStats={
           <>
-            <span className="font-semibold text-ink tabular-nums">{num(result?.total ?? totalRows)}</span> formasi ·{" "}
-            <span className="font-semibold text-ink tabular-nums">{result ? num(result.kuota) : "–"}</span> kuota ·{" "}
-            <span className="font-semibold text-ink tabular-nums">{result ? num(result.instansi) : "–"}</span> instansi
+            <span className="font-semibold text-ink tabular-nums">{num(summary?.total ?? totalRows)}</span> formasi ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{summary ? num(summary.kuota) : "–"}</span> kuota ·{" "}
+            <span className="font-semibold text-ink tabular-nums">{summary ? num(summary.instansi) : "–"}</span> instansi
           </>
         }
       >
@@ -508,27 +475,54 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
       )}
 
       <section aria-labelledby="hasil" className="min-w-0">
+          {/* Mobile: jumlah hasil satu baris di atas toolbar, tidak ikut menempel saat digulir */}
+          <p className="truncate pb-1 text-[13px] text-muted tabular-nums sm:hidden">
+            {summary ? (
+              <>
+                <strong className="font-semibold text-ink">{num(listCount)}</strong> formasi ·{" "}
+                <strong className="font-semibold text-ink">{num(summary.kuota)}</strong> kuota
+              </>
+            ) : (
+              <>Memuat {totalRows ? `${num(totalRows)} formasi` : "data"}…</>
+            )}
+          </p>
           {/* Toolbar sticky (tepat di bawah Header h-[72px], tanpa celah) */}
           <div className="sticky top-[72px] z-10 -mx-4 flex items-center justify-between gap-3 border-b border-[#F0F0F3] bg-white/95 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
-            <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-muted tabular-nums">
-              {result ? (
+            <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setSheet(true)}
+              disabled={!result}
+              aria-haspopup="dialog"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-ink px-3 text-[13px] font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-50"
+            >
+              <SlidersHorizontal aria-hidden className="size-3.5" />
+              <span>
+                <span className="hidden sm:inline">Semua </span>
+                <span className="sm:hidden">Filter</span>
+                <span className="hidden sm:inline">filter</span>
+              </span>
+            </button>
+            <p className="hidden min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-muted tabular-nums sm:flex">
+              {summary ? (
                 <>
                   <span>
-                    <strong className="font-semibold text-ink">{num(activeList.length)}</strong> formasi
+                    <strong className="font-semibold text-ink">{num(listCount)}</strong> formasi
                   </span>
                   <span aria-hidden className="text-slate-300">·</span>
                   <span>
-                    <strong className="font-semibold text-ink">{num(result.kuota)}</strong> kuota
+                    <strong className="font-semibold text-ink">{num(summary.kuota)}</strong> kuota
                   </span>
                   <span aria-hidden className="hidden text-slate-300 sm:inline">·</span>
                   <span className="hidden sm:inline">
-                    <strong className="font-semibold text-ink">{num(result.instansi)}</strong> instansi
+                    <strong className="font-semibold text-ink">{num(summary.instansi)}</strong> instansi
                   </span>
                 </>
               ) : (
                 <>Memuat {totalRows ? `${num(totalRows)} formasi` : "data"}…</>
               )}
             </p>
+            </div>
             <div className="flex shrink-0 items-center gap-1.5 text-[13px]">
               {/* View Switcher: Grid Kartu ↔ Daftar Ringkas */}
               <div
@@ -572,7 +566,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                   id="sort"
                   value={sort}
                   onChange={(e) => setParams({ sort: e.target.value })}
-                  className="h-9 max-w-[165px] cursor-pointer appearance-none truncate rounded-xl bg-[#F5F5F7] pl-8 pr-8 font-medium sm:max-w-none text-ink transition-colors hover:bg-[#EDEDF0] focus:outline-none"
+                  className="h-9 max-w-[124px] cursor-pointer appearance-none truncate rounded-xl bg-[#F5F5F7] pl-8 pr-8 font-medium sm:max-w-none text-ink transition-colors hover:bg-[#EDEDF0] focus:outline-none"
                 >
                   {SORTS.filter((s) => q || s.v !== "relevan").map((s) => (
                     <option key={s.v} value={s.v}>
@@ -636,7 +630,15 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             </ul>
           )}
 
-          {result?.outcome.partial && (
+          {ignored.length > 0 && (
+            <p role="status" className="mt-3 rounded-xl bg-amber-50 px-3.5 py-2.5 text-[13px] text-amber-900">
+              Tidak ada formasi yang cocok dengan{" "}
+              <strong className="font-semibold">{ignored.map((w) => `“${w}”`).join(", ")}</strong>
+              {" "}di pencarian ini. Hasil di bawah hanya mengikuti kata lainnya.
+            </p>
+          )}
+
+          {(result ? result.outcome.partial : preview?.partial) && (
             <p className="mt-3 rounded-xl bg-amber-50 px-3.5 py-2.5 text-[13px] text-amber-900">
               Tidak ada formasi yang cocok dengan semua kata. Menampilkan hasil yang cocok sebagian.
             </p>
@@ -655,7 +657,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             </div>
           )}
 
-          {!result && !err && (
+          {!summary && !err && (
             <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 9 }).map((_, i) => (
                 <div key={i} className="flex h-[212px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white p-4.5">
@@ -713,41 +715,42 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 </div>
               )}
 
-              {activeList.length > 0 &&
-                (viewMode === "card" ? (
-                  <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                    {activeList.slice(0, limit).map((m) => {
-                      const row = eng.engine.data.formasi[m.idx];
-                      return (
-                        <FormasiCard
-                          key={m.idx}
-                          variant="card"
-                          f={liteToCard(eng.engine.data, row, eng.engine.instansiRasio[row.i])}
-                          highlight={showingWildTab ? undefined : highlight}
-                          wildcardHit={showingWildTab}
-                          viaJobdesc={m.viaJobdesc}
-                        />
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="mt-4 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
-                    {activeList.slice(0, limit).map((m) => {
-                      const row = eng.engine.data.formasi[m.idx];
-                      return (
-                        <FormasiCard
-                          key={m.idx}
-                          inset
-                          variant="row"
-                          f={liteToCard(eng.engine.data, row, eng.engine.instansiRasio[row.i])}
-                          highlight={showingWildTab ? undefined : highlight}
-                          wildcardHit={showingWildTab}
-                          viaJobdesc={m.viaJobdesc}
-                        />
-                      );
-                    })}
-                  </div>
-                ))}
+            </>
+          )}
+
+          {cards.length > 0 && (
+            <div
+              className={
+                viewMode === "card"
+                  ? "mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
+                  : "mt-4 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
+              }
+            >
+              {cards.map((c) => (
+                <FormasiCard
+                  key={c.f.id}
+                  inset={viewMode === "row"}
+                  variant={viewMode}
+                  f={c.f}
+                  highlight={cardsHighlight}
+                  wildcardHit={cardsWild}
+                  viaJobdesc={c.viaJobdesc}
+                />
+              ))}
+            </div>
+          )}
+
+          {preview && (
+            <p role="status" className="mt-4 rounded-2xl bg-[#F5F5F7] px-4 py-3.5 text-center text-[13px] text-muted">
+              {preview.count === 0
+                ? "Tidak ada formasi yang cocok dengan pencarian ini."
+                : `Menampilkan ${num(cards.length)} dari ${num(preview.count)} formasi.`}
+              {!err && " Filter dan hasil lengkap sedang dimuat…"}
+            </p>
+          )}
+
+          {result && eng && (
+            <>
               {activeList.length > limit && (
                 <button
                   type="button"
@@ -831,7 +834,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 <X className="size-4" />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3 md:pt-3">{facetPanel}</div>
+            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3 md:pt-3">{facetPanel}</div>
             <div className="border-t border-[#E5E5EA] bg-white/95 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
               <button type="button" onClick={() => setSheet(false)} className="h-11 w-full rounded-2xl bg-[#DC2626] text-[14px] font-semibold text-white transition-colors hover:bg-[#B91C1C]">
                 Lihat {result ? num(result.total) : ""} formasi
@@ -1058,7 +1061,7 @@ function FacetPanel({
                   on ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
                 }`}
               >
-                {v.replace(".", ",")}
+                {formatIpk(Number(v))}
               </button>
             );
           })}

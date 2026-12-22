@@ -27,11 +27,11 @@ const SECTIONS = [
   {
     id: "tujuan-penggunaan",
     title: "Tujuan Pemrosesan Data",
-    paragraphs: ["Data pribadi Anda diproses secara terbatas untuk tujuan berikut:"],
+    paragraphs: ["Data pribadi kamu diproses secara terbatas untuk tujuan berikut:"],
     bullets: [
       "Autentikasi akun, verifikasi pendaftaran email (OTP 6 digit), dan pemulihan kata sandi.",
       "Menghitung skor CAT, menyusun analisis kelemahan per subtopik, menerbitkan sertifikat simulasi, dan menampilkan peringkat secara adil.",
-      "Memproses aktivasi paket berbayar serta mengirimkan konfirmasi transaksi ke email Anda.",
+      "Memproses aktivasi paket berbayar serta mengirimkan konfirmasi transaksi ke emailmu.",
       "Mencegah penyalahgunaan sistem, aktivitas bot, dan percobaan akses tidak sah melalui pembatasan laju permintaan (rate limiting).",
     ],
   },
@@ -53,7 +53,7 @@ const SECTIONS = [
     title: "Cookie Sesi & Analitik",
     paragraphs: [
       "Portal CPNS menggunakan cookie esensial untuk mempertahankan sesi masuk pengguna serta preferensi filter pencarian secara lokal di browser.",
-      "Cookie pcpns_visit menyimpan pengenal acak selama 90 hari untuk mengenali kunjungan berulang di browser ini. Anda dapat menghapus atau memblokirnya di pengaturan browser. Jika cookie tidak tersedia, trafik diperkirakan dengan pengenal harian dari alamat IP dan informasi browser.",
+      "Cookie pcpns_visit menyimpan pengenal acak selama 90 hari untuk mengenali kunjungan berulang di browser ini. Kamu dapat menghapus atau memblokirnya di pengaturan browser. Jika cookie tidak tersedia, trafik diperkirakan dengan pengenal harian dari alamat IP dan informasi browser.",
       "Kami menghubungkan sumber kunjungan awal dan aktivitas pencarian dengan pendaftaran, aktivitas akun, tryout gratis, tampilan hasil, serta transaksi untuk mengukur penggunaan layanan. Laporan konversi menampilkan angka gabungan. Peristiwa pencarian tidak memuat isi kueri.",
     ],
   },
@@ -85,7 +85,7 @@ const SECTIONS = [
     id: "retensi-kontak",
     title: "Retensi Data & Hubungi Kami",
     paragraphs: [
-      "Data akun dan riwayat belajar disimpan selama akun pengguna aktif agar progres simulasi CAT tetap dapat ditinjau hingga seluruh tahapan seleksi CPNS selesai. Apabila Anda ingin mengajukan pertanyaan terkait privasi atau permintaan penghapusan akun, silakan hubungi tim pengelola melalui email halo@portalcpns.com.",
+      "Data akun dan riwayat belajar disimpan selama akun pengguna aktif agar progres simulasi CAT tetap dapat ditinjau hingga seluruh tahapan seleksi CPNS selesai. Apabila kamu ingin mengajukan pertanyaan terkait privasi atau permintaan penghapusan akun, silakan hubungi tim pengelola melalui email halo@portalcpns.com.",
     ],
   },
 ];

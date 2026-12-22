@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { resolveProvinsiFromLokasi } from "@/lib/lokasi-provinsi";
-import { computeFacets, createEngine, expandAlias, extractUnitKerja, matchesFilter, parseQuery, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
+import { computeFacets, createEngine, expandAlias, extractUnitKerja, matchesFilter, parseQuery, runSearch, scoreProdi, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
+import { parseFilters, parseSort } from "@/lib/search-params";
 import type { SearchIndexFile } from "@/lib/search-config";
 import { createFixtureSearchIndex, localSearchFile } from "./fixtures";
 
@@ -11,6 +12,35 @@ describe("parseQuery", () => {
     expect(parseQuery("S 1 hukum")).toMatchObject({ jenjang: ["S-1"], text: "hukum" });
     expect(parseQuery("d3 akuntansi")).toMatchObject({ jenjang: ["D-III"], text: "akuntansi" });
     expect(parseQuery("sma")).toMatchObject({ jenjang: ["SLTA"], text: "" });
+  });
+
+  it("menyamakan semua tulisan jenjang", () => {
+    for (const q of ["S1-Informatika", "s1informatika", "s1. informatika", "s.1 informatika", "strata 1 informatika", "S-1 Informatika"]) {
+      expect(parseQuery(q), q).toMatchObject({ jenjang: ["S-1"], text: "informatika" });
+    }
+    for (const q of ["D.III akuntansi", "d iii akuntansi", "D-III Akuntansi", "diploma 3 akuntansi", "d3-akuntansi"]) {
+      expect(parseQuery(q), q).toMatchObject({ jenjang: ["D-III"], text: "akuntansi" });
+    }
+    expect(parseQuery("d iv kebidanan")).toMatchObject({ jenjang: ["D-IV"], text: "kebidanan" });
+    for (const q of ["SMA/SLTA", "sma/smk", "SLTA/SMA sederajat"]) expect(parseQuery(q), q).toMatchObject({ jenjang: ["SLTA"], text: "" });
+    // Bukan jenjang: tidak boleh ikut berubah
+    expect(parseQuery("di yogyakarta")).toMatchObject({ jenjang: [], text: "di yogyakarta" });
+    expect(parseQuery("kependudukan/kb")).toMatchObject({ jenjang: [], text: "kependudukan/kb" });
+  });
+
+  it("prodi yang sama persis menang atas prodi yang mirip", () => {
+    const q = parseQuery("s1 informatika");
+    const persis = scoreProdi(q, { label: "S-1 INFORMATIKA", jenjang: "S-1" });
+    expect(persis).toBe(100);
+    expect(scoreProdi(q, { label: "S-1 TEKNIK INFORMATIKA", jenjang: "S-1" })).toBeLessThan(persis - 15);
+    expect(scoreProdi(q, { label: "D-III INFORMATIKA", jenjang: "D-III" })).toBe(0);
+    expect(scoreProdi(parseQuery("kesmas"), { label: "S-1 KESEHATAN MASYARAKAT", jenjang: "S-1" })).toBeGreaterThan(90);
+  });
+
+  it("istilah pengganti tidak dicari apa adanya", () => {
+    expect(expandAlias("sipir")).not.toContain("sipir");
+    expect(expandAlias("sipir")).toContain("penjaga tahanan");
+    expect(expandAlias("jabar")).toContain("jawa barat");
   });
 
   it("mengembangkan alias awam", () => {
@@ -31,6 +61,17 @@ describe("relevansi pencarian", () => {
     return sortMatches(engine!, [...matches.values()], "relevan").slice(0, n).map((m) => engine!.data.formasi[m.idx]);
   };
   const prodiLabels = (f: SearchIndexFile["formasi"][number]) => f.p.map((p) => engine!.data.prodi[p][1].toUpperCase());
+
+  it("alamat /cari menghasilkan filter dan urutan yang sama di server dan browser", () => {
+    const sp = new URLSearchParams("q=akuntansi&jenjang=S-1&usia=30&gaji=abc&bebas=toefl,ngawur&str=mungkin&sort=ngawur");
+    const filters = parseFilters(sp);
+    expect(filters).toEqual({ jenjang: "S-1", usia: 30, bebas: ["toefl"] });
+    expect(parseSort(sp, "akuntansi")).toBe("relevan");
+    expect(parseSort(new URLSearchParams(), "")).toBe("kuota");
+    const r = runSearch(engine, "akuntansi", filters, "relevan");
+    expect(r.direct.length + r.wild.length).toBe(r.total);
+    for (const m of [...r.direct, ...r.wild]) expect(matchesFilter(engine, data.formasi[m.idx], m.idx, r.effectiveFilters)).toBe(true);
+  });
 
   it("akuntansi -> jurusan akuntansi di atas", () => {
     expect(suggest(engine!, "akuntansi").jurusan[0].label.toUpperCase()).toContain("AKUNTANSI");
@@ -98,6 +139,19 @@ describe("relevansi pencarian", () => {
       const prodi = prodiLabels(f).join(" ");
       expect(`${f.l} ${provs} ${prodi}`).toMatch(/Jawa|Kab\.|Kota/i);
     }
+  });
+
+  it("kota di nama unit ikut menyaring hasil", () => {
+    const r = searchFormasi(engine, "s1 akuntansi bandung");
+    expect(r.matches.size).toBeGreaterThan(0);
+    expect(r.ignored ?? []).toEqual([]);
+    for (const m of r.matches.values()) expect(engine.data.formasi[m.idx].l).toMatch(/bandung/i);
+  });
+
+  it("kata yang tidak dikenal dilaporkan, bukan dibuang diam-diam", () => {
+    const r = searchFormasi(engine, "akuntansi qwxzyk");
+    expect(r.matches.size).toBeGreaterThan(0);
+    expect(r.ignored).toEqual(["qwxzyk"]);
   });
 
   it("kombinasi tanpa irisan ditandai sebagian", () => {

@@ -43,7 +43,7 @@ import { exportRaporTryoutPdf, exportSertifikatPdf } from "@/lib/tryout-pdf";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
 import type { SafeZonePrediction } from "@/lib/tryout/predictor";
-import { num } from "@/lib/format";
+import { fmtRasio, num } from "@/lib/format";
 
 function fmtClock(sec: number) {
   const s = Math.max(0, Math.floor(sec));
@@ -646,7 +646,7 @@ export function AttemptReportClient({
                 </p>
                 <p className="mt-2 text-[11px] text-[#64748B] tabular-nums">
                   {prediction.ratio
-                    ? `Rasio ~1:${num(prediction.ratio)}`
+                    ? `Rasio ${fmtRasio(prediction.ratio)}`
                     : prediction.pelamar
                       ? `${num(prediction.pelamar)} pelamar`
                       : "Skala Nasional"}

@@ -5,12 +5,20 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, Scale, X } from "lucide-react";
 import { MAX_COMPARE, useShortlist } from "@/lib/shortlist";
 
+/** Dipakai juga oleh Zoey agar maskot naik saat dock tampil dan tidak menutupi tombolnya. */
+export function useCompareDockVisible(): boolean {
+  const pathname = usePathname();
+  const { ready, isLoggedIn, compare } = useShortlist();
+  return ready && isLoggedIn && compare.length > 0 && pathname !== "/bandingkan" && !pathname.startsWith("/dashboard");
+}
+
 /** Floating dock di bawah layar saat pelamar memilih 1–4 formasi untuk dibandingkan. */
 export function CompareDock() {
   const pathname = usePathname();
-  const { ready, isLoggedIn, compare, clearCompare } = useShortlist();
+  const { compare, clearCompare } = useShortlist();
+  const visible = useCompareDockVisible();
 
-  if (!ready || !isLoggedIn || compare.length === 0 || pathname === "/bandingkan" || pathname === "/dashboard") return null;
+  if (!visible) return null;
 
   const isFormasiDetail = pathname.startsWith("/formasi/");
   const canCompare = compare.length >= 2;

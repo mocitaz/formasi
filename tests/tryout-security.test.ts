@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import packagesJson from "@/data/bank-soal/packages.json";
-import { canAccessPackage } from "@/lib/tryout/access";
+import { canAccessPackage, summarizeQuota } from "@/lib/tryout/access";
+import { quotaForPackage } from "@/lib/tryout/quota";
 import { gradeAnswers } from "@/lib/tryout/attempts";
 import { diffFromDefault, mergeWithModularDefault, readBankStore } from "@/lib/tryout/bank";
 import { drillPool, pickDrillQuestions } from "@/lib/tryout/drill";
@@ -96,5 +97,19 @@ describe("penyimpanan bank soal", () => {
     expect(merged.questions.some((q) => q.id === gone.id)).toBe(false);
     expect(merged.packages.some((p) => p.questionIds.includes(gone.id))).toBe(false);
     expect(merged.questions.find((q) => q.id === edited.id)?.stem).toBe("Diedit admin");
+  });
+});
+
+describe("sisa jatah paket premium", () => {
+  const quota = summarizeQuota({ skdSlots: 2, skbSlots: 2, startedSkdIds: ["a"], startedSkbIds: ["s1", "s2"] });
+  it("menampilkan sisa sesuai pemakaian", () => {
+    expect(quotaForPackage(quota, { id: "b", examType: "SKD", isFree: false })).toEqual({ type: "SKD", total: 2, left: 1 });
+    expect(quotaForPackage(quota, { id: "s3", examType: "SKB", isFree: false })).toEqual({ type: "SKB", total: 2, left: 0 });
+  });
+  it("tidak menghitung paket gratis, paket yang sudah dimulai, atau akses tanpa batas", () => {
+    expect(quotaForPackage(quota, { id: "x", examType: "SKD", isFree: true })).toBeNull();
+    expect(quotaForPackage(quota, { id: "a", examType: "SKD", isFree: false })).toBeNull();
+    expect(quotaForPackage(summarizeQuota({ skbSlots: 4 }), { id: "b", examType: "SKD", isFree: false })).toBeNull();
+    expect(quotaForPackage(summarizeQuota(null), { id: "b", examType: "SKB", isFree: false })).toBeNull();
   });
 });

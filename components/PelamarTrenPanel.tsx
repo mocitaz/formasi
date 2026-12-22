@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { useSlidingIndicator } from "@/components/SlidingPill";
-import { num } from "@/lib/format";
+import { fmtRasio, num } from "@/lib/format";
 
 export type TrenSnapshotMeta = {
   date: string;
@@ -83,7 +83,7 @@ function getValueLabelForMode(p: TrenPoint, mode: BumpMode): string {
     if (p.peluangPct === null) return "–";
     return `${fmtDec(p.peluangPct, p.peluangPct >= 10 ? 1 : 2)}%`;
   }
-  if (mode === "ketat") return p.rasio !== null ? `${fmtDec(p.rasio)}×` : "–";
+  if (mode === "ketat") return p.rasio !== null ? fmtRasio(p.rasio) : "–";
   if (mode === "submit") return p.submit !== null ? num(p.submit) : "–";
   if (mode === "submitRate") return p.submitPct !== null ? `${fmtDec(p.submitPct)}%` : "–";
   return p.pelamar !== null ? num(p.pelamar) : "–";

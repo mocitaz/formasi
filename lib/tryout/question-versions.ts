@@ -6,7 +6,7 @@ import { readRuntimeStore, writeRuntimeStore, type AttemptRecord, type ExamSessi
 import type { BankQuestion } from "./taxonomy";
 
 export class ExamFlowError extends Error {
-  constructor(message: string, readonly status: 404 | 409) {
+  constructor(message: string, readonly status: 403 | 404 | 409) {
     super(message);
   }
 }

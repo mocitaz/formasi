@@ -19,12 +19,12 @@ export function useDashboardProgress(
     () => skdAttempts.filter((a) => !a.packageSlug.toLowerCase().includes("diagnostik")),
     [skdAttempts],
   );
-  const scoredPool = fullSkdAttempts.length > 0 ? fullSkdAttempts : skdAttempts.length > 0 ? skdAttempts : userAttempts;
+  const scoredPool = fullSkdAttempts.length > 0 ? fullSkdAttempts : skdAttempts;
   const bestScore = useMemo(
     () => (scoredPool.length ? Math.max(...scoredPool.map((a) => a.scoreTotal)) : 0),
     [scoredPool],
   );
-  const bestPassed = useMemo(() => userAttempts.some((a) => a.passedPg), [userAttempts]);
+  const bestPassed = useMemo(() => skdAttempts.some((a) => a.passedPg), [skdAttempts]);
   const trendPoints = useMemo(() => [...scoredPool].slice(0, 8).reverse(), [scoredPool]);
 
   const latestSkd = fullSkdAttempts[0] ?? skdAttempts[0] ?? null;

@@ -31,6 +31,8 @@ import {
   Users,
   Wallet,
   X,
+  CloudOff,
+  RotateCcw,
 } from "lucide-react";
 import { InstansiLogo } from "./InstansiLogo";
 import { Breadcrumbs, SscasnButton } from "./ui";
@@ -42,7 +44,7 @@ import {
   type InstansiCompareStat,
 } from "@/lib/bandingkan-pdf";
 import { lokasiLabel } from "@/lib/card";
-import { gajiRange, num, usiaRange } from "@/lib/format";
+import { fmtRasio, gajiRange, num, usiaRange } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { MAX_COMPARE, useShortlist } from "@/lib/shortlist";
 import { extractAngkaSyarat, extractSyaratKritis, formatIpk, formatTinggiDetail } from "@/lib/syarat";
@@ -87,6 +89,8 @@ export function BandingkanPage({
   const [instansiStats, setInstansiStats] = useState<Record<string, InstansiCompareStat>>({});
   const [pelamarUpdatedLabel, setPelamarUpdatedLabel] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [copied, setCopied] = useState(false);
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -105,6 +109,7 @@ export function BandingkanPage({
 
   useEffect(() => {
     if (!ready && !hasSharedIds) return;
+    setLoadError(false);
     if (!idsKey) {
       setItems([]);
       setInstansiStats({});
@@ -124,6 +129,7 @@ export function BandingkanPage({
         if (err instanceof DOMException && err.name === "AbortError") return;
         setItems([]);
         setInstansiStats({});
+        setLoadError(true);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -131,7 +137,7 @@ export function BandingkanPage({
     return () => {
       controller.abort();
     };
-  }, [idsKey, ready, hasSharedIds]);
+  }, [idsKey, ready, hasSharedIds, retryKey]);
 
   // Fetch data formasi tersimpan hanya ketika user membuka quick-picker atau saat perbandingan masih kosong
   useEffect(() => {
@@ -255,7 +261,7 @@ export function BandingkanPage({
           <>
             <div className="flex flex-wrap items-center gap-1.5">
               <span className={`text-[16px] font-bold tabular-nums ${best ? "text-emerald-700" : "text-ink"}`}>
-                {st.rasio.toFixed(1).replace(".", ",")}×
+                {fmtRasio(st.rasio)}
               </span>
               <span
                 className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
@@ -702,7 +708,7 @@ export function BandingkanPage({
                     </span>
                     {winStat?.rasio !== null && winStat?.rasio !== undefined && (
                       <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700 tabular-nums">
-                        Rasio BKN {winStat.rasio.toFixed(1).replace(".", ",")}×
+                        Rasio BKN {fmtRasio(winStat.rasio)}
                       </span>
                     )}
                     {gajiRange(win.gaji.min, win.gaji.max) && (
@@ -751,7 +757,26 @@ export function BandingkanPage({
           </div>
         )}
 
-        {!loading && (ready || hasSharedIds) && items.length === 0 && (
+        {!loading && loadError && (
+          <section role="alert" className="rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+              <CloudOff aria-hidden className="size-5.5" />
+            </span>
+            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">Gagal memuat formasi</h2>
+            <p className="mx-auto mt-1 max-w-md text-[13px] text-[#64748B]">
+              Daftar pilihanmu tetap aman. Periksa koneksi internet, lalu coba lagi.
+            </p>
+            <button
+              type="button"
+              onClick={() => setRetryKey((k) => k + 1)}
+              className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+            >
+              <RotateCcw aria-hidden className="size-3.5" /> Coba lagi
+            </button>
+          </section>
+        )}
+
+        {!loading && !loadError && (ready || hasSharedIds) && items.length === 0 && (
           <section className="rounded-[24px] bg-white px-6 py-10 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
             <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
               <Scale aria-hidden className="size-5.5" />

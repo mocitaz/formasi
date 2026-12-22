@@ -124,10 +124,11 @@ deploy() {
   local nonce
   nonce="$(node -p 'crypto.randomUUID()')"
   build="$SHA-$nonce"
+  # Build yang macet harus gagal agar trap memulihkan rilis lama, bukan membiarkan PM2 mati.
   (
     cd "$WORK/new"
     FORMASI_RELEASE_ID="$build" NEXT_DIST_DIR=.next SKIP_BUILD_CHECKS="$CI_RELEASE" \
-      NODE_OPTIONS="--max-old-space-size=1024" pnpm build
+      NODE_OPTIONS="--max-old-space-size=1024" timeout -k 30 600 pnpm build
   )
   [[ "$(cat "$WORK/new/.next/BUILD_ID")" == "$build" ]] || fail "BUILD_ID tidak cocok dengan SHA yang diuji."
 

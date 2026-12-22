@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Info, ShieldCheck, UserCheck } from "lucide-react";
+import { safeNextPath, withNext } from "@/lib/next-path";
 import { invalidateShortlistAuth } from "@/lib/shortlist";
 
 type Mode = "login" | "register";
@@ -29,11 +30,6 @@ const SHOWCASE_SLIDES = [
       "Simpan formasi incaran, ukur posisi nilaimu terhadap ambang batas kelulusan, dan ikuti Tryout Nasional terjadwal.",
   },
 ] as const;
-
-function safeNextPath(raw: string | null): string {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return "/dashboard";
-  return raw;
-}
 
 function GoogleIcon() {
   return (
@@ -97,7 +93,8 @@ export function AuthForm({
 }) {
   const router = useRouter();
   const sp = useSearchParams();
-  const nextPath = safeNextPath(sp.get("next"));
+  const next = safeNextPath(sp.get("next"));
+  const nextPath = next ?? "/dashboard";
   const initialOauthError = sp.get("error") ? (OAUTH_ERROR_MESSAGES[sp.get("error")!] ?? "Login Google gagal. Silakan coba lagi.") : null;
 
   const [name, setName] = useState("");
@@ -148,7 +145,7 @@ export function AuthForm({
         return;
       }
       setOtpStep(true);
-      setOtpInfo(data.message ?? "Kode OTP 6 digit telah dikirim ke email Anda.");
+      setOtpInfo(data.message ?? "Kode OTP 6 digit telah dikirim ke emailmu.");
       setResendCooldown(60);
     } catch {
       setError("Gagal terhubung ke server. Periksa koneksi internetmu.");
@@ -182,7 +179,7 @@ export function AuthForm({
       invalidateShortlistAuth();
       const role = data.user?.role;
       const isStaff = role === "ADMIN" || role === "EDITOR";
-      const target = !sp.get("next") && isStaff ? "/admin" : nextPath;
+      const target = !next && isStaff ? "/admin" : nextPath;
       router.push(target);
       router.refresh();
     } catch {
@@ -199,7 +196,7 @@ export function AuthForm({
     setGoogleNotice(false);
   };
 
-  const switchHref = `${isRegister ? "/masuk" : "/daftar"}${sp.get("next") ? `?next=${encodeURIComponent(nextPath)}` : ""}`;
+  const switchHref = withNext(isRegister ? "/masuk" : "/daftar", next);
   const activeSlide = SHOWCASE_SLIDES[slideIdx];
 
   return (
@@ -230,7 +227,7 @@ export function AuthForm({
               {isRegister ? "Buat Akun Portal CPNS" : "Selamat Datang Kembali!"}
             </h1>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-500">
-              {sp.get("next")
+              {next
                 ? "Masuk atau daftar gratis untuk melanjutkan ke halaman tujuan."
                 : isRegister
                   ? "Mulai tryout CAT 2026 gratis dan simpan formasi targetmu."
@@ -242,7 +239,7 @@ export function AuthForm({
           <div className="mt-6">
             {googleEnabled ? (
               <a
-                href={sp.get("next") ? `/api/auth/google?next=${encodeURIComponent(nextPath)}` : "/api/auth/google"}
+                href={withNext("/api/auth/google", next)}
                 className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[14px] font-semibold text-ink shadow-[0_2px_10px_-4px_rgba(15,23,42,0.12)] transition-all hover:border-slate-300 hover:bg-slate-50/80 active:scale-[0.99]"
               >
                 <GoogleIcon />
@@ -387,7 +384,7 @@ export function AuthForm({
                       Kata sandi
                     </label>
                     {!isRegister && (
-                      <Link href="/lupa-password" className="text-[12px] font-medium text-[#DC2626] hover:underline">
+                      <Link href={withNext("/lupa-password", next)} className="text-[12px] font-medium text-[#DC2626] hover:underline">
                         Lupa kata sandi?
                       </Link>
                     )}

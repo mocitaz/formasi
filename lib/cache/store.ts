@@ -2,7 +2,7 @@ import net from "node:net";
 
 /**
  * Lightweight TTL cache & rate-limit helper untuk Tryout Akbar & Auth.
- * - Menggunakan Redis lokal (`REDIS_URL`, mis. redis://127.0.0.1:6379) secara atomik (INCR + EXPIRE) bila tersedia.
+ * - Menggunakan Redis lokal (`REDIS_URL`, mis. redis://127.0.0.1:6379) secara atomik (skrip Lua INCR + EXPIRE) bila tersedia.
  * - Otomatis fallback ke in-memory TTL map tanpa error bila Redis tidak aktif.
  */
 
@@ -56,6 +56,11 @@ function encodeResp(args: string[]): string {
   return out;
 }
 
+// Satu skrip agar penghitung tidak pernah tertinggal tanpa TTL. Kunci lama yang terlanjur tanpa TTL ikut diperbaiki.
+const INCR_WITH_TTL = `local n = redis.call('INCR', KEYS[1])
+if redis.call('TTL', KEYS[1]) < 0 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
+return n`;
+
 function redisIncrWithTtl(redisUrl: string, key: string, windowSeconds: number): Promise<number> {
   return new Promise((resolve, reject) => {
     let parsed: URL;
@@ -74,8 +79,8 @@ function redisIncrWithTtl(redisUrl: string, key: string, windowSeconds: number):
     socket.setTimeout(600);
 
     let buffer = "";
-    let step = password ? 0 : 1; // 0 = AUTH, 1 = INCR, 2 = EXPIRE
-    let countVal = 0;
+    let authenticating = Boolean(password);
+    const increment = () => socket.write(encodeResp(["EVAL", INCR_WITH_TTL, "1", key, String(windowSeconds)]));
 
     const fail = (err: Error) => {
       socket.destroy();
@@ -84,12 +89,14 @@ function redisIncrWithTtl(redisUrl: string, key: string, windowSeconds: number):
 
     socket.on("timeout", () => fail(new Error("Redis timeout")));
     socket.on("error", fail);
+    // Penutupan normal tidak memicu "error". Setelah resolve, reject ini tidak berpengaruh.
+    socket.on("close", () => fail(new Error("Redis menutup koneksi")));
 
     socket.on("connect", () => {
       if (password) {
         socket.write(encodeResp(["AUTH", password]));
       } else {
-        socket.write(encodeResp(["INCR", key]));
+        increment();
       }
     });
 
@@ -104,24 +111,19 @@ function redisIncrWithTtl(redisUrl: string, key: string, windowSeconds: number):
           fail(new Error(line.slice(1)));
           return;
         }
-        if (step === 0) {
-          step = 1;
-          socket.write(encodeResp(["INCR", key]));
-        } else if (step === 1) {
-          countVal = Number(line.slice(1));
-          if (countVal === 1) {
-            step = 2;
-            socket.write(encodeResp(["EXPIRE", key, String(windowSeconds)]));
-          } else {
-            socket.end();
-            resolve(countVal);
-            return;
-          }
-        } else if (step === 2) {
-          socket.end();
-          resolve(countVal);
+        if (authenticating) {
+          authenticating = false;
+          increment();
+          continue;
+        }
+        const count = Number(line.slice(1));
+        if (!line.startsWith(":") || !Number.isSafeInteger(count)) {
+          fail(new Error("Balasan Redis tidak dikenal"));
           return;
         }
+        socket.end();
+        resolve(count);
+        return;
       }
     });
   });

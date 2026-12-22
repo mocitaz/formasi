@@ -24,6 +24,9 @@ export type ExamResult = Leaderboards & {
   isFullSkd: boolean;
 };
 
+/** Jatah premium yang terpakai bila paket ini dimulai; null bila tidak memakai jatah. */
+export type ExamQuota = { type: "SKD" | "SKB"; total: number; left: number } | null;
+
 export type ExamPhase = "lobby" | "exam" | "result";
 export type ExamMode = "EXAM" | "STUDY";
 export type ExamPackage = Omit<TryoutPackage, "questionIds">;

@@ -3,7 +3,7 @@ import { type InstansiCompareStat, rasioTier } from "@/lib/pdf/formasi/analysis"
 import { resolveLogoUrl, esc, SHARED_PDF_CSS, renderHeaderBar, renderEditorialFooter } from "@/lib/pdf/formasi/layout";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { lokasiLabel } from "@/lib/card";
-import { num, gajiRange, usiaRange } from "@/lib/format";
+import { fmtRasio, num, gajiRange, usiaRange } from "@/lib/format";
 
 export function buildTersimpanPdfHtml(params: {
   items: Formasi[];
@@ -60,7 +60,7 @@ export function buildTersimpanPdfHtml(params: {
           <td style="width:130px;text-align:right;">
             ${
               st && st.rasio !== null && st.pelamar !== null
-                ? `<div class="num-big" style="font-size:13px;color:${tier.badgeText};">${st.rasio.toFixed(1).replace(".", ",")}×</div>
+                ? `<div class="num-big" style="font-size:13px;color:${tier.badgeText};">${fmtRasio(st.rasio)}</div>
                    <div><span class="pill" style="background:${tier.badgeBg};color:${tier.badgeText};margin-left:0;">${esc(tier.label)}</span></div>`
                 : `<span class="muted">Belum rilis</span>`
             }

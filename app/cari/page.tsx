@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 const CARI_FAQ: FaqItem[] = [
   {
     q: "Bagaimana cara mencari formasi yang paling aman dari TMS administrasi?",
-    a: "Ketik nama program studi persis sesuai ijazah Anda di kolom pencarian, lalu pilih hasil prodi yang cocok 1-to-1. Portal CPNS memisahkan nama prodi mirip (mis. S-1 Informatika vs S-1 Teknik Informatika) mengikuti teks resmi SSCASN BKN.",
+    a: "Ketik nama program studi persis sesuai ijazahmu di kolom pencarian, lalu pilih hasil prodi yang cocok 1-to-1. Portal CPNS memisahkan nama prodi mirip (mis. S-1 Informatika vs S-1 Teknik Informatika) mengikuti teks resmi SSCASN BKN.",
   },
   {
     q: "Apa maksud filter Bebas Syarat Khusus (tinggi, TOEIC/TOEFL, STR)?",

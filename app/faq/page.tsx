@@ -29,7 +29,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "tryout-gratis",
     category: "Akun & Paket",
     q: "Apakah saya bisa mencoba Tryout gratis tanpa syarat share WA?",
-    a: "Bisa. Setelah daftar akun gratis (langsung dengan Google atau verifikasi OTP email), Anda langsung bisa mengerjakan Tryout SKD & SKB Diagnostik, Latihan Harian, Buku Salah, mengakses jadwal & edaran 23 instansi, serta pencarian formasi lengkap.",
+    a: "Bisa. Setelah daftar akun gratis (langsung dengan Google atau verifikasi OTP email), kamu langsung bisa mengerjakan Tryout SKD & SKB Diagnostik, Latihan Harian, Buku Salah, mengakses jadwal & edaran 23 instansi, serta pencarian formasi lengkap.",
   },
   {
     id: "riwayat-sertifikat",
@@ -41,7 +41,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "prediktor-top3x",
     category: "Formasi & Data",
     q: "Bagaimana cara kerja Prediktor Zona Aman Top 3× Kuota?",
-    a: "Portal CPNS menggabungkan skor simulasi SKD Anda dengan data kuota formasi dan publikasi jumlah pelamar per instansi untuk memperkirakan rentang skor kompetitif menuju tahap SKB (maksimal 3× jumlah kebutuhan formasi).",
+    a: "Portal CPNS menggabungkan skor simulasi SKD kamu dengan data kuota formasi dan publikasi jumlah pelamar per instansi untuk memperkirakan rentang skor kompetitif menuju tahap SKB (maksimal 3× jumlah kebutuhan formasi).",
   },
   {
     id: "prodi-terpisah",
@@ -53,7 +53,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "pembayaran-paket",
     category: "Akun & Paket",
     q: "Bagaimana cara pembayaran dan masa aktif paket berbayar?",
-    a: "Pembayaran bersifat sekali bayar tanpa auto-debit melalui QRIS, Virtual Account, atau E-Wallet. Begitu pembayaran terverifikasi lunas, akses paket langsung aktif otomatis di akun Anda beserta struk konfirmasi ke email.",
+    a: "Pembayaran bersifat sekali bayar tanpa auto-debit melalui QRIS, Virtual Account, atau E-Wallet. Begitu pembayaran terverifikasi lunas, akses paket langsung aktif otomatis di akunmu beserta struk konfirmasi ke email.",
   },
   {
     id: "pembaruan-data",

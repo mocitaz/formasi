@@ -26,15 +26,15 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Apakah saya bisa memperbaiki atau mengunggah ulang dokumen saat masa sanggah?",
-    a: "Tidak. Sesuai ketentuan BKN, masa sanggah bukan kesempatan untuk memperbaiki kesalahan pelamar atau mengunggah ulang berkas baru. Verifikator hanya meninjau ulang dokumen yang sudah Anda unggah sebelum pendaftaran ditutup.",
+    a: "Tidak. Sesuai ketentuan BKN, masa sanggah bukan kesempatan untuk memperbaiki kesalahan pelamar atau mengunggah ulang berkas baru. Verifikator hanya meninjau ulang dokumen yang sudah kamu unggah sebelum pendaftaran ditutup.",
   },
   {
     q: "Kapan pengajuan sanggah layak diajukan dan berpeluang diterima?",
-    a: "Sanggah layak diajukan apabila dokumen yang Anda unggah sejak awal sudah lengkap, terbaca jelas, dan memenuhi seluruh ketentuan pengumuman instansi, namun dinilai Tidak Memenuhi Syarat (TMS) akibat kekeliruan verifikasi panitia.",
+    a: "Sanggah layak diajukan apabila dokumen yang kamu unggah sejak awal sudah lengkap, terbaca jelas, dan memenuhi seluruh ketentuan pengumuman instansi, namun dinilai Tidak Memenuhi Syarat (TMS) akibat kekeliruan verifikasi panitia.",
   },
   {
     q: "Apakah draf sanggah yang saya ketik di halaman ini tersimpan di server Portal CPNS?",
-    a: "Tidak. Seluruh isian di Asisten Sanggah diproses sepenuhnya secara lokal di browser perangkat Anda dan tidak dikirim maupun disimpan di server mana pun.",
+    a: "Tidak. Seluruh isian di Asisten Sanggah diproses sepenuhnya secara lokal di browser perangkatmu dan tidak dikirim maupun disimpan di server mana pun.",
   },
 ];
 

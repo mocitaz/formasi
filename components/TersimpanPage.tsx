@@ -23,13 +23,14 @@ import {
   Trash2,
   Users,
   Wallet,
+  CloudOff,
 } from "lucide-react";
 import { InstansiLogo } from "./InstansiLogo";
 import { RadarFormasi } from "./RadarFormasi";
 import { Breadcrumbs } from "./ui";
 import { exportTersimpanPdf, rasioTier, type InstansiCompareStat } from "@/lib/bandingkan-pdf";
 import { lokasiLabel } from "@/lib/card";
-import { gajiRange, num } from "@/lib/format";
+import { fmtRasio, gajiRange, num } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { MAX_COMPARE, useShortlist } from "@/lib/shortlist";
 import type { Formasi } from "@/lib/types";
@@ -93,6 +94,8 @@ export function TersimpanPage({
   const [pelamarUpdatedLabel, setPelamarUpdatedLabel] = useState<string | null>(null);
   const [fetchedKey, setFetchedKey] = useState<string>("");
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const [copied, setCopied] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const [undoIds, setUndoIds] = useState<string[] | null>(null);
@@ -154,6 +157,7 @@ export function TersimpanPage({
 
   useEffect(() => {
     if (!ready && !hasSharedIds) return;
+    setLoadError(false);
     if (!idsKey) {
       setItems([]);
       setInstansiStats({});
@@ -175,6 +179,7 @@ export function TersimpanPage({
         if (err instanceof DOMException && err.name === "AbortError") return;
         setItems([]);
         setInstansiStats({});
+        setLoadError(true);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -182,7 +187,7 @@ export function TersimpanPage({
     return () => {
       controller.abort();
     };
-  }, [idsKey, ready, hasSharedIds]);
+  }, [idsKey, ready, hasSharedIds, retryKey]);
 
   const shareLink = async () => {
     if (!ids.length) return;
@@ -452,7 +457,26 @@ export function TersimpanPage({
           </div>
         )}
 
-        {!loading && (ready || hasSharedIds) && items.length === 0 && (
+        {!loading && loadError && (
+          <section role="alert" className="rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+              <CloudOff aria-hidden className="size-5.5" />
+            </span>
+            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">Gagal memuat formasi</h2>
+            <p className="mx-auto mt-1 max-w-md text-[13px] text-[#64748B]">
+              Daftar pilihanmu tetap aman. Periksa koneksi internet, lalu coba lagi.
+            </p>
+            <button
+              type="button"
+              onClick={() => setRetryKey((k) => k + 1)}
+              className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+            >
+              <RotateCcw aria-hidden className="size-3.5" /> Coba lagi
+            </button>
+          </section>
+        )}
+
+        {!loading && !loadError && (ready || hasSharedIds) && items.length === 0 && (
           <section className="rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
             <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
               <Bookmark aria-hidden className="size-5.5" />
@@ -461,7 +485,7 @@ export function TersimpanPage({
               Belum ada formasi tersimpan
             </h2>
             <p className="mx-auto mt-1 max-w-md text-[13px] text-[#64748B]">
-              Klik ikon bookmark pada hasil pencarian atau halaman detail formasi untuk menyimpannya di sini.
+              Klik ikon simpan pada kartu hasil pencarian atau halaman detail formasi untuk menyimpannya di sini.
             </p>
             <Link
               href="/cari"
@@ -614,7 +638,7 @@ export function TersimpanPage({
                                 <span className="inline-flex items-center gap-1.5">
                                   <BarChart3 aria-hidden className="size-3.5 text-slate-400" />
                                   <span className="font-semibold text-[#0F172A] tabular-nums">
-                                    {st.rasio.toFixed(1).replace(".", ",")}×
+                                    {fmtRasio(st.rasio)}
                                   </span>
                                   <span
                                     className="rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold"

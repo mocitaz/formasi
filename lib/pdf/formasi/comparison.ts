@@ -2,7 +2,7 @@ import type { Formasi } from "@/lib/types";
 import { type InstansiCompareStat, type RationalVerdict, rasioTier, extractToeflSummary } from "@/lib/pdf/formasi/analysis";
 import { resolveLogoUrl, esc, SHARED_PDF_CSS, renderHeaderBar, renderEditorialFooter } from "@/lib/pdf/formasi/layout";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
-import { num, gajiRange, usiaRange } from "@/lib/format";
+import { fmtRasio, num, gajiRange, usiaRange } from "@/lib/format";
 import { lokasiLabel } from "@/lib/card";
 import { extractAngkaSyarat, formatIpk, formatTinggiDetail, extractSyaratKritis } from "@/lib/syarat";
 
@@ -83,7 +83,7 @@ export function buildBandingkanPdfHtml(params: {
         const tier = rasioTier(st.rasio);
         const best = minRasio !== null && st.rasio === minRasio;
         return `
-          <span class="num-big ${best ? "hl-green" : ""}">${st.rasio.toFixed(1).replace(".", ",")}×</span>
+          <span class="num-big ${best ? "hl-green" : ""}">${fmtRasio(st.rasio)}</span>
           <span class="pill" style="background:${tier.badgeBg};color:${tier.badgeText}">${esc(tier.label)}</span>
           <div class="sub-txt">${num(st.pelamar)} pelamar · ${st.submitPct?.toFixed(1).replace(".", ",") ?? "0"}% submit</div>
         `;

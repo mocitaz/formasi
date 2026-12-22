@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpDown, ChevronRight, Search, X } from "lucide-react";
 import { InstansiLogo } from "./InstansiLogo";
 import { useSlidingIndicator } from "./SlidingPill";
-import { num } from "@/lib/format";
+import { fmtRasio, num } from "@/lib/format";
 
 export type PelamarSortMode = "peluang" | "ketat" | "pelamar" | "submit" | "submitRate";
 
@@ -44,7 +44,6 @@ const SORTS: { id: SortMode; label: string }[] = [
 ];
 
 const pctFmt = (v: number) => `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}%`.replace(".", ",");
-const ratioFmt = (v: number) => `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}×`.replace(".", ",");
 
 function badgeFor(rasio: number | null) {
   if (rasio === null) return { label: "Menunggu kuota", cls: "bg-slate-100 text-slate-500" };
@@ -188,7 +187,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
                     <span className={`rounded px-1.5 py-0.5 font-semibold ${badge.cls}`}>{badge.label}</span>
                     {r.peluangSubmitPct !== null && r.rasioPelamarKuota !== null && (
                       <span className="font-semibold text-ink tabular-nums">
-                        {ratioFmt(r.rasioPelamarKuota)} · peluang {pctFmt(r.peluangSubmitPct)}
+                        {fmtRasio(r.rasioPelamarKuota)} · peluang {pctFmt(r.peluangSubmitPct)}
                       </span>
                     )}
                   </div>
@@ -327,7 +326,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
                         <>
                           <span className="block text-[13.5px] font-semibold text-ink">{pctFmt(r.peluangSubmitPct)}</span>
                           <span className="block text-[11px] text-muted">
-                            {ratioFmt(r.rasioPelamarKuota)} pelamar · {ratioFmt(r.rasioSubmitKuota ?? 0)} submit
+                            {fmtRasio(r.rasioPelamarKuota)} pelamar · {fmtRasio(r.rasioSubmitKuota ?? 0)} submit
                           </span>
                         </>
                       ) : (

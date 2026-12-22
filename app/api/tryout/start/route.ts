@@ -4,7 +4,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { checkRateLimitAsync } from "@/lib/cache/store";
 import { getPackageAccess, hadExamAccess } from "@/lib/tryout/access";
 import { draftState } from "@/lib/tryout/draft-store";
-import { ExamFlowError, findExamSession, startExamSession } from "@/lib/tryout/attempts";
+import { ExamFlowError, findExamSession, QUOTA_DENIED, startExamSession } from "@/lib/tryout/attempts";
 import { readBankStore } from "@/lib/tryout/bank";
 import { sessionQuestions } from "@/lib/tryout/question-versions";
 import { toSafeQuestion } from "@/lib/tryout/taxonomy";
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
   if (!canAccess(pkg)) {
     const existing = await findExamSession(user.email, pkg.id);
     if (!existing || existing.submittedAt || !(await hadExamAccess(user, existing.startedAt))) {
-      return NextResponse.json({ error: "Paket ini belum termasuk dalam langganan Anda." }, { status: 403 });
+      return NextResponse.json({ error: QUOTA_DENIED }, { status: 403 });
     }
   }
 
@@ -44,6 +44,7 @@ export async function POST(req: Request) {
       pkg,
       mode: parsed.data.mode,
       extendedTime: parsed.data.extendedTime,
+      checkQuota: pkg.isFree ? undefined : async (opts) => (await getPackageAccess(user, opts))(pkg),
     });
     const questions = await sessionQuestions(session);
     return NextResponse.json({

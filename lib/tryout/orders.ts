@@ -151,7 +151,7 @@ export async function getOrderTotals(now = new Date()): Promise<OrderTotals> {
 
 /* ------------------------------ Buat order ------------------------------ */
 
-export const VOUCHER_USED = "Kode voucher ini sudah pernah Anda pakai. Setiap akun hanya bisa memakainya satu kali.";
+export const VOUCHER_USED = "Kode voucher ini sudah pernah kamu pakai. Setiap akun hanya bisa memakainya satu kali.";
 
 /** Voucher berlaku sekali per akun. Yang dihitung hanya order lunas, jadi order yang batal atau belum dibayar tidak menghanguskannya. */
 export async function hasUsedVoucher(email: string, voucherId: string): Promise<boolean> {
@@ -184,7 +184,7 @@ export async function createOrder(input: {
   buyerId?: string;
   provider?: PaymentProviderName;
 }): Promise<SandboxOrder> {
-  const bank = await readBankStore();
+  const bank = await readBankStore({ required: true });
   const product = bank.products.find((p) => p.id === input.productId || p.slug === input.productId);
   if (!product || !product.isActive) throw new Error("Produk tidak ditemukan atau sudah tidak dijual.");
 

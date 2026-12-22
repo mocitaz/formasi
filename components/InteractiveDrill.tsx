@@ -126,7 +126,7 @@ export function InteractiveDrill({
             Pilih Sesi Mini-Drill
           </h2>
           <p className="mt-0.5 text-[13px] text-muted">
-            Pembahasan langsung muncul begitu Anda memilih jawaban.
+            Pembahasan langsung muncul begitu kamu memilih jawaban.
           </p>
         </div>
         <span className="font-mono text-[12px] font-medium text-muted tabular-nums">

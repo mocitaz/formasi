@@ -1,3 +1,4 @@
+import { fmtRasio } from "@/lib/format";
 import type { TingkatKeyakinan, FaktorPersaingan } from "@/lib/prediksi/types";
 
 export function getConfidence(formasiCount: number): { keyakinan: TingkatKeyakinan; marginPersen: number } {
@@ -23,16 +24,16 @@ export function buildRingkasan(input: {
     return "Ringkasan disusun dari profil struktural formasi sambil menunggu rilis statistik pelamar resmi BKN untuk instansi ini.";
   }
 
-  const ratioStr = input.rasioMid.toFixed(1).replace(".", ",");
-  const instStr = input.rasioInstansi.toFixed(1).replace(".", ",");
+  const ratioStr = fmtRasio(input.rasioMid);
+  const instStr = fmtRasio(input.rasioInstansi);
 
   if (input.rasioMid < input.rasioInstansi * 0.85) {
     const sebab = topMeringankan ? ` terutama karena ${topMeringankan.label.toLowerCase()}` : "";
-    return `Diperkirakan lebih longgar (~${ratioStr} pelamar/kursi) dibanding rata-rata ${input.instansiShort} (${instStr}×)${sebab}.`;
+    return `Diperkirakan lebih longgar (sekitar ${ratioStr}) dibanding rata-rata ${input.instansiShort} (${instStr})${sebab}.`;
   }
   if (input.rasioMid > input.rasioInstansi * 1.15) {
     const sebab = topMemperketat ? ` dipicu oleh ${topMemperketat.label.toLowerCase()}` : "";
-    return `Diperkirakan lebih padat (~${ratioStr} pelamar/kursi) dibanding rata-rata ${input.instansiShort} (${instStr}×)${sebab}.`;
+    return `Diperkirakan lebih padat (sekitar ${ratioStr}) dibanding rata-rata ${input.instansiShort} (${instStr})${sebab}.`;
   }
-  return `Kepadatan diperkirakan sejalan dengan rata-rata ${input.instansiShort} (~${ratioStr} vs ${instStr} pelamar/kursi).`;
+  return `Kepadatan diperkirakan sejalan dengan rata-rata ${input.instansiShort} (sekitar ${ratioStr} dan ${instStr}).`;
 }

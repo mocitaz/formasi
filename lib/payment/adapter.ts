@@ -184,6 +184,7 @@ export async function fetchBorderPayMethods(): Promise<CheckoutPaymentOption[]> 
         Accept: "application/json",
       },
       cache: "no-store",
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return methodsCache?.options ?? fallback;
 
@@ -273,18 +274,30 @@ export async function createBorderPayPayment(input: {
     }
   }
 
-  const res = await fetch(`${BORDERPAY_BASE_URL}/payments`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(payload),
-    cache: "no-store",
-  });
-
-  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  const signal = AbortSignal.timeout(15_000);
+  let res: Response;
+  let data: Record<string, unknown>;
+  try {
+    res = await fetch(`${BORDERPAY_BASE_URL}/payments`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      signal,
+    });
+    data = (await res.json().catch((e) => {
+      // Batas waktu juga bisa habis saat isi respons dibaca. Jangan anggap tagihan kosong sebagai sukses.
+      if (signal.aborted) throw e;
+      return {};
+    })) as Record<string, unknown>;
+  } catch (e) {
+    if (signal.aborted) throw new Error("BorderPay tidak merespons. Pesanan ini dibatalkan, silakan coba lagi beberapa saat lagi.");
+    throw e;
+  }
   if (!res.ok) {
     const nestedErr =
       data.error && typeof data.error === "object"

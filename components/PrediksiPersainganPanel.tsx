@@ -2,7 +2,7 @@
 
 import { ArrowDownRight, ArrowUpRight, Info } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { num } from "@/lib/format";
+import { fmtRasio, num } from "@/lib/format";
 import type { PrediksiPersaingan, ZonaPersaingan } from "@/lib/prediksi-formasi";
 
 const ZONA_STYLE: Record<ZonaPersaingan, { label: string; text: string; pill: string }> = {
@@ -13,13 +13,6 @@ const ZONA_STYLE: Record<ZonaPersaingan, { label: string; text: string; pill: st
 };
 
 function fmtDec(v: number) {
-  return v.toFixed(1).replace(".", ",");
-}
-
-function fmtOrang(v: number) {
-  if (v >= 10 || Math.abs(v - Math.round(v)) < 0.05) {
-    return num(Math.max(1, Math.round(v)));
-  }
   return v.toFixed(1).replace(".", ",");
 }
 
@@ -72,7 +65,7 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
             </p>
             <p className="mt-1.5 truncate text-[11px] text-slate-500 tabular-nums">
               {kuotaFormasi > 1
-                ? `~${fmtOrang(data.estimasi.rasioMin!)}–${fmtOrang(data.estimasi.rasioMax!)} org/kursi`
+                ? `Rasio ${fmtRasio(data.estimasi.rasioMin!)}–${fmtRasio(data.estimasi.rasioMax!)}`
                 : `Peluang ~${fmtPeluangRange(data.estimasi.rasioMin!, data.estimasi.rasioMax!)}`}
             </p>
           </div>
@@ -86,7 +79,7 @@ export function PrediksiPersainganPanel({ data }: { data: PrediksiPersaingan }) 
               {num(data.instansi.pelamar!)}
             </p>
             <p className="mt-1.5 truncate text-[11px] text-slate-500 tabular-nums">
-              ~{fmtOrang(data.instansi.rasio!)}/kursi
+              Rasio {fmtRasio(data.instansi.rasio!)}
               {data.instansi.persenSubmit !== null && ` · ${fmtDec(data.instansi.persenSubmit)}% submit`}
             </p>
           </div>

@@ -17,6 +17,8 @@ type Props = {
   packageTitles: Record<string, string>;
 };
 
+const isSkbAttempt = (a: AttemptRecord) => a.examType === "SKB" || a.packageSlug.toLowerCase().includes("skb");
+
 export function AttemptHistory({
   userAttempts, bestScore, trendSummary, histFilter, setHistFilter,
   histQuery, setHistQuery, nextTryoutPkg, packageTitles,
@@ -25,14 +27,18 @@ export function AttemptHistory({
     const q = histQuery.trim().toLowerCase();
     return userAttempts.filter((a) => {
       const title = (packageTitles[a.packageSlug] ?? a.packageSlug).toLowerCase();
-      const isSkb = a.packageSlug.toLowerCase().includes("skb");
+      const isSkb = isSkbAttempt(a);
       if (histFilter === "SKD" && isSkb) return false;
       if (histFilter === "SKB" && !isSkb) return false;
-      if (histFilter === "LOLOS" && !a.passedPg) return false;
+      if (histFilter === "LOLOS" && (isSkb || !a.passedPg)) return false;
       if (q && !title.includes(q) && !a.packageSlug.toLowerCase().includes(q)) return false;
       return true;
     });
   }, [userAttempts, packageTitles, histFilter, histQuery]);
+
+  // Passing grade hanya ada di SKD, jadi rekap kelulusan tidak menghitung SKB
+  const skdAttempts = userAttempts.filter((a) => !isSkbAttempt(a));
+  const passedCount = skdAttempts.filter((a) => a.passedPg).length;
 
   return (
     <>
@@ -54,10 +60,10 @@ export function AttemptHistory({
             },
             {
               label: "Lolos Passing Grade",
-              val: String(userAttempts.filter((a) => a.passedPg).length),
-              sub: userAttempts.length
-                ? `${Math.round((userAttempts.filter((a) => a.passedPg).length / userAttempts.length) * 100)}% rasio lulus`
-                : "Belum ada data",
+              val: String(passedCount),
+              sub: skdAttempts.length
+                ? `${Math.round((passedCount / skdAttempts.length) * 100)}% dari ${skdAttempts.length} tryout SKD`
+                : "Belum ada tryout SKD",
               tone: "text-ink",
             },
             {
@@ -141,7 +147,9 @@ export function AttemptHistory({
           </div>
         ) : (
           <div className="divide-y divide-slate-100">
-            {filteredAttempts.map((a) => (
+            {filteredAttempts.map((a) => {
+              const isSkb = isSkbAttempt(a);
+              return (
               <div
                 key={a.id}
                 className="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-[#FAFAFB] sm:flex-row sm:items-center sm:justify-between sm:px-5"
@@ -149,7 +157,7 @@ export function AttemptHistory({
                 <div className="flex min-w-0 items-center gap-3">
                   <span
                     className={`inline-flex size-11 shrink-0 flex-col items-center justify-center rounded-xl border tabular-nums ${
-                      a.passedPg
+                      a.passedPg && !isSkb
                         ? "border-[#0D9488]/25 bg-[#F0FDFA] text-[#0F766E]"
                         : "border-slate-200/80 bg-[#FAFBFD] text-ink"
                     }`}
@@ -169,27 +177,28 @@ export function AttemptHistory({
                     <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] tabular-nums text-slate-500">
                       <span>{fmtDateShort(a.submittedAt)}</span>
                       <span aria-hidden className="text-slate-300">·</span>
-                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">
-                        TWK {a.scoreTwk}
-                      </span>
-                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">
-                        TIU {a.scoreTiu}
-                      </span>
-                      <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">
-                        TKP {a.scoreTkp}
-                      </span>
+                      {(isSkb
+                        ? [`SKB ${a.scoreTotal}`]
+                        : [`TWK ${a.scoreTwk}`, `TIU ${a.scoreTiu}`, `TKP ${a.scoreTkp}`]
+                      ).map((label) => (
+                        <span key={label} className="rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-700">
+                          {label}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex shrink-0 items-center justify-between gap-2.5 sm:justify-end">
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold text-white ${
-                      a.passedPg ? "bg-[#0D9488]" : "bg-[#DC2626]"
-                    }`}
-                  >
-                    {a.passedPg ? "Lolos PG" : "Belum PG"}
-                  </span>
+                  {!isSkb && (
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold text-white ${
+                        a.passedPg ? "bg-[#0D9488]" : "bg-[#DC2626]"
+                      }`}
+                    >
+                      {a.passedPg ? "Lolos PG" : "Belum PG"}
+                    </span>
+                  )}
                   <Link
                     href={`/dashboard/riwayat/${a.id}`}
                     className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-slate-800"
@@ -198,7 +207,8 @@ export function AttemptHistory({
                   </Link>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
