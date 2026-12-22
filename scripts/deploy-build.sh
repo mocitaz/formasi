@@ -88,7 +88,7 @@ deploy() {
   [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || fail "SHA rilis tidak valid."
   [[ "$MIN_MB" =~ ^[0-9]+$ ]] || fail "MIN_BUILD_MB tidak valid."
   check_source
-  WORK="$(mktemp -d "$PWD/.next-release.XXXXXXXX")"
+  WORK="$(mktemp -d "${PWD%/*}/.formasi-release.XXXXXXXX")"
   trap cleanup EXIT
   trap 'exit 130' INT
   trap 'exit 143' TERM HUP

@@ -9,8 +9,9 @@ const nextConfig: NextConfig = {
   env: { FORMASI_BUILD_ID: release ?? "local" },
   ...(release ? { generateBuildId: () => release } : {}),
   output: process.env.DOCKER_BUILD === "1" ? "standalone" : undefined,
-  // Mendukung build terpisah saat pengujian.
+  // Mendukung build terpisah saat pengujian & cegah Next.js memindai lockfile direktori induk.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  outputFileTracingRoot: process.cwd(),
   // Saat build di VPS (SKIP_BUILD_CHECKS=1), lint & typecheck sudah diverifikasi di job CI `check`
   // agar VPS ber-RAM terbatas tidak kena OOM/SIGKILL saat fase typecheck ulang.
   eslint: { ignoreDuringBuilds: process.env.SKIP_BUILD_CHECKS === "1" },
