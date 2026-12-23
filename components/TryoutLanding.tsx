@@ -98,7 +98,7 @@ export function TryoutLanding({
           <h1 className="mt-4 max-w-3xl text-[26px] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[32px]">
             {pkg.title}
           </h1>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#475569]">{pkg.description}</p>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">{pkg.description}</p>
           <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
             {[
               ["Jumlah soal", `${questions.length} soal`],
@@ -115,7 +115,7 @@ export function TryoutLanding({
           <div className="mt-7 flex flex-wrap gap-2.5">
             <Link
               href={`/daftar?next=${next}`}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#DC2626] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-maroon-600 px-5 text-[14px] font-semibold text-white transition-colors hover:bg-maroon-700"
             >
               {pkg.isFree ? "Daftar dan kerjakan gratis" : "Daftar untuk mulai"} <ArrowRight aria-hidden className="size-4" />
             </Link>
@@ -139,7 +139,7 @@ export function TryoutLanding({
                   <h3 className="flex items-baseline justify-between gap-4 text-[15px] font-semibold text-ink">
                     {CATEGORY_LABEL[c.cat]} <span className="shrink-0 tabular-nums">{c.count} soal</span>
                   </h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-[#475569]">
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">
                     {c.topics.map(([topic, n]) => `${topic} (${n})`).join(", ")}
                   </p>
                 </div>
@@ -148,7 +148,7 @@ export function TryoutLanding({
           </section>
           <section>
             <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">Yang didapat setelah selesai</h2>
-            <ul className="mt-4 space-y-2.5 text-[14.5px] text-[#334155]">
+            <ul className="mt-4 space-y-2.5 text-[14.5px] text-slate-700">
               {[
                 "Pembahasan setiap nomor, termasuk alasan bobot 1 sampai 5 pada soal TKP",
                 "Peringkat dengan urutan tie-breaker BKN",
@@ -167,7 +167,7 @@ export function TryoutLanding({
               {faq.map((f) => (
                 <div key={f.q}>
                   <dt className="text-[15px] font-semibold text-ink">{f.q}</dt>
-                  <dd className="mt-1 text-[14.5px] leading-relaxed text-[#475569]">{f.a}</dd>
+                  <dd className="mt-1 text-[14.5px] leading-relaxed text-slate-600">{f.a}</dd>
                 </div>
               ))}
             </dl>
@@ -178,7 +178,7 @@ export function TryoutLanding({
           <ul className="mt-3 divide-y divide-line border-y border-line">
             {related.map((p) => (
               <li key={p.id}>
-                <Link href={`/tryout/${p.slug}`} className="block py-3 text-[14px] font-medium text-ink hover:text-[#B91C1C]">
+                <Link href={`/tryout/${p.slug}`} className="block py-3 text-[14px] font-medium text-ink hover:text-maroon-700">
                   {p.title}
                   <span className="mt-0.5 block text-[12.5px] font-normal text-muted">
                     {p.questionIds.length} soal, {p.durationMinutes} menit{p.isFree ? ", gratis" : ""}

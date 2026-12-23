@@ -247,33 +247,33 @@ export function QuestionEditor({
         <div className="h-5 w-px bg-black/[0.08] max-sm:hidden" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h1 className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+            <h1 className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-slate-900">
               {question ? "Edit Soal" : "Tulis Soal Baru"}
             </h1>
             <span
               aria-live="polite"
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                 saving
-                  ? "bg-[#F4F5F7] text-[#475569]"
+                  ? "bg-slate-100 text-slate-600"
                   : dirty
                     ? "bg-amber-50 text-amber-800"
                     : question
                       ? "bg-emerald-50 text-emerald-700"
-                      : "bg-[#F4F5F7] text-[#64748B]"
+                      : "bg-slate-100 text-slate-500"
               }`}
             >
               <span
                 className={`size-1.5 rounded-full ${
-                  saving ? "bg-[#94A3B8]" : dirty ? "bg-amber-500" : question ? "bg-emerald-500" : "bg-[#CBD5E1]"
+                  saving ? "bg-slate-400" : dirty ? "bg-amber-500" : question ? "bg-emerald-500" : "bg-slate-300"
                 }`}
               />
               {saving ? "Menyimpan…" : dirty ? "Belum disimpan" : question ? "Tersimpan" : "Draf baru"}
             </span>
           </div>
-          {question && <p className="mt-0.5 truncate font-mono text-[11px] text-[#94A3B8] max-sm:hidden">{question.id}</p>}
+          {question && <p className="mt-0.5 truncate font-mono text-[11px] text-slate-400 max-sm:hidden">{question.id}</p>}
         </div>
         {question && position && (
-          <div className="flex items-center gap-1 rounded-xl bg-[#F4F5F7] px-1.5 py-0.5 text-[12px] font-medium text-[#475569] tabular-nums max-md:hidden">
+          <div className="flex items-center gap-1 rounded-xl bg-slate-100 px-1.5 py-0.5 text-[12px] font-medium text-slate-600 tabular-nums max-md:hidden">
             <IconButton label="Soal sebelumnya" disabled={!prevId} onClick={() => prevId && onOpen(prevId)} className="!size-7">
               <ChevronLeft />
             </IconButton>
@@ -399,7 +399,7 @@ export function QuestionEditor({
             <div
               role="toolbar"
               aria-label="Format teks"
-              className="sticky top-[74px] z-10 flex items-center gap-1 overflow-x-auto rounded-t-[24px] border-b border-black/[0.05] bg-[#F8F9FA] px-4 py-2"
+              className="sticky top-[74px] z-10 flex items-center gap-1 overflow-x-auto rounded-t-[24px] border-b border-black/[0.05] bg-slate-50 px-4 py-2"
             >
               {SNIPPETS.map((s) => (
                 <button
@@ -413,13 +413,13 @@ export function QuestionEditor({
                     const el = lastField.current ?? formRef.current?.querySelector<HTMLTextAreaElement>('[data-field="stem"]');
                     if (el) insertAtCursor(el, s);
                   }}
-                  className={`h-8 min-w-8 shrink-0 rounded-lg px-2 text-sm text-[#334155] transition-colors hover:bg-white hover:text-[#0F172A] hover:shadow-xs ${s.label === "B" ? "font-bold" : ""}`}
+                  className={`h-8 min-w-8 shrink-0 rounded-lg px-2 text-sm text-slate-700 transition-colors hover:bg-white hover:text-slate-900 hover:shadow-xs ${s.label === "B" ? "font-bold" : ""}`}
                 >
                   {s.label}
                 </button>
               ))}
-              <span className="ml-2 text-xs whitespace-nowrap text-[#94A3B8] max-sm:hidden">
-                Rumus ditulis di antara <code className="font-mono text-[#475569]">$…$</code>
+              <span className="ml-2 text-xs whitespace-nowrap text-slate-400 max-sm:hidden">
+                Rumus ditulis di antara <code className="font-mono text-slate-600">$…$</code>
               </span>
             </div>
 
@@ -431,7 +431,7 @@ export function QuestionEditor({
                 <Field label="Gambar (opsional)" className="min-w-0 flex-1">
                   <Input value={draft.imageUrl ?? ""} placeholder="Unggah, atau tempel alamat gambar" onChange={(e) => set({ imageUrl: e.target.value || null })} />
                 </Field>
-                <label className={`${buttonClass("outline")} !h-10 cursor-pointer focus-within:ring-2 focus-within:ring-[#DC2626]/40 ${uploading ? "pointer-events-none opacity-50" : ""}`}>
+                <label className={`${buttonClass("outline")} !h-10 cursor-pointer focus-within:ring-2 focus-within:ring-maroon-600/40 ${uploading ? "pointer-events-none opacity-50" : ""}`}>
                   <Upload aria-hidden className="size-4" /> {uploading ? "Mengunggah…" : "Unggah"}
                   <input
                     type="file"
@@ -498,7 +498,7 @@ export function QuestionEditor({
                               <button
                                 type="button"
                                 onClick={() => setOption(i, { imageUrl: null })}
-                                className="shrink-0 rounded-lg border border-black/[0.08] px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-red-50 hover:text-red-600"
+                                className="shrink-0 rounded-lg border border-black/[0.08] px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-maroon-50 hover:text-maroon-600"
                               >
                                 Hapus
                               </button>
@@ -561,9 +561,9 @@ export function QuestionEditor({
                 <ul className="space-y-2">
                   {issues.map((i) => (
                     <li key={i.message}>
-                      <button type="button" onClick={() => focusField(i.field)} className="flex items-start gap-2 text-left text-[13px] text-[#0F172A] hover:underline">
+                      <button type="button" onClick={() => focusField(i.field)} className="flex items-start gap-2 text-left text-[13px] text-slate-900 hover:underline">
                         {i.level === "error" ? (
-                          <CircleAlert aria-label="Wajib diperbaiki" className="mt-0.5 size-4 shrink-0 text-[#DC2626]" />
+                          <CircleAlert aria-label="Wajib diperbaiki" className="mt-0.5 size-4 shrink-0 text-maroon-600" />
                         ) : (
                           <AlertTriangle aria-label="Peringatan" className="mt-0.5 size-4 shrink-0 text-amber-600" />
                         )}
@@ -578,8 +578,8 @@ export function QuestionEditor({
           <Panel>
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.05] px-5 py-3">
               <div>
-                <h2 className="text-[14px] font-semibold text-[#0F172A]">Pratinjau Layar CAT</h2>
-                <p className="text-[11.5px] text-[#64748B]">
+                <h2 className="text-[14px] font-semibold text-slate-900">Pratinjau Layar CAT</h2>
+                <p className="text-[11.5px] text-slate-500">
                   {draft.category} · {draft.subTopic}
                 </p>
               </div>

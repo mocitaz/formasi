@@ -13,7 +13,7 @@ type Props = {
   stats?: HeadStat[];
 };
 
-const TONE = { red: "text-[#DC2626]", green: "text-emerald-600", muted: "text-[#C7C7CC]" } as const;
+const TONE = { red: "text-maroon-600", green: "text-emerald-600", muted: "text-[#C7C7CC]" } as const;
 
 /** Header halaman tanpa banner, selaras /terbaru: breadcrumb, eyebrow merah, judul besar, aksi, dan strip angka. */
 export function PageHead({ crumb, eyebrow, title, desc, actions, stats }: Props) {
@@ -22,7 +22,7 @@ export function PageHead({ crumb, eyebrow, title, desc, actions, stats }: Props)
       <Breadcrumbs items={[{ label: crumb }]} />
       <header className="mt-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="min-w-0 max-w-2xl">
-          <p className="flex items-center gap-2 text-[12px] font-semibold text-[#DC2626]">
+          <p className="flex items-center gap-2 text-[12px] font-semibold text-maroon-600">
             {eyebrow}
           </p>
           <h1 className="mt-2 text-[28px] font-semibold leading-[1.1] tracking-[-0.035em] text-ink sm:text-[36px]">{title}</h1>
@@ -50,11 +50,11 @@ export function PageHead({ crumb, eyebrow, title, desc, actions, stats }: Props)
 export const headBtn = (variant: "primary" | "dark" | "soft" | "danger" = "soft") =>
   `inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 font-medium transition-all duration-200 ${
     variant === "primary"
-      ? "bg-[#DC2626] text-white shadow-[0_8px_18px_-8px_rgba(220,38,38,0.6)] hover:bg-[#B91C1C]"
+      ? "bg-maroon-600 text-white shadow-[0_8px_18px_-8px_rgba(166,51,60,0.6)] hover:bg-maroon-700"
       : variant === "dark"
-        ? "bg-ink text-white shadow-[0_8px_18px_-8px_rgba(15,23,42,0.5)] hover:bg-ink/85"
+        ? "bg-maroon-600 text-white shadow-[0_8px_18px_-8px_rgba(15,23,42,0.5)] hover:bg-maroon-700"
         : variant === "danger"
-          ? "bg-[#F5F5F7] text-muted hover:bg-red-50 hover:text-[#DC2626]"
+          ? "bg-[#F5F5F7] text-muted hover:bg-maroon-50 hover:text-maroon-600"
           : "bg-[#F5F5F7] text-ink hover:bg-[#EDEDF0]"
   }`;
 

@@ -97,15 +97,15 @@ export function EmailCenter({ notify }: { notify: Notify }) {
       </Panel>
 
       {loading ? (
-        <Panel className="p-8 text-center text-[13px] text-[#64748B]">Memuat pratinjau template email…</Panel>
+        <Panel className="p-8 text-center text-[13px] text-slate-500">Memuat pratinjau template email…</Panel>
       ) : !data || !active ? (
-        <Panel className="p-8 text-center text-[13px] text-[#DC2626]">Gagal memuat data template email.</Panel>
+        <Panel className="p-8 text-center text-[13px] text-maroon-600">Gagal memuat data template email.</Panel>
       ) : (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Daftar Template */}
           <div className="space-y-2 lg:col-span-4">
             <Panel className="p-2">
-              <div className="px-2.5 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">
+              <div className="px-2.5 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">
                 Template Email ({data.templates.length})
               </div>
               <div className="space-y-1">
@@ -118,8 +118,8 @@ export function EmailCenter({ notify }: { notify: Notify }) {
                       onClick={() => setActiveId(tpl.id)}
                       className={`w-full rounded-xl px-3 py-2.5 text-left transition-all ${
                         selected
-                          ? "bg-[#0F172A] text-white shadow-sm"
-                          : "text-[#0F172A] hover:bg-[#F8FAFC]"
+                          ? "bg-maroon-600 text-white shadow-sm"
+                          : "text-slate-900 hover:bg-slate-50"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -127,7 +127,7 @@ export function EmailCenter({ notify }: { notify: Notify }) {
                       </div>
                       <p
                         className={`mt-1 line-clamp-2 text-[11.5px] leading-relaxed ${
-                          selected ? "text-slate-300" : "text-[#64748B]"
+                          selected ? "text-slate-300" : "text-slate-500"
                         }`}
                       >
                         {TEMPLATE_DESC[tpl.id]}
@@ -144,19 +144,19 @@ export function EmailCenter({ notify }: { notify: Notify }) {
             <Panel className="p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
                     <Mail className="size-3.5" />
                     Subject Preview
                   </div>
-                  <p className="mt-0.5 truncate text-[13.5px] font-semibold text-[#0F172A]">{active.subject}</p>
+                  <p className="mt-0.5 [overflow-wrap:anywhere] text-[13.5px] font-semibold text-slate-900">{active.subject}</p>
                 </div>
 
-                <div className="inline-flex shrink-0 items-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1">
+                <div className="inline-flex shrink-0 items-center rounded-xl border border-slate-200 bg-slate-50 p-1">
                   <button
                     type="button"
                     onClick={() => setViewport("desktop")}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition-colors ${
-                      viewport === "desktop" ? "bg-white text-[#0F172A] shadow-xs" : "text-[#64748B] hover:text-[#0F172A]"
+                      viewport === "desktop" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-900"
                     }`}
                   >
                     <Monitor className="size-3.5" />
@@ -166,7 +166,7 @@ export function EmailCenter({ notify }: { notify: Notify }) {
                     type="button"
                     onClick={() => setViewport("mobile")}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition-colors ${
-                      viewport === "mobile" ? "bg-white text-[#0F172A] shadow-xs" : "text-[#64748B] hover:text-[#0F172A]"
+                      viewport === "mobile" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-900"
                     }`}
                   >
                     <Smartphone className="size-3.5" />
@@ -175,28 +175,28 @@ export function EmailCenter({ notify }: { notify: Notify }) {
                 </div>
               </div>
 
-              <form onSubmit={sendTest} className="mt-3.5 flex flex-col gap-2 border-t border-[#F1F5F9] pt-3.5 sm:flex-row">
+              <form onSubmit={sendTest} className="mt-3.5 flex flex-col gap-2 border-t border-slate-100 pt-3.5 sm:flex-row">
                 <input
                   type="email"
                   required
                   value={testEmail}
                   onChange={(e) => setTestEmail(e.target.value)}
-                  placeholder="Masukkan email tujuan untuk kirim tes…"
-                  className="h-9 flex-1 rounded-xl border border-[#E2E8F0] bg-white px-3 text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:outline-none"
+                  placeholder="Email tujuan"
+                  className="h-9 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={sending || !data.configured}
-                  className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Send className="size-3.5" />
                   {sending ? "Mengirim…" : "Kirim Email Tes"}
                 </button>
               </form>
               {!data.configured && (
-                <p className="mt-2 flex items-center gap-1.5 text-[11.5px] text-amber-700">
+                <p className="mt-2 flex items-start gap-1.5 text-[11.5px] text-amber-700">
                   <Sparkles className="size-3.5 shrink-0" />
-                  Preview visual tetap berjalan lokal. Tambahkan <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">BREVO_API_KEY</code> di <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">.env.local</code> jika ingin mencoba kirim email langsung.
+                  <span className="min-w-0 [overflow-wrap:anywhere]">Pratinjau tersedia secara lokal. Tambahkan <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">BREVO_API_KEY</code> di <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">.env.local</code> untuk mengirim email tes.</span>
                 </p>
               )}
             </Panel>

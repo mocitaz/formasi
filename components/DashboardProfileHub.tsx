@@ -2,10 +2,10 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { BannerWaves } from "@/components/dashboard/BannerWaves";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
-  Briefcase,
   Camera,
   Check,
   ChevronDown,
@@ -17,43 +17,23 @@ import {
   KeyRound,
   Loader2,
   LogOut,
-  MapPin,
-  Pencil,
   Search,
   ShieldCheck,
   Shuffle,
   SlidersHorizontal,
-  Target,
   Trash2,
   Upload,
   UserCog,
-  Users,
   X,
 } from "lucide-react";
-import { InstansiLogo } from "@/components/InstansiLogo";
 import { PRESET_AVATARS, UserAvatar, withAvatarVersion } from "@/components/UserAvatar";
 import type { SessionUser } from "@/lib/auth/session";
 import { num } from "@/lib/format";
-import { prettyJabatan } from "@/lib/normalize";
-import type { SeatStanding } from "@/lib/tryout/seat";
 import type {
-  DashboardInstansiOption,
   DashboardProdiOption,
-  DashboardSeatInfo,
 } from "@/components/DashboardWorkspace";
 
-type ProfileSection = "biodata" | "target" | "preferensi" | "keamanan";
-
-type FormasiPickerItem = {
-  id: string;
-  jabatan: { nama: string; slug: string };
-  instansi: { nama: string; slug: string };
-  lokasi: { nama: string };
-  jumlah: number;
-  gaji?: { min: number | null; max: number | null };
-  prodi: Array<{ label: string; slug: string; jenjang: string }>;
-  terbukaSemuaJurusan: string[];
-};
+type ProfileSection = "biodata" | "preferensi" | "keamanan";
 
 type LocalExtraPrefs = {
   domisili: string;
@@ -167,76 +147,16 @@ function compressAvatarFile(file: File): Promise<string> {
   });
 }
 
-function seatConclusion(s: SeatStanding, quota: number): {
-  title: string;
-  body: string;
-  tone: "emerald" | "amber" | "neutral";
-} {
-  if (s.rank === null) {
-    return {
-      title: "Belum ada skor simulasi",
-      body: "Selesaikan satu simulasi SKD penuh (110 soal) untuk melihat peringkatmu di formasi ini.",
-      tone: "neutral",
-    };
-  }
-  if (s.zone === "BELUM_LOLOS_PG") {
-    return {
-      title: "Belum lolos ambang batas",
-      body: "Peringkat baru dihitung setelah TWK, TIU, dan TKP melewati ambang batas jalurmu.",
-      tone: "amber",
-    };
-  }
-  if (s.zone === null) {
-    return {
-      title: "Sampel pesaing masih kecil",
-      body: `Baru ${num(s.scored)} peserta yang memiliki skor. Zona tampil setelah jumlah pesaing melebihi kuota.`,
-      tone: "neutral",
-    };
-  }
-  if (s.zone === "KURSI") {
-    return {
-      title: "Masuk dalam kuota kursi",
-      body: `Kamu masuk ${num(quota)} besar di antara peserta Portal CPNS yang mengincar formasi ini.`,
-      tone: "emerald",
-    };
-  }
-  if (s.zone === "SKB") {
-    return {
-      title: "Masuk zona SKB (3× kuota)",
-      body: `Kamu masuk ${num(quota * 3)} besar, selangkah lagi menuju kuota utama.`,
-      tone: "amber",
-    };
-  }
-  return {
-    title: "Di luar zona SKB",
-    body:
-      s.skbCutoff !== null && s.myScore !== null
-        ? `Batas 3× kuota saat ini di skor ${num(s.skbCutoff)}, sementara skormu ${num(s.myScore)}.`
-        : "Tingkatkan skor simulasi SKD untuk menembus 3× kuota.",
-    tone: "amber",
-  };
-}
-
-function fmtGaji(min: number | null, max: number | null): string | null {
-  if (!min && !max) return null;
-  const toJt = (v: number) => `${(v / 1_000_000).toFixed(1).replace(/\.0$/, "").replace(".", ",")} jt`;
-  if (min && max && min !== max) return `Rp ${toJt(min)}–${toJt(max)}`;
-  return `Rp ${toJt(max ?? min ?? 0)}`;
-}
-
 type Props = {
   user: SessionUser;
   tierShort: string;
   tierLabel: string;
-  instansiOptions: DashboardInstansiOption[];
   prodiOptions: DashboardProdiOption[];
-  seatInfo: DashboardSeatInfo | null;
   initialSection?: ProfileSection;
   onProfileUpdated: (patch: {
     name?: string;
     avatarUrl?: string | null;
     jalurKebutuhan?: SessionUser["jalurKebutuhan"];
-    targetInstansiSlug?: string;
     prodiLabel?: string;
   }) => void;
   onRequestLogout: () => void;
@@ -246,19 +166,13 @@ export function DashboardProfileHub({
   user,
   tierShort,
   tierLabel,
-  instansiOptions,
   prodiOptions,
-  seatInfo,
   initialSection = "biodata",
   onProfileUpdated,
   onRequestLogout,
 }: Props) {
   const router = useRouter();
-  const [section, setSection] = useState<ProfileSection>(initialSection);
-
-  useEffect(() => {
-    setSection(initialSection);
-  }, [initialSection]);
+  const section = initialSection;
 
   // Core profile state (DB-persisted)
   const [name, setName] = useState(user.name);
@@ -266,8 +180,6 @@ export function DashboardProfileHub({
   const [jalur, setJalur] = useState<SessionUser["jalurKebutuhan"]>(user.jalurKebutuhan);
   const [eduGroup, setEduGroup] = useState<JenjangGroupId | "">(() => inferJenjangGroup(user.prodiLabel));
   const [prodiLabel, setProdiLabel] = useState(user.prodiLabel ?? "");
-  const [targetInstansiSlug, setTargetInstansiSlug] = useState(user.targetInstansiSlug ?? "");
-  const [targetFormasiId, setTargetFormasiId] = useState<string>(user.targetFormasiId ?? "");
 
   // Extra study & document prefs (persisted per user in localStorage)
   const extraKey = `formasi_profile_extra_v1:${user.email.toLowerCase()}`;
@@ -312,9 +224,6 @@ export function DashboardProfileHub({
   const [eduOpen, setEduOpen] = useState(false);
   const [prodiOpen, setProdiOpen] = useState(false);
   const [prodiSearch, setProdiSearch] = useState("");
-  const [instansiSearch, setInstansiSearch] = useState("");
-  const [formasiSearch, setFormasiSearch] = useState("");
-  const [matchProdiOnly, setMatchProdiOnly] = useState(false);
 
   useEffect(() => {
     const onOutside = (e: MouseEvent) => {
@@ -329,13 +238,6 @@ export function DashboardProfileHub({
     document.addEventListener("mousedown", onOutside);
     return () => document.removeEventListener("mousedown", onOutside);
   }, []);
-
-  // Live formasi list for selected instansi + collapsible picker when target already chosen
-  const [editingTarget, setEditingTarget] = useState<boolean>(() => !seatInfo);
-  const [instansiFormasi, setInstansiFormasi] = useState<FormasiPickerItem[]>([]);
-  const [formasiLoading, setFormasiLoading] = useState(false);
-  const [savingTargetId, setSavingTargetId] = useState<string | null>(null);
-  const [targetMsg, setTargetMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   // Avatar & save state
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
@@ -418,37 +320,6 @@ export function DashboardProfileHub({
     allPwdRulesMet &&
     confirmMatches;
 
-  const selectedInstansi = useMemo(
-    () => instansiOptions.find((i) => i.slug === targetInstansiSlug) ?? null,
-    [instansiOptions, targetInstansiSlug],
-  );
-
-  // Fetch formasi list whenever user picks an instansi on the Target tab (only when picker is open)
-  useEffect(() => {
-    if (section !== "target" || !editingTarget || !targetInstansiSlug) {
-      setInstansiFormasi([]);
-      return;
-    }
-    let alive = true;
-    setFormasiLoading(true);
-    fetch(`/api/formasi?instansi=${encodeURIComponent(targetInstansiSlug)}&limit=250`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => {
-        if (!alive) return;
-        const rows = Array.isArray(json?.data) ? (json.data as FormasiPickerItem[]) : [];
-        setInstansiFormasi(rows);
-      })
-      .catch(() => {
-        if (alive) setInstansiFormasi([]);
-      })
-      .finally(() => {
-        if (alive) setFormasiLoading(false);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [section, editingTarget, targetInstansiSlug]);
-
   const activeEduMeta = useMemo(
     () => JENJANG_GROUPS.find((g) => g.id === eduGroup) ?? null,
     [eduGroup],
@@ -467,52 +338,18 @@ export function DashboardProfileHub({
       .slice(0, 40);
   }, [activeEduMeta, prodiOptions, prodiSearch]);
 
-  const filteredInstansi = useMemo(() => {
-    const q = instansiSearch.trim().toLowerCase();
-    const list = q
-      ? instansiOptions.filter(
-          (i) => i.nama.toLowerCase().includes(q) || i.singkatan.toLowerCase().includes(q),
-        )
-      : [...instansiOptions].sort((a, b) => b.totalKuota - a.totalKuota);
-    return list.slice(0, 9);
-  }, [instansiOptions, instansiSearch]);
-
-  const filteredFormasi = useMemo(() => {
-    const q = formasiSearch.trim().toLowerCase();
-    const userProdiLower = prodiLabel.trim().toLowerCase();
-    return instansiFormasi
-      .filter((f) => {
-        if (matchProdiOnly && userProdiLower) {
-          const matchesProdi = f.prodi.some((p) => p.label.toLowerCase().includes(userProdiLower));
-          const isAllSlta = userProdiLower.includes("slta") && f.terbukaSemuaJurusan.includes("SLTA");
-          if (!matchesProdi && !isAllSlta) return false;
-        }
-        if (q) {
-          const hit =
-            f.jabatan.nama.toLowerCase().includes(q) ||
-            f.lokasi.nama.toLowerCase().includes(q);
-          if (!hit) return false;
-        }
-        return true;
-      })
-      .slice(0, 30);
-  }, [instansiFormasi, formasiSearch, matchProdiOnly, prodiLabel]);
-
   const hasChanges =
     name.trim() !== user.name ||
     jalur !== user.jalurKebutuhan ||
-    targetInstansiSlug !== (user.targetInstansiSlug ?? "") ||
     prodiLabel.trim() !== (user.prodiLabel ?? "");
 
   const completeness = useMemo(() => {
     let done = 0;
     if (name.trim().length >= 2) done += 1;
     if (prodiLabel.trim().length >= 2) done += 1;
-    if (targetInstansiSlug) done += 1;
-    if (targetFormasiId) done += 1;
     if (extra.domisili.trim()) done += 1;
-    return Math.round((done / 5) * 100);
-  }, [name, prodiLabel, targetInstansiSlug, targetFormasiId, extra.domisili]);
+    return Math.round((done / 3) * 100);
+  }, [name, prodiLabel, extra.domisili]);
 
   const docsDoneCount = useMemo(
     () => DOC_CHECKLIST.filter((d) => extra.docs[d.id]).length,
@@ -537,8 +374,6 @@ export function DashboardProfileHub({
         body: JSON.stringify({
           name: name.trim(),
           jalurKebutuhan: jalur,
-          targetInstansiSlug: targetInstansiSlug || null,
-          targetInstansiNama: selectedInstansi?.nama ?? null,
           prodiLabel: prodiLabel.trim() || null,
         }),
       });
@@ -551,7 +386,6 @@ export function DashboardProfileHub({
       onProfileUpdated({
         name: name.trim(),
         jalurKebutuhan: jalur,
-        targetInstansiSlug,
         prodiLabel: prodiLabel.trim(),
       });
       router.refresh();
@@ -562,47 +396,19 @@ export function DashboardProfileHub({
     }
   };
 
+  useEffect(() => {
+    if (!saved) return;
+    const timer = setTimeout(() => setSaved(false), 3000);
+    return () => clearTimeout(timer);
+  }, [saved]);
+
   const handleResetChanges = () => {
     setName(user.name);
     setJalur(user.jalurKebutuhan);
-    setTargetInstansiSlug(user.targetInstansiSlug ?? "");
     setProdiLabel(user.prodiLabel ?? "");
     setEduGroup(inferJenjangGroup(user.prodiLabel));
     setSaved(false);
     setErr(null);
-  };
-
-  const handleSelectTargetFormasi = async (f: FormasiPickerItem) => {
-    setSavingTargetId(f.id);
-    setTargetMsg(null);
-    try {
-      const res = await fetch("/api/auth/me", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          targetFormasiId: f.id,
-          targetInstansiSlug: f.instansi.slug,
-          targetInstansiNama: f.instansi.nama,
-        }),
-      });
-      if (!res.ok) {
-        setTargetMsg({ ok: false, text: "Gagal menyimpan formasi target." });
-        return;
-      }
-      setTargetFormasiId(f.id);
-      setTargetInstansiSlug(f.instansi.slug);
-      setEditingTarget(false);
-      onProfileUpdated({ targetInstansiSlug: f.instansi.slug });
-      setTargetMsg({
-        ok: true,
-        text: `Target aktif diubah ke ${prettyJabatan(f.jabatan.nama)}.`,
-      });
-      router.refresh();
-    } catch {
-      setTargetMsg({ ok: false, text: "Koneksi bermasalah." });
-    } finally {
-      setSavingTargetId(null);
-    }
   };
 
   const updateAvatar = async (nextUrl: string | null, successText: string) => {
@@ -692,43 +498,10 @@ export function DashboardProfileHub({
     }
   };
 
-  const seatSummary = seatInfo ? seatConclusion(seatInfo.standing, seatInfo.kuota) : null;
-  const toneBox: Record<"emerald" | "amber" | "neutral", string> = {
-    emerald: "border-emerald-200/80 bg-emerald-50/70 text-emerald-950",
-    amber: "border-amber-200/80 bg-amber-50/70 text-amber-950",
-    neutral: "border-slate-200/80 bg-[#F5F6F8] text-[#0F172A]",
-  };
-
+  const upcoming = !prodiLabel.trim() ? "Lengkapi program studi" : !extra.domisili.trim() ? "Isi domisili" :
+    name.trim().length < 2 ? "Lengkapi nama" : "Profil sudah lengkap";
   return (
-    <div className="rounded-[24px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
-      {/* 1. CLEAN FORMASI-STYLE SOFT BANNER (halus tanpa bulat-bulat dekoratif) */}
-      <div className="p-3 sm:p-4">
-        <div
-          className="h-28 w-full rounded-[20px] border border-[#E2EAF6]/80 bg-gradient-to-br from-[#F8FAFC] via-[#F2F7FE] to-[#E6F0FD] sm:h-34"
-        />
-      </div>
-
-      {/* 2. OVERLAPPING CIRCULAR AVATAR (tanpa kotak putih) + IDENTITY + SAVE/CANCEL */}
-      <div className="px-5 pb-6 sm:px-7">
-        <div className="-mt-11 flex flex-col gap-4 sm:-mt-12 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-end gap-4">
-            <div className="relative shrink-0">
-              <UserAvatar
-                name={name.trim() || user.name}
-                avatarUrl={avatarUrl}
-                size="xl"
-                className="size-[76px] rounded-full ring-4 ring-white shadow-[0_8px_22px_-10px_rgba(15,23,42,0.22)] sm:size-[84px]"
-              />
-              <button
-                type="button"
-                disabled={avatarBusy}
-                onClick={() => avatarInputRef.current?.click()}
-                title="Ganti foto profil"
-                aria-label="Ganti foto profil"
-                className="absolute bottom-0 right-0 inline-flex size-7 items-center justify-center rounded-full border-2 border-white bg-[#0F172A] text-white shadow-xs transition-colors hover:bg-[#334155] disabled:opacity-50"
-              >
-                <Camera aria-hidden className="size-3.5" />
-              </button>
+    <div className="min-w-0 space-y-4 sm:space-y-5 [overflow-wrap:anywhere] max-sm:[&_input]:text-base">
               <input
                 ref={avatarInputRef}
                 type="file"
@@ -740,122 +513,84 @@ export function DashboardProfileHub({
                 }}
                 className="hidden"
               />
-            </div>
 
-            <div className="min-w-0 pb-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <h2 className="truncate text-[18px] font-semibold tracking-[-0.02em] text-[#0F172A] sm:text-[20px]">
-                  {name.trim() || user.name}
-                </h2>
-                {/* Instagram-style solid verified badge (#0095F6) */}
-                <svg
-                  aria-label="Akun terverifikasi"
-                  viewBox="0 0 24 24"
-                  className="size-[18px] shrink-0"
-                  fill="none"
-                >
-                  <path
-                    d="M12 1.75L14.68 3.36L17.8 3.22L19.16 6.02L21.86 7.56L21.52 10.67L23.25 13.28L21.38 15.79L21.52 18.91L18.67 20.14L17.01 22.77L13.92 22.28L11.24 23.88L8.8 21.91L5.69 21.91L4.57 19L2.01 17.24L2.64 14.18L1.15 11.43L3.22 9.08L3.35 5.96L6.3 4.97L8.17 2.48L11.2 3.24L12 1.75Z"
-                    fill="#0095F6"
-                  />
-                  <path
-                    d="M8.6 12.6L10.85 14.85L15.6 9.85"
-                    stroke="#FFFFFF"
-                    strokeWidth="2.1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span className="rounded-full bg-[#F3F4F6] px-2.5 py-0.5 text-[11px] font-medium text-[#374151]">
-                  {tierShort}
-                </span>
-              </div>
-              <p className="mt-0.5 truncate text-[12.5px] text-[#64748B]">{user.email}</p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 pb-1">
-            {hasChanges ? (
+        <div className="grid gap-4 xl:grid-cols-[1.7fr_1fr]">
+          <header className="flex min-w-0 items-center gap-4 rounded-[18px] bg-maroon-600 relative isolate overflow-hidden px-4 py-6 text-white sm:gap-5 sm:p-6">
+            <BannerWaves />
+            <div className="relative shrink-0">
+              <UserAvatar
+                name={name.trim() || user.name}
+                avatarUrl={avatarUrl}
+                size="xl"
+                className="size-16 rounded-full ring-[3px] ring-white/80 shadow-[0_8px_22px_-10px_rgba(15,23,42,0.22)] sm:size-[84px]"
+              />
               <button
                 type="button"
-                onClick={handleResetChanges}
-                className="inline-flex h-9 items-center rounded-full border border-slate-200 bg-white px-4 text-[12.5px] font-medium text-[#475569] transition-colors hover:bg-[#F8FAFC] hover:text-[#0F172A]"
+                disabled={avatarBusy}
+                onClick={() => avatarInputRef.current?.click()}
+                title="Ganti foto profil"
+                aria-label="Ganti foto profil"
+                className="absolute bottom-0 right-0 inline-flex size-9 items-center justify-center rounded-full border-2 border-white bg-white text-maroon-600 shadow-xs transition-colors hover:bg-maroon-50 disabled:opacity-50"
               >
-                Batal
+                <Camera aria-hidden className="size-3.5" />
               </button>
-            ) : null}
-            <button
-              type="button"
-              disabled={saving || !hasChanges}
-              onClick={() => void handleSaveProfile()}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-4.5 text-[12.5px] font-medium text-white shadow-[0_6px_16px_-10px_rgba(15,23,42,0.5)] transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              {saving ? <Loader2 aria-hidden className="size-3.5 animate-spin" /> : null}
-              <span>{saving ? "Menyimpan…" : saved ? "Tersimpan" : "Simpan Perubahan"}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 3. HORIZONTAL SUB-TAB BAR (Red active tab per request) */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div className="flex flex-wrap items-center gap-1 rounded-full bg-[#F4F5F7] p-1">
-            {(
-              [
-                ["biodata", "Biodata & Prodi", UserCog],
-                ["target", "Target Formasi & Kursi", Target],
-                ["preferensi", "Preferensi & Berkas", SlidersHorizontal],
-                ["keamanan", "Keamanan", KeyRound],
-              ] as const
-            ).map(([key, label, Icon]) => {
-              const active = section === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setSection(key)}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium transition-all ${
-                    active
-                      ? "bg-[#DC2626] text-white shadow-[0_6px_16px_-10px_rgba(220,38,38,0.7)]"
-                      : "text-[#64748B] hover:text-[#0F172A]"
-                  }`}
-                >
-                  <Icon aria-hidden className={`size-3.5 ${active ? "text-white" : "text-[#94A3B8]"}`} />
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2 text-[12px] text-[#64748B]">
-            <span>Kelengkapan</span>
-            <div className="h-1.5 w-16 overflow-hidden rounded-full bg-[#E5E7EB]">
-              <div
-                className="h-full rounded-full bg-[#2563EB] transition-all"
-                style={{ width: `${completeness}%` }}
-              />
             </div>
-            <span className="font-semibold tabular-nums text-[#0F172A]">{completeness}%</span>
-          </div>
+
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-maroon-100">Profil peserta · {tierShort}</p>
+              <h1 className="mt-1 text-xl leading-tight font-semibold tracking-tight sm:text-[24px]">{name.trim() || user.name}</h1>
+              <p className="mt-1 text-xs text-maroon-50 sm:text-sm">{user.email}</p>
+            </div>
+          </header>
+          <section className="flex items-center gap-4 rounded-[18px] bg-white p-4 sm:gap-5 sm:p-5">
+            <div className="relative grid size-[68px] shrink-0 place-items-center sm:size-20">
+              <svg viewBox="0 0 80 80" className="absolute size-full -rotate-90" fill="none" strokeWidth={7} aria-hidden>
+                <circle cx="40" cy="40" r="35" className="stroke-maroon-50" />
+                <circle cx="40" cy="40" r="35" className="stroke-maroon-600" pathLength="100" strokeLinecap="round" strokeDasharray={`${completeness} 100`} />
+              </svg>
+              <strong className="font-semibold tabular-nums">{completeness}%</strong>
+            </div>
+            <div className="min-w-0">
+              <h2 className="font-semibold tracking-tight">Kelengkapan profil</h2>
+              <p className="mt-0.5 text-[13px] text-slate-500">{upcoming}</p>
+              <Link href="/dashboard?tab=transaksi" className="mt-1 inline-flex items-center gap-1 py-1 text-[13px] font-semibold text-maroon-600">Paket &amp; tagihan <ArrowRight size={15} /></Link>
+            </div>
+          </section>
         </div>
 
+      <nav aria-label="Pengaturan akun" className="grid grid-cols-3 gap-1 rounded-[18px] bg-white p-1.5">
+        {([
+          ["biodata", "Biodata", UserCog],
+          ["preferensi", "Belajar", SlidersHorizontal],
+          ["keamanan", "Keamanan", KeyRound],
+        ] as const).map(([key, label, Icon]) => (
+          <button key={key} type="button" aria-current={section === key ? "page" : undefined}
+            onClick={() => router.push(`/dashboard?tab=profil&section=${key}`, { scroll: false })}
+            className={`flex min-h-11 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors sm:flex-row sm:gap-2 sm:text-sm ${section === key ? "bg-maroon-50 font-semibold text-maroon-700" : "text-slate-600 hover:bg-slate-50"}`}>
+            <Icon size={17} aria-hidden /> {label}
+          </button>
+        ))}
+      </nav>
+      <div className="space-y-4 sm:space-y-5">
         {err ? (
-          <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[12.5px] font-medium text-amber-900">{err}</p>
+          <p role="alert" className="mt-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[12.5px] font-medium text-amber-900">{err}</p>
         ) : null}
 
         {/* ================= SUB-TAB 1: BIODATA & PRODI ================= */}
         {section === "biodata" ? (
-          <form onSubmit={handleSaveProfile} className="divide-y divide-slate-100">
+          <form id="participant-profile" onSubmit={handleSaveProfile} className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <div className="min-w-0 space-y-4">
             {/* Row 1: Profil Peserta */}
-            <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[240px_1fr]">
+            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A]">Profil Peserta</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Profil Peserta</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Identitas ini tampil di kartu ujian CAT dan papan peringkat simulasi.
                 </p>
               </div>
-              <div className="grid max-w-xl gap-3.5 sm:grid-cols-2">
+              <div className="grid min-w-0 gap-3.5 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="prof-name" className="block text-[12px] font-medium text-[#475569]">
+                  <label htmlFor="prof-name" className="block text-[13px] font-medium text-slate-700">
                     Nama Lengkap
                   </label>
                   <input
@@ -868,11 +603,11 @@ export function DashboardProfileHub({
                       setName(e.target.value);
                       setSaved(false);
                     }}
-                    className="mt-1.5 h-10 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-[#0F172A] focus:border-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10"
+                    className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
                   />
                 </div>
                 <div>
-                  <label htmlFor="prof-email" className="block text-[12px] font-medium text-[#475569]">
+                  <label htmlFor="prof-email" className="block text-[13px] font-medium text-slate-700">
                     Email Akun
                   </label>
                   <input
@@ -880,26 +615,27 @@ export function DashboardProfileHub({
                     type="email"
                     disabled
                     value={user.email}
-                    className="mt-1.5 h-10 w-full rounded-xl border border-slate-200/70 bg-[#F8FAFC] px-3.5 text-[13px] text-[#64748B]"
+                    className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 text-[13px] text-slate-500"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <span className="block text-[12px] font-medium text-[#475569]">Jalur Kebutuhan (PG BKN 2026)</span>
+                  <span className="block text-[13px] font-medium text-slate-700">Jalur Kebutuhan (PG BKN 2026)</span>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {JALUR_OPTIONS.map((opt) => {
                       const active = jalur === opt.key;
                       return (
                         <button
                           key={opt.key}
+                          aria-pressed={active}
                           type="button"
                           onClick={() => {
                             setJalur(opt.key);
                             setSaved(false);
                           }}
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all ${
+                          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[13px] font-medium transition-all ${
                             active
-                              ? "bg-white text-[#0F172A] shadow-[0_2px_8px_-4px_rgba(15,23,42,0.18)] ring-1.5 ring-[#0F172A]"
-                              : "bg-[#F4F5F7] text-[#64748B] hover:bg-[#EAECEF] hover:text-[#0F172A]"
+                              ? "bg-maroon-50 text-maroon-700 ring-1 ring-maroon-300"
+                              : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
                           }`}
                         >
                           <span>{opt.label}</span>
@@ -908,9 +644,9 @@ export function DashboardProfileHub({
                       );
                     })}
                   </div>
-                  <p className="mt-1.5 text-[11.5px] text-[#64748B]">
+                  <p className="mt-1.5 text-[11.5px] text-slate-500">
                     Ambang batas aktif:{" "}
-                    <span className="font-medium text-[#0F172A]">
+                    <span className="font-medium text-slate-900">
                       {JALUR_OPTIONS.find((j) => j.key === jalur)?.pg}
                     </span>
                   </p>
@@ -919,30 +655,30 @@ export function DashboardProfileHub({
             </div>
 
             {/* Row 2: Pendidikan & Prodi (dipindah ke atas agar dropdown selalu terbuka penuh & tidak terpotong) */}
-            <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[240px_1fr]">
+            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A]">Pendidikan &amp; Jurusan</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Pendidikan &amp; Jurusan</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Dipakai untuk mencocokkan formasi 1-to-1 sesuai ijazah resmi SSCASN.
                 </p>
               </div>
-              <div className="grid max-w-xl gap-3.5 sm:grid-cols-2">
+              <div className="grid min-w-0 gap-3.5 sm:grid-cols-2">
                 <div ref={eduRef} className="relative">
-                  <span className="block text-[12px] font-medium text-[#475569]">Jenjang Terakhir</span>
+                  <span className="block text-[13px] font-medium text-slate-700">Jenjang Terakhir</span>
                   <button
                     type="button"
                     onClick={() => {
                       setEduOpen((v) => !v);
                       setProdiOpen(false);
                     }}
-                    className="mt-1.5 flex h-10 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-left text-[13px] text-[#0F172A] hover:border-slate-300"
+                    className="mt-1.5 flex h-11 min-w-0 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-left text-[13px] text-slate-900 hover:border-slate-300"
                   >
-                    <span className={`truncate ${activeEduMeta ? "text-[#0F172A]" : "text-[#94A3B8]"}`}>
+                    <span className={`truncate ${activeEduMeta ? "text-slate-900" : "text-slate-400"}`}>
                       {activeEduMeta ? activeEduMeta.label : "Pilih jenjang…"}
                     </span>
                     <ChevronDown
                       aria-hidden
-                      className={`size-4 shrink-0 text-[#64748B] transition-transform ${eduOpen ? "rotate-180" : ""}`}
+                      className={`size-4 shrink-0 text-slate-500 transition-transform ${eduOpen ? "rotate-180" : ""}`}
                     />
                   </button>
                   {eduOpen ? (
@@ -969,8 +705,8 @@ export function DashboardProfileHub({
                             }}
                             className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors ${
                               selected
-                                ? "bg-[#FEF2F2] font-medium text-[#DC2626]"
-                                : "text-[#0F172A] hover:bg-[#F4F5F7]"
+                                ? "bg-maroon-50 font-medium text-maroon-700"
+                                : "text-slate-900 hover:bg-slate-100"
                             }`}
                           >
                             <span>{g.label}</span>
@@ -984,14 +720,14 @@ export function DashboardProfileHub({
 
                 {activeEduMeta && !activeEduMeta.isCollege ? (
                   <div className="flex items-end">
-                    <div className="flex h-10 w-full items-center justify-between rounded-xl border border-slate-200/70 bg-[#F8FAFC] px-3.5 text-[12.5px] text-[#64748B]">
+                    <div className="flex h-11 min-w-0 w-full items-center justify-between rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 text-[12.5px] text-slate-500">
                       <span>SLTA / Sederajat</span>
-                      <span className="text-[11px] text-[#94A3B8]">Semua jurusan</span>
+                      <span className="text-[11px] text-slate-400">Semua jurusan</span>
                     </div>
                   </div>
                 ) : activeEduMeta && activeEduMeta.isCollege ? (
                   <div ref={prodiRef} className="relative">
-                    <label htmlFor="prof-prodi-input" className="block text-[12px] font-medium text-[#475569]">
+                    <label htmlFor="prof-prodi-input" className="block text-[13px] font-medium text-slate-700">
                       Program Studi (BKN)
                     </label>
                     <button
@@ -1001,14 +737,14 @@ export function DashboardProfileHub({
                         setProdiOpen((v) => !v);
                         setEduOpen(false);
                       }}
-                      className="mt-1.5 flex h-10 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-left text-[13px] text-[#0F172A] hover:border-slate-300"
+                      className="mt-1.5 flex h-11 min-w-0 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-left text-[13px] text-slate-900 hover:border-slate-300"
                     >
-                      <span className={`truncate ${prodiLabel ? "text-[#0F172A]" : "text-[#94A3B8]"}`}>
+                      <span className={`truncate ${prodiLabel ? "text-slate-900" : "text-slate-400"}`}>
                         {prodiLabel || `Pilih prodi ${activeEduMeta.label}…`}
                       </span>
                       <ChevronDown
                         aria-hidden
-                        className={`size-4 shrink-0 text-[#64748B] transition-transform ${prodiOpen ? "rotate-180" : ""}`}
+                        className={`size-4 shrink-0 text-slate-500 transition-transform ${prodiOpen ? "rotate-180" : ""}`}
                       />
                     </button>
                     {prodiOpen ? (
@@ -1016,7 +752,7 @@ export function DashboardProfileHub({
                         <div className="relative mb-2">
                           <Search
                             aria-hidden
-                            className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[#94A3B8]"
+                            className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-400"
                           />
                           <input
                             type="text"
@@ -1024,12 +760,12 @@ export function DashboardProfileHub({
                             value={prodiSearch}
                             onChange={(e) => setProdiSearch(e.target.value)}
                             placeholder={`Ketik nama prodi ${activeEduMeta.label}…`}
-                            className="h-9 w-full rounded-xl bg-[#F4F5F7] pl-8.5 pr-3 text-[12.5px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]/15"
+                            className="h-9 w-full rounded-xl bg-slate-100 pl-8.5 pr-3 text-[12.5px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/15"
                           />
                         </div>
                         <div className="max-h-56 overflow-y-auto space-y-0.5">
                           {filteredProdi.length === 0 ? (
-                            <p className="px-3 py-4 text-center text-[12px] text-[#64748B]">Jurusan tidak ditemukan.</p>
+                            <p className="px-3 py-4 text-center text-[12px] text-slate-500">Jurusan tidak ditemukan.</p>
                           ) : (
                             filteredProdi.map((p) => {
                               const selected = prodiLabel === p.label;
@@ -1046,14 +782,14 @@ export function DashboardProfileHub({
                                   }}
                                   className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors ${
                                     selected
-                                      ? "bg-[#FEF2F2] font-medium text-[#DC2626]"
-                                      : "text-[#0F172A] hover:bg-[#F4F5F7]"
+                                      ? "bg-maroon-50 font-medium text-maroon-700"
+                                      : "text-slate-900 hover:bg-slate-100"
                                   }`}
                                 >
                                   <span className="truncate">{p.label}</span>
                                   <span
                                     className={`shrink-0 text-[11px] tabular-nums ${
-                                      selected ? "text-[#DC2626]" : "text-[#94A3B8]"
+                                      selected ? "text-maroon-600" : "text-slate-400"
                                     }`}
                                   >
                                     {num(p.totalKuota)}
@@ -1070,15 +806,17 @@ export function DashboardProfileHub({
               </div>
             </div>
 
+            </div>
+            <div className="min-w-0 space-y-4">
             {/* Row 3: Foto Profil */}
-            <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[240px_1fr]">
+            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A]">Foto Profil</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Foto Profil</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Unggah foto formal atau kasual (JPG, PNG, WebP maks. 5 MB).
                 </p>
               </div>
-              <div className="max-w-xl space-y-3">
+              <div className="min-w-0 space-y-3">
                 <div
                   onDragOver={(e) => {
                     e.preventDefault();
@@ -1094,20 +832,20 @@ export function DashboardProfileHub({
                   onClick={() => !avatarBusy && avatarInputRef.current?.click()}
                   className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-5 py-6 text-center transition-colors ${
                     dragOver
-                      ? "border-[#0F172A] bg-[#F4F5F7]"
-                      : "border-slate-200 bg-[#FAFAFB] hover:border-slate-300 hover:bg-[#F4F5F7]"
+                      ? "border-slate-900 bg-slate-100"
+                      : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100"
                   }`}
                 >
-                  <span className="inline-flex size-10 items-center justify-center rounded-full bg-white text-[#0F172A] shadow-2xs ring-1 ring-slate-200/80">
+                  <span className="inline-flex size-10 items-center justify-center rounded-full bg-white text-slate-900 shadow-2xs ring-1 ring-slate-200/80">
                     <Upload aria-hidden className="size-4" />
                   </span>
-                  <p className="mt-2.5 text-[13px] text-[#475569]">
-                    <span className="font-semibold text-[#0F172A] underline decoration-slate-300 underline-offset-2">
+                  <p className="mt-2.5 text-[13px] text-slate-600">
+                    <span className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-2">
                       {avatarBusy ? "Mengunggah foto…" : "Klik untuk unggah"}
                     </span>{" "}
                     atau seret file ke sini
                   </p>
-                  <p className="mt-0.5 text-[11.5px] text-[#94A3B8]">JPG, PNG, atau WebP (otomatis dipotong persegi)</p>
+                  <p className="mt-0.5 text-[11.5px] text-slate-400">JPG, PNG, atau WebP (otomatis dipotong persegi)</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -1115,7 +853,7 @@ export function DashboardProfileHub({
                     type="button"
                     disabled={avatarBusy}
                     onClick={() => setAvatarModalOpen(true)}
-                    className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-[#0F172A] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#1E293B] disabled:opacity-50"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[12px] font-medium text-white transition-colors hover:bg-maroon-700 disabled:opacity-50"
                   >
                     <Camera aria-hidden className="size-3.5" />
                     Pilih Avatar ({PRESET_AVATARS.length})
@@ -1128,7 +866,7 @@ export function DashboardProfileHub({
                       const pick = others[Math.floor(Math.random() * others.length)] ?? PRESET_AVATARS[0];
                       void updateAvatar(pick, "Avatar acak dipasang.");
                     }}
-                    className="inline-flex h-8.5 items-center gap-1.5 rounded-full bg-[#FEF2F2] px-3.5 text-[12px] font-medium text-[#DC2626] ring-1 ring-[#FECACA]/80 transition-colors hover:bg-[#FEE2E2] disabled:opacity-50"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-maroon-50 px-3.5 text-[12px] font-medium text-maroon-600 ring-1 ring-maroon-100/80 transition-colors hover:bg-maroon-100 disabled:opacity-50"
                   >
                     <Shuffle aria-hidden className="size-3.5" />
                     Acak Avatar
@@ -1137,7 +875,7 @@ export function DashboardProfileHub({
                     type="button"
                     disabled={avatarBusy}
                     onClick={() => void handleUseGoogleAvatar()}
-                    className="inline-flex h-8.5 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12px] font-medium text-[#334155] transition-colors hover:bg-[#F8FAFC] disabled:opacity-50"
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12px] font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
                   >
                     Pakai Foto Google
                   </button>
@@ -1146,7 +884,7 @@ export function DashboardProfileHub({
                       type="button"
                       disabled={avatarBusy}
                       onClick={() => void updateAvatar(null, "Foto profil dikembalikan ke avatar acak otomatis.")}
-                      className="inline-flex h-8.5 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12px] font-medium text-[#64748B] transition-colors hover:bg-[#F4F5F7] hover:text-[#0F172A] disabled:opacity-50"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12px] font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
                     >
                       <Trash2 aria-hidden className="size-3.5" />
                       Reset
@@ -1161,7 +899,7 @@ export function DashboardProfileHub({
                         ? "bg-emerald-50 text-emerald-700"
                         : avatarMsg.type === "err"
                           ? "bg-amber-50 text-amber-900"
-                          : "bg-[#F4F5F7] text-[#475569]"
+                          : "bg-slate-100 text-slate-600"
                     }`}
                   >
                     {avatarMsg.text}
@@ -1171,16 +909,16 @@ export function DashboardProfileHub({
             </div>
 
             {/* Row 4: Domisili & Tahun Lahir */}
-            <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[240px_1fr]">
+            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A]">Domisili &amp; Usia</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Domisili &amp; Usia</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Membantu cek kelayakan batas usia CPNS (18–35 th) dan preferensi penempatan.
                 </p>
               </div>
-              <div className="grid max-w-xl gap-3.5 sm:grid-cols-2">
+              <div className="grid min-w-0 gap-3.5 sm:grid-cols-2 xl:grid-cols-1">
                 <div>
-                  <label htmlFor="prof-domisili" className="block text-[12px] font-medium text-[#475569]">
+                  <label htmlFor="prof-domisili" className="block text-[13px] font-medium text-slate-700">
                     Kota / Provinsi Domisili
                   </label>
                   <input
@@ -1189,11 +927,11 @@ export function DashboardProfileHub({
                     value={extra.domisili}
                     onChange={(e) => updateExtra({ domisili: e.target.value })}
                     placeholder="Contoh: Bandung, Jawa Barat"
-                    className="mt-1.5 h-10 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10"
+                    className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
                   />
                 </div>
                 <div>
-                  <label htmlFor="prof-birthyear" className="block text-[12px] font-medium text-[#475569]">
+                  <label htmlFor="prof-birthyear" className="block text-[13px] font-medium text-slate-700">
                     Tahun Lahir
                   </label>
                   <div className="mt-1.5 flex items-center gap-2">
@@ -1205,7 +943,7 @@ export function DashboardProfileHub({
                       value={extra.birthYear}
                       onChange={(e) => updateExtra({ birthYear: e.target.value })}
                       placeholder="1999"
-                      className="h-10 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] tabular-nums text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10"
+                      className="h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
                     />
                     {computedAge !== null ? (
                       <span
@@ -1222,321 +960,22 @@ export function DashboardProfileHub({
                 </div>
               </div>
             </div>
+            </div>
           </form>
-        ) : null}
-
-        {/* ================= SUB-TAB 2: TARGET FORMASI & KURSI ================= */}
-        {section === "target" ? (
-          <div className="space-y-6 py-6">
-            {/* A. Posisi Simulasi Kursi Saat Ini (dengan Logo Kementerian resmi & layout presisi) */}
-            {seatInfo && seatSummary ? (
-              (() => {
-                const targetInstMeta = instansiOptions.find((i) => i.slug === seatInfo.instansiSlug) ?? null;
-                return (
-                  <div className="rounded-[22px] border border-slate-200/80 bg-[#FAFAFB] p-5 sm:p-6">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                      <div className="flex min-w-0 items-start gap-3.5">
-                        <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white p-1.5 shadow-2xs ring-1 ring-slate-200/80">
-                          <InstansiLogo
-                            logo={targetInstMeta?.logo ?? null}
-                            nama={seatInfo.instansiNama}
-                            singkatan={targetInstMeta?.singkatan ?? seatInfo.instansiNama}
-                            size={36}
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="truncate text-[12px] font-medium text-[#64748B]">{seatInfo.instansiNama}</p>
-                          <Link
-                            href={`/formasi/${seatInfo.formasiId}`}
-                            className="mt-0.5 inline-flex items-center gap-1.5 text-[17px] font-semibold leading-snug tracking-[-0.015em] text-[#0F172A] transition-colors hover:text-[#DC2626]"
-                          >
-                            <span className="truncate">{seatInfo.jabatan}</span>
-                            <ArrowRight aria-hidden className="size-4 shrink-0 text-[#94A3B8]" />
-                          </Link>
-                          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#64748B]">
-                            <span className="inline-flex items-center gap-1">
-                              <MapPin aria-hidden className="size-3.5 text-[#94A3B8]" />
-                              {seatInfo.lokasi}
-                            </span>
-                            <span className="inline-flex items-center gap-1 tabular-nums">
-                              <Users aria-hidden className="size-3.5 text-[#94A3B8]" />
-                              {num(seatInfo.standing.targeting)} peserta mengincar
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex shrink-0 flex-wrap items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setEditingTarget((v) => !v)}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#0F172A] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#1E293B]"
-                        >
-                          <Pencil aria-hidden className="size-3.5" />
-                          {editingTarget ? "Tutup Pilihan" : "Ganti Formasi"}
-                        </button>
-                        <Link
-                          href={`/formasi/${seatInfo.formasiId}`}
-                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-[12px] font-medium text-[#0F172A] transition-colors hover:bg-[#F4F5F7]"
-                        >
-                          Detail Lowongan
-                        </Link>
-                      </div>
-                    </div>
-
-                    {/* 4 Presisi Neutral Metric Cards */}
-                    <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                      {[
-                        [
-                          "Peringkatmu",
-                          seatInfo.standing.rank ? `#${num(seatInfo.standing.rank)}` : "–",
-                          seatInfo.standing.rank ? `dari ${num(seatInfo.standing.scored)} peserta` : "Belum ada skor",
-                        ],
-                        [
-                          "Skor Terbaik",
-                          seatInfo.standing.myScore !== null ? num(seatInfo.standing.myScore) : "–",
-                          "SKD penuh (maks 550)",
-                        ],
-                        ["Kuota Formasi", num(seatInfo.kuota), "Kursi tersedia"],
-                        ["Zona SKB 3×", num(seatInfo.kuota * 3), "Batas aman lolos SKD"],
-                      ].map(([label, value, sub]) => (
-                        <div
-                          key={label}
-                          className="rounded-[18px] bg-white px-4 py-3.5 ring-1 ring-slate-200/80"
-                        >
-                          <dt className="text-[11.5px] font-medium text-[#64748B]">{label}</dt>
-                          <dd className="mt-1 text-[21px] font-semibold leading-none tracking-[-0.025em] text-[#0F172A] tabular-nums">
-                            {value}
-                          </dd>
-                          <p className="mt-1.5 truncate text-[11px] text-[#94A3B8]">{sub}</p>
-                        </div>
-                      ))}
-                    </dl>
-
-                    <div className={`mt-4 rounded-2xl border px-4 py-3 ${toneBox[seatSummary.tone]}`}>
-                      <p className="text-[13px] font-semibold">{seatSummary.title}</p>
-                      <p className="mt-0.5 text-[12.5px] opacity-85">{seatSummary.body}</p>
-                    </div>
-                  </div>
-                );
-              })()
-            ) : (
-              <div className="rounded-[20px] border border-dashed border-slate-200 bg-[#FAFAFB] px-5 py-5">
-                <p className="text-[13.5px] font-semibold text-[#0F172A]">Belum ada lowongan target</p>
-                <p className="mt-0.5 text-[12.5px] text-[#64748B]">
-                  Pilih instansi di bawah terlebih dahulu, lalu tentukan lowongan formasi yang kamu incar untuk melihat
-                  simulasi posisi kursimu.
-                </p>
-              </div>
-            )}
-
-            {targetMsg ? (
-              <p
-                className={`rounded-2xl px-4 py-2.5 text-[12.5px] font-medium ${
-                  targetMsg.ok ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-900"
-                }`}
-              >
-                {targetMsg.text}
-              </p>
-            ) : null}
-
-            {/* B & C. Picker Instansi & Lowongan (hanya tampil jika belum punya target atau user klik Ganti Formasi) */}
-            {editingTarget || !seatInfo ? (
-              <>
-                {/* B. Langkah 1: Cari & Pilih Instansi */}
-                <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-6 md:grid-cols-[240px_1fr]">
-                  <div>
-                    <h3 className="text-[13.5px] font-semibold text-[#0F172A]">1. Pilih Instansi</h3>
-                    <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
-                      Cari kementerian atau lembaga tujuanmu terlebih dahulu.
-                    </p>
-                  </div>
-                  <div>
-                    <div className="relative">
-                      <Search
-                        aria-hidden
-                        className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-[#94A3B8]"
-                      />
-                      <input
-                        type="search"
-                        value={instansiSearch}
-                        onChange={(e) => setInstansiSearch(e.target.value)}
-                        placeholder="Cari nama instansi (mis. Keuangan, Kehutanan, BPS)…"
-                        className="h-10 w-full rounded-xl border border-slate-200/90 bg-white pl-9 pr-4 text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10"
-                      />
-                    </div>
-
-                    <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                      {filteredInstansi.map((inst) => {
-                        const active = targetInstansiSlug === inst.slug;
-                        return (
-                          <button
-                            key={inst.slug}
-                            type="button"
-                            onClick={() => {
-                              setTargetInstansiSlug(inst.slug);
-                              setFormasiSearch("");
-                              setSaved(false);
-                            }}
-                            className={`flex items-center justify-between gap-2.5 rounded-2xl px-3 py-2.5 text-left transition-all ${
-                              active
-                                ? "bg-white text-[#0F172A] shadow-[0_4px_14px_-8px_rgba(15,23,42,0.18)] ring-1.5 ring-[#0F172A]"
-                                : "bg-[#F5F6F8] text-[#0F172A] ring-1 ring-slate-200/60 hover:bg-[#ECEEF2]"
-                            }`}
-                          >
-                            <div className="flex min-w-0 items-center gap-2.5">
-                              <InstansiLogo
-                                logo={inst.logo}
-                                nama={inst.nama}
-                                singkatan={inst.singkatan}
-                                size={28}
-                              />
-                              <div className="min-w-0">
-                                <p className="truncate text-[12.5px] font-medium text-[#0F172A]">
-                                  {inst.singkatan || inst.nama}
-                                </p>
-                                <p className="truncate text-[11px] tabular-nums text-[#64748B]">
-                                  {num(inst.totalKuota)} kuota
-                                </p>
-                              </div>
-                            </div>
-                            {active ? <Check aria-hidden className="size-4 shrink-0 text-[#0F172A]" /> : null}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                {/* C. Langkah 2: Pilih Lowongan / Formasi di Instansi Terpilih */}
-                <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-6 md:grid-cols-[240px_1fr]">
-                  <div>
-                    <h3 className="text-[13.5px] font-semibold text-[#0F172A]">2. Pilih Lowongan Formasi</h3>
-                    <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
-                      {selectedInstansi
-                        ? `Menampilkan daftar lowongan aktif di ${selectedInstansi.singkatan || selectedInstansi.nama}.`
-                        : "Pilih instansi di langkah 1 untuk melihat daftar lowongannya."}
-                    </p>
-                  </div>
-
-                  <div>
-                    {!selectedInstansi ? (
-                      <div className="rounded-2xl border border-dashed border-slate-200 bg-[#FAFAFB] px-4 py-6 text-center text-[12.5px] text-[#64748B]">
-                        Klik salah satu instansi di atas untuk memilih formasi target.
-                      </div>
-                    ) : (
-                      <div className="space-y-3">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <div className="relative min-w-[200px] flex-1">
-                            <Search
-                              aria-hidden
-                              className="pointer-events-none absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-[#94A3B8]"
-                            />
-                            <input
-                              type="search"
-                              value={formasiSearch}
-                              onChange={(e) => setFormasiSearch(e.target.value)}
-                              placeholder={`Cari jabatan atau lokasi di ${selectedInstansi.singkatan || selectedInstansi.nama}…`}
-                              className="h-9.5 w-full rounded-xl border border-slate-200/90 bg-white pl-9 pr-4 text-[12.5px] text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10"
-                            />
-                          </div>
-
-                          {prodiLabel ? (
-                            <button
-                              type="button"
-                              onClick={() => setMatchProdiOnly((v) => !v)}
-                              className={`inline-flex h-9.5 items-center gap-1.5 rounded-xl px-3.5 text-[12px] font-medium transition-colors ${
-                                matchProdiOnly
-                                  ? "bg-white text-[#0F172A] shadow-2xs ring-1.5 ring-[#0F172A]"
-                                  : "bg-[#F4F5F7] text-[#64748B] hover:bg-[#EAECEF]"
-                              }`}
-                            >
-                              <Briefcase aria-hidden className="size-3.5" />
-                              Sesuai Prodi Saya
-                            </button>
-                          ) : null}
-                        </div>
-
-                        {formasiLoading ? (
-                          <div className="flex items-center justify-center gap-2 rounded-2xl bg-[#F5F6F8] py-8 text-[12.5px] text-[#64748B]">
-                            <Loader2 aria-hidden className="size-4 animate-spin text-[#0F172A]" />
-                            Memuat daftar formasi…
-                          </div>
-                        ) : filteredFormasi.length === 0 ? (
-                          <div className="rounded-2xl bg-[#F5F6F8] px-4 py-6 text-center text-[12.5px] text-[#64748B]">
-                            Tidak ada lowongan yang cocok dengan pencarianmu.
-                          </div>
-                        ) : (
-                          <div className="max-h-[400px] divide-y divide-slate-100 overflow-y-auto rounded-2xl border border-slate-200/80 bg-white">
-                            {filteredFormasi.map((f) => {
-                              const isCurrent = targetFormasiId === f.id;
-                              const gaji = fmtGaji(f.gaji?.min ?? null, f.gaji?.max ?? null);
-                              return (
-                                <div
-                                  key={f.id}
-                                  className={`flex flex-col gap-3 px-4 py-3.5 transition-colors sm:flex-row sm:items-center sm:justify-between ${
-                                    isCurrent ? "bg-[#ECFDF5]/45" : "hover:bg-[#FAFAFB]"
-                                  }`}
-                                >
-                                  <div className="min-w-0 flex-1">
-                                    <p className="truncate text-[13.5px] font-semibold text-[#0F172A]">
-                                      {prettyJabatan(f.jabatan.nama)}
-                                    </p>
-                                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#64748B]">
-                                      <span className="inline-flex min-w-0 items-center gap-1">
-                                        <MapPin aria-hidden className="size-3 shrink-0 text-[#94A3B8]" />
-                                        <span className="truncate">{f.lokasi.nama}</span>
-                                      </span>
-                                      <span className="shrink-0 font-medium text-[#0F172A] tabular-nums">
-                                        {num(f.jumlah)} kuota
-                                      </span>
-                                      {gaji ? <span className="shrink-0 tabular-nums">{gaji}</span> : null}
-                                    </div>
-                                  </div>
-
-                                  <button
-                                    type="button"
-                                    disabled={savingTargetId === f.id || isCurrent}
-                                    onClick={() => void handleSelectTargetFormasi(f)}
-                                    className={`inline-flex h-8.5 min-w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium transition-colors ${
-                                      isCurrent
-                                        ? "bg-emerald-600 text-white"
-                                        : "border border-slate-200 bg-white text-[#0F172A] hover:border-[#0F172A] hover:bg-[#0F172A] hover:text-white"
-                                    }`}
-                                  >
-                                    {savingTargetId === f.id ? (
-                                      <Loader2 aria-hidden className="size-3 animate-spin" />
-                                    ) : isCurrent ? (
-                                      <Check aria-hidden className="size-3.5" />
-                                    ) : null}
-                                    <span>{isCurrent ? "Target Aktif" : "Jadikan Target"}</span>
-                                  </button>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </>
-            ) : null}
-          </div>
         ) : null}
 
         {/* ================= SUB-TAB 3: PREFERENSI & BERKAS CPNS ================= */}
         {section === "preferensi" ? (
-          <div className="divide-y divide-slate-100">
+          <div className="space-y-4">
             {/* Target Skor SKD Pribadi */}
-            <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[240px_1fr]">
+            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A]">Target Skor SKD</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Target Skor SKD</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Tetapkan target skor pribadi di atas ambang minimal 311 agar lebih aman ke SKB.
                 </p>
               </div>
-              <div className="max-w-xl">
+              <div className="min-w-0">
                 <div className="flex flex-wrap gap-2">
                   {[350, 400, 420, 450, 480].map((val) => {
                     const active = extra.targetScore === val;
@@ -1547,8 +986,8 @@ export function DashboardProfileHub({
                         onClick={() => updateExtra({ targetScore: val })}
                         className={`rounded-full px-4 py-1.5 text-[12.5px] font-medium tabular-nums transition-all ${
                           active
-                            ? "bg-white text-[#0F172A] shadow-[0_2px_8px_-4px_rgba(15,23,42,0.18)] ring-1.5 ring-[#0F172A]"
-                            : "bg-[#F4F5F7] text-[#64748B] hover:bg-[#EAECEF] hover:text-[#0F172A]"
+                            ? "bg-maroon-50 text-maroon-700 ring-1 ring-maroon-300"
+                            : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
                         }`}
                       >
                         {val} poin
@@ -1556,23 +995,23 @@ export function DashboardProfileHub({
                     );
                   })}
                 </div>
-                <p className="mt-2 text-[12px] text-[#64748B]">
-                  Target aktif: <strong className="font-semibold text-[#0F172A]">{extra.targetScore} / 550</strong>
+                <p className="mt-2 text-[12px] text-slate-500">
+                  Target aktif: <strong className="font-semibold text-slate-900">{extra.targetScore} / 550</strong>
                 </p>
               </div>
             </div>
 
             {/* Preferensi Sesi & Latihan */}
-            <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[240px_1fr]">
+            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A]">Ritme Belajar</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Ritme Belajar</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Pilih jumlah soal mini-drill harian dan waktu belajar favoritmu.
                 </p>
               </div>
-              <div className="max-w-xl space-y-4">
+              <div className="min-w-0 space-y-4">
                 <div>
-                  <span className="block text-[12px] font-medium text-[#475569]">Target Mini-Drill Harian</span>
+                  <span className="block text-[13px] font-medium text-slate-700">Target Mini-Drill Harian</span>
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     {[10, 20, 30].map((n) => (
                       <button
@@ -1581,8 +1020,8 @@ export function DashboardProfileHub({
                         onClick={() => updateExtra({ dailyGoal: n })}
                         className={`rounded-full px-4 py-1.5 text-[12.5px] font-medium tabular-nums transition-all ${
                           extra.dailyGoal === n
-                            ? "bg-white text-[#0F172A] shadow-[0_2px_8px_-4px_rgba(15,23,42,0.18)] ring-1.5 ring-[#0F172A]"
-                            : "bg-[#F4F5F7] text-[#64748B] hover:bg-[#EAECEF] hover:text-[#0F172A]"
+                            ? "bg-maroon-50 text-maroon-700 ring-1 ring-maroon-300"
+                            : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
                         }`}
                       >
                         {n} soal / hari
@@ -1592,7 +1031,7 @@ export function DashboardProfileHub({
                 </div>
 
                 <div>
-                  <span className="block text-[12px] font-medium text-[#475569]">Preferensi Sesi Belajar</span>
+                  <span className="block text-[13px] font-medium text-slate-700">Preferensi Sesi Belajar</span>
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     {(
                       [
@@ -1607,8 +1046,8 @@ export function DashboardProfileHub({
                         onClick={() => updateExtra({ studySession: id })}
                         className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all ${
                           extra.studySession === id
-                            ? "bg-white text-[#0F172A] shadow-[0_2px_8px_-4px_rgba(15,23,42,0.18)] ring-1.5 ring-[#0F172A]"
-                            : "bg-[#F4F5F7] text-[#64748B] hover:bg-[#EAECEF] hover:text-[#0F172A]"
+                            ? "bg-maroon-50 text-maroon-700 ring-1 ring-maroon-300"
+                            : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
                         }`}
                       >
                         {label}
@@ -1620,14 +1059,14 @@ export function DashboardProfileHub({
             </div>
 
             {/* Checklist Pemberkasan SSCASN 2026 */}
-            <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[240px_1fr]">
+            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A]">Checklist Berkas SSCASN</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Checklist Berkas SSCASN</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Pantau kesiapan dokumen wajib sebelum submit agar aman dari TMS.
                 </p>
-                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11.5px] font-medium text-[#0F172A] tabular-nums">
-                  <FileCheck2 aria-hidden className="size-3.5 text-[#475569]" />
+                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-900 tabular-nums">
+                  <FileCheck2 aria-hidden className="size-3.5 text-slate-600" />
                   {docsDoneCount} / {DOC_CHECKLIST.length} siap
                 </p>
               </div>
@@ -1646,7 +1085,7 @@ export function DashboardProfileHub({
                       className={`flex items-start gap-3 rounded-2xl px-3.5 py-3 text-left transition-all ${
                         checked
                           ? "bg-emerald-50/75 ring-1 ring-emerald-200/80"
-                          : "bg-[#F8F9FA] ring-1 ring-slate-200/70 hover:bg-[#F1F3F5]"
+                          : "bg-slate-50 ring-1 ring-slate-200/70 hover:bg-slate-100"
                       }`}
                     >
                       <span
@@ -1661,12 +1100,12 @@ export function DashboardProfileHub({
                       <span className="min-w-0">
                         <span
                           className={`block text-[12.5px] font-medium ${
-                            checked ? "text-emerald-950 line-through opacity-80" : "text-[#0F172A]"
+                            checked ? "text-emerald-950 line-through opacity-80" : "text-slate-900"
                           }`}
                         >
                           {doc.label}
                         </span>
-                        <span className="block text-[11px] text-[#64748B]">{doc.desc}</span>
+                        <span className="block text-[11px] text-slate-500">{doc.desc}</span>
                       </span>
                     </button>
                   );
@@ -1678,17 +1117,17 @@ export function DashboardProfileHub({
 
         {/* ================= SUB-TAB 4: KEAMANAN (LIVE PASSWORD CHECK + RULES) ================= */}
         {section === "keamanan" ? (
-          <div className="divide-y divide-slate-100">
+          <div className="space-y-4">
             <form
               onSubmit={handleChangePassword}
-              className="grid grid-cols-1 gap-5 py-6 md:grid-cols-[240px_1fr]"
+              className="grid grid-cols-1 gap-5 rounded-[18px] bg-white p-4 sm:p-5 md:grid-cols-[200px_minmax(0,1fr)]"
             >
               <div>
-                <div className="inline-flex size-9 items-center justify-center rounded-xl bg-[#F4F5F7] text-[#0F172A]">
+                <div className="inline-flex size-9 items-center justify-center rounded-xl bg-slate-100 text-slate-900">
                   <ShieldCheck aria-hidden className="size-4.5" />
                 </div>
-                <h3 className="mt-2.5 text-[14px] font-semibold text-[#0F172A]">Ubah Kata Sandi</h3>
-                <p className="mt-1 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="mt-2.5 text-[14px] font-semibold text-slate-900">Ubah Kata Sandi</h3>
+                <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
                   Verifikasi password saat ini secara langsung, lalu buat kombinasi huruf besar, huruf kecil, dan angka.
                 </p>
               </div>
@@ -1697,11 +1136,11 @@ export function DashboardProfileHub({
                 {/* 1. Password Saat Ini + Live Match Verification */}
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="pwd-cur" className="block text-[12px] font-medium text-[#334155]">
+                    <label htmlFor="pwd-cur" className="block text-[12px] font-medium text-slate-700">
                       Password Saat Ini
                     </label>
                     {currentPwdCheck === "checking" ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
                         <Loader2 aria-hidden className="size-3 animate-spin" />
                         Memeriksa…
                       </span>
@@ -1726,20 +1165,20 @@ export function DashboardProfileHub({
                       required
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
-                      placeholder="Masukkan password saat ini…"
-                      className={`h-10.5 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 ${
+                      placeholder="Password saat ini"
+                      className={`h-10.5 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         currentPwdCheck === "match"
                           ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15"
                           : currentPwdCheck === "mismatch"
                             ? "border-amber-400 focus:border-amber-500 focus:ring-amber-500/15"
-                            : "border-slate-200/90 focus:border-[#0F172A] focus:ring-[#0F172A]/10"
+                            : "border-slate-200/90 focus:border-maroon-600 focus:ring-maroon-600/10"
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowCurPwd((v) => !v)}
                       aria-label="Toggle password"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#0F172A]"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-900"
                     >
                       {showCurPwd ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </button>
@@ -1749,13 +1188,13 @@ export function DashboardProfileHub({
                 {/* 2. Password Baru + Live Rule Pills */}
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="pwd-new" className="block text-[12px] font-medium text-[#334155]">
+                    <label htmlFor="pwd-new" className="block text-[12px] font-medium text-slate-700">
                       Password Baru
                     </label>
                     {newPassword ? (
                       <span
                         className={`text-[11px] font-medium ${
-                          allPwdRulesMet ? "text-emerald-700" : "text-[#64748B]"
+                          allPwdRulesMet ? "text-emerald-700" : "text-slate-500"
                         }`}
                       >
                         {pwdRuleCount}/4 syarat terpenuhi
@@ -1770,14 +1209,14 @@ export function DashboardProfileHub({
                       minLength={8}
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="Buat password baru yang kuat…"
-                      className="h-10.5 w-full rounded-xl border border-slate-200/90 bg-white pl-3.5 pr-10 text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10"
+                      placeholder="Password baru"
+                      className="h-10.5 w-full rounded-xl border border-slate-200/90 bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
                     />
                     <button
                       type="button"
                       onClick={() => setShowNewPwd((v) => !v)}
                       aria-label="Toggle password baru"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#0F172A]"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-900"
                     >
                       {showNewPwd ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </button>
@@ -1816,7 +1255,7 @@ export function DashboardProfileHub({
                         className={`flex items-center gap-2 rounded-xl px-3 py-2 text-[11.5px] font-medium transition-all ${
                           ok
                             ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/80"
-                            : "bg-[#F5F6F8] text-[#64748B]"
+                            : "bg-surface text-slate-500"
                         }`}
                       >
                         <span
@@ -1835,7 +1274,7 @@ export function DashboardProfileHub({
                 {/* 3. Konfirmasi Password Baru + Live Match */}
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="pwd-confirm" className="block text-[12px] font-medium text-[#334155]">
+                    <label htmlFor="pwd-confirm" className="block text-[12px] font-medium text-slate-700">
                       Konfirmasi Password Baru
                     </label>
                     {confirmPassword ? (
@@ -1860,20 +1299,20 @@ export function DashboardProfileHub({
                       minLength={8}
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Ketik ulang password baru…"
-                      className={`h-10.5 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 ${
+                      placeholder="Ulangi password"
+                      className={`h-10.5 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         confirmPassword
                           ? confirmMatches
                             ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15"
                             : "border-amber-400 focus:border-amber-500 focus:ring-amber-500/15"
-                          : "border-slate-200/90 focus:border-[#0F172A] focus:ring-[#0F172A]/10"
+                          : "border-slate-200/90 focus:border-maroon-600 focus:ring-maroon-600/10"
                       }`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfPwd((v) => !v)}
                       aria-label="Toggle konfirmasi password"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#0F172A]"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-900"
                     >
                       {showConfPwd ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </button>
@@ -1893,7 +1332,7 @@ export function DashboardProfileHub({
                 <button
                   type="submit"
                   disabled={!canSubmitPassword}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#0F172A] px-5 text-[12.5px] font-medium text-white transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-maroon-600 px-5 text-[12.5px] font-medium text-white transition-colors hover:bg-maroon-700 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {pwdBusy ? <Loader2 aria-hidden className="size-3.5 animate-spin" /> : <KeyRound aria-hidden className="size-3.5" />}
                   <span>{pwdBusy ? "Memperbarui…" : "Perbarui Kata Sandi"}</span>
@@ -1902,22 +1341,22 @@ export function DashboardProfileHub({
             </form>
 
             {/* Status Akun & Sesi */}
-            <div className="grid grid-cols-1 gap-4 py-6 md:grid-cols-[240px_1fr]">
+            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A]">Sesi &amp; Status Akun</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-[#64748B]">
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Sesi &amp; Status Akun</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                   Informasi paket aktif dan kontrol sesi perangkat saat ini.
                 </p>
               </div>
-              <div className="flex max-w-lg flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F8F9FA] px-4 py-3.5 ring-1 ring-slate-200/75">
+              <div className="flex max-w-lg flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3.5 ring-1 ring-slate-200/75">
                 <div>
-                  <p className="text-[13px] font-semibold text-[#0F172A]">{tierLabel}</p>
-                  <p className="text-[12px] text-[#64748B]">Masuk sebagai {user.email}</p>
+                  <p className="text-[13px] font-semibold text-slate-900">{tierLabel}</p>
+                  <p className="text-[12px] text-slate-500">Masuk sebagai {user.email}</p>
                 </div>
                 <button
                   type="button"
                   onClick={onRequestLogout}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-[12px] font-medium text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-[12px] font-medium text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
                 >
                   <LogOut aria-hidden className="size-3.5" />
                   Keluar Akun
@@ -1928,25 +1367,37 @@ export function DashboardProfileHub({
         ) : null}
       </div>
 
+      {(hasChanges || saving || saved) && (
+        <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center justify-end gap-2 rounded-2xl border border-maroon-100 bg-white p-2 shadow-lg lg:bottom-4">
+          <p role="status" className="mr-auto px-2 text-sm text-slate-600">{saving ? "Menyimpan…" : hasChanges ? "Perubahan belum disimpan" : "Profil tersimpan"}</p>
+          {hasChanges && <>
+            <button type="button" disabled={saving} onClick={handleResetChanges} className="h-11 rounded-xl px-4 text-sm text-slate-600 hover:bg-slate-100">Batal</button>
+            <button type="button" disabled={saving} onClick={() => void handleSaveProfile()} className="inline-flex h-11 items-center gap-2 rounded-xl bg-maroon-600 px-4 text-sm font-semibold text-white disabled:opacity-50">
+              {saving ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />} Simpan
+            </button>
+          </>}
+        </div>
+      )}
+
       {/* POP-UP MODAL: PILIH 30 AVATAR KARAKTER */}
       {avatarModalOpen ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="avatar-picker-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
           onClick={() => setAvatarModalOpen(false)}
         >
           <div
-            className="w-full max-w-[540px] rounded-[24px] bg-white p-5 shadow-[0_24px_64px_-24px_rgba(15,23,42,0.4)] ring-1 ring-black/[0.06] sm:p-6"
+            className="max-h-[90dvh] w-full max-w-[540px] overflow-y-auto rounded-[18px] bg-white p-5 shadow-[0_24px_64px_-24px_rgba(15,23,42,0.4)] ring-1 ring-black/[0.06] sm:p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 id="avatar-picker-title" className="text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                <h3 id="avatar-picker-title" className="text-[16px] font-semibold tracking-[-0.015em] text-slate-900">
                   Pilih Avatar Karakter
                 </h3>
-                <p className="mt-0.5 text-[12.5px] text-[#64748B]">
+                <p className="mt-0.5 text-[12.5px] text-slate-500">
                   {PRESET_AVATARS.length} pilihan karakter — klik salah satu untuk langsung dipasang.
                 </p>
               </div>
@@ -1954,7 +1405,7 @@ export function DashboardProfileHub({
                 type="button"
                 onClick={() => setAvatarModalOpen(false)}
                 aria-label="Tutup pilihan avatar"
-                className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#F4F5F7] text-[#475569] transition-colors hover:bg-[#E5E7EB] hover:text-[#0F172A]"
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900"
               >
                 <X aria-hidden className="size-4" />
               </button>
@@ -1975,8 +1426,8 @@ export function DashboardProfileHub({
                     title={`Pilih avatar #${i + 1}`}
                     className={`group relative flex aspect-square items-center justify-center rounded-2xl p-1.5 transition-all hover:-translate-y-0.5 disabled:opacity-50 ${
                       active
-                        ? "bg-[#FEF2F2] ring-2 ring-[#DC2626]"
-                        : "bg-[#F5F6F8] ring-1 ring-black/[0.04] hover:bg-[#ECEEF2]"
+                        ? "bg-maroon-50 ring-2 ring-maroon-600"
+                        : "bg-surface ring-1 ring-black/[0.04] hover:bg-slate-200"
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1987,7 +1438,7 @@ export function DashboardProfileHub({
                       className="size-full rounded-full object-cover transition-transform duration-200 group-hover:scale-105"
                     />
                     {active ? (
-                      <span className="absolute bottom-1 right-1 inline-flex size-4.5 items-center justify-center rounded-full bg-[#DC2626] text-white shadow-xs">
+                      <span className="absolute bottom-1 right-1 inline-flex size-4.5 items-center justify-center rounded-full bg-maroon-600 text-white shadow-xs">
                         <Check aria-hidden className="size-2.5" />
                       </span>
                     ) : null}
@@ -2006,7 +1457,7 @@ export function DashboardProfileHub({
                   await updateAvatar(pick, "Avatar acak dipasang.");
                   setAvatarModalOpen(false);
                 }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#FEF2F2] px-4 text-[12.5px] font-medium text-[#DC2626] transition-colors hover:bg-[#FEE2E2] disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-50 px-4 text-[12.5px] font-medium text-maroon-600 transition-colors hover:bg-maroon-100 disabled:opacity-50"
               >
                 <Shuffle aria-hidden className="size-3.5" />
                 Acak Avatar
@@ -2014,7 +1465,7 @@ export function DashboardProfileHub({
               <button
                 type="button"
                 onClick={() => setAvatarModalOpen(false)}
-                className="inline-flex h-9 items-center rounded-full bg-[#F4F5F7] px-4 text-[12.5px] font-medium text-[#0F172A] transition-colors hover:bg-[#E5E7EB]"
+                className="inline-flex h-9 items-center rounded-full bg-slate-100 px-4 text-[12.5px] font-medium text-slate-900 transition-colors hover:bg-slate-200"
               >
                 Tutup
               </button>

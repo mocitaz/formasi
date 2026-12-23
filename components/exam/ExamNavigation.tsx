@@ -28,10 +28,10 @@ export function ExamNavigation({
       <div
         className={`border-b px-5 py-4 ${
           isTimeCritical
-            ? "border-red-200 bg-red-50/70"
+            ? "border-maroon-200 bg-maroon-50/70"
             : isTimeWarning
               ? "border-amber-200 bg-amber-50/70"
-              : "border-slate-100 bg-[#F8FAFC]"
+              : "border-slate-100 bg-slate-50"
         }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -40,7 +40,7 @@ export function ExamNavigation({
           </span>
           <span
             className={`font-mono text-[11px] font-semibold tabular-nums ${
-              isTimeCritical ? "text-[#DC2626]" : isTimeWarning ? "text-amber-700" : "text-muted"
+              isTimeCritical ? "text-maroon-600" : isTimeWarning ? "text-amber-700" : "text-muted"
             }`}
           >
             {answeredCount}/{questions.length}
@@ -48,7 +48,7 @@ export function ExamNavigation({
         </div>
         <p
           className={`mt-1 font-mono text-[30px] font-bold leading-none tracking-[-0.03em] tabular-nums ${
-            isTimeCritical ? "text-[#DC2626]" : isTimeWarning ? "text-amber-900" : "text-ink"
+            isTimeCritical ? "text-maroon-600" : isTimeWarning ? "text-amber-900" : "text-ink"
           }`}
         >
           {fmtClock(remainingSec)}
@@ -94,7 +94,7 @@ export function ExamNavigation({
                     : isAns
                       ? "border-emerald-600 bg-emerald-600 text-white"
                       : "border-slate-200/90 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50"
-                } ${isCur ? "ring-2 ring-[#DC2626] ring-offset-2 ring-offset-white" : ""}`}
+                } ${isCur ? "ring-2 ring-maroon-600 ring-offset-2 ring-offset-white" : ""}`}
               >
                 {idx + 1}
               </button>
@@ -108,8 +108,8 @@ export function ExamNavigation({
           onClick={() => setConfirmSubmit(true)}
           className={`mt-4 inline-flex h-10 w-full items-center justify-center rounded-full text-[13px] font-semibold text-white transition-colors ${
             unansweredCount === 0
-              ? "bg-[#DC2626] hover:bg-[#B91C1C]"
-              : "bg-[#0F172A] hover:bg-[#1E293B]"
+              ? "bg-maroon-600 hover:bg-maroon-700"
+              : "bg-slate-900 hover:bg-slate-800"
           }`}
         >
           Selesai &amp; Kumpulkan

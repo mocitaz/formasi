@@ -39,10 +39,10 @@ export default function SkbPage() {
         desc="Latih soal SKB lintas rumpun instansi pelamar tertinggi, centang checklist SKB Non-CAT per instansi, dan hitung estimasi nilai integrasi 40% SKD + 60% SKB."
         card={{
           icon: <FileCheck2 aria-hidden className="size-5" />,
-          iconClass: "bg-[#DC2626]",
+          iconClass: "bg-maroon-600",
           title: "Bobot SKB 60%",
           tag: "80–100 Soal · 90 Menit",
-          tagClass: "text-[#DC2626]",
+          tagClass: "text-maroon-600",
           foot: [
             <>SKD <strong className="text-ink">40%</strong></>,
             <>SKB <strong className="text-ink">60%</strong></>,
@@ -59,7 +59,7 @@ export default function SkbPage() {
         <div className="mt-5 flex flex-wrap gap-2.5">
           <Link
             href="/tryout/skb-2026-rumpun-populer"
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-[#DC2626] px-5 text-[14px] font-semibold text-white hover:bg-[#B91C1C]"
+            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-maroon-600 px-5 text-[14px] font-semibold text-white hover:bg-maroon-700"
           >
             <Play aria-hidden className="size-4 fill-current" /> Mulai Tryout SKB CAT
           </Link>

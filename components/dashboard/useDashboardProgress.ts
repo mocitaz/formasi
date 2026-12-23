@@ -1,8 +1,32 @@
-import { nextTryout } from "./recommendation";
+import { isStandardSkd, nextTryout } from "./recommendation";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
 import type { DashboardPackageItem, PackageStats } from "@/components/dashboard/types";
 import type { SessionUser } from "@/lib/auth/session";
 import { useMemo } from "react";
+
+export function skdChecks(latestSkd: AttemptRecord | null, examTrack: SessionUser["jalurKebutuhan"]) {
+  const twk = latestSkd?.scoreTwk ?? 0;
+  const tiu = latestSkd?.scoreTiu ?? 0;
+  const tkp = latestSkd?.scoreTkp ?? 0;
+  const total = latestSkd?.scoreTotal ?? twk + tiu + tkp;
+  if (examTrack === "CUMLAUDE" || examTrack === "DIASPORA") {
+    return [
+      { code: "TOTAL", label: "Kumulatif SKD", score: total, pg: 311, max: 550, ok: total >= 311 },
+      { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 85, max: 175, ok: tiu >= 85 },
+    ];
+  }
+  if (examTrack === "DISABILITAS" || examTrack === "PAPUA") {
+    return [
+      { code: "TOTAL", label: "Kumulatif SKD", score: total, pg: 286, max: 550, ok: total >= 286 },
+      { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 60, max: 175, ok: tiu >= 60 },
+    ];
+  }
+  return [
+    { code: "TWK", label: "Wawasan Kebangsaan", score: twk, pg: 65, max: 150, ok: twk >= 65 },
+    { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 80, max: 175, ok: tiu >= 80 },
+    { code: "TKP", label: "Karakteristik Pribadi", score: tkp, pg: 166, max: 225, ok: tkp >= 166 },
+  ];
+}
 
 export function useDashboardProgress(
   userAttempts: AttemptRecord[],
@@ -11,48 +35,17 @@ export function useDashboardProgress(
   selectedTrendIdx: number | null,
 ) {
   // Analitik performa (pisahkan SKD Full CAT 110 soal dari Diagnostik 30 soal & SKB)
-  const skdAttempts = useMemo(
-    () => userAttempts.filter((a) => !a.packageSlug.toLowerCase().includes("skb")),
-    [userAttempts],
-  );
-  const fullSkdAttempts = useMemo(
-    () => skdAttempts.filter((a) => !a.packageSlug.toLowerCase().includes("diagnostik")),
-    [skdAttempts],
-  );
-  const scoredPool = fullSkdAttempts.length > 0 ? fullSkdAttempts : skdAttempts;
+  const scoredPool = useMemo(() => userAttempts.filter(isStandardSkd), [userAttempts]);
   const bestScore = useMemo(
     () => (scoredPool.length ? Math.max(...scoredPool.map((a) => a.scoreTotal)) : 0),
     [scoredPool],
   );
-  const bestPassed = useMemo(() => skdAttempts.some((a) => a.passedPg), [skdAttempts]);
+
   const trendPoints = useMemo(() => [...scoredPool].slice(0, 8).reverse(), [scoredPool]);
 
-  const latestSkd = fullSkdAttempts[0] ?? skdAttempts[0] ?? null;
-  const subtestChecks = useMemo(() => {
-    const twk = latestSkd?.scoreTwk ?? 0;
-    const tiu = latestSkd?.scoreTiu ?? 0;
-    const tkp = latestSkd?.scoreTkp ?? 0;
-    const total = latestSkd?.scoreTotal ?? twk + tiu + tkp;
-    if (jalur === "CUMLAUDE" || jalur === "DIASPORA") {
-      return [
-        { code: "TOTAL", label: "Kumulatif SKD", score: total, pg: 311, max: 550, ok: total >= 311 },
-        { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 85, max: 175, ok: tiu >= 85 },
-        { code: "TKP", label: "Karakteristik Pribadi", score: tkp, pg: 0, max: 225, ok: true },
-      ];
-    }
-    if (jalur === "DISABILITAS" || jalur === "PAPUA") {
-      return [
-        { code: "TOTAL", label: "Kumulatif SKD", score: total, pg: 286, max: 550, ok: total >= 286 },
-        { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 60, max: 175, ok: tiu >= 60 },
-        { code: "TKP", label: "Karakteristik Pribadi", score: tkp, pg: 0, max: 225, ok: true },
-      ];
-    }
-    return [
-      { code: "TWK", label: "Wawasan Kebangsaan", score: twk, pg: 65, max: 150, ok: twk >= 65 },
-      { code: "TIU", label: "Intelegensia Umum", score: tiu, pg: 80, max: 175, ok: tiu >= 80 },
-      { code: "TKP", label: "Karakteristik Pribadi", score: tkp, pg: 166, max: 225, ok: tkp >= 166 },
-    ];
-  }, [latestSkd, jalur]);
+  const latestSkd = scoredPool[0] ?? null;
+  const examTrack = latestSkd?.jalurKebutuhan ?? jalur;
+  const subtestChecks = useMemo(() => skdChecks(latestSkd, examTrack), [latestSkd, examTrack]);
   const subtestPassedCount = latestSkd ? subtestChecks.filter((s) => s.ok).length : 0;
 
   // Per-package stats
@@ -89,7 +82,7 @@ export function useDashboardProgress(
   const nextTryoutPkg = useMemo(() => nextTryout(packages, pkgStats), [packages, pkgStats]);
 
   return {
-    bestScore, bestPassed, trendPoints, latestSkd, subtestChecks, subtestPassedCount,
+    bestScore, examTrack, trendPoints, latestSkd, subtestChecks, subtestPassedCount,
     pkgStats, trendSummary, activeTrendAttempt, nextTryoutPkg,
   };
 }

@@ -501,12 +501,12 @@ export function SandboxCheckoutClient({
                         value={voucherInput}
                         onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
                         placeholder="Masukkan kode promo"
-                        className="h-9 min-w-0 flex-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 font-mono text-[12.5px] uppercase text-ink focus:border-[#0F172A] focus:bg-white focus:outline-none"
+                        className="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 font-mono text-[12.5px] uppercase text-ink focus:border-slate-900 focus:bg-white focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={() => void checkVoucher()}
-                        className="h-9 shrink-0 rounded-lg bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                        className="h-9 shrink-0 rounded-lg bg-maroon-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700"
                       >
                         Terapkan
                       </button>
@@ -522,7 +522,7 @@ export function SandboxCheckoutClient({
                         <X className="size-4" />
                       </button>
                     </div>
-                    {voucherErr && <p className="mt-1.5 text-[11.5px] text-[#DC2626]">{voucherErr}</p>}
+                    {voucherErr && <p className="mt-1.5 text-[11.5px] text-maroon-600">{voucherErr}</p>}
                   </div>
                 )}
               </div>
@@ -533,7 +533,7 @@ export function SandboxCheckoutClient({
               <span className="font-medium text-emerald-700">{fee ? `Rp${num(fee)}` : "Gratis"}</span>
             </div>
 
-            <div className="flex items-baseline justify-between border-t border-[#E2E8F0] pt-3.5">
+            <div className="flex items-baseline justify-between border-t border-slate-200 pt-3.5">
               <span className="text-[14px] font-semibold text-ink">Total dibayar hari ini</span>
               <span className="text-[18px] font-bold tracking-[-0.02em] tabular-nums text-ink">
                 Rp{num(effectivePrice + fee)}
@@ -596,7 +596,7 @@ export function SandboxCheckoutClient({
 
           {initialSyncing && !order ? (
             <div className="mt-12 flex flex-col items-center justify-center py-12 text-center">
-              <Loader2 aria-hidden className="size-8 animate-spin text-[#DC2626]" />
+              <Loader2 aria-hidden className="size-8 animate-spin text-maroon-600" />
               <p className="mt-3 text-[14.5px] font-semibold text-ink">Memverifikasi status pembayaran…</p>
               <p className="mt-1 text-[12.5px] text-slate-500">
                 Menghubungkan ke sistem pembayaran untuk kode <span className="font-mono">{initialOrderCode}</span>
@@ -631,7 +631,7 @@ export function SandboxCheckoutClient({
                       >
                         <Icon
                           aria-hidden
-                          className={`size-3.5 shrink-0 ${active ? "text-[#DC2626]" : "text-slate-400"}`}
+                          className={`size-3.5 shrink-0 ${active ? "text-maroon-600" : "text-slate-400"}`}
                         />
                         <span className="sm:hidden">{t.shortLabel}</span>
                         <span className="hidden truncate sm:inline">{t.label}</span>
@@ -654,7 +654,7 @@ export function SandboxCheckoutClient({
                             onClick={() => setSelectedMethod(m.code)}
                             className={`flex w-full items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all sm:p-4 ${
                               selected
-                                ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
+                                ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900"
                                 : "border-[#E5E7EB] bg-white hover:border-slate-300"
                             }`}
                           >
@@ -678,7 +678,7 @@ export function SandboxCheckoutClient({
                             <span
                               className={`inline-flex size-5 shrink-0 items-center justify-center rounded-full border ${
                                 selected
-                                  ? "border-[#0F172A] bg-[#0F172A] text-white"
+                                  ? "border-slate-900 bg-slate-900 text-white"
                                   : "border-slate-300 bg-white"
                               }`}
                             >
@@ -708,14 +708,14 @@ export function SandboxCheckoutClient({
                                 !m.enabled
                                   ? "cursor-not-allowed border-slate-100 bg-slate-50/70 opacity-50"
                                   : selected
-                                    ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
+                                    ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900"
                                     : "border-[#E5E7EB] bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
                               }`}
                             >
                               <div className="flex w-full items-center justify-between gap-2">
                                 <PaymentBrandLogo code={m.code} className="h-7 w-[76px] shrink-0" />
                                 {selected && m.enabled && (
-                                  <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-white">
+                                  <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white">
                                     <Check className="size-2.5" />
                                   </span>
                                 )}
@@ -746,14 +746,14 @@ export function SandboxCheckoutClient({
                                 !m.enabled
                                   ? "cursor-not-allowed border-slate-100 bg-slate-50/70 opacity-50"
                                   : selected
-                                    ? "border-[#0F172A] bg-[#F8FAFC] ring-1 ring-[#0F172A]"
+                                    ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900"
                                     : "border-[#E5E7EB] bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
                               }`}
                             >
                               <div className="flex w-full items-center justify-between gap-2">
                                 <PaymentBrandLogo code={m.code} className="h-7 w-[76px] shrink-0" />
                                 {selected && m.enabled && (
-                                  <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-white">
+                                  <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white">
                                     <Check className="size-2.5" />
                                   </span>
                                 )}
@@ -771,7 +771,7 @@ export function SandboxCheckoutClient({
 
                       {/* Input Nomor HP OVO */}
                       {isBorderPay && selectedMethodObj?.requiresPhone && (
-                        <div className="rounded-xl border border-[#E5E7EB] bg-[#F8FAFC] p-4">
+                        <div className="rounded-xl border border-[#E5E7EB] bg-slate-50 p-4">
                           <label htmlFor="ovo-phone" className="mb-1.5 block text-[12.5px] font-semibold text-ink">
                             Nomor HP terdaftar di OVO
                           </label>
@@ -782,7 +782,7 @@ export function SandboxCheckoutClient({
                             value={customerPhone}
                             onChange={(e) => setCustomerPhone(e.target.value)}
                             placeholder="081234567890"
-                            className="h-10 w-full rounded-lg border border-[#D8DCE3] bg-white px-3 text-[13.5px] text-ink focus:border-[#0F172A] focus:outline-none"
+                            className="h-10 w-full rounded-lg border border-[#D8DCE3] bg-white px-3 text-[13.5px] text-ink focus:border-slate-900 focus:outline-none"
                           />
                           <p className="mt-1.5 text-[11.5px] text-slate-500">
                             Notifikasi konfirmasi pembayaran akan dikirim langsung ke aplikasi OVO kamu.
@@ -797,7 +797,7 @@ export function SandboxCheckoutClient({
               {err && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[12.5px] text-[#B91C1C]"
+                  className="rounded-xl border border-maroon-200 bg-maroon-50 px-3.5 py-2.5 text-[12.5px] text-maroon-700"
                 >
                   {err}
                 </div>
@@ -808,7 +808,7 @@ export function SandboxCheckoutClient({
                 <button
                   type="submit"
                   disabled={busy || !selectedMethodObj?.enabled}
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-[14.5px] font-semibold text-white shadow-[0_12px_28px_-14px_rgba(220,38,38,0.75)] transition-colors hover:bg-[#B91C1C] disabled:opacity-50"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-maroon-600 px-6 text-[14.5px] font-semibold text-white shadow-[0_12px_28px_-14px_rgba(166,51,60,0.75)] transition-colors hover:bg-maroon-700 disabled:opacity-50"
                 >
                   <Lock aria-hidden className="size-4" />
                   <span>{busy ? "Memproses pembayaran…" : `Bayar Rp${num(effectivePrice)}`}</span>
@@ -836,7 +836,7 @@ export function SandboxCheckoutClient({
                   type="submit"
                   form="checkout-pay-form"
                   disabled={busy || !selectedMethodObj?.enabled}
-                  className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#DC2626] px-5 text-[13.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(220,38,38,0.7)] transition-colors hover:bg-[#B91C1C] disabled:opacity-50"
+                  className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-5 text-[13.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(166,51,60,0.7)] transition-colors hover:bg-maroon-700 disabled:opacity-50"
                 >
                   <Lock aria-hidden className="size-3.5" />
                   <span>{busy ? "Memproses…" : "Bayar Sekarang"}</span>
@@ -848,7 +848,7 @@ export function SandboxCheckoutClient({
               <div className="mt-7 space-y-5">
                 <div className="overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white shadow-[0_12px_36px_-24px_rgba(15,23,42,0.18)]">
                   {/* Status Header Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF1F7] bg-[#F8FAFC] px-5 py-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF1F7] bg-slate-50 px-5 py-3.5">
                     <div className="flex items-center gap-2 text-[12.5px] font-semibold text-amber-800">
                       <span className="relative flex size-2">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
@@ -896,7 +896,7 @@ export function SandboxCheckoutClient({
 
                     {qrDataUrl ? (
                       <div className="mx-auto mt-5 flex flex-col items-center">
-                        <div className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.2)]">
+                        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.2)]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={qrDataUrl}
@@ -930,7 +930,7 @@ export function SandboxCheckoutClient({
                     ) : null}
 
                     {bpPayment?.vaNumber && (
-                      <div className="mx-auto mt-5 max-w-sm rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-left">
+                      <div className="mx-auto mt-5 max-w-sm rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                           Nomor Virtual Account {bpPayment.vaBank ?? ""}
                         </p>
@@ -963,7 +963,7 @@ export function SandboxCheckoutClient({
                             e.preventDefault();
                             void saveQrViaShare(qrDataUrl, `QRIS-${order.orderCode}.png`);
                           }}
-                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-maroon-600 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
                         >
                           <Download aria-hidden className="size-4" />
                           <span>Simpan QRIS</span>
@@ -973,7 +973,7 @@ export function SandboxCheckoutClient({
                           href={payRedirectUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                          className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-maroon-600 px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
                         >
                           <span>Lanjut Bayar Sekarang</span>
                           <ExternalLink aria-hidden className="size-4" />
@@ -983,14 +983,14 @@ export function SandboxCheckoutClient({
                         type="button"
                         disabled={checkingStatus}
                         onClick={() => void syncOrderStatus(order.orderCode, false)}
-                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-5 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50 disabled:opacity-50"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50 disabled:opacity-50"
                       >
                         <RefreshCw aria-hidden className={`size-4 ${checkingStatus ? "animate-spin" : ""}`} />
                         <span>{checkingStatus ? "Mengecek..." : "Cek Status"}</span>
                       </button>
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-[#F1F5F9] pt-4 text-[12px]">
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-slate-100 pt-4 text-[12px]">
                       {qrDataUrl && payRedirectUrl && (
                         <a
                           href={payRedirectUrl}
@@ -1029,7 +1029,7 @@ export function SandboxCheckoutClient({
               </div>
             ) : (
               <div className="mt-7 overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white shadow-[0_12px_36px_-24px_rgba(15,23,42,0.14)]">
-                <div className="flex items-center justify-between gap-2 border-b border-[#EDF1F7] bg-[#F8FAFC] px-5 py-3.5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#EDF1F7] bg-slate-50 px-5 py-3.5">
                   <div className="flex items-center gap-2 text-[12.5px] font-semibold text-amber-800">
                     <span className="relative flex size-2">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
@@ -1089,7 +1089,7 @@ export function SandboxCheckoutClient({
               </div>
 
               <div className="p-6">
-                <div className="divide-y divide-[#F1F5F9] rounded-xl border border-[#E5E9F0] bg-[#F8FAFC] text-[13px]">
+                <div className="divide-y divide-slate-100 rounded-xl border border-[#E5E9F0] bg-slate-50 text-[13px]">
                   <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <span className="text-slate-500">Kode transaksi</span>
                     <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-ink">
@@ -1129,7 +1129,7 @@ export function SandboxCheckoutClient({
                 <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                   <Link
                     href="/tryout"
-                    className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-[#DC2626] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                    className="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-maroon-600 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
                   >
                     Mulai Tryout Sekarang
                   </Link>
@@ -1146,7 +1146,7 @@ export function SandboxCheckoutClient({
             <div className="mt-7 overflow-hidden rounded-2xl border border-[#E5E9F0] bg-white p-6 text-center shadow-[0_12px_36px_-24px_rgba(15,23,42,0.12)]">
               <span
                 className={`mx-auto inline-flex size-12 items-center justify-center rounded-full ${
-                  order.status === "EXPIRED" ? "bg-amber-50 text-amber-600" : "bg-red-50 text-[#DC2626]"
+                  order.status === "EXPIRED" ? "bg-amber-50 text-amber-600" : "bg-maroon-50 text-maroon-600"
                 }`}
               >
                 {order.status === "EXPIRED" ? <Clock className="size-6" /> : <XCircle className="size-6" />}
@@ -1164,7 +1164,7 @@ export function SandboxCheckoutClient({
                 <button
                   type="button"
                   onClick={restartCheckout}
-                  className="inline-flex h-11 items-center justify-center rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                  className="inline-flex h-11 items-center justify-center rounded-xl bg-maroon-600 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
                 >
                   Buat Transaksi Baru
                 </button>
@@ -1180,7 +1180,7 @@ export function SandboxCheckoutClient({
         </div>
 
         {/* Footer Legal Mobile */}
-        <div className="mx-auto mt-10 flex w-full max-w-[480px] flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-[#F1F5F9] pt-4 text-[11.5px] text-slate-400 lg:hidden">
+        <div className="mx-auto mt-10 flex w-full max-w-[480px] flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-slate-100 pt-4 text-[11.5px] text-slate-400 lg:hidden">
           <span>Diproses aman via BorderPay</span>
           <span aria-hidden>·</span>
           <Link href="/syarat-ketentuan" className="hover:text-ink">

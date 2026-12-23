@@ -20,7 +20,7 @@ export function ShortlistNav() {
         >
           <Bookmark aria-hidden className="size-4" />
           {ready && isLoggedIn && saved.length > 0 && (
-            <span className="num rounded-full bg-[#B91C1C] px-1.5 text-[11px] font-medium leading-4 text-white">
+            <span className="num rounded-full bg-maroon-700 px-1.5 text-[11px] font-medium leading-4 text-white">
               {saved.length}
             </span>
           )}

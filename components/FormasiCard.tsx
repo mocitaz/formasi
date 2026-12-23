@@ -30,12 +30,12 @@ function rasioBadge(
     return { label: "Longgar", cls: "bg-[#0D9488] text-white", accentText: "text-[#0F766E]", tip };
   }
   if (rasio < 40) {
-    return { label: "Sedang", cls: "bg-[#2563EB] text-white", accentText: "text-[#1D4ED8]", tip };
+    return { label: "Sedang", cls: "bg-[#936023] text-white", accentText: "text-amber-800", tip };
   }
   if (rasio < 80) {
     return { label: "Ketat", cls: "bg-[#D97706] text-white", accentText: "text-[#B45309]", tip };
   }
-  return { label: "Sangat ketat", cls: "bg-[#DC2626] text-white", accentText: "text-[#DC2626]", tip };
+  return { label: "Sangat ketat", cls: "bg-maroon-600 text-white", accentText: "text-maroon-600", tip };
 }
 
 function compactLokasi(raw: string): string {
@@ -161,11 +161,11 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
 
   const prodiInfo =
     f.terbuka.length > 0
-      ? { label: `Semua ${f.terbuka.map(jenjangLabel).join("/")}`, cls: "bg-red-50 text-[#B91C1C]" }
+      ? { label: `Semua ${f.terbuka.map(jenjangLabel).join("/")}`, cls: "bg-maroon-50 text-maroon-700" }
       : prodi.length === 1
         ? { label: "Khusus 1 prodi", cls: "bg-slate-100 text-slate-700" }
         : prodi.length > 1 && prodi.length <= 3
-          ? { label: `Eksklusif · ${prodi.length} prodi`, cls: "bg-sky-50 text-sky-700" }
+          ? { label: `Eksklusif · ${prodi.length} prodi`, cls: "bg-maroon-50 text-maroon-700" }
           : prodi.length >= 15
             ? { label: `${prodi.length} prodi`, cls: "bg-amber-50 text-amber-800" }
             : prodi.length > 0
@@ -209,7 +209,7 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#F8FAFC] ring-1 ring-slate-200/75">
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-slate-200/75">
                   <InstansiLogo
                     nama={f.instansi.nama}
                     logo={f.instansi.logo}
@@ -223,7 +223,7 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
               </div>
 
               {/* Judul Jabatan */}
-              <h3 className="mt-2.5 truncate text-[15.5px] font-bold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-[#DC2626]">
+              <h3 className="mt-2.5 truncate text-[15.5px] font-bold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-maroon-600">
                 <Link href={`/formasi/${f.id}`} prefetch={false} className="after:absolute after:inset-0">
                   {prettyJabatan(f.jabatan)}
                 </Link>
@@ -291,7 +291,7 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
               </span>
             )}
             {viaJobdesc && (
-              <span className="rounded-lg bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700">
+              <span className="rounded-lg bg-maroon-50 px-2 py-0.5 text-[11px] font-semibold text-maroon-700">
                 Cocok tugas
               </span>
             )}
@@ -370,7 +370,7 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
       <div className="min-w-0 flex-1">
         {/* Baris 1: Nama Jabatan + Tag Jalur Khusus + Penanda Kecocokan */}
         <div className="flex items-center gap-1.5">
-          <h3 className="min-w-0 truncate text-[14.5px] font-semibold leading-snug tracking-[-0.015em] text-ink transition-colors duration-150 group-hover:text-[#DC2626] sm:text-[15px]">
+          <h3 className="min-w-0 truncate text-[14.5px] font-semibold leading-snug tracking-[-0.015em] text-ink transition-colors duration-150 group-hover:text-maroon-600 sm:text-[15px]">
             <Link
               href={`/formasi/${f.id}`}
               prefetch={false}

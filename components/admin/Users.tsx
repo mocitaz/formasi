@@ -155,7 +155,7 @@ export function UsersView({
                 <col className="w-[14%]" />
                 <col className="w-[9%]" />
               </colgroup>
-              <thead className="border-b border-black/[0.05] bg-[#F8F9FA]">
+              <thead className="border-b border-black/[0.05] bg-slate-50">
                 <tr>
                   <th className={`${TH} !pl-6`}>Pengguna</th>
                   <th className={`${TH} !px-4`}>Peran</th>
@@ -169,16 +169,16 @@ export function UsersView({
               </thead>
               <tbody className="divide-y divide-black/[0.05]">
                 {rows.map((u) => (
-                  <tr key={u.id} className="group transition-colors hover:bg-[#F8F9FA]">
+                  <tr key={u.id} className="group transition-colors hover:bg-slate-50">
                     <td className={`${TD} !py-3.5 !pl-6`}>
                       <div className="flex items-center gap-3">
                         <UserAvatar name={u.name} avatarUrl={u.avatarUrl} size="sm" />
                         <div className="min-w-0">
-                          <p className="flex items-center gap-2 font-semibold text-[#0F172A]">
+                          <p className="flex items-center gap-2 font-semibold text-slate-900">
                             <span className="truncate">{u.name}</span>
                             {u.status === "SUSPENDED" && <Badge tone="red">Nonaktif</Badge>}
                           </p>
-                          <p className="mt-0.5 truncate text-[11.5px] text-[#64748B]">{u.email}</p>
+                          <p className="mt-0.5 truncate text-[11.5px] text-slate-500">{u.email}</p>
                         </div>
                       </div>
                     </td>
@@ -186,10 +186,10 @@ export function UsersView({
                       <span
                         className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                           u.role === "ADMIN"
-                            ? "bg-[#0F172A] text-white"
+                            ? "bg-maroon-600 text-white"
                             : u.role === "EDITOR"
-                              ? "bg-[#FEF2F2] text-[#DC2626]"
-                              : "bg-[#F4F5F7] text-[#475569]"
+                              ? "bg-maroon-50 text-maroon-600"
+                              : "bg-slate-100 text-slate-600"
                         }`}
                       >
                         {ROLE_LABEL[u.role]}
@@ -199,12 +199,12 @@ export function UsersView({
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11.5px] font-medium ${
                           u.activeTier === "FREE"
-                            ? "bg-[#F4F5F7] text-[#64748B]"
+                            ? "bg-slate-100 text-slate-500"
                             : "bg-emerald-50 text-emerald-700"
                         }`}
                       >
                         <span
-                          className={`size-1.5 rounded-full ${u.activeTier === "FREE" ? "bg-[#94A3B8]" : "bg-emerald-500"}`}
+                          className={`size-1.5 rounded-full ${u.activeTier === "FREE" ? "bg-slate-400" : "bg-emerald-500"}`}
                         />
                         {TIER_LABEL[u.activeTier]}
                       </span>
@@ -212,13 +212,13 @@ export function UsersView({
                     <td className={`${TD} !px-4 !py-3.5 text-center tabular-nums`}>
                       <span
                         className={`inline-flex min-w-10 items-center justify-center rounded-lg px-2.5 py-1 text-[12px] font-semibold ${
-                          u.attemptsCount > 0 ? "bg-[#F4F5F7] text-[#0F172A]" : "text-[#94A3B8]"
+                          u.attemptsCount > 0 ? "bg-slate-100 text-slate-900" : "text-slate-400"
                         }`}
                       >
                         {num(u.attemptsCount)}×
                       </span>
                     </td>
-                    <td className={`${TD} !px-5 !py-3.5 whitespace-nowrap text-[12.5px] text-[#64748B] tabular-nums`}>
+                    <td className={`${TD} !px-5 !py-3.5 whitespace-nowrap text-[12.5px] text-slate-500 tabular-nums`}>
                       {tanggal(u.createdAt)}
                     </td>
                     <td className={`${TD} !py-3.5 !pr-6 text-right`}>

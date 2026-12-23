@@ -40,9 +40,9 @@ function tierMeta(tier?: string) {
     case "ALL_ACCESS":
       return { label: "All-Access CASN", tone: "text-emerald-700", isPaid: true };
     case "SKD_INTENSIF":
-      return { label: "CASN Pro", tone: "text-[#DC2626]", isPaid: true };
+      return { label: "CASN Pro", tone: "text-maroon-600", isPaid: true };
     case "ECERAN":
-      return { label: "CASN Basic", tone: "text-sky-700", isPaid: true };
+      return { label: "CASN Basic", tone: "text-maroon-700", isPaid: true };
     default:
       return { label: "Starter Gratis", tone: "text-slate-500", isPaid: false };
   }
@@ -151,7 +151,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
     const tier = tierMeta(user.activeTier);
 
     const roleLabel = isAdmin ? "Administrator" : isEditor ? "Editor Konten" : tier.label;
-    const roleTone = isAdmin ? "text-[#DC2626]" : isEditor ? "text-sky-700" : tier.tone;
+    const roleTone = isAdmin ? "text-maroon-600" : isEditor ? "text-maroon-700" : tier.tone;
 
     return (
       <div ref={menuRef} className="relative inline-flex">
@@ -162,7 +162,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           title={user.name}
-          className={`group inline-flex h-9 items-center gap-1.5 rounded-full border pl-1 pr-2 text-[13px] font-medium tracking-[-0.01em] text-[#0F172A] transition-all duration-150 sm:gap-2 sm:pr-2.5 ${
+          className={`group inline-flex h-9 items-center gap-1.5 rounded-full border pl-1 pr-2 text-[13px] font-medium tracking-[-0.01em] text-slate-900 transition-all duration-150 sm:gap-2 sm:pr-2.5 ${
             menuOpen
               ? "border-slate-300/90 bg-white shadow-[0_4px_14px_-6px_rgba(15,23,42,0.16)]"
               : "border-transparent bg-transparent hover:border-slate-200/80 hover:bg-slate-50/90"
@@ -188,14 +188,14 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
         <div
           role="menu"
           aria-hidden={!menuOpen}
-          className={`absolute right-0 top-11 z-50 w-[min(296px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-white shadow-[0_24px_56px_-20px_rgba(15,23,42,0.24)] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute -right-[52px] top-11 md:right-0 z-50 w-[min(296px,calc(100vw-2rem))] origin-top-right overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_24px_56px_-20px_rgba(15,23,42,0.24)] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             menuOpen
               ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
               : "pointer-events-none -translate-y-1.5 scale-[0.97] opacity-0"
           }`}
         >
               {/* 1. Identity Header */}
-              <div className="border-b border-[#EDF1F7] bg-gradient-to-br from-[#F3F8FE] via-[#F8FAFC] to-white p-4">
+              <div className="border-b border-line bg-gradient-to-br from-maroon-50 via-slate-50 to-white p-4">
                 <div className="flex items-center gap-3">
                   <UserAvatar
                     name={user.name}
@@ -218,7 +218,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                         <Link
                           href="/paket"
                           onClick={() => setMenuOpen(false)}
-                          className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#DC2626] hover:underline"
+                          className="inline-flex items-center gap-0.5 text-[11px] font-bold text-maroon-600 hover:underline"
                         >
                           Upgrade <ArrowRight aria-hidden className="size-3" />
                         </Link>
@@ -230,7 +230,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
 
               {/* 2. Role-Specific Workspace (Admin / Editor) */}
               {isStaff && (
-                <div className="border-b border-[#EDF1F7] p-2">
+                <div className="border-b border-line p-2">
                   <p className="px-2.5 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">
                     {isAdmin ? "Panel Administrator" : "Workspace Editor"}
                   </p>
@@ -239,10 +239,10 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                     href="/admin"
                     role="menuitem"
                     onClick={() => setMenuOpen(false)}
-                    className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F4F7FB]"
+                    className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-semibold text-ink transition-colors hover:bg-maroon-50"
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#EFF5FD] text-ink ring-1 ring-[#DCE7F7] transition-colors group-hover:bg-white">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-maroon-50 text-ink ring-1 ring-maroon-100 transition-colors group-hover:bg-white">
                         <SlidersHorizontal aria-hidden className="size-3.5" />
                       </span>
                       <span>{isAdmin ? "Console Operasional" : "Dashboard Editor"}</span>
@@ -260,7 +260,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                           href="/admin?tab=pesanan"
                           role="menuitem"
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                          className="flex items-center gap-2 rounded-xl border border-line bg-slate-50 px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
                         >
                           <ReceiptText aria-hidden className="size-3.5 text-slate-400" />
                           <span>Pesanan</span>
@@ -269,7 +269,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                           href="/admin?tab=pengguna"
                           role="menuitem"
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                          className="flex items-center gap-2 rounded-xl border border-line bg-slate-50 px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
                         >
                           <Users aria-hidden className="size-3.5 text-slate-400" />
                           <span>Pengguna</span>
@@ -278,7 +278,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                           href="/admin?tab=soal"
                           role="menuitem"
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                          className="flex items-center gap-2 rounded-xl border border-line bg-slate-50 px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
                         >
                           <FileEdit aria-hidden className="size-3.5 text-slate-400" />
                           <span>Bank Soal</span>
@@ -287,7 +287,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                           href="/admin?tab=pengunjung"
                           role="menuitem"
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                          className="flex items-center gap-2 rounded-xl border border-line bg-slate-50 px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
                         >
                           <BarChart3 aria-hidden className="size-3.5 text-slate-400" />
                           <span>Analitik</span>
@@ -299,7 +299,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                           href="/admin?tab=soal"
                           role="menuitem"
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                          className="flex items-center gap-2 rounded-xl border border-line bg-slate-50 px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
                         >
                           <FileEdit aria-hidden className="size-3.5 text-slate-400" />
                           <span>Bank Soal</span>
@@ -308,7 +308,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                           href="/admin?tab=tinjauan"
                           role="menuitem"
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl border border-[#EDF1F7] bg-[#F8FAFC] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
+                          className="flex items-center gap-2 rounded-xl border border-line bg-slate-50 px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-ink"
                         >
                           <ClipboardCheck aria-hidden className="size-3.5 text-slate-400" />
                           <span>Tinjauan</span>
@@ -362,7 +362,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                   </Link>
 
                   <Link
-                    href="/dashboard?tab=buku-salah"
+                    href="/dashboard?tab=tryout&section=buku-salah"
                     role="menuitem"
                     onClick={() => setMenuOpen(false)}
                     className="group flex items-center justify-between rounded-xl px-2.5 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#F5F7FA]"
@@ -420,13 +420,13 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
               </div>
 
               {/* 4. Footer Keluar dengan Konfirmasi */}
-              <div className="border-t border-[#EDF1F7] p-2">
+              <div className="border-t border-line p-2">
                 {!confirmLogout ? (
                   <button
                     type="button"
                     role="menuitem"
                     onClick={() => setConfirmLogout(true)}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[12.5px] font-semibold text-slate-600 transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[12.5px] font-semibold text-slate-600 transition-colors hover:bg-maroon-50 hover:text-maroon-600"
                   >
                     <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#F5F7FA] text-slate-500">
                       <LogOut aria-hidden className="size-3.5" />
@@ -434,7 +434,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                     <span>Keluar dari Akun</span>
                   </button>
                 ) : (
-                  <div className="rounded-xl border border-red-200/80 bg-red-50/60 p-2.5">
+                  <div className="rounded-xl border border-maroon-200/80 bg-maroon-50/60 p-2.5">
                     <p className="text-[12px] font-semibold text-ink">Yakin ingin keluar dari akun?</p>
                     <div className="mt-2 flex items-center gap-1.5">
                       <button
@@ -449,7 +449,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
                         type="button"
                         disabled={loggingOut}
                         onClick={() => void handleLogout()}
-                        className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#DC2626] text-[12px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-50"
+                        className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg bg-maroon-600 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:opacity-50"
                       >
                         {loggingOut && <Loader2 aria-hidden className="size-3 animate-spin" />}
                         <span>{loggingOut ? "Keluar…" : "Ya, Keluar"}</span>
@@ -466,7 +466,7 @@ export function UserNav({ onAuthChange }: { onAuthChange?: (loggedIn: boolean) =
   return (
     <Link
       href="/masuk"
-      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-3.5 text-[12.5px] font-semibold text-white shadow-[0_2px_8px_-4px_rgba(15,23,42,0.45)] transition-all duration-150 hover:bg-[#1E293B] sm:px-4"
+      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-600 px-3.5 text-[12.5px] font-semibold text-white shadow-[0_2px_8px_-4px_rgba(15,23,42,0.45)] transition-all duration-150 hover:bg-maroon-700 sm:px-4"
     >
       <User aria-hidden className="size-3.5" />
       <span>Masuk</span>

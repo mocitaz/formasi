@@ -92,7 +92,7 @@ export default async function LatihanPage() {
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
             href="/tryout"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
           >
             <FileCheck2 aria-hidden className="size-3.5" />
             Tryout CAT
@@ -108,7 +108,7 @@ export default async function LatihanPage() {
             href="/dashboard"
             className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50"
           >
-            <Flame aria-hidden className="size-3.5 text-[#DC2626]" />
+            <Flame aria-hidden className="size-3.5 text-maroon-600" />
             Daily Streak
           </Link>
         </div>

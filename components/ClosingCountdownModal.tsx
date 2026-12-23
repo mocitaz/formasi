@@ -124,20 +124,20 @@ export function ClosingCountdownModal() {
     <div
       role="region"
       aria-label="Pengingat batas pendaftaran CPNS 2026"
-      className="relative z-40 bg-[#0F172A] text-white print:hidden"
+      className="relative z-40 bg-slate-900 text-white print:hidden"
     >
       <div className="container-page flex items-center justify-between gap-2 py-2 text-[12px] sm:text-[12.5px]">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1">
           <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-            <Clock aria-hidden className="size-3.5 shrink-0 text-[#F87171]" />
+            <Clock aria-hidden className="size-3.5 shrink-0 text-maroon-400" />
             <span className="truncate">Batas daftar SSCASN (27 Des 2026):</span>
           </span>
-          <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11.5px] font-bold tracking-[0.04em] text-[#FCA5A5] tabular-nums">
+          <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11.5px] font-bold tracking-[0.04em] text-maroon-300 tabular-nums">
             {countdownText}
           </span>
           <Link
             href="/cari"
-            className="inline-flex items-center gap-1 font-semibold text-white underline decoration-white/40 underline-offset-2 transition-colors hover:text-[#FCA5A5]"
+            className="inline-flex items-center gap-1 font-semibold text-white underline decoration-white/40 underline-offset-2 transition-colors hover:text-maroon-300"
           >
             <span>Cek Formasi</span>
             <ArrowRight aria-hidden className="size-3" />

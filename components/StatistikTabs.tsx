@@ -40,7 +40,7 @@ export function StatistikTabs({
         role="tablist"
         aria-label="Kategori statistik"
         ref={indicator.containerRef}
-        className="relative flex w-full max-w-full gap-1 overflow-x-auto rounded-2xl bg-[#F5F5F7] p-1 [scrollbar-width:none] sm:inline-flex sm:w-auto [&::-webkit-scrollbar]:hidden"
+        className="relative grid grid-cols-3 w-full max-w-full gap-1 overflow-x-auto rounded-2xl bg-[#F5F5F7] p-1 [scrollbar-width:none] sm:inline-flex sm:w-auto [&::-webkit-scrollbar]:hidden"
       >
         {indicator.style.ready && (
           <span
@@ -59,13 +59,14 @@ export function StatistikTabs({
           ref={indicator.registerItem("pelamar")}
           aria-selected={active === "pelamar"}
           onClick={() => switchTab("pelamar")}
-          className={`relative z-10 inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[12.5px] font-semibold transition-colors sm:px-4 sm:text-[13px] ${
-            active === "pelamar" ? "text-ink" : "text-muted hover:text-ink"
+          className={`relative z-10 inline-flex h-11 flex-col justify-center items-center gap-1 sm:h-9 sm:flex-row sm:gap-2 whitespace-nowrap rounded-xl text-xs font-semibold transition-colors sm:px-4 sm:text-[13px] ${
+            active === "pelamar" ? "text-maroon-700" : "text-muted hover:text-ink"
           }`}
         >
-          <Users aria-hidden className={`size-3.5 ${active === "pelamar" ? "text-[#DC2626]" : "text-muted"}`} />
-          <span>Pelamar &amp; Persaingan</span>
-          <span className="rounded-md bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+          <Users aria-hidden className={`size-3.5 ${active === "pelamar" ? "text-maroon-600" : "text-muted"}`} />
+          <span className="sm:hidden">Pelamar</span>
+          <span className="hidden sm:inline">Pelamar &amp; Persaingan</span>
+          <span className="hidden sm:inline rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
             {pelamarCount}
           </span>
         </button>
@@ -75,13 +76,14 @@ export function StatistikTabs({
           ref={indicator.registerItem("tren")}
           aria-selected={active === "tren"}
           onClick={() => switchTab("tren")}
-          className={`relative z-10 inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[12.5px] font-semibold transition-colors sm:px-4 sm:text-[13px] ${
-            active === "tren" ? "text-ink" : "text-muted hover:text-ink"
+          className={`relative z-10 inline-flex h-11 flex-col justify-center items-center gap-1 sm:h-9 sm:flex-row sm:gap-2 whitespace-nowrap rounded-xl text-xs font-semibold transition-colors sm:px-4 sm:text-[13px] ${
+            active === "tren" ? "text-maroon-700" : "text-muted hover:text-ink"
           }`}
         >
-          <TrendingUp aria-hidden className={`size-3.5 ${active === "tren" ? "text-[#DC2626]" : "text-muted"}`} />
-          <span>Tren &amp; Peringkat</span>
-          <span className="rounded-md bg-[#F1F5F9] px-1.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+          <TrendingUp aria-hidden className={`size-3.5 ${active === "tren" ? "text-maroon-600" : "text-muted"}`} />
+          <span className="sm:hidden">Tren</span>
+          <span className="hidden sm:inline">Tren &amp; Peringkat</span>
+          <span className="hidden sm:inline rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
             {trenCount} rilis
           </span>
         </button>
@@ -91,12 +93,13 @@ export function StatistikTabs({
           ref={indicator.registerItem("nasional")}
           aria-selected={active === "nasional"}
           onClick={() => switchTab("nasional")}
-          className={`relative z-10 inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-[12.5px] font-semibold transition-colors sm:px-4 sm:text-[13px] ${
-            active === "nasional" ? "text-ink" : "text-muted hover:text-ink"
+          className={`relative z-10 inline-flex h-11 flex-col justify-center items-center gap-1 sm:h-9 sm:flex-row sm:gap-2 whitespace-nowrap rounded-xl text-xs font-semibold transition-colors sm:px-4 sm:text-[13px] ${
+            active === "nasional" ? "text-maroon-700" : "text-muted hover:text-ink"
           }`}
         >
-          <BarChart3 aria-hidden className={`size-3.5 ${active === "nasional" ? "text-[#DC2626]" : "text-muted"}`} />
-          <span>Gaji &amp; Kuota Nasional</span>
+          <BarChart3 aria-hidden className={`size-3.5 ${active === "nasional" ? "text-maroon-600" : "text-muted"}`} />
+          <span className="sm:hidden">Nasional</span>
+          <span className="hidden sm:inline">Gaji &amp; Kuota Nasional</span>
         </button>
       </div>
 

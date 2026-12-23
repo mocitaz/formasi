@@ -112,14 +112,14 @@ export default function SyaratKetentuanPage() {
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/privasi"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
               >
                 <Lock aria-hidden className="size-3.5 text-slate-500" />
                 Kebijakan Privasi
               </Link>
               <Link
                 href="/tentang"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
               >
                 <FileText aria-hidden className="size-3.5 text-slate-500" />
                 Tentang Kami
@@ -145,7 +145,7 @@ export default function SyaratKetentuanPage() {
                       </p>
                     ))}
                     {sec.bullets && (
-                      <ul className="space-y-2.5 rounded-2xl border border-[#EDF1F7] bg-[#F8FAFC] p-4">
+                      <ul className="space-y-2.5 rounded-2xl border border-[#EDF1F7] bg-slate-50 p-4">
                         {sec.bullets.map((b, i) => (
                           <li key={i} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700">
                             <Check aria-hidden className="mt-1 size-3.5 shrink-0 text-ink" />
@@ -161,7 +161,7 @@ export default function SyaratKetentuanPage() {
           </article>
 
           <aside className="space-y-4 lg:sticky lg:top-24">
-            <div className="rounded-[20px] border border-[#E5E9F0] bg-[#F8FAFC] p-5">
+            <div className="rounded-[20px] border border-[#E5E9F0] bg-slate-50 p-5">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-slate-500">Daftar Pasal</p>
               <ol className="mt-3.5 space-y-1">
                 {SECTIONS.map((s, idx) => (
@@ -201,7 +201,7 @@ export default function SyaratKetentuanPage() {
 
             <Link
               href="/paket"
-              className="flex items-center justify-between rounded-[20px] border border-[#E5E9F0] bg-white px-5 py-4 text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+              className="flex items-center justify-between rounded-[20px] border border-[#E5E9F0] bg-white px-5 py-4 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50"
             >
               <span>Lihat Paket Belajar</span>
               <ArrowRight aria-hidden className="size-4 text-slate-400" />

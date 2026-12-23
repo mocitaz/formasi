@@ -426,7 +426,7 @@ export async function runTool(
       kursi_saya: {
         title: "Kursi Saya — Simulasi Peringkat & Rencana 7 Hari",
         subtitle: "Pantau posisimu di antara pesaing formasi target",
-        href: "/dashboard?tab=profil&section=target",
+        href: "/dashboard?tab=target",
         badge: "Dashboard",
         singkatan: "KS",
       },

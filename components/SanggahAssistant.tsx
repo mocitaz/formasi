@@ -5,7 +5,7 @@ import { AlertTriangle, Check, Copy, Lock } from "lucide-react";
 import { ALASAN_TMS, susunSanggah } from "@/lib/sanggah";
 
 const INPUT =
-  "mt-1.5 h-10 w-full rounded-xl border border-[#DCE2EC] bg-white px-3.5 text-[13.5px] text-ink placeholder:text-slate-400 focus:border-[#0F172A] focus:outline-none";
+  "mt-1.5 h-10 w-full rounded-xl border border-[#DCE2EC] bg-white px-3.5 text-[13.5px] text-ink placeholder:text-slate-400 focus:border-slate-900 focus:outline-none";
 
 export function SanggahAssistant() {
   const [alasanId, setAlasanId] = useState("");
@@ -30,7 +30,7 @@ export function SanggahAssistant() {
 
   return (
     <section className="overflow-hidden rounded-[24px] border border-[#E5E9F0] bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF1F7] bg-[#F8FAFC] px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF1F7] bg-slate-50 px-6 py-4">
         <div>
           <h2 className="text-[16px] font-bold tracking-[-0.02em] text-ink">Asisten Penyusun Draf Sanggah</h2>
           <p className="mt-0.5 text-[12.5px] text-slate-500">
@@ -70,7 +70,7 @@ export function SanggahAssistant() {
 
         {/* Langkah 02 */}
         {alasan && (
-          <div className="space-y-4 rounded-2xl border border-[#EDF1F7] bg-[#F8FAFC] p-5">
+          <div className="space-y-4 rounded-2xl border border-[#EDF1F7] bg-slate-50 p-5">
             <div>
               <p className="text-[13px] font-semibold text-ink">
                 <span className="mr-2 font-mono text-[11.5px] font-bold text-slate-400">02</span>
@@ -92,9 +92,9 @@ export function SanggahAssistant() {
                 {[true, false].map((v) => (
                   <label
                     key={String(v)}
-                    className={`inline-flex h-9 cursor-pointer items-center rounded-xl border px-4 text-[13px] font-semibold transition-colors has-focus-visible:ring-2 has-focus-visible:ring-[#0F172A]/25 ${
+                    className={`inline-flex h-9 cursor-pointer items-center rounded-xl border px-4 text-[13px] font-semibold transition-colors has-focus-visible:ring-2 has-focus-visible:ring-slate-900/25 ${
                       benar === v
-                        ? "border-[#0F172A] bg-[#0F172A] text-white"
+                        ? "border-slate-900 bg-slate-900 text-white"
                         : "border-[#DCE2EC] bg-white text-slate-700 hover:bg-slate-50"
                     }`}
                   >
@@ -142,7 +142,7 @@ export function SanggahAssistant() {
               {field("dokumen", "Dokumen bukti yang sudah diunggah", `mis. ${alasan?.contohBukti ?? ""}`)}
             </div>
 
-            <div className="rounded-2xl border border-[#E5E9F0] bg-[#F8FAFC] p-5">
+            <div className="rounded-2xl border border-[#E5E9F0] bg-slate-50 p-5">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[13px] font-bold text-ink">Draf Kalimat Sanggah</p>
                 <button
@@ -153,7 +153,7 @@ export function SanggahAssistant() {
                       () => setSalin("gagal"),
                     )
                   }
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#0F172A] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-maroon-600 px-3 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700"
                 >
                   {salin === "ok" ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
                   {salin === "ok" ? "Tersalin" : "Salin Draf"}

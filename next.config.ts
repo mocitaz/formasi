@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   eslint: { ignoreDuringBuilds: process.env.SKIP_BUILD_CHECKS === "1" },
   typescript: { ignoreBuildErrors: process.env.SKIP_BUILD_CHECKS === "1" },
   poweredByHeader: false,
+  devIndicators: false, // Hindari indikator dev menutupi menu akun di layar kecil.
   images: {
     formats: ["image/webp"],
     deviceSizes: [640, 828, 1080, 1200, 1920],

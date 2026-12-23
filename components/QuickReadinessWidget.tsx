@@ -98,7 +98,7 @@ export function QuickReadinessWidget() {
     <section className="rounded-[26px] bg-[#F5F5F7] p-5 sm:p-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.85fr_1.35fr] lg:items-center">
         <div className="px-1">
-          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#DC2626]">
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-maroon-600">
             Tes Kesiapan Cepat · Tanpa Login
           </span>
           <h2 className="mt-2 text-[22px] font-semibold leading-snug tracking-[-0.03em] text-ink sm:text-[26px]">
@@ -125,7 +125,7 @@ export function QuickReadinessWidget() {
               </div>
               <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F0F0F3]">
                 <div
-                  className="h-full rounded-full bg-[#DC2626] transition-all duration-300"
+                  className="h-full rounded-full bg-maroon-600 transition-all duration-300"
                   style={{ width: `${((idx + 1) / QUICK_QUESTIONS.length) * 100}%` }}
                 />
               </div>
@@ -154,7 +154,7 @@ export function QuickReadinessWidget() {
               <p className="mt-3 text-[11.5px] font-semibold uppercase tracking-wider text-muted">
                 Proyeksi Skor Awal SKD 2026
               </p>
-              <p className="mt-1 text-[40px] font-bold leading-none tracking-[-0.04em] text-[#DC2626] tabular-nums">
+              <p className="mt-1 text-[40px] font-bold leading-none tracking-[-0.04em] text-maroon-600 tabular-nums">
                 {projected550} <span className="text-[15px] font-medium text-muted">/ 550</span>
               </p>
               <p className="mx-auto mt-2 max-w-md text-[13px] text-muted">
@@ -168,7 +168,7 @@ export function QuickReadinessWidget() {
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 <Link
                   href="/daftar?next=/tryout"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
                 >
                   Daftar Gratis &amp; Tryout Penuh <ArrowRight aria-hidden className="size-3.5" />
                 </Link>

@@ -83,8 +83,8 @@ export function ExamLobby({
       pct: Math.round((tiuCount / totalQ) * 100),
       rule: "Benar +5 · Salah 0",
       pg: jalurMeta.tiu,
-      barColor: "bg-[#DC2626]",
-      badgeClass: "bg-red-50 text-[#DC2626]",
+      barColor: "bg-maroon-600",
+      badgeClass: "bg-maroon-50 text-maroon-600",
     },
     {
       code: "TKP",
@@ -100,14 +100,14 @@ export function ExamLobby({
 
   return (
     <div
-      className="flex min-h-dvh select-none flex-col bg-[#F7F9FC] text-[#0F172A] print:hidden"
+      className="flex min-h-dvh select-none flex-col bg-[#F7F9FC] text-slate-900 print:hidden"
       style={{ WebkitTouchCallout: "none" }}
     >
       {copyBlockedNotice && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#0F172A] px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
         >
           Menyalin soal &amp; klik kanan dinonaktifkan selama ujian berlangsung.
         </div>
@@ -127,7 +127,7 @@ export function ExamLobby({
           {/* Stepper Tahap Ujian — Memberi Suasana Ruang Ujian Resmi */}
           <ol aria-label="Tahapan ujian" className="hidden items-center gap-3 text-[12px] md:flex">
             <li className="flex items-center gap-2 font-semibold text-ink">
-              <span className="inline-flex size-5 items-center justify-center rounded-full bg-[#DC2626] font-mono text-[10px] font-bold text-white">
+              <span className="inline-flex size-5 items-center justify-center rounded-full bg-maroon-600 font-mono text-[10px] font-bold text-white">
                 1
               </span>
               <span>Konfirmasi Ujian</span>
@@ -155,7 +155,7 @@ export function ExamLobby({
             >
               Dashboard
             </Link>
-            <div className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-[#F8FAFC] py-1 pl-1.5 pr-3">
+            <div className="flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50 py-1 pl-1.5 pr-3">
               <UserAvatar name={defaultUser?.name || userName || "Peserta"} avatarUrl={defaultUser?.avatarUrl} size="xs" tone="dark" />
               <span className="max-w-[130px] truncate text-[12px] font-semibold text-ink">
                 {defaultUser?.name || userName || "Peserta"}
@@ -200,7 +200,7 @@ export function ExamLobby({
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             {/* Kiri: Ikon 3D, Kode Ujian, Judul Besar & Deskripsi 1 Baris */}
             <div className="flex items-start gap-4 sm:gap-5">
-              <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-1.5 sm:size-16">
+              <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50 p-1.5 sm:size-16">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={
@@ -220,7 +220,7 @@ export function ExamLobby({
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em]">
-                  <span className="text-[#DC2626]">
+                  <span className="text-maroon-600">
                     {isSkb ? "CAT BKN · SKB 2026" : "CAT BKN · SKD 2026"}
                   </span>
                   <span aria-hidden className="text-slate-300">/</span>
@@ -269,7 +269,7 @@ export function ExamLobby({
                   {isSkb ? "Cakupan Rumpun & Topik SKB" : "Komposisi Soal & Passing Grade"}
                 </h2>
                 {!isSkb && (
-                  <span className="font-mono text-[11.5px] font-semibold text-[#DC2626] tabular-nums">
+                  <span className="font-mono text-[11.5px] font-semibold text-maroon-600 tabular-nums">
                     PG Aktif: {jalurMeta.shortPg}
                   </span>
                 )}
@@ -299,7 +299,7 @@ export function ExamLobby({
                         <div className="flex items-baseline justify-between gap-2">
                           <span
                             className={`font-mono text-[12px] font-bold uppercase tracking-[0.1em] ${
-                              st.code === "TKP" ? "text-[#DC2626]" : "text-ink"
+                              st.code === "TKP" ? "text-maroon-600" : "text-ink"
                             }`}
                           >
                             {st.code}
@@ -326,10 +326,10 @@ export function ExamLobby({
                   {skbTopics.map(([topic, count]) => (
                     <span
                       key={topic}
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-[#F8FAFC] px-3 py-2 text-[12.5px] font-medium text-ink"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-2 text-[12.5px] font-medium text-ink"
                     >
                       <span>{topic}</span>
-                      <span className="font-mono text-[11.5px] font-bold text-[#DC2626] tabular-nums">
+                      <span className="font-mono text-[11.5px] font-bold text-maroon-600 tabular-nums">
                         {count}
                       </span>
                     </span>
@@ -354,7 +354,7 @@ export function ExamLobby({
                   onClick={() => setMode("EXAM")}
                   className={`group rounded-2xl border p-4 text-left transition-all ${
                     mode === "EXAM"
-                      ? "border-[#DC2626] bg-red-50/30 ring-2 ring-[#DC2626]/12"
+                      ? "border-maroon-600 bg-maroon-50/30 ring-2 ring-maroon-600/12"
                       : "border-slate-200/85 bg-white hover:border-slate-300"
                   }`}
                 >
@@ -362,7 +362,7 @@ export function ExamLobby({
                     <span className="text-[14px] font-semibold text-ink">Simulasi Ketat</span>
                     <span
                       className={`inline-flex size-4 items-center justify-center rounded-full border ${
-                        mode === "EXAM" ? "border-[#DC2626] bg-[#DC2626]" : "border-slate-300 bg-white"
+                        mode === "EXAM" ? "border-maroon-600 bg-maroon-600" : "border-slate-300 bg-white"
                       }`}
                     >
                       {mode === "EXAM" && <span className="size-1.5 rounded-full bg-white" />}
@@ -407,7 +407,7 @@ export function ExamLobby({
               </h2>
               <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 text-[12.5px] leading-relaxed text-muted sm:grid-cols-2">
                 <li className="flex items-start gap-2.5">
-                  <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-[#DC2626]" />
+                  <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-maroon-600" />
                   <span>Timer berjalan otomatis dan mengumpulkan jawaban saat waktu habis.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -465,7 +465,7 @@ export function ExamLobby({
               <div className="px-6 py-5">
                 <div className="space-y-3.5">
                   {isSkb ? (
-                    <div className="flex items-center justify-between rounded-xl bg-[#F8FAFC] px-3.5 py-2.5 text-[12.5px]">
+                    <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5 text-[12.5px]">
                       <span className="text-muted">Skema</span>
                       <span className="font-semibold text-ink">SKB CAT · Bobot 60%</span>
                     </div>
@@ -479,7 +479,7 @@ export function ExamLobby({
                           id="cat-jalur"
                           value={jalur}
                           onChange={(e) => setJalur(e.target.value as JalurKebutuhan)}
-                          className="h-10 w-full appearance-none rounded-xl border border-slate-200 bg-[#F8FAFC] pl-3.5 pr-9 text-[13px] font-medium text-ink transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
+                          className="h-10 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-9 text-[13px] font-medium text-ink transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
                         >
                           <option value="UMUM">Umum (65 · 80 · 166)</option>
                           <option value="CUMLAUDE">Cumlaude (Total 311 · TIU 85)</option>
@@ -504,7 +504,7 @@ export function ExamLobby({
                         id="cat-instansi"
                         value={instansiSlug}
                         onChange={(e) => setInstansiSlug(e.target.value)}
-                        className="h-10 w-full appearance-none rounded-xl border border-slate-200 bg-[#F8FAFC] pl-3.5 pr-9 text-[13px] font-medium text-ink transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
+                        className="h-10 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-9 text-[13px] font-medium text-ink transition-colors focus:border-ink/40 focus:bg-white focus:outline-none"
                       >
                         <option value="">Umum / Nasional</option>
                         {instansiOptions.map((i) => (
@@ -526,7 +526,7 @@ export function ExamLobby({
                         type="checkbox"
                         checked={netraExtra}
                         onChange={(e) => setNetraExtra(e.target.checked)}
-                        className="mt-0.5 size-4 shrink-0 accent-[#DC2626]"
+                        className="mt-0.5 size-4 shrink-0 accent-maroon-600"
                       />
                       <span>
                         Aksesibilitas disabilitas netra (<strong className="font-semibold text-ink">{extendedDurationMinutes(pkg.durationMinutes)} mnt</strong>)
@@ -538,7 +538,7 @@ export function ExamLobby({
                 {/* Ringkasan 1 Baris */}
                 <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-[12px]">
                   <span className="text-muted">Mode aktif</span>
-                  <span className={`font-semibold ${mode === "EXAM" ? "text-[#DC2626]" : "text-emerald-600"}`}>
+                  <span className={`font-semibold ${mode === "EXAM" ? "text-maroon-600" : "text-emerald-600"}`}>
                     {mode === "EXAM" ? "Simulasi Ketat" : "Belajar Santai"}
                   </span>
                 </div>
@@ -555,7 +555,7 @@ export function ExamLobby({
                   type="button"
                   onClick={requestStart}
                   disabled={starting}
-                  className="mt-4 hidden h-12 w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 text-[14px] lg:inline-flex font-semibold text-white shadow-[0_14px_28px_-12px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] active:scale-[0.99] disabled:opacity-60"
+                  className="mt-4 hidden h-12 w-full items-center justify-center gap-2 rounded-full bg-maroon-600 px-6 text-[14px] lg:inline-flex font-semibold text-white shadow-[0_14px_28px_-12px_rgba(166,51,60,0.65)] transition-all hover:bg-maroon-700 active:scale-[0.99] disabled:opacity-60"
                 >
                   <Play aria-hidden className="size-4 fill-current" />
                   <span>{starting ? "Menyiapkan soal…" : startLabel}</span>
@@ -564,7 +564,7 @@ export function ExamLobby({
                   {activeSession ? "Waktu mengikuti jam mulai di server." : "Ada konfirmasi dulu sebelum waktu berjalan."}
                 </p>
                 {startError && (
-                  <p role="alert" className="mt-2.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-center text-[12.5px] text-[#B91C1C]">
+                  <p role="alert" className="mt-2.5 rounded-xl border border-maroon-200 bg-maroon-50 px-3 py-2 text-center text-[12.5px] text-maroon-700">
                     {startError}
                   </p>
                 )}
@@ -578,7 +578,7 @@ export function ExamLobby({
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
         <div className="mx-auto max-w-[560px]">
           {startError && !confirming && (
-            <p role="alert" className="mb-2 text-center text-[12.5px] text-[#B91C1C]">{startError}</p>
+            <p role="alert" className="mb-2 text-center text-[12.5px] text-maroon-700">{startError}</p>
           )}
           <p className="mb-2 text-center text-[11.5px] text-muted tabular-nums">
             {activeSession
@@ -589,7 +589,7 @@ export function ExamLobby({
             type="button"
             onClick={requestStart}
             disabled={starting}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-60"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-maroon-600 px-6 text-[14px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:opacity-60"
           >
             <Play aria-hidden className="size-4 fill-current" />
             <span>{starting ? "Menyiapkan soal…" : startLabel}</span>

@@ -126,14 +126,14 @@ export function ExamResults({
 
   return (
     <div
-      className="flex min-h-dvh select-none flex-col bg-[#F7F9FC] text-[#0F172A] print:hidden"
+      className="flex min-h-dvh select-none flex-col bg-[#F7F9FC] text-slate-900 print:hidden"
       style={{ WebkitTouchCallout: "none" }}
     >
       {copyBlockedNotice && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#0F172A] px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
         >
           Menyalin soal &amp; klik kanan dinonaktifkan selama ujian berlangsung.
         </div>
@@ -162,7 +162,7 @@ export function ExamResults({
             </li>
             <span aria-hidden className="h-px w-6 bg-slate-200" />
             <li className="flex items-center gap-2 font-semibold text-ink">
-              <span className="inline-flex size-5 items-center justify-center rounded-full bg-[#DC2626] font-mono text-[10px] font-bold text-white">
+              <span className="inline-flex size-5 items-center justify-center rounded-full bg-maroon-600 font-mono text-[10px] font-bold text-white">
                 3
               </span>
               <span>Rapor &amp; Pembahasan</span>
@@ -178,7 +178,7 @@ export function ExamResults({
             </Link>
             <Link
               href="/dashboard?tab=riwayat"
-              className="inline-flex h-8 items-center rounded-full bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+              className="inline-flex h-8 items-center rounded-full bg-maroon-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700"
             >
               Dashboard
             </Link>
@@ -195,7 +195,7 @@ export function ExamResults({
               className="flex flex-col justify-between p-6 sm:p-8"
               style={{
                 background:
-                  "radial-gradient(60% 95% at 96% 8%, rgba(219, 234, 254, 0.52) 0%, transparent 68%), radial-gradient(45% 85% at 4% 100%, rgba(254, 226, 226, 0.28) 0%, transparent 65%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
+                  "radial-gradient(60% 95% at 96% 8%, rgba(248,229,229, 0.52) 0%, transparent 68%), radial-gradient(45% 85% at 4% 100%, rgba(254, 226, 226, 0.28) 0%, transparent 65%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
               }}
             >
               <div>
@@ -208,7 +208,7 @@ export function ExamResults({
                     <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em]">
                       <span
                         className={`inline-flex items-center gap-1 ${
-                          isSkb || attempt.passedPg ? "text-emerald-600" : "text-[#DC2626]"
+                          isSkb || attempt.passedPg ? "text-emerald-600" : "text-maroon-600"
                         }`}
                       >
                         {isSkb || attempt.passedPg ? (
@@ -286,7 +286,7 @@ export function ExamResults({
                             </span>
                             <span
                               className={`font-mono text-[10.5px] font-semibold tabular-nums ${
-                                s.passed ? "text-emerald-600" : "text-[#DC2626]"
+                                s.passed ? "text-emerald-600" : "text-maroon-600"
                               }`}
                             >
                               {isFullSkd ? (diff >= 0 ? `+${diff} PG` : `${diff} PG`) : s.pgLabel}
@@ -298,7 +298,7 @@ export function ExamResults({
                           </p>
                           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                             <div
-                              className={`h-full rounded-full ${s.passed ? "bg-emerald-500" : "bg-[#DC2626]"}`}
+                              className={`h-full rounded-full ${s.passed ? "bg-emerald-500" : "bg-maroon-600"}`}
                               style={{ width: `${Math.max(4, pct)}%` }}
                             />
                           </div>
@@ -313,7 +313,7 @@ export function ExamResults({
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <Link
                   href={`/dashboard/riwayat/${attempt.id}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
                 >
                   <Award aria-hidden className="size-4" />
                   <span>Rapor &amp; Sertifikat</span>
@@ -327,10 +327,10 @@ export function ExamResults({
                   <span>Unduh PNG</span>
                 </button>
                 <Link
-                  href="/dashboard?tab=buku-salah"
+                  href="/dashboard?tab=tryout&section=buku-salah"
                   className="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50"
                 >
-                  <BookmarkCheck aria-hidden className="size-3.5 text-[#DC2626]" />
+                  <BookmarkCheck aria-hidden className="size-3.5 text-maroon-600" />
                   <span>Buku Salah</span>
                 </Link>
               </div>
@@ -346,7 +346,7 @@ export function ExamResults({
                     cy="64"
                     r={ringRadius}
                     fill="none"
-                    stroke={isSkb || attempt.passedPg ? "#10B981" : "#DC2626"}
+                    stroke={isSkb || attempt.passedPg ? "#10B981" : "#a6333c"}
                     strokeWidth="9"
                     strokeLinecap="round"
                     strokeDasharray={ringCircumference}
@@ -386,7 +386,7 @@ export function ExamResults({
               onClick={() => setResultTab("diagnosis")}
               className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-all ${
                 resultTab === "diagnosis"
-                  ? "bg-[#0F172A] text-white shadow-xs"
+                  ? "bg-slate-900 text-white shadow-xs"
                   : "text-muted hover:text-ink"
               }`}
             >
@@ -398,7 +398,7 @@ export function ExamResults({
               onClick={() => setResultTab("review")}
               className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-all ${
                 resultTab === "review"
-                  ? "bg-[#0F172A] text-white shadow-xs"
+                  ? "bg-slate-900 text-white shadow-xs"
                   : "text-muted hover:text-ink"
               }`}
             >
@@ -417,7 +417,7 @@ export function ExamResults({
               onClick={() => setResultTab("ranking")}
               className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-all ${
                 resultTab === "ranking"
-                  ? "bg-[#0F172A] text-white shadow-xs"
+                  ? "bg-slate-900 text-white shadow-xs"
                   : "text-muted hover:text-ink"
               }`}
             >
@@ -469,7 +469,7 @@ export function ExamResults({
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5">
               <div>
                 <h2 className="flex items-center gap-2 text-[15.5px] font-semibold tracking-[-0.02em] text-ink">
-                  <Trophy aria-hidden className="size-4 text-[#DC2626]" />
+                  <Trophy aria-hidden className="size-4 text-maroon-600" />
                   <span>Peringkat Simulasi</span>
                 </h2>
                 <p className="mt-0.5 text-[12px] text-muted">
@@ -482,12 +482,12 @@ export function ExamResults({
                   {!attempt.isFirstAttempt && " Hasil kamu tersimpan di riwayat dan tidak masuk peringkat."}
                 </p>
               </div>
-              <div className="inline-flex rounded-full border border-slate-200/80 bg-[#F8FAFC] p-1 text-[12px] font-semibold">
+              <div className="inline-flex rounded-full border border-slate-200/80 bg-slate-50 p-1 text-[12px] font-semibold">
                 <button
                   type="button"
                   onClick={() => setRankScope("NATIONAL")}
                   className={`rounded-full px-3.5 py-1 transition-colors ${
-                    rankScope === "NATIONAL" ? "bg-[#0F172A] text-white" : "text-muted hover:text-ink"
+                    rankScope === "NATIONAL" ? "bg-slate-900 text-white" : "text-muted hover:text-ink"
                   }`}
                 >
                   Nasional
@@ -497,7 +497,7 @@ export function ExamResults({
                   disabled={!attempt.instansiSlug}
                   onClick={() => setRankScope("INSTANSI")}
                   className={`rounded-full px-3.5 py-1 transition-colors disabled:opacity-40 ${
-                    rankScope === "INSTANSI" ? "bg-[#0F172A] text-white" : "text-muted hover:text-ink"
+                    rankScope === "INSTANSI" ? "bg-slate-900 text-white" : "text-muted hover:text-ink"
                   }`}
                 >
                   Instansi {attempt.instansiNama ? `(${attempt.instansiNama.slice(0, 16)})` : ""}
@@ -507,7 +507,7 @@ export function ExamResults({
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[13px]">
-                <thead className="border-b border-slate-100 bg-[#F8FAFC] font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
+                <thead className="border-b border-slate-100 bg-slate-50 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
                   <tr>
                     <th className="py-3 pl-6 pr-3">Rank</th>
                     <th className="py-3 pr-3">Peserta</th>
@@ -527,9 +527,9 @@ export function ExamResults({
                   {shownLeaderboard.map((row) => {
                     const isMe = row.id === attempt.id;
                     return (
-                      <tr key={row.id} className={isMe ? "bg-red-50/45 font-semibold" : "hover:bg-slate-50/70"}>
+                      <tr key={row.id} className={isMe ? "bg-maroon-50/45 font-semibold" : "hover:bg-slate-50/70"}>
                         <td className="py-3.5 pl-6 pr-3 font-mono text-[12.5px] font-bold tabular-nums">
-                          <span className={row.rank === 1 ? "text-[#DC2626]" : row.rank <= 3 ? "text-ink" : "text-muted"}>
+                          <span className={row.rank === 1 ? "text-maroon-600" : row.rank <= 3 ? "text-ink" : "text-muted"}>
                             {String(row.rank).padStart(2, "0")}
                           </span>
                         </td>
@@ -545,7 +545,7 @@ export function ExamResults({
                               <div className="flex items-center gap-1.5">
                                 <span className="text-ink">{row.userName}</span>
                                 {isMe && (
-                                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#DC2626]">
+                                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-maroon-600">
                                     · Kamu
                                   </span>
                                 )}
@@ -559,7 +559,7 @@ export function ExamResults({
                         <td className="py-3.5 pr-3">
                           <span
                             className={`font-mono text-[11px] font-semibold uppercase tracking-[0.06em] ${
-                              row.passedPg ? "text-emerald-600" : "text-[#DC2626]"
+                              row.passedPg ? "text-emerald-600" : "text-maroon-600"
                             }`}
                           >
                             {isSkb ? "Selesai" : row.passedPg ? "Lolos PG" : "Belum PG"}
@@ -658,7 +658,7 @@ export function ExamResults({
                 type="button"
                 disabled={reportBusy || reportReason.trim().length < 5}
                 onClick={() => void submitReportQuestion()}
-                className="h-9 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white hover:bg-[#B91C1C] disabled:opacity-45"
+                className="h-9 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-45"
               >
                 {reportBusy ? "Mengirim…" : "Kirim Laporan"}
               </button>

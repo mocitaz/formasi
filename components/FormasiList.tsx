@@ -28,7 +28,7 @@ export function FormasiList({ list, limit = 40, moreHref, highlight, wildcardHit
           <Link
             href={moreHref}
             prefetch={false}
-            className="group flex h-12 items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-[#DC2626] transition-colors hover:bg-[#FAFAFB]"
+            className="group flex h-12 items-center justify-center gap-1.5 border-t border-[#F0F0F3] text-[13px] font-medium text-maroon-600 transition-colors hover:bg-[#FAFAFB]"
           >
             Lihat semua {num(list.length)} formasi
             <ChevronRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -85,7 +85,7 @@ export function BreakdownTable({
         <tbody className="divide-y divide-line/60">
           {rows.map((r) => (
             <tr key={r.key} className="transition-colors hover:bg-white/60">
-              <td className="w-full max-w-0 truncate py-2.5 pr-3 text-ink [&_a]:transition-colors [&_a]:hover:text-[#B91C1C]">{r.label}</td>
+              <td className="w-full max-w-0 truncate py-2.5 pr-3 text-ink [&_a]:transition-colors [&_a]:hover:text-maroon-700">{r.label}</td>
               <td className="num py-2.5 pl-3 text-right text-xs text-muted">{num(r.formasi)}</td>
               <td className="num py-2.5 pl-3 text-right font-semibold text-ink">{num(r.kuota)}</td>
             </tr>

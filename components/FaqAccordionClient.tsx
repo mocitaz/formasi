@@ -45,7 +45,7 @@ export function FaqAccordionClient({ items }: { items: FaqItem[] }) {
                   onClick={() => setCat(c)}
                   className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-semibold transition-all ${
                     active
-                      ? "bg-[#0F172A] text-white shadow-2xs"
+                      ? "bg-maroon-600 text-white shadow-2xs"
                       : "bg-white text-slate-600 ring-1 ring-slate-200/80 hover:text-ink"
                   }`}
                 >
@@ -113,7 +113,7 @@ export function FaqAccordionClient({ items }: { items: FaqItem[] }) {
                   <ChevronDown
                     aria-hidden
                     className={`mt-1 size-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#DC2626]" : ""
+                      isOpen ? "rotate-180 text-maroon-600" : ""
                     }`}
                   />
                 </button>
@@ -133,7 +133,7 @@ export function FaqAccordionClient({ items }: { items: FaqItem[] }) {
       {/* Light Bottom Strip menuju Panduan & Tryout */}
       <div className="flex flex-col items-start justify-between gap-4 rounded-[22px] bg-[#F5F5F7] p-5 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#DC2626] shadow-2xs ring-1 ring-slate-200/80">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-maroon-600 shadow-2xs ring-1 ring-slate-200/80">
             <BookOpen aria-hidden className="size-5" />
           </span>
           <div>
@@ -152,7 +152,7 @@ export function FaqAccordionClient({ items }: { items: FaqItem[] }) {
           </Link>
           <Link
             href="/tryout"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
           >
             Mulai Tryout Gratis
           </Link>

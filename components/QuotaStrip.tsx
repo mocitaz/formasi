@@ -11,7 +11,7 @@ export function QuotaStrip({ quota }: { quota: PackageQuota }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-slate-200/85 bg-white px-3.5 py-2.5 text-[12.5px] text-slate-600">
       <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
-        <Ticket aria-hidden className="size-4 text-[#DC2626]" /> Jatah paket premium
+        <Ticket aria-hidden className="size-4 text-maroon-600" /> Jatah paket premium
       </span>
       {items.map((x) => (
         <span

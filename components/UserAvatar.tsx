@@ -61,7 +61,7 @@ export function UserAvatar({
   return (
     <span
       aria-label={name}
-      className={`group/av relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F4F5F7] ring-1 ring-black/[0.06] select-none ${SIZE_MAP[size]} ${className}`}
+      className={`group/av relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 ring-1 ring-black/[0.06] select-none ${SIZE_MAP[size]} ${className}`}
     >
       {showCustom ? (
         // eslint-disable-next-line @next/next/no-img-element

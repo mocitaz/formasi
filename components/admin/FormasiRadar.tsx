@@ -106,7 +106,7 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-[12.5px] text-[#64748B]">
+        <div className="flex items-center gap-2 text-[12.5px] text-slate-500">
           <span className="size-2 rounded-full bg-emerald-500" />
           <span>
             Dataset BKN aktif · {num(data.summary.totalLokasi)} lokasi penempatan · {num(data.summary.edaranCount)} surat edaran resmi
@@ -158,8 +158,8 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
           <div className="space-y-3 border-b border-black/[0.05] p-5 sm:px-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-[15px] font-semibold text-[#0F172A]">Direktori Instansi &amp; Surat Edaran</h2>
-                <p className="text-[12px] text-[#64748B]">Pantau jumlah formasi, kuota, dan kelengkapan edaran per kementerian/badan</p>
+                <h2 className="text-[15px] font-semibold text-slate-900">Direktori Instansi &amp; Surat Edaran</h2>
+                <p className="text-[12px] text-slate-500">Pantau jumlah formasi, kuota, dan kelengkapan edaran per kementerian/badan</p>
               </div>
               <Segmented
                 label="Filter edaran"
@@ -187,7 +187,7 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
               {filteredInstansi.map((inst) => (
                 <li
                   key={inst.slug}
-                  className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                  className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <InstansiLogo
@@ -201,19 +201,19 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
                         href={`/instansi/${inst.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1 truncate text-[13px] font-semibold text-[#0F172A] hover:text-[#DC2626]"
+                        className="flex items-center gap-1 truncate text-[13px] font-semibold text-slate-900 hover:text-maroon-600"
                       >
                         <span className="truncate">{inst.nama}</span>
-                        <ArrowUpRight className="size-3 shrink-0 text-[#94A3B8]" />
+                        <ArrowUpRight className="size-3 shrink-0 text-slate-400" />
                       </a>
-                      <p className="mt-0.5 text-[11.5px] text-[#64748B] tabular-nums">
+                      <p className="mt-0.5 text-[11.5px] text-slate-500 tabular-nums">
                         {num(inst.formasiCount)} formasi · {num(inst.kuotaTotal)} kuota
                       </p>
                     </div>
                   </div>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                      inst.hasEdaran ? "bg-emerald-50 text-emerald-700" : "bg-[#F4F5F7] text-[#64748B]"
+                      inst.hasEdaran ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
                     }`}
                   >
                     {inst.hasEdaran && <FileCheck2 className="size-3" />}
@@ -232,23 +232,23 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
           ) : (
             <ul className="divide-y divide-black/[0.05]">
               {data.recentChanges.map((f) => (
-                <li key={f.id} className="flex items-start justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#F8F9FA] sm:px-6">
+                <li key={f.id} className="flex items-start justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6">
                   <div className="min-w-0 flex-1">
                     <a
                       href={`/formasi/${f.id}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="line-clamp-1 text-[13px] font-semibold text-[#0F172A] hover:text-[#DC2626]"
+                      className="line-clamp-1 text-[13px] font-semibold text-slate-900 hover:text-maroon-600"
                     >
                       {f.jabatan}
                     </a>
-                    <p className="mt-0.5 truncate text-[12px] text-[#64748B]">{f.instansiNama}</p>
+                    <p className="mt-0.5 truncate text-[12px] text-slate-500">{f.instansiNama}</p>
                   </div>
                   <div className="shrink-0 text-right tabular-nums">
-                    <span className="inline-block rounded-md bg-[#F4F5F7] px-2 py-0.5 text-[11.5px] font-semibold text-[#0F172A]">
+                    <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11.5px] font-semibold text-slate-900">
                       {num(f.kuota)} kursi
                     </span>
-                    <p className="mt-1 text-[11px] text-[#94A3B8]" suppressHydrationWarning>
+                    <p className="mt-1 text-[11px] text-slate-400" suppressHydrationWarning>
                       {relatif(f.lastChanged)}
                     </p>
                   </div>

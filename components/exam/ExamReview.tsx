@@ -43,7 +43,7 @@ export function ExamReview({
               onClick={() => setReviewFilter(f)}
               className={`h-8 rounded-full border px-3.5 text-[12px] font-semibold transition-colors ${
                 reviewFilter === f
-                  ? "border-[#0F172A] bg-[#0F172A] text-white"
+                  ? "border-slate-900 bg-slate-900 text-white"
                   : "border-slate-200/85 bg-white text-muted hover:border-slate-300 hover:text-ink"
               }`}
             >
@@ -69,7 +69,7 @@ export function ExamReview({
               <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
                 <span className="font-mono font-bold text-ink tabular-nums">Soal #{i + 1}</span>
                 <span aria-hidden className="text-slate-300">·</span>
-                <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#DC2626]">
+                <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.08em] text-maroon-600">
                   {q.category}
                 </span>
                 <span aria-hidden className="text-slate-300">·</span>
@@ -106,7 +106,7 @@ export function ExamReview({
                   type="button"
                   onClick={() => onReport(q.id)}
                   title="Laporkan kendala soal"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-[11.5px] font-medium text-muted transition-colors hover:border-red-200 hover:text-[#DC2626]"
+                  className="inline-flex h-8 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-[11.5px] font-medium text-muted transition-colors hover:border-maroon-200 hover:text-maroon-600"
                 >
                   <HelpCircle className="size-3.5" />
                   <span className="hidden sm:inline">Laporkan</span>
@@ -130,8 +130,8 @@ export function ExamReview({
                         isBest
                           ? "border-emerald-300/90 bg-emerald-50/50"
                           : isUserPick
-                            ? "border-red-200 bg-red-50/50"
-                            : "border-slate-100 bg-[#F8FAFC]"
+                            ? "border-maroon-200 bg-maroon-50/50"
+                            : "border-slate-100 bg-slate-50"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -141,7 +141,7 @@ export function ExamReview({
                               isBest
                                 ? "bg-emerald-600 text-white"
                                 : isUserPick
-                                  ? "bg-[#DC2626] text-white"
+                                  ? "bg-maroon-600 text-white"
                                   : "bg-white text-slate-600 ring-1 ring-slate-200"
                             }`}
                           >
@@ -151,7 +151,7 @@ export function ExamReview({
                         </div>
                         <span
                           className={`shrink-0 font-mono text-[11.5px] font-bold tabular-nums ${
-                            isBest ? "text-emerald-700" : isUserPick ? "text-[#DC2626]" : "text-muted"
+                            isBest ? "text-emerald-700" : isUserPick ? "text-maroon-600" : "text-muted"
                           }`}
                         >
                           +{opt.score}{isUserPick ? " · Pilihanmu" : ""}
@@ -163,7 +163,7 @@ export function ExamReview({
                 })}
               </ul>
 
-              <div className="mt-4 rounded-2xl border border-slate-200/75 bg-[#F8FAFC] p-4 text-[13px]">
+              <div className="mt-4 rounded-2xl border border-slate-200/75 bg-slate-50 p-4 text-[13px]">
                 <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
                   Pembahasan
                 </p>

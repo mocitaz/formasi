@@ -310,7 +310,7 @@ function renderOgImageResponse({ eyebrow, title, subtitle, stat, badge, meta }: 
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                background: "#DC2626",
+                background: "#A6333C",
                 color: "#FFFFFF",
                 fontSize: 17,
                 fontWeight: 700,

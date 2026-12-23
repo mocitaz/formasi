@@ -17,7 +17,7 @@ const MAIN_LINKS = [
 export function Footer() {
   return (
     <footer className="relative mt-16 overflow-hidden border-t border-slate-200/70 bg-[#F4F8FF]">
-      {/* Latar gradien biru langit penuh sampai bawah tanpa terpotong */}
+      {/* Latar gradien penuh sampai bawah tanpa terpotong */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -48,7 +48,7 @@ export function Footer() {
                 aria-label="Instagram @dariportalcpns"
                 className="inline-flex h-9 items-center gap-2 rounded-full border border-slate-300/80 bg-white/80 px-4 text-[12.5px] font-medium text-ink backdrop-blur-sm transition-all hover:border-ink hover:bg-white"
               >
-                <svg className="size-3.5 text-[#DC2626]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <svg className="size-3.5 text-maroon-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -93,7 +93,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bar Bawah Legal (Menyatu dengan Latar Biru Penuh) */}
+      {/* Bar Bawah Legal */}
       <div className="relative z-10 pb-8">
         <div className="container-page">
           <div className="flex flex-col gap-3 border-t border-slate-300/60 pt-6 text-[12px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">

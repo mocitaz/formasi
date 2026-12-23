@@ -59,7 +59,7 @@ export function QuestionHistory({ id, onUse, onClose }: { id: string; onUse: (q:
                 </div>
               </div>
               {open === r.id && (
-                <div className="mt-3 rounded-2xl bg-[#F8FAFC] p-4">
+                <div className="mt-3 rounded-2xl bg-slate-50 p-4">
                   <QuestionPreview q={r.snapshot} answers />
                 </div>
               )}

@@ -388,7 +388,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         title={
           q ? (
             <>
-              Hasil <span className="text-[#DC2626]">&ldquo;{q}&rdquo;</span>
+              Hasil <span className="text-maroon-600">&ldquo;{q}&rdquo;</span>
             </>
           ) : (
             "Cari Formasi 2026."
@@ -414,7 +414,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             </>,
           ],
         }}
-        card2={{ icon: <SlidersHorizontal aria-hidden className="size-4" />, iconClass: "bg-ink", title: "Prodi 1-to-1", tag: "Anti-TMS", tagClass: "text-[#DC2626]" }}
+        card2={{ icon: <SlidersHorizontal aria-hidden className="size-4" />, iconClass: "bg-ink", title: "Prodi 1-to-1", tag: "Anti-TMS", tagClass: "text-maroon-600" }}
         mobileStats={
           <>
             <span className="font-semibold text-ink tabular-nums">{num(summary?.total ?? totalRows)}</span> formasi ·{" "}
@@ -494,7 +494,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
               onClick={() => setSheet(true)}
               disabled={!result}
               aria-haspopup="dialog"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-ink px-3 text-[13px] font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-50"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-maroon-600 px-3 text-[13px] font-medium text-white transition-colors hover:bg-maroon-700 disabled:opacity-50"
             >
               <SlidersHorizontal aria-hidden className="size-3.5" />
               <span>
@@ -600,7 +600,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                           ? toggleBebas(c.key.slice(6) as ExcludeSyaratKey)
                           : handleClear(c.key)
                     }
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-red-50 px-2.5 text-[12px] font-medium text-[#B91C1C] transition-colors hover:bg-red-100"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-maroon-50 px-2.5 text-[12px] font-medium text-maroon-700 transition-colors hover:bg-maroon-100"
                     aria-label={`Hapus filter ${c.label}`}
                   >
                     {c.instansi && (
@@ -645,12 +645,12 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           )}
 
           {err && (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-200 bg-red-50/70 px-4 py-3.5 text-[13px] text-[#991B1B]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-maroon-200 bg-maroon-50/70 px-4 py-3.5 text-[13px] text-maroon-800">
               <span>Gagal memuat indeks formasi: {err}</span>
               <button
                 type="button"
                 onClick={() => setRetryKey((k) => k + 1)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#DC2626] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-maroon-600 px-3 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700"
               >
                 <RotateCcw aria-hidden className="size-3.5" /> Coba lagi
               </button>
@@ -706,7 +706,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                       setLimit(PAGE);
                     }}
                     className={`rounded-lg px-3 py-1.5 transition-all ${
-                      showingWildTab ? "bg-white font-semibold text-[#DC2626] shadow-2xs" : "text-muted hover:text-ink"
+                      showingWildTab ? "bg-white font-semibold text-maroon-600 shadow-2xs" : "text-muted hover:text-ink"
                     }`}
                   >
                     Terbuka Semua {result.wildJenjang.map(jenjangLabel).join("/")}{" "}
@@ -784,9 +784,9 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                                 ? toggleBebas(s.key.slice(6) as ExcludeSyaratKey)
                                 : handleClear(s.key)
                           }
-                          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#FAFAFB] px-3.5 text-[12.5px] font-medium text-ink transition-colors hover:border-[#DC2626]/40 hover:bg-red-50/40 hover:text-[#B91C1C]"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E5E5EA] bg-[#FAFAFB] px-3.5 text-[12.5px] font-medium text-ink transition-colors hover:border-maroon-600/40 hover:bg-maroon-50/40 hover:text-maroon-700"
                         >
-                          <X aria-hidden className="size-3.5 text-[#DC2626]" />
+                          <X aria-hidden className="size-3.5 text-maroon-600" />
                           <span>Lepas {s.label}</span>
                           <span className="rounded-md bg-white px-1.5 py-0.5 text-[11px] font-semibold text-muted tabular-nums ring-1 ring-slate-200/80">
                             {num(s.count)} formasi
@@ -801,7 +801,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                         <button
                           type="button"
                           onClick={resetAllFilters}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
                         >
                           <RotateCcw aria-hidden className="size-3.5" /> Reset semua filter
                         </button>
@@ -836,7 +836,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             </div>
             <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3 md:pt-3">{facetPanel}</div>
             <div className="border-t border-[#E5E5EA] bg-white/95 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
-              <button type="button" onClick={() => setSheet(false)} className="h-11 w-full rounded-2xl bg-[#DC2626] text-[14px] font-semibold text-white transition-colors hover:bg-[#B91C1C]">
+              <button type="button" onClick={() => setSheet(false)} className="h-11 w-full rounded-2xl bg-maroon-600 text-[14px] font-semibold text-white transition-colors hover:bg-maroon-700">
                 Lihat {result ? num(result.total) : ""} formasi
               </button>
             </div>
@@ -880,7 +880,7 @@ function FacetPanel({
       <div className={`items-center justify-end px-2 pb-1 pt-1 md:justify-between ${hasFilters ? "flex" : "hidden md:flex"}`}>
         <span className="hidden text-[15px] font-semibold tracking-[-0.02em] text-ink md:inline">Filter</span>
         {hasFilters && (
-          <button type="button" onClick={onReset} className="text-[12px] font-medium text-[#DC2626] hover:underline">
+          <button type="button" onClick={onReset} className="text-[12px] font-medium text-maroon-600 hover:underline">
             Reset semua
           </button>
         )}
@@ -939,7 +939,7 @@ function FacetPanel({
                 aria-pressed={on}
                 onClick={() => onToggleBebas(opt.key)}
                 className={`flex h-8 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-[12.5px] transition-colors ${
-                  on ? "bg-[#DC2626] font-semibold text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EDEDF0]"
+                  on ? "bg-maroon-600 font-semibold text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EDEDF0]"
                 }`}
               >
                 <span className="flex items-center gap-2 truncate">
@@ -963,7 +963,7 @@ function FacetPanel({
                 aria-pressed={on}
                 onClick={() => onPick("gaji", g.value)}
                 className={`h-8 rounded-lg text-[12px] font-medium transition-all duration-200 ${
-                  on ? "bg-ink text-white shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]" : "bg-[#F5F5F7] text-ink hover:bg-[#EDEDF0]"
+                  on ? "bg-maroon-600 text-white shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]" : "bg-[#F5F5F7] text-ink hover:bg-[#EDEDF0]"
                 }`}
               >
                 {g.label}
@@ -990,9 +990,9 @@ function FacetPanel({
             value={usia}
             onChange={(e) => setUsia(e.target.value.replace(/\D/g, "").slice(0, 2))}
             placeholder="mis. 30"
-            className="h-9 min-w-0 flex-1 rounded-lg bg-[#F5F5F7] px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30"
+            className="h-9 min-w-0 flex-1 rounded-lg bg-[#F5F5F7] px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/30"
           />
-          <button type="submit" className="h-9 rounded-lg bg-ink px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-ink/85">
+          <button type="submit" className="h-9 rounded-lg bg-maroon-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700">
             Terapkan
           </button>
         </div>
@@ -1006,7 +1006,7 @@ function FacetPanel({
                 aria-pressed={on}
                 onClick={() => onUsia(on ? null : u)}
                 className={`h-7 rounded-md px-2 text-[11.5px] font-medium tabular-nums transition-colors ${
-                  on ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
+                  on ? "bg-maroon-600 text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
                 }`}
               >
                 {u} th
@@ -1017,7 +1017,7 @@ function FacetPanel({
             <button
               type="button"
               onClick={() => onUsia(null)}
-              className="ml-auto h-7 rounded-md px-2 text-[11.5px] font-medium text-[#DC2626] hover:bg-red-50"
+              className="ml-auto h-7 rounded-md px-2 text-[11.5px] font-medium text-maroon-600 hover:bg-maroon-50"
             >
               Hapus
             </button>
@@ -1042,9 +1042,9 @@ function FacetPanel({
             value={ipk}
             onChange={(e) => setIpk(e.target.value.replace(/[^0-9.,]/g, "").slice(0, 4))}
             placeholder="mis. 3,15"
-            className="h-9 min-w-0 flex-1 rounded-lg bg-[#F5F5F7] px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30"
+            className="h-9 min-w-0 flex-1 rounded-lg bg-[#F5F5F7] px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/30"
           />
-          <button type="submit" className="h-9 rounded-lg bg-ink px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-ink/85">
+          <button type="submit" className="h-9 rounded-lg bg-maroon-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700">
             Terapkan
           </button>
         </div>
@@ -1058,7 +1058,7 @@ function FacetPanel({
                 aria-pressed={on}
                 onClick={() => onIpk(on ? null : v)}
                 className={`h-7 rounded-md px-2 text-[11.5px] font-medium tabular-nums transition-colors ${
-                  on ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
+                  on ? "bg-maroon-600 text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
                 }`}
               >
                 {formatIpk(Number(v))}
@@ -1069,7 +1069,7 @@ function FacetPanel({
             <button
               type="button"
               onClick={() => onIpk(null)}
-              className="ml-auto h-7 rounded-md px-2 text-[11.5px] font-medium text-[#DC2626] hover:bg-red-50"
+              className="ml-auto h-7 rounded-md px-2 text-[11.5px] font-medium text-maroon-600 hover:bg-maroon-50"
             >
               Hapus
             </button>
@@ -1150,7 +1150,7 @@ function FacetGroup({
                   onClick={() => onPick(o.value)}
                   title={fmt ? fmt(o.label) : o.label}
                   className={`group relative flex h-8 w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-lg px-2 text-left text-[13px] transition-colors duration-150 ${
-                    on ? "bg-[#DC2626] font-semibold text-white" : "text-ink hover:bg-[#F5F5F7]"
+                    on ? "bg-maroon-600 font-semibold text-white" : "text-ink hover:bg-[#F5F5F7]"
                   }`}
                 >
                   {!on && (

@@ -19,7 +19,11 @@ const PAGE_SIZE = 5;
 
 type CatFilter = "ALL" | "TWK" | "TIU" | "TKP" | "SKB";
 
-export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: string }) {
+export function MistakeNotebook({ storageScope = "guest", onCount, onCatalog }: {
+  storageScope?: string;
+  onCount?: (count: number) => void;
+  onCatalog?: () => void;
+}) {
   const storageKey = `${MISTAKE_KEY_PREFIX}:${storageScope}`;
   const [items, setItems] = useState<MistakeItem[]>([]);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
@@ -30,16 +34,20 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
   useEffect(() => {
     try {
       const raw = localStorage.getItem(storageKey);
-      if (raw) setItems(JSON.parse(raw));
-      else setItems([]);
+      const stored = raw ? JSON.parse(raw) : [];
+      const list = Array.isArray(stored) ? stored : [];
+      setItems(list);
+      onCount?.(list.length);
     } catch {
-      /* abaikan */
+      setItems([]);
+      onCount?.(0);
     }
-  }, [storageKey]);
+  }, [storageKey, onCount]);
 
   const removeOne = (id: string) => {
     const next = items.filter((m) => m.question.id !== id);
     setItems(next);
+    onCount?.(next.length);
     setRevealed((prev) => {
       if (!prev.has(id)) return prev;
       const copy = new Set(prev);
@@ -69,7 +77,7 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
       if (
         q &&
         !m.question.stem.toLowerCase().includes(q) &&
-        !m.question.subTopic.toLowerCase().includes(q) &&
+        !(m.question.subTopic ?? "").toLowerCase().includes(q) &&
         !m.question.category.toLowerCase().includes(q)
       ) {
         return false;
@@ -84,67 +92,19 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
 
   return (
     <div className="space-y-4">
-      {/* 1 Flat Hairline Category Filter Strip (Scrollable di HP, 5 kolom di desktop) */}
-      <div className="overflow-hidden rounded-[20px] border border-slate-200/85 bg-white">
-        <div className="grid grid-cols-2 divide-x divide-y divide-slate-100 sm:grid-cols-5 sm:divide-y-0">
-          {(
-            [
-              { key: "ALL", label: "Semua Soal", sub: "Total buku salah" },
-              { key: "TWK", label: "TWK", sub: "Wawasan Kebangsaan" },
-              { key: "TIU", label: "TIU", sub: "Intelegensia Umum" },
-              { key: "TKP", label: "TKP", sub: "Karakteristik Pribadi" },
-              { key: "SKB", label: "SKB", sub: "Kompetensi Bidang" },
-            ] as const
-          ).map((c) => {
-            const active = catFilter === c.key;
-            return (
-              <button
-                key={c.key}
-                type="button"
-                onClick={() => {
-                  setCatFilter(c.key);
-                  setPage(1);
-                }}
-                className={`p-3.5 text-left transition-colors ${
-                  active ? "bg-[#0F172A] text-white" : "hover:bg-[#FAFAFB]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`text-[11.5px] font-semibold ${active ? "text-white/80" : "text-slate-500"}`}
-                  >
-                    {c.label}
-                  </span>
-                  {active ? <span className="size-1.5 rounded-full bg-[#5EEAD4]" /> : null}
-                </div>
-                <p
-                  className={`mt-1 text-[20px] font-bold leading-none tracking-[-0.025em] tabular-nums ${
-                    active ? "text-white" : "text-ink"
-                  }`}
-                >
-                  {counts[c.key]}
-                </p>
-                <p
-                  className={`mt-1 truncate text-[10.5px] ${
-                    active ? "text-white/65" : "text-slate-400"
-                  }`}
-                >
-                  {c.sub}
-                </p>
+      {!!items.length && (
+        <div className="flex flex-col gap-3 rounded-[18px] bg-white p-3 sm:rounded-[22px] sm:p-4 xl:flex-row xl:items-center xl:justify-between">
+          <div className="grid grid-cols-5 gap-1 xl:flex" role="group" aria-label="Kategori Buku Salah">
+            {(["ALL", "TWK", "TIU", "TKP", "SKB"] as const).map(key => (
+              <button key={key} type="button" aria-pressed={catFilter === key}
+                onClick={() => { setCatFilter(key); setPage(1); }}
+                className="flex min-h-11 flex-col items-center justify-center gap-1 rounded-xl py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 aria-pressed:bg-maroon-50 aria-pressed:text-maroon-700 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm">
+                {key === "ALL" ? "Semua" : key}
+                <span className="font-semibold tabular-nums">{counts[key]}</span>
               </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Search Bar Ringkas */}
-      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[12.5px] text-slate-500">
-          Menampilkan <span className="font-bold text-ink tabular-nums">{filtered.length}</span> soal
-          {catFilter !== "ALL" ? ` kategori ${catFilter}` : ""}
-        </p>
-
-        <div className="relative w-full sm:w-72">
+            ))}
+          </div>
+        <div className="relative w-full xl:w-72">
           <Search
             aria-hidden
             className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-400"
@@ -156,16 +116,18 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
               setQuery(e.target.value);
               setPage(1);
             }}
-            placeholder="Cari sub-topik atau kata di soal…"
-            className="h-9.5 w-full rounded-xl border border-slate-200/85 bg-white pl-9 pr-3.5 text-[12.5px] text-ink placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none"
+            aria-label="Cari di Buku Salah" placeholder="Cari topik atau soal…"
+            className="h-11 w-full rounded-xl border border-slate-200/85 bg-white pl-9 pr-3.5 text-base sm:text-sm text-ink placeholder:text-slate-400 transition-colors focus:border-slate-400 focus:outline-none"
           />
         </div>
       </div>
 
+      )}
+
       {/* Empty State atau Daftar Soal Berhalaman (5 soal / halaman) */}
       {items.length === 0 ? (
         <div className="rounded-[20px] border border-slate-200/85 bg-white px-6 py-11 text-center">
-          <span className="mx-auto inline-flex size-11 items-center justify-center rounded-xl border border-slate-200/80 bg-[#FAFBFD] text-slate-500">
+          <span className="mx-auto inline-flex size-11 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-slate-500">
             <BookmarkCheck aria-hidden className="size-5" />
           </span>
           <h3 className="mt-3 text-[15.5px] font-bold tracking-[-0.015em] text-ink">
@@ -176,12 +138,16 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
             review cepat.
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <Link
+            {onCatalog ? (
+              <button type="button" onClick={onCatalog} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-maroon-50 px-4 text-sm font-semibold text-maroon-700">
+                Kembali ke katalog <ArrowRight size={15} />
+              </button>
+            ) : <Link
               href="/tryout"
-              className="inline-flex h-9.5 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              className="inline-flex h-9.5 items-center gap-1.5 rounded-xl bg-maroon-600 px-4.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
             >
               Mulai Tryout <ArrowRight aria-hidden className="size-3.5" />
-            </Link>
+            </Link>}
           </div>
         </div>
       ) : filtered.length === 0 ? (
@@ -202,20 +168,21 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
                 {/* Baris Meta + Aksi */}
                 <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
-                    <span className="rounded-md bg-[#0F172A] px-2 py-0.5 text-[10.5px] font-bold text-white">
+                    <span className="rounded-md bg-maroon-50 px-2 py-1 text-xs font-medium text-maroon-700">
                       {q.category}
                     </span>
                     <span className="font-semibold text-slate-700">{q.subTopic}</span>
                     {item.lastSelected ? (
-                      <span className="rounded-full bg-[#DC2626] px-2.5 py-0.5 text-[10.5px] font-bold text-white">
+                      <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800">
                         Jawabanmu: {item.lastSelected}
                       </span>
                     ) : null}
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
+                      aria-expanded={show}
                       onClick={() =>
                         setRevealed((prev) => {
                           const next = new Set(prev);
@@ -224,7 +191,7 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
                           return next;
                         })
                       }
-                      className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB] sm:flex-none"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-slate-50 sm:flex-none"
                     >
                       <span>{show ? "Tutup Kunci" : "Lihat Kunci"}</span>
                       <ChevronDown
@@ -235,7 +202,7 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
                     <button
                       type="button"
                       onClick={() => removeOne(q.id)}
-                      className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-xl bg-[#0D9488] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#0F766E] sm:flex-none"
+                      className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-emerald-50 px-2 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 sm:flex-none"
                     >
                       <CheckCircle2 aria-hidden className="size-3.5" />
                       <span>Sudah Paham</span>
@@ -265,13 +232,13 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
                           <strong className="font-bold text-[#0F766E]">
                             Opsi {o.key} (+{o.score}):
                           </strong>{" "}
-                          <QuestionContent text={o.text} className="inline" />
+                          <QuestionContent text={o.text} imageUrl={o.imageUrl} className="inline" />
                           {o.rationale ? (
                             <p className="mt-0.5 text-[12px] text-slate-600">{o.rationale}</p>
                           ) : null}
                         </div>
                       ))}
-                    <div className="rounded-xl border border-slate-200/80 bg-[#FAFBFD] p-3.5 text-ink">
+                    <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 text-ink">
                       <p className="mb-1 text-[11.5px] font-bold text-ink">Pembahasan</p>
                       <QuestionContent text={q.explanation} />
                     </div>
@@ -288,24 +255,24 @@ export function MistakeNotebook({ storageScope = "guest" }: { storageScope?: str
                 Menampilkan {(safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, filtered.length)} dari{" "}
                 <strong className="font-bold text-ink">{filtered.length}</strong> soal
               </p>
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex h-8 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 text-xs font-semibold text-ink transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft aria-hidden className="size-3.5" />
                   <span>Sebelumnya</span>
                 </button>
-                <span className="px-2 text-[12px] font-bold text-ink tabular-nums">
+                <span className="px-1 text-xs font-bold text-ink tabular-nums">
                   {safePage} / {totalPages}
                 </span>
                 <button
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="inline-flex h-8 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-[12px] font-semibold text-ink transition-colors hover:bg-[#FAFAFB] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2 text-xs font-semibold text-ink transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span>Berikutnya</span>
                   <ChevronRight aria-hidden className="size-3.5" />

@@ -131,7 +131,7 @@ export default async function InstansiDirectoryPage() {
             </>,
           ],
         }}
-        card2={{ icon: <RefreshCw aria-hidden className="size-4" />, iconClass: "bg-ink", title: "Sinkron tiap jam", tag: "API SSCASN BKN", tagClass: "text-[#DC2626]" }}
+        card2={{ icon: <RefreshCw aria-hidden className="size-4" />, iconClass: "bg-ink", title: "Sinkron tiap jam", tag: "API SSCASN BKN", tagClass: "text-maroon-600" }}
         mobileStats={
           <>
             <span className="font-semibold text-ink tabular-nums">{num(totalKuota)}</span> kuota ·{" "}
@@ -163,7 +163,7 @@ export default async function InstansiDirectoryPage() {
         <InstansiDirectoryClient rows={rows} />
 
         {upcoming.length > 0 && (
-          <section className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-4 sm:p-5">
+          <section className="rounded-2xl border border-slate-200/90 bg-slate-50 p-4 sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3">
               <h2 className="text-[15px] font-bold tracking-[-0.02em] text-ink">Menunggu update BKN</h2>
               <span className="text-[12px] text-slate-500">Muncul otomatis maks. 1 jam setelah dirilis</span>

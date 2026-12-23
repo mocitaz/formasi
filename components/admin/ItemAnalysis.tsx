@@ -111,22 +111,22 @@ export function ItemAnalysis({
               return (
                 <li
                   key={it.questionId}
-                  className="flex flex-wrap items-center gap-x-6 gap-y-4 px-5 py-4.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                  className="flex flex-wrap items-center gap-x-6 gap-y-4 px-5 py-4.5 transition-colors hover:bg-slate-50 sm:px-6"
                 >
                   <div className="flex min-w-0 flex-1 basis-72 items-start gap-3.5">
-                    <span className="mt-0.5 inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F4F5F7] text-[11.5px] font-semibold text-[#0F172A]">
+                    <span className="mt-0.5 inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11.5px] font-semibold text-slate-900">
                       {q.category}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-2 text-[13.5px] leading-relaxed font-medium text-[#0F172A]">{q.stem}</p>
-                      <p className="mt-1 text-[12px] text-[#64748B] tabular-nums">
+                      <p className="line-clamp-2 text-[13.5px] leading-relaxed font-medium text-slate-900">{q.stem}</p>
+                      <p className="mt-1 text-[12px] text-slate-500 tabular-nums">
                         {q.subTopic} · {num(it.sample)} pengerjaan
                         {it.discrimination !== null && ` · daya beda ${it.discrimination} pp`}
                       </p>
                       {it.verdicts.length > 0 && (
                         <div className="mt-2 space-y-1">
                           {it.verdicts.map((v) => (
-                            <p key={v} className="flex flex-wrap items-center gap-2 text-[12px] text-[#475569]">
+                            <p key={v} className="flex flex-wrap items-center gap-2 text-[12px] text-slate-600">
                               <Badge tone={VERDICT[v].tone}>{VERDICT[v].label}</Badge>
                               <span>{VERDICT[v].hint}</span>
                             </p>
@@ -136,24 +136,24 @@ export function ItemAnalysis({
                     </div>
                   </div>
 
-                  <div className="w-64 shrink-0 rounded-2xl bg-[#F8F9FA] p-3">
+                  <div className="w-64 shrink-0 rounded-2xl bg-slate-50 p-3">
                     <table className="w-full text-[11.5px] tabular-nums">
                       <caption className="sr-only">Sebaran pilihan peserta</caption>
                       <tbody>
                         {it.choices.map((c) => (
                           <tr key={c.key}>
-                            <th scope="row" className={`w-5 text-left ${c.best ? "font-semibold text-[#0F172A]" : "font-medium text-[#64748B]"}`}>
+                            <th scope="row" className={`w-5 text-left ${c.best ? "font-semibold text-slate-900" : "font-medium text-slate-500"}`}>
                               {c.key}
                             </th>
                             <td className="py-1">
                               <div className="h-2 rounded-full bg-black/[0.06]">
                                 <div
-                                  className={`h-full rounded-full ${c.best ? "bg-emerald-600" : "bg-[#94A3B8]"}`}
+                                  className={`h-full rounded-full ${c.best ? "bg-emerald-600" : "bg-slate-400"}`}
                                   style={{ width: `${c.pct}%` }}
                                 />
                               </div>
                             </td>
-                            <td className="w-22 pl-2.5 text-right text-[#0F172A]">
+                            <td className="w-22 pl-2.5 text-right text-slate-900">
                               {c.pct}%
                               {c.best && (
                                 <span className="ml-1 font-medium text-emerald-700">{q.category === "TKP" ? "5pt" : "kunci"}</span>

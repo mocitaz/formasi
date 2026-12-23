@@ -63,7 +63,7 @@ export default function SanggahPage() {
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/informasi"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
               >
                 <FileText aria-hidden className="size-3.5 text-slate-500" />
                 Cek 23 Edaran Instansi
@@ -72,7 +72,7 @@ export default function SanggahPage() {
                 href={SSCASN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
               >
                 Portal SSCASN <ExternalLink aria-hidden className="size-3.5" />
               </a>
@@ -80,7 +80,7 @@ export default function SanggahPage() {
           </div>
 
           {/* 4-Step Official Timeline Strip */}
-          <div className="mt-8 grid grid-cols-1 divide-y divide-[#EDF1F7] overflow-hidden rounded-2xl border border-[#E5E9F0] bg-[#F8FAFC] sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+          <div className="mt-8 grid grid-cols-1 divide-y divide-[#EDF1F7] overflow-hidden rounded-2xl border border-[#E5E9F0] bg-slate-50 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
             {[
               { step: "01", label: "Pengumuman Administrasi", date: PENGUMUMAN },
               { step: "02", label: "Masa Sanggah", date: SANGGAH, highlight: true },
@@ -91,7 +91,7 @@ export default function SanggahPage() {
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] font-bold text-slate-400">TAHAP {item.step}</span>
                   {item.highlight && (
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#DC2626]">
+                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-maroon-600">
                       Waktu Sanggah
                     </span>
                   )}
@@ -118,7 +118,7 @@ export default function SanggahPage() {
               </ul>
             </div>
 
-            <div className="rounded-[22px] border border-[#E5E9F0] bg-[#F8FAFC] p-5 sm:p-6">
+            <div className="rounded-[22px] border border-[#E5E9F0] bg-slate-50 p-5 sm:p-6">
               <div className="flex items-center gap-2 text-[14px] font-bold text-ink">
                 <XCircle aria-hidden className="size-4.5 text-slate-500" />
                 Kapan Sanggah Tidak Mengubah Hasil
@@ -135,7 +135,7 @@ export default function SanggahPage() {
           <SanggahAssistant />
 
           {/* Catatan Resmi */}
-          <div className="flex items-start gap-3 rounded-2xl border border-[#E5E9F0] bg-[#F8FAFC] px-5 py-4 text-[13px] leading-relaxed text-slate-600">
+          <div className="flex items-start gap-3 rounded-2xl border border-[#E5E9F0] bg-slate-50 px-5 py-4 text-[13px] leading-relaxed text-slate-600">
             <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-slate-500" />
             <p>
               Pengajuan sanggah resmi hanya dilakukan melalui akun masing-masing di{" "}

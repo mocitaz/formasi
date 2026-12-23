@@ -172,7 +172,7 @@ export function Orders({ notify }: { notify: Notify }) {
                 <col className="w-[12%]" />
                 <col className="w-[11%]" />
               </colgroup>
-              <thead className="border-b border-black/[0.05] bg-[#F8F9FA]">
+              <thead className="border-b border-black/[0.05] bg-slate-50">
                 <tr>
                   <th className={`${TH} !pl-5`}>Pesanan</th>
                   <th className={TH}>Peserta</th>
@@ -186,27 +186,27 @@ export function Orders({ notify }: { notify: Notify }) {
               </thead>
               <tbody className="divide-y divide-black/[0.05]">
                 {rows.map((o) => (
-                  <tr key={o.id} className="transition-colors hover:bg-[#F8F9FA]">
+                  <tr key={o.id} className="transition-colors hover:bg-slate-50">
                     <td className={TD}>
-                      <p className="font-mono text-[12.5px] font-semibold text-[#0F172A]">{o.orderCode}</p>
+                      <p className="font-mono text-[12.5px] font-semibold text-slate-900">{o.orderCode}</p>
                       {o.paymentIssue && <p className="text-xs text-amber-800">{issues[o.paymentIssue]}</p>}
-                      <p className="mt-0.5 text-[11.5px] whitespace-nowrap text-[#94A3B8]">{tanggalJam(o.createdAt)}</p>
+                      <p className="mt-0.5 text-[11.5px] whitespace-nowrap text-slate-400">{tanggalJam(o.createdAt)}</p>
                     </td>
                     <td className={TD}>
                       <div className="flex items-center gap-2.5">
                         <UserAvatar name={o.userName} size="sm" />
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-[#0F172A]">{o.userName}</p>
-                          <p className="truncate text-[11.5px] text-[#64748B]">{o.userEmail}</p>
+                          <p className="truncate font-medium text-slate-900">{o.userName}</p>
+                          <p className="truncate text-[11.5px] text-slate-500">{o.userEmail}</p>
                         </div>
                       </div>
                     </td>
                     <td className={TD}>
-                      <p className="font-medium text-[#0F172A]">{o.productName}</p>
+                      <p className="font-medium text-slate-900">{o.productName}</p>
                       <p className="text-xs text-slate-500">{o.snapshot ? `${o.snapshot.product.durationDays} hari · ${o.snapshot.provider}` : "Pesanan lama"}</p>
-                      <p className="mt-0.5 text-[11.5px] text-[#64748B]">{o.paymentMethod}</p>
+                      <p className="mt-0.5 text-[11.5px] text-slate-500">{o.paymentMethod}</p>
                     </td>
-                    <td className={`${TD} text-right font-semibold whitespace-nowrap text-[#0F172A] tabular-nums`}>
+                    <td className={`${TD} text-right font-semibold whitespace-nowrap text-slate-900 tabular-nums`}>
                       Rp{num(o.amountIdr)}
                     </td>
                     <td className={`${TD} text-center`}>
@@ -217,8 +217,8 @@ export function Orders({ notify }: { notify: Notify }) {
                             : o.status === "PENDING"
                               ? "bg-amber-50 text-amber-800"
                               : o.status === "CANCELLED"
-                                ? "bg-[#FEF2F2] text-[#DC2626]"
-                                : "bg-[#F4F5F7] text-[#64748B]"
+                                ? "bg-maroon-50 text-maroon-600"
+                                : "bg-slate-100 text-slate-500"
                         }`}
                       >
                         <span
@@ -228,8 +228,8 @@ export function Orders({ notify }: { notify: Notify }) {
                               : o.status === "PENDING"
                                 ? "bg-amber-500"
                                 : o.status === "CANCELLED"
-                                  ? "bg-[#DC2626]"
-                                  : "bg-[#94A3B8]"
+                                  ? "bg-maroon-600"
+                                  : "bg-slate-400"
                           }`}
                         />
                         {ORDER_LABEL[o.status]}
@@ -281,7 +281,7 @@ export function Orders({ notify }: { notify: Notify }) {
           onConfirm={() => void confirm()}
           onClose={() => setPending(null)}
         >
-          <p className="font-medium text-[#0F172A]">
+          <p className="font-medium text-slate-900">
             {pending.order.userName} · {pending.order.productName} · Rp{num(pending.order.amountIdr)}
           </p>
           <p className="mt-2">

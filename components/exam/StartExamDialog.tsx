@@ -36,7 +36,7 @@ export function StartExamDialog({ title, questionCount, minutes, mode, quota, st
     >
       <h2 id="mulai-ujian-judul" className="text-[18px] font-semibold tracking-[-0.02em]">Mulai ujian sekarang?</h2>
       <p className="mt-1 text-[13px] text-muted">{title}</p>
-      <ul className="mt-4 space-y-2 rounded-2xl bg-[#F8FAFC] px-4 py-3.5 text-[13px] leading-relaxed">
+      <ul className="mt-4 space-y-2 rounded-2xl bg-slate-50 px-4 py-3.5 text-[13px] leading-relaxed">
         <li><strong className="font-semibold">1 kesempatan.</strong> Paket ini tidak bisa diulang.</li>
         <li><strong className="font-semibold">{minutes} menit</strong> untuk {questionCount} soal. Waktu tetap berjalan walau halaman ditutup.</li>
         <li>Mode <strong className="font-semibold">{mode === "EXAM" ? "Simulasi Ketat" : "Belajar Santai"}</strong> tidak bisa diganti setelah mulai.</li>
@@ -47,7 +47,7 @@ export function StartExamDialog({ title, questionCount, minutes, mode, quota, st
         )}
       </ul>
       {error && (
-        <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[12.5px] text-[#B91C1C]">{error}</p>
+        <p role="alert" className="mt-3 rounded-xl border border-maroon-200 bg-maroon-50 px-3 py-2 text-[12.5px] text-maroon-700">{error}</p>
       )}
       <div className="mt-5 grid grid-cols-2 gap-2.5">
         <button
@@ -62,7 +62,7 @@ export function StartExamDialog({ title, questionCount, minutes, mode, quota, st
           type="button"
           onClick={onConfirm}
           disabled={starting}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#DC2626] text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-60"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:opacity-60"
         >
           <Play aria-hidden className="size-3.5 fill-current" />
           {starting ? "Menyiapkan…" : "Ya, mulai"}

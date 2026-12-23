@@ -83,7 +83,7 @@ function Segmented({
             className={`h-8 truncate rounded-lg px-1.5 text-[12px] font-medium transition-all duration-200 ${
               on
                 ? tone === "red"
-                  ? "bg-[#DC2626] text-white shadow-[0_6px_14px_-6px_rgba(220,38,38,0.6)]"
+                  ? "bg-maroon-600 text-white shadow-[0_6px_14px_-6px_rgba(166,51,60,0.6)]"
                   : "bg-white text-ink shadow-[0_4px_12px_-4px_rgba(15,23,42,0.25)]"
                 : "text-ink/60 hover:text-ink"
             }`}
@@ -209,7 +209,7 @@ function ScoreRing({ score, top }: { score: number; top: boolean }) {
           cy="24"
           r={r}
           fill="none"
-          stroke={top ? "#DC2626" : "#0F172A"}
+          stroke={top ? "#a6333c" : "#0F172A"}
           strokeWidth="4"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -395,9 +395,9 @@ export function RekomendasiPage({ version }: { version: string | null }) {
   }, [result]);
 
   const inputCls =
-    "h-10 w-full rounded-xl bg-[#F5F5F7] px-3 text-[13px] text-ink placeholder:text-muted transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/25";
+    "h-10 w-full rounded-xl bg-[#F5F5F7] px-3 text-[13px] text-ink placeholder:text-muted transition-all focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/25";
   const checkCls =
-    "flex cursor-pointer items-center gap-2.5 rounded-xl bg-[#F5F5F7] px-3 py-2.5 text-[12.5px] text-ink transition-colors has-[:checked]:bg-red-50 has-[:checked]:text-[#B91C1C]";
+    "flex cursor-pointer items-center gap-2.5 rounded-xl bg-[#F5F5F7] px-3 py-2.5 text-[12.5px] text-ink transition-colors has-[:checked]:bg-maroon-50 has-[:checked]:text-maroon-700";
   const skorBahasa =
     !!q &&
     q.bahasaSkor.min500 + q.bahasaSkor.min550 > 0 &&
@@ -412,7 +412,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
           selectedProdi ? (
             <>
               Formasi terbaik untuk{" "}
-              <span className="text-[#DC2626]">{selectedProdi.label}</span>
+              <span className="text-maroon-600">{selectedProdi.label}</span>
             </>
           ) : (
             "Formasi paling cocok untukmu."
@@ -480,7 +480,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                 className="mt-2 block h-1.5 overflow-hidden rounded-full bg-[#F0F0F3]"
               >
                 <span
-                  className={`block h-full rounded-full transition-all duration-500 ${completeness === 100 ? "bg-emerald-500" : "bg-[#DC2626]"}`}
+                  className={`block h-full rounded-full transition-all duration-500 ${completeness === 100 ? "bg-emerald-500" : "bg-maroon-600"}`}
                   style={{ width: `${completeness}%` }}
                 />
               </span>
@@ -550,7 +550,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                           onClick={() => pickProdi(p.slug, p.label)}
                           className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13px] transition-colors hover:bg-[#F5F5F7] ${
                             p.slug === profile.prodiSlug
-                              ? "font-semibold text-[#DC2626]"
+                              ? "font-semibold text-maroon-600"
                               : "text-ink"
                           }`}
                         >
@@ -585,7 +585,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                       <button
                         type="button"
                         onClick={() => pickProdi(x.slug, x.label)}
-                        className="font-semibold text-ink transition-colors hover:text-[#DC2626]"
+                        className="font-semibold text-ink transition-colors hover:text-maroon-600"
                       >
                         {x.label}
                       </button>
@@ -803,7 +803,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                                     ),
                               )
                             }
-                            className="size-4 accent-[#DC2626]"
+                            className="size-4 accent-maroon-600"
                           />
                           <span className="min-w-0 flex-1">{s.label}</span>
                           <span className="shrink-0 text-[10.5px] font-medium text-muted">
@@ -876,7 +876,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                             type="checkbox"
                             checked={profile.cumLaude}
                             onChange={(e) => set("cumLaude", e.target.checked)}
-                            className="size-4 accent-[#DC2626]"
+                            className="size-4 accent-maroon-600"
                           />
                           <span className="flex-1">
                             Lulusan terbaik (cum laude)
@@ -911,7 +911,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                             onChange={(e) =>
                               set("disabilitas", e.target.checked)
                             }
-                            className="size-4 accent-[#DC2626]"
+                            className="size-4 accent-maroon-600"
                           />
                           <span className="flex-1">Penyandang disabilitas</span>
                           <span className="text-[10.5px] font-medium text-muted">
@@ -925,7 +925,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                             type="checkbox"
                             checked={profile.papua}
                             onChange={(e) => set("papua", e.target.checked)}
-                            className="size-4 accent-[#DC2626]"
+                            className="size-4 accent-maroon-600"
                           />
                           <span className="flex-1">Putra/Putri Papua</span>
                           <span className="text-[10.5px] font-medium text-muted">
@@ -946,7 +946,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
           {!selectedProdi && (
             <div className="rounded-[24px] bg-[#F5F5F7] p-3">
               <div className="rounded-2xl bg-white px-6 py-10 sm:px-10">
-                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-maroon-50 text-maroon-600">
                   <Target aria-hidden className="size-5" />
                 </span>
                 <h2 className="mt-4 text-[20px] font-semibold tracking-[-0.03em] text-ink">
@@ -1076,7 +1076,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                           className="overflow-hidden rounded-2xl bg-white transition-shadow duration-300 hover:shadow-[0_14px_30px_-18px_rgba(15,23,42,0.3)]"
                         >
                           <div
-                            className={`border-b border-[#F0F0F3] px-4 py-3 sm:px-5 ${rank === 0 ? "bg-[#FEF2F2]/60" : ""}`}
+                            className={`border-b border-[#F0F0F3] px-4 py-3 sm:px-5 ${rank === 0 ? "bg-maroon-50/60" : ""}`}
                           >
                             <div className="flex items-start gap-3">
                               <ScoreRing
@@ -1203,7 +1203,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                           key={b}
                           className="rounded-lg bg-white px-2 py-1 text-[11.5px] text-ink"
                         >
-                          <span className="font-semibold text-[#DC2626] tabular-nums">
+                          <span className="font-semibold text-maroon-600 tabular-nums">
                             {num(n)}
                           </span>{" "}
                           {b}
@@ -1222,7 +1222,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                           <div className="flex items-baseline justify-between gap-3">
                             <Link
                               href={`/formasi/${item.formasi.id}`}
-                              className="min-w-0 truncate text-[13px] font-medium text-ink hover:text-[#DC2626]"
+                              className="min-w-0 truncate text-[13px] font-medium text-ink hover:text-maroon-600"
                             >
                               {card.jabatan}{" "}
                               <span className="font-normal text-muted">
@@ -1238,7 +1238,7 @@ export function RekomendasiPage({ version }: { version: string | null }) {
                             {item.blockers.map((b) => (
                               <span
                                 key={b}
-                                className="rounded-md bg-red-50 px-1.5 py-0.5 text-[11px] font-medium text-[#B91C1C]"
+                                className="rounded-md bg-maroon-50 px-1.5 py-0.5 text-[11px] font-medium text-maroon-700"
                               >
                                 {b}
                               </span>

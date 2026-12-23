@@ -118,21 +118,21 @@ export function Review({
                 <button
                   type="button"
                   onClick={() => (isAdmin ? setOpenKey(e.key) : onOpenQuestion(e.q.id))}
-                  className="group flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                  className="group flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50 sm:px-6"
                 >
-                  <span className="inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F4F5F7] text-[11.5px] font-semibold text-[#0F172A]">
+                  <span className="inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11.5px] font-semibold text-slate-900">
                     {e.q.category}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="line-clamp-1 text-[13.5px] font-medium text-[#0F172A]">{e.q.stem}</span>
-                    <span className="mt-1 block text-[12px] text-[#64748B]" suppressHydrationWarning>
+                    <span className="line-clamp-1 text-[13.5px] font-medium text-slate-900">{e.q.stem}</span>
+                    <span className="mt-1 block text-[12px] text-slate-500" suppressHydrationWarning>
                       {e.proposal && e.live
                         ? `Mengubah ${changedFields(e.live, e.q).join(", ") || "tidak ada isi"} · ${e.proposal.actor} · ${relatif(e.proposal.createdAt)}`
                         : e.q.subTopic}
                     </span>
                   </span>
-                  <Badge tone={e.proposal ? "blue" : "amber"}>{e.proposal ? "Usulan perubahan" : "Soal baru"}</Badge>
-                  <ChevronRight aria-hidden className="size-4 shrink-0 text-[#CBD5E1] transition-transform group-hover:translate-x-0.5 group-hover:text-[#0F172A]" />
+                  <Badge tone={e.proposal ? "maroon" : "amber"}>{e.proposal ? "Usulan perubahan" : "Soal baru"}</Badge>
+                  <ChevronRight aria-hidden className="size-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-900" />
                 </button>
               </li>
             ))}
@@ -147,7 +147,7 @@ export function Review({
             {returned.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6">
                 <div className="min-w-0 flex-1 basis-72">
-                  <p className="line-clamp-1 text-[13.5px] font-medium text-[#0F172A]">{r.stem}</p>
+                  <p className="line-clamp-1 text-[13.5px] font-medium text-slate-900">{r.stem}</p>
                   <p className="mt-1.5 inline-block rounded-xl bg-amber-50 px-3 py-1.5 text-[12px] font-medium text-amber-900 wrap-anywhere">
                     {r.note}
                   </p>
@@ -256,11 +256,11 @@ function Decision({
         )
       }
     >
-      <p className="text-[13px] text-[#64748B]">
+      <p className="text-[13px] text-slate-500">
         {q.category} · {q.subTopic} · {DIFFICULTY_LABEL[q.difficulty]}
         {usedIn > 0 && ` · dipakai di ${usedIn} paket`}
       </p>
-      {live && <p className="mt-1 text-[13px] font-medium text-[#0F172A]">Yang berubah: {changedFields(live, q).join(", ") || "tidak ada"}.</p>}
+      {live && <p className="mt-1 text-[13px] font-medium text-slate-900">Yang berubah: {changedFields(live, q).join(", ") || "tidak ada"}.</p>}
       {moved && (
         <p className="mt-3 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13px] text-amber-950">
           Soal aslinya sudah diubah setelah usulan ini dibuat. Menyetujui akan menimpa perubahan itu.
@@ -286,13 +286,13 @@ function Decision({
       )}
       <div className={`mt-4 grid gap-4 ${live ? "md:grid-cols-2" : ""}`}>
         {live && (
-          <section className="min-w-0 rounded-2xl border border-black/[0.05] bg-[#F8F9FA] p-4">
-            <h3 className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Sekarang Tayang</h3>
+          <section className="min-w-0 rounded-2xl border border-black/[0.05] bg-slate-50 p-4">
+            <h3 className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-slate-500">Sekarang Tayang</h3>
             <QuestionPreview q={live} answers />
           </section>
         )}
-        <section className={live ? "min-w-0 rounded-2xl border border-black/[0.05] bg-[#F8F9FA] p-4" : "min-w-0"}>
-          {live && <h3 className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#DC2626]">Usulan Baru</h3>}
+        <section className={live ? "min-w-0 rounded-2xl border border-black/[0.05] bg-slate-50 p-4" : "min-w-0"}>
+          {live && <h3 className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-maroon-600">Usulan Baru</h3>}
           <QuestionPreview q={q} answers />
         </section>
       </div>

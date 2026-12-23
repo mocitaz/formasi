@@ -49,7 +49,7 @@ const SKD_RULES = [
     maxScore: 150,
     bobot: "Benar +5 · Salah 0",
     icon: Landmark,
-    barClass: "bg-[#0F172A]",
+    barClass: "bg-slate-900",
   },
   {
     code: "TIU",
@@ -61,7 +61,7 @@ const SKD_RULES = [
     maxScore: 175,
     bobot: "Benar +5 · Salah 0",
     icon: Brain,
-    barClass: "bg-[#475569]",
+    barClass: "bg-slate-600",
   },
   {
     code: "TKP",
@@ -73,7 +73,7 @@ const SKD_RULES = [
     maxScore: 225,
     bobot: "Skala 1–5 · Kosong 0",
     icon: HeartHandshake,
-    barClass: "bg-[#DC2626]",
+    barClass: "bg-maroon-600",
   },
 ];
 
@@ -170,18 +170,18 @@ export default async function TryoutPage() {
           {starterPkg && (
             <Link
               href={`/tryout/${starterPkg.slug}`}
-              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:gap-2 sm:px-5 sm:text-[13px]"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-1 text-xs font-semibold text-white transition-colors hover:bg-maroon-700 sm:gap-2 sm:px-5 sm:text-[13px]"
             >
               <Play aria-hidden className="size-3.5 shrink-0 fill-current" />
-              <span className="truncate">Tryout Gratis</span>
+              <span>Tryout Gratis</span>
             </Link>
           )}
           <Link
             href="/skb"
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 sm:px-4 sm:text-[13px]"
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-1 text-xs font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 sm:px-4 sm:text-[13px]"
           >
-            <Target aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />
-            <span className="truncate">SKB 40/60</span>
+            <Target aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
+            <span>SKB 40/60</span>
           </Link>
         </div>
       </PageBanner>
@@ -193,7 +193,7 @@ export default async function TryoutPage() {
             <h2 className="text-[19px] font-bold tracking-[-0.025em] text-ink sm:text-[24px]">
               Pilih Paket Tryout CAT
             </h2>
-            <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11.5px] font-semibold text-slate-600 tabular-nums">
+            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-semibold text-slate-600 tabular-nums">
               {activePackages.length} paket aktif
             </span>
           </div>
@@ -222,10 +222,10 @@ export default async function TryoutPage() {
                   : pkg.isFree
                     ? "bg-[#0D9488] text-white"
                     : pkg.isScheduled
-                      ? "bg-[#DC2626] text-white"
+                      ? "bg-maroon-600 text-white"
                       : isSkb
                         ? "bg-[#D97706] text-white"
-                        : "bg-[#2563EB] text-white";
+                        : "bg-maroon-600 text-white";
 
               const statusLabel =
                 stat?.passedAny && !isSkb
@@ -353,8 +353,8 @@ export default async function TryoutPage() {
                           href={`/tryout/${pkg.slug}`}
                           className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-[12.5px] font-semibold text-white transition-colors ${
                             pkg.isFree
-                              ? "bg-[#DC2626] hover:bg-[#B91C1C]"
-                              : "bg-[#0F172A] hover:bg-[#1E293B]"
+                              ? "bg-maroon-600 hover:bg-maroon-700"
+                              : "bg-slate-900 hover:bg-slate-800"
                           }`}
                         >
                           <Play aria-hidden className="size-3 fill-current" /> Mulai
@@ -402,17 +402,17 @@ export default async function TryoutPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex size-9 items-center justify-center rounded-xl bg-[#F1F5F9] text-ink">
+                      <span className="inline-flex size-9 items-center justify-center rounded-xl bg-slate-100 text-ink">
                         <Icon aria-hidden className="size-4" />
                       </span>
-                      <span className="rounded-full bg-[#F8FAFC] px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80 tabular-nums">
+                      <span className="rounded-full bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80 tabular-nums">
                         {r.soal} soal · {r.sharePct}%
                       </span>
                     </div>
 
                     <p
                       className={`mt-4 text-[11px] font-bold uppercase tracking-[0.08em] ${
-                        r.code === "TKP" ? "text-[#DC2626]" : "text-slate-500"
+                        r.code === "TKP" ? "text-maroon-600" : "text-slate-500"
                       }`}
                     >
                       {r.code}

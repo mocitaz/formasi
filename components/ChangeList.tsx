@@ -14,7 +14,7 @@ export type SyncDiff = { baru: number; dihapus: number; kuota: number };
 
 const KIND: Record<Kind, { label: string; icon: typeof Plus; tile: string; text: string; dot: string }> = {
   baru: { label: "Formasi baru", icon: Plus, tile: "bg-emerald-500 text-white", text: "text-emerald-700", dot: "bg-emerald-500" },
-  kuota: { label: "Kuota berubah", icon: RefreshCw, tile: "bg-[#DC2626] text-white", text: "text-[#DC2626]", dot: "bg-[#DC2626]" },
+  kuota: { label: "Kuota berubah", icon: RefreshCw, tile: "bg-maroon-600 text-white", text: "text-maroon-600", dot: "bg-maroon-600" },
   dihapus: { label: "Dihapus", icon: Minus, tile: "bg-[#C7C7CC] text-white", text: "text-muted", dot: "bg-[#C7C7CC]" },
 };
 const PAGE = 40;
@@ -139,7 +139,7 @@ export function ChangeList({
                         </span>
                       </span>
                       <span className="min-w-0">
-                        <span className={`block truncate text-[13.5px] font-semibold tracking-[-0.01em] transition-colors ${removed ? "text-muted line-through" : "text-ink group-hover:text-[#DC2626]"}`}>
+                        <span className={`block truncate text-[13.5px] font-semibold tracking-[-0.01em] transition-colors ${removed ? "text-muted line-through" : "text-ink group-hover:text-maroon-600"}`}>
                           {prettyJabatan(c.jabatan)}
                         </span>
                         <span className="block truncate text-[12px] text-muted" title={c.lokasi}>

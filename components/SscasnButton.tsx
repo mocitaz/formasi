@@ -31,7 +31,7 @@ export function SscasnButton({ copyText, className = "" }: Props) {
         target="_blank"
         rel="noopener"
         onClick={onClick}
-        className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition-colors hover:bg-[#B91C1C] ${className}`}
+        className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-sm font-medium text-white transition-colors hover:bg-maroon-700 ${className}`}
       >
         Daftar di SSCASN
         <span aria-hidden>↗</span>

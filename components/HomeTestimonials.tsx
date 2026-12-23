@@ -81,7 +81,7 @@ export function HomeTestimonials() {
       {/* Header Editorial Dua Tone */}
       <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <h2 className="text-[28px] font-medium leading-[1.12] tracking-[-0.03em] sm:text-[36px] lg:text-[42px]">
+          <h2 className="text-[24px] font-medium leading-[1.12] tracking-[-0.03em] sm:text-[30px] lg:text-[34px]">
             <span className="block text-ink/35">Cerita Mereka yang</span>
             <span className="block text-ink">Bersiap di CPNS 2026</span>
           </h2>
@@ -126,7 +126,7 @@ export function HomeTestimonials() {
               key={t.id}
               className={`relative flex h-[395px] w-[300px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[22px] p-6 sm:h-[425px] sm:w-[330px] sm:p-7 ${
                 t.variant === "obsidian"
-                  ? "bg-[#101729] text-white"
+                  ? "bg-maroon-950 text-white"
                   : isPhoto
                     ? "bg-[#171923] text-white"
                     : t.variant === "amber"
@@ -134,7 +134,7 @@ export function HomeTestimonials() {
                       : "border border-slate-200/80 bg-[#F8FAFD] text-ink"
               }`}
             >
-              {/* Soft mesh gradient backgrounds (warm amber + blue/navy Portal CPNS palette) */}
+              {/* Soft mesh gradient backgrounds */}
               {t.variant === "amber" && (
                 <div
                   aria-hidden
@@ -152,7 +152,7 @@ export function HomeTestimonials() {
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "radial-gradient(95% 68% at 88% 82%, rgba(37, 99, 235, 0.42) 0%, rgba(30, 120, 255, 0.24) 44%, transparent 75%), radial-gradient(85% 60% at 14% 76%, rgba(147, 197, 253, 0.52) 0%, transparent 72%)",
+                      "radial-gradient(95% 68% at 88% 82%, rgba(166,51,60, 0.42) 0%, rgba(166,51,60, 0.24) 44%, transparent 75%), radial-gradient(85% 60% at 14% 76%, rgba(223,157,158, 0.52) 0%, transparent 72%)",
                   }}
                 />
               )}
@@ -163,7 +163,7 @@ export function HomeTestimonials() {
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "radial-gradient(100% 62% at 24% 96%, rgba(59, 130, 246, 0.52) 0%, rgba(37, 99, 235, 0.28) 45%, transparent 76%), radial-gradient(72% 48% at 90% 88%, rgba(56, 189, 248, 0.26) 0%, transparent 72%)",
+                      "radial-gradient(100% 62% at 24% 96%, rgba(207,116,121, 0.52) 0%, rgba(166,51,60, 0.28) 45%, transparent 76%), radial-gradient(72% 48% at 90% 88%, rgba(239, 202, 202, 0.26) 0%, transparent 72%)",
                   }}
                 />
               )}

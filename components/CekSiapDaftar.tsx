@@ -28,12 +28,12 @@ const prodiCache = new Map<string, ProdiOption[]>();
 
 const GAYA: Record<StatusCek, { icon: typeof Check; warna: string; badge: string; teks: string }> = {
   COCOK: { icon: Check, warna: "bg-emerald-50 text-emerald-700", badge: "bg-emerald-50 text-emerald-700", teks: "Cocok" },
-  TIDAK: { icon: X, warna: "bg-red-50 text-[#B91C1C]", badge: "bg-red-50 text-[#B91C1C]", teks: "Tidak cocok" },
+  TIDAK: { icon: X, warna: "bg-maroon-50 text-maroon-700", badge: "bg-maroon-50 text-maroon-700", teks: "Tidak cocok" },
   CEK: { icon: CircleHelp, warna: "bg-amber-50 text-amber-800", badge: "bg-amber-50 text-amber-800", teks: "Pastikan" },
 };
 
 const INPUT =
-  "h-10 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-[13.5px] text-ink transition-colors hover:border-ink/25 focus:border-ink/45 focus:outline-none focus:ring-2 focus:ring-[#DC2626]/20";
+  "h-10 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-[13.5px] text-ink transition-colors hover:border-ink/25 focus:border-ink/45 focus:outline-none focus:ring-2 focus:ring-maroon-600/20";
 
 function baca<T>(key: string, fallback: T): T {
   try {
@@ -146,11 +146,11 @@ function TemplateDropdown({
                   setOpen(false);
                 }}
                 className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors ${
-                  selected ? "bg-red-50 font-semibold text-[#DC2626]" : "text-ink hover:bg-[#F3F5F9]"
+                  selected ? "bg-maroon-50 font-semibold text-maroon-600" : "text-ink hover:bg-[#F3F5F9]"
                 }`}
               >
                 <span className="truncate">{opt.label}</span>
-                {selected && <Check aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />}
+                {selected && <Check aria-hidden className="size-3.5 shrink-0 text-maroon-600" />}
               </button>
             );
           })}
@@ -172,7 +172,7 @@ function YaTidak({ label, value, onChange }: { label: string; value: boolean | n
         {[true, false].map((v) => (
           <label
             key={String(v)}
-            className={`flex h-8 cursor-pointer items-center rounded-lg px-3 text-[12.5px] font-medium has-focus-visible:ring-2 has-focus-visible:ring-[#DC2626]/40 ${value === v ? "bg-ink text-white" : "bg-[#F5F5F7] text-ink/75 hover:bg-[#EDEDF0]"}`}
+            className={`flex h-8 cursor-pointer items-center rounded-lg px-3 text-[12.5px] font-medium has-focus-visible:ring-2 has-focus-visible:ring-maroon-600/40 ${value === v ? "bg-ink text-white" : "bg-[#F5F5F7] text-ink/75 hover:bg-[#EDEDF0]"}`}
           >
             <input type="radio" name={name} className="sr-only" checked={value === v} onChange={() => onChange(v)} />
             {v ? "Ya" : "Tidak"}
@@ -288,7 +288,7 @@ export function CekSiapDaftar({ formasiId, syarat, dokumen, linkInstansi }: { fo
       <Panel title="Cek siap daftar">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
           <p className="max-w-md text-[13px] leading-relaxed text-ink/75">Cocokkan ijazah, usia, dan syarat khusus formasi ini sebelum mengakhiri pendaftaran di SSCASN.</p>
-          <button type="button" onClick={() => setBuka(true)} className="h-10 rounded-xl bg-ink px-4 text-[13px] font-semibold text-white hover:bg-ink/85">
+          <button type="button" onClick={() => setBuka(true)} className="h-10 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white hover:bg-maroon-700">
             Cek syaratku
           </button>
         </div>
@@ -410,7 +410,7 @@ export function CekSiapDaftar({ formasiId, syarat, dokumen, linkInstansi }: { fo
                         }}
                         className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[12.5px] transition-colors ${
                           selected
-                            ? "bg-red-50 font-semibold text-[#DC2626]"
+                            ? "bg-maroon-50 font-semibold text-maroon-600"
                             : "text-ink hover:bg-[#F3F5F9]"
                         }`}
                       >
@@ -469,7 +469,7 @@ export function CekSiapDaftar({ formasiId, syarat, dokumen, linkInstansi }: { fo
             {dokumen.map((d, i) => (
               <li key={i}>
                 <label className="flex cursor-pointer items-start gap-2.5 text-[12.5px] leading-relaxed text-ink/80">
-                  <input type="checkbox" className="mt-1 size-4 shrink-0 accent-[#DC2626]" checked={siap.includes(i)} onChange={() => centang(i)} />
+                  <input type="checkbox" className="mt-1 size-4 shrink-0 accent-maroon-600" checked={siap.includes(i)} onChange={() => centang(i)} />
                   <span className={siap.includes(i) ? "line-clamp-1 text-muted" : "line-clamp-3"}>{d}</span>
                 </label>
               </li>

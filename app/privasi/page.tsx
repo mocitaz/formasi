@@ -115,14 +115,14 @@ export default function PrivasiPage() {
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/syarat-ketentuan"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
               >
                 <FileText aria-hidden className="size-3.5 text-slate-500" />
                 Syarat &amp; Ketentuan
               </Link>
               <Link
                 href="/tentang"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
               >
                 <Lock aria-hidden className="size-3.5 text-slate-500" />
                 Tentang Kami
@@ -148,7 +148,7 @@ export default function PrivasiPage() {
                       </p>
                     ))}
                     {sec.bullets && (
-                      <ul className="space-y-2.5 rounded-2xl border border-[#EDF1F7] bg-[#F8FAFC] p-4">
+                      <ul className="space-y-2.5 rounded-2xl border border-[#EDF1F7] bg-slate-50 p-4">
                         {sec.bullets.map((b, i) => (
                           <li key={i} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700">
                             <Check aria-hidden className="mt-1 size-3.5 shrink-0 text-ink" />
@@ -164,7 +164,7 @@ export default function PrivasiPage() {
           </article>
 
           <aside className="space-y-4 lg:sticky lg:top-24">
-            <div className="rounded-[20px] border border-[#E5E9F0] bg-[#F8FAFC] p-5">
+            <div className="rounded-[20px] border border-[#E5E9F0] bg-slate-50 p-5">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-slate-500">Daftar Isi</p>
               <ol className="mt-3.5 space-y-1">
                 {SECTIONS.map((s, idx) => (
@@ -197,7 +197,7 @@ export default function PrivasiPage() {
 
             <a
               href="mailto:halo@portalcpns.com"
-              className="flex items-center gap-2.5 rounded-[20px] border border-[#E5E9F0] bg-white px-5 py-4 text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+              className="flex items-center gap-2.5 rounded-[20px] border border-[#E5E9F0] bg-white px-5 py-4 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50"
             >
               <Mail aria-hidden className="size-4 text-slate-400" />
               <span>halo@portalcpns.com</span>

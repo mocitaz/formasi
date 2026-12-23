@@ -134,7 +134,7 @@ export function InteractiveDrill({
         </span>
       </div>
       {loadError && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-[#B91C1C]">
+        <p role="alert" className="rounded-xl border border-maroon-200 bg-maroon-50 px-4 py-2.5 text-[13px] text-maroon-700">
           {loadError}
         </p>
       )}
@@ -162,7 +162,7 @@ export function InteractiveDrill({
               title: "Mini-Drill TKP",
               focus: "Pelayanan Publik, Jejaring, TIK, Profesionalisme & Anti-Radikalisme.",
               icon: HeartHandshake,
-              codeClass: "text-[#DC2626]",
+              codeClass: "text-maroon-600",
             },
           ] as const
         ).map((d) => {
@@ -188,7 +188,7 @@ export function InteractiveDrill({
                 <p className={`mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] ${d.codeClass}`}>
                   {d.code}
                 </p>
-                <h3 className="mt-1 text-[17.5px] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-[#DC2626]">
+                <h3 className="mt-1 text-[17.5px] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-maroon-600">
                   {d.title}
                 </h3>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{d.focus}</p>
@@ -199,8 +199,8 @@ export function InteractiveDrill({
                 onClick={() => void startDrill(d.title, { kategori: d.code })}
                 className={`mt-6 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold text-white transition-colors disabled:opacity-40 ${
                   d.code === "TKP"
-                    ? "bg-[#DC2626] hover:bg-[#B91C1C]"
-                    : "bg-[#0F172A] hover:bg-[#1E293B]"
+                    ? "bg-maroon-600 hover:bg-maroon-700"
+                    : "bg-slate-900 hover:bg-slate-800"
                 }`}
               >
                 <Play aria-hidden className="size-3.5 fill-current" /> Mulai Drill {d.code}
@@ -211,9 +211,9 @@ export function InteractiveDrill({
       </div>
 
       {/* Strip Latihan Cepat Campuran */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-slate-200/85 bg-[#F8FAFC] px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-slate-200/85 bg-slate-50 px-6 py-4">
         <div className="flex items-center gap-3.5">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-red-100 bg-white text-[#DC2626] shadow-2xs">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-maroon-100 bg-white text-maroon-600 shadow-2xs">
             <Flame aria-hidden className="size-4" />
           </span>
           <div>
@@ -225,7 +225,7 @@ export function InteractiveDrill({
           type="button"
           disabled={loading}
           onClick={() => void startDrill("Latihan Campuran Harian", {})}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:opacity-60"
         >
           <Play aria-hidden className="size-3.5 fill-current" /> {loading ? "Memuat…" : "Mulai 10 Soal"}
         </button>
@@ -236,7 +236,7 @@ export function InteractiveDrill({
         <div className="rounded-[28px] border-2 border-ink/15 bg-white p-6 shadow-md">
           <div className="flex items-center justify-between border-b border-[#F0F0F3] pb-3.5">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#DC2626]">Sesi Latihan Aktif</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-maroon-600">Sesi Latihan Aktif</span>
               <h3 className="text-[17px] font-semibold text-ink">{drillTitle}</h3>
             </div>
             <button
@@ -254,7 +254,7 @@ export function InteractiveDrill({
               <CheckCircle2 aria-hidden className="mx-auto size-12 text-emerald-600" />
               <h4 className="mt-3 text-[20px] font-semibold text-ink">Drill Selesai!</h4>
               <p className="mt-1 text-[14px] text-muted">
-                Skor kamu: <strong className="text-[#DC2626] tabular-nums">{score}</strong> / {activePool.length * 5} poin · Streak harian otomatis bertambah!
+                Skor kamu: <strong className="text-maroon-600 tabular-nums">{score}</strong> / {activePool.length * 5} poin · Streak harian otomatis bertambah!
               </p>
               <div className="mt-5 flex justify-center gap-2">
                 <button
@@ -308,7 +308,7 @@ export function InteractiveDrill({
                           showResult && isBest
                             ? "border-emerald-400 bg-emerald-50/70"
                             : showResult && isPicked && !isBest
-                              ? "border-red-300 bg-red-50/60"
+                              ? "border-maroon-300 bg-maroon-50/60"
                               : "border-[#EDEDF0] bg-[#FAFAFB] hover:border-ink/30 hover:bg-white"
                         }`}
                       >
@@ -367,7 +367,7 @@ export function InteractiveDrill({
                     <button
                       type="button"
                       onClick={onNext}
-                      className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-ink px-5 text-[13px] font-semibold text-white hover:bg-ink/85"
+                      className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-maroon-600 px-5 text-[13px] font-semibold text-white hover:bg-maroon-700"
                     >
                       {idx + 1 >= activePool.length ? "Lihat Hasil Drill" : "Soal Berikutnya"}
                       <ArrowRight className="size-4" />

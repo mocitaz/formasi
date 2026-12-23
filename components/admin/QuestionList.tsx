@@ -200,26 +200,26 @@ export function QuestionList({
             {rows.map((q) => (
               <li
                 key={q.id}
-                className="group relative flex items-start gap-4 px-5 py-4 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                className="group relative flex items-start gap-4 px-5 py-4 transition-colors hover:bg-slate-50 sm:px-6"
               >
-                <span className="mt-0.5 inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F4F5F7] text-[11.5px] font-semibold text-[#0F172A]">
+                <span className="mt-0.5 inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11.5px] font-semibold text-slate-900">
                   {q.category}
                 </span>
                 <div className="min-w-0 flex-1">
                   <button type="button" onClick={() => onOpen(q.id)} className="block w-full text-left after:absolute after:inset-0">
-                    <QuestionContent text={q.stem} className="line-clamp-2 text-[13.5px] leading-relaxed font-medium text-[#0F172A]" />
+                    <QuestionContent text={q.stem} className="line-clamp-2 text-[13.5px] leading-relaxed font-medium text-slate-900" />
                   </button>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-[#64748B]">
-                    <span className="font-medium text-[#475569]">{q.subTopic}</span>
-                    <span aria-hidden className="text-[#CBD5E1]">·</span>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-slate-500">
+                    <span className="font-medium text-slate-600">{q.subTopic}</span>
+                    <span aria-hidden className="text-slate-300">·</span>
                     <span>{DIFFICULTY_LABEL[q.difficulty]}</span>
                     {q.practice && (
-                      <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 text-[11px] font-medium text-[#334155]">
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
                         Latihan publik
                       </span>
                     )}
                     {q.imageUrl && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#F4F5F7] px-2 py-0.5 text-[11px] font-medium text-[#334155]">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
                         <ImageIcon aria-hidden className="size-3" /> Bergambar
                       </span>
                     )}
@@ -232,7 +232,7 @@ export function QuestionList({
                         ? "bg-emerald-50 text-emerald-700"
                         : q.status === "REVIEW"
                           ? "bg-amber-50 text-amber-800"
-                          : "bg-[#F4F5F7] text-[#64748B]"
+                          : "bg-slate-100 text-slate-500"
                     }`}
                   >
                     <span
@@ -241,7 +241,7 @@ export function QuestionList({
                           ? "bg-emerald-500"
                           : q.status === "REVIEW"
                             ? "bg-amber-500"
-                            : "bg-[#94A3B8]"
+                            : "bg-slate-400"
                       }`}
                     />
                     {STATUS_LABEL[q.status]}
@@ -250,7 +250,7 @@ export function QuestionList({
                     <Eye />
                   </IconButton>
                   {canDelete(q) && (
-                    <IconButton label="Hapus soal" onClick={() => setDeleting(q)} className="hover:bg-[#FEF2F2] hover:text-[#DC2626]">
+                    <IconButton label="Hapus soal" onClick={() => setDeleting(q)} className="hover:bg-maroon-50 hover:text-maroon-600">
                       <Trash2 />
                     </IconButton>
                   )}
@@ -280,9 +280,9 @@ export function QuestionList({
 
       {deleting && (
         <ConfirmDialog title="Hapus soal ini?" confirmLabel="Hapus soal" danger busy={busy} onConfirm={() => void onDelete()} onClose={() => setDeleting(null)}>
-          <p className="line-clamp-3 rounded-2xl bg-[#F8F9FA] px-3.5 py-2.5 text-[#0F172A]">{deleting.stem}</p>
+          <p className="line-clamp-3 rounded-2xl bg-slate-50 px-3.5 py-2.5 text-slate-900">{deleting.stem}</p>
           {usedIn.length > 0 && (
-            <p className="mt-3 text-[#0F172A]">
+            <p className="mt-3 text-slate-900">
               Soal ini juga akan keluar dari {usedIn.length} paket: <strong>{usedIn.map((p) => p.title).join(", ")}</strong>.
             </p>
           )}

@@ -55,11 +55,11 @@ const PADANAN_BY_SLUG = new Map<string, PadananInfo>(
 );
 
 const JENJANG_BAR_COLORS: Record<string, string> = {
-  SLTA: "#DC2626",
-  "D-III": "#2563EB",
-  "D-IV": "#0891B2",
+  SLTA: "#a6333c",
+  "D-III": "#b26732",
+  "D-IV": "#73584a",
   "S-1": "#0D9488",
-  "S-2": "#7C3AED",
+  "S-2": "#57202a",
   PROFESI: "#D97706",
   DOKTER: "#0F172A",
   LAINNYA: "#94A3B8",
@@ -70,7 +70,7 @@ function competitionTier(ratio: number | null) {
     return {
       badge: "Menunggu BKN",
       shortLabel: "Menunggu",
-      pillCls: "bg-[#0F172A] text-white",
+      pillCls: "bg-slate-900 text-white",
       barCls: "bg-slate-400",
       accentText: "text-ink",
     };
@@ -88,9 +88,9 @@ function competitionTier(ratio: number | null) {
     return {
       badge: "Persaingan Sedang",
       shortLabel: "Sedang",
-      pillCls: "bg-[#2563EB] text-white",
-      barCls: "bg-[#2563EB]",
-      accentText: "text-[#1D4ED8]",
+      pillCls: "bg-[#936023] text-white",
+      barCls: "bg-[#936023]",
+      accentText: "text-amber-800",
     };
   }
   if (ratio < 80) {
@@ -105,9 +105,9 @@ function competitionTier(ratio: number | null) {
   return {
     badge: "Sangat Ketat",
     shortLabel: "Sangat Ketat",
-    pillCls: "bg-[#DC2626] text-white",
-    barCls: "bg-[#DC2626]",
-    accentText: "text-[#DC2626]",
+    pillCls: "bg-maroon-600 text-white",
+    barCls: "bg-maroon-600",
+    accentText: "text-maroon-600",
   };
 }
 
@@ -276,7 +276,7 @@ export default async function InstansiPage({ params }: Props) {
 
       {/* 1. COMPACT LIGHT EDITORIAL BANNER (MINIMAL, SIMETRIS, TANPA RIBET) */}
       <div className="container-page pt-2.5 sm:pt-3">
-        <section className="rounded-[20px] border border-[#DCE7F5] bg-gradient-to-r from-[#F8FBFF] via-[#F2F7FE] to-[#EAF2FC] px-4 py-4 sm:rounded-[22px] sm:px-7 sm:py-6">
+        <section className="rounded-[20px] border border-maroon-100 bg-gradient-to-r from-[#fffafa] via-[#F2F7FE] to-[#EAF2FC] px-4 py-4 sm:rounded-[22px] sm:px-7 sm:py-6">
           <Breadcrumbs items={[{ href: "/instansi", label: "Instansi" }, { label: shortName }]} />
 
           <div className="mt-3 flex flex-col gap-4 sm:mt-3.5 sm:gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
@@ -416,7 +416,7 @@ export default async function InstansiPage({ params }: Props) {
             <div className="flex flex-col justify-between rounded-[22px] border border-slate-200/85 bg-white p-5 shadow-[0_10px_30px_-24px_rgba(15,23,42,0.14)] sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F4F6FA] text-[#DC2626]">
+                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F4F6FA] text-maroon-600">
                     <Gauge aria-hidden className="size-4" />
                   </span>
                   <div>
@@ -426,7 +426,7 @@ export default async function InstansiPage({ params }: Props) {
                     <p className="text-[11px] text-slate-500">Skala rasio pelamar per 1 kursi (BKN)</p>
                   </div>
                 </div>
-                <Link href="/statistik" className="text-[12px] font-semibold text-[#DC2626] hover:underline">
+                <Link href="/statistik" className="text-[12px] font-semibold text-maroon-600 hover:underline">
                   Semua 23 →
                 </Link>
               </div>
@@ -440,23 +440,23 @@ export default async function InstansiPage({ params }: Props) {
                       className="absolute top-0 z-10 -translate-x-1/2"
                       style={{ left: `${ratioGaugePct(rawRatio, maxGaugeRatio)}%` }}
                     >
-                      <div className="whitespace-nowrap rounded-lg bg-[#0F172A] px-2.5 py-1 font-mono text-[10.5px] font-bold text-white shadow-md tabular-nums">
+                      <div className="whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 font-mono text-[10.5px] font-bold text-white shadow-md tabular-nums">
                         {shortName} · {fmtRasio(rawRatio)}
                       </div>
-                      <div className="mx-auto h-0 w-0 border-x-[5px] border-t-[5px] border-x-transparent border-t-[#0F172A]" />
+                      <div className="mx-auto h-0 w-0 border-x-[5px] border-t-[5px] border-x-transparent border-t-slate-900" />
                     </div>
 
                     {/* 4 Segmen Warna Solid Selaras Badge */}
                     <div className="relative grid h-3 w-full grid-cols-4 gap-1">
                       <span className="rounded-l-full bg-[#0D9488]" />
-                      <span className="bg-[#2563EB]" />
+                      <span className="bg-[#936023]" />
                       <span className="bg-[#D97706]" />
-                      <span className="rounded-r-full bg-[#DC2626]" />
+                      <span className="rounded-r-full bg-maroon-600" />
 
                       {/* Garis Referensi Median Nasional */}
                       <span
                         aria-hidden
-                        className="pointer-events-none absolute -top-1 -bottom-1 w-[2px] -translate-x-1/2 rounded-full bg-[#0F172A]/45"
+                        className="pointer-events-none absolute -top-1 -bottom-1 w-[2px] -translate-x-1/2 rounded-full bg-slate-900/45"
                         style={{ left: `${ratioGaugePct(medianRatio, maxGaugeRatio)}%` }}
                         title={`Median Nasional: ${fmtRasio(medianRatio)}`}
                       />
@@ -491,8 +491,8 @@ export default async function InstansiPage({ params }: Props) {
                       {
                         label: `Terketat (${toughestInst.nama})`,
                         value: toughestInst.ratio,
-                        barCls: "bg-[#DC2626]/80",
-                        valCls: "text-[#DC2626]",
+                        barCls: "bg-maroon-600/80",
+                        valCls: "text-maroon-600",
                         highlight: false,
                       },
                     ].map((row) => (
@@ -526,7 +526,7 @@ export default async function InstansiPage({ params }: Props) {
             <div className="flex flex-col justify-between rounded-[22px] border border-slate-200/85 bg-white p-5 shadow-[0_10px_30px_-24px_rgba(15,23,42,0.14)] sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F4F6FA] text-[#0F172A]">
+                  <span className="inline-flex size-8 items-center justify-center rounded-xl bg-[#F4F6FA] text-slate-900">
                     <GraduationCap aria-hidden className="size-4" />
                   </span>
                   <div>
@@ -536,7 +536,7 @@ export default async function InstansiPage({ params }: Props) {
                     <p className="text-[11px] text-slate-500">Klik jenjang untuk filter formasi</p>
                   </div>
                 </div>
-                <Link href={`/cari?instansi=${slug}`} className="text-[12px] font-semibold text-[#DC2626] hover:underline">
+                <Link href={`/cari?instansi=${slug}`} className="text-[12px] font-semibold text-maroon-600 hover:underline">
                   Filter →
                 </Link>
               </div>
@@ -592,10 +592,10 @@ export default async function InstansiPage({ params }: Props) {
                       key={j.jenjang}
                       href={`/cari?instansi=${slug}&jenjang=${encodeURIComponent(j.jenjang)}`}
                       prefetch={false}
-                      className="group grid grid-cols-[10px_76px_1fr_auto] items-center gap-2.5 rounded-xl px-2.5 py-1.5 transition-colors hover:bg-[#F8FAFC]"
+                      className="group grid grid-cols-[10px_76px_1fr_auto] items-center gap-2.5 rounded-xl px-2.5 py-1.5 transition-colors hover:bg-slate-50"
                     >
                       <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: j.color }} />
-                      <span className="truncate text-[12.5px] font-semibold text-ink group-hover:text-[#DC2626]">
+                      <span className="truncate text-[12.5px] font-semibold text-ink group-hover:text-maroon-600">
                         {j.label}
                       </span>
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
@@ -648,7 +648,7 @@ export default async function InstansiPage({ params }: Props) {
                       <Link
                         href={`/cari?instansi=${slug}`}
                         prefetch={false}
-                        className="flex h-12 items-center justify-center border-t border-[#F0F0F3] text-[13px] font-medium text-[#DC2626] hover:bg-[#FAFAFB]"
+                        className="flex h-12 items-center justify-center border-t border-[#F0F0F3] text-[13px] font-medium text-maroon-600 hover:bg-[#FAFAFB]"
                       >
                         Lihat semua {num(jabItems.length)} jabatan di halaman Cari →
                       </Link>

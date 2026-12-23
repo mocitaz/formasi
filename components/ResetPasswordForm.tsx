@@ -39,7 +39,7 @@ function FormasiLogoMark() {
         <circle cx="15" cy="9" r="1.7" fill="#0F172A" />
         <circle cx="3" cy="15" r="1.7" fill="#0F172A" />
         <circle cx="9" cy="15" r="1.7" fill="#0F172A" />
-        <circle cx="15" cy="15" r="1.7" fill="#DC2626" />
+        <circle cx="15" cy="15" r="1.7" fill="#a6333c" />
       </svg>
     </span>
   );
@@ -159,7 +159,7 @@ export function ResetPasswordForm({ emailReady, next = null }: { emailReady: boo
               </p>
               <Link
                 href={loginHref}
-                className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0F172A] text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-[#1E293B]"
+                className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-xl bg-maroon-600 text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-maroon-700"
               >
                 Masuk Sekarang
               </Link>
@@ -189,7 +189,7 @@ export function ResetPasswordForm({ emailReady, next = null }: { emailReady: boo
               {error && (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-2.5 rounded-xl border border-red-200/80 bg-red-50 px-3.5 py-3 text-[13px] text-[#B91C1C]"
+                  className="mt-5 flex items-start gap-2.5 rounded-xl border border-maroon-200/80 bg-maroon-50 px-3.5 py-3 text-[13px] text-maroon-700"
                 >
                   <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
                   <span>{error}</span>
@@ -222,7 +222,7 @@ export function ResetPasswordForm({ emailReady, next = null }: { emailReady: boo
                   <button
                     type="submit"
                     disabled={busy || !emailReady}
-                    className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0F172A] text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-xl bg-maroon-600 text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-maroon-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {busy ? "Mengirim kode…" : "Kirim Kode OTP"}
                   </button>
@@ -266,7 +266,7 @@ export function ResetPasswordForm({ emailReady, next = null }: { emailReady: boo
                         type="button"
                         disabled={busy || cooldown > 0}
                         onClick={sendOtp}
-                        className="shrink-0 font-semibold text-[#DC2626] hover:underline disabled:text-slate-400 disabled:no-underline"
+                        className="shrink-0 font-semibold text-maroon-600 hover:underline disabled:text-slate-400 disabled:no-underline"
                       >
                         {cooldown > 0 ? `Kirim ulang (${cooldown}d)` : "Kirim ulang"}
                       </button>
@@ -303,7 +303,7 @@ export function ResetPasswordForm({ emailReady, next = null }: { emailReady: boo
                   <button
                     type="submit"
                     disabled={busy}
-                    className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0F172A] text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-xl bg-maroon-600 text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-maroon-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {busy ? "Menyimpan…" : "Simpan Kata Sandi Baru"}
                   </button>
@@ -314,7 +314,7 @@ export function ResetPasswordForm({ emailReady, next = null }: { emailReady: boo
                 Ingat kata sandimu?{" "}
                 <Link
                   href={loginHref}
-                  className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:text-[#DC2626] hover:decoration-[#DC2626]"
+                  className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:text-maroon-600 hover:decoration-maroon-600"
                 >
                   Masuk sekarang
                 </Link>
@@ -341,7 +341,7 @@ export function ResetPasswordForm({ emailReady, next = null }: { emailReady: boo
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(65% 58% at 12% 18%, rgba(217, 249, 157, 0.92) 0%, transparent 62%), radial-gradient(60% 55% at 92% 14%, rgba(167, 243, 208, 0.9) 0%, transparent 60%), radial-gradient(65% 60% at 85% 90%, rgba(196, 181, 253, 0.78) 0%, transparent 62%), radial-gradient(58% 52% at 50% 0%, rgba(224, 242, 254, 0.98) 0%, transparent 68%), linear-gradient(155deg, #f7fee7 0%, #f0f9ff 48%, #eef2ff 100%)",
+                "radial-gradient(65% 58% at 12% 18%, var(--color-maroon-200), transparent 65%), linear-gradient(155deg, var(--color-maroon-50), var(--color-maroon-100))",
             }}
           />
 

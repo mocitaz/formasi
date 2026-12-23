@@ -25,7 +25,7 @@ export function useAdminPage<T>(url: string | null) {
   const reload = () => setRevision(v => v + 1);
   const pending = state.key !== key;
   const message = pending ? <p role="status" className="p-3 text-sm">Memuat data…</p> : state.error ?
-    <p role="alert" className="p-3 text-sm text-red-700">{state.error} <button className="underline" onClick={reload}>Coba lagi</button></p> : null;
+    <p role="alert" className="p-3 text-sm text-maroon-700">{state.error} <button className="underline" onClick={reload}>Coba lagi</button></p> : null;
   const update = (change: (data: T) => T) => setState(prev =>
     prev.key === key && prev.data ? { ...prev, data: change(prev.data) } : prev);
   return { data: state.data, message, reload, update };

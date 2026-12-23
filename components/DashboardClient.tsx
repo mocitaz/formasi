@@ -141,7 +141,7 @@ export function DashboardClient({
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-[28px] border border-[#EDEDF0] bg-white p-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#DC2626]">Dashboard Belajar</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-maroon-600">Dashboard Belajar</p>
             <span
               className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                 user.activeTier === "FREE" ? "bg-[#F5F5F7] text-muted" : "bg-emerald-50 text-emerald-700"
@@ -159,7 +159,7 @@ export function DashboardClient({
           {(user.role === "ADMIN" || user.role === "EDITOR") && (
             <Link
               href="/admin"
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-red-50 px-4 text-[13px] font-semibold text-[#DC2626] transition-colors hover:bg-red-100"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-maroon-50 px-4 text-[13px] font-semibold text-maroon-600 transition-colors hover:bg-maroon-100"
             >
               <ShieldCheck aria-hidden className="size-4" /> Buka Admin Panel
             </Link>
@@ -167,7 +167,7 @@ export function DashboardClient({
           {user.activeTier === "FREE" && (
             <Link
               href="/paket"
-              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
             >
               <Sparkles aria-hidden className="size-4" /> Upgrade Paket
             </Link>
@@ -187,7 +187,7 @@ export function DashboardClient({
         {/* Form Target Formasi & Jalur */}
         <form onSubmit={onSave} className="rounded-[24px] border border-[#EDEDF0] bg-white p-6">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex size-9 items-center justify-center rounded-xl bg-red-50 text-[#DC2626]">
+            <span className="inline-flex size-9 items-center justify-center rounded-xl bg-maroon-50 text-maroon-600">
               <Target aria-hidden className="size-5" />
             </span>
             <div>
@@ -263,13 +263,13 @@ export function DashboardClient({
               />
             </div>
 
-            {err && <p className="text-[13px] text-[#DC2626]">{err}</p>}
+            {err && <p className="text-[13px] text-maroon-600">{err}</p>}
 
             <div className="flex items-center gap-3 pt-1">
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-ink px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-ink/85 disabled:opacity-50"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-maroon-600 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:opacity-50"
               >
                 {saved ? <Check aria-hidden className="size-4 text-emerald-400" /> : <Save aria-hidden className="size-4" />}
                 {saving ? "Menyimpan…" : saved ? "Tersimpan" : "Simpan Target"}
@@ -277,7 +277,7 @@ export function DashboardClient({
               {selectedInstansi && (
                 <Link
                   href={`/cari?instansi=${selectedInstansi.slug}`}
-                  className="text-[13px] font-medium text-[#DC2626] hover:underline"
+                  className="text-[13px] font-medium text-maroon-600 hover:underline"
                 >
                   Lihat formasi {selectedInstansi.singkatan} →
                 </Link>
@@ -316,7 +316,7 @@ export function DashboardClient({
               href="/tryout"
               className="flex flex-col justify-between rounded-2xl border border-[#EDEDF0] bg-white p-4 transition-colors hover:border-ink/25"
             >
-              <FileCheck2 aria-hidden className="size-5 text-[#DC2626]" />
+              <FileCheck2 aria-hidden className="size-5 text-maroon-600" />
               <div className="mt-3">
                 <p className="text-[14px] font-semibold text-ink">Tryout CAT</p>
                 <p className="text-[12px] text-muted">SKD 110 soal · 100 mnt</p>
@@ -326,7 +326,7 @@ export function DashboardClient({
               href="/skb"
               className="flex flex-col justify-between rounded-2xl border border-[#EDEDF0] bg-white p-4 transition-colors hover:border-ink/25"
             >
-              <BookOpenCheck aria-hidden className="size-5 text-[#DC2626]" />
+              <BookOpenCheck aria-hidden className="size-5 text-maroon-600" />
               <div className="mt-3">
                 <p className="text-[14px] font-semibold text-ink">SKB 40/60</p>
                 <p className="text-[12px] text-muted">Checklist &amp; kalkulator</p>
@@ -369,12 +369,12 @@ export function DashboardClient({
       <div className="rounded-[24px] border border-[#EDEDF0] bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <History aria-hidden className="size-4 text-[#DC2626]" />
+            <History aria-hidden className="size-4 text-maroon-600" />
             <h2 className="text-[15.5px] font-semibold tracking-[-0.02em] text-ink">
               Riwayat Tryout Terakhir Saya
             </h2>
           </div>
-          <Link href="/tryout" className="text-[12.5px] font-semibold text-[#DC2626] hover:underline">
+          <Link href="/tryout" className="text-[12.5px] font-semibold text-maroon-600 hover:underline">
             Lihat semua paket →
           </Link>
         </div>
@@ -387,7 +387,7 @@ export function DashboardClient({
             </p>
             <Link
               href="/tryout"
-              className="mt-3.5 inline-flex h-9 items-center rounded-xl bg-ink px-4 text-[12.5px] font-semibold text-white hover:bg-ink/85"
+              className="mt-3.5 inline-flex h-9 items-center rounded-xl bg-maroon-600 px-4 text-[12.5px] font-semibold text-white hover:bg-maroon-700"
             >
               Mulai Tryout Pertama
             </Link>
@@ -408,7 +408,7 @@ export function DashboardClient({
                             ? "bg-amber-50 text-amber-800"
                             : a.passedPg
                               ? "bg-emerald-50 text-emerald-700"
-                              : "bg-red-50 text-[#DC2626]"
+                              : "bg-maroon-50 text-maroon-600"
                         }`}
                       >
                         {isSkbAttempt ? "SKB CAT" : a.passedPg ? "Lolos PG" : "Belum PG"}
@@ -434,7 +434,7 @@ export function DashboardClient({
                     </div>
                     <Link
                       href={`/dashboard/riwayat/${a.id}`}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-red-50 px-3 text-[12px] font-semibold text-[#DC2626] hover:bg-red-100"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-maroon-50 px-3 text-[12px] font-semibold text-maroon-600 hover:bg-maroon-100"
                     >
                       <Award aria-hidden className="size-3.5" /> Rapor
                     </Link>
@@ -493,12 +493,12 @@ export function DashboardClient({
             <button
               type="submit"
               disabled={pwdBusy}
-              className="h-10 rounded-xl bg-ink px-4 text-[13px] font-semibold text-white hover:bg-ink/85 disabled:opacity-50"
+              className="h-10 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-50"
             >
               {pwdBusy ? "Menyimpan…" : "Simpan Password Baru"}
             </button>
             {pwdMsg && (
-              <p className={`sm:col-span-3 text-[12.5px] font-medium ${pwdMsg.ok ? "text-emerald-700" : "text-[#DC2626]"}`}>
+              <p className={`sm:col-span-3 text-[12.5px] font-medium ${pwdMsg.ok ? "text-emerald-700" : "text-maroon-600"}`}>
                 {pwdMsg.text}
               </p>
             )}

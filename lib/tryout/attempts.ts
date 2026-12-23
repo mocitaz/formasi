@@ -100,6 +100,21 @@ function mapSession(s: typeof schema.appExamSessions.$inferSelect): ExamSessionR
   };
 }
 
+/** Dashboard only needs timing and package IDs, never draft contents. */
+export async function unfinishedPackages(email: string) {
+  const key = norm(email);
+  if (!isDbConfigured()) {
+    const { examSessions = [] } = await readRuntimeStore();
+    return examSessions.filter(s => s.userEmail === key && !s.submittedAt)
+      .map(s => ({ packageId: s.packageId, expiresAt: Date.parse(s.startedAt) + s.durationSec * 1000 }));
+  }
+  await ensureRuntimeSchema();
+  const t = schema.appExamSessions;
+  const rows = await getDb().select({ packageId: t.packageId, startedAt: t.startedAt, duration: t.durationSec })
+    .from(t).where(and(eq(t.userEmail, key), isNull(t.submittedAt)));
+  return rows.map(s => ({ packageId: s.packageId, expiresAt: s.startedAt.getTime() + s.duration * 1000 }));
+}
+
 export async function findExamSession(email: string, packageId: string): Promise<ExamSessionRecord | null> {
   const key = norm(email);
   if (!isDbConfigured()) {

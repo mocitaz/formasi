@@ -18,15 +18,15 @@ export function RankList({ items, max, rank = true, unit, inset = false, start =
             <>
               {rank && (
                 <span
-                  className={`inline-flex size-[26px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${n < 3 ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"}`}
+                  className={`inline-flex size-[26px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${n < 3 ? "bg-maroon-600 text-white" : "bg-[#F5F5F7] text-muted"}`}
                 >
                   {n + 1}
                 </span>
               )}
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">{it.label}</span>
+                <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">{it.label}</span>
                 <span aria-hidden className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[#F0F0F3]">
-                  <span className={`block h-full rounded-full ${rank && n < 3 ? "bg-[#DC2626]" : "bg-ink/80"}`} style={{ width: `${Math.max(1.5, (it.value / top) * 100)}%` }} />
+                  <span className={`block h-full rounded-full ${rank && n < 3 ? "bg-maroon-600" : "bg-ink/80"}`} style={{ width: `${Math.max(1.5, (it.value / top) * 100)}%` }} />
                 </span>
               </span>
               <span className="shrink-0 text-right leading-tight">
@@ -58,9 +58,9 @@ export function RankList({ items, max, rank = true, unit, inset = false, start =
           <>
             {rank && <span className="num text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>}
             <span className="min-w-0">
-              <span className="block truncate text-sm text-ink group-hover:text-[#B91C1C]">{it.label}</span>
-              <span aria-hidden className="mt-1.5 block h-[3px] w-full overflow-hidden rounded-full bg-[#F1F5F9]">
-                <span className="block h-full rounded-full bg-[#B91C1C]" style={{ width: `${Math.max(1.5, (it.value / top) * 100)}%` }} />
+              <span className="block truncate text-sm text-ink group-hover:text-maroon-700">{it.label}</span>
+              <span aria-hidden className="mt-1.5 block h-[3px] w-full overflow-hidden rounded-full bg-slate-100">
+                <span className="block h-full rounded-full bg-maroon-700" style={{ width: `${Math.max(1.5, (it.value / top) * 100)}%` }} />
               </span>
             </span>
             <span className="text-right">

@@ -60,7 +60,7 @@ export function Figures({ items }: { items: Figure[] }) {
             </>
           );
           const heroCls =
-            "group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[18px] bg-gradient-to-br from-[#DC2626] via-[#E11D48] to-[#B91C1C] p-4 text-left text-white shadow-[0_14px_28px_-16px_rgba(220,38,38,0.48)]";
+            "group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[18px] bg-gradient-to-br from-maroon-600 via-maroon-700 to-maroon-700 p-4 text-left text-white shadow-[0_14px_28px_-16px_rgba(166,51,60,0.48)]";
           return it.onClick ? (
             <button key={it.label} type="button" onClick={it.onClick} className={`${heroCls} transition-transform duration-200 hover:-translate-y-0.5`}>
               {inner}
@@ -76,22 +76,22 @@ export function Figures({ items }: { items: Figure[] }) {
           tone === "emerald"
             ? "bg-emerald-50 text-emerald-700"
             : tone === "crimson"
-              ? "bg-[#FEF2F2] text-[#DC2626]"
-              : "bg-[#F4F5F7] text-[#475569]";
+              ? "bg-maroon-50 text-maroon-600"
+              : "bg-slate-100 text-slate-600";
 
         const card = (
           <>
             <span className="flex items-center justify-between gap-2">
-              <span className="truncate text-[12px] font-medium text-[#64748B]">{it.label}</span>
+              <span className="truncate text-[12px] font-medium text-slate-500">{it.label}</span>
               {Icon && (
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#F5F6F8] text-[#0F172A] transition-colors group-hover:bg-[#0F172A] group-hover:text-white">
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface text-slate-900 transition-colors group-hover:bg-slate-900 group-hover:text-white">
                   <Icon aria-hidden className="size-3.5" />
                 </span>
               )}
             </span>
             <span className="mt-2.5 flex items-end justify-between gap-3">
               <span className="min-w-0">
-                <span className="block truncate text-[21px] leading-tight font-semibold tracking-[-0.025em] text-[#0F172A] tabular-nums sm:text-[22px]">
+                <span className="block truncate text-[21px] leading-tight font-semibold tracking-[-0.025em] text-slate-900 tabular-nums sm:text-[22px]">
                   {it.value}
                 </span>
               </span>
@@ -109,7 +109,7 @@ export function Figures({ items }: { items: Figure[] }) {
                 {it.onClick && (
                   <ArrowUpRight
                     aria-hidden
-                    className="size-3.5 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0F172A]"
+                    className="size-3.5 text-slate-400 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-900"
                   />
                 )}
               </span>
@@ -142,8 +142,8 @@ function Sparkline({ values, label }: { values: number[]; label: string }) {
   const points = values.map((v, i) => `${((i / (values.length - 1)) * 72).toFixed(1)},${(26 - (v / max) * 24).toFixed(1)}`).join(" ");
   return (
     <svg viewBox="0 0 72 28" className="h-7 w-[72px] shrink-0 max-sm:hidden" role="img" aria-label={label}>
-      <polygon points={`0,28 ${points} 72,28`} fill="#DC2626" opacity="0.08" />
-      <polyline points={points} fill="none" stroke="#DC2626" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <polygon points={`0,28 ${points} 72,28`} fill="#a6333c" opacity="0.08" />
+      <polyline points={points} fill="none" stroke="#a6333c" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

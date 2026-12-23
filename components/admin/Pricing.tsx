@@ -107,20 +107,20 @@ export function Pricing({
             if (items.length === 0) return null;
             return (
               <div key={g.id} className="border-b border-black/[0.05] last:border-b-0">
-                <h3 className="px-5 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8] sm:px-6">
+                <h3 className="px-5 pt-4 pb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400 sm:px-6">
                   {g.title}
                 </h3>
                 <ul className="pb-2.5">
                   {items.map((m) => (
                     <li
                       key={m.code}
-                      className="flex items-center justify-between gap-3 px-5 py-2.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                      className="flex items-center justify-between gap-3 px-5 py-2.5 transition-colors hover:bg-slate-50 sm:px-6"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <PaymentBrandLogo code={m.code} className="h-6 w-[56px] shrink-0" />
                         <div className="min-w-0">
-                          <p className="truncate text-[13px] font-medium text-[#0F172A]">{m.label}</p>
-                          {!m.gatewayEnabled && <p className="text-[11.5px] text-[#94A3B8]">Nonaktif di akun BorderPay</p>}
+                          <p className="[overflow-wrap:anywhere] text-[13px] font-medium text-slate-900">{m.label}</p>
+                          {!m.gatewayEnabled && <p className="text-[11.5px] text-slate-400">Nonaktif di akun BorderPay</p>}
                         </div>
                       </div>
                       <Switch
@@ -177,16 +177,16 @@ function ProductForm({ product, onSaved, notify }: { product: AdminProduct; onSa
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-[14.5px] font-semibold text-[#0F172A]">{product.name}</h3>
+            <h3 className="text-[14.5px] font-semibold text-slate-900">{product.name}</h3>
             {discount > 0 && (
-              <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#DC2626]">
+              <span className="rounded-full bg-maroon-50 px-2.5 py-0.5 text-[11px] font-semibold text-maroon-600">
                 Hemat {discount}%
               </span>
             )}
           </div>
-          <p className="mt-1 text-[12.5px] text-[#64748B]">{product.description}</p>
+          <p className="mt-1 text-[12.5px] text-slate-500">{product.description}</p>
         </div>
-        <span className="flex shrink-0 items-center gap-2.5 rounded-full bg-[#F8F9FA] px-3 py-1.5 text-[12px] font-medium text-[#475569]">
+        <span className="flex shrink-0 items-center gap-2.5 rounded-full bg-slate-50 px-3 py-1.5 text-[12px] font-medium text-slate-600">
           {active ? "Dijual" : "Nonaktif"}
           <Switch label={`Jual ${product.name}`} checked={active} onChange={setActive} />
         </span>

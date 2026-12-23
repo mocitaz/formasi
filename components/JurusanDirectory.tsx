@@ -62,7 +62,7 @@ export function JurusanDirectory({ rows: packed, jenjangKuota }: { rows: PackedD
   return (
     <section className="min-w-0 space-y-4">
       {/* Filter & Search Bar (selaras dengan /cari & /instansi) */}
-      <div className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-3 sm:p-3.5">
+      <div className="rounded-2xl border border-slate-200/90 bg-slate-50 p-3 sm:p-3.5">
         <div className="flex flex-col gap-2.5">
           <label className="flex h-10 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3.5 transition-colors focus-within:border-slate-400">
             <Search aria-hidden className="size-4 shrink-0 text-slate-400" />
@@ -207,7 +207,7 @@ export function JurusanDirectory({ rows: packed, jenjangKuota }: { rows: PackedD
                     className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-4 transition-colors duration-150 hover:border-slate-300 hover:bg-[#FAFAFB]"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <span className="inline-flex rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[10.5px] font-bold text-slate-700">
+                      <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[10.5px] font-bold text-slate-700">
                         {jenjangLabel(r.jenjang)}
                       </span>
                       <div className="flex shrink-0 items-baseline gap-1">

@@ -95,18 +95,18 @@ export function Reports({
               return (
                 <li
                   key={r.id}
-                  className="flex flex-wrap items-start justify-between gap-4 px-5 py-4.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                  className="flex flex-wrap items-start justify-between gap-4 px-5 py-4.5 transition-colors hover:bg-slate-50 sm:px-6"
                 >
                   <div className="flex min-w-0 flex-1 basis-72 items-start gap-3.5">
-                    <span className="mt-0.5 inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-[#F4F5F7] text-[11.5px] font-semibold text-[#0F172A]">
+                    <span className="mt-0.5 inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11.5px] font-semibold text-slate-900">
                       {q ? q.category : "—"}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13.5px] font-semibold text-[#0F172A] wrap-anywhere">{r.reason}</p>
-                      <p className="mt-1 line-clamp-1 text-[12.5px] text-[#64748B]">
+                      <p className="text-[13.5px] font-semibold text-slate-900 wrap-anywhere">{r.reason}</p>
+                      <p className="mt-1 line-clamp-1 text-[12.5px] text-slate-500">
                         {q ? q.stem : "Soal ini sudah dihapus dari bank soal."}
                       </p>
-                      <p className="mt-1.5 text-[11.5px] font-medium text-[#94A3B8]" suppressHydrationWarning>
+                      <p className="mt-1.5 text-[11.5px] font-medium text-slate-400" suppressHydrationWarning>
                         {q ? `${q.subTopic} · ` : ""}
                         {relatif(r.createdAt)}
                       </p>

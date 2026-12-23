@@ -171,12 +171,12 @@ export default async function FormasiPage({ params }: Props) {
   const facts: { label: string; value: React.ReactNode; icon: React.ReactNode }[] = [
     {
       label: "Lokasi Penempatan",
-      icon: <MapPin aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />,
+      icon: <MapPin aria-hidden className="size-3.5 shrink-0 text-maroon-600" />,
       value:
         f.lokasi.tipe === "unit" ? (
           <span>{lokasi}</span>
         ) : (
-          <Link href={`/lokasi/${f.lokasi.slug}`} className="transition-colors hover:text-[#B91C1C]">
+          <Link href={`/lokasi/${f.lokasi.slug}`} className="transition-colors hover:text-maroon-700">
             {lokasi}
           </Link>
         ),
@@ -214,7 +214,7 @@ export default async function FormasiPage({ params }: Props) {
       {/* Google meminta lowongan yang sudah tutup tidak lagi ditandai JobPosting */}
       {Date.now() <= PENDAFTARAN_WINDOW.end.getTime() && <JsonLd data={jobPosting(f)} />}
 
-      {/* HEADER FRAMED SKY-LIGHT — SIMETRIS, BERSIH & SEIMBANG */}
+      {/* HEADER FRAMED BLUSH — SIMETRIS, BERSIH & SEIMBANG */}
       <div className="container-page pt-2">
         <header className="relative rounded-[24px] border border-slate-200/80 bg-[#EFF5FD] sm:rounded-[28px]">
           <div
@@ -253,7 +253,7 @@ export default async function FormasiPage({ params }: Props) {
                 <div className="min-w-0">
                   <Link
                     href={`/instansi/${f.instansi.slug}`}
-                    className="inline-block text-[12.5px] font-medium text-slate-600 transition-colors hover:text-[#DC2626] sm:text-[13px]"
+                    className="inline-block text-[12.5px] font-medium text-slate-600 transition-colors hover:text-maroon-600 sm:text-[13px]"
                   >
                     {f.instansi.nama}
                   </Link>
@@ -290,7 +290,7 @@ export default async function FormasiPage({ params }: Props) {
                   <span className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
                     Kuota
                   </span>
-                  <span className="text-[21px] font-extrabold leading-none tracking-[-0.03em] text-[#DC2626] tabular-nums sm:text-[24px]">
+                  <span className="text-[21px] font-extrabold leading-none tracking-[-0.03em] text-maroon-600 tabular-nums sm:text-[24px]">
                     {num(f.jumlah)}
                   </span>
                   <span className="text-[12.5px] font-medium text-slate-600">formasi</span>
@@ -371,7 +371,7 @@ export default async function FormasiPage({ params }: Props) {
                       <span>Teks asli SSCASN</span>
                       <ChevronDown aria-hidden className="size-3 transition-transform group-open/raw:rotate-180" />
                     </summary>
-                    <p className="mt-1.5 rounded-lg bg-[#F8FAFC] p-2.5 text-[11.5px] leading-relaxed text-slate-600">
+                    <p className="mt-1.5 rounded-lg bg-slate-50 p-2.5 text-[11.5px] leading-relaxed text-slate-600">
                       {f.pendidikanRaw}
                     </p>
                   </details>
@@ -409,11 +409,11 @@ export default async function FormasiPage({ params }: Props) {
                   <span>Dokumen Persyaratan</span>
                 </h2>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10.5px] font-semibold text-slate-600 tabular-nums">
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10.5px] font-semibold text-slate-600 tabular-nums">
                     {wajib.length} wajib{opsional.length ? ` · ${opsional.length} opsional` : ""}
                   </span>
                   {angkaSyarat.ipkMin !== null && (
-                    <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10.5px] font-semibold text-indigo-800 tabular-nums">
+                    <span className="rounded-full bg-maroon-50 px-2 py-0.5 text-[10.5px] font-semibold text-maroon-800 tabular-nums">
                       IPK ≥ {formatIpk(angkaSyarat.ipkMin)}
                     </span>
                   )}

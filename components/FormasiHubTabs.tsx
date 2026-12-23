@@ -28,7 +28,7 @@ export function FormasiHubTabs({ active }: { active: Tab }) {
                   : "text-muted hover:text-ink"
               }`}
             >
-              <Icon aria-hidden className={`size-3.5 ${isOn ? "text-[#DC2626]" : "text-muted"}`} />
+              <Icon aria-hidden className={`size-3.5 ${isOn ? "text-maroon-600" : "text-muted"}`} />
               {t.label}
             </Link>
           );

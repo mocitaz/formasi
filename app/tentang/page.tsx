@@ -79,14 +79,14 @@ export default function TentangPage() {
             <div className="flex flex-wrap gap-2.5">
               <Link
                 href="/tryout"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
               >
                 <Play aria-hidden className="size-3.5 fill-current" />
                 Mulai Tryout Gratis
               </Link>
               <Link
                 href="/informasi"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50"
               >
                 <BookOpen aria-hidden className="size-3.5 text-slate-500" />
                 Jadwal &amp; Edaran
@@ -95,7 +95,7 @@ export default function TentangPage() {
           </div>
 
           {/* 4 Metric Strip Clean Hairline */}
-          <div className="mt-8 grid grid-cols-2 divide-y divide-[#EDF1F7] overflow-hidden rounded-2xl border border-[#E5E9F0] bg-[#F8FAFC] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="mt-8 grid grid-cols-2 divide-y divide-[#EDF1F7] overflow-hidden rounded-2xl border border-[#E5E9F0] bg-slate-50 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {HIGHLIGHTS.map((h) => (
               <div key={h.label} className="px-5 py-4">
                 <p className="text-[24px] font-bold tracking-[-0.03em] text-ink tabular-nums sm:text-[26px]">
@@ -125,7 +125,7 @@ export default function TentangPage() {
                     key={item.title}
                     className="rounded-[22px] border border-[#E5E9F0] bg-white p-6 transition-colors hover:border-slate-300"
                   >
-                    <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#F8FAFC] text-ink ring-1 ring-[#E5E9F0]">
+                    <span className="inline-flex size-10 items-center justify-center rounded-xl bg-slate-50 text-ink ring-1 ring-[#E5E9F0]">
                       <Icon aria-hidden className="size-4.5" />
                     </span>
                     <h3 className="mt-4 text-[16px] font-bold tracking-[-0.015em] text-ink">{item.title}</h3>
@@ -138,7 +138,7 @@ export default function TentangPage() {
 
           {/* Metodologi & Independensi (2 Kolom Formal) */}
           <div className="grid gap-5 lg:grid-cols-2">
-            <section className="rounded-[22px] border border-[#E5E9F0] bg-[#F8FAFC] p-6">
+            <section className="rounded-[22px] border border-[#E5E9F0] bg-slate-50 p-6">
               <h2 className="text-[17px] font-bold tracking-[-0.02em] text-ink">Metodologi Pengolahan Data</h2>
               <p className="mt-1 text-[13px] text-slate-500">
                 Standar kurasi data publik yang kami terapkan untuk meminimalkan kesalahan informasi.
@@ -188,7 +188,7 @@ export default function TentangPage() {
                 {CONTACT_URL ? (
                   <a
                     href={CONTACT_URL}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
                   >
                     <Mail aria-hidden className="size-3.5" />
                     Hubungi Pengelola
@@ -196,7 +196,7 @@ export default function TentangPage() {
                 ) : (
                   <a
                     href="mailto:halo@portalcpns.com"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
                   >
                     <Mail aria-hidden className="size-3.5" />
                     halo@portalcpns.com
@@ -204,13 +204,13 @@ export default function TentangPage() {
                 )}
                 <Link
                   href="/syarat-ketentuan"
-                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                  className="inline-flex h-9 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
                 >
                   Syarat &amp; Ketentuan <ArrowRight aria-hidden className="size-3.5 text-slate-400" />
                 </Link>
                 <Link
                   href="/privasi"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-[#F8FAFC]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
                 >
                   <Lock aria-hidden className="size-3.5 text-slate-400" />
                   Privasi

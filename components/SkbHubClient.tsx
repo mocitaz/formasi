@@ -140,7 +140,7 @@ export function SkbHubClient() {
         {/* 1. Kalkulator Integrasi Nilai Akhir 40% SKD + 60% SKB */}
         <section className="rounded-[24px] border border-[#EDEDF0] bg-white p-6">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex size-9 items-center justify-center rounded-xl bg-red-50 text-[#DC2626]">
+            <span className="inline-flex size-9 items-center justify-center rounded-xl bg-maroon-50 text-maroon-600">
               <Calculator aria-hidden className="size-5" />
             </span>
             <div>
@@ -164,7 +164,7 @@ export function SkbHubClient() {
                 max={550}
                 value={skdScore}
                 onChange={(e) => setSkdScore(Number(e.target.value))}
-                className="mt-1.5 w-full accent-[#DC2626]"
+                className="mt-1.5 w-full accent-maroon-600"
               />
             </div>
 
@@ -218,7 +218,7 @@ export function SkbHubClient() {
             </div>
 
             {/* Result box */}
-            <div className="rounded-2xl bg-[#0F172A] p-5 text-white">
+            <div className="rounded-2xl bg-slate-900 p-5 text-white">
               <div className="flex items-baseline justify-between">
                 <span className="text-[12px] font-semibold uppercase tracking-wider text-white/65">
                   Estimasi Nilai Akhir Terintegrasi
@@ -295,7 +295,7 @@ export function SkbHubClient() {
             <span className="text-[12px] text-muted">Latihan SKB CAT 90 menit tersedia sekarang</span>
             <Link
               href="/tryout/skb-2026-rumpun-populer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white hover:bg-[#B91C1C]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[12.5px] font-semibold text-white hover:bg-maroon-700"
             >
               <Play aria-hidden className="size-3.5 fill-current" /> Mulai Tryout SKB
             </Link>

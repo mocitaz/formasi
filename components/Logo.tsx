@@ -2,8 +2,8 @@ type SymbolProps = { size?: number; mono?: "black" | "white"; className?: string
 
 /** Simbol: grid 3×3 titik, titik kanan-bawah merah — "dari ribuan formasi, satu kursi untukmu". */
 export function LogoSymbol({ size = 20, mono, className, title }: SymbolProps) {
-  const dot = mono === "white" ? "#FFFFFF" : mono === "black" ? "#0F172A" : "#64748B";
-  const accent = mono === "white" ? "#FFFFFF" : mono === "black" ? "#0F172A" : "#DC2626";
+  const dot = mono === "white" ? "#FFFFFF" : mono === "black" ? "#0F172A" : "var(--color-muted, #64748B)";
+  const accent = mono === "white" ? "#FFFFFF" : mono === "black" ? "#0F172A" : "var(--color-accent, #a6333c)";
   const pos = [4, 12, 20];
   return (
     <svg

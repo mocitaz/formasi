@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-const SHADES = ["#DC2626", "#0F172A", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"];
+const SHADES = ["#a6333c", "#0F172A", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1"];
 const pct = (v: number, total: number) => `${((v / Math.max(1, total)) * 100).toFixed(1).replace(".", ",")}%`;
 
 function buildFaq(releasedCount: number, totalTarget: number, totalRows: number) {
@@ -91,7 +91,7 @@ export default async function Home() {
     <div className="bg-white">
       {/* 1. FRAMED CINEMATIC HERO — KONTEN PERSIS CENTER TENGAH, SUBJEK UTUH DI KIRI-KANAN BAWAH */}
       <div className="container-page pt-2">
-        <section className="relative z-20 flex min-h-[460px] flex-col items-center justify-center rounded-[24px] bg-[#0B2A5B] shadow-[0_24px_60px_-30px_rgba(15,23,42,0.32)] sm:min-h-[590px] sm:rounded-[28px] lg:min-h-[630px]">
+        <section className="relative z-20 flex min-h-[420px] flex-col items-center justify-center rounded-[24px] bg-[#0B2A5B] shadow-[0_24px_60px_-30px_rgba(15,23,42,0.32)] sm:min-h-[510px] sm:rounded-[28px] lg:min-h-[550px]">
           {/* Wrapper latar ter-clip rounded-[28px] agar dropdown SearchBox tidak terpotong */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] sm:rounded-[28px]">
             <Image
@@ -116,10 +116,10 @@ export default async function Home() {
           </div>
 
           {/* Layout Hero: Judul & Subjudul Presisi di Atas, CTA + Search Seimbang di Bawah-Tengah */}
-          <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-4 pb-6 pt-9 text-center sm:px-8 sm:pb-10 sm:pt-14 lg:pt-16">
+          <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-4 pb-6 pt-9 text-center sm:px-8 sm:pb-10 sm:pt-10 lg:pt-12">
             {/* Blok Atas: Judul & Subjudul */}
             <div>
-              <h1 className="text-[26px] font-medium leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_2px_14px_rgba(11,15,25,0.22)] sm:text-[42px] sm:leading-[1.1] lg:text-[48px]">
+              <h1 className="text-[24px] font-medium leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_2px_14px_rgba(11,15,25,0.22)] sm:text-[36px] sm:leading-[1.1] lg:text-[40px]">
                 Wujudkan Langkahmu Jadi ASN.
                 <br />
                 Semua di Satu Tempat.
@@ -131,20 +131,20 @@ export default async function Home() {
             </div>
 
             {/* Blok Bawah-Tengah Seimbang: CTA + SearchBox + Coba Cepat */}
-            <div className="mb-5 mt-auto flex w-full flex-col items-center pt-4 sm:mb-14 lg:mb-16">
+            <div className="mb-5 mt-auto flex w-full flex-col items-center pt-4 sm:mb-10 lg:mb-12">
               <div className="grid w-full max-w-md grid-cols-2 gap-2 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-2.5">
                 <Link
                   href="/tryout"
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white shadow-[0_14px_30px_-10px_rgba(220,38,38,0.65)] transition-all hover:bg-[#B91C1C] sm:min-w-[184px] sm:gap-2 sm:px-5 sm:text-[13px]"
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-1.5 text-xs font-semibold text-white shadow-[0_14px_30px_-10px_rgba(166,51,60,0.65)] transition-all hover:bg-maroon-700 sm:min-w-[184px] sm:gap-2 sm:px-5 sm:text-[13px]"
                 >
                   <Play aria-hidden className="size-3.5 shrink-0 fill-current" />
-                  <span className="truncate">Tryout Gratis</span>
+                  <span>Tryout Gratis</span>
                 </Link>
                 <Link
                   href="/cari"
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white/94 px-3.5 text-[12.5px] font-medium text-ink backdrop-blur-md transition-colors hover:bg-white sm:min-w-[184px] sm:px-5 sm:text-[13px]"
+                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-white/94 px-1.5 text-xs font-medium text-ink backdrop-blur-md transition-colors hover:bg-white sm:min-w-[184px] sm:px-5 sm:text-[13px]"
                 >
-                  <span className="truncate">Jelajahi Formasi</span> <ArrowRight aria-hidden className="size-3.5 shrink-0" />
+                  <span>Cari Formasi</span> <ArrowRight aria-hidden className="size-3.5 shrink-0" />
                 </Link>
               </div>
 
@@ -227,7 +227,7 @@ export default async function Home() {
             <h2 className="text-[20px] font-semibold tracking-[-0.025em] text-ink sm:text-[22px]">
               Satu platform menuju CAT 2026
             </h2>
-            <Link href="/tryout" className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#DC2626] hover:underline">
+            <Link href="/tryout" className="inline-flex items-center gap-1 text-[13px] font-semibold text-maroon-600 hover:underline">
               Lihat semua tryout <ChevronRight aria-hidden className="size-4" />
             </Link>
           </div>
@@ -236,7 +236,7 @@ export default async function Home() {
             {/* Kartu 1 (Lebar): Deep Navy — Simulasi Tryout CAT SKD & SKB */}
             <Link
               href="/tryout"
-              className="group relative flex min-h-[290px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#171E36] p-7 text-white shadow-[0_20px_44px_-28px_rgba(23,30,54,0.65)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[320px] sm:p-8"
+              className="group relative flex min-h-[250px] flex-col justify-end overflow-hidden rounded-[22px] bg-maroon-950 p-6 text-white shadow-[0_20px_44px_-28px_rgba(66,21,28,0.65)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[280px]"
             >
               {/* Aksen geometris kotak lembut di kanan */}
               <svg
@@ -266,10 +266,10 @@ export default async function Home() {
               </div>
             </Link>
 
-            {/* Kartu 2: Royal Blue — Statistik Pelamar & Tren BKN */}
+            {/* Kartu 2: Statistik Pelamar & Tren BKN */}
             <Link
               href="/statistik"
-              className="group relative flex min-h-[290px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#1E78FF] p-7 text-white shadow-[0_20px_44px_-28px_rgba(30,120,255,0.55)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[320px]"
+              className="group relative flex min-h-[250px] flex-col justify-end overflow-hidden rounded-[22px] bg-maroon-600 p-6 text-white shadow-[0_20px_44px_-28px_rgba(166,51,60,0.55)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[280px]"
             >
               {/* Aksen geometris lingkaran & segitiga di bagian atas */}
               <svg
@@ -278,18 +278,18 @@ export default async function Home() {
                 className="pointer-events-none absolute inset-x-0 top-0 h-[135px] w-full transition-transform duration-500 ease-out group-hover:scale-105"
                 preserveAspectRatio="xMidYMin slice"
               >
-                <circle cx="14" cy="48" r="54" fill="none" stroke="#0B4CC4" strokeWidth="14" />
-                <circle cx="14" cy="48" r="24" fill="none" stroke="#0B4CC4" strokeWidth="10" />
-                <circle cx="136" cy="42" r="56" fill="#125CE0" />
-                <g stroke="#1E78FF" strokeWidth="4">
+                <circle cx="14" cy="48" r="54" fill="none" stroke="#76232b" strokeWidth="14" />
+                <circle cx="14" cy="48" r="24" fill="none" stroke="#76232b" strokeWidth="10" />
+                <circle cx="136" cy="42" r="56" fill="#902a33" />
+                <g stroke="#a6333c" strokeWidth="4">
                   <line x1="112" y1="-10" x2="112" y2="98" />
                   <line x1="124" y1="-10" x2="124" y2="98" />
                   <line x1="136" y1="-10" x2="136" y2="98" />
                   <line x1="148" y1="-10" x2="148" y2="98" />
                   <line x1="160" y1="-10" x2="160" y2="98" />
                 </g>
-                <polygon points="212,0 280,52 212,104" fill="#60A5FA" fillOpacity="0.65" />
-                <polygon points="280,52 280,124 224,88" fill="#0B4CC4" />
+                <polygon points="212,0 280,52 212,104" fill="#efcaca" fillOpacity="0.65" />
+                <polygon points="280,52 280,124 224,88" fill="#76232b" />
               </svg>
 
               <div className="relative z-10">
@@ -309,7 +309,7 @@ export default async function Home() {
             {/* Kartu 3: Warm Amber — Jadwal & 23 Edaran Resmi */}
             <Link
               href="/informasi"
-              className="group relative flex min-h-[290px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#FBB03B] p-7 text-white shadow-[0_20px_44px_-28px_rgba(245,158,11,0.5)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[320px] md:col-span-2 lg:col-span-1"
+              className="group relative flex min-h-[250px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#FBB03B] p-6 text-white shadow-[0_20px_44px_-28px_rgba(245,158,11,0.5)] transition-transform duration-200 hover:-translate-y-1 sm:min-h-[280px] md:col-span-2 lg:col-span-1"
             >
               {/* Aksen geometris bulat & diagonal hangat di bagian atas */}
               <svg
@@ -382,13 +382,13 @@ export default async function Home() {
                 key={s.step}
                 href={s.href}
                 prefetch={false}
-                className="group flex flex-col justify-between border-t border-slate-200/90 pt-5 transition-colors hover:border-[#DC2626]/60"
+                className="group flex flex-col justify-between border-t border-slate-200/90 pt-5 transition-colors hover:border-maroon-600/60"
               >
                 <div>
-                  <span className="font-mono text-[13px] font-bold tracking-[0.06em] text-[#DC2626]">
+                  <span className="font-mono text-[13px] font-bold tracking-[0.06em] text-maroon-600">
                     {s.step}
                   </span>
-                  <h3 className="mt-2.5 text-[17px] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-[#DC2626]">
+                  <h3 className="mt-2.5 text-[17px] font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-maroon-600">
                     {s.title}
                   </h3>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{s.desc}</p>
@@ -435,7 +435,7 @@ export default async function Home() {
               <p className="text-[12px] font-medium text-muted">Total kuota terbuka</p>
               <CountUp
                 value={totalKuota}
-                className="mt-1.5 block text-[32px] font-semibold leading-none tracking-[-0.04em] text-[#DC2626] tabular-nums"
+                className="mt-1.5 block text-[28px] font-semibold leading-none tracking-[-0.04em] text-maroon-600 tabular-nums"
               />
               <p className="mt-2 text-[12px] text-muted">
                 Tersebar di <strong className="font-semibold text-ink tabular-nums">{num(totalRows)}</strong> formasi aktif
@@ -446,7 +446,7 @@ export default async function Home() {
               <p className="text-[12px] font-medium text-muted">Jurusan kanonik 1-to-1</p>
               <CountUp
                 value={ds.prodi.length}
-                className="mt-1.5 block text-[32px] font-semibold leading-none tracking-[-0.04em] text-ink tabular-nums"
+                className="mt-1.5 block text-[28px] font-semibold leading-none tracking-[-0.04em] text-ink tabular-nums"
               />
               <p className="mt-2 text-[12px] text-muted">Persis sesuai teks kualifikasi SSCASN</p>
             </Link>
@@ -501,7 +501,7 @@ export default async function Home() {
                   <h3 className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
                     <Search aria-hidden className="size-4 text-muted" /> Jurusan Kuota Terbanyak
                   </h3>
-                  <Link href="/cari" className="text-[12px] font-semibold text-[#DC2626] hover:underline">
+                  <Link href="/cari" className="text-[12px] font-semibold text-maroon-600 hover:underline">
                     Semua {num(ds.prodi.length)} →
                   </Link>
                 </div>
@@ -511,18 +511,18 @@ export default async function Home() {
                       <Link
                         href={`/cari?jurusan=${p.slug}`}
                         prefetch={false}
-                        className="group grid grid-cols-[24px_1fr_auto] items-center gap-x-3 py-2.5 transition-colors hover:text-[#DC2626]"
+                        className="group grid grid-cols-[24px_1fr_auto] items-center gap-x-3 py-2.5 transition-colors hover:text-maroon-600"
                       >
-                        <span className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}>
+                        <span className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-maroon-600" : "text-muted"}`}>
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="min-w-0">
-                          <span className="block truncate text-[13.5px] font-medium text-ink group-hover:text-[#DC2626]">
+                          <span className="block truncate text-[13.5px] font-medium text-ink group-hover:text-maroon-600">
                             {titleCase(p.label)}
                           </span>
                           <span aria-hidden className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-[#F0F0F3]">
                             <span
-                              className={`block h-full rounded-full ${i < 3 ? "bg-[#DC2626]" : "bg-[#475569]"}`}
+                              className={`block h-full rounded-full ${i < 3 ? "bg-maroon-600" : "bg-slate-600"}`}
                               style={{ width: `${Math.max(4, (p.totalKuota / maxProdiKuota) * 100)}%` }}
                             />
                           </span>
@@ -541,7 +541,7 @@ export default async function Home() {
                   <h3 className="flex items-center gap-2 text-[14.5px] font-semibold text-ink">
                     <Target aria-hidden className="size-4 text-muted" /> Instansi Kuota Terbanyak
                   </h3>
-                  <Link href="/instansi" className="text-[12px] font-semibold text-[#DC2626] hover:underline">
+                  <Link href="/instansi" className="text-[12px] font-semibold text-maroon-600 hover:underline">
                     Semua {num(ds.instansi.length)} →
                   </Link>
                 </div>
@@ -557,12 +557,12 @@ export default async function Home() {
                           <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={24} />
                         </span>
                         <span className="min-w-0">
-                          <span className="block truncate text-[13.5px] font-medium text-ink group-hover:text-[#DC2626]">
+                          <span className="block truncate text-[13.5px] font-medium text-ink group-hover:text-maroon-600">
                             {inst.nama}
                           </span>
                           <span aria-hidden className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-[#F0F0F3]">
                             <span
-                              className={`block h-full rounded-full ${i < 3 ? "bg-[#DC2626]" : "bg-ink"}`}
+                              className={`block h-full rounded-full ${i < 3 ? "bg-maroon-600" : "bg-ink"}`}
                               style={{ width: `${Math.max(4, (inst.totalKuota / maxInstKuota) * 100)}%` }}
                             />
                           </span>
@@ -610,42 +610,42 @@ export default async function Home() {
         {/* 7. FINAL CLOSING CTA BANNER — LIGHT ARCHITECTURAL SPLIT */}
         <section
           aria-label="Mulai persiapan CPNS 2026"
-          className="grid grid-cols-1 overflow-hidden rounded-[26px] border border-[#D4E2F4] bg-gradient-to-br from-[#F6FAFF] via-[#EFF5FD] to-[#E5EFFB] text-ink shadow-[0_20px_50px_-34px_rgba(37,99,235,0.22)] md:grid-cols-[0.36fr_0.64fr]"
+          className="grid grid-cols-1 overflow-hidden rounded-[26px] border border-maroon-100 bg-gradient-to-br from-[#F6FAFF] via-maroon-50 to-[#E5EFFB] text-ink shadow-[0_20px_50px_-34px_rgba(166,51,60,0.22)] md:grid-cols-[0.36fr_0.64fr]"
         >
-          {/* Kiri: Blok Geometris Arsitektural Biru-Navy Asli */}
-          <div className="relative hidden min-h-[260px] overflow-hidden bg-[#1D4ED8] md:block">
+          {/* Kiri: Blok Geometris Arsitektural */}
+          <div className="relative hidden min-h-[260px] overflow-hidden bg-maroon-700 md:block">
             <svg
               aria-hidden
               viewBox="0 0 360 320"
               preserveAspectRatio="xMidYMid slice"
               className="h-full w-full"
             >
-              {/* Latar biru sedang */}
-              <rect width="360" height="320" fill="#2563EB" />
+              {/* Latar marun */}
+              <rect width="360" height="320" fill="#bb5057" />
               {/* Kolom kanan gelap */}
-              <rect x="240" y="0" width="120" height="210" fill="#172554" />
-              <rect x="240" y="210" width="120" height="55" fill="#60A5FA" fillOpacity="0.45" />
-              <rect x="240" y="265" width="120" height="55" fill="#1E3A8A" />
+              <rect x="240" y="0" width="120" height="210" fill="#42151c" />
+              <rect x="240" y="210" width="120" height="55" fill="#efcaca" fillOpacity="0.45" />
+              <rect x="240" y="265" width="120" height="55" fill="#76232b" />
               {/* Tangga blok tengah */}
-              <rect x="120" y="105" width="60" height="105" fill="#172554" />
-              <rect x="180" y="210" width="60" height="55" fill="#172554" />
-              <rect x="120" y="265" width="60" height="55" fill="#60A5FA" fillOpacity="0.55" />
-              <rect x="180" y="265" width="60" height="55" fill="#172554" />
+              <rect x="120" y="105" width="60" height="105" fill="#42151c" />
+              <rect x="180" y="210" width="60" height="55" fill="#42151c" />
+              <rect x="120" y="265" width="60" height="55" fill="#efcaca" fillOpacity="0.55" />
+              <rect x="180" y="265" width="60" height="55" fill="#42151c" />
               {/* Blok kiri bawah */}
-              <rect x="36" y="210" width="84" height="55" fill="#172554" />
-              <rect x="0" y="265" width="120" height="55" fill="#172554" />
+              <rect x="36" y="210" width="84" height="55" fill="#42151c" />
+              <rect x="0" y="265" width="120" height="55" fill="#42151c" />
               {/* Aksen kotak halus */}
-              <rect x="120" y="210" width="60" height="55" fill="#60A5FA" fillOpacity="0.5" />
-              <rect x="0" y="0" width="120" height="105" fill="#3B82F6" fillOpacity="0.35" />
+              <rect x="120" y="210" width="60" height="55" fill="#efcaca" fillOpacity="0.5" />
+              <rect x="0" y="0" width="120" height="105" fill="#cf7479" fillOpacity="0.35" />
             </svg>
           </div>
 
           {/* Kanan: Copy Editorial Terang & Tombol Profesional */}
-          <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+          <div className="flex flex-col justify-center px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
               Portal CPNS 2026
             </p>
-            <h2 className="mt-2.5 text-[26px] font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[34px]">
+            <h2 className="mt-2.5 text-[22px] font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[30px]">
               Siap hadapi CPNS 2026 lebih tenang?
             </h2>
             <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-slate-600">
@@ -656,14 +656,14 @@ export default async function Home() {
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <Link
                 href="/tryout"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#DC2626] px-6 text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(220,38,38,0.65)] transition-colors hover:bg-[#B91C1C]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 px-6 text-[13.5px] font-semibold text-white shadow-[0_12px_26px_-12px_rgba(166,51,60,0.65)] transition-colors hover:bg-maroon-700"
               >
                 <Play aria-hidden className="size-3.5 fill-current" />
                 Mulai Tryout Gratis
               </Link>
               <Link
                 href="/cari"
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#CBD8EA] bg-white px-5 text-[13.5px] font-semibold text-ink shadow-2xs transition-colors hover:bg-[#F8FAFC]"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-white px-5 text-[13.5px] font-semibold text-ink shadow-2xs transition-colors hover:bg-slate-50"
               >
                 Cek Formasi Jurusanmu
                 <ArrowRight aria-hidden className="size-4 text-slate-500" />

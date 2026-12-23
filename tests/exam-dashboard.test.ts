@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { fmtClock } from "@/components/exam/clock";
 import { saveMistakesToLocal, type MistakeItem } from "@/components/exam/mistakes";
-import { nextTryout } from "@/components/dashboard/recommendation";
+import { nextTryout, isStandardSkd } from "@/components/dashboard/recommendation";
 import type { DashboardPackageItem } from "@/components/dashboard/types";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -30,7 +30,7 @@ it("merges saved mistakes in the existing account namespace without replacing un
   expect(store.get("formasi_mistake_book_v1:b")).toBe("[]");
 });
 
-it("selects an untried open package and keeps the fallback order", () => {
+it("selects an untried open package and skips unavailable packages", () => {
   const pkg = (slug: string, unlocked = true, questionCount = 110): DashboardPackageItem => ({
     id: slug, slug, unlocked, questionCount, title: slug, description: "", examType: "SKD",
     durationMinutes: 100, isFree: false, isScheduled: false,
@@ -38,6 +38,14 @@ it("selects an untried open package and keeps the fallback order", () => {
   const stats = new Map([["done", { count: 1, best: 350, passed: true, latestId: "1" }]]);
   const list = [pkg("locked", false), pkg("empty", true, 0), pkg("done")];
   expect(nextTryout([...list, pkg("next")], stats)?.slug).toBe("next");
-  expect(nextTryout(list, stats)?.slug).toBe("done");
+  expect(nextTryout(list, stats)).toBeNull();
+  expect(nextTryout([{ ...pkg("event"), isScheduled: true }, { ...pkg("started"), sessionExpiry: 1 }], stats)).toBeNull();
   expect(nextTryout([], stats)).toBeNull();
+});
+
+it("keeps short diagnostics and SKB out of the 550-point series", () => {
+  const attempt = { packageSlug: "paket", answers: Array(110).fill({}) };
+  expect(isStandardSkd(attempt)).toBe(true);
+  expect(isStandardSkd({ ...attempt, examType: "SKB" })).toBe(false);
+  expect(isStandardSkd({ ...attempt, answers: Array(30).fill({}) })).toBe(false);
 });

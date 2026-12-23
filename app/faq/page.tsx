@@ -99,7 +99,7 @@ export default function FaqPage() {
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href="/tryout"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
           >
             <Play aria-hidden className="size-3.5 fill-current" />
             Mulai Tryout Gratis

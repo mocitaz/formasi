@@ -1,13 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-line: #e2e8f0;
-  --color-surface: #f8fafc;
-  --color-bg: #ffffff;
-  --color-primary: #1d4ed8;
-  --color-accent: #dc2626;
+  --color-maroon-50: #fcf3f3;
+  --color-maroon-100: #f8e5e5;
+  --color-maroon-200: #efcaca;
+  --color-maroon-300: #df9d9e;
+  --color-maroon-400: #cf7479;
+  --color-maroon-500: #bb5057;
+  --color-maroon-600: #a6333c;
+  --color-maroon-700: #902a33;
+  --color-maroon-800: #76232b;
+  --color-maroon-900: #5e1d25;
+  --color-maroon-950: #42151c;
+
+  --color-bg: #fff;
+  --color-ink: #292628;
+  --color-muted: #70696b;
+  --color-line: #e9e6e6;
+  --color-surface: #faf9f9;
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f3f2f2;
+  --color-slate-200: #e7e5e5;
+  --color-slate-300: #d5d1d1;
+  --color-slate-400: #999395;
+  --color-slate-500: #716b6d;
+  --color-slate-600: #575153;
+  --color-slate-700: #423d3e;
+  --color-slate-800: #322e2f;
+  --color-slate-900: #272425;
+  --color-slate-950: #1c191a;
+  --color-chat: #dc2626;
+  --color-chat-hover: #b91c1c;
+  --color-chat-soft: #fef2f2;
+  --color-chat-canvas: var(--color-surface);
+  --color-primary: var(--color-maroon-600);
+  --color-accent: var(--color-maroon-600);
   --color-success: #15803d;
 
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -56,6 +83,7 @@
   }
   body {
     font-family: var(--font-sans);
+    accent-color: var(--color-maroon-600);
     background: var(--color-bg);
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
@@ -87,7 +115,8 @@
     border-radius: 4px;
   }
   ::selection {
-    background: #dbeafe;
+    background: var(--color-maroon-200);
+    color: var(--color-maroon-950);
   }
 }
 
@@ -218,7 +247,7 @@ li:last-child > .dir-row {
   color: var(--color-ink);
 }
 .dir-row:hover > b {
-  color: #dc2626;
+  color: var(--color-maroon-600);
 }
 .dir-row > i {
   grid-row: 2;
@@ -306,5 +335,65 @@ li:last-child > .dir-row {
   button:not(:disabled) {
     transition: none;
     transform: none;
+  }
+}
+
+
+.dashboard-waves {
+  mask-image: linear-gradient(to right, transparent, black 78%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-waves-flow {
+    animation: dashboard-wave-drift 10s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes dashboard-wave-drift {
+  from { transform: translate(-3%, 4%); }
+  to { transform: translate(4%, -6%); }
+}
+
+
+/* Keep the native modal in the top layer until the panel has slid out. */
+html:has(.mobile-drawer[open]) {
+  overflow: hidden;
+}
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.mobile-drawer::backdrop {
+  background: rgb(39 36 37 / 40%);
+}
+.mobile-drawer > div {
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  background: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-drawer, .mobile-drawer::backdrop {
+    transition: display 240ms allow-discrete, overlay 240ms allow-discrete, opacity 220ms ease;
+  }
+  .mobile-drawer > div {
+    transition: transform 240ms cubic-bezier(.22,.72,.28,1);
+  }
+  .mobile-drawer:not([open]) > div {
+    transform: translateX(-100%);
+  }
+  .mobile-drawer:not([open])::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    .mobile-drawer[open] > div { transform: translateX(-100%); }
+    .mobile-drawer[open]::backdrop { opacity: 0; }
   }
 }

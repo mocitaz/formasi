@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, useRef } from "react";
+import { useEffect, useCallback, useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -44,7 +44,7 @@ import { Overview } from "./Overview";
 import { QuestionList } from "./QuestionList";
 import { returnedItems, Review, reviewQueue } from "./Review";
 import { ADMIN_ONLY, TAB_SLUG, type TabId } from "./tabs";
-import { callApi, ConfirmDialog, IconButton, type Notify } from "./ui";
+import { callApi, ConfirmDialog, type Notify } from "./ui";
 
 const Analytics = dynamic(() => import("./Analytics").then(m => m.Analytics));
 const AuditLog = dynamic(() => import("./AuditLog").then(m => m.AuditLog));
@@ -147,7 +147,13 @@ export function AdminPanel(props: Props) {
   const bank = useAdminPage<{ result: ReturnType<typeof questionPage>; packages: TryoutPackage[]; proposal?: Proposal }>(
     tab === "questions" ? "/api/admin/store?" + query : null);
   const [importIds, setImportIds] = useState<{ id: string }[] | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => drawer.current?.close();
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
   const [loggingOut, setLoggingOut] = useState<"ask" | "busy" | null>(null);
   const [toast, setToast] = useState<{ message: string; tone: "ok" | "error" } | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -166,7 +172,7 @@ export function AdminPanel(props: Props) {
       window.scrollTo({ top: 0, behavior: "instant" });
     } else if (next === tab) router.refresh();
     else router.push(url);
-    setMenuOpen(false);
+    drawer.current?.close();
   };
   const openQuestion = (id: string) => navigate("questions", id);
   const showQuestions = (f: Partial<QuestionFilter>) => {
@@ -207,10 +213,10 @@ export function AdminPanel(props: Props) {
 
   const rail = (
     <div className="flex h-full flex-col bg-white px-3.5 py-4">
-      <div className="flex h-9 shrink-0 items-center justify-between px-1">
+      <div className="flex h-9 shrink-0 items-center justify-between px-1 max-lg:pr-11">
         <div className="flex items-center gap-2">
           <Logo size="sm" />
-          <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 text-[10px] font-semibold text-[#475569]">
+          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
             {ROLE_LABEL[currentUser.role]}
           </span>
         </div>
@@ -218,7 +224,7 @@ export function AdminPanel(props: Props) {
           href="/"
           target="_blank"
           title="Lihat situs publik"
-          className="inline-flex size-7.5 items-center justify-center rounded-lg bg-[#F4F5F7] text-[#64748B] transition-colors hover:bg-[#EAECEF] hover:text-[#0F172A]"
+          className="inline-flex size-7.5 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900"
         >
           <ExternalLink aria-hidden className="size-3.5" />
         </Link>
@@ -231,7 +237,7 @@ export function AdminPanel(props: Props) {
           return (
             <div key={g.heading ?? "utama"} className="space-y-0.5">
               {g.heading && (
-                <p className="px-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">
+                <p className="px-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-400">
                   {g.heading}
                 </p>
               )}
@@ -244,10 +250,10 @@ export function AdminPanel(props: Props) {
                         type="button"
                         aria-current={active ? "page" : undefined}
                         onClick={() => navigate(id)}
-                        className={`flex h-8.5 w-full items-center gap-2.5 rounded-xl px-2.5 text-left text-[12.5px] transition-all ${
+                        className={`flex h-11 lg:h-8.5 w-full items-center gap-2.5 rounded-xl px-2.5 text-left text-[12.5px] transition-all ${
                           active
-                            ? "bg-[#0F172A] font-medium text-white shadow-[0_6px_14px_-10px_rgba(15,23,42,0.5)]"
-                            : "font-medium text-[#475569] hover:bg-[#F4F5F7] hover:text-[#0F172A]"
+                            ? "bg-maroon-600 font-medium text-white shadow-[0_6px_14px_-10px_rgba(15,23,42,0.5)]"
+                            : "font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                         }`}
                       >
                         <Icon aria-hidden className="size-3.5 shrink-0" />
@@ -255,7 +261,7 @@ export function AdminPanel(props: Props) {
                         {Boolean(waiting[id]) && (
                           <span
                             className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
-                              active ? "bg-white/15 text-white" : "bg-[#FEF2F2] text-[#DC2626]"
+                              active ? "bg-white/15 text-white" : "bg-maroon-50 text-maroon-600"
                             }`}
                           >
                             {num(waiting[id])}
@@ -282,14 +288,14 @@ export function AdminPanel(props: Props) {
           type="button"
           onClick={() => setLoggingOut("ask")}
           title="Klik untuk keluar dari akun"
-          className="group flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-[#F4F5F7]"
+          className="group flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors hover:bg-slate-100"
         >
           <UserAvatar name={currentUser.name} avatarUrl={currentUser.avatarUrl} size="sm" />
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-[12px] font-semibold text-[#0F172A]">{currentUser.name}</p>
-            <p className="truncate text-[10.5px] text-[#64748B]">{currentUser.email}</p>
+            <p className="truncate text-[12px] font-semibold text-slate-900">{currentUser.name}</p>
+            <p className="truncate text-[10.5px] text-slate-500">{currentUser.email}</p>
           </div>
-          <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-[#94A3B8] transition-colors group-hover:bg-white group-hover:text-[#DC2626]">
+          <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors group-hover:bg-white group-hover:text-maroon-600">
             <LogOut aria-hidden className="size-3.5" />
           </span>
         </button>
@@ -298,20 +304,18 @@ export function AdminPanel(props: Props) {
   );
 
   return (
-    <div className="flex min-h-dvh bg-[#F5F6F8] text-[#0F172A] [--color-line:#EDF0F5]">
+    <div className="flex min-h-dvh bg-surface text-slate-900">
       <aside className="sticky top-0 hidden h-dvh w-[238px] shrink-0 border-r border-black/[0.04] bg-white lg:block">{rail}</aside>
 
-      {menuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden" onKeyDown={(e) => e.key === "Escape" && setMenuOpen(false)}>
-          <button type="button" aria-label="Tutup menu" className="absolute inset-0 bg-ink/45" onClick={() => setMenuOpen(false)} />
-          <div className="relative h-full w-[260px] max-w-[82vw] bg-white shadow-2xl">
-            <IconButton label="Tutup menu" className="!absolute top-2.5 right-2" onClick={() => setMenuOpen(false)}>
-              <X />
-            </IconButton>
-            {rail}
-          </div>
+      <dialog ref={drawer} aria-label="Navigasi admin" className="mobile-drawer"
+        onClick={event => { if (event.target === event.currentTarget) drawer.current?.close(); }}>
+        <div className="relative h-full w-[282px] max-w-[90vw] shadow-xl">
+          <button type="button" aria-label="Tutup menu" className="absolute right-2 top-[calc(.75rem+env(safe-area-inset-top))] grid size-11 place-items-center rounded-xl hover:bg-maroon-50" onClick={() => drawer.current?.close()}>
+            <X size={18} />
+          </button>
+          {rail}
         </div>
-      )}
+      </dialog>
 
       <div className="min-w-0 flex-1">
         <div className="mx-auto w-full max-w-[1260px] px-4 pb-14 sm:px-6 lg:px-7">
@@ -342,19 +346,19 @@ export function AdminPanel(props: Props) {
                 <div className="flex items-start gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setMenuOpen(true)}
+                    onClick={() => drawer.current?.showModal()}
                     aria-label="Buka menu"
-                    className="mt-0.5 inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F172A] shadow-[0_4px_14px_-10px_rgba(15,23,42,0.18)] lg:hidden"
+                    className="mt-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-slate-900 shadow-[0_4px_14px_-10px_rgba(15,23,42,0.18)] lg:hidden"
                   >
                     <Menu className="size-4" />
                   </button>
                   <div>
                     {tab === "overview" ? (
                       <>
-                        <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#0F172A] sm:text-[22px]">
+                        <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-slate-900 sm:text-[22px]">
                           Halo, {currentUser.name.split(" ")[0]}
                         </h1>
-                        <p className="mt-0.5 text-[12.5px] text-[#64748B]">
+                        <p className="mt-0.5 text-[12.5px] text-slate-500">
                           {isAdmin
                             ? "Pantau performa operasional, transaksi, dan bank soal Portal CPNS."
                             : "Kelola bank soal, tinjauan revisi, dan kualitas paket tryout."}
@@ -362,10 +366,10 @@ export function AdminPanel(props: Props) {
                       </>
                     ) : (
                       <>
-                        <h1 className="text-[19px] font-semibold tracking-[-0.025em] text-[#0F172A] sm:text-[21px]">
+                        <h1 className="text-[19px] font-semibold tracking-[-0.025em] text-slate-900 sm:text-[21px]">
                           {LABEL[tab]}
                         </h1>
-                        <p className="mt-0.5 text-[12.5px] text-[#64748B]">{DESC[tab]}</p>
+                        <p className="mt-0.5 text-[12.5px] text-slate-500">{DESC[tab]}</p>
                       </>
                     )}
                   </div>
@@ -375,14 +379,14 @@ export function AdminPanel(props: Props) {
                     <button
                       type="button"
                       onClick={openImport}
-                      className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-black/[0.08] bg-white px-3 text-[12px] font-medium text-[#0F172A] shadow-[0_2px_8px_-6px_rgba(15,23,42,0.12)] transition-colors hover:bg-[#F8F9FA]"
+                      className="inline-flex h-8.5 items-center gap-1.5 rounded-xl border border-black/[0.08] bg-white px-3 text-[12px] font-medium text-slate-900 shadow-[0_2px_8px_-6px_rgba(15,23,42,0.12)] transition-colors hover:bg-slate-50"
                     >
                       Impor Soal
                     </button>
                     <button
                       type="button"
                       onClick={() => openQuestion("baru")}
-                      className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-medium text-white shadow-[0_8px_18px_-10px_rgba(15,23,42,0.5)] transition-colors hover:bg-[#1E293B]"
+                      className="inline-flex h-8.5 items-center gap-1.5 rounded-xl bg-maroon-600 px-3.5 text-[12px] font-medium text-white shadow-[0_8px_18px_-10px_rgba(15,23,42,0.5)] transition-colors hover:bg-maroon-700"
                     >
                       + Tulis Soal
                     </button>
@@ -470,7 +474,7 @@ function Toast({ toast, onClose }: { toast: { message: string; tone: "ok" | "err
             el?.showPopover?.();
           }}
           className={`fixed inset-auto right-4 bottom-4 m-0 flex max-w-[min(420px,calc(100vw-2rem))] items-start gap-2.5 rounded-2xl py-3 pr-2 pl-4 text-sm text-white shadow-xl ${
-            toast.tone === "error" ? "bg-red-800" : "bg-ink"
+            toast.tone === "error" ? "bg-maroon-800" : "bg-ink"
           }`}
         >
           {toast.tone === "error" ? <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" /> : <CircleCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-300" />}

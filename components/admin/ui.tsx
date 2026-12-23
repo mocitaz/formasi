@@ -29,11 +29,11 @@ export async function callApi<T = Record<string, unknown>>(
 }
 
 const BUTTON = {
-  primary: "bg-[#DC2626] text-white shadow-[0_6px_16px_-8px_rgba(220,38,38,0.55)] hover:bg-[#B91C1C]",
-  dark: "bg-[#0F172A] text-white shadow-[0_6px_16px_-8px_rgba(15,23,42,0.45)] hover:bg-[#1E293B]",
-  outline: "border border-black/[0.08] bg-white text-[#0F172A] shadow-[0_2px_6px_-4px_rgba(15,23,42,0.08)] hover:bg-[#F5F6F8]",
-  ghost: "text-[#475569] hover:bg-[#F4F5F7] hover:text-[#0F172A]",
-  danger: "bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEE2E2]",
+  primary: "bg-maroon-600 text-white shadow-[0_6px_16px_-8px_rgba(166,51,60,0.55)] hover:bg-maroon-700",
+  dark: "bg-maroon-600 text-white shadow-[0_6px_16px_-8px_rgba(15,23,42,0.45)] hover:bg-maroon-700",
+  outline: "border border-black/[0.08] bg-white text-slate-900 shadow-[0_2px_6px_-4px_rgba(15,23,42,0.08)] hover:bg-surface",
+  ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+  danger: "bg-maroon-50 text-maroon-600 hover:bg-maroon-100",
 } as const;
 
 export function buttonClass(variant: keyof typeof BUTTON = "outline", size: "sm" | "md" = "md"): string {
@@ -58,17 +58,17 @@ export function IconButton({ label, className = "", ...props }: React.ButtonHTML
       aria-label={label}
       title={label}
       {...props}
-      className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl text-[#64748B] transition-colors hover:bg-[#F4F5F7] hover:text-[#0F172A] disabled:cursor-not-allowed disabled:opacity-40 [&>svg]:size-4 ${className}`}
+      className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 [&>svg]:size-4 ${className}`}
     />
   );
 }
 
 const TONE: Record<Tone, string> = {
-  neutral: "bg-[#F4F5F7] text-[#475569]",
+  neutral: "bg-slate-100 text-slate-600",
   green: "bg-emerald-50 text-emerald-700",
   amber: "bg-amber-50 text-amber-800",
-  red: "bg-[#FEF2F2] text-[#DC2626]",
-  blue: "bg-[#F1F5F9] text-[#0F172A]",
+  red: "bg-maroon-50 text-maroon-600",
+  maroon: "bg-maroon-100 text-maroon-800",
 };
 
 export function Badge({ tone = "neutral", children }: { tone?: Tone; children: React.ReactNode }) {
@@ -89,8 +89,8 @@ export function PanelHeader({ title, desc, action }: { title: React.ReactNode; d
   return (
     <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black/[0.05] px-5 py-3">
       <div className="min-w-0">
-        <h2 className="text-[14.5px] font-semibold tracking-[-0.015em] text-[#0F172A]">{title}</h2>
-        {desc && <p className="mt-0.5 text-[12px] text-[#64748B]">{desc}</p>}
+        <h2 className="text-[14.5px] font-semibold tracking-[-0.015em] text-slate-900">{title}</h2>
+        {desc && <p className="mt-0.5 text-[12px] text-slate-500">{desc}</p>}
       </div>
       {action}
     </div>
@@ -107,7 +107,7 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
 }
 
 const CONTROL =
-  "w-full rounded-xl border border-black/[0.07] bg-[#F8F9FA] text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] transition-colors focus:border-[#0F172A]/25 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F172A]/10 disabled:text-[#64748B] disabled:opacity-60";
+  "w-full rounded-xl border border-black/[0.07] bg-slate-50 text-[13px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-maroon-600/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/10 disabled:text-slate-500 disabled:opacity-60";
 
 export function Input({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${CONTROL} h-9 px-3 ${className}`} />;
@@ -162,7 +162,7 @@ export function Segmented<T extends string>({
   disabled?: boolean;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-[#F4F5F7] p-1">
+    <div role="group" aria-label={label} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-slate-100 p-1">
       {options.map((o) => (
         <button
           key={o.value}
@@ -172,8 +172,8 @@ export function Segmented<T extends string>({
           onClick={() => onChange(o.value)}
           className={`h-7.5 shrink-0 rounded-full px-3 text-[11.5px] font-medium whitespace-nowrap tabular-nums transition-all ${
             value === o.value
-              ? "bg-[#0F172A] text-white shadow-xs"
-              : "text-[#64748B] hover:text-[#0F172A]"
+              ? "bg-maroon-600 text-white shadow-xs"
+              : "text-slate-500 hover:text-slate-900"
           }`}
         >
           {o.label}
@@ -322,5 +322,5 @@ export function ConfirmDialog({
   );
 }
 
-export const TH = "px-3 py-2.5 text-left text-[11.5px] font-medium text-[#64748B] whitespace-nowrap first:pl-5 last:pr-5";
+export const TH = "px-3 py-2.5 text-left text-[11.5px] font-medium text-slate-500 whitespace-nowrap first:pl-5 last:pr-5";
 export const TD = "px-3 py-3 align-middle first:pl-5 last:pr-5";

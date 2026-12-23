@@ -86,7 +86,7 @@ export function FormasiAuthModal({
               e.preventDefault();
               goBack(router);
             }}
-            className="inline-flex items-center gap-1 rounded-full bg-slate-100/90 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 transition-colors hover:bg-slate-200/80 hover:text-[#0F172A]"
+            className="inline-flex items-center gap-1 rounded-full bg-slate-100/90 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 transition-colors hover:bg-slate-200/80 hover:text-slate-900"
           >
             <ArrowLeft aria-hidden className="size-3" />
             Kembali
@@ -97,7 +97,7 @@ export function FormasiAuthModal({
         <div className="px-6 pt-4 pb-2 text-center">
           <h2
             id="formasi-auth-title"
-            className="text-[22px] leading-tight font-bold tracking-[-0.025em] text-[#0F172A]"
+            className="text-[22px] leading-tight font-bold tracking-[-0.025em] text-slate-900"
           >
             {heading}
           </h2>
@@ -106,7 +106,7 @@ export function FormasiAuthModal({
           </p>
 
           {/* Compact Context Card */}
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] px-3.5 py-2.5 text-left">
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50 px-3.5 py-2.5 text-left">
             {showLogo ? (
               <InstansiLogo
                 nama={instansi}
@@ -115,15 +115,15 @@ export function FormasiAuthModal({
                 size={36}
               />
             ) : (
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-maroon-50 text-maroon-600">
                 <GraduationCap aria-hidden className="size-4.5" />
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-[#0F172A]">{jabatan}</p>
+              <p className="truncate text-[13px] font-semibold text-slate-900">{jabatan}</p>
               <p className="truncate text-[11.5px] text-slate-500">{instansi}</p>
             </div>
-            <span className="shrink-0 rounded-lg bg-[#FEF2F2] px-2 py-1 text-[11px] font-bold text-[#DC2626] tabular-nums">
+            <span className="shrink-0 rounded-lg bg-maroon-50 px-2 py-1 text-[11px] font-bold text-maroon-600 tabular-nums">
               {kuota.toLocaleString("id-ID")} kuota
             </span>
           </div>
@@ -141,8 +141,8 @@ export function FormasiAuthModal({
               }}
               className={`rounded-lg py-2 transition-all ${
                 tab === "daftar"
-                  ? "bg-white text-[#0F172A] shadow-[0_1px_3px_rgba(15,23,42,0.08)]"
-                  : "text-slate-500 hover:text-[#0F172A]"
+                  ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.08)]"
+                  : "text-slate-500 hover:text-slate-900"
               }`}
             >
               Daftar Gratis
@@ -155,8 +155,8 @@ export function FormasiAuthModal({
               }}
               className={`rounded-lg py-2 transition-all ${
                 tab === "masuk"
-                  ? "bg-white text-[#0F172A] shadow-[0_1px_3px_rgba(15,23,42,0.08)]"
-                  : "text-slate-500 hover:text-[#0F172A]"
+                  ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.08)]"
+                  : "text-slate-500 hover:text-slate-900"
               }`}
             >
               Masuk Akun
@@ -166,7 +166,7 @@ export function FormasiAuthModal({
           {/* Google 1-Click */}
           <a
             href={`/api/auth/google?next=${encodedNext}`}
-            className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[13.5px] font-semibold text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:bg-slate-50"
+            className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[13.5px] font-semibold text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:bg-slate-50"
           >
             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
               <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z" />
@@ -187,7 +187,7 @@ export function FormasiAuthModal({
             <div className="space-y-3">
               <Link
                 href={`/daftar?next=${encodedNext}`}
-                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-[#EF4444] to-[#DC2626] px-4 text-[13.5px] font-semibold text-white shadow-[0_12px_24px_-10px_rgba(220,38,38,0.65)] transition-all hover:brightness-105"
+                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-maroon-500 to-maroon-600 px-4 text-[13.5px] font-semibold text-white shadow-[0_12px_24px_-10px_rgba(166,51,60,0.65)] transition-all hover:brightness-105"
               >
                 <span>Daftar dengan Email</span>
                 <ArrowRight aria-hidden className="size-4" />
@@ -201,7 +201,7 @@ export function FormasiAuthModal({
                     setTab("masuk");
                     setError(null);
                   }}
-                  className="font-semibold text-[#0F172A] underline decoration-slate-300 underline-offset-2 transition-colors hover:text-[#DC2626]"
+                  className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-maroon-600"
                 >
                   Masuk sekarang
                 </button>
@@ -210,7 +210,7 @@ export function FormasiAuthModal({
           ) : (
             <form onSubmit={(e) => void handleLogin(e)} className="space-y-3">
               <div>
-                <label htmlFor="modal-login-email" className="block text-[12px] font-semibold text-[#0F172A]">
+                <label htmlFor="modal-login-email" className="block text-[12px] font-semibold text-slate-900">
                   Email
                 </label>
                 <input
@@ -221,16 +221,16 @@ export function FormasiAuthModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nama@email.com"
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13.5px] text-[#0F172A] placeholder:text-slate-400 transition-colors focus:border-[#0F172A] focus:outline-none"
+                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13.5px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between">
-                  <label htmlFor="modal-login-password" className="block text-[12px] font-semibold text-[#0F172A]">
+                  <label htmlFor="modal-login-password" className="block text-[12px] font-semibold text-slate-900">
                     Kata Sandi
                   </label>
-                  <Link href={withNext("/lupa-password", nextUrl)} className="text-[11.5px] font-medium text-[#DC2626] hover:underline">
+                  <Link href={withNext("/lupa-password", nextUrl)} className="text-[11.5px] font-medium text-maroon-600 hover:underline">
                     Lupa sandi?
                   </Link>
                 </div>
@@ -243,7 +243,7 @@ export function FormasiAuthModal({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Masukkan kata sandi"
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-white pr-10 pl-3 text-[13.5px] text-[#0F172A] placeholder:text-slate-400 transition-colors focus:border-[#0F172A] focus:outline-none"
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-white pr-10 pl-3 text-[13.5px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -257,7 +257,7 @@ export function FormasiAuthModal({
               </div>
 
               {error && (
-                <p className="rounded-xl bg-[#FEF2F2] px-3 py-2 text-[12px] font-medium text-[#DC2626]">
+                <p className="rounded-xl bg-maroon-50 px-3 py-2 text-[12px] font-medium text-maroon-600">
                   {error}
                 </p>
               )}
@@ -265,7 +265,7 @@ export function FormasiAuthModal({
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-4 text-[13.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(15,23,42,0.55)] transition-colors hover:bg-[#DC2626] disabled:opacity-60"
+                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(15,23,42,0.55)] transition-colors hover:bg-maroon-700 disabled:opacity-60"
               >
                 <span>{busy ? "Memproses…" : "Masuk & Buka Formasi"}</span>
                 {!busy && <ArrowRight aria-hidden className="size-4" />}

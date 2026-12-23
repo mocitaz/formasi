@@ -66,7 +66,7 @@ function FormasiLogoMark() {
         <circle cx="15" cy="9" r="1.7" fill="#0F172A" />
         <circle cx="3" cy="15" r="1.7" fill="#0F172A" />
         <circle cx="9" cy="15" r="1.7" fill="#0F172A" />
-        <circle cx="15" cy="15" r="1.7" fill="#DC2626" />
+        <circle cx="15" cy="15" r="1.7" fill="#a6333c" />
       </svg>
     </span>
   );
@@ -284,7 +284,7 @@ export function AuthForm({
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-start gap-2.5 rounded-xl border border-red-200/80 bg-red-50 px-3.5 py-3 text-[13px] text-[#B91C1C]"
+              className="mb-4 flex items-start gap-2.5 rounded-xl border border-maroon-200/80 bg-maroon-50 px-3.5 py-3 text-[13px] text-maroon-700"
             >
               <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0" />
               <span>{error}</span>
@@ -334,7 +334,7 @@ export function AuthForm({
                       type="button"
                       disabled={busy || resendCooldown > 0}
                       onClick={sendRegisterOtp}
-                      className="font-semibold text-[#DC2626] hover:underline disabled:text-slate-400 disabled:no-underline"
+                      className="font-semibold text-maroon-600 hover:underline disabled:text-slate-400 disabled:no-underline"
                     >
                       {resendCooldown > 0 ? `Kirim ulang (${resendCooldown}d)` : "Kirim ulang OTP"}
                     </button>
@@ -384,7 +384,7 @@ export function AuthForm({
                       Kata sandi
                     </label>
                     {!isRegister && (
-                      <Link href={withNext("/lupa-password", next)} className="text-[12px] font-medium text-[#DC2626] hover:underline">
+                      <Link href={withNext("/lupa-password", next)} className="text-[12px] font-medium text-maroon-600 hover:underline">
                         Lupa kata sandi?
                       </Link>
                     )}
@@ -417,7 +417,7 @@ export function AuthForm({
             <button
               type="submit"
               disabled={busy}
-              className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-xl bg-[#0F172A] text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-[#1E293B] disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-1 inline-flex h-11 w-full items-center justify-center rounded-xl bg-maroon-600 text-[14px] font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,23,42,0.55)] transition-colors hover:bg-maroon-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy
                 ? "Memproses…"
@@ -435,14 +435,14 @@ export function AuthForm({
             {isRegister ? (
               <>
                 Sudah punya akun?{" "}
-                <Link href={switchHref} className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:text-[#DC2626] hover:decoration-[#DC2626]">
+                <Link href={switchHref} className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:text-maroon-600 hover:decoration-maroon-600">
                   Masuk
                 </Link>
               </>
             ) : (
               <>
                 Belum punya akun?{" "}
-                <Link href={switchHref} className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:text-[#DC2626] hover:decoration-[#DC2626]">
+                <Link href={switchHref} className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:text-maroon-600 hover:decoration-maroon-600">
                   Daftar gratis
                 </Link>
               </>
@@ -471,9 +471,9 @@ export function AuthForm({
               <button
                 type="button"
                 onClick={() => quickFill("admin@formasi.web.id", "admin123")}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1.5 text-[11.5px] font-medium text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50/70 hover:text-[#DC2626]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1.5 text-[11.5px] font-medium text-slate-600 transition-colors hover:border-maroon-200 hover:bg-maroon-50/70 hover:text-maroon-600"
               >
-                <ShieldCheck aria-hidden className="size-3.5 text-[#DC2626]" />
+                <ShieldCheck aria-hidden className="size-3.5 text-maroon-600" />
                 <span>Demo Admin</span>
               </button>
             </div>
@@ -492,15 +492,15 @@ export function AuthForm({
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#D7E4F4] bg-[#EFF5FD] shadow-[0_24px_60px_-32px_rgba(15,23,42,0.18)]"
+          className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28px] border border-maroon-100 bg-maroon-50 shadow-[0_24px_60px_-32px_rgba(15,23,42,0.18)]"
         >
-          {/* Latar sky-blue editorial bersih selaras landing page & banner */}
+          {/* Latar editorial bersih selaras landing page & banner */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(68% 58% at 88% 12%, rgba(147, 197, 253, 0.52) 0%, rgba(191, 219, 254, 0.24) 48%, transparent 74%), radial-gradient(55% 48% at 14% 20%, rgba(255, 255, 255, 0.92) 0%, transparent 68%), radial-gradient(48% 45% at 8% 82%, rgba(254, 226, 226, 0.28) 0%, transparent 65%), linear-gradient(155deg, #F8FBFF 0%, #EEF5FD 50%, #DDEBFB 100%)",
+                "radial-gradient(68% 58% at 88% 12%, rgba(223,157,158, 0.52) 0%, rgba(248,229,229, 0.24) 48%, transparent 74%), radial-gradient(55% 48% at 14% 20%, rgba(255, 255, 255, 0.92) 0%, transparent 68%), radial-gradient(48% 45% at 8% 82%, rgba(254, 226, 226, 0.28) 0%, transparent 65%), linear-gradient(155deg, #fffafa 0%, #fcf3f3 50%, #f8e5e5 100%)",
             }}
           />
 

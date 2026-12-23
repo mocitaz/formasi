@@ -233,10 +233,10 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
           <div className="space-y-6 p-5 sm:p-6">
             {/* Header Penilaian & 4 Pilar */}
             <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-              <div className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-[#F8F9FA] p-5">
+              <div className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-slate-50 p-5">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11.5px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <span className="text-[11.5px] font-semibold uppercase tracking-wider text-slate-500">
                       Rapor SEO Sistem
                     </span>
                     <span
@@ -245,24 +245,24 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                           ? "bg-emerald-50 text-emerald-700"
                           : data.advisor.overallScore >= 60
                             ? "bg-amber-50 text-amber-700"
-                            : "bg-[#FEF2F2] text-[#DC2626]"
+                            : "bg-maroon-50 text-maroon-600"
                       }`}
                     >
                       Grade {data.advisor.grade}
                     </span>
                   </div>
                   <div className="mt-2 flex items-baseline gap-1.5">
-                    <span className="text-[36px] font-bold leading-none tracking-tight text-[#0F172A] tabular-nums">
+                    <span className="text-[36px] font-bold leading-none tracking-tight text-slate-900 tabular-nums">
                       {data.advisor.overallScore}
                     </span>
-                    <span className="text-[13px] font-medium text-[#64748B]">/ 100</span>
+                    <span className="text-[13px] font-medium text-slate-500">/ 100</span>
                   </div>
-                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-[#475569]">{data.advisor.verdict}</p>
+                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-slate-600">{data.advisor.verdict}</p>
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-1.5 border-t border-black/[0.05] pt-3.5 text-[11px] font-semibold">
                   {data.advisor.summaryCounts.kritis > 0 && (
-                    <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[#DC2626]">
+                    <span className="rounded-full bg-maroon-50 px-2.5 py-0.5 text-maroon-600">
                       {data.advisor.summaryCounts.kritis} Kritis
                     </span>
                   )}
@@ -272,7 +272,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     </span>
                   )}
                   {data.advisor.summaryCounts.peluang > 0 && (
-                    <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-sky-700">
+                    <span className="rounded-full bg-maroon-50 px-2.5 py-0.5 text-maroon-700">
                       {data.advisor.summaryCounts.peluang} Peluang
                     </span>
                   )}
@@ -286,47 +286,47 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-4"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12.5px] font-semibold text-[#0F172A]">{p.label}</span>
+                      <span className="text-[12.5px] font-semibold text-slate-900">{p.label}</span>
                       <span
                         className={`text-[13px] font-bold tabular-nums ${
                           p.status === "optimal"
                             ? "text-emerald-700"
                             : p.status === "perlu_perhatian"
                               ? "text-amber-700"
-                              : "text-[#DC2626]"
+                              : "text-maroon-600"
                         }`}
                       >
                         {p.score}/100
                       </span>
                     </div>
-                    <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-[#F1F5F9]">
+                    <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-slate-100">
                       <div
                         className={`h-full rounded-full transition-all ${
                           p.status === "optimal"
                             ? "bg-emerald-500"
                             : p.status === "perlu_perhatian"
                               ? "bg-amber-500"
-                              : "bg-[#DC2626]"
+                              : "bg-maroon-600"
                         }`}
                         style={{ width: `${Math.max(4, p.score)}%` }}
                       />
                     </div>
-                    <p className="mt-2 text-[11.5px] text-[#64748B]">{p.detail}</p>
+                    <p className="mt-2 text-[11.5px] text-slate-500">{p.detail}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Banner AI Strategist On-Demand */}
-            <div className="rounded-2xl border border-black/[0.06] bg-gradient-to-r from-[#F8FAFC] to-white p-4 sm:p-5">
+            <div className="rounded-2xl border border-black/[0.06] bg-gradient-to-r from-slate-50 to-white p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-maroon-600 text-white">
                     <Sparkles className="size-4" />
                   </div>
                   <div>
-                    <p className="text-[13.5px] font-semibold text-[#0F172A]">Konsultan Strategi SEO AI (Gemini)</p>
-                    <p className="text-[12px] text-[#64748B]">
+                    <p className="text-[13.5px] font-semibold text-slate-900">Konsultan Strategi SEO AI (Gemini)</p>
+                    <p className="text-[12px] text-slate-500">
                       Minta rencana aksi 7 hari, saran rewrite judul/deskripsi CTR tinggi, dan ide konten spesifik dari data GSC terbaru.
                     </p>
                   </div>
@@ -339,24 +339,24 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
 
               {aiStrategy && (
                 <div className="mt-4 space-y-4 border-t border-black/[0.06] pt-4">
-                  <p className="text-[13px] leading-relaxed text-[#1E293B]">{aiStrategy.summary}</p>
+                  <p className="text-[13px] leading-relaxed text-slate-800">{aiStrategy.summary}</p>
 
                   {aiStrategy.priorities.length > 0 && (
                     <div>
-                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-[#64748B]">
+                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-slate-500">
                         Prioritas Aksi 7 Hari
                       </p>
                       <div className="grid gap-3 md:grid-cols-2">
                         {aiStrategy.priorities.map((pr, idx) => (
                           <div key={idx} className="rounded-xl border border-black/[0.06] bg-white p-3.5">
-                            <p className="text-[13px] font-semibold text-[#0F172A]">
+                            <p className="text-[13px] font-semibold text-slate-900">
                               {idx + 1}. {pr.title}
                             </p>
-                            <p className="mt-1 text-[12px] text-[#64748B]">{pr.why}</p>
-                            <ul className="mt-2 space-y-1 text-[12px] text-[#334155]">
+                            <p className="mt-1 text-[12px] text-slate-500">{pr.why}</p>
+                            <ul className="mt-2 space-y-1 text-[12px] text-slate-700">
                               {pr.steps.map((st, sIdx) => (
                                 <li key={sIdx} className="flex items-start gap-1.5">
-                                  <span className="mt-1.5 size-1 shrink-0 rounded-full bg-[#0F172A]" />
+                                  <span className="mt-1.5 size-1 shrink-0 rounded-full bg-slate-900" />
                                   <span>{st}</span>
                                 </li>
                               ))}
@@ -370,18 +370,18 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
 
                   {aiStrategy.titleRewrites.length > 0 && (
                     <div>
-                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-[#64748B]">
+                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-slate-500">
                         Saran Rewrite Title &amp; Meta Description
                       </p>
                       <div className="space-y-2.5">
                         {aiStrategy.titleRewrites.map((rw, idx) => (
                           <div key={idx} className="rounded-xl border border-black/[0.06] bg-white p-3.5">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="font-mono text-[11.5px] font-semibold text-[#DC2626]">{rw.target}</span>
+                              <span className="font-mono text-[11.5px] font-semibold text-maroon-600">{rw.target}</span>
                               <button
                                 type="button"
                                 onClick={() => copyText(`rw-${idx}`, `${rw.suggestedTitle}\n${rw.suggestedDescription}`)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] px-2 py-0.5 text-[11px] font-medium text-[#475569] hover:bg-[#F8F9FA]"
+                                className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
                               >
                                 {copiedId === `rw-${idx}` ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
                                 Salin
@@ -389,7 +389,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                             </div>
                             <p className="mt-1 text-[13px] font-semibold text-[#1A0DAB]">{rw.suggestedTitle}</p>
                             <p className="mt-0.5 text-[12px] text-[#4D5156]">{rw.suggestedDescription}</p>
-                            <p className="mt-1.5 text-[11.5px] text-[#64748B]">{rw.reason}</p>
+                            <p className="mt-1.5 text-[11.5px] text-slate-500">{rw.reason}</p>
                           </div>
                         ))}
                       </div>
@@ -398,17 +398,17 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
 
                   {aiStrategy.contentIdeas.length > 0 && (
                     <div>
-                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-[#64748B]">
+                      <p className="mb-2 text-[11.5px] font-semibold uppercase tracking-wider text-slate-500">
                         Ide Konten Rekomendasi AI
                       </p>
                       <div className="grid gap-3 md:grid-cols-3">
                         {aiStrategy.contentIdeas.map((ci, idx) => (
                           <div key={idx} className="rounded-xl border border-black/[0.06] bg-white p-3.5">
-                            <p className="text-[12.5px] font-semibold text-[#0F172A]">{ci.title}</p>
-                            <p className="mt-1 font-mono text-[11px] text-[#DC2626]">KW: {ci.keyword}</p>
-                            <p className="mt-1.5 text-[11.5px] text-[#64748B]">{ci.angle}</p>
+                            <p className="text-[12.5px] font-semibold text-slate-900">{ci.title}</p>
+                            <p className="mt-1 font-mono text-[11px] text-maroon-600">KW: {ci.keyword}</p>
+                            <p className="mt-1.5 text-[11.5px] text-slate-500">{ci.angle}</p>
                             {ci.outline?.length > 0 && (
-                              <ul className="mt-2 space-y-0.5 border-t border-black/[0.05] pt-2 text-[11.5px] text-[#475569]">
+                              <ul className="mt-2 space-y-0.5 border-t border-black/[0.05] pt-2 text-[11.5px] text-slate-600">
                                 {ci.outline.map((h2, hIdx) => (
                                   <li key={hIdx}>• {h2}</li>
                                 ))}
@@ -427,12 +427,12 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
             <div>
               <div className="mb-3 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Target className="size-4 text-[#DC2626]" />
-                  <h3 className="text-[13.5px] font-semibold text-[#0F172A]">
+                  <Target className="size-4 text-maroon-600" />
+                  <h3 className="text-[13.5px] font-semibold text-slate-900">
                     Celah Terdeteksi &amp; Saran Perbaikan ({data.advisor.gaps.length})
                   </h3>
                 </div>
-                <span className="text-[11.5px] text-[#64748B]">Otomatis dari audit teknis, organik &amp; GSC</span>
+                <span className="text-[11.5px] text-slate-500">Otomatis dari audit teknis, organik &amp; GSC</span>
               </div>
 
               {data.advisor.gaps.length === 0 ? (
@@ -451,18 +451,18 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                           <span
                             className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
                               g.severity === "kritis"
-                                ? "bg-[#FEF2F2] text-[#DC2626]"
+                                ? "bg-maroon-50 text-maroon-600"
                                 : g.severity === "penting"
                                   ? "bg-amber-50 text-amber-700"
-                                  : "bg-sky-50 text-sky-700"
+                                  : "bg-maroon-50 text-maroon-700"
                             }`}
                           >
                             {g.severity}
                           </span>
-                          <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
+                          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
                             {g.category}
                           </span>
-                          <h4 className="text-[13.5px] font-semibold text-[#0F172A]">{g.title}</h4>
+                          <h4 className="text-[13.5px] font-semibold text-slate-900">{g.title}</h4>
                         </div>
 
                         {g.actionKind === "audit_serp" && g.targetPath && (
@@ -501,11 +501,11 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                         )}
                       </div>
 
-                      <p className="mt-2 text-[12.5px] text-[#475569]">
-                        <span className="font-semibold text-[#0F172A]">Temuan:</span> {g.finding}
+                      <p className="mt-2 text-[12.5px] text-slate-600">
+                        <span className="font-semibold text-slate-900">Temuan:</span> {g.finding}
                       </p>
-                      <p className="mt-1 text-[12.5px] text-[#334155]">
-                        <span className="font-semibold text-[#0F172A]">Saran aksi:</span> {g.action}
+                      <p className="mt-1 text-[12.5px] text-slate-700">
+                        <span className="font-semibold text-slate-900">Saran aksi:</span> {g.action}
                       </p>
                       <p className="mt-1.5 text-[12px] font-medium text-emerald-700">Estimasi dampak: {g.impact}</p>
                     </div>
@@ -519,15 +519,15 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
               <div className="mb-3 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Lightbulb className="size-4 text-amber-600" />
-                  <h3 className="text-[13.5px] font-semibold text-[#0F172A]">
+                  <h3 className="text-[13.5px] font-semibold text-slate-900">
                     Ide Konten &amp; Halaman Baru dari Query GSC ({data.advisor.contentIdeas.length})
                   </h3>
                 </div>
-                <span className="text-[11.5px] text-[#64748B]">Disusun dari pencarian riil dengan impresi tertinggi</span>
+                <span className="text-[11.5px] text-slate-500">Disusun dari pencarian riil dengan impresi tertinggi</span>
               </div>
 
               {data.advisor.contentIdeas.length === 0 ? (
-                <div className="rounded-2xl border border-black/[0.06] bg-[#F8F9FA] p-5 text-[12.5px] text-[#64748B]">
+                <div className="rounded-2xl border border-black/[0.06] bg-slate-50 p-5 text-[12.5px] text-slate-500">
                   Belum ada query non-brand dengan impresi cukup di rentang {days} hari ini. Coba ganti rentang ke 30 hari.
                 </div>
               ) : (
@@ -539,28 +539,28 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#475569]">
+                          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
                             {idea.format}
                           </span>
                           <span className="text-[11.5px] font-semibold text-emerald-700 tabular-nums">
                             +{num(idea.potentialClicks)} klik/{days}h
                           </span>
                         </div>
-                        <p className="mt-2 text-[13.5px] font-semibold leading-snug text-[#0F172A]">
+                        <p className="mt-2 text-[13.5px] font-semibold leading-snug text-slate-900">
                           {idea.suggestedTitle}
                         </p>
-                        <p className="mt-1 font-mono text-[11.5px] text-[#64748B]">{idea.suggestedSlug}</p>
-                        <p className="mt-2 text-[12px] leading-relaxed text-[#475569]">{idea.reason}</p>
+                        <p className="mt-1 font-mono text-[11.5px] text-slate-500">{idea.suggestedSlug}</p>
+                        <p className="mt-2 text-[12px] leading-relaxed text-slate-600">{idea.reason}</p>
                       </div>
 
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.05] pt-2.5 text-[11.5px] text-[#64748B] tabular-nums">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.05] pt-2.5 text-[11.5px] text-slate-500 tabular-nums">
                         <span>
-                          KW: <strong className="text-[#0F172A]">{idea.keyword}</strong> · {num(idea.impressions)} impr · #{idea.position}
+                          KW: <strong className="text-slate-900">{idea.keyword}</strong> · {num(idea.impressions)} impr · #{idea.position}
                         </span>
                         <button
                           type="button"
                           onClick={() => copyText(idea.id, `${idea.suggestedTitle}\nSlug: ${idea.suggestedSlug}\nKeyword: ${idea.keyword}`)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] px-2 py-0.5 text-[11px] font-medium text-[#475569] hover:bg-[#F8F9FA]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-black/[0.08] px-2 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
                         >
                           {copiedId === idea.id ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
                           Salin Ide
@@ -579,9 +579,9 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
           <div className="grid divide-y divide-black/[0.05] lg:grid-cols-[1fr_1.15fr] lg:divide-x lg:divide-y-0">
             {/* Left: Core Pages Audit List */}
             <div>
-              <div className="border-b border-black/[0.05] bg-[#F8F9FA]/70 px-5 py-3 sm:px-6">
-                <p className="text-[12px] font-semibold text-[#0F172A]">Audit Metadata Halaman Utama</p>
-                <p className="text-[11.5px] text-[#64748B]">Klik baris untuk melihat preview Google SERP di samping</p>
+              <div className="border-b border-black/[0.05] bg-slate-50/70 px-5 py-3 sm:px-6">
+                <p className="text-[12px] font-semibold text-slate-900">Audit Metadata Halaman Utama</p>
+                <p className="text-[11.5px] text-slate-500">Klik baris untuk melihat preview Google SERP di samping</p>
               </div>
               <ul className="divide-y divide-black/[0.05]">
                 {data.audits.map((a) => {
@@ -595,19 +595,19 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                           setSerpAudit(a);
                         }}
                         className={`flex w-full items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors sm:px-6 ${
-                          isSel ? "bg-[#F4F5F7]" : "hover:bg-[#F8F9FA]"
+                          isSel ? "bg-slate-100" : "hover:bg-slate-50"
                         }`}
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <span
                               className={`size-1.5 shrink-0 rounded-full ${
-                                isSel ? "bg-[#DC2626]" : a.issues.length === 0 ? "bg-emerald-500" : "bg-amber-500"
+                                isSel ? "bg-maroon-600" : a.issues.length === 0 ? "bg-emerald-500" : "bg-amber-500"
                               }`}
                             />
-                            <p className="truncate font-mono text-[12.5px] font-semibold text-[#0F172A]">{a.path}</p>
+                            <p className="truncate font-mono text-[12.5px] font-semibold text-slate-900">{a.path}</p>
                           </div>
-                          <p className="mt-0.5 truncate pl-3.5 text-[12px] text-[#64748B]">
+                          <p className="mt-0.5 truncate pl-3.5 text-[12px] text-slate-500">
                             {a.title || "Title kosong"} · {a.titleLen} kar
                           </p>
                         </div>
@@ -631,15 +631,15 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
             <div className="p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-[14px] font-semibold text-[#0F172A]">Simulator Google SERP</h3>
-                  <p className="text-[12px] text-[#64748B]">Cek URL halaman mana pun secara langsung</p>
+                  <h3 className="text-[14px] font-semibold text-slate-900">Simulator Google SERP</h3>
+                  <p className="text-[12px] text-slate-500">Cek URL halaman mana pun secara langsung</p>
                 </div>
-                <div className="inline-flex rounded-full bg-[#F4F5F7] p-0.5">
+                <div className="inline-flex rounded-full bg-slate-100 p-0.5">
                   <button
                     type="button"
                     onClick={() => setSerpDevice("desktop")}
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-medium ${
-                      serpDevice === "desktop" ? "bg-[#0F172A] text-white" : "text-[#64748B]"
+                      serpDevice === "desktop" ? "bg-maroon-600 text-white" : "text-slate-500"
                     }`}
                   >
                     <Monitor className="size-3" /> Desktop
@@ -648,7 +648,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     type="button"
                     onClick={() => setSerpDevice("mobile")}
                     className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-medium ${
-                      serpDevice === "mobile" ? "bg-[#0F172A] text-white" : "text-[#64748B]"
+                      serpDevice === "mobile" ? "bg-maroon-600 text-white" : "text-slate-500"
                     }`}
                   >
                     <Smartphone className="size-3" /> Mobile
@@ -678,17 +678,17 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                 <div className="mt-4 space-y-4">
                   {/* Google Search Card */}
                   <div
-                    className={`rounded-2xl border border-black/[0.07] bg-[#F8F9FA] p-4 sm:p-5 ${
+                    className={`rounded-2xl border border-black/[0.07] bg-slate-50 p-4 sm:p-5 ${
                       serpDevice === "mobile" ? "mx-auto max-w-[360px]" : ""
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex size-7 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#DC2626] ring-1 ring-black/[0.06]">
+                      <span className="inline-flex size-7 items-center justify-center rounded-full bg-white text-[11px] font-bold text-maroon-600 ring-1 ring-black/[0.06]">
                         PC
                       </span>
                       <div className="min-w-0 leading-tight">
-                        <p className="text-[12.5px] font-medium text-[#0F172A]">Portal CPNS</p>
-                        <p className="truncate text-[11.5px] text-[#64748B]">
+                        <p className="text-[12.5px] font-medium text-slate-900">Portal CPNS</p>
+                        <p className="truncate text-[11.5px] text-slate-500">
                           {data.siteUrl.replace(/^https?:\/\//, "")}
                           {activeSerp.path === "/" ? "" : activeSerp.path.replaceAll("/", " › ")}
                         </p>
@@ -697,7 +697,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     <p className="mt-2.5 line-clamp-2 text-[17px] leading-snug font-medium text-[#1A0DAB]">
                       {activeSerp.title || "(Tag <title> belum diisi)"}
                     </p>
-                    <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-[#475569]">
+                    <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-slate-600">
                       {activeSerp.description || "(Meta description belum diisi)"}
                     </p>
                   </div>
@@ -711,8 +711,8 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                       { label: "Canonical", val: activeSerp.canonical ? "Ada" : "Kosong", ok: Boolean(activeSerp.canonical) },
                       { label: "JSON-LD", val: activeSerp.hasJsonLd ? "Aktif" : "Belum", ok: activeSerp.hasJsonLd },
                     ].map((chk) => (
-                      <div key={chk.label} className="rounded-xl bg-[#F8F9FA] px-3 py-2.5">
-                        <p className="text-[11px] text-[#64748B]">{chk.label}</p>
+                      <div key={chk.label} className="rounded-xl bg-slate-50 px-3 py-2.5">
+                        <p className="text-[11px] text-slate-500">{chk.label}</p>
                         <p className={`mt-0.5 text-[12.5px] font-semibold tabular-nums ${chk.ok ? "text-emerald-700" : "text-amber-700"}`}>
                           {chk.val}
                         </p>
@@ -744,22 +744,22 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
         {/* SUB-TAB 2: SITEMAP & INFRASTRUCTURE (Clean Symmetrical 2-Col Grid) */}
         {section === "sitemap" && (
           <div className="space-y-5 p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F8F9FA] px-4 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3.5">
               <div className="flex flex-wrap items-center gap-2.5 text-[12.5px]">
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${
-                    data.robotsOk ? "bg-emerald-50 text-emerald-700" : "bg-[#FEF2F2] text-[#DC2626]"
+                    data.robotsOk ? "bg-emerald-50 text-emerald-700" : "bg-maroon-50 text-maroon-600"
                   }`}
                 >
-                  <span className={`size-1.5 rounded-full ${data.robotsOk ? "bg-emerald-500" : "bg-[#DC2626]"}`} />
+                  <span className={`size-1.5 rounded-full ${data.robotsOk ? "bg-emerald-500" : "bg-maroon-600"}`} />
                   robots.txt {data.robotsOk ? "200 OK" : "Error"}
                 </span>
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${
-                    data.sitemapOk ? "bg-emerald-50 text-emerald-700" : "bg-[#FEF2F2] text-[#DC2626]"
+                    data.sitemapOk ? "bg-emerald-50 text-emerald-700" : "bg-maroon-50 text-maroon-600"
                   }`}
                 >
-                  <span className={`size-1.5 rounded-full ${data.sitemapOk ? "bg-emerald-500" : "bg-[#DC2626]"}`} />
+                  <span className={`size-1.5 rounded-full ${data.sitemapOk ? "bg-emerald-500" : "bg-maroon-600"}`} />
                   sitemap.xml {data.sitemapOk ? "200 OK" : "Error"}
                 </span>
               </div>
@@ -768,7 +768,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                   href="/robots.txt"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-xl border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium text-[#0F172A] hover:bg-[#F4F5F7]"
+                  className="inline-flex items-center gap-1 rounded-xl border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium text-slate-900 hover:bg-slate-100"
                 >
                   robots.txt <ArrowUpRight className="size-3.5" />
                 </a>
@@ -776,7 +776,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                   href="/sitemap.xml"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#0F172A] px-3 py-1.5 text-[12px] font-medium text-white hover:bg-[#1E293B]"
+                  className="inline-flex items-center gap-1 rounded-xl bg-maroon-600 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-maroon-700"
                 >
                   sitemap.xml <ArrowUpRight className="size-3.5" />
                 </a>
@@ -784,11 +784,11 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
             </div>
 
             {/* IndexNow Instant Indexing Control */}
-            <div className="rounded-2xl border border-black/[0.06] bg-[#F8F9FA] p-4 sm:p-5">
+            <div className="rounded-2xl border border-black/[0.06] bg-slate-50 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-[14px] font-semibold text-[#0F172A]">Ping IndexNow (Bing, Yandex &amp; ChatGPT Search)</h3>
-                  <p className="mt-0.5 text-[12px] text-[#64748B]">
+                  <h3 className="text-[14px] font-semibold text-slate-900">Ping IndexNow (Bing, Yandex &amp; ChatGPT Search)</h3>
+                  <p className="mt-0.5 text-[12px] text-slate-500">
                     Kirim sinyal indeks instan setiap kali merilis artikel panduan atau pembaruan formasi baru.
                   </p>
                 </div>
@@ -824,19 +824,19 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group rounded-2xl border border-black/[0.06] bg-white p-4 transition-all hover:border-black/[0.12] hover:bg-[#F8F9FA]"
+                    className="group rounded-2xl border border-black/[0.06] bg-white p-4 transition-all hover:border-black/[0.12] hover:bg-slate-50"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-[13.5px] font-semibold text-[#0F172A] group-hover:text-[#DC2626]">
+                      <span className="truncate text-[13.5px] font-semibold text-slate-900 group-hover:text-maroon-600">
                         {s.label}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-lg bg-[#F4F5F7] px-2.5 py-0.5 text-[12px] font-semibold text-[#0F172A] tabular-nums">
-                        {num(s.count)} URL <ArrowUpRight className="size-3 text-[#94A3B8]" />
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-0.5 text-[12px] font-semibold text-slate-900 tabular-nums">
+                        {num(s.count)} URL <ArrowUpRight className="size-3 text-slate-400" />
                       </span>
                     </div>
-                    <p className="mt-0.5 font-mono text-[11.5px] text-[#94A3B8]">{s.url}</p>
+                    <p className="mt-0.5 font-mono text-[11.5px] text-slate-400">{s.url}</p>
                     <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05]">
-                      <div className="h-full rounded-full bg-[#0F172A] group-hover:bg-[#DC2626]" style={{ width: `${pct}%` }} />
+                      <div className="h-full rounded-full bg-slate-900 group-hover:bg-maroon-600" style={{ width: `${pct}%` }} />
                     </div>
                   </a>
                 );
@@ -849,9 +849,9 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
         {section === "organic" && (
           <div className="grid divide-y divide-black/[0.05] lg:grid-cols-[1.35fr_1fr] lg:divide-x lg:divide-y-0">
             <div>
-              <div className="border-b border-black/[0.05] bg-[#F8F9FA]/70 px-5 py-3 sm:px-6">
-                <p className="text-[12px] font-semibold text-[#0F172A]">Halaman Pintu Masuk Organik ({days} Hari)</p>
-                <p className="text-[11.5px] text-[#64748B]">Rute teratas yang didatangi dari Google, Bing, ChatGPT &amp; Perplexity</p>
+              <div className="border-b border-black/[0.05] bg-slate-50/70 px-5 py-3 sm:px-6">
+                <p className="text-[12px] font-semibold text-slate-900">Halaman Pintu Masuk Organik ({days} Hari)</p>
+                <p className="text-[11.5px] text-slate-500">Rute teratas yang didatangi dari Google, Bing, ChatGPT &amp; Perplexity</p>
               </div>
               {data.organic.topLandingPages.length === 0 ? (
                 <Empty title="Belum ada kunjungan organik di rentang ini">
@@ -860,11 +860,11 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
               ) : (
                 <ul className="divide-y divide-black/[0.05]">
                   {data.organic.topLandingPages.map((p, idx) => (
-                    <li key={p.path} className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-[#F8F9FA] sm:px-6">
+                    <li key={p.path} className="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-slate-50 sm:px-6">
                       <div className="flex min-w-0 items-center gap-3">
                         <span
                           className={`inline-flex size-6.5 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold tabular-nums ${
-                            idx === 0 ? "bg-[#DC2626] text-white" : "bg-[#F4F5F7] text-[#475569]"
+                            idx === 0 ? "bg-maroon-600 text-white" : "bg-slate-100 text-slate-600"
                           }`}
                         >
                           {idx + 1}
@@ -873,14 +873,14 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                           href={p.path}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="truncate text-[13px] font-medium text-[#0F172A] hover:text-[#DC2626]"
+                          className="truncate text-[13px] font-medium text-slate-900 hover:text-maroon-600"
                         >
                           {p.path}
                         </a>
                       </div>
                       <div className="shrink-0 text-right tabular-nums">
-                        <p className="text-[13px] font-semibold text-[#0F172A]">{num(p.uniqueVisitors)} unik</p>
-                        <p className="text-[11px] text-[#94A3B8]">{num(p.views)} tayangan</p>
+                        <p className="text-[13px] font-semibold text-slate-900">{num(p.uniqueVisitors)} unik</p>
+                        <p className="text-[11px] text-slate-400">{num(p.views)} tayangan</p>
                       </div>
                     </li>
                   ))}
@@ -889,9 +889,9 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
             </div>
 
             <div>
-              <div className="border-b border-black/[0.05] bg-[#F8F9FA]/70 px-5 py-3 sm:px-6">
-                <p className="text-[12px] font-semibold text-[#0F172A]">Kanal Pencarian &amp; AI</p>
-                <p className="text-[11.5px] text-[#64748B]">Proporsi pengunjung unik per mesin pencari</p>
+              <div className="border-b border-black/[0.05] bg-slate-50/70 px-5 py-3 sm:px-6">
+                <p className="text-[12px] font-semibold text-slate-900">Kanal Pencarian &amp; AI</p>
+                <p className="text-[11.5px] text-slate-500">Proporsi pengunjung unik per mesin pencari</p>
               </div>
               {data.organic.sources.length === 0 ? (
                 <Empty title="Belum ada sumber organik" />
@@ -902,23 +902,23 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     return (
                       <li key={s.source}>
                         <div className="flex items-center justify-between text-[13px]">
-                          <span className="flex items-center gap-2 font-semibold text-[#0F172A]">
+                          <span className="flex items-center gap-2 font-semibold text-slate-900">
                             {s.source}
                             <span
                               className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                                s.kind === "ai" ? "bg-[#0F172A] text-white" : "bg-[#F4F5F7] text-[#64748B]"
+                                s.kind === "ai" ? "bg-maroon-600 text-white" : "bg-slate-100 text-slate-500"
                               }`}
                             >
                               {s.kind === "ai" ? "AI" : "Search"}
                             </span>
                           </span>
-                          <span className="tabular-nums text-[#64748B]">
-                            <strong className="font-semibold text-[#0F172A]">{num(s.uniqueVisitors)}</strong> ({pct}%)
+                          <span className="tabular-nums text-slate-500">
+                            <strong className="font-semibold text-slate-900">{num(s.uniqueVisitors)}</strong> ({pct}%)
                           </span>
                         </div>
                         <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
                           <div
-                            className={`h-full rounded-full ${s.kind === "ai" ? "bg-[#DC2626]" : "bg-[#0F172A]"}`}
+                            className={`h-full rounded-full ${s.kind === "ai" ? "bg-maroon-600" : "bg-slate-900"}`}
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -938,8 +938,8 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-[14.5px] font-semibold text-[#0F172A]">Hubungkan Google Search Console</h3>
-                    <p className="mt-0.5 text-[12.5px] text-[#64748B]">
+                    <h3 className="text-[14.5px] font-semibold text-slate-900">Hubungkan Google Search Console</h3>
+                    <p className="mt-0.5 text-[12.5px] text-slate-500">
                       Quick Wins menampilkan jabatan dan instansi dengan minimal 20 impresi, posisi 1–15, dan CTR di bawah 3%.
                     </p>
                   </div>
@@ -963,12 +963,12 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                       desc: "Pasang GSC_SERVICE_ACCOUNT_JSON & GSC_SITE_URL di env server, lalu restart aplikasi.",
                     },
                   ].map((s) => (
-                    <div key={s.step} className="rounded-2xl bg-[#F8F9FA] p-4">
-                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-[#0F172A] text-[12px] font-semibold text-white">
+                    <div key={s.step} className="rounded-2xl bg-slate-50 p-4">
+                      <span className="inline-flex size-7 items-center justify-center rounded-lg bg-slate-900 text-[12px] font-semibold text-white">
                         {s.step}
                       </span>
-                      <p className="mt-2.5 text-[13.5px] font-semibold text-[#0F172A]">{s.title}</p>
-                      <p className="mt-1 text-[12.5px] leading-relaxed text-[#64748B]">{s.desc}</p>
+                      <p className="mt-2.5 text-[13.5px] font-semibold text-slate-900">{s.title}</p>
+                      <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">{s.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -985,9 +985,9 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                       { label: "Rata-rata CTR", val: `${data.gsc.ctr}%`, icon: Sparkles },
                       { label: "Posisi Rata-rata", val: `#${data.gsc.position}`, icon: Search },
                     ].map((m) => (
-                      <div key={m.label} className="rounded-2xl bg-[#F8F9FA] px-4 py-3">
-                        <p className="text-[11.5px] text-[#64748B]">{m.label}</p>
-                        <p className="mt-1 text-[20px] font-semibold text-[#0F172A] tabular-nums">{m.val}</p>
+                      <div key={m.label} className="rounded-2xl bg-slate-50 px-4 py-3">
+                        <p className="text-[11.5px] text-slate-500">{m.label}</p>
+                        <p className="mt-1 text-[20px] font-semibold text-slate-900 tabular-nums">{m.val}</p>
                       </div>
                     ))}
                   </div>
@@ -1004,7 +1004,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                       { value: "majorQueries", label: `Jurusan (${data.gsc.majorQueries.length})` },
                     ]}
                   />
-                  <span className="text-[12px] text-[#64748B]">{data.gsc.siteUrl}</span>
+                  <span className="text-[12px] text-slate-500">{data.gsc.siteUrl}</span>
                 </div>
 
                 <p className="text-xs text-slate-500">
@@ -1017,7 +1017,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                 ) : (
                   <div className="overflow-hidden rounded-2xl border border-black/[0.06]">
                     <table className="w-full min-w-[600px] text-[13px]">
-                      <thead className="border-b border-black/[0.05] bg-[#F8F9FA] text-[11.5px] text-[#64748B]">
+                      <thead className="border-b border-black/[0.05] bg-slate-50 text-[11.5px] text-slate-500">
                         <tr>
                           <th className="py-2.5 pl-5 text-left font-medium">Kata Kunci (Query)</th>
                           <th className="px-4 py-2.5 text-right font-medium">Klik</th>
@@ -1028,22 +1028,22 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                       </thead>
                       <tbody className="divide-y divide-black/[0.05] tabular-nums">
                         {data.gsc[gscTab].map((q) => (
-                          <tr key={JSON.stringify([q.query, q.path])} className="hover:bg-[#F8F9FA]">
-                            <td className="py-3 pl-5 font-medium text-[#0F172A]">
+                          <tr key={JSON.stringify([q.query, q.path])} className="hover:bg-slate-50">
+                            <td className="py-3 pl-5 font-medium text-slate-900">
                               {q.query}
-                              {q.path && <a className="block text-xs text-blue-700 underline" href={q.path}>{q.path}</a>}
+                              {q.path && <a className="block text-xs text-maroon-700 underline" href={q.path}>{q.path}</a>}
                             </td>
-                            <td className="px-4 py-3 text-right font-semibold text-[#0F172A]">{num(q.clicks)}</td>
-                            <td className="px-4 py-3 text-right text-[#64748B]">{num(q.impressions)}</td>
-                            <td className="px-4 py-3 text-right text-[#475569]">{q.ctr}%</td>
+                            <td className="px-4 py-3 text-right font-semibold text-slate-900">{num(q.clicks)}</td>
+                            <td className="px-4 py-3 text-right text-slate-500">{num(q.impressions)}</td>
+                            <td className="px-4 py-3 text-right text-slate-600">{q.ctr}%</td>
                             <td className="py-3 pr-5 text-right">
                               <span
                                 className={`inline-flex rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ${
                                   q.position <= 3
                                     ? "bg-emerald-50 text-emerald-700"
                                     : q.position <= 10
-                                      ? "bg-[#FEF2F2] text-[#DC2626]"
-                                      : "bg-[#F4F5F7] text-[#64748B]"
+                                      ? "bg-maroon-50 text-maroon-600"
+                                      : "bg-slate-100 text-slate-500"
                                 }`}
                               >
                                 #{q.position}

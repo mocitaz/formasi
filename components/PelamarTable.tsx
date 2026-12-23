@@ -48,9 +48,9 @@ const pctFmt = (v: number) => `${v >= 10 ? v.toFixed(1) : v.toFixed(2)}%`.replac
 function badgeFor(rasio: number | null) {
   if (rasio === null) return { label: "Menunggu kuota", cls: "bg-slate-100 text-slate-500" };
   if (rasio < 15) return { label: "Longgar", cls: "bg-[#0D9488] text-white" };
-  if (rasio < 40) return { label: "Sedang", cls: "bg-[#2563EB] text-white" };
+  if (rasio < 40) return { label: "Sedang", cls: "bg-[#936023] text-white" };
   if (rasio < 80) return { label: "Ketat", cls: "bg-[#D97706] text-white" };
-  return { label: "Sangat ketat", cls: "bg-[#DC2626] text-white" };
+  return { label: "Sangat ketat", cls: "bg-maroon-600 text-white" };
 }
 
 export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabel?: string }) {
@@ -96,16 +96,24 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
       {/* Toolbar */}
       <div className="rounded-2xl border border-slate-200/85 bg-[#FAFBFD] p-3 sm:rounded-none sm:border-0 sm:border-b sm:border-slate-100 sm:px-4 sm:py-3">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <select
+            aria-label="Urutkan peringkat"
+            value={sort}
+            onChange={(event) => setSort(event.target.value as SortMode)}
+            className="h-10 min-w-0 rounded-xl border border-line bg-white px-3 text-sm font-medium text-maroon-700 sm:hidden"
+          >
+            {SORTS.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+          </select>
           <div
             role="tablist"
             aria-label="Urutkan peringkat"
             ref={sortIndicator.containerRef}
-            className="relative -mx-1 flex gap-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]"
+            className="relative -mx-1 hidden gap-1 overflow-x-auto sm:flex px-1 pb-0.5 [scrollbar-width:none]"
           >
             {sortIndicator.style.ready && (
               <span
                 aria-hidden
-                className="sliding-pill pointer-events-none absolute left-0 top-0 rounded-lg bg-ink shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]"
+                className="sliding-pill pointer-events-none absolute left-0 top-0 rounded-lg bg-maroon-600 shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]"
                 style={{
                   width: sortIndicator.style.width,
                   height: sortIndicator.style.height,
@@ -134,7 +142,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
             })}
           </div>
 
-          <label className="flex h-9 items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 sm:w-60 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#DC2626]/25">
+          <label className="flex h-9 items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 sm:w-60 focus-within:bg-white focus-within:ring-2 focus-within:ring-maroon-600/25">
             <Search aria-hidden className="size-3.5 text-muted" />
             <span className="sr-only">Cari instansi</span>
             <input
@@ -163,7 +171,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
                 <div className="flex flex-col items-center gap-0.5 pt-0.5">
                   <span
                     className={`inline-flex size-6 items-center justify-center rounded-full text-[11px] font-bold tabular-nums ${
-                      rankTop ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"
+                      rankTop ? "bg-maroon-600 text-white" : "bg-[#F5F5F7] text-muted"
                     }`}
                   >
                     {rank}
@@ -171,7 +179,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
                   {prevLabel && delta !== 0 && (
                     <span
                       className={`text-[9.5px] font-bold tabular-nums ${
-                        delta > 0 ? "text-emerald-600" : "text-[#DC2626]"
+                        delta > 0 ? "text-emerald-600" : "text-maroon-600"
                       }`}
                     >
                       {delta > 0 ? `▲${delta}` : `▼${Math.abs(delta)}`}
@@ -195,7 +203,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
                 {r.hasLiveFormasi && <ChevronRight aria-hidden className="mt-1 size-4 shrink-0 text-[#C7C7CC]" />}
               </div>
 
-              <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-[#F8FAFC] px-3 py-2 text-[11px] tabular-nums">
+              <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-[11px] tabular-nums">
                 <div>
                   <span className="block text-[10px] text-muted">Kuota</span>
                   <span className="font-semibold text-ink">{r.kuota > 0 ? num(r.kuota) : "–"}</span>
@@ -252,7 +260,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
                       <div className="inline-flex items-center gap-1.5">
                         <span
                           className={`inline-flex size-[26px] items-center justify-center rounded-full text-[11px] font-semibold tabular-nums ${
-                            rankTop ? "bg-[#DC2626] text-white" : "bg-[#F5F5F7] text-muted"
+                            rankTop ? "bg-maroon-600 text-white" : "bg-[#F5F5F7] text-muted"
                           }`}
                         >
                           {rank}
@@ -270,7 +278,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
                               delta > 0
                                 ? "text-emerald-600"
                                 : delta < 0
-                                  ? "text-[#DC2626]"
+                                  ? "text-maroon-600"
                                   : "text-slate-300"
                             }`}
                           >
@@ -286,7 +294,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
                             <InstansiLogo nama={r.nama} logo={r.logo} singkatan={r.singkatan} size={24} />
                           </span>
                           <span className="min-w-0">
-                            <span className="line-clamp-1 font-medium text-ink transition-colors group-hover:text-[#DC2626]">{r.nama}</span>
+                            <span className="line-clamp-1 font-medium text-ink transition-colors group-hover:text-maroon-600">{r.nama}</span>
                             <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted">
                               <span className={`rounded px-1.5 py-px font-semibold ${badge.cls}`}>{badge.label}</span>
                               <span>{r.singkatan}</span>
@@ -353,7 +361,7 @@ export function PelamarTable({ rows, prevLabel }: { rows: PelamarRow[]; prevLabe
           <span className="font-medium text-ink">pelamar</span> &amp; <span className="font-medium text-ink">submit</span> menunjukkan rata-rata pesaing per 1 kursi kuota di instansi tersebut.
           {prevLabel && (
             <>
-              {" "}Tanda <span className="font-semibold text-emerald-600">▲</span>/<span className="font-semibold text-[#DC2626]">▼</span> menunjukkan perubahan peringkat dibanding data BKN{" "}
+              {" "}Tanda <span className="font-semibold text-emerald-600">▲</span>/<span className="font-semibold text-maroon-600">▼</span> menunjukkan perubahan peringkat dibanding data BKN{" "}
               <span className="font-medium text-ink">{prevLabel}</span>.
             </>
           )}

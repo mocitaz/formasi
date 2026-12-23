@@ -135,7 +135,7 @@ function renderInline(text: string, isStreaming = false, depth = 0): ReactNode[]
 
     if (token.startsWith("***") && token.endsWith("***") && token.length > 6) {
       out.push(
-        <strong key={`bi-${i}`} className="font-semibold italic text-[#0F172A]">
+        <strong key={`bi-${i}`} className="font-semibold italic text-slate-900">
           {renderInline(token.slice(3, -3), isStreaming, depth + 1)}
         </strong>,
       );
@@ -143,7 +143,7 @@ function renderInline(text: string, isStreaming = false, depth = 0): ReactNode[]
     }
     if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
       out.push(
-        <strong key={`b-${i}`} className="font-semibold text-[#0F172A]">
+        <strong key={`b-${i}`} className="font-semibold text-slate-900">
           {renderInline(token.slice(2, -2), isStreaming, depth + 1)}
         </strong>,
       );
@@ -151,7 +151,7 @@ function renderInline(text: string, isStreaming = false, depth = 0): ReactNode[]
     }
     if (token.startsWith("~~") && token.endsWith("~~") && token.length > 4) {
       out.push(
-        <del key={`s-${i}`} className="text-[#94A3B8]">
+        <del key={`s-${i}`} className="text-slate-400">
           {renderInline(token.slice(2, -2), isStreaming, depth + 1)}
         </del>,
       );
@@ -161,7 +161,7 @@ function renderInline(text: string, isStreaming = false, depth = 0): ReactNode[]
       out.push(
         <code
           key={`c-${i}`}
-          className="rounded-md bg-[#EEF2F6] px-1.5 py-0.5 font-mono text-[11.5px] text-[#0F172A]"
+          className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11.5px] text-slate-900"
         >
           {token.slice(1, -1)}
         </code>,
@@ -176,7 +176,7 @@ function renderInline(text: string, isStreaming = false, depth = 0): ReactNode[]
           <Link
             key={`l-${i}`}
             href={href}
-            className="font-medium text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2 hover:decoration-[#2563EB]"
+            className="font-medium text-chat underline decoration-chat/30 underline-offset-2 hover:decoration-chat"
           >
             {label}
           </Link>,
@@ -188,7 +188,7 @@ function renderInline(text: string, isStreaming = false, depth = 0): ReactNode[]
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2 hover:decoration-[#2563EB]"
+            className="font-medium text-chat underline decoration-chat/30 underline-offset-2 hover:decoration-chat"
           >
             {label}
           </a>,
@@ -200,7 +200,7 @@ function renderInline(text: string, isStreaming = false, depth = 0): ReactNode[]
     }
     if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
       out.push(
-        <em key={`em-${i}`} className="italic text-[#334155]">
+        <em key={`em-${i}`} className="italic text-slate-700">
           {renderInline(token.slice(1, -1), isStreaming, depth + 1)}
         </em>,
       );
@@ -258,7 +258,7 @@ function RichMarkdown({ text, isStreaming = false }: { text: string; isStreaming
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-1.5 rounded-r-xl border-l-[3px] border-[#2563EB]/60 bg-[#F8FAFC] px-3 py-2 text-[12px] leading-[1.55] text-[#334155]"
+          className="my-1.5 rounded-r-xl border-l-[3px] border-chat/60 bg-slate-50 px-3 py-2 text-[12px] leading-[1.55] text-slate-700"
         >
           {quoteLines.map((ql, qi) => (
             <p key={qi} className={qi > 0 ? "mt-1" : ""}>
@@ -286,22 +286,22 @@ function RichMarkdown({ text, isStreaming = false }: { text: string; isStreaming
         >
           <table className="w-full border-collapse text-left text-[11.5px]">
             <thead>
-              <tr className="border-b border-[#EEF2F6] bg-[#F8FAFC]">
+              <tr className="border-b border-slate-100 bg-slate-50">
                 {headers.map((h, hi) => (
                   <th
                     key={hi}
-                    className="whitespace-nowrap px-2.5 py-2 font-semibold text-[#334155]"
+                    className="whitespace-nowrap px-2.5 py-2 font-semibold text-slate-700"
                   >
                     {renderInline(h, isStreaming)}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F5F9]">
+            <tbody className="divide-y divide-slate-100">
               {rows.map((row, ri) => (
-                <tr key={ri} className="hover:bg-[#FAFBFC]">
+                <tr key={ri} className="hover:bg-surface">
                   {headers.map((_, ci) => (
-                    <td key={ci} className="px-2.5 py-1.5 align-top text-[#1E293B] tabular-nums">
+                    <td key={ci} className="px-2.5 py-1.5 align-top text-slate-800 tabular-nums">
                       {renderInline(row[ci] ?? "", isStreaming)}
                     </td>
                   ))}
@@ -318,7 +318,7 @@ function RichMarkdown({ text, isStreaming = false }: { text: string; isStreaming
     const headingMatch = /^#{1,4}\s+(.+)$/.exec(trimmed);
     if (headingMatch) {
       blocks.push(
-        <p key={`h-${i}`} className="pt-1 text-[13px] font-semibold tracking-[-0.01em] text-[#0F172A]">
+        <p key={`h-${i}`} className="pt-1 text-[13px] font-semibold tracking-[-0.01em] text-slate-900">
           {renderInline(headingMatch[1], isStreaming)}
         </p>,
       );
@@ -345,8 +345,8 @@ function RichMarkdown({ text, isStreaming = false }: { text: string; isStreaming
                 aria-hidden
                 className={
                   item.nested
-                    ? "mt-[7px] size-1 shrink-0 rounded-full border border-[#64748B]"
-                    : "mt-[7px] size-1.5 shrink-0 rounded-full bg-[#2563EB]/65"
+                    ? "mt-[7px] size-1 shrink-0 rounded-full border border-slate-500"
+                    : "mt-[7px] size-1.5 shrink-0 rounded-full bg-chat/65"
                 }
               />
               <span className="min-w-0 flex-1 leading-[1.55]">{renderInline(item.text, isStreaming)}</span>
@@ -369,7 +369,7 @@ function RichMarkdown({ text, isStreaming = false }: { text: string; isStreaming
         <ol key={`ol-${i}`} className="space-y-1.5">
           {items.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2">
-              <span className="mt-[1px] shrink-0 text-[11.5px] font-semibold tabular-nums text-[#2563EB]">
+              <span className="mt-[1px] shrink-0 text-[11.5px] font-semibold tabular-nums text-chat">
                 {item.num}.
               </span>
               <span className="min-w-0 flex-1 leading-[1.55]">{renderInline(item.text, isStreaming)}</span>
@@ -396,7 +396,7 @@ function CardLogo({ logo, singkatan }: { logo?: string | null; singkatan?: strin
   const [broken, setBroken] = useState(false);
   if (logo && !broken) {
     return (
-      <span className="inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F8FAFC] p-1 ring-1 ring-black/[0.05]">
+      <span className="inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-1 ring-1 ring-black/[0.05]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={logo}
@@ -411,7 +411,7 @@ function CardLogo({ logo, singkatan }: { logo?: string | null; singkatan?: strin
   }
   const initials = (singkatan || "CP").slice(0, 3).toUpperCase();
   return (
-    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[10px] font-bold tracking-tight text-[#2563EB] ring-1 ring-[#2563EB]/10">
+    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-chat-soft text-[10px] font-bold tracking-tight text-chat ring-1 ring-chat/10">
       {initials}
     </span>
   );
@@ -424,6 +424,11 @@ const PROMO_EXCLUDED_PREFIXES = ["/tryout", "/checkout", "/admin", "/masuk", "/d
 export function CpnsChatWidget() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const toggle = () => setOpen(v => !v);
+    window.addEventListener("dashboard:zoey", toggle);
+    return () => window.removeEventListener("dashboard:zoey", toggle);
+  }, []);
   const [promoOpen, setPromoOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -760,21 +765,21 @@ export function CpnsChatWidget() {
         : "bottom-4 sm:bottom-5";
 
   return (
-    <div className={`no-print fixed right-3 z-40 flex flex-col items-end sm:right-5 ${bottomOffsetCls}`}>
+    <div className={`${pathname?.startsWith("/dashboard") ? "dashboard-theme" : ""} no-print fixed right-3 flex flex-col items-end sm:right-5 ${open ? "bottom-[max(12px,env(safe-area-inset-bottom))] z-50 sm:bottom-5" : `z-40 ${bottomOffsetCls}`}`}>
       {/* Popup Chat Clean Soft-White Muse-Style */}
       {open && (
         <section
           role="dialog"
           aria-label="Zoey — Asisten Portal CPNS 2026"
-          className={`relative mb-2.5 mt-7 flex flex-col rounded-[24px] border border-slate-200/80 bg-[#FAFBFD] shadow-[0_24px_64px_-16px_rgba(15,23,42,0.22)] transition-[width,max-width,height] duration-200 ease-out sm:mb-3 sm:mt-8 sm:rounded-[28px] ${
+          className={`relative mb-2.5 mt-7 flex flex-col rounded-[24px] border border-slate-200/80 bg-surface shadow-[0_24px_64px_-16px_rgba(15,23,42,0.22)] transition-[width,max-width,height] duration-200 ease-out sm:mb-3 sm:mt-8 sm:rounded-[28px] ${
             expanded
-              ? "h-[min(680px,calc(100dvh-116px))] w-[calc(100vw-20px)] max-w-[640px] sm:h-[min(680px,calc(100dvh-132px))] sm:w-[calc(100vw-28px)]"
-              : "h-[min(560px,calc(100dvh-116px))] w-[calc(100vw-20px)] max-w-[420px] sm:h-[min(570px,calc(100dvh-148px))] sm:w-[calc(100vw-28px)]"
+              ? "h-[min(680px,calc(100dvh-116px))] w-[calc(100vw-24px)] max-w-[640px] sm:h-[min(680px,calc(100dvh-132px))] sm:w-[calc(100vw-28px)]"
+              : "h-[min(560px,calc(100dvh-116px))] w-[calc(100vw-24px)] max-w-[420px] sm:h-[min(570px,calc(100dvh-148px))] sm:w-[calc(100vw-28px)]"
           }`}
         >
           {/* Muse-style Compact Top-Center Keyhole Badge */}
           <div className="pointer-events-none absolute -top-6 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center">
-            <span className="relative z-10 inline-flex size-12 items-center justify-center rounded-full bg-[#FAFBFD] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.08)]">
+            <span className="relative z-10 inline-flex size-12 items-center justify-center rounded-full bg-surface shadow-[0_2px_10px_-2px_rgba(15,23,42,0.08)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/zoey-animated.webp?v=5"
@@ -785,20 +790,20 @@ export function CpnsChatWidget() {
                 className="size-[44px] select-none object-contain"
               />
             </span>
-            <span className="-mt-2 inline-flex items-center justify-center rounded-full bg-[#FAFBFD] px-4 pb-1.5 pt-2 text-[13.5px] font-semibold leading-none tracking-[-0.02em] text-[#0F172A] shadow-[0_8px_22px_-6px_rgba(15,23,42,0.12)]">
+            <span className="-mt-2 inline-flex items-center justify-center rounded-full bg-surface px-4 pb-1.5 pt-2 text-[13.5px] font-semibold leading-none tracking-[-0.02em] text-slate-900 shadow-[0_8px_22px_-6px_rgba(15,23,42,0.12)]">
               Zoey
             </span>
           </div>
 
           {/* Minimal Top Action Bar */}
-          <header className="flex h-[54px] shrink-0 items-center justify-end gap-1 rounded-t-[28px] bg-[#FAFBFD] px-3 pt-1">
+          <header className="flex h-[54px] shrink-0 items-center justify-end gap-1 rounded-t-[28px] bg-surface px-3 pt-1">
             {messages.length > 0 && (
               <button
                 type="button"
                 onClick={resetChat}
                 title="Mulai percakapan baru"
                 aria-label="Mulai percakapan baru"
-                className="inline-flex size-8 items-center justify-center rounded-full text-[#94A3B8] transition-colors hover:bg-slate-200/60 hover:text-[#0F172A]"
+                className="inline-flex size-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-slate-900"
               >
                 <RotateCcw aria-hidden className="size-3.5" />
               </button>
@@ -808,7 +813,7 @@ export function CpnsChatWidget() {
               onClick={() => setExpanded((v) => !v)}
               title={expanded ? "Perkecil tampilan chat" : "Perlebar tampilan chat"}
               aria-label={expanded ? "Perkecil tampilan chat" : "Perlebar tampilan chat"}
-              className="hidden size-8 items-center justify-center rounded-full text-[#94A3B8] transition-colors hover:bg-slate-200/60 hover:text-[#0F172A] sm:inline-flex"
+              className="hidden size-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-slate-900 sm:inline-flex"
             >
               {expanded ? (
                 <Minimize2 aria-hidden className="size-3.5" />
@@ -821,7 +826,7 @@ export function CpnsChatWidget() {
               onClick={() => setOpen(false)}
               title="Tutup chat"
               aria-label="Tutup chat"
-              className="inline-flex size-8 items-center justify-center rounded-full text-[#94A3B8] transition-colors hover:bg-slate-200/60 hover:text-[#0F172A]"
+              className="inline-flex size-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-slate-900"
             >
               <X aria-hidden className="size-4" />
             </button>
@@ -835,14 +840,14 @@ export function CpnsChatWidget() {
               if (!el) return;
               stickToBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
             }}
-            className="flex-1 overflow-y-auto bg-[#F5F7FB] px-3.5 pb-4 pt-3 sm:px-4"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-chat-canvas px-3.5 pb-4 pt-3 sm:px-4"
           >
             {messages.length === 0 ? (
-              <div className="flex h-full flex-col items-center justify-center px-1 text-center">
-                <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#0F172A]">
+              <div className="flex min-h-full flex-col items-center justify-center px-1 text-center">
+                <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-slate-900">
                   Halo, aku Zoey
                 </h3>
-                <p className="mt-1.5 max-w-[300px] text-[12.5px] leading-relaxed text-[#64748B]">
+                <p className="mt-1.5 max-w-[300px] text-[12.5px] leading-relaxed text-slate-500">
                   Asisten Portal CPNS 2026 untuk cari formasi, cek syarat administrasi, surat edaran instansi, dan jadwal resmi BKN.
                 </p>
 
@@ -852,12 +857,12 @@ export function CpnsChatWidget() {
                       key={q}
                       type="button"
                       onClick={() => void sendMessage(q)}
-                      className="group flex items-center justify-between gap-2 rounded-2xl border border-slate-200/75 bg-white px-3.5 py-2.5 text-left text-[12.5px] font-medium text-[#334155] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-px hover:border-[#2563EB]/30 hover:bg-[#F8FAFF] hover:text-[#0F172A]"
+                      className="group flex items-center justify-between gap-2 rounded-2xl border border-slate-200/75 bg-white px-3.5 py-2.5 text-left text-[12.5px] font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:-translate-y-px hover:border-chat/30 hover:bg-chat-soft hover:text-slate-900"
                     >
-                      <span className="truncate">{q}</span>
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{q}</span>
                       <ArrowUpRight
                         aria-hidden
-                        className="size-3.5 shrink-0 text-[#94A3B8] transition-colors group-hover:text-[#2563EB]"
+                        className="size-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-chat"
                       />
                     </button>
                   ))}
@@ -877,22 +882,22 @@ export function CpnsChatWidget() {
                       {isEmptyStreaming ? (
                         <div className="inline-flex items-center gap-2 rounded-[20px] rounded-bl-md border border-slate-200/70 bg-white px-3.5 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                           <span className="inline-flex items-center gap-1">
-                            <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70 [animation-delay:-0.2s]" />
-                            <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70 [animation-delay:-0.1s]" />
-                            <span className="size-1.5 animate-bounce rounded-full bg-[#2563EB]/70" />
+                            <span className="size-1.5 animate-bounce rounded-full bg-chat/70 [animation-delay:-0.2s]" />
+                            <span className="size-1.5 animate-bounce rounded-full bg-chat/70 [animation-delay:-0.1s]" />
+                            <span className="size-1.5 animate-bounce rounded-full bg-chat/70" />
                           </span>
                           {m.statusText && (
-                            <span className="text-[12px] font-medium text-[#64748B]">{m.statusText}</span>
+                            <span className="text-[12px] font-medium text-slate-500">{m.statusText}</span>
                           )}
                         </div>
                       ) : (
                         <div
                           className={`text-[13px] ${
                             m.role === "user"
-                              ? "max-w-[84%] rounded-[20px] rounded-br-[6px] bg-[#2563EB] px-3.5 py-2.5 leading-relaxed text-white shadow-[0_6px_16px_-6px_rgba(37,99,235,0.42)] whitespace-pre-wrap"
+                              ? "max-w-[84%] rounded-[20px] rounded-br-[6px] bg-chat px-3.5 py-2.5 leading-relaxed text-white shadow-[0_6px_16px_-6px_rgba(42,35,35,0.18)] whitespace-pre-wrap"
                               : m.isError
-                                ? "max-w-[94%] rounded-[20px] rounded-bl-[6px] border border-red-200/80 bg-red-50/90 px-3.5 py-2.5 leading-relaxed text-[#991B1B]"
-                                : "max-w-[96%] rounded-[20px] rounded-bl-[6px] border border-slate-200/70 bg-white px-3.5 py-2.5 text-[#1E293B] shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)]"
+                                ? "max-w-[94%] rounded-[20px] rounded-bl-[6px] border border-maroon-200/80 bg-maroon-50/90 px-3.5 py-2.5 leading-relaxed text-maroon-800"
+                                : "max-w-[96%] rounded-[20px] rounded-bl-[6px] border border-slate-200/70 bg-white px-3.5 py-2.5 text-slate-800 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)]"
                           }`}
                         >
                           {m.role === "user" ? m.content : <RichMarkdown text={m.content} isStreaming={isMessageStreaming} />}
@@ -903,7 +908,7 @@ export function CpnsChatWidget() {
                         <button
                           type="button"
                           onClick={() => void sendMessage(m.retryText!, m.id)}
-                          className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-[#DC2626] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:bg-red-50"
+                          className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-maroon-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-chat shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors hover:bg-maroon-50"
                         >
                           <RotateCcw aria-hidden className="size-3" />
                           <span>Coba lagi</span>
@@ -914,7 +919,7 @@ export function CpnsChatWidget() {
                         <button
                           type="button"
                           onClick={() => void copyReply(m.id, m.content)}
-                          className="mt-1 inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[11px] font-medium text-[#94A3B8] transition-colors hover:bg-slate-200/50 hover:text-[#475569]"
+                          className="mt-1 inline-flex items-center gap-1 rounded-lg px-1.5 py-0.5 text-[11px] font-medium text-slate-400 transition-colors hover:bg-slate-200/50 hover:text-slate-600"
                         >
                           {copiedId === m.id ? (
                             <>
@@ -932,7 +937,7 @@ export function CpnsChatWidget() {
 
                       {m.links && m.links.length > 0 && (
                         <div className="mt-2.5 w-full max-w-[98%]">
-                          <p className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                          <p className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-slate-500">
                             Rekomendasi terkait
                           </p>
                           <div className={`grid gap-2 ${expanded ? "grid-cols-2" : "grid-cols-1"}`}>
@@ -941,24 +946,24 @@ export function CpnsChatWidget() {
                                 key={card.href}
                                 href={card.href}
                                 onClick={() => setOpen(false)}
-                                className="group flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-2.5 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)] transition-all hover:-translate-y-px hover:border-[#2563EB]/35 hover:bg-[#F8FAFF] hover:shadow-[0_8px_20px_-10px_rgba(37,99,235,0.28)]"
+                                className="group flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-2.5 shadow-[0_2px_8px_-4px_rgba(15,23,42,0.06)] transition-all hover:-translate-y-px hover:border-chat/35 hover:bg-chat-soft hover:shadow-[0_8px_20px_-10px_rgba(42,35,35,0.14)]"
                               >
                                 <CardLogo logo={card.logo} singkatan={card.singkatan} />
                                 <div className="min-w-0 flex-1">
-                                  <p className="truncate text-[12.5px] font-semibold text-[#0F172A] transition-colors group-hover:text-[#2563EB]">
+                                  <p className="[overflow-wrap:anywhere] text-[12.5px] font-semibold text-slate-900 transition-colors group-hover:text-chat">
                                     {card.title}
                                   </p>
-                                  <p className="truncate text-[11px] text-[#64748B]">{card.subtitle}</p>
+                                  <p className="truncate text-[11px] text-slate-500">{card.subtitle}</p>
                                 </div>
                                 <div className="flex shrink-0 items-center gap-1">
                                   {card.badge && (
-                                    <span className="rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[10.5px] font-semibold text-[#2563EB] tabular-nums">
+                                    <span className="rounded-full bg-chat-soft px-2 py-0.5 text-[10.5px] font-semibold text-chat tabular-nums">
                                       {card.badge}
                                     </span>
                                   )}
                                   <ArrowUpRight
                                     aria-hidden
-                                    className="size-3.5 text-[#94A3B8] transition-colors group-hover:text-[#2563EB]"
+                                    className="size-3.5 text-slate-400 transition-colors group-hover:text-chat"
                                   />
                                 </div>
                               </Link>
@@ -978,7 +983,7 @@ export function CpnsChatWidget() {
                                 key={q}
                                 type="button"
                                 onClick={() => void sendMessage(q)}
-                                className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-[11.5px] font-medium text-[#334155] shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-[#2563EB]/35 hover:bg-[#EFF6FF]/60 hover:text-[#2563EB]"
+                                className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-[11.5px] font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-chat/35 hover:bg-chat-soft/60 hover:text-chat"
                               >
                                 <span>{q}</span>
                                 <ArrowUpRight aria-hidden className="size-3 shrink-0 opacity-60" />
@@ -999,9 +1004,9 @@ export function CpnsChatWidget() {
               e.preventDefault();
               void sendMessage(input);
             }}
-            className="rounded-b-[28px] border-t border-slate-200/70 bg-[#FAFBFD] px-3 pb-2.5 pt-2.5"
+            className="shrink-0 rounded-b-[28px] border-t border-slate-200/70 bg-surface px-3 pb-2.5 pt-2.5"
           >
-            <div className="flex items-end gap-2 rounded-2xl border border-slate-200/90 bg-white py-1.5 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all focus-within:border-[#2563EB]/45 focus-within:ring-2 focus-within:ring-[#2563EB]/12">
+            <div className="flex items-end gap-2 rounded-2xl border border-slate-200/90 bg-white py-1.5 pl-3.5 pr-1.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all focus-within:border-chat/45 focus-within:ring-2 focus-within:ring-chat/12">
               <textarea
                 ref={inputRef}
                 rows={1}
@@ -1015,8 +1020,8 @@ export function CpnsChatWidget() {
                 }}
                 maxLength={500}
                 disabled={busy}
-                placeholder="Tanya Zoey soal formasi, syarat, atau jadwal…"
-                className="max-h-[112px] min-h-[24px] min-w-0 flex-1 resize-none bg-transparent py-1 text-[13px] leading-[1.45] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none disabled:opacity-60"
+                placeholder="Tanya Zoey…"
+                className="max-h-[112px] min-h-[24px] min-w-0 flex-1 resize-none bg-transparent py-1 text-[13px] leading-[1.45] text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
               />
               {busy ? (
                 <button
@@ -1024,7 +1029,7 @@ export function CpnsChatWidget() {
                   onClick={stopGenerating}
                   title="Hentikan jawaban"
                   aria-label="Hentikan jawaban"
-                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white transition-colors hover:bg-[#DC2626]"
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-chat text-white transition-colors hover:bg-chat-hover"
                 >
                   <Square aria-hidden className="size-3 fill-current" />
                 </button>
@@ -1033,13 +1038,13 @@ export function CpnsChatWidget() {
                   type="submit"
                   disabled={!input.trim()}
                   aria-label="Kirim pesan"
-                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-[0_4px_12px_-3px_rgba(37,99,235,0.45)] transition-colors hover:bg-[#1D4ED8] disabled:bg-[#E2E8F0] disabled:text-[#94A3B8] disabled:shadow-none"
+                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-chat text-white shadow-[0_4px_12px_-3px_rgba(42,35,35,0.22)] transition-colors hover:bg-chat-hover disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none"
                 >
                   <ArrowUp aria-hidden className="size-4" />
                 </button>
               )}
             </div>
-            <p className="mt-1.5 text-center text-[10.5px] text-[#94A3B8]">
+            <p className="mt-1.5 text-center text-[10.5px] text-slate-400">
               Khusus CPNS 2026 · Verifikasi akhir tetap mengacu ke SSCASN BKN
             </p>
           </form>
@@ -1051,7 +1056,7 @@ export function CpnsChatWidget() {
         <div
           role="dialog"
           aria-label="Info Tryout Gratis dari Zoey"
-          className="relative mr-1 max-w-[268px] animate-[fadeIn_220ms_ease-out] rounded-2xl rounded-br-sm bg-white py-3 pl-3.5 pr-8 text-[13px] leading-[1.45] text-[#0F172A] shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] ring-1 ring-slate-200/90 sm:max-w-[290px]"
+          className="relative mr-1 max-w-[268px] animate-[fadeIn_220ms_ease-out] rounded-2xl rounded-br-sm bg-white py-3 pl-3.5 pr-8 text-[13px] leading-[1.45] text-slate-900 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.22)] ring-1 ring-slate-200/90 sm:max-w-[290px]"
         >
           <button
             type="button"
@@ -1067,13 +1072,13 @@ export function CpnsChatWidget() {
             className="block transition-opacity hover:opacity-85"
           >
             Tersedia{" "}
-            <span className="font-semibold text-[#DC2626]">
+            <span className="font-semibold text-chat">
               {freeCounts && freeCounts.skdFull > 0
                 ? `${freeCounts.skdFull} Tryout SKD penuh${freeCounts.skb > 0 ? ` dan ${freeCounts.skb} Tryout SKB` : ""} gratis`
                 : "Tryout SKD & SKB gratis"}
             </span>{" "}
             untuk mengukur kesiapanmu sekarang.{" "}
-            <span className="font-semibold text-[#2563EB] underline decoration-[#2563EB]/30 underline-offset-2">
+            <span className="font-semibold text-chat underline decoration-chat/30 underline-offset-2">
               Mulai →
             </span>
           </Link>
@@ -1093,19 +1098,19 @@ export function CpnsChatWidget() {
         }}
         aria-label={open ? "Tutup chat Zoey" : "Tanya Zoey"}
         aria-expanded={open}
-        className={`group relative inline-flex items-center justify-center transition-all duration-200 active:scale-95 ${
+        className={`group relative inline-flex [body:has(#dashboard-zoey)_&]:hidden items-center justify-center transition-all duration-200 active:scale-95 ${
           open
-            ? "size-12 rounded-full bg-white text-[#0F172A] shadow-[0_10px_26px_-6px_rgba(15,23,42,0.22)] hover:-translate-y-0.5"
+            ? "size-12 rounded-full bg-white text-slate-900 shadow-[0_10px_26px_-6px_rgba(15,23,42,0.22)] hover:-translate-y-0.5"
             : `size-15 origin-bottom-right bg-transparent hover:-translate-y-1 sm:size-[68px] ${tucked && !promoOpen ? "max-sm:translate-x-2 max-sm:scale-[0.55]" : ""}`
         }`}
       >
         {!open && !promoOpen && (
-          <span className="pointer-events-none absolute right-[calc(100%+8px)] hidden whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-[#0F172A] opacity-0 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.18)] transition-opacity duration-150 group-hover:opacity-100 sm:inline-flex">
+          <span className="pointer-events-none absolute right-[calc(100%+8px)] hidden whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-slate-900 opacity-0 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.18)] transition-opacity duration-150 group-hover:opacity-100 sm:inline-flex">
             Tanya Zoey
           </span>
         )}
         {open ? (
-          <X aria-hidden className="size-5 text-[#0F172A]" />
+          <X aria-hidden className="size-5 text-slate-900" />
         ) : (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img

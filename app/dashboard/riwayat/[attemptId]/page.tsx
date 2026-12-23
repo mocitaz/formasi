@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { AttemptReportClient } from "@/components/AttemptReportClient";
 import { ErrorStateView } from "@/components/ErrorStateView";
 import { getCurrentUser } from "@/lib/auth/session";
+import { loadNoticeFeed } from "@/lib/tryout/notification-feed";
 import { getDataset } from "@/lib/data";
 import { attemptQuestions, ExamFlowError } from "@/lib/tryout/question-versions";
 import { readBankStore } from "@/lib/tryout/bank";
@@ -72,6 +73,7 @@ export default async function AttemptReportPage({
     kuotaInstansi: instMatch?.totalKuota ?? null,
   });
 
+  const notices = await loadNoticeFeed(user, bank);
   const proProduct =
     bank.products.find((p) => p.isActive && p.tier === "SKD_INTENSIF") ??
     bank.products.find((p) => p.isActive) ??
@@ -79,6 +81,7 @@ export default async function AttemptReportPage({
 
   return (
     <AttemptReportClient
+      notices={notices}
       user={{
         name: user.name,
         email: user.email,

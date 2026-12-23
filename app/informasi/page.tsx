@@ -110,17 +110,17 @@ export default async function InformasiPage() {
           <a
             href={TIMELINE_META.pdfPath}
             download
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C] sm:gap-2 sm:px-5 sm:text-[13px]"
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-1 text-xs font-semibold text-white transition-colors hover:bg-maroon-700 sm:gap-2 sm:px-5 sm:text-[13px]"
           >
             <Download aria-hidden className="size-3.5 shrink-0" />
-            <span className="truncate">Jadwal BKN</span>
+            <span>Jadwal BKN</span>
           </a>
           <a
             href="#rangkuman-instansi"
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 sm:px-4 sm:text-[13px]"
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-1 text-xs font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 sm:px-4 sm:text-[13px]"
           >
             <FileText aria-hidden className="size-3.5 shrink-0 text-muted" />
-            <span className="truncate">{instansiList.length} Instansi</span>
+            <span>{instansiList.length} Instansi</span>
           </a>
         </div>
       </PageBanner>

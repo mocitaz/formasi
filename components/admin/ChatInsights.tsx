@@ -85,8 +85,8 @@ export function ChatInsights({ notify }: { notify: Notify }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[12.5px] text-[#64748B]">
-          Pertanyaan nyata peserta ke asisten AI <strong className="font-semibold text-[#0F172A]">Zoey</strong> — sumber riset artikel panduan SEO &amp; konten viral.
+        <p className="text-[12.5px] text-slate-500">
+          Pertanyaan nyata peserta ke asisten AI <strong className="font-semibold text-slate-900">Zoey</strong> — sumber riset artikel panduan SEO &amp; konten viral.
         </p>
         <div className="flex items-center gap-2">
           <Segmented
@@ -172,23 +172,23 @@ export function ChatInsights({ notify }: { notify: Notify }) {
               {data.topQuestions.map((item, idx) => (
                 <li
                   key={`${item.question}-${idx}`}
-                  className="flex items-start justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                  className="flex items-start justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
                 >
                   <div className="flex min-w-0 flex-1 items-start gap-3">
                     <span
                       className={`mt-0.5 inline-flex size-6.5 shrink-0 items-center justify-center rounded-lg text-[11px] font-semibold tabular-nums ${
-                        idx === 0 ? "bg-[#DC2626] text-white" : idx < 3 ? "bg-[#0F172A] text-white" : "bg-[#F4F5F7] text-[#64748B]"
+                        idx === 0 ? "bg-maroon-600 text-white" : idx < 3 ? "bg-maroon-600 text-white" : "bg-slate-100 text-slate-500"
                       }`}
                     >
                       {idx + 1}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13.5px] font-medium text-[#0F172A] wrap-anywhere">{item.question}</p>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11.5px] text-[#64748B]">
-                        <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 font-medium text-[#334155]">
+                      <p className="text-[13.5px] font-medium text-slate-900 wrap-anywhere">{item.question}</p>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11.5px] text-slate-500">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 font-medium text-slate-700">
                           {item.topic}
                         </span>
-                        <span className="tabular-nums font-semibold text-[#0F172A]">{num(item.count)}× ditanyakan</span>
+                        <span className="tabular-nums font-semibold text-slate-900">{num(item.count)}× ditanyakan</span>
                         <span aria-hidden>·</span>
                         <span suppressHydrationWarning>{relatif(item.lastAskedAt)}</span>
                       </div>
@@ -214,14 +214,14 @@ export function ChatInsights({ notify }: { notify: Notify }) {
               {data.topics.map((t, idx) => (
                 <li key={t.topic}>
                   <div className="flex items-center justify-between text-[13px]">
-                    <span className="font-semibold text-[#0F172A]">{t.topic}</span>
-                    <span className="tabular-nums text-[#64748B]">
-                      <strong className="font-semibold text-[#0F172A]">{t.pct}%</strong> ({num(t.count)})
+                    <span className="font-semibold text-slate-900">{t.topic}</span>
+                    <span className="tabular-nums text-slate-500">
+                      <strong className="font-semibold text-slate-900">{t.pct}%</strong> ({num(t.count)})
                     </span>
                   </div>
                   <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-black/[0.06]">
                     <div
-                      className={`h-full rounded-full ${idx === 0 ? "bg-[#DC2626]" : "bg-[#0F172A]"}`}
+                      className={`h-full rounded-full ${idx === 0 ? "bg-maroon-600" : "bg-slate-900"}`}
                       style={{ width: `${Math.max(4, t.pct)}%` }}
                     />
                   </div>
@@ -251,12 +251,12 @@ export function ChatInsights({ notify }: { notify: Notify }) {
         ) : (
           <ul className="divide-y divide-black/[0.05]">
             {filteredLogs.map((l) => (
-              <li key={l.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 hover:bg-[#F8F9FA] sm:px-6">
+              <li key={l.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 hover:bg-slate-50 sm:px-6">
                 <div className="min-w-0 flex-1 basis-72">
-                  <p className="text-[13px] font-medium text-[#0F172A] wrap-anywhere">{l.question}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11.5px] text-[#64748B]">
-                    <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 font-medium text-[#334155]">{l.topic}</span>
-                    <span className="font-mono text-[#94A3B8]">{l.pathname}</span>
+                  <p className="text-[13px] font-medium text-slate-900 wrap-anywhere">{l.question}</p>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-[11.5px] text-slate-500">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-700">{l.topic}</span>
+                    <span className="font-mono text-slate-400">{l.pathname}</span>
                     {l.toolsUsed.length > 0 && (
                       <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
                         {l.toolsUsed.join(", ")}
@@ -264,7 +264,7 @@ export function ChatInsights({ notify }: { notify: Notify }) {
                     )}
                   </div>
                 </div>
-                <span className="shrink-0 text-[11.5px] text-[#94A3B8]" suppressHydrationWarning>
+                <span className="shrink-0 text-[11.5px] text-slate-400" suppressHydrationWarning>
                   {relatif(l.createdAt)}
                 </span>
               </li>

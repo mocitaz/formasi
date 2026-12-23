@@ -31,17 +31,17 @@ type ViewMode = "card" | "row";
 
 const TIER_META: Record<PeluangTier, { label: string; pill: string; accent: string }> = {
   longgar: { label: "Longgar", pill: "bg-[#0D9488] text-white", accent: "text-[#0F766E]" },
-  sedang: { label: "Sedang", pill: "bg-[#2563EB] text-white", accent: "text-[#1D4ED8]" },
+  sedang: { label: "Sedang", pill: "bg-[#936023] text-white", accent: "text-amber-800" },
   ketat: { label: "Ketat", pill: "bg-[#D97706] text-white", accent: "text-[#B45309]" },
-  "sangat-ketat": { label: "Sangat Ketat", pill: "bg-[#DC2626] text-white", accent: "text-[#DC2626]" },
+  "sangat-ketat": { label: "Sangat Ketat", pill: "bg-maroon-600 text-white", accent: "text-maroon-600" },
 };
 
 const TIER_FILTER_OPTIONS: { value: "all" | PeluangTier; label: string; activeCls: string }[] = [
-  { value: "all", label: "Semua", activeCls: "bg-ink text-white" },
+  { value: "all", label: "Semua", activeCls: "bg-maroon-600 text-white" },
   { value: "longgar", label: "Longgar", activeCls: "bg-[#0D9488] text-white" },
-  { value: "sedang", label: "Sedang", activeCls: "bg-[#2563EB] text-white" },
+  { value: "sedang", label: "Sedang", activeCls: "bg-[#936023] text-white" },
   { value: "ketat", label: "Ketat", activeCls: "bg-[#D97706] text-white" },
-  { value: "sangat-ketat", label: "Sangat Ketat", activeCls: "bg-[#DC2626] text-white" },
+  { value: "sangat-ketat", label: "Sangat Ketat", activeCls: "bg-maroon-600 text-white" },
 ];
 
 export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[] }) {
@@ -86,15 +86,15 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
   return (
     <section className="space-y-4">
       {/* Filter & Search Bar (selaras dengan /cari) */}
-      <div className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-3 sm:p-3.5">
+      <div className="rounded-2xl border border-slate-200/90 bg-slate-50 p-3 sm:p-3.5">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-          <label className="flex h-10 flex-1 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3.5 transition-colors focus-within:border-slate-400">
+          <label className="flex min-h-11 min-w-0 lg:flex-1 items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-3.5 transition-colors focus-within:border-slate-400">
             <Search aria-hidden className="size-4 shrink-0 text-slate-400" />
             <span className="sr-only">Cari instansi</span>
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Cari kementerian atau lembaga, mis. Kemenkeu, Kemenhut…"
+              placeholder="Cari instansi…"
               className="min-w-0 flex-1 bg-transparent text-[13px] text-ink placeholder:text-slate-400 focus:outline-none"
             />
             {q && (
@@ -110,7 +110,7 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
           </label>
 
           <div
-            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:overflow-visible lg:pb-0"
+            className="flex flex-wrap items-center gap-1.5"
             role="group"
             aria-label="Filter peluang persaingan"
           >
@@ -121,7 +121,7 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
                   key={opt.value}
                   type="button"
                   onClick={() => setPeluang(opt.value)}
-                  className={`inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-xl px-3 text-[12px] font-semibold transition-colors ${
+                  className={`inline-flex h-9 grow items-center justify-center whitespace-nowrap rounded-xl px-2 sm:grow-0 sm:px-3 text-[12px] font-semibold transition-colors ${
                     active
                       ? opt.activeCls
                       : "border border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:bg-[#FAFAFB] hover:text-ink"
@@ -172,7 +172,7 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
               aria-pressed={view === "card"}
               title="Tampilan kartu"
               className={`inline-flex size-8 items-center justify-center rounded-lg transition-colors ${
-                view === "card" ? "bg-ink text-white" : "text-slate-500 hover:bg-slate-100 hover:text-ink"
+                view === "card" ? "bg-maroon-600 text-white" : "text-slate-500 hover:bg-slate-100 hover:text-ink"
               }`}
             >
               <LayoutGrid className="size-3.5" />
@@ -183,7 +183,7 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
               aria-pressed={view === "row"}
               title="Tampilan daftar ringkas"
               className={`inline-flex size-8 items-center justify-center rounded-lg transition-colors ${
-                view === "row" ? "bg-ink text-white" : "text-slate-500 hover:bg-slate-100 hover:text-ink"
+                view === "row" ? "bg-maroon-600 text-white" : "text-slate-500 hover:bg-slate-100 hover:text-ink"
               }`}
             >
               <List className="size-3.5" />
@@ -224,7 +224,7 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
                       <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white p-1">
                         <InstansiLogo nama={r.nama} logo={r.logo} singkatan={r.singkatan} size={28} />
                       </span>
-                      <span className="truncate text-[12px] font-semibold text-slate-500">
+                      <span className="[overflow-wrap:anywhere] text-[12px] font-semibold text-slate-500">
                         {r.singkatan || "Instansi Pusat"}
                       </span>
                     </div>
@@ -245,7 +245,7 @@ export function InstansiDirectoryClient({ rows }: { rows: InstansiDirectoryRow[]
                   </div>
 
                   {/* Nama Instansi */}
-                  <h2 className="mt-2.5 line-clamp-2 text-[15px] font-bold leading-snug tracking-[-0.015em] text-ink">
+                  <h2 className="mt-2.5 sm:line-clamp-2 text-[15px] font-bold leading-snug tracking-[-0.015em] text-ink">
                     <Link
                       href={`/instansi/${r.slug}`}
                       prefetch={false}

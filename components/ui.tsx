@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { SITE_URL } from "@/lib/site";
 
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
-  const all = [{ href: "/", label: "Beranda" }, ...items];
+  const all = items[0]?.href === "/" ? items : [{ href: "/", label: "Beranda" }, ...items];
   const ld = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -44,9 +44,9 @@ export function JsonLd({ data }: { data: unknown }) {
 /** Satu angka dalam kartu statistik modern. Bungkus dengan <StatStrip>. */
 export function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
   return (
-    <div className="flex min-w-0 flex-col-reverse rounded-2xl border border-line/80 bg-surface/60 p-4 sm:p-5">
-      {sub && <dd className="mt-1 truncate text-xs text-muted">{sub}</dd>}
-      <dd className="num text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[28px]">{value}</dd>
+    <div className="flex min-w-0 flex-col-reverse rounded-2xl border border-line/80 bg-surface/60 p-3 sm:p-5">
+      {sub && <dd className="mt-1 break-words text-xs text-muted">{sub}</dd>}
+      <dd className="num text-[clamp(20px,6.5vw,26px)] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[28px]">{value}</dd>
       <dt className="mb-1.5 text-xs font-medium text-muted">{label}</dt>
     </div>
   );

@@ -1,4 +1,4 @@
-import type { SeatStanding } from "@/lib/tryout/seat";
+import type { PrediksiPersaingan } from "@/lib/prediksi/types";
 
 export type DashboardInstansiOption = {
   slug: string;
@@ -20,9 +20,11 @@ export type DashboardPackageItem = {
   isFree: boolean;
   isScheduled: boolean;
   unlocked: boolean;
+  sessionExpiry?: number;
 };
 
 export type DashboardProductItem = {
+  pricing: import("@/lib/tryout/upgrade").UpgradePricing;
   id: string;
   slug: string;
   name: string;
@@ -42,7 +44,9 @@ export type DashboardSeatInfo = {
   kuota: number;
   gajiMin: number | null;
   gajiMax: number | null;
-  standing: SeatStanding;
+  competition?: Pick<PrediksiPersaingan, "updatedLabel" | "estimasi" | "alternatif"> & {
+    instansi: Pick<PrediksiPersaingan["instansi"], "totalKuota" | "pelamar" | "submit" | "rasio">;
+  };
 };
 
 export type DashboardProdiOption = {
@@ -52,9 +56,9 @@ export type DashboardProdiOption = {
   totalKuota: number;
 };
 
-export type TabId = "ringkasan" | "tryout" | "riwayat" | "buku-salah" | "tersimpan" | "bandingkan" | "transaksi" | "profil";
+export type TabId = "ringkasan" | "tryout" | "riwayat" | "buku-salah" | "tersimpan" | "bandingkan" | "transaksi" | "profil" | "target";
 
-export type PackageFilter = "ALL" | "SKD" | "SKB" | "UNLOCKED";
+export type PackageFilter = "ALL" | "SKD" | "SKB" | "UNLOCKED" | "DONE";
 export type HistoryFilter = "ALL" | "SKD" | "SKB" | "LOLOS";
 export type OrderFilter = "ALL" | "PAID" | "PENDING";
 export type TrendSummary = { avg: number; max: number; delta: number | null };

@@ -94,14 +94,14 @@ export default async function LokasiPage({ params }: Props) {
         desc={desc}
         card={{
           icon: <MapPin aria-hidden className="size-5" />,
-          iconClass: "bg-[#DC2626]",
+          iconClass: "bg-maroon-600",
           title: (
             <>
               <span className="tabular-nums">{num(totalKuota)}</span> kuota
             </>
           ),
           tag: l.tipe === "regional" ? "Wilayah regional" : isProv ? "Cakupan provinsi" : "Lokasi penempatan",
-          tagClass: "text-[#DC2626]",
+          tagClass: "text-maroon-600",
           foot: [
             <>
               <span className="font-semibold text-ink tabular-nums">{num(list.length)}</span> formasi
@@ -137,7 +137,7 @@ export default async function LokasiPage({ params }: Props) {
             title="Daftar formasi"
             aside={
               list.length > LIMIT ? (
-                <Link href={`/cari?lokasi=${slug}`} className="group inline-flex items-center gap-0.5 font-medium text-[#DC2626]">
+                <Link href={`/cari?lokasi=${slug}`} className="group inline-flex items-center gap-0.5 font-medium text-maroon-600">
                   Lihat semua {num(list.length)}
                   <ChevronRight aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
@@ -152,7 +152,7 @@ export default async function LokasiPage({ params }: Props) {
             {list.length > LIMIT && (
               <Link
                 href={`/cari?lokasi=${slug}`}
-                className="group flex h-12 items-center justify-center gap-1 border-t border-[#F0F0F3] text-[13px] font-medium text-[#DC2626] transition-colors hover:bg-[#FAFAFB]"
+                className="group flex h-12 items-center justify-center gap-1 border-t border-[#F0F0F3] text-[13px] font-medium text-maroon-600 transition-colors hover:bg-[#FAFAFB]"
               >
                 Lihat semua {num(list.length)} formasi di halaman Cari
                 <ChevronRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />

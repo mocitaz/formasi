@@ -87,13 +87,13 @@ export function Promo({
                 const spent = v.maxUses > 0 && v.usedCount >= v.maxUses;
                 const pct = v.maxUses > 0 ? Math.min(100, Math.round((v.usedCount / v.maxUses) * 100)) : 0;
                 return (
-                  <li key={v.id} className="flex items-center gap-3.5 px-5 py-4 transition-colors hover:bg-[#F8F9FA] sm:px-6">
+                  <li key={v.id} className="flex items-center gap-3.5 px-5 py-4 transition-colors hover:bg-slate-50 sm:px-6">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-lg bg-[#0F172A] px-2.5 py-0.5 font-mono text-[12px] font-semibold text-white">
+                        <span className="rounded-lg bg-slate-900 px-2.5 py-0.5 font-mono text-[12px] font-semibold text-white">
                           {v.code}
                         </span>
-                        <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#DC2626]">
+                        <span className="rounded-full bg-maroon-50 px-2.5 py-0.5 text-[11.5px] font-semibold text-maroon-600">
                           Diskon {v.discountType === "PERCENT" ? `${v.value}%` : `Rp${num(v.value)}`}
                         </span>
                         {spent && (
@@ -102,14 +102,14 @@ export function Promo({
                           </span>
                         )}
                       </div>
-                      <p className="mt-1.5 text-[12px] text-[#64748B] tabular-nums">
+                      <p className="mt-1.5 text-[12px] text-slate-500 tabular-nums">
                         {v.minOrderIdr > 0 ? `Min. belanja Rp${num(v.minOrderIdr)} · ` : ""}
-                        Terpakai <strong className="font-semibold text-[#0F172A]">{num(v.usedCount)}</strong>
+                        Terpakai <strong className="font-semibold text-slate-900">{num(v.usedCount)}</strong>
                         {v.maxUses > 0 ? ` / ${num(v.maxUses)}` : " · tanpa batas"}
                       </p>
                       {v.maxUses > 0 && (
                         <div className="mt-2 h-1.5 w-full max-w-[200px] overflow-hidden rounded-full bg-black/[0.06]">
-                          <div className="h-full rounded-full bg-[#DC2626]" style={{ width: `${pct}%` }} />
+                          <div className="h-full rounded-full bg-maroon-600" style={{ width: `${pct}%` }} />
                         </div>
                       )}
                     </div>
@@ -121,7 +121,7 @@ export function Promo({
                     />
                     <IconButton
                       label={`Hapus voucher ${v.code}`}
-                      className="hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                      className="hover:bg-maroon-50 hover:text-maroon-600"
                       onClick={() => setDeleting(v)}
                     >
                       <Trash2 />
@@ -241,7 +241,7 @@ function AnnouncementForm({ announcement, onSaved, notify }: { announcement: Das
         title="Pengumuman Dashboard"
         desc="Satu baris pengumuman di bagian atas dashboard peserta."
         action={
-          <span className="flex items-center gap-2.5 rounded-full bg-[#F8F9FA] px-3 py-1.5 text-[12px] font-medium text-[#475569]">
+          <span className="flex items-center gap-2.5 rounded-full bg-slate-50 px-3 py-1.5 text-[12px] font-medium text-slate-600">
             {form.isActive ? "Tampil" : "Disembunyikan"}
             <Switch label="Tampilkan pengumuman" checked={form.isActive} onChange={(isActive) => set({ isActive })} />
           </span>
@@ -249,7 +249,7 @@ function AnnouncementForm({ announcement, onSaved, notify }: { announcement: Das
       />
       <form onSubmit={(e) => void submit(e)} className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
         <Field label="Judul" className="sm:col-span-2" hint="Tampil tebal di depan isi pesan.">
-          <Input required minLength={3} maxLength={120} value={form.title} onChange={(e) => set({ title: e.target.value })} />
+          <Textarea rows={2} required minLength={3} maxLength={120} value={form.title} onChange={(e) => set({ title: e.target.value.replace(/[\r\n]+/g, " ") })} />
         </Field>
         <Field label="Isi pesan" className="sm:col-span-2" hint={`${form.message.length}/300 karakter`}>
           <Textarea required minLength={5} maxLength={300} value={form.message} onChange={(e) => set({ message: e.target.value })} />

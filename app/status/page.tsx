@@ -26,7 +26,7 @@ export default async function StatusPage() {
     status === "ok"
       ? { text: "Normal", icon: <CheckCircle2 aria-hidden className="size-5" />, iconClass: "bg-emerald-500", tagClass: "text-emerald-700" }
       : status === "stale"
-        ? { text: "Data basi", icon: <AlertTriangle aria-hidden className="size-5" />, iconClass: "bg-[#DC2626]", tagClass: "text-[#DC2626]" }
+        ? { text: "Data basi", icon: <AlertTriangle aria-hidden className="size-5" />, iconClass: "bg-maroon-600", tagClass: "text-maroon-600" }
         : { text: "Belum ada data", icon: <Activity aria-hidden className="size-5" />, iconClass: "bg-ink", tagClass: "text-muted" };
 
   return (
@@ -105,8 +105,8 @@ export default async function StatusPage() {
       </PageBanner>
 
       {meta?.lastError && (
-        <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-[#991B1B]">
-          <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-[#DC2626]" />
+        <div role="alert" className="mt-5 flex items-start gap-2.5 rounded-2xl border border-maroon-200 bg-maroon-50 px-4 py-3 text-[13px] text-maroon-800">
+          <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-maroon-600" />
           <p>
             <strong>Galat terakhir ({tanggalJam(meta.lastAttemptAt)}):</strong> {meta.lastError}
           </p>
@@ -143,10 +143,10 @@ export default async function StatusPage() {
                         </span>
                       ) : (
                         <span
-                          className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-0.5 text-[12px] font-medium text-[#B91C1C]"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-maroon-50 px-2.5 py-0.5 text-[12px] font-medium text-maroon-700"
                           title={l.error ?? undefined}
                         >
-                          <span aria-hidden className="size-1.5 rounded-full bg-[#DC2626]" />
+                          <span aria-hidden className="size-1.5 rounded-full bg-maroon-600" />
                           Gagal
                         </span>
                       )}

@@ -201,7 +201,7 @@ export default async function PaketPage() {
                   key={p.id}
                   className={`flex flex-col divide-y divide-slate-100 overflow-hidden rounded-[20px] transition-colors ${
                     highlight
-                      ? "order-first border border-[#C7D9F2] bg-gradient-to-b from-[#F4F8FF] via-white to-white text-ink shadow-[0_14px_36px_-22px_rgba(37,99,235,0.22)] md:order-none"
+                      ? "order-first border border-maroon-100 bg-gradient-to-b from-[#F4F8FF] via-white to-white text-ink shadow-[0_14px_36px_-22px_rgba(166,51,60,0.22)] md:order-none"
                       : "border border-slate-200/85 bg-white text-ink shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)] hover:border-slate-300"
                   }`}
                 >
@@ -219,7 +219,7 @@ export default async function PaketPage() {
                           Paket Aktif
                         </span>
                       ) : highlight ? (
-                        <span className="rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                        <span className="rounded-full bg-maroon-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
                           Populer
                         </span>
                       ) : (
@@ -276,8 +276,8 @@ export default async function PaketPage() {
                         href={`/checkout/${p.slug}`}
                         className={`mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl text-[13px] font-semibold transition-colors ${
                           highlight || upgrade.isUpgrade
-                            ? "bg-[#DC2626] text-white hover:bg-[#B91C1C]"
-                            : "bg-ink text-white hover:bg-slate-800"
+                            ? "bg-maroon-600 text-white hover:bg-maroon-700"
+                            : "bg-maroon-600 text-white hover:bg-maroon-700"
                         }`}
                       >
                         {upgrade.isUpgrade ? "Upgrade Sekarang" : "Pilih Paket"}{" "}
@@ -292,7 +292,7 @@ export default async function PaketPage() {
                         <li key={f} className="flex items-start gap-2">
                           <Check
                             aria-hidden
-                            className={`mt-0.5 size-3.5 shrink-0 ${highlight ? "text-[#2563EB]" : "text-slate-500"}`}
+                            className={`mt-0.5 size-3.5 shrink-0 ${highlight ? "text-maroon-600" : "text-slate-500"}`}
                           />
                           <span>{f}</span>
                         </li>
@@ -320,7 +320,7 @@ export default async function PaketPage() {
               </div>
             </div>
             <div className="flex items-start gap-3 p-5">
-              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
+              <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-maroon-50 text-maroon-600">
                 <Zap aria-hidden className="size-4" />
               </span>
               <div>

@@ -40,15 +40,24 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
   const [koreksi, setKoreksi] = useState<string | null>(null);
   const [instansiBySlug, setInstansiBySlug] = useState<Map<string, [string, string, string, string | null]> | null>(null);
   const [ph, setPh] = useState(0);
+  const [showExamples, setShowExamples] = useState(false);
 
   useEffect(() => setQ(defaultValue), [defaultValue]);
 
   // Placeholder bergilir (tanpa animasi selain ganti teks)
   useEffect(() => {
-    if (size !== "lg") return;
+    const input = inputRef.current;
+    if (size !== "lg" || !input) return;
+    const observer = new ResizeObserver(([entry]) => setShowExamples(entry.contentRect.width >= 300));
+    observer.observe(input);
+    return () => observer.disconnect();
+  }, [size]);
+
+  useEffect(() => {
+    if (!showExamples) return;
     const t = setInterval(() => setPh((p) => (p + 1) % PLACEHOLDERS.length), 3000);
     return () => clearInterval(t);
-  }, [size]);
+  }, [showExamples]);
 
   // "/" memfokuskan kotak pencarian
   useEffect(() => {
@@ -181,7 +190,7 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
             autoFocus={autoFocus}
             enterKeyHint="search"
             value={q}
-            placeholder={big ? `Coba "${PLACEHOLDERS[ph]}"` : "Cari jurusan, jabatan, instansi, lokasi"}
+            placeholder={big ? (showExamples ? `Coba "${PLACEHOLDERS[ph]}"` : "Kata kunci") : "Cari formasi CPNS"}
             onChange={(e) => {
               setQ(e.target.value);
               setOpen(true);
@@ -219,7 +228,7 @@ export function SearchBox({ size = "lg", defaultValue = "", version, onSubmitQue
           {big && (
             <button
               type="submit"
-              className="h-10 shrink-0 rounded-xl bg-ink px-4 text-sm font-medium text-white transition-colors hover:bg-ink/85 sm:px-5"
+              className="h-10 shrink-0 rounded-xl bg-maroon-600 px-4 text-sm font-medium text-white transition-colors hover:bg-maroon-700 sm:px-5"
             >
               Cari
             </button>

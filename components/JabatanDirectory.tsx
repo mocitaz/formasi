@@ -44,17 +44,18 @@ export function JabatanDirectory({ items, instansiList }: { items: JabatanDirIte
           <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <input
             type="search"
+            aria-label="Cari nama atau kode jabatan"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Filter nama jabatan atau kode (mis. Auditor, Pranata, JF...)"
-            className="h-10 w-full rounded-lg border border-line bg-white pl-9 pr-3 text-sm focus:border-[#B91C1C] focus:outline-none"
+            placeholder="Cari nama atau kode jabatan"
+            className="h-10 w-full rounded-lg border border-line bg-white pl-9 pr-3 text-sm focus:border-maroon-700 focus:outline-none"
           />
         </div>
         <select
           value={inst}
           onChange={(e) => setInst(e.target.value)}
           aria-label="Filter instansi"
-          className="h-10 rounded-lg border border-line bg-white px-3 text-sm text-ink focus:border-[#B91C1C] focus:outline-none"
+          className="h-10 w-full min-w-0 rounded-lg border border-line sm:max-w-xs bg-white px-3 text-sm text-ink focus:border-maroon-700 focus:outline-none"
         >
           <option value="">Semua instansi ({instansiList.length})</option>
           {instansiList.map((i) => (
@@ -75,17 +76,18 @@ export function JabatanDirectory({ items, instansiList }: { items: JabatanDirIte
             <Link href={`/jabatan/${j.slug}`} className="group grid grid-cols-[1fr_auto] items-center gap-x-4 py-3.5">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="text-sm font-semibold text-ink group-hover:text-[#B91C1C]">{prettyJabatan(j.nama)}</span>
+                  <span className="text-sm font-semibold text-ink group-hover:text-maroon-700">{prettyJabatan(j.nama)}</span>
                   <span className="num text-xs text-muted">{j.kode[0]}</span>
                 </div>
-                <p className="mt-0.5 truncate text-xs text-muted">
-                  {j.instansi.join(" · ")}
+                <p className="mt-0.5 text-xs leading-relaxed text-muted sm:truncate">
+                  <span className="sm:hidden">{j.instansi.length > 1 ? `${j.instansi.length} instansi` : j.instansi[0]}</span>
+                  <span className="hidden sm:inline">{j.instansi.join(" · ")}</span>
                   {" · "}
                   {num(j.totalFormasi)} formasi · {num(j.lokasiCount)} lokasi
                   {gajiRange(j.gajiMin, j.gajiMax) ? ` · ${gajiRange(j.gajiMin, j.gajiMax)}` : ""}
                 </p>
                 <span aria-hidden className="mt-1.5 block h-1 w-48 max-w-full overflow-hidden rounded-full bg-surface">
-                  <span className="block h-full rounded-full bg-[#B91C1C]" style={{ width: `${Math.max(2, (j.totalKuota / maxKuota) * 100)}%` }} />
+                  <span className="block h-full rounded-full bg-maroon-700" style={{ width: `${Math.max(2, (j.totalKuota / maxKuota) * 100)}%` }} />
                 </span>
               </div>
               <div className="text-right">

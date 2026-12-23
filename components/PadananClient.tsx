@@ -88,7 +88,7 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
           <div
             role="tablist"
             aria-label="Filter status padanan"
-            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0"
+            className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap"
           >
             {tabs.map((t) => {
               const on = filter === t.key;
@@ -99,8 +99,8 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
                   role="tab"
                   aria-selected={on}
                   onClick={() => setFilter(t.key)}
-                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-colors ${
-                    on ? "bg-ink text-white" : "bg-[#F5F5F7] text-ink/75 hover:bg-[#EDEDF0] hover:text-ink"
+                  className={`inline-flex min-h-10 items-center justify-center gap-1 rounded-lg px-1 text-[11px] sm:min-h-8 sm:px-2.5 sm:text-xs font-medium transition-colors ${
+                    on ? "bg-maroon-600 text-white" : "bg-[#F5F5F7] text-ink/75 hover:bg-[#EDEDF0] hover:text-ink"
                   }`}
                 >
                   <span>{t.label}</span>
@@ -116,13 +116,13 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
             })}
           </div>
 
-          <label className="flex h-9 items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#DC2626]/25 sm:w-64">
+          <label className="flex h-9 items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 focus-within:bg-white focus-within:ring-2 focus-within:ring-maroon-600/25 sm:w-64">
             <Search aria-hidden className="size-3.5 shrink-0 text-muted" />
             <span className="sr-only">Cari instansi</span>
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Cari instansi (mis. Kemenkeu, BPS)…"
+              placeholder="Cari instansi…"
               className="min-w-0 flex-1 bg-transparent text-[12.5px] text-ink placeholder:text-muted focus:outline-none"
             />
             {q && (
@@ -161,7 +161,7 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
                           <Link
                             href={`/instansi/${r.slug}`}
                             prefetch={false}
-                            className="text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors hover:text-[#DC2626] sm:text-[15px]"
+                            className="text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors hover:text-maroon-600 sm:text-[15px]"
                           >
                             {r.nama}
                           </Link>
@@ -189,7 +189,7 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
                           rel="noopener noreferrer"
                           className={`inline-flex h-9 items-center gap-1.5 rounded-xl px-3.5 text-[12.5px] font-semibold transition-colors ${
                             isAvailable
-                              ? "bg-ink text-white hover:bg-slate-800"
+                              ? "bg-maroon-600 text-white hover:bg-maroon-700"
                               : "border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100"
                           }`}
                         >
@@ -226,7 +226,7 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
           </h2>
           <ol className="mt-3 space-y-2.5 text-[13px] leading-relaxed text-slate-600">
             <li className="flex gap-2.5">
-              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-red-50 text-[11.5px] font-bold text-[#DC2626]">
+              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-maroon-50 text-[11.5px] font-bold text-maroon-600">
                 1
               </span>
               <span>
@@ -234,7 +234,7 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
               </span>
             </li>
             <li className="flex gap-2.5">
-              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-red-50 text-[11.5px] font-bold text-[#DC2626]">
+              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-maroon-50 text-[11.5px] font-bold text-maroon-600">
                 2
               </span>
               <span>
@@ -242,7 +242,7 @@ export function PadananClient({ rows, updatedLabel }: { rows: PadananRow[]; upda
               </span>
             </li>
             <li className="flex gap-2.5">
-              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-red-50 text-[11.5px] font-bold text-[#DC2626]">
+              <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-maroon-50 text-[11.5px] font-bold text-maroon-600">
                 3
               </span>
               <span>

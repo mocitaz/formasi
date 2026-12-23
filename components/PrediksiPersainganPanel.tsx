@@ -7,9 +7,9 @@ import type { PrediksiPersaingan, ZonaPersaingan } from "@/lib/prediksi-formasi"
 
 const ZONA_STYLE: Record<ZonaPersaingan, { label: string; text: string; pill: string }> = {
   LONGGAR: { label: "Longgar · Peluang Besar", text: "text-[#0F766E]", pill: "bg-[#0D9488] text-white" },
-  SEDANG: { label: "Persaingan Sedang", text: "text-[#1D4ED8]", pill: "bg-[#2563EB] text-white" },
+  SEDANG: { label: "Persaingan Sedang", text: "text-maroon-700", pill: "bg-maroon-600 text-white" },
   KETAT: { label: "Persaingan Ketat", text: "text-[#B45309]", pill: "bg-[#D97706] text-white" },
-  SANGAT_KETAT: { label: "Sangat Ketat", text: "text-[#DC2626]", pill: "bg-[#DC2626] text-white" },
+  SANGAT_KETAT: { label: "Sangat Ketat", text: "text-maroon-600", pill: "bg-maroon-600 text-white" },
 };
 
 function fmtDec(v: number) {

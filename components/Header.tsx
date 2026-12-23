@@ -42,7 +42,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
-      <div className="container-page flex h-[72px] items-center justify-between gap-4">
+      <div className="container-page flex h-[72px] items-center justify-between gap-2 sm:gap-4">
         <Link href="/" aria-label="Portal CPNS, beranda" className="shrink-0 rounded-md" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
@@ -60,7 +60,7 @@ export function Header() {
               className={`sliding-pill pointer-events-none absolute left-0 top-0 rounded-full ${
                 hoveredHref && hoveredHref !== activeNavHref
                   ? "bg-slate-100/80"
-                  : "border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+                  : "border border-maroon-100 bg-maroon-50"
               }`}
               style={{
                 width: indicator.style.width,
@@ -78,7 +78,7 @@ export function Header() {
                 ref={indicator.registerItem(n.href)}
                 onMouseEnter={() => setHoveredHref(n.href)}
                 className={`relative z-10 rounded-full px-4 py-1.5 text-[13.5px] transition-colors duration-150 ${
-                  active ? "font-medium text-ink" : "font-normal text-slate-600 hover:text-ink"
+                  active ? "font-semibold text-maroon-700" : "font-normal text-slate-600 hover:text-maroon-700"
                 }`}
               >
                 {n.label}
@@ -95,7 +95,7 @@ export function Header() {
             aria-label={open ? "Tutup menu" : "Buka menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-slate-200 text-ink transition-colors hover:bg-slate-50 md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-slate-200 text-ink transition-colors hover:bg-slate-50 md:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -114,7 +114,7 @@ export function Header() {
                   href={n.href}
                   onClick={() => setOpen(false)}
                   className={`flex min-h-11 items-center rounded-xl px-3.5 py-2.5 text-[14.5px] font-medium transition-colors ${
-                    active ? "bg-surface font-semibold text-ink" : "text-muted hover:bg-surface hover:text-ink"
+                    active ? "bg-maroon-50 font-semibold text-maroon-700" : "text-muted hover:bg-surface hover:text-ink"
                   }`}
                 >
                   {n.label}

@@ -77,7 +77,7 @@ export function AuditLog({ initial }: { initial: AdminAuditLog[] }) {
                 <col className="w-[40%]" />
                 <col className="w-[22%]" />
               </colgroup>
-              <thead className="border-b border-black/[0.05] bg-[#F8F9FA]">
+              <thead className="border-b border-black/[0.05] bg-slate-50">
                 <tr>
                   <th className={`${TH} !pl-5`}>Waktu</th>
                   <th className={TH}>Tindakan</th>
@@ -87,21 +87,21 @@ export function AuditLog({ initial }: { initial: AdminAuditLog[] }) {
               </thead>
               <tbody className="divide-y divide-black/[0.05]">
                 {filtered.map((l) => (
-                  <tr key={l.id} className="transition-colors hover:bg-[#F8F9FA]">
-                    <td className={`${TD} whitespace-nowrap text-[12px] text-[#64748B] tabular-nums`}>{tanggalJam(l.createdAt)}</td>
+                  <tr key={l.id} className="transition-colors hover:bg-slate-50">
+                    <td className={`${TD} whitespace-nowrap text-[12px] text-slate-500 tabular-nums`}>{tanggalJam(l.createdAt)}</td>
                     <td className={`${TD} whitespace-nowrap`}>
-                      <span className="inline-flex rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11.5px] font-medium text-[#0F172A]">
+                      <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-900">
                         {AUDIT_LABEL[l.action] ?? l.action}
                       </span>
                     </td>
-                    <td className={`${TD} text-[#0F172A] wrap-anywhere`}>
+                    <td className={`${TD} text-slate-900 wrap-anywhere`}>
                       <p className="font-medium">{readableDetail(l.detail)}</p>
-                      <span className="mt-0.5 block font-mono text-[11px] text-[#94A3B8]">{l.target}</span>
+                      <span className="mt-0.5 block font-mono text-[11px] text-slate-400">{l.target}</span>
                     </td>
                     <td className={TD}>
                       <div className="flex items-center gap-2">
                         <UserAvatar name={l.actor} size="sm" />
-                        <span className="truncate text-[12.5px] font-medium text-[#475569]">{l.actor}</span>
+                        <span className="truncate text-[12.5px] font-medium text-slate-600">{l.actor}</span>
                       </div>
                     </td>
                   </tr>

@@ -115,7 +115,7 @@ export function InstansiEdaranTabs({
                 href={edaran.pdfPath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B] sm:flex-none sm:px-3.5"
+                className="inline-flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-3 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700 sm:flex-none sm:px-3.5"
               >
                 <FileDown aria-hidden className="size-3.5" />
                 <span>Unduh PDF</span>
@@ -145,7 +145,7 @@ export function InstansiEdaranTabs({
       <div className="p-2.5 sm:p-6">
         <div className="mx-auto max-w-[920px] overflow-hidden rounded-xl border border-slate-300/75 bg-white shadow-[0_18px_44px_-24px_rgba(15,23,42,0.2)]">
           {/* Kop Surat Resmi dengan Logo Instansi */}
-          <div className="border-b-2 border-[#0F172A] bg-[#FCFDFE] px-4 py-3.5 sm:px-8 sm:py-5">
+          <div className="border-b-2 border-slate-900 bg-[#FCFDFE] px-4 py-3.5 sm:px-8 sm:py-5">
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-2xs sm:size-13">
@@ -211,7 +211,7 @@ export function InstansiEdaranTabs({
                 </div>
 
                 {/* Lampiran Status Padanan */}
-                <div className="rounded-xl border border-slate-200/90 bg-[#F8FAFC] p-4">
+                <div className="rounded-xl border border-slate-200/90 bg-slate-50 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-[12.5px] font-bold text-ink">
                       3. Ketentuan Padanan Kualifikasi Pendidikan
@@ -267,13 +267,13 @@ export function InstansiEdaranTabs({
                   </div>
                   <div className="mt-2.5 flex h-4 w-full overflow-hidden rounded-md bg-slate-100">
                     <div
-                      className="flex items-center justify-center bg-[#0F172A] text-[10.5px] font-bold text-white"
+                      className="flex items-center justify-center bg-slate-900 text-[10.5px] font-bold text-white"
                       style={{ width: "40%" }}
                     >
                       SKD 40%
                     </div>
                     <div
-                      className="flex items-center justify-center bg-[#2563EB] text-[10.5px] font-bold text-white"
+                      className="flex items-center justify-center bg-maroon-600 text-[10.5px] font-bold text-white"
                       style={{ width: "60%" }}
                     >
                       SKB 60%
@@ -297,7 +297,7 @@ export function InstansiEdaranTabs({
                   </ol>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F8FAFC] px-4 py-3 ring-1 ring-slate-200/70">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-4 py-3 ring-1 ring-slate-200/70">
                   <span className="text-[12.5px] text-slate-600">Simulasikan nilai akhir 40% SKD + 60% SKB:</span>
                   <Link
                     href="/skb"
@@ -326,7 +326,7 @@ export function InstansiEdaranTabs({
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/90 bg-[#F8FAFC] p-4">
+                <div className="rounded-xl border border-slate-200/90 bg-slate-50 p-4">
                   <div className="flex items-start gap-2.5">
                     <CalendarClock aria-hidden className="mt-0.5 size-4 shrink-0 text-slate-600" />
                     <div className="min-w-0 flex-1">
@@ -340,7 +340,7 @@ export function InstansiEdaranTabs({
                             href={edaran.pdfPath}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white hover:bg-[#1E293B]"
+                            className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-maroon-600 px-3.5 text-[12px] font-semibold text-white hover:bg-maroon-700"
                           >
                             <FileDown aria-hidden className="size-3.5" />
                             Unduh PDF Pengumuman

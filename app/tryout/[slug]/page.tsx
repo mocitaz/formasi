@@ -111,12 +111,12 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
               {/* Kolom Kiri: Informasi Paket & Benefit */}
               <div className="p-6 sm:p-8 lg:col-span-7">
                 <div className="flex items-start gap-4">
-                  <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/70 bg-[#F8FAFC] p-1.5">
+                  <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-50 p-1.5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={pkgIconSrc} alt="" width={48} height={48} className="size-full object-contain" />
                   </div>
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#DC2626]">
+                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-maroon-600">
                       <Lock aria-hidden className="size-3" />
                       <span>Akses Premium</span>
                       <span aria-hidden className="text-slate-300">·</span>
@@ -137,7 +137,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                 ) : null}
 
                 {/* Spesifikasi Ringkas — Tanpa Terpotong di Mobile & Desktop */}
-                <dl className="mt-6 grid grid-cols-3 divide-x divide-slate-200/80 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] py-3.5">
+                <dl className="mt-6 grid grid-cols-3 divide-x divide-slate-200/80 rounded-2xl border border-slate-200/80 bg-slate-50 py-3.5">
                   <div className="px-3 sm:px-4">
                     <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-muted sm:text-[10px] sm:tracking-[0.08em]">
                       Jumlah Soal
@@ -173,7 +173,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                   <ul className="mt-3 space-y-2.5">
                     {benefits.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink/80">
-                        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#DC2626]" />
+                        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-maroon-600" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -182,7 +182,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
               </div>
 
               {/* Kolom Kanan: Status Akun & Pilihan Buka Akses */}
-              <div className="flex flex-col justify-between border-t border-slate-200/80 bg-[#F8FAFC] p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+              <div className="flex flex-col justify-between border-t border-slate-200/80 bg-slate-50 p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
                 <div>
                   <div className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5">
                     <div className="flex items-center justify-between gap-2">
@@ -208,10 +208,10 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                           <Link
                             key={prod.id}
                             href={`/checkout/${prod.slug}`}
-                            className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 transition-all hover:border-[#DC2626]/45 hover:shadow-xs"
+                            className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 transition-all hover:border-maroon-600/45 hover:shadow-xs"
                           >
                             <div className="min-w-0">
-                              <p className="truncate text-[13.5px] font-semibold text-ink transition-colors group-hover:text-[#DC2626]">
+                              <p className="truncate text-[13.5px] font-semibold text-ink transition-colors group-hover:text-maroon-600">
                                 {prod.name}
                               </p>
                               <p className="text-[11.5px] text-muted">Aktif {prod.durationDays} hari</p>
@@ -222,7 +222,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                               </span>
                               <ArrowRight
                                 aria-hidden
-                                className="size-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#DC2626]"
+                                className="size-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-maroon-600"
                               />
                             </div>
                           </Link>
@@ -235,7 +235,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                 <div className="mt-6 space-y-2.5 pt-2">
                   <Link
                     href="/paket"
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#DC2626] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
                   >
                     Bandingkan &amp; Buka Akses
                     <ArrowRight aria-hidden className="size-4" />
@@ -301,7 +301,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
               className="border-b border-slate-200/75 px-6 py-6 sm:px-8"
               style={{
                 background:
-                  "radial-gradient(60% 100% at 95% 0%, rgba(219, 234, 254, 0.55) 0%, transparent 70%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
+                  "radial-gradient(60% 100% at 95% 0%, rgba(248,229,229, 0.55) 0%, transparent 70%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
               }}
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -328,7 +328,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                 {!isSkbPkg && (
                   <span
                     className={`font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] ${
-                      existingAttempt.passedPg ? "text-emerald-600" : "text-[#DC2626]"
+                      existingAttempt.passedPg ? "text-emerald-600" : "text-maroon-600"
                     }`}
                   >
                     {existingAttempt.passedPg ? "Lolos Passing Grade" : "Belum Memenuhi PG"}
@@ -340,7 +340,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
             {/* Ringkasan Skor */}
             <div className="p-6 sm:p-8">
               {/* Total Skor Utama */}
-              <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] px-5 py-4">
+              <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-slate-200/80 bg-slate-50 px-5 py-4">
                 <div>
                   <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted">
                     {isSkbPkg ? "Skor Akhir SKB CAT" : "Total Skor SKD"}
@@ -357,7 +357,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200/80">
                     <div
-                      className={`h-full rounded-full ${existingAttempt.passedPg || isSkbPkg ? "bg-emerald-600" : "bg-[#DC2626]"}`}
+                      className={`h-full rounded-full ${existingAttempt.passedPg || isSkbPkg ? "bg-emerald-600" : "bg-maroon-600"}`}
                       style={{ width: `${Math.max(3, totalPct)}%` }}
                     />
                   </div>
@@ -378,7 +378,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                           </span>
                           <span
                             className={`text-[11px] font-semibold ${
-                              passed ? "text-emerald-600" : "text-[#DC2626]"
+                              passed ? "text-emerald-600" : "text-maroon-600"
                             }`}
                           >
                             {passed ? "Lolos PG" : `PG ${st.pg}`}
@@ -390,7 +390,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                         </p>
                         <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                           <div
-                            className={`h-full rounded-full ${passed ? "bg-emerald-600" : "bg-[#0F172A]"}`}
+                            className={`h-full rounded-full ${passed ? "bg-emerald-600" : "bg-slate-900"}`}
                             style={{ width: `${Math.max(3, pct)}%` }}
                           />
                         </div>
@@ -408,7 +408,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
               <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-5">
                 <Link
                   href={`/dashboard/riwayat/${existingAttempt.id}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#DC2626] px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-maroon-600 px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
                 >
                   <FileCheck2 aria-hidden className="size-4" /> Lihat Rapor &amp; Pembahasan
                 </Link>

@@ -198,8 +198,8 @@ export function PelamarTrenPanel({
   }, [computed, focusedSlug, matchedSlugs]);
 
   const strokeFor = (item: (typeof computed)[number], hi: boolean) => {
-    if (hi) return "#DC2626";
-    if (item.modeEndRank <= 3) return "#DC2626";
+    if (hi) return "#a6333c";
+    if (item.modeEndRank <= 3) return "#a6333c";
     if (item.modeDelta >= 4) return "#059669";
     return "#CBD5E1";
   };
@@ -211,7 +211,7 @@ export function PelamarTrenPanel({
         <div className="rounded-[18px] border border-slate-200/85 bg-white p-3.5 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] sm:p-4">
           <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500 sm:text-[11.5px]">
             <span className="truncate">Pertumbuhan ({firstSnap.shortLabel} → {lastSnap.shortLabel})</span>
-            <TrendingUp aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />
+            <TrendingUp aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
           </div>
           <p className="mt-1.5 text-[18px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums sm:mt-2 sm:text-[22px]">
             {(lastSnap.totalPelamar / firstSnap.totalPelamar).toFixed(1).replace(".", ",")}× lipat
@@ -265,7 +265,7 @@ export function PelamarTrenPanel({
           <div className="rounded-[18px] border border-slate-200/85 bg-white p-3.5 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] sm:p-4">
             <div className="flex items-center justify-between gap-1 text-[11px] font-medium text-slate-500 sm:text-[11.5px]">
               <span className="truncate">Lonjakan Tercepat</span>
-              <Flame aria-hidden className="size-3.5 shrink-0 text-[#DC2626]" />
+              <Flame aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
             </div>
             <div className="mt-1.5 flex items-center gap-2 sm:mt-2">
               <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-white sm:size-8">
@@ -280,7 +280,7 @@ export function PelamarTrenPanel({
                 <p className="truncate text-[14px] font-bold leading-tight text-ink sm:text-[15px]">
                   {fastestLast.singkatan}
                 </p>
-                <p className="mt-0.5 truncate text-[11px] font-semibold text-[#DC2626] tabular-nums">
+                <p className="mt-0.5 truncate text-[11px] font-semibold text-maroon-600 tabular-nums">
                   +{fmtDec(fastestLast.lastPelamarPct ?? 0)}% (+{num(fastestLast.lastPelamarDelta)})
                 </p>
               </div>
@@ -333,7 +333,7 @@ export function PelamarTrenPanel({
               })}
             </div>
 
-            <label className="flex h-9 items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 sm:w-60 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#DC2626]/25">
+            <label className="flex h-9 items-center gap-2 rounded-xl bg-[#F5F5F7] px-3 sm:w-60 focus-within:bg-white focus-within:ring-2 focus-within:ring-maroon-600/25">
               <Search aria-hidden className="size-3.5 text-muted" />
               <span className="sr-only">Sorot instansi</span>
               <input
@@ -377,7 +377,7 @@ export function PelamarTrenPanel({
                     <Link
                       href={`/instansi/${focusedItem.slug}`}
                       prefetch={false}
-                      className="truncate text-[13.5px] font-semibold text-ink hover:text-[#DC2626]"
+                      className="truncate text-[13.5px] font-semibold text-ink hover:text-maroon-600"
                     >
                       {focusedItem.nama}
                     </Link>
@@ -386,7 +386,7 @@ export function PelamarTrenPanel({
                         <ArrowUpRight className="size-3" />+{focusedItem.modeDelta} posisi
                       </span>
                     ) : focusedItem.modeDelta < 0 ? (
-                      <span className="inline-flex items-center gap-0.5 rounded-md bg-red-50 px-1.5 py-0.5 text-[11px] font-semibold text-[#B91C1C] tabular-nums">
+                      <span className="inline-flex items-center gap-0.5 rounded-md bg-maroon-50 px-1.5 py-0.5 text-[11px] font-semibold text-maroon-700 tabular-nums">
                         <ArrowDownRight className="size-3" />
                         {focusedItem.modeDelta} posisi
                       </span>
@@ -439,13 +439,13 @@ export function PelamarTrenPanel({
               </span>
               <div className="flex items-center gap-3 text-[11.5px]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-4 rounded-full bg-[#DC2626]" /> Top 3 / Disorot
+                  <span className="h-1.5 w-4 rounded-full bg-maroon-600" /> Top 3 / Disorot
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-1.5 w-4 rounded-full bg-[#059669]" /> Naik ≥4 peringkat
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-4 rounded-full bg-[#CBD5E1]" /> Lainnya
+                  <span className="h-1.5 w-4 rounded-full bg-slate-300" /> Lainnya
                 </span>
               </div>
             </div>
@@ -487,14 +487,14 @@ export function PelamarTrenPanel({
                       width={24}
                       height={22}
                       rx={11}
-                      fill={isTop3 ? "#DC2626" : "#F5F5F7"}
+                      fill={isTop3 ? "#a6333c" : "#F5F5F7"}
                     />
                     <text
                       x={22}
                       y={y + 4}
                       textAnchor="middle"
                       className={`font-mono text-[10.5px] font-bold tabular-nums ${
-                        isTop3 ? "fill-white" : "fill-[#64748B]"
+                        isTop3 ? "fill-white" : "fill-slate-500"
                       }`}
                     >
                       {rank}
@@ -523,7 +523,7 @@ export function PelamarTrenPanel({
                       y={22}
                       textAnchor="middle"
                       className={`font-mono text-[11px] font-bold uppercase tracking-wider ${
-                        isLast ? "fill-[#DC2626]" : "fill-[#475569]"
+                        isLast ? "fill-maroon-600" : "fill-slate-600"
                       }`}
                     >
                       {snap.shortLabel}
@@ -536,7 +536,7 @@ export function PelamarTrenPanel({
               <text
                 x={LEFT_RANK_W + CHART_W + 10}
                 y={22}
-                className="fill-[#64748B] font-mono text-[10.5px] font-bold uppercase tracking-wider"
+                className="fill-slate-500 font-mono text-[10.5px] font-bold uppercase tracking-wider"
               >
                 Instansi ({lastSnap.shortLabel})
               </text>
@@ -601,7 +601,7 @@ export function PelamarTrenPanel({
                             height={tileSize}
                             rx={8}
                             fill="#FFFFFF"
-                            stroke={hi ? "#DC2626" : item.modeEndRank <= 3 ? "#FCA5A5" : "#E5E7EB"}
+                            stroke={hi ? "#a6333c" : item.modeEndRank <= 3 ? "#FCA5A5" : "#E5E7EB"}
                             strokeWidth={hi ? 2 : 1.25}
                           />
                           {item.logo ? (
@@ -618,7 +618,7 @@ export function PelamarTrenPanel({
                               x={0}
                               y={3.5}
                               textAnchor="middle"
-                              className="fill-[#0F172A] font-mono text-[8px] font-bold"
+                              className="fill-slate-900 font-mono text-[8px] font-bold"
                             >
                               {item.singkatan.slice(0, 3)}
                             </text>
@@ -657,7 +657,7 @@ export function PelamarTrenPanel({
                       x={labelX}
                       y={y - 1}
                       className={`text-[11.5px] ${
-                        hi ? "fill-[#DC2626] font-bold" : "fill-[#0F172A] font-semibold"
+                        hi ? "fill-maroon-600 font-bold" : "fill-slate-900 font-semibold"
                       }`}
                     >
                       {item.singkatan}
@@ -665,7 +665,7 @@ export function PelamarTrenPanel({
                     <text
                       x={labelX}
                       y={y + 11.5}
-                      className="fill-[#64748B] font-mono text-[10px] tabular-nums"
+                      className="fill-slate-500 font-mono text-[10px] tabular-nums"
                     >
                       {item.modeLastVal}
                     </text>
@@ -679,8 +679,8 @@ export function PelamarTrenPanel({
                         item.modeDelta > 0
                           ? "fill-[#059669]"
                           : item.modeDelta < 0
-                            ? "fill-[#DC2626]"
-                            : "fill-[#94A3B8]"
+                            ? "fill-maroon-600"
+                            : "fill-slate-400"
                       }`}
                     >
                       {item.modeDelta > 0

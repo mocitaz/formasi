@@ -14,7 +14,7 @@ export function ExamFooter({ compact = false, compactPadding = compact }: { comp
             <circle cx="15" cy="9" r="1.7" fill="#0F172A" />
             <circle cx="3" cy="15" r="1.7" fill="#0F172A" />
             <circle cx="9" cy="15" r="1.7" fill="#0F172A" />
-            <circle cx="15" cy="15" r="1.7" fill="#DC2626" />
+            <circle cx="15" cy="15" r="1.7" fill="#a6333c" />
           </svg>
           <span className="font-semibold text-ink">Portal CPNS · Simulasi CAT 2026</span>
           <span className="text-slate-300">·</span>

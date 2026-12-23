@@ -46,14 +46,14 @@ export default async function ApiDocsPage() {
           <a
             href="/api/formasi/csv"
             download
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[13px] font-medium text-white transition-colors hover:bg-maroon-700"
           >
             <Download aria-hidden className="size-4" />
             Unduh CSV
           </a>
           <a
             href="/api/formasi?limit=20"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-medium text-white transition-colors hover:bg-ink/85"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[13px] font-medium text-white transition-colors hover:bg-maroon-700"
           >
             <Code2 aria-hidden className="size-4" />
             Buka JSON
@@ -70,7 +70,7 @@ export default async function ApiDocsPage() {
           </div>
           <div className="sm:px-6">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Total kuota</dt>
-            <dd className="mt-1 text-[22px] font-semibold tabular-nums text-[#DC2626]">{num(meta.totalKuota)}</dd>
+            <dd className="mt-1 text-[22px] font-semibold tabular-nums text-maroon-600">{num(meta.totalKuota)}</dd>
           </div>
           <div className="col-span-2 sm:col-span-1 sm:pl-6">
             <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Terakhir berubah</dt>
@@ -91,7 +91,7 @@ export default async function ApiDocsPage() {
               <span className="font-sans text-[12px] text-muted">(JSON · paginasi)</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-red-50 px-2 py-0.5 text-[11px] font-bold text-[#B91C1C]">GET</span>
+              <span className="rounded-md bg-maroon-50 px-2 py-0.5 text-[11px] font-bold text-maroon-700">GET</span>
               <code className="break-all font-semibold text-ink">{base}/api/formasi/csv</code>
               <span className="font-sans text-[12px] text-muted">(CSV seluruh data · siap buka di Excel)</span>
             </div>
@@ -110,7 +110,7 @@ export default async function ApiDocsPage() {
                 {PARAMS.map((p) => (
                   <tr key={p.name}>
                     <td className="whitespace-nowrap py-2.5 pr-4 font-mono text-[12.5px] font-semibold text-ink">{p.name}</td>
-                    <td className="whitespace-nowrap py-2.5 pr-4 font-mono text-[12px] text-[#DC2626]">{p.contoh}</td>
+                    <td className="whitespace-nowrap py-2.5 pr-4 font-mono text-[12px] text-maroon-600">{p.contoh}</td>
                     <td className="py-2.5 text-muted">{p.desc}</td>
                   </tr>
                 ))}
@@ -127,13 +127,13 @@ export default async function ApiDocsPage() {
         <div className="space-y-3 rounded-2xl bg-white p-4 sm:p-5">
           <div>
             <p className="text-[12px] font-medium text-muted">Ambil 20 formasi S-1 Informatika di Jawa Barat:</p>
-            <pre className="mt-1.5 overflow-x-auto rounded-xl bg-[#0F172A] p-3.5 font-mono text-[12px] leading-relaxed text-slate-100">
+            <pre className="mt-1.5 overflow-x-auto rounded-xl bg-slate-900 p-3.5 font-mono text-[12px] leading-relaxed text-slate-100">
               <code>{`curl -s "${base}/api/formasi?jurusan=s1-informatika&lokasi=jawa-barat&limit=20" | jq .`}</code>
             </pre>
           </div>
           <div>
             <p className="text-[12px] font-medium text-muted">Pantau perubahan terbaru lewat RSS Feed (bisa difilter per instansi atau jurusan):</p>
-            <pre className="mt-1.5 overflow-x-auto rounded-xl bg-[#0F172A] p-3.5 font-mono text-[12px] leading-relaxed text-slate-100">
+            <pre className="mt-1.5 overflow-x-auto rounded-xl bg-slate-900 p-3.5 font-mono text-[12px] leading-relaxed text-slate-100">
               <code>{`${base}/terbaru/feed.xml\n${base}/terbaru/feed.xml?instansi=kementerian-hukum\n${base}/terbaru/feed.xml?jurusan=s1-informatika`}</code>
             </pre>
           </div>

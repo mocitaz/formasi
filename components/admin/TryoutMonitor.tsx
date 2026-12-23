@@ -238,10 +238,10 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                   className={`inline-flex h-8 items-center gap-1.5 rounded-xl px-3 text-[12px] font-medium transition-colors ${
                     autoRefresh
                       ? "bg-emerald-50 text-emerald-700"
-                      : "border border-black/[0.08] bg-white text-[#64748B] hover:bg-[#F4F5F7]"
+                      : "border border-black/[0.08] bg-white text-slate-500 hover:bg-slate-100"
                   }`}
                 >
-                  <span className={`size-1.5 rounded-full ${autoRefresh ? "animate-pulse bg-emerald-500" : "bg-[#CBD5E1]"}`} />
+                  <span className={`size-1.5 rounded-full ${autoRefresh ? "animate-pulse bg-emerald-500" : "bg-slate-300"}`} />
                   Auto-refresh 30d
                 </button>
               )}
@@ -308,7 +308,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[780px] text-[13px]">
-                <thead className="border-b border-black/[0.05] bg-[#F8F9FA]">
+                <thead className="border-b border-black/[0.05] bg-slate-50">
                   <tr>
                     <th className={`${TH} !pl-6`}>Peserta</th>
                     <th className={TH}>Paket & Mode</th>
@@ -321,35 +321,35 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                   {filteredLive.map((s) => {
                     const pct = Math.min(100, Math.round((s.elapsedSec / Math.max(1, s.durationSec)) * 100));
                     return (
-                      <tr key={s.id} className="hover:bg-[#F8F9FA]">
+                      <tr key={s.id} className="hover:bg-slate-50">
                         <td className={`${TD} !pl-6`}>
                           <div className="flex items-center gap-3">
                             <UserAvatar name={s.userName} size="sm" />
                             <div className="min-w-0">
-                              <p className="truncate font-semibold text-[#0F172A]">{s.userName}</p>
-                              <p className="truncate text-[11.5px] text-[#64748B]">{s.userEmail}</p>
+                              <p className="truncate font-semibold text-slate-900">{s.userName}</p>
+                              <p className="truncate text-[11.5px] text-slate-500">{s.userEmail}</p>
                             </div>
                           </div>
                         </td>
                         <td className={TD}>
-                          <p className="font-medium text-[#0F172A]">{s.packageTitle}</p>
-                          <p className="mt-0.5 text-[11.5px] text-[#64748B]">
+                          <p className="font-medium text-slate-900">{s.packageTitle}</p>
+                          <p className="mt-0.5 text-[11.5px] text-slate-500">
                             {s.mode === "EXAM" ? "Mode Ujian" : "Mode Belajar"} · {s.totalQuestions} soal
                           </p>
                         </td>
                         <td className={`${TD} w-52 tabular-nums`}>
-                          <div className="flex justify-between text-[11.5px] text-[#475569]">
+                          <div className="flex justify-between text-[11.5px] text-slate-600">
                             <span>Jalan {fmtDuration(s.elapsedSec)}</span>
-                            <span className="font-semibold text-[#0F172A]">Sisa {fmtDuration(s.remainingSec)}</span>
+                            <span className="font-semibold text-slate-900">Sisa {fmtDuration(s.remainingSec)}</span>
                           </div>
                           <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
                             <div
-                              className={`h-full rounded-full ${s.overdue ? "bg-amber-500" : "bg-[#DC2626]"}`}
+                              className={`h-full rounded-full ${s.overdue ? "bg-amber-500" : "bg-maroon-600"}`}
                               style={{ width: `${pct}%` }}
                             />
                           </div>
                         </td>
-                        <td className={`${TD} whitespace-nowrap text-[12px] text-[#64748B]`} suppressHydrationWarning>
+                        <td className={`${TD} whitespace-nowrap text-[12px] text-slate-500`} suppressHydrationWarning>
                           {relatif(s.startedAt)}
                         </td>
                         <td className={`${TD} !pr-6 text-right`}>
@@ -383,7 +383,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                 <col className="w-[10%]" />
                 <col className="w-[8%]" />
               </colgroup>
-              <thead className="border-b border-black/[0.05] bg-[#F8F9FA]">
+              <thead className="border-b border-black/[0.05] bg-slate-50">
                 <tr>
                   <th className={`${TH} !pl-5`}>Peserta</th>
                   <th className={TH}>Paket Tryout</th>
@@ -398,35 +398,35 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
               </thead>
               <tbody className="divide-y divide-black/[0.05]">
                 {rows.map((a) => (
-                  <tr key={a.id} className="transition-colors hover:bg-[#F8F9FA]">
+                  <tr key={a.id} className="transition-colors hover:bg-slate-50">
                     <td className={`${TD} !pl-6`}>
                       <div className="flex items-center gap-3">
                         <UserAvatar name={a.userName} size="sm" />
                         <div className="min-w-0">
-                          <p className="truncate font-semibold text-[#0F172A]">{a.userName}</p>
-                          <p className="truncate text-[11.5px] text-[#64748B]">{a.userEmail}</p>
+                          <p className="truncate font-semibold text-slate-900">{a.userName}</p>
+                          <p className="truncate text-[11.5px] text-slate-500">{a.userEmail}</p>
                         </div>
                       </div>
                     </td>
                     <td className={TD}>
-                      <p className="font-medium text-[#0F172A]">{a.packageTitle}</p>
-                      <p className="mt-0.5 text-[11.5px] text-[#64748B] tabular-nums">
+                      <p className="font-medium text-slate-900">{a.packageTitle}</p>
+                      <p className="mt-0.5 text-[11.5px] text-slate-500 tabular-nums">
                         {a.examType === "SKB" ? "SKB CAT" : `TWK ${a.scoreTwk} · TIU ${a.scoreTiu} · TKP ${a.scoreTkp}`}
                       </p>
                     </td>
                     <td className={`${TD} text-center tabular-nums`}>
-                      <span className="inline-flex min-w-12 items-center justify-center rounded-lg bg-[#F4F5F7] px-2.5 py-1 text-[13px] font-semibold text-[#0F172A]">
+                      <span className="inline-flex min-w-12 items-center justify-center rounded-lg bg-slate-100 px-2.5 py-1 text-[13px] font-semibold text-slate-900">
                         {a.scoreTotal}
                       </span>
                     </td>
                     <td className={`${TD} text-center text-[12px] tabular-nums`}>
-                      <span className="font-semibold text-[#DC2626]">{a.wrongCount}</span>
-                      <span className="mx-1 text-[#CBD5E1]">/</span>
-                      <span className="text-[#64748B]">{a.unansweredCount}</span>
+                      <span className="font-semibold text-maroon-600">{a.wrongCount}</span>
+                      <span className="mx-1 text-slate-300">/</span>
+                      <span className="text-slate-500">{a.unansweredCount}</span>
                     </td>
                     <td className={`${TD} whitespace-nowrap tabular-nums`}>
-                      <p className="font-medium text-[#0F172A]">{fmtDuration(a.durationSec)}</p>
-                      <p className="text-[11px] text-[#94A3B8]" suppressHydrationWarning>
+                      <p className="font-medium text-slate-900">{fmtDuration(a.durationSec)}</p>
+                      <p className="text-[11px] text-slate-400" suppressHydrationWarning>
                         {relatif(a.submittedAt)}
                       </p>
                     </td>
@@ -436,10 +436,10 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                       ) : (
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                            a.passedPg ? "bg-emerald-50 text-emerald-700" : "bg-[#F4F5F7] text-[#64748B]"
+                            a.passedPg ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
                           }`}
                         >
-                          <span className={`size-1.5 rounded-full ${a.passedPg ? "bg-emerald-500" : "bg-[#94A3B8]"}`} />
+                          <span className={`size-1.5 rounded-full ${a.passedPg ? "bg-emerald-500" : "bg-slate-400"}`} />
                           {a.passedPg ? "Lolos PG" : "Belum PG"}
                         </span>
                       )}
@@ -476,19 +476,19 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
         >
           <div className="space-y-5">
             {/* Header Info */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F8F9FA] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4">
               <div className="flex items-center gap-3">
                 <UserAvatar name={detail.attempt.userName} size="md" />
                 <div>
-                  <p className="text-[14.5px] font-semibold text-[#0F172A]">{detail.attempt.userName}</p>
-                  <p className="text-[12px] text-[#64748B]">
+                  <p className="text-[14.5px] font-semibold text-slate-900">{detail.attempt.userName}</p>
+                  <p className="text-[12px] text-slate-500">
                     {detail.attempt.packageTitle} · {tanggalJam(detail.attempt.submittedAt)}
                   </p>
                 </div>
               </div>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12px] font-semibold ${
-                  detail.attempt.passedPg ? "bg-emerald-50 text-emerald-700" : "bg-[#FEF2F2] text-[#DC2626]"
+                  detail.attempt.passedPg ? "bg-emerald-50 text-emerald-700" : "bg-maroon-50 text-maroon-600"
                 }`}
               >
                 {detail.attempt.passedPg ? "Lolos Passing Grade" : "Belum Lolos PG"}
@@ -498,23 +498,23 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
             {/* 4 Key Metrics */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-2xl border border-black/[0.06] bg-white p-3.5">
-                <p className="text-[11px] font-medium text-[#64748B]">Skor Total</p>
-                <p className="mt-1 text-[22px] font-semibold text-[#0F172A] tabular-nums">{detail.attempt.scoreTotal}</p>
+                <p className="text-[11px] font-medium text-slate-500">Skor Total</p>
+                <p className="mt-1 text-[22px] font-semibold text-slate-900 tabular-nums">{detail.attempt.scoreTotal}</p>
               </div>
               <div className="rounded-2xl border border-black/[0.06] bg-white p-3.5">
-                <p className="text-[11px] font-medium text-[#64748B]">Waktu Pengerjaan</p>
-                <p className="mt-1 text-[20px] font-semibold text-[#0F172A] tabular-nums">{fmtDuration(detail.attempt.durationSec)}</p>
+                <p className="text-[11px] font-medium text-slate-500">Waktu Pengerjaan</p>
+                <p className="mt-1 text-[20px] font-semibold text-slate-900 tabular-nums">{fmtDuration(detail.attempt.durationSec)}</p>
               </div>
               <div className="rounded-2xl border border-black/[0.06] bg-white p-3.5">
-                <p className="text-[11px] font-medium text-[#64748B]">Rata-rata / Soal</p>
-                <p className={`mt-1 text-[20px] font-semibold tabular-nums ${detail.speedFlag === "FAST_SUSPECT" ? "text-[#DC2626]" : "text-[#0F172A]"}`}>
+                <p className="text-[11px] font-medium text-slate-500">Rata-rata / Soal</p>
+                <p className={`mt-1 text-[20px] font-semibold tabular-nums ${detail.speedFlag === "FAST_SUSPECT" ? "text-maroon-600" : "text-slate-900"}`}>
                   {detail.avgSecPerQuestion} dtk
                 </p>
               </div>
               <div className="rounded-2xl border border-black/[0.06] bg-white p-3.5">
-                <p className="text-[11px] font-medium text-[#64748B]">Salah / Kosong</p>
-                <p className="mt-1 text-[20px] font-semibold text-[#DC2626] tabular-nums">
-                  {detail.attempt.wrongCount} <span className="text-[13px] font-normal text-[#64748B]">/ {detail.attempt.unansweredCount}</span>
+                <p className="text-[11px] font-medium text-slate-500">Salah / Kosong</p>
+                <p className="mt-1 text-[20px] font-semibold text-maroon-600 tabular-nums">
+                  {detail.attempt.wrongCount} <span className="text-[13px] font-normal text-slate-500">/ {detail.attempt.unansweredCount}</span>
                 </p>
               </div>
             </div>
@@ -528,20 +528,20 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
 
             {/* Category Breakdown */}
             <div>
-              <h3 className="text-[13px] font-semibold text-[#0F172A]">Rincian per Subtes</h3>
+              <h3 className="text-[13px] font-semibold text-slate-900">Rincian per Subtes</h3>
               <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {detail.categoryBreakdown.map((c) => {
                   const pct = c.total > 0 ? Math.round((c.correct / c.total) * 100) : 0;
                   return (
-                    <div key={c.category} className="rounded-2xl bg-[#F8F9FA] p-3.5 tabular-nums">
+                    <div key={c.category} className="rounded-2xl bg-slate-50 p-3.5 tabular-nums">
                       <div className="flex items-center justify-between">
-                        <span className="text-[12.5px] font-semibold text-[#0F172A]">{c.category}</span>
-                        <span className="text-[14px] font-semibold text-[#0F172A]">Skor {c.score}</span>
+                        <span className="text-[12.5px] font-semibold text-slate-900">{c.category}</span>
+                        <span className="text-[14px] font-semibold text-slate-900">Skor {c.score}</span>
                       </div>
                       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
-                        <div className="h-full rounded-full bg-[#0F172A]" style={{ width: `${pct}%` }} />
+                        <div className="h-full rounded-full bg-slate-900" style={{ width: `${pct}%` }} />
                       </div>
-                      <p className="mt-2 text-[11.5px] text-[#64748B]">
+                      <p className="mt-2 text-[11.5px] text-slate-500">
                         Benar {c.correct} · Salah {c.wrong} · Kosong {c.unanswered}
                       </p>
                     </div>
@@ -553,7 +553,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
             {/* Wrong & Unanswered Questions */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                <h3 className="text-[13px] font-semibold text-slate-900">
                   Daftar Soal Salah &amp; Kosong ({num(detail.wrongItems.length)})
                 </h3>
                 <Segmented
@@ -578,21 +578,21 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                     <li key={w.questionId} className="rounded-2xl border border-black/[0.06] bg-white p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex h-6 min-w-8 items-center justify-center rounded-md bg-[#0F172A] px-2 text-[11px] font-semibold text-white tabular-nums">
+                          <span className="inline-flex h-6 min-w-8 items-center justify-center rounded-md bg-slate-900 px-2 text-[11px] font-semibold text-white tabular-nums">
                             No. {w.number}
                           </span>
-                          <span className="rounded-md bg-[#F4F5F7] px-2 py-0.5 text-[11px] font-semibold text-[#0F172A]">
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-900">
                             {w.category}
                           </span>
-                          <span className="text-[11.5px] text-[#64748B]">{w.subTopic}</span>
+                          <span className="text-[11.5px] text-slate-500">{w.subTopic}</span>
                         </div>
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                             w.status === "UNANSWERED"
-                              ? "bg-[#F4F5F7] text-[#64748B]"
+                              ? "bg-slate-100 text-slate-500"
                               : w.status === "SUBOPTIMAL_TKP"
                                 ? "bg-amber-50 text-amber-800"
-                                : "bg-[#FEF2F2] text-[#DC2626]"
+                                : "bg-maroon-50 text-maroon-600"
                           }`}
                         >
                           {w.status === "UNANSWERED" ? (
@@ -609,20 +609,20 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                         </span>
                       </div>
 
-                      <QuestionContent text={w.stem} className="mt-2.5 text-[13px] leading-relaxed text-[#0F172A]" />
+                      <QuestionContent text={w.stem} className="mt-2.5 text-[13px] leading-relaxed text-slate-900" />
 
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                        <div className="rounded-xl bg-[#FEF2F2]/70 px-3 py-2 text-[12px]">
-                          <p className="font-semibold text-[#DC2626]">
+                        <div className="rounded-xl bg-maroon-50/70 px-3 py-2 text-[12px]">
+                          <p className="font-semibold text-maroon-600">
                             Jawaban Peserta: {w.userKey ? `${w.userKey} (${w.userScore} pt)` : "Kosong"}
                           </p>
-                          {w.userText && <p className="mt-0.5 line-clamp-2 text-[#475569]">{w.userText}</p>}
+                          {w.userText && <p className="mt-0.5 line-clamp-2 text-slate-600">{w.userText}</p>}
                         </div>
                         <div className="rounded-xl bg-emerald-50/70 px-3 py-2 text-[12px]">
                           <p className="font-semibold text-emerald-700">
                             Kunci Benar: {w.bestKey} ({w.bestScore} pt)
                           </p>
-                          <p className="mt-0.5 line-clamp-2 text-[#475569]">{w.bestText}</p>
+                          <p className="mt-0.5 line-clamp-2 text-slate-600">{w.bestText}</p>
                         </div>
                       </div>
                     </li>

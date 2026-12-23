@@ -51,7 +51,7 @@ export default async function JabatanDirectoryPage() {
 
       <StatStrip className="mt-6">
         <Stat label="Jabatan" value={num(items.length)} />
-        <Stat label="Total kuota" value={<span className="text-[#B91C1C]">{num(sumKuota(ds.list))}</span>} />
+        <Stat label="Total kuota" value={<span className="text-maroon-700">{num(sumKuota(ds.list))}</span>} />
         <Stat label="Total formasi" value={num(ds.list.length)} />
         <Stat label="Instansi" value={num(ds.instansi.length)} />
       </StatStrip>

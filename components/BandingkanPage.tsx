@@ -34,6 +34,7 @@ import {
   CloudOff,
   RotateCcw,
 } from "lucide-react";
+import { FormasiActions } from "./dashboard/FormasiActions";
 import { InstansiLogo } from "./InstansiLogo";
 import { Breadcrumbs, SscasnButton } from "./ui";
 import {
@@ -206,7 +207,7 @@ export function BandingkanPage({
   const Win = ({ children, tone = "red" }: { children: React.ReactNode; tone?: "red" | "green" }) => (
     <span
       className={`mt-1 inline-flex items-center gap-1 text-[11px] font-semibold ${
-        tone === "red" ? "text-[#DC2626]" : "text-emerald-700"
+        tone === "red" ? "text-maroon-600" : "text-emerald-700"
       }`}
     >
       <Trophy aria-hidden className="size-3" />
@@ -230,7 +231,7 @@ export function BandingkanPage({
         <>
           <span
             className={`block text-[22px] font-semibold leading-none tracking-[-0.04em] tabular-nums ${
-              f.jumlah === maxKuota ? "text-[#DC2626]" : "text-ink"
+              f.jumlah === maxKuota ? "text-maroon-600" : "text-ink"
             }`}
           >
             {num(f.jumlah)}
@@ -399,7 +400,7 @@ export function BandingkanPage({
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
                 Ada SK Resmi
               </span>
-              <Link href="/padanan" className="mt-1 block text-[11.5px] font-medium text-[#DC2626] hover:underline">
+              <Link href="/padanan" className="mt-1 block text-[11.5px] font-medium text-maroon-600 hover:underline">
                 Cek daftar padanan →
               </Link>
             </div>
@@ -411,7 +412,7 @@ export function BandingkanPage({
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
                 Info IG Resmi
               </span>
-              <Link href="/padanan" className="mt-1 block text-[11.5px] font-medium text-[#DC2626] hover:underline">
+              <Link href="/padanan" className="mt-1 block text-[11.5px] font-medium text-maroon-600 hover:underline">
                 Lihat catatan →
               </Link>
             </div>
@@ -504,26 +505,30 @@ export function BandingkanPage({
   }, [onlyDiff, items, instansiStats]);
 
   const hiddenSameCount = rows.length - visibleRows.length;
-  const colW = "min-w-[205px] sm:min-w-[235px]";
+  const colW = "min-w-[185px]";
+  const placeholderCount = items.length === 1 && emptySlots ? 1 : 0;
+  const groups = ["Peluang & Persaingan", "Benefit & Penempatan", "Syarat & Kualifikasi"] as const;
+  const mobileGrid = items.length === 1 ? "grid grid-cols-1" : "grid grid-cols-2";
+  const [confirmClear, setConfirmClear] = useState(false);
 
   return (
     <div className={embedded ? "space-y-4" : "container-page space-y-6 pb-24 pt-6 sm:pt-8"}>
       {!embedded || items.length > 0 ? (
         <header
-          className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${
-            embedded ? "px-1" : "border-b border-[#F0F0F3] pb-5"
+          className={`flex flex-wrap items-center justify-between gap-3 ${
+            embedded ? "rounded-[20px] bg-white p-3 sm:p-4" : "border-b border-slate-100 pb-5"
           }`}
         >
           {!embedded ? (
             <div>
               <Breadcrumbs items={[{ label: "Bandingkan" }]} />
-              <h1 className="mt-2 text-[24px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
+              <h1 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-ink sm:text-[24px]">
                 Bandingkan Formasi
               </h1>
             </div>
           ) : (
-            <span className="text-[13px] font-medium text-[#64748B]">
-              <strong className="tabular-nums text-[#0F172A]">{items.length}</strong> / {MAX_COMPARE} formasi dipilih
+            <span className="text-[13px] font-medium text-slate-500">
+              <strong className="tabular-nums text-slate-900">{items.length}</strong> / {MAX_COMPARE} formasi dipilih
               {pelamarUpdatedLabel ? (
                 <span className="ml-2 hidden text-[11.5px] text-slate-400 sm:inline">
                   · Data BKN {pelamarUpdatedLabel}
@@ -532,22 +537,7 @@ export function BandingkanPage({
             </span>
           )}
 
-          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 [&>*]:shrink-0">
-            {items.length >= 2 && (
-              <button
-                type="button"
-                onClick={() => setOnlyDiff((v) => !v)}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium transition-colors ${
-                  onlyDiff
-                    ? "bg-[#FEF2F2] text-[#DC2626] ring-1 ring-[#FECACA]"
-                    : "bg-white text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 hover:bg-[#F3F5F9]"
-                }`}
-              >
-                <Filter aria-hidden className="size-3.5" />
-                {onlyDiff ? `Hanya Beda (${hiddenSameCount} sama)` : "Hanya Beda"}
-              </button>
-            )}
-
+          <FormasiActions more={<>
             {items.length > 0 && (
               <button
                 type="button"
@@ -559,38 +549,19 @@ export function BandingkanPage({
                     pelamarUpdatedLabel,
                   })
                 }
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-[#0F172A] shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-[#FEF2F2]/60 hover:text-[#DC2626] hover:ring-[#DC2626]/30"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-slate-900 shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-maroon-50/60 hover:text-maroon-600 hover:ring-maroon-600/30"
               >
-                <FileDown aria-hidden className="size-3.5 text-[#DC2626]" />
+                <FileDown aria-hidden className="size-3.5 text-maroon-600" />
                 Unduh PDF
               </button>
             )}
-
-            {!hasSharedIds && emptySlots > 0 && savedCandidateKey && (
-              <button
-                type="button"
-                onClick={() => setPickerOpen((v) => !v)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-[#F3F5F9]"
-              >
-                <Bookmark aria-hidden className="size-3.5 text-[#DC2626]" />
-                Dari Tersimpan
-              </button>
-            )}
-
-            <Link
-              href="/cari"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
-            >
-              <Plus aria-hidden className="size-3.5" />
-              Pilih Formasi
-            </Link>
 
             {items.length > 0 && (
               <>
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-[#F3F5F9]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-slate-100"
                 >
                   {copied ? <Check aria-hidden className="size-3.5 text-emerald-600" /> : <Link2 aria-hidden className="size-3.5" />}
                   {copied ? "Tersalin" : "Salin link"}
@@ -598,16 +569,54 @@ export function BandingkanPage({
                 {!hasSharedIds && (
                   <button
                     type="button"
-                    onClick={clearCompare}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-red-50 px-3.5 text-[12.5px] font-medium text-[#DC2626] transition-colors hover:bg-red-100"
+                    onClick={() => { if (confirmClear) clearCompare(); setConfirmClear(!confirmClear); }}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-50 px-3.5 text-[12.5px] font-medium text-maroon-600 transition-colors hover:bg-maroon-100"
                   >
                     <Trash2 aria-hidden className="size-3.5" />
-                    Kosongkan
+                    {confirmClear ? "Ya, kosongkan" : "Kosongkan"}
                   </button>
                 )}
               </>
             )}
-          </div>
+            {confirmClear && <button className="h-11 px-3 text-sm font-medium" type="button" onClick={() => setConfirmClear(false)}>Batal</button>}
+          </>}>
+            {items.length >= 2 && (
+              <button
+                type="button"
+                aria-pressed={onlyDiff}
+                onClick={() => setOnlyDiff((v) => !v)}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium transition-colors ${
+                  onlyDiff
+                    ? "bg-maroon-50 text-maroon-600 ring-1 ring-maroon-100"
+                    : "bg-white text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 hover:bg-slate-100"
+                }`}
+              >
+                <Filter aria-hidden className="hidden size-3.5 sm:block" />
+                Beda saja{onlyDiff && <span className="hidden sm:inline">({hiddenSameCount} sama)</span>}
+              </button>
+            )}
+
+            <Link
+              href="/cari"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
+            >
+              <Plus aria-hidden className="size-3.5" />
+              <span className="sm:hidden">Cari</span><span className="hidden sm:inline">Pilih formasi</span>
+            </Link>
+
+            {!hasSharedIds && emptySlots > 0 && savedCandidateKey && (
+              <button
+                type="button"
+                aria-expanded={pickerOpen}
+                onClick={() => setPickerOpen((v) => !v)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-slate-100"
+              >
+                <Bookmark aria-hidden className="size-3.5 text-maroon-600" />
+                Tersimpan
+              </button>
+            )}
+
+          </FormasiActions>
         </header>
       ) : null}
 
@@ -616,7 +625,7 @@ export function BandingkanPage({
         <section className="rounded-[20px] border border-slate-200/90 bg-white p-4 shadow-[0_12px_30px_-20px_rgba(15,23,42,0.12)]">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
-              <p className="text-[13px] font-semibold text-[#0F172A]">Tambah cepat dari Formasi Tersimpan</p>
+              <p className="text-[13px] font-semibold text-slate-900">Tambah cepat dari Formasi Tersimpan</p>
               <p className="text-[11.5px] text-slate-500">Pilih hingga {emptySlots} formasi lagi untuk disandingkan.</p>
             </div>
             <button
@@ -646,7 +655,7 @@ export function BandingkanPage({
                     toggleCompare(sf.id);
                     if (emptySlots <= 1) setPickerOpen(false);
                   }}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-[#FAFAFB] p-2.5 text-left transition-colors hover:border-[#DC2626]/40 hover:bg-[#FEF2F2]/40"
+                  className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 text-left transition-colors hover:border-maroon-600/40 hover:bg-maroon-50/40"
                 >
                   <InstansiLogo
                     nama={sf.instansi.nama}
@@ -655,12 +664,12 @@ export function BandingkanPage({
                     size={30}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[12.5px] font-semibold text-[#0F172A]">{prettyJabatan(sf.jabatan.nama)}</p>
+                    <p className="text-[12.5px] font-semibold text-slate-900">{prettyJabatan(sf.jabatan.nama)}</p>
                     <p className="truncate text-[11px] text-slate-500">
                       {sf.instansi.nama} · {num(sf.jumlah)} kuota
                     </p>
                   </div>
-                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-[#DC2626] ring-1 ring-slate-200">
+                  <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-maroon-600 ring-1 ring-slate-200">
                     <Plus className="size-3.5" />
                   </span>
                 </button>
@@ -675,10 +684,10 @@ export function BandingkanPage({
         const win = verdict.winner;
         const winStat = instansiStats[win.instansi.slug];
         return (
-          <section className="rounded-[22px] border border-slate-200/90 bg-white px-5 py-4 shadow-[0_10px_28px_-22px_rgba(15,23,42,0.12)] sm:px-6 sm:py-5">
+          <section className="rounded-[18px] border border-slate-200/90 bg-white px-5 py-4 shadow-[0_10px_28px_-22px_rgba(15,23,42,0.12)] sm:px-6 sm:py-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 flex-1 items-center gap-4">
-                <div className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-[#F8FAFC] ring-1 ring-slate-200/70 sm:flex">
+                <div className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-slate-50 ring-1 ring-slate-200/70 sm:flex">
                   <InstansiLogo
                     nama={win.instansi.nama}
                     logo={win.instansi.logo}
@@ -688,19 +697,19 @@ export function BandingkanPage({
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10.5px] font-bold tracking-[0.12em] text-[#DC2626] uppercase">
-                    Kesimpulan Rasional Berbasis Data
+                  <p className="text-[10.5px] font-bold tracking-[0.12em] text-maroon-600 uppercase">
+                    Pilihan berdasarkan data
                   </p>
-                  <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <h2 className="text-[17px] font-bold leading-snug tracking-[-0.02em] text-[#0F172A] sm:text-[18.5px]">
-                      {prettyJabatan(win.jabatan.nama)}
+                  <div className="mt-1 flex flex-col gap-1">
+                    <h2 className="text-[17px] font-bold leading-snug tracking-[-0.02em] text-slate-900 sm:text-[18.5px]">
+                      <Link className="hover:text-maroon-600" href={`/formasi/${win.id}`}>{prettyJabatan(win.jabatan.nama)} <ArrowRight aria-hidden className="inline size-4 text-maroon-600 sm:hidden" /></Link>
                     </h2>
-                    <span className="text-[13px] font-medium text-slate-500">· {win.instansi.nama}</span>
+                    <span className="text-[13px] font-medium text-slate-500">{win.instansi.nama}</span>
                   </div>
 
                   {/* Ringkasan metrik singkat */}
                   <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11.5px] font-medium">
-                    <span className="rounded-full bg-[#FEF2F2] px-2.5 py-0.5 font-semibold text-[#DC2626] tabular-nums">
+                    <span className="rounded-full bg-maroon-50 px-2.5 py-0.5 font-semibold text-maroon-600 tabular-nums">
                       {num(win.jumlah)} kuota (SKB {num(win.jumlah * 3)} besar)
                     </span>
                     <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700 tabular-nums">
@@ -722,9 +731,9 @@ export function BandingkanPage({
 
               <Link
                 href={`/formasi/${win.id}`}
-                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-xl bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(220,38,38,0.65)] transition-colors hover:bg-[#B91C1C] sm:self-center"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-xl bg-maroon-600 max-sm:hidden px-4 text-[12.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(166,51,60,0.65)] transition-colors hover:bg-maroon-700 sm:self-center"
               >
-                Lihat Pemenang
+                Lihat detail
                 <ArrowRight aria-hidden className="size-3.5" />
               </Link>
             </div>
@@ -732,23 +741,9 @@ export function BandingkanPage({
         );
       })()}
 
-      {/* Indikator slot */}
-      {items.length > 0 && (
-        <div className="flex items-center gap-3 px-0.5">
-          <div aria-hidden className="flex w-40 gap-1">
-            {Array.from({ length: MAX_COMPARE }, (_, k) => (
-              <span key={k} className={`h-1.5 flex-1 rounded-full ${k < items.length ? "bg-[#DC2626]" : "bg-[#E5E5EA]"}`} />
-            ))}
-          </div>
-          <span className="text-[12px] text-muted">
-            <span className="font-semibold text-ink tabular-nums">{items.length}</span> dari {MAX_COMPARE} slot terisi
-          </span>
-        </div>
-      )}
-
       <div>
         {loading && (
-          <div className="rounded-[24px] bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+          <div className="rounded-[18px] bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="skeleton h-40 rounded-2xl" />
@@ -758,18 +753,18 @@ export function BandingkanPage({
         )}
 
         {!loading && loadError && (
-          <section role="alert" className="rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
-            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+          <section role="alert" className="rounded-[18px] bg-white px-5 py-8 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-maroon-50 text-maroon-600">
               <CloudOff aria-hidden className="size-5.5" />
             </span>
-            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">Gagal memuat formasi</h2>
-            <p className="mx-auto mt-1 max-w-md text-[13px] text-[#64748B]">
+            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-slate-900">Gagal memuat formasi</h2>
+            <p className="mx-auto mt-1 max-w-md text-[13px] text-slate-500">
               Daftar pilihanmu tetap aman. Periksa koneksi internet, lalu coba lagi.
             </p>
             <button
               type="button"
               onClick={() => setRetryKey((k) => k + 1)}
-              className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+              className="mt-5 inline-flex h-11 items-center gap-1.5 rounded-xl bg-maroon-600 px-5 text-[13px] font-medium text-white transition-colors hover:bg-maroon-700"
             >
               <RotateCcw aria-hidden className="size-3.5" /> Coba lagi
             </button>
@@ -777,20 +772,20 @@ export function BandingkanPage({
         )}
 
         {!loading && !loadError && (ready || hasSharedIds) && items.length === 0 && (
-          <section className="rounded-[24px] bg-white px-6 py-10 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
-            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+          <section className="rounded-[18px] bg-white px-5 py-8 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-maroon-50 text-maroon-600">
               <Scale aria-hidden className="size-5.5" />
             </span>
-            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-slate-900">
               Belum ada formasi untuk dibandingkan
             </h2>
-            <p className="mx-auto mt-1 max-w-md text-[13px] text-[#64748B]">
-              Klik ikon timbangan pada 2–{MAX_COMPARE} formasi di hasil pencarian, atau pilih langsung dari daftar Tersimpan di bawah.
+            <p className="mx-auto mt-1 max-w-md text-[13px] text-slate-500">
+              Pilih 2–{MAX_COMPARE} formasi dari hasil pencarian atau daftar tersimpan.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
               <Link
                 href="/cari"
-                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(220,38,38,0.65)] transition-all hover:-translate-y-0.5 hover:bg-[#B91C1C]"
+                className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-maroon-600 px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(166,51,60,0.65)] transition-all hover:-translate-y-0.5 hover:bg-maroon-700"
               >
                 Cari Formasi <ArrowRight aria-hidden className="size-3.5" />
               </Link>
@@ -798,7 +793,7 @@ export function BandingkanPage({
 
             {savedItems.length > 0 && (
               <div className="mx-auto mt-7 max-w-3xl border-t border-slate-100 pt-6 text-left">
-                <p className="mb-3 text-[12.5px] font-semibold text-[#0F172A]">
+                <p className="mb-3 text-[12.5px] font-semibold text-slate-900">
                   Atau langsung pilih dari Formasi Tersimpan ({savedItems.length}):
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -807,7 +802,7 @@ export function BandingkanPage({
                       key={sf.id}
                       type="button"
                       onClick={() => toggleCompare(sf.id)}
-                      className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-[#FAFAFB] p-3 text-left transition-colors hover:border-[#DC2626]/40 hover:bg-[#FEF2F2]/40"
+                      className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50 p-3 text-left transition-colors hover:border-maroon-600/40 hover:bg-maroon-50/40"
                     >
                       <InstansiLogo
                         nama={sf.instansi.nama}
@@ -816,12 +811,12 @@ export function BandingkanPage({
                         size={32}
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-semibold text-[#0F172A]">{prettyJabatan(sf.jabatan.nama)}</p>
+                        <p className="text-[13px] font-semibold text-slate-900">{prettyJabatan(sf.jabatan.nama)}</p>
                         <p className="truncate text-[11.5px] text-slate-500">
                           {sf.instansi.nama} · {num(sf.jumlah)} kuota
                         </p>
                       </div>
-                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-[#DC2626] ring-1 ring-slate-200">
+                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-maroon-600 ring-1 ring-slate-200">
                         <Plus className="size-3.5" />
                       </span>
                     </button>
@@ -833,9 +828,62 @@ export function BandingkanPage({
         )}
 
         {!loading && items.length > 0 && (
-          <div className="overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
-            <div className="overflow-x-auto [scrollbar-width:thin]">
-              <table className="w-full border-collapse text-[13px]">
+          <div className="@container min-w-0 [overflow-wrap:anywhere]">
+            <div className="space-y-4 @min-[950px]:hidden">
+              <div className="divide-y divide-slate-100 rounded-[20px] bg-white px-3 sm:px-5">
+                {items.map((f, index) => (
+                  <div key={f.id} className="flex items-center gap-2 py-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-maroon-50 text-sm font-semibold text-maroon-600">{"ABCD"[index]}</span>
+                    <Link href={`/formasi/${f.id}`} className="min-w-0 flex-1 text-sm font-semibold leading-snug hover:text-maroon-600">
+                      {prettyJabatan(f.jabatan.nama)}
+                      <span className="mt-1 block text-xs font-normal text-slate-500">{f.instansi.nama} · {lokasiLabel(f.lokasi.nama, f.instansi.nama)}</span>
+                    </Link>
+                    {!hasSharedIds && <button type="button" onClick={() => toggleCompare(f.id)} aria-label={`Hapus ${f.jabatan.nama} dari perbandingan`}
+                      className="grid size-11 shrink-0 place-items-center rounded-xl text-slate-500 hover:bg-slate-100"><X size={18} /></button>}
+                  </div>
+                ))}
+                {items.length === 1 && !hasSharedIds && (
+                  <p className="py-3 text-sm text-slate-600">Tambahkan satu formasi lagi untuk melihat perbedaannya.</p>
+                )}
+              </div>
+              {groups.map(group => {
+                const criteria = visibleRows.filter(row => row.group === group);
+                if (!criteria.length) return null;
+                return (
+                  <details key={group} open className="rounded-[20px] bg-white px-3 sm:px-5">
+                    <summary className="cursor-pointer py-4 text-[15px] font-semibold text-maroon-700">{group}</summary>
+                    {criteria.map(row => (
+                      <section key={row.label} className="border-t border-slate-100 py-4">
+                        <h3 className="mb-2 flex items-center gap-2 text-[13px] font-semibold text-slate-700">{row.icon}{row.label}</h3>
+                        <dl className={`${mobileGrid} gap-2`}>
+                          {items.map((f, index) => (
+                            <div key={f.id} className="min-w-0 rounded-xl bg-surface p-2.5 text-xs leading-relaxed sm:p-4 sm:text-sm">
+                              <dt className="mb-1 flex items-center gap-1 font-medium text-slate-500">
+                                <strong className="text-maroon-600">{"ABCD"[index]}</strong>
+                                <span className="truncate">{f.instansi.singkatan || f.instansi.nama}</span>
+                                <span className="sr-only">{f.jabatan.nama}</span>
+                              </dt>
+                              <dd>{row.cell(f)}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </section>
+                    ))}
+                  </details>
+                );
+              })}
+              <div className={`${mobileGrid} gap-2`}>
+                {items.map((f,index) => (
+                  <div key={f.id} className="rounded-2xl bg-white p-2 text-center">
+                    <Link href={`/formasi/${f.id}`} className="flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-maroon-600">Detail {"ABCD"[index]} <ArrowRight size={14} /></Link>
+                    <SscasnButton copyText={f.jabatan.nama} className="w-full px-1! text-xs!" />
+                  </div>
+                ))}
+              </div>
+            </div>
+            {visibleRows.length === 0 && <p role="status" className="my-3 rounded-2xl bg-white p-4 text-sm">Semua kriteria sama. Matikan filter “Beda saja” untuk melihat rinciannya.</p>}
+            <div className="hidden overflow-x-auto rounded-[18px] bg-white @min-[950px]:block">
+              <table className="w-full table-fixed border-collapse text-[13px]">
                 <thead>
                   <tr className="align-top">
                     <th
@@ -847,20 +895,20 @@ export function BandingkanPage({
                     {items.map((f) => {
                       const isWinner = verdict?.winner.id === f.id;
                       return (
-                        <th key={f.id} scope="col" className={`${colW} border-l border-[#F0F0F3] p-3 text-left font-normal`}>
+                        <th key={f.id} scope="col" className={`${colW} border-l border-slate-100 p-3 text-left font-normal`}>
                           <div
                             className={`relative h-full rounded-2xl p-3.5 ${
-                              isWinner ? "bg-[#FFF7F7] ring-1 ring-[#FECACA]" : "bg-[#FAFAFB]"
+                              isWinner ? "bg-maroon-50 ring-1 ring-maroon-100" : "bg-slate-50"
                             }`}
                           >
-                            <div className="flex items-start justify-between gap-2">
+                            <div className="flex flex-wrap items-start justify-between gap-1">
                               <span className="inline-flex size-10 items-center justify-center rounded-xl bg-white ring-1 ring-black/[0.04]">
                                 <InstansiLogo nama={f.instansi.nama} logo={f.instansi.logo} singkatan={f.instansi.singkatan} size={26} />
                               </span>
                               <div className="flex items-center gap-1.5">
                                 {isWinner && (
-                                  <span className="rounded-full bg-[#DC2626] px-2 py-0.5 text-[10px] font-bold text-white">
-                                    ★ Rasional
+                                  <span className="rounded-full bg-maroon-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                                    Pilihan
                                   </span>
                                 )}
                                 {!hasSharedIds && (
@@ -877,21 +925,21 @@ export function BandingkanPage({
                             </div>
                             <Link
                               href={`/formasi/${f.id}`}
-                              className="mt-3 line-clamp-2 block text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors hover:text-[#DC2626]"
+                              className="mt-3 block text-[14.5px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors hover:text-maroon-600"
                             >
                               {prettyJabatan(f.jabatan.nama)}
                             </Link>
-                            <span className="mt-1 line-clamp-1 block text-[12px] text-muted">{f.instansi.nama}</span>
+                            <span className="mt-1 block text-[12px] text-muted">{f.instansi.nama}</span>
                           </div>
                         </th>
                       );
                     })}
-                    {Array.from({ length: emptySlots }, (_, k) => (
-                      <th key={`empty-${k}`} scope="col" className={`${colW} border-l border-[#F0F0F3] p-3 font-normal`}>
+                    {Array.from({ length: placeholderCount }, (_, k) => (
+                      <th key={`empty-${k}`} scope="col" className={`${colW} border-l border-slate-100 p-3 font-normal`}>
                         <div className="flex h-full min-h-[132px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#E5E5EA] p-3 text-center">
                           <Link
                             href="/cari"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[12px] font-medium text-ink transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[12px] font-medium text-ink transition-colors hover:bg-maroon-50 hover:text-maroon-600"
                           >
                             <Plus aria-hidden className="size-3.5" />
                             Cari formasi
@@ -900,7 +948,7 @@ export function BandingkanPage({
                             <button
                               type="button"
                               onClick={() => setPickerOpen(true)}
-                              className="text-[11.5px] font-medium text-[#DC2626] hover:underline"
+                              className="text-[11.5px] font-medium text-maroon-600 hover:underline"
                             >
                               atau pilih dari Tersimpan
                             </button>
@@ -911,20 +959,20 @@ export function BandingkanPage({
                   </tr>
                 </thead>
                 <tbody>
-                  {(["Peluang & Persaingan", "Benefit & Penempatan", "Syarat & Kualifikasi"] as const).map((groupName) => {
+                  {groups.map((groupName) => {
                     const groupRows = visibleRows.filter((r) => r.group === groupName);
                     if (groupRows.length === 0) return null;
                     return [
                       <tr key={`grp-${groupName}`} className="border-t border-slate-100 bg-slate-50/75">
                         <th
-                          colSpan={1 + items.length + emptySlots}
+                          colSpan={1 + items.length + placeholderCount}
                           className="px-4 py-2 text-left text-[10.5px] font-bold tracking-[0.11em] text-slate-400 uppercase"
                         >
                           {groupName}
                         </th>
                       </tr>,
                       ...groupRows.map((r) => (
-                        <tr key={r.label} className="border-t border-slate-100 transition-colors hover:bg-[#FAFAFB]">
+                        <tr key={r.label} className="border-t border-slate-100 transition-colors hover:bg-slate-50">
                           <th scope="row" className="sticky left-0 z-10 bg-white px-3 py-3.5 text-left align-top font-medium text-slate-600 sm:px-4">
                             <span className="inline-flex items-center gap-2">
                               <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-lg bg-slate-100/90 text-slate-600">
@@ -939,14 +987,14 @@ export function BandingkanPage({
                               <td
                                 key={f.id}
                                 className={`border-l border-slate-100 px-4 py-3.5 align-top ${
-                                  isWinner ? "bg-[#FFFDFD]" : ""
+                                  isWinner ? "bg-maroon-50" : ""
                                 }`}
                               >
                                 {r.cell(f)}
                               </td>
                             );
                           })}
-                          {Array.from({ length: emptySlots }, (_, k) => (
+                          {Array.from({ length: placeholderCount }, (_, k) => (
                             <td key={`e-${k}`} className="border-l border-slate-100 px-4 py-3.5 text-slate-300">
                               –
                             </td>
@@ -955,26 +1003,26 @@ export function BandingkanPage({
                       )),
                     ];
                   })}
-                  <tr className="border-t border-[#F0F0F3]">
+                  <tr className="border-t border-slate-100">
                     <th scope="row" className="sticky left-0 z-10 bg-white px-4 py-4 text-left align-top font-medium text-muted">
                       Tindakan
                     </th>
                     {items.map((f) => (
-                      <td key={f.id} className="border-l border-[#F0F0F3] px-4 py-4 align-top">
+                      <td key={f.id} className="border-l border-slate-100 px-4 py-4 align-top">
                         <div className="flex flex-col gap-2">
                           <Link
                             href={`/formasi/${f.id}`}
-                            className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-ink px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-ink/85"
+                            className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700"
                           >
                             Buka detail
                             <ArrowRight aria-hidden className="size-3.5" />
                           </Link>
-                          <SscasnButton copyText={f.jabatan.nama} className="w-full" />
+                          <SscasnButton copyText={f.jabatan.nama} className="w-full px-2! text-xs!" />
                         </div>
                       </td>
                     ))}
-                    {Array.from({ length: emptySlots }, (_, k) => (
-                      <td key={`a-${k}`} className="border-l border-[#F0F0F3]" />
+                    {Array.from({ length: placeholderCount }, (_, k) => (
+                      <td key={`a-${k}`} className="border-l border-slate-100" />
                     ))}
                   </tr>
                 </tbody>

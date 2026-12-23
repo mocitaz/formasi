@@ -85,7 +85,7 @@ export function ErrorStateView({
 
   return (
     <div
-      className={`relative flex w-full flex-col overflow-hidden bg-white text-[#0F172A] ${
+      className={`relative flex w-full flex-col overflow-hidden bg-white text-slate-900 ${
         standalone ? "min-h-dvh" : "min-h-[72dvh]"
       }`}
     >
@@ -137,11 +137,11 @@ export function ErrorStateView({
           />
         </div>
 
-        <h1 className="mt-5 text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-[#0F172A] sm:text-[32px]">
+        <h1 className="mt-5 text-[26px] font-semibold leading-[1.2] tracking-[-0.03em] text-slate-900 sm:text-[32px]">
           {title}
         </h1>
 
-        <p className="mt-3 max-w-[380px] text-[14.5px] leading-relaxed text-[#64748B]">
+        <p className="mt-3 max-w-[380px] text-[14.5px] leading-relaxed text-slate-500">
           {description}
         </p>
 
@@ -149,8 +149,8 @@ export function ErrorStateView({
           {actions.map((action) => {
             const isPrimary = action.variant !== "secondary";
             const cls = isPrimary
-              ? "inline-flex h-10 items-center justify-center rounded-xl bg-[#0F172A] px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
-              : "inline-flex h-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 text-[13.5px] font-medium text-[#334155] transition-colors hover:bg-[#F1F5F9]";
+              ? "inline-flex h-10 items-center justify-center rounded-xl bg-maroon-600 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
+              : "inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-4 text-[13.5px] font-medium text-slate-700 transition-colors hover:bg-slate-100";
 
             if ("href" in action) {
               return (

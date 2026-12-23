@@ -25,6 +25,7 @@ import {
   Wallet,
   CloudOff,
 } from "lucide-react";
+import { FormasiActions } from "./dashboard/FormasiActions";
 import { InstansiLogo } from "./InstansiLogo";
 import { RadarFormasi } from "./RadarFormasi";
 import { Breadcrumbs } from "./ui";
@@ -211,11 +212,12 @@ export function TersimpanPage({
     return [...map.values()].sort((a, b) => b.count - a.count || a.nama.localeCompare(b.nama));
   }, [items]);
 
+  const activeAgency = instansiOptions.some(opt => opt.slug === filterInstansi) ? filterInstansi : "all";
   const displayedItems = useMemo(() => {
-    const base = filterInstansi === "all" ? items : items.filter((f) => f.instansi.slug === filterInstansi);
+    const base = activeAgency === "all" ? items : items.filter((f) => f.instansi.slug === activeAgency);
     const savedOrder = new Map(ids.map((id, i) => [id, i]));
     return [...base].sort((a, b) => {
-      // Pin Prioritas #1 selalu mengapung di paling atas
+      // Pin Prioritas selalu mengapung di paling atas
       const pinDiff = (metaMap[b.id]?.pinned ? 1 : 0) - (metaMap[a.id]?.pinned ? 1 : 0);
       if (pinDiff !== 0) return pinDiff;
 
@@ -235,7 +237,7 @@ export function TersimpanPage({
           return (savedOrder.get(a.id) ?? 0) - (savedOrder.get(b.id) ?? 0);
       }
     });
-  }, [items, filterInstansi, sortBy, metaMap, instansiStats, ids]);
+  }, [items, activeAgency, sortBy, metaMap, instansiStats, ids]);
 
   const compareSet = useMemo(() => new Set(compare), [compare]);
   const selectedInSaved = useMemo(
@@ -246,7 +248,7 @@ export function TersimpanPage({
   const compareHref =
     !hasSharedIds && selectedInSaved.length >= 2
       ? "/dashboard?tab=bandingkan"
-      : items.length >= 2
+      : displayedItems.length >= 2
         ? `/dashboard?tab=bandingkan&ids=${encodeURIComponent(displayedItems.slice(0, MAX_COMPARE).map((f) => f.id).join(","))}`
         : "/dashboard?tab=bandingkan";
 
@@ -261,57 +263,35 @@ export function TersimpanPage({
     <div className={embedded ? "space-y-4" : "container-page space-y-6 pb-24 pt-6 sm:pt-8"}>
       {!embedded || items.length > 0 ? (
         <header
-          className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${
-            embedded ? "px-1" : "border-b border-[#F0F0F3] pb-5"
+          className={`flex flex-wrap items-center justify-between gap-3 ${
+            embedded ? "rounded-[20px] bg-white p-3 sm:p-4" : "border-b border-slate-100 pb-5"
           }`}
         >
           <div>
             {!embedded ? (
               <>
                 <Breadcrumbs items={[{ label: "Tersimpan" }]} />
-                <h1 className="mt-2 text-[24px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
+                <h1 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-ink sm:text-[24px]">
                   {hasSharedIds ? "Shortlist Dibagikan" : "Formasi Tersimpan"}
                 </h1>
               </>
             ) : null}
             {items.length > 0 ? (
-              <p className={`${embedded ? "" : "mt-1 "}text-[13px] text-muted`}>
+              <p className={`${embedded ? "" : "mt-1 "}text-[13px] leading-6 text-slate-600`}>
                 <span className="font-semibold text-ink tabular-nums">{num(items.length)}</span> formasi ·{" "}
-                <span className="font-semibold text-[#DC2626] tabular-nums">{num(totalKuota)}</span> kuota ·{" "}
+                <span className="font-semibold text-maroon-600 tabular-nums">{num(totalKuota)}</span> kuota ·{" "}
                 <span className="font-semibold text-ink tabular-nums">{num(instansiCount)}</span> instansi
                 {gajiTop > 0 && (
                   <>
-                    {" "}· Gaji maks <span className="font-semibold text-ink tabular-nums">{gajiRange(null, gajiTop)}</span>
+                    {" "}· Gaji tertinggi <span className="font-semibold text-ink tabular-nums">{gajiRange(null, gajiTop)}</span>
                   </>
                 )}
               </p>
             ) : null}
           </div>
 
-          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 [&>*]:shrink-0">
-            {items.length > 0 ? (
-              <>
-                {hasSharedIds && (
-                  <button
-                    type="button"
-                    onClick={() => addManySaved(items.map((f) => f.id))}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
-                  >
-                    <Bookmark aria-hidden className="size-3.5" />
-                    Simpan Semua
-                  </button>
-                )}
-                {items.length >= 2 && (
-                  <Link
-                    href={compareHref}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(220,38,38,0.6)] transition-colors hover:bg-[#B91C1C]"
-                  >
-                    <Scale aria-hidden className="size-3.5" />
-                    {!hasSharedIds && selectedInSaved.length >= 2
-                      ? `Bandingkan Terpilih (${selectedInSaved.length})`
-                      : `Bandingkan (${Math.min(MAX_COMPARE, items.length)})`}
-                  </Link>
-                )}
+          <FormasiActions more={<>
+            {items.length > 0 && <>
                 <button
                   type="button"
                   onClick={() =>
@@ -322,15 +302,15 @@ export function TersimpanPage({
                       pelamarUpdatedLabel,
                     })
                   }
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-[#0F172A] shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-[#FEF2F2]/60 hover:text-[#DC2626] hover:ring-[#DC2626]/30"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-slate-900 shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-maroon-50/60 hover:text-maroon-600 hover:ring-maroon-600/30"
                 >
-                  <FileDown aria-hidden className="size-3.5 text-[#DC2626]" />
+                  <FileDown aria-hidden className="size-3.5 text-maroon-600" />
                   Unduh PDF
                 </button>
                 <button
                   type="button"
                   onClick={shareLink}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-[#F3F5F9]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-slate-100"
                 >
                   {copied ? <Check aria-hidden className="size-3.5 text-emerald-600" /> : <Link2 aria-hidden className="size-3.5" />}
                   {copied ? "Tersalin" : "Bagikan"}
@@ -339,23 +319,42 @@ export function TersimpanPage({
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-red-50 px-3.5 text-[12.5px] font-medium text-[#DC2626] transition-colors hover:bg-red-100"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-50 px-3.5 text-[12.5px] font-medium text-maroon-600 transition-colors hover:bg-maroon-100"
                     aria-label={confirmClear ? "Konfirmasi hapus semua formasi tersimpan" : "Hapus semua formasi tersimpan"}
                   >
                     <Trash2 aria-hidden className="size-3.5" />
                     <span>{confirmClear ? "Yakin hapus semua?" : "Hapus semua"}</span>
                   </button>
                 )}
+            </>}
+          </>}>
+            {items.length > 0 ? (
+              <>
+                {hasSharedIds && (
+                  <button
+                    type="button"
+                    onClick={() => addManySaved(items.map((f) => f.id))}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
+                  >
+                    <Bookmark aria-hidden className="size-3.5" />
+                    Simpan Semua
+                  </button>
+                )}
+                {(displayedItems.length >= 2 || selectedInSaved.length >= 2) && (
+                  <Link
+                    href={compareHref}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(166,51,60,0.6)] transition-colors hover:bg-maroon-700"
+                  >
+                    <Scale aria-hidden className="size-3.5" />
+                    {!hasSharedIds && selectedInSaved.length >= 2
+                      ? `Bandingkan (${selectedInSaved.length})`
+                      : `Bandingkan (${Math.min(MAX_COMPARE, displayedItems.length)})`}
+                  </Link>
+                )}
+                {!hasSharedIds && <Link href="/cari" className="inline-flex h-9 items-center gap-1 bg-maroon-50 px-3 text-[13px] font-semibold text-maroon-600">Cari formasi</Link>}
               </>
-            ) : (
-              <Link
-                href="/cari"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#DC2626] px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
-              >
-                Cari Formasi <ArrowRight aria-hidden className="size-3.5" />
-              </Link>
-            )}
-          </div>
+            ) : <Link href="/cari" className="inline-flex h-11 items-center bg-maroon-600 px-4 text-sm text-white">Cari formasi</Link>}
+          </FormasiActions>
         </header>
       ) : null}
 
@@ -363,7 +362,7 @@ export function TersimpanPage({
         {undoIds && undoIds.length > 0 && !hasSharedIds && (
           <div
             role="status"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-[#FAFAFB] px-4 py-3 text-[13px] text-ink"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-slate-50 px-4 py-3 text-[13px] text-ink"
           >
             <span>
               {undoIds.length === 1 && undoLabel ? (
@@ -380,7 +379,7 @@ export function TersimpanPage({
               <button
                 type="button"
                 onClick={handleUndo}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-ink px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-ink/85"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-maroon-600 px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-maroon-700"
               >
                 <RotateCcw aria-hidden className="size-3.5" />
                 Batalkan (Undo)
@@ -422,8 +421,8 @@ export function TersimpanPage({
         {!hasSharedIds && userEmail && <RadarFormasi email={userEmail} />}
 
         {hasSharedIds && changedKuotaItems.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-sky-200/80 bg-sky-50/70 px-4 py-3 text-[12.5px] text-sky-950">
-            <RefreshCw aria-hidden className="size-3.5 shrink-0 text-sky-700" />
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-maroon-200/80 bg-maroon-50/70 px-4 py-3 text-[12.5px] text-maroon-950">
+            <RefreshCw aria-hidden className="size-3.5 shrink-0 text-maroon-700" />
             <span>
               <strong className="font-semibold tabular-nums">{num(changedKuotaItems.length)}</strong> formasi di daftarmu pernah mengalami perubahan kuota sejak pertama dirilis:{" "}
               {changedKuotaItems.slice(0, 2).map((f, i) => {
@@ -431,10 +430,10 @@ export function TersimpanPage({
                 return (
                   <span key={f.id}>
                     {i > 0 && ", "}
-                    <Link href={`/formasi/${f.id}`} className="font-medium underline underline-offset-2 hover:text-sky-700">
+                    <Link href={`/formasi/${f.id}`} className="font-medium underline underline-offset-2 hover:text-maroon-700">
                       {f.jabatan.nama}
                     </Link>{" "}
-                    <span className="tabular-nums text-sky-800">({num(last.from)} → {num(last.to)})</span>
+                    <span className="tabular-nums text-maroon-800">({num(last.from)} → {num(last.to)})</span>
                   </span>
                 );
               })}
@@ -444,7 +443,7 @@ export function TersimpanPage({
         )}
 
         {loading && (
-          <div className="overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+          <div className="overflow-hidden rounded-[18px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="flex gap-4 border-b border-slate-100 px-5 py-4 last:border-b-0">
                 <div className="skeleton size-11 rounded-xl" />
@@ -458,18 +457,18 @@ export function TersimpanPage({
         )}
 
         {!loading && loadError && (
-          <section role="alert" className="rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
-            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+          <section role="alert" className="rounded-[18px] bg-white px-5 py-8 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-maroon-50 text-maroon-600">
               <CloudOff aria-hidden className="size-5.5" />
             </span>
-            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">Gagal memuat formasi</h2>
-            <p className="mx-auto mt-1 max-w-md text-[13px] text-[#64748B]">
+            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-slate-900">Gagal memuat formasi</h2>
+            <p className="mx-auto mt-1 max-w-md text-[13px] text-slate-500">
               Daftar pilihanmu tetap aman. Periksa koneksi internet, lalu coba lagi.
             </p>
             <button
               type="button"
               onClick={() => setRetryKey((k) => k + 1)}
-              className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#B91C1C]"
+              className="mt-5 inline-flex h-11 items-center gap-1.5 rounded-xl bg-maroon-600 px-5 text-[13px] font-medium text-white transition-colors hover:bg-maroon-700"
             >
               <RotateCcw aria-hidden className="size-3.5" /> Coba lagi
             </button>
@@ -477,19 +476,19 @@ export function TersimpanPage({
         )}
 
         {!loading && !loadError && (ready || hasSharedIds) && items.length === 0 && (
-          <section className="rounded-[24px] bg-white px-6 py-12 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
-            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">
+          <section className="rounded-[18px] bg-white px-5 py-8 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-maroon-50 text-maroon-600">
               <Bookmark aria-hidden className="size-5.5" />
             </span>
-            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-slate-900">
               Belum ada formasi tersimpan
             </h2>
-            <p className="mx-auto mt-1 max-w-md text-[13px] text-[#64748B]">
-              Klik ikon simpan pada kartu hasil pencarian atau halaman detail formasi untuk menyimpannya di sini.
+            <p className="mx-auto mt-1 max-w-md text-[13px] text-slate-500">
+              Ketuk ikon simpan pada kartu hasil pencarian atau halaman detail formasi untuk menyimpannya di sini.
             </p>
             <Link
               href="/cari"
-              className="mt-5 inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(220,38,38,0.65)] transition-all hover:-translate-y-0.5 hover:bg-[#B91C1C]"
+              className="mt-5 inline-flex h-11 items-center gap-1.5 rounded-xl bg-maroon-600 px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(166,51,60,0.65)] transition-all hover:-translate-y-0.5 hover:bg-maroon-700"
             >
               Cari Formasi <ArrowRight aria-hidden className="size-3.5" />
             </Link>
@@ -498,40 +497,17 @@ export function TersimpanPage({
 
         {!loading && items.length > 0 && (
           <section className="space-y-4">
-            {/* 4 Ringkasan Stat Cards saat embedded di Dashboard */}
-            {embedded ? (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {[
-                  { label: "Formasi Disimpan", val: num(items.length), sub: "Kandidat aktif" },
-                  { label: "Total Kuota", val: num(totalKuota), sub: `Lolos SKB ~${num(totalKuota * 3)}` },
-                  { label: "Instansi", val: num(instansiCount), sub: "Kementerian / badan" },
-                  { label: "Gaji Tertinggi", val: gajiTop > 0 ? (gajiRange(null, gajiTop) ?? "–") : "–", sub: "Estimasi per bulan" },
-                ].map((s) => (
-                  <div
-                    key={s.label}
-                    className="rounded-[20px] bg-white px-4 py-3.5 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]"
-                  >
-                    <p className="text-[11.5px] font-medium text-[#64748B]">{s.label}</p>
-                    <p className="mt-1 text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#0F172A] tabular-nums">
-                      {s.val}
-                    </p>
-                    <p className="mt-1.5 truncate text-[11px] text-[#94A3B8]">{s.sub}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-
-            <div className="overflow-hidden rounded-[24px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+            <div className="overflow-hidden rounded-[18px] bg-white shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
               {/* Toolbar: Judul + Sortir + Filter Instansi */}
-              <div className="flex flex-col gap-2.5 border-b border-slate-100 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-3 py-4 sm:px-5">
                 <div className="flex items-center gap-3">
-                  <h2 className="text-[14.5px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                  <h2 className="text-[14.5px] font-semibold tracking-[-0.015em] text-slate-900">
                     {num(displayedItems.length)} kandidat formasi
                   </h2>
                   {compare.length > 0 && !hasSharedIds && (
                     <Link
                       href="/dashboard?tab=bandingkan"
-                      className="group inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-[#0F172A] transition-colors hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                      className="group inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-900 transition-colors hover:bg-maroon-50 hover:text-maroon-600"
                     >
                       <span className="font-bold tabular-nums">{compare.length}</span> di Bandingkan
                       <ChevronRight aria-hidden className="size-3 transition-transform group-hover:translate-x-0.5" />
@@ -540,13 +516,13 @@ export function TersimpanPage({
                 </div>
 
                 {items.length >= 2 && (
-                  <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0 [&>*]:shrink-0">
+                  <div className="grid w-full gap-2 min-[420px]:grid-cols-2 sm:flex sm:w-auto sm:flex-wrap">
                     {instansiOptions.length >= 2 && (
                       <select
                         aria-label="Filter instansi"
-                        value={filterInstansi}
+                        value={activeAgency}
                         onChange={(e) => setFilterInstansi(e.target.value)}
-                        className="h-8 max-w-[190px] rounded-xl border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-ink focus:border-[#0F172A] focus:outline-none"
+                        className="h-11 min-w-0 w-full sm:w-auto sm:max-w-[230px] rounded-xl border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-ink focus:border-slate-900 focus:outline-none"
                       >
                         <option value="all">Semua Instansi ({instansiOptions.length})</option>
                         {instansiOptions.map((opt) => (
@@ -557,13 +533,13 @@ export function TersimpanPage({
                       </select>
                     )}
 
-                    <label className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-ink">
-                      <ArrowUpDown aria-hidden className="size-3.5 text-slate-400" />
+                    <label className="inline-flex h-11 min-w-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-ink">
+                      <ArrowUpDown aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
                       <select
                         aria-label="Urutkan formasi tersimpan"
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as SavedSort)}
-                        className="bg-transparent text-[12px] font-medium text-ink focus:outline-none"
+                        className="min-w-0 flex-1 self-stretch bg-transparent text-[12px] font-medium text-ink focus:outline-none"
                       >
                         <option value="saved">Terbaru disimpan</option>
                         <option value="kuota">Kuota terbanyak</option>
@@ -590,14 +566,14 @@ export function TersimpanPage({
                   return (
                     <article
                       key={f.id}
-                      className={`px-5 py-4 transition-colors hover:bg-[#FAFAFB] ${
+                      className={`px-3 py-4 sm:px-5 sm:py-5 transition-colors hover:bg-maroon-50 [overflow-wrap:anywhere] ${
                         isPinned ? "bg-[#FFFBEB]/45" : ""
                       }`}
                     >
-                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
                         {/* Kiri: Logo + Judul + Meta */}
-                        <div className="flex min-w-0 flex-1 items-start gap-3.5">
-                          <div className="mt-0.5 shrink-0">
+                        <div className="flex min-w-0 flex-1 items-start gap-3 max-sm:relative">
+                          <div className="mt-0.5 shrink-0 max-sm:absolute max-sm:left-0">
                             <InstansiLogo
                               nama={f.instansi.nama}
                               logo={f.instansi.logo}
@@ -607,11 +583,11 @@ export function TersimpanPage({
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5 max-sm:pl-13">
                               {isPinned && (
                                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10.5px] font-bold text-amber-800">
                                   <Star aria-hidden className="size-2.5 fill-amber-500 text-amber-500" />
-                                  Prioritas #1
+                                  Prioritas
                                 </span>
                               )}
                               <span className="text-[12px] font-medium text-slate-500">{f.instansi.nama}</span>
@@ -621,23 +597,23 @@ export function TersimpanPage({
 
                             <Link
                               href={`/formasi/${f.id}`}
-                              className="mt-0.5 block text-[15px] font-semibold leading-snug tracking-[-0.015em] text-[#0F172A] transition-colors hover:text-[#DC2626]"
+                              className="mt-1 block text-base max-sm:pl-13 font-semibold leading-snug tracking-[-0.015em] text-slate-900 transition-colors hover:text-maroon-600"
                             >
                               {prettyJabatan(f.jabatan.nama)}
                             </Link>
 
                             {/* Baris Metrik Cepat: Kuota & 3x SKB, Rasio BKN, Gaji, Lokasi */}
-                            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-slate-600">
-                              <span className="inline-flex items-center gap-1 font-semibold text-[#0F172A] tabular-nums">
-                                <Users aria-hidden className="size-3.5 text-[#DC2626]" />
+                            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] max-sm:rounded-xl max-sm:bg-surface max-sm:p-3 text-slate-600">
+                              <span className="inline-flex items-center gap-1 font-semibold text-slate-900 tabular-nums">
+                                <Users aria-hidden className="size-3.5 text-maroon-600" />
                                 {num(f.jumlah)} kuota
                                 <span className="font-normal text-slate-500">(SKB {num(f.jumlah * 3)} besar)</span>
                               </span>
 
                               {st && st.rasio !== null && (
                                 <span className="inline-flex items-center gap-1.5">
-                                  <BarChart3 aria-hidden className="size-3.5 text-slate-400" />
-                                  <span className="font-semibold text-[#0F172A] tabular-nums">
+                                  <BarChart3 aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
+                                  <span className="font-semibold text-slate-900 tabular-nums">
                                     {fmtRasio(st.rasio)}
                                   </span>
                                   <span
@@ -651,14 +627,14 @@ export function TersimpanPage({
 
                               {gajiRange(f.gaji.min, f.gaji.max) && (
                                 <span className="inline-flex items-center gap-1 tabular-nums">
-                                  <Wallet aria-hidden className="size-3.5 text-slate-400" />
+                                  <Wallet aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
                                   {gajiRange(f.gaji.min, f.gaji.max)}
                                 </span>
                               )}
 
-                              <span className="inline-flex items-center gap-1 text-slate-500">
-                                <MapPin aria-hidden className="size-3.5 text-slate-400" />
-                                <span className="max-w-[240px] truncate">{lokasiLabel(f.lokasi.nama, f.instansi.nama)}</span>
+                              <span className="inline-flex items-start gap-1 text-slate-500">
+                                <MapPin aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
+                                <span className="min-w-0 [overflow-wrap:anywhere]">{lokasiLabel(f.lokasi.nama, f.instansi.nama)}</span>
                               </span>
                             </div>
 
@@ -681,18 +657,18 @@ export function TersimpanPage({
                                       value={noteDraft}
                                       onChange={(e) => setNoteDraft(e.target.value)}
                                       placeholder="Tulis catatan singkat (mis. homebase, cek TOEFL)..."
-                                      className="h-8 min-w-[220px] flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-[12px] text-[#0F172A] focus:border-[#0F172A] focus:outline-none sm:max-w-md"
+                                      className="h-11 min-w-0 basis-full sm:flex-1 max-sm:text-base rounded-lg border border-slate-300 bg-white px-2.5 text-[12px] text-slate-900 focus:border-slate-900 focus:outline-none sm:max-w-md"
                                     />
                                     <button
                                       type="submit"
-                                      className="inline-flex h-8 items-center rounded-lg bg-[#0F172A] px-3 text-[11.5px] font-semibold text-white hover:bg-[#DC2626]"
+                                      className="inline-flex h-11 items-center rounded-lg bg-maroon-600 px-3 text-[11.5px] font-semibold text-white hover:bg-maroon-700"
                                     >
                                       Simpan
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => setEditingNoteId(null)}
-                                      className="inline-flex h-8 items-center rounded-lg px-2 text-[11.5px] text-slate-500 hover:text-ink"
+                                      className="inline-flex h-11 items-center rounded-lg px-2 text-[11.5px] text-slate-500 hover:text-ink"
                                     >
                                       Batal
                                     </button>
@@ -704,7 +680,7 @@ export function TersimpanPage({
                                       setEditingNoteId(f.id);
                                       setNoteDraft(meta.note ?? "");
                                     }}
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100/90 px-2.5 py-1 text-[11.5px] text-slate-700 transition-colors hover:bg-slate-200/70"
+                                    className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-lg bg-slate-100/90 text-left [overflow-wrap:anywhere] px-2.5 py-1 text-[11.5px] text-slate-700 transition-colors hover:bg-slate-200/70"
                                   >
                                     <StickyNote aria-hidden className="size-3 text-amber-600" />
                                     <span>{meta.note}</span>
@@ -717,13 +693,13 @@ export function TersimpanPage({
                         </div>
 
                         {/* Kanan: Aksi per baris (Pin, Catatan, Bandingkan, Hapus/Unsave) */}
-                        <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0 sm:justify-end">
+                        <div className="flex flex-wrap items-center gap-1.5 xl:shrink-0 xl:justify-end [&>button]:min-h-11 [&>button]:min-w-11 [&>button]:justify-center max-sm:[&>button]:px-1 max-sm:[&>button]:flex-auto">
                           {!hasSharedIds && (
                             <>
                               <button
                                 type="button"
                                 onClick={() => updateMeta(f.id, { pinned: !isPinned })}
-                                title={isPinned ? "Lepas pin Prioritas #1" : "Pin sebagai Prioritas #1"}
+                                title={isPinned ? "Lepas pin Prioritas" : "Pin sebagai Prioritas"}
                                 aria-label={isPinned ? "Lepas pin Prioritas" : "Pin sebagai Prioritas"}
                                 className={`inline-flex h-8 items-center gap-1 rounded-xl px-2.5 text-[11.5px] font-medium transition-colors ${
                                   isPinned
@@ -753,20 +729,22 @@ export function TersimpanPage({
 
                               <button
                                 type="button"
+                                aria-pressed={isCompared}
+                                title={compareFull ? "Maksimal 4 formasi" : undefined}
                                 disabled={compareFull}
                                 onClick={() => toggleCompare(f.id)}
                                 className={`inline-flex h-8 items-center gap-1 rounded-xl px-2.5 text-[11.5px] font-semibold transition-colors disabled:opacity-45 ${
                                   isCompared
                                     ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100"
-                                    : "bg-white text-slate-700 ring-1 ring-slate-200/90 hover:bg-[#FEF2F2]/60 hover:text-[#DC2626] hover:ring-[#DC2626]/30"
+                                    : "bg-white text-slate-700 ring-1 ring-slate-200/90 hover:bg-maroon-50/60 hover:text-maroon-600 hover:ring-maroon-600/30"
                                 }`}
                               >
                                 {isCompared ? (
                                   <Check aria-hidden className="size-3.5 text-emerald-600" />
                                 ) : (
-                                  <Scale aria-hidden className="size-3.5 text-slate-400" />
+                                  <Scale aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
                                 )}
-                                <span>{isCompared ? "Dibandingkan" : "Bandingkan"}</span>
+                                <span>{isCompared ? "Terpilih" : compareFull ? "Penuh" : "Bandingkan"}</span>
                               </button>
 
                               <button
@@ -774,10 +752,10 @@ export function TersimpanPage({
                                 onClick={() => handleRemoveOne(f)}
                                 aria-label={`Hapus ${prettyJabatan(f.jabatan.nama)} dari tersimpan`}
                                 title="Hapus dari tersimpan"
-                                className="inline-flex h-8 items-center gap-1 rounded-xl bg-red-50 px-2.5 text-[11.5px] font-medium text-[#DC2626] transition-colors hover:bg-red-100"
+                                className="inline-flex h-8 items-center gap-1 rounded-xl bg-maroon-50 px-2.5 text-[11.5px] font-medium text-maroon-600 transition-colors hover:bg-maroon-100"
                               >
                                 <Trash2 aria-hidden className="size-3.5" />
-                                <span>Hapus</span>
+                                <span className="hidden sm:inline">Hapus</span>
                               </button>
                             </>
                           )}

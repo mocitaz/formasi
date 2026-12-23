@@ -92,7 +92,7 @@ export default async function PadananPage() {
         eyebrow={`Padanan Prodi · ${SEO_LABEL}`}
         title={
           <>
-            Padanan Kualifikasi <span className="text-[#DC2626]">Pendidikan.</span>
+            Padanan Kualifikasi <span className="text-maroon-600">Pendidikan.</span>
           </>
         }
         desc="Daftar instansi CPNS 2026 yang merilis SK atau pengumuman resmi penyetaraan jurusan serumpun. Selalu verifikasi ke sumber resmi instansi sebelum klik submit di SSCASN."
@@ -120,7 +120,7 @@ export default async function PadananPage() {
           iconClass: "bg-ink",
           title: "23 Instansi Pusat",
           tag: PADANAN_DATA.updatedLabel,
-          tagClass: "text-[#DC2626]",
+          tagClass: "text-maroon-600",
         }}
         mobileStats={
           <>

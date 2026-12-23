@@ -376,7 +376,7 @@ export default async function StatistikPage() {
   const jabatanRows = topJabatanGaji.slice(0, ROW1);
   const topProdi = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, jenjangStats.length);
   const gajiScale = Math.max(1, topInstMax);
-  const JENIS_COLORS = ["#0F172A", "#DC2626", "#64748B", "#94A3B8", "#CBD5E1", "#475569"];
+  const JENIS_COLORS = ["#0F172A", "#a6333c", "#64748B", "#94A3B8", "#CBD5E1", "#475569"];
 
   // Analisis Tambahan 1: Sebaran Kuota per Provinsi (Top 10)
   const provMap = new Map<string, { nama: string; kuota: number; formasi: number }>();
@@ -474,10 +474,10 @@ export default async function StatistikPage() {
                       <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={24} />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">{inst.nama}</span>
+                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">{inst.nama}</span>
                       <span aria-hidden className="relative mt-1.5 block h-1.5 w-full rounded-full bg-[#F0F0F3]">
                         <span
-                          className={`absolute inset-y-0 origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-[#DC2626]" : "bg-ink/80"}`}
+                          className={`absolute inset-y-0 origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-maroon-600" : "bg-ink/80"}`}
                           style={{
                             left: `${((min ?? 0) / gajiScale) * 100}%`,
                             width: `${Math.max(2, (((max ?? 0) - (min ?? 0)) / gajiScale) * 100)}%`,
@@ -501,12 +501,12 @@ export default async function StatistikPage() {
                 <li key={j.slug} className="border-b border-[#F5F5F7] last:border-b-0">
                   <Link href={`/jabatan/${j.slug}`} prefetch={false} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
                     <span
-                      className={`font-mono text-[12px] font-bold tabular-nums ${idx < 3 ? "text-[#DC2626]" : "text-muted"}`}
+                      className={`font-mono text-[12px] font-bold tabular-nums ${idx < 3 ? "text-maroon-600" : "text-muted"}`}
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">{prettyJabatan(j.nama)}</span>
+                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">{prettyJabatan(j.nama)}</span>
                       <span className="block truncate text-[11.5px] text-muted">
                         {j.instansi} · {num(j.kuota)} kuota
                       </span>
@@ -529,10 +529,10 @@ export default async function StatistikPage() {
                     prefetch={false}
                     className="group flex h-14 items-center gap-3 px-4 transition-colors hover:bg-[#FAFAFB]"
                   >
-                    <span className="w-[72px] shrink-0 truncate text-[13px] font-semibold text-ink transition-colors group-hover:text-[#DC2626]">{jenjangLabel(x.jenjang)}</span>
+                    <span className="w-[72px] shrink-0 truncate text-[13px] font-semibold text-ink transition-colors group-hover:text-maroon-600">{jenjangLabel(x.jenjang)}</span>
                     <span aria-hidden className="h-2.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#F0F0F3]">
                       <span
-                        className={`block h-full origin-left scale-x-0 rounded-full transition-[transform,background-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#DC2626] group-data-[shown=true]/reveal:scale-x-100 ${x.kuota === maxJenKuota ? "bg-[#DC2626]" : "bg-ink/85"}`}
+                        className={`block h-full origin-left scale-x-0 rounded-full transition-[transform,background-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon-600 group-data-[shown=true]/reveal:scale-x-100 ${x.kuota === maxJenKuota ? "bg-maroon-600" : "bg-ink/85"}`}
                         style={{ width: `${Math.max(1.5, (x.kuota / maxJenKuota) * 100)}%`, transitionDelay: `${150 + i * 60}ms` }}
                       />
                     </span>
@@ -557,15 +557,15 @@ export default async function StatistikPage() {
                 <li key={p.slug} className="border-b border-[#F5F5F7] last:border-b-0">
                   <Link href={`/cari?jurusan=${p.slug}`} prefetch={false} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
                     <span
-                      className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}
+                      className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-maroon-600" : "text-muted"}`}
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">{titleCase(p.label)}</span>
+                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">{titleCase(p.label)}</span>
                       <span aria-hidden className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[#F0F0F3]">
                         <span
-                          className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-[#DC2626]" : "bg-ink/80"}`}
+                          className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-maroon-600" : "bg-ink/80"}`}
                           style={{ width: `${(p.totalKuota / Math.max(1, topProdi[0]?.totalKuota ?? 1)) * 100}%`, transitionDelay: `${150 + i * 50}ms` }}
                         />
                       </span>
@@ -595,16 +595,16 @@ export default async function StatistikPage() {
                       prefetch={false}
                       className="group grid h-13 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]"
                     >
-                      <span className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-[#DC2626]" : "text-muted"}`}>
+                      <span className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-maroon-600" : "text-muted"}`}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">
+                        <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">
                           {v.nama}
                         </span>
                         <span aria-hidden className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[#F0F0F3]">
                           <span
-                            className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-[#DC2626]" : "bg-ink/80"}`}
+                            className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-maroon-600" : "bg-ink/80"}`}
                             style={{ width: `${Math.max(4, (v.kuota / maxProvKuota) * 100)}%`, transitionDelay: `${120 + i * 45}ms` }}
                           />
                         </span>
@@ -638,7 +638,7 @@ export default async function StatistikPage() {
                           <InstansiLogo nama={row.inst.nama} logo={row.inst.logo} singkatan={row.inst.singkatan} size={22} />
                         </span>
                         <span className="min-w-0">
-                          <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-[#DC2626]">
+                          <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">
                             {row.inst.nama}
                           </span>
                           <span className="block truncate text-[11px] text-muted tabular-nums">
@@ -648,7 +648,7 @@ export default async function StatistikPage() {
                         <span className="text-right">
                           <span
                             className={`block text-[13px] font-extrabold tabular-nums ${
-                              rasio < 15 ? "text-[#0F766E]" : rasio < 40 ? "text-[#1D4ED8]" : rasio < 80 ? "text-[#B45309]" : "text-[#DC2626]"
+                              rasio < 15 ? "text-[#0F766E]" : rasio < 40 ? "text-maroon-700" : rasio < 80 ? "text-[#B45309]" : "text-maroon-600"
                             }`}
                           >
                             {fmtRasio(rasio)}
@@ -685,7 +685,7 @@ export default async function StatistikPage() {
                   <Link href={`/cari?jenis=${encodeURIComponent(k)}`} prefetch={false} className="group flex items-center justify-between gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[#FAFAFB]">
                     <span className="flex min-w-0 items-center gap-2">
                       <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: JENIS_COLORS[i % JENIS_COLORS.length] }} />
-                      <span className="truncate text-[13px] font-medium text-ink group-hover:text-[#DC2626]">{titleCase(k)}</span>
+                      <span className="truncate text-[13px] font-medium text-ink group-hover:text-maroon-600">{titleCase(k)}</span>
                     </span>
                     <span className="shrink-0 text-right">
                       <span className="text-[13px] font-semibold text-ink tabular-nums">{num(v.kuota)}</span>
@@ -742,15 +742,15 @@ export default async function StatistikPage() {
         title="Statistik CASN 2026."
         desc="Pelamar, rasio persaingan, tren peringkat, dan sebaran gaji dari data resmi BKN."
       >
-        <dl className="mt-5 grid max-w-lg grid-cols-3 divide-x divide-slate-300/60">
+        <dl className="mt-5 grid max-w-lg gap-1.5 min-[420px]:grid-cols-3 min-[420px]:divide-x min-[420px]:divide-slate-300/60">
           {[
             { k: "Total pelamar", v: num(totalPelamar), accent: true },
             { k: "Sudah submit", v: num(totalSubmit) },
             { k: "Total kuota", v: num(totalKuota) },
           ].map((m, i) => (
-            <div key={m.k} className={i === 0 ? "pr-3 sm:pr-5" : "px-3 sm:px-5"}>
+            <div key={m.k} className={`flex items-center justify-between min-[420px]:block ${i === 0 ? "sm:pr-5" : "min-[420px]:pl-2 sm:px-5"}`}>
               <dt className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-slate-500">{m.k}</dt>
-              <dd className={`mt-1 text-[17px] font-extrabold leading-none tracking-[-0.03em] tabular-nums sm:text-[24px] ${m.accent ? "text-[#DC2626]" : "text-ink"}`}>{m.v}</dd>
+              <dd className={`text-[16px] font-extrabold leading-none tracking-[-0.03em] tabular-nums min-[420px]:mt-1 sm:text-[22px] ${m.accent ? "text-maroon-600" : "text-ink"}`}>{m.v}</dd>
             </div>
           ))}
         </dl>

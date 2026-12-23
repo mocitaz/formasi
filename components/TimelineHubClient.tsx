@@ -249,7 +249,7 @@ export function TimelineHubClient({
                     type="button"
                     onClick={() => setPhaseFilter(ph)}
                     className={`h-8 shrink-0 whitespace-nowrap rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
-                      active ? "bg-[#0F172A] text-white" : "bg-slate-100/80 text-muted hover:text-ink"
+                      active ? "bg-maroon-600 text-white" : "bg-slate-100/80 text-muted hover:text-ink"
                     }`}
                   >
                     {ph === "ALL" ? `Semua (${stages.length})` : ph}
@@ -262,7 +262,7 @@ export function TimelineHubClient({
               onClick={() => setHighlightOnly((v) => !v)}
               className={`inline-flex h-8 items-center rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
                 highlightOnly
-                  ? "bg-red-50 text-[#DC2626] ring-1 ring-red-200"
+                  ? "bg-maroon-50 text-maroon-600 ring-1 ring-maroon-200"
                   : "bg-slate-100/80 text-muted hover:text-ink"
               }`}
             >
@@ -282,7 +282,7 @@ export function TimelineHubClient({
                     key={s.no}
                     className={`flex items-start justify-between gap-3 px-5 py-3.5 sm:px-6 ${
                       s.status === "BERLANGSUNG"
-                        ? "bg-red-50/45"
+                        ? "bg-maroon-50/45"
                         : s.status === "SELESAI"
                           ? "bg-slate-100/75"
                           : "hover:bg-slate-50/50"
@@ -294,7 +294,7 @@ export function TimelineHubClient({
                           s.status === "SELESAI"
                             ? "bg-slate-300/80 text-slate-600"
                             : s.status === "BERLANGSUNG"
-                              ? "bg-[#DC2626] text-white"
+                              ? "bg-maroon-600 text-white"
                               : "bg-slate-100 text-slate-600"
                         }`}
                       >
@@ -321,12 +321,12 @@ export function TimelineHubClient({
                         </span>
                       ) : s.status === "BERLANGSUNG" ? (
                         <div className="flex flex-col items-end gap-1">
-                          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-[#DC2626]">
-                            <span className="size-1.5 animate-pulse rounded-full bg-[#DC2626]" />
+                          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em] text-maroon-600">
+                            <span className="size-1.5 animate-pulse rounded-full bg-maroon-600" />
                             Aktif
                           </span>
                           {hydrated && (
-                            <span className="inline-flex items-center rounded-md bg-[#FEF2F2] px-2 py-0.5 font-mono text-[10.5px] font-bold text-[#DC2626] ring-1 ring-[#DC2626]/15 tabular-nums">
+                            <span className="inline-flex items-center rounded-md bg-maroon-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-maroon-600 ring-1 ring-maroon-600/15 tabular-nums">
                               {s.countdownToClose}
                             </span>
                           )}
@@ -343,7 +343,7 @@ export function TimelineHubClient({
             ))}
           </div>
 
-          <p className="border-t border-slate-100 bg-[#F8FAFC] px-5 py-3 text-[11.5px] text-muted sm:px-6">
+          <p className="border-t border-slate-100 bg-slate-50 px-5 py-3 text-[11.5px] text-muted sm:px-6">
             Sumber resmi: Surat Kepala BKN Nomor <strong className="text-ink">{meta.nomorSurat}</strong> tanggal {meta.tanggalSurat} ({meta.dasarHukum}).
           </p>
         </div>
@@ -379,7 +379,7 @@ export function TimelineHubClient({
                   size={24}
                 />
               ) : (
-                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-red-50 text-[#DC2626]">
+                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-maroon-50 text-maroon-600">
                   <Building2 aria-hidden className="size-3.5" />
                 </span>
               )}
@@ -408,7 +408,7 @@ export function TimelineHubClient({
               <button
                 type="button"
                 onClick={() => setPickerOpen(true)}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#0F172A] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
               >
                 <Building2 aria-hidden className="size-4" />
                 Pilih Instansi ({instansiList.length})
@@ -421,7 +421,7 @@ export function TimelineHubClient({
             {/* PDF Toolbar Atas */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 bg-white px-4 py-3 sm:px-5">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9] text-slate-600">
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
                   <FileText aria-hidden className="size-4" />
                 </span>
                 <div className="min-w-0">
@@ -437,7 +437,7 @@ export function TimelineHubClient({
                   <a
                     href={selectedInstansi.pdfPath}
                     download
-                    className="inline-flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B] sm:flex-none"
+                    className="inline-flex h-8.5 flex-1 items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700 sm:flex-none"
                   >
                     <Download aria-hidden className="size-3.5" />
                     Unduh PDF
@@ -467,7 +467,7 @@ export function TimelineHubClient({
             <div className="p-2.5 sm:p-6">
               <article className="mx-auto max-w-[920px] rounded-xl border border-slate-200/90 bg-white px-4 py-5 shadow-[0_18px_44px_-24px_rgba(15,23,42,0.2)] sm:px-9 sm:py-8">
                 {/* KOP SURAT DOKUMEN */}
-                <header className="border-b-2 border-[#0F172A] pb-5">
+                <header className="border-b-2 border-slate-900 pb-5">
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <div className="flex items-center gap-4">
                       <InstansiLogo
@@ -498,7 +498,7 @@ export function TimelineHubClient({
                         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
                           Total Alokasi
                         </p>
-                        <p className="mt-0.5 font-mono text-[24px] font-bold leading-none text-[#DC2626] tabular-nums">
+                        <p className="mt-0.5 font-mono text-[24px] font-bold leading-none text-maroon-600 tabular-nums">
                           {num(selectedInstansi.totalKuota ?? selectedInstansi.liveKuota ?? 0)}
                           <span className="ml-1 font-sans text-[12px] font-medium text-muted">formasi</span>
                         </p>
@@ -507,7 +507,7 @@ export function TimelineHubClient({
                   </div>
 
                   {selectedInstansi.kuotaCatatan ? (
-                    <p className="mt-4 rounded-lg bg-[#F8FAFC] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-slate-600">
+                    <p className="mt-4 rounded-lg bg-slate-50 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-slate-600">
                       {selectedInstansi.kuotaCatatan}
                     </p>
                   ) : null}
@@ -518,13 +518,13 @@ export function TimelineHubClient({
                   {/* I. Rangkuman Eksekutif */}
                   <section className="pb-6">
                     <h4 className="flex items-center gap-2 font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-ink">
-                      <FileCheck2 aria-hidden className="size-4 text-[#DC2626]" />
+                      <FileCheck2 aria-hidden className="size-4 text-maroon-600" />
                       <span>I. Rangkuman Eksekutif</span>
                     </h4>
                     <ol className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-slate-700">
                       {selectedInstansi.rangkumanEksekutif.map((poin, idx) => (
                         <li key={idx} className="flex items-start gap-3">
-                          <span className="mt-0.5 font-mono text-[11.5px] font-bold text-[#DC2626] tabular-nums">
+                          <span className="mt-0.5 font-mono text-[11.5px] font-bold text-maroon-600 tabular-nums">
                             {String(idx + 1).padStart(2, "0")}.
                           </span>
                           <span>{poin}</span>
@@ -537,13 +537,13 @@ export function TimelineHubClient({
                   <section className="grid gap-6 py-6 md:grid-cols-2">
                     <div>
                       <h4 className="flex items-center gap-2 font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-ink">
-                        <ShieldAlert aria-hidden className="size-4 text-[#DC2626]" />
+                        <ShieldAlert aria-hidden className="size-4 text-maroon-600" />
                         <span>II. Persyaratan Khusus</span>
                       </h4>
                       <ul className="mt-3 space-y-2 text-[13px] leading-relaxed text-slate-700">
                         {selectedInstansi.persyaratanKhusus.map((item, idx) => (
                           <li key={idx} className="flex items-start gap-2.5">
-                            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#DC2626]" />
+                            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-maroon-600" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -612,7 +612,7 @@ export function TimelineHubClient({
           role="dialog"
           aria-modal="true"
           aria-label="Pilih Instansi Surat Edaran"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
           onClick={() => setPickerOpen(false)}
         >
           <div
@@ -651,7 +651,7 @@ export function TimelineHubClient({
                   value={pickerQuery}
                   onChange={(e) => setPickerQuery(e.target.value)}
                   placeholder="Cari nama kementerian, badan, atau singkatan…"
-                  className="h-10 w-full rounded-full border border-slate-200 bg-[#F8FAFC] pl-10 pr-4 text-[13.5px] text-ink placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none"
+                  className="h-10 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-4 text-[13.5px] text-ink placeholder:text-slate-400 focus:border-maroon-600 focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -674,17 +674,17 @@ export function TimelineHubClient({
                         onClick={() => handleSelectInstansi(inst.slug)}
                         className={`group flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all ${
                           active
-                            ? "border-[#DC2626] bg-red-50/40 ring-1 ring-[#DC2626]/20"
-                            : "border-slate-200/80 bg-white hover:border-slate-300 hover:bg-[#F8FAFC]"
+                            ? "border-maroon-600 bg-maroon-50/40 ring-1 ring-maroon-600/20"
+                            : "border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50"
                         }`}
                       >
-                        <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-[#F8FAFC] p-1.5">
+                        <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-slate-100 bg-slate-50 p-1.5">
                           <InstansiLogo logo={inst.logo} nama={inst.namaResmi} singkatan={inst.singkatan} size={32} />
                         </span>
                         <div className="min-w-0 flex-1">
                           <p
                             className={`line-clamp-2 text-[13px] font-semibold leading-snug ${
-                              active ? "text-[#DC2626]" : "text-ink group-hover:text-[#DC2626]"
+                              active ? "text-maroon-600" : "text-ink group-hover:text-maroon-600"
                             }`}
                           >
                             {inst.namaResmi}

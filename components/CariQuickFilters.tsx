@@ -48,9 +48,9 @@ const IPK_PRESETS = ["2.75", "3.00", "3.25", "3.50"];
 
 const PELUANG_BADGE_CLS: Record<PeluangKey, string> = {
   longgar: "bg-[#0D9488] text-white",
-  sedang: "bg-[#2563EB] text-white",
+  sedang: "bg-[#936023] text-white",
   ketat: "bg-[#D97706] text-white",
-  "sangat-ketat": "bg-[#DC2626] text-white",
+  "sangat-ketat": "bg-maroon-600 text-white",
 };
 
 export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, gajiOpts, hasFilters, lockedJenjang, onPick, onToggleJurusan, onClear, onToggleBebas, onUsia, onIpk, onReset }: Props) {
@@ -218,12 +218,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
               onClick={() => toggle("jurusan")}
               className={`inline-flex h-9 w-full max-w-[230px] items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all md:max-w-none ${
                 selectedJurusanCount > 0
-                  ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                  ? "border-maroon-600/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                   : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
               }`}
             >
               <span className="flex min-w-0 items-center gap-2">
-                <GraduationCap aria-hidden className={`size-4 shrink-0 ${selectedJurusanCount > 0 ? "text-[#DC2626]" : "text-muted"}`} />
+                <GraduationCap aria-hidden className={`size-4 shrink-0 ${selectedJurusanCount > 0 ? "text-maroon-600" : "text-muted"}`} />
                 <span className="min-w-0 truncate">{activeJurusanLabel}</span>
               </span>
               {selectedJurusanCount === 0 && (
@@ -238,7 +238,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                   onClear("jurusan");
                   setOpenMenu(null);
                 }}
-                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-maroon-50 hover:text-maroon-600"
               >
                 <X aria-hidden className="size-3.5" />
               </button>
@@ -279,12 +279,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                         aria-selected={checked}
                         onClick={() => onToggleJurusan(p.slug)}
                         className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[12.5px] transition-colors ${
-                          checked ? "bg-red-50/70 font-semibold text-[#B91C1C]" : "text-ink hover:bg-[#F5F5F7]"
+                          checked ? "bg-maroon-50/70 font-semibold text-maroon-700" : "text-ink hover:bg-[#F5F5F7]"
                         }`}
                       >
                         <span
                           className={`inline-flex size-4 shrink-0 items-center justify-center rounded border transition-colors ${
-                            checked ? "border-[#DC2626] bg-[#DC2626] text-white" : "border-[#D1D1D6] bg-white"
+                            checked ? "border-maroon-600 bg-maroon-600 text-white" : "border-[#D1D1D6] bg-white"
                           }`}
                         >
                           {checked && <Check aria-hidden className="size-3" />}
@@ -303,14 +303,14 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                   <button
                     type="button"
                     onClick={() => onClear("jurusan")}
-                    className="text-[12px] font-medium text-muted hover:text-[#DC2626]"
+                    className="text-[12px] font-medium text-muted hover:text-maroon-600"
                   >
                     Reset jurusan
                   </button>
                   <button
                     type="button"
                     onClick={() => setOpenMenu(null)}
-                    className="rounded-lg bg-[#DC2626] px-3 py-1 text-[12px] font-semibold text-white hover:bg-[#B91C1C]"
+                    className="rounded-lg bg-maroon-600 px-3 py-1 text-[12px] font-semibold text-white hover:bg-maroon-700"
                   >
                     Selesai
                   </button>
@@ -330,7 +330,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
               onClick={() => toggle("instansi")}
               className={`inline-flex h-9 w-full max-w-[240px] items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all md:max-w-none ${
                 activeInstansi
-                  ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                  ? "border-maroon-600/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                   : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
               }`}
             >
@@ -361,7 +361,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                   onClear("instansi");
                   setOpenMenu(null);
                 }}
-                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-maroon-50 hover:text-maroon-600"
               >
                 <X aria-hidden className="size-3.5" />
               </button>
@@ -397,7 +397,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                         onClear("instansi");
                         setOpenMenu(null);
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium text-[#DC2626] transition-colors hover:bg-red-50"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium text-maroon-600 transition-colors hover:bg-maroon-50"
                     >
                       <RotateCcw aria-hidden className="size-4 shrink-0" />
                       Semua instansi
@@ -419,7 +419,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                             setOpenMenu(null);
                           }}
                           className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${
-                            on ? "bg-red-50/90 text-[#B91C1C]" : "text-ink hover:bg-[#F5F5F7]"
+                            on ? "bg-maroon-50/90 text-maroon-700" : "text-ink hover:bg-[#F5F5F7]"
                           }`}
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
@@ -439,10 +439,10 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                             </span>
                           </span>
                           <span className="flex shrink-0 items-center gap-1.5">
-                            <span className={`text-[12px] tabular-nums ${on ? "font-semibold text-[#B91C1C]" : "text-muted"}`}>
+                            <span className={`text-[12px] tabular-nums ${on ? "font-semibold text-maroon-700" : "text-muted"}`}>
                               {num(o.count)}
                             </span>
-                            {on && <Check aria-hidden className="size-3.5 text-[#DC2626]" />}
+                            {on && <Check aria-hidden className="size-3.5 text-maroon-600" />}
                           </span>
                         </button>
                       </li>
@@ -468,12 +468,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                 !unitEnabled
                   ? "cursor-not-allowed border-transparent bg-white/55 text-muted/70"
                   : activeUnitLabel
-                    ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                    ? "border-maroon-600/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                     : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
               }`}
             >
               <span className="flex min-w-0 items-center gap-2">
-                <Landmark aria-hidden className={`size-4 shrink-0 ${activeUnitLabel ? "text-[#DC2626]" : "text-muted/80"}`} />
+                <Landmark aria-hidden className={`size-4 shrink-0 ${activeUnitLabel ? "text-maroon-600" : "text-muted/80"}`} />
                 <span className="min-w-0 truncate">
                   {activeUnitLabel ?? "Unit / Biro"}
                 </span>
@@ -493,7 +493,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                   onClear("unit");
                   setOpenMenu(null);
                 }}
-                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-maroon-50 hover:text-maroon-600"
               >
                 <X aria-hidden className="size-3.5" />
               </button>
@@ -529,7 +529,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                         onClear("unit");
                         setOpenMenu(null);
                       }}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium text-[#DC2626] transition-colors hover:bg-red-50"
+                      className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium text-maroon-600 transition-colors hover:bg-maroon-50"
                     >
                       <RotateCcw aria-hidden className="size-4 shrink-0" />
                       Semua unit kerja
@@ -567,12 +567,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                 onClick={() => toggle("lokasi")}
                 className={`inline-flex h-9 w-full max-w-[200px] items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all md:max-w-none ${
                   activeLokasiLabel
-                    ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                    ? "border-maroon-600/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                     : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2">
-                  <MapPin aria-hidden className={`size-4 shrink-0 ${activeLokasiLabel ? "text-[#DC2626]" : "text-muted"}`} />
+                  <MapPin aria-hidden className={`size-4 shrink-0 ${activeLokasiLabel ? "text-maroon-600" : "text-muted"}`} />
                   <span className="min-w-0 truncate">{activeLokasiLabel ?? "Provinsi"}</span>
                 </span>
                 {!activeLokasiLabel && (
@@ -587,7 +587,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                     onClear("lokasi");
                     setOpenMenu(null);
                   }}
-                  className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                  className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-maroon-50 hover:text-maroon-600"
                 >
                   <X aria-hidden className="size-3.5" />
                 </button>
@@ -661,12 +661,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                     onClick={() => toggle("jenjang")}
                     className={`inline-flex h-9 w-full items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
                       filters.jenjang
-                        ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                        ? "border-maroon-600/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                         : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
                     }`}
                   >
                     <span className="flex min-w-0 items-center gap-2">
-                      <GraduationCap aria-hidden className={`size-4 shrink-0 ${filters.jenjang ? "text-[#DC2626]" : "text-muted"}`} />
+                      <GraduationCap aria-hidden className={`size-4 shrink-0 ${filters.jenjang ? "text-maroon-600" : "text-muted"}`} />
                       <span className="truncate">{filters.jenjang ? jenjangLabel(filters.jenjang) : "Jenjang"}</span>
                     </span>
                     {!filters.jenjang && (
@@ -681,7 +681,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                         onClear("jenjang");
                         setOpenMenu(null);
                       }}
-                      className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                      className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-maroon-50 hover:text-maroon-600"
                     >
                       <X aria-hidden className="size-3.5" />
                     </button>
@@ -720,12 +720,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
               onClick={() => toggle("gaji")}
               className={`inline-flex h-9 w-full items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
                 activeGajiLabel
-                  ? "border-[#DC2626]/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                  ? "border-maroon-600/30 bg-white pr-8 text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                   : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
               }`}
             >
               <span className="flex min-w-0 items-center gap-2">
-                <Wallet aria-hidden className={`size-4 shrink-0 ${activeGajiLabel ? "text-[#DC2626]" : "text-muted"}`} />
+                <Wallet aria-hidden className={`size-4 shrink-0 ${activeGajiLabel ? "text-maroon-600" : "text-muted"}`} />
                 <span className="truncate">{activeGajiLabel ?? "Gaji min."}</span>
               </span>
               {!activeGajiLabel && (
@@ -740,7 +740,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                   onClear("gaji");
                   setOpenMenu(null);
                 }}
-                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-red-50 hover:text-[#DC2626]"
+                className="absolute right-2 inline-flex size-5 items-center justify-center rounded-full text-muted transition-colors hover:bg-maroon-50 hover:text-maroon-600"
               >
                 <X aria-hidden className="size-3.5" />
               </button>
@@ -761,11 +761,11 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                           setOpenMenu(null);
                         }}
                         className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[13px] transition-colors ${
-                          on ? "bg-red-50/90 font-semibold text-[#B91C1C]" : "text-ink hover:bg-[#F5F5F7]"
+                          on ? "bg-maroon-50/90 font-semibold text-maroon-700" : "text-ink hover:bg-[#F5F5F7]"
                         }`}
                       >
                         <span>{g.label}</span>
-                        {on && <Check aria-hidden className="size-3.5 text-[#DC2626]" />}
+                        {on && <Check aria-hidden className="size-3.5 text-maroon-600" />}
                       </button>
                     </li>
                   );
@@ -784,15 +784,15 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
             onClick={() => toggle("bebas")}
             className={`inline-flex h-9 w-full items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
               bebasCount > 0
-                ? "border-[#DC2626]/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                ? "border-maroon-600/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                 : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
             }`}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <ShieldCheck aria-hidden className={`size-4 shrink-0 ${bebasCount > 0 ? "text-[#DC2626]" : "text-muted"}`} />
+              <ShieldCheck aria-hidden className={`size-4 shrink-0 ${bebasCount > 0 ? "text-maroon-600" : "text-muted"}`} />
               <span className="truncate">Bebas syarat</span>
               {bebasCount > 0 && (
-                <span className="inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-[#DC2626] text-[10.5px] font-semibold text-white tabular-nums">
+                <span className="inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-maroon-600 text-[10.5px] font-semibold text-white tabular-nums">
                   {bebasCount}
                 </span>
               )}
@@ -815,14 +815,14 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                       aria-pressed={on}
                       onClick={() => onToggleBebas(opt.key)}
                       className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-[13px] transition-colors ${
-                        on ? "bg-red-50/90 font-semibold text-[#B91C1C]" : "text-ink hover:bg-[#F5F5F7]"
+                        on ? "bg-maroon-50/90 font-semibold text-maroon-700" : "text-ink hover:bg-[#F5F5F7]"
                       }`}
                     >
                       <span>{opt.label}</span>
                       <span
                         aria-hidden
                         className={`inline-flex size-4 shrink-0 items-center justify-center rounded border ${
-                          on ? "border-[#DC2626] bg-[#DC2626] text-white" : "border-[#D1D1D6] bg-white"
+                          on ? "border-maroon-600 bg-maroon-600 text-white" : "border-[#D1D1D6] bg-white"
                         }`}
                       >
                         {on && <Check className="size-3" />}
@@ -836,14 +836,14 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                     aria-pressed={filters.disabilitas === "ya"}
                     onClick={() => onPick("disabilitas", "ya")}
                     className={`mt-1 flex w-full items-center justify-between gap-2 border-t border-[#F0F0F3] px-2.5 pb-2 pt-2.5 text-left text-[13px] transition-colors ${
-                      filters.disabilitas === "ya" ? "rounded-xl bg-red-50/90 font-semibold text-[#B91C1C]" : "rounded-xl text-ink hover:bg-[#F5F5F7]"
+                      filters.disabilitas === "ya" ? "rounded-xl bg-maroon-50/90 font-semibold text-maroon-700" : "rounded-xl text-ink hover:bg-[#F5F5F7]"
                     }`}
                   >
                     <span>Ramah disabilitas</span>
                     <span
                       aria-hidden
                       className={`inline-flex size-4 shrink-0 items-center justify-center rounded border ${
-                        filters.disabilitas === "ya" ? "border-[#DC2626] bg-[#DC2626] text-white" : "border-[#D1D1D6] bg-white"
+                        filters.disabilitas === "ya" ? "border-maroon-600 bg-maroon-600 text-white" : "border-[#D1D1D6] bg-white"
                       }`}
                     >
                       {filters.disabilitas === "ya" && <Check className="size-3" />}
@@ -864,12 +864,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
             onClick={() => toggle("jenis")}
             className={`inline-flex h-9 w-full items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
               jenisCount > 0
-                ? "border-[#DC2626]/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                ? "border-maroon-600/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                 : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
             }`}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <Layers aria-hidden className={`size-4 shrink-0 ${jenisCount > 0 ? "text-[#DC2626]" : "text-muted"}`} />
+              <Layers aria-hidden className={`size-4 shrink-0 ${jenisCount > 0 ? "text-maroon-600" : "text-muted"}`} />
               <span className="truncate">{activeJenisLabel}</span>
             </span>
             <ChevronDown aria-hidden className={`size-3.5 shrink-0 text-muted transition-transform ${openMenu === "jenis" ? "rotate-180" : ""}`} />
@@ -926,12 +926,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
             onClick={() => toggle("profil")}
             className={`inline-flex h-9 w-full items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
               profilCount > 0
-                ? "border-[#DC2626]/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                ? "border-maroon-600/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                 : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
             }`}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <UserCheck aria-hidden className={`size-4 shrink-0 ${profilCount > 0 ? "text-[#DC2626]" : "text-muted"}`} />
+              <UserCheck aria-hidden className={`size-4 shrink-0 ${profilCount > 0 ? "text-maroon-600" : "text-muted"}`} />
               <span className="truncate">{activeProfilLabel}</span>
             </span>
             <ChevronDown aria-hidden className={`size-3.5 shrink-0 text-muted transition-transform ${openMenu === "profil" ? "rotate-180" : ""}`} />
@@ -944,7 +944,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">Usia saya (tahun)</span>
                     {filters.usia && (
-                      <button type="button" onClick={() => onUsia(null)} className="text-[11px] font-semibold text-[#DC2626] hover:underline">
+                      <button type="button" onClick={() => onUsia(null)} className="text-[11px] font-semibold text-maroon-600 hover:underline">
                         Hapus
                       </button>
                     )}
@@ -958,7 +958,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                           type="button"
                           onClick={() => onUsia(on ? null : u)}
                           className={`h-8 rounded-lg text-[12px] font-semibold transition-colors ${
-                            on ? "bg-[#0F172A] text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EAEAEF]"
+                            on ? "bg-slate-900 text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EAEAEF]"
                           }`}
                         >
                           {u} th
@@ -972,7 +972,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">IPK saya</span>
                     {filters.ipk && (
-                      <button type="button" onClick={() => onIpk(null)} className="text-[11px] font-semibold text-[#DC2626] hover:underline">
+                      <button type="button" onClick={() => onIpk(null)} className="text-[11px] font-semibold text-maroon-600 hover:underline">
                         Hapus
                       </button>
                     )}
@@ -986,7 +986,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                           type="button"
                           onClick={() => onIpk(on ? null : v)}
                           className={`h-8 rounded-lg font-mono text-[11.5px] font-semibold transition-colors ${
-                            on ? "bg-[#0F172A] text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EAEAEF]"
+                            on ? "bg-slate-900 text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EAEAEF]"
                           }`}
                         >
                           {formatIpk(Number(v))}
@@ -1010,7 +1010,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                           type="button"
                           onClick={() => onPick("str", opt.value)}
                           className={`h-8 rounded-lg text-[12px] font-semibold transition-colors ${
-                            on ? "bg-[#0F172A] text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EAEAEF]"
+                            on ? "bg-slate-900 text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EAEAEF]"
                           }`}
                         >
                           {opt.label}
@@ -1033,12 +1033,12 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
             onClick={() => toggle("peluang")}
             className={`inline-flex h-9 w-full items-center justify-between gap-2 rounded-xl border px-3 text-[12.5px] font-medium transition-all ${
               activePeluangOpt
-                ? "border-[#DC2626]/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(220,38,38,0.28)] ring-1 ring-[#DC2626]/15"
+                ? "border-maroon-600/30 bg-white text-ink shadow-[0_2px_10px_-4px_rgba(166,51,60,0.28)] ring-1 ring-maroon-600/15"
                 : "border-transparent bg-white text-ink shadow-2xs hover:border-[#DCDCE0]"
             }`}
           >
             <span className="flex min-w-0 items-center gap-2">
-              <Gauge aria-hidden className={`size-4 shrink-0 ${activePeluangOpt ? "text-[#DC2626]" : "text-muted"}`} />
+              <Gauge aria-hidden className={`size-4 shrink-0 ${activePeluangOpt ? "text-maroon-600" : "text-muted"}`} />
               {activePeluangOpt ? (
                 <span className={`truncate rounded-full px-2 py-0.5 text-[11px] font-bold ${PELUANG_BADGE_CLS[activePeluangOpt.key]}`}>
                   {activePeluangOpt.shortLabel}
@@ -1063,7 +1063,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                       onClear("peluang");
                       setOpenMenu(null);
                     }}
-                    className="text-[11px] font-semibold text-[#DC2626] hover:underline"
+                    className="text-[11px] font-semibold text-maroon-600 hover:underline"
                   >
                     Hapus
                   </button>
@@ -1093,7 +1093,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
                         </span>
                         <span className="flex shrink-0 items-center gap-1.5">
                           <span className="text-[12px] text-muted tabular-nums">{num(opt.count)}</span>
-                          {on && <Check aria-hidden className="size-3.5 text-[#DC2626]" />}
+                          {on && <Check aria-hidden className="size-3.5 text-maroon-600" />}
                         </span>
                       </button>
                     </li>
@@ -1113,7 +1113,7 @@ export function CariQuickFilters({ facets, filters, instansiMap, prodiOptions, g
               onReset();
               setOpenMenu(null);
             }}
-            className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-semibold text-[#DC2626] transition-colors hover:bg-red-50"
+            className="inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-semibold text-maroon-600 transition-colors hover:bg-maroon-50"
           >
             <RotateCcw aria-hidden className="size-3" />
             Reset semua filter
@@ -1131,13 +1131,13 @@ function SimpleOptionRow({ option, active, onSelect }: { option: FacetOption; ac
         type="button"
         onClick={onSelect}
         className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-[13px] transition-colors ${
-          active ? "bg-red-50/90 font-semibold text-[#B91C1C]" : "text-ink hover:bg-[#F5F5F7]"
+          active ? "bg-maroon-50/90 font-semibold text-maroon-700" : "text-ink hover:bg-[#F5F5F7]"
         }`}
       >
         <span className="min-w-0 truncate">{option.label}</span>
         <span className="flex shrink-0 items-center gap-1.5">
-          <span className={`text-[12px] tabular-nums ${active ? "font-semibold text-[#B91C1C]" : "text-muted"}`}>{num(option.count)}</span>
-          {active && <Check aria-hidden className="size-3.5 text-[#DC2626]" />}
+          <span className={`text-[12px] tabular-nums ${active ? "font-semibold text-maroon-700" : "text-muted"}`}>{num(option.count)}</span>
+          {active && <Check aria-hidden className="size-3.5 text-maroon-600" />}
         </span>
       </button>
     </li>

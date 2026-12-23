@@ -49,7 +49,7 @@ export function CompareDock() {
             href="/dashboard?tab=bandingkan"
             className={`inline-flex h-8 items-center gap-1 rounded-full px-3.5 text-[12px] font-semibold transition-all duration-150 ${
               canCompare
-                ? "bg-[#DC2626] text-white hover:bg-[#B91C1C]"
+                ? "bg-maroon-600 text-white hover:bg-maroon-700"
                 : "bg-white/15 text-white hover:bg-white/25"
             }`}
           >

@@ -84,7 +84,7 @@ export function DashboardSubpageShell({
         <Link
           href="/"
           title="Kembali ke beranda"
-          className="inline-flex size-8 items-center justify-center rounded-full bg-[#F3F5F9] text-[#64748B] transition-colors hover:bg-[#E7EBF3] hover:text-[#0F172A]"
+          className="inline-flex size-8 items-center justify-center rounded-full bg-[#F3F5F9] text-slate-500 transition-colors hover:bg-[#E7EBF3] hover:text-slate-900"
         >
           <Home aria-hidden className="size-3.5" />
         </Link>
@@ -95,7 +95,7 @@ export function DashboardSubpageShell({
         <Link
           href="/dashboard"
           onClick={() => setMobileOpen(false)}
-          className="flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F4F7FB] hover:text-[#0F172A]"
+          className="flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] text-slate-600 transition-all hover:bg-[#F4F7FB] hover:text-slate-900"
         >
           <LayoutDashboard aria-hidden className="size-4 shrink-0" />
           <span className="truncate">Beranda</span>
@@ -107,8 +107,8 @@ export function DashboardSubpageShell({
           aria-current={activeNav === "kursi-saya" ? "page" : undefined}
           className={`flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] transition-all ${
             activeNav === "kursi-saya"
-              ? "bg-[#FEF2F2] font-semibold text-[#DC2626] ring-1 ring-[#FECACA]/70"
-              : "text-[#475569] hover:bg-[#F4F7FB] hover:text-[#0F172A]"
+              ? "bg-maroon-50 font-semibold text-maroon-600 ring-1 ring-maroon-200/70"
+              : "text-slate-600 hover:bg-[#F4F7FB] hover:text-slate-900"
           }`}
         >
           <Armchair aria-hidden className="size-4 shrink-0" />
@@ -116,9 +116,9 @@ export function DashboardSubpageShell({
         </Link>
 
         <Link
-          href="/dashboard?tab=buku-salah"
+          href="/dashboard?tab=tryout&section=buku-salah"
           onClick={() => setMobileOpen(false)}
-          className="flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F4F7FB] hover:text-[#0F172A]"
+          className="flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] text-slate-600 transition-all hover:bg-[#F4F7FB] hover:text-slate-900"
         >
           <BookmarkCheck aria-hidden className="size-4 shrink-0" />
           <span className="truncate">Buku Salah</span>
@@ -129,15 +129,15 @@ export function DashboardSubpageShell({
           <button
             type="button"
             onClick={() => setStudyGroupOpen((v) => !v)}
-            className="flex h-9 w-full items-center justify-between gap-2 rounded-full px-3 text-left text-[13px] font-medium text-[#334155] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+            className="flex h-9 w-full items-center justify-between gap-2 rounded-full px-3 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-[#F3F5F9] hover:text-slate-900"
           >
             <span className="flex min-w-0 items-center gap-2.5">
-              <FileCheck2 aria-hidden className="size-4 shrink-0 text-[#64748B]" />
+              <FileCheck2 aria-hidden className="size-4 shrink-0 text-slate-500" />
               <span className="truncate">Tryout &amp; Nilai</span>
             </span>
             <ChevronDown
               aria-hidden
-              className={`size-3.5 shrink-0 text-[#94A3B8] transition-transform ${studyGroupOpen ? "rotate-0" : "-rotate-90"}`}
+              className={`size-3.5 shrink-0 text-slate-400 transition-transform ${studyGroupOpen ? "rotate-0" : "-rotate-90"}`}
             />
           </button>
 
@@ -147,14 +147,14 @@ export function DashboardSubpageShell({
                 <Link
                   href="/dashboard?tab=tryout"
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-8 w-full items-center justify-between gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+                  className="flex h-8 w-full items-center justify-between gap-2 rounded-full px-3 text-[12.5px] text-slate-500 transition-all hover:bg-[#F3F5F9] hover:text-slate-900"
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <Play aria-hidden className="size-3.5 shrink-0" />
                     <span className="truncate">Katalog Tryout</span>
                   </span>
                   {typeof packageCount === "number" ? (
-                    <span className="shrink-0 rounded-full bg-[#F3F5F9] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-[#475569]">
+                    <span className="shrink-0 rounded-full bg-[#F3F5F9] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-slate-600">
                       {packageCount}
                     </span>
                   ) : null}
@@ -164,14 +164,14 @@ export function DashboardSubpageShell({
                 <Link
                   href="/dashboard?tab=riwayat"
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-8 w-full items-center justify-between gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+                  className="flex h-8 w-full items-center justify-between gap-2 rounded-full px-3 text-[12.5px] text-slate-500 transition-all hover:bg-[#F3F5F9] hover:text-slate-900"
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <History aria-hidden className="size-3.5 shrink-0" />
                     <span className="truncate">Riwayat &amp; Rapor</span>
                   </span>
                   {typeof attemptCount === "number" && attemptCount > 0 ? (
-                    <span className="shrink-0 rounded-full bg-[#FEE2E2] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-[#DC2626]">
+                    <span className="shrink-0 rounded-full bg-maroon-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-maroon-600">
                       {attemptCount}
                     </span>
                   ) : null}
@@ -186,13 +186,13 @@ export function DashboardSubpageShell({
           <Link
             href="/dashboard?tab=transaksi"
             onClick={() => setMobileOpen(false)}
-            className="flex h-9 w-full items-center justify-between gap-2 rounded-full px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+            className="flex h-9 w-full items-center justify-between gap-2 rounded-full px-3 text-[13px] text-slate-600 transition-all hover:bg-[#F3F5F9] hover:text-slate-900"
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <CreditCard aria-hidden className="size-4 shrink-0" />
               <span className="truncate">Paket</span>
             </span>
-            <span className="shrink-0 rounded-full bg-[#F3F5F9] px-2 py-0.5 text-[10px] font-semibold text-[#64748B]">
+            <span className="shrink-0 rounded-full bg-[#F3F5F9] px-2 py-0.5 text-[10px] font-semibold text-slate-500">
               {tierShort}
             </span>
           </Link>
@@ -200,7 +200,7 @@ export function DashboardSubpageShell({
           <Link
             href="/dashboard?tab=profil"
             onClick={() => setMobileOpen(false)}
-            className="flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[13px] text-[#475569] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+            className="flex h-9 w-full items-center gap-2.5 rounded-full px-3 text-[13px] text-slate-600 transition-all hover:bg-[#F3F5F9] hover:text-slate-900"
           >
             <UserCog aria-hidden className="size-4 shrink-0" />
             <span className="truncate">Profil &amp; Target</span>
@@ -212,15 +212,15 @@ export function DashboardSubpageShell({
           <button
             type="button"
             onClick={() => setPortalGroupOpen((v) => !v)}
-            className="flex h-9 w-full items-center justify-between gap-2 rounded-full px-3 text-left text-[13px] font-medium text-[#334155] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+            className="flex h-9 w-full items-center justify-between gap-2 rounded-full px-3 text-left text-[13px] font-medium text-slate-700 transition-colors hover:bg-[#F3F5F9] hover:text-slate-900"
           >
             <span className="flex min-w-0 items-center gap-2.5">
-              <Compass aria-hidden className="size-4 shrink-0 text-[#64748B]" />
+              <Compass aria-hidden className="size-4 shrink-0 text-slate-500" />
               <span className="truncate">Formasi CPNS</span>
             </span>
             <ChevronDown
               aria-hidden
-              className={`size-3.5 shrink-0 text-[#94A3B8] transition-transform ${portalGroupOpen ? "rotate-0" : "-rotate-90"}`}
+              className={`size-3.5 shrink-0 text-slate-400 transition-transform ${portalGroupOpen ? "rotate-0" : "-rotate-90"}`}
             />
           </button>
           {portalGroupOpen ? (
@@ -229,7 +229,7 @@ export function DashboardSubpageShell({
                 <Link
                   href="/cari"
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-colors hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+                  className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] text-slate-500 transition-colors hover:bg-[#F3F5F9] hover:text-slate-900"
                 >
                   <Search aria-hidden className="size-3.5 shrink-0" />
                   <span className="truncate">Cari Formasi</span>
@@ -239,7 +239,7 @@ export function DashboardSubpageShell({
                 <Link
                   href="/dashboard?tab=tersimpan"
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-8 w-full items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+                  className="flex h-8 w-full items-center gap-2 rounded-full px-3 text-[12.5px] text-slate-500 transition-all hover:bg-[#F3F5F9] hover:text-slate-900"
                 >
                   <Bookmark aria-hidden className="size-3.5 shrink-0" />
                   <span className="truncate">Tersimpan</span>
@@ -249,7 +249,7 @@ export function DashboardSubpageShell({
                 <Link
                   href="/dashboard?tab=bandingkan"
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-8 w-full items-center gap-2 rounded-full px-3 text-[12.5px] text-[#64748B] transition-all hover:bg-[#F3F5F9] hover:text-[#0F172A]"
+                  className="flex h-8 w-full items-center gap-2 rounded-full px-3 text-[12.5px] text-slate-500 transition-all hover:bg-[#F3F5F9] hover:text-slate-900"
                 >
                   <Scale aria-hidden className="size-3.5 shrink-0" />
                   <span className="truncate">Bandingkan</span>
@@ -260,7 +260,7 @@ export function DashboardSubpageShell({
                   <Link
                     href="/admin"
                     onClick={() => setMobileOpen(false)}
-                    className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] font-medium text-[#DC2626] transition-colors hover:bg-red-50"
+                    className="flex h-8 items-center gap-2 rounded-full px-3 text-[12.5px] font-medium text-maroon-600 transition-colors hover:bg-maroon-50"
                   >
                     <ShieldCheck aria-hidden className="size-3.5 shrink-0" />
                     <span className="truncate">Admin Panel</span>
@@ -282,10 +282,10 @@ export function DashboardSubpageShell({
           >
             <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="sm" tone="dark" className="size-8" />
             <span className="min-w-0">
-              <span className="block truncate text-[12.5px] font-semibold leading-tight text-[#0F172A]">
+              <span className="block truncate text-[12.5px] font-semibold leading-tight text-slate-900">
                 {user.name}
               </span>
-              <span className="block truncate text-[11px] text-[#64748B]">{tierShort}</span>
+              <span className="block truncate text-[11px] text-slate-500">{tierShort}</span>
             </span>
           </Link>
           <button
@@ -293,7 +293,7 @@ export function DashboardSubpageShell({
             onClick={() => setConfirmLogout(true)}
             title="Keluar akun"
             aria-label="Keluar akun"
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[#64748B] transition-colors hover:bg-white hover:text-[#DC2626]"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-white hover:text-maroon-600"
           >
             <LogOut aria-hidden className="size-4" />
           </button>
@@ -303,7 +303,7 @@ export function DashboardSubpageShell({
   );
 
   return (
-    <div className="flex min-h-dvh bg-[#F3F5F9] text-[#0F172A]">
+    <div className="flex min-h-dvh bg-[#F3F5F9] text-slate-900">
       {/* Fixed Left Sidebar (Desktop) */}
       <aside className="sticky top-0 hidden h-dvh w-[252px] shrink-0 border-r border-black/[0.04] bg-white lg:block">
         {renderSidebar()}
@@ -313,7 +313,7 @@ export function DashboardSubpageShell({
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#0F172A]/40 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px]"
             onClick={() => setMobileOpen(false)}
             aria-hidden
           />
@@ -322,7 +322,7 @@ export function DashboardSubpageShell({
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Tutup menu"
-              className="absolute right-3 top-4 inline-flex size-8 items-center justify-center rounded-full bg-[#F3F5F9] text-[#475569]"
+              className="absolute right-3 top-4 inline-flex size-8 items-center justify-center rounded-full bg-[#F3F5F9] text-slate-600"
             >
               <X className="size-4" />
             </button>
@@ -341,22 +341,22 @@ export function DashboardSubpageShell({
                 type="button"
                 onClick={() => setMobileOpen(true)}
                 aria-label="Buka navigasi"
-                className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#0F172A] shadow-[0_4px_14px_-10px_rgba(15,23,42,0.18)] lg:hidden"
+                className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-slate-900 shadow-[0_4px_14px_-10px_rgba(15,23,42,0.18)] lg:hidden"
               >
                 <Menu className="size-4" />
               </button>
               <div>
-                <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#94A3B8]">
-                  <Link href="/dashboard" className="transition-colors hover:text-[#0F172A]">
+                <div className="flex items-center gap-1.5 text-[11.5px] font-medium text-slate-400">
+                  <Link href="/dashboard" className="transition-colors hover:text-slate-900">
                     Beranda
                   </Link>
                   <ChevronRight aria-hidden className="size-3" />
-                  <span className="text-[#475569]">{title}</span>
+                  <span className="text-slate-600">{title}</span>
                 </div>
-                <h1 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-[#0F172A] sm:text-[22px]">
+                <h1 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-slate-900 sm:text-[22px]">
                   {title}
                 </h1>
-                <p className="mt-0.5 text-[13px] text-[#64748B]">{subtitle}</p>
+                <p className="mt-0.5 text-[13px] text-slate-500">{subtitle}</p>
               </div>
             </div>
           </header>
@@ -371,7 +371,7 @@ export function DashboardSubpageShell({
           role="dialog"
           aria-modal="true"
           aria-labelledby="logout-confirm-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/45 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
           onClick={() => !logoutBusy && setConfirmLogout(false)}
         >
           <div
@@ -379,15 +379,15 @@ export function DashboardSubpageShell({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start gap-3.5">
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-red-50 text-[#DC2626]">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-maroon-50 text-maroon-600">
                 <LogOut aria-hidden className="size-5" />
               </span>
               <div className="min-w-0">
-                <h3 id="logout-confirm-title" className="text-[16px] font-semibold text-[#0F172A]">
+                <h3 id="logout-confirm-title" className="text-[16px] font-semibold text-slate-900">
                   Keluar dari Akun?
                 </h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#64748B]">
-                  Kamu akan keluar dari sesi <strong className="font-semibold text-[#0F172A]">{user.email}</strong>. Riwayat tryout dan formasi tersimpan tetap aman.
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-500">
+                  Kamu akan keluar dari sesi <strong className="font-semibold text-slate-900">{user.email}</strong>. Riwayat tryout dan formasi tersimpan tetap aman.
                 </p>
               </div>
             </div>
@@ -396,7 +396,7 @@ export function DashboardSubpageShell({
                 type="button"
                 disabled={logoutBusy}
                 onClick={() => setConfirmLogout(false)}
-                className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-semibold text-[#0F172A] transition-colors hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-semibold text-slate-900 transition-colors hover:bg-slate-50 disabled:opacity-50"
               >
                 Batal
               </button>
@@ -404,7 +404,7 @@ export function DashboardSubpageShell({
                 type="button"
                 disabled={logoutBusy}
                 onClick={() => void logout()}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#DC2626] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:opacity-50"
               >
                 <LogOut aria-hidden className="size-3.5" />
                 <span>{logoutBusy ? "Keluar…" : "Ya, Keluar"}</span>

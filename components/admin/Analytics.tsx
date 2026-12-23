@@ -36,9 +36,9 @@ const RANGES = [
 type RangeValue = (typeof RANGES)[number]["value"];
 
 const DEVICES = [
-  { key: "mobile", label: "Ponsel", color: "#DC2626", bg: "bg-[#FEF2F2] text-[#DC2626]", icon: Smartphone },
-  { key: "desktop", label: "Komputer", color: "#0F172A", bg: "bg-[#F4F5F7] text-[#0F172A]", icon: Monitor },
-  { key: "tablet", label: "Tablet", color: "#94A3B8", bg: "bg-[#F8F9FA] text-[#64748B]", icon: Tablet },
+  { key: "mobile", label: "Ponsel", color: "#a6333c", bg: "bg-maroon-50 text-maroon-600", icon: Smartphone },
+  { key: "desktop", label: "Komputer", color: "#0F172A", bg: "bg-slate-100 text-slate-900", icon: Monitor },
+  { key: "tablet", label: "Tablet", color: "#94A3B8", bg: "bg-slate-50 text-slate-500", icon: Tablet },
 ] as const;
 
 function formatDeltaNote(current: number, previous: number, compareLabel: string, viewsCount: number): {
@@ -62,17 +62,17 @@ function formatDeltaNote(current: number, previous: number, compareLabel: string
 
 function sourceMeta(source: string) {
   const s = source.toLowerCase();
-  if (s === "internal") return { label: "Navigasi Web", icon: Compass, badge: "bg-[#F8FAFC] text-[#64748B]" };
-  if (s === "direct") return { label: "Langsung", icon: Compass, badge: "bg-[#F4F5F7] text-[#0F172A]" };
+  if (s === "internal") return { label: "Navigasi Web", icon: Compass, badge: "bg-slate-50 text-slate-500" };
+  if (s === "direct") return { label: "Langsung", icon: Compass, badge: "bg-slate-100 text-slate-900" };
   if (s.includes("google") || s.includes("bing") || s.includes("yahoo") || s.includes("duckduckgo"))
-    return { label: source, icon: Search, badge: "bg-[#FEF2F2] text-[#DC2626]" };
+    return { label: source, icon: Search, badge: "bg-maroon-50 text-maroon-600" };
   if (s.includes("chatgpt") || s.includes("perplexity"))
-    return { label: source, icon: Sparkles, badge: "bg-[#0F172A] text-white" };
+    return { label: source, icon: Sparkles, badge: "bg-maroon-600 text-white" };
   if (s.includes("whatsapp") || s.includes("telegram") || s.includes("line"))
     return { label: source, icon: MessageCircle, badge: "bg-emerald-50 text-emerald-700" };
   if (s.includes("instagram") || s.includes("threads") || s.includes("tiktok") || s.includes("facebook") || s.includes("twitter") || s.includes("youtube"))
-    return { label: source, icon: Share2, badge: "bg-[#FEF2F2] text-[#DC2626]" };
-  return { label: source, icon: Globe, badge: "bg-[#F4F5F7] text-[#475569]" };
+    return { label: source, icon: Share2, badge: "bg-maroon-50 text-maroon-600" };
+  return { label: source, icon: Globe, badge: "bg-slate-100 text-slate-600" };
 }
 
 type FeedFilter = "all" | "active" | "core" | "social";
@@ -85,12 +85,12 @@ const FEED_FILTERS: { value: FeedFilter; label: string }[] = [
 ];
 
 const TAG_DOT_COLORS = [
-  "bg-[#DC2626]",
-  "bg-[#0F172A]",
+  "bg-maroon-600",
+  "bg-slate-900",
   "bg-emerald-600",
   "bg-amber-600",
-  "bg-sky-600",
-  "bg-violet-600",
+  "bg-maroon-400",
+  "bg-stone-500",
   "bg-rose-500",
   "bg-teal-600",
 ];
@@ -342,10 +342,10 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
       <Panel>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.05] px-5 py-4 sm:px-6">
           <div>
-            <h2 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+            <h2 className="text-[15.5px] font-semibold tracking-[-0.015em] text-slate-900">
               {range === "24h" ? "Tren Kunjungan 24 Jam Terakhir (WIB)" : "Tren Kunjungan Harian"}
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#64748B]">
+            <p className="mt-0.5 text-[12px] text-slate-500">
               {range === "24h"
                 ? "Pantau jam ramai (prime time) & lonjakan setelah posting konten"
                 : "Rentang akurat mulai 00:00 WIB · geser kursor di grafik untuk detail"}
@@ -414,15 +414,15 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                   return (
                     <li
                       key={g.group}
-                      className="group flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                      className="group flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
                     >
                       <span
                         className={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-[11.5px] font-semibold tabular-nums ${
                           idx === 0
-                            ? "bg-[#DC2626] text-white"
+                            ? "bg-maroon-600 text-white"
                             : idx < 3
-                              ? "bg-[#0F172A] text-white"
-                              : "bg-[#F4F5F7] text-[#64748B]"
+                              ? "bg-maroon-600 text-white"
+                              : "bg-slate-100 text-slate-500"
                         }`}
                       >
                         {idx + 1}
@@ -434,19 +434,19 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                             href={g.samplePath}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="truncate text-[13px] font-semibold text-[#0F172A] transition-colors group-hover:text-[#DC2626]"
+                            className="[overflow-wrap:anywhere] sm:truncate text-[13px] font-semibold text-slate-900 transition-colors group-hover:text-maroon-600"
                           >
                             {g.label}
                           </a>
                           <ArrowUpRight
                             aria-hidden
-                            className="size-3.5 shrink-0 text-[#CBD5E1] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#DC2626]"
+                            className="size-3.5 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-maroon-600"
                           />
                         </div>
                         <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05]">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
-                              idx === 0 ? "bg-[#DC2626]" : "bg-[#0F172A]/80"
+                              idx === 0 ? "bg-maroon-600" : "bg-slate-900/80"
                             }`}
                             style={{ width: `${barPct}%` }}
                           />
@@ -455,10 +455,10 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
 
                       <div className="flex shrink-0 items-center gap-3 text-right tabular-nums">
                         <div>
-                          <p className="text-[13px] font-semibold text-[#0F172A]">{num(g.uniqueVisitors)}</p>
-                          <p className="text-[11px] text-[#94A3B8]">{num(g.views)} view</p>
+                          <p className="text-[13px] font-semibold text-slate-900">{num(g.uniqueVisitors)}</p>
+                          <p className="text-[11px] text-slate-400">{num(g.views)} view</p>
                         </div>
-                        <span className="hidden w-11 rounded-md bg-[#F4F5F7] py-1 text-center text-[11px] font-semibold text-[#475569] sm:inline-block">
+                        <span className="hidden w-11 rounded-md bg-slate-100 py-1 text-center text-[11px] font-semibold text-slate-600 sm:inline-block">
                           {sharePct}%
                         </span>
                       </div>
@@ -477,15 +477,15 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                 return (
                   <li
                     key={p.path}
-                    className="group flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                    className="group flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
                   >
                     <span
                       className={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-[11.5px] font-semibold tabular-nums ${
                         idx === 0
-                          ? "bg-[#DC2626] text-white"
+                          ? "bg-maroon-600 text-white"
                           : idx < 3
-                            ? "bg-[#0F172A] text-white"
-                            : "bg-[#F4F5F7] text-[#64748B]"
+                            ? "bg-maroon-600 text-white"
+                            : "bg-slate-100 text-slate-500"
                       }`}
                     >
                       {idx + 1}
@@ -497,19 +497,19 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                           href={p.path}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="truncate text-[13px] font-semibold text-[#0F172A] transition-colors group-hover:text-[#DC2626]"
+                          className="[overflow-wrap:anywhere] sm:truncate text-[13px] font-semibold text-slate-900 transition-colors group-hover:text-maroon-600"
                         >
                           {p.path}
                         </a>
                         <ArrowUpRight
                           aria-hidden
-                          className="size-3.5 shrink-0 text-[#CBD5E1] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#DC2626]"
+                          className="size-3.5 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-maroon-600"
                         />
                       </div>
                       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05]">
                         <div
                           className={`h-full rounded-full transition-all duration-300 ${
-                            idx === 0 ? "bg-[#DC2626]" : "bg-[#0F172A]/80"
+                            idx === 0 ? "bg-maroon-600" : "bg-slate-900/80"
                           }`}
                           style={{ width: `${barPct}%` }}
                         />
@@ -518,10 +518,10 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
 
                     <div className="flex shrink-0 items-center gap-3 text-right tabular-nums">
                       <div>
-                        <p className="text-[13px] font-semibold text-[#0F172A]">{num(p.uniqueVisitors)}</p>
-                        <p className="text-[11px] text-[#94A3B8]">{num(p.views)} view</p>
+                        <p className="text-[13px] font-semibold text-slate-900">{num(p.uniqueVisitors)}</p>
+                        <p className="text-[11px] text-slate-400">{num(p.views)} view</p>
                       </div>
-                      <span className="hidden w-11 rounded-md bg-[#F4F5F7] py-1 text-center text-[11px] font-semibold text-[#475569] sm:inline-block">
+                      <span className="hidden w-11 rounded-md bg-slate-100 py-1 text-center text-[11px] font-semibold text-slate-600 sm:inline-block">
                         {sharePct}%
                       </span>
                     </div>
@@ -550,21 +550,21 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                   return (
                     <li
                       key={r.source}
-                      className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                      className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
                     >
                       <span className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl ${meta.badge}`}>
                         <Icon aria-hidden className="size-4" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="truncate text-[13px] font-semibold text-[#0F172A]">{meta.label}</span>
-                          <span className="shrink-0 text-[12.5px] font-semibold text-[#0F172A] tabular-nums">
+                          <span className="truncate text-[13px] font-semibold text-slate-900">{meta.label}</span>
+                          <span className="shrink-0 text-[12.5px] font-semibold text-slate-900 tabular-nums">
                             {num(r.uniqueVisitors)}{" "}
-                            <span className="font-normal text-[#94A3B8]">({pct}%)</span>
+                            <span className="font-normal text-slate-400">({pct}%)</span>
                           </span>
                         </div>
                         <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05]">
-                          <div className="h-full rounded-full bg-[#0F172A]" style={{ width: `${pct}%` }} />
+                          <div className="h-full rounded-full bg-slate-900" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     </li>
@@ -604,10 +604,10 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                     ))}
                   </svg>
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-[18px] leading-none font-semibold tracking-[-0.02em] text-[#0F172A] tabular-nums">
+                    <span className="text-[18px] leading-none font-semibold tracking-[-0.02em] text-slate-900 tabular-nums">
                       {activeDeviceSeg ? `${activeDeviceSeg.pct}%` : num(deviceTotal)}
                     </span>
-                    <span className="mt-1 text-[10.5px] font-medium text-[#64748B]">
+                    <span className="mt-1 text-[10.5px] font-medium text-slate-500">
                       {activeDeviceSeg ? activeDeviceSeg.label : "Total sesi"}
                     </span>
                   </div>
@@ -624,18 +624,18 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                         onMouseEnter={() => setHoverDevice(seg.key)}
                         onMouseLeave={() => setHoverDevice(null)}
                         className={`flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 transition-colors ${
-                          active ? "bg-[#F4F5F7]" : "hover:bg-[#F8F9FA]"
+                          active ? "bg-slate-100" : "hover:bg-slate-50"
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <span className={`inline-flex size-7 items-center justify-center rounded-lg ${seg.bg}`}>
                             <Icon aria-hidden className="size-3.5" />
                           </span>
-                          <span className="text-[13px] font-medium text-[#0F172A]">{seg.label}</span>
+                          <span className="text-[13px] font-medium text-slate-900">{seg.label}</span>
                         </div>
                         <div className="text-right tabular-nums">
-                          <span className="text-[13px] font-semibold text-[#0F172A]">{seg.pct}%</span>
-                          <span className="ml-1.5 text-[11.5px] text-[#94A3B8]">({num(seg.value)})</span>
+                          <span className="text-[13px] font-semibold text-slate-900">{seg.pct}%</span>
+                          <span className="ml-1.5 text-[11.5px] text-slate-400">({num(seg.value)})</span>
                         </div>
                       </li>
                     );
@@ -668,7 +668,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                 className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-3 text-[12px] font-medium transition-all ${
                   liveRefresh
                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                    : "border-black/[0.08] bg-white text-[#475569] hover:bg-[#F5F6F8] hover:text-[#0F172A]"
+                    : "border-black/[0.08] bg-white text-slate-600 hover:bg-surface hover:text-slate-900"
                 }`}
               >
                 <Radio aria-hidden className={`size-3.5 ${liveRefresh ? "animate-pulse text-emerald-600" : ""}`} />
@@ -698,8 +698,8 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                   onClick={() => setFeedFilter(f.value)}
                   className={`rounded-lg px-2.5 py-1 text-[12px] font-medium transition-colors ${
                     active
-                      ? "bg-[#0F172A] text-white"
-                      : "bg-[#F4F5F7] text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A]"
+                      ? "bg-maroon-600 text-white"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
                   }`}
                 >
                   {f.label}
@@ -707,38 +707,38 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
               );
             })}
             <div className="relative ml-0.5">
-              <Search aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-[#94A3B8]" />
+              <Search aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-slate-400" />
               <input
                 type="search"
                 value={pathQuery}
                 onChange={(e) => setPathQuery(e.target.value)}
                 placeholder="Filter path (mis. /padanan)"
                 aria-label="Filter path di log aktivitas"
-                className="h-7 w-44 rounded-lg border border-black/[0.08] bg-white pr-2.5 pl-7.5 text-[12px] text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:outline-none sm:w-52"
+                className="h-7 w-44 rounded-lg border border-black/[0.08] bg-white pr-2.5 pl-7.5 text-[12px] text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none sm:w-52"
               />
             </div>
           </div>
-          <span className="text-[11.5px] font-medium text-[#64748B] tabular-nums">
+          <span className="text-[11.5px] font-medium text-slate-500 tabular-nums">
             Menampilkan {filteredFeed.length} dari {recentFeed.length} log terbaru
           </span>
         </div>
 
         {selectedTag && selectedTagSummary && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DC2626]/15 bg-[#FFF7F7] px-5 py-2.5 text-[12px]">
-            <div className="flex flex-wrap items-center gap-2 text-[#0F172A]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-maroon-600/15 bg-[#FFF7F7] px-5 py-2.5 text-[12px]">
+            <div className="flex flex-wrap items-center gap-2 text-slate-900">
               <span className={`size-2 rounded-full ${tagDotClass(selectedTag)}`} />
-              <span className="font-mono font-semibold text-[#DC2626]">Tamu #{selectedTag}</span>
-              <span className="text-[#64748B]">·</span>
+              <span className="font-mono font-semibold text-maroon-600">Tamu #{selectedTag}</span>
+              <span className="text-slate-500">·</span>
               <span className="font-medium tabular-nums">{selectedTagSummary.count} halaman di log</span>
-              <span className="text-[#64748B]">·</span>
+              <span className="text-slate-500">·</span>
               <span>Sumber: <strong>{selectedTagSummary.source}</strong></span>
-              <span className="text-[#64748B]">·</span>
+              <span className="text-slate-500">·</span>
               <span>{selectedTagSummary.device}</span>
             </div>
             <button
               type="button"
               onClick={() => setSelectedTag(null)}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11.5px] font-semibold text-[#DC2626] ring-1 ring-[#DC2626]/20 hover:bg-[#FEF2F2]"
+              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11.5px] font-semibold text-maroon-600 ring-1 ring-maroon-600/20 hover:bg-maroon-50"
             >
               <span>Tutup jejak</span>
               <X className="size-3" />
@@ -753,7 +753,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
         ) : (
           <div className="max-h-[460px] overflow-x-auto overflow-y-auto">
             <table className="w-full min-w-[680px] border-collapse text-left text-[12.5px]">
-              <thead className="sticky top-0 z-10 border-b border-black/[0.06] bg-[#FAFBFD] text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+              <thead className="sticky top-0 z-10 border-b border-black/[0.06] bg-[#FAFBFD] text-[10.5px] font-semibold uppercase tracking-[0.06em] text-slate-500">
                 <tr>
                   <th className="w-[128px] px-5 py-2.5">Waktu</th>
                   <th className="w-[138px] px-3 py-2.5">Pengunjung</th>
@@ -774,18 +774,18 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                   return (
                     <tr
                       key={`${ev.visitorTag}-${ev.createdAt}-${idx}`}
-                      className={`transition-colors hover:bg-[#F8FAFC] ${isPicked ? "bg-[#FFF7F7]" : ""}`}
+                      className={`transition-colors hover:bg-slate-50 ${isPicked ? "bg-[#FFF7F7]" : ""}`}
                     >
                       <td className="px-5 py-2.5 align-middle whitespace-nowrap">
-                        <div className="flex items-center gap-1.5 font-medium text-[#0F172A] tabular-nums">
+                        <div className="flex items-center gap-1.5 font-medium text-slate-900 tabular-nums">
                           <span
                             className={`size-1.5 shrink-0 rounded-full ${
-                              ev.isActive5m ? "bg-emerald-500" : "bg-[#CBD5E1]"
+                              ev.isActive5m ? "bg-emerald-500" : "bg-slate-300"
                             }`}
                           />
                           <span>{formatRelativeId(ev.createdAt, refTimeMs)}</span>
                         </div>
-                        <div className="mt-0.5 pl-3 text-[10.5px] text-[#94A3B8] tabular-nums">
+                        <div className="mt-0.5 pl-3 text-[10.5px] text-slate-400 tabular-nums">
                           {formatWibClock(ev.createdAt)}
                         </div>
                       </td>
@@ -797,8 +797,8 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                           title="Klik untuk filter aktivitas tamu ini"
                           className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 font-mono text-[11.5px] font-semibold transition-colors ${
                             isPicked
-                              ? "border-[#DC2626]/30 bg-[#FEF2F2] text-[#DC2626]"
-                              : "border-black/[0.07] bg-white text-[#334155] hover:border-black/[0.15] hover:text-[#0F172A]"
+                              ? "border-maroon-600/30 bg-maroon-50 text-maroon-600"
+                              : "border-black/[0.07] bg-white text-slate-700 hover:border-black/[0.15] hover:text-slate-900"
                           }`}
                         >
                           <span className={`size-2 rounded-full ${tagDotClass(ev.visitorTag)}`} />
@@ -807,12 +807,12 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                       </td>
 
                       <td className="max-w-[320px] px-3 py-2.5 align-middle">
-                        <div className="truncate font-semibold text-[#0F172A]">{pageInfo.label}</div>
+                        <div className="truncate font-semibold text-slate-900">{pageInfo.label}</div>
                         <a
                           href={ev.path}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-0.5 inline-flex max-w-full items-center gap-1 truncate font-mono text-[11px] text-[#64748B] hover:text-[#DC2626]"
+                          className="mt-0.5 inline-flex max-w-full items-center gap-1 truncate font-mono text-[11px] text-slate-500 hover:text-maroon-600"
                         >
                           <span className="truncate">{ev.path}</span>
                           <ArrowUpRight className="size-3 shrink-0 opacity-60" />
@@ -827,8 +827,8 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
                       </td>
 
                       <td className="px-5 py-2.5 text-right align-middle whitespace-nowrap">
-                        <span className="inline-flex items-center justify-end gap-1.5 text-[12px] font-medium text-[#475569]">
-                          <DevIcon aria-hidden className="size-3.5 text-[#64748B]" />
+                        <span className="inline-flex items-center justify-end gap-1.5 text-[12px] font-medium text-slate-600">
+                          <DevIcon aria-hidden className="size-3.5 text-slate-500" />
                           {devLabel}
                         </span>
                       </td>
@@ -841,7 +841,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
         )}
       </Panel>
 
-      <p className="px-1 text-[12px] text-[#64748B]">
+      <p className="px-1 text-[12px] text-slate-500">
         Zona waktu mengikuti WIB (batas harian 00:00 WIB). Bot, crawler, dan akses halaman admin tidak dihitung. IP asli pengunjung hanya di-hash secara anonim untuk menghitung pengunjung unik.
       </p>
     </div>
@@ -931,19 +931,19 @@ export function DailyChart({
       <div className="flex flex-wrap items-center justify-between gap-3 text-[12.5px]">
         <div className="flex flex-wrap items-center gap-4">
           {showUnique && (
-            <span className="inline-flex items-center gap-2 font-medium text-[#0F172A]">
-              <span className="size-2.5 rounded-full bg-[#DC2626]" />
+            <span className="inline-flex items-center gap-2 font-medium text-slate-900">
+              <span className="size-2.5 rounded-full bg-maroon-600" />
               Pengunjung Unik: <strong className="tabular-nums">{num(shown.uniqueVisitors)}</strong>
             </span>
           )}
           {showViews && (
-            <span className="inline-flex items-center gap-2 font-medium text-[#475569]">
-              <span className="size-2.5 rounded-full bg-[#0F172A]" />
-              Tayangan: <strong className="text-[#0F172A] tabular-nums">{num(shown.pageViews)}</strong>
+            <span className="inline-flex items-center gap-2 font-medium text-slate-600">
+              <span className="size-2.5 rounded-full bg-slate-900" />
+              Tayangan: <strong className="text-slate-900 tabular-nums">{num(shown.pageViews)}</strong>
             </span>
           )}
         </div>
-        <span className="rounded-full bg-[#F4F5F7] px-2.5 py-0.5 text-[11.5px] font-medium text-[#475569] tabular-nums">
+        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-600 tabular-nums">
           {safeActive === null ? `Terbaru · ${shown.label}${mode === "hourly" ? " WIB" : ""}` : `${shown.label}${mode === "hourly" ? " WIB" : ""}`} · {pagesPerVisitor} hal/pengunjung
         </span>
       </div>
@@ -956,7 +956,7 @@ export function DailyChart({
             style={{
               left: `${Math.min(82, Math.max(18, activeYPct))}%`,
             }}
-            className="pointer-events-none absolute -top-2 z-20 -translate-x-1/2 rounded-xl bg-[#0F172A] px-3 py-2 text-[11.5px] text-white shadow-[0_12px_28px_-8px_rgba(15,23,42,0.5)] tabular-nums"
+            className="pointer-events-none absolute -top-2 z-20 -translate-x-1/2 rounded-xl bg-slate-900 px-3 py-2 text-[11.5px] text-white shadow-[0_12px_28px_-8px_rgba(15,23,42,0.5)] tabular-nums"
           >
             <p className="font-semibold text-white">
               {shown.label}
@@ -971,8 +971,8 @@ export function DailyChart({
         <svg viewBox={`0 0 ${W} ${H}`} className="h-[230px] w-full overflow-visible">
           <defs>
             <linearGradient id="analyticsAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={showUnique ? "#DC2626" : "#0F172A"} stopOpacity="0.22" />
-              <stop offset="100%" stopColor={showUnique ? "#DC2626" : "#0F172A"} stopOpacity="0.01" />
+              <stop offset="0%" stopColor={showUnique ? "#a6333c" : "#0F172A"} stopOpacity="0.22" />
+              <stop offset="100%" stopColor={showUnique ? "#a6333c" : "#0F172A"} stopOpacity="0.01" />
             </linearGradient>
           </defs>
 
@@ -991,7 +991,7 @@ export function DailyChart({
                   strokeDasharray={frac === 0 ? undefined : "3 4"}
                   strokeWidth="1"
                 />
-                <text x={PAD_L - 8} y={y + 3.5} textAnchor="end" className="fill-[#94A3B8] text-[10.5px] font-medium">
+                <text x={PAD_L - 8} y={y + 3.5} textAnchor="end" className="fill-slate-400 text-[10.5px] font-medium">
                   {num(labelVal)}
                 </text>
               </g>
@@ -1010,7 +1010,7 @@ export function DailyChart({
           <path
             d={primaryLine}
             fill="none"
-            stroke={showUnique ? "#DC2626" : "#0F172A"}
+            stroke={showUnique ? "#a6333c" : "#0F172A"}
             strokeWidth="2.75"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -1022,7 +1022,7 @@ export function DailyChart({
             y1={PAD_T}
             x2={activeX}
             y2={baselineY}
-            stroke="#DC2626"
+            stroke="#a6333c"
             strokeOpacity="0.28"
             strokeDasharray="3 3"
             strokeWidth="1.5"
@@ -1036,7 +1036,7 @@ export function DailyChart({
             cx={primaryPts[activeIdx].x}
             cy={primaryPts[activeIdx].y}
             r="6"
-            fill={showUnique ? "#DC2626" : "#0F172A"}
+            fill={showUnique ? "#a6333c" : "#0F172A"}
             stroke="#FFFFFF"
             strokeWidth="2.5"
           />
@@ -1051,7 +1051,7 @@ export function DailyChart({
                 x={xAt(i)}
                 y={H - 4}
                 textAnchor="middle"
-                className={`text-[10.5px] font-medium ${i === activeIdx ? "fill-[#DC2626] font-semibold" : "fill-[#94A3B8]"}`}
+                className={`text-[10.5px] font-medium ${i === activeIdx ? "fill-maroon-600 font-semibold" : "fill-slate-400"}`}
               >
                 {d.label}
               </text>
@@ -1080,27 +1080,27 @@ export function DailyChart({
 
       {/* Bottom Insight Summary Strip */}
       <div className="mt-4 grid grid-cols-1 gap-3 border-t border-black/[0.05] pt-4 text-[12px] sm:grid-cols-3">
-        <div className="rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-          <p className="text-[#64748B]">{mode === "hourly" ? "Total 24 Jam Terakhir" : `Total Rentang (${data.days}h)`}</p>
-          <p className="mt-0.5 text-[14px] font-semibold text-[#0F172A] tabular-nums">
+        <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
+          <p className="text-slate-500">{mode === "hourly" ? "Total 24 Jam Terakhir" : `Total Rentang (${data.days}h)`}</p>
+          <p className="mt-0.5 text-[14px] font-semibold text-slate-900 tabular-nums">
             {num(mode === "hourly" ? totalUnique : data.rangeUnique || totalUnique)}{" "}
-            <span className="text-[11.5px] font-normal text-[#64748B]">unik · {num(totalViews)} view</span>
+            <span className="text-[11.5px] font-normal text-slate-500">unik · {num(totalViews)} view</span>
           </p>
         </div>
-        <div className="rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-          <p className="text-[#64748B]">{mode === "hourly" ? "Rata-rata Per Jam" : "Rata-rata Harian"}</p>
-          <p className="mt-0.5 text-[14px] font-semibold text-[#0F172A] tabular-nums">
+        <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
+          <p className="text-slate-500">{mode === "hourly" ? "Rata-rata Per Jam" : "Rata-rata Harian"}</p>
+          <p className="mt-0.5 text-[14px] font-semibold text-slate-900 tabular-nums">
             {num(avgUnique)}{" "}
-            <span className="text-[11.5px] font-normal text-[#64748B]">
+            <span className="text-[11.5px] font-normal text-slate-500">
               {mode === "hourly" ? "pengunjung/jam" : "pengunjung/hari"}
             </span>
           </p>
         </div>
-        <div className="rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-          <p className="text-[#64748B]">{mode === "hourly" ? "Jam Paling Ramai" : "Puncak Tertinggi"}</p>
-          <p className="mt-0.5 text-[14px] font-semibold text-[#DC2626] tabular-nums">
+        <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
+          <p className="text-slate-500">{mode === "hourly" ? "Jam Paling Ramai" : "Puncak Tertinggi"}</p>
+          <p className="mt-0.5 text-[14px] font-semibold text-maroon-600 tabular-nums">
             {num(peakPoint.uniqueVisitors)}{" "}
-            <span className="text-[11.5px] font-normal text-[#64748B]">
+            <span className="text-[11.5px] font-normal text-slate-500">
               ({peakPoint.label}
               {mode === "hourly" ? " WIB" : ""})
             </span>

@@ -145,18 +145,18 @@ export function Packages({
               return (
                 <li
                   key={p.id}
-                  className="flex items-start justify-between gap-4 px-5 py-4.5 transition-colors hover:bg-[#F8F9FA] sm:px-6"
+                  className="flex items-start justify-between gap-4 px-5 py-4.5 transition-colors hover:bg-slate-50 sm:px-6"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-[14.5px] font-semibold tracking-[-0.01em] text-[#0F172A]">{p.title}</h3>
+                      <h3 className="text-[14.5px] font-semibold tracking-[-0.01em] text-slate-900">{p.title}</h3>
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                           p.status === "PUBLISHED"
                             ? "bg-emerald-50 text-emerald-700"
                             : p.status === "REVIEW"
                               ? "bg-amber-50 text-amber-800"
-                              : "bg-[#F4F5F7] text-[#64748B]"
+                              : "bg-slate-100 text-slate-500"
                         }`}
                       >
                         <span
@@ -165,29 +165,29 @@ export function Packages({
                               ? "bg-emerald-500"
                               : p.status === "REVIEW"
                                 ? "bg-amber-500"
-                                : "bg-[#94A3B8]"
+                                : "bg-slate-400"
                           }`}
                         />
                         {STATUS_LABEL[p.status]}
                       </span>
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                          p.isFree ? "bg-[#FEF2F2] text-[#DC2626]" : "bg-[#F4F5F7] text-[#334155]"
+                          p.isFree ? "bg-maroon-50 text-maroon-600" : "bg-slate-100 text-slate-700"
                         }`}
                       >
                         {p.isFree ? "Gratis" : "Premium"}
                       </span>
                     </div>
-                    <p className="mt-1.5 max-w-3xl text-[13px] leading-relaxed text-[#64748B]">{p.description}</p>
-                    <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[12px] text-[#475569] tabular-nums">
-                      <span className="rounded-lg bg-[#F4F5F7] px-2.5 py-1 font-medium text-[#0F172A]">
+                    <p className="mt-1.5 max-w-3xl text-[13px] leading-relaxed text-slate-500">{p.description}</p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[12px] text-slate-600 tabular-nums">
+                      <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-medium text-slate-900">
                         {info.total} soal
                       </span>
                       {info.composition && (
-                        <span className="rounded-lg bg-[#F4F5F7] px-2.5 py-1 text-[#475569]">{info.composition}</span>
+                        <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-slate-600">{info.composition}</span>
                       )}
-                      <span className="inline-flex items-center gap-1 rounded-lg bg-[#F4F5F7] px-2.5 py-1 text-[#475569]">
-                        <Clock3 aria-hidden className="size-3 text-[#64748B]" /> {p.durationMinutes} menit
+                      <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-slate-600">
+                        <Clock3 aria-hidden className="size-3 text-slate-500" /> {p.durationMinutes} menit
                       </span>
                     </div>
                     {info.problems.length > 0 && (
@@ -215,7 +215,7 @@ export function Packages({
                     {isAdmin && (
                       <IconButton
                         label={`Hapus ${p.title}`}
-                        className="hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                        className="hover:bg-maroon-50 hover:text-maroon-600"
                         onClick={() => setDeleting(p)}
                       >
                         <Trash2 />
@@ -258,7 +258,7 @@ export function Packages({
       )}
       {deleting && (
         <ConfirmDialog title="Hapus paket ini?" confirmLabel="Hapus paket" danger busy={busy} onConfirm={() => void onDelete()} onClose={() => setDeleting(null)}>
-          <strong className="text-[#0F172A]">{deleting.title}</strong> hilang dari daftar tryout peserta. Soalnya tetap ada di bank soal dan tidak masuk latihan publik.
+          <strong className="text-slate-900">{deleting.title}</strong> hilang dari daftar tryout peserta. Soalnya tetap ada di bank soal dan tidak masuk latihan publik.
           Paket bisa dipulihkan dari tombol Terhapus.
         </ConfirmDialog>
       )}
@@ -353,7 +353,7 @@ function PackageForm({
         {!pkg && (
           <div className="overflow-hidden rounded-2xl border border-black/[0.06]">
             <table className="w-full text-[13px] tabular-nums">
-              <thead className="border-b border-black/[0.06] bg-[#F8F9FA]">
+              <thead className="border-b border-black/[0.06] bg-slate-50">
                 <tr>
                   <th className={TH}>Kategori</th>
                   <th className={`${TH} !text-right`}>Dibutuhkan</th>
@@ -372,7 +372,7 @@ function PackageForm({
                 ))}
               </tbody>
             </table>
-            <p className="border-t border-black/[0.06] bg-[#F8F9FA] px-4 py-2.5 text-[12.5px] text-[#64748B]">
+            <p className="border-t border-black/[0.06] bg-slate-50 px-4 py-2.5 text-[12.5px] text-slate-500">
               {plan.reused === 0
                 ? `${plan.questionIds.length} soal, semuanya belum dipakai paket lain, dengan subtopik tersebar merata.`
                 : `${plan.questionIds.length} soal dengan subtopik tersebar merata. ${plan.reused} di antaranya terpaksa dipakai ulang karena soal yang belum dipakai tidak cukup.`}{" "}
@@ -463,8 +463,8 @@ function PackageOrderDialog({
       }
     >
       <div className="space-y-4">
-        <div className="rounded-2xl border border-black/[0.06] bg-[#F8FAFC] p-3.5">
-          <p className="text-[12px] font-semibold text-[#0F172A]">Rapikan Otomatis (Anti-Duplikat &amp; Tolak Soal Latihan)</p>
+        <div className="rounded-2xl border border-black/[0.06] bg-slate-50 p-3.5">
+          <p className="text-[12px] font-semibold text-slate-900">Rapikan Otomatis (Anti-Duplikat &amp; Tolak Soal Latihan)</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {SORT_PRESETS.map((preset) => (
               <button
@@ -474,8 +474,8 @@ function PackageOrderDialog({
                 title={preset.desc}
                 className={`rounded-xl border px-3 py-1.5 text-[12px] font-medium transition-colors ${
                   mode === preset.value
-                    ? "border-[#0F172A] bg-[#0F172A] text-white"
-                    : "border-black/[0.08] bg-white text-[#334155] hover:bg-[#F1F5F9]"
+                    ? "border-maroon-600 bg-maroon-600 text-white"
+                    : "border-black/[0.08] bg-white text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 {preset.label}
@@ -487,23 +487,23 @@ function PackageOrderDialog({
         <div className="max-h-[380px] overflow-y-auto rounded-2xl border border-black/[0.06]">
           <ul className="divide-y divide-black/[0.05] text-[12.5px]">
             {items.map(({ id, q }, idx) => (
-              <li key={id} className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-[#F8FAFC]">
-                <span className="w-7 shrink-0 text-right font-mono text-[11px] font-semibold text-[#64748B] tabular-nums">
+              <li key={id} className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-slate-50">
+                <span className="w-7 shrink-0 text-right font-mono text-[11px] font-semibold text-slate-500 tabular-nums">
                   {idx + 1}.
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-white">
                       {q?.category ?? "?"}
                     </span>
-                    <span className="rounded bg-[#F4F5F7] px-1.5 py-0.5 text-[10.5px] font-medium text-[#475569]">
+                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10.5px] font-medium text-slate-600">
                       {q?.subTopic ?? "Tidak ditemukan"}
                     </span>
                     {q?.difficulty && (
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                           q.difficulty === "HOTS"
-                            ? "bg-[#FEF2F2] text-[#DC2626]"
+                            ? "bg-maroon-50 text-maroon-600"
                             : q.difficulty === "MEDIUM"
                               ? "bg-amber-50 text-amber-800"
                               : "bg-emerald-50 text-emerald-700"
@@ -513,12 +513,12 @@ function PackageOrderDialog({
                       </span>
                     )}
                     {q?.practice && (
-                      <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="rounded bg-maroon-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
                         LATIHAN (HARUS DIBUANG)
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 truncate text-[12px] text-[#475569]">{q?.stem ?? id}</p>
+                  <p className="mt-0.5 truncate text-[12px] text-slate-600">{q?.stem ?? id}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-0.5">
                   <button
@@ -526,7 +526,7 @@ function PackageOrderDialog({
                     disabled={idx === 0}
                     onClick={() => move(idx, -1)}
                     aria-label="Naikkan"
-                    className="rounded-lg p-1 text-[#64748B] hover:bg-black/[0.05] hover:text-[#0F172A] disabled:opacity-30"
+                    className="rounded-lg p-1 text-slate-500 hover:bg-black/[0.05] hover:text-slate-900 disabled:opacity-30"
                   >
                     <ArrowUp className="size-3.5" />
                   </button>
@@ -535,7 +535,7 @@ function PackageOrderDialog({
                     disabled={idx === items.length - 1}
                     onClick={() => move(idx, 1)}
                     aria-label="Turunkan"
-                    className="rounded-lg p-1 text-[#64748B] hover:bg-black/[0.05] hover:text-[#0F172A] disabled:opacity-30"
+                    className="rounded-lg p-1 text-slate-500 hover:bg-black/[0.05] hover:text-slate-900 disabled:opacity-30"
                   >
                     <ArrowDown className="size-3.5" />
                   </button>
@@ -543,7 +543,7 @@ function PackageOrderDialog({
                     type="button"
                     onClick={() => removeAt(idx)}
                     aria-label="Keluarkan dari paket"
-                    className="rounded-lg p-1 text-[#94A3B8] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+                    className="rounded-lg p-1 text-slate-400 hover:bg-maroon-50 hover:text-maroon-600"
                   >
                     <X className="size-3.5" />
                   </button>

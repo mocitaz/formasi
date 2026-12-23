@@ -1,7 +1,7 @@
 import type { ContentStatus, Difficulty, JalurKebutuhan, QuestionCategory } from "@/lib/tryout/taxonomy";
 import type { ManagedUser, SandboxOrder } from "@/lib/tryout/runtime";
 
-export type Tone = "neutral" | "green" | "amber" | "red" | "blue";
+export type Tone = "neutral" | "green" | "amber" | "red" | "maroon";
 
 export const CATEGORIES: QuestionCategory[] = ["TWK", "TIU", "TKP", "SKB"];
 

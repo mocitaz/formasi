@@ -289,14 +289,14 @@ export function CatExamRoom({
 
     return (
       <div
-        className="flex min-h-dvh select-none flex-col bg-[#F3F5F9] text-[#0F172A] print:hidden"
+        className="flex min-h-dvh select-none flex-col bg-[#F3F5F9] text-slate-900 print:hidden"
         style={{ WebkitTouchCallout: "none" }}
       >
         {copyBlockedNotice && (
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#0F172A] px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
+            className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-[12.5px] font-medium text-white shadow-lg ring-1 ring-white/15 lg:bottom-6"
           >
             Menyalin soal &amp; klik kanan dinonaktifkan selama ujian berlangsung.
           </div>
@@ -315,11 +315,11 @@ export function CatExamRoom({
                 <circle cx="15" cy="9" r="1.7" fill="#0F172A" />
                 <circle cx="3" cy="15" r="1.7" fill="#0F172A" />
                 <circle cx="9" cy="15" r="1.7" fill="#0F172A" />
-                <circle cx="15" cy="15" r="1.7" fill="#DC2626" />
+                <circle cx="15" cy="15" r="1.7" fill="#a6333c" />
               </svg>
               <span
                 className={`shrink-0 font-mono text-[11px] font-bold uppercase tracking-[0.1em] ${
-                  mode === "EXAM" ? "text-[#DC2626]" : "text-emerald-600"
+                  mode === "EXAM" ? "text-maroon-600" : "text-emerald-600"
                 }`}
               >
                 {mode === "EXAM" ? "Simulasi CAT" : "Mode Belajar"}
@@ -332,7 +332,7 @@ export function CatExamRoom({
 
             {/* Kanan: Hanya Ukuran Teks & Layar Penuh di Desktop (Timer & Selesai pindah ke Sidebar Navigasi) */}
             <div className="flex shrink-0 items-center gap-2">
-              <div className="hidden items-center rounded-lg border border-slate-200/80 bg-[#F8FAFC] p-0.5 sm:inline-flex">
+              <div className="hidden items-center rounded-lg border border-slate-200/80 bg-slate-50 p-0.5 sm:inline-flex">
                 {(["sm", "md", "lg"] as const).map((sz) => (
                   <button
                     key={sz}
@@ -361,10 +361,10 @@ export function CatExamRoom({
               <div
                 className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-[12.5px] font-bold tabular-nums lg:hidden ${
                   isTimeCritical
-                    ? "border-red-200 bg-red-50 text-[#DC2626]"
+                    ? "border-maroon-200 bg-maroon-50 text-maroon-600"
                     : isTimeWarning
                       ? "border-amber-200 bg-amber-50 text-amber-800"
-                      : "border-slate-200/90 bg-[#F8FAFC] text-ink"
+                      : "border-slate-200/90 bg-slate-50 text-ink"
                 }`}
               >
                 <Clock aria-hidden className="size-3.5" />
@@ -373,7 +373,7 @@ export function CatExamRoom({
               <button
                 type="button"
                 onClick={() => setConfirmSubmit(true)}
-                className="inline-flex h-8 items-center rounded-lg bg-[#0F172A] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#1E293B] lg:hidden"
+                className="inline-flex h-8 items-center rounded-lg bg-maroon-600 px-3 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700 lg:hidden"
               >
                 Selesai
               </button>
@@ -382,7 +382,7 @@ export function CatExamRoom({
           {/* Progress Bar Tipis di Bawah Topbar */}
           <div className="h-[2.5px] w-full bg-slate-100">
             <div
-              className="h-full bg-[#DC2626] transition-all duration-300"
+              className="h-full bg-maroon-600 transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -408,12 +408,12 @@ export function CatExamRoom({
           {submitting && <p role="status" className="text-sm text-slate-700">Mengirim jawaban. Tunggu konfirmasi server sebelum menutup halaman.</p>}
           {/* Error Submit Banner + Retry */}
           {submitError && (
-            <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-[13px] text-[#B91C1C]">
+            <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-maroon-200 bg-maroon-50 px-4 py-2.5 text-[13px] text-maroon-700">
               <span>{submitError}</span>
               <button
                 type="button"
                 onClick={() => void handleSubmit()}
-                className="rounded-lg bg-[#DC2626] px-3 py-1 text-[12px] font-semibold text-white hover:bg-[#B91C1C]"
+                className="rounded-lg bg-maroon-600 px-3 py-1 text-[12px] font-semibold text-white hover:bg-maroon-700"
               >
                 Coba Kirim Lagi
               </button>
@@ -460,7 +460,7 @@ export function CatExamRoom({
                     <span className="font-normal text-slate-400"> / {questions.length}</span>
                   </span>
                   <span aria-hidden className="text-slate-300">·</span>
-                  <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#DC2626]">
+                  <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.08em] text-maroon-600">
                     {currentQ.category}
                   </span>
                   <span aria-hidden className="text-slate-300">·</span>
@@ -525,7 +525,7 @@ export function CatExamRoom({
                           <div
                             className={`flex h-full flex-col rounded-2xl border p-2.5 transition-all ${
                               picked
-                                ? "border-[#DC2626] bg-red-50/55 ring-2 ring-[#DC2626]/20"
+                                ? "border-maroon-600 bg-maroon-50/55 ring-2 ring-maroon-600/20"
                                 : "border-slate-200/85 bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
                             }`}
                           >
@@ -533,7 +533,7 @@ export function CatExamRoom({
                               <span
                                 className={`inline-flex size-6 items-center justify-center rounded-lg text-[12px] font-bold transition-colors ${
                                   picked
-                                    ? "bg-[#DC2626] text-white"
+                                    ? "bg-maroon-600 text-white"
                                     : "bg-[#F3F5F9] text-ink group-hover:bg-slate-200/80"
                                 }`}
                               >
@@ -580,7 +580,7 @@ export function CatExamRoom({
                         <div
                           className={`flex items-center rounded-xl border transition-all ${
                             picked
-                              ? "border-[#DC2626] bg-red-50/55 ring-1 ring-[#DC2626]/20"
+                              ? "border-maroon-600 bg-maroon-50/55 ring-1 ring-maroon-600/20"
                               : "border-slate-200/85 bg-white hover:border-slate-300 hover:bg-[#FAFAFB]"
                           }`}
                         >
@@ -598,7 +598,7 @@ export function CatExamRoom({
                             <span
                               className={`mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-[12.5px] font-bold transition-colors ${
                                 picked
-                                  ? "bg-[#DC2626] text-white"
+                                  ? "bg-maroon-600 text-white"
                                   : "bg-[#F3F5F9] text-ink group-hover:bg-slate-200/80"
                               }`}
                             >
@@ -689,7 +689,7 @@ export function CatExamRoom({
                   <button
                     type="button"
                     onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0F172A] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
                   >
                     <span>Selanjutnya</span>
                     <ChevronRight aria-hidden className="size-4" />
@@ -698,7 +698,7 @@ export function CatExamRoom({
                   <button
                     type="button"
                     onClick={() => setConfirmSubmit(true)}
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#DC2626] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
                   >
                     <span>Selesai &amp; Kumpulkan</span>
                   </button>
@@ -739,16 +739,16 @@ export function CatExamRoom({
           <button
             type="button"
             onClick={() => setMobileNavOpen(true)}
-            className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-3 text-[12.5px] font-semibold text-white shadow-sm"
+            className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 text-[12.5px] font-semibold text-white shadow-sm"
           >
-            <LayoutGrid aria-hidden className="size-3.5 text-red-400" />
+            <LayoutGrid aria-hidden className="size-3.5 text-maroon-400" />
             <span className="truncate">Nomor ({answeredCount}/{questions.length})</span>
           </button>
           {currentIdx < questions.length - 1 ? (
             <button
               type="button"
               onClick={() => setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))}
-              className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-maroon-600 px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
             >
               <span>Lanjut</span>
               <ChevronRight aria-hidden className="size-4" />
@@ -757,7 +757,7 @@ export function CatExamRoom({
             <button
               type="button"
               onClick={() => setConfirmSubmit(true)}
-              className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-[#DC2626] px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+              className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-maroon-600 px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
             >
               <span>Selesai</span>
             </button>
@@ -806,7 +806,7 @@ export function CatExamRoom({
                           : isAns
                             ? "bg-emerald-500 text-white"
                             : "bg-[#F5F5F7] text-ink"
-                      } ${isCur ? "ring-2 ring-[#DC2626] ring-offset-2" : ""}`}
+                      } ${isCur ? "ring-2 ring-maroon-600 ring-offset-2" : ""}`}
                     >
                       {idx + 1}
                     </button>
@@ -848,7 +848,7 @@ export function CatExamRoom({
                 <button
                   type="button"
                   onClick={() => setConfirmLeave(false)}
-                  className="inline-flex h-10 items-center rounded-full bg-[#0F172A] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1E293B]"
+                  className="inline-flex h-10 items-center rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
                 >
                   Tetap di Ruang Ujian
                 </button>
@@ -879,7 +879,7 @@ export function CatExamRoom({
                   type="button"
                   disabled={submitting || backup.conflicts.length > 0}
                   onClick={() => void handleSubmit()}
-                  className="h-10 rounded-xl bg-[#DC2626] px-5 text-[13px] font-semibold text-white hover:bg-[#B91C1C] disabled:opacity-50"
+                  className="h-10 rounded-xl bg-maroon-600 px-5 text-[13px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-50"
                 >
                   {submitting ? "Menghitung Skor…" : "Ya, Kumpulkan"}
                 </button>
