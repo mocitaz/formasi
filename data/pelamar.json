@@ -1,122 +1,122 @@
 {
-  "updatedAt": "2026-12-23T17:00:00+07:00",
-  "updatedLabel": "23 Desember 2026 pukul 17.00 WIB",
+  "updatedAt": "2026-12-24T13:15:00+07:00",
+  "updatedLabel": "24 Desember 2026 pukul 13.15 WIB",
   "source": "Statistik resmi BKN (@BKNgoidofficial)",
   "instansi": [
     {
       "nama": "Kementerian Kehutanan",
-      "pelamar": 556099,
-      "submit": 476599
+      "pelamar": 565489,
+      "submit": 485746
     },
     {
       "nama": "Kementerian Imigrasi dan Pemasyarakatan",
-      "pelamar": 457968,
-      "submit": 395703
+      "pelamar": 463989,
+      "submit": 402191
     },
     {
       "nama": "Badan Pusat Statistik",
-      "pelamar": 324543,
-      "submit": 297210
+      "pelamar": 327969,
+      "submit": 301268
     },
     {
       "nama": "Kementerian Hukum",
-      "pelamar": 318644,
-      "submit": 281805
+      "pelamar": 322722,
+      "submit": 286242
     },
     {
       "nama": "Kementerian Hak Asasi Manusia",
-      "pelamar": 227103,
-      "submit": 194924
+      "pelamar": 230740,
+      "submit": 198641
     },
     {
       "nama": "Kementerian Pertanian",
-      "pelamar": 212885,
-      "submit": 189018
+      "pelamar": 215719,
+      "submit": 191936
     },
     {
       "nama": "Kementerian Pendidikan Dasar dan Menengah",
-      "pelamar": 163852,
-      "submit": 135226
+      "pelamar": 165846,
+      "submit": 137333
     },
     {
       "nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
-      "pelamar": 162436,
-      "submit": 147406
+      "pelamar": 164494,
+      "submit": 149709
     },
     {
       "nama": "Badan Pengawasan Keuangan dan Pembangunan",
-      "pelamar": 145409,
-      "submit": 128333
+      "pelamar": 147180,
+      "submit": 130349
     },
     {
       "nama": "Badan Gizi Nasional",
-      "pelamar": 144614,
-      "submit": 123013
+      "pelamar": 146470,
+      "submit": 125277
     },
     {
       "nama": "Mahkamah Agung RI",
-      "pelamar": 115520,
-      "submit": 93076
+      "pelamar": 116385,
+      "submit": 94542
     },
     {
       "nama": "Kementerian Kelautan dan Perikanan",
-      "pelamar": 106917,
-      "submit": 96116
+      "pelamar": 108118,
+      "submit": 97506
     },
     {
       "nama": "Kementerian Koperasi",
-      "pelamar": 106594,
-      "submit": 93060
+      "pelamar": 107892,
+      "submit": 94577
     },
     {
       "nama": "Kementerian Kesehatan",
-      "pelamar": 83353,
-      "submit": 72590
+      "pelamar": 84325,
+      "submit": 73636
     },
     {
       "nama": "Kementerian Keuangan",
-      "pelamar": 82079,
-      "submit": 71794
+      "pelamar": 83158,
+      "submit": 72941
     },
     {
       "nama": "Badan Pemeriksa Keuangan",
-      "pelamar": 80918,
-      "submit": 67207
+      "pelamar": 81706,
+      "submit": 68192
     },
     {
       "nama": "Kementerian Agama",
-      "pelamar": 55097,
-      "submit": 51655
+      "pelamar": 55503,
+      "submit": 52142
     },
     {
       "nama": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
-      "pelamar": 42556,
-      "submit": 37547
+      "pelamar": 42926,
+      "submit": 37973
     },
     {
       "nama": "Badan Siber dan Sandi Negara",
-      "pelamar": 27210,
-      "submit": 12950
+      "pelamar": 27446,
+      "submit": 13201
     },
     {
       "nama": "Kepolisian Negara",
-      "pelamar": 25254,
-      "submit": 19287
+      "pelamar": 25455,
+      "submit": 19635
     },
     {
       "nama": "Kejaksaan Republik Indonesia",
-      "pelamar": 15733,
-      "submit": 13619
+      "pelamar": 15845,
+      "submit": 13790
     },
     {
       "nama": "Kementerian Luar Negeri",
-      "pelamar": 14025,
-      "submit": 11806
+      "pelamar": 14145,
+      "submit": 11958
     },
     {
       "nama": "Badan Intelijen Negara",
-      "pelamar": 9922,
-      "submit": 5431
+      "pelamar": 10066,
+      "submit": 5563
     }
   ]
 }
