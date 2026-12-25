@@ -159,6 +159,37 @@
   animation: pulse 1.5s ease-in-out infinite;
 }
 
+/* Efek memuat panel admin: kilau yang bergerak, muncul sesaat setelah jeda supaya tidak berkedip */
+.admin-shimmer {
+  --shimmer: #eef1f5;
+  --shine: #f9fafb;
+  background: linear-gradient(100deg, var(--shimmer) 35%, var(--shine) 50%, var(--shimmer) 65%) 0 0 / 220% 100%;
+  animation: admin-shimmer 1.5s linear infinite;
+}
+.admin-shimmer.on-maroon {
+  --shimmer: rgb(255 255 255 / 0.14);
+  --shine: rgb(255 255 255 / 0.3);
+}
+.admin-loading {
+  animation: admin-fade 220ms ease-out 90ms both;
+}
+.admin-content > * {
+  animation: admin-fade 260ms ease-out both;
+}
+.admin-content [aria-busy="true"] {
+  opacity: 0.6;
+}
+.admin-content [aria-busy] {
+  transition: opacity 200ms ease;
+}
+@keyframes admin-shimmer {
+  from { background-position: 160% 0; }
+  to { background-position: -60% 0; }
+}
+@keyframes admin-fade {
+  from { opacity: 0; }
+}
+
 @keyframes pulse {
   50% {
     opacity: 0.55;

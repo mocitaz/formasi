@@ -8,6 +8,8 @@ import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
 import { STATUS_LABEL } from "./labels";
 import { QuestionPreview } from "./QuestionPreview";
 import { Button, callApi, Dialog, Empty, type Notify } from "./ui";
+import { RowsLoading } from "./Loading";
+import { withoutTables } from "@/lib/tryout/table";
 
 function useRevisions<T>(query: string) {
   const [rows, setRows] = useState<(ContentRevision & { snapshot: T })[] | null>(null);
@@ -26,7 +28,7 @@ function useRevisions<T>(query: string) {
   return { rows, setRows, error };
 }
 
-const Loading = ({ error }: { error: string | null }) => <Empty title={error ? "Riwayat tidak bisa dimuat" : "Memuat riwayat…"}>{error}</Empty>;
+const Loading = ({ error }: { error: string | null }) => error ? <Empty title="Riwayat tidak bisa dimuat">{error}</Empty> : <RowsLoading />;
 
 /** Versi lama dimuat ke formulir, belum tersimpan. Jadi pengembalian lewat pemeriksaan dan persetujuan yang sama. */
 export function QuestionHistory({ id, onUse, onClose }: { id: string; onUse: (q: BankQuestion) => void; onClose: () => void }) {
@@ -127,7 +129,7 @@ export function Trash({ kind, onClose, onRestored, notify }: { kind: "QUESTION" 
           {rows.map((r) => (
             <li key={r.id} className="flex items-center justify-between gap-4 py-3 first:pt-0">
               <div className="min-w-0">
-                <p className="line-clamp-2 text-[13.5px] text-ink">{"title" in r.snapshot ? r.snapshot.title : r.snapshot.stem}</p>
+                <p className="line-clamp-2 text-[13.5px] text-ink">{"title" in r.snapshot ? r.snapshot.title : withoutTables(r.snapshot.stem)}</p>
                 <p className="mt-0.5 text-[12px] text-muted">
                   Dihapus {r.actor}, {tanggalJam(r.createdAt)}
                   {r.packageIds.length > 0 && `. Kembali ke ${r.packageIds.length} paket asalnya`}

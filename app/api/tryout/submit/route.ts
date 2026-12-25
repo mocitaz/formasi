@@ -15,6 +15,7 @@ const SubmitSchema = z.object({
   instansiNama: z.string().max(180).nullable().optional(),
   jalurKebutuhan: jalurSchema.default("UMUM"),
   answers: answersSchema,
+  tabSwitches: z.number().int().min(0).max(10_000).optional(),
 });
 
 export async function POST(req: Request) {
@@ -44,6 +45,7 @@ export async function POST(req: Request) {
       instansiNama: parsed.data.instansiNama !== undefined ? parsed.data.instansiNama : user.targetInstansiNama,
       jalurKebutuhan: parsed.data.jalurKebutuhan,
       answers: parsed.data.answers,
+      tabSwitches: parsed.data.tabSwitches,
     });
     return NextResponse.json(result, { status: result.replayed ? 200 : 201 });
   } catch (e) {

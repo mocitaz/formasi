@@ -7,12 +7,14 @@ import {
   verifyXenditCallbackToken,
 } from "@/lib/payment/adapter";
 import { findOrderByCode } from "@/lib/tryout/orders";
+import { recordOrderEvent } from "@/lib/tryout/order-events";
 import { applyGatewayStatus, PaymentMismatch } from "@/lib/payment/reconcile";
 import type { PaymentProviderName } from "@/lib/payment/adapter";
 
 async function confirm(code: string, provider: PaymentProviderName, status: "PAID" | "EXPIRED" | "CANCELLED", amount: number | null, referenceId = code) {
   const order = await findOrderByCode(code);
   if (!order) return NextResponse.json({ ok: true, ignored: "order_not_found" });
+  await recordOrderEvent(order.orderCode, "WEBHOOK", `${provider} mengirim status ${status}${amount === null ? "" : `, Rp${amount}`}`, provider);
   try {
     await applyGatewayStatus(order, { provider, referenceId, status, amount }, "webhook:" + provider);
     return NextResponse.json({ ok: true });

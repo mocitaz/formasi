@@ -1,8 +1,9 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { staffRoute } from "@/lib/auth/admin-api";
+import { confirmAction } from "@/lib/auth/confirm";
 import { getManagedUser, userPage, setPgUserTier } from "@/lib/auth/admin-users";
 import { hashPassword } from "@/lib/auth/session";
 import { ensureUserStatusColumn, getDb, isDbConfigured, schema, type DbOrTx } from "@/lib/db";
@@ -32,6 +33,7 @@ function newTempPassword(): string {
 }
 
 const SELF = "Peran dan status akun sendiri tidak bisa diubah. Minta admin lain melakukannya.";
+const HAS_HISTORY = "Akun ini punya riwayat ujian atau pembayaran, jadi tidak bisa dihapus. Pakai Nonaktifkan.";
 const LAST_ADMIN = "Ini admin aktif terakhir. Jadikan orang lain admin dulu supaya panel tetap bisa dikelola.";
 
 /** Admin aktif selain `id`. Barisnya dikunci supaya dua admin tidak bisa saling menurunkan pada saat bersamaan. */
@@ -232,6 +234,7 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
 
 export const DELETE = staffRoute("ADMIN", async ({ req, user: me }) => {
   const id = new URL(req.url).searchParams.get("id");
+  const body = await req.json().catch(() => null);
   if (!id) return NextResponse.json({ error: "Parameter id wajib diisi." }, { status: 400 });
   if (id === me.id) {
     return NextResponse.json({ error: "Tidak dapat menghapus akun admin yang sedang digunakan." }, { status: 400 });
@@ -242,22 +245,34 @@ export const DELETE = staffRoute("ADMIN", async ({ req, user: me }) => {
     const rows = await db.select({ id: schema.users.id, email: schema.users.email, name: schema.users.name }).from(schema.users).where(eq(schema.users.id, id)).limit(1);
     const target = rows[0];
     if (!target) return NextResponse.json({ error: "User tidak ditemukan." }, { status: 404 });
+    const [attempt] = await db.select({ id: schema.appAttempts.id }).from(schema.appAttempts).where(eq(schema.appAttempts.userEmail, target.email)).limit(1);
+    const [order] = await db.select({ id: schema.appOrders.id }).from(schema.appOrders)
+      .where(and(eq(schema.appOrders.userEmail, target.email), eq(schema.appOrders.status, "PAID"))).limit(1);
+    if (attempt || order) return NextResponse.json({ error: HAS_HISTORY }, { status: 409 });
+    const confirmed = await confirmAction(me, body);
+    if (confirmed instanceof NextResponse) return confirmed;
     const ok = await db.transaction(async (tx) => {
       if (!(await otherAdminExists(tx, id))) return false;
       await tx.delete(schema.users).where(eq(schema.users.id, id));
       return true;
     });
     if (!ok) return NextResponse.json({ error: LAST_ADMIN }, { status: 400 });
-    await appendAuditLog(me.email, "DELETE_USER", target.email, `User ${target.name} dihapus`);
+    await appendAuditLog(me.email, "DELETE_USER", target.email, `User ${target.name} dihapus · alasan: ${confirmed.reason}`);
     return NextResponse.json({ deleted: true });
   }
 
   const runtime = await readRuntimeStore();
   const target = runtime.users.find((u) => u.id === id);
   if (!target) return NextResponse.json({ error: "User tidak ditemukan." }, { status: 404 });
+  const email = target.email.toLowerCase();
+  if (runtime.attempts.some((a) => a.userEmail.toLowerCase() === email) || runtime.orders.some((o) => o.userEmail.toLowerCase() === email && o.status === "PAID")) {
+    return NextResponse.json({ error: HAS_HISTORY }, { status: 409 });
+  }
+  const confirmed = await confirmAction(me, body);
+  if (confirmed instanceof NextResponse) return confirmed;
   runtime.users = runtime.users.filter((u) => u.id !== id);
   runtime.localSessions = runtime.localSessions.filter((s) => s.userId !== id);
   await writeRuntimeStore(runtime);
-  await appendAuditLog(me.email, "DELETE_USER", target.email, `User ${target.name} dihapus`);
+  await appendAuditLog(me.email, "DELETE_USER", target.email, `User ${target.name} dihapus · alasan: ${confirmed.reason}`);
   return NextResponse.json({ deleted: true });
 });

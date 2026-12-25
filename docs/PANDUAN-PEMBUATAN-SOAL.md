@@ -201,6 +201,14 @@ Cocok untuk **figural** yang gambar pertanyaan terpisah dari 5 gambar pilihan Aâ
   - Akar: `$\sqrt{144}$`
   - Pangkat: `$x^2 + 3x - 10 = 0$`
   - Persen / perbandingan: `$25\%$` atau `$P > Q$`
+- **Tabel:** tulis tiap baris di antara tanda `|`, dengan baris `| --- | --- |` di bawah kepala tabel. Kolom angka otomatis rata kanan. Judulnya ditulis `Tabel: ...` tepat di atas tabel. Di editor admin tersedia tombol **Tabel**. Jangan pakai gambar untuk tabel.
+
+  ```
+  Tabel: Pemohon per layanan
+  | Layanan | Pemohon | Waktu |
+  | --- | --- | --- |
+  | KTP | 40 orang | 15 menit |
+  ```
 - **Rumus blok (tengah/terpisah):** bungkus dengan `$$...$$`.
 - **Catatan JSON:** Jika menulis langsung di JSON, backslash `\` harus ditulis ganda `\\` (contoh: `"$\\frac{2}{5}$"`). Di Google Sheets cukup tulis satu backslash (`$\frac{2}{5}$`).
 
@@ -304,5 +312,7 @@ Perintah berikut memeriksa file repository. Revisi editor di database produksi b
 Untuk menambah paket penuh SKD atau SKB, daftarkan modul soal baru di `lib/tryout/bank-modules.ts` jika perlu. Tambahkan entri di akhir `scripts/package-plan.json`. Setiap baris dalam `questionIds` berisi ID yang dipisahkan spasi sesuai urutan kurasi. Gunakan ID soal terbit yang belum terpakai di paket lain. Jalankan dry-run, periksa hasilnya, lalu gunakan `--write` dan jalankan validasi serta `pnpm test`. Tinjau perubahan pada rencana dan `data/bank-soal/packages.json` bersama-sama.
 
 Generator menolak perubahan metadata, penghapusan dan pengurutan ulang paket lama, termasuk urutan ID soal. Tes regresi memeriksa checksum 32 paket awal. Perubahan disengaja pada paket lama memerlukan peninjauan tersendiri atas dampaknya terhadap sesi dan riwayat peserta.
+
+Saat isi paket lama diganti, catat susunan lamanya di `data/soal-pensiun.json`. Soalnya tetap di bank untuk riwayat peserta, tidak dibuka sebagai latihan publik, dan susunan lama yang tersimpan di database tidak menimpa isi baru. SKD #09 dan #10 diganti dengan cara ini pada 25 Desember 2026.
 
 Opsi identik dengan skor sama serta pertanyaan dan opsi identik dalam paket yang sama menghasilkan peringatan editorial. Opsi identik dengan skor berbeda menggagalkan validasi. Pengulangan teks pertanyaan di seluruh bank hanya dihitung sebagai informasi karena opsi bisa berbeda. CI dan pemeriksaan pra-deploy menjalankan validasi ketat. Tes regresi juga mensyaratkan nol peringatan editorial.

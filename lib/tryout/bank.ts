@@ -1,9 +1,11 @@
+import { effectiveProduct } from "./promo";
 import { BANK_MODULE_FILES } from "./bank-modules";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { eq, sql } from "drizzle-orm";
 import starterJson from "@/data/bank-soal-skd-starter.json";
 import skbStarterJson from "@/data/bank-soal-skb-starter.json";
+import retiredJson from "@/data/soal-pensiun.json";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema, type DbOrTx } from "@/lib/db";
 import { insertRevisions, type NewRevision } from "./revisions";
 import type { BankQuestion, TryoutPackage } from "./taxonomy";
@@ -18,6 +20,12 @@ export type AdminProduct = {
   durationDays: number;
   tier: "ECERAN" | "SKD_INTENSIF" | "ALL_ACCESS";
   isActive: boolean;
+  promoPriceIdr?: number;
+  promoStartsAt?: string | null;
+  promoEndsAt?: string | null;
+  /** Hanya ada di hasil baca saat promo berlaku (lihat ./promo). */
+  basePriceIdr?: number;
+  baseStrikePriceIdr?: number;
 };
 
 export type PaymentMethodConfig = {
@@ -43,6 +51,19 @@ export type PersistedBankStore = Partial<LocalBankStore> & {
 
 const STORE_FILE = path.join(process.cwd(), ".data", "tryout-bank.json");
 const BANK_DIR = path.join(process.cwd(), "data", "bank-soal");
+
+/**
+ * Soal lama paket bawaan yang isinya sudah diganti. Tetap ada di bank untuk sesi dan riwayat peserta, tetapi tidak
+ * pernah menjadi latihan publik karena salinannya masih dipakai paket lain.
+ */
+const retired = new Map(Object.entries(retiredJson as Record<string, string[]>).map(([id, ids]) => [id, new Set(ids)]));
+const retiredIds = [...retired.values()].flatMap((ids) => [...ids]);
+
+/** Suntingan admin yang tersimpan sebelum isi paket diganti masih membawa susunan lama. */
+function isRetiredArrangement(p: TryoutPackage): boolean {
+  const old = retired.get(p.id);
+  return Boolean(old) && p.questionIds.filter((id) => old!.has(id)).length * 2 > p.questionIds.length;
+}
 
 let cachedModularDefault: LocalBankStore | null = null;
 let cachedDefaultQuestionStable: Map<string, string> | null = null;
@@ -158,13 +179,14 @@ export function mergeWithModularDefault(def: LocalBankStore, parsed: PersistedBa
     ...def.packages.map((dp) => {
       const ep = existingP.find((x) => x.id === dp.id);
       if (!ep) return dp;
-      const keepsCuration = ep.questionIds.length >= dp.questionIds.filter((id) => !deletedQ.has(id)).length;
+      const keepsCuration = !isRetiredArrangement(ep) && ep.questionIds.length >= dp.questionIds.filter((id) => !deletedQ.has(id)).length;
       return {
         ...dp,
         title: keepsCuration ? ep.title : dp.title,
         description: keepsCuration ? ep.description : dp.description,
         isFree: ep.isFree,
         status: ep.status,
+        publishAt: ep.publishAt,
         durationMinutes: keepsCuration ? ep.durationMinutes : dp.durationMinutes,
         questionIds: keepsCuration ? ep.questionIds : dp.questionIds,
       };
@@ -181,14 +203,14 @@ export function mergeWithModularDefault(def: LocalBankStore, parsed: PersistedBa
     paymentMethods: parsed.paymentMethods ?? def.paymentMethods,
     // Paket bawaan yang terhapus sebelum penguncian ini ada ikut dikunci
     lockedQuestionIds: [
-      ...new Set([...(parsed.lockedQuestionIds ?? []), ...def.packages.filter((p) => deletedP.has(p.id)).flatMap((p) => p.questionIds)]),
+      ...new Set([...(parsed.lockedQuestionIds ?? []), ...retiredIds, ...def.packages.filter((p) => deletedP.has(p.id)).flatMap((p) => p.questionIds)]),
     ],
   };
 }
 
 /** Soal bawaan yang tidak dipakai paket bawaan mana pun memang disiapkan untuk latihan publik. */
 function markPractice(questions: BankQuestion[], packages: TryoutPackage[]): BankQuestion[] {
-  const packaged = new Set(packages.flatMap((p) => p.questionIds));
+  const packaged = new Set([...packages.flatMap((p) => p.questionIds), ...retiredIds]);
   return questions.map((q) => (q.category !== "SKB" && q.status === "PUBLISHED" && !packaged.has(q.id) ? { ...q, practice: true } : q));
 }
 
@@ -269,6 +291,12 @@ export class BankUnavailableError extends Error {
  * karena harga dan status produknya bisa berbeda dari yang diatur admin.
  */
 export async function readBankStore(opts: { required?: boolean } = {}): Promise<LocalBankStore> {
+  const store = await loadBankStore(opts);
+  // Harga promo diterapkan saat dibaca; yang tersimpan tetap harga dasar (mutateBank membaca data mentah)
+  return { ...store, products: store.products.map((p) => effectiveProduct(p)) };
+}
+
+async function loadBankStore(opts: { required?: boolean }): Promise<LocalBankStore> {
   const def = await defaultStore();
   if (!isDbConfigured()) return loadFile(def);
   if (pgBankCache && pgBankCache.expiresAt > Date.now()) return pgBankCache.store;

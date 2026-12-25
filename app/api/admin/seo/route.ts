@@ -37,6 +37,7 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
     days: Number.isFinite(days) ? days : 14,
     origin: resolveOrigin(req),
     forceRefresh,
+    quick: sp.get("quick") === "1",
   });
   return NextResponse.json(data);
 });

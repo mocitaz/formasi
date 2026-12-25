@@ -1,6 +1,6 @@
 import { Bookmark, BookmarkCheck, HelpCircle } from "lucide-react";
 import { QuestionContent } from "@/components/QuestionContent";
-import { saveMistakesToLocal } from "./mistakes";
+import { markMistake, saveMistakesToLocal } from "./mistakes";
 import type { ExamResult } from "./types";
 
 export type ReviewFilter = "ALL" | "WRONG" | "TWK" | "TIU" | "TKP";
@@ -91,6 +91,7 @@ export function ExamReview({
                       [{ question: q, lastSelected: userAns?.selected ?? null, savedAt: new Date().toISOString() }],
                       storageScope,
                     );
+                    markMistake(q.id, false);
                     setBookmarked((s) => new Set(s).add(q.id));
                   }}
                   className={`inline-flex h-8 items-center gap-1 rounded-full border px-3 text-[11.5px] font-semibold transition-colors ${

@@ -17,6 +17,9 @@ export function describePackage(pkg: TryoutPackage, byId: Map<string, PackageQue
   }
   if (unpublished) problems.push(`${unpublished} soal di dalamnya belum tayang`);
   if (leakedPractice) problems.push(`${leakedPractice} soal latihan publik masuk paket — segera rapikan!`);
-  return { total: items.length, composition, problems };
+  const twins = items.filter((q) => q.twin !== undefined);
+  const duplicates = twins.length - new Set(twins.map((q) => q.twin)).size;
+  const byCategory = CATEGORIES.map((c) => ({ category: c, n: count(c) })).filter((c) => c.n > 0);
+  return { total: items.length, composition, problems, duplicates, byCategory };
 }
 

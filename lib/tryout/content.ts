@@ -4,7 +4,8 @@ import { mutateBank, type AdminProduct, type LocalBankStore, type PaymentMethodC
 import { firstError } from "./question-check";
 import { deleteRevisions, findRevision, listRevisions, rejectRevision, type ContentRevision } from "./revisions";
 import { EDITOR_STATUSES, isLive, type StaffRole } from "./roles";
-import type { BankQuestion, ContentStatus, TryoutPackage } from "./taxonomy";
+import { SUBTOPICS_BY_CATEGORY, type BankQuestion, type ContentStatus, type TryoutPackage } from "./taxonomy";
+import { withoutTables } from "./table";
 
 /** Semua perubahan isi oleh staf. Wewenang diperiksa di sini, jadi berlaku dari mana pun fungsinya dipanggil. */
 
@@ -94,6 +95,34 @@ export async function saveQuestion(
   });
 }
 
+export type BulkChange = { status?: ContentStatus; subTopic?: string; difficulty?: BankQuestion["difficulty"] };
+
+/** Ubah banyak soal sekaligus. Semua atau tidak sama sekali, dan tiap versi lama tersimpan di riwayat. */
+export async function bulkUpdateQuestions(ids: string[], change: BulkChange, staff: Staff): Promise<{ updated: number }> {
+  adminOnly(staff, "mengubah banyak soal sekaligus");
+  return mutateBank(({ store, log }) => {
+    const wanted = new Set(ids);
+    const now = new Date().toISOString();
+    let updated = 0;
+    store.questions = store.questions.map((cur) => {
+      if (!wanted.has(cur.id)) return cur;
+      if (change.subTopic && !(SUBTOPICS_BY_CATEGORY[cur.category] as readonly string[]).includes(change.subTopic)) {
+        throw new ContentError(`Subtopik "${change.subTopic}" bukan bagian dari ${cur.category}.`, 400);
+      }
+      const next = { ...cur, ...change, updatedAt: now };
+      if (change.status === "PUBLISHED") {
+        const problem = firstError(next);
+        if (problem) throw new ContentError(`${cur.id} belum bisa ditayangkan: ${problem}`, 400);
+      }
+      updated += 1;
+      log({ kind: "QUESTION", action: "UPDATE", snapshot: cur, actor: staff.email });
+      return next;
+    });
+    if (!updated) throw new ContentError("Soal tidak ditemukan.", 404);
+    return { updated };
+  });
+}
+
 /** Impor dari editor masuk antrean tinjauan dan tidak bisa menimpa soal yang sudah tayang. */
 export async function importQuestions(items: QuestionInput[], staff: Staff): Promise<{ imported: number; inReview: number }> {
   return mutateBank(({ store, log }) => {
@@ -178,7 +207,7 @@ export async function decideReview(d: ReviewDecision, staff: Staff): Promise<{ q
 /* ------------------------------- Paket ------------------------------- */
 
 export async function createPackage(
-  input: { title: string; description: string; isFree: boolean; status: ContentStatus },
+  input: { title: string; description: string; isFree: boolean; status: ContentStatus; publishAt?: string | null },
   staff: Staff,
 ): Promise<TryoutPackage> {
   adminOnly(staff, "merakit paket");
@@ -206,7 +235,7 @@ export async function createPackage(
 
 export async function updatePackage(
   id: string,
-  patch: Partial<Pick<TryoutPackage, "title" | "description" | "isFree" | "status" | "questionIds">> & {
+  patch: Partial<Pick<TryoutPackage, "title" | "description" | "isFree" | "status" | "questionIds" | "publishAt">> & {
     sortMode?: PackageSortMode;
   },
   staff: Staff,
@@ -214,6 +243,7 @@ export async function updatePackage(
   const touchesAdminFields =
     patch.isFree !== undefined ||
     patch.status !== undefined ||
+    patch.publishAt !== undefined ||
     patch.questionIds !== undefined ||
     patch.sortMode !== undefined;
   if (touchesAdminFields) adminOnly(staff, "mengubah akses, status, atau susunan soal paket");
@@ -310,7 +340,7 @@ export async function restoreDeleted(revisionId: string, staff: Staff): Promise<
       rev.packageIds.includes(p.id) && !p.questionIds.includes(q.id) ? { ...p, questionIds: [...p.questionIds, q.id] } : p,
     );
     await deleteRevisions([rev.id], db ?? undefined);
-    return { kind: "QUESTION", id: q.id, label: q.stem.slice(0, 80) };
+    return { kind: "QUESTION", id: q.id, label: withoutTables(q.stem).slice(0, 80) };
   });
 }
 
@@ -318,7 +348,7 @@ export async function restoreDeleted(revisionId: string, staff: Staff): Promise<
 
 export async function updateProduct(
   id: string,
-  patch: Partial<Pick<AdminProduct, "priceIdr" | "strikePriceIdr" | "durationDays" | "isActive">>,
+  patch: Partial<Pick<AdminProduct, "priceIdr" | "strikePriceIdr" | "durationDays" | "isActive" | "promoPriceIdr" | "promoStartsAt" | "promoEndsAt">>,
   staff: Staff,
 ): Promise<{ before: AdminProduct; product: AdminProduct }> {
   adminOnly(staff, "mengubah harga");

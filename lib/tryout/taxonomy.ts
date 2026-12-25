@@ -65,13 +65,19 @@ export type TryoutPackage = {
   status: ContentStatus;
   questionIds: string[];
   createdAt?: string;
+  /** Jadwal tayang: paket berstatus Tayang baru terlihat peserta setelah waktu ini. */
+  publishAt?: string | null;
 };
+
+export function isLivePackage(p: Pick<TryoutPackage, "status" | "publishAt">, now = Date.now()): boolean {
+  return p.status === "PUBLISHED" && !(p.publishAt && Date.parse(p.publishAt) > now);
+}
 
 /** Paket yang boleh dilihat peserta, hanya dengan soal yang sedang tayang. Jumlah soal di semua halaman peserta berasal dari sini. */
 export function publicPackages(bank: { packages: TryoutPackage[]; questions: BankQuestion[] }): TryoutPackage[] {
   const live = new Set(bank.questions.filter((q) => q.status === "PUBLISHED").map((q) => q.id));
   return bank.packages
-    .filter((p) => p.status === "PUBLISHED")
+    .filter((p) => isLivePackage(p))
     .map((p) => ({ ...p, questionIds: p.questionIds.filter((id) => live.has(id)) }))
     .filter((p) => p.questionIds.length > 0);
 }

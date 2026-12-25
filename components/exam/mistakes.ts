@@ -24,3 +24,13 @@ export function saveMistakesToLocal(items: MistakeItem[], scope: string) {
     /* abaikan */
   }
 }
+
+/** Simpan pilihan peserta (buang atau tambahkan) ke akun. Gagal tidak mengganggu: salinan browser tetap ada. */
+export function markMistake(id: string, hidden: boolean) {
+  void fetch("/api/mistakes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, hidden }),
+    keepalive: true,
+  }).catch(() => {});
+}

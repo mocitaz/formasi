@@ -3,14 +3,17 @@ import { z } from "zod";
 import { badRequest, staffRoute } from "@/lib/auth/admin-api";
 import { createPackage, deletePackage, tidyAllPackages, updatePackage } from "@/lib/tryout/content";
 import { appendAuditLog } from "@/lib/tryout/runtime";
+import { readBankStore } from "@/lib/tryout/bank";
 
 const Title = z.string().trim().min(3, "Judul paket minimal 3 karakter").max(120);
 const Description = z.string().trim().min(5, "Deskripsi minimal 5 karakter").max(300);
 const Status = z.enum(["DRAFT", "REVIEW", "PUBLISHED", "ARCHIVED"]);
 
+const PublishAt = z.string().datetime({ offset: true }).nullable();
+
 const SortMode = z.enum(["bkn_progressive", "bkn_subtopic", "bkn_difficulty"]);
 
-const CreateSchema = z.object({ title: Title, description: Description, isFree: z.boolean().default(false), status: Status.default("DRAFT") });
+const CreateSchema = z.object({ title: Title, description: Description, isFree: z.boolean().default(false), status: Status.default("DRAFT"), publishAt: PublishAt.optional() });
 const PatchSchema = z.union([
   z.object({
     action: z.literal("tidy_all"),
@@ -20,12 +23,30 @@ const PatchSchema = z.union([
     id: z.string().min(1),
     isFree: z.boolean().optional(),
     status: Status.optional(),
+    publishAt: PublishAt.optional(),
     title: Title.optional(),
     description: Description.optional(),
     questionIds: z.array(z.string().min(1)).max(200).optional(),
     sortMode: SortMode.optional(),
   }),
 ]);
+
+// Pratinjau seperti yang dilihat peserta: soal tayang saja, tanpa kunci dan pembahasan
+export const GET = staffRoute("STAFF", async ({ req }) => {
+  const id = new URL(req.url).searchParams.get("preview");
+  if (!id) return badRequest("Parameter preview diperlukan.");
+  const bank = await readBankStore();
+  const pkg = bank.packages.find((p) => p.id === id);
+  if (!pkg) return NextResponse.json({ error: "Paket tidak ditemukan." }, { status: 404 });
+  const byId = new Map(bank.questions.map((q) => [q.id, q]));
+  const questions = pkg.questionIds.flatMap((qid) => {
+    const q = byId.get(qid);
+    if (!q || q.status !== "PUBLISHED") return [];
+    return [{ id: q.id, category: q.category, subTopic: q.subTopic, stem: q.stem, imageUrl: q.imageUrl ?? null,
+      options: q.options.map((o) => ({ key: o.key, text: o.text })) }];
+  });
+  return NextResponse.json({ questions }, { headers: { "Cache-Control": "private, no-store" } });
+});
 
 export const POST = staffRoute("ADMIN", async ({ req, staff }) => {
   const parsed = CreateSchema.safeParse(await req.json().catch(() => null));

@@ -11,8 +11,18 @@ import {
   recordPageView,
 } from "@/lib/analytics/store";
 import { checkRateLimit, clientIp } from "@/lib/cache/store";
+import { logActivity } from "@/lib/activity";
+import { getCurrentUser } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
+
+/** Jejak aktivitas: tim tidak dicatat, panel admin juga tidak. */
+async function logVisit(path: string) {
+  if (path.startsWith("/admin")) return;
+  const user = await getCurrentUser().catch(() => null);
+  if (user && user.role !== "USER") return;
+  await logActivity({ kind: /^\/formasi\/[^/]+$/.test(path) ? "formasi" : "page", path, userId: user?.id, email: user?.email, name: user?.name });
+}
 
 export async function POST(request: Request) {
   try {
@@ -74,6 +84,7 @@ export async function POST(request: Request) {
       device,
     });
     if (recorded) await recordInteraction(normalizedPath, visitor);
+    if (recorded) await logVisit(normalizedPath);
 
     return new NextResponse(null, { status: 204 });
   } catch {

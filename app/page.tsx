@@ -17,6 +17,8 @@ import { getDataset, getMeta, dataVersion } from "@/lib/data";
 import { jenjangLabel, num } from "@/lib/format";
 import { TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
 import { titleCase } from "@/lib/normalize";
+import { momen } from "@/lib/momen";
+import { MomenBanner } from "@/components/MomenBanner";
 
 export const revalidate = 3600;
 
@@ -85,15 +87,43 @@ export default async function Home() {
     ...(prodiPopuler ? [{ href: `/cari?q=${encodeURIComponent(prodiPopuler.label)}`, label: titleCase(prodiPopuler.label) }] : []),
   ].slice(0, 5);
 
+  // Beranda dibangun ulang tiap jam, jadi pergantian fase paling lambat terlihat satu jam kemudian
+  const moment = momen();
   const faq = buildFaq(ds.instansi.length, TOTAL_INSTANSI_TARGET, totalRows);
 
   return (
     <div className="bg-white">
       {/* 1. FRAMED CINEMATIC HERO — KONTEN PERSIS CENTER TENGAH, SUBJEK UTUH DI KIRI-KANAN BAWAH */}
       <div className="container-page pt-2">
+        {moment && (
+          <div className="mb-2">
+            <MomenBanner momen={moment} />
+          </div>
+        )}
         <section className="relative z-20 flex min-h-[420px] flex-col items-center justify-center rounded-[24px] bg-[#0B2A5B] shadow-[0_24px_60px_-30px_rgba(15,23,42,0.32)] sm:min-h-[510px] sm:rounded-[28px] lg:min-h-[550px]">
           {/* Wrapper latar ter-clip rounded-[28px] agar dropdown SearchBox tidak terpotong */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[24px] sm:rounded-[28px]">
+            {/* Latar Mobile: fokus tengah (langit + gedung Jakarta) dengan blur lembut agar bersih tanpa potongan wajah di pinggir */}
+            <Image
+              src={horizonHeroImg}
+              alt=""
+              aria-hidden
+              fill
+              priority
+              unoptimized
+              sizes="100vw"
+              className="scale-[1.35] select-none object-cover object-center blur-[2px] brightness-[0.88] contrast-[1.04] sm:hidden"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 sm:hidden"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(15, 42, 86, 0.56) 0%, rgba(22, 54, 102, 0.44) 52%, rgba(15, 23, 42, 0.50) 100%)",
+              }}
+            />
+
+            {/* Latar Desktop/Tablet: foto widescreen penuh */}
             <Image
               src={horizonHeroImg}
               alt="Peserta seleksi CPNS 2026 siap menghadapi ujian CAT"
@@ -101,13 +131,13 @@ export default async function Home() {
               priority
               unoptimized
               sizes="(max-width: 1440px) 100vw, 1344px"
-              className="select-none object-cover object-bottom brightness-[0.94] contrast-[1.03]"
+              className="hidden select-none object-cover object-bottom brightness-[0.94] contrast-[1.03] sm:block"
             />
 
             {/* Scrim lembut agar teks putih tajam tanpa menggelapkan wajah di bawah */}
             <div
               aria-hidden
-              className="absolute inset-0"
+              className="absolute inset-0 hidden sm:block"
               style={{
                 background:
                   "linear-gradient(180deg, rgba(10, 48, 108, 0.44) 0%, rgba(12, 56, 122, 0.30) 50%, rgba(11, 15, 25, 0.14) 82%, rgba(11, 15, 25, 0.24) 100%)",

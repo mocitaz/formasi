@@ -44,6 +44,7 @@ const SNIPPETS = [
   { label: "÷", title: "Bagi", math: "\\div" },
   { label: "≤", title: "Kurang dari atau sama dengan", math: "\\le" },
   { label: "≥", title: "Lebih dari atau sama dengan", math: "\\ge" },
+  { label: "Tabel", title: "Sisipkan tabel", block: "Tabel: Judul tabel\n| Uraian | Januari | Februari |\n| --- | --- | --- |\n| Baris 1 | 10 | 20 |\n| Baris 2 | 30 | 40 |\n" },
 ] as const;
 
 function insertAtCursor(el: HTMLTextAreaElement | HTMLInputElement, snippet: (typeof SNIPPETS)[number]) {
@@ -51,7 +52,7 @@ function insertAtCursor(el: HTMLTextAreaElement | HTMLInputElement, snippet: (ty
   const end = el.selectionEnd ?? start;
   const selected = el.value.slice(start, end);
   const insideMath = (el.value.slice(0, start).match(/\$/g)?.length ?? 0) % 2 === 1;
-  const text = "wrap" in snippet ? `**${selected || "teks"}**` : insideMath ? `${snippet.math} ` : `$${snippet.math}$`;
+  const text = "block" in snippet ? `${start > 0 && el.value[start - 1] !== "\n" ? "\n" : ""}${snippet.block}` : "wrap" in snippet ? `**${selected || "teks"}**` : insideMath ? `${snippet.math} ` : `$${snippet.math}$`;
   el.focus();
   // execCommand menjaga riwayat undo (Ctrl/⌘+Z); setRangeText jadi cadangan bila browser menolaknya
   if (!document.execCommand("insertText", false, text)) {
@@ -239,8 +240,8 @@ export function QuestionEditor({
   };
 
   return (
-    <div ref={formRef} className="pt-4">
-      <div className="sticky top-3 z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-black/[0.06] bg-white/95 px-4 py-2.5 shadow-[0_14px_32px_-18px_rgba(15,23,42,0.2)] backdrop-blur-md">
+    <div ref={formRef}>
+      <div className="sticky top-[60px] z-20 sm:top-[72px] flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[20px] border border-black/[0.06] bg-white/95 px-4 py-2.5 shadow-[0_14px_32px_-18px_rgba(15,23,42,0.2)] backdrop-blur-md">
         <Button variant="ghost" size="sm" onClick={onBack} className="-ml-1">
           <ArrowLeft aria-hidden className="size-4" /> <span className="max-sm:sr-only">Bank soal</span>
         </Button>
@@ -330,7 +331,7 @@ export function QuestionEditor({
               ? `${isAdmin ? "Usulan perubahan soal ini sudah dikembalikan" : "Admin mengembalikan usulan ini"}: ${proposal.note}`
               : isAdmin
                 ? `${proposal.actor} mengusulkan perubahan atas soal ini.`
-                : "Usulan ini menunggu keputusan admin. Anda masih bisa memperbaikinya."}
+                : "Usulan ini menunggu keputusan admin. Kamu masih bisa memperbaikinya."}
           </span>
           {isAdmin && proposal.action === "PENDING" && (
             <Button size="sm" onClick={onReview}>
@@ -346,12 +347,12 @@ export function QuestionEditor({
       )}
       {proposing && !proposal && (
         <p className="mt-4 rounded-2xl bg-white px-4 py-2.5 text-[13.5px] text-slate-600 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
-          Soal ini sudah tayang. Perubahan Anda menjadi usulan dan baru berlaku setelah disetujui admin.
+          Soal ini sudah tayang. Perubahanmu menjadi usulan dan baru berlaku setelah disetujui admin.
         </p>
       )}
 
-      <div className="mt-5 grid items-start gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="space-y-6">
+      <div className="mt-4 grid items-start gap-4 sm:mt-5 sm:gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-4 sm:space-y-5">
           <Panel className="p-5">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
@@ -399,7 +400,7 @@ export function QuestionEditor({
             <div
               role="toolbar"
               aria-label="Format teks"
-              className="sticky top-[74px] z-10 flex items-center gap-1 overflow-x-auto rounded-t-[24px] border-b border-black/[0.05] bg-slate-50 px-4 py-2"
+              className="z-10 flex items-center gap-1 overflow-x-auto rounded-t-[20px] sm:sticky sm:top-[140px] border-b border-black/[0.05] bg-slate-50 px-4 py-2"
             >
               {SNIPPETS.map((s) => (
                 <button
@@ -550,7 +551,7 @@ export function QuestionEditor({
           </Panel>
         </div>
 
-        <div className="space-y-4 xl:sticky xl:top-[82px] xl:max-h-[calc(100dvh-98px)] xl:overflow-y-auto">
+        <div className="min-w-0 space-y-4 sm:space-y-5 xl:sticky xl:top-[140px] xl:max-h-[calc(100dvh-156px)] xl:overflow-y-auto">
           {showIssues && (
             <Panel className="px-5 py-4">
               {issues.length === 0 ? (

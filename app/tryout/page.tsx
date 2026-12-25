@@ -19,6 +19,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages, SKD_COMPOSITION } from "@/lib/tryout/taxonomy";
 import { getSkdRanking } from "@/lib/tryout/skd-ranking";
+import { rankingMin } from "@/lib/settings";
 import { SkdRankingSection } from "@/components/SkdRankingSection";
 import { QuotaStrip } from "@/components/QuotaStrip";
 import { getPackageAccessWithQuota } from "@/lib/tryout/access";
@@ -120,7 +121,7 @@ export default async function TryoutPage() {
 
   // Peringkat gabungan hanya dari paket SKD penuh, supaya skornya sebanding
   const fullSkd = activePackages.filter((p) => p.examType === "SKD" && p.questionIds.length === SKD_COMPOSITION.totalQuestions);
-  const ranking = await getSkdRanking(fullSkd.map((p) => p.id), user?.email);
+  const ranking = await getSkdRanking(fullSkd.map((p) => p.id), user?.email, undefined, await rankingMin());
   const freeSkd = fullSkd.find((p) => p.isFree && !userAttempts.some((a) => a.packageSlug === p.slug));
   const rankingHref = !user ? "/daftar?next=/tryout" : freeSkd ? `/tryout/${freeSkd.slug}` : "#paket";
 

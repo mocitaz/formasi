@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
-import { SKD_RANKING_MIN, type SkdRankRow, type SkdRanking } from "@/lib/tryout/skd-ranking";
+import { type SkdRankRow, type SkdRanking } from "@/lib/tryout/skd-ranking";
 
 const panel = "rounded-[20px] border border-slate-200/85 bg-white";
 const detail = (r: SkdRankRow) => `TWK ${r.scoreTwk} · TIU ${r.scoreTiu} · TKP ${r.scoreTkp}`;
@@ -17,7 +17,7 @@ export function SkdRankingSection({ ranking, avatarUrl, signedIn, startHref }: {
   signedIn: boolean;
   startHref: string;
 }) {
-  const { total, top, me } = ranking;
+  const { total, top, me, min } = ranking;
   const podium = top.slice(0, 3);
   const rest = top.slice(3);
 
@@ -34,12 +34,12 @@ export function SkdRankingSection({ ranking, avatarUrl, signedIn, startHref }: {
       {top.length === 0 ? (
         <div className={`${panel} flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5`}>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-ink">Peringkat dibuka setelah {SKD_RANKING_MIN} peserta</p>
+            <p className="text-sm font-semibold text-ink">Peringkat dibuka setelah {min} peserta</p>
             <p className="mt-0.5 text-[12.5px] text-slate-500 tabular-nums">
-              Sekarang {total} dari {SKD_RANKING_MIN}.{me && " Skormu sudah tercatat."}
+              Sekarang {total} dari {min}.{me && " Skormu sudah tercatat."}
             </p>
             <div aria-hidden className="mt-2.5 h-2 max-w-xs overflow-hidden rounded-full bg-slate-100">
-              <div className="h-full rounded-full bg-maroon-600" style={{ width: `${(total / SKD_RANKING_MIN) * 100}%` }} />
+              <div className="h-full rounded-full bg-maroon-600" style={{ width: `${Math.min(100, (total / min) * 100)}%` }} />
             </div>
           </div>
           {!me && (

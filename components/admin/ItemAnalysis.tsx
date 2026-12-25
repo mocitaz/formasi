@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, BarChart3, CheckCircle2, ShieldAlert } from "lucide-react";
+import { Flag } from "lucide-react";
 import { num } from "@/lib/format";
 import { MIN_SAMPLE, type ItemAnalysis as Analysis, type ItemVerdict } from "@/lib/tryout/item-analysis";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
-import { Figures } from "./Figures";
+import { heroPrimary, PageHero } from "./PageHero";
 import type { Tone } from "./labels";
-import { Badge, Button, Empty, paginate, Pagination, Panel, PanelHeader, Segmented } from "./ui";
+import { Badge, Button, Empty, paginate, Pagination, Panel, PanelHeader } from "./ui";
+import { withoutTables } from "@/lib/tryout/table";
 
 const VERDICT: Record<ItemVerdict, { label: string; tone: Tone; hint: string }> = {
   KEY_SUSPECT: { label: "Kunci dicurigai", tone: "red", hint: "Peserta skor tertinggi pun lebih banyak memilih opsi lain." },
@@ -21,86 +22,67 @@ export function ItemAnalysis({
   initial,
   questions,
   onOpenQuestion,
+  onSwitch,
 }: {
+  onSwitch: () => void;
   initial: Analysis;
   questions: Pick<BankQuestion, "id" | "category" | "stem" | "subTopic">[];
   onOpenQuestion: (id: string) => void;
 }) {
   const data = initial;
-  const [view, setView] = useState<"flagged" | "all">("flagged");
+  const [view, setView] = useState<"flagged" | "keys" | "all">("flagged");
   const [pageNo, setPageNo] = useState(1);
   const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
 
   const flagged = data.items.filter((i) => i.verdicts.length > 0);
   const keySuspectCount = flagged.filter((i) => i.verdicts.includes("KEY_SUSPECT")).length;
   const order: ItemVerdict[] = ["KEY_SUSPECT", "TOO_HARD", "WEAK", "TOO_EASY"];
+  const waiting = data.items.filter((i) => i.sample < MIN_SAMPLE);
+  const closest = waiting.length ? MIN_SAMPLE - Math.max(...waiting.map((i) => i.sample)) : 0;
   const list =
-    view === "flagged"
+    view === "keys" ? flagged.filter((i) => i.verdicts.includes("KEY_SUSPECT"))
+    : view === "flagged"
       ? [...flagged].sort((a, b) => order.indexOf(a.verdicts[0]) - order.indexOf(b.verdicts[0]))
       : [...data.items].sort((a, b) => a.correctPct - b.correctPct);
   const { rows, page, pages } = paginate(list, pageNo, PAGE_SIZE);
 
   return (
-    <div className="space-y-5">
-      <Figures
-        items={[
-          {
-            label: "Perlu Diperiksa",
-            value: num(flagged.length),
-            note: flagged.length > 0 ? "terdeteksi anomali" : "semua soal normal",
-            icon: AlertTriangle,
-            hero: true,
-            onClick: () => {
-              setView("flagged");
-              setPageNo(1);
-            },
-          },
-          {
-            label: "Kunci Dicurigai",
-            value: num(keySuspectCount),
-            note: keySuspectCount > 0 ? "prioritas cek kunci" : "tidak ada indikasi salah kunci",
-            tone: keySuspectCount > 0 ? "crimson" : "emerald",
-            icon: ShieldAlert,
-          },
-          {
-            label: "Soal Teranalisis",
-            value: num(data.items.length),
-            note: `minimal ${MIN_SAMPLE} pengerjaan`,
-            icon: BarChart3,
-            onClick: () => {
-              setView("all");
-              setPageNo(1);
-            },
-          },
-          {
-            label: "Sampel Tryout",
-            value: num(data.attempts),
-            note: "mode Ujian terbaru",
-            tone: "emerald",
-            icon: CheckCircle2,
-          },
+    <div className="space-y-4 sm:space-y-5">
+      <PageHero
+        eyebrow="Kualitas soal"
+        title={flagged.length ? `${num(flagged.length)} soal perlu diperiksa` : "Belum ada soal yang janggal"}
+        detail={`Dinilai dari pengerjaan Mode Ujian, minimal ${MIN_SAMPLE} peserta per soal.`}
+        art="korpri-duo"
+        actions={<button type="button" className={heroPrimary} onClick={onSwitch}><Flag aria-hidden className="size-4" /> Laporan peserta</button>}
+        stats={[
+          { label: "Perlu diperiksa", value: num(flagged.length), note: "klik untuk melihat", warn: flagged.length > 0, active: view === "flagged", onClick: () => { setView("flagged"); setPageNo(1); } },
+          { label: "Kunci dicurigai", value: num(keySuspectCount), note: "prioritas pertama", warn: keySuspectCount > 0, active: view === "keys", onClick: () => { setView("keys"); setPageNo(1); } },
+          { label: "Soal teranalisis", value: num(data.items.length), note: "klik untuk semua", active: view === "all", onClick: () => { setView("all"); setPageNo(1); } },
+          { label: "Sampel", value: num(data.attempts), note: "pengerjaan terbaru" },
         ]}
       />
 
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {order.map((v) => (
+          <li key={v} className="rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008]">
+            <div className="flex items-baseline justify-between gap-2">
+              <Badge tone={VERDICT[v].tone}>{VERDICT[v].label}</Badge>
+              <b className="text-[22px] font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{num(flagged.filter((i) => i.verdicts.includes(v)).length)}</b>
+            </div>
+            <p className="mt-2.5 text-[12px] leading-5 text-slate-500">{VERDICT[v].hint}</p>
+          </li>
+        ))}
+      </ul>
+
       <Panel>
-        <PanelHeader
-          title={`Analisis Butir Soal (${num(data.attempts)} Tryout)`}
-          desc={`Soal dinilai secara psikometrik setelah dikerjakan minimal ${MIN_SAMPLE} peserta. Hasil diperbarui setiap 5 menit saat panel digunakan.`}
-          action={
-            <Segmented
-              label="Soal yang ditampilkan"
-              value={view}
-              onChange={(v) => {
-                setView(v);
-                setPageNo(1);
-              }}
-              options={[
-                { value: "flagged", label: `Perlu diperiksa ${num(flagged.length)}` },
-                { value: "all", label: `Semua ${num(data.items.length)}` },
-              ]}
-            />
-          }
-        />
+        <PanelHeader title={view === "all" ? "Semua soal teranalisis" : view === "keys" ? "Kunci dicurigai" : "Perlu diperiksa"} desc="Hasil diperbarui tiap 5 menit." />
+        {(data.items.length === 0 || waiting.length > 0) && (
+          <p className="border-b border-black/[0.05] bg-slate-50 px-5 py-3 text-[12.5px] text-slate-600 sm:px-6">
+            {data.items.length === 0
+              ? `Belum ada pengerjaan Mode Ujian yang bisa dinilai. Tiap soal butuh ${MIN_SAMPLE} pengerjaan.`
+              : `${num(waiting.length)} soal belum cukup data. Yang paling dekat butuh ${num(closest)} pengerjaan lagi.`}
+          </p>
+        )}
         {rows.length === 0 ? (
           <Empty title={data.items.length === 0 ? "Belum ada soal yang dikerjakan" : "Tidak ada soal yang perlu diperiksa"} />
         ) : (
@@ -118,7 +100,7 @@ export function ItemAnalysis({
                       {q.category}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-2 text-[13.5px] leading-relaxed font-medium text-slate-900">{q.stem}</p>
+                      <p className="line-clamp-2 text-[13.5px] leading-relaxed font-medium text-slate-900">{withoutTables(q.stem)}</p>
                       <p className="mt-1 text-[12px] text-slate-500 tabular-nums">
                         {q.subTopic} · {num(it.sample)} pengerjaan
                         {it.discrimination !== null && ` · daya beda ${it.discrimination} pp`}

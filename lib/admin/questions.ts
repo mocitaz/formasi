@@ -1,16 +1,7 @@
-import type { BankQuestion, ContentStatus, Difficulty, QuestionCategory } from "@/lib/tryout/taxonomy";
+import type { BankQuestion, Difficulty } from "@/lib/tryout/taxonomy";
+import { EMPTY_FILTER, type QuestionFilter } from "./question-filter";
 import { pageInfo, PAGE_SIZE } from "./page";
-
-export type QuestionFilter = {
-  category: "ALL" | QuestionCategory;
-  subTopic: string;
-  difficulty: "" | Difficulty;
-  status: "" | ContentStatus;
-  practice: "" | "YES" | "NO";
-  search: string;
-  page: number;
-};
-export const EMPTY_FILTER: QuestionFilter = { category: "ALL", subTopic: "", difficulty: "", status: "", practice: "", search: "", page: 1 };
+import { duplicateCount } from "./similar";
 
 export function filterQuestions(questions: BankQuestion[], f: QuestionFilter): BankQuestion[] {
   const s = f.search.trim().toLowerCase();
@@ -34,7 +25,10 @@ export function questionPage(questions: BankQuestion[], params: URLSearchParams)
   const info = pageInfo(filtered.length, Number(params.get("page")));
   const byCat: Record<string, number> = {};
   for (const q of questions) byCat[q.category] = (byCat[q.category] ?? 0) + 1;
+  const levels: Record<string, Record<Difficulty, number>> = {};
+  for (const q of questions) (levels[q.category] ??= { EASY: 0, MEDIUM: 0, HOTS: 0 })[q.difficulty] += 1;
   const counts = {
+    levels, duplicates: duplicateCount(questions.filter(q => q.status !== "ARCHIVED")),
     byCat, all: questions.length, published: questions.filter(q => q.status === "PUBLISHED").length,
     draft: questions.filter(q => q.status === "DRAFT").length, review: questions.filter(q => q.status === "REVIEW").length,
     practice: questions.filter(q => q.practice).length,

@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     };
     runtime.users.unshift(created);
     await writeRuntimeStore(runtime);
-    await createSession(created.id);
+    await createSession(created.id, { method: "email", registered: true });
     return NextResponse.json(
       { user: { id: created.id, email: created.email, name: created.name, role: created.role } },
       { status: 201 },
@@ -96,7 +96,7 @@ export async function POST(req: Request) {
     })
     .returning({ id: schema.users.id, email: schema.users.email, name: schema.users.name, role: schema.users.role });
 
-  await createSession(created.id);
+  await createSession(created.id, { method: "email", registered: true });
   await recordRegistration(created.id);
   void sendWelcomeEmail({ toEmail: created.email, toName: created.name });
   return NextResponse.json({ user: created }, { status: 201 });

@@ -1,7 +1,10 @@
-import { count, desc, sql } from "drizzle-orm";
+import { count, desc, eq, sql } from "drizzle-orm";
 import { CATEGORIES } from "@/components/admin/labels";
 import { getOverviewTraffic } from "@/lib/analytics/store";
 import { userStats } from "@/lib/auth/admin-users";
+import { getMeta } from "@/lib/data";
+import { parseActivityFilter, queryActivity } from "@/lib/activity";
+import { systemHealth } from "./health";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
 import { readBankStore } from "@/lib/tryout/bank";
 import { proposalIndex } from "@/lib/tryout/revisions";
@@ -9,6 +12,7 @@ import { getOrderTotals } from "@/lib/tryout/orders";
 import { readRuntimeStore } from "@/lib/tryout/runtime";
 import { cachedFlagCount } from "./analysis";
 import { describePackage } from "./package-info";
+import { duplicateCount } from "./similar";
 
 async function activity() {
   if (!isDbConfigured()) {
@@ -44,16 +48,41 @@ async function reportCounts() {
   return { openReports: row.open, completedReports: row.total - row.open };
 }
 
+/** Peserta (bukan tim) yang sudah pernah mengumpulkan tryout. */
+async function participantsWhoTried(): Promise<number> {
+  if (!isDbConfigured()) {
+    const runtime = await readRuntimeStore();
+    const done = new Set(runtime.attempts.map((a) => a.userEmail.toLowerCase()));
+    return runtime.users.filter((u) => u.role === "USER" && done.has(u.email.toLowerCase())).length;
+  }
+  const u = schema.users;
+  const [row] = await getDb().select({
+    n: sql<number>`count(*) filter (where exists (select 1 from app_attempts where app_attempts.user_email = lower(${u.email})))::int`,
+  }).from(u).where(eq(u.role, "USER"));
+  return row.n;
+}
+
 async function businessSummary() {
   const [users, totals, recent, metrics] = await Promise.all([userStats(), getOrderTotals(), activity(), getOverviewTraffic()]);
   const { todayUnique, last7dUnique, daily } = metrics;
-  return { regularUsers: users.USER, paidUsers: users.paid, totals, ...recent, analytics: { todayUnique, last7dUnique, daily } };
+  const [log, health, tried] = await Promise.all([
+    queryActivity(parseActivityFilter(new URLSearchParams())).catch(() => null),
+    systemHealth().catch(() => null),
+    participantsWhoTried(),
+  ]);
+  return {
+    regularUsers: users.USER, paidUsers: users.paid, totals, ...recent, analytics: { todayUnique, last7dUnique, daily },
+    triedUsers: tried,
+    today: log?.today ?? { users: 0, guests: 0, started: 0, finished: 0 },
+    latest: (log?.entries ?? []).slice(0, 6).map(({ id, at, kind, name, email, guest, detail, path }) => ({ id, at, kind, who: name || email, guest, detail: detail || path || "" })),
+    problems: (health?.checks ?? []).filter((c) => c.status === "warn" || c.status === "error").map((c) => ({ label: c.label, value: c.value })),
+  };
 }
 
 export async function overview(isAdmin: boolean) {
   await ensureRuntimeSchema();
-  const [{ questions, packages }, proposals, reports, business] = await Promise.all([
-    readBankStore(), proposalIndex(), reportCounts(), isAdmin ? businessSummary() : null,
+  const [{ questions, packages }, proposals, reports, business, meta] = await Promise.all([
+    readBankStore(), proposalIndex(), reportCounts(), isAdmin ? businessSummary() : null, isAdmin ? getMeta().catch(() => null) : null,
   ]);
   const byId = new Map(questions.map(q => [q.id, q]));
   const published = packages.filter(p => p.status === "PUBLISHED");
@@ -70,6 +99,8 @@ export async function overview(isAdmin: boolean) {
     reviewCount: questions.filter(q => q.status === "REVIEW").length + proposals.filter(p => p.action === "PENDING" && byId.has(p.targetId)).length,
     returnedCount: questions.filter(q => q.status === "DRAFT" && q.reviewNote).length + proposals.filter(p => p.action === "REJECTED").length,
     flagCount: cachedFlagCount(),
+    duplicateCount: duplicateCount(questions.filter(q => q.status !== "ARCHIVED")),
+    syncFailed: meta && meta.failStreak > 0 ? meta.failStreak : 0,
   };
 }
 

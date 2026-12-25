@@ -1,3 +1,7 @@
+import { listAnnouncements, voucherUsage } from "@/lib/tryout/growth";
+import { baseProduct } from "@/lib/tryout/promo";
+import { queryAudit } from "@/lib/admin/audit";
+import { twinKey } from "@/lib/admin/similar";
 import type { TabId } from "@/components/admin/tabs";
 import { getVisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { activePaymentProvider, fetchBorderPayMethods, getCuratedPaymentOptions, isBorderPayLiveKey } from "@/lib/payment/adapter";
@@ -7,6 +11,7 @@ import { hideReporter } from "@/lib/tryout/roles";
 import { readRuntimeStore } from "@/lib/tryout/runtime";
 import { itemSummary } from "./analysis";
 import { overview } from "./overview";
+import { withoutTables } from "@/lib/tryout/table";
 
 export async function panelData(tab: TabId, admin: boolean) {
   switch (tab) {
@@ -15,12 +20,27 @@ export async function panelData(tab: TabId, admin: boolean) {
       const [{ questions, packages }, proposals] = await Promise.all([readBankStore(), listProposals()]);
       const ids = new Set(proposals.map(p => p.targetId));
       const queue = questions.filter(q => q.status === "REVIEW" || (q.status === "DRAFT" && q.reviewNote) || ids.has(q.id));
-      return { review: { questions: queue, proposals, packages } };
+      const totals = {
+        draft: questions.filter(q => q.status === "DRAFT").length,
+        published: questions.filter(q => q.status === "PUBLISHED").length,
+      };
+      // Keputusan terakhir diambil dari riwayat tindakan, yang khusus Admin
+      const history = admin
+        ? (await Promise.all(["APPROVE_QUESTION", "RETURN_QUESTION"].map(action => queryAudit({ q: "", action, from: "", to: "" }, 5))))
+            .flatMap(r => r.logs).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5)
+        : [];
+      return { review: { questions: queue, proposals, packages, totals, history } };
     }
     case "packages": {
       const { questions, packages, lockedQuestionIds } = await readBankStore();
-      const items = questions.map(({ id, category, difficulty, subTopic, status, practice, stem }) =>
-        ({ id, category, difficulty, subTopic, status, practice, stem: stem.slice(0, 180) }));
+      // `twin` menandai soal kembar, tanpa mengirim opsi dan kuncinya
+      const groups = new Map<string, number>();
+      const items = questions.map((q) => {
+        const key = twinKey(q);
+        if (!groups.has(key)) groups.set(key, groups.size);
+        const { id, category, difficulty, subTopic, status, practice, stem } = q;
+        return { id, category, difficulty, subTopic, status, practice, stem: withoutTables(stem).slice(0, 180), twin: groups.get(key)! };
+      });
       return { catalog: { items, packages, lockedQuestionIds } };
     }
     case "quality": {
@@ -41,10 +61,11 @@ export async function panelData(tab: TabId, admin: boolean) {
   if (!admin) return {};
   switch (tab) {
     case "analytics": return { analytics: await getVisitorAnalyticsSummary(14) };
-    case "audit": return { auditLogs: (await readRuntimeStore({ only: ["auditLogs"] })).auditLogs };
     case "promo": {
-      const { vouchers, announcement } = await readRuntimeStore({ only: ["vouchers", "announcement"] });
-      return { promo: { vouchers, announcement } };
+      const [{ vouchers }, announcements, usage] = await Promise.all([
+        readRuntimeStore({ only: ["vouchers"] }), listAnnouncements(), voucherUsage(),
+      ]);
+      return { promo: { vouchers, announcements, usage } };
     }
     case "pricing": {
       const provider = activePaymentProvider();
@@ -55,7 +76,7 @@ export async function panelData(tab: TabId, admin: boolean) {
         code: m.code, label: m.label, group: m.group,
         gatewayEnabled: m.gatewayEnabled ?? m.enabled, adminEnabled: overrides.get(m.code) ?? true,
       }));
-      return { pricing: { products, methods, provider, live: isBorderPayLiveKey() } };
+      return { pricing: { products: products.map(baseProduct), methods, provider, live: isBorderPayLiveKey() } };
     }
     default: return {};
   }

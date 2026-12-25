@@ -100,7 +100,7 @@ export function SubmitReview({ questions, answers, flagged, submitting, disabled
                     <li key={q.id} className="relative flex min-w-0 gap-3 rounded-2xl bg-white p-3 shadow-[0_3px_18px_#401a2008] hover:ring-2 hover:ring-maroon-200">
                       <span className={`grid size-10 shrink-0 place-items-center rounded-xl text-[13px] font-bold tabular-nums ${tone(q)}`}>{index + 1}</span>
                       <div className="min-w-0 flex-1">
-                        <QuestionContent locked text={q.stem} className="line-clamp-2 text-[12.5px] leading-5 text-slate-700" />
+                        <QuestionContent locked brief text={q.stem} className="line-clamp-2 text-[12.5px] leading-5 text-slate-700" />
                         <div className="mt-1.5 flex items-center gap-1.5 text-[11.5px]">
                           {picked ? (
                             <>

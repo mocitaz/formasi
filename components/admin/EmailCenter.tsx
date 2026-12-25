@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Mail, Monitor, Send, Smartphone, Sparkles, TriangleAlert } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import type { EmailTemplateId } from "@/lib/email/brevo";
-import { callApi, Panel, PanelHeader, type Notify } from "./ui";
+import { Badge, Button, callApi, Empty, Field, Input, Panel, PanelHeader, SearchInput, Segmented, Select, type Notify } from "./ui";
+import { RowsLoading } from "./Loading";
+import { useAdminPage } from "./useAdminPage";
+import { Campaign } from "./Campaign";
+import { num, tanggalJam } from "@/lib/format";
+import { heroPrimary, PageHero } from "./PageHero";
+import type { EmailLogEntry } from "@/lib/email/log";
 
 type TemplatePreview = {
   id: EmailTemplateId;
@@ -20,12 +26,12 @@ type EmailCenterPayload = {
 };
 
 const TEMPLATE_DESC: Record<EmailTemplateId, string> = {
-  tryout_result: "Terkirim otomatis saat peserta menyelesaikan tryout CAT (skor, PG, review & sertifikat).",
-  order_paid: "Konfirmasi tiket tryout aktif setelah pembayaran berhasil diverifikasi.",
-  order_pending: "Pengingat tagihan menunggu saat user membuat checkout QRIS / VA.",
-  welcome: "Sapaan awal saat pengguna baru mendaftar atau masuk lewat Google.",
-  password_changed: "Notifikasi keamanan saat password diubah dari profil atau di-reset.",
-  otp_verify: "Kode OTP 6 digit verifikasi email & reset password (ultra-clean tanpa banner).",
+  tryout_result: "Saat peserta menyelesaikan tryout: skor dan ambang batasnya.",
+  order_paid: "Setelah pembayaran diterima dan akses aktif.",
+  order_pending: "Saat peserta membuat pesanan dan belum membayar.",
+  welcome: "Saat akun baru dibuat, lewat email atau Google.",
+  password_changed: "Saat password diubah atau di-reset.",
+  otp_verify: "Kode 6 angka untuk verifikasi email dan reset password.",
 };
 
 export function EmailCenter({ notify }: { notify: Notify }) {
@@ -35,6 +41,8 @@ export function EmailCenter({ notify }: { notify: Notify }) {
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const [testEmail, setTestEmail] = useState("");
   const [sending, setSending] = useState(false);
+  const [onlyFailed, setOnlyFailed] = useState(false);
+  const { data: log, message: logMessage, reload: reloadLog } = useAdminPage<{ entries: EmailLogEntry[] }>("/api/admin/email/log");
 
   useEffect(() => {
     let alive = true;
@@ -73,147 +81,107 @@ export function EmailCenter({ notify }: { notify: Notify }) {
     }
   }
 
+  const entries = log?.entries ?? [];
+  const failed = entries.filter((e) => !e.ok).length;
+
   return (
-    <div className="space-y-5">
-      <Panel>
-        <PanelHeader
-          title="Status Pengiriman Brevo"
-          desc="Pratinjau seluruh template email transaksional (Basic White Clean) dan kirim uji coba."
-          action={
-            data && (
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-semibold ${
-                  data.configured
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                    : "border-amber-200 bg-amber-50 text-amber-800"
-                }`}
-              >
-                {data.configured ? <CheckCircle2 className="size-3.5" /> : <TriangleAlert className="size-3.5" />}
-                {data.configured ? `Brevo Aktif (${data.senderEmail})` : "BREVO_API_KEY Belum Diatur"}
-              </span>
-            )
-          }
-        />
-      </Panel>
+    <div className="space-y-4 sm:space-y-5">
+      <PageHero
+        eyebrow="Email Center"
+        title={!data ? "Memuat email…" : data.configured ? "Email siap dikirim" : "Pengiriman email belum aktif"}
+        detail={!data ? "Mengambil template dan log pengiriman." : data.configured ? `Dikirim dari ${data.senderEmail} lewat Brevo.` : "Pratinjau tetap bisa dilihat. Pasang BREVO_API_KEY di server untuk mengirim."}
+        art="cpns-auth-group"
+        actions={<button type="button" className={heroPrimary} onClick={() => document.getElementById("email-tes")?.focus()}><Send aria-hidden className="size-4" /> Kirim email tes</button>}
+        stats={[
+          { label: "Terkirim", value: num(entries.length - failed), note: "dari 200 terakhir" },
+          { label: "Gagal", value: num(failed), note: failed ? "klik untuk melihat" : "tidak ada", warn: failed > 0, active: onlyFailed, onClick: () => setOnlyFailed(!onlyFailed) },
+          { label: "Template", value: num(data?.templates.length ?? 0), note: "terkirim otomatis" },
+          { label: "Layanan", value: data ? (data.configured ? "Aktif" : "Mati") : "…", note: "Brevo", warn: Boolean(data && !data.configured) },
+        ]}
+      />
 
-      {loading ? (
-        <Panel className="p-8 text-center text-[13px] text-slate-500">Memuat pratinjau template email…</Panel>
-      ) : !data || !active ? (
-        <Panel className="p-8 text-center text-[13px] text-maroon-600">Gagal memuat data template email.</Panel>
+      {loading ? <Panel><RowsLoading rows={6} /></Panel> : !data || !active ? (
+        <Panel><Empty title="Gagal memuat template email" /></Panel>
       ) : (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Daftar Template */}
-          <div className="space-y-2 lg:col-span-4">
-            <Panel className="p-2">
-              <div className="px-2.5 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">
-                Template Email ({data.templates.length})
-              </div>
-              <div className="space-y-1">
-                {data.templates.map((tpl) => {
-                  const selected = tpl.id === active.id;
-                  return (
-                    <button
-                      key={tpl.id}
-                      type="button"
-                      onClick={() => setActiveId(tpl.id)}
-                      className={`w-full rounded-xl px-3 py-2.5 text-left transition-all ${
-                        selected
-                          ? "bg-maroon-600 text-white shadow-sm"
-                          : "text-slate-900 hover:bg-slate-50"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="truncate text-[13px] font-semibold">{tpl.label}</span>
-                      </div>
-                      <p
-                        className={`mt-1 line-clamp-2 text-[11.5px] leading-relaxed ${
-                          selected ? "text-slate-300" : "text-slate-500"
-                        }`}
-                      >
-                        {TEMPLATE_DESC[tpl.id]}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            </Panel>
-          </div>
-
-          {/* Preview & Test Send */}
-          <div className="space-y-4 lg:col-span-8">
-            <Panel className="p-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
-                    <Mail className="size-3.5" />
-                    Subject Preview
-                  </div>
-                  <p className="mt-0.5 [overflow-wrap:anywhere] text-[13.5px] font-semibold text-slate-900">{active.subject}</p>
-                </div>
-
-                <div className="inline-flex shrink-0 items-center rounded-xl border border-slate-200 bg-slate-50 p-1">
-                  <button
-                    type="button"
-                    onClick={() => setViewport("desktop")}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition-colors ${
-                      viewport === "desktop" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-900"
-                    }`}
-                  >
-                    <Monitor className="size-3.5" />
-                    Desktop
+        <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
+          <Panel className="flex flex-col">
+            <PanelHeader title="Template" desc="Pilih untuk melihat isinya." />
+            <ul className="flex-1 space-y-1.5 p-3">
+              {data.templates.map((tpl) => (
+                <li key={tpl.id}>
+                  <button type="button" aria-pressed={tpl.id === active.id} onClick={() => setActiveId(tpl.id)}
+                    className="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left hover:bg-surface aria-pressed:bg-maroon-50">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface text-slate-500 group-aria-pressed:bg-maroon-600 group-aria-pressed:text-white"><Mail aria-hidden size={16} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-semibold text-slate-900">{tpl.label}</span>
+                      <span className="line-clamp-2 text-[11.5px] leading-4 text-slate-500">{TEMPLATE_DESC[tpl.id]}</span>
+                    </span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewport("mobile")}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition-colors ${
-                      viewport === "mobile" ? "bg-white text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-900"
-                    }`}
-                  >
-                    <Smartphone className="size-3.5" />
-                    Mobile
-                  </button>
-                </div>
-              </div>
+                </li>
+              ))}
+            </ul>
+            <form onSubmit={sendTest} className="border-t border-black/[0.05] p-5">
+              <Field label="Kirim contoh ke" hint={data.configured ? `Memakai template ${active.label}.` : "Belum bisa mengirim dari server ini."}>
+                <span className="flex gap-2">
+                  <Input id="email-tes" type="email" required value={testEmail} onChange={(e) => setTestEmail(e.target.value)} placeholder="nama@email.com" />
+                  <Button type="submit" variant="dark" disabled={sending || !data.configured}>{sending ? "Mengirim…" : "Kirim"}</Button>
+                </span>
+              </Field>
+            </form>
+          </Panel>
 
-              <form onSubmit={sendTest} className="mt-3.5 flex flex-col gap-2 border-t border-slate-100 pt-3.5 sm:flex-row">
-                <input
-                  type="email"
-                  required
-                  value={testEmail}
-                  onChange={(e) => setTestEmail(e.target.value)}
-                  placeholder="Email tujuan"
-                  className="h-9 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={sending || !data.configured}
-                  className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
-                >
-                  <Send className="size-3.5" />
-                  {sending ? "Mengirim…" : "Kirim Email Tes"}
-                </button>
-              </form>
-              {!data.configured && (
-                <p className="mt-2 flex items-start gap-1.5 text-[11.5px] text-amber-700">
-                  <Sparkles className="size-3.5 shrink-0" />
-                  <span className="min-w-0 [overflow-wrap:anywhere]">Pratinjau tersedia secara lokal. Tambahkan <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">BREVO_API_KEY</code> di <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">.env.local</code> untuk mengirim email tes.</span>
-                </p>
-              )}
-            </Panel>
-
-            <Panel className="overflow-hidden bg-[#F6F7F9] p-3 sm:p-5">
-              <div className="mx-auto transition-all duration-200" style={{ maxWidth: viewport === "mobile" ? "390px" : "640px" }}>
-                <iframe
-                  key={`${active.id}-${viewport}`}
-                  title={`Preview ${active.label}`}
-                  srcDoc={active.html}
-                  className="h-[740px] w-full rounded-xl border border-[#E5E7EB] bg-[#F6F7F9]"
-                />
-              </div>
-            </Panel>
-          </div>
+          <Panel className="flex flex-col">
+            <PanelHeader title="Pratinjau" desc={active.subject}
+              action={<Segmented label="Lebar layar" value={viewport} onChange={setViewport} options={[{ value: "desktop", label: "Komputer" }, { value: "mobile", label: "Ponsel" }]} />} />
+            <div className="flex flex-1 justify-center bg-surface p-4">
+              <iframe key={`${active.id}-${viewport}`} title={`Pratinjau ${active.label}`} srcDoc={active.html} sandbox="allow-same-origin"
+                className="min-h-[560px] w-full rounded-xl border border-black/[0.06] bg-white" style={{ maxWidth: viewport === "mobile" ? 390 : 640 }} />
+            </div>
+          </Panel>
         </div>
       )}
+
+      <Campaign notify={notify} />
+      <EmailLog entries={entries} onlyFailed={onlyFailed} message={log ? null : logMessage} onReload={reloadLog} onFailed={setOnlyFailed} />
     </div>
+  );
+}
+
+function EmailLog({ entries, onlyFailed, message, onReload, onFailed }: {
+  entries: EmailLogEntry[];
+  onlyFailed: boolean;
+  message: React.ReactNode;
+  onReload: () => void;
+  onFailed: (v: boolean) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const rows = entries.filter((e) => (!onlyFailed || !e.ok) && `${e.toEmail} ${e.subject}`.toLowerCase().includes(query.trim().toLowerCase()));
+  return (
+    <Panel>
+      <PanelHeader title="Log pengiriman" desc="200 terakhir. Isi email tidak disimpan." action={<Button size="sm" onClick={onReload}>Muat ulang</Button>} />
+      <div className="grid gap-2.5 border-b border-black/[0.05] p-4 sm:grid-cols-[minmax(0,1fr)_200px] sm:px-5">
+        <SearchInput value={query} onChange={setQuery} placeholder="Cari email atau judul…" />
+        <Select aria-label="Status pengiriman" value={onlyFailed ? "failed" : "all"} onChange={(e) => onFailed(e.target.value === "failed")}>
+          <option value="all">Semua status</option>
+          <option value="failed">Gagal saja</option>
+        </Select>
+      </div>
+      {message ?? (rows.length === 0 ? <Empty title={entries.length ? "Tidak ada yang cocok" : "Belum ada email tercatat"} /> : (
+        <ul className="max-h-[440px] divide-y divide-black/[0.05] overflow-y-auto">
+          {rows.map((e) => (
+            <li key={e.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_10rem_5.5rem]">
+              <span className="min-w-0">
+                <span className="block truncate text-[13px] font-semibold text-slate-900">{e.subject}</span>
+                <span className="block truncate text-[11.5px] text-slate-500 lg:hidden">{e.toEmail}</span>
+                {e.error && <span className="block truncate text-[11.5px] text-maroon-700">{e.error}</span>}
+              </span>
+              <span className="hidden truncate text-[12.5px] text-slate-600 lg:block">{e.toEmail}</span>
+              <time className="hidden text-[11.5px] text-slate-400 lg:block">{tanggalJam(e.createdAt)}</time>
+              <span className="justify-self-end"><Badge tone={e.ok ? "green" : "red"}>{e.ok ? "Terkirim" : "Gagal"}</Badge></span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </Panel>
   );
 }

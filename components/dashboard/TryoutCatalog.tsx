@@ -148,7 +148,7 @@ export function TryoutCatalog({ quota, packages, pkgFilter, setPkgFilter, pkgQue
       <section id="buku-salah" hidden={!notebookOpen} className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <h2 className="text-lg font-semibold tracking-tight">Buku Salah</h2>
-          <span className="text-xs text-slate-500">Tersimpan di perangkat ini</span>
+          <span className="text-xs text-slate-500">Tersimpan di akunmu</span>
         </div>
         <MistakeNotebook key={storageScope} storageScope={storageScope} onCount={setMistakes} onCatalog={toggleNotebook} />
       </section>

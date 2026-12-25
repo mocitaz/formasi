@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PageLoading, RowsLoading } from "./Loading";
+import { Button, Empty, Panel } from "./ui";
 
 // Pertahankan kolom pencarian saat mengetik, abaikan respons dari filter sebelumnya.
-export function useAdminPage<T>(url: string | null) {
+// `shape` "rows" untuk data yang mengisi satu panel saja, bukan seluruh halaman.
+export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "page") {
   const [revision, setRevision] = useState(0);
   const [state, setState] = useState<{ key: string; data?: T; error?: string }>({ key: "" });
   const key = url + "#" + revision;
@@ -24,9 +27,17 @@ export function useAdminPage<T>(url: string | null) {
   }, [url, key]);
   const reload = () => setRevision(v => v + 1);
   const pending = state.key !== key;
-  const message = pending ? <p role="status" className="p-3 text-sm">Memuat data…</p> : state.error ?
-    <p role="alert" className="p-3 text-sm text-maroon-700">{state.error} <button className="underline" onClick={reload}>Coba lagi</button></p> : null;
+  const whole = shape === "page" && !state.data;
+  const failed = (
+    <div role="alert">
+      <Empty title="Data belum bisa dimuat">
+        {state.error}
+        <span className="mt-4 block"><Button variant="primary" onClick={reload}>Coba lagi</Button></span>
+      </Empty>
+    </div>
+  );
+  const message = pending ? (whole ? <PageLoading /> : <RowsLoading />) : state.error ? (whole ? <Panel>{failed}</Panel> : failed) : null;
   const update = (change: (data: T) => T) => setState(prev =>
     prev.key === key && prev.data ? { ...prev, data: change(prev.data) } : prev);
-  return { data: state.data, message, reload, update };
+  return { data: state.data, pending, message, reload, update };
 }

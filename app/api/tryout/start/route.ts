@@ -1,3 +1,4 @@
+import { isLivePackage } from "@/lib/tryout/taxonomy";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Payload tidak valid." }, { status: 400 });
 
   const bank = await readBankStore();
-  const pkg = bank.packages.find((p) => p.slug === parsed.data.packageSlug && p.status === "PUBLISHED");
+  const pkg = bank.packages.find((p) => p.slug === parsed.data.packageSlug && isLivePackage(p));
   if (!pkg) return NextResponse.json({ error: "Paket tryout tidak ditemukan." }, { status: 404 });
   const canAccess = await getPackageAccess(user);
   if (!canAccess(pkg)) {

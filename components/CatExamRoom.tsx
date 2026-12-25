@@ -125,8 +125,8 @@ export function CatExamRoom({
   const {
     submitting, submitError, confirmSubmit, setConfirmSubmit, handleSubmit,
     handleSubmitRef, submitPending, nextAutoSubmitRef,
-  } = useExamSubmit({ backup, phase, pkg, instansiOptions, storageScope, setResult, setPhase });
-  const { copyBlockedNotice, tabSwitchCount, isFullscreen, toggleFullscreen } = useExamGuards(phase, mode);
+  } = useExamSubmit({ backup, phase, pkg, instansiOptions, storageScope, tabKey: `${draftKey}:pindah-tab`, setResult, setPhase });
+  const { copyBlockedNotice, tabSwitchCount, isFullscreen, toggleFullscreen } = useExamGuards(phase, mode, `${draftKey}:pindah-tab`);
   const { remainingSec, setRemainingSec, questionElapsedSec } = useExamClock({
     phase, currentQ, currentIdx, totalDurationSec, startedAtRef, setAnswers,
     handleSubmitRef, submitPending, nextAutoSubmitRef,

@@ -5,6 +5,7 @@ import replacedJson from "@/data/soal-diganti.json";
 import { getDb, schema, ensureRuntimeSchema } from "@/lib/db";
 import * as runtime from "@/lib/tryout/runtime";
 import * as bank from "@/lib/tryout/bank";
+import { reopenPackage, setRankExcluded } from "@/lib/admin/participant";
 import { findAttemptById, findExamSession, startExamSession, submitExamSession } from "@/lib/tryout/attempts";
 import { attemptQuestions, prepareQuestions, sessionQuestions } from "@/lib/tryout/question-versions";
 import { toSafeQuestion, type BankQuestion, type TryoutPackage } from "@/lib/tryout/taxonomy";
@@ -215,6 +216,32 @@ for (const postgres of [false, true]) {
       else delete local.questionVersions![key];
       await expect(submit()).rejects.toMatchObject({ status: 409 });
       expect((await findExamSession(email, pkg.id))?.submittedAt).toBeNull();
+    });
+
+    it("moderasi peringkat dan buka ulang percobaan menyimpan hasil lama", async () => {
+      const exam = async () => {
+        const s = await startExamSession({ pkg, userEmail: email, mode: "EXAM", extendedTime: false });
+        return (await submitExamSession({
+          pkg, userEmail: email, userName: "Uji", instansiNama: null, instansiSlug: null, jalurKebutuhan: "UMUM", tabSwitches: 3,
+          sessionId: s.id, answers: { [pkg.questionIds[0]]: { selected: "A", timeSpentSec: 1 } },
+        })).attempt;
+      };
+      const first = await exam();
+      expect(await findAttemptById(first.id)).toMatchObject({ isFirstAttempt: true, tabSwitches: 3 });
+
+      expect(await setRankExcluded(first.id, true)).toMatchObject({ isFirstAttempt: false, rankExcluded: true });
+      expect(await setRankExcluded(first.id, true)).toBeNull();
+      expect(await setRankExcluded(first.id, false)).toMatchObject({ isFirstAttempt: true, rankExcluded: false });
+
+      const archived = await reopenPackage({ email, packageId: pkg.id, reason: "listrik padam", actor: "admin@test.invalid" });
+      expect(archived?.attempt?.id).toBe(first.id);
+      expect(await findAttemptById(first.id)).toBeNull();
+      expect(await findExamSession(email, pkg.id)).toBeNull();
+      expect(await reopenPackage({ email, packageId: pkg.id, reason: "ulang lagi", actor: "a" })).toBeNull();
+
+      const second = await exam();
+      expect(second.isFirstAttempt).toBe(false);
+      expect(await setRankExcluded(second.id, false)).toBeNull();
     });
   });
 }

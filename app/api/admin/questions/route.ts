@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { badRequest, staffRoute } from "@/lib/auth/admin-api";
-import { deleteQuestion, importQuestions, saveQuestion } from "@/lib/tryout/content";
+import { bulkUpdateQuestions, deleteQuestion, importQuestions, saveQuestion } from "@/lib/tryout/content";
 import { firstError } from "@/lib/tryout/question-check";
 import { appendAuditLog } from "@/lib/tryout/runtime";
 
@@ -69,6 +69,24 @@ export const POST = staffRoute("STAFF", async ({ req, staff }) => {
     await appendAuditLog(staff.email, result.created ? "CREATE_QUESTION" : "UPDATE_QUESTION", result.question.id, short(result.question.stem));
   }
   return NextResponse.json(result, { status: 201 });
+});
+
+const BulkSchema = z.object({
+  ids: z.array(z.string().min(1)).min(1).max(500),
+  change: z.object({
+    status: z.enum(["DRAFT", "REVIEW", "PUBLISHED", "ARCHIVED"]).optional(),
+    subTopic: z.string().min(2).max(80).optional(),
+    difficulty: z.enum(["EASY", "MEDIUM", "HOTS"]).optional(),
+  }).refine((c) => Object.values(c).some(Boolean), "Pilih perubahan yang mau diterapkan."),
+});
+
+export const PATCH = staffRoute("ADMIN", async ({ req, staff }) => {
+  const parsed = BulkSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return badRequest(parsed.error.issues[0]?.message ?? "Data tidak valid.");
+  const result = await bulkUpdateQuestions(parsed.data.ids, parsed.data.change, staff);
+  await appendAuditLog(staff.email, "BULK_QUESTIONS", "bank soal",
+    `${result.updated} soal · ${Object.entries(parsed.data.change).map(([k, v]) => `${k}=${v}`).join(", ")}`);
+  return NextResponse.json(result);
 });
 
 export const DELETE = staffRoute("STAFF", async ({ req, staff }) => {
