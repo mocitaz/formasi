@@ -19,15 +19,10 @@ function consumeLoginPromoFlag(): boolean {
 
 /**
  * Popup interaktif promo WELCOME30 (diskon 30% semua paket).
- * Selalu tampil setiap kali login bagi user gratis yang belum pernah membeli paket.
+ * Tampil setiap kali login bagi user gratis yang belum pernah membeli paket, selama vouchernya masih berlaku (dicek di server).
  * Satu kanvas putih menyatu tanpa pembatas warna; foto KORPRI menyatu mulus di kanan.
  */
-export function WelcomeVoucherPopup({
-  eligible,
-}: {
-  userId?: string;
-  eligible: boolean;
-}) {
+export function WelcomeVoucherPopup({ eligible }: { eligible: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);

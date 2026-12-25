@@ -10,3 +10,5 @@ next-env.d.ts
 .vercel
 coverage
 .claude/
+# Foto sumber, versi webnya ada di public/
+/assets/

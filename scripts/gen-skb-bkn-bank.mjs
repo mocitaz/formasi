@@ -1019,8 +1019,8 @@ const SKB_PACKAGES = [
   {
     id: "pkg-skb-kehutanan",
     slug: "skb-2026-kehutanan",
-    title: "SKB #05 — Kehutanan, Polhut & Manggala Agni (Seri HOTS)",
-    description: "Full 100 soal · 90 menit seri lanjutan HOTS Kementerian Kehutanan: studi kasus Dalkarhutla, patroli Polhut, konservasi KSDAE, dan Perhutanan Sosial.",
+    title: "SKB #05 — Kehutanan, Polhut & Manggala Agni",
+    description: "Full 100 soal · 90 menit campuran mudah, sedang, dan HOTS untuk Kementerian Kehutanan: Dalkarhutla, patroli Polhut, konservasi KSDAE, dan Perhutanan Sosial.",
     examType: "SKB",
     durationMinutes: 90,
     isFree: false,

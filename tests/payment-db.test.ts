@@ -64,6 +64,33 @@ describe.skipIf(!url)("PostgreSQL", () => {
     expect(Math.round((last - Date.now()) / 86_400_000)).toBe(360);
   });
 
+  it("ubah tier manual tidak menghapus akses yang dibeli", async () => {
+    const { orders, getDb, schema } = await load();
+    const { setPgUserTier, PaidAccessError } = await import("@/lib/auth/admin-users");
+    const u = await newUser();
+    const o = await order(u.email, "prod-skd-intensif");
+    await orders.updateOrderStatus(o.id, "PAID");
+    const [bought] = await u.entitlements();
+    await setPgUserTier(u.id, "ALL_ACCESS");
+    expect(await u.entitlements()).toHaveLength(2);
+    await setPgUserTier(u.id, "SKD_INTENSIF");
+    expect(await u.entitlements()).toEqual([bought]);
+    await expect(setPgUserTier(u.id, "FREE")).rejects.toThrow(PaidAccessError);
+    // Pembelian lama yang belum tertaut tidak boleh ditebak sebagai akses manual
+    await getDb().update(schema.userEntitlements).set({ appOrderId: null }).where(eq(schema.userEntitlements.userId, u.id));
+    await expect(setPgUserTier(u.id, "FREE")).rejects.toThrow(PaidAccessError);
+    expect(await u.entitlements()).toHaveLength(1);
+  });
+
+  it("dua checkout bersamaan tidak bisa memakai voucher yang sama", async () => {
+    const { growth } = await load();
+    const u = await newUser();
+    const code = "SEKALI" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    await growth.createVoucher({ code, discountType: "PERCENT", value: 10, minOrderIdr: 0, maxUses: 0, validFrom: null, validUntil: null });
+    const results = await Promise.allSettled([1, 2, 3].map(() => order(u.email, "prod-skd-intensif", code)));
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+  });
+
   it("order PAID tidak bisa dibatalkan tanpa force, dan batal → lunas ulang tidak memberi akses ganda", async () => {
     const { orders } = await load();
     const u = await newUser();

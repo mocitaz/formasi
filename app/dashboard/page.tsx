@@ -21,9 +21,9 @@ import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages } from "@/lib/tryout/taxonomy";
 import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { listAttemptsForUser, unfinishedPackages } from "@/lib/tryout/attempts";
-import { getAnnouncement } from "@/lib/tryout/growth";
+import { findVoucherByCode, getAnnouncement } from "@/lib/tryout/growth";
 import { broadcastsFor, listBroadcasts } from "@/lib/tryout/broadcasts";
-import { listOrdersForUser } from "@/lib/tryout/orders";
+import { listOrdersForUser, WELCOME_VOUCHER_CODE, welcomeVoucherLive } from "@/lib/tryout/orders";
 import { computeUpgradePricing } from "@/lib/tryout/upgrade";
 import { rankTopics } from "@/lib/tryout/plan";
 
@@ -119,6 +119,10 @@ export default async function DashboardPage({ searchParams }: {
       sessionExpiry: expiry.get(p.id),
     }));
 
+  const firstPurchase = user.activeTier === "FREE" && !userOrders.some((o) => o.status === "PAID");
+  const welcomePromo = firstPurchase &&
+    welcomeVoucherLive(await findVoucherByCode(WELCOME_VOUCHER_CODE), bank.products.filter((p) => p.isActive).map((p) => p.priceIdr));
+
   const products: DashboardProductItem[] = bank.products
     .filter((p) => p.isActive)
     .map((p) => ({
@@ -184,6 +188,7 @@ export default async function DashboardPage({ searchParams }: {
         quota={quota}
         products={products}
         userOrders={userOrders}
+        welcomePromo={welcomePromo}
         userAttempts={userAttempts}
         packageTitles={packageTitles}
         notices={buildNoticeFeed({ user, announcement, broadcasts: broadcastsFor(await listBroadcasts(), { paid: user.activeTier !== "FREE", tried: userAttempts.length > 0 }), orders: userOrders, attempts: userAttempts, sessions, packages, products: bank.products })}

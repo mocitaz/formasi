@@ -63,6 +63,7 @@ export function DashboardWorkspace({
   quota,
   products,
   userOrders,
+  welcomePromo,
   userAttempts,
   packageTitles,
   notices,
@@ -76,6 +77,7 @@ export function DashboardWorkspace({
   quota: PackageQuota;
   products: DashboardProductItem[];
   userOrders: SandboxOrder[];
+  welcomePromo: boolean;
   userAttempts: AttemptRecord[];
   packageTitles: Record<string, string>;
   notices: NoticeFeed;
@@ -233,10 +235,7 @@ export function DashboardWorkspace({
         <LogoutDialog name={name} email={user.email} avatarUrl={avatarUrl}
           onDismiss={() => setConfirmLogout(false)} />
       )}
-      <WelcomeVoucherPopup
-        userId={user.id}
-        eligible={user.activeTier === "FREE" && !userOrders.some((o) => o.status === "PAID")}
-      />
+      <WelcomeVoucherPopup eligible={welcomePromo} />
     </>
   );
 }

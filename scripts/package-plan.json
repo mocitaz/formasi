@@ -315,8 +315,8 @@
   {
     "id": "pkg-skd-premium-11",
     "slug": "skd-2026-killer-hots-twk-analitis",
-    "title": "Tryout SKD #13 — Killer HOTS TWK & Analitis",
-    "description": "Dirancang untuk mendongkrak skor TWK studi kasus aktual (integritas, bela negara digital, EYD V) serta penalaran analitis & silogisme tingkat lanjut.",
+    "title": "Tryout SKD #13 — TWK & Penalaran Analitis",
+    "description": "Simulasi 110 soal campuran mudah, sedang, dan HOTS dengan TWK studi kasus (integritas, bela negara digital, EYD V) serta penalaran analitis.",
     "isFree": false,
     "isScheduled": false,
     "examType": "SKD",
@@ -339,8 +339,8 @@
   {
     "id": "pkg-skd-premium-12",
     "slug": "skd-2026-killer-hots-numerik-figural",
-    "title": "Tryout SKD #14 — Killer HOTS Numerik & Figural Visual",
-    "description": "Latihan intensif manajemen waktu TIU: deret multi-larik, perbandingan kuantitatif jebakan, soal cerita cepat, dan 10 soal figural opsi gambar A–E.",
+    "title": "Tryout SKD #14 — Numerik & Figural Visual",
+    "description": "Simulasi 110 soal dengan TIU yang dominan tingkat sedang: deret, perbandingan kuantitatif, soal cerita, dan figural opsi gambar A–E.",
     "isFree": false,
     "isScheduled": false,
     "examType": "SKD",
@@ -567,8 +567,8 @@
   {
     "id": "pkg-skb-kehutanan",
     "slug": "skb-2026-kehutanan",
-    "title": "SKB #05 — Kehutanan, Polhut & Manggala Agni (Seri HOTS)",
-    "description": "Full 100 soal · 90 menit seri lanjutan HOTS Kementerian Kehutanan: studi kasus Dalkarhutla, patroli Polhut, konservasi KSDAE, dan Perhutanan Sosial.",
+    "title": "SKB #05 — Kehutanan, Polhut & Manggala Agni",
+    "description": "Full 100 soal · 90 menit campuran mudah, sedang, dan HOTS untuk Kementerian Kehutanan: Dalkarhutla, patroli Polhut, konservasi KSDAE, dan Perhutanan Sosial.",
     "examType": "SKB",
     "durationMinutes": 90,
     "isFree": false,
