@@ -1,3 +1,4 @@
+import { isLivePackage } from "@/lib/tryout/taxonomy";
 import { selectedMajors } from "./seo/formasi";
 import { PANDUAN_ARTICLES } from "@/data/panduan-cpns";
 import type { Dataset } from "./data";
@@ -39,7 +40,7 @@ export function buildSitemap(name: SitemapName, ds: Dataset, packages: TryoutPac
       return [...STATIC_PATHS, ...majors, ...PANDUAN_ARTICLES.map((a) => `/panduan/${a.slug}`)].map((path) => ({ path }));
     }
     case "tryout":
-      return packages.filter((p) => p.status === "PUBLISHED").map((p) => ({ path: `/tryout/${p.slug}` }));
+      return packages.filter((p) => isLivePackage(p)).map((p) => ({ path: `/tryout/${p.slug}` }));
     case "instansi": {
       const last = latestBy(ds.list, (f) => [f.instansi.slug]);
       return ds.instansi.map((i) => ({ path: `/instansi/${i.slug}`, lastmod: last.get(i.slug) }));

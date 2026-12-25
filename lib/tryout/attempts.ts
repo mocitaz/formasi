@@ -1,3 +1,4 @@
+import { logActivity } from "@/lib/activity";
 import { getPackageLeaderboard } from "./leaderboard";
 import crypto from "node:crypto";
 import { and, count, desc, eq, gte, isNull, sql } from "drizzle-orm";
@@ -81,6 +82,15 @@ export async function countAttemptsByEmail(): Promise<Map<string, number>> {
   return out;
 }
 
+
+async function wasReopened(email: string, packageId: string): Promise<boolean> {
+  if (!isDbConfigured()) {
+    return Boolean((await readRuntimeStore()).attemptArchive?.some((a) => a.userEmail === email && a.packageId === packageId));
+  }
+  const t = schema.appAttemptArchive;
+  const rows = await getDb().select({ id: t.id }).from(t).where(and(eq(t.userEmail, email), eq(t.packageId, packageId))).limit(1);
+  return rows.length > 0;
+}
 
 /* ------------------------------ Sesi ujian ------------------------------ */
 
@@ -168,6 +178,9 @@ type StartInput = {
   checkQuota?: (opts: { db?: DbOrTx; packages: TryoutPackage[] }) => Promise<boolean>;
 };
 
+const logExam = (kind: "exam_start" | "exam_submit", who: { userId?: string; userEmail: string; userName?: string }, detail: string) =>
+  logActivity({ kind, userId: who.userId, email: who.userEmail, name: who.userName, detail });
+
 export const QUOTA_DENIED = "Paket ini belum termasuk dalam langgananmu.";
 
 export async function startExamSession(input: StartInput): Promise<ExamSessionRecord> {
@@ -224,7 +237,10 @@ async function startSession(input: StartInput): Promise<ExamSessionRecord> {
         .onConflictDoNothing()
         .returning({ id: schema.appExamSessions.id });
     });
-    if (created.length) return session;
+    if (created.length) {
+      await logExam("exam_start", input, pkg.title);
+      return session;
+    }
     // Dua tab bersamaan harus menerima urutan dan versi milik sesi yang menang.
     const winner = await findExamSession(email, pkg.id);
     if (!winner || winner.submittedAt) throw new ExamFlowError(ALREADY_DONE, 409);
@@ -237,6 +253,7 @@ async function startSession(input: StartInput): Promise<ExamSessionRecord> {
   saveQuestionsLocal(runtime, prepared);
   runtime.examSessions = [...(runtime.examSessions ?? []), session];
   await writeRuntimeStore(runtime);
+  await logExam("exam_start", input, pkg.title);
   return session;
 }
 
@@ -268,6 +285,7 @@ type SubmitInput = {
   instansiNama: string | null;
   jalurKebutuhan: JalurKebutuhan;
   answers: SubmittedAnswers;
+  tabSwitches?: number;
 };
 
 export async function submitExamSession(input: SubmitInput) {
@@ -316,6 +334,9 @@ async function submit(input: SubmitInput) {
   const pgEval = evaluateSkdPassingGrade(input.jalurKebutuhan, { twk: scores.TWK, tiu: scores.TIU, tkp: scores.TKP });
   const maxPossible = questions.length * 5;
 
+  // Percobaan yang pernah dibuka ulang tidak masuk peringkat: soalnya sudah pernah dilihat
+  const reopened = await wasReopened(email, pkg.id);
+
   const record: AttemptRecord = {
     examSessionId: session.id,
     id: `att-${crypto.randomBytes(8).toString("hex")}`,
@@ -330,7 +351,8 @@ async function submit(input: SubmitInput) {
     jalurKebutuhan: input.jalurKebutuhan,
     mode: session.mode,
     // Hanya attempt berflag ini yang masuk peringkat
-    isFirstAttempt: session.mode === "EXAM" && onTime,
+    isFirstAttempt: session.mode === "EXAM" && onTime && !reopened,
+    tabSwitches: session.mode === "EXAM" ? (input.tabSwitches ?? null) : null,
     scoreTwk: scores.TWK,
     scoreTiu: scores.TIU,
     scoreTkp: scores.TKP,
@@ -373,6 +395,8 @@ async function submit(input: SubmitInput) {
     if (user) user.attemptsCount = (user.attemptsCount ?? 0) + 1;
     await writeRuntimeStore(runtime);
   }
+
+  await logExam("exam_submit", input, `${pkg.title} · skor ${record.scoreTotal}`);
 
   void sendTryoutResultEmail({
     toEmail: record.userEmail,

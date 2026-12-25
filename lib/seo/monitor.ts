@@ -74,6 +74,7 @@ export type SeoMonitorSummary = {
   siteUrl: string;
   days: number;
   healthScore: number;
+  auditsPending?: boolean;
   totalIndexableUrls: number;
   robotsOk: boolean;
   sitemapOk: boolean;
@@ -483,20 +484,25 @@ export async function getSeoMonitorSummary({
   days = 14,
   origin,
   forceRefresh = false,
+  quick = false,
 }: {
   days?: number;
   origin: string;
   forceRefresh?: boolean;
+  /** Lewati audit halaman (bagian paling lama) bila belum ada di cache. */
+  quick?: boolean;
 }): Promise<SeoMonitorSummary> {
   const safeDays = Math.max(7, Math.min(30, Math.round(days)));
 
-  const [ds, store, tech, organic, gsc] = await Promise.all([
+  const [ds, store, audited, organic, gsc] = await Promise.all([
     getDataset(),
     readBankStore(),
-    runTechnicalAudits(origin, forceRefresh),
+    quick && !(auditCache && auditCache.origin === origin) ? null : runTechnicalAudits(origin, forceRefresh),
     getOrganicTraffic(safeDays),
     fetchGscSummary(safeDays, forceRefresh),
   ]);
+
+  const tech = audited ?? { audits: [] as SeoPageAudit[], robotsOk: true, sitemapOk: true };
 
   const sitemaps: SeoSitemapItem[] = SITEMAP_NAMES.map((name) => {
     const entries = buildSitemap(name, ds, store.packages);
@@ -525,6 +531,7 @@ export async function getSeoMonitorSummary({
     organic,
     gsc,
     generatedAt: new Date().toISOString(),
+    auditsPending: !audited,
   };
 
   return {

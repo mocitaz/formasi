@@ -1,3 +1,4 @@
+import { voucherInWindow } from "./promo";
 import type { BankQuestion } from "./taxonomy";
 import type { AttemptRecord } from "./runtime";
 
@@ -101,10 +102,12 @@ export function computeTimeAccuracyMatrix(attempt: AttemptRecord, questions: Ban
 }
 
 export function calculateVoucherDiscount(
-  voucher: { discountType: "PERCENT" | "FIXED"; value: number; minOrderIdr: number; maxUses: number; usedCount: number; isActive: boolean },
+  voucher: { discountType: "PERCENT" | "FIXED"; value: number; minOrderIdr: number; maxUses: number; usedCount: number; isActive: boolean; validFrom?: string | null; validUntil?: string | null },
   amountIdr: number,
 ): { ok: true; discountIdr: number; finalIdr: number } | { ok: false; error: string } {
   if (!voucher.isActive) return { ok: false, error: "Kode voucher sudah tidak aktif." };
+  const outside = voucherInWindow(voucher);
+  if (outside) return { ok: false, error: outside };
   if (voucher.maxUses > 0 && voucher.usedCount >= voucher.maxUses) {
     return { ok: false, error: "Kuota pemakaian kode voucher sudah habis." };
   }

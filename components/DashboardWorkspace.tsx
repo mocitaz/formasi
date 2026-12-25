@@ -33,6 +33,7 @@ import { TersimpanPage } from "@/components/TersimpanPage";
 import { BandingkanPage } from "@/components/BandingkanPage";
 import { BillingPanel } from "@/components/dashboard/BillingPanel";
 import { DashboardProfileHub } from "@/components/DashboardProfileHub";
+import { WelcomeVoucherPopup } from "@/components/WelcomeVoucherPopup";
 
 export type {
   DashboardInstansiOption,
@@ -145,7 +146,7 @@ export function DashboardWorkspace({
           {activeTab === "ringkasan" && (
             <DashboardHome firstName={name.trim().split(/\s+/)[0] || "Peserta"} progress={progress}
               attempts={userAttempts} packages={packages} titles={packageTitles} topics={topics}
-              seat={seatInfo} agency={selectedInstansi} selectTrend={setSelectedTrendIdx} />
+              seat={seatInfo} agency={selectedInstansi} selectTrend={setSelectedTrendIdx} quota={quota} products={products} />
           )}
 
           {/* ================= TAB 2: KATALOG TRYOUT ================= */}
@@ -232,6 +233,10 @@ export function DashboardWorkspace({
         <LogoutDialog name={name} email={user.email} avatarUrl={avatarUrl}
           onDismiss={() => setConfirmLogout(false)} />
       )}
+      <WelcomeVoucherPopup
+        userId={user.id}
+        eligible={user.activeTier === "FREE" && !userOrders.some((o) => o.status === "PAID")}
+      />
     </>
   );
 }

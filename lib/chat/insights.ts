@@ -21,7 +21,10 @@ export type ChatLogRecord = {
   toolsUsed: string[];
   success: boolean;
   createdAt: string;
+  flag?: ChatFlag | null;
 };
+
+export type ChatFlag = "BAD" | "FAQ" | "ARTICLE";
 
 export type ChatInsightsSummary = {
   runtime: ReturnType<typeof chatMetrics>;
@@ -83,6 +86,7 @@ async function createTable() {
     );
   `);
   await db.execute(sql`CREATE INDEX IF NOT EXISTS app_chat_logs_created_idx ON app_chat_logs (created_at);`);
+  await db.execute(sql`ALTER TABLE app_chat_logs ADD COLUMN IF NOT EXISTS flag text`);
 }
 
 async function appendLocal(record: ChatLogRecord) {
@@ -149,6 +153,25 @@ export async function recordChatInsight(input: {
   }
 }
 
+export async function setChatFlag(id: string, flag: ChatFlag | null): Promise<boolean> {
+  if (isDbConfigured()) {
+    await ensurePgTable();
+    const rows = await getDb().execute<{ id: string }>(sql`UPDATE app_chat_logs SET flag = ${flag} WHERE id::text = ${id} RETURNING id::text`);
+    return rows.length > 0;
+  }
+  let found = false;
+  localQueue = localQueue.then(async () => {
+    const list = JSON.parse(await fs.readFile(localFile(), "utf8")) as ChatLogRecord[];
+    const target = list.find((l) => l.id === id);
+    if (!target) return;
+    target.flag = flag;
+    found = true;
+    await fs.writeFile(localFile(), JSON.stringify(list), { mode: 0o600 });
+  }).catch(() => {});
+  await localQueue;
+  return found;
+}
+
 export async function getChatInsightsSummary(rawDays = 14): Promise<ChatInsightsSummary> {
   const days = Math.max(7, Math.min(30, Math.round(rawDays)));
   const rangeStartIso = new Date(Date.now() - days * 86_400_000).toISOString();
@@ -166,8 +189,9 @@ export async function getChatInsightsSummary(rawDays = 14): Promise<ChatInsights
         tools_used: string;
         success: boolean;
         created_at: string;
+        flag: string | null;
       }>(sql`
-        SELECT id::text, question, topic, pathname, tools_used, success, created_at::text
+        SELECT id::text, question, topic, pathname, tools_used, success, created_at::text, flag
         FROM app_chat_logs
         WHERE created_at >= ${rangeStartIso}::timestamptz
         ORDER BY created_at DESC
@@ -181,6 +205,7 @@ export async function getChatInsightsSummary(rawDays = 14): Promise<ChatInsights
         toolsUsed: r.tools_used ? r.tools_used.split(",").filter(Boolean) : [],
         success: Boolean(r.success),
         createdAt: r.created_at,
+        flag: r.flag as ChatFlag | null,
       }));
     } catch {
       logs = [];

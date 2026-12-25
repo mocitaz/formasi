@@ -12,6 +12,7 @@ import {
   Search,
 } from "lucide-react";
 import { QuestionContent } from "./QuestionContent";
+import { markMistake } from "./exam/mistakes";
 import type { MistakeItem } from "./CatExamRoom";
 
 const MISTAKE_KEY_PREFIX = "formasi_mistake_book_v1";
@@ -26,28 +27,52 @@ export function MistakeNotebook({ storageScope = "guest", onCount, onCatalog }: 
 }) {
   const storageKey = `${MISTAKE_KEY_PREFIX}:${storageScope}`;
   const [items, setItems] = useState<MistakeItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
   const [catFilter, setCatFilter] = useState<CatFilter>("ALL");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      const stored = raw ? JSON.parse(raw) : [];
-      const list = Array.isArray(stored) ? stored : [];
+    let alive = true;
+    const show = (list: MistakeItem[]) => {
       setItems(list);
       onCount?.(list.length);
+    };
+    let local: MistakeItem[] = [];
+    try {
+      const stored = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+      if (Array.isArray(stored)) local = stored;
     } catch {
-      setItems([]);
-      onCount?.(0);
+      /* salinan browser rusak: pakai data akun saja */
     }
+    // Tanpa salinan browser, jangan tampilkan "0" sebelum data akun tiba
+    if (local.length) show(local);
+    // Data akun jadi acuan; salinan lama di browser yang tidak ada di sana tetap ditampilkan
+    fetch("/api/mistakes", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { items: MistakeItem[]; hidden: string[] } | null) => {
+        if (!alive) return;
+        if (!data) return show(local);
+        const known = new Set([...data.items.map((m) => m.question.id), ...data.hidden]);
+        show([...data.items, ...local.filter((m) => !known.has(m.question.id))]);
+      })
+      .catch(() => {
+        if (alive) show(local);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
   }, [storageKey, onCount]);
 
   const removeOne = (id: string) => {
     const next = items.filter((m) => m.question.id !== id);
     setItems(next);
     onCount?.(next.length);
+    markMistake(id, true);
     setRevealed((prev) => {
       if (!prev.has(id)) return prev;
       const copy = new Set(prev);
@@ -55,7 +80,8 @@ export function MistakeNotebook({ storageScope = "guest", onCount, onCatalog }: 
       return copy;
     });
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
+      const stored: MistakeItem[] = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+      localStorage.setItem(storageKey, JSON.stringify(stored.filter((m) => m.question.id !== id)));
     } catch {
       /* abaikan */
     }
@@ -125,7 +151,9 @@ export function MistakeNotebook({ storageScope = "guest", onCount, onCatalog }: 
       )}
 
       {/* Empty State atau Daftar Soal Berhalaman (5 soal / halaman) */}
-      {items.length === 0 ? (
+      {items.length === 0 && loading ? (
+        <p role="status" className="rounded-[20px] bg-white px-6 py-11 text-center text-[13px] text-slate-500">Memuat Buku Salah…</p>
+      ) : items.length === 0 ? (
         <div className="rounded-[20px] border border-slate-200/85 bg-white px-6 py-11 text-center">
           <span className="mx-auto inline-flex size-11 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-slate-500">
             <BookmarkCheck aria-hidden className="size-5" />

@@ -1,3 +1,4 @@
+import { logEmail } from "./log";
 import { SITE_URL } from "@/lib/site";
 
 const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
@@ -733,6 +734,18 @@ export function renderEmailPreviewById(
 }
 
 export async function sendBrevoEmail(input: {
+  toEmail: string;
+  toName?: string;
+  subject: string;
+  htmlContent: string;
+  textContent: string;
+}): Promise<{ ok: boolean; error?: string }> {
+  const result = await deliver(input);
+  await logEmail(input.toEmail, input.subject, result.ok, result.error);
+  return result;
+}
+
+async function deliver(input: {
   toEmail: string;
   toName?: string;
   subject: string;

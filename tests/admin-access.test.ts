@@ -57,7 +57,7 @@ describe("rute admin", () => {
       ["revisions", "POST"], ["users", "GET"], ["users", "POST"], ["users", "PATCH"], ["users", "DELETE"], ["packages", "POST"], ["packages", "DELETE"],
     ];
     for (const [r, m] of denied) expect([r, m, (await call(r, m, m === "GET" ? undefined : {})).status]).toEqual([r, m, 403]);
-    for (const type of ["create_voucher", "toggle_voucher", "delete_voucher", "update_announcement"]) expect((await call("growth", "POST", { type })).status).toBe(403);
+    for (const type of ["create_voucher", "toggle_voucher", "delete_voucher", "save_announcement", "delete_announcement"]) expect((await call("growth", "POST", { type })).status).toBe(403);
     expect((await call("revisions", "GET", undefined, "?kind=PRODUCT&id=prod-eceran-to")).status).toBe(403);
     expect((await call("revisions", "GET", undefined, "?kind=QUESTION")).status).toBe(403);
   });

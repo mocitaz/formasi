@@ -25,7 +25,7 @@ const TIER_DEFAULT_NAME: Record<PaidTier, string> = {
 export function computeUpgradePricing(
   userActiveTier: Tier | null | undefined,
   targetProduct: Pick<AdminProduct, "tier" | "priceIdr">,
-  allProducts: Pick<AdminProduct, "tier" | "name" | "priceIdr">[],
+  allProducts: Pick<AdminProduct, "tier" | "name" | "priceIdr" | "basePriceIdr">[],
 ): UpgradePricing {
   const tier: Tier = userActiveTier ?? "FREE";
   const basePriceIdr = targetProduct.priceIdr;
@@ -60,7 +60,8 @@ export function computeUpgradePricing(
   }
 
   const currentProduct = allProducts.find((p) => p.tier === tier);
-  const currentValue = currentProduct?.priceIdr ?? 0;
+  // Nilai paket yang sudah dimiliki dihitung dari harga dasar, bukan harga promo
+  const currentValue = currentProduct?.basePriceIdr ?? currentProduct?.priceIdr ?? 0;
   // Potong sebesar nilai paket aktif, tetap jaga selisih minimal Rp1.000 jika harga target lebih tinggi
   const maxCredit = Math.max(0, basePriceIdr - 1000);
   const creditIdr = Math.min(currentValue, maxCredit);

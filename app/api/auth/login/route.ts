@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
+import { LOCAL_DEMO_PASSWORDS } from "@/lib/auth/demo";
 import { createSession, verifyPassword } from "@/lib/auth/session";
 import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
@@ -10,13 +11,6 @@ const LoginSchema = z.object({
   email: z.string().trim().email("Format email tidak valid").toLowerCase(),
   password: z.string().min(1, "Password wajib diisi"),
 });
-
-// Password default khusus akun seed di mode Local Sandbox (tanpa PostgreSQL)
-const LOCAL_DEMO_PASSWORDS: Record<string, string> = {
-  "admin@formasi.web.id": "admin123",
-  "editor@formasi.web.id": "editor123",
-  "peserta@formasi.web.id": "peserta123",
-};
 
 export async function POST(req: Request) {
   let body: unknown;
@@ -61,7 +55,7 @@ export async function POST(req: Request) {
 
     if (!ok) return NextResponse.json({ error: "Email atau password salah." }, { status: 401 });
 
-    await createSession(user.id);
+    await createSession(user.id, { method: "email" });
     return NextResponse.json({
       user: { id: user.id, email: user.email, name: user.name, role: user.role, activeTier: user.activeTier },
     });
@@ -95,7 +89,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Email atau password salah." }, { status: 401 });
   }
 
-  await createSession(user.id);
+  await createSession(user.id, { method: "email" });
   return NextResponse.json({
     user: { id: user.id, email: user.email, name: user.name, role: user.role },
   });

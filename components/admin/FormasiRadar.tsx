@@ -1,13 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Building2, Clock3, Database, FileCheck2, GraduationCap, RefreshCw, Sparkles } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { num, relatif } from "@/lib/format";
-import { Figures } from "./Figures";
-import { Button, callApi, Empty, Panel, PanelHeader, SearchInput, Segmented, type Notify } from "./ui";
+import { heroPrimary, heroSecondary, PageHero } from "./PageHero";
+import { Badge, Button, callApi, Empty, Panel, PanelHeader, SearchInput, Select, type Notify } from "./ui";
+import { PageLoading } from "./Loading";
 
 type RadarResponse = {
+  sync: { checkedAt: string | null; lastAttemptAt: string | null; failStreak: number; lastError: string | null } | null;
   summary: {
     totalFormasi: number;
     totalKuota: number;
@@ -35,6 +37,7 @@ type RadarResponse = {
     instansiNama: string;
     instansiSlug: string;
     kuota: number;
+    formasi: number;
     lastChanged: string;
   }[];
 };
@@ -44,6 +47,8 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
   const [loading, setLoading] = useState(true);
   const [revalidating, setRevalidating] = useState(false);
   const [search, setSearch] = useState("");
+  const [syncing, setSyncing] = useState(false);
+  const [now] = useState(() => Date.now());
   const [edaranFilter, setEdaranFilter] = useState<"ALL" | "HAS" | "MISSING">("ALL");
 
   const load = useCallback(async () => {
@@ -57,6 +62,15 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
   useEffect(() => {
     void load();
   }, [load]);
+
+  const runNow = async () => {
+    setSyncing(true);
+    const r = await callApi<{ changed: boolean }>("/api/admin/formasi-radar", "POST", { action: "sync" });
+    setSyncing(false);
+    if (!r.ok) notify(r.error, "error");
+    else notify(r.data.changed ? "Data formasi diperbarui." : "Sinkron berhasil, tidak ada perubahan.");
+    await load();
+  };
 
   const revalidate = async () => {
     setRevalidating(true);
@@ -76,18 +90,7 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
     );
   }, [data, search, edaranFilter]);
 
-  if (loading && !data) {
-    return (
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-[108px] animate-pulse rounded-[18px] bg-white/80" />
-          ))}
-        </div>
-        <div className="h-[320px] animate-pulse rounded-[20px] bg-white/80" />
-      </div>
-    );
-  }
+  if (loading && !data) return <PageLoading />;
 
   if (!data) {
     return (
@@ -103,155 +106,75 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
     );
   }
 
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-[12.5px] text-slate-500">
-          <span className="size-2 rounded-full bg-emerald-500" />
-          <span>
-            Dataset BKN aktif · {num(data.summary.totalLokasi)} lokasi penempatan · {num(data.summary.edaranCount)} surat edaran resmi
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" disabled={loading} onClick={() => void load()}>
-            <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} /> Muat Ulang
-          </Button>
-          <Button variant="dark" size="sm" disabled={revalidating} onClick={() => void revalidate()}>
-            <Sparkles className="size-3.5" /> {revalidating ? "Menyegarkan…" : "Revalidate Cache Publik"}
-          </Button>
-        </div>
-      </div>
+  const checked = data.sync?.checkedAt;
+  const stale = !checked || now - Date.parse(checked) > 24 * 3600_000;
 
-      <Figures
-        items={[
-          {
-            label: "Total Formasi BKN",
-            value: num(data.summary.totalFormasi),
-            note: `${num(data.summary.totalKuota)} total kuota`,
-            icon: Database,
-            hero: true,
-          },
-          {
-            label: "Instansi Terdaftar",
-            value: num(data.summary.totalInstansi),
-            note: `${num(data.summary.edaranMatchedCount)} ada surat edaran`,
-            tone: "emerald",
-            icon: Building2,
-          },
-          {
-            label: "Jurusan & Jabatan",
-            value: num(data.summary.totalProdi),
-            note: `${num(data.summary.totalJabatan)} jenis jabatan`,
-            icon: GraduationCap,
-          },
-          {
-            label: "Pembaruan Terakhir",
-            value: data.summary.latestChangeAt ? relatif(data.summary.latestChangeAt) : "—",
-            note: "sinkronisasi data BKN",
-            icon: Clock3,
-          },
+  const failing = data.sync?.failStreak ?? 0;
+  const missing = data.instansiList.length - data.summary.edaranMatchedCount;
+  const pick = (v: typeof edaranFilter) => setEdaranFilter(edaranFilter === v ? "ALL" : v);
+
+  return (
+    <div className="space-y-4 sm:space-y-5">
+      <PageHero
+        eyebrow="Radar formasi"
+        title={failing ? `Sinkron gagal ${num(failing)}× berturut-turut` : stale ? "Data belum disinkronkan lebih dari sehari" : `${num(data.summary.totalFormasi)} formasi, data terbaru`}
+        detail={`Terakhir berhasil ${checked ? relatif(checked) : "belum pernah"}.${data.sync?.lastError ? ` ${data.sync.lastError}` : ""}`}
+        art="cpns-duo-banner"
+        actions={
+          <>
+            <button type="button" className={heroPrimary} disabled={syncing} onClick={() => void runNow()}>
+              <RefreshCw aria-hidden className={`size-4 ${syncing ? "animate-spin" : ""}`} /> {syncing ? "Menyinkronkan…" : "Jalankan sinkron"}
+            </button>
+            <button type="button" className={heroSecondary} disabled={revalidating} onClick={() => void revalidate()}>{revalidating ? "Menyegarkan…" : "Segarkan halaman publik"}</button>
+          </>
+        }
+        stats={[
+          { label: "Kuota", value: num(data.summary.totalKuota), note: `dari ${num(data.summary.totalFormasi)} formasi` },
+          { label: "Instansi", value: num(data.summary.totalInstansi), note: `${num(data.summary.totalLokasi)} lokasi penempatan` },
+          { label: "Jabatan", value: num(data.summary.totalJabatan), note: `${num(data.summary.totalProdi)} jurusan` },
+          { label: "Belum ada edaran", value: num(missing), note: "klik untuk melihat", warn: missing > 0, active: edaranFilter === "MISSING", onClick: () => pick("MISSING") },
         ]}
       />
 
-      <div className="grid items-stretch gap-4 xl:grid-cols-[1.45fr_1fr]">
-        <Panel>
-          <div className="space-y-3 border-b border-black/[0.05] p-5 sm:px-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-[15px] font-semibold text-slate-900">Direktori Instansi &amp; Surat Edaran</h2>
-                <p className="text-[12px] text-slate-500">Pantau jumlah formasi, kuota, dan kelengkapan edaran per kementerian/badan</p>
-              </div>
-              <Segmented
-                label="Filter edaran"
-                value={edaranFilter}
-                onChange={setEdaranFilter}
-                options={[
-                  { value: "ALL", label: `Semua (${data.instansiList.length})` },
-                  { value: "HAS", label: `Ada Edaran (${data.summary.edaranMatchedCount})` },
-                  { value: "MISSING", label: `Belum (${data.instansiList.length - data.summary.edaranMatchedCount})` },
-                ]}
-              />
-            </div>
-            <SearchInput
-              value={search}
-              onChange={setSearch}
-              placeholder="Cari kementerian, badan, atau singkatan..."
-              className="w-full"
-            />
+      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
+        <Panel className="flex flex-col">
+          <PanelHeader title="Instansi dan surat edaran" desc="Diurutkan menurut kuota terbanyak." />
+          <div className="grid gap-2.5 border-b border-black/[0.05] p-4 sm:grid-cols-[minmax(0,1fr)_190px] sm:px-5">
+            <SearchInput value={search} onChange={setSearch} placeholder="Cari instansi atau singkatan…" />
+            <Select aria-label="Surat edaran" value={edaranFilter} onChange={(e) => setEdaranFilter(e.target.value as typeof edaranFilter)}>
+              <option value="ALL">Semua ({num(data.instansiList.length)})</option>
+              <option value="HAS">Ada edaran ({num(data.summary.edaranMatchedCount)})</option>
+              <option value="MISSING">Belum ada ({num(missing)})</option>
+            </Select>
           </div>
-
-          {filteredInstansi.length === 0 ? (
-            <Empty title="Instansi tidak ditemukan" />
-          ) : (
-            <ul className="max-h-[540px] divide-y divide-black/[0.05] overflow-y-auto">
+          {filteredInstansi.length === 0 ? <Empty title="Instansi tidak ditemukan" /> : (
+            <ul className="h-[520px] divide-y divide-black/[0.05] overflow-y-auto">
               {filteredInstansi.map((inst) => (
-                <li
-                  key={inst.slug}
-                  className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <InstansiLogo
-                      logo={inst.logo}
-                      singkatan={inst.singkatan || inst.nama.slice(0, 3).toUpperCase()}
-                      nama={inst.nama}
-                      size={36}
-                    />
-                    <div className="min-w-0">
-                      <a
-                        href={`/instansi/${inst.slug}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1 truncate text-[13px] font-semibold text-slate-900 hover:text-maroon-600"
-                      >
-                        <span className="truncate">{inst.nama}</span>
-                        <ArrowUpRight className="size-3 shrink-0 text-slate-400" />
-                      </a>
-                      <p className="mt-0.5 text-[11.5px] text-slate-500 tabular-nums">
-                        {num(inst.formasiCount)} formasi · {num(inst.kuotaTotal)} kuota
-                      </p>
-                    </div>
+                <li key={inst.slug} className="flex items-center gap-3 px-5 py-3">
+                  <InstansiLogo logo={inst.logo} singkatan={inst.singkatan || inst.nama.slice(0, 3).toUpperCase()} nama={inst.nama} size={36} />
+                  <div className="min-w-0 flex-1">
+                    <a href={`/instansi/${inst.slug}`} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] font-semibold text-slate-900 hover:text-maroon-700">{inst.nama}</a>
+                    <p className="text-[11.5px] text-slate-500 tabular-nums">{num(inst.formasiCount)} formasi · {num(inst.kuotaTotal)} kuota</p>
                   </div>
-                  <span
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                      inst.hasEdaran ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
-                    }`}
-                  >
-                    {inst.hasEdaran && <FileCheck2 className="size-3" />}
-                    {inst.hasEdaran ? "Ada Edaran" : "Belum Ada"}
-                  </span>
+                  <Badge tone={inst.hasEdaran ? "green" : "neutral"}>{inst.hasEdaran ? "Ada edaran" : "Belum ada"}</Badge>
                 </li>
               ))}
             </ul>
           )}
         </Panel>
 
-        <Panel>
-          <PanelHeader title="Perubahan Formasi Terbaru" desc="15 formasi yang terakhir diperbarui dari sinkronisasi BKN" />
-          {data.recentChanges.length === 0 ? (
-            <Empty title="Belum ada catatan perubahan" />
-          ) : (
-            <ul className="divide-y divide-black/[0.05]">
+        <Panel className="flex flex-col">
+          <PanelHeader title="Jabatan yang baru berubah" desc="15 terakhir dari BKN, angka di kiri adalah kuotanya." />
+          {data.recentChanges.length === 0 ? <Empty title="Belum ada catatan perubahan" /> : (
+            <ul className="h-[588px] flex-1 divide-y divide-black/[0.05] overflow-y-auto">
               {data.recentChanges.map((f) => (
-                <li key={f.id} className="flex items-start justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6">
+                <li key={f.id} className="flex items-center gap-3 px-5 py-3">
+                  <b className="grid h-10 min-w-12 shrink-0 place-items-center rounded-xl bg-maroon-50 px-2 text-[14px] font-semibold text-maroon-700 tabular-nums" title="Kuota">{num(f.kuota)}</b>
                   <div className="min-w-0 flex-1">
-                    <a
-                      href={`/formasi/${f.id}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="line-clamp-1 text-[13px] font-semibold text-slate-900 hover:text-maroon-600"
-                    >
-                      {f.jabatan}
-                    </a>
-                    <p className="mt-0.5 truncate text-[12px] text-slate-500">{f.instansiNama}</p>
+                    <a href={`/formasi/${f.id}`} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] font-semibold text-slate-900 hover:text-maroon-700">{f.jabatan}</a>
+                    <p className="truncate text-[11.5px] text-slate-500">{f.instansiNama} · {num(f.formasi)} formasi</p>
                   </div>
-                  <div className="shrink-0 text-right tabular-nums">
-                    <span className="inline-block rounded-md bg-slate-100 px-2 py-0.5 text-[11.5px] font-semibold text-slate-900">
-                      {num(f.kuota)} kursi
-                    </span>
-                    <p className="mt-1 text-[11px] text-slate-400" suppressHydrationWarning>
-                      {relatif(f.lastChanged)}
-                    </p>
-                  </div>
+                  <time className="shrink-0 text-[11.5px] text-slate-400" suppressHydrationWarning>{relatif(f.lastChanged)}</time>
                 </li>
               ))}
             </ul>

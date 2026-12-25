@@ -1,30 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import {
-  Activity,
-  ArrowUpRight,
-  CalendarDays,
-  Compass,
-  Eye,
-  Globe,
-  MessageCircle,
-  Monitor,
-  Radio,
-  RefreshCw,
-  Search,
-  Share2,
-  Smartphone,
-  Sparkles,
-  Tablet,
-  TrendingUp,
-  X,
-} from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Monitor, Radio, RefreshCw, Smartphone, Tablet } from "lucide-react";
 import type { RecentVisitorEvent, VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num } from "@/lib/format";
 import { ConversionPanel } from "./ConversionPanel";
-import { Figures } from "./Figures";
-import { Button, callApi, Empty, Panel, PanelHeader, Segmented, type Notify } from "./ui";
+import { BarList, heroPrimary, heroSecondary, PageHero } from "./PageHero";
+import { callApi, Empty, Panel, PanelHeader, SearchInput, Segmented, Select, type Notify } from "./ui";
 
 const RANGES = [
   { value: "24h", label: "24 jam" },
@@ -36,43 +18,20 @@ const RANGES = [
 type RangeValue = (typeof RANGES)[number]["value"];
 
 const DEVICES = [
-  { key: "mobile", label: "Ponsel", color: "#a6333c", bg: "bg-maroon-50 text-maroon-600", icon: Smartphone },
-  { key: "desktop", label: "Komputer", color: "#0F172A", bg: "bg-slate-100 text-slate-900", icon: Monitor },
-  { key: "tablet", label: "Tablet", color: "#94A3B8", bg: "bg-slate-50 text-slate-500", icon: Tablet },
+  { key: "mobile", label: "Ponsel", icon: Smartphone },
+  { key: "desktop", label: "Komputer", icon: Monitor },
+  { key: "tablet", label: "Tablet", icon: Tablet },
 ] as const;
 
-function formatDeltaNote(current: number, previous: number, compareLabel: string, viewsCount: number): {
-  note: string;
-  tone: "neutral" | "emerald" | "crimson";
-} {
-  if (previous <= 0) {
-    return { note: `${num(viewsCount)} tayangan`, tone: "neutral" };
-  }
-  const diffPct = Math.round(((current - previous) / previous) * 100);
-  if (diffPct === 0) {
-    return { note: `= 0% ${compareLabel} · ${num(viewsCount)} view`, tone: "neutral" };
-  }
-  const arrow = diffPct > 0 ? "▲" : "▼";
-  const sign = diffPct > 0 ? "+" : "";
-  return {
-    note: `${arrow} ${sign}${diffPct}% ${compareLabel} · ${num(viewsCount)} view`,
-    tone: diffPct > 0 ? "emerald" : "crimson",
-  };
+function formatDeltaNote(current: number, previous: number, compareLabel: string, views: number): string {
+  if (previous <= 0) return `${num(views)} tayangan`;
+  const diff = Math.round(((current - previous) / previous) * 100);
+  return diff === 0 ? `sama ${compareLabel}` : `${diff > 0 ? "naik" : "turun"} ${Math.abs(diff)}% ${compareLabel}`;
 }
 
 function sourceMeta(source: string) {
   const s = source.toLowerCase();
-  if (s === "internal") return { label: "Navigasi Web", icon: Compass, badge: "bg-slate-50 text-slate-500" };
-  if (s === "direct") return { label: "Langsung", icon: Compass, badge: "bg-slate-100 text-slate-900" };
-  if (s.includes("google") || s.includes("bing") || s.includes("yahoo") || s.includes("duckduckgo"))
-    return { label: source, icon: Search, badge: "bg-maroon-50 text-maroon-600" };
-  if (s.includes("chatgpt") || s.includes("perplexity"))
-    return { label: source, icon: Sparkles, badge: "bg-maroon-600 text-white" };
-  if (s.includes("whatsapp") || s.includes("telegram") || s.includes("line"))
-    return { label: source, icon: MessageCircle, badge: "bg-emerald-50 text-emerald-700" };
-  if (s.includes("instagram") || s.includes("threads") || s.includes("tiktok") || s.includes("facebook") || s.includes("twitter") || s.includes("youtube"))
-    return { label: source, icon: Share2, badge: "bg-maroon-50 text-maroon-600" };
-  return { label: source, icon: Globe, badge: "bg-slate-100 text-slate-600" };
+  return { label: s === "internal" ? "Pindah halaman" : s === "direct" ? "Langsung" : source };
 }
 
 type FeedFilter = "all" | "active" | "core" | "social";
@@ -83,23 +42,6 @@ const FEED_FILTERS: { value: FeedFilter; label: string }[] = [
   { value: "core", label: "Tryout & Formasi" },
   { value: "social", label: "Dari Medsos" },
 ];
-
-const TAG_DOT_COLORS = [
-  "bg-maroon-600",
-  "bg-slate-900",
-  "bg-emerald-600",
-  "bg-amber-600",
-  "bg-maroon-400",
-  "bg-stone-500",
-  "bg-rose-500",
-  "bg-teal-600",
-];
-
-function tagDotClass(tag: string): string {
-  let hash = 0;
-  for (let i = 0; i < tag.length; i += 1) hash = (hash * 31 + tag.charCodeAt(i)) >>> 0;
-  return TAG_DOT_COLORS[hash % TAG_DOT_COLORS.length];
-}
 
 function titleCaseSlug(slug: string): string {
   return decodeURIComponent(slug)
@@ -191,7 +133,6 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
   const [metric, setMetric] = useState<"both" | "unique" | "views">("both");
   const [pageViewMode, setPageViewMode] = useState<"groups" | "urls">("groups");
   const [loading, setLoading] = useState(false);
-  const [hoverDevice, setHoverDevice] = useState<string | null>(null);
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
   const [pathQuery, setPathQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
@@ -242,21 +183,6 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
     });
   }, [recentFeed, feedFilter, selectedTag, normalizedPathQuery]);
 
-  const selectedTagSummary = useMemo(() => {
-    if (!selectedTag) return null;
-    const hits = recentFeed.filter((ev) => ev.visitorTag === selectedTag);
-    if (hits.length === 0) return null;
-    const firstHit = hits[hits.length - 1];
-    const externalHit = [...hits].reverse().find((h) => h.referrer !== "Internal");
-    const source = externalHit?.referrer ?? firstHit.referrer;
-    const devLabel = firstHit.device === "mobile" ? "Ponsel" : firstHit.device === "tablet" ? "Tablet" : "Komputer";
-    return {
-      count: hits.length,
-      source: sourceMeta(source).label,
-      device: devLabel,
-    };
-  }, [recentFeed, selectedTag]);
-
   const refTimeMs = useMemo(() => new Date(data.generatedAt).getTime() || Date.now(), [data.generatedAt]);
 
   const deviceTotal = data.devices.mobile + data.devices.desktop + data.devices.tablet;
@@ -264,586 +190,150 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
     () => Math.max(1, data.rangeViews || data.topPages.reduce((s, p) => s + p.views, 0)),
     [data.rangeViews, data.topPages],
   );
-  const topUrlViews = useMemo(() => Math.max(1, ...data.topPages.map((p) => p.views)), [data.topPages]);
   const topGroups = useMemo(() => data.topPageGroups ?? [], [data.topPageGroups]);
-  const topGroupViews = useMemo(() => Math.max(1, ...topGroups.map((g) => g.views)), [topGroups]);
   const totalRefVisitors = useMemo(
     () => Math.max(1, data.topReferrers.reduce((s, r) => s + r.uniqueVisitors, 0)),
     [data.topReferrers],
   );
 
-  const todayDelta = useMemo(
-    () => formatDeltaNote(data.todayUnique, data.yesterdayUnique ?? 0, "vs kemarin", data.todayViews),
-    [data.todayUnique, data.yesterdayUnique, data.todayViews],
-  );
-  const weekDelta = useMemo(
-    () => formatDeltaNote(data.last7dUnique, data.prev7dUnique ?? 0, "vs 7h lalu", data.last7dViews),
-    [data.last7dUnique, data.prev7dUnique, data.last7dViews],
-  );
-  const weekSpark = useMemo(() => data.daily.slice(-7).map((d) => d.uniqueVisitors), [data.daily]);
-  const pagesPerVisitor30d =
-    data.last30dUnique > 0 ? (data.last30dViews / data.last30dUnique).toFixed(1) : "0.0";
-
-  // SVG Donut geometry
-  const donutSegments = useMemo(() => {
-    if (deviceTotal === 0) return [];
-    const r = 46;
-    const circ = 2 * Math.PI * r;
-    let offset = 0;
-    return DEVICES.map((d) => {
-      const val = data.devices[d.key];
-      const frac = val / deviceTotal;
-      const len = frac * circ;
-      const seg = { ...d, value: val, pct: Math.round(frac * 100), len, offset, circ };
-      offset += len;
-      return seg;
-    });
-  }, [data.devices, deviceTotal]);
-
-  const activeDeviceSeg = donutSegments.find((s) => s.key === hoverDevice) ?? null;
+  const today = formatDeltaNote(data.todayUnique, data.yesterdayUnique ?? 0, "vs kemarin", data.todayViews);
+  const week = formatDeltaNote(data.last7dUnique, data.prev7dUnique ?? 0, "vs minggu lalu", data.last7dViews);
+  const hourly = data.hourly ?? [];
+  const busiest = Math.max(1, ...hourly.map((h) => h.uniqueVisitors));
+  const share = (views: number) => `${Math.max(1, Math.round((views / trueRangeViews) * 100))}%`;
+  const pageRows = pageViewMode === "groups"
+    ? topGroups.map((g) => ({ key: g.group, label: <a href={g.samplePath} target="_blank" rel="noopener noreferrer" className="hover:text-maroon-700">{g.label}</a>, size: g.views, value: share(g.views), note: `${num(g.uniqueVisitors)} orang` }))
+    : data.topPages.map((p) => ({ key: p.path, label: <a href={p.path} target="_blank" rel="noopener noreferrer" className="hover:text-maroon-700">{p.path}</a>, size: p.views, value: share(p.views), note: `${num(p.uniqueVisitors)} orang` }));
 
   return (
-    <div className="space-y-4">
-      <Figures
-        items={[
-          {
-            label: "Sedang Aktif",
-            value: num(data.activeNow5m),
-            note: "5 menit terakhir",
-            icon: Activity,
-            hero: true,
-          },
-          {
-            label: "Hari Ini",
-            value: num(data.todayUnique),
-            note: todayDelta.note,
-            tone: todayDelta.tone,
-            icon: Eye,
-          },
-          {
-            label: "7 Hari Terakhir",
-            value: num(data.last7dUnique),
-            note: weekDelta.note,
-            tone: weekDelta.tone,
-            trend: weekSpark,
-            trendLabel: "Tren 7 hari terakhir",
-            icon: TrendingUp,
-          },
-          {
-            label: "30 Hari Terakhir",
-            value: num(data.last30dUnique),
-            note: `${num(data.last30dViews)} view · ${pagesPerVisitor30d} hal/org`,
-            icon: CalendarDays,
-          },
+    <div aria-busy={loading} className="space-y-4 sm:space-y-5">
+      <PageHero
+        eyebrow="Pengunjung"
+        title={data.activeNow5m ? `${num(data.activeNow5m)} orang sedang membuka situs` : "Situs sedang sepi"}
+        detail="Dihitung dalam 5 menit terakhir. Bot dan halaman admin tidak ikut."
+        art="cpns-trio-cutout"
+        actions={
+          <>
+            <button type="button" className={heroPrimary} disabled={loading} onClick={() => void load(data.days, { forceRefresh: true })}>
+              <RefreshCw aria-hidden className={`size-4 ${loading ? "animate-spin" : ""}`} /> Muat ulang
+            </button>
+            <button type="button" className={heroSecondary} aria-pressed={liveRefresh} onClick={() => setLiveRefresh((v) => !v)}>
+              <Radio aria-hidden className="size-4" /> {liveRefresh ? "Otomatis: nyala" : "Otomatis: mati"}
+            </button>
+          </>
+        }
+        stats={[
+          { label: "Hari ini", value: num(data.todayUnique), note: today },
+          { label: "7 hari", value: num(data.last7dUnique), note: week },
+          { label: "30 hari", value: num(data.last30dUnique), note: `${num(data.last30dViews)} tayangan` },
+          { label: "Halaman per orang", value: data.last30dUnique ? (data.last30dViews / data.last30dUnique).toFixed(1).replace(".", ",") : "–", note: "rata-rata 30 hari" },
         ]}
       />
 
-      {/* Interactive Smooth Area + Dual-Line Chart (24 Jam WIB / 7h / 14h / 30h) */}
-      <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.05] px-5 py-4 sm:px-6">
-          <div>
-            <h2 className="text-[15.5px] font-semibold tracking-[-0.015em] text-slate-900">
-              {range === "24h" ? "Tren Kunjungan 24 Jam Terakhir (WIB)" : "Tren Kunjungan Harian"}
-            </h2>
-            <p className="mt-0.5 text-[12px] text-slate-500">
-              {range === "24h"
-                ? "Pantau jam ramai (prime time) & lonjakan setelah posting konten"
-                : "Rentang akurat mulai 00:00 WIB · geser kursor di grafik untuk detail"}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Segmented
-              label="Ukuran"
-              value={metric}
-              onChange={setMetric}
-              options={[
-                { value: "both", label: "Keduanya" },
-                { value: "unique", label: "Pengunjung" },
-                { value: "views", label: "Tayangan" },
-              ]}
-            />
-            <Segmented
-              label="Rentang"
-              value={range}
-              disabled={loading}
-              onChange={handleRangeChange}
-              options={RANGES}
-            />
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={loading}
-              onClick={() => void load(data.days, { forceRefresh: true })}
-            >
-              <RefreshCw aria-hidden className={`size-3.5 ${loading ? "animate-spin" : ""}`} /> Muat Ulang
-            </Button>
-          </div>
-        </div>
-        <DailyChart data={data} metric={metric} mode={range === "24h" ? "hourly" : "daily"} />
-      </Panel>
-
-      <ConversionPanel data={data.conversion} days={data.days} local={data.storageMode === "local"} />
-
-      {/* Bottom Bento Row: Top Pages (Group / URL) + Referrers + Device Donut */}
-      <div className="grid items-stretch gap-4 xl:grid-cols-[1.4fr_1fr]">
-        {/* Halaman Teramai */}
-        <Panel>
-          <PanelHeader
-            title="Halaman Teramai"
-            desc={`Porsi akurat dari total ${num(trueRangeViews)} tayangan (${data.days} hari terakhir)`}
-            action={
-              <Segmented
-                label="Tampilan halaman"
-                value={pageViewMode}
-                onChange={setPageViewMode}
-                options={[
-                  { value: "groups", label: "Grup Fitur" },
-                  { value: "urls", label: "URL Spesifik" },
-                ]}
-              />
-            }
-          />
-          {pageViewMode === "groups" ? (
-            topGroups.length === 0 ? (
-              <Empty title="Belum ada kunjungan di rentang ini" />
-            ) : (
-              <ul className="divide-y divide-black/[0.05]">
-                {topGroups.map((g, idx) => {
-                  const sharePct = Math.max(1, Math.round((g.views / trueRangeViews) * 100));
-                  const barPct = Math.max(4, Math.round((g.views / topGroupViews) * 100));
-                  return (
-                    <li
-                      key={g.group}
-                      className="group flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
-                    >
-                      <span
-                        className={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-[11.5px] font-semibold tabular-nums ${
-                          idx === 0
-                            ? "bg-maroon-600 text-white"
-                            : idx < 3
-                              ? "bg-maroon-600 text-white"
-                              : "bg-slate-100 text-slate-500"
-                        }`}
-                      >
-                        {idx + 1}
-                      </span>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <a
-                            href={g.samplePath}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="[overflow-wrap:anywhere] sm:truncate text-[13px] font-semibold text-slate-900 transition-colors group-hover:text-maroon-600"
-                          >
-                            {g.label}
-                          </a>
-                          <ArrowUpRight
-                            aria-hidden
-                            className="size-3.5 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-maroon-600"
-                          />
-                        </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05]">
-                          <div
-                            className={`h-full rounded-full transition-all duration-300 ${
-                              idx === 0 ? "bg-maroon-600" : "bg-slate-900/80"
-                            }`}
-                            style={{ width: `${barPct}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="flex shrink-0 items-center gap-3 text-right tabular-nums">
-                        <div>
-                          <p className="text-[13px] font-semibold text-slate-900">{num(g.uniqueVisitors)}</p>
-                          <p className="text-[11px] text-slate-400">{num(g.views)} view</p>
-                        </div>
-                        <span className="hidden w-11 rounded-md bg-slate-100 py-1 text-center text-[11px] font-semibold text-slate-600 sm:inline-block">
-                          {sharePct}%
-                        </span>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )
-          ) : data.topPages.length === 0 ? (
-            <Empty title="Belum ada kunjungan di rentang ini" />
-          ) : (
-            <ul className="divide-y divide-black/[0.05]">
-              {data.topPages.map((p, idx) => {
-                const sharePct = Math.max(1, Math.round((p.views / trueRangeViews) * 100));
-                const barPct = Math.max(4, Math.round((p.views / topUrlViews) * 100));
-                return (
-                  <li
-                    key={p.path}
-                    className="group flex items-center gap-3.5 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
-                  >
-                    <span
-                      className={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-[11.5px] font-semibold tabular-nums ${
-                        idx === 0
-                          ? "bg-maroon-600 text-white"
-                          : idx < 3
-                            ? "bg-maroon-600 text-white"
-                            : "bg-slate-100 text-slate-500"
-                      }`}
-                    >
-                      {idx + 1}
-                    </span>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <a
-                          href={p.path}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="[overflow-wrap:anywhere] sm:truncate text-[13px] font-semibold text-slate-900 transition-colors group-hover:text-maroon-600"
-                        >
-                          {p.path}
-                        </a>
-                        <ArrowUpRight
-                          aria-hidden
-                          className="size-3.5 shrink-0 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-maroon-600"
-                        />
-                      </div>
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05]">
-                        <div
-                          className={`h-full rounded-full transition-all duration-300 ${
-                            idx === 0 ? "bg-maroon-600" : "bg-slate-900/80"
-                          }`}
-                          style={{ width: `${barPct}%` }}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-3 text-right tabular-nums">
-                      <div>
-                        <p className="text-[13px] font-semibold text-slate-900">{num(p.uniqueVisitors)}</p>
-                        <p className="text-[11px] text-slate-400">{num(p.views)} view</p>
-                      </div>
-                      <span className="hidden w-11 rounded-md bg-slate-100 py-1 text-center text-[11px] font-semibold text-slate-600 sm:inline-block">
-                        {sharePct}%
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </Panel>
-
-        <div className="flex flex-col gap-4">
-          {/* Sumber Kunjungan */}
-          <Panel>
-            <PanelHeader
-              title="Sumber Kunjungan"
-              desc="Diurutkan per pengunjung unik · UTM, referrer & in-app browser"
-            />
-            {data.topReferrers.length === 0 ? (
-              <Empty title="Belum ada data sumber" />
-            ) : (
-              <ul className="divide-y divide-black/[0.05]">
-                {data.topReferrers.map((r) => {
-                  const meta = sourceMeta(r.source);
-                  const Icon = meta.icon;
-                  const pct = Math.max(1, Math.round((r.uniqueVisitors / totalRefVisitors) * 100));
-                  return (
-                    <li
-                      key={r.source}
-                      className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-slate-50 sm:px-6"
-                    >
-                      <span className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl ${meta.badge}`}>
-                        <Icon aria-hidden className="size-4" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="truncate text-[13px] font-semibold text-slate-900">{meta.label}</span>
-                          <span className="shrink-0 text-[12.5px] font-semibold text-slate-900 tabular-nums">
-                            {num(r.uniqueVisitors)}{" "}
-                            <span className="font-normal text-slate-400">({pct}%)</span>
-                          </span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.05]">
-                          <div className="h-full rounded-full bg-slate-900" style={{ width: `${pct}%` }} />
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </Panel>
-
-          {/* Perangkat (Interactive SVG Donut) */}
-          <Panel>
-            <PanelHeader title="Perangkat Pengunjung" desc="Deteksi UA, Client Hints & iPadOS touch" />
-            {deviceTotal === 0 ? (
-              <Empty title="Belum ada data perangkat" />
-            ) : (
-              <div className="flex flex-col items-center gap-5 px-5 py-5 sm:flex-row sm:px-6">
-                {/* Donut Ring */}
-                <div className="relative flex size-32 shrink-0 items-center justify-center">
-                  <svg viewBox="0 0 120 120" className="size-32 -rotate-90">
-                    <circle cx="60" cy="60" r="46" fill="none" stroke="#F1F5F9" strokeWidth="14" />
-                    {donutSegments.map((seg) => (
-                      <circle
-                        key={seg.key}
-                        cx="60"
-                        cy="60"
-                        r="46"
-                        fill="none"
-                        stroke={seg.color}
-                        strokeWidth={hoverDevice === seg.key ? "16" : "14"}
-                        strokeDasharray={`${Math.max(0, seg.len - 2)} ${seg.circ}`}
-                        strokeDashoffset={-seg.offset}
-                        strokeLinecap="round"
-                        className="cursor-pointer transition-all duration-200"
-                        onMouseEnter={() => setHoverDevice(seg.key)}
-                        onMouseLeave={() => setHoverDevice(null)}
-                      />
-                    ))}
-                  </svg>
-                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-[18px] leading-none font-semibold tracking-[-0.02em] text-slate-900 tabular-nums">
-                      {activeDeviceSeg ? `${activeDeviceSeg.pct}%` : num(deviceTotal)}
-                    </span>
-                    <span className="mt-1 text-[10.5px] font-medium text-slate-500">
-                      {activeDeviceSeg ? activeDeviceSeg.label : "Total sesi"}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Legend Rows */}
-                <ul className="w-full flex-1 space-y-2.5">
-                  {donutSegments.map((seg) => {
-                    const Icon = seg.icon;
-                    const active = hoverDevice === seg.key;
-                    return (
-                      <li
-                        key={seg.key}
-                        onMouseEnter={() => setHoverDevice(seg.key)}
-                        onMouseLeave={() => setHoverDevice(null)}
-                        className={`flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 transition-colors ${
-                          active ? "bg-slate-100" : "hover:bg-slate-50"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className={`inline-flex size-7 items-center justify-center rounded-lg ${seg.bg}`}>
-                            <Icon aria-hidden className="size-3.5" />
-                          </span>
-                          <span className="text-[13px] font-medium text-slate-900">{seg.label}</span>
-                        </div>
-                        <div className="text-right tabular-nums">
-                          <span className="text-[13px] font-semibold text-slate-900">{seg.pct}%</span>
-                          <span className="ml-1.5 text-[11.5px] text-slate-400">({num(seg.value)})</span>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
-          </Panel>
-        </div>
-      </div>
-
-      {/* Log Aktivitas Pengunjung Terbaru (50 Terbaru, Tanpa IP Mentah) */}
       <Panel>
         <PanelHeader
-          title={
-            <span className="inline-flex items-center gap-2">
-              <span>Log Aktivitas Pengunjung</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 tabular-nums">
-                <span className="size-1.5 rounded-full bg-emerald-500" />
-                {num(data.activeNow5m)} aktif &lt; 5 mnt
-              </span>
-            </span>
-          }
-          desc="50 kunjungan halaman terbaru secara anonim (tanpa IP). Klik ID tamu untuk melacak jejak halamannya."
+          title="Tren kunjungan"
+          desc={range === "24h" ? "24 jam terakhir (WIB)." : "Per hari, mulai 00.00 WIB."}
           action={
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setLiveRefresh((v) => !v)}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-3 text-[12px] font-medium transition-all ${
-                  liveRefresh
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                    : "border-black/[0.08] bg-white text-slate-600 hover:bg-surface hover:text-slate-900"
-                }`}
-              >
-                <Radio aria-hidden className={`size-3.5 ${liveRefresh ? "animate-pulse text-emerald-600" : ""}`} />
-                {liveRefresh ? "Live 1 menit" : "Auto-refresh"}
-              </button>
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => void load(data.days, { forceRefresh: true })}
-                disabled={loading}
-              >
-                <RefreshCw aria-hidden className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
-                Muat ulang
-              </Button>
+            <div className="grid grid-cols-2 gap-2 sm:w-[340px]">
+              <Select aria-label="Yang dihitung" value={metric} onChange={(e) => setMetric(e.target.value as typeof metric)}>
+                <option value="both">Keduanya</option>
+                <option value="unique">Orang</option>
+                <option value="views">Tayangan</option>
+              </Select>
+              <Select aria-label="Rentang" value={range} disabled={loading} onChange={(e) => handleRangeChange(e.target.value as RangeValue)}>
+                {RANGES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+              </Select>
             </div>
           }
         />
-
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-black/[0.05] px-5 py-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {FEED_FILTERS.map((f) => {
-              const active = feedFilter === f.value;
-              return (
-                <button
-                  key={f.value}
-                  type="button"
-                  onClick={() => setFeedFilter(f.value)}
-                  className={`rounded-lg px-2.5 py-1 text-[12px] font-medium transition-colors ${
-                    active
-                      ? "bg-maroon-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
-            <div className="relative ml-0.5">
-              <Search aria-hidden className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-slate-400" />
-              <input
-                type="search"
-                value={pathQuery}
-                onChange={(e) => setPathQuery(e.target.value)}
-                placeholder="Filter path (mis. /padanan)"
-                aria-label="Filter path di log aktivitas"
-                className="h-7 w-44 rounded-lg border border-black/[0.08] bg-white pr-2.5 pl-7.5 text-[12px] text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none sm:w-52"
-              />
-            </div>
-          </div>
-          <span className="text-[11.5px] font-medium text-slate-500 tabular-nums">
-            Menampilkan {filteredFeed.length} dari {recentFeed.length} log terbaru
-          </span>
-        </div>
-
-        {selectedTag && selectedTagSummary && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-maroon-600/15 bg-[#FFF7F7] px-5 py-2.5 text-[12px]">
-            <div className="flex flex-wrap items-center gap-2 text-slate-900">
-              <span className={`size-2 rounded-full ${tagDotClass(selectedTag)}`} />
-              <span className="font-mono font-semibold text-maroon-600">Tamu #{selectedTag}</span>
-              <span className="text-slate-500">·</span>
-              <span className="font-medium tabular-nums">{selectedTagSummary.count} halaman di log</span>
-              <span className="text-slate-500">·</span>
-              <span>Sumber: <strong>{selectedTagSummary.source}</strong></span>
-              <span className="text-slate-500">·</span>
-              <span>{selectedTagSummary.device}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSelectedTag(null)}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11.5px] font-semibold text-maroon-600 ring-1 ring-maroon-600/20 hover:bg-maroon-50"
-            >
-              <span>Tutup jejak</span>
-              <X className="size-3" />
-            </button>
-          </div>
-        )}
-
-        {filteredFeed.length === 0 ? (
-          <div className="p-6">
-            <Empty title="Belum ada aktivitas yang cocok dengan filter ini" />
-          </div>
-        ) : (
-          <div className="max-h-[460px] overflow-x-auto overflow-y-auto">
-            <table className="w-full min-w-[680px] border-collapse text-left text-[12.5px]">
-              <thead className="sticky top-0 z-10 border-b border-black/[0.06] bg-[#FAFBFD] text-[10.5px] font-semibold uppercase tracking-[0.06em] text-slate-500">
-                <tr>
-                  <th className="w-[128px] px-5 py-2.5">Waktu</th>
-                  <th className="w-[138px] px-3 py-2.5">Pengunjung</th>
-                  <th className="px-3 py-2.5">Aktivitas &amp; Halaman</th>
-                  <th className="w-[140px] px-3 py-2.5">Sumber</th>
-                  <th className="w-[116px] px-5 py-2.5 text-right">Perangkat</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-black/[0.045]">
-                {filteredFeed.map((ev, idx) => {
-                  const pageInfo = describePagePath(ev.path);
-                  const src = sourceMeta(ev.referrer);
-                  const SrcIcon = src.icon;
-                  const DevIcon = ev.device === "mobile" ? Smartphone : ev.device === "tablet" ? Tablet : Monitor;
-                  const devLabel = ev.device === "mobile" ? "Ponsel" : ev.device === "tablet" ? "Tablet" : "Komputer";
-                  const isPicked = selectedTag === ev.visitorTag;
-
-                  return (
-                    <tr
-                      key={`${ev.visitorTag}-${ev.createdAt}-${idx}`}
-                      className={`transition-colors hover:bg-slate-50 ${isPicked ? "bg-[#FFF7F7]" : ""}`}
-                    >
-                      <td className="px-5 py-2.5 align-middle whitespace-nowrap">
-                        <div className="flex items-center gap-1.5 font-medium text-slate-900 tabular-nums">
-                          <span
-                            className={`size-1.5 shrink-0 rounded-full ${
-                              ev.isActive5m ? "bg-emerald-500" : "bg-slate-300"
-                            }`}
-                          />
-                          <span>{formatRelativeId(ev.createdAt, refTimeMs)}</span>
-                        </div>
-                        <div className="mt-0.5 pl-3 text-[10.5px] text-slate-400 tabular-nums">
-                          {formatWibClock(ev.createdAt)}
-                        </div>
-                      </td>
-
-                      <td className="px-3 py-2.5 align-middle whitespace-nowrap">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedTag((prev) => (prev === ev.visitorTag ? null : ev.visitorTag))}
-                          title="Klik untuk filter aktivitas tamu ini"
-                          className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 font-mono text-[11.5px] font-semibold transition-colors ${
-                            isPicked
-                              ? "border-maroon-600/30 bg-maroon-50 text-maroon-600"
-                              : "border-black/[0.07] bg-white text-slate-700 hover:border-black/[0.15] hover:text-slate-900"
-                          }`}
-                        >
-                          <span className={`size-2 rounded-full ${tagDotClass(ev.visitorTag)}`} />
-                          Tamu #{ev.visitorTag}
-                        </button>
-                      </td>
-
-                      <td className="max-w-[320px] px-3 py-2.5 align-middle">
-                        <div className="truncate font-semibold text-slate-900">{pageInfo.label}</div>
-                        <a
-                          href={ev.path}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="mt-0.5 inline-flex max-w-full items-center gap-1 truncate font-mono text-[11px] text-slate-500 hover:text-maroon-600"
-                        >
-                          <span className="truncate">{ev.path}</span>
-                          <ArrowUpRight className="size-3 shrink-0 opacity-60" />
-                        </a>
-                      </td>
-
-                      <td className="px-3 py-2.5 align-middle whitespace-nowrap">
-                        <span className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] font-medium ${src.badge}`}>
-                          <SrcIcon aria-hidden className="size-3 shrink-0" />
-                          <span className="max-w-[100px] truncate">{src.label}</span>
-                        </span>
-                      </td>
-
-                      <td className="px-5 py-2.5 text-right align-middle whitespace-nowrap">
-                        <span className="inline-flex items-center justify-end gap-1.5 text-[12px] font-medium text-slate-600">
-                          <DevIcon aria-hidden className="size-3.5 text-slate-500" />
-                          {devLabel}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
+        <DailyChart data={data} metric={metric} mode={range === "24h" ? "hourly" : "daily"} />
       </Panel>
 
-      <p className="px-1 text-[12px] text-slate-500">
-        Zona waktu mengikuti WIB (batas harian 00:00 WIB). Bot, crawler, dan akses halaman admin tidak dihitung. IP asli pengunjung hanya di-hash secara anonim untuk menghitung pengunjung unik.
-      </p>
+      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
+        <Panel className="flex flex-col">
+          <PanelHeader title="Halaman teramai" desc={`${num(trueRangeViews)} tayangan dalam ${data.days} hari.`}
+            action={<Segmented label="Tampilan halaman" value={pageViewMode} onChange={setPageViewMode} options={[{ value: "groups", label: "Fitur" }, { value: "urls", label: "Alamat" }]} />} />
+          {pageRows.length === 0 ? <Empty title="Belum ada kunjungan" /> : <BarList rows={pageRows} className="max-h-[380px] flex-1 overflow-y-auto" />}
+        </Panel>
+        <Panel className="flex flex-col">
+          <PanelHeader title="Sumber kunjungan" desc="Dari mana orang datang pertama kali." />
+          {data.topReferrers.length === 0 ? <Empty title="Belum ada data sumber" /> : (
+            <BarList className="max-h-[380px] flex-1 overflow-y-auto" rows={data.topReferrers.map((r) => ({
+              key: r.source, label: sourceMeta(r.source).label, size: r.uniqueVisitors, note: `${num(r.uniqueVisitors)} orang`,
+              value: `${Math.max(1, Math.round((r.uniqueVisitors / totalRefVisitors) * 100))}%`,
+            }))} />
+          )}
+        </Panel>
+        <Panel className="flex flex-col">
+          <PanelHeader title="Jam ramai" desc="Pengunjung per jam, 24 jam terakhir (WIB)." />
+          {hourly.length === 0 ? <Empty title="Belum ada data per jam" /> : (
+            <div className="flex flex-1 flex-col justify-end px-5 pt-4 pb-4">
+              <div className="flex h-36 items-end gap-1 border-b border-slate-100">
+                {hourly.map((h) => (
+                  <span key={h.hourKey} title={`${h.label} · ${num(h.uniqueVisitors)} orang`} className="flex h-full min-w-0 flex-1 items-end">
+                    <span className={`w-full rounded-t ${h.uniqueVisitors ? "bg-maroon-600" : "bg-slate-100"}`} style={{ height: `${h.uniqueVisitors ? Math.max(6, (h.uniqueVisitors / busiest) * 100) : 3}%` }} />
+                  </span>
+                ))}
+              </div>
+              <div className="mt-2 flex justify-between text-[11px] text-slate-400">
+                {[0, 6, 12, 18, hourly.length - 1].map((i) => <span key={i}>{hourly[i]?.label}</span>)}
+              </div>
+            </div>
+          )}
+        </Panel>
+        <Panel className="flex flex-col">
+          <PanelHeader title="Perangkat" desc={`${num(deviceTotal)} kunjungan dalam ${data.days} hari.`} />
+          {deviceTotal === 0 ? <Empty title="Belum ada data perangkat" /> : (
+            <ul className="grid flex-1 grid-cols-3 items-center gap-3 px-5 py-5">
+              {DEVICES.map(({ key, label, icon: Icon }) => (
+                <li key={key} className="flex h-full flex-col items-center justify-center rounded-2xl bg-surface px-2 py-5 text-center">
+                  <span className="grid size-10 place-items-center rounded-xl bg-maroon-50 text-maroon-600"><Icon aria-hidden size={18} /></span>
+                  <b className="mt-3 text-[24px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{Math.round((data.devices[key] / deviceTotal) * 100)}%</b>
+                  <span className="mt-1.5 text-[12px] text-slate-500">{label} · {num(data.devices[key])}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
+
+      <ConversionPanel data={data.conversion} days={data.days} local={data.storageMode === "local"} />
+
+      <Panel>
+        <PanelHeader title="Kunjungan terbaru" desc="50 terakhir. Klik kode tamu untuk melihat jejaknya." />
+        <div className="grid gap-2.5 border-b border-black/[0.05] p-4 sm:grid-cols-[minmax(0,1fr)_220px] sm:px-5">
+          <SearchInput value={pathQuery} onChange={setPathQuery} placeholder="Cari alamat halaman…" />
+          <Select aria-label="Saring kunjungan" value={feedFilter} onChange={(e) => setFeedFilter(e.target.value as FeedFilter)}>
+            {FEED_FILTERS.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
+          </Select>
+        </div>
+        {selectedTag && (
+          <p className="flex items-center justify-between gap-3 border-b border-black/[0.05] bg-maroon-50 px-5 py-2.5 text-[12.5px] text-maroon-800">
+            <span>Jejak <b>Tamu {selectedTag}</b> · {num(filteredFeed.length)} halaman</span>
+            <button type="button" onClick={() => setSelectedTag(null)} className="font-semibold hover:underline">Tampilkan semua</button>
+          </p>
+        )}
+        {filteredFeed.length === 0 ? <Empty title="Tidak ada kunjungan yang cocok" /> : (
+          <ul className="max-h-[480px] divide-y divide-black/[0.05] overflow-y-auto">
+            {filteredFeed.map((ev, i) => {
+              const Device = DEVICES.find((d) => d.key === ev.device)?.icon ?? Monitor;
+              return (
+                <li key={`${ev.visitorTag}-${ev.createdAt}-${i}`} className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3.5 px-4 py-3 sm:px-5 lg:grid-cols-[2.25rem_minmax(0,1.4fr)_minmax(0,.8fr)_8rem_6.5rem]">
+                  <span className={`grid size-9 place-items-center rounded-xl ${ev.isActive5m ? "bg-emerald-50 text-emerald-600" : "bg-slate-50 text-slate-400"}`}><Device aria-hidden size={16} /></span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-semibold text-slate-900">{describePagePath(ev.path).label}</span>
+                    <a href={ev.path} target="_blank" rel="noreferrer" className="block truncate text-[11.5px] text-slate-500 hover:text-maroon-700">{ev.path}</a>
+                  </span>
+                  <span className="hidden truncate text-[12.5px] text-slate-600 lg:block">{sourceMeta(ev.referrer).label}</span>
+                  <button type="button" onClick={() => setSelectedTag((t) => (t === ev.visitorTag ? null : ev.visitorTag))} className="hidden truncate text-left text-[12.5px] font-medium text-slate-700 hover:text-maroon-700 hover:underline lg:block">Tamu {ev.visitorTag}</button>
+                  <time dateTime={ev.createdAt} title={formatWibClock(ev.createdAt)} className="text-right text-[11.5px] text-slate-400">{formatRelativeId(ev.createdAt, refTimeMs)}</time>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 }
@@ -858,6 +348,17 @@ export function DailyChart({
   mode?: "daily" | "hourly";
 }) {
   const [active, setActive] = useState<number | null>(null);
+  // Lebar gambar mengikuti panel, jadi grafik penuh di layar lebar dan teksnya tidak mengecil di HP
+  const box = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(760);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const watch = new ResizeObserver(([entry]) => setW(Math.max(280, Math.round(entry.contentRect.width))));
+    watch.observe(el);
+    return () => watch.disconnect();
+    // Kotaknya baru ada setelah rentang yang dipilih berisi data
+  }, [data, mode]);
 
   const series = useMemo(() => {
     if (mode === "hourly") {
@@ -879,7 +380,6 @@ export function DailyChart({
   const hasData = series.some((d) => d.uniqueVisitors > 0 || d.pageViews > 0);
   if (!hasData || series.length === 0) return <Empty title="Belum ada kunjungan di rentang ini" />;
 
-  const W = 760;
   const H = 220;
   const PAD_L = 42;
   const PAD_R = 16;
@@ -923,7 +423,7 @@ export function DailyChart({
   const avgUnique = Math.round(totalUnique / series.length);
   const peakPoint = series.reduce((best, d) => (d.uniqueVisitors > best.uniqueVisitors ? d : best), series[0]);
   const pagesPerVisitor = shown.uniqueVisitors > 0 ? (shown.pageViews / shown.uniqueVisitors).toFixed(1) : "0.0";
-  const step = mode === "hourly" ? 4 : series.length > 14 ? 5 : series.length > 7 ? 2 : 1;
+  const step = Math.max(1, Math.ceil(series.length / Math.max(2, Math.floor(chartW / 64))));
 
   return (
     <div className="px-5 pt-5 pb-5 sm:px-6">
@@ -933,7 +433,7 @@ export function DailyChart({
           {showUnique && (
             <span className="inline-flex items-center gap-2 font-medium text-slate-900">
               <span className="size-2.5 rounded-full bg-maroon-600" />
-              Pengunjung Unik: <strong className="tabular-nums">{num(shown.uniqueVisitors)}</strong>
+              Orang: <strong className="tabular-nums">{num(shown.uniqueVisitors)}</strong>
             </span>
           )}
           {showViews && (
@@ -944,12 +444,12 @@ export function DailyChart({
           )}
         </div>
         <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-600 tabular-nums">
-          {safeActive === null ? `Terbaru · ${shown.label}${mode === "hourly" ? " WIB" : ""}` : `${shown.label}${mode === "hourly" ? " WIB" : ""}`} · {pagesPerVisitor} hal/pengunjung
+          {safeActive === null ? `Terbaru · ${shown.label}${mode === "hourly" ? " WIB" : ""}` : `${shown.label}${mode === "hourly" ? " WIB" : ""}`} · {pagesPerVisitor} halaman per orang
         </span>
       </div>
 
       {/* Smooth Interactive SVG Area / Line Chart */}
-      <div className="relative mt-4 select-none" onMouseLeave={() => setActive(null)}>
+      <div ref={box} className="relative mt-4 select-none" onMouseLeave={() => setActive(null)}>
         {/* Floating Tooltip */}
         {safeActive !== null && (
           <div
@@ -963,12 +463,12 @@ export function DailyChart({
               {mode === "hourly" ? " WIB" : ""}
             </p>
             <p className="mt-0.5 text-white/80">
-              {num(shown.uniqueVisitors)} unik · {num(shown.pageViews)} tayangan
+              {num(shown.uniqueVisitors)} orang · {num(shown.pageViews)} tayangan
             </p>
           </div>
         )}
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="h-[230px] w-full overflow-visible">
+        <svg viewBox={`0 0 ${W} ${H}`} className="h-[220px] w-full overflow-visible">
           <defs>
             <linearGradient id="analyticsAreaGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={showUnique ? "#a6333c" : "#0F172A"} stopOpacity="0.22" />
@@ -1081,23 +581,23 @@ export function DailyChart({
       {/* Bottom Insight Summary Strip */}
       <div className="mt-4 grid grid-cols-1 gap-3 border-t border-black/[0.05] pt-4 text-[12px] sm:grid-cols-3">
         <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
-          <p className="text-slate-500">{mode === "hourly" ? "Total 24 Jam Terakhir" : `Total Rentang (${data.days}h)`}</p>
+          <p className="text-slate-500">{mode === "hourly" ? "Total 24 jam" : `Total ${data.days} hari`}</p>
           <p className="mt-0.5 text-[14px] font-semibold text-slate-900 tabular-nums">
             {num(mode === "hourly" ? totalUnique : data.rangeUnique || totalUnique)}{" "}
-            <span className="text-[11.5px] font-normal text-slate-500">unik · {num(totalViews)} view</span>
+            <span className="text-[11.5px] font-normal text-slate-500">orang · {num(totalViews)} tayangan</span>
           </p>
         </div>
         <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
-          <p className="text-slate-500">{mode === "hourly" ? "Rata-rata Per Jam" : "Rata-rata Harian"}</p>
+          <p className="text-slate-500">{mode === "hourly" ? "Rata-rata per jam" : "Rata-rata per hari"}</p>
           <p className="mt-0.5 text-[14px] font-semibold text-slate-900 tabular-nums">
             {num(avgUnique)}{" "}
             <span className="text-[11.5px] font-normal text-slate-500">
-              {mode === "hourly" ? "pengunjung/jam" : "pengunjung/hari"}
+              {mode === "hourly" ? "orang per jam" : "orang per hari"}
             </span>
           </p>
         </div>
         <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
-          <p className="text-slate-500">{mode === "hourly" ? "Jam Paling Ramai" : "Puncak Tertinggi"}</p>
+          <p className="text-slate-500">{mode === "hourly" ? "Jam paling ramai" : "Hari paling ramai"}</p>
           <p className="mt-0.5 text-[14px] font-semibold text-maroon-600 tabular-nums">
             {num(peakPoint.uniqueVisitors)}{" "}
             <span className="text-[11.5px] font-normal text-slate-500">

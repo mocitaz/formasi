@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { eq, desc, gte, isNull, and } from "drizzle-orm";
+import { eq, desc, gte, lte, isNull, and } from "drizzle-orm";
 import { staffRoute } from "@/lib/auth/admin-api";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { findAttemptById } from "@/lib/tryout/attempts";
-import type { BankQuestion } from "@/lib/tryout/taxonomy";
+import { evaluateSkdPassingGrade, type BankQuestion } from "@/lib/tryout/taxonomy";
 import { attemptQuestions, ExamFlowError } from "@/lib/tryout/question-versions";
 import { readBankStore } from "@/lib/tryout/bank";
 import { mapAttemptRow, readRuntimeStore, type AttemptRecord, type ExamSessionRecord } from "@/lib/tryout/runtime";
@@ -47,6 +47,10 @@ export type AdminAttemptRow = {
   unansweredCount: number;
   submittedAt: string;
   instansiNama: string | null;
+  tooFast: boolean;
+  tabSwitches: number | null;
+  ranked: boolean;
+  rankExcluded: boolean;
 };
 
 export type AdminAttemptWrongItem = {
@@ -69,6 +73,8 @@ export type AdminAttemptDetail = {
   attempt: AdminAttemptRow;
   avgSecPerQuestion: number;
   speedFlag: "FAST_SUSPECT" | "NORMAL" | "SLOW";
+  /** Ambang per subtes; hanya untuk jalur Umum, jalur lain memakai ambang gabungan. */
+  passing: { rule: string; min: Partial<Record<"TWK" | "TIU" | "TKP", number>> } | null;
   categoryBreakdown: {
     category: string;
     total: number;
@@ -118,6 +124,11 @@ function summarizeAttempt(a: AttemptRecord, pkgTitleById: Map<string, string>): 
     unansweredCount,
     submittedAt: a.submittedAt,
     instansiNama: a.instansiNama ?? null,
+    // Di bawah 12 detik per soal yang dijawab
+    tooFast: answeredCount >= 10 && a.durationSec / answeredCount < 12,
+    tabSwitches: a.tabSwitches ?? null,
+    ranked: a.isFirstAttempt,
+    rankExcluded: Boolean(a.rankExcluded),
   };
 }
 
@@ -224,6 +235,12 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
       attempt: row,
       avgSecPerQuestion,
       speedFlag,
+      passing: found.examType !== "SKB" && questions.length >= 100
+        ? {
+            rule: evaluateSkdPassingGrade(found.jalurKebutuhan, { twk: found.scoreTwk, tiu: found.scoreTiu, tkp: found.scoreTkp }).summary,
+            min: found.jalurKebutuhan === "UMUM" ? { TWK: 65, TIU: 80, TKP: 166 } : {},
+          }
+        : null,
       categoryBreakdown: [...catMap.entries()].map(([category, v]) => ({ category, ...v })),
       wrongItems,
     };
@@ -231,6 +248,13 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
   }
 
   // List Live Sessions + Latest Finished Attempts
+  const day = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
+  const from = day(sp.get("from"));
+  const to = day(sp.get("to"));
+  // Tanggal dalam WIB, batas akhir ikut dihitung
+  const since = from ? new Date(`${from}T00:00:00+07:00`) : null;
+  const until = to ? new Date(`${to}T23:59:59.999+07:00`) : null;
+  const inRange = (iso: string) => (!since || Date.parse(iso) >= since.getTime()) && (!until || Date.parse(iso) <= until.getTime());
   const nowMs = Date.now();
   const fourHoursAgo = new Date(nowMs - 4 * 3600_000);
   let rawLive: ExamSessionRecord[] = [];
@@ -251,7 +275,9 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
         .where(and(isNull(schema.appExamSessions.submittedAt), gte(schema.appExamSessions.startedAt, fourHoursAgo)))
         .orderBy(desc(schema.appExamSessions.startedAt))
         .limit(80),
-      db.select().from(schema.appAttempts).orderBy(desc(schema.appAttempts.submittedAt)).limit(200),
+      db.select().from(schema.appAttempts)
+        .where(and(since ? gte(schema.appAttempts.submittedAt, since) : undefined, until ? lte(schema.appAttempts.submittedAt, until) : undefined))
+        .orderBy(desc(schema.appAttempts.submittedAt)).limit(since || until ? 1000 : 200),
     ]);
     for (const s of liveRows) if (s.name) nameByEmail.set(s.userEmail.toLowerCase(), s.name);
     rawLive = liveRows.map((s) => ({
@@ -271,7 +297,7 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
     rawLive = (runtime.examSessions ?? []).filter(
       (s) => !s.submittedAt && new Date(s.startedAt).getTime() >= fourHoursAgo.getTime(),
     );
-    rawAttempts = runtime.attempts.slice(0, 200);
+    rawAttempts = runtime.attempts.filter((a) => inRange(a.submittedAt)).slice(0, since || until ? 1000 : 200);
   }
 
   const liveSessions: AdminLiveSessionItem[] = rawLive.map((s) => {

@@ -7,13 +7,11 @@ import {
   Check,
   CheckCircle2,
   Copy,
-  FileCode2,
   Globe,
   Lightbulb,
   Monitor,
   RefreshCw,
   Search,
-  ShieldCheck,
   Smartphone,
   Sparkles,
   Target,
@@ -22,8 +20,9 @@ import {
 import { num } from "@/lib/format";
 import type { SeoAiStrategy } from "@/lib/seo/advisor";
 import type { SeoMonitorSummary, SeoPageAudit } from "@/lib/seo/monitor";
-import { Figures } from "./Figures";
+import { heroPrimary, HeroRange, PageHero } from "./PageHero";
 import { Badge, Button, callApi, Empty, Input, Panel, Segmented, type Notify } from "./ui";
+import { PageLoading } from "./Loading";
 
 const RANGES = [
   { value: "7", label: "7 hari" },
@@ -55,7 +54,20 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
     async (targetDays: number, refresh = false) => {
       setLoading(true);
       setError(null);
-      const r = await callApi<SeoMonitorSummary>(`/api/admin/seo?days=${targetDays}${refresh ? "&refresh=1" : ""}`);
+      const url = `/api/admin/seo?days=${targetDays}${refresh ? "&refresh=1" : ""}`;
+      // Tampilkan ringkasan dulu; audit halaman yang lama menyusul
+      if (!refresh) {
+        const first = await callApi<SeoMonitorSummary>(`${url}&quick=1`);
+        if (first.ok) {
+          setData(first.data);
+          setLoading(false);
+          if (!first.data.auditsPending) {
+            setSerpAudit((prev) => prev ?? first.data.audits[0] ?? null);
+            return;
+          }
+        }
+      }
+      const r = await callApi<SeoMonitorSummary>(url);
       setLoading(false);
       if (!r.ok) {
         setError(r.error);
@@ -120,18 +132,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
     [data],
   );
 
-  if (loading && !data) {
-    return (
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-[108px] animate-pulse rounded-[18px] bg-white/80" />
-          ))}
-        </div>
-        <div className="h-[380px] animate-pulse rounded-[20px] bg-white/80" />
-      </div>
-    );
-  }
+  if (loading && !data) return <PageLoading />;
 
   if (!data) {
     return (
@@ -151,183 +152,72 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
   const activeSerp = serpAudit ?? data.audits[0] ?? null;
 
   return (
-    <div className="space-y-4">
-      {/* Row 1: 4-Card Bento KPI */}
-      <Figures
-        items={[
-          {
-            label: "Skor Kesehatan SEO",
-            value: `${data.healthScore}/100`,
-            note: `${healthyAudits}/${data.audits.length} halaman optimal`,
-            icon: ShieldCheck,
-            hero: true,
-            onClick: () => setSection("audit"),
-          },
-          {
-            label: "URL di Sitemap",
-            value: num(data.totalIndexableUrls),
-            note: data.robotsOk && data.sitemapOk ? "robots & sitemap OK" : "cek robots/sitemap",
-            tone: data.robotsOk && data.sitemapOk ? "emerald" : "crimson",
-            icon: FileCode2,
-            onClick: () => setSection("sitemap"),
-          },
-          {
-            label: "Trafik Search Engine",
-            value: num(data.organic.totalSearchUnique),
-            note: `Google, Bing (${days} hari)`,
-            tone: "emerald",
-            icon: Search,
-            onClick: () => setSection("organic"),
-          },
-          {
-            label: "AI Search (GEO)",
-            value: num(data.organic.totalAiUnique),
-            note: `ChatGPT, Perplexity (${days}h)`,
-            icon: Sparkles,
-            onClick: () => setSection("organic"),
-          },
+    <div aria-busy={loading} className="space-y-4 sm:space-y-5">
+      <PageHero
+        eyebrow="Pantau SEO"
+        title={data.auditsPending ? "Memeriksa halaman kunci…" : `Skor SEO ${data.advisor.overallScore} dari 100`}
+        detail={data.auditsPending ? "Ringkasan sudah tampil, skornya menyusul sebentar lagi." : data.advisor.verdict}
+        art="korpri-duo"
+        actions={
+          <>
+            <button type="button" className={heroPrimary} disabled={loading} onClick={() => void load(days, true)}>
+              <RefreshCw aria-hidden className={`size-4 ${loading ? "animate-spin" : ""}`} /> Audit ulang
+            </button>
+            <HeroRange value={String(days) as "7" | "14" | "30"} options={RANGES} disabled={loading} onChange={(v) => { const n = Number(v) as 7 | 14 | 30; setDays(n); void load(n, false); }} />
+          </>
+        }
+        stats={[
+          { label: "Halaman optimal", value: data.auditsPending ? "…" : `${healthyAudits}/${data.audits.length}`, note: data.auditsPending ? "sedang diperiksa" : "dari halaman kunci", active: section === "audit", onClick: () => setSection("audit") },
+          { label: "Alamat di sitemap", value: num(data.totalIndexableUrls), note: data.robotsOk && data.sitemapOk ? "robots dan sitemap baik" : "cek robots atau sitemap", warn: !(data.robotsOk && data.sitemapOk), active: section === "sitemap", onClick: () => setSection("sitemap") },
+          { label: "Dari mesin pencari", value: num(data.organic.totalSearchUnique), note: `orang dalam ${days} hari`, active: section === "organic", onClick: () => setSection("organic") },
+          { label: "Dari AI", value: num(data.organic.totalAiUnique), note: "ChatGPT, Perplexity", onClick: () => setSection("organic") },
         ]}
       />
 
-      {/* Row 2: Unified Clean Tabbed Workspace */}
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+        {data.advisor.pillars.map((p) => (
+          <li key={p.key} className="flex flex-col rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008]">
+            <span className="flex items-baseline justify-between gap-2">
+              <b className="text-[13px] font-semibold text-slate-900">{p.label}</b>
+              <span className="text-[20px] font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{data.auditsPending ? "…" : p.score}</span>
+            </span>
+            <span className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-slate-100">
+              <span className={`block h-full rounded-full ${p.status === "optimal" ? "bg-emerald-600" : p.status === "perlu_perhatian" ? "bg-amber-500" : "bg-maroon-600"}`} style={{ width: `${data.auditsPending ? 0 : p.score}%` }} />
+            </span>
+            <span className="mt-2 text-[11.5px] leading-4 text-slate-500">{p.detail}</span>
+          </li>
+        ))}
+      </ul>
+
       <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.05] px-5 py-4 sm:px-6">
+        <div className="overflow-x-auto border-b border-black/[0.05] px-4 py-3.5 sm:px-5">
           <Segmented
             label="Bagian SEO"
             value={section}
             onChange={setSection}
             options={[
-              {
-                value: "advisor",
-                label: `Rekomendasi (${data.advisor.gaps.length})`,
-              },
-              { value: "audit", label: "Audit & SERP" },
-              { value: "sitemap", label: `Sitemap (${data.sitemaps.length})` },
-              { value: "organic", label: "Organik & AI" },
+              { value: "advisor", label: `Rekomendasi ${data.advisor.gaps.length}` },
+              { value: "audit", label: "Audit halaman" },
+              { value: "sitemap", label: `Sitemap ${data.sitemaps.length}` },
+              { value: "organic", label: "Organik dan AI" },
               { value: "gsc", label: "Search Console" },
             ]}
           />
-
-          <div className="flex flex-wrap items-center gap-2">
-            {section === "advisor" || section === "organic" || section === "gsc" ? (
-              <Segmented
-                label="Rentang"
-                value={String(days) as "7" | "14" | "30"}
-                disabled={loading}
-                onChange={(v) => {
-                  const n = Number(v) as 7 | 14 | 30;
-                  setDays(n);
-                  void load(n, false);
-                }}
-                options={RANGES}
-              />
-            ) : null}
-            <Button variant="outline" size="sm" disabled={loading} onClick={() => void load(days, true)}>
-              <RefreshCw aria-hidden className={`size-3.5 ${loading ? "animate-spin" : ""}`} /> Audit Ulang
-            </Button>
-          </div>
         </div>
 
-        {/* SUB-TAB 0: REKOMENDASI & PENILAIAN OTOMATIS */}
         {section === "advisor" && (
           <div className="space-y-6 p-5 sm:p-6">
-            {/* Header Penilaian & 4 Pilar */}
-            <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-              <div className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-slate-50 p-5">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11.5px] font-semibold uppercase tracking-wider text-slate-500">
-                      Rapor SEO Sistem
-                    </span>
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-bold ${
-                        data.advisor.overallScore >= 80
-                          ? "bg-emerald-50 text-emerald-700"
-                          : data.advisor.overallScore >= 60
-                            ? "bg-amber-50 text-amber-700"
-                            : "bg-maroon-50 text-maroon-600"
-                      }`}
-                    >
-                      Grade {data.advisor.grade}
-                    </span>
-                  </div>
-                  <div className="mt-2 flex items-baseline gap-1.5">
-                    <span className="text-[36px] font-bold leading-none tracking-tight text-slate-900 tabular-nums">
-                      {data.advisor.overallScore}
-                    </span>
-                    <span className="text-[13px] font-medium text-slate-500">/ 100</span>
-                  </div>
-                  <p className="mt-2.5 text-[12.5px] leading-relaxed text-slate-600">{data.advisor.verdict}</p>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-black/[0.05] pt-3.5 text-[11px] font-semibold">
-                  {data.advisor.summaryCounts.kritis > 0 && (
-                    <span className="rounded-full bg-maroon-50 px-2.5 py-0.5 text-maroon-600">
-                      {data.advisor.summaryCounts.kritis} Kritis
-                    </span>
-                  )}
-                  {data.advisor.summaryCounts.penting > 0 && (
-                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-amber-700">
-                      {data.advisor.summaryCounts.penting} Penting
-                    </span>
-                  )}
-                  {data.advisor.summaryCounts.peluang > 0 && (
-                    <span className="rounded-full bg-maroon-50 px-2.5 py-0.5 text-maroon-700">
-                      {data.advisor.summaryCounts.peluang} Peluang
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {data.advisor.pillars.map((p) => (
-                  <div
-                    key={p.key}
-                    className="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-4"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12.5px] font-semibold text-slate-900">{p.label}</span>
-                      <span
-                        className={`text-[13px] font-bold tabular-nums ${
-                          p.status === "optimal"
-                            ? "text-emerald-700"
-                            : p.status === "perlu_perhatian"
-                              ? "text-amber-700"
-                              : "text-maroon-600"
-                        }`}
-                      >
-                        {p.score}/100
-                      </span>
-                    </div>
-                    <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className={`h-full rounded-full transition-all ${
-                          p.status === "optimal"
-                            ? "bg-emerald-500"
-                            : p.status === "perlu_perhatian"
-                              ? "bg-amber-500"
-                              : "bg-maroon-600"
-                        }`}
-                        style={{ width: `${Math.max(4, p.score)}%` }}
-                      />
-                    </div>
-                    <p className="mt-2 text-[11.5px] text-slate-500">{p.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
             {/* Banner AI Strategist On-Demand */}
-            <div className="rounded-2xl border border-black/[0.06] bg-gradient-to-r from-slate-50 to-white p-4 sm:p-5">
+            <div className="rounded-2xl bg-surface p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-start gap-3">
                   <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-maroon-600 text-white">
                     <Sparkles className="size-4" />
                   </div>
                   <div>
-                    <p className="text-[13.5px] font-semibold text-slate-900">Konsultan Strategi SEO AI (Gemini)</p>
+                    <p className="text-[13.5px] font-semibold text-slate-900">Saran strategi dari AI</p>
                     <p className="text-[12px] text-slate-500">
-                      Minta rencana aksi 7 hari, saran rewrite judul/deskripsi CTR tinggi, dan ide konten spesifik dari data GSC terbaru.
+                      Rencana 7 hari, usulan judul dan deskripsi, serta ide konten dari data terbaru.
                     </p>
                   </div>
                 </div>
@@ -429,10 +319,10 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                 <div className="flex items-center gap-2">
                   <Target className="size-4 text-maroon-600" />
                   <h3 className="text-[13.5px] font-semibold text-slate-900">
-                    Celah Terdeteksi &amp; Saran Perbaikan ({data.advisor.gaps.length})
+                    Yang perlu diperbaiki ({data.advisor.gaps.length})
                   </h3>
                 </div>
-                <span className="text-[11.5px] text-slate-500">Otomatis dari audit teknis, organik &amp; GSC</span>
+                
               </div>
 
               {data.advisor.gaps.length === 0 ? (
@@ -576,7 +466,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
 
         {/* SUB-TAB 1: AUDIT & SERP PREVIEW (Symmetrical 2-Column Split) */}
         {section === "audit" && (
-          <div className="grid divide-y divide-black/[0.05] lg:grid-cols-[1fr_1.15fr] lg:divide-x lg:divide-y-0">
+          <div className="grid divide-y divide-black/[0.05] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             {/* Left: Core Pages Audit List */}
             <div>
               <div className="border-b border-black/[0.05] bg-slate-50/70 px-5 py-3 sm:px-6">
@@ -847,7 +737,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
 
         {/* SUB-TAB 3: ORGANIC & AI SEARCH TRAFFIC (Symmetrical 2-Col Split) */}
         {section === "organic" && (
-          <div className="grid divide-y divide-black/[0.05] lg:grid-cols-[1.35fr_1fr] lg:divide-x lg:divide-y-0">
+          <div className="grid divide-y divide-black/[0.05] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             <div>
               <div className="border-b border-black/[0.05] bg-slate-50/70 px-5 py-3 sm:px-6">
                 <p className="text-[12px] font-semibold text-slate-900">Halaman Pintu Masuk Organik ({days} Hari)</p>

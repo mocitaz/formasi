@@ -1,4 +1,5 @@
 import type { BankQuestion, QuestionCategory, QuestionOptionItem } from "./taxonomy";
+import { unevenRows } from "./table";
 
 export type QuestionField = "stem" | "options" | "explanation";
 export type QuestionIssue = { field: QuestionField; message: string; level: "error" | "warning" };
@@ -39,6 +40,9 @@ export function checkQuestion(q: Checkable): QuestionIssue[] {
   } else if (scores !== "0,0,0,0,5") {
     error("options", "Harus ada tepat satu kunci jawaban (5 poin), opsi lain 0.");
   }
+
+  if (unevenRows(q.stem)) warning("stem", "Jumlah kolom tabel tidak sama di semua baris.");
+  if (unevenRows(q.explanation)) warning("explanation", "Jumlah kolom tabel tidak sama di semua baris.");
 
   if (q.explanation.trim().length < 5) error("explanation", "Pembahasan belum diisi.");
   else if (hasUnclosedMath(q.explanation)) warning("explanation", "Ada tanda $ yang belum ditutup di pembahasan.");

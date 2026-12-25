@@ -31,7 +31,7 @@ const SECTIONS = [
     bullets: [
       "Autentikasi akun, verifikasi pendaftaran email (OTP 6 digit), dan pemulihan kata sandi.",
       "Menghitung skor CAT, menyusun analisis kelemahan per subtopik, menerbitkan sertifikat simulasi, dan menampilkan peringkat secara adil.",
-      "Memproses aktivasi paket berbayar serta mengirimkan konfirmasi transaksi ke emailmu.",
+      "Memproses aktivasi paket berbayar serta mengirimkan konfirmasi transaksi ke emailmu. Kami juga dapat mengirim pengingat tahapan seleksi dan ajakan latihan; kamu bisa berhenti menerimanya lewat tautan di email tersebut.",
       "Mencegah penyalahgunaan sistem, aktivitas bot, dan percobaan akses tidak sah melalui pembatasan laju permintaan (rate limiting).",
     ],
   },
@@ -54,6 +54,7 @@ const SECTIONS = [
     paragraphs: [
       "Portal CPNS menggunakan cookie esensial untuk mempertahankan sesi masuk pengguna serta preferensi filter pencarian secara lokal di browser.",
       "Cookie pcpns_visit menyimpan pengenal acak selama 90 hari untuk mengenali kunjungan berulang di browser ini. Kamu dapat menghapus atau memblokirnya di pengaturan browser. Jika cookie tidak tersedia, trafik diperkirakan dengan pengenal harian dari alamat IP dan informasi browser.",
+      "Untuk menjaga layanan dan memperbaiki pengalaman belajar, kami mencatat aktivitas seperti daftar, masuk, pengerjaan tryout, pesanan, dan halaman yang dibuka. Aktivitas peserta terhubung ke akunnya; tamu hanya dikenali lewat kode acak dari cookie tersebut. Catatan ini tidak memuat alamat IP dan dihapus setelah 30 hari.",
       "Kami menghubungkan sumber kunjungan awal dan aktivitas pencarian dengan pendaftaran, aktivitas akun, tryout gratis, tampilan hasil, serta transaksi untuk mengukur penggunaan layanan. Laporan konversi menampilkan angka gabungan. Peristiwa pencarian tidak memuat isi kueri.",
     ],
   },

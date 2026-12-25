@@ -129,6 +129,15 @@ function redisIncrWithTtl(redisUrl: string, key: string, windowSeconds: number):
   });
 }
 
+const redisAddress = () => process.env.REDIS_URL?.trim() || (process.env.NODE_ENV === "production" ? "redis://127.0.0.1:6379" : "");
+
+/** Untuk halaman Kesehatan sistem: null bila Redis memang tidak dipakai di lingkungan ini. */
+export async function pingRedis(): Promise<boolean | null> {
+  const url = redisAddress();
+  if (!url) return null;
+  return redisIncrWithTtl(url, "portalcpns:health", 60).then(() => true, () => false);
+}
+
 /**
  * Rate limiter berbasis Redis (tahan restart PM2) dengan fallback otomatis ke in-memory Map.
  */
@@ -137,7 +146,7 @@ export async function checkRateLimitAsync(
   limit: number,
   windowSeconds: number,
 ): Promise<{ allowed: boolean; remaining: number }> {
-  const redisUrl = process.env.REDIS_URL?.trim() || (process.env.NODE_ENV === "production" ? "redis://127.0.0.1:6379" : "");
+  const redisUrl = redisAddress();
   if (redisUrl) {
     try {
       const count = await redisIncrWithTtl(redisUrl, `portalcpns:rl:${key}`, windowSeconds);

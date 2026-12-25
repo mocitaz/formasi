@@ -19,11 +19,11 @@ export type SkdRankRow = {
   scoreTkp: number;
   passedPg: boolean;
 };
-export type SkdRanking = { total: number; top: SkdRankRow[]; me: SkdRankRow | null };
+export type SkdRanking = { total: number; min: number; top: SkdRankRow[]; me: SkdRankRow | null };
 
 type Entry = Pick<AttemptRecord, "userEmail" | "userName" | "scoreTotal" | "scoreTwk" | "scoreTiu" | "scoreTkp" | "passedPg" | "durationSec">;
 
-function toRanking(rows: (Entry & { rank: number })[], total: number, selfEmail: string): SkdRanking {
+function toRanking(rows: (Entry & { rank: number })[], total: number, selfEmail: string, min: number): SkdRanking {
   const list = rows.map((r) => {
     const self = !!selfEmail && r.userEmail.toLowerCase() === selfEmail;
     return {
@@ -32,12 +32,12 @@ function toRanking(rows: (Entry & { rank: number })[], total: number, selfEmail:
     };
   });
   // Di bawah batas minimum, daftar tidak dikirim sama sekali
-  if (total < SKD_RANKING_MIN) return { total, top: [], me: list.find((r) => r.self) ?? null };
-  return { total, top: list.filter((r) => r.rank <= TOP), me: list.find((r) => r.self) ?? null };
+  if (total < min) return { total, min, top: [], me: list.find((r) => r.self) ?? null };
+  return { total, min, top: list.filter((r) => r.rank <= TOP), me: list.find((r) => r.self) ?? null };
 }
 
 /** Skor terbaik tiap orang dari percobaan pertama paket SKD penuh, diurutkan dengan tie-breaker BKN. */
-export function localSkdRanking(attempts: AttemptRecord[], packageIds: string[], selfEmail = ""): SkdRanking {
+export function localSkdRanking(attempts: AttemptRecord[], packageIds: string[], selfEmail = "", min = SKD_RANKING_MIN): SkdRanking {
   const ids = new Set(packageIds);
   const self = selfEmail.toLowerCase();
   const order = (a: AttemptRecord, b: AttemptRecord) => {
@@ -55,12 +55,12 @@ export function localSkdRanking(attempts: AttemptRecord[], packageIds: string[],
     if (!current || order(a, current) < 0) best.set(key, a);
   }
   const ranked = [...best.values()].sort(order).map((a, i) => ({ ...a, rank: i + 1 }));
-  return toRanking(ranked.filter((r) => r.rank <= TOP || r.userEmail.toLowerCase() === self), ranked.length, self);
+  return toRanking(ranked.filter((r) => r.rank <= TOP || r.userEmail.toLowerCase() === self), ranked.length, self, min);
 }
 
-export async function getSkdRanking(packageIds: string[], selfEmail = "", db?: DbOrTx): Promise<SkdRanking> {
-  if (!packageIds.length) return { total: 0, top: [], me: null };
-  if (!db && !isDbConfigured()) return localSkdRanking((await readRuntimeStore()).attempts, packageIds, selfEmail);
+export async function getSkdRanking(packageIds: string[], selfEmail = "", db?: DbOrTx, min = SKD_RANKING_MIN): Promise<SkdRanking> {
+  if (!packageIds.length) return { total: 0, min, top: [], me: null };
+  if (!db && !isDbConfigured()) return localSkdRanking((await readRuntimeStore()).attempts, packageIds, selfEmail, min);
   const self = selfEmail.toLowerCase();
   const rows = await (db ?? getDb()).execute<Entry & { rank: number; total: number }>(sql`
     WITH best AS (
@@ -78,5 +78,5 @@ export async function getSkdRanking(packageIds: string[], selfEmail = "", db?: D
       score_tiu AS "scoreTiu", score_tkp AS "scoreTkp", passed_pg AS "passedPg", duration_sec AS "durationSec", rank, total
     FROM ranked WHERE rank <= ${TOP} OR email = ${self} ORDER BY rank
   `);
-  return toRanking([...rows], rows[0]?.total ?? 0, self);
+  return toRanking([...rows], rows[0]?.total ?? 0, self, min);
 }

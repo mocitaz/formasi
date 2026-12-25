@@ -1,115 +1,97 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Clock3, History, Users } from "lucide-react";
+import { useState } from "react";
+import { Download } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
-import { num, relatif, tanggalJam } from "@/lib/format";
+import type { AuditSummary } from "@/lib/admin/audit";
+import { num, tanggal, tanggalJam } from "@/lib/format";
+import { BarList, heroPrimary, PageHero } from "./PageHero";
 import type { AdminAuditLog } from "@/lib/tryout/runtime";
-import { Figures } from "./Figures";
 import { AUDIT_LABEL, readableDetail } from "./labels";
-import { Empty, Panel, PanelHeader, SearchInput, TD, TH } from "./ui";
+import { Empty, Input, Pagination, Panel, PanelHeader, SearchInput, Select } from "./ui";
+import { useAdminPage } from "./useAdminPage";
 
-export function AuditLog({ initial }: { initial: AdminAuditLog[] }) {
-  const logs = initial;
-  const [search, setSearch] = useState("");
+const jam = (iso: string) => new Date(Date.parse(iso) + 7 * 3_600_000).toISOString().slice(11, 16).replace(":", ".");
 
-  const uniqueActors = useMemo(() => new Set(logs.map((l) => l.actor)).size, [logs]);
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return logs;
-    return logs.filter(
-      (l) =>
-        (AUDIT_LABEL[l.action] ?? l.action).toLowerCase().includes(q) ||
-        l.actor.toLowerCase().includes(q) ||
-        l.target.toLowerCase().includes(q) ||
-        readableDetail(l.detail).toLowerCase().includes(q),
-    );
-  }, [logs, search]);
+type Result = { summary: AuditSummary; logs: AdminAuditLog[]; total: number; page: number; pages: number; size: number };
+
+export function AuditLog() {
+  const [filter, setFilter] = useState({ q: "", action: "", from: "", to: "" });
+  const [page, setPage] = useState(1);
+  const set = (patch: Partial<typeof filter>) => {
+    setFilter((f) => ({ ...f, ...patch }));
+    setPage(1);
+  };
+  const query = new URLSearchParams(filter);
+  const { data, message } = useAdminPage<Result>(`/api/admin/audit?${query}&page=${page}`);
+
+  if (!data) return message;
+  const { summary } = data;
+  const days = new Map<string, AdminAuditLog[]>();
+  for (const l of data.logs) days.set(tanggal(l.createdAt), [...(days.get(tanggal(l.createdAt)) ?? []), l]);
 
   return (
-    <div className="space-y-4">
-      <Figures
-        items={[
-          {
-            label: "Tindakan Tercatat",
-            value: num(logs.length),
-            note: "maksimal 100 log terakhir",
-            icon: History,
-            hero: true,
-          },
-          {
-            label: "Aktor Terlibat",
-            value: num(uniqueActors),
-            note: "admin & editor aktif",
-            icon: Users,
-          },
-          {
-            label: "Aktivitas Terakhir",
-            value: logs[0] ? relatif(logs[0].createdAt) : "—",
-            note: logs[0] ? AUDIT_LABEL[logs[0].action] ?? logs[0].action : "belum ada log",
-            tone: "emerald",
-            icon: Clock3,
-          },
+    <div className="space-y-4 sm:space-y-5">
+      <PageHero
+        eyebrow="Riwayat tindakan"
+        title={summary.today ? `${num(summary.today)} tindakan hari ini` : "Belum ada tindakan hari ini"}
+        detail="Siapa mengubah apa, dan kapan. Catatan ini tidak bisa diubah dari panel."
+        art="korpri-ngobrol"
+        actions={<a href={`/api/admin/audit?${query}&format=csv`} className={heroPrimary}><Download aria-hidden className="size-4" /> Unduh CSV</a>}
+        stats={[
+          { label: "7 hari", value: num(summary.week), note: "tindakan" },
+          { label: "Anggota tim", value: num(summary.actors.length), note: `aktif dalam ${summary.days} hari` },
+          { label: "Tindakan penting", value: num(summary.sensitive), note: "uang, akses, atau akun" },
+          { label: "Cocok saringan", value: num(data.total), note: "catatan" },
         ]}
       />
 
+      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
+        <Panel>
+          <PanelHeader title="Paling sering dilakukan" desc={`${summary.days} hari terakhir.`} />
+          {summary.actions.length === 0 ? <Empty title="Belum ada tindakan" /> : <BarList rows={summary.actions.map(([k, n]) => ({ key: k, size: n, value: num(n), label: <button type="button" className="hover:text-maroon-700 hover:underline" onClick={() => set({ action: k })}>{AUDIT_LABEL[k] ?? k}</button> }))} />}
+        </Panel>
+        <Panel>
+          <PanelHeader title="Siapa yang bekerja" desc={`${summary.days} hari terakhir.`} />
+          {summary.actors.length === 0 ? <Empty title="Belum ada tindakan" /> : <BarList rows={summary.actors.map(([k, n]) => ({ key: k, size: n, value: num(n), label: <button type="button" className="hover:text-maroon-700 hover:underline" onClick={() => set({ q: k })}>{k}</button> }))} />}
+        </Panel>
+      </div>
+
       <Panel>
-        <PanelHeader
-          title="Riwayat Tindakan (100 Terakhir)"
-          desc="Catatan perubahan soal, paket, pesanan, harga, dan pengaturan oleh staf."
-          action={
-            <SearchInput
-              value={search}
-              onChange={setSearch}
-              placeholder="Cari tindakan, rincian, atau aktor..."
-              className="w-full sm:w-72"
-            />
-          }
-        />
-        {filtered.length === 0 ? (
-          <Empty title={logs.length === 0 ? "Belum ada tindakan" : "Tidak ada log yang cocok"} />
-        ) : (
-          <div className="relative overflow-x-auto">
-            <table className="w-full min-w-[780px] table-fixed text-[13px]">
-              <colgroup>
-                <col className="w-[18%]" />
-                <col className="w-[20%]" />
-                <col className="w-[40%]" />
-                <col className="w-[22%]" />
-              </colgroup>
-              <thead className="border-b border-black/[0.05] bg-slate-50">
-                <tr>
-                  <th className={`${TH} !pl-5`}>Waktu</th>
-                  <th className={TH}>Tindakan</th>
-                  <th className={TH}>Rincian</th>
-                  <th className={`${TH} !pr-5`}>Oleh</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-black/[0.05]">
-                {filtered.map((l) => (
-                  <tr key={l.id} className="transition-colors hover:bg-slate-50">
-                    <td className={`${TD} whitespace-nowrap text-[12px] text-slate-500 tabular-nums`}>{tanggalJam(l.createdAt)}</td>
-                    <td className={`${TD} whitespace-nowrap`}>
-                      <span className="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-900">
-                        {AUDIT_LABEL[l.action] ?? l.action}
-                      </span>
-                    </td>
-                    <td className={`${TD} text-slate-900 wrap-anywhere`}>
-                      <p className="font-medium">{readableDetail(l.detail)}</p>
-                      <span className="mt-0.5 block font-mono text-[11px] text-slate-400">{l.target}</span>
-                    </td>
-                    <td className={TD}>
-                      <div className="flex items-center gap-2">
-                        <UserAvatar name={l.actor} size="sm" />
-                        <span className="truncate text-[12.5px] font-medium text-slate-600">{l.actor}</span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <div className="space-y-2.5 border-b border-black/[0.05] p-4 sm:px-5">
+          <SearchInput value={filter.q} onChange={(q) => set({ q })} placeholder="Cari pelaku, sasaran, atau rincian…" />
+          <div className="grid gap-2.5 sm:grid-cols-3">
+            <Select aria-label="Jenis tindakan" value={filter.action} onChange={(e) => set({ action: e.target.value })}>
+              <option value="">Semua tindakan</option>
+              {Object.entries(AUDIT_LABEL).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </Select>
+            <Input type="date" aria-label="Dari tanggal" value={filter.from} max={filter.to || undefined} onChange={(e) => set({ from: e.target.value })} />
+            <Input type="date" aria-label="Sampai tanggal" value={filter.to} min={filter.from || undefined} onChange={(e) => set({ to: e.target.value })} />
           </div>
-        )}
+        </div>
+        {message ?? (data.logs.length === 0 ? <Empty title="Tidak ada tindakan yang cocok" /> : [...days].map(([day, logs]) => (
+          <section key={day}>
+            <h2 className="border-b border-black/[0.05] bg-surface px-5 py-2 text-[11.5px] font-semibold text-slate-500">{day}</h2>
+            <ul className="divide-y divide-black/[0.05]">
+              {logs.map((l) => (
+                <li key={l.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3.5 px-4 py-3 sm:px-5 lg:grid-cols-[2rem_minmax(0,.9fr)_11rem_minmax(0,1.6fr)_3rem]">
+                  <UserAvatar name={l.actor} size="sm" />
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-semibold text-slate-900">{l.actor}</span>
+                    <span className="line-clamp-2 text-[11.5px] text-slate-500 lg:hidden">{AUDIT_LABEL[l.action] ?? l.action} · {readableDetail(l.detail)}</span>
+                  </span>
+                  <span className="hidden truncate text-[12.5px] text-slate-600 lg:block">{AUDIT_LABEL[l.action] ?? l.action}</span>
+                  <span className="hidden min-w-0 lg:block">
+                    <span className="line-clamp-2 text-[12.5px] text-slate-900">{readableDetail(l.detail)}</span>
+                    <span className="block truncate font-mono text-[11px] text-slate-400">{l.target}</span>
+                  </span>
+                  <time className="text-right text-[11.5px] text-slate-400 tabular-nums" dateTime={l.createdAt} title={tanggalJam(l.createdAt)}>{jam(l.createdAt)}</time>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )))}
+        <Pagination page={data.page} pages={data.pages} total={data.total} size={data.size} unit="tindakan" onPage={setPage} />
       </Panel>
     </div>
   );

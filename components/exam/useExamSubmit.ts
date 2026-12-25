@@ -2,11 +2,13 @@ import type { useExamBackup } from "@/components/useExamBackup";
 import type { ExamPhase, ExamPackage, InstansiChoice, ExamResult } from "@/components/exam/types";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { type MistakeItem, saveMistakesToLocal } from "@/components/exam/mistakes";
+import { readTabSwitches } from "@/components/exam/useExamGuards";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 
 export function useExamSubmit({
-  backup, phase, pkg, instansiOptions, storageScope, setResult, setPhase,
+  backup, phase, pkg, instansiOptions, storageScope, tabKey, setResult, setPhase,
 }: {
+  tabKey: string;
   backup: ReturnType<typeof useExamBackup>;
   phase: ExamPhase;
   pkg: ExamPackage;
@@ -60,6 +62,7 @@ export function useExamSubmit({
           instansiNama: inst?.nama ?? null,
           jalurKebutuhan: current.jalur,
           answers: current.answers,
+          tabSwitches: readTabSwitches(tabKey),
         }),
       });
       if (res.status >= 500 || res.status === 429 || res.status === 408) throw new Error("retry");
@@ -77,6 +80,11 @@ export function useExamSubmit({
       }
       if (!data.attempt || !Array.isArray(data.questions)) throw new Error("retry");
       finish();
+      try {
+        localStorage.removeItem(tabKey);
+      } catch {
+        /* abaikan */
+      }
       setResult(data);
       setPhase("result");
 
@@ -102,7 +110,7 @@ export function useExamSubmit({
       state.submitting = false;
       setSubmitting(false);
     }
-  }, [sync, latest, persistDraft, finish, reconcile, instansiOptions, pkg.slug, storageScope, setResult, setPhase]);
+  }, [sync, latest, persistDraft, finish, reconcile, instansiOptions, pkg.slug, storageScope, tabKey, setResult, setPhase]);
 
   const handleSubmitRef = useRef(handleSubmit);
   handleSubmitRef.current = handleSubmit;

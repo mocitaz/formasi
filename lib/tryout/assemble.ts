@@ -7,7 +7,7 @@ import {
   type TryoutPackage,
 } from "./taxonomy";
 
-export type PackageQuestion = Pick<BankQuestion, "id" | "category" | "subTopic" | "difficulty" | "status" | "practice" | "stem">;
+export type PackageQuestion = Pick<BankQuestion, "id" | "category" | "subTopic" | "difficulty" | "status" | "practice" | "stem"> & { twin?: number };
 
 const CATS = ["TWK", "TIU", "TKP"] as const;
 

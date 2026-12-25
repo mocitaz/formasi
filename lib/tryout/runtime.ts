@@ -28,6 +28,8 @@ export type AttemptRecord = {
   scoreTotal: number;
   passedPg: boolean;
   durationSec: number;
+  tabSwitches?: number | null;
+  rankExcluded?: boolean;
   answers: Record<string, { selected: string | null; score: number; timeSpentSec: number }>;
   submittedAt: string;
 };
@@ -77,7 +79,24 @@ export type ExamSessionRecord = {
   submittedAt: string | null;
 };
 
+export type ArchivedAttempt = {
+  id: string;
+  userEmail: string;
+  packageId: string;
+  packageTitle: string;
+  attempt: AttemptRecord | null;
+  session: ExamSessionRecord | null;
+  reason: string;
+  actor: string;
+  archivedAt: string;
+};
+
 export type ManagedUser = {
+  /** Hanya diisi daftar Admin. */
+  lastActiveAt?: string | null;
+  paidOrders?: number;
+  hasPassword?: boolean;
+  hasGoogle?: boolean;
   id: string;
   name: string;
   email: string;
@@ -114,6 +133,8 @@ export type VoucherRecord = {
   usedCount: number;
   isActive: boolean;
   createdAt: string;
+  validFrom?: string | null;
+  validUntil?: string | null;
 };
 
 export type DashboardAnnouncement = {
@@ -124,6 +145,9 @@ export type DashboardAnnouncement = {
   ctaHref: string;
   isActive: boolean;
   updatedAt: string;
+  startsAt?: string | null;
+  endsAt?: string | null;
+  audience?: "ALL" | "FREE" | "PAID";
 };
 
 export type AdminAuditLog = {
@@ -140,7 +164,7 @@ export type RuntimeStore = {
   orders: SandboxOrder[];
   users: ManagedUser[];
   localSessions: LocalSessionRecord[];
-  reports: { id: string; questionId: string; reason: string; createdAt: string; resolved: boolean }[];
+  reports: { id: string; questionId: string; reason: string; createdAt: string; resolved: boolean; checking?: boolean; reply?: string | null }[];
   vouchers: VoucherRecord[];
   announcement: DashboardAnnouncement;
   auditLogs: AdminAuditLog[];
@@ -148,6 +172,16 @@ export type RuntimeStore = {
   examSessions?: ExamSessionRecord[];
   questionSets?: Record<string, Record<string, string>>;
   questionVersions?: Record<string, BankQuestion>;
+  attemptArchive?: ArchivedAttempt[];
+  emailLog?: import("../email/log").EmailLogEntry[];
+  emailOptOuts?: import("../email/campaign").OptOut[];
+  settings?: Record<string, string>;
+  loginEvents?: import("../auth/login-events").LoginEvent[];
+  broadcasts?: import("./broadcast-types").Broadcast[];
+  /** Daftar pengumuman; bila kosong, `announcement` lama yang dipakai. */
+  announcements?: DashboardAnnouncement[];
+  orderEvents?: import("./order-events").OrderEvent[];
+  mistakeMarks?: { userEmail: string; questionId: string; hidden: boolean; updatedAt: string }[];
 };
 
 const RUNTIME_FILE = path.join(process.cwd(), ".data", "tryout-runtime.json");
@@ -424,6 +458,8 @@ export function mapAttemptRow(a: typeof schema.appAttempts.$inferSelect): Attemp
     scoreTotal: a.scoreTotal,
     passedPg: a.passedPg,
     durationSec: a.durationSec,
+    tabSwitches: a.tabSwitches,
+    rankExcluded: a.rankExcluded,
     answers: a.answers ?? {},
     submittedAt: a.submittedAt.toISOString(),
   };
@@ -482,6 +518,8 @@ export async function readRuntimeStore(opts: { attempts?: boolean; only?: ("repo
         id: r.id,
         questionId: r.questionId,
         reason: r.reason,
+        checking: r.checking,
+        reply: r.reply,
         resolved: r.resolved,
         createdAt: r.createdAt.toISOString(),
       })),
@@ -495,6 +533,8 @@ export async function readRuntimeStore(opts: { attempts?: boolean; only?: ("repo
         usedCount: v.usedCount,
         isActive: v.isActive,
         createdAt: v.createdAt.toISOString(),
+        validFrom: v.validFrom?.toISOString() ?? null,
+        validUntil: v.validUntil?.toISOString() ?? null,
       })),
       announcement: annRows[0]
         ? {
@@ -537,6 +577,15 @@ export async function readRuntimeStore(opts: { attempts?: boolean; only?: ("repo
       examSessions: parsed.examSessions ?? [],
       questionSets: parsed.questionSets,
       questionVersions: parsed.questionVersions,
+      mistakeMarks: parsed.mistakeMarks ?? [],
+      attemptArchive: parsed.attemptArchive ?? [],
+      orderEvents: parsed.orderEvents ?? [],
+      emailLog: parsed.emailLog ?? [],
+      emailOptOuts: parsed.emailOptOuts ?? [],
+      settings: parsed.settings,
+      loginEvents: parsed.loginEvents ?? [],
+      broadcasts: parsed.broadcasts ?? [],
+      announcements: parsed.announcements,
     };
   } catch {
     return seedRuntime();
@@ -575,6 +624,6 @@ export async function appendAuditLog(actor: string, action: string, target: stri
   }
   const runtime = await readRuntimeStore();
   runtime.auditLogs.unshift(entry);
-  runtime.auditLogs = runtime.auditLogs.slice(0, 100);
+  runtime.auditLogs = runtime.auditLogs.slice(0, 1000);
   await writeRuntimeStore(runtime);
 }

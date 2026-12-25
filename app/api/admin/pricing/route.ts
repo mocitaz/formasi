@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { badRequest, staffRoute } from "@/lib/auth/admin-api";
+import { confirmAction } from "@/lib/auth/confirm";
 import type { AdminProduct } from "@/lib/tryout/bank";
 import { togglePaymentMethod, updateProduct } from "@/lib/tryout/content";
 import { appendAuditLog } from "@/lib/tryout/runtime";
@@ -13,6 +14,9 @@ const PatchSchema = z.union([
     strikePriceIdr: z.number().int().min(0).optional(),
     durationDays: z.number().int().min(1).max(1095).optional(),
     isActive: z.boolean().optional(),
+    promoPriceIdr: z.number().int().min(0).optional(),
+    promoStartsAt: z.string().datetime({ offset: true }).nullable().optional(),
+    promoEndsAt: z.string().datetime({ offset: true }).nullable().optional(),
   }),
   z.object({
     type: z.literal("payment_method"),
@@ -24,8 +28,9 @@ const PatchSchema = z.union([
 
 const summary = (p: AdminProduct) => `Rp${p.priceIdr.toLocaleString("id-ID")} / ${p.durationDays} hari / ${p.isActive ? "dijual" : "tidak dijual"}`;
 
-export const PATCH = staffRoute("ADMIN", async ({ req, staff }) => {
-  const parsed = PatchSchema.safeParse(await req.json().catch(() => null));
+export const PATCH = staffRoute("ADMIN", async ({ req, staff, user }) => {
+  const body = await req.json().catch(() => null);
+  const parsed = PatchSchema.safeParse(body);
   if (!parsed.success) return badRequest(parsed.error.issues[0]?.message ?? "Data tidak valid.");
 
   if (parsed.data.type === "payment_method") {
@@ -35,7 +40,14 @@ export const PATCH = staffRoute("ADMIN", async ({ req, staff }) => {
     return NextResponse.json({ paymentMethods });
   }
 
-  const { id, priceIdr, strikePriceIdr, durationDays, isActive } = parsed.data;
+  const { id, priceIdr, strikePriceIdr, durationDays, isActive, promoPriceIdr, promoStartsAt, promoEndsAt } = parsed.data;
+  if (promoPriceIdr) {
+    if (priceIdr !== undefined && promoPriceIdr >= priceIdr) return badRequest("Harga promo harus lebih rendah dari harga normal.");
+    if (!promoEndsAt) return badRequest("Isi kapan promo berakhir.");
+    if (promoStartsAt && Date.parse(promoStartsAt) >= Date.parse(promoEndsAt)) return badRequest("Promo berakhir sebelum dimulai.");
+  }
+  const confirmed = await confirmAction(user, body);
+  if (confirmed instanceof NextResponse) return confirmed;
   const { before, product } = await updateProduct(
     id,
     {
@@ -43,9 +55,12 @@ export const PATCH = staffRoute("ADMIN", async ({ req, staff }) => {
       ...(strikePriceIdr !== undefined ? { strikePriceIdr } : {}),
       ...(durationDays !== undefined ? { durationDays } : {}),
       ...(isActive !== undefined ? { isActive } : {}),
+      ...(promoPriceIdr !== undefined ? { promoPriceIdr } : {}),
+      ...(promoStartsAt !== undefined ? { promoStartsAt } : {}),
+      ...(promoEndsAt !== undefined ? { promoEndsAt } : {}),
     },
     staff,
   );
-  await appendAuditLog(staff.email, "UPDATE_PRODUCT", product.name, `${summary(before)} → ${summary(product)}`);
+  await appendAuditLog(staff.email, "UPDATE_PRODUCT", product.name, `${summary(before)} → ${summary(product)}${product.promoPriceIdr ? ` · promo Rp${product.promoPriceIdr.toLocaleString("id-ID")} sampai ${product.promoEndsAt}` : ""} · alasan: ${confirmed.reason}`);
   return NextResponse.json({ product });
 });

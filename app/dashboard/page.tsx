@@ -22,6 +22,7 @@ import { publicPackages } from "@/lib/tryout/taxonomy";
 import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { listAttemptsForUser, unfinishedPackages } from "@/lib/tryout/attempts";
 import { getAnnouncement } from "@/lib/tryout/growth";
+import { broadcastsFor, listBroadcasts } from "@/lib/tryout/broadcasts";
 import { listOrdersForUser } from "@/lib/tryout/orders";
 import { computeUpgradePricing } from "@/lib/tryout/upgrade";
 import { rankTopics } from "@/lib/tryout/plan";
@@ -89,7 +90,7 @@ export default async function DashboardPage({ searchParams }: {
     getPackageAccessWithQuota(user),
     listAttemptsForUser(user.email),
     listOrdersForUser(user.email, user.id),
-    getAnnouncement(),
+    getAnnouncement(user.activeTier !== "FREE"),
     unfinishedPackages(user.email),
   ]);
 
@@ -185,7 +186,7 @@ export default async function DashboardPage({ searchParams }: {
         userOrders={userOrders}
         userAttempts={userAttempts}
         packageTitles={packageTitles}
-        notices={buildNoticeFeed({ user, announcement, orders: userOrders, attempts: userAttempts, sessions, packages, products: bank.products })}
+        notices={buildNoticeFeed({ user, announcement, broadcasts: broadcastsFor(await listBroadcasts(), { paid: user.activeTier !== "FREE", tried: userAttempts.length > 0 }), orders: userOrders, attempts: userAttempts, sessions, packages, products: bank.products })}
         seatInfo={seatInfo}
         topics={!tab || tab === "ringkasan"
           ? rankTopics(userAttempts, bank.questions).filter((t) => t.answered > 0)

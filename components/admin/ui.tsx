@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { num } from "@/lib/format";
 import type { Tone } from "./labels";
 
@@ -21,7 +21,7 @@ export async function callApi<T = Record<string, unknown>>(
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok) return { ok: true, data: data as T };
-    if (res.status === 401) return { ok: false, error: "Sesi Anda sudah berakhir. Masuk lagi, lalu ulangi." };
+    if (res.status === 401) return { ok: false, error: "Sesimu sudah berakhir. Masuk lagi, lalu ulangi." };
     return { ok: false, error: (data as { error?: string }).error ?? "Server gagal memproses permintaan. Coba lagi." };
   } catch {
     return { ok: false, error: "Tidak bisa menghubungi server. Periksa koneksi, lalu coba lagi." };
@@ -113,8 +113,19 @@ export function Input({ className = "", ...props }: React.InputHTMLAttributes<HT
   return <input {...props} className={`${CONTROL} h-9 px-3 ${className}`} />;
 }
 
-export function Select({ className = "", ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select {...props} className={`${CONTROL} h-9 px-3 ${className}`} />;
+/** Satu-satunya dropdown panel admin. Kelas lebar dipasang di pembungkus, sisanya di kontrolnya. */
+export function Select({ className = "", children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  const classes = className.split(" ").filter(Boolean);
+  const layout = classes.filter((c) => /^(?:[a-z0-9]+:)*!?(?:w-|min-w-|max-w-|flex-|col-span-|shrink|grow)/.test(c));
+  const look = classes.filter((c) => !layout.includes(c));
+  return (
+    <span className={`relative block ${layout.length ? layout.join(" ") : "w-full"}`}>
+      <select {...props} className={`${CONTROL} h-9 cursor-pointer appearance-none truncate pr-9 pl-3 disabled:cursor-default ${look.join(" ")}`}>
+        {children}
+      </select>
+      <ChevronDown aria-hidden size={15} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-slate-400" />
+    </span>
+  );
 }
 
 export function Textarea({ className = "", ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -289,6 +300,7 @@ export function ConfirmDialog({
   confirmLabel,
   danger = false,
   busy,
+  disabled = false,
   onConfirm,
   onClose,
   children,
@@ -297,6 +309,8 @@ export function ConfirmDialog({
   confirmLabel: string;
   danger?: boolean;
   busy: boolean;
+  /** Tombol konfirmasi ditahan sampai isian lengkap. */
+  disabled?: boolean;
   onConfirm: () => void;
   onClose: () => void;
   children: React.ReactNode;
@@ -311,7 +325,7 @@ export function ConfirmDialog({
           <Button disabled={busy} onClick={onClose}>
             Batal
           </Button>
-          <Button variant={danger ? "primary" : "dark"} disabled={busy} onClick={onConfirm}>
+          <Button variant={danger ? "primary" : "dark"} disabled={busy || disabled} onClick={onConfirm}>
             {busy ? "Memproses…" : confirmLabel}
           </Button>
         </>
@@ -319,6 +333,24 @@ export function ConfirmDialog({
     >
       <div className="text-sm leading-relaxed text-slate-600">{children}</div>
     </Dialog>
+  );
+}
+
+export type ActionProof = { reason: string; password: string };
+export const EMPTY_PROOF: ActionProof = { reason: "", password: "" };
+export const proofReady = (p: ActionProof) => p.reason.trim().length >= 5;
+
+/** Alasan dan password staf untuk tindakan yang sulit dibatalkan. */
+export function ProofFields({ value, onChange }: { value: ActionProof; onChange: (v: ActionProof) => void }) {
+  return (
+    <div className="mt-4 space-y-3">
+      <Field label="Alasan" hint="Tersimpan di Riwayat tindakan.">
+        <Input value={value.reason} maxLength={300} onChange={(e) => onChange({ ...value, reason: e.target.value })} placeholder="Kenapa tindakan ini dilakukan?" />
+      </Field>
+      <Field label="Password kamu" hint="Kosongkan bila kamu masuk hanya dengan Google.">
+        <Input type="password" autoComplete="current-password" value={value.password} onChange={(e) => onChange({ ...value, password: e.target.value })} />
+      </Field>
+    </div>
   );
 }
 

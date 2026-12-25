@@ -100,7 +100,7 @@ export async function GET(req: Request) {
     void sendWelcomeEmail({ toEmail: email, toName: created.name });
   }
 
-  await createSession(userId);
+  await createSession(userId, { method: "google", registered: existing.length === 0 });
   const savedNext = store.get("formasi_oauth_next")?.value?.trim() ?? "";
   store.delete("formasi_oauth_next");
   const safeNext =

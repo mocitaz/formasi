@@ -1,15 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronRight, ClipboardCheck, FileDiff, RotateCcw } from "lucide-react";
-import { num, relatif } from "@/lib/format";
+import { useEffect, useState } from "react";
+import { ChevronRight, CircleCheck, ClipboardCheck, PenLine, RotateCcw } from "lucide-react";
+import { num, relatif, tanggalJam } from "@/lib/format";
+import type { AdminAuditLog } from "@/lib/tryout/runtime";
 import type { Proposal } from "@/lib/tryout/content";
 import { checkQuestion } from "@/lib/tryout/question-check";
 import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
-import { Figures } from "./Figures";
+import { heroPrimary, PageHero } from "./PageHero";
 import { DIFFICULTY_LABEL } from "./labels";
 import { QuestionPreview } from "./QuestionPreview";
-import { Badge, Button, callApi, Dialog, Empty, Field, Panel, PanelHeader, Textarea, type Notify } from "./ui";
+import { Badge, Button, callApi, Dialog, Field, Panel, PanelHeader, Textarea, type Notify } from "./ui";
+import { withoutTables } from "@/lib/tryout/table";
 
 type Entry = { key: string; q: BankQuestion; live?: BankQuestion; proposal?: Proposal };
 
@@ -51,6 +53,8 @@ export function Review({
   questions,
   proposals,
   packages,
+  totals,
+  history,
   onOpenQuestion,
   onDecided,
   notify,
@@ -59,6 +63,8 @@ export function Review({
   questions: BankQuestion[];
   proposals: Proposal[];
   packages: TryoutPackage[];
+  totals: { draft: number; published: number };
+  history: AdminAuditLog[];
   onOpenQuestion: (id: string) => void;
   onDecided: () => Promise<void>;
   notify: Notify;
@@ -71,90 +77,119 @@ export function Review({
   const index = queue.findIndex((e) => e.key === openKey);
   const entry = queue[index];
 
+  const box = "flex min-h-[320px] flex-col";
+  const steps = [
+    { n: totals.draft, label: "Draf", note: "masih disusun penulis" },
+    { n: queue.length, label: "Menunggu tinjauan", note: "belum dilihat peserta" },
+    { n: totals.published, label: "Tayang", note: "sudah dipakai peserta" },
+  ];
+
   return (
-    <div className="space-y-5">
-      <Figures
-        items={[
-          {
-            label: isAdmin ? "Menunggu Keputusan" : "Menunggu Admin",
-            value: num(queue.length),
-            note: `${num(newCount)} soal baru · ${num(proposalCount)} usulan`,
-            icon: ClipboardCheck,
-            hero: true,
-          },
-          {
-            label: "Usulan Perubahan",
-            value: num(proposalCount),
-            note: "perubahan atas soal tayang",
-            icon: FileDiff,
-          },
-          {
-            label: "Dikembalikan (Revisi)",
-            value: num(returned.length),
-            note: returned.length > 0 ? "menunggu perbaikan editor" : "tidak ada revisi tertunda",
-            tone: returned.length > 0 ? "crimson" : "emerald",
-            icon: RotateCcw,
-          },
+    <div className="space-y-4 sm:space-y-5">
+      <PageHero
+        eyebrow="Tinjauan soal"
+        title={queue.length ? `${num(queue.length)} kiriman menunggu ${isAdmin ? "keputusanmu" : "Admin"}` : "Antrean bersih"}
+        detail={isAdmin ? "Peserta belum melihat kiriman sampai kamu setujui." : "Kirimanmu tampil ke peserta setelah disetujui Admin."}
+        art="korpri-ngobrol"
+        actions={
+          <>
+            {isAdmin && queue[0] ? (
+              <button type="button" className={heroPrimary} onClick={() => setOpenKey(queue[0].key)}><ClipboardCheck aria-hidden className="size-4" /> Mulai meninjau</button>
+            ) : (
+              <button type="button" className={heroPrimary} onClick={() => onOpenQuestion("baru")}><PenLine aria-hidden className="size-4" /> Tulis soal</button>
+            )}
+          </>
+        }
+        stats={[
+          { label: "Menunggu", value: num(queue.length), note: "perlu keputusan" },
+          { label: "Soal baru", value: num(newCount), note: "belum pernah tayang" },
+          { label: "Usulan perubahan", value: num(proposalCount), note: "atas soal tayang" },
+          { label: "Dikembalikan", value: num(returned.length), note: "menunggu perbaikan", warn: returned.length > 0 },
         ]}
       />
 
-      <Panel>
-        <PanelHeader
-          title={isAdmin ? "Antrean Menunggu Keputusan" : "Kiriman Menunggu Admin"}
-          desc={
-            isAdmin
-              ? "Soal baru dan usulan perubahan dari editor. Peserta belum melihatnya sampai Anda setujui."
-              : "Peserta belum melihatnya sampai admin menyetujui."
-          }
-        />
-        {queue.length === 0 ? (
-          <Empty title="Antrean tinjauan kosong">
-            {isAdmin ? "Kiriman editor akan muncul di sini." : "Simpan soal dengan status Perlu ditinjau untuk mengirimnya ke admin."}
-          </Empty>
-        ) : (
-          <ul className="divide-y divide-black/[0.05]">
-            {queue.map((e) => (
-              <li key={e.key}>
-                <button
-                  type="button"
-                  onClick={() => (isAdmin ? setOpenKey(e.key) : onOpenQuestion(e.q.id))}
-                  className="group flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-slate-50 sm:px-6"
-                >
-                  <span className="inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11.5px] font-semibold text-slate-900">
-                    {e.q.category}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="line-clamp-1 text-[13.5px] font-medium text-slate-900">{e.q.stem}</span>
-                    <span className="mt-1 block text-[12px] text-slate-500" suppressHydrationWarning>
-                      {e.proposal && e.live
-                        ? `Mengubah ${changedFields(e.live, e.q).join(", ") || "tidak ada isi"} · ${e.proposal.actor} · ${relatif(e.proposal.createdAt)}`
-                        : e.q.subTopic}
-                    </span>
-                  </span>
-                  <Badge tone={e.proposal ? "maroon" : "amber"}>{e.proposal ? "Usulan perubahan" : "Soal baru"}</Badge>
-                  <ChevronRight aria-hidden className="size-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-slate-900" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Panel>
+      <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+        {steps.map((step, i) => (
+          <li key={step.label} className="flex items-center gap-3.5 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008]">
+            <span className={`grid size-9 shrink-0 place-items-center rounded-full text-[13px] font-bold ${i === 1 ? "bg-maroon-600 text-white" : "bg-maroon-50 text-maroon-700"}`}>{i + 1}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] font-semibold text-slate-900">{step.label}</span>
+              <span className="block truncate text-[11.5px] text-slate-500">{step.note}</span>
+            </span>
+            <b className="text-[22px] font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{num(step.n)}</b>
+          </li>
+        ))}
+      </ol>
 
-      {returned.length > 0 && (
+      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
+        <Panel className={box}>
+          <PanelHeader title={isAdmin ? "Menunggu keputusan" : "Kirimanmu"} desc="Soal baru dan usulan perubahan." />
+          {queue.length === 0 ? (
+            <div className="grid flex-1 place-items-center px-6 py-10 text-center">
+              <div>
+                <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600"><CircleCheck aria-hidden /></span>
+                <p className="mt-3 text-[14px] font-semibold text-slate-900">Tidak ada yang menunggu</p>
+                <p className="mt-1 text-[12.5px] text-slate-500">Kiriman editor muncul di sini.</p>
+              </div>
+            </div>
+          ) : (
+            <ul className="max-h-[460px] divide-y divide-black/[0.05] overflow-y-auto">
+              {queue.map((e) => (
+                <li key={e.key}>
+                  <button type="button" onClick={() => (isAdmin ? setOpenKey(e.key) : onOpenQuestion(e.q.id))} className="group flex w-full items-center gap-3 px-5 py-3.5 text-left hover:bg-slate-50">
+                    <span className="inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11.5px] font-semibold text-slate-900">{e.q.category}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="line-clamp-1 text-[13px] font-medium text-slate-900">{withoutTables(e.q.stem)}</span>
+                      <span className="mt-0.5 block truncate text-[11.5px] text-slate-500" suppressHydrationWarning>
+                        {e.proposal && e.live ? `Mengubah ${changedFields(e.live, e.q).join(", ") || "tidak ada isi"} · ${relatif(e.proposal.createdAt)}` : `Soal baru · ${e.q.subTopic}`}
+                      </span>
+                    </span>
+                    <ChevronRight aria-hidden className="size-4 shrink-0 text-slate-300 group-hover:text-maroon-600" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+
+        <Panel className={box}>
+          <PanelHeader title="Dikembalikan untuk revisi" desc="Menunggu perbaikan penulis." />
+          {returned.length === 0 ? (
+            <div className="grid flex-1 place-items-center px-6 py-10 text-center">
+              <div>
+                <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-slate-500"><RotateCcw aria-hidden /></span>
+                <p className="mt-3 text-[14px] font-semibold text-slate-900">Tidak ada revisi tertunda</p>
+                <p className="mt-1 text-[12.5px] text-slate-500">Catatan pengembalian tampil di sini.</p>
+              </div>
+            </div>
+          ) : (
+            <ul className="max-h-[460px] divide-y divide-black/[0.05] overflow-y-auto">
+              {returned.map((r) => (
+                <li key={r.id} className="flex items-center justify-between gap-3 px-5 py-3.5">
+                  <div className="min-w-0">
+                    <p className="line-clamp-1 text-[13px] font-medium text-slate-900">{withoutTables(r.stem)}</p>
+                    <p className="mt-1 line-clamp-2 text-[11.5px] text-amber-800">{r.note}</p>
+                  </div>
+                  <Button size="sm" onClick={() => onOpenQuestion(r.id)}>Buka</Button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
+
+      {isAdmin && history.length > 0 && (
         <Panel>
-          <PanelHeader title="Dikembalikan untuk Revisi" desc="Catatan dari admin yang menunggu perbaikan editor." />
+          <PanelHeader title="Keputusan terakhir" />
           <ul className="divide-y divide-black/[0.05]">
-            {returned.map((r) => (
-              <li key={r.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-6">
-                <div className="min-w-0 flex-1 basis-72">
-                  <p className="line-clamp-1 text-[13.5px] font-medium text-slate-900">{r.stem}</p>
-                  <p className="mt-1.5 inline-block rounded-xl bg-amber-50 px-3 py-1.5 text-[12px] font-medium text-amber-900 wrap-anywhere">
-                    {r.note}
-                  </p>
-                </div>
-                <Button size="sm" variant="dark" onClick={() => onOpenQuestion(r.id)}>
-                  Buka Soal
-                </Button>
+            {history.map((h) => (
+              <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-[12.5px]">
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <Badge tone={h.action === "APPROVE_QUESTION" ? "green" : "amber"}>{h.action === "APPROVE_QUESTION" ? "Disetujui" : "Dikembalikan"}</Badge>
+                  <button type="button" onClick={() => onOpenQuestion(h.target)} className="truncate font-medium text-slate-900 hover:underline">{h.target}</button>
+                  <span className="truncate text-slate-500">{h.detail}</span>
+                </span>
+                <span className="text-[11.5px] text-slate-400">{tanggalJam(h.createdAt)} · {h.actor}</span>
               </li>
             ))}
           </ul>
@@ -179,6 +214,31 @@ export function Review({
         />
       )}
     </div>
+  );
+}
+
+/** Hanya bagian teks yang berubah, sebelum dan sesudahnya. */
+function FieldDiff({ before, after }: { before: BankQuestion; after: BankQuestion }) {
+  const texts = (q: BankQuestion): [string, string][] => [
+    ["Teks soal", q.stem],
+    ...q.options.map((o): [string, string] => [`Opsi ${o.key}`, `${o.text} (${o.score} poin)`]),
+    ["Pembahasan", q.explanation],
+    ["Trik cepat", q.quickTip ?? ""],
+    ["Referensi", q.reference ?? ""],
+  ];
+  const next = new Map(texts(after));
+  const changes = texts(before).filter(([label, value]) => next.get(label) !== value);
+  if (!changes.length) return null;
+  return (
+    <dl className="mt-3 space-y-2.5">
+      {changes.map(([label, value]) => (
+        <div key={label} className="text-[13px]">
+          <dt className="mb-1 text-[11.5px] font-semibold text-slate-500">{label}</dt>
+          <dd className="whitespace-pre-line rounded-xl bg-maroon-50 px-3 py-1.5 text-maroon-800 line-through decoration-maroon-300">{value || "(kosong)"}</dd>
+          <dd className="mt-1 whitespace-pre-line rounded-xl bg-emerald-50 px-3 py-1.5 text-emerald-900">{next.get(label) || "(kosong)"}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -224,6 +284,21 @@ function Decision({
     await onDone();
   };
 
+  // Pintasan: S setujui, K kembalikan. Diabaikan saat sedang mengetik.
+  const blocked = busy || returning || issues.some((i) => i.level === "error");
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof HTMLElement && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) return;
+      if (e.key.toLowerCase() === "s" && !blocked) void decide(true);
+      if (e.key.toLowerCase() === "k" && !busy) {
+        e.preventDefault();
+        setReturning(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
   return (
     <Dialog
       title={`${proposal ? "Tinjau usulan" : "Tinjau soal baru"} (${position})`}
@@ -261,6 +336,8 @@ function Decision({
         {usedIn > 0 && ` · dipakai di ${usedIn} paket`}
       </p>
       {live && <p className="mt-1 text-[13px] font-medium text-slate-900">Yang berubah: {changedFields(live, q).join(", ") || "tidak ada"}.</p>}
+      <p className="mt-1 text-[11.5px] text-slate-400">Pintasan: S setujui, K kembalikan.</p>
+      {live && <FieldDiff before={live} after={q} />}
       {moved && (
         <p className="mt-3 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13px] text-amber-950">
           Soal aslinya sudah diubah setelah usulan ini dibuat. Menyetujui akan menimpa perubahan itu.

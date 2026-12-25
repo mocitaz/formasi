@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
 import type { PlanTopic } from "@/lib/tryout/plan";
-import type { DashboardInstansiOption, DashboardPackageItem, DashboardSeatInfo } from "./types";
+import type { DashboardInstansiOption, DashboardPackageItem, DashboardProductItem, DashboardSeatInfo } from "./types";
+import type { PackageQuota } from "@/lib/tryout/quota";
+import { shelfPackages } from "./recommendation";
 import type { useDashboardProgress } from "./useDashboardProgress";
 import { fmtRasio } from "@/lib/format";
 import { HomeHero, type HeroSlide } from "./home/HomeHero";
@@ -11,6 +13,8 @@ import { HomeRail, HomeSchedule } from "./home/HomeRail";
 import { TargetCard } from "./home/TargetCard";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { nextMilestone } from "@/lib/jadwal";
+import { momen } from "@/lib/momen";
+import { MomenBanner } from "@/components/MomenBanner";
 
 type Props = {
   firstName: string;
@@ -22,9 +26,12 @@ type Props = {
   seat: DashboardSeatInfo | null;
   agency?: DashboardInstansiOption;
   selectTrend: (index: number) => void;
+  quota: PackageQuota;
+  products: DashboardProductItem[];
 };
 
 const catalog = "/dashboard?tab=tryout";
+const notebook = "/dashboard?tab=tryout&section=buku-salah";
 const report = (a: AttemptRecord) => "/dashboard/riwayat/" + a.id;
 
 function focusSlide(firstName: string, active: DashboardPackageItem | undefined, progress: Props["progress"], last?: AttemptRecord): HeroSlide {
@@ -37,9 +44,10 @@ function focusSlide(firstName: string, active: DashboardPackageItem | undefined,
     ...base,
     title: gap.code === "TOTAL" ? "Tingkatkan skor SKD" : "Tingkatkan skor " + gap.code,
     detail: `Kurang ${gap.pg-gap.score} poin dari ambang batas.`,
+    // Tanpa paket yang bisa dikerjakan, Buku Salah jadi latihan yang tetap tersedia
     ...(next
       ? { action: { label: "Mulai tryout", href: "/tryout/" + next.slug }, secondary: { label: "Tinjau rapor", href: report(latestSkd) } }
-      : { action: { label: "Tinjau rapor", href: report(latestSkd) } }),
+      : { action: { label: "Tinjau Buku Salah", href: notebook }, secondary: { label: "Tinjau rapor", href: report(latestSkd) } }),
   };
   if (next) return {
     ...base,
@@ -47,11 +55,11 @@ function focusSlide(firstName: string, active: DashboardPackageItem | undefined,
     detail: `${next.title} · ${next.questionCount} soal · ${next.durationMinutes} menit`,
     action: { label: "Buka tryout", href: "/tryout/" + next.slug },
   };
-  if (last) return { ...base, title: "Tinjau hasil belajarmu", detail: last.packageTitle || last.packageSlug, action: { label: "Buka rapor", href: report(last) } };
+  if (last) return { ...base, title: "Tinjau hasil belajarmu", detail: last.packageTitle || last.packageSlug, action: { label: "Tinjau Buku Salah", href: notebook }, secondary: { label: "Buka rapor", href: report(last) } };
   return { ...base, title: "Pilih simulasi pertamamu", detail: "Cek jadwal dan akses paket SKD atau SKB.", action: { label: "Lihat katalog", href: catalog } };
 }
 
-export function DashboardHome({ firstName, progress, attempts, packages, titles, topics, seat, agency, selectTrend }: Props) {
+export function DashboardHome({ firstName, progress, attempts, packages, titles, topics, seat, agency, selectTrend, quota, products }: Props) {
   const { pkgStats } = progress;
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -62,11 +70,14 @@ export function DashboardHome({ firstName, progress, attempts, packages, titles,
   }, [packages]);
   const active = packages.find(p => p.sessionExpiry && now && p.sessionExpiry > now && !pkgStats.has(p.slug));
   const focus = focusSlide(firstName, active, progress, attempts[0]);
-  const available = packages.filter(p => p.unlocked && p.questionCount && !p.isScheduled &&
-    p.sessionExpiry === undefined && !pkgStats.has(p.slug));
-
+  const weakest = [...progress.subtestChecks].filter(c => !c.ok).sort((a, b) => (b.pg - b.score) / b.pg - (a.pg - a.score) / a.pg)[0]?.code;
+  const shelf = shelfPackages(packages, pkgStats, weakest);
+  const prices = products.filter(p => !p.pricing.isCurrentOrLower).map(p => p.pricing.finalPriceIdr);
   const milestone = now ? nextMilestone(new Date(now)) : null;
   const ratio = seat?.competition?.estimasi.rasioMid;
+  // Ajakan sesuai jadwal; latihan gratis mengarah ke paket SKD gratis yang belum dikerjakan
+  const freeSkd = packages.find(p => p.isFree && p.examType !== "SKB" && p.unlocked && !pkgStats.has(p.slug) && p.questionCount > 0 && !p.isScheduled);
+  const moment = now ? momen(now, freeSkd ? "/tryout/" + freeSkd.slug : catalog) : null;
   const slides: HeroSlide[] = [focus];
   if (milestone) slides.push({
     id: "jadwal", eyebrow: "Jadwal seleksi",
@@ -86,12 +97,14 @@ export function DashboardHome({ firstName, progress, attempts, packages, titles,
 
   return (
     // Di layar lebar banner dan jadwal berbagi satu baris grid, jadi tepi atas dan bawahnya selalu sejajar
+    <div className="space-y-4 sm:space-y-5">
+    {moment && <MomenBanner momen={moment} />}
     <div className="grid grid-cols-1 items-start gap-4 sm:gap-5 md:grid-cols-2 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0 md:col-span-2 min-[80rem]:col-span-1 min-[80rem]:col-start-1 min-[80rem]:row-start-1 min-[80rem]:self-stretch">
         <HomeHero slides={slides} />
       </div>
       <div className="min-w-0 md:col-span-2 min-[80rem]:col-span-1 min-[80rem]:col-start-1 min-[80rem]:row-start-2">
-        <TryoutShelf packages={available} />
+        <TryoutShelf open={shelf.open} locked={shelf.locked} quota={quota} priceFrom={prices.length ? Math.min(...prices) : null} />
       </div>
       <div className="min-w-0 md:col-span-2 min-[80rem]:col-span-1 min-[80rem]:col-start-1 min-[80rem]:row-start-3 min-[80rem]:self-stretch">
         <Readiness progress={progress} topics={topics} titles={titles} selectTrend={selectTrend} />
@@ -101,6 +114,7 @@ export function DashboardHome({ firstName, progress, attempts, packages, titles,
       <div className="min-w-0 md:col-span-2 min-[80rem]:col-span-1 min-[80rem]:col-start-2 min-[80rem]:row-start-3 min-[80rem]:self-stretch">
         <HomeRail attempts={attempts} titles={titles} />
       </div>
+    </div>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import type { SessionUser } from "@/lib/auth/session";
+import { momen } from "@/lib/momen";
+import type { Broadcast } from "./broadcast-types";
 import type { AttemptRecord, DashboardAnnouncement, SandboxOrder } from "./runtime";
 
 export type Notice = {
@@ -22,6 +24,8 @@ type Input = {
   sessions: { packageId: string; expiresAt: number }[];
   packages: { id: string; title: string; slug: string }[];
   products: { id: string; slug: string }[];
+  /** Sudah disaring sesuai kelompok pembacanya. */
+  broadcasts?: Pick<Broadcast, "id" | "title" | "detail" | "href" | "createdAt">[];
 };
 
 function announcementLink(value: string) {
@@ -68,6 +72,16 @@ export function buildNoticeFeed(input: Input, now = Date.now()): NoticeFeed {
       const title = { PAID: "Pembayaran berhasil", CANCELLED: "Pesanan dibatalkan", EXPIRED: "Pembayaran kedaluwarsa" }[status];
       recent.push({ ...base, id, title, action: "Lihat transaksi", href: billing });
     }
+  }
+
+  for (const b of input.broadcasts ?? []) {
+    items.push({ id: `broadcast:${b.id}`, kind: "announcement", title: b.title, detail: b.detail, date: b.createdAt,
+      href: b.href ?? undefined, action: b.href ? "Buka" : undefined });
+  }
+
+  const moment = momen(now);
+  if (moment?.phase === "lolos") {
+    items.push({ id: "momen:lolos", kind: "tryout", title: moment.title, detail: moment.detail, action: moment.action, href: "/dashboard?tab=tryout" });
   }
 
   if (announcement.isActive && announcement.message.trim()) {

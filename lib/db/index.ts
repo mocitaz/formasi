@@ -90,6 +90,63 @@ export function ensureRuntimeSchema(): Promise<void> {
         CONSTRAINT app_saved_formasi_user_id_formasi_id_pk PRIMARY KEY (user_id, formasi_id)
       );
     `);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_mistake_marks (
+      user_email text NOT NULL,
+      question_id text NOT NULL,
+      hidden boolean NOT NULL,
+      updated_at timestamptz NOT NULL DEFAULT now(),
+      CONSTRAINT app_mistake_marks_user_email_question_id_pk PRIMARY KEY (user_email, question_id)
+    )`);
+    await db.execute(sql`ALTER TABLE app_attempts ADD COLUMN IF NOT EXISTS tab_switches integer,
+      ADD COLUMN IF NOT EXISTS rank_excluded boolean NOT NULL DEFAULT false`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_attempt_archive (
+      id text PRIMARY KEY,
+      user_email text NOT NULL,
+      package_id text NOT NULL,
+      package_title text NOT NULL,
+      attempt jsonb,
+      session jsonb,
+      reason text NOT NULL,
+      actor text NOT NULL,
+      archived_at timestamptz NOT NULL DEFAULT now()
+    )`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_attempt_archive_user_idx ON app_attempt_archive (user_email, package_id)`);
+    await db.execute(sql`ALTER TABLE IF EXISTS app_question_reports ADD COLUMN IF NOT EXISTS checking boolean NOT NULL DEFAULT false,
+      ADD COLUMN IF NOT EXISTS reply text`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_order_events (
+      id text PRIMARY KEY, order_code text NOT NULL, kind text NOT NULL, detail text NOT NULL,
+      actor text NOT NULL, created_at timestamptz NOT NULL DEFAULT now()
+    )`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_order_events_code_idx ON app_order_events (order_code, created_at)`);
+    await db.execute(sql`ALTER TABLE IF EXISTS app_vouchers ADD COLUMN IF NOT EXISTS valid_from timestamptz,
+      ADD COLUMN IF NOT EXISTS valid_until timestamptz`);
+    await db.execute(sql`ALTER TABLE IF EXISTS app_announcements ADD COLUMN IF NOT EXISTS starts_at timestamptz,
+      ADD COLUMN IF NOT EXISTS ends_at timestamptz, ADD COLUMN IF NOT EXISTS audience text NOT NULL DEFAULT 'ALL'`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_email_log (
+      id text PRIMARY KEY, to_email text NOT NULL, subject text NOT NULL, ok boolean NOT NULL,
+      error text, created_at timestamptz NOT NULL DEFAULT now()
+    )`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_email_log_time_idx ON app_email_log (created_at)`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_email_optouts (
+      email text PRIMARY KEY, token text NOT NULL, opted_out boolean NOT NULL DEFAULT false
+    )`);
+    await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS app_email_optouts_token_idx ON app_email_optouts (token)`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_settings (key text PRIMARY KEY, value text NOT NULL)`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_broadcasts (
+      id text PRIMARY KEY, title text NOT NULL, detail text NOT NULL, href text, segment text NOT NULL,
+      created_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL, created_by text NOT NULL
+    )`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_login_events (
+      id text PRIMARY KEY, user_id text NOT NULL, method text NOT NULL, registered boolean NOT NULL DEFAULT false,
+      created_at timestamptz NOT NULL DEFAULT now()
+    )`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_login_events_user_idx ON app_login_events (user_id, created_at)`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_activity (
+      id text PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), kind text NOT NULL, user_id text, email text,
+      name text, guest text, detail text NOT NULL DEFAULT '', path text
+    )`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_activity_time_idx ON app_activity (at)`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS app_activity_kind_idx ON app_activity (kind, at)`);
     await db.execute(sql`ALTER TABLE user_entitlements ADD COLUMN IF NOT EXISTS app_order_id text;`);
     await db.execute(sql`ALTER TABLE app_orders
       ADD COLUMN IF NOT EXISTS order_snapshot jsonb,

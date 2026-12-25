@@ -2,8 +2,10 @@ import { PaymentMismatch, reconcileOrder } from "@/lib/payment/reconcile";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { badRequest, staffRoute } from "@/lib/auth/admin-api";
-import { findOrderById, getOrderTotals, adminOrderPage, UnlinkedAccessError, updateOrderStatus } from "@/lib/tryout/orders";
+import { confirmAction } from "@/lib/auth/confirm";
+import { findOrderById, getOrderTotals, getProductSales, adminOrderPage, UnlinkedAccessError, updateOrderStatus } from "@/lib/tryout/orders";
 import { appendAuditLog } from "@/lib/tryout/runtime";
+import { recordOrderEvent } from "@/lib/tryout/order-events";
 
 const PatchSchema = z.object({
   orderId: z.string().min(1),
@@ -13,12 +15,13 @@ const PatchSchema = z.object({
 });
 
 export const GET = staffRoute("ADMIN", async ({ req }) => {
-  const [page, totals] = await Promise.all([adminOrderPage(new URL(req.url).searchParams), getOrderTotals()]);
-  return NextResponse.json({ ...page, totals });
+  const [page, totals, sales] = await Promise.all([adminOrderPage(new URL(req.url).searchParams), getOrderTotals(), getProductSales()]);
+  return NextResponse.json({ ...page, totals, sales });
 });
 
-export const PATCH = staffRoute("ADMIN", async ({ req, staff }) => {
-  const parsed = PatchSchema.safeParse(await req.json().catch(() => null));
+export const PATCH = staffRoute("ADMIN", async ({ req, staff, user }) => {
+  const body = await req.json().catch(() => null);
+  const parsed = PatchSchema.safeParse(body);
   if (!parsed.success) return badRequest("Data pesanan tidak valid.");
   const { orderId, from, status } = parsed.data;
   const current = await findOrderById(orderId);
@@ -26,6 +29,8 @@ export const PATCH = staffRoute("ADMIN", async ({ req, staff }) => {
   if (current.status !== from) {
     return NextResponse.json({ error: "Status pesanan ini sudah berubah sejak halaman dibuka. Datanya baru saja diperbarui, periksa lagi.", order: current }, { status: 409 });
   }
+  const confirmed = await confirmAction(user, body);
+  if (confirmed instanceof NextResponse) return confirmed;
   let order;
   try {
     order = await updateOrderStatus(orderId, status, { force: true, expected: from });
@@ -36,7 +41,8 @@ export const PATCH = staffRoute("ADMIN", async ({ req, staff }) => {
   if (!order) return NextResponse.json({ error: "Pesanan tidak ditemukan." }, { status: 404 });
   if (order.status !== status) return NextResponse.json({ error: "Status sudah berubah. Periksa pesanan kembali.", order }, { status: 409 });
   const revoked = from === "PAID" && status !== "PAID";
-  await appendAuditLog(staff.email, "UPDATE_ORDER", order.orderCode, `${from} → ${order.status}${revoked ? ", akses paket dicabut" : ""}`);
+  await recordOrderEvent(order.orderCode, "ADMIN", `${from} → ${order.status}${revoked ? ", akses dicabut" : ""} · ${confirmed.reason}`, staff.email);
+  await appendAuditLog(staff.email, "UPDATE_ORDER", order.orderCode, `${from} → ${order.status}${revoked ? ", akses paket dicabut" : ""} · alasan: ${confirmed.reason}`);
   return NextResponse.json({ order, totals: await getOrderTotals() });
 });
 

@@ -1,3 +1,4 @@
+import { logActivity } from "@/lib/activity";
 import { PAGE_SIZE, pageInfo, searchPattern } from "@/lib/admin/page";
 import crypto from "node:crypto";
 import { and, desc, eq, gt, gte, ilike, count, getTableColumns, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm";
@@ -72,7 +73,7 @@ export async function adminOrderPage(params: URLSearchParams) {
     const all = (await readRuntimeStore()).orders;
     const review = all.filter(o => o.paymentIssue).length;
     const filtered = all.filter(o =>
-      (status === "ALL" || (status === "REVIEW" ? o.paymentIssue : o.status === status)) &&
+      (status === "ALL" || (status === "ACTIVE" ? o.status !== "CANCELLED" : status === "REVIEW" ? o.paymentIssue : o.status === status)) &&
       (!from || new Date(o.createdAt) >= from) && (!until || new Date(o.createdAt) < until) &&
       [o.orderCode, o.userName, o.userEmail, o.productName].some(v => v.toLowerCase().includes(term.toLowerCase())));
     const info = pageInfo(filtered.length, requested);
@@ -83,7 +84,7 @@ export async function adminOrderPage(params: URLSearchParams) {
   const t = schema.appOrders;
   const db = getDb();
   const pattern = searchPattern(term);
-  const where = and(status === "ALL" ? undefined : status === "REVIEW" ? isNotNull(t.paymentIssue) : sql`${t.status}::text = ${status}`,
+  const where = and(status === "ALL" ? undefined : status === "ACTIVE" ? sql`${t.status}::text <> 'CANCELLED'` : status === "REVIEW" ? isNotNull(t.paymentIssue) : sql`${t.status}::text = ${status}`,
     from && gte(t.createdAt, from), until && lt(t.createdAt, until),
     term ? or(ilike(t.orderCode, pattern), ilike(t.userName, pattern), ilike(t.userEmail, pattern), ilike(t.productName, pattern)) : undefined);
   const [counts] = await db.select({
@@ -112,11 +113,34 @@ export type OrderTotals = {
   daily: { date: string; revenueIdr: number }[];
 };
 
+export type ProductSales = { name: string; orders: number; revenueIdr: number };
+
+/** Pesanan lunas per produk, terbesar lebih dulu. */
+export async function getProductSales(): Promise<ProductSales[]> {
+  if (isDbConfigured()) {
+    await ensureRuntimeSchema();
+    const t = schema.appOrders;
+    const rows = await getDb()
+      .select({ name: t.productName, orders: sql<number>`count(*)::int`, revenueIdr: sql<string>`coalesce(sum(${t.amountIdr}), 0)` })
+      .from(t).where(eq(t.status, "PAID")).groupBy(t.productName);
+    return rows.map((r) => ({ ...r, revenueIdr: Number(r.revenueIdr) })).sort((a, b) => b.revenueIdr - a.revenueIdr);
+  }
+  const sales = new Map<string, ProductSales>();
+  for (const o of (await readRuntimeStore()).orders) {
+    if (o.status !== "PAID") continue;
+    const row = sales.get(o.productName) ?? { name: o.productName, orders: 0, revenueIdr: 0 };
+    row.orders += 1;
+    row.revenueIdr += o.amountIdr;
+    sales.set(o.productName, row);
+  }
+  return [...sales.values()].sort((a, b) => b.revenueIdr - a.revenueIdr);
+}
+
 const wibDate = (d: Date) => new Date(d.getTime() + 7 * 3600_000).toISOString().slice(0, 10);
 
 /** Dihitung dari seluruh order, bukan dari baris terbaru yang dimuat tabel admin. */
 export async function getOrderTotals(now = new Date()): Promise<OrderTotals> {
-  const dates = Array.from({ length: 14 }, (_, i) => wibDate(new Date(now.getTime() - (13 - i) * DAY_MS)));
+  const dates = Array.from({ length: 30 }, (_, i) => wibDate(new Date(now.getTime() - (29 - i) * DAY_MS)));
   const totals: OrderTotals = { count: { PENDING: 0, PAID: 0, EXPIRED: 0, CANCELLED: 0 }, revenueIdr: 0, daily: [] };
   const byDate = new Map<string, number>();
   if (isDbConfigured()) {
@@ -128,7 +152,7 @@ export async function getOrderTotals(now = new Date()): Promise<OrderTotals> {
       getDb()
         .select({ day, sum: sql<string>`sum(${t.amountIdr})` })
         .from(t)
-        .where(and(eq(t.status, "PAID"), gt(t.paidAt, new Date(now.getTime() - 15 * DAY_MS))))
+        .where(and(eq(t.status, "PAID"), gt(t.paidAt, new Date(now.getTime() - 31 * DAY_MS))))
         .groupBy(sql`1`),
     ]);
     for (const g of groups) {
@@ -152,6 +176,26 @@ export async function getOrderTotals(now = new Date()): Promise<OrderTotals> {
 /* ------------------------------ Buat order ------------------------------ */
 
 export const VOUCHER_USED = "Kode voucher ini sudah pernah kamu pakai. Setiap akun hanya bisa memakainya satu kali.";
+export const WELCOME_VOUCHER_CODE = "WELCOME30";
+export const VOUCHER_FIRST_BUY_ONLY = "Kode WELCOME30 khusus untuk pembelian paket pertama kamu.";
+
+/** Cek apakah akun sudah pernah memiliki order lunas (untuk voucher khusus pembeli pertama). */
+export async function hasPaidOrder(email: string, buyerId?: string): Promise<boolean> {
+  const key = email.trim().toLowerCase();
+  if (!isDbConfigured()) {
+    return (await readRuntimeStore()).orders.some(
+      (o) => o.status === "PAID" && o.userEmail.toLowerCase() === key && (!buyerId || !o.snapshot?.buyerId || o.snapshot.buyerId === buyerId),
+    );
+  }
+  await ensureRuntimeSchema();
+  const t = schema.appOrders;
+  const rows = await getDb()
+    .select({ id: t.id, snapshot: t.snapshot })
+    .from(t)
+    .where(and(eq(t.userEmail, key), eq(t.status, "PAID")))
+    .limit(5);
+  return rows.some((r) => !buyerId || !r.snapshot?.buyerId || r.snapshot.buyerId === buyerId);
+}
 
 /** Voucher berlaku sekali per akun. Yang dihitung hanya order lunas, jadi order yang batal atau belum dibayar tidak menghanguskannya. */
 export async function hasUsedVoucher(email: string, voucherId: string): Promise<boolean> {
@@ -173,6 +217,9 @@ export function generateOrderCode(now = new Date()): string {
   const day = now.toISOString().slice(0, 10).replace(/-/g, "");
   return `PC-${day}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 }
+
+const logOrder = (kind: "order" | "paid", o: SandboxOrder) =>
+  logActivity({ kind, email: o.userEmail, name: o.userName, detail: `${o.productName} · Rp${o.amountIdr.toLocaleString("id-ID")} · ${o.orderCode}` });
 
 export async function createOrder(input: {
   productId: string;
@@ -198,6 +245,12 @@ export async function createOrder(input: {
     const calc = calculateVoucherDiscount(voucher, upgrade.finalPriceIdr);
     if (!calc.ok) throw new Error(calc.error);
     if (await hasUsedVoucher(input.userEmail, voucher.id)) throw new Error(VOUCHER_USED);
+    if (
+      voucher.code.toUpperCase() === WELCOME_VOUCHER_CODE &&
+      ((input.userActiveTier && input.userActiveTier !== "FREE") || (await hasPaidOrder(input.userEmail, input.buyerId)))
+    ) {
+      throw new Error(VOUCHER_FIRST_BUY_ONLY);
+    }
     amountIdr = calc.finalIdr;
     voucherId = voucher.id;
     voucherCode = voucher.code;
@@ -239,12 +292,14 @@ export async function createOrder(input: {
         ...order, paymentData: null, createdAt: new Date(order.createdAt), paidAt: null,
         reconcileAt: provider === "borderpay" ? new Date(Date.now() + 120_000) : null,
       });
+    await logOrder("order", order);
     return order;
   }
 
   const runtime = await readRuntimeStore();
   runtime.orders.unshift(order);
   await writeRuntimeStore(runtime);
+  await logOrder("order", order);
   return order;
 }
 
@@ -411,6 +466,7 @@ async function markOrderPaidPg(orderId: string, opts: StatusOptions): Promise<Sa
   if (!result) return null;
   const order = mapOrderRow(result.order);
   if (result.notify) {
+    await logOrder("paid", order);
     void sendOrderPaidEmail({
       toEmail: result.notify,
       toName: order.userName,
@@ -472,5 +528,6 @@ export async function updateOrderStatus(
     if (user && TIER_RANK[next.tier] > TIER_RANK[user.activeTier]) user.activeTier = next.tier;
   }
   await writeRuntimeStore(runtime);
+  if (firstPaid) await logOrder("paid", next);
   return next;
 }

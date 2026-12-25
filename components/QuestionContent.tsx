@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { Maximize2, X } from "lucide-react";
+import { splitBlocks, withoutTables, type QuestionTable } from "@/lib/tryout/table";
 
 type Segment =
   | { type: "text"; value: string }
@@ -50,9 +51,81 @@ function renderBold(text: string, locked: boolean): React.ReactNode[] {
   );
 }
 
+function renderInline(line: string, locked: boolean): React.ReactNode[] {
+  return tokenizeMath(line).map((s, si) => {
+    if (s.type === "text") return <span key={si}>{renderBold(s.value, locked)}</span>;
+    const html = katex.renderToString(s.value, {
+      displayMode: s.type === "math-block",
+      throwOnError: false,
+      strict: false,
+      // MathML membawa sumber TeX sebagai teks; saat dikunci cukup tampilan HTML-nya
+      output: locked ? "html" : "htmlAndMathml",
+    });
+    return s.type === "math-block" ? (
+      <span
+        key={si}
+        className="my-2.5 block overflow-x-auto rounded-xl bg-[#FAFAFB] px-3 py-2 text-center"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    ) : (
+      <span key={si} className="mx-0.5 inline-block align-middle" dangerouslySetInnerHTML={{ __html: html }} />
+    );
+  });
+}
+
+const ALIGN = { left: "text-left", center: "text-center", right: "text-right tabular-nums" } as const;
+
+/** Tabel soal. Di layar sempit tabelnya yang bergeser, bukan halamannya, dan kolom pertama tetap terlihat. */
+function SoalTable({ table, locked }: { table: QuestionTable; locked: boolean }) {
+  const { caption, head, align, rows } = table;
+  const pinned = head.length > 3;
+  const cell = (c: number) => `px-3 py-2 sm:px-4 sm:py-2.5 ${ALIGN[align[c]]} ${c === 0 && pinned ? "sticky left-0 border-r border-slate-200" : ""}`;
+  return (
+    <figure className={`my-4 ${head.length < 3 ? "max-w-[440px]" : "max-w-[660px]"}`}>
+      {caption && <figcaption className="mb-2 text-[0.92em] font-semibold text-ink">{renderInline(caption, locked)}</figcaption>}
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={caption ? `Tabel ${caption}` : "Tabel soal"}
+        className="overflow-x-auto overscroll-x-contain rounded-xl border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-maroon-600"
+      >
+        <table className="w-full border-separate border-spacing-0 text-[0.92em] leading-snug text-ink">
+          <thead>
+            <tr>
+              {head.map((h, c) => (
+                <th key={c} scope="col" className={`${cell(c)} border-b border-slate-200 bg-slate-100 align-bottom font-semibold`}>
+                  {renderInline(h, locked)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={r}>
+                {row.map((v, c) => {
+                  const Tag = c === 0 ? "th" : "td";
+                  return (
+                    <Tag
+                      key={c}
+                      scope={c === 0 ? "row" : undefined}
+                      className={`${cell(c)} min-w-20 bg-white align-top ${c === 0 ? "font-medium" : "font-normal"} ${r > 0 ? "border-t border-slate-100" : ""}`}
+                    >
+                      {renderInline(v, locked)}
+                    </Tag>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
 /**
  * Merender teks soal/opsi/pembahasan dengan dukungan rumus KaTeX ($...$ / $$...$$),
- * bold markdown (**...**), dan gambar SVG/WebP resolusi tajam dengan zoom lightbox.
+ * bold markdown (**...**), tabel markdown (| a | b |), dan gambar SVG/WebP resolusi tajam dengan zoom lightbox.
  */
 export function QuestionContent({
   text,
@@ -60,6 +133,7 @@ export function QuestionContent({
   className = "",
   compact = false,
   locked = false,
+  brief = false,
 }: {
   text: string;
   imageUrl?: string | null;
@@ -67,40 +141,24 @@ export function QuestionContent({
   compact?: boolean;
   /** Ruang ujian: teks tidak bisa disalin. */
   locked?: boolean;
+  /** Potongan di daftar: tabel tidak ditampilkan. */
+  brief?: boolean;
 }) {
   const [zoomed, setZoomed] = useState(false);
   const hasText = text.trim().length > 0;
 
   const rendered = useMemo(() => {
     if (!hasText) return null;
-    const lines = text.split("\n");
-    return lines.map((line, li) => {
-      const segs = tokenizeMath(line);
-      return (
+    return splitBlocks(brief ? withoutTables(text) : text).map((b, li) =>
+      b.type === "table" ? (
+        <SoalTable key={li} table={b.table} locked={locked} />
+      ) : (
         <span key={li} className={li > 0 ? "mt-2 block" : "block"}>
-          {segs.map((s, si) => {
-            if (s.type === "text") return <span key={si}>{renderBold(s.value, locked)}</span>;
-            const html = katex.renderToString(s.value, {
-              displayMode: s.type === "math-block",
-              throwOnError: false,
-              strict: false,
-              // MathML membawa sumber TeX sebagai teks; saat dikunci cukup tampilan HTML-nya
-              output: locked ? "html" : "htmlAndMathml",
-            });
-            return s.type === "math-block" ? (
-              <span
-                key={si}
-                className="my-2.5 block overflow-x-auto rounded-xl bg-[#FAFAFB] px-3 py-2 text-center"
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
-            ) : (
-              <span key={si} className="mx-0.5 inline-block align-middle" dangerouslySetInnerHTML={{ __html: html }} />
-            );
-          })}
+          {renderInline(b.value, locked)}
         </span>
-      );
-    });
-  }, [text, hasText, locked]);
+      ),
+    );
+  }, [text, hasText, locked, brief]);
 
   return (
     <div className={className}>

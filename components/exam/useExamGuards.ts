@@ -1,7 +1,15 @@
 import type { ExamPhase, ExamMode } from "@/components/exam/types";
 import { useState, useRef, useEffect } from "react";
 
-export function useExamGuards(phase: ExamPhase, mode: ExamMode) {
+export function readTabSwitches(storageKey: string): number {
+  try {
+    return Number(localStorage.getItem(storageKey)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function useExamGuards(phase: ExamPhase, mode: ExamMode, storageKey: string) {
   const [copyBlockedNotice, setCopyBlockedNotice] = useState(false);
   const copyNoticeTimerRef = useRef<number | null>(null);
   const [tabSwitchCount, setTabSwitchCount] = useState(0);
@@ -28,12 +36,21 @@ export function useExamGuards(phase: ExamPhase, mode: ExamMode) {
   // Peringatan pindah tab pada Mode Ujian BKN Asli
   useEffect(() => {
     if (phase !== "exam" || mode !== "EXAM") return;
+    // Bertahan walau halaman dimuat ulang; dikirim bersama jawaban
+    setTabSwitchCount(readTabSwitches(storageKey));
     const onVis = () => {
-      if (document.hidden) setTabSwitchCount((c) => c + 1);
+      if (!document.hidden) return;
+      const next = readTabSwitches(storageKey) + 1;
+      try {
+        localStorage.setItem(storageKey, String(next));
+      } catch {
+        /* penyimpanan penuh: hitungan hanya di memori */
+      }
+      setTabSwitchCount((c) => Math.max(c + 1, next));
     };
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
-  }, [phase, mode]);
+  }, [phase, mode, storageKey]);
 
   // Proteksi anti-copy, klik kanan, drag, print & shortcut salin soal selama ujian aktif
   useEffect(() => {

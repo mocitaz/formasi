@@ -1,3 +1,4 @@
+import { appendAuditLog } from "@/lib/tryout/runtime";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { staffRoute } from "@/lib/auth/admin-api";
@@ -49,7 +50,7 @@ export const GET = staffRoute("ADMIN", async () => {
   });
 });
 
-export const POST = staffRoute("ADMIN", async ({ req }) => {
+export const POST = staffRoute("ADMIN", async ({ req, staff }) => {
   const body = await req.json().catch(() => null);
   const parsed = SendTestSchema.safeParse(body);
   if (!parsed.success) {
@@ -78,6 +79,8 @@ export const POST = staffRoute("ADMIN", async ({ req }) => {
   if (!res.ok) {
     return NextResponse.json({ error: res.error || "Gagal mengirim email tes." }, { status: 502 });
   }
+
+  await appendAuditLog(staff.email, "SEND_TEST_EMAIL", parsed.data.toEmail, `Template ${preview.label}`);
 
   return NextResponse.json({
     ok: true,

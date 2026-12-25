@@ -16,6 +16,7 @@ import type { OrderSnapshot, PaymentIssue } from "../payment/snapshot";
 import type { ExamDraft } from "../tryout/exam-draft";
 import type { BankQuestion } from "../tryout/taxonomy";
 import type { JejakFormasi } from "../radar";
+import type { AttemptRecord, ExamSessionRecord } from "../tryout/runtime";
 
 export const userRoleEnum = pgEnum("user_role", ["USER", "EDITOR", "ADMIN"]);
 export const jalurKebutuhanEnum = pgEnum("jalur_kebutuhan", ["UMUM", "CUMLAUDE", "DISABILITAS", "PAPUA", "DIASPORA"]);
@@ -350,6 +351,10 @@ export const appAttempts = pgTable(
     scoreTotal: integer("score_total").default(0).notNull(),
     passedPg: boolean("passed_pg").default(false).notNull(),
     durationSec: integer("duration_sec").default(0).notNull(),
+    /** Dilaporkan perangkat peserta; petunjuk saja, bukan bukti. */
+    tabSwitches: integer("tab_switches"),
+    /** Dikeluarkan Admin dari peringkat (isFirstAttempt ikut dimatikan). */
+    rankExcluded: boolean("rank_excluded").default(false).notNull(),
     answers: jsonb("answers")
       .$type<Record<string, { selected: string | null; score: number; timeSpentSec: number }>>()
       .default({})
@@ -378,6 +383,35 @@ export const appSavedFormasi = pgTable(
     savedAt: timestamp("saved_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.formasiId] })],
+);
+
+/** Pilihan peserta atas Buku Salah; isi bukunya sendiri diturunkan dari hasil ujian. */
+export const appMistakeMarks = pgTable(
+  "app_mistake_marks",
+  {
+    userEmail: text("user_email").notNull(),
+    questionId: text("question_id").notNull(),
+    hidden: boolean("hidden").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userEmail, t.questionId] })],
+);
+
+/** Hasil dan sesi lama saat Admin membuka ulang percobaan; tidak pernah dihapus. */
+export const appAttemptArchive = pgTable(
+  "app_attempt_archive",
+  {
+    id: text("id").primaryKey(),
+    userEmail: text("user_email").notNull(),
+    packageId: text("package_id").notNull(),
+    packageTitle: text("package_title").notNull(),
+    attempt: jsonb("attempt").$type<AttemptRecord>(),
+    session: jsonb("session").$type<ExamSessionRecord>(),
+    reason: text("reason").notNull(),
+    actor: text("actor").notNull(),
+    archivedAt: timestamp("archived_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("app_attempt_archive_user_idx").on(t.userEmail, t.packageId)],
 );
 
 export const appOrders = pgTable(
@@ -411,6 +445,84 @@ export const appOrders = pgTable(
   ],
 );
 
+export const appEmailLog = pgTable(
+  "app_email_log",
+  {
+    id: text("id").primaryKey(),
+    toEmail: text("to_email").notNull(),
+    subject: text("subject").notNull(),
+    ok: boolean("ok").notNull(),
+    error: text("error"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("app_email_log_time_idx").on(t.createdAt)],
+);
+
+/** Token berhenti berlangganan email ajakan. */
+export const appEmailOptOuts = pgTable(
+  "app_email_optouts",
+  {
+    email: text("email").primaryKey(),
+    token: text("token").notNull(),
+    optedOut: boolean("opted_out").default(false).notNull(),
+  },
+  (t) => [uniqueIndex("app_email_optouts_token_idx").on(t.token)],
+);
+
+export const appSettings = pgTable("app_settings", { key: text("key").primaryKey(), value: text("value").notNull() });
+
+export const appBroadcasts = pgTable("app_broadcasts", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  detail: text("detail").notNull(),
+  href: text("href"),
+  segment: text("segment").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdBy: text("created_by").notNull(),
+});
+
+export const appLoginEvents = pgTable(
+  "app_login_events",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    method: text("method").notNull(),
+    registered: boolean("registered").default(false).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("app_login_events_user_idx").on(t.userId, t.createdAt)],
+);
+
+export const appActivity = pgTable(
+  "app_activity",
+  {
+    id: text("id").primaryKey(),
+    at: timestamp("at", { withTimezone: true }).defaultNow().notNull(),
+    kind: text("kind").notNull(),
+    userId: text("user_id"),
+    email: text("email"),
+    name: text("name"),
+    guest: text("guest"),
+    detail: text("detail").default("").notNull(),
+    path: text("path"),
+  },
+  (t) => [index("app_activity_time_idx").on(t.at), index("app_activity_kind_idx").on(t.kind, t.at)],
+);
+
+export const appOrderEvents = pgTable(
+  "app_order_events",
+  {
+    id: text("id").primaryKey(),
+    orderCode: text("order_code").notNull(),
+    kind: text("kind").notNull(),
+    detail: text("detail").notNull(),
+    actor: text("actor").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("app_order_events_code_idx").on(t.orderCode, t.createdAt)],
+);
+
 export const appVouchers = pgTable(
   "app_vouchers",
   {
@@ -422,6 +534,8 @@ export const appVouchers = pgTable(
     maxUses: integer("max_uses").default(100).notNull(),
     usedCount: integer("used_count").default(0).notNull(),
     isActive: boolean("is_active").default(true).notNull(),
+    validFrom: timestamp("valid_from", { withTimezone: true }),
+    validUntil: timestamp("valid_until", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [uniqueIndex("app_vouchers_code_idx").on(t.code)],
@@ -434,6 +548,8 @@ export const appQuestionReports = pgTable(
     questionId: text("question_id").notNull(),
     reason: text("reason").notNull(),
     resolved: boolean("resolved").default(false).notNull(),
+    checking: boolean("checking").default(false).notNull(),
+    reply: text("reply"),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [index("app_qreports_resolved_idx").on(t.resolved, t.createdAt)],
@@ -472,6 +588,9 @@ export const appAnnouncements = pgTable("app_announcements", {
   ctaLabel: text("cta_label").notNull(),
   ctaHref: text("cta_href").notNull(),
   isActive: boolean("is_active").default(true).notNull(),
+  startsAt: timestamp("starts_at", { withTimezone: true }),
+  endsAt: timestamp("ends_at", { withTimezone: true }),
+  audience: text("audience").default("ALL").notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
