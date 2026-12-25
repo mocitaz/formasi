@@ -353,6 +353,7 @@ async function submit(input: SubmitInput) {
     // Hanya attempt berflag ini yang masuk peringkat
     isFirstAttempt: session.mode === "EXAM" && onTime && !reopened,
     tabSwitches: session.mode === "EXAM" ? (input.tabSwitches ?? null) : null,
+    rankExcluded: false,
     scoreTwk: scores.TWK,
     scoreTiu: scores.TIU,
     scoreTkp: scores.TKP,
