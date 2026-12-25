@@ -131,6 +131,10 @@ export function ensureRuntimeSchema(): Promise<void> {
       email text PRIMARY KEY, token text NOT NULL, opted_out boolean NOT NULL DEFAULT false
     )`);
     await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS app_email_optouts_token_idx ON app_email_optouts (token)`);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_campaign_claims (
+      campaign text NOT NULL, email text NOT NULL, claimed_at timestamptz NOT NULL DEFAULT now(), sent_at timestamptz,
+      PRIMARY KEY (campaign, email)
+    )`);
     await db.execute(sql`CREATE TABLE IF NOT EXISTS app_settings (key text PRIMARY KEY, value text NOT NULL)`);
     await db.execute(sql`CREATE TABLE IF NOT EXISTS app_broadcasts (
       id text PRIMARY KEY, title text NOT NULL, detail text NOT NULL, href text, segment text NOT NULL,

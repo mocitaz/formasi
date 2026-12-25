@@ -2,17 +2,17 @@
 
 import { useState } from "react";
 import { ArrowRight, ChevronRight, CircleCheck, TriangleAlert, Upload } from "lucide-react";
-import { num, relatif, tanggal } from "@/lib/format";
+import { num, relatif, rupiahRingkas, tanggal } from "@/lib/format";
 import { ACTIVITY, type ActivityKind } from "@/lib/activity-types";
 import type { OverviewData } from "@/lib/admin/overview";
 import { momen } from "@/lib/momen";
 import { nextMilestone } from "@/lib/jadwal";
 import { ORDER_LABEL } from "./labels";
+import { HeroBanner, heroPrimary, heroSecondary, statSize } from "./PageHero";
 import type { QuestionFilter } from "./QuestionList";
 import type { TabId } from "./tabs";
 
 const panel = "rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]";
-const rp = (v: number) => (v >= 1_000_000 ? `Rp${(v / 1_000_000).toFixed(1).replace(/\.0$/, "")}jt` : v >= 1_000 ? `Rp${Math.round(v / 1_000)}rb` : `Rp${num(v)}`);
 const shortDay = (iso: string) => new Date(`${iso}T00:00:00+07:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" });
 
 type Props = {
@@ -52,26 +52,20 @@ export function Overview({ isAdmin, name, summary, go, showQuestions, onImport, 
     <div className="space-y-4 sm:space-y-5">
       {/* Sorotan dan jadwal, senada dengan beranda peserta */}
       <div className="grid gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <section className="relative flex items-center sm:min-h-[264px] overflow-hidden rounded-[20px] bg-maroon-800 p-5 text-white sm:p-8">
-          <div aria-hidden className="absolute inset-y-0 right-0 w-[48%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hero/korpri-duo.webp" alt="" className="pointer-events-none absolute right-1 bottom-0 hidden h-[96%] w-[44%] object-contain object-bottom sm:block" />
-          <div className="relative sm:w-[56%]">
-            <p className="text-sm font-medium text-maroon-100" suppressHydrationWarning>Halo, {name.split(" ")[0]} · {tanggal(new Date(now).toISOString())}</p>
-            <h1 className="mt-1.5 text-[clamp(20px,3vw,28px)] leading-[1.15] font-bold tracking-[-0.035em] text-balance">
-              {urgent.length ? `${num(urgent.length)} hal perlu kamu tangani` : "Semua antrean penting beres"}
-            </h1>
-            <p className="mt-1.5 text-sm leading-5 text-maroon-50">{first ? `${first.label}: ${num(first.n)}.` : "Waktu yang pas untuk menambah soal atau paket."}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button type="button" onClick={first ? first.act : onNewQuestion} className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-maroon-700 shadow-lg shadow-black/10">
-                {first ? "Tangani sekarang" : "Tulis soal"} <ArrowRight aria-hidden size={16} className="transition-transform group-hover:translate-x-1" />
+        <HeroBanner
+          eyebrow={`Halo, ${name.split(" ")[0]} · ${tanggal(new Date(now).toISOString())}`}
+          title={urgent.length ? `${num(urgent.length)} hal perlu kamu tangani` : "Semua antrean penting beres"}
+          detail={first ? `${first.label}: ${num(first.n)}.` : "Waktu yang pas untuk menambah soal atau paket."}
+          art="korpri-duo"
+          actions={
+            <>
+              <button type="button" onClick={first ? first.act : onNewQuestion} className={heroPrimary}>
+                {first ? "Tangani sekarang" : "Tulis soal"} <ArrowRight aria-hidden className="size-4" />
               </button>
-              <button type="button" onClick={onImport} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/50 px-4 text-[13px] font-semibold hover:bg-white/10">
-                <Upload aria-hidden size={15} /> Impor soal
-              </button>
-            </div>
-          </div>
-        </section>
+              <button type="button" onClick={onImport} className={heroSecondary}><Upload aria-hidden className="size-4" /> Impor soal</button>
+            </>
+          }
+        />
 
         <section className={`${panel} flex flex-col justify-between p-5`}>
           <div>
@@ -96,7 +90,7 @@ export function Overview({ isAdmin, name, summary, go, showQuestions, onImport, 
       <section className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] bg-slate-100 shadow-[0_3px_18px_#401a2008] lg:grid-cols-4">
         {(business
           ? [
-              { label: "Pendapatan 30 hari", value: rp(sum(30)), note: `7 hari ${rp(sum(7))} · total ${rp(business.totals.revenueIdr)}`, to: "orders" as TabId },
+              { label: "Pendapatan 30 hari", value: rupiahRingkas(sum(30)), note: `7 hari ${rupiahRingkas(sum(7))} · total ${rupiahRingkas(business.totals.revenueIdr)}`, to: "orders" as TabId },
               { label: "Peserta", value: num(business.regularUsers), note: `${num(business.paidUsers)} berbayar`, to: "users" as TabId },
               { label: "Aktif hari ini", value: num(business.today.users + business.today.guests), note: `${num(business.today.users)} peserta · ${num(business.today.guests)} tamu`, to: "activity" as TabId },
               { label: "Tryout hari ini", value: num(business.today.finished), note: `selesai dari ${num(business.today.started)} dimulai`, to: "sessions" as TabId },
@@ -112,7 +106,7 @@ export function Overview({ isAdmin, name, summary, go, showQuestions, onImport, 
             <span className="flex items-center justify-between gap-2 text-[12px] text-slate-500">
               {k.label} <ChevronRight aria-hidden size={14} className="text-slate-300 group-hover:text-maroon-600" />
             </span>
-            <span className="mt-1.5 block text-[26px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{k.value}</span>
+            <span className={`mt-1.5 block leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums ${statSize(k.value)}`}>{k.value}</span>
             <span className="mt-1.5 block truncate text-[11.5px] text-slate-500">{k.note}</span>
           </button>
         ))}

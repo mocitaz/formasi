@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Copy, Download, TriangleAlert } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
-import { num, tanggal, tanggalJam } from "@/lib/format";
+import { num, tanggal, tanggalJam, rupiahRingkas } from "@/lib/format";
 import { PAGE_SIZE } from "@/lib/admin/page";
 import { useAdminPage } from "./useAdminPage";
 import type { adminOrderPage, OrderTotals, ProductSales } from "@/lib/tryout/orders";
@@ -33,7 +33,7 @@ export function Orders({ notify }: { notify: Notify }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const params = new URLSearchParams({ status, search, from, to, page: String(pageNo) });
-  const { data, message, reload } = useAdminPage<Awaited<ReturnType<typeof adminOrderPage>> & { totals: OrderTotals; sales: ProductSales[] }>("/api/admin/orders?" + params);
+  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof adminOrderPage>> & { totals: OrderTotals; sales: ProductSales[] }>("/api/admin/orders?" + params);
   if (!data) return message;
   const { orders: rows, review, total, page, pages, totals, sales } = data;
   const all = Object.values(totals.count).reduce((a, n) => a + n, 0);
@@ -93,7 +93,7 @@ export function Orders({ notify }: { notify: Notify }) {
     <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Pesanan"
-        title={`Rp${num(totals.revenueIdr)} dari ${num(totals.count.PAID)} pesanan lunas`}
+        title={`${rupiahRingkas(totals.revenueIdr)} pendapatan`}
         detail={review ? `${num(review)} pembayaran perlu ditinjau.` : totals.count.PENDING ? `${num(totals.count.PENDING)} pesanan masih menunggu pembayaran.` : "Tidak ada pembayaran yang tertahan."}
         art="korpri-ngobrol"
         actions={
@@ -105,8 +105,8 @@ export function Orders({ notify }: { notify: Notify }) {
         stats={[
           { label: "Lunas", value: num(totals.count.PAID), note: `${paidPct}% dari semua pesanan`, active: status === "PAID", onClick: () => pick("PAID") },
           { label: "Menunggu bayar", value: num(totals.count.PENDING), note: "klik untuk melihat", active: status === "PENDING", onClick: () => pick("PENDING") },
-          { label: "Perlu ditinjau", value: num(review), note: "nominal atau akun janggal", warn: review > 0, active: status === "REVIEW", onClick: () => pick("REVIEW") },
-          { label: "Tidak jadi", value: num(closed), note: `${num(totals.count.EXPIRED)} kedaluwarsa · ${num(totals.count.CANCELLED)} batal`, active: status === "CANCELLED", onClick: () => pick("CANCELLED") },
+          { label: "Perlu ditinjau", value: num(review), note: "pembayaran janggal", warn: review > 0, active: status === "REVIEW", onClick: () => pick("REVIEW") },
+          { label: "Tidak jadi", value: num(closed), note: `${num(totals.count.EXPIRED)} lewat · ${num(totals.count.CANCELLED)} batal`, active: status === "CANCELLED", onClick: () => pick("CANCELLED") },
         ]}
       />
 
@@ -163,7 +163,7 @@ export function Orders({ notify }: { notify: Notify }) {
           </div>
         </div>
 
-        {message ?? (rows.length === 0 ? (
+        <div className="admin-rows" data-stale={refreshing}>{rows.length === 0 ? (
           <Empty title={!all ? "Belum ada pesanan" : "Tidak ada pesanan yang cocok"} />
         ) : (
           <ul className="divide-y divide-black/[0.05]">
@@ -196,7 +196,7 @@ export function Orders({ notify }: { notify: Notify }) {
               </li>
             ))}
           </ul>
-        ))}
+        )}</div>
         <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="pesanan" onPage={setPageNo} />
       </Panel>
 

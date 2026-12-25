@@ -25,6 +25,10 @@ function shuffleOptions(rawOptions, rng) {
   return arr.map((o, idx) => ({ ...o, key: KEYS[idx] }));
 }
 
+// Pemasyarakatan tidak mengawasi izin tinggal, dan pendidikan tinggi tidak membina Kurikulum Merdeka
+const LOKASI_WNA = { "Lapas Kelas I": "kawasan industri", Rutan: "bandara internasional", Bapas: "pelabuhan internasional" };
+const SEKOLAH = { Kemdiktisaintek: "di SMP", "Perguruan Tinggi Negeri": "di SMA", LLDIKTI: "di SMK" };
+
 // Kemampuan Umum ASN & Tata Kelola Sektor (dipakai sebagai 30% pembuka per rumpun dengan variasi konteks instansi)
 const UMUM_BANK = [
   (ctx) => ({
@@ -489,7 +493,7 @@ const DOMAIN_BANKS = {
         ref: "UU Nomor 22 Tahun 2022 tentang Pemasyarakatan",
       }),
       (c) => ({
-        stem: `Dalam pengawasan orang asing di ${c}, tindakan administratif keimigrasian (TAK) yang dapat dikenakan Pejabat Imigrasi terhadap WNA yang melanggar izin tinggal (overstay > 60 hari) tanpa melalui proses pengadilan adalah...`,
+        stem: `Dalam pengawasan orang asing di ${LOKASI_WNA[c] ?? c}, tindakan administratif keimigrasian (TAK) yang dapat dikenakan Pejabat Imigrasi terhadap WNA yang melanggar izin tinggal (overstay > 60 hari) tanpa melalui proses pengadilan adalah...`,
         ans: "Pendeportasian dari wilayah Indonesia dan pencantuman dalam daftar penangkalan.",
         wrongs: [
           "Penjatuhan vonis pidana penjara 5 tahun langsung oleh kepala kantor imigrasi.",
@@ -555,7 +559,7 @@ const DOMAIN_BANKS = {
     contexts: ["Kemendikdasmen", "Kemdiktisaintek", "Perguruan Tinggi Negeri", "LLDIKTI"],
     seeds: [
       (c) => ({
-        stem: `Dalam penyelenggaraan pendidikan tinggi di lingkungan ${c} sesuai UU Nomor 12 Tahun 2012, kewajiban utama dosen yang dikenal sebagai Tridharma Perguruan Tinggi meliputi...`,
+        stem: `Dalam penyelenggaraan pendidikan tinggi di lingkungan ${c === "Kemendikdasmen" ? "Kemdiktisaintek" : c} sesuai UU Nomor 12 Tahun 2012, kewajiban utama dosen yang dikenal sebagai Tridharma Perguruan Tinggi meliputi...`,
         ans: "Pendidikan dan pengajaran, penelitian, serta pengabdian kepada masyarakat.",
         wrongs: [
           "Pengajaran di kelas, manajemen keuangan kampus, dan pengadaan barang.",
@@ -568,7 +572,7 @@ const DOMAIN_BANKS = {
         ref: "UU Nomor 12 Tahun 2012 tentang Pendidikan Tinggi",
       }),
       (c) => ({
-        stem: `Pada implementasi Kurikulum Merdeka yang dibina ${c}, asesmen yang dilakukan di awal pembelajaran untuk memetakan kesiapan, minat, dan kebutuhan belajar peserta didik disebut...`,
+        stem: `Pada implementasi Kurikulum Merdeka ${SEKOLAH[c] ?? `yang dibina ${c}`}, asesmen yang dilakukan di awal pembelajaran untuk memetakan kesiapan, minat, dan kebutuhan belajar peserta didik disebut...`,
         ans: "Asesmen diagnostik (asesmen awal pembelajaran) sebagai bagian dari asesmen formatif.",
         wrongs: [
           "Asesmen sumatif akhir jenjang untuk penentuan kelulusan.",

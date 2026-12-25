@@ -454,17 +454,6 @@ export function DashboardProfileHub({
     }
   };
 
-  const handleUseGoogleAvatar = async () => {
-    if (user.googleAvatarUrl) {
-      await updateAvatar(user.googleAvatarUrl, "Foto profil Google dipasang.");
-      return;
-    }
-    setAvatarMsg({
-      type: "info",
-      text: "Foto Google otomatis tersedia saat masuk menggunakan akun Google.",
-    });
-  };
-
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setPwdMsg(null);
@@ -1175,10 +1164,12 @@ export function DashboardProfileHub({
                 className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-50">
                 <Upload aria-hidden className="size-3.5" /> {avatarBusy ? "Menyimpan…" : "Unggah foto"}
               </button>
-              <button type="button" disabled={avatarBusy} onClick={() => void handleUseGoogleAvatar()}
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-maroon-50 px-4 text-[12.5px] font-semibold text-maroon-700 hover:bg-maroon-100 disabled:opacity-50">
-                Pakai foto Google
-              </button>
+              {user.googleAvatarUrl && (
+                <button type="button" disabled={avatarBusy} onClick={() => void updateAvatar(user.googleAvatarUrl!, "Foto profil Google dipasang.")}
+                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-maroon-50 px-4 text-[12.5px] font-semibold text-maroon-700 hover:bg-maroon-100 disabled:opacity-50">
+                  Pakai foto Google
+                </button>
+              )}
             </div>
             {avatarMsg ? (
               <p role="status" className={`mt-2 rounded-xl px-3.5 py-2 text-[12px] font-medium ${avatarMsg.type === "ok" ? "bg-emerald-50 text-emerald-700" : avatarMsg.type === "err" ? "bg-amber-50 text-amber-900" : "bg-slate-100 text-slate-600"}`}>

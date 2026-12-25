@@ -1234,7 +1234,7 @@
         "score": 0
       }
     ],
-    "explanation": "Deret geometri rasio $\\\\times 2$: $48\\\\times 2=96$ dan $96\\\\times 2=192$.",
+    "explanation": "Deret geometri rasio $\\times 2$: $48\\times 2=96$ dan $96\\times 2=192$.",
     "quickTip": "Jika lonjakan makin besar dua kali lipat, cek rasio perkalian.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1434,7 +1434,7 @@
         "score": 0
       }
     ],
-    "explanation": "Deret geometri rasio $\\\\times 3$: $162 \\\\times 3 = 486$.",
+    "explanation": "Deret geometri rasio $\\times 3$: $162 \\times 3 = 486$.",
     "quickTip": "Uji hasil bagi suku kedua dengan suku pertama untuk mencari rasio.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1554,7 +1554,7 @@
         "score": 5
       }
     ],
-    "explanation": "Pola $\\\\times 2 + 1$: $47\\\\times 2 + 1 = 95$, lalu $95\\\\times 2 + 1 = 191$.",
+    "explanation": "Pola $\\times 2 + 1$: $47\\times 2 + 1 = 95$, lalu $95\\times 2 + 1 = 191$.",
     "quickTip": "Uji kombinasi perkalian 2 lalu tambah/kurang konstanta.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1594,7 +1594,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola $\\\\times 2 - 1$ (atau selisih $+3, +6, +12, +24, +48, +96$): $49\\\\times 2 - 1 = 97$ dan $97\\\\times 2 - 1 = 193$.",
+    "explanation": "Pola $\\times 2 - 1$ (atau selisih $+3, +6, +12, +24, +48, +96$): $49\\times 2 - 1 = 97$ dan $97\\times 2 - 1 = 193$.",
     "quickTip": "Selisih yang berlipat dua menandakan pola 2x ± konstanta.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1674,7 +1674,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola faktorial ($\\\\times 2, \\\\times 3, \\\\times 4, \\\\times 5$), berikutnya $120 \\\\times 6 = 720$.",
+    "explanation": "Pola faktorial ($\\times 2, \\times 3, \\times 4, \\times 5$), berikutnya $120 \\times 6 = 720$.",
     "quickTip": "Hafalkan deret faktorial: $1, 2, 6, 24, 120, 720$.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1714,7 +1714,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola bergantian $\\\\times 2$, lalu $-2$: $28-2=26$, lalu $26\\\\times 2=52$.",
+    "explanation": "Pola bergantian $\\times 2$, lalu $-2$: $28-2=26$, lalu $26\\times 2=52$.",
     "quickTip": "Uji pola operasi bergantian dua langkah seperti ×2 lalu -2.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1754,7 +1754,7 @@
         "score": 5
       }
     ],
-    "explanation": "Pola bergantian $\\\\times 3$ dan $+3$: $117+3=120$, lalu $120\\\\times 3=360$.",
+    "explanation": "Pola bergantian $\\times 3$ dan $+3$: $117+3=120$, lalu $120\\times 3=360$.",
     "quickTip": "Perhatikan pasangan lonjakan besar dan kecil yang berulang.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1794,7 +1794,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola bergantian $\\\\div 2$ dan $+4$: $11 + 4 = 15$.",
+    "explanation": "Pola bergantian $\\div 2$ dan $+4$: $11 + 4 = 15$.",
     "quickTip": "Jika angka tiba-tiba separuhnya lalu naik sedikit, uji pola ÷2 dan +k.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1954,7 +1954,7 @@
         "score": 5
       }
     ],
-    "explanation": "Pola $2^n - 1$ (atau $\\\\times 2 + 1$): $63\\\\times 2+1=127$ dan $127\\\\times 2+1=255$.",
+    "explanation": "Pola $2^n - 1$ (atau $\\times 2 + 1$): $63\\times 2+1=127$ dan $127\\times 2+1=255$.",
     "quickTip": "Angka tepat satu kurang dari pangkat 2 ($2,4,8,16,32,64,128,256$).",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -2034,7 +2034,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola $n(n+1)$: $1\\\\times 2, 2\\\\times 3, \\\\dots, 6\\\\times 7$, berikutnya $7\\\\times 8=56$ dan $8\\\\times 9=72$.",
+    "explanation": "Pola $n(n+1)$: $1\\times 2, 2\\times 3, \\dots, 6\\times 7$, berikutnya $7\\times 8=56$ dan $8\\times 9=72$.",
     "quickTip": "Deret pronic $n(n+1)$ juga memiliki selisih $+4, +6, +8, +10, +12, +14, +16$.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -2154,7 +2154,7 @@
         "score": 5
       }
     ],
-    "explanation": "Pola bergantian $\\\\times 3$ dan $\\\\div 2$: $27 \\\\div 2 = 13{,}5$.",
+    "explanation": "Pola bergantian $\\times 3$ dan $\\div 2$: $27 \\div 2 = 13{,}5$.",
     "quickTip": "Jangan ragu jika hasil deret berupa bilangan desimal separuh.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -2194,7 +2194,7 @@
         "score": 0
       }
     ],
-    "explanation": "Deret 2 larik geometri: ganjil ($5, 15, 45, \\\\mathbf{135}$ pola $\\\\times 3$) dan genap ($6, 12, 24, \\\\mathbf{48}$ pola $\\\\times 2$).",
+    "explanation": "Deret 2 larik geometri: ganjil ($5, 15, 45, \\mathbf{135}$ pola $\\times 3$) dan genap ($6, 12, 24, \\mathbf{48}$ pola $\\times 2$).",
     "quickTip": "Larik selang-seling juga bisa berupa perkalian geometri berbeda.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -2234,7 +2234,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola $\\\\times 3 - 1$: $2\\\\times 3-1=5$, $5\\\\times 3-1=14$, $14\\\\times 3-1=41$, $41\\\\times 3-1=122$, berikutnya $122\\\\times 3-1=365$.",
+    "explanation": "Pola $\\times 3 - 1$: $2\\times 3-1=5$, $5\\times 3-1=14$, $14\\times 3-1=41$, $41\\times 3-1=122$, berikutnya $122\\times 3-1=365$.",
     "quickTip": "Uji pola 3x ± konstanta bila lonjakan mendekati tiga kali lipat.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"

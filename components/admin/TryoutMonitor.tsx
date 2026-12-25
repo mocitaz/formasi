@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronRight, Download, RefreshCw } from "lucide-react";
+import { ChevronRight, Download } from "lucide-react";
 import type {
   AdminAttemptDetail,
   AdminAttemptRow,
@@ -13,7 +13,8 @@ import { ParticipantConfirm, type ParticipantAction } from "./ParticipantActions
 import { Button, callApi, Empty, Input, paginate, Pagination, Panel, PanelHeader, SearchInput, Segmented, Select, type Notify } from "./ui";
 import { PageLoading } from "./Loading";
 import { AttemptDetail, fmtDuration } from "./AttemptDetail";
-import { heroPrimary, heroSecondary, PageHero } from "./PageHero";
+import { heroSecondary, PageHero } from "./PageHero";
+import { ReloadButton, useRefreshStatus } from "./Refresh";
 
 type SessionsResponse = {
   summary: {
@@ -34,6 +35,7 @@ const PAGE_SIZE = 20;
 export function TryoutMonitor({ notify }: { notify: Notify }) {
   const [data, setData] = useState<SessionsResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  useRefreshStatus(loading && Boolean(data));
   const [view, setView] = useState<"finished" | "live">("finished");
   const [pkgId, setPkgId] = useState("ALL");
   const [pgFilter, setPgFilter] = useState<"ALL" | "PASSED" | "FAILED">("ALL");
@@ -167,7 +169,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
   const live = filteredLive;
 
   return (
-    <div aria-busy={loading} className="space-y-4 sm:space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Pantau tryout"
         title={data.summary.liveCount ? `${num(data.summary.liveCount)} peserta sedang ujian` : "Tidak ada yang sedang ujian"}
@@ -175,9 +177,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
         art="cpns-duo-banner"
         actions={
           <>
-            <button type="button" className={heroPrimary} disabled={loading} onClick={() => void load(false)}>
-              <RefreshCw aria-hidden className={`size-4 ${loading ? "animate-spin" : ""}`} /> Muat ulang
-            </button>
+            <ReloadButton busy={loading} stamp={data} onClick={() => void load(false)} />
             <button type="button" className={heroSecondary} disabled={!filteredAttempts.length} onClick={exportCsv}><Download aria-hidden className="size-4" /> Unduh CSV</button>
           </>
         }

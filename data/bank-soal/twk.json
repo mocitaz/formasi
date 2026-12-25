@@ -1434,9 +1434,9 @@
         "score": 0
       }
     ],
-    "explanation": "Sesuai Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 dan Inpres No. 2 Tahun 2022, instansi pemerintah wajib memprioritaskan produk dalam negeri yang memiliki nilai TKDN dan BMP minimal 40% serta memberikan preferensi harga demi kemandirian industri nasional.",
+    "explanation": "Pasal 66 Perpres Nomor 46 Tahun 2025 mewajibkan instansi pemerintah memakai produk dalam negeri. Bila tersedia produk dengan nilai TKDN ditambah BMP minimal 40%, yang digunakan adalah produk dalam negeri dengan TKDN minimal 25%. Penyedia X dengan TKDN 45% memenuhi ketentuan itu, sesuai spesifikasi, dan masih dalam pagu.",
     "quickTip": "Pengadaan pemerintah wajib memprioritaskan produk dalam negeri ber-TKDN yang memenuhi syarat teknis dan pagu.",
-    "reference": "Perpres No. 12 Tahun 2021 tentang Pengadaan Barang/Jasa Pemerintah & Inpres No. 2 Tahun 2022",
+    "reference": "Perpres Nomor 16 Tahun 2018 jo. Perpres Nomor 46 Tahun 2025 tentang Pengadaan Barang/Jasa Pemerintah, Pasal 66",
     "status": "PUBLISHED"
   },
   {
@@ -2836,7 +2836,7 @@
     ],
     "explanation": "Digitalisasi pengadaan melalui LPSE dan e-Katalog meningkatkan keterbukaan harga, jejak audit (audit trail), dan membatasi interaksi langsung yang rawan transaksi gelap antara panitia pengadaan dan penyedia.",
     "quickTip": "e-Procurement/e-Katalog = kurangi tatap muka, perkuat transparansi dan jejak audit.",
-    "reference": "Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 tentang Pengadaan Barang/Jasa Pemerintah",
+    "reference": "Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025 tentang Pengadaan Barang/Jasa Pemerintah",
     "status": "PUBLISHED"
   },
   {
@@ -4676,7 +4676,7 @@
     ],
     "explanation": "Pengiriman pasukan penjaga perdamaian (Kontingen Garuda) sejalan dengan politik luar negeri bebas aktif dan amanat Pembukaan UUD NRI 1945 Alinea IV untuk ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.",
     "quickTip": "Kontingen Garuda (PBB) = wujud politik bebas aktif & amanat Pembukaan UUD 1945 Alinea IV.",
-    "reference": "Pembukaan UUD NRI 1945 Alinea IV & UU No. 34 Tahun 2004 tentang TNI Pasal 7",
+    "reference": "Pembukaan UUD NRI 1945 Alinea IV dan UU Nomor 34 Tahun 2004 jo. UU Nomor 3 Tahun 2025 tentang TNI, Pasal 7",
     "status": "PUBLISHED"
   },
   {
@@ -4685,7 +4685,7 @@
     "category": "TWK",
     "subTopic": "Bela Negara",
     "difficulty": "MEDIUM",
-    "stem": "Operasi Militer Selain Perang (OMSP) yang dilaksanakan TNI menurut Pasal 7 ayat (2) UU No. 34 Tahun 2004 mencakup berbagai tugas berikut, KECUALI...",
+    "stem": "Operasi Militer Selain Perang (OMSP) yang dilaksanakan TNI menurut Pasal 7 ayat (2) UU TNI sebagaimana diubah dengan UU Nomor 3 Tahun 2025 mencakup berbagai tugas berikut, KECUALI...",
     "imageUrl": null,
     "options": [
       {
@@ -4714,9 +4714,9 @@
         "score": 0
       }
     ],
-    "explanation": "Pasal 7 ayat (2) UU No. 34 Tahun 2004 memuat 14 tugas OMSP TNI (termasuk mengatasi separatisme, terorisme, pengamanan perbatasan, objek vital nasional, penanggulangan bencana, SAR, dll.). Penyelenggaraan pemilu adalah wewenang KPU (Pasal 22E UUD 1945), bukan tugas OMSP TNI.",
-    "quickTip": "OMSP TNI meliputi penanggulangan terorisme, bencana, SAR, perbatasan—bukan penyelenggaraan pemilu.",
-    "reference": "UU No. 34 Tahun 2004 tentang Tentara Nasional Indonesia Pasal 7 ayat (2)",
+    "explanation": "Pasal 7 ayat (2) huruf b UU TNI hasil perubahan UU Nomor 3 Tahun 2025 memuat 16 tugas OMSP, bertambah dari 14. Dua yang baru adalah membantu menanggulangi ancaman pertahanan siber serta melindungi warga negara dan kepentingan nasional di luar negeri. Separatisme, terorisme, perbatasan, objek vital, bencana, dan SAR tetap termasuk. Pemilu diselenggarakan oleh komisi pemilihan umum (Pasal 22E UUD 1945).",
+    "quickTip": "OMSP kini 16 tugas, termasuk siber dan pelindungan WNI di luar negeri. Pemilu bukan tugas TNI.",
+    "reference": "UU Nomor 34 Tahun 2004 jo. UU Nomor 3 Tahun 2025 tentang Tentara Nasional Indonesia, Pasal 7 ayat (2)",
     "status": "PUBLISHED"
   },
   {

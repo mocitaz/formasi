@@ -469,6 +469,18 @@ export const appEmailOptOuts = pgTable(
   (t) => [uniqueIndex("app_email_optouts_token_idx").on(t.token)],
 );
 
+/** Satu baris per penerima, ditulis sebelum email dikirim supaya tidak ada yang menerima dua kali. */
+export const appCampaignClaims = pgTable(
+  "app_campaign_claims",
+  {
+    campaign: text("campaign").notNull(),
+    email: text("email").notNull(),
+    claimedAt: timestamp("claimed_at", { withTimezone: true }).defaultNow().notNull(),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.campaign, t.email] })],
+);
+
 export const appSettings = pgTable("app_settings", { key: text("key").primaryKey(), value: text("value").notNull() });
 
 export const appBroadcasts = pgTable("app_broadcasts", {

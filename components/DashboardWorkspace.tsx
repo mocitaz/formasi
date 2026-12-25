@@ -13,7 +13,8 @@ import type {
   OrderFilter,
 } from "@/components/dashboard/types";
 import type { SessionUser } from "@/lib/auth/session";
-import type { SandboxOrder, AttemptRecord } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
+import type { SandboxOrder } from "@/lib/tryout/runtime";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useMemo } from "react";
 import { sendInteraction } from "@/lib/analytics/browser";
@@ -78,7 +79,7 @@ export function DashboardWorkspace({
   products: DashboardProductItem[];
   userOrders: SandboxOrder[];
   welcomePromo: boolean;
-  userAttempts: AttemptRecord[];
+  userAttempts: AttemptSummary[];
   packageTitles: Record<string, string>;
   notices: NoticeFeed;
   seatInfo?: DashboardSeatInfo | null;

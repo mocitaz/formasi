@@ -4,47 +4,56 @@ export type HeroStat = { label: string; value: string; note: string; onClick?: (
 
 /** Tiap foto punya bingkai sendiri supaya orangnya sama besar walau bentuk berkasnya berbeda. */
 const ART = {
-  "korpri-duo": "h-[96%] w-[46%] object-contain object-bottom",
-  "korpri-duo-laptop": "h-[96%] w-[46%] object-contain object-bottom",
-  "korpri-ngobrol": "h-[96%] w-[46%] object-contain object-bottom",
-  "peserta-cpns": "h-[96%] w-[46%] object-contain object-bottom",
-  "cpns-duo-banner": "h-[96%] w-[50%] object-contain object-bottom",
-  "cpns-trio-cutout": "h-[96%] w-[46%] object-contain object-bottom",
-  "cpns-auth-group": "h-full w-[44%] object-cover object-[50%_18%]",
+  "korpri-duo": "h-[96%] w-[42%] object-contain object-bottom",
+  "korpri-duo-laptop": "h-[96%] w-[42%] object-contain object-bottom",
+  "korpri-ngobrol": "h-[96%] w-[42%] object-contain object-bottom",
+  "peserta-cpns": "h-[96%] w-[42%] object-contain object-bottom",
+  "cpns-duo-banner": "h-[96%] w-[42%] object-contain object-bottom",
+  "cpns-trio-cutout": "h-[96%] w-[42%] object-contain object-bottom",
+  "cpns-auth-group": "h-full w-[42%] object-cover object-[50%_18%]",
 } as const;
 export type HeroArt = keyof typeof ART;
 
-/** Kepala halaman: sorotan dengan orang yang cukup besar, dan empat angka di sampingnya, sama tinggi. */
-export function PageHero({ eyebrow, title, detail, art, actions, stats }: {
+/** Angka panjang seperti rupiah mengecil supaya tidak keluar dari kotaknya. */
+export const statSize = (value: string) => (value.length > 12 ? "text-[17px]" : value.length > 8 ? "text-[21px]" : "text-[26px]");
+
+/** Sorotan dengan orang yang cukup besar. Judul dan keterangan paling banyak dua baris; teks lengkapnya muncul saat disorot. */
+export function HeroBanner({ eyebrow, title, detail, art, actions }: {
   eyebrow: string;
   title: string;
   detail: string;
   art: HeroArt;
   actions?: React.ReactNode;
-  stats: HeroStat[];
 }) {
   return (
-    <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
-      <div className="relative flex items-center sm:min-h-[264px] overflow-hidden rounded-[20px] bg-maroon-800 p-5 text-white sm:p-7">
-        <div aria-hidden className="absolute inset-y-0 right-0 w-[52%] bg-maroon-600 [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/hero/${art}.webp`} alt="" className={`pointer-events-none absolute right-0 bottom-0 hidden sm:block ${ART[art]}`} />
-        <div className="relative sm:w-[54%]">
-          <p className="text-[12.5px] font-medium text-maroon-100">{eyebrow}</p>
-          <h1 className="mt-1.5 text-[clamp(20px,2.4vw,27px)] leading-[1.15] font-bold tracking-[-0.035em] text-balance">{title}</h1>
-          <p className="mt-2 text-[13px] leading-5 text-maroon-50">{detail}</p>
-          {actions && <div className="mt-4 flex flex-wrap gap-2">{actions}</div>}
-        </div>
+    <div className="relative flex items-center sm:min-h-[264px] overflow-hidden rounded-[20px] bg-maroon-800 p-5 text-white sm:p-7">
+      <div aria-hidden className="absolute inset-y-0 right-0 w-[48%] bg-maroon-600 [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/hero/${art}.webp`} alt="" className={`pointer-events-none absolute right-0 bottom-0 hidden sm:block ${ART[art]}`} />
+      <div className="relative min-w-0 w-full sm:w-[56%]">
+        <p className="truncate text-[12.5px] font-medium text-maroon-100" suppressHydrationWarning>{eyebrow}</p>
+        <h1 title={title} className="mt-1.5 line-clamp-2 pb-0.5 text-[clamp(20px,2.4vw,27px)] leading-[1.15] font-bold tracking-[-0.035em] text-balance [overflow-wrap:anywhere]">{title}</h1>
+        <p title={detail} className="mt-1.5 line-clamp-2 text-[13px] leading-5 text-maroon-50 [overflow-wrap:anywhere]">{detail}</p>
+        {actions && <div className="mt-4 flex flex-wrap gap-2">{actions}</div>}
       </div>
+    </div>
+  );
+}
+
+/** Kepala halaman: sorotan, dan empat angka di sampingnya, sama tinggi. */
+export function PageHero({ stats, ...banner }: React.ComponentProps<typeof HeroBanner> & { stats: HeroStat[] }) {
+  return (
+    <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
+      <HeroBanner {...banner} />
       <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] bg-slate-100 shadow-[0_3px_18px_#401a2008]">
         {stats.map((s) => (
           <button key={s.label} type="button" onClick={s.onClick} disabled={!s.onClick} aria-pressed={s.active}
-            className="flex min-w-0 flex-col justify-center bg-white px-5 py-4 text-left transition-colors enabled:hover:bg-slate-50 aria-pressed:bg-maroon-50">
+            className="flex min-w-0 flex-col justify-center bg-white px-4 py-4 text-left transition-colors sm:px-5 enabled:hover:bg-slate-50 aria-pressed:bg-maroon-50">
             <span className="flex items-center gap-1.5 text-[12px] text-slate-500">
-              {s.label} {s.warn && <TriangleAlert aria-hidden size={13} className="text-amber-600" />}
+              {s.label} {s.warn && <TriangleAlert aria-hidden size={13} className="shrink-0 text-amber-600" />}
             </span>
-            <span className="mt-1.5 block text-[26px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{s.value}</span>
-            <span className="mt-1.5 block text-[11.5px] leading-4 text-slate-500">{s.note}</span>
+            <span className={`mt-1.5 block leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums ${statSize(s.value)}`}>{s.value}</span>
+            <span className="mt-1.5 line-clamp-2 text-[11.5px] leading-4 text-slate-500">{s.note}</span>
           </button>
         ))}
       </div>

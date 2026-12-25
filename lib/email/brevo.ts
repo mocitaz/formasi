@@ -733,13 +733,24 @@ export function renderEmailPreviewById(
   }
 }
 
+export type SendResult = {
+  ok: boolean;
+  error?: string;
+  /** Kode HTTP dari Brevo saat permintaan ditolak. */
+  status?: number;
+  /** Koneksi putus setelah permintaan dikirim: email mungkin sudah diterima Brevo. */
+  uncertain?: boolean;
+};
+
+const BREVO_TIMEOUT_MS = 15_000;
+
 export async function sendBrevoEmail(input: {
   toEmail: string;
   toName?: string;
   subject: string;
   htmlContent: string;
   textContent: string;
-}): Promise<{ ok: boolean; error?: string }> {
+}): Promise<SendResult> {
   const result = await deliver(input);
   await logEmail(input.toEmail, input.subject, result.ok, result.error);
   return result;
@@ -751,7 +762,7 @@ async function deliver(input: {
   subject: string;
   htmlContent: string;
   textContent: string;
-}): Promise<{ ok: boolean; error?: string }> {
+}): Promise<SendResult> {
   const apiKey = process.env.BREVO_API_KEY?.trim();
   if (!apiKey) {
     return { ok: false, error: "BREVO_API_KEY belum dikonfigurasi." };
@@ -760,6 +771,7 @@ async function deliver(input: {
   try {
     const res = await fetch(BREVO_ENDPOINT, {
       method: "POST",
+      signal: AbortSignal.timeout(BREVO_TIMEOUT_MS),
       headers: {
         "api-key": apiKey,
         "content-type": "application/json",
@@ -777,12 +789,12 @@ async function deliver(input: {
     if (!res.ok) {
       const errBody = await res.text().catch(() => "");
       console.error("[Brevo] Failed to send email:", res.status, errBody);
-      return { ok: false, error: `Gagal mengirim email (${res.status}).` };
+      return { ok: false, error: `Gagal mengirim email (${res.status}).`, status: res.status };
     }
     return { ok: true };
   } catch (err) {
     console.error("[Brevo] Network error:", err);
-    return { ok: false, error: "Gagal terhubung ke server email." };
+    return { ok: false, error: "Gagal terhubung ke server email.", uncertain: true };
   }
 }
 

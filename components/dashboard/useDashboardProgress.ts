@@ -1,10 +1,10 @@
 import { isStandardSkd, nextTryout } from "./recommendation";
-import type { AttemptRecord } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
 import type { DashboardPackageItem, PackageStats } from "@/components/dashboard/types";
 import type { SessionUser } from "@/lib/auth/session";
 import { useMemo } from "react";
 
-export function skdChecks(latestSkd: AttemptRecord | null, examTrack: SessionUser["jalurKebutuhan"]) {
+export function skdChecks(latestSkd: AttemptSummary | null, examTrack: SessionUser["jalurKebutuhan"]) {
   const twk = latestSkd?.scoreTwk ?? 0;
   const tiu = latestSkd?.scoreTiu ?? 0;
   const tkp = latestSkd?.scoreTkp ?? 0;
@@ -29,7 +29,7 @@ export function skdChecks(latestSkd: AttemptRecord | null, examTrack: SessionUse
 }
 
 export function useDashboardProgress(
-  userAttempts: AttemptRecord[],
+  userAttempts: AttemptSummary[],
   packages: DashboardPackageItem[],
   jalur: SessionUser["jalurKebutuhan"],
   selectedTrendIdx: number | null,

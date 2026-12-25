@@ -5,9 +5,9 @@ export function nextTryout(packages: DashboardPackageItem[], stats: PackageStats
     p.sessionExpiry === undefined && !stats.has(p.slug)) ?? null;
 }
 
-export function isStandardSkd(attempt: { examType?: string; packageSlug: string; answers: object }) {
+export function isStandardSkd(attempt: { examType?: string; packageSlug: string; questionCount: number }) {
   const skd = attempt.examType ? attempt.examType === "SKD" : !/skb|diagnostik/i.test(attempt.packageSlug);
-  return skd && Object.keys(attempt.answers).length === 110;
+  return skd && attempt.questionCount === 110;
 }
 
 /** Paket yang cocok untuk menambal subtes terlemah, dikenali dari slug dan judulnya. */

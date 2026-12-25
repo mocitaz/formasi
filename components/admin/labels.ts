@@ -87,6 +87,7 @@ export const AUDIT_LABEL: Record<string, string> = {
   RANK_EXCLUDE: "Keluarkan dari peringkat",
   RANK_RESTORE: "Kembalikan ke peringkat",
   EXPORT_USERS: "Unduh data pengguna",
+  EXPORT_ORDERS: "Unduh data pesanan",
   BULK_QUESTIONS: "Ubah banyak soal",
   REPLY_REPORT: "Balas laporan soal",
   REFUND_NOTE: "Catat pengembalian dana",

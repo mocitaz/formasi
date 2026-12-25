@@ -35,7 +35,7 @@ export function UsersView({
   const [credential, setCredential] = useState<Credential | null>(null);
 
   const params = new URLSearchParams({ search, role, tier, page: String(pageNo), ...(neverTried ? { tryout: "never" } : {}) });
-  const { data, message, reload } = useAdminPage<Awaited<ReturnType<typeof userPage>>>("/api/admin/users?" + params);
+  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof userPage>>>("/api/admin/users?" + params);
   const { data: insights } = useAdminPage<Awaited<ReturnType<typeof userInsights>>>("/api/admin/users/insights");
   if (!data) return message;
   const { users: rows, stats, page, pages, total } = data;
@@ -56,7 +56,7 @@ export function UsersView({
     <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Pengguna"
-        title={`${num(stats.USER)} peserta, ${num(stats.paid)} di antaranya berbayar`}
+        title={`${num(stats.USER)} peserta terdaftar`}
         detail={insights ? `${num(recent)} orang mendaftar dalam 7 hari terakhir.` : "Akun peserta dan tim."}
         art="cpns-auth-group"
         actions={
@@ -67,7 +67,7 @@ export function UsersView({
         }
         stats={[
           { label: "Berbayar", value: num(stats.paid), note: `${share(stats.paid)}% dari peserta`, active: tier === "PAID", onClick: () => (tier === "PAID" ? pick("ALL", "ALL") : pick("USER", "PAID")) },
-          { label: "Belum tryout", value: insights ? num(insights.neverTried) : "…", note: "bisa diajak lewat Notifikasi", active: neverTried, onClick: () => { setNeverTried(!neverTried); setPageNo(1); } },
+          { label: "Belum tryout", value: insights ? num(insights.neverTried) : "…", note: "klik untuk menyaring", active: neverTried, onClick: () => { setNeverTried(!neverTried); setPageNo(1); } },
           { label: "Tim", value: num(staff), note: `${num(stats.ADMIN)} admin · ${num(stats.EDITOR)} editor` },
           { label: "Nonaktif", value: num(stats.suspended), note: stats.suspended ? "tidak bisa masuk" : "semua akun aktif", warn: stats.suspended > 0 },
         ]}
@@ -125,7 +125,7 @@ export function UsersView({
           </div>
         </div>
 
-        {message ?? (rows.length === 0 ? (
+        <div className="admin-rows" data-stale={refreshing}>{rows.length === 0 ? (
           <Empty title="Tidak ada pengguna yang cocok" />
         ) : (
           <ul className="divide-y divide-black/[0.05]">
@@ -155,7 +155,7 @@ export function UsersView({
               </li>
             ))}
           </ul>
-        ))}
+        )}</div>
         <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="pengguna" onPage={setPageNo} />
       </Panel>
 

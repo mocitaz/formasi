@@ -475,7 +475,7 @@
     "category": "SKB",
     "subTopic": "Hukum & Peraturan Perundang-undangan",
     "difficulty": "MEDIUM",
-    "stem": "Dalam hukum acara pidana (KUHAP), penetapan tersangka, penggeledahan, dan penyitaan dapat diuji keabsahannya oleh tersangka atau keluarganya melalui mekanisme praperadilan. Perluasan objek praperadilan yang mencakup penetapan tersangka, penggeledahan, dan penyitaan tersebut lahir melalui...",
+    "stem": "Pada masa berlakunya KUHAP lama (UU Nomor 8 Tahun 1981), objek praperadilan diperluas hingga mencakup sah atau tidaknya penetapan tersangka, penggeledahan, dan penyitaan. Perluasan yang kini sejalan dengan KUHAP baru tersebut lahir melalui...",
     "imageUrl": null,
     "options": [
       {
@@ -504,9 +504,9 @@
         "score": 0
       }
     ],
-    "explanation": "Secara tekstual Pasal 77 KUHAP hanya mencantumkan sah/tidaknya penangkapan, penahanan, penghentian penyidikan/penuntutan, serta ganti rugi/rehabilitasi. Melalui Putusan MK No. 21/PUU-XII/2014, MK memperluas objek praperadilan hingga mencakup penetapan tersangka, penggeledahan, dan penyitaan.",
-    "quickTip": "Putusan MK No. 21/PUU-XII/2014 memperluas objek praperadilan meliputi penetapan tersangka, penggeledahan, dan penyitaan.",
-    "reference": "Putusan Mahkamah Konstitusi Nomor 21/PUU-XII/2014 dan UU Nomor 8 Tahun 1981 (KUHAP) Pasal 77",
+    "explanation": "Pasal 77 KUHAP lama hanya menyebut sah atau tidaknya penangkapan, penahanan, penghentian penyidikan atau penuntutan, serta ganti rugi dan rehabilitasi. Putusan MK No. 21/PUU-XII/2014 menambahkan penetapan tersangka, penggeledahan, dan penyitaan. UU Nomor 20 Tahun 2025 kini memuatnya langsung: praperadilan menguji sah atau tidaknya upaya paksa (Pasal 158 huruf a), dan ketiganya termasuk upaya paksa (Pasal 89).",
+    "quickTip": "Putusan MK No. 21/PUU-XII/2014 memperluas objek praperadilan. KUHAP baru memuatnya di Pasal 89 dan Pasal 158.",
+    "reference": "Putusan Mahkamah Konstitusi Nomor 21/PUU-XII/2014 dan UU Nomor 20 Tahun 2025 tentang KUHAP, Pasal 89 dan Pasal 158",
     "skbTags": [
       "hukum",
       "analis-hukum",
@@ -804,7 +804,7 @@
     "category": "SKB",
     "subTopic": "Hukum & Peraturan Perundang-undangan",
     "difficulty": "MEDIUM",
-    "stem": "Dalam hukum acara pidana (KUHAP), penahanan terhadap tersangka oleh penyidik pada tahap penyidikan berlaku paling lama 20 hari dan dapat diperpanjang oleh penuntut umum paling lama...",
+    "stem": "Menurut KUHAP baru (UU Nomor 20 Tahun 2025), penahanan terhadap tersangka oleh penyidik pada tahap penyidikan berlaku paling lama 20 hari dan dapat diperpanjang oleh penuntut umum paling lama...",
     "imageUrl": null,
     "options": [
       {
@@ -833,9 +833,9 @@
         "score": 0
       }
     ],
-    "explanation": "Berdasarkan Pasal 24 ayat (1) dan ayat (2) KUHAP, perintah penahanan oleh penyidik hanya berlaku paling lama 20 hari dan apabila diperlukan guna kepentingan pemeriksaan yang belum selesai dapat diperpanjang oleh penuntut umum yang berwenang untuk paling lama 40 hari (total 60 hari).",
+    "explanation": "Pasal 102 ayat (1) UU Nomor 20 Tahun 2025 membatasi penahanan oleh penyidik paling lama 20 hari. Menurut ayat (2), penyidik dapat meminta perpanjangan kepada penuntut umum paling lama 40 hari, sehingga totalnya 60 hari. Setelah itu tersangka wajib dikeluarkan dari tahanan (ayat (3)). Jangka waktu ini sama dengan KUHAP lama.",
     "quickTip": "Masa penahanan tahap penyidikan: 20 hari oleh penyidik + perpanjangan maksimal 40 hari oleh penuntut umum.",
-    "reference": "UU Nomor 8 Tahun 1981 tentang Hukum Acara Pidana (KUHAP), Pasal 24 ayat (1) dan (2)",
+    "reference": "UU Nomor 20 Tahun 2025 tentang KUHAP, Pasal 102",
     "skbTags": [
       "hukum",
       "analis-hukum",
@@ -1133,7 +1133,7 @@
     "category": "SKB",
     "subTopic": "Hukum & Peraturan Perundang-undangan",
     "difficulty": "HOTS",
-    "stem": "Dalam suatu perkara pidana pembunuhan berencana, satu-satunya bukti langsung yang dimiliki jaksa penuntut umum adalah keterangan 1 orang saksi mata yang melihat terdakwa di lokasi kejadian, ditambah pengakuan terdakwa di penyidikan yang kemudian dicabut di persidangan, tanpa adanya alat bukti lain seperti visum et repertum atau barang bukti yang mengaitkan terdakwa. Berdasarkan sistem pembuktian KUHAP, putusan yang seharusnya dijatuhkan hakim adalah...",
+    "stem": "Dalam suatu perkara pidana pembunuhan berencana, satu-satunya bukti langsung yang dimiliki jaksa penuntut umum adalah keterangan 1 orang saksi mata yang melihat terdakwa di lokasi kejadian, ditambah pengakuan terdakwa di penyidikan yang kemudian dicabut di persidangan, tanpa adanya alat bukti lain seperti visum et repertum atau barang bukti yang mengaitkan terdakwa. Berdasarkan ketentuan pembuktian KUHAP baru (UU Nomor 20 Tahun 2025), putusan yang seharusnya dijatuhkan hakim adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -1158,13 +1158,13 @@
       },
       {
         "key": "E",
-        "text": "Putusan bebas (vrijspraak) karena tidak memenuhi batas minimum pembuktian dua alat bukti yang sah (asas unus testis nullus testis)",
+        "text": "Putusan bebas (vrijspraak) karena keterangan satu saksi tanpa alat bukti lain tidak cukup membuktikan kesalahan terdakwa (unus testis nullus testis)",
         "score": 5
       }
     ],
-    "explanation": "Pasal 183 KUHAP menganut sistem pembuktian negatif (negatief wettelijk): hakim tidak boleh menjatuhkan pidana kecuali dengan sekurang-kurangnya 2 alat bukti yang sah dan memperoleh keyakinan. Pasal 185 ayat (2) menegaskan keterangan 1 saksi saja tidak cukup (unus testis nullus testis), sedangkan keterangan terdakwa yang dicabut di sidang tanpa didukung bukti lain tidak mencukupi syarat minimum, sehingga terdakwa harus diputus bebas (vrijspraak).",
-    "quickTip": "Sistem pembuktian negatif KUHAP (Pasal 183): minimal 2 alat bukti sah + keyakinan hakim; 1 saksi bukan saksi (unus testis nullus testis).",
-    "reference": "UU Nomor 8 Tahun 1981 (KUHAP), Pasal 183 dan Pasal 185 ayat (2)",
+    "explanation": "Pasal 237 ayat (1) dan (2) UU Nomor 20 Tahun 2025 menegaskan keterangan satu saksi tidak cukup, kecuali diperkuat alat bukti lain. Pengakuan di luar sidang hanya membantu menemukan bukti dan harus didukung alat bukti yang sah (Pasal 240 ayat (2)), jadi pengakuan yang dicabut ini tidak menguatkan saksi. Karena dakwaan tidak terbukti secara sah dan meyakinkan, terdakwa diputus bebas (Pasal 244 ayat (2)).",
+    "quickTip": "Satu saksi tanpa bukti lain tidak cukup (unus testis nullus testis). Tidak terbukti = bebas; terbukti tetapi ada alasan peniadaan pidana = lepas.",
+    "reference": "UU Nomor 20 Tahun 2025 tentang KUHAP, Pasal 237, Pasal 240, dan Pasal 244",
     "skbTags": [
       "hukum",
       "analis-hukum",
@@ -2120,7 +2120,7 @@
     "category": "SKB",
     "subTopic": "Keuangan Negara & APBN",
     "difficulty": "MEDIUM",
-    "stem": "Berdasarkan Perpres Nomor 16 Tahun 2018 jo. Perpres Nomor 12 Tahun 2021 tentang Pengadaan Barang/Jasa Pemerintah, metode pemilihan penyedia untuk pengadaan barang/pekerjaan konstruksi/jasa lainnya dengan nilai paket paling banyak Rp200.000.000,00 adalah...",
+    "stem": "Berdasarkan Perpres Nomor 16 Tahun 2018 sebagaimana terakhir diubah dengan Perpres Nomor 46 Tahun 2025, metode pemilihan penyedia untuk pengadaan barang/jasa lainnya bernilai paling banyak Rp200.000.000,00 yang tidak tersedia di katalog elektronik adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -2149,9 +2149,9 @@
         "score": 0
       }
     ],
-    "explanation": "Pasal 38 ayat (5) Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 menetapkan bahwa Pengadaan Langsung dilaksanakan untuk pengadaan Barang/Pekerjaan Konstruksi/Jasa Lainnya yang bernilai paling banyak Rp200 juta, sedangkan untuk Jasa Konsultansi bernilai paling banyak Rp100 juta.",
-    "quickTip": "Batas Pengadaan Langsung: ≤ Rp200 juta (barang/konstruksi/jasa lainnya) dan ≤ Rp100 juta (jasa konsultansi).",
-    "reference": "Perpres Nomor 16 Tahun 2018 jo. Perpres Nomor 12 Tahun 2021 tentang Pengadaan Barang/Jasa Pemerintah, Pasal 38",
+    "explanation": "Pasal 38 ayat (3) Perpres Nomor 46 Tahun 2025 menetapkan Pengadaan Langsung untuk barang/jasa lainnya bernilai paling banyak Rp200 juta dan pekerjaan konstruksi paling banyak Rp400 juta. Sebelumnya, batas pekerjaan konstruksi juga Rp200 juta. Bila barangnya sudah ada di katalog elektronik, metodenya E-purchasing (ayat (2)).",
+    "quickTip": "Batas Pengadaan Langsung: barang/jasa lainnya Rp200 juta, pekerjaan konstruksi Rp400 juta.",
+    "reference": "Perpres Nomor 16 Tahun 2018 jo. Perpres Nomor 46 Tahun 2025 tentang Pengadaan Barang/Jasa Pemerintah, Pasal 38",
     "skbTags": [
       "keuangan",
       "akuntansi",

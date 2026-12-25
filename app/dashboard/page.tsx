@@ -23,6 +23,7 @@ import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { listAttemptsForUser, unfinishedPackages } from "@/lib/tryout/attempts";
 import { findVoucherByCode, getAnnouncement } from "@/lib/tryout/growth";
 import { broadcastsFor, listBroadcasts } from "@/lib/tryout/broadcasts";
+import { summarizeAttempt } from "@/lib/tryout/attempt-summary";
 import { listOrdersForUser, WELCOME_VOUCHER_CODE, welcomeVoucherLive } from "@/lib/tryout/orders";
 import { computeUpgradePricing } from "@/lib/tryout/upgrade";
 import { rankTopics } from "@/lib/tryout/plan";
@@ -189,7 +190,7 @@ export default async function DashboardPage({ searchParams }: {
         products={products}
         userOrders={userOrders}
         welcomePromo={welcomePromo}
-        userAttempts={userAttempts}
+        userAttempts={userAttempts.map(summarizeAttempt)}
         packageTitles={packageTitles}
         notices={buildNoticeFeed({ user, announcement, broadcasts: broadcastsFor(await listBroadcasts(), { paid: user.activeTier !== "FREE", tried: userAttempts.length > 0 }), orders: userOrders, attempts: userAttempts, sessions, packages, products: bank.products })}
         seatInfo={seatInfo}

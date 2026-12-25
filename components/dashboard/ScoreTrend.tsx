@@ -1,14 +1,14 @@
 import Link from "next/link";
-import type { AttemptRecord } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
 import type { TrendSummary } from "@/components/dashboard/types";
 import { fmtDateCompact } from "@/components/dashboard/format";
 import { ArrowRight } from "lucide-react";
 
 type Props = {
   className: string;
-  trendPoints: AttemptRecord[];
+  trendPoints: AttemptSummary[];
   trendSummary: TrendSummary;
-  activeTrendAttempt: AttemptRecord | null;
+  activeTrendAttempt: AttemptSummary | null;
   setSelectedTrendIdx: (index: number) => void;
   packageTitles: Record<string, string>;
 };

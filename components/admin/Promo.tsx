@@ -61,7 +61,7 @@ export function Promo({
       <PageHero
         eyebrow="Promo"
         title={usable ? `${num(usable)} voucher bisa dipakai sekarang` : "Tidak ada voucher yang aktif"}
-        detail="Kode potongan di checkout dan pengumuman di dashboard peserta."
+        detail="Kode potongan di checkout dan pengumuman peserta."
         art="korpri-duo"
         actions={
           <>

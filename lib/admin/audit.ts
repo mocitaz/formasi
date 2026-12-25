@@ -25,7 +25,7 @@ export function parseAuditFilter(params: URLSearchParams): AuditFilter {
 
 const SUMMARY_DAYS = 30;
 /** Tindakan yang menyentuh uang, akses, atau akun. */
-const SENSITIVE = ["UPDATE_ORDER", "REFUND_NOTE", "UPDATE_PRODUCT", "DELETE_USER", "RESET_PASSWORD", "REOPEN_ATTEMPT", "RANK_EXCLUDE", "EXPORT_USERS"];
+const SENSITIVE = ["UPDATE_ORDER", "REFUND_NOTE", "UPDATE_PRODUCT", "DELETE_USER", "RESET_PASSWORD", "REOPEN_ATTEMPT", "RANK_EXCLUDE", "EXPORT_USERS", "EXPORT_ORDERS"];
 
 export type AuditSummary = { days: number; today: number; week: number; sensitive: number; actions: [string, number][]; actors: [string, number][] };
 

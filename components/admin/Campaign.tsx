@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { num, tanggal } from "@/lib/format";
-import type { campaignStatus } from "@/lib/email/campaign";
+import type { CampaignResult, campaignStatus } from "@/lib/email/campaign";
 import { useAdminPage } from "./useAdminPage";
 import { Button, callApi, ConfirmDialog, Dialog, EMPTY_PROOF, Panel, PanelHeader, ProofFields, proofReady, type Notify } from "./ui";
 
@@ -16,11 +16,13 @@ export function Campaign({ notify }: { notify: Notify }) {
 
   const send = async () => {
     setBusy(true);
-    const r = await callApi<{ sent: number; failed: number }>("/api/admin/email/campaign", "POST", proof);
+    const r = await callApi<CampaignResult>("/api/admin/email/campaign", "POST", proof);
     setBusy(false);
     setProof((p) => ({ ...p, password: "" }));
     if (!r.ok) return notify(r.error, "error");
-    notify(`${r.data.sent} email terkirim${r.data.failed ? `, ${r.data.failed} gagal` : ""}.`, r.data.failed ? "error" : "ok");
+    const { sent, failed, unsure, stopped } = r.data;
+    notify([`${num(sent)} email terkirim`, failed && `${num(failed)} gagal`, unsure && `${num(unsure)} tidak pasti`].filter(Boolean).join(", ")
+      + `.${stopped ? ` Pengiriman dihentikan: ${stopped}` : ""}`, failed || unsure || stopped ? "error" : "ok");
     setAsking(false);
     setProof(EMPTY_PROOF);
     reload();
@@ -31,7 +33,7 @@ export function Campaign({ notify }: { notify: Notify }) {
     <Panel>
       <PanelHeader
         title={data.subject}
-        desc={`Untuk peserta aktif, sekali per orang. Bisa dikirim ${tanggal(data.opensAt)} sampai ${tanggal(data.closesAt)}.`}
+        desc={`Untuk peserta aktif, sekali per orang. Bisa dikirim ${tanggal(data.opensAt)} sampai ${tanggal(data.closesAt)}.${data.unsure ? ` ${num(data.unsure)} email tidak pasti terkirim dan tidak dikirim ulang.` : ""}`}
         action={
           <div className="flex gap-2">
             <Button size="sm" onClick={() => setPreview(true)}>Pratinjau</Button>

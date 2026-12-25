@@ -3,7 +3,7 @@ import { and, eq, inArray, or } from "drizzle-orm";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
 import { rankingMin } from "@/lib/settings";
 import { readBankStore } from "@/lib/tryout/bank";
-import { mapAttemptRow, readRuntimeStore, type AttemptRecord } from "@/lib/tryout/runtime";
+import { readRuntimeStore, type AttemptRecord } from "@/lib/tryout/runtime";
 import { compareBknRank, publicPackages, SKD_COMPOSITION } from "@/lib/tryout/taxonomy";
 
 const BOARD = 100;
@@ -13,7 +13,10 @@ export type AdminRankRow = {
   scoreTotal: number; scoreTwk: number; scoreTiu: number; scoreTkp: number; passedPg: boolean; durationSec: number; tabSwitches: number | null;
 };
 
-const row = (a: AttemptRecord, rank: number | null): AdminRankRow => ({
+type Ranked = Pick<AttemptRecord, "id" | "userName" | "userEmail" | "packageTitle" | "scoreTotal" | "scoreTwk" | "scoreTiu" | "scoreTkp"
+  | "passedPg" | "durationSec" | "tabSwitches" | "isFirstAttempt" | "rankExcluded">;
+
+const row = (a: Ranked, rank: number | null): AdminRankRow => ({
   attemptId: a.id, rank, name: a.userName, email: a.userEmail, packageTitle: a.packageTitle, scoreTotal: a.scoreTotal,
   scoreTwk: a.scoreTwk, scoreTiu: a.scoreTiu, scoreTkp: a.scoreTkp, passedPg: a.passedPg, durationSec: a.durationSec,
   tabSwitches: a.tabSwitches ?? null,
@@ -24,19 +27,23 @@ export async function adminRanking() {
   const ids = publicPackages(await readBankStore())
     .filter((p) => p.examType === "SKD" && p.questionIds.length >= SKD_COMPOSITION.totalQuestions)
     .map((p) => p.id);
-  let attempts: AttemptRecord[] = [];
+  let attempts: Ranked[] = [];
   if (ids.length) {
     if (isDbConfigured()) {
       await ensureRuntimeSchema();
       const t = schema.appAttempts;
-      attempts = (await getDb().select().from(t)
-        .where(and(inArray(t.packageId, ids), or(eq(t.isFirstAttempt, true), eq(t.rankExcluded, true))))).map(mapAttemptRow);
+      // Tanpa `answers`: jawaban 110 soal per baris tidak dipakai di papan
+      attempts = await getDb().select({
+        id: t.id, userName: t.userName, userEmail: t.userEmail, packageTitle: t.packageTitle, scoreTotal: t.scoreTotal,
+        scoreTwk: t.scoreTwk, scoreTiu: t.scoreTiu, scoreTkp: t.scoreTkp, passedPg: t.passedPg, durationSec: t.durationSec,
+        tabSwitches: t.tabSwitches, isFirstAttempt: t.isFirstAttempt, rankExcluded: t.rankExcluded,
+      }).from(t).where(and(inArray(t.packageId, ids), or(eq(t.isFirstAttempt, true), eq(t.rankExcluded, true))));
     } else {
       const set = new Set(ids);
       attempts = (await readRuntimeStore()).attempts.filter((a) => set.has(a.packageId) && (a.isFirstAttempt || a.rankExcluded));
     }
   }
-  const best = new Map<string, AttemptRecord>();
+  const best = new Map<string, Ranked>();
   for (const a of attempts.filter((x) => x.isFirstAttempt)) {
     const key = a.userEmail.toLowerCase();
     const current = best.get(key);
