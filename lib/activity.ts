@@ -5,11 +5,11 @@
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { and, count, desc, eq, gte, ilike, inArray, isNotNull, isNull, lt, lte, ne, or, sql, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, gte, ilike, isNotNull, isNull, lt, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
+import { avatarsFor } from "@/lib/admin/avatars";
 import { searchPattern } from "@/lib/admin/page";
 import { VISITOR_COOKIE } from "@/lib/analytics/browser";
-import { readRuntimeStore } from "@/lib/tryout/runtime";
 import { ACTIVITY, type ActivityEntry, type ActivityKind } from "./activity-types";
 
 export const ACTIVITY_DAYS = 30;
@@ -128,13 +128,8 @@ export async function queryActivity(f: ActivityFilter, page = 1) {
     ]);
     const entries = rows.map((r) => ({ ...r, kind: r.kind as ActivityKind, at: r.at.toISOString() }));
     const hourly = Array.from({ length: 24 }, (_, h) => hours.find((r) => r.hour === h)?.n ?? 0);
-    const u = schema.users;
-    const emails = [...new Set(entries.flatMap((e) => e.email ?? []))];
-    const photos = emails.length
-      ? await getDb().select({ email: u.email, avatarUrl: u.avatarUrl }).from(u).where(and(inArray(u.email, emails), isNotNull(u.avatarUrl)))
-      : [];
     return {
-      entries, total, avatars: avatarMap(photos),
+      entries, total, avatars: await avatarsFor(entries.map((e) => e.email)),
       today: { hourly, top: top.map((r) => ({ path: r.path!, n: r.n, label: r.path! })), ...people },
     };
   }
@@ -149,17 +144,12 @@ export async function queryActivity(f: ActivityFilter, page = 1) {
       (!s || [e.name, e.email, e.guest, e.detail, e.path].some((v) => v?.toLowerCase().includes(s)));
   });
   const entries = list.slice(offset, offset + ACTIVITY_PAGE_SIZE);
-  const shown = new Set(entries.map((e) => e.email));
   return {
     entries, total: list.length,
-    avatars: avatarMap((await readRuntimeStore()).users.filter((x) => shown.has(x.email.toLowerCase()))),
+    avatars: await avatarsFor(entries.map((e) => e.email)),
     today: summarize(all.filter((e) => Date.parse(e.at) >= today.getTime())),
   };
 }
-
-/** Satu foto per orang, supaya tidak berulang di setiap baris. */
-const avatarMap = (users: { email: string; avatarUrl?: string | null }[]): Record<string, string> =>
-  Object.fromEntries(users.flatMap((x) => (x.avatarUrl ? [[x.email.toLowerCase(), x.avatarUrl]] : [])));
 
 function summarize(rows: { kind: string; email: string | null; guest: string | null; at: string; path: string | null }[]) {
   const hourly = Array.from({ length: 24 }, () => 0);

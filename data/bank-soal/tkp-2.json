@@ -10,7 +10,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera mempelajari panduan penggunaan aplikasi, mencobanya secara mandiri, dan membantu rekan kerja yang mengalami kesulitan.",
+        "text": "Mempelajari panduannya, mencobanya sendiri, lalu membantu rekan yang kesulitan.",
         "score": 5,
         "rationale": "Menunjukkan adaptabilitas tinggi terhadap teknologi baru serta semangat kolaboratif membantu rekan kerja."
       },
@@ -73,7 +73,7 @@
       },
       {
         "key": "D",
-        "text": "Tidak mengklik tautan tersebut, memverifikasi kebenarannya ke unit TI resmi, dan melaporkannya sebagai indikasi phishing agar pegawai lain waspada.",
+        "text": "Tidak mengklik tautannya, memverifikasi ke unit TI, dan melaporkannya sebagai phishing.",
         "score": 5,
         "rationale": "Menerapkan prinsip keamanan siber secara penuh sekaligus melindungi rekan kerja dari ancaman phishing."
       },
@@ -112,7 +112,7 @@
       },
       {
         "key": "C",
-        "text": "Memindai dokumen penting ke format digital dengan penamaan file terstandar dan mengunggahnya ke repositori e-Office sesuai klasifikasi arsip.",
+        "text": "Memindai dokumen penting dengan nama baku dan mengunggahnya ke e-Office sesuai klasifikasi.",
         "score": 5,
         "rationale": "Mendukung penuh paperless office sekaligus menerapkan tata kelola arsip digital yang tertib."
       },
@@ -145,7 +145,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mematikan kamera sementara untuk menghemat bandwidth, beralih ke jaringan cadangan yang aman, dan mengirimkan ringkasan poin paparan di kolom chat.",
+        "text": "Mematikan kamera, pindah ke jaringan cadangan yang aman, dan menulis ringkasan paparan di kolom obrolan.",
         "score": 5,
         "rationale": "Solutif, menjaga kelancaran komunikasi daring, dan memastikan substansi laporan tetap tersampaikan."
       },
@@ -208,7 +208,7 @@
       },
       {
         "key": "D",
-        "text": "Membuat templat spreadsheet otomatis dengan rumus validasi data dan membagikan cara pakainya kepada tim agar laporan berikutnya lebih cepat dan akurat.",
+        "text": "Membuat templat dengan rumus validasi dan membagikan cara pakainya kepada tim.",
         "score": 5,
         "rationale": "Memanfaatkan TIK untuk efisiensi berkelanjutan sekaligus mentransfer pengetahuan ke tim."
       },
@@ -235,7 +235,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menyimpan pekerjaan, menutup dokumen sensitif, dan mengunci layar komputer (lock screen) sebelum meninggalkan meja.",
+        "text": "Menyimpan pekerjaan, menutup dokumen sensitif, dan mengunci layar.",
         "score": 5,
         "rationale": "Menjaga keamanan data dan perangkat secara disiplin sesuai standar keamanan informasi perkantoran."
       },
@@ -292,7 +292,7 @@
       },
       {
         "key": "C",
-        "text": "Mengunggah berkas ke penyimpanan awan resmi instansi, mengatur izin akses khusus peserta rapat, lalu membagikan tautannya melalui kanal resmi.",
+        "text": "Mengunggahnya ke penyimpanan resmi, mengatur izin akses, dan membagikan tautannya.",
         "score": 5,
         "rationale": "Efisien, hemat ruang penyimpanan, dan mengendalikan hak akses demi keamanan informasi."
       },
@@ -337,7 +337,7 @@
       },
       {
         "key": "C",
-        "text": "Mendaftar dan mengikuti pelatihan dengan sungguh-sungguh, lalu menerapkan teknik yang relevan secara beretika pada pekerjaan rutin.",
+        "text": "Mengikuti pelatihan dengan sungguh-sungguh dan menerapkannya secara beretika di pekerjaan sehari-hari.",
         "score": 5,
         "rationale": "Proaktif mengembangkan kompetensi TIK dan menerapkannya secara bertanggung jawab."
       },
@@ -382,7 +382,7 @@
       },
       {
         "key": "C",
-        "text": "Menyusun konten infografis FAQ yang jelas, menyematkannya di profil resmi, dan memanfaatkan fitur balasan cepat agar respons lebih seragam dan cepat.",
+        "text": "Membuat infografis tanya jawab, menyematkannya di profil, dan memakai fitur balasan cepat.",
         "score": 5,
         "rationale": "Memanfaatkan fitur digital untuk meningkatkan kualitas dan kecepatan informasi publik."
       },
@@ -550,7 +550,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menjelaskan dengan ramah dasar hukum keabsahan TTE, mendemonstrasikan cara memindai QR code untuk verifikasi dokumen, serta membantu mencetakkan salinannya jika diperlukan.",
+        "text": "Menjelaskan dasar hukum TTE dan memperagakan cara memindai kode QR untuk verifikasi.",
         "score": 5,
         "rationale": "Mengedukasi literasi digital masyarakat secara empatik sekaligus membuktikan keabsahan layanan SPBE."
       },
@@ -607,7 +607,7 @@
       },
       {
         "key": "C",
-        "text": "Mengidentifikasi pola duplikasi menggunakan fitur validasi data, mendokumentasikan temuan, dan segera berkoordinasi dengan tim TI serta verifikator lapangan untuk pembersihan data sebelum penetapan.",
+        "text": "Mengenali pola data ganda, mencatatnya, dan membersihkannya bersama TI serta verifikator di lapangan.",
         "score": 5,
         "rationale": "Menggabungkan kemampuan teknis pengolahan data dengan koordinasi lintas tim demi akurasi layanan publik."
       },
@@ -646,7 +646,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak meminta kata sandinya demi keamanan akun, lalu meluangkan waktu mendampinginya langkah demi langkah hingga ia mampu mengisi sendiri.",
+        "text": "Menolak meminta kata sandinya, lalu mendampinginya sampai bisa mengisi sendiri.",
         "score": 5,
         "rationale": "Menjaga prinsip keamanan akun sekaligus memberdayakan rekan kerja agar mandiri secara digital."
       },
@@ -709,7 +709,7 @@
       },
       {
         "key": "E",
-        "text": "Mengingatkan rekan tersebut tentang risiko kebocoran data pribadi (UU PDP), menyarankan penggunaan templat resmi atau penganoniman data jika butuh bantuan penyusunan kalimat umum.",
+        "text": "Mengingatkan risiko kebocoran data pribadi dan menyarankan templat resmi atau data yang sudah dianonimkan.",
         "score": 5,
         "rationale": "Menjaga kepatuhan pelindungan data pribadi sambil tetap memberikan alternatif pemanfaatan teknologi yang aman."
       }
@@ -748,7 +748,7 @@
       },
       {
         "key": "D",
-        "text": "Mencatat waktu kejadian, tangkapan layar galat, dan pola antrean untuk dilaporkan terstruktur ke unit TI, sekaligus menginformasikan estimasi layanan secara transparan kepada warga.",
+        "text": "Mencatat waktu dan tangkapan galat untuk unit TI, serta memberi tahu warga estimasinya.",
         "score": 5,
         "rationale": "Berperan aktif menjembatani umpan balik teknis ke unit TI sambil menjaga kualitas pelayanan publik."
       },
@@ -793,7 +793,7 @@
       },
       {
         "key": "D",
-        "text": "Menggunakan tethering jaringan seluler pribadi dan mengaktifkan VPN resmi instansi sebelum mengakses dashboard internal.",
+        "text": "Memakai jaringan seluler pribadi dan mengaktifkan VPN resmi sebelum membuka dashboard milik instansi.",
         "score": 5,
         "rationale": "Menerapkan standar keamanan akses jarak jauh yang paling aman dari penyadapan jaringan publik."
       },
@@ -820,7 +820,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mendokumentasikan langkah reproduksi bug beserta bukti selisih angkanya, melaporkannya ke pengembang/unit TI, dan mengingatkan tim untuk melakukan cek silang hingga perbaikan dirilis.",
+        "text": "Mencatat langkah dan bukti selisihnya, melaporkannya ke unit TI, dan meminta tim cek silang sampai diperbaiki.",
         "score": 5,
         "rationale": "Teliti, menjaga akurasi data anggaran, dan memberikan laporan teknis yang memudahkan perbaikan."
       },
@@ -889,7 +889,7 @@
       },
       {
         "key": "E",
-        "text": "Merancang format pengumpulan data terpadu di platform kolaborasi resmi yang terhubung langsung ke dasbor visual sehingga pembaruan otomatis dan seragam.",
+        "text": "Merancang format data terpadu di platform resmi yang langsung terhubung ke dasbor.",
         "score": 5,
         "rationale": "Menciptakan integrasi data berkelanjutan yang meningkatkan efisiensi dan transparansi pimpinan."
       }
@@ -928,7 +928,7 @@
       },
       {
         "key": "D",
-        "text": "Tidak mengunduhnya, mengingatkan rekan di grup mengenai risiko malware dan pelanggaran hak cipta, serta merekomendasikan alternatif perangkat lunak legal/open-source atau pengajuan lisensi resmi ke unit TI.",
+        "text": "Tidak mengunduhnya, mengingatkan risikonya, dan menyarankan aplikasi legal atau lisensi lewat unit TI.",
         "score": 5,
         "rationale": "Menjaga keamanan siber, kepatuhan hukum, dan tetap menawarkan solusi produktivitas yang legal."
       },
@@ -967,7 +967,7 @@
       },
       {
         "key": "C",
-        "text": "Menjelaskan manfaat metadata untuk pencarian cepat dan akurasi laporan pimpinan, lalu membuat contoh isian ringkas agar proses pengisian terasa mudah bagi seluruh tim.",
+        "text": "Menjelaskan manfaat metadata dan membuat contoh isian ringkas agar tim mudah mengisinya.",
         "score": 5,
         "rationale": "Membangun kesadaran manfaat tata kelola data sekaligus menyediakan alat bantu praktis."
       },
@@ -1006,7 +1006,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak mengirim ke email pribadi, memverifikasi permintaan secara resmi melalui disposisi/surat dinas kepada pimpinan, dan memastikan penyaluran data hanya lewat kanal resmi sesuai kewenangan.",
+        "text": "Menolak lewat surel pribadi dan memverifikasi permintaannya melalui surat dinas resmi.",
         "score": 5,
         "rationale": "Menerapkan verifikasi otorisasi dan pencegahan rekayasa sosial untuk melindungi data sensitif."
       },
@@ -1051,7 +1051,7 @@
       },
       {
         "key": "B",
-        "text": "Menyediakan materi ringan ramah kuota (infografis ringkas dan rekaman audio/video terkompresi), panduan akses sederhana, serta kanal tanya-jawab via pesan singkat yang mudah dijangkau.",
+        "text": "Menyediakan infografis dan rekaman ringan kuota, serta kanal tanya jawab lewat pesan singkat yang mudah.",
         "score": 5,
         "rationale": "Inklusif, adaptif terhadap kesenjangan digital, dan memastikan pesan program tetap tersampaikan efektif."
       },
@@ -1108,7 +1108,7 @@
       },
       {
         "key": "D",
-        "text": "Menyusun standar konvensi penamaan file dan struktur folder berdasarkan tahun/kategori, melakukan pencadangan (backup) dulu, lalu merapikan serta menyosialisasikan aturan tersebut ke tim.",
+        "text": "Menyusun aturan nama dan folder, mencadangkan data, lalu merapikan dan menyosialisasikannya.",
         "score": 5,
         "rationale": "Sistematis, aman dengan backup, dan membangun disiplin manajemen arsip digital jangka panjang."
       },
@@ -1153,7 +1153,7 @@
       },
       {
         "key": "D",
-        "text": "Segera memutus koneksi jaringan komputer tersebut untuk mencegah penyebaran malware, melaporkan ke unit TI untuk pemindaian menyeluruh, dan mengingatkan SOP larangan perangkat pribadi.",
+        "text": "Memutus jaringan komputer itu, melaporkannya ke unit TI, dan mengingatkan larangan perangkat pribadi di kantor.",
         "score": 5,
         "rationale": "Tindakan tanggap insiden siber yang tepat untuk isolasi ancaman dan pencegahan berulang."
       },
@@ -1204,7 +1204,7 @@
       },
       {
         "key": "E",
-        "text": "Menyediakan formulir survei digital berbasis QR code di loket dan situs resmi yang terhubung ke rekapitulasi otomatis, sambil tetap menyediakan opsi bantuan pengisian bagi warga tanpa ponsel.",
+        "text": "Menyediakan survei lewat kode QR, dan tetap membantu warga tanpa ponsel.",
         "score": 5,
         "rationale": "Memadukan efisiensi analitik digital dengan inklusivitas layanan bagi seluruh kelompok masyarakat."
       }
@@ -1237,7 +1237,7 @@
       },
       {
         "key": "C",
-        "text": "Segera memindahkan akun tidak dikenal tersebut ke ruang tunggu atau mengeluarkannya, mengaktifkan fitur waiting room dan kunci rapat, serta memverifikasi ulang daftar peserta resmi.",
+        "text": "Mengeluarkan akun itu, mengaktifkan ruang tunggu, dan mencocokkan ulang daftar peserta yang resmi.",
         "score": 5,
         "rationale": "Sigap mengamankan rapat dinas dari penyusupan (zoombombing) dan mencegah kebocoran informasi."
       },
@@ -1282,7 +1282,7 @@
       },
       {
         "key": "C",
-        "text": "Menelusuri dan memverifikasi angka tersebut langsung ke portal data resmi (seperti BPS atau kementerian terkait), lalu membuat ulang visualisasi dengan mencantumkan sumber resmi yang jelas.",
+        "text": "Memeriksa angkanya ke portal data resmi, lalu membuat ulang grafik dengan mencantumkan sumber yang jelas.",
         "score": 5,
         "rationale": "Menjunjung tinggi literasi digital, validitas data, dan etika atribusi sumber dalam publikasi resmi."
       },
@@ -1333,7 +1333,7 @@
       },
       {
         "key": "D",
-        "text": "Melakukan pencadangan penuh data lama, menguji coba skenario migrasi pada lingkungan uji (staging), dan menyiapkan panduan singkat alur kerja baru bagi operator.",
+        "text": "Mencadangkan data, menguji migrasi di lingkungan uji, dan menyiapkan panduan operator.",
         "score": 5,
         "rationale": "Memastikan transisi sistem berjalan mulus, aman dari kehilangan data, dan siap dipakai pengguna."
       },
@@ -1384,7 +1384,7 @@
       },
       {
         "key": "E",
-        "text": "Segera menghubungi rekan tersebut secara pribadi dengan sopan, meminta foto dihapus atau disensor bagian sensitifnya, serta menyarankan penggantian kata sandi yang sempat terlihat.",
+        "text": "Menghubunginya secara pribadi, meminta foto dihapus, dan menyarankan ganti kata sandi.",
         "score": 5,
         "rationale": "Cepat memitigasi kebocoran data dan kredensial sambil menjaga etika komunikasi dengan rekan kerja."
       }
@@ -1405,7 +1405,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menyepakati alur kerja bersama, menyederhanakan kolom isian di aplikasi agar ramah pengguna, dan memberikan sesi pendampingan singkat agar seluruh anggota memperbarui progres langsung di sistem.",
+        "text": "Menyepakati alur, menyederhanakan kolom isian, dan mendampingi tim memperbarui progres di sistem secara langsung.",
         "score": 5,
         "rationale": "Mengatasi hambatan adopsi teknologi dengan pendekatan empatik, penyederhanaan UI/alur, dan pendampingan."
       },
@@ -1450,7 +1450,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Merekomendasikan penolakan atau revisi syarat teknis agar aplikasi mematuhi regulasi SPBE, kedaulatan data dalam negeri, enkripsi standar, dan interoperabilitas sistem.",
+        "text": "Merekomendasikan revisi syarat teknis agar sesuai SPBE, keamanan, dan kedaulatan data.",
         "score": 5,
         "rationale": "Mengutamakan kepatuhan regulasi SPBE, keamanan data warga, dan integrasi jangka panjang."
       },
@@ -1489,44 +1489,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Teknologi Informasi & Komunikasi",
-    "difficulty": "MEDIUM",
-    "stem": "Saat Anda sedang mengetik laporan di kantor, listrik padam mendadak dan komputer mati sebelum sempat menyimpan manual. Untungnya sebelumnya Anda mengaktifkan penyimpanan awan otomatis instansi. Pelajaran terbaik yang Anda terapkan dan tularkan ke tim adalah...",
+    "difficulty": "HOTS",
+    "stem": "Motor rekan Anda tergores di parkiran kantor. Ia meminta Anda, sebagai pengelola sistem, menyalin rekaman kamera pengawas karena ingin mengunggah wajah pelakunya. Tindakan Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Mengajak rekan kerja selalu bekerja di folder sinkronisasi awan resmi agar pekerjaan tidak hilang saat listrik padam.",
+        "text": "Menolak menyalinnya dan menyarankan rekan itu melapor ke bagian keamanan secepat mungkin",
         "score": 4,
-        "rationale": "Langkah pencegahan digital yang tepat bagi tim, meski belum mencakup mitigasi perangkat keras seperti UPS."
+        "rationale": "Tepat prosedur, tetapi rekamannya bisa terhapus lebih dahulu."
       },
       {
         "key": "B",
-        "text": "Menyalahkan bagian umum atas pemadaman listrik tanpa mengubah cara penyimpanan dokumen.",
-        "score": 1,
-        "rationale": "Tidak reflektif dan tidak mengambil tindakan pencegahan berbasis teknologi."
+        "text": "Mengizinkannya menonton di ruang kendali asalkan ia berjanji tidak merekam layarnya",
+        "score": 2,
+        "rationale": "Akses diberikan kepada orang yang tidak berwenang."
       },
       {
         "key": "C",
-        "text": "Membiasakan diri menekan tombol simpan setiap beberapa menit agar lebih aman.",
+        "text": "Menonton rekaman itu sendiri, lalu memberi tahu rekan Anda siapa orang yang menggores motornya",
         "score": 3,
-        "rationale": "Kebiasaan baik secara personal tetapi belum memanfaatkan penuh fitur backup otomatis tim."
+        "rationale": "Membantu, tetapi membuka data tanpa izin."
       },
       {
         "key": "D",
-        "text": "Memastikan fitur sinkronisasi awan resmi (auto-save) dan jadwal pencadangan berkala aktif pada seluruh perangkat tim serta mengusulkan pengadaan UPS untuk komputer kerja vital.",
+        "text": "Mengamankan rekamannya, lalu mengarahkannya meminta akses resmi ke bagian keamanan",
         "score": 5,
-        "rationale": "Mengubah pengalaman insiden menjadi perbaikan sistemik keberlangsungan kerja berbasis TIK."
+        "rationale": "Bukti tidak hilang dan privasi orang lain terjaga."
       },
       {
         "key": "E",
-        "text": "Menyimpan salinan dokumen ke flashdisk pribadi setiap sore sebagai cadangan tambahan.",
-        "score": 2,
-        "rationale": "Kurang aman bagi data dinas dan tidak seefisien cloud resmi instansi."
+        "text": "Memberikan salinannya karena ia korban dan berhak mengetahui pelakunya secara langsung",
+        "score": 1,
+        "rationale": "Berisiko menjadi penghakiman di media sosial."
       }
     ],
-    "explanation": "Kesinambungan kerja (business continuity) berbasis TIK memerlukan otomatisasi pencadangan (cloud auto-save) dan mitigasi risiko perangkat.",
-    "quickTip": "Aktifkan auto-save cloud resmi dan dorong standar backup berkala di seluruh tim.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Rekaman kamera memuat wajah banyak orang. Selamatkan buktinya lebih dahulu, lalu biarkan pihak berwenang yang membukanya.",
+    "quickTip": "Amankan bukti, buka lewat jalur resmi.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -1546,7 +1546,7 @@
       },
       {
         "key": "B",
-        "text": "Tidak mengunduh atau memasang file tersebut, memblokir pengirim, mengonfirmasi jadwal rapat lewat kanal resmi, dan membagikan peringatan modus penipuan file .apk ke grup pegawai.",
+        "text": "Tidak memasangnya, memblokir pengirim, mengecek ke kanal resmi, dan memperingatkan rekan.",
         "score": 5,
         "rationale": "Melindungi perangkat dari malware pencuri data sekaligus meningkatkan kewaspadaan siber seluruh rekan kerja."
       },
@@ -1597,7 +1597,7 @@
       },
       {
         "key": "C",
-        "text": "Mengaudit seluruh halaman informasi layanan bersama tim substansi, memperbarui konten sesuai regulasi terbaru, dan menetapkan jadwal review berkala agar situs selalu mutakhir.",
+        "text": "Mengaudit semua halaman layanan bersama tim substansi dan menetapkan jadwal tinjauan rutin.",
         "score": 5,
         "rationale": "Menyelesaikan masalah secara menyeluruh dan membangun tata kelola pemutakhiran informasi digital berkelanjutan."
       },
@@ -1630,7 +1630,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menyusun basis pengetahuan jawaban yang akurat sesuai SOP, memastikan bahasa ramah dan mudah dipahami, serta menyediakan tombol eskalasi ke petugas manusia untuk kasus kompleks.",
+        "text": "Menyusun jawaban akurat sesuai SOP dan menyediakan tombol ke petugas untuk kasus rumit.",
         "score": 5,
         "rationale": "Memadukan efisiensi otomatisasi dengan keakuratan informasi dan sentuhan pelayanan manusiawi."
       },
@@ -1669,44 +1669,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Teknologi Informasi & Komunikasi",
-    "difficulty": "MEDIUM",
-    "stem": "Anda diminta menganalisis data survei ribuan responden yang masih tersebar dalam format teks bebas tidak seragam (misalnya penulisan nama kecamatan disingkat berbeda-beda). Cara paling efektif untuk mengolahnya adalah...",
+    "difficulty": "HOTS",
+    "stem": "Demi keterbukaan, Anda diminta menerbitkan daftar penerima bantuan di situs kantor besok. Berkasnya memuat nama lengkap, alamat, NIK, dan riwayat penyakit. Wartawan sudah menunggu. Tindakan Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Membagi data kepada beberapa rekan kerja untuk dirapikan secara manual baris demi baris.",
-        "score": 3,
-        "rationale": "Memakan waktu banyak dan rentan kesalahan manusia dibanding teknik data cleaning."
+        "text": "Menerbitkan jumlah, wilayah, dan kriteria penerima, serta membuka saluran aduan",
+        "score": 5,
+        "rationale": "Publik dapat mengawasi tanpa membuka data pribadi."
       },
       {
         "key": "B",
-        "text": "Memanfaatkan fitur pencarian, penggantian massal, dan rumus pembersihan teks di spreadsheet untuk menyeragamkan data.",
-        "score": 4,
-        "rationale": "Efisien menyelesaikan tugas saat ini, meski belum menyentuh perbaikan sumber formulir ke depan."
+        "text": "Menerbitkan berkas itu apa adanya karena keterbukaan informasi adalah hak semua warga",
+        "score": 1,
+        "rationale": "Membuka data pribadi dan kesehatan warga."
       },
       {
         "key": "C",
-        "text": "Membuat perkiraan ringkasan secara garis besar saja tanpa membersihkan data mentah.",
-        "score": 1,
-        "rationale": "Menghasilkan analisis yang tidak akurat dan tidak dapat dipertanggungjawabkan."
+        "text": "Menerbitkan nama dan kecamatan saja setelah menghapus NIK, alamat, dan riwayat penyakitnya",
+        "score": 4,
+        "rationale": "Data paling peka hilang, tetapi penerima masih dapat dikenali."
       },
       {
         "key": "D",
-        "text": "Hanya mengolah data yang penulisannya sudah rapi dan mengabaikan baris yang disingkat tidak jelas.",
-        "score": 2,
-        "rationale": "Mengurangi validitas dan keterwakilan hasil survei."
+        "text": "Menunda penerbitan sampai ada aturan tertulis tentang data apa saja yang boleh dibuka",
+        "score": 3,
+        "rationale": "Aman, tetapi kebutuhan informasi publik terhenti."
       },
       {
         "key": "E",
-        "text": "Menggunakan fitur pembersihan dan standardisasi data pada perangkat lunak pengolah data, lalu memperbaiki desain formulir survei berikutnya memakai menu pilihan baku (dropdown).",
-        "score": 5,
-        "rationale": "Menyelesaikan masalah saat ini dengan efisien sekaligus mencegah ketidakkonsistenan data di masa depan."
+        "text": "Memberikan berkas lengkap hanya kepada wartawan dengan syarat tidak memuat semuanya",
+        "score": 2,
+        "rationale": "Data pribadi tetap berpindah ke pihak lain."
       }
     ],
-    "explanation": "Kompetensi pengolahan data modern mencakup teknik data cleaning yang efisien serta perbaikan validasi input di hulu.",
-    "quickTip": "Gunakan teknik pembersihan data terotomatisasi dan perbaiki validasi input di formulir berikutnya.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Keterbukaan bertujuan mengawasi penyaluran, bukan membuka kehidupan pribadi penerima. Data ringkas ditambah saluran aduan memenuhi keduanya.",
+    "quickTip": "Buka informasinya, lindungi orangnya.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -1732,7 +1732,7 @@
       },
       {
         "key": "C",
-        "text": "Mengingatkannya secara baik mengenai risiko penyimpanan dokumen rahasia di server pihak ketiga, lalu menunjukkan cara menggunakan perangkat lunak pengolah PDF luring (offline) resmi dari instansi.",
+        "text": "Mengingatkan risikonya dengan baik, lalu menunjukkan aplikasi PDF luring resmi instansi yang lebih aman.",
         "score": 5,
         "rationale": "Melindungi kerahasiaan dokumen pengadaan sekaligus memberikan solusi teknis yang aman dan praktis."
       },
@@ -1771,7 +1771,7 @@
       },
       {
         "key": "B",
-        "text": "Menyiapkan templat notula daring terstruktur dengan hak akses yang jelas, memandu singkat cara memberi komentar/revisi sebelum rapat, dan merangkum kesepakatan secara real-time.",
+        "text": "Menyiapkan templat notula dengan hak akses jelas dan memandu cara memberi komentar sebelum rapat.",
         "score": 5,
         "rationale": "Memfasilitasi kolaborasi digital yang tertib, aman, dan produktif bagi seluruh peserta."
       },
@@ -1816,7 +1816,7 @@
       },
       {
         "key": "B",
-        "text": "Melarang keras pembayaran tebusan, segera memutus seluruh komputer terdampak dari jaringan lokal/internet untuk mengisolasi penyebaran, melapor darurat ke CSIRT/unit TI untuk pemulihan dari backup bersih, serta mengaktifkan prosedur layanan kontingensi manual bagi warga.",
+        "text": "Menolak membayar tebusan, memutus jaringan, melapor ke CSIRT, memulihkan dari cadangan, dan membuka layanan manual.",
         "score": 5,
         "rationale": "Menerapkan protokol tanggap insiden ransomware yang tepat secara teknis, legal, dan operasional layanan publik."
       },
@@ -1879,7 +1879,7 @@
       },
       {
         "key": "E",
-        "text": "Menyampaikan dengan tegas namun santun kewajiban hukum UU Pelindungan Data Pribadi (notifikasi maksimal 3x24 jam), segera mengoordinasikan penutupan celah API dan investigasi forensik dengan unit TI/CSIRT, serta menyiapkan laporan resmi kepada pimpinan puncak dan notifikasi transparan kepada subjek data.",
+        "text": "Mengingatkan kewajiban pemberitahuan UU PDP, menutup celah bersama CSIRT, dan menyiapkan laporan serta pemberitahuan ke warga.",
         "score": 5,
         "rationale": "Menjunjung tinggi kepatuhan UU PDP, kecepatan remediasi teknis, dan akuntabilitas publik."
       }
@@ -1924,7 +1924,7 @@
       },
       {
         "key": "E",
-        "text": "Merekomendasikan penghentian pembuatan aplikasi baru yang terpisah, mengintegrasikan kebutuhan fitur ketiga bidang sebagai modul dalam portal SPBE terpadu dengan berbagi pakai data (API), serta menyajikan analisis efisiensi anggaran dan kemudahan warga.",
+        "text": "Mengusulkan ketiga kebutuhan dijadikan modul di portal terpadu, disertai hitungan penghematannya.",
         "score": 5,
         "rationale": "Sejalan penuh dengan kebijakan moratorium aplikasi baru SPBE, efisiensi APBN/APBD, dan pengalaman pengguna tunggal."
       }
@@ -1957,7 +1957,7 @@
       },
       {
         "key": "C",
-        "text": "Melakukan verifikasi manusia (human-in-the-loop) pada sampel data wilayah terpencil, mengoreksi bias analisis secara manual dalam naskah kebijakan, serta memberi umpan balik ke tim teknis untuk memperkaya kamus lokal dan pembobotan model.",
+        "text": "Memeriksa sampel wilayah terpencil secara manual, mengoreksi biasnya, dan memberi masukan ke tim teknis.",
         "score": 5,
         "rationale": "Menerapkan tata kelola AI yang bertanggung jawab, mencegah bias kebijakan, dan memperbaiki akurasi sistem secara berkelanjutan."
       },
@@ -2014,7 +2014,7 @@
       },
       {
         "key": "E",
-        "text": "Memetakan struktur data yang ada melalui reverse-engineering terbatas secara aman di lingkungan uji, merancang lapisan penghubung (middleware/API adapter) bertahap untuk data prioritas, dan menyusun dokumentasi baku baru bersama tim TI daerah.",
+        "text": "Memetakan struktur data di lingkungan uji, merancang penghubung bertahap, dan menyusun dokumentasi baru bersama tim TI.",
         "score": 5,
         "rationale": "Solutif, terukur terhadap tenggat waktu, aman secara teknis, dan menyelesaikan utang dokumentasi jangka panjang."
       }
@@ -2041,7 +2041,7 @@
       },
       {
         "key": "B",
-        "text": "Menyajikan data kesenjangan digital tersebut secara objektif dan mengusulkan strategi transformasi hibrida: layanan utama berbasis aplikasi dilengkapi pojok bantu digital (assisted digital) di kelurahan/loket serta pendampingan bertahap.",
+        "text": "Menyajikan data kesenjangannya dan mengusulkan aplikasi yang dilengkapi pojok bantu digital di kelurahan.",
         "score": 5,
         "rationale": "Menyeimbangkan visi transformasi digital dengan prinsip keadilan akses layanan publik (no one left behind)."
       },
@@ -2098,7 +2098,7 @@
       },
       {
         "key": "D",
-        "text": "Mengevaluasi akar keluhan terhadap sistem resmi, mengedukasi risiko kebocoran data shadow IT tanpa menghakimi, memigrasikan dokumen dinas kembali ke platform resmi, dan berkoordinasi dengan unit TI untuk meningkatkan performa sistem instansi.",
+        "text": "Mencari akar keluhannya, menjelaskan risikonya, memindahkan dokumen kembali, dan mendorong perbaikan sistem.",
         "score": 5,
         "rationale": "Mengatasi risiko keamanan shadow IT sekaligus memperbaiki kualitas layanan TI internal agar pegawai nyaman patuh."
       },
@@ -2149,7 +2149,7 @@
       },
       {
         "key": "E",
-        "text": "Memastikan seluruh data laporan tim sudah final dan tervalidasi secara luring, memantau pengumuman resmi kanal pusat, mendokumentasikan bukti kendala akses (tangkapan layar berstempel waktu), menghubungi narahubung teknis pusat, dan menjadwalkan unggah di jam rendah trafik atau sesuai perpanjangan resmi.",
+        "text": "Merampungkan data secara luring, menyimpan bukti kendala, dan mengunggah di jam sepi atau sesuai perpanjangan.",
         "score": 5,
         "rationale": "Tenang, terukur, menyiapkan bukti akuntabilitas, dan tetap siap mengeksekusi segera saat sistem pulih."
       }
@@ -2176,7 +2176,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak tegas permintaan manipulasi audit log karena melanggar integritas sistem dan hukum, menjelaskan bahwa jejak audit tidak boleh diubah, serta menyarankannya mengajukan berita acara kendala teknis resmi kepada panitia pengadaan sesuai prosedur.",
+        "text": "Menolak mengubah jejak audit dan menyarankannya mengajukan berita acara kendala ke panitia pengadaan.",
         "score": 5,
         "rationale": "Menjaga integritas data dan keutuhan audit trail secara mutlak sambil mengarahkan pada mekanisme administratif yang sah."
       },
@@ -2221,7 +2221,7 @@
       },
       {
         "key": "B",
-        "text": "Menyelenggarakan diskusi terbuka untuk menjelaskan bahwa pelacakan transparan justru melindungi pegawai dari prasangka pungli dan memperjelas beban kerja, lalu bersama-sama memetakan hambatan alur kerja (bottleneck) agar SLA realistis dan tercapai.",
+        "text": "Berdiskusi terbuka bahwa pelacakan melindungi pegawai, lalu bersama memetakan hambatan alur kerja.",
         "score": 5,
         "rationale": "Mengelola resistensi perubahan digital secara konstruktif sekaligus memperbaiki proses bisnis di balik aplikasi."
       },
@@ -2284,7 +2284,7 @@
       },
       {
         "key": "E",
-        "text": "Segera melaporkan temuan risiko teknis kepada pimpinan dengan opsi solusi konkret: menonaktifkan sementara fitur unggah bermasalah atau menunda peluncuran singkat hingga tambalan keamanan lolos uji ulang, demi melindungi sistem dan data warga.",
+        "text": "Melaporkan risikonya ke pimpinan dengan opsi mematikan fitur unggah atau menunda peluncuran singkat sampai aman.",
         "score": 5,
         "rationale": "Mengutamakan prinsip security-by-design dan transparansi manajemen risiko di atas tenggat seremonial."
       }
@@ -2329,7 +2329,7 @@
       },
       {
         "key": "E",
-        "text": "Segera memverifikasi dan menerbitkan klarifikasi resmi lintas kanal dengan bukti autentik, melaporkan konten dan tautan phishing ke platform media sosial serta Komdigi/BSSN untuk pemblokiran cepat, dan mengedukasi ciri tautan resmi instansi.",
+        "text": "Menerbitkan klarifikasi dengan bukti, melaporkan tautan palsu, dan mengedukasi ciri tautan resmi yang benar.",
         "score": 5,
         "rationale": "Respons krisis informasi digital yang komprehensif: klarifikasi, takedown teknis, dan literasi publik."
       }
@@ -2368,7 +2368,7 @@
       },
       {
         "key": "D",
-        "text": "Menyederhanakan alur proses bisnis terlebih dahulu, menanamkan fitur validasi format otomatis dan templat baku di sisi pengusul sebelum dokumen bisa dikirim, lalu melakukan uji coba terbatas sebelum implementasi penuh.",
+        "text": "Menyederhanakan alur, memasang validasi otomatis di sisi pengusul, dan menguji coba terbatas.",
         "score": 5,
         "rationale": "Menerapkan prinsip bahwa otomatisasi harus didahului penyederhanaan proses bisnis dan validasi di hulu."
       },
@@ -2419,7 +2419,7 @@
       },
       {
         "key": "E",
-        "text": "Segera berkoordinasi dengan unit TI dan kepegawaian untuk mencabut hak akses pegawai tersebut, mengaudit aktivitas akses terakhirnya, serta mengusulkan integrasi SOP mutasi/pensiun dengan pencabutan akun otomatis (offboarding).",
+        "text": "Meminta aksesnya dicabut, mengaudit aktivitas terakhirnya, dan mengusulkan pencabutan otomatis saat mutasi atau pensiun.",
         "score": 5,
         "rationale": "Menutup celah keamanan segera sekaligus membangun perbaikan sistemik manajemen identitas dan akses (IAM)."
       }
@@ -2458,7 +2458,7 @@
       },
       {
         "key": "D",
-        "text": "Merekomendasikan penolakan klausul pemanfaatan data warga untuk tujuan komersial karena bertentangan dengan prinsip tujuan pengumpulan data (UU PDP) dan risiko re-identifikasi, serta menyarankan skema kerja sama murni berbasis layanan publik tanpa barter data warga.",
+        "text": "Merekomendasikan klausul itu ditolak karena melanggar UU PDP, dan mengusulkan kerja sama tanpa barter data.",
         "score": 5,
         "rationale": "Melindungi kedaulatan dan hak privasi warga negara dari komersialisasi data yang menyimpang."
       },
@@ -2485,7 +2485,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Melakukan rekonsiliasi data dari sumber primer bersama tim pengelola data dan unit TI untuk melacak perbedaan definisi indikator, waktu potong data (cut-off), atau galat sinkronisasi, lalu menyusun catatan penjelas dan perbaikan sinkronisasi sebelum rapat.",
+        "text": "Menelusuri perbedaan definisi, waktu potong, atau galat sinkronisasi dari sumber primer sebelum rapat.",
         "score": 5,
         "rationale": "Menyelesaikan akar ketidaksinkronan data secara ilmiah, transparan, dan akurat bagi pengambilan keputusan pimpinan."
       },
@@ -2536,7 +2536,7 @@
       },
       {
         "key": "B",
-        "text": "Menyusun panduan kerja hibrida terpadu yang mengatur etika jam komunikasi digital, standar keamanan perangkat (BYOD/VPN/MFA), alur kolaborasi asinkron yang jelas, serta pemantauan berbasis capaian output.",
+        "text": "Menyusun panduan kerja hibrida: jam komunikasi, keamanan perangkat, alur kolaborasi, dan ukuran hasil kerja.",
         "score": 5,
         "rationale": "Menyelaraskan efektivitas TIK, keamanan siber, dan kesejahteraan kerja (digital well-being) secara komprehensif."
       },
@@ -2575,7 +2575,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menerapkan strategi backup 3-2-1 dengan segera memindahkan salinan cadangan terenkripsi ke Pusat Data Nasional/cloud pemerintah yang terpisah secara geografis, memindahkan rak server ke lantai lebih aman, serta menyusun rencana pemulihan bencana (DRP) yang diuji berkala.",
+        "text": "Memindahkan salinan terenkripsi ke pusat data yang terpisah lokasi dan menguji rencana pemulihan berkala.",
         "score": 5,
         "rationale": "Memitigasi risiko bencana secara realistis, hemat anggaran dengan memanfaatkan infrastruktur pemerintah, dan memenuhi standar DRP."
       },
@@ -2626,7 +2626,7 @@
       },
       {
         "key": "B",
-        "text": "Melakukan pemetaan kompetensi awal (assessment), membagi pelatihan ke dalam jalur berjenjang sesuai kebutuhan tugas nyata (dasar, menengah, lanjut), serta membentuk jejaring pendamping sebaya (digital champions) di tiap unit.",
+        "text": "Memetakan kemampuan awal, membagi pelatihan per jenjang, dan menunjuk pendamping di tiap unit.",
         "score": 5,
         "rationale": "Personalisasi pembelajaran berbasis kebutuhan nyata dan menciptakan keberlanjutan melalui komunitas belajar internal."
       },
@@ -2677,7 +2677,7 @@
       },
       {
         "key": "C",
-        "text": "Tetap tenang dan transparan menjelaskan gangguan koneksi server uji, langsung beralih ke rekaman video alur aplikasi atau lingkungan cadangan lokal yang telah disiapkan sebelumnya agar substansi paparan tetap utuh, serta menawarkan sesi uji coba langsung setelah koneksi pulih.",
+        "text": "Menjelaskan gangguannya dengan tenang, beralih ke rekaman demo, dan menawarkan uji langsung setelah jaringan pulih.",
         "score": 5,
         "rationale": "Menunjukkan kesiapan manajemen risiko presentasi TIK, ketenangan di bawah tekanan, dan fokus pada substansi."
       },
@@ -2716,7 +2716,7 @@
       },
       {
         "key": "B",
-        "text": "Segera mengerjakan laporan hingga tuntas, memeriksa ulang akurasinya secara teliti, dan menyerahkannya sebelum tenggat waktu.",
+        "text": "Mengerjakannya sampai tuntas, memeriksa ulang, lalu menyerahkannya lebih awal.",
         "score": 5,
         "rationale": "Menunjukkan inisiatif, ketuntasan kerja, ketelitian, dan kedisiplinan terhadap tenggat waktu."
       },
@@ -2755,7 +2755,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menolak pemberian tersebut secara halus dan sopan dengan menjelaskan bahwa pelayanan cepat memang sudah menjadi kewajiban ASN tanpa imbalan apa pun.",
+        "text": "Menolaknya dengan halus sambil menjelaskan bahwa layanan cepat memang kewajiban ASN.",
         "score": 5,
         "rationale": "Menegakkan integritas anti-gratifikasi secara tegas namun tetap menjaga kesantunan pelayanan."
       },
@@ -2806,7 +2806,7 @@
       },
       {
         "key": "B",
-        "text": "Menanggapi dengan ramah namun menyampaikan secara sopan bahwa saya sedang mengejar target pekerjaan penting dan mengajak melanjutkan obrolan saat jam istirahat.",
+        "text": "Menjelaskan dengan ramah bahwa ada target mendesak dan mengajaknya lanjut saat istirahat siang nanti.",
         "score": 5,
         "rationale": "Menjaga fokus kerja dan produktivitas tanpa merusak hubungan baik dengan rekan kerja."
       },
@@ -2863,7 +2863,7 @@
       },
       {
         "key": "D",
-        "text": "Segera mengakui kesalahan kepada atasan, mengirimkan surat ralat resmi beserta permohonan maaf kepada seluruh penerima, dan menerapkan daftar periksa agar tidak terulang.",
+        "text": "Mengakui kesalahan ke atasan, mengirim ralat dan permohonan maaf, lalu memakai daftar periksa.",
         "score": 5,
         "rationale": "Bertanggung jawab penuh, cepat melakukan koreksi, dan melakukan perbaikan sistem kerja pribadi."
       },
@@ -2896,7 +2896,7 @@
       },
       {
         "key": "B",
-        "text": "Menyusun skala prioritas berdasarkan urgensi dan dampak: menyelesaikan surat mendesak siang ini lebih dulu, melanjutkan laporan mingguan, lalu menjadwalkan perapian arsip.",
+        "text": "Mendahulukan surat mendesak siang ini, lalu laporan mingguan, dan menjadwalkan perapian arsip.",
         "score": 5,
         "rationale": "Menerapkan manajemen prioritas yang tepat agar seluruh target terpenuhi sesuai tenggat."
       },
@@ -2941,7 +2941,7 @@
       },
       {
         "key": "B",
-        "text": "Memisahkan urusan pribadi dari tugas kedinasan, tetap bersikap ramah dan fokus melayani masyarakat sesuai standar, serta menyelesaikan urusan pribadi di luar jam kerja.",
+        "text": "Memisahkan urusan pribadi, tetap ramah melayani, dan menyelesaikannya di luar jam kerja.",
         "score": 5,
         "rationale": "Menunjukkan kematangan emosi dan profesionalisme tinggi dalam menjaga kualitas layanan publik."
       },
@@ -3004,7 +3004,7 @@
       },
       {
         "key": "E",
-        "text": "Menerima evaluasi dengan terbuka, menanyakan aspek spesifik yang perlu diperbaiki, dan menyusun rencana perbaikan cara kerja agar kinerja triwulan berikutnya meningkat.",
+        "text": "Menerimanya dengan terbuka, menanyakan aspek yang kurang, dan menyusun rencana perbaikan.",
         "score": 5,
         "rationale": "Objektif menerima umpan balik dan proaktif mengonversinya menjadi peningkatan kinerja nyata."
       }
@@ -3025,7 +3025,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Memanfaatkan sisa waktu untuk memeriksa kelengkapan dan validitas data survei yang baru dikumpulkan serta merapikan catatan lapangan agar siap diolah besok.",
+        "text": "Memeriksa kelengkapan data survei dan merapikan catatan agar siap diolah besok bersama tim.",
         "score": 5,
         "rationale": "Memanfaatkan jam kerja secara produktif untuk memastikan kualitas hasil kerja."
       },
@@ -3070,7 +3070,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera melaporkan adanya potensi konflik kepentingan tersebut secara tertulis kepada ketua panitia dan mengajukan pengunduran diri dari penilaian pelamar tersebut atau dari kepanitiaan.",
+        "text": "Melaporkan konflik kepentingan itu secara tertulis dan mengajukan mundur dari penilaiannya.",
         "score": 5,
         "rationale": "Menjaga objektivitas, transparansi, dan integritas proses seleksi secara tuntas."
       },
@@ -3262,7 +3262,7 @@
       },
       {
         "key": "C",
-        "text": "Segera memetakan rincian progres dan hambatan data, menyampaikannya secara objektif kepada atasan beserta usulan skala prioritas atau percepatan koordinasi lintas unit agar kedua target tetap terjaga mutunya.",
+        "text": "Memetakan progres dan hambatan, lalu mengajukan skala prioritas ke atasan agar kedua target terjaga.",
         "score": 5,
         "rationale": "Mengedepankan komunikasi risiko dini (early warning) disertai opsi solusi yang terukur."
       },
@@ -3301,7 +3301,7 @@
       },
       {
         "key": "B",
-        "text": "Mengajaknya berdiskusi empat mata secara empatik dan objektif berbasis fakta berkas, lalu menawarkan penyusunan daftar periksa (checklist) bersama agar kualitas verifikasi tim membaik.",
+        "text": "Mengajaknya bicara empat mata berdasarkan fakta berkas dan menawarkan daftar periksa bersama.",
         "score": 5,
         "rationale": "Menjaga standar kualitas kerja secara profesional tanpa mempermalukan rekan dan tetap solutif."
       },
@@ -3340,7 +3340,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menolak ajakan tersebut secara tegas dan sopan dengan menjelaskan bahwa seluruh komunikasi selama masa pengadaan harus dilakukan secara resmi dan transparan demi menjaga objektivitas.",
+        "text": "Menolak dengan sopan karena komunikasi selama pengadaan harus resmi dan terbuka.",
         "score": 5,
         "rationale": "Mencegah potensi konflik kepentingan, suap terselubung, dan menjaga integritas pengadaan publik."
       },
@@ -3397,7 +3397,7 @@
       },
       {
         "key": "C",
-        "text": "Menyusun rekomendasi kajian secara objektif berdasarkan data survei dan analisis beban kerja, termasuk skema piket bergilir yang adil agar layanan di jam istirahat berjalan tanpa melanggar hak istirahat pegawai.",
+        "text": "Menyusun rekomendasi dari data survei, termasuk piket bergilir yang menjaga hak istirahat pegawai.",
         "score": 5,
         "rationale": "Mengutamakan objektivitas berbasis data dan kepentingan publik sambil tetap memikirkan keadilan operasional tim."
       },
@@ -3436,7 +3436,7 @@
       },
       {
         "key": "B",
-        "text": "Memprioritaskan penyelesaian ringkasan data utama yang dibutuhkan pimpinan hari itu juga, menyerahkan serah terima berkas lengkap ke rekan pengganti selama cuti, dan memastikan koordinasi jelas sebelum berangkat cuti.",
+        "text": "Menyelesaikan ringkasan hari itu juga dan menyerahkan berkas lengkap ke rekan pengganti sebelum cuti.",
         "score": 5,
         "rationale": "Menjaga tanggung jawab kedinasan secara sigap tanpa harus mengorbankan hak cuti yang telah disetujui secara tidak perlu."
       },
@@ -3493,7 +3493,7 @@
       },
       {
         "key": "D",
-        "text": "Menerima keputusan forum dengan lapang dada, mendukung penuh pelaksanaan program yang disepakati, dan menyimpan bahan ide saya untuk disempurnakan atau diajukan kembali saat sumber daya memungkinkan.",
+        "text": "Menerima keputusan, mendukung program terpilih, dan menyimpan ide saya untuk disempurnakan.",
         "score": 5,
         "rationale": "Menunjukkan kedewasaan profesional, objektivitas terhadap keputusan kolektif, dan komitmen kerja tim."
       },
@@ -3538,7 +3538,7 @@
       },
       {
         "key": "D",
-        "text": "Menolak meloloskan berkas yang tidak memenuhi syarat, menjelaskan ketentuan standar biaya secara jelas dan objektif, serta meminta mitra melengkapi bukti sah dan mengembalikan selisih biaya sesuai aturan.",
+        "text": "Menolak meloloskannya, menjelaskan standar biaya, dan meminta bukti sah atau pengembalian selisih sesuai aturan.",
         "score": 5,
         "rationale": "Menegakkan akuntabilitas dan kepatuhan regulasi keuangan secara tegas, objektif, dan edukatif."
       },
@@ -3589,7 +3589,7 @@
       },
       {
         "key": "E",
-        "text": "Menerima amanah tersebut dengan sigap, segera mempelajari draf paparan, mengonfirmasi poin-poin krusial kepada tim penyusun materi, dan menyampaikan paparan secara tenang serta jujur jika ada detail teknis yang perlu ditindaklanjuti tertulis.",
+        "text": "Menerimanya, mempelajari draf, mengonfirmasi poin penting ke tim, dan jujur bila ada detail yang menyusul secara tertulis.",
         "score": 5,
         "rationale": "Menunjukkan kesiapan mengambil tanggung jawab, persiapan cepat yang akurat, dan kejujuran intelektual."
       }
@@ -3622,7 +3622,7 @@
       },
       {
         "key": "C",
-        "text": "Menegurnya secara pribadi dengan sopan dan mengingatkan bahwa fasilitas kantor hanya diperuntukkan bagi tugas kedinasan demi menjaga integritas dan efisiensi anggaran.",
+        "text": "Menegurnya secara pribadi bahwa fasilitas kantor hanya untuk tugas kedinasan.",
         "score": 5,
         "rationale": "Menegakkan etika penggunaan aset negara secara santun, tegas, dan berintegritas."
       },
@@ -3667,7 +3667,7 @@
       },
       {
         "key": "C",
-        "text": "Menolak tawaran tersebut secara tegas karena menimbulkan konflik kepentingan nyata dengan tugas pengawasan instansi dan melanggar kode etik serta disiplin ASN.",
+        "text": "Menolaknya karena berbenturan dengan tugas pengawasan dan melanggar kode etik ASN.",
         "score": 5,
         "rationale": "Menjaga independensi, integritas jabatan, dan kepatuhan regulasi ASN secara mutlak."
       },
@@ -3724,7 +3724,7 @@
       },
       {
         "key": "E",
-        "text": "Menganalisis penyebab keterlambatan pada tiap tahapan alur kerja, menyusun usulan penyederhanaan SOP yang realistis, dan mengajukannya dalam rapat evaluasi unit untuk percepatan capaian IKU.",
+        "text": "Mencari penyebab lambat di tiap tahap dan mengajukan penyederhanaan SOP di rapat evaluasi.",
         "score": 5,
         "rationale": "Berorientasi pada hasil, analitis terhadap akar masalah, dan proaktif memperbaiki proses bisnis."
       }
@@ -3757,7 +3757,7 @@
       },
       {
         "key": "C",
-        "text": "Menolak secara sopan permintaan tersebut karena dokumen masih bersifat draf internal rahasia, dan menjelaskan bahwa kebijakan akan dibagikan melalui saluran resmi setelah disahkan pimpinan.",
+        "text": "Menolak dengan sopan karena masih draf rahasia, dan menjelaskan bahwa dokumen akan dirilis setelah disahkan.",
         "score": 5,
         "rationale": "Menjaga kerahasiaan informasi jabatan dan ketertiban prosedur komunikasi antarinstansi."
       },
@@ -3790,7 +3790,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengonfirmasi kejanggalan angka tersebut kepada penyedia data secara objektif dan kolaboratif, melakukan verifikasi sumber data bersama, dan memastikan hanya data tervalidasi yang masuk ke laporan final.",
+        "text": "Mengonfirmasi angkanya ke penyedia data dan memverifikasi sumbernya bersama sebelum dipakai.",
         "score": 5,
         "rationale": "Menjaga kualitas dan integritas output kerja tanpa menyalahkan rekan lintas bidang."
       },
@@ -3859,7 +3859,7 @@
       },
       {
         "key": "E",
-        "text": "Mencatat poin-poin instruksi, mengonfirmasi ulang pemahaman saya terkait ruang lingkup, standar hasil, dan tenggat waktu kepada atasan, lalu mengirimkan ringkasan singkat tertulis sebagai acuan bersama.",
+        "text": "Mencatat, mengonfirmasi ruang lingkup dan tenggat, lalu mengirim ringkasannya ke atasan sebagai acuan.",
         "score": 5,
         "rationale": "Memastikan kejelasan ekspektasi kerja sejak awal untuk mencegah kesalahan dan pengerjaan ulang."
       }
@@ -3904,7 +3904,7 @@
       },
       {
         "key": "E",
-        "text": "Menolak tegas usulan tersebut karena menyalahi peruntukan anggaran dan tergolong penyimpangan, memastikan seluruh biaya dibelanjakan transparan sesuai RAB dan standar mutu peserta, serta mengembalikan sisa anggaran yang tidak terpakai ke kas negara.",
+        "text": "Menolaknya, membelanjakan sesuai RAB, dan mengembalikan sisa anggaran ke kas negara.",
         "score": 5,
         "rationale": "Menjaga integritas pengelolaan anggaran negara secara penuh dan mengutamakan kualitas pelayanan peserta."
       }
@@ -3943,7 +3943,7 @@
       },
       {
         "key": "D",
-        "text": "Memberikan informasi lokasi penyimpanan file di repositori resmi instansi secara singkat dan jelas agar tim tetap terbantu, sambil mengingatkan pentingnya menyimpan file di folder bersama untuk aksesibilitas tim.",
+        "text": "Memberi tahu lokasi filenya dengan ringkas sambil mengingatkan pentingnya folder bersama.",
         "score": 5,
         "rationale": "Menunjukkan tanggung jawab keberlangsungan kerja tim secara proporsional meski sedang dalam masa pemulihan."
       },
@@ -3982,7 +3982,7 @@
       },
       {
         "key": "C",
-        "text": "Mengajak atasan berdiskusi empat mata secara objektif dengan membawa daftar beban tugas dan estimasi waktu pengerjaan, lalu meminta arahan prioritas atau penyeimbangan distribusi kerja demi menjaga mutu output.",
+        "text": "Berdiskusi dengan atasan membawa daftar tugas dan estimasi waktunya, lalu meminta arahan prioritas.",
         "score": 5,
         "rationale": "Asertif, berbasis data objektif, tidak emosional, dan berorientasi pada kualitas hasil organisasi."
       },
@@ -4033,7 +4033,7 @@
       },
       {
         "key": "D",
-        "text": "Meningkatkan fokus dan efisiensi kerja secara terukur, berkoordinasi dengan atasan mengenai penambahan dukungan sementara atau lembur terencana, serta tetap menjaga ketelitian verifikasi agar standar 3 hari kerja terpenuhi tanpa mengorbankan akurasi.",
+        "text": "Bekerja lebih efisien dan meminta dukungan tambahan ke atasan agar tetap teliti dalam 3 hari.",
         "score": 5,
         "rationale": "Menjaga komitmen SLA, kualitas verifikasi, dan koordinasi kapasitas secara profesional."
       },
@@ -4078,7 +4078,7 @@
       },
       {
         "key": "D",
-        "text": "Memberikan penilaian murni berdasarkan indikator kinerja terukur (SKP), memberikan apresiasi objektif pada Staf B, serta memberikan umpan balik pembinaan terstruktur kepada Staf A agar capaiannya meningkat.",
+        "text": "Menilai sesuai indikator SKP, mengapresiasi Staf B, dan membina Staf A secara terstruktur.",
         "score": 5,
         "rationale": "Menegakkan objektivitas berbasis kinerja (meritokrasi) sekaligus menjalankan peran pembinaan atasan."
       },
@@ -4123,7 +4123,7 @@
       },
       {
         "key": "D",
-        "text": "Menolak amplop tersebut secara halus dan menjelaskan ketentuan peraturan perjalanan dinas serta larangan penerimaan ganda/gratifikasi yang tidak berdasar aturan resmi.",
+        "text": "Menolaknya dengan halus sambil menjelaskan aturan perjalanan dinas dan larangan gratifikasi.",
         "score": 5,
         "rationale": "Menjaga integritas keuangan negara dan mematuhi aturan standar biaya serta anti-gratifikasi."
       },
@@ -4156,7 +4156,7 @@
       },
       {
         "key": "B",
-        "text": "Menengahi dengan tenang dan tegas, mengarahkan kembali diskusi pada agenda rapat yang terukur, serta menawarkan ruang mediasi terpisah setelah rapat bila masih ada kendala kerja sama di antara keduanya.",
+        "text": "Menengahi dengan tenang, mengembalikan ke agenda, dan menawarkan mediasi seusai rapat.",
         "score": 5,
         "rationale": "Menjaga efektivitas rapat dan profesionalisme tim sambil tetap memberi jalan penyelesaian konflik yang sehat."
       },
@@ -4201,7 +4201,7 @@
       },
       {
         "key": "B",
-        "text": "Segera menghubungi pimpinan sebelum tenggat tiba, menjelaskan temuan regulasi baru yang berdampak pada keakuratan kajian, menunjukkan progres yang sudah selesai, dan mengusulkan pergeseran penyerahan 3 jam demi hasil yang mutakhir dan akurat.",
+        "text": "Menghubungi pimpinan sebelum tenggat, menjelaskan regulasi baru, dan mengusulkan mundur 3 jam demi akurasi.",
         "score": 5,
         "rationale": "Transparan mengelola ekspektasi, menjaga akurasi substansi kajian, dan proaktif berkomunikasi sebelum tenggat terlewati."
       },
@@ -4258,7 +4258,7 @@
       },
       {
         "key": "D",
-        "text": "Menjelaskan secara profesional dan santun bahwa seluruh temuan wajib dicatat objektif sesuai standar pemeriksaan, sambil memberikan panduan jelas langkah perbaikan agar usahanya segera memenuhi ketentuan.",
+        "text": "Menjelaskan bahwa temuan wajib dicatat, sambil memandu langkah perbaikan agar usahanya memenuhi syarat.",
         "score": 5,
         "rationale": "Mempertahankan integritas pengawasan tanpa pandang bulu sekaligus bersikap konstruktif terhadap perbaikan kepatuhan."
       },
@@ -4303,7 +4303,7 @@
       },
       {
         "key": "D",
-        "text": "Berterima kasih atas apresiasi pimpinan sekaligus secara terbuka menyebutkan kontribusi kunci staf muda tersebut dan seluruh tim sehingga prestasi diakui secara objektif dan adil.",
+        "text": "Berterima kasih, lalu menyebutkan secara terbuka peran kunci staf muda itu dan timnya.",
         "score": 5,
         "rationale": "Menunjukkan kejujuran, kerendahan hati profesional, dan penghargaan yang adil terhadap kontribusi anggota tim."
       },
@@ -4330,7 +4330,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menelaah peraturan terbaru secara cermat, menyusun usulan pembaruan SOP yang lebih ringkas dan patuh regulasi, lalu mempresentasikannya kepada atasan untuk disahkan sebelum diterapkan.",
+        "text": "Menelaah aturan baru, menyusun usulan SOP yang lebih ringkas, lalu mengajukannya ke atasan untuk disahkan.",
         "score": 5,
         "rationale": "Proaktif memperbaiki efisiensi kerja secara sistematis sambil tetap mematuhi prosedur pengesahan SOP."
       },
@@ -4393,7 +4393,7 @@
       },
       {
         "key": "D",
-        "text": "Menolak permintaan tersebut secara tegas dan sopan dengan menjelaskan kewajiban netralitas ASN berdasarkan UU ASN yang melarang keterlibatan kampanye baik di lingkungan kerja maupun ruang publik/digital.",
+        "text": "Menolak dengan sopan sambil menjelaskan kewajiban netralitas ASN, baik di kantor maupun di media sosial.",
         "score": 5,
         "rationale": "Menegakkan asas netralitas dan profesionalisme ASN secara konsisten dan edukatif."
       },
@@ -4438,7 +4438,7 @@
       },
       {
         "key": "D",
-        "text": "Menolak ajakan tersebut secara sopan, tetap mengikuti seluruh rangkaian seminar hingga selesai, dan menyusun laporan hasil seminar yang bermanfaat untuk dibagikan kepada unit kerja.",
+        "text": "Menolak dengan sopan, mengikuti seminar sampai selesai, dan membagikan laporan hasilnya kepada unit kerja.",
         "score": 5,
         "rationale": "Menjaga akuntabilitas penugasan dan penggunaan anggaran negara secara penuh."
       },
@@ -4459,44 +4459,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Profesionalisme",
-    "difficulty": "MEDIUM",
-    "stem": "Anda baru menyadari bahwa target kerja pribadi Anda pada bulan ini berpotensi meleset karena Anda sempat terlalu lama mengerjakan satu berkas yang rumit di pekan pertama. Masih tersisa dua pekan sebelum akhir bulan. Langkah terbaik Anda adalah...",
+    "difficulty": "HOTS",
+    "stem": "Bawahan terbaik Anda meminta surat rekomendasi untuk pindah ke unit lain yang sesuai dengan keahliannya. Kepergiannya akan menyulitkan tim karena belum ada pengganti. Batas pengajuannya lusa. Tindakan Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Mengevaluasi ulang sisa target, menyusun jadwal harian yang lebih ketat dengan memprioritaskan tugas berdampak besar, menghilangkan distraksi, dan melaporkan progres berkala kepada atasan agar target akhir bulan tetap tercapai.",
-        "score": 5,
-        "rationale": "Reflektif, disiplin melakukan koreksi arah (course correction), dan berkomitmen menuntaskan target."
+        "text": "Menahan surat itu sampai batas waktunya lewat dengan alasan sedang banyak pekerjaan",
+        "score": 1,
+        "rationale": "Menghalangi pegawai dengan sengaja."
       },
       {
         "key": "B",
-        "text": "Pasrah menerima keterlambatan bulan ini dan berencana menebusnya pada bulan depan saja.",
-        "score": 1,
-        "rationale": "Kurang gigih dan tidak bertanggung jawab terhadap komitmen target bulanan."
+        "text": "Menjelaskan kesulitan tim dan memintanya mempertimbangkan pengajuan pada periode berikutnya",
+        "score": 3,
+        "rationale": "Terbuka, tetapi menunda haknya demi kepentingan unit."
       },
       {
         "key": "C",
-        "text": "Meminta bantuan rekan kerja untuk mengerjakan sebagian target saya agar bulan ini tetap penuh.",
-        "score": 3,
-        "rationale": "Kurang mandiri dalam memikul konsekuensi pengaturan waktu pribadi kecuali memang disetujui atasan."
+        "text": "Menulis rekomendasi sesuai kemampuannya, lalu meminta tambahan pegawai kepada pimpinan",
+        "score": 4,
+        "rationale": "Mendukung pegawai, tetapi pengalihan tugasnya belum diatur."
       },
       {
         "key": "D",
-        "text": "Mempercepat ritme kerja harian dan menambah fokus agar ketertinggalan di pekan pertama dapat terkejar.",
-        "score": 4,
-        "rationale": "Bersemangat mengejar ketertinggalan, meski perencanaan prioritas tertulis dan update ke atasan lebih terukur."
+        "text": "Menulis rekomendasi yang jujur dan menyepakati masa alih tugas sebelum ia pindah",
+        "score": 5,
+        "rationale": "Hak pegawai berkembang dan kebutuhan tim sama-sama dijaga."
       },
       {
         "key": "E",
-        "text": "Mengurangi ketelitian pemeriksaan pada berkas-berkas berikutnya agar jumlah target bulanan tercapai.",
+        "text": "Menulis rekomendasi yang biasa saja supaya peluang kepindahannya menjadi lebih kecil",
         "score": 2,
-        "rationale": "Mengorbankan mutu kerja demi mengejar kuantitas target."
+        "rationale": "Tidak jujur kepada bawahan dan unit tujuan."
       }
     ],
-    "explanation": "Profesionalisme menuntut kemampuan evaluasi diri (self-monitoring) dan koreksi jadwal secara disiplin saat target mulai tertinggal.",
-    "quickTip": "Lakukan evaluasi jadwal, susun prioritas ketat, jaga mutu, dan kejar ketertinggalan secara terukur.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Pemimpin yang profesional tidak menahan pegawai demi kenyamanan unitnya. Dampaknya dikelola dengan masa alih tugas.",
+    "quickTip": "Dukung orangnya, kelola dampaknya.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -4510,7 +4510,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menolak menandatangani BAST 100%, menyajikan bukti dokumentasi pemeriksaan lapangan dan klausul kontrak secara objektif kepada atasan, serta memproses mekanisme kontrak sesuai aturan (pemberian kesempatan penyelesaian dengan denda keterlambatan atau pembayaran sesuai progres fisik riil).",
+        "text": "Menolak menandatangani, menunjukkan bukti lapangan dan kontrak, serta memproses denda atau pembayaran sesuai progres.",
         "score": 5,
         "rationale": "Menegakkan integritas hukum keuangan negara secara mutlak sambil tetap menyajikan solusi administratif sesuai peraturan pengadaan."
       },
@@ -4567,7 +4567,7 @@
       },
       {
         "key": "C",
-        "text": "Mengumpulkan dan memverifikasi bukti dokumen pendukung secara hati-hati dan rahasia, lalu melaporkannya melalui saluran resmi Whistleblowing System (WBS) atau Inspektorat/APIP agar ditangani secara independen dan terlindungi.",
+        "text": "Memverifikasi bukti dengan hati-hati dan melaporkannya lewat WBS atau Inspektorat secara rahasia.",
         "score": 5,
         "rationale": "Berani membongkar praktik korupsi melalui saluran hukum resmi berbasis bukti akurat dengan tetap menjaga keamanan dan kerahasiaan proses."
       },
@@ -4612,7 +4612,7 @@
       },
       {
         "key": "C",
-        "text": "Menerima temuan Ombudsman secara objektif sebagai bahan evaluasi, segera menelusuri dan menyelesaikan 12 berkas yang tertunda sesuai prosedur, memperbaiki titik lemah alur layanan agar tidak berulang, serta menyampaikan laporan tindak lanjut secara transparan.",
+        "text": "Menerima temuan itu, menuntaskan 12 berkas, dan memperbaiki alur agar tidak terulang lagi.",
         "score": 5,
         "rationale": "Menunjukkan akuntabilitas publik tinggi, keterbukaan terhadap pengawasan eksternal, dan fokus pada perbaikan sistemik."
       },
@@ -4669,7 +4669,7 @@
       },
       {
         "key": "E",
-        "text": "Mengadakan rapat koordinasi singkat berbasis data untuk menegaskan ruang lingkup prioritas yang disepakati demi ketepatan tenggat laporan Presiden, sambil mendokumentasikan 3 usulan baru tersebut sebagai agenda tindak lanjut Fase 2 yang terukur.",
+        "text": "Menggelar rapat singkat untuk mengunci prioritas laporan, dan mencatat 3 usulan itu untuk Fase 2.",
         "score": 5,
         "rationale": "Menjaga fokus ketuntasan target strategis tepat waktu tanpa menutup aspirasi perbaikan mitra lintas instansi."
       }
@@ -4696,7 +4696,7 @@
       },
       {
         "key": "B",
-        "text": "Melayaninya dengan sopan dan setara seperti pemohon lain, menjelaskan secara objektif persyaratan yang masih kurang sesuai regulasi, menolak menerbitkan izin sebelum lengkap, serta mencatat kronologi layanan sesuai SOP agar transparan.",
+        "text": "Melayaninya setara, menjelaskan syarat yang kurang, dan menolak menerbitkan izin sebelum lengkap.",
         "score": 5,
         "rationale": "Menegakkan integritas, kesetaraan layanan publik, dan kepatuhan regulasi di bawah tekanan relasi kekuasaan."
       },
@@ -4747,7 +4747,7 @@
       },
       {
         "key": "C",
-        "text": "Menyajikan hasil evaluasi secara objektif, jujur, dan berbasis data yang tak terbantahkan dengan bahasa konstruktif (tidak menyerang personal), disertai rekomendasi desain ulang program agar lebih tepat sasaran bagi masyarakat.",
+        "text": "Menyajikan hasil apa adanya dengan bahasa yang membangun, disertai usulan rancang ulang program.",
         "score": 5,
         "rationale": "Menjunjung tinggi integritas intelektual, objektivitas kebijakan berbasis bukti, dan etika komunikasi birokrasi."
       },
@@ -4804,7 +4804,7 @@
       },
       {
         "key": "E",
-        "text": "Menolak undangan tersebut secara tegas dan tertulis karena merupakan bentuk gratifikasi terselubung dan konflik kepentingan berat di tengah proses tender, serta melaporkannya kepada pimpinan dan Unit Pengendalian Gratifikasi (UPG) sebagai catatan transparansi.",
+        "text": "Menolaknya secara tertulis karena konflik kepentingan di masa tender, dan melaporkannya ke pimpinan serta UPG.",
         "score": 5,
         "rationale": "Mendeteksi suap/gratifikasi terselubung secara tajam, menolak tegas, dan mendokumentasikan transparansi ke UPG."
       }
@@ -4825,7 +4825,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera memperbaiki tabel proyeksi tersebut dengan data yang akurat, langsung menemui pimpinan untuk melaporkan kekeliruan secara jujur sambil menyerahkan versi revisi yang sudah terverifikasi dan siap pakai, serta bertanggung jawab penuh atas kesalahan tersebut.",
+        "text": "Memperbaiki tabelnya, menemui pimpinan untuk mengakui kekeliruan, dan menyerahkan versi yang sudah diverifikasi.",
         "score": 5,
         "rationale": "Mengutamakan akurasi informasi publik dan kredibilitas pimpinan dengan sigap membawa solusi perbaikan."
       },
@@ -4894,7 +4894,7 @@
       },
       {
         "key": "E",
-        "text": "Menjadi teladan disiplin terlebih dahulu, berdialog terbuka untuk menyepakati ekspektasi target mingguan dan standar kerja yang jelas, memantau capaian secara objektif dan konsisten, serta menerapkan pembinaan bertahap dan apresiasi berbasis kinerja.",
+        "text": "Memberi teladan disiplin, menyepakati target mingguan, dan memantau capaian dengan pembinaan bertahap.",
         "score": 5,
         "rationale": "Membangun budaya profesionalisme secara berkelanjutan melalui keteladanan, kejelasan standar, pemantauan objektif, dan pembinaan."
       }
@@ -4921,7 +4921,7 @@
       },
       {
         "key": "B",
-        "text": "Segera berkoordinasi dengan atasan untuk memetakan pembagian prioritas waktu dan dukungan tim: menjalankan tugas tanggap darurat secara optimal pada jam penugasan sekaligus membagi porsi pengumpulan data Renstra bersama rekan tim agar kualitas Renstra dan penanganan darurat sama-sama terjaga.",
+        "text": "Menyepakati pembagian waktu dengan atasan dan membagi pengumpulan data Renstra bersama rekan tim.",
         "score": 5,
         "rationale": "Adaptif terhadap kondisi darurat tanpa mengabaikan tanggung jawab strategis melalui koordinasi dan delegasi terukur."
       },
@@ -4984,7 +4984,7 @@
       },
       {
         "key": "E",
-        "text": "Menghormati beliau dengan tutur kata yang sangat santun namun menolak tegas memberikan informasi rahasia soal, menjelaskan kewajiban sumpah kerahasiaan jabatan, dan mengarahkan hanya pada kisi-kisi resmi yang dipublikasikan untuk seluruh peserta.",
+        "text": "Menolak dengan sangat santun karena terikat sumpah jabatan, dan mengarahkan ke kisi-kisi resmi.",
         "score": 5,
         "rationale": "Memadukan rasa hormat personal dengan integritas profesional yang tak tergoyahkan dan kesetaraan akses informasi."
       }
@@ -5005,7 +5005,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengajak tim berhenti saling menyalahkan, mendukung penegakan disiplin objektif terhadap oknum pelanggar sesuai aturan, lalu memfokuskan energi kolektif untuk membenahi celah interaksi tatap muka (digitalisasi layanan, transparansi tarif nol rupiah, dan pengawasan melekat) demi memulihkan kepercayaan publik.",
+        "text": "Mengajak tim berhenti saling menyalahkan, mendukung sanksi bagi pelanggar, dan menutup celah tatap muka.",
         "score": 5,
         "rationale": "Respons dewasa, akuntabel pada penegakan disiplin, dan fokus pada perbaikan sistemik jangka panjang."
       },
@@ -5062,7 +5062,7 @@
       },
       {
         "key": "C",
-        "text": "Menolak tegas pembuatan kuitansi fiktif sekecil apa pun nominalnya, menelusuri ulang seluruh transaksi dan catatan belanja bersama panitia untuk mencari bukti sah, dan bila tetap tidak ditemukan bukti yang sah maka mempertanggungjawabkan serta menyetor kekurangannya sesuai prosedur akuntansi negara.",
+        "text": "Menolak kuitansi fiktif, menelusuri bukti yang sah bersama panitia, dan menyetor kekurangannya bila tidak ditemukan.",
         "score": 5,
         "rationale": "Menjunjung tinggi integritas mutlak tanpa toleransi terhadap pemalsuan dokumen keuangan negara."
       },
@@ -5119,7 +5119,7 @@
       },
       {
         "key": "E",
-        "text": "Melakukan pemetaan ulang pos belanja berdasarkan prioritas dampak langsung ke masyarakat, memangkas kegiatan seremonial/perjalanan dinas non-esensial, mengoptimalkan pemanfaatan TIK/daring, dan merealokasi sumber daya agar target layanan inti tetap tercapai optimal.",
+        "text": "Memetakan ulang belanja menurut dampaknya, memangkas acara seremonial, dan menjaga layanan inti.",
         "score": 5,
         "rationale": "Cermat mengelola keterbatasan sumber daya (value for money) dengan tetap melindungi kualitas pelayanan inti."
       }
@@ -5152,7 +5152,7 @@
       },
       {
         "key": "C",
-        "text": "Menolak tegas permintaan data internal yang belum dipublikasikan dan menolak imbalannya, menjelaskan batasan kerahasiaan informasi negara sesuai UU KIP dan kode etik ASN, serta mengarahkan lembaga tersebut mengajukan permohonan informasi publik melalui PPID resmi instansi.",
+        "text": "Menolak data dan imbalannya, lalu mengarahkan mereka mengajukan permohonan informasi lewat PPID.",
         "score": 5,
         "rationale": "Menjaga kedaulatan informasi negara, kepatuhan UU Keterbukaan Informasi Publik, dan integritas anti-suap."
       },
@@ -5209,7 +5209,7 @@
       },
       {
         "key": "E",
-        "text": "Segera menghubungi rekan tersebut untuk mengidentifikasi akar kendala secara objektif, menawarkan dukungan teknis/data sementara yang realistis, menyepakati tenggat perbaikan baru yang ketat, dan baru melakukan eskalasi formal terukur kepada pimpinannya jika komitmen perbaikan tidak dipenuhi.",
+        "text": "Menggali kendalanya, menawarkan bantuan, dan menyepakati tenggat baru sebelum mengadu ke pimpinannya.",
         "score": 5,
         "rationale": "Memadukan ketegasan tenggat proyek dengan pendekatan kolaboratif yang solutif sebelum eskalasi formal."
       }
@@ -5236,7 +5236,7 @@
       },
       {
         "key": "B",
-        "text": "Segera menghubungi penanggung jawab sub-unit tersebut secara sopan untuk mengonfirmasi keabsahan dokumen dan memproses pengesahan resmi (misalnya melalui TTE atau pejabat pelaksana harian sesuai kewenangan), serta menyiapkan catatan kronologi transparan bagi auditor jika ada dokumen yang masih dalam proses verifikasi.",
+        "text": "Mengonfirmasi ke penanggung jawab sub-unit, memproses pengesahan resmi, dan menyiapkan catatan bagi auditor.",
         "score": 5,
         "rationale": "Tuntas mengejar kelengkapan audit melalui prosedur sah tanpa memalsukan tanda tangan atau menutupi fakta."
       },
@@ -5281,7 +5281,7 @@
       },
       {
         "key": "B",
-        "text": "Menyusun jadwal belajar mandiri dan mendaftar program sertifikasi untuk peran baru secara terencana, sekaligus menyiapkan dokumen serah terima (handover guide) yang sistematis dan jadwal konsultasi terbatas agar rekan pengganti cepat mandiri di posisi lama.",
+        "text": "Menjadwalkan belajar dan sertifikasi, sekaligus menyiapkan panduan serah terima bagi pengganti.",
         "score": 5,
         "rationale": "Menyeimbangkan pengembangan profesionalisme di jabatan baru dengan tanggung jawab keberlangsungan tugas lama secara terstruktur."
       },
@@ -5315,7 +5315,7 @@
     "category": "TKP",
     "subTopic": "Profesionalisme",
     "difficulty": "HOTS",
-    "stem": "Anda diminta menjadi saksi ahli internal atau penyusun telaah teknis atas sengketa kontrak antara instansi Anda dan seorang kontraktor. Berdasarkan analisis data teknis yang objektif, sebagian keterlambatan proyek ternyata memang disebabkan oleh lambatnya proses persetujuan gambar kerja dari pihak instansi Anda sendiri. Pimpinan berharap telaah Anda menyalahkan kontraktor sepenuhnya agar instansi tidak perlu memberi perpanjangan waktu. Sikap Anda adalah...",
+    "stem": "Anda diminta menyusun telaah teknis atas sengketa antara instansi Anda dan seorang kontraktor. Data menunjukkan sebagian keterlambatan disebabkan lambatnya persetujuan gambar kerja dari instansi Anda sendiri. Pimpinan berharap telaah itu menyalahkan kontraktor sepenuhnya. Sikap Anda adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -5338,7 +5338,7 @@
       },
       {
         "key": "D",
-        "text": "Menyusun telaah teknis secara jujur, objektif, dan berbasis bukti kronologis yang mencatat porsi keterlambatan kedua belah pihak secara proporsional, serta merekomendasikan penyelesaian adil sesuai klausul kontrak agar instansi terhindar dari kekalahan hukum dan risiko audit di kemudian hari.",
+        "text": "Menyusun telaah yang jujur berdasarkan bukti, mencatat porsi kedua pihak, dan mengusulkan penyelesaian sesuai kontrak.",
         "score": 5,
         "rationale": "Menegakkan objektivitas hukum dan teknis yang justru melindungi kepentingan jangka panjang negara dari sengketa berkepanjangan."
       },
@@ -5389,7 +5389,7 @@
       },
       {
         "key": "E",
-        "text": "Menyampaikan data rekam jejak disiplin dan ketentuan peraturan kepegawaian secara sopan, objektif, dan tertulis kepada pejabat tersebut, menolak memproses rekomendasi yang melanggar syarat meritokrasi, serta menyajikan daftar kandidat lain yang memenuhi syarat regulasi.",
+        "text": "Menyampaikan rekam disiplin dan aturannya secara tertulis, menolak memprosesnya, dan mengajukan kandidat yang memenuhi syarat.",
         "score": 5,
         "rationale": "Menjaga sistem merit ASN dan kepatuhan regulasi secara tegas, santun, dan berbasis data objektif."
       }
@@ -5422,7 +5422,7 @@
       },
       {
         "key": "C",
-        "text": "Tidak meneruskan pesan tersebut, memverifikasi faktanya melalui kanal cek fakta resmi, lalu mengingatkan rekan di grup dengan bahasa santun agar tidak menyebarkan informasi provokatif yang memecah belah persatuan.",
+        "text": "Tidak meneruskannya, mengecek faktanya di kanal resmi, lalu mengingatkan grup dengan santun.",
         "score": 5,
         "rationale": "Aktif memutus rantai hoaks SARA sekaligus mengedukasi lingkungan kerja untuk menjaga persatuan."
       },
@@ -5479,7 +5479,7 @@
       },
       {
         "key": "E",
-        "text": "Mengajaknya berdiskusi secara tenang dan persuasif mengenai makna penghormatan bendera sebagai wujud kesetiaan ASN pada NKRI dan Pancasila, serta melaporkannya secara berjenjang kepada atasan untuk pembinaan jika ia tetap bersikeras.",
+        "text": "Mengajaknya berdiskusi tentang makna hormat bendera, dan melapor ke atasan bila ia tetap menolak.",
         "score": 5,
         "rationale": "Menggabungkan pendekatan dialogis kebangsaan dengan kepatuhan prosedur pembinaan ASN."
       }
@@ -5512,7 +5512,7 @@
       },
       {
         "key": "C",
-        "text": "Menolak usulan tersebut secara santun dan tegas dengan menegaskan bahwa kepanitiaan ASN harus inklusif, mencerminkan Bhinneka Tunggal Ika, dan didasarkan pada kompetensi serta semangat kolaborasi.",
+        "text": "Menolaknya dengan santun dan menegaskan bahwa kepanitiaan harus inklusif serta berbasis kompetensi.",
         "score": 5,
         "rationale": "Menjaga nilai inklusivitas, kebhinekaan, dan profesionalisme di lingkungan kerja ASN."
       },
@@ -5545,7 +5545,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Tidak ikut menyebarkan atau menyukai unggahan tersebut, melaporkannya melalui fitur pelaporan platform/kanal aduan resmi jika mengandung hasutan ekstremis, serta turut menyebarkan konten positif yang menguatkan nilai Pancasila.",
+        "text": "Tidak menyebarkannya, melaporkannya bila berisi hasutan, dan membagikan konten yang positif.",
         "score": 5,
         "rationale": "Teguh pada ideologi Pancasila, mencegah penyebaran propaganda anti-Pancasila, dan membangun narasi kebangsaan positif."
       },
@@ -5602,7 +5602,7 @@
       },
       {
         "key": "C",
-        "text": "Menolak melanjutkan keikutsertaan dengan tegas dan sopan, mengingatkan rekan tersebut akan komitmen kesetiaan ASN pada NKRI dan moderasi beragama, serta melaporkan indikasi penyebaran paham ekstremis tersebut secara berjenjang kepada atasan.",
+        "text": "Menolak melanjutkan, mengingatkan kesetiaan ASN pada NKRI, dan melapor ke atasan.",
         "score": 5,
         "rationale": "Melindungi diri dan organisasi dari paparan radikalisme melalui penolakan tegas dan pelaporan prosedural."
       },
@@ -5635,7 +5635,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menghormati pelaksanaan ibadah dan hari raya mereka, membantu memastikan penyesuaian jadwal piket/cuti berjalan adil agar mereka dapat beribadah dengan tenang, serta menjaga keharmonisan kerja lintas iman.",
+        "text": "Menghormati ibadah mereka dan membantu mengatur jadwal piket yang adil.",
         "score": 5,
         "rationale": "Mewujudkan toleransi nyata dalam solidaritas kerja tanpa mencampuradukkan keyakinan."
       },
@@ -5680,7 +5680,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengamankan selebaran tersebut sebagai bukti, tidak menyebarkannya kepada siapa pun, dan segera melaporkannya kepada bagian keamanan/atasan agar dilakukan pengawasan di lingkungan kantor.",
+        "text": "Mengamankannya sebagai bukti, tidak menyebarkannya, dan melapor ke bagian keamanan.",
         "score": 5,
         "rationale": "Mencegah penyebaran materi propaganda kekerasan sekaligus mendukung deteksi dini keamanan lingkungan."
       },
@@ -5731,7 +5731,7 @@
       },
       {
         "key": "B",
-        "text": "Pancasila adalah ideologi pemersatu dalam keberagaman Indonesia sekaligus kompas etika ASN dalam memberikan pelayanan publik yang adil, inklusif, dan bebas diskriminasi.",
+        "text": "Pancasila adalah pemersatu keberagaman sekaligus kompas ASN untuk melayani semua warga secara adil.",
         "score": 5,
         "rationale": "Mengaitkan ideologi Pancasila secara konkret dengan peran pelayanan publik ASN yang inklusif."
       },
@@ -5956,7 +5956,7 @@
       },
       {
         "key": "B",
-        "text": "Mendekatinya secara personal dengan empati untuk mendengarkan dan mengajak dialog terbuka tentang nilai inklusivitas ASN, sembari mencatat perilaku faktual yang mengarah pada intoleransi dan melaporkannya secara rahasia serta berjenjang kepada atasan/unit pembinaan agar mendapat pendampingan tepat.",
+        "text": "Mengajaknya berdialog dengan empati, mencatat perilaku faktualnya, dan melapor berjenjang secara rahasia.",
         "score": 5,
         "rationale": "Menggabungkan deteksi dini berbasis fakta, pendekatan humanis, dan pelaporan prosedural berjenjang."
       },
@@ -6007,7 +6007,7 @@
       },
       {
         "key": "C",
-        "text": "Menyembunyikan atau menghapus komentar ujaran kebencian sesuai pedoman moderasi kanal resmi, mendokumentasikan bukti akun untuk dilaporkan ke pimpinan/otoritas siber (Komdigi/Polri), serta tetap memberikan respons informatif dan sejuk pada pertanyaan warga yang sah.",
+        "text": "Menyembunyikan ujaran kebencian sesuai pedoman, menyimpan buktinya, dan tetap menjawab pertanyaan warga.",
         "score": 5,
         "rationale": "Menjaga ruang digital resmi tetap aman dari propaganda kebencian sesuai prosedur hukum tanpa mengabaikan pelayanan informasi publik."
       },
@@ -6064,7 +6064,7 @@
       },
       {
         "key": "E",
-        "text": "Menyampaikan sanggahan secara tenang, santun, dan konstitusional bahwa setiap ASN memiliki hak setara menjalankan ibadah sesuai UUD 1945 dan Pancasila, serta mengusulkan pengaturan fasilitas yang adil dan proporsional bagi seluruh pegawai.",
+        "text": "Menyanggah dengan santun bahwa semua ASN berhak beribadah, dan mengusulkan pengaturan fasilitas yang adil.",
         "score": 5,
         "rationale": "Menegakkan prinsip keadilan konstitusional dan moderasi tanpa memicu keributan emosional."
       }
@@ -6109,7 +6109,7 @@
       },
       {
         "key": "E",
-        "text": "Mengambil tangkapan layar sebagai bukti objektif, mengingatkannya secara pribadi jika memungkinkan dengan tetap menjaga keamanan, lalu melaporkan temuan tersebut secara resmi dan rahasia melalui jalur atasan langsung atau portal aduan ASN (seperti aduanasn.id / Inspektorat) sesuai prosedur SKB Penanganan Radikalisme ASN.",
+        "text": "Menyimpan bukti, mengingatkannya bila aman, dan melapor secara rahasia lewat jalur resmi.",
         "score": 5,
         "rationale": "Menjalankan kewajiban deteksi dini dan pelaporan terukur sesuai mekanisme resmi pemerintah."
       }
@@ -6154,7 +6154,7 @@
       },
       {
         "key": "E",
-        "text": "Segera berkoordinasi dengan kepala desa, tokoh agama, dan tokoh masyarakat setempat untuk memfasilitasi dialog musyawarah yang adil, menyepakati jadwal penggunaan bersama yang saling menghormati, serta meredam isu agar tidak berkembang menjadi konflik SARA.",
+        "text": "Mengajak kepala desa dan tokoh agama bermusyawarah menyepakati jadwal bersama yang adil bagi kedua pihak.",
         "score": 5,
         "rationale": "Memanfaatkan kearifan lokal dan musyawarah mufakat untuk mencegah eskalasi konflik horizontal sejak dini."
       }
@@ -6175,7 +6175,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Tetap tenang dan tidak terpancing emosi, mempersilakan warga tersebut ke ruang konsultasi agar ruang tunggu tetap kondusif, menunjukkan secara transparan dan objektif persyaratan SOP yang berlaku sama bagi semua warga, serta membantunya memahami cara melengkapi berkas.",
+        "text": "Tetap tenang, mengajaknya ke ruang konsultasi, dan menunjukkan SOP yang berlaku sama bagi semua.",
         "score": 5,
         "rationale": "Meredam provokasi SARA secara profesional, transparan, dan membuktikan keadilan pelayanan pemerintah."
       },
@@ -6232,7 +6232,7 @@
       },
       {
         "key": "C",
-        "text": "Menyajikan hasil penelusuran rekam jejak secara objektif kepada ketua panitia dan pimpinan, menolak pengundangan narasumber tersebut, serta mengusulkan alternatif narasumber berkompeten yang berwawasan kebangsaan dan mengusung moderasi beragama.",
+        "text": "Menyampaikan rekam jejaknya ke pimpinan, menolak undangan itu, dan mengusulkan narasumber lain.",
         "score": 5,
         "rationale": "Menerapkan skrining pencegahan radikalisme secara objektif sekaligus memberikan solusi narasumber yang tepat."
       },
@@ -6271,7 +6271,7 @@
       },
       {
         "key": "B",
-        "text": "Mendengarkannya tanpa menghakimi, menjelaskan secara jernih bahaya hukum dan sosial dari modus rekrutmen kelompok ekstremis yang memanfaatkan kerentanan ekonomi, mendorongnya memutus kontak dengan kelompok tersebut, serta menghubungkannya dengan solusi bantuan resmi (seperti koperasi pegawai) dan melaporkan modus rekrutmen itu ke atasan.",
+        "text": "Mendengarkannya, menjelaskan bahaya modus itu, menghubungkannya dengan koperasi pegawai, dan melapor ke atasan.",
         "score": 5,
         "rationale": "Mencegah rekrutmen radikalisme secara humanis dan solutif sekaligus melindungi keamanan organisasi."
       },
@@ -6328,7 +6328,7 @@
       },
       {
         "key": "D",
-        "text": "Menjalin kerja sama yang hangat dan setara dengan rekan tersebut, menanggapi stereotip peserta lain secara elegan dengan menekankan bahwa setiap daerah memiliki keunikan dan keunggulan, serta membangun suasana kelompok yang saling menghargai.",
+        "text": "Bekerja sama dengan hangat dan menanggapi stereotip dengan menekankan keunikan tiap daerah dalam kelompok.",
         "score": 5,
         "rationale": "Menjadi teladan persatuan Bhinneka Tunggal Ika dan secara aktif mematahkan stereotip kedaerahan."
       },
@@ -6373,7 +6373,7 @@
       },
       {
         "key": "D",
-        "text": "Mendokumentasikan temuan rekam jejak digital tersebut secara objektif, memverifikasi keaslian akunnya agar tidak salah orang, dan melaporkannya dalam rapat pleno tim seleksi sebagai bahan diskualifikasi karena bertentangan dengan syarat kesetiaan pada Pancasila dan NKRI.",
+        "text": "Memverifikasi keaslian akunnya, mencatat buktinya, dan melaporkannya dalam rapat pleno tim seleksi.",
         "score": 5,
         "rationale": "Teliti memverifikasi fakta agar adil sekaligus tegas menjaga lingkungan pemerintahan dari infiltrasi ekstremisme."
       },
@@ -6424,7 +6424,7 @@
       },
       {
         "key": "E",
-        "text": "Segera menyiapkan materi edukasi kontra-narasi berbasis fakta ilmiah dengan bahasa sederhana dan empatik, menggandeng tokoh masyarakat/tokoh agama lokal yang dipercaya warga untuk sosialisasi bersama, serta melaporkan konten hoaks tersebut ke kanal resmi penindakan hoaks.",
+        "text": "Menyiapkan penjelasan ilmiah yang sederhana bersama tokoh setempat, dan melaporkan hoaksnya.",
         "score": 5,
         "rationale": "Memadukan literasi faktual, kolaborasi tokoh lokal, dan pemutusan rantai hoaks untuk memulihkan kepercayaan publik."
       }
@@ -6445,7 +6445,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengingatkan dengan tenang dan bermartabat bahwa kritik kebijakan diperbolehkan dalam demokrasi, namun penghinaan terhadap lambang negara Garuda Pancasila melanggar hukum (UU Bendera, Bahasa, dan Lambang Negara) serta mencederai kehormatan bangsa.",
+        "text": "Menjelaskan bahwa kritik boleh, tetapi menghina lambang negara melanggar hukum.",
         "score": 5,
         "rationale": "Membedakan secara jernih antara kritik demokratis yang sah dengan penghinaan simbol negara secara edukatif."
       },
@@ -6502,7 +6502,7 @@
       },
       {
         "key": "C",
-        "text": "Menjaga kerahasiaan curhatannya, memberikan dukungan empatik tanpa menghakimi, menyarankan pendampingan komunikasi keluarga yang hangat dan literasi digital, serta merekomendasikan konsultasi dengan psikolog atau layanan pencegahan radikalisme resmi (seperti FKPT/BNPT/layanan konseling remaja).",
+        "text": "Menjaga rahasianya, mendukung tanpa menghakimi, dan menyarankan psikolog atau layanan pencegahan resmi.",
         "score": 5,
         "rationale": "Membantu pencegahan radikalisasi sejak dini secara empatik, menjaga privasi keluarga, dan mengarahkan ke bantuan profesional."
       },
@@ -6553,7 +6553,7 @@
       },
       {
         "key": "D",
-        "text": "Membuat konten kreatif bercerita (storytelling) tentang kisah nyata kolaborasi lintas suku/agama dalam keseharian dan layanan publik, disertai tips praktis cek fakta anti-hoaks yang relevan dengan bahasa generasi muda.",
+        "text": "Membuat cerita nyata tentang kerja sama lintas suku dan agama, disertai tips cek fakta yang praktis.",
         "score": 5,
         "rationale": "Kontekstual, inspiratif, dan membumikan nilai Pancasila serta literasi anti-hoaks secara menarik."
       },
@@ -6604,7 +6604,7 @@
       },
       {
         "key": "E",
-        "text": "Meluruskan suasana forum secara objektif bahwa kritik konstruktif berbasis data di forum internal adalah bagian sehat dari perbaikan kinerja pemerintahan dan berbeda sama sekali dengan paham radikalisme yang menolak Pancasila/NKRI, lalu mengarahkan diskusi kembali pada solusi kebijakan.",
+        "text": "Meluruskan bahwa kritik berbasis data itu sehat dan bukan radikalisme, lalu kembali ke solusi kebijakan.",
         "score": 5,
         "rationale": "Menunjukkan pemahaman jernih tentang batas demokrasi vs radikalisme dan mencegah pelabelan (stigma) keliru di tempat kerja."
       }
@@ -6631,7 +6631,7 @@
       },
       {
         "key": "B",
-        "text": "Segera menarik buku tersebut dari ruang tunggu agar tidak diakses masyarakat, menyimpannya sebagai barang bukti, melaporkannya kepada atasan dan tim keamanan untuk penelusuran (termasuk cek CCTV), serta memastikan kurasi rutin bahan bacaan ruang tunggu.",
+        "text": "Menariknya dari ruang tunggu, menyimpannya sebagai bukti, dan melapor ke atasan.",
         "score": 5,
         "rationale": "Mengamankan ruang publik instansi dari infiltrasi propaganda anti-negara secara tuntas dan sistemik."
       },
@@ -6676,7 +6676,7 @@
       },
       {
         "key": "B",
-        "text": "Menyusun telaah risiko berbasis bukti rekam jejak yang terverifikasi, merekomendasikan penolakan kerja sama tersebut demi menjaga netralitas dan kondusivitas kebangsaan, serta mengusulkan mitra alternatif yang kredibel dan berkomitmen pada Pancasila.",
+        "text": "Menyusun telaah risiko dari bukti terverifikasi, menyarankan penolakan, dan mengusulkan mitra lain.",
         "score": 5,
         "rationale": "Melakukan mitigasi risiko infiltrasi secara objektif berbasis bukti sambil tetap menyediakan alternatif mitra yang sehat."
       },
@@ -6721,7 +6721,7 @@
       },
       {
         "key": "B",
-        "text": "Mengirimkan pesan penyejuk yang mengajak seluruh rekan tetap tenang, tidak menggeneralisasi kesalahan oknum kepada kelompok mana pun, menyerahkan proses hukum kepada aparat berwenang, dan menjaga solidaritas serta fokus kerja sebagai ASN pemersatu bangsa.",
+        "text": "Mengajak rekan tetap tenang, tidak menyalahkan kelompok mana pun, dan menyerahkan kasusnya ke aparat.",
         "score": 5,
         "rationale": "Aktif melakukan de-eskalasi konflik, menolak generalisasi SARA, dan meneguhkan peran pemersatu ASN."
       },
@@ -6766,7 +6766,7 @@
       },
       {
         "key": "B",
-        "text": "Menghormati dan mempelajari kearifan lokal setempat dengan terbuka, berpartisipasi aktif dalam kegiatan gotong royong sosial yang tidak bertentangan dengan keyakinan pribadi, serta menjadikannya jembatan memperkuat pelayanan publik.",
+        "text": "Mempelajari kearifan setempat dan ikut kegiatan sosial yang tidak bertentangan dengan keyakinan pribadi Anda.",
         "score": 5,
         "rationale": "Menunjukkan keterbukaan budaya, penghormatan kearifan lokal, dan integrasi harmonis sebagai ASN pemersatu."
       },
@@ -6817,7 +6817,7 @@
       },
       {
         "key": "C",
-        "text": "Mengajaknya berbincang secara santai dan empatik secara empat mata mengenai dampak unggahan yang menyinggung kelompok lain terhadap etika ASN dan kerukunan, serta melaporkan secara berjenjang ke atasan jika kontennya mulai mengarah pada ujaran kebencian atau paham anti-NKRI.",
+        "text": "Mengajaknya bicara empat mata soal dampak unggahannya, dan melapor berjenjang bila mengarah ke kebencian.",
         "score": 5,
         "rationale": "Mengutamakan pendekatan persuasif-edukatif sekaligus menjaga kewaspadaan pelaporan berjenjang."
       },
@@ -6862,7 +6862,7 @@
       },
       {
         "key": "C",
-        "text": "Segera mengingatkan panitia dengan sopan mengenai jadwal hari besar keagamaan tersebut dan mengusulkan pergeseran tanggal rapat kerja agar seluruh pegawai dapat beribadah dengan khusyuk sekaligus berpartisipasi penuh dalam kegiatan kantor.",
+        "text": "Mengingatkan panitia soal hari besar itu dan mengusulkan pergeseran tanggal rapat kerja.",
         "score": 5,
         "rationale": "Menunjukkan kepekaan inklusif terhadap keberagaman keyakinan dan keadilan partisipasi seluruh pegawai."
       },
@@ -6895,7 +6895,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menonaktifkan mikrofon peserta tersebut secara tenang dan tegas, menegaskan bahwa forum resmi pemerintah berlandaskan NKRI dan fokus pada topik kebijakan publik, mencatat identitas akun untuk dilaporkan ke panitia/keamanan, lalu melanjutkan diskusi secara kondusif.",
+        "text": "Mematikan mikrofonnya dengan tenang, menegaskan landasan NKRI, melaporkan akunnya, lalu melanjutkan rapat dengan tertib.",
         "score": 5,
         "rationale": "Menegakkan kedaulatan NKRI dan ketertiban forum resmi secara profesional tanpa terpancing emosi."
       },
@@ -6958,7 +6958,7 @@
       },
       {
         "key": "D",
-        "text": "Tidak menyumbang, memverifikasi kembali status hukum yayasan tersebut melalui sumber resmi aparat/PPATK/BNPT, mengingatkan rekan tersebut secara pribadi akan risiko hukum pendanaan terorisme, dan segera melaporkannya kepada atasan agar penggalangan dana di kantor dihentikan sambil diverifikasi.",
+        "text": "Tidak menyumbang, mengingatkan rekan itu soal risikonya, dan melaporkannya ke atasan untuk diverifikasi lebih dahulu.",
         "score": 5,
         "rationale": "Mencegah potensi tindak pidana pendanaan terorisme (TPPT) secara cermat, objektif, dan sesuai prosedur."
       },
@@ -6991,7 +6991,7 @@
       },
       {
         "key": "B",
-        "text": "Melakukan penelusuran balik gambar (reverse image search) dan mengecek keterangan resmi kepolisian/pemda, lalu membagikan hasil klarifikasi faktual beserta tautan sumber resmi di grup pegawai agar kepanikan reda dan hoaks tidak menyebar lebih luas.",
+        "text": "Menelusuri asal gambar dan keterangan polisi, lalu membagikan klarifikasi resminya di grup.",
         "score": 5,
         "rationale": "Memanfaatkan literasi digital cek fakta untuk meredam kepanikan dan memutus rantai disinformasi pemecah belah."
       },
@@ -7048,7 +7048,7 @@
       },
       {
         "key": "D",
-        "text": "Menegurnya secara pribadi dengan ramah mengenai etika ruang kerja bersama (menggunakan earphone dan menjaga ketenangan), sekaligus menyampaikan secara bijak pentingnya menjaga keharmonisan dan saling menghormati keberagaman antarpegawai.",
+        "text": "Menegurnya secara pribadi soal etika ruang bersama dan pentingnya saling menghormati keberagaman.",
         "score": 5,
         "rationale": "Menjaga kenyamanan ruang kerja inklusif dengan komunikasi asertif dan sopan tanpa mempermalukan rekan."
       },
@@ -7075,7 +7075,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menolak tegas menandatangani petisi tersebut, menjelaskan dengan argumentasi sejuk bahwa Pancasila dan NKRI justru merupakan fondasi persatuan yang menjaga keberagaman Indonesia di era global, serta menegaskan komitmen saya sebagai ASN yang setia pada UUD 1945.",
+        "text": "Menolak menandatanganinya dan menjelaskan dengan sejuk bahwa Pancasila menjaga persatuan bangsa yang beragam.",
         "score": 5,
         "rationale": "Menunjukkan keteguhan ideologi Pancasila dan NKRI disertai kemampuan berdialog secara rasional dan menyejukkan."
       },
@@ -7114,44 +7114,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Anti-Radikalisme",
-    "difficulty": "MEDIUM",
-    "stem": "Instansi Anda menugaskan Anda menyusun materi pengenalan nilai BerAKHLAK bagi pegawai baru, khususnya pada aspek Harmonis dan Loyal dalam konteks pencegahan radikalisme. Contoh perilaku konkret yang paling tepat Anda angkat sebagai studi kasus adalah...",
+    "difficulty": "HOTS",
+    "stem": "Setelah seorang pegawai ditangkap karena kasus terorisme, seorang pejabat mengusulkan agar ponsel semua pegawai diperiksa diam-diam. Anda diminta menyusun rencananya. Sikap Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Menunjukkan bagaimana ASN tetap melayani setiap warga secara adil tanpa membedakan suku/agama, menjaga etika bermedia sosial dari hoaks/ujaran kebencian, serta berani melapor sesuai prosedur bila melihat indikasi paham anti-Pancasila di lingkungan kerja.",
-        "score": 5,
-        "rationale": "Mengintegrasikan nilai Harmonis dan Loyal secara utuh dan operasional dalam keseharian kerja ASN."
+        "text": "Mengusulkan pembinaan rutin dan meminta bagian hukum menilai rencana pemeriksaan itu lebih dahulu",
+        "score": 4,
+        "rationale": "Hati-hati, tetapi belum menolak cara yang keliru."
       },
       {
         "key": "B",
-        "text": "Mengangkat contoh pentingnya mengikuti upacara bendera dengan khidmat dan menghafal teks Pancasila.",
-        "score": 4,
-        "rationale": "Positif sebagai simbol kebangsaan, namun terlalu sempit jika tidak disertai perilaku keseharian pelayanan dan digital."
+        "text": "Mengusulkan pemeriksaan ponsel secara terbuka dan hanya bagi pegawai yang bersedia",
+        "score": 3,
+        "rationale": "Lebih terbuka, tetapi penolak akan dicurigai."
       },
       {
         "key": "C",
-        "text": "Menekankan bahwa pegawai baru harus selalu patuh tanpa syarat terhadap seluruh perintah atasan.",
-        "score": 3,
-        "rationale": "Loyalitas ASN bukan kepatuhan buta personal, melainkan kesetiaan pada Pancasila, UUD 1945, NKRI, dan pemerintahan yang sah."
+        "text": "Menolak cara itu, lalu mengusulkan saluran pelaporan dan kerja sama dengan aparat",
+        "score": 5,
+        "rationale": "Pencegahan tetap berjalan tanpa melanggar hak pegawai."
       },
       {
         "key": "D",
-        "text": "Mengimbau pegawai baru untuk tidak pernah membicarakan isu sosial apa pun dengan rekan kerja.",
+        "text": "Menyusun rencana itu hanya untuk pegawai yang dekat dengan pegawai yang ditangkap",
         "score": 2,
-        "rationale": "Terlalu kaku dan tidak melatih daya kritis serta dialog moderat yang sehat."
+        "rationale": "Mencurigai orang hanya karena kedekatannya."
       },
       {
         "key": "E",
-        "text": "Fokus hanya pada aturan sanksi pemecatan ASN tanpa menjelaskan nilai persatuan yang mendasarinya.",
+        "text": "Menyusun rencana itu seperti yang diminta karena keamanan negara di atas segalanya",
         "score": 1,
-        "rationale": "Pendekatan semata-mata hukuman kurang membangun kesadaran ideologis yang mendalam."
+        "rationale": "Melanggar hak pegawai dan tanpa dasar hukum."
       }
     ],
-    "explanation": "Nilai Loyal dan Harmonis dalam ASN BerAKHLAK terwujud dalam pelayanan non-diskriminatif, etika digital anti-hoaks, dan kesetiaan konstitusional pada NKRI.",
-    "quickTip": "Hubungkan nilai Harmonis dan Loyal dengan pelayanan inklusif, etika digital, dan keteguhan pada NKRI.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Mencegah radikalisme tidak membenarkan penyadapan tanpa dasar hukum. Cara yang melanggar hak justru menumbuhkan ketidakpercayaan.",
+    "quickTip": "Tegas pada ancamannya, patuh pada hukumnya.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -7177,7 +7177,7 @@
       },
       {
         "key": "C",
-        "text": "Mencairkan suasana secara halus untuk mengalihkan candaan agar rekan yang disindir merasa dihargai, lalu setelah acara selesai mengingatkan rekan yang bercanda secara pribadi bahwa candaan berbasis stereotip suku/daerah dapat melukai kerukunan tim.",
+        "text": "Mencairkan suasana, lalu setelah acara mengingatkan rekan itu bahwa candaan stereotip bisa melukai orang.",
         "score": 5,
         "rationale": "Melindungi martabat rekan kerja tanpa menciptakan keributan di depan umum sekaligus mengedukasi kepekaan multikultural."
       },
@@ -7228,7 +7228,7 @@
       },
       {
         "key": "D",
-        "text": "Menempatkan kesetiaan pada Pancasila, NKRI, dan keselamatan ideologi organisasi di atas utang budi personal: melindungi dan menenangkan CPNS tersebut agar tidak kembali menghadiri pertemuan itu, mengumpulkan catatan fakta objektif secara rahasia, lalu melaporkannya melalui saluran berjenjang resmi (pimpinan puncak/Inspektorat/tim penanganan radikalisme ASN) agar ditangani secara prosedural dan aman.",
+        "text": "Mendahulukan kesetiaan pada negara, melindungi CPNS itu, mencatat faktanya, dan melapor lewat saluran resmi yang aman.",
         "score": 5,
         "rationale": "Menegakkan kesetiaan ideologi NKRI tanpa kompromi nepotisme/utang budi, melindungi bawahan/CPNS rentan, dan menempuh jalur resmi berjenjang."
       },
@@ -7261,7 +7261,7 @@
       },
       {
         "key": "B",
-        "text": "Tidak mengubah atau menghapus file agar keutuhan barang bukti digital (digital forensics) tetap terjaga, mencatat log akses sistem secara rahasia bersama unit TI, dan segera melaporkannya kepada pimpinan tertinggi instansi/Inspektorat untuk koordinasi lebih lanjut dengan aparat berwenang (BNPT/Polri) sesuai prosedur tanpa memicu kepanikan atau tuduhan prematur.",
+        "text": "Tidak mengubah file itu, mencatat log akses bersama unit TI, dan melapor ke pimpinan atau Inspektorat secara rahasia sesuai prosedur.",
         "score": 5,
         "rationale": "Menjaga integritas bukti digital, menjunjung asas praduga tak bersalah sebelum investigasi resmi, dan mengikuti protokol keamanan negara."
       },
@@ -7318,7 +7318,7 @@
       },
       {
         "key": "D",
-        "text": "Menerima perwakilan warga dengan tenang dan menghormati mereka, menjelaskan secara tegas namun persuasif bahwa penempatan ASN berlandaskan konstitusi UUD 1945, sistem merit, dan prinsip pelayanan setara tanpa diskriminasi SARA, sekaligus berkoordinasi dengan camat, aparat keamanan, dan tokoh agama/masyarakat setempat untuk dialog meredam penolakan serta menjamin keselamatan staf tersebut.",
+        "text": "Menemui warga dengan hormat, menjelaskan penempatan sesuai konstitusi dan sistem merit, serta mengajak camat dan tokoh berdialog secara terbuka.",
         "score": 5,
         "rationale": "Teguh membela konstitusi dan hak staf ASN secara bermartabat sambil membangun dukungan tokoh lokal demi kondusivitas wilayah."
       },
@@ -7345,7 +7345,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menolak usulan yang melanggar privasi dan kebebasan beragama tersebut, meluruskan bahwa radikalisme diukur dari sikap intoleran, penolakan Pancasila/NKRI, serta pembenaran kekerasan—bukan dari atribut keagamaan—serta mengusulkan program pencegahan yang konstitusional seperti penguatan moderasi beragama, literasi digital, pemantauan konten publik sesuai aturan, dan saluran aduan objektif.",
+        "text": "Menolak usulan itu, meluruskan bahwa atribut agama bukan ukuran radikalisme, dan mengusulkan literasi serta kanal aduan yang objektif.",
         "score": 5,
         "rationale": "Menjaga keseimbangan presisi antara pencegahan radikalisme yang efektif dengan penghormatan hak asasi, privasi, dan kebebasan beragama konstitusional."
       },
@@ -7390,7 +7390,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera memverifikasi bahwa kabar tersebut hoaks, mengoordinasikan penerbitan pernyataan resmi bersama antara kepala daerah, aparat kepolisian/TNI, dan Forum Kerukunan Umat Beragama (FKUB) lintas iman, menyebarkannya cepat lewat kanal resmi dan tokoh masyarakat lokal, serta memfasilitasi dialog langsung dengan perwakilan warga di lokasi.",
+        "text": "Memastikan itu hoaks, menerbitkan pernyataan bersama aparat dan FKUB, serta berdialog dengan warga di lokasi itu.",
         "score": 5,
         "rationale": "Kolaborasi cepat lintas otoritas dan tokoh FKUB merupakan cara paling kredibel memadamkan hoaks SARA dan mencegah kerusuhan."
       },
@@ -7459,7 +7459,7 @@
       },
       {
         "key": "E",
-        "text": "Menerimanya kembali secara profesional dan manusiawi sebagai bagian dari proses reintegrasi yang sah, mengajak rekan-rekan lain memberi ruang pembuktian tanpa perundungan sambil tetap membangun komunikasi terbuka dan pengawasan wajar sesuai arahan pimpinan.",
+        "text": "Menerimanya secara manusiawi, mencegah perundungan, dan menjaga pengawasan yang wajar.",
         "score": 5,
         "rationale": "Mendukung keberhasilan deradikalisasi/pembinaan melalui reintegrasi sosial yang sehat, karena pengucilan justru memicu kekambuhan (recidivism)."
       }
@@ -7480,7 +7480,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Melaporkan temuan propaganda tersebut secara berjenjang kepada pimpinan daerah dan aparat keamanan, sekaligus mengintensifkan kehadiran negara secara nyata melalui pelayanan publik yang tulus, transparan, mendengarkan aspirasi pembangunan warga, serta mengawal penyampaian kebutuhan daerah ke pemerintah pusat bersama tokoh adat setempat.",
+        "text": "Melaporkannya berjenjang, sekaligus memperkuat layanan dan menyalurkan aspirasi warga ke pusat.",
         "score": 5,
         "rationale": "Menjawab propaganda separatisme dengan pendekatan keamanan berjenjang sekaligus bukti nyata kehadiran dan kepedulian negara bagi kesejahteraan warga."
       },
@@ -7531,7 +7531,7 @@
       },
       {
         "key": "B",
-        "text": "Tetap tenang mengaktifkan protokol tanggap darurat: segera melapor ke kepolisian/tim penjinak bom dan pimpinan, memandu evakuasi warga serta pegawai secara tertib ke titik kumpul aman, dan mengimbau seluruh pihak tidak menyebarkan spekulasi atau video provokatif yang belum diverifikasi aparat agar tidak menyebarkan ketakutan tujuan teror.",
+        "text": "Melapor ke polisi dan pimpinan, memandu evakuasi dengan tertib, dan mengimbau semua tidak menyebarkan spekulasi atau video.",
         "score": 5,
         "rationale": "Menyelamatkan nyawa lewat evakuasi tertib, melibatkan aparat profesional, dan memutus efek psikologis teror serta spekulasi SARA."
       },
@@ -7570,7 +7570,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menunda persetujuan cetak/tayang modul, memberikan catatan revisi rinci berbasis prinsip kebhinekaan dan moderasi, meminta mitra mengganti contoh kasus dengan narasi inklusif yang menghargai keragaman Indonesia, serta memverifikasi ulang versi final sebelum disebarkan ke publik.",
+        "text": "Menunda persetujuan, memberi catatan revisi yang inklusif, dan memeriksa ulang versi akhirnya sebelum terbit.",
         "score": 5,
         "rationale": "Menjaga kualitas konten resmi negara agar bebas dari bias intoleransi secara teliti dan tuntas."
       },
@@ -7621,7 +7621,7 @@
       },
       {
         "key": "B",
-        "text": "Menghormati bahwa donor darah bersifat sukarela, namun segera mengklarifikasi dan meluruskan secara tegas dan santun bahwa alasan penolakan berbasis diskriminasi agama bertentangan dengan nilai kemanusiaan Pancasila (Sila ke-2) dan moderasi beragama, mengajak yang bersangkutan berdialog empat mata untuk pembinaan wawasan kebangsaan, serta melaporkannya secara berjenjang bila sikap eksklusifnya terus memengaruhi tim.",
+        "text": "Menghormati bahwa donor bersifat sukarela, tetapi meluruskan alasan diskriminatifnya secara pribadi dan membina bila berlanjut.",
         "score": 5,
         "rationale": "Membedakan kebebasan partisipasi kegiatan sukarela dari bahaya propaganda sikap intoleran/eksklusif di lingkungan kerja."
       },
@@ -7678,7 +7678,7 @@
       },
       {
         "key": "D",
-        "text": "Mengoordinasikan pemantauan isu secara netral dan objektif bersama Bawaslu, KPU, Komdigi, kepolisian, dan tokoh FKUB; menyiapkan konten literasi pemilih damai dan anti-politisasi SARA; serta melaporkan akun penyebar ujaran kebencian melalui mekanisme hukum tanpa memihak pasangan calon mana pun.",
+        "text": "Memantau isu bersama Bawaslu dan FKUB, menyiapkan literasi pemilih damai, dan melaporkan penyebarnya.",
         "score": 5,
         "rationale": "Menjaga netralitas ASN mutlak sekaligus berperan aktif melindungi kohesi sosial dari politisasi SARA."
       },
@@ -7717,7 +7717,7 @@
       },
       {
         "key": "C",
-        "text": "Mendokumentasikan bukti kegiatan secara objektif, menghentikan sementara penyaluran dana sesuai klausul perjanjian/regulasi, melaporkan temuan kepada pimpinan dan aparat terkait (Kesbangpol/Inspektorat), serta melakukan pembinaan ulang kepada peserta pemuda dengan materi wawasan kebangsaan yang benar agar tidak terpapar lebih jauh.",
+        "text": "Mencatat bukti, menahan dana sesuai perjanjian, melapor ke pimpinan dan Kesbangpol, serta membina ulang peserta.",
         "score": 5,
         "rationale": "Memutus penyalahgunaan uang negara untuk indoktrinasi anti-Pancasila secara akuntabel sekaligus menyelamatkan peserta muda."
       },
@@ -7762,7 +7762,7 @@
       },
       {
         "key": "C",
-        "text": "Menghampirinya dengan empati tulus sebagai sesama manusia untuk mendengarkan kesulitannya, menawarkan dukungan psikososial/konseling dan akses bantuan resmi pegawai (koperasi/layanan kesehatan mental), melibatkan kembali dirinya dalam aktivitas tim yang positif dan suportif, serta memantau perkembangannya sambil berkoordinasi terbatas dengan unit pembinaan SDM bila indikasi paparan ekstremisme berlanjut.",
+        "text": "Mendengarkannya dengan empati, menghubungkannya ke konseling dan bantuan pegawai, serta melibatkannya kembali di tim.",
         "score": 5,
         "rationale": "Memutus jalur radikalisasi di fase kerentanan psikologis secara humanis, suportif, dan tetap akuntabel."
       },
@@ -7819,7 +7819,7 @@
       },
       {
         "key": "E",
-        "text": "Menolak secara santun gagasan paguyuban eksklusif yang bertujuan memengaruhi promosi jabatan karena bertentangan dengan sistem merit ASN, nilai persatuan Pancasila, dan berpotensi memicu politik identitas di birokrasi; sekaligus mendukung kegiatan silaturahmi lintas budaya yang terbuka bagi seluruh pegawai tanpa sekat suku.",
+        "text": "Menolak paguyuban eksklusif itu karena melanggar sistem merit, dan mendukung silaturahmi yang terbuka.",
         "score": 5,
         "rationale": "Mencegah politik identitas dan primordialisme di tubuh birokrasi sambil tetap menghargai silaturahmi budaya yang inklusif."
       }
@@ -7858,7 +7858,7 @@
       },
       {
         "key": "D",
-        "text": "Segera memperingatkan seluruh peserta di kolom chat agar tidak mengklik tautan tersebut, berkoordinasi cepat dengan host untuk mengunci ruang rapat dan mengeluarkan akun penyusup, mendokumentasikan bukti akun serta tautan untuk dilaporkan ke BSSN/Komdigi/kepolisian, dan mengarahkan peserta yang terlanjur mengklik untuk memutus jaringan serta memindai perangkatnya.",
+        "text": "Memperingatkan peserta, mengunci ruang bersama host, dan melaporkan bukti akun ke BSSN serta kepolisian.",
         "score": 5,
         "rationale": "Respons menyeluruh yang menggabungkan pencegahan propaganda ekstremis, pengamanan siber peserta, dan pelaporan hukum."
       },
@@ -7897,7 +7897,7 @@
       },
       {
         "key": "C",
-        "text": "Merancang program berkelanjutan berbasis dialog partisipatif dan studi kasus nyata (literasi digital anti-hoaks, simulasi penanganan konflik layanan inklusif, forum diskusi moderasi lintas unit), mengintegrasikan nilai Pancasila dalam praktik kerja harian, serta membentuk kanal konsultasi dan deteksi dini yang aman, objektif, dan bebas stigma.",
+        "text": "Merancang program berkelanjutan berisi dialog dan studi kasus nyata, serta membuka kanal konsultasi yang aman.",
         "score": 5,
         "rationale": "Mengubah pendekatan formalistik menjadi pembudayaan nilai Pancasila yang interaktif, aplikatif, dan sistemik."
       },
@@ -7925,7 +7925,7 @@
     "category": "TKP",
     "subTopic": "Anti-Radikalisme",
     "difficulty": "HOTS",
-    "stem": "Dalam sebuah perjalanan dinas lintas provinsi bersama tim, salah satu rekan kerja menunjukkan perilaku sangat kaku saat berkunjung ke sebuah desa adat yang menjadi lokasi proyek pembangunan pemerintah: ia menolak masuk ke balai musyawarah adat, melontarkan ucapan bahwa tradisi warga setempat 'sesat', dan membuat para tokoh adat tersinggung sehingga rapat proyek terancam batal. Sebagai ketua rombongan dinas, tindakan penyelamatan situasi Anda adalah...",
+    "stem": "Anda memimpin rombongan dinas ke sebuah desa adat. Seorang rekan menolak masuk ke balai musyawarah dan menyebut tradisi warga \"sesat\". Para tokoh adat tersinggung, dan rapat proyek terancam batal. Tindakan Anda adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -7954,7 +7954,7 @@
       },
       {
         "key": "E",
-        "text": "Segera memohon maaf dengan tulus dan penuh hormat kepada para tokoh adat atas ucapan yang tidak mencerminkan sikap resmi instansi, menegaskan penghargaan tinggi negara terhadap adat dan kearifan lokal sesuai Bhinneka Tunggal Ika agar musyawarah proyek tetap berjalan, serta mengevaluasi dan membina rekan tersebut secara tegas dan berjenjang sepulangnya dari lokasi.",
+        "text": "Meminta maaf dengan hormat, menegaskan penghargaan negara pada adat, dan membina rekan itu setelah pulang.",
         "score": 5,
         "rationale": "Menyelamatkan hubungan harmonis negara dengan masyarakat adat secara bermartabat sekaligus menindaklanjuti pembinaan sikap intoleran pegawai."
       }
@@ -7970,7 +7970,7 @@
     "category": "TKP",
     "subTopic": "Anti-Radikalisme",
     "difficulty": "HOTS",
-    "stem": "Anda mengetahui sebuah akun media sosial mengatasnamakan 'Komunitas ASN Kritis' (tidak resmi) mulai banyak diikuti pegawai muda di instansi Anda. Awalnya akun tersebut membahas tunjangan dan kesejahteraan pegawai, namun belakangan secara halus mulai menyisipkan narasi bahwa sistem demokrasi Pancasila gagal total dan mengajak ASN melakukan pembangkangan terhadap kebijakan negara. Langkah pencegahan paling cerdas Anda adalah...",
+    "stem": "Akun tidak resmi \"Komunitas ASN Kritis\" banyak diikuti pegawai muda di instansi Anda. Awalnya akun itu membahas kesejahteraan pegawai, tetapi kini menyisipkan narasi bahwa demokrasi Pancasila gagal total dan mengajak ASN membangkang. Langkah pencegahan terbaik Anda adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -7993,7 +7993,7 @@
       },
       {
         "key": "D",
-        "text": "Menganalisis pola pergeseran narasi akun tersebut secara objektif, melaporkannya kepada pimpinan/unit kehumasan dan kanal aduan resmi untuk pemantauan lebih lanjut, serta mendorong pimpinan membuka ruang dialog internal yang sehat terkait aspirasi kesejahteraan pegawai agar pegawai muda tidak mencari pelarian ke kanal provokatif tidak resmi.",
+        "text": "Mencatat pola narasinya, melaporkannya, dan mendorong dialog internal soal kesejahteraan pegawai.",
         "score": 5,
         "rationale": "Memahami akar mengapa propaganda mudah masuk (memanfaatkan keluhan nyata) dan menjawabnya dengan pelaporan sekaligus perbaikan saluran aspirasi internal."
       },
@@ -8044,7 +8044,7 @@
       },
       {
         "key": "E",
-        "text": "Menegaskan secara tenang dan tegas bahwa bantuan negara bersumber dari pajak seluruh rakyat dan wajib didistribusikan secara adil berdasarkan tingkat kebutuhan korban tanpa diskriminasi SARA, mengambil alih langsung distribusi logistik pemerintah bersama aparat/relawan netral (BPBD/PMI/TNI-Polri), serta mengedukasi semua pihak tentang prinsip kemanusiaan universal.",
+        "text": "Menegaskan bantuan dibagi menurut kebutuhan tanpa diskriminasi, dan mengambil alih distribusi bersama relawan netral.",
         "score": 5,
         "rationale": "Menjamin keadilan kemanusiaan dan kedaulatan distribusi bantuan negara tanpa tunduk pada sikap diskriminatif."
       }
@@ -8071,7 +8071,7 @@
       },
       {
         "key": "B",
-        "text": "Menyampaikan dengan tegas bahwa menutupi pelanggaran ideologi justru membahayakan keamanan organisasi dan reputasi jangka panjang instansi; merekomendasikan penanganan resmi, adil, dan transparan sesuai PP Disiplin PNS dan SKB Penanganan Radikalisme ASN (pemeriksaan objektif, pembinaan/sanksi proporsional, serta pelaporan berjenjang ke PPK/BKN).",
+        "text": "Menjelaskan risiko menutupinya dan merekomendasikan penanganan resmi yang adil, dengan pembinaan dan pelaporan berjenjang.",
         "score": 5,
         "rationale": "Menegakkan supremasi hukum, akuntabilitas institusi, dan ketahanan ideologi NKRI di atas pencitraan semu."
       },
@@ -8122,7 +8122,7 @@
       },
       {
         "key": "C",
-        "text": "Mengecek apakah berkas digital/NIK sudah terekam di sistem, membantu memindai atau melengkapi dokumen sebatas kewenangan, serta berkoordinasi dengan supervisor agar layanan darurat kesehatan tetap terproses sesuai SOP.",
+        "text": "Mengecek data NIK di sistem, melengkapi sebatas kewenangan, dan meminta arahan supervisor.",
         "score": 5,
         "rationale": "Responsif, empatik terhadap kelompok rentan, tetap patuh SOP melalui koordinasi berjenjang."
       },
@@ -8167,7 +8167,7 @@
       },
       {
         "key": "C",
-        "text": "Segera menyampaikan permohonan maaf secara terbuka melalui kanal resmi, menjelaskan penanganan gangguan jaringan, mengevaluasi standar keramahan petugas, serta memperbaiki alur antrean.",
+        "text": "Meminta maaf secara terbuka, menjelaskan gangguannya, serta membenahi keramahan dan alur antrean.",
         "score": 5,
         "rationale": "Akuntabel, solutif, komunikatif, dan berorientasi perbaikan layanan."
       },
@@ -8212,7 +8212,7 @@
       },
       {
         "key": "C",
-        "text": "Mengirim surat resmi sekaligus menghubungi PIC direktorat tersebut secara proaktif, menyepakati format data ringkas yang mudah diisi, serta menjadwalkan sinkronisasi singkat agar target 3 hari tercapai bersama.",
+        "text": "Bersurat resmi sekaligus menghubungi PIC-nya, dan menyepakati format data yang ringkas dan mudah diisi.",
         "score": 5,
         "rationale": "Proaktif, membangun komunikasi interpersonal, dan memudahkan kolaborasi lintas unit."
       },
@@ -8257,7 +8257,7 @@
       },
       {
         "key": "C",
-        "text": "Menghubungi panitia/pimpinan untuk mengajukan koreksi administratif atas kontribusi rekan tersebut, serta menyampaikan apresiasi terbuka atas perannya di hadapan tim.",
+        "text": "Mengajukan koreksi resmi ke panitia dan mengapresiasi perannya secara terbuka di depan seluruh tim.",
         "score": 5,
         "rationale": "Adil, menghargai kontribusi lintas unit, dan memperkuat kepercayaan jejaring jangka panjang."
       },
@@ -8302,7 +8302,7 @@
       },
       {
         "key": "C",
-        "text": "Menggandeng tokoh masyarakat/pemuda lokal sebagai jembatan komunikasi, menyederhanakan materi dengan contoh kehidupan sehari-hari setempat, dan menghormati tata krama adat dalam forum.",
+        "text": "Menggandeng tokoh lokal, memakai contoh keseharian setempat, dan menghormati tata krama adat di setiap pertemuan.",
         "score": 5,
         "rationale": "Inklusif, peka budaya, dan efektif menjembatani program negara dengan masyarakat."
       },
@@ -8347,7 +8347,7 @@
       },
       {
         "key": "C",
-        "text": "Mengajak keduanya berdialog secara santai dan netral, membantu menjembatani pemahaman perbedaan gaya komunikasi daerah, serta mengajak kembali fokus pada kerja sama tim.",
+        "text": "Mengajak keduanya berdialog santai dan menjembatani perbedaan gaya komunikasinya.",
         "score": 5,
         "rationale": "Menjadi perekat dan pemersatu bangsa secara bijak, netral, dan empatik."
       },
@@ -8392,7 +8392,7 @@
       },
       {
         "key": "C",
-        "text": "Membantu memproses berkas mendesak secara transisi sambil meluangkan waktu mendampingi rekan senior memakai aplikasi dan menyusun panduan singkat bergambar untuk tim.",
+        "text": "Membantu berkas yang mendesak sambil mendampinginya belajar dan membuat panduan bergambar untuk tim.",
         "score": 5,
         "rationale": "Adaptif terhadap teknologi, solutif, dan mendorong adopsi digital inklusif di seluruh tim."
       },
@@ -8482,7 +8482,7 @@
       },
       {
         "key": "C",
-        "text": "Mengomunikasikan skala prioritas dan tenggat laporan secara terbuka kepada atasan langsung untuk menyepakati pembagian waktu atau delegasi, sehingga kedua agenda tertangani tanpa mengorbankan kualitas.",
+        "text": "Menyampaikan prioritas dan tenggatnya ke atasan untuk menyepakati pembagian waktu atau pendelegasian.",
         "score": 5,
         "rationale": "Manajemen prioritas matang, komunikatif, dan menjaga akuntabilitas hasil kerja."
       },
@@ -8572,7 +8572,7 @@
       },
       {
         "key": "C",
-        "text": "Mengingatkan dengan santun namun tegas bahwa grup kerja khusus urusan kedinasan dan ASN terikat sumpah setia pada Pancasila, lalu melaporkan pola penyebaran konten tersebut kepada atasan/pejabat pembina untuk pembinaan sesuai aturan.",
+        "text": "Mengingatkannya dengan santun soal sumpah ASN, lalu melaporkan polanya ke atasan.",
         "score": 5,
         "rationale": "Tegas menjaga netralitas dan ideologi NKRI, tetap santun, serta menempuh jalur pembinaan resmi."
       },
@@ -8719,7 +8719,7 @@
       },
       {
         "key": "E",
-        "text": "Mendengarkan keluhan dengan tenang, meminta maaf atas ketidaknyamanan atas nama instansi, segera berkoordinasi dengan unit verifikasi untuk mempercepat perbaikan, dan menginformasikan estimasi waktu selesai secara jelas.",
+        "text": "Mendengarkan, meminta maaf, lalu mendorong perbaikan di unit verifikasi dan memberi estimasi selesai yang jelas.",
         "score": 5,
         "rationale": "Merepresentasikan instansi secara utuh, empatik, proaktif menyelesaikan masalah, dan transparan."
       }
@@ -8752,7 +8752,7 @@
       },
       {
         "key": "C",
-        "text": "Mengusulkan penyediaan loket pendampingan digital (assisted desk) di kantor selama masa transisi sambil menyiapkan panduan visual sederhana dan sosialisasi ke perangkat desa.",
+        "text": "Mengusulkan loket pendampingan digital selama transisi, disertai panduan bergambar yang mudah dipahami.",
         "score": 5,
         "rationale": "Inklusif, adaptif, berkelanjutan, dan menjembatani transformasi digital tanpa meninggalkan warga."
       },
@@ -8797,7 +8797,7 @@
       },
       {
         "key": "C",
-        "text": "Menolak secara halus dan santun sambil menjelaskan bahwa pelayanan cepat adalah kewajiban ASN dan instansi menerapkan kebijakan bebas gratifikasi.",
+        "text": "Menolaknya dengan santun sambil menjelaskan kebijakan bebas gratifikasi di instansi.",
         "score": 5,
         "rationale": "Menjaga integritas, menolak gratifikasi sejak awal, dan mengedukasi masyarakat secara santun."
       },
@@ -8848,7 +8848,7 @@
       },
       {
         "key": "D",
-        "text": "Mengumumkan gangguan secara terbuka beserta estimasi waktu pemulihan, membuka loket penerimaan berkas manual sementara untuk verifikasi awal dan pencatatan kontak, serta memprioritaskan warga dari lokasi jauh begitu sistem pulih.",
+        "text": "Mengumumkan estimasi pulih, menerima berkas manual sementara, dan mendahulukan warga dari jauh.",
         "score": 5,
         "rationale": "Transparan, antisipatif, solutif dalam kondisi krisis, dan meminimalkan kerugian masyarakat."
       },
@@ -8893,7 +8893,7 @@
       },
       {
         "key": "D",
-        "text": "Menolak permintaan tersebut secara santun dan tegas sesuai asas kesetaraan antrean, menjelaskan jalur layanan standar atau layanan percepatan resmi jika memenuhi syarat, serta melaporkan adanya upaya intervensi kepada atasan.",
+        "text": "Menolak dengan santun, menjelaskan jalur percepatan resmi, dan melaporkan upaya intervensi ke atasan.",
         "score": 5,
         "rationale": "Teguh pada keadilan dan SOP, komunikatif, serta menjaga akuntabilitas lewat pelaporan berjenjang."
       },
@@ -9079,7 +9079,7 @@
       },
       {
         "key": "E",
-        "text": "Mengajak pihak kampus berdialog secara konstruktif untuk memetakan kendala masing-masing dan mencari opsi jadwal atau format pelatihan alternatif (misalnya hibrida/gelombang terpisah) yang sama-sama menguntungkan.",
+        "text": "Berdialog dengan kampus untuk mencari jadwal atau format pelatihan yang cocok bagi kedua pihak.",
         "score": 5,
         "rationale": "Solutif, menjaga hubungan kemitraan jangka panjang, dan tetap melindungi kepentingan peserta."
       }
@@ -9112,7 +9112,7 @@
       },
       {
         "key": "C",
-        "text": "Menghubungi narahubung bidang tersebut secara langsung dengan ramah untuk menanyakan kendala mereka, menawarkan bantuan penyelarasan format data, dan menyepakati jadwal penyerahan yang realistis.",
+        "text": "Menghubungi narahubungnya, menanyakan kendala, dan menyepakati jadwal yang realistis.",
         "score": 5,
         "rationale": "Proaktif, empatik terhadap kendala mitra internal, solutif, dan menjaga kelancaran proyek."
       },
@@ -9139,44 +9139,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Jejaring Kerja",
-    "difficulty": "MEDIUM",
-    "stem": "Setelah menghadiri seminar nasional mengenai inovasi tata kelola pemerintahan, Anda memperoleh banyak kontak praktisi dari berbagai daerah serta materi praktik baik. Agar manfaat jejaring tersebut berdampak optimal bagi instansi Anda, tindakan terbaik adalah...",
+    "difficulty": "HOTS",
+    "stem": "Dalam rapat tertutup, Anda mengetahui bahwa dana program bersama mungkin dipotong bulan depan. Besoknya, mitra program bertanya apakah mereka aman merekrut sepuluh tenaga baru. Keputusan resminya belum ada. Jawaban Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Menyimpan kontak dan materi tersebut untuk kepentingan pengembangan karier pribadi Anda saja.",
-        "score": 2,
-        "rationale": "Egois dan tidak membagikan nilai tambah organisasi dari penugasan dinas."
+        "text": "Menyarankan mereka menunggu keputusan, dan meminta pimpinan segera memberi kabar resmi",
+        "score": 5,
+        "rationale": "Mitra terhindar dari kerugian tanpa membocorkan isi rapat."
       },
       {
         "key": "B",
-        "text": "Membagikan salinan materi ke grup kerja internal tanpa menjalin komunikasi lanjutan dengan para praktisi.",
-        "score": 4,
-        "rationale": "Berbagi pengetahuan secara internal, namun belum merawat jejaring eksternal untuk kolaborasi."
+        "text": "Memberi tahu isi rapat secara pribadi dan meminta mereka tidak menyebarkannya kepada siapa pun",
+        "score": 2,
+        "rationale": "Berniat baik, tetapi membocorkan pembahasan tertutup."
       },
       {
         "key": "C",
-        "text": "Mengunggah foto kegiatan di media sosial agar rekan kantor tahu Anda aktif membangun relasi.",
-        "score": 1,
-        "rationale": "Sekadar pencitraan tanpa dampak substantif bagi kinerja organisasi."
+        "text": "Meminta mereka bertanya langsung kepada pimpinan karena Anda tidak berwenang membahas anggaran",
+        "score": 3,
+        "rationale": "Menjaga rahasia, tetapi mitra bisa saja terlanjur merekrut."
       },
       {
         "key": "D",
-        "text": "Menyerahkan seluruh materi seminar kepada atasan tanpa menyertakan ringkasan atau tindak lanjut jejaring.",
-        "score": 3,
-        "rationale": "Memenuhi kewajiban laporan dasar, tetapi belum mengoptimalkan jejaring yang didapat."
+        "text": "Menjawab bahwa semuanya aman supaya semangat mitra dan jadwal program tidak terganggu",
+        "score": 1,
+        "rationale": "Menyesatkan mitra dan dapat menimbulkan kerugian."
       },
       {
         "key": "E",
-        "text": "Menyusun ringkasan praktik baik untuk dibagikan kepada tim serta menjaga komunikasi profesional dengan kontak tersebut guna menjajaki kolaborasi atau studi tiru bagi instansi.",
-        "score": 5,
-        "rationale": "Mengubah jejaring personal menjadi aset kolaborasi dan pembelajaran institusi."
+        "text": "Menyampaikan bahwa anggaran bulan depan belum pasti sehingga perekrutan menjadi tanggung jawab mereka",
+        "score": 4,
+        "rationale": "Jujur, tetapi tidak membantu mitra mendapat kepastian."
       }
     ],
-    "explanation": "Jejaring kerja hasil kegiatan kedinasan bernilai tinggi bila dirawat secara profesional dan diterjemahkan menjadi transfer pengetahuan serta peluang kolaborasi bagi organisasi.",
-    "quickTip": "Pulang dari seminar/diklat → bagikan ringkasan ke tim + rawat jejaring untuk potensi kolaborasi instansi.",
-    "reference": "Core Values ASN BerAKHLAK (Kompeten & Kolaboratif)",
+    "explanation": "Menjaga rahasia tidak berarti membiarkan mitra mengambil keputusan yang merugikan. Beri saran yang aman, lalu dorong pimpinan memberi kepastian.",
+    "quickTip": "Jangan bocorkan, jangan pula menyesatkan.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -9190,7 +9190,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menyelaraskan kembali tujuan bersama berfokus pada warga penerima manfaat, menyepakati protokol pertukaran data yang aman dan sesuai regulasi privasi, serta memetakan bagaimana kolaborasi justru membantu capaian indikator tiap dinas.",
+        "text": "Mengembalikan fokus ke warga penerima manfaat dan menyepakati aturan pertukaran data yang aman.",
         "score": 5,
         "rationale": "Memecah ego sektoral dengan visi bersama, menjawab kekhawatiran tata kelola data, dan menciptakan insentif kolaboratif."
       },
@@ -9241,7 +9241,7 @@
       },
       {
         "key": "B",
-        "text": "Berinisiatif mengajak berbicara secara terbuka dengan nada positif untuk meluruskan sisa kesalahpahaman, lalu menyepakati cara kerja kolaboratif yang fokus pada kualitas rencana strategis.",
+        "text": "Mengajaknya bicara terbuka untuk meluruskan kesalahpahaman, lalu menyepakati cara kerja bersama.",
         "score": 5,
         "rationale": "Dewasa secara emosional, memulihkan hubungan kerja, dan mendahulukan kepentingan organisasi."
       },
@@ -9415,7 +9415,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengalihkan pembicaraan dengan ramah untuk mencairkan suasana, lalu mengingatkan rekan yang bercanda secara pribadi dengan santun agar tidak menggunakan stereotip suku, serta menyapa pegawai baru agar merasa diterima.",
+        "text": "Mengalihkan suasana dengan ramah, lalu menegur rekan itu secara pribadi dan menyapa pegawai baru dengan hangat.",
         "score": 5,
         "rationale": "Elegan, menjaga martabat semua pihak, menghentikan stereotip, dan merawat lingkungan kerja inklusif."
       },
@@ -9478,7 +9478,7 @@
       },
       {
         "key": "D",
-        "text": "Berdialog dengan tokoh adat terlebih dahulu untuk memahami nilai kearifan lokal mereka, lalu menjelaskan bagaimana program sanitasi dapat diselaraskan untuk mendukung tradisi menjaga alam desa.",
+        "text": "Berdialog dulu dengan tokoh adat, lalu menyelaraskan program dengan tradisi menjaga alam.",
         "score": 5,
         "rationale": "Menghormati struktur sosial lokal, partisipatif, dan mengintegrasikan program dengan kearifan setempat."
       },
@@ -9505,7 +9505,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengusulkan kesepakatan tata komunikasi tim yang memadukan keduanya: diskusi strategis dilakukan tatap muka dengan sopan santun, sementara koordinasi cepat memanfaatkan aplikasi pesan dengan etika bahasa yang saling menghormati.",
+        "text": "Mengusulkan aturan tim: diskusi strategis tatap muka, koordinasi cepat lewat aplikasi dengan bahasa santun dan saling menghormati.",
         "score": 5,
         "rationale": "Menjembatani keragaman generasi, saling menghargai, dan meningkatkan efektivitas kerja tim."
       },
@@ -9550,7 +9550,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Memfasilitasi pertemuan mediasi yang netral bersama tokoh kedua kelompok, menyepakati susunan acara yang setara (misalnya kolaborasi pembukaan bersama atau pengundian terbuka), dan menegaskan tujuan acara sebagai ruang persatuan daerah.",
+        "text": "Memediasi kedua kelompok secara netral dan menyepakati susunan acara yang setara.",
         "score": 5,
         "rationale": "Netral, inklusif, meredam konflik sosial, dan memperkuat peran ASN sebagai pemersatu bangsa."
       },
@@ -9601,7 +9601,7 @@
       },
       {
         "key": "B",
-        "text": "Mengaktifkan fitur takarir otomatis (live captions), mengusulkan aturan bicara bergiliran di rapat, serta membagikan ringkasan poin diskusi secara waktu nyata di kolom obrolan agar ia dapat berpartisipasi penuh.",
+        "text": "Mengaktifkan takarir otomatis, mengatur bicara bergiliran, dan menulis ringkasan langsung di kolom obrolan.",
         "score": 5,
         "rationale": "Mewujudkan lingkungan kerja inklusif, aksesibel, dan menghormati kesetaraan hak pegawai."
       },

@@ -10,7 +10,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menghampiri warga tersebut dengan ramah, menanyakan keperluannya, lalu membantunya mengambil nomor antrean prioritas serta menjelaskan alur layanan secara pelan dan jelas.",
+        "text": "Menghampirinya dengan ramah, menanyakan keperluannya, lalu membantu mengambil nomor antrean prioritas.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan pelayanan proaktif, ramah, dan inklusif terhadap kelompok rentan (lansia) sesuai asas aksesibilitas pelayanan publik."
       },
@@ -73,7 +73,7 @@
       },
       {
         "key": "D",
-        "text": "Menenangkan pemohon dengan senyum, menjelaskan kekurangan berkas secara jelas, dan mengarahkannya ke tempat fotokopi terdekat atau fasilitas salin dokumen di kantor agar permohonannya tetap bisa diproses hari itu.",
+        "text": "Menenangkannya, menjelaskan kekurangannya, dan menunjukkan fotokopi terdekat agar berkasnya selesai hari ini.",
         "score": 5,
         "rationale": "Skor 5 menggabungkan empati, kepatuhan SOP persyaratan, dan solusi praktis agar warga tetap terlayani."
       },
@@ -124,7 +124,7 @@
       },
       {
         "key": "E",
-        "text": "Menyampaikan dengan sopan bahwa suara kurang jelas, berbicara dengan artikulasi pelan dan jelas, serta menawarkan pengiriman rincian syarat melalui pesan WhatsApp atau email resmi instansi.",
+        "text": "Menyampaikan bahwa suaranya kurang jelas, berbicara pelan, dan menawarkan rincian syarat lewat pesan resmi.",
         "score": 5,
         "rationale": "Skor 5 memastikan informasi tersampaikan akurat melalui kanal alternatif resmi dengan komunikasi yang santun."
       }
@@ -163,7 +163,7 @@
       },
       {
         "key": "D",
-        "text": "Tetap melayani kedua warga tersebut dengan ramah dan teliti hingga tuntas sebelum memulai waktu istirahat, atau berkoordinasi dengan rekan pengganti agar antrean tidak terhenti.",
+        "text": "Melayani kedua warga sampai tuntas, atau meminta rekan menggantikan sebelum beristirahat.",
         "score": 5,
         "rationale": "Skor 5 mendahulukan kepuasan dan kepastian layanan masyarakat tanpa mengorbankan ketelitian."
       },
@@ -196,7 +196,7 @@
       },
       {
         "key": "B",
-        "text": "Segera membukakan pintu dengan ramah, menanyakan bentuk bantuan yang diperlukan dengan menghormati kemandiriannya, dan mengarahkannya ke loket ramah disabilitas.",
+        "text": "Membukakan pintu, menanyakan bantuan yang ia perlukan, dan mengarahkannya ke loket ramah disabilitas terdekat.",
         "score": 5,
         "rationale": "Skor 5 menerapkan etika layanan disabilitas yang proaktif, santun, dan menghargai martabat serta kemandirian penyandang disabilitas."
       },
@@ -241,7 +241,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak amplop tersebut dengan halus dan tersenyum sambil menjelaskan bahwa layanan yang diberikan gratis dan sudah menjadi kewajiban ASN melayani dengan baik.",
+        "text": "Menolaknya dengan senyum sambil menjelaskan bahwa layanan ini gratis dan memang kewajiban ASN kepada warga.",
         "score": 5,
         "rationale": "Skor 5 menegakkan integritas anti-gratifikasi sekaligus menjaga keramahan dan edukasi kepada masyarakat."
       },
@@ -280,7 +280,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menjelaskan dengan ramah bahwa loket tersebut khusus akta kelahiran, lalu mengarahkannya dengan jelas ke loket pindah domisili sambil memastikan ia sudah membawa nomor antrean yang sesuai.",
+        "text": "Menjelaskan dengan ramah, menunjukkan loket pindah domisili, dan memeriksa nomor antreannya.",
         "score": 5,
         "rationale": "Skor 5 memberikan informasi akurat, ramah, dan membantu warga agar tidak kembali salah antre."
       },
@@ -331,7 +331,7 @@
       },
       {
         "key": "B",
-        "text": "Membantunya memindai kode QR secara sabar, memandu pengisian formulir langkah demi langkah, atau menyediakan formulir manual cadangan jika memang kesulitan menggunakan ponsel.",
+        "text": "Membantunya memindai kode dan mengisi langkah demi langkah, atau memberi formulir manual.",
         "score": 5,
         "rationale": "Skor 5 mendampingi transformasi digital dengan sabar tanpa mengucilkan warga yang belum melek teknologi."
       },
@@ -394,7 +394,7 @@
       },
       {
         "key": "E",
-        "text": "Segera merapikan brosur dan kursi agar ruang tunggu nyaman sebelum warga masuk, sambil memberi tahu petugas kebersihan secara baik jika masih ada bagian yang perlu dibersihkan.",
+        "text": "Merapikan brosur dan kursi sebelum warga masuk, lalu memberi tahu petugas kebersihan sisanya.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan inisiatif tinggi dan kepedulian terhadap standar kenyamanan ruang pelayanan publik."
       }
@@ -427,7 +427,7 @@
       },
       {
         "key": "C",
-        "text": "Memohon maaf secara tulus atas keterlambatan tersebut, menjelaskan status proses berkas secara transparan, serta menawarkan notifikasi pesan resmi begitu berkas selesai besok agar ia tidak bolak-balik sia-sia.",
+        "text": "Meminta maaf, menjelaskan status berkas, dan menawarkan kabar lewat pesan saat selesai besok.",
         "score": 5,
         "rationale": "Skor 5 mengedepankan akuntabilitas, transparansi, permintaan maaf yang tulus, dan solusi pencegahan ketidaknyamanan berulang."
       },
@@ -484,7 +484,7 @@
       },
       {
         "key": "E",
-        "text": "Tetap tersenyum tenang, menjelaskan dengan sopan bahwa jenis berkas yang sedang diproses memerlukan verifikasi data yang lebih rinci demi keakuratan dokumen pemohon, dan memastikan antrean tetap berjalan secepat mungkin.",
+        "text": "Tetap ramah dan menjelaskan bahwa berkas di loket ini perlu verifikasi yang lebih rinci.",
         "score": 5,
         "rationale": "Skor 5 menjaga ketenangan, memberikan edukasi transparan tanpa defensif, dan menjaga kepercayaan masyarakat."
       }
@@ -562,7 +562,7 @@
       },
       {
         "key": "C",
-        "text": "Menyapa dengan tenang dan sopan, menjelaskan bahwa semua pemohon dilayani secara adil sesuai nomor antrean kecuali kelompok prioritas sesuai SOP, lalu membantunya mengambil nomor antrean.",
+        "text": "Menjelaskan dengan sopan bahwa layanan sesuai nomor antrean, lalu membantunya mengambil nomor.",
         "score": 5,
         "rationale": "Skor 5 menegakkan keadilan dan non-diskriminasi pelayanan secara tegas namun tetap santun."
       },
@@ -595,7 +595,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera menyampaikan permohonan maaf dan informasi jujur mengenai gangguan sistem beserta estimasi penanganannya, sambil tetap menerima verifikasi berkas secara manual agar langsung diproses begitu jaringan pulih.",
+        "text": "Meminta maaf, menyampaikan estimasi penanganan, dan tetap memeriksa berkas secara manual agar cepat diproses saat pulih.",
         "score": 5,
         "rationale": "Skor 5 mengombinasikan komunikasi transparan, empati, dan langkah mitigasi paralel agar waktu tunggu warga tidak terbuang."
       },
@@ -640,7 +640,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mendengarkan keluhannya dengan tenang tanpa memotong, memohon maaf mewakili instansi, segera memproses perbaikan dokumen sebagai prioritas tanpa biaya tambahan, dan memastikan hasilnya akurat sebelum diserahkan.",
+        "text": "Mendengarkan, meminta maaf, dan memprioritaskan perbaikan dokumen tanpa biaya tambahan.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan tanggung jawab institusional, pengendalian emosi, dan pemulihan layanan (service recovery) yang cepat."
       },
@@ -703,7 +703,7 @@
       },
       {
         "key": "D",
-        "text": "Segera memprioritaskan pemeriksaan medis balita tersebut ke ruang tindakan sambil membantu mengecek kepesertaan BPJS menggunakan NIK atau meminjamkan pengisi daya setelah anaknya ditangani.",
+        "text": "Mendahulukan pemeriksaan balita itu sambil mengecek kepesertaan BPJS lewat NIK.",
         "score": 5,
         "rationale": "Skor 5 mendahulukan keselamatan nyawa/kedaruratan pasien sambil tetap menyelesaikan verifikasi administrasi secara solutif."
       },
@@ -736,7 +736,7 @@
       },
       {
         "key": "B",
-        "text": "Menerapkan SOP terbaru (4 dokumen) secara konsisten, mengedukasi warga tentang kemudahan aturan baru, dan mengingatkan rekan kerja dengan baik agar seluruh loket seragam mengikuti kebijakan terbaru.",
+        "text": "Menerapkan SOP 4 dokumen, menjelaskannya ke warga, dan mengingatkan rekan agar semua loket seragam.",
         "score": 5,
         "rationale": "Skor 5 memastikan konsistensi penerapan SOP baru, memberi manfaat penyederhanaan kepada warga, dan menyelaraskan tim."
       },
@@ -787,7 +787,7 @@
       },
       {
         "key": "C",
-        "text": "Menyambutnya dengan ramah dan kontak mata yang sopan, menggunakan media tulisan/papan ketik atau aplikasi teks untuk berkomunikasi secara jelas, serta memastikan setiap tahapan layanan dipahami dengan baik.",
+        "text": "Menyambutnya dengan ramah, berkomunikasi lewat tulisan, dan memastikan tiap tahap ia pahami.",
         "score": 5,
         "rationale": "Skor 5 adaptif, inklusif, menghormati penyandang disabilitas sensorik, dan memastikan komunikasi layanan tetap efektif."
       },
@@ -832,7 +832,7 @@
       },
       {
         "key": "C",
-        "text": "Menghampiri warga tersebut dengan sopan, menanyakan kendala yang dialaminya, memohon maaf atas ketidaknyamanan, membantu menyelesaikan keperluannya jika belum tuntas, lalu menyampaikan evaluasi secara privat kepada rekan terkait.",
+        "text": "Menghampiri warga, meminta maaf, membantu keperluannya, lalu menyampaikan masukan pribadi ke rekan.",
         "score": 5,
         "rationale": "Skor 5 cepat melakukan pemulihan layanan (service recovery), menjaga reputasi instansi secara elegan, dan membangun perbaikan internal."
       },
@@ -871,7 +871,7 @@
       },
       {
         "key": "B",
-        "text": "Mengusulkan penyediaan meja pra-verifikasi dan petugas pemandu pengisian formulir di ruang tunggu, serta menyediakan formulir digital yang bisa diisi sebelum datang ke kantor.",
+        "text": "Mengusulkan meja pra-verifikasi, petugas pemandu, dan formulir digital yang diisi dari rumah sebelum datang.",
         "score": 5,
         "rationale": "Skor 5 menyasar akar masalah secara sistematis, menggabungkan solusi langsung di lokasi dan inovasi digital."
       },
@@ -922,7 +922,7 @@
       },
       {
         "key": "C",
-        "text": "Menjelaskan dengan empati bahwa surat pengantar merupakan syarat wajib SOP, lalu membantu mencarikan solusi sesuai aturan seperti mengonfirmasi apakah sekretaris RT/pengurus RT atau RW berwenang menandatangani pengganti agar bisa segera diproses hari itu.",
+        "text": "Menjelaskan bahwa surat pengantar wajib, lalu membantu mengecek pengurus RT/RW yang berwenang menggantikan.",
         "score": 5,
         "rationale": "Skor 5 tetap menjaga integritas SOP sambil aktif membantu mencari jalan keluar sah dalam batas waktu mendesak."
       },
@@ -973,7 +973,7 @@
       },
       {
         "key": "D",
-        "text": "Tetap mencatat dan memverifikasi laporan berdasarkan bukti foto serta lokasi yang jelas, meneruskannya ke unit teknis terkait, dan memperbarui status tindak lanjutnya secara transparan di kanal pengaduan.",
+        "text": "Mencatat laporan sesuai bukti foto, meneruskannya ke unit teknis, dan memperbarui statusnya.",
         "score": 5,
         "rationale": "Skor 5 berorientasi pada substansi kepentingan publik dan transparansi penanganan pengaduan meski pelapor anonim."
       },
@@ -1006,7 +1006,7 @@
       },
       {
         "key": "B",
-        "text": "Meminta izin secara sopan kepada pemohon di hadapan Anda selama beberapa detik untuk mengangkat telepon, menyampaikan bahwa penelepon akan dihubungi kembali atau mencatat pesannya singkat, lalu segera melanjutkan pelayanan tatap muka.",
+        "text": "Meminta izin sebentar kepada pemohon, mencatat pesan penelepon secara singkat, lalu melanjutkan pelayanan tatap muka.",
         "score": 5,
         "rationale": "Skor 5 profesional dalam mengelola dua kanal layanan sekaligus dengan tetap menghormati pemohon yang sedang dilayani."
       },
@@ -1069,7 +1069,7 @@
       },
       {
         "key": "E",
-        "text": "Tetap bersikap ramah dan sabar, menggunakan bahasa Indonesia sederhana serta alat bantu visual/contoh dokumen, dan jika perlu meminta bantuan rekan kerja yang memahami bahasa daerah tersebut sebagai penerjemah.",
+        "text": "Memakai bahasa sederhana dan contoh dokumen, serta meminta rekan yang paham bahasanya membantu menerjemahkan.",
         "score": 5,
         "rationale": "Skor 5 inklusif, menghargai keberagaman bahasa warga, dan memastikan ketepatan layanan tanpa membuat warga merasa minder."
       }
@@ -1090,7 +1090,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengajak seluruh warga yang selesai dilayani secara objektif untuk mengisi survei IKM sesuai pengalaman nyata mereka, serta mengingatkan rekan bahwa data jujur penting sebagai bahan perbaikan mutu layanan.",
+        "text": "Mengajak semua warga mengisi survei apa adanya dan mengingatkan rekan pentingnya data jujur.",
         "score": 5,
         "rationale": "Skor 5 menjunjung tinggi integritas pengukuran mutu layanan dan menjadikan suara warga sebagai dasar evaluasi nyata."
       },
@@ -1135,7 +1135,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Memohon maaf atas adanya brosur lama yang masih beredar, menunjukkan dasar peraturan tarif terbaru secara transparan beserta rinciannya di aplikasi, dan segera melaporkan penarikan brosur lama agar tidak membingungkan warga lain.",
+        "text": "Meminta maaf atas brosur lama, menunjukkan dasar tarif terbaru, dan segera mengusulkan penarikannya.",
         "score": 5,
         "rationale": "Skor 5 mengedepankan transparansi regulasi, klarifikasi akurat, dan pencegahan kebingungan berulang bagi publik."
       },
@@ -1198,7 +1198,7 @@
       },
       {
         "key": "D",
-        "text": "Menghampiri dengan sopan, meminta pengertian para pemuda di kursi prioritas agar memberikan tempat duduk kepada ibu hamil sesuai peruntukannya, dan memastikan ibu tersebut duduk nyaman serta mendapat nomor antrean prioritas.",
+        "text": "Meminta para pemuda dengan sopan memberikan kursi prioritas, lalu memastikan ibu itu duduk nyaman.",
         "score": 5,
         "rationale": "Skor 5 tegas menjaga fungsi fasilitas kelompok rentan dengan pendekatan edukatif yang sopan."
       },
@@ -1243,7 +1243,7 @@
       },
       {
         "key": "D",
-        "text": "Memohon izin sebentar dengan sopan, segera memeriksa buku panduan SOP resmi atau mengonfirmasi kepada petugas senior agar jawaban yang diberikan 100% akurat, lalu mencatatnya sebagai bahan belajar.",
+        "text": "Memohon izin sebentar untuk mengecek SOP atau bertanya ke senior, lalu memberi jawaban yang akurat dan mencatatnya.",
         "score": 5,
         "rationale": "Skor 5 mengutamakan akurasi informasi layanan, profesionalisme, dan kemauan belajar cepat."
       },
@@ -1288,7 +1288,7 @@
       },
       {
         "key": "D",
-        "text": "Memberikan data ringkasan realisasi program yang termasuk informasi publik sesuai prosedur PPID, namun menolak dengan sopan pemberian nomor telepon dan alamat rinci karena termasuk data pribadi yang dilindungi undang-undang.",
+        "text": "Memberikan ringkasan yang termasuk informasi publik, dan menolak membuka nomor telepon serta alamat warga.",
         "score": 5,
         "rationale": "Skor 5 menyeimbangkan transparansi informasi publik dengan perlindungan data pribadi warga sesuai hukum."
       },
@@ -1333,7 +1333,7 @@
       },
       {
         "key": "D",
-        "text": "Berkoordinasi dengan atasan dan rekan untuk membuka loket tambahan/mempercepat alur verifikasi, menginformasikan perkiraan waktu tunggu secara transparan di ruang tunggu, dan tetap melayani dengan ramah tanpa mengurangi ketelitian.",
+        "text": "Mengusulkan loket tambahan, memberi tahu perkiraan waktu tunggu, dan tetap melayani dengan teliti tanpa tergesa-gesa.",
         "score": 5,
         "rationale": "Skor 5 memadukan koordinasi kapasitas layanan, transparansi ekspektasi waktu, dan penjagaan mutu layanan."
       },
@@ -1366,7 +1366,7 @@
       },
       {
         "key": "B",
-        "text": "Menjelaskan dengan empati bahwa surat kuasa dan identitas asli wajib demi keamanan data pemilik dokumen, lalu menawarkan solusi sesuai SOP seperti format surat kuasa sederhana bermeterai yang bisa dibuat cepat atau layanan antar dokumen jika tersedia.",
+        "text": "Menjelaskan alasan surat kuasa wajib, lalu menawarkan format sederhana yang bisa dibuat cepat atau layanan antar.",
         "score": 5,
         "rationale": "Skor 5 menjaga keamanan data dan kepatuhan SOP dengan penuh empati serta menawarkan jalan keluar praktis yang sah."
       },
@@ -1417,7 +1417,7 @@
       },
       {
         "key": "C",
-        "text": "Membalas komentar secara profesional, tenang, dan sopan dengan memohon maaf atas ketidaknyamanannya, meminta detail nomor tiket/lokasi melalui pesan langsung (DM) untuk ditindaklanjuti, serta melaporkannya ke unit pengawasan layanan.",
+        "text": "Membalas dengan sopan, meminta detail lewat pesan langsung, dan meneruskannya ke unit pengawasan.",
         "score": 5,
         "rationale": "Skor 5 merespons komplain digital secara elegan, transparan, berorientasi penyelesaian, dan menjaga reputasi publik."
       },
@@ -1456,7 +1456,7 @@
       },
       {
         "key": "B",
-        "text": "Tetap menyambutnya dengan ramah, memanfaatkan aplikasi penerjemah resmi atau panduan dwibahasa yang ada, dan jika perlu berkoordinasi dengan rekan yang fasih berbahasa Inggris agar ia mendapat informasi akurat.",
+        "text": "Menyambutnya dengan ramah, memakai penerjemah atau panduan dwibahasa, dan meminta bantuan rekan.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan pelayanan yang inklusif, adaptif dengan teknologi, dan profesional tanpa diskriminasi."
       },
@@ -1519,7 +1519,7 @@
       },
       {
         "key": "E",
-        "text": "Berkoordinasi secara sopan dengan bagian umum dan rekan terkait agar kardus arsip segera dipindahkan ke gudang arsip, sehingga ruang laktasi kembali bersih, privat, dan siap digunakan ibu menyusui.",
+        "text": "Meminta bagian umum memindahkan kardus ke gudang agar ruang laktasi siap dipakai lagi.",
         "score": 5,
         "rationale": "Skor 5 aktif menjaga fungsi fasilitas inklusif pelayanan publik melalui koordinasi konstruktif."
       }
@@ -1552,7 +1552,7 @@
       },
       {
         "key": "C",
-        "text": "Menjelaskan dengan ramah bahwa layanan tersebut berada di kewenangan instansi terkait, memberikan informasi alamat, kanal layanan daring (jika ada), serta persyaratan umum yang Anda ketahui agar warga tidak datang dengan tangan kosong.",
+        "text": "Menjelaskan instansi yang berwenang, alamat, kanal daring, dan syarat umum yang diketahui.",
         "score": 5,
         "rationale": "Skor 5 menerapkan prinsip pelayanan publik yang memudahkan masyarakat dan informatif meski di luar kewenangan langsung."
       },
@@ -1597,7 +1597,7 @@
       },
       {
         "key": "C",
-        "text": "Tetap melaksanakan pelayanan keliling sesuai jadwal dengan penuh semangat, berkoordinasi dengan perangkat desa untuk menginformasikan kepada warga bahwa petugas sudah siap di lokasi, serta melayani setiap warga yang hadir secara optimal.",
+        "text": "Tetap bertugas sesuai jadwal dan meminta perangkat desa mengabarkan bahwa petugas sudah siap.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan komitmen tinggi terhadap pemerataan akses layanan publik di wilayah terpencil meski dalam kondisi menantang."
       },
@@ -1624,44 +1624,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Pelayanan Publik",
-    "difficulty": "MEDIUM",
-    "stem": "Anda menemukan kekeliruan redaksi pada papan maklumat pelayanan di lobi kantor yang mencantumkan waktu penyelesaian 2 hari kerja, padahal SOP terbaru yang telah disahkan menetapkan 1 hari kerja. Apa yang Anda lakukan?",
+    "difficulty": "HOTS",
+    "stem": "Hanya tersisa satu nomor layanan hari ini. Seorang pensiunan sudah datang untuk ketiga kalinya dan berada di urutan berikutnya. Di belakangnya, seorang calon pekerja migran memerlukan surat yang sama karena berangkat besok pagi. Tindakan Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Membiarkannya saja karena tertulis 2 hari justru memberi ruang aman bagi petugas bila terjadi keterlambatan.",
-        "score": 2,
-        "rationale": "Skor 2 tidak transparan dan mengurangi hak masyarakat mengetahui standar kecepatan layanan resmi."
+        "text": "Melayani pensiunan, lalu menghubungi kantor lain yang masih buka untuk calon pekerja migran itu",
+        "score": 4,
+        "rationale": "Adil dan membantu, tetapi hasil di kantor lain belum pasti."
       },
       {
         "key": "B",
-        "text": "Tetap menjanjikan 2 hari kerja kepada warga mengikuti papan lama agar beban kerja lebih santai.",
-        "score": 1,
-        "rationale": "Skor 1 melanggar SOP terbaru dan menurunkan standar kinerja pelayanan publik."
+        "text": "Meminta izin atasan menambah satu layanan agar keduanya selesai hari ini, sesuai urutan",
+        "score": 5,
+        "rationale": "Urutan dihormati dan kebutuhan mendesak ikut terpenuhi."
       },
       {
         "key": "C",
-        "text": "Segera melaporkan ketidaksesuaian tersebut kepada atasan dan bagian humas/umum agar papan maklumat diperbarui sesuai SOP terbaru, serta memastikan di loket warga mendapat informasi standar waktu 1 hari kerja.",
-        "score": 5,
-        "rationale": "Skor 5 memastikan akurasi maklumat pelayanan publik dan keselarasan informasi antara aturan dan praktik lapangan."
+        "text": "Menjelaskan keadaannya kepada pensiunan dan meminta kerelaannya bertukar giliran sekali ini",
+        "score": 3,
+        "rationale": "Terbuka, tetapi beban kembali jatuh kepada warga yang sudah tiga kali datang."
       },
       {
         "key": "D",
-        "text": "Mencatat temuan tersebut untuk diusulkan perbaikannya pada anggaran pengadaan tahun depan.",
-        "score": 3,
-        "rationale": "Skor 3 terlalu lambat padahal informasi publik yang keliru perlu segera diperbarui (minimal dengan ralat sementara)."
+        "text": "Memberikan nomor terakhir kepada calon pekerja migran tanpa menjelaskan apa pun kepada pensiunan",
+        "score": 1,
+        "rationale": "Melanggar urutan dan merusak kepercayaan."
       },
       {
         "key": "E",
-        "text": "Menyampaikan kepada setiap pemohon di loket bahwa layanan sekarang selesai 1 hari kerja meskipun di papan tertulis 2 hari.",
-        "score": 4,
-        "rationale": "Skor 4 jujur kepada pemohon di loket Anda, tetapi tidak memperbaiki sumber ketidaksesuaian di papan maklumat."
+        "text": "Melayani pensiunan sesuai urutan dan meminta calon pekerja migran menunda keberangkatannya",
+        "score": 2,
+        "rationale": "Sesuai urutan, tetapi mengabaikan akibat besar bagi warga lain."
       }
     ],
-    "explanation": "Maklumat pelayanan merupakan janji resmi instansi kepada publik yang wajib mutakhir dan selaras dengan standar pelayanan terbaru.",
-    "quickTip": "Segera laporkan dan perbaiki informasi publik yang kedaluwarsa agar selaras dengan SOP terbaru.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Bila dua kebutuhan sama-sama sah, cari dulu cara menambah kapasitas sebelum mengorbankan salah satunya. Penambahan tetap memerlukan izin.",
+    "quickTip": "Perbesar kapasitas dahulu, baru memilih.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -1675,7 +1675,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Tetap bersikap sabar dan ramah, membantu menjelaskan poin yang membingungkan dengan bahasa sangat sederhana atau meminta rekan petugas informasi mendampinginya di meja bantu agar antrean tetap lancar.",
+        "text": "Tetap sabar dan meminta petugas informasi mendampinginya di meja bantu agar antrean lancar.",
         "score": 5,
         "rationale": "Skor 5 menjaga kesabaran, empati kepada warga yang kesulitan, sekaligus menjaga kelancaran antrean pemohon lainnya."
       },
@@ -1738,7 +1738,7 @@
       },
       {
         "key": "D",
-        "text": "Menyapa dengan jelas memperkenalkan diri, meminta izin sebelum memeriksa berkas di mapnya, menjelaskan setiap langkah layanan secara verbal dengan rinci, dan membantunya menavigasi proses hingga selesai dengan tetap menghormati kemandiriannya.",
+        "text": "Memperkenalkan diri, meminta izin memeriksa berkas, dan menjelaskan tiap langkah secara lisan sampai selesai.",
         "score": 5,
         "rationale": "Skor 5 menerapkan standar etika interaksi dengan penyandang disabilitas netra secara utuh, hormat, dan inklusif."
       },
@@ -1759,44 +1759,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Pelayanan Publik",
-    "difficulty": "MEDIUM",
-    "stem": "Setelah jam pelayanan resmi berakhir pukul 15.00, seorang buruh harian datang tergesa-gesa pukul 15.05 sambil memohon agar berkasnya bisa diterima hari itu karena ia hanya mendapat izin kerja setengah hari dari tempatnya bekerja. Sistem aplikasi masih aktif hingga pukul 15.30. Tindakan Anda adalah...",
+    "difficulty": "HOTS",
+    "stem": "Seorang ibu meminta alamat barunya dirahasiakan karena pernah mengalami kekerasan dari suaminya. Seminggu kemudian, suaminya datang membawa kartu keluarga yang sah dan meminta data alamat itu. Tindakan Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Menegurnya karena datang terlambat padahal jam layanan sudah tertulis jelas di pintu masuk.",
+        "text": "Memberikan alamat itu karena kartu keluarganya sah dan namanya tercantum sebagai kepala keluarga",
         "score": 1,
-        "rationale": "Skor 1 tidak empatik dan merusak citra pelayanan ASN."
+        "rationale": "Membahayakan keselamatan warga."
       },
       {
         "key": "B",
-        "text": "Meminta izin atasan terlebih dahulu apakah boleh menerima pemohon yang datang 5 menit setelah loket tutup.",
+        "text": "Meminta suami mengisi permohonan tertulis dan menunggu keputusan atasan pada hari berikutnya",
         "score": 3,
-        "rationale": "Skor 3 terlalu prosedural untuk diskresi kecil yang jelas masih dalam batas jam kerja dan sistem aktif."
+        "rationale": "Aman sementara, tetapi memberi harapan bahwa data dapat dibuka."
       },
       {
         "key": "C",
-        "text": "Menerima dan melayani berkasnya dengan ramah karena sistem masih aktif dan Anda masih berada di kantor, sambil menginformasikan dengan baik jam operasional resmi agar ke depannya ia bisa merencanakan lebih awal.",
+        "text": "Tidak membuka alamat maupun alasannya, lalu melaporkan keadaannya kepada atasan",
         "score": 5,
-        "rationale": "Skor 5 menunjukkan empati sosial dan orientasi pelayanan warga yang tinggi tanpa melanggar batas sistem operasional."
+        "rationale": "Keselamatan ibu terjaga tanpa membocorkan keadaannya."
       },
       {
         "key": "D",
-        "text": "Menolak dengan sopan karena jam layanan loket sudah lewat 5 menit dan memintanya datang besok pagi.",
-        "score": 2,
-        "rationale": "Skor 2 kaku dan kurang peka terhadap kondisi warga pekerja harian padahal sistem masih terbuka."
+        "text": "Menolak memberikan alamat dengan alasan umum perlindungan data, lalu melayani keperluannya yang lain",
+        "score": 4,
+        "rationale": "Data terjaga, tetapi risikonya tidak diteruskan kepada atasan."
       },
       {
         "key": "E",
-        "text": "Menerima berkasnya untuk diperiksa kelengkapannya hari itu juga agar besok pagi langsung diproses tanpa ia harus mengantre lama lagi.",
-        "score": 4,
-        "rationale": "Skor 4 tetap membantu dan meringankan warga, meski sebenarnya masih bisa diproses tuntas saat itu juga."
+        "text": "Menjelaskan bahwa istrinya meminta alamat itu dirahasiakan sehingga Anda tidak bisa membantunya",
+        "score": 2,
+        "rationale": "Alamat aman, tetapi permintaan ibu itu justru terbongkar."
       }
     ],
-    "explanation": "Dalam batas regulasi dan ketersediaan sistem, fleksibilitas yang empatik terhadap kondisi warga rentan mencerminkan jiwa pelayanan publik ASN.",
-    "quickTip": "Jika masih memungkinkan secara sistem dan aturan, utamakan empati untuk melayani warga.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Dokumen yang sah tidak otomatis memberi hak atas semua data. Saat keselamatan terancam, alamat dan alasan kerahasiaannya sama-sama harus dijaga.",
+    "quickTip": "Lindungi datanya, dan jangan bocorkan alasannya.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -1834,7 +1834,7 @@
       },
       {
         "key": "E",
-        "text": "Segera menenangkan warga dengan empati dan mengumumkan penyebab serta estimasi perbaikan secara transparan, mengalihkan kasus darurat medis ke prosedur layanan manual/daring berbasis baterai perangkat, berkoordinasi dengan teknisi gedung, serta memberi keterangan resmi yang tenang kepada jurnalis.",
+        "text": "Mengumumkan penyebab dan estimasi perbaikan, melayani kasus medis darurat secara manual, dan memberi keterangan resmi yang tenang ke jurnalis.",
         "score": 5,
         "rationale": "Skor 5 memperlihatkan kepemimpinan krisis pelayanan publik: mitigasi darurat, transparansi publik, prioritas keselamatan, dan manajemen komunikasi media."
       }
@@ -1861,7 +1861,7 @@
       },
       {
         "key": "B",
-        "text": "Mengumpulkan data keluhan lapangan secara objektif, menyusun telaah kebijakan kepada pimpinan agar layanan hibrida (loket pendampingan luring bagi kelompok rentan/minim akses digital) dibuka kembali selama masa transisi, sekaligus mengusulkan penyederhanaan antarmuka aplikasi dan sosialisasi ke desa.",
+        "text": "Mengumpulkan data keluhan dan mengusulkan loket pendampingan selama transisi serta aplikasi yang lebih sederhana.",
         "score": 5,
         "rationale": "Skor 5 memadukan dukungan terhadap inovasi digital dengan prinsip keadilan akses (inklusivitas) berbasis bukti lapangan."
       },
@@ -1906,7 +1906,7 @@
       },
       {
         "key": "B",
-        "text": "Menghormati niat baik tokoh tersebut secara santun, menjelaskan asas kesetaraan antrean agar warga lain tidak dirugikan, lalu menawarkan mekanisme sah seperti layanan kolektif terjadwal/jemput bola desa atau pendaftaran sesuai kuota antrean resmi yang transparan.",
+        "text": "Menghormati niatnya, menjelaskan kesetaraan antrean, dan menawarkan layanan kolektif terjadwal di desa.",
         "score": 5,
         "rationale": "Skor 5 menjaga keadilan bagi seluruh pemohon, menghargai inisiatif tokoh masyarakat, dan memberikan saluran solusi kolektif yang sah sesuai SOP."
       },
@@ -1969,7 +1969,7 @@
       },
       {
         "key": "E",
-        "text": "Mengumpulkan bukti dan kronologi objektif secara hati-hati, melaporkannya melalui saluran pengawasan internal/whistleblowing resmi kepada pimpinan atau Inspektorat, serta mendorong pengetatan transparansi sistem antrean dan pelacakan berkas agar celah percaloan tertutup.",
+        "text": "Mengumpulkan bukti, melapor lewat saluran pengawasan resmi, dan mendorong antrean yang terbuka.",
         "score": 5,
         "rationale": "Skor 5 menggabungkan keberanian menegakkan integritas melalui jalur resmi berbasis bukti dengan perbaikan sistemik."
       }
@@ -2014,7 +2014,7 @@
       },
       {
         "key": "E",
-        "text": "Segera berkoordinasi dengan pimpinan dan tim IT untuk memperbaiki sistem, mengumumkan secara transparan kepada 200 pemohon terdampak melalui kontak resmi, serta menyediakan mekanisme penerbitan ulang otomatis/prioritas gratis tanpa membebani warga.",
+        "text": "Memperbaiki sistem bersama tim IT, mengumumkannya ke 200 pemohon, dan menerbitkan ulang dokumen secara gratis.",
         "score": 5,
         "rationale": "Skor 5 mengedepankan akuntabilitas, transparansi, pencegahan kerugian warga, dan pemulihan layanan proaktif."
       }
@@ -2041,7 +2041,7 @@
       },
       {
         "key": "B",
-        "text": "Segera mengajak warga tersebut ke ruang konsultasi privat dengan sikap tenang dan penuh empati, menjamin kerahasiaan identitasnya, mencatat kebutuhannya secara sensitif tanpa menghakimi, lalu segera menghubungkannya dengan unit layanan perlindungan perempuan/pendamping psikologis sesuai SOP.",
+        "text": "Mengajaknya ke ruang privat, menjamin kerahasiaannya, lalu menghubungkannya dengan unit perlindungan perempuan.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kepekaan tinggi terhadap privasi, empati trauma-informed, dan rujukan cepat lintas layanan."
       },
@@ -2104,7 +2104,7 @@
       },
       {
         "key": "E",
-        "text": "Menolak usulan tersebut dengan tegas namun baik, menyajikan data apa adanya secara jujur disertai analisis penyebab keterlambatan dan rencana aksi perbaikan konkret, serta segera menuntaskan berkas yang tertunda demi warga.",
+        "text": "Menolaknya, menyajikan data jujur beserta rencana perbaikan, dan menuntaskan berkas tertunda.",
         "score": 5,
         "rationale": "Skor 5 menjunjung tinggi kejujuran, akuntabilitas audit publik, dan komitmen perbaikan nyata daripada pencitraan semu."
       }
@@ -2131,7 +2131,7 @@
       },
       {
         "key": "B",
-        "text": "Tetap tenang dan empatik terhadap kondisi ekonominya, menjelaskan secara transparan kriteria penerima bantuan bencana yang ketat berdasarkan verifikasi lapangan, menolak secara tegas memasukkannya ke daftar bantuan bencana, lalu menginformasikan program bantuan sosial reguler lain yang sesuai syaratnya.",
+        "text": "Berempati, menjelaskan kriteria bantuan bencana, menolak memasukkannya, dan mengarahkan ke bantuan reguler.",
         "score": 5,
         "rationale": "Skor 5 menegakkan keadilan sasaran anggaran publik di bawah tekanan ancaman, sekaligus tetap empatik dan solutif sesuai koridor aturan."
       },
@@ -2188,7 +2188,7 @@
       },
       {
         "key": "D",
-        "text": "Mengajak para petugas senior berdiskusi secara partisipatif dengan menunjukkan data waktu tunggu warga, mendengarkan kekhawatiran beban kerja mereka, menyusun pembagian tugas yang adil serta pelatihan singkat, lalu melakukan uji coba terbatas (pilot) sebelum penerapan penuh.",
+        "text": "Menunjukkan data waktu tunggu, mendengarkan kekhawatiran mereka, membagi tugas dengan adil, lalu menguji coba terbatas.",
         "score": 5,
         "rationale": "Skor 5 mengombinasikan inovasi pelayanan berorientasi warga dengan manajemen perubahan yang inklusif dan terukur."
       },
@@ -2215,7 +2215,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menganalisis bagian yang paling sering salah diisi, menyusun usulan penyederhanaan bahasa formulir ke bahasa lugas disertai contoh pengisian visual/video singkat tanpa mengubah substansi hukumnya, lalu mengujinya bersama perwakilan pelaku UMKM sebelum dipublikasikan.",
+        "text": "Menelaah bagian yang sering salah, menyederhanakan bahasanya, dan mengujinya bersama pelaku UMKM.",
         "score": 5,
         "rationale": "Skor 5 berorientasi penuh pada pengalaman pengguna (user-centered public service) dengan pendekatan berbasis data dan uji coba nyata."
       },
@@ -2272,7 +2272,7 @@
       },
       {
         "key": "C",
-        "text": "Segera turun ke lantai dasar membawa perangkat/formulir untuk melayani warga tersebut di area yang nyaman hingga tuntas, sekaligus mengajukan usulan resmi kepada pimpinan agar disediakan loket layanan inklusif di lantai dasar secara permanen.",
+        "text": "Segera turun melayaninya sampai tuntas, dan mengusulkan loket inklusif permanen di lantai dasar.",
         "score": 5,
         "rationale": "Skor 5 memberikan solusi layanan jemput langsung (immediate accessibility) sekaligus mendorong perbaikan infrastruktur aksesibilitas jangka panjang."
       },
@@ -2317,7 +2317,7 @@
       },
       {
         "key": "C",
-        "text": "Menyiapkan prosedur verifikasi cadangan berbasis dokumen asli/digital milik warga agar 10% pemohon tersebut tetap terlayani hari itu juga, sambil mencatat log gangguan dan berkoordinasi intensif dengan tim IT lintas instansi untuk mempercepat perbaikan sinkronisasi.",
+        "text": "Memakai verifikasi cadangan dari dokumen warga agar tetap terlayani, sambil mencatat dan melaporkan gangguan ke tim IT.",
         "score": 5,
         "rationale": "Skor 5 memastikan kontinuitas layanan bagi masyarakat terdampak sekaligus menyelesaikan akar masalah teknis lintas instansi."
       },
@@ -2350,7 +2350,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menghormati surat tersebut secara profesional, menjelaskan secara lugas dan santun bahwa kelengkapan dokumen lingkungan merupakan syarat mutlak undang-undang demi keselamatan publik, serta membantu mengarahkan proses percepatan pemenuhan dokumen lingkungan secara sah sesuai prosedur.",
+        "text": "Menjelaskan dengan santun bahwa dokumen lingkungan wajib menurut undang-undang, lalu memandu pemenuhannya.",
         "score": 5,
         "rationale": "Skor 5 menjaga supremasi hukum dan independensi pelayanan publik dari intervensi politik secara elegan dan tetap solutif."
       },
@@ -2395,7 +2395,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengapresiasi masukan warga tersebut, segera berkoordinasi dengan tim humas dan IT untuk menerapkan standar aksesibilitas web (teks alternatif pada gambar, versi teks penuh untuk setiap pengumuman, serta kontras warna ramah disabilitas), dan menguji hasilnya bersama perwakilan komunitas disabilitas.",
+        "text": "Mengapresiasinya, lalu bersama tim IT menerapkan standar aksesibilitas dan mengujinya dengan komunitas disabilitas setempat.",
         "score": 5,
         "rationale": "Skor 5 mewujudkan pelayanan digital inklusif secara menyeluruh dengan melibatkan langsung kelompok pengguna yang terdampak."
       },
@@ -2440,7 +2440,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menyampaikan masukan berbasis data keluhan warga agar anggaran diprioritaskan pada opsi B karena langsung menjawab kebutuhan aksesibilitas dan keandalan layanan masyarakat, sambil menawarkan penataan estetika sederhana tanpa biaya besar dari sumber daya yang ada.",
+        "text": "Menyampaikan data keluhan agar opsi B didahulukan, sambil menawarkan penataan sederhana yang hemat.",
         "score": 5,
         "rationale": "Skor 5 menempatkan manfaat nyata bagi masyarakat di atas sekadar citra lomba, disertai solusi kreatif dan berbasis data."
       },
@@ -2509,7 +2509,7 @@
       },
       {
         "key": "E",
-        "text": "Memohon maaf tulus atas keterlambatan tersebut, menjelaskan status berkas secara profesional tanpa menyudutkan pejabat terkait, segera menghubungi atasan langsung/pejabat terkait atau pelaksana harian (Plh) untuk percepatan penandatanganan digital, serta memberikan kepastian waktu penyelesaian kepada warga.",
+        "text": "Meminta maaf, menghubungi pejabat atau pelaksana harian untuk mempercepat tanda tangan, dan memberi kepastian waktu.",
         "score": 5,
         "rationale": "Skor 5 mengedepankan tanggung jawab institusional, solusi percepatan melalui mekanisme delegasi sah, dan kepastian bagi warga."
       }
@@ -2554,7 +2554,7 @@
       },
       {
         "key": "E",
-        "text": "Mencatat dan memverifikasi pengaduan warga secara objektif sesuai prosedur, meneruskannya ke tim pengawas/penegakan regulasi lingkungan untuk inspeksi lapangan yang independen, serta menyampaikan perkembangan penanganan secara transparan kepada warga.",
+        "text": "Mencatat aduan secara objektif, meneruskannya untuk inspeksi independen, dan mengabarkan perkembangannya ke warga.",
         "score": 5,
         "rationale": "Skor 5 menegakkan imparsialitas, kepentingan kesehatan/lingkungan publik, dan transparansi penanganan aduan tanpa konflik kepentingan."
       }
@@ -2593,7 +2593,7 @@
       },
       {
         "key": "D",
-        "text": "Mendukung penerapan chatbot untuk menjawab 60% pertanyaan umum secara cepat 24 jam, sekaligus merekomendasikan jalur eskalasi langsung ke petugas manusia (tatap muka/telepon) untuk 40% kasus khusus berbasis data pertanyaan harian yang telah Anda kumpulkan.",
+        "text": "Mendukung chatbot untuk pertanyaan umum, dengan jalur langsung ke petugas untuk 40% kasus khusus.",
         "score": 5,
         "rationale": "Skor 5 memberikan solusi hibrida berbasis data yang menyeimbangkan efisiensi teknologi dengan kualitas penyelesaian kasus kompleks."
       },
@@ -2644,7 +2644,7 @@
       },
       {
         "key": "E",
-        "text": "Menenangkan warga dengan penuh empati, segera memverifikasi seluruh bukti identitas dan kelengkapan syarat secara teliti, menghubungi supervisor melalui saluran resmi untuk meminta otorisasi darurat jarak jauh sesuai SOP, dan menuntaskan pencetakan dokumen hingga warga tenang.",
+        "text": "Menenangkan warga, memverifikasi bukti dengan teliti, lalu meminta otorisasi darurat jarak jauh dari supervisor sesuai SOP.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan empati kemanusiaan yang tinggi, kepatuhan pada mekanisme otorisasi resmi, dan kegigihan mencari solusi di situasi mendesak."
       }
@@ -2683,7 +2683,7 @@
       },
       {
         "key": "D",
-        "text": "Mengusulkan audit menyeluruh terhadap metode survei IKM dan alur layanan pasca-loket (back-office), memetakan titik hambatan yang memicu aduan LAPOR!, lalu menyusun rencana perbaikan terukur agar kualitas layanan merata dari pendaftaran hingga dokumen terbit.",
+        "text": "Mengusulkan audit survei dan alur back-office untuk menemukan hambatannya, lalu menyusun rencana perbaikan.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan pemikiran analitis-kritis, tidak terlena oleh angka tinggi, dan fokus pada perbaikan end-to-end berbasis bukti."
       },
@@ -2734,7 +2734,7 @@
       },
       {
         "key": "E",
-        "text": "Memperkenalkan diri secara ramah dan proaktif kepada seluruh rekan kerja, mempelajari alur koordinasi tim, serta menawarkan bantuan jika ada tugas bersama yang bisa didukung.",
+        "text": "Memperkenalkan diri ke seluruh rekan, mempelajari alur tim, dan menawarkan bantuan.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan inisiatif tinggi dalam membangun relasi profesional yang hangat dan kolaboratif sejak hari pertama."
       }
@@ -2755,7 +2755,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Merespons dengan ramah, menanyakan tenggat waktu dan format data yang dibutuhkan, lalu segera menyiapkan serta mengirimkan data tersebut sesuai jadwal yang disepakati tanpa mengganggu tugas utama Anda.",
+        "text": "Menanyakan tenggat dan format datanya, lalu mengirimkannya sesuai jadwal.",
         "score": 5,
         "rationale": "Skor 5 mencerminkan kolaborasi lintas unit yang responsif, terstruktur, dan saling mendukung."
       },
@@ -2806,7 +2806,7 @@
       },
       {
         "key": "B",
-        "text": "Mendengarkan idenya dengan saksama hingga selesai, mengapresiasi sudut pandangnya, lalu berdiskusi secara objektif untuk memadukan keunggulan kedua ide demi hasil terbaik bagi tim.",
+        "text": "Mendengarkan sampai selesai, mengapresiasinya, lalu berdiskusi untuk memadukan keunggulan kedua ide.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan keterbukaan pikiran, komunikasi konstruktif, dan orientasi pada tujuan bersama."
       },
@@ -2851,7 +2851,7 @@
       },
       {
         "key": "B",
-        "text": "Memanfaatkan waktu istirahat untuk menyapa dan berbincang hangat dengan peserta dari instansi lain, bertukar pengalaman kerja, serta bertukar kontak profesional untuk kolaborasi ke depan.",
+        "text": "Menyapa peserta instansi lain saat istirahat, berbagi pengalaman, dan bertukar kontak kerja.",
         "score": 5,
         "rationale": "Skor 5 memanfaatkan momentum formal maupun informal secara optimal untuk memperluas jejaring kerja lintas instansi."
       },
@@ -2914,7 +2914,7 @@
       },
       {
         "key": "E",
-        "text": "Menawarkan bantuan secara tulus untuk mengecek atau mengerjakan sebagian data laporan sesuai arahan pembagian kerja agar target tim tercapai tepat waktu.",
+        "text": "Menawarkan bantuan mengecek atau mengerjakan sebagian data sesuai pembagian kerja yang disepakati.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan solidaritas kerja, inisiatif kolaboratif, dan komitmen terhadap keberhasilan tim."
       }
@@ -2941,7 +2941,7 @@
       },
       {
         "key": "B",
-        "text": "Menjembatani komunikasi dengan nada ramah dan netral untuk meluruskan maksud pesan yang sebenarnya, serta menyarankan koordinasi singkat via telepon atau tatap muka agar kesalahpahaman cepat cair.",
+        "text": "Meluruskan maksud pesan secara netral dan menyarankan keduanya bicara lewat telepon atau bertemu.",
         "score": 5,
         "rationale": "Skor 5 aktif meredam konflik komunikasi digital dengan cara yang santun, objektif, dan menenangkan."
       },
@@ -2998,7 +2998,7 @@
       },
       {
         "key": "D",
-        "text": "Menginisiasi rapat koordinasi singkat bersama perwakilan ketiga bidang untuk menyepakati tujuan, pembagian peran yang jelas, linimasa, dan kanal komunikasi bersama.",
+        "text": "Mengajak wakil ketiga bidang rapat singkat untuk menyepakati tujuan, peran, dan linimasa.",
         "score": 5,
         "rationale": "Skor 5 membangun fondasi kolaborasi yang terstruktur, transparan, dan partisipatif sejak tahap awal."
       },
@@ -3049,7 +3049,7 @@
       },
       {
         "key": "E",
-        "text": "Mengucapkan terima kasih secara tulus, mengapresiasi kontribusinya secara profesional di hadapan tim/atasan terkait, serta menjaga komunikasi baik dan siap membantu balik jika unitnya memerlukan dukungan.",
+        "text": "Berterima kasih, mengapresiasi perannya di depan tim, dan siap membantu balik unitnya.",
         "score": 5,
         "rationale": "Skor 5 membangun relasi profesional jangka panjang melalui apresiasi tulus dan semangat timbal balik positif."
       }
@@ -3076,7 +3076,7 @@
       },
       {
         "key": "B",
-        "text": "Segera meneruskan informasi perubahan jadwal secara lengkap dan jelas kepada seluruh rekan terkait di grup koordinasi serta memastikan mereka telah menerimanya.",
+        "text": "Meneruskan rincian perubahan ke grup koordinasi dan memastikan semua rekan sudah menerimanya.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kepedulian koordinatif dan keterbukaan informasi demi kelancaran agenda bersama."
       },
@@ -3133,7 +3133,7 @@
       },
       {
         "key": "D",
-        "text": "Mengakui secara terbuka bahwa data terbaru rekan Anda lebih tepat, mengapresiasi ketelitiannya, dan segera menyesuaikan metode kerja bersama tim demi keberhasilan proyek.",
+        "text": "Mengakui data rekan lebih tepat, mengapresiasinya, dan menyesuaikan metode.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kerendahan hati profesional, objektivitas, dan komitmen pada kualitas hasil tim."
       },
@@ -3178,7 +3178,7 @@
       },
       {
         "key": "D",
-        "text": "Membimbingnya dengan ramah mengenai alur koordinasi kantor, memperkenalkannya kepada narahubung di bidang lain, dan memberinya kesempatan belajar secara bertahap.",
+        "text": "Membimbingnya soal alur koordinasi dan mengenalkannya ke narahubung bidang lain.",
         "score": 5,
         "rationale": "Skor 5 mencerminkan jiwa pembimbing (mentoring) dan peran aktif memperluas jejaring kerja bagi anggota baru."
       },
@@ -3268,7 +3268,7 @@
       },
       {
         "key": "D",
-        "text": "Mengajak keduanya duduk bersama dalam suasana tenang sebagai penengah yang netral, mendengarkan perspektif masing-masing, lalu memfasilitasi penyusunan ulang pembagian tugas yang transparan dan adil agar acara berjalan sukses.",
+        "text": "Mengajak keduanya duduk bersama, mendengarkan masing-masing, dan menyusun ulang pembagian tugas yang adil.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan peran mediasi konstruktif, netralitas, dan fokus pada solusi konkret demi target bersama."
       },
@@ -3295,7 +3295,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menghubungi narahubung bidang keuangan secara baik untuk memahami urgensi percepatan tersebut, menjelaskan kondisi beban tim Anda secara jujur, lalu menyepakati pengiriman bertahap (prioritas berkas utama lebih dulu) agar kebutuhan kedua unit terpenuhi.",
+        "text": "Memahami urgensinya, menjelaskan beban tim, dan menyepakati pengiriman bertahap mulai berkas utama lebih dahulu.",
         "score": 5,
         "rationale": "Skor 5 mengedepankan negosiasi kolaboratif (win-win solution) lintas unit tanpa saling menyalahkan."
       },
@@ -3346,7 +3346,7 @@
       },
       {
         "key": "B",
-        "text": "Menghubungi perwakilan dinas tersebut secara ramah di luar rapat untuk membangun keakraban, menggali perspektif serta tantangan di bidangnya, dan mengundangnya secara aktif berbagi pandangan pada rapat berikutnya.",
+        "text": "Menemuinya di luar rapat, menggali pandangannya, dan mengundangnya berbicara aktif di rapat berikutnya.",
         "score": 5,
         "rationale": "Skor 5 membangun inklusivitas tim lintas instansi secara personal dan persuasif agar seluruh pemangku kepentingan terlibat aktif."
       },
@@ -3397,7 +3397,7 @@
       },
       {
         "key": "C",
-        "text": "Mendengarkan kritik mereka dengan terbuka tanpa defensif, mencatat seluruh masukan kebutuhan pasar secara rinci, mengapresiasi keterbukaan mereka, dan menawarkan sesi diskusi lanjutan untuk merancang kurikulum pelatihan bersama.",
+        "text": "Mendengarkan tanpa membela diri, mencatat kebutuhan pasar, dan menawarkan diskusi kurikulum bersama.",
         "score": 5,
         "rationale": "Skor 5 mengubah kritik menjadi peluang kolaborasi (co-creation) yang memperkuat kepercayaan mitra eksternal."
       },
@@ -3448,7 +3448,7 @@
       },
       {
         "key": "D",
-        "text": "Menjelaskan dengan hangat namun tegas bahwa pengadaan instansi wajib mengikuti mekanisme transparan dan objektif (seperti e-Katalog/seleksi harga), lalu mempersilakan vendor sepupunya mendaftar melalui jalur resmi agar bersaing secara sehat.",
+        "text": "Menjelaskan bahwa pengadaan harus terbuka, lalu mempersilakannya mendaftar di jalur resmi.",
         "score": 5,
         "rationale": "Skor 5 menegakkan integritas anti-nepotisme secara profesional tanpa merusak hubungan pertemanan kerja."
       },
@@ -3475,7 +3475,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Tetap tenang, segera memulihkan versi sebelumnya melalui fitur riwayat revisi (version history), lalu memberi tahu rekan tersebut dengan ramah serta menyepakati tata cara pengeditan bersama agar kejadian serupa tidak terulang.",
+        "text": "Memulihkan versi lama dari riwayat revisi, lalu menyepakati tata cara mengedit bersama.",
         "score": 5,
         "rationale": "Skor 5 mengendalikan emosi, menyelesaikan masalah secara teknis dan cepat, serta memperbaiki tata kelola kolaborasi tanpa menyalahkan."
       },
@@ -3544,7 +3544,7 @@
       },
       {
         "key": "E",
-        "text": "Berdiskusi terbuka dengan rekan tersebut untuk memanfaatkan kekuatan masing-masing: Anda menyusun kerangka utama dan alur cepat, sedangkan ia memverifikasi detail data dan akurasi, dengan jadwal pengecekan bersama yang jelas.",
+        "text": "Membagi peran sesuai kekuatan: Anda menyusun kerangka, ia memeriksa detail, dengan jadwal cek bersama.",
         "score": 5,
         "rationale": "Skor 5 mengubah perbedaan gaya kerja menjadi sinergi saling melengkapi dengan koordinasi yang jelas."
       }
@@ -3565,7 +3565,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengusulkan penetapan lokasi berdasarkan data objektif kebutuhan warga dari dinas sosial/pemerintah setempat, mendengarkan pertimbangan operasional tiap mitra, dan mendorong kesepakatan mufakat demi dampak terbesar bagi masyarakat.",
+        "text": "Mengusulkan lokasi berdasarkan data kebutuhan warga dan mendengarkan pertimbangan tiap mitra.",
         "score": 5,
         "rationale": "Skor 5 membangun konsensus lintas instansi berbasis data objektif dan berorientasi kemanfaatan publik."
       },
@@ -3634,7 +3634,7 @@
       },
       {
         "key": "E",
-        "text": "Tetap melayaninya dengan ramah, lalu dengan sopan menunjukkan letak buku panduan/tautan ringkasnya serta mengajaknya menandai halaman penting tersebut agar ke depan ia lebih mandiri dan cepat mendapatkan informasi.",
+        "text": "Melayaninya dengan ramah sambil menunjukkan panduan ringkas agar ke depan ia lebih mandiri.",
         "score": 5,
         "rationale": "Skor 5 menjaga keramahan jejaring kerja sekaligus memberdayakan rekan agar mandiri dan efisien."
       }
@@ -3673,7 +3673,7 @@
       },
       {
         "key": "D",
-        "text": "Menerima keputusan atasan dengan lapang dada, menghormati peran rekan tersebut sebagai ketua tim, serta aktif mendukungnya dengan pengalaman dan jejaring yang Anda miliki demi kesuksesan proyek.",
+        "text": "Menerima keputusan itu, menghormati perannya, dan mendukungnya dengan pengalaman serta jejaring Anda.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kedewasaan profesional, bebas senioritas sempit, dan komitmen penuh pada keberhasilan organisasi."
       },
@@ -3718,7 +3718,7 @@
       },
       {
         "key": "D",
-        "text": "Berterima kasih atas informasinya, berkoordinasi cepat dengan kepala desa dan tim internal untuk menyesuaikan jam atau menyinergikan agenda agar tidak mengganggu musyawarah desa serta tetap dihadiri banyak warga.",
+        "text": "Berkoordinasi dengan kepala desa dan tim untuk menyesuaikan jam atau menggabungkan agendanya.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan fleksibilitas kemitraan, penghormatan terhadap agenda lokal, dan solusi sinergis."
       },
@@ -3757,7 +3757,7 @@
       },
       {
         "key": "C",
-        "text": "Menyimak dengan penuh perhatian, mengajukan pertanyaan konstruktif yang membantu menonjolkan manfaat inovasinya, serta mengajaknya berdiskusi lebih lanjut usai rapat untuk peluang kolaborasi dengan unit Anda.",
+        "text": "Menyimak, mengajukan pertanyaan yang membangun, dan mengajaknya berdiskusi lagi usai rapat bersama unit Anda.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan empati profesional, penguatan ide positif rekan, dan inisiatif membangun jejaring kolaborasi."
       },
@@ -3796,7 +3796,7 @@
       },
       {
         "key": "B",
-        "text": "Menyambut baik inisiatif tersebut, mengadakan pertemuan penjajakan untuk menyelaraskan tujuan dan manfaat bersama, serta berkoordinasi dengan bagian hukum/kerja sama instansi agar ruang lingkup dan tata kelola datanya sesuai regulasi.",
+        "text": "Menyambut baik, mengadakan pertemuan penjajakan, dan melibatkan bagian hukum soal tata kelola data dan kerja samanya.",
         "score": 5,
         "rationale": "Skor 5 membuka jejaring kolaborasi akademisi-pemerintah secara proaktif sekaligus menjaga kepatuhan tata kelola."
       },
@@ -3853,7 +3853,7 @@
       },
       {
         "key": "D",
-        "text": "Mengajaknya berbicara empat mata secara tenang dan empatik untuk mencari tahu kendala yang dihadapinya, menjelaskan dampak keterlambatan terhadap tim secara objektif, dan bersama-sama menyusun jadwal target antara (milestone) agar tidak terulang.",
+        "text": "Mengajaknya bicara empat mata, mencari kendalanya, dan menyusun target antara bersama.",
         "score": 5,
         "rationale": "Skor 5 menggabungkan komunikasi asertif yang santun, empati mencari akar masalah, dan solusi akuntabilitas bersama."
       },
@@ -3904,7 +3904,7 @@
       },
       {
         "key": "E",
-        "text": "Mengucapkan terima kasih kepada pimpinan sekaligus secara terbuka menyebutkan dan mengapresiasi peran penting ketiga rekan tim di balik layar bahwa keberhasilan tersebut adalah hasil kerja kolektif.",
+        "text": "Berterima kasih dan menyebutkan secara terbuka peran ketiga rekan di balik keberhasilan itu.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan integritas, kerendahan hati, dan penghargaan tulus yang sangat memperkuat kepercayaan dalam jejaring kerja."
       }
@@ -3949,7 +3949,7 @@
       },
       {
         "key": "E",
-        "text": "Mengirimkan email/pesan resmi yang ringkas, sopan, dan terstruktur lengkap dengan poin pertanyaan spesifik serta dokumen pendukung, lalu menindaklanjuti melalui telepon pada jam kerja secara santun agar mudah ditanggapi.",
+        "text": "Mengirim surel resmi yang ringkas dan spesifik, lalu menindaklanjutinya lewat telepon pada jam kerja.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kecerdasan komunikasi profesional yang memudahkan lawan bicara merespons cepat tanpa merasa terganggu."
       }
@@ -3982,7 +3982,7 @@
       },
       {
         "key": "C",
-        "text": "Menghubungi koordinator pelatihan unit sebelah untuk menawarkan rekomendasi narasumber tersebut, lalu membantu menjembatani komunikasi awal secara profesional bila mereka tertarik.",
+        "text": "Menawarkan rekomendasi itu ke koordinatornya, lalu menjembatani perkenalan bila berminat.",
         "score": 5,
         "rationale": "Skor 5 memanfaatkan jejaring profesional pribadi untuk mendukung keberhasilan unit lain secara tulus dan sinergis."
       },
@@ -4021,7 +4021,7 @@
       },
       {
         "key": "B",
-        "text": "Meredakan suasana secara tenang dengan mengajak seluruh peserta fokus pada pemecahan masalah, menggali hambatan teknis di balik keterlambatan data, serta merumuskan mekanisme kontrol bersama agar target periode berikutnya tercapai.",
+        "text": "Mengajak forum fokus pada solusi, menggali hambatan teknisnya, dan menyusun kontrol bersama.",
         "score": 5,
         "rationale": "Skor 5 mengubah budaya saling menyalahkan menjadi pembelajaran kolaboratif dan perbaikan sistem lintas seksi."
       },
@@ -4066,7 +4066,7 @@
       },
       {
         "key": "B",
-        "text": "Mengusulkan jadwal rapat singkat mingguan daring (15–30 menit) yang interaktif untuk menyelaraskan progres dan hambatan, menyepakati etika respons pesan kerja, serta membuka ruang komunikasi hangat agar kedekatan tim tetap terjaga.",
+        "text": "Mengusulkan rapat daring singkat tiap pekan dan menyepakati etika membalas pesan kerja.",
         "score": 5,
         "rationale": "Skor 5 proaktif membangun ritme komunikasi dan rasa kebersamaan pada tim kerja jarak jauh secara terstruktur."
       },
@@ -4105,7 +4105,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menanggapinya dengan tenang dan berbesar hati, menerima permintaan maafnya, lalu mengusulkan perbaikan nama pada versi digital/lampiran resmi laporan agar catatan administratif tetap akurat tanpa merusak pertemanan kerja.",
+        "text": "Menerima maafnya dan mengusulkan perbaikan nama pada versi digital agar catatannya akurat.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kedewasaan emosional, menjaga relasi baik, sekaligus memastikan keakuratan administrasi secara elegan."
       },
@@ -4162,7 +4162,7 @@
       },
       {
         "key": "C",
-        "text": "Segera berkoordinasi dengan atasan dan rekan tim untuk menentukan prioritas kehadiran serta membagi peran perwakilan, lalu mengonfirmasi kehadiran kepada kedua penyelenggara dan saling bertukar hasil notula rapat.",
+        "text": "Menyepakati prioritas dan pembagian wakil dengan tim, lalu bertukar notula rapat.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan manajemen koordinasi yang matang, tanggung jawab lintas agenda, dan pemanfaatan sinergi tim."
       },
@@ -4219,7 +4219,7 @@
       },
       {
         "key": "E",
-        "text": "Segera meminjamkan kabel cadangan tersebut dengan ramah agar stan mereka siap sebelum pembukaan, sekaligus memanfaatkan momen itu untuk berkenalan dan berkolaborasi mempromosikan layanan masing-masing selama pameran.",
+        "text": "Meminjamkannya dengan ramah, lalu berkenalan dan saling mempromosikan layanan selama pameran.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan semangat solidaritas antar-instansi dan kecerdasan membangun jejaring kerja dari kepedulian kecil."
       }
@@ -4252,7 +4252,7 @@
       },
       {
         "key": "C",
-        "text": "Mengapresiasi poin penting yang disampaikan peserta tersebut, lalu secara halus namun tegas memotong pada jeda kalimat untuk merangkum idenya dan mengundang peserta lain yang belum berbicara agar seluruh pemangku kepentingan terwakili secara adil.",
+        "text": "Mengapresiasi idenya, merangkumnya di jeda kalimat, lalu mengundang peserta yang belum berbicara.",
         "score": 5,
         "rationale": "Skor 5 memperlihatkan keterampilan fasilitasi komunikasi yang santun, tegas, dan inklusif bagi seluruh pihak."
       },
@@ -4297,7 +4297,7 @@
       },
       {
         "key": "C",
-        "text": "Mendengarkan dengan sopan tanpa ikut menghakimi atau menyebarkan cerita tersebut, lalu mengarahkan percakapan secara positif pada harapan kerja sama yang baik dan budaya saling mendukung di unit barunya.",
+        "text": "Mendengarkan tanpa menghakimi, lalu mengarahkan obrolan ke kerja sama di unit baru.",
         "score": 5,
         "rationale": "Skor 5 menjaga etika pergaulan profesional, mencegah budaya gosip, dan membangun suasana kerja yang positif."
       },
@@ -4324,44 +4324,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Jejaring Kerja",
-    "difficulty": "MEDIUM",
-    "stem": "Instansi Anda ingin menggandeng organisasi kepemudaan setempat untuk membantu kampanye literasi digital di masyarakat. Namun, pengurus organisasi tersebut ragu karena khawatir kegiatan hanya bersifat seremonial sesaat. Cara terbaik Anda meyakinkan mereka adalah...",
+    "difficulty": "HOTS",
+    "stem": "Dua hari sebelum penandatanganan kerja sama, lembaga calon mitra mengkritik layanan instansi Anda di media. Setelah diperiksa, separuh kritiknya benar. Beberapa rekan meminta kerja sama dibatalkan. Sikap Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Mencari organisasi lain saja yang lebih mudah diajak bekerja sama tanpa banyak bertanya.",
+        "text": "Membatalkan kerja sama karena mitra yang mengkritik di media tidak dapat dipercaya lagi",
         "score": 1,
-        "rationale": "Skor 1 menghindari dialog konstruktif dan kehilangan potensi mitra yang kritis serta berkualitas."
+        "rationale": "Menghukum kritik yang sebagian benar."
       },
       {
         "key": "B",
-        "text": "Mengajak mereka mencoba ikut satu kali kegiatan dulu untuk membuktikan bahwa acaranya bermanfaat.",
-        "score": 3,
-        "rationale": "Skor 3 kurang meyakinkan di awal tanpa rancangan keberlanjutan yang konkret."
+        "text": "Mengajak mereka bertemu untuk membahas kritik itu, lalu melanjutkan penandatanganan sesuai rencana",
+        "score": 4,
+        "rationale": "Terbuka, tetapi perbaikannya belum mengikat."
       },
       {
         "key": "C",
-        "text": "Menawarkan piagam penghargaan dan publikasi besar-besaran bagi organisasi mereka jika bersedia bergabung.",
+        "text": "Menunda penandatanganan sampai mereka mencabut kritiknya dan meminta maaf kepada instansi",
         "score": 2,
-        "rationale": "Skor 2 bersifat transaksional dan justru menguatkan kesan seremonial."
+        "rationale": "Menjadikan kerja sama sebagai alat tekan."
       },
       {
         "key": "D",
-        "text": "Memaparkan rencana program yang jelas, terukur, dan berkelanjutan, mendengarkan gagasan mereka untuk dimasukkan ke desain kegiatan, serta menyepakati peran setara dan indikator dampak nyata bagi masyarakat.",
-        "score": 5,
-        "rationale": "Skor 5 membangun kepercayaan mitra berbasis transparansi, kesetaraan peran, dan orientasi dampak nyata."
+        "text": "Melanjutkan penandatanganan dan meminta mereka menyampaikan kritik secara tertutup ke depannya",
+        "score": 3,
+        "rationale": "Hubungan terjaga, tetapi isi kritik belum ditanggapi."
       },
       {
         "key": "E",
-        "text": "Menjelaskan bahwa kegiatan ini didukung penuh oleh pimpinan daerah dan memiliki anggaran resmi yang jelas.",
-        "score": 4,
-        "rationale": "Skor 4 memberi jaminan dukungan formal, namun belum menjawab kekhawatiran mitra mengenai substansi keberlanjutan program."
+        "text": "Mengakui yang benar, meluruskan sisanya, dan memasukkan perbaikannya ke kerja sama",
+        "score": 5,
+        "rationale": "Kritik diolah menjadi isi kerja sama yang lebih baik."
       }
     ],
-    "explanation": "Kemitraan pemerintah dan komunitas akan kuat jika dibangun di atas transparansi tujuan, peran yang setara, dan rencana dampak berkelanjutan.",
-    "quickTip": "Yakinkan mitra dengan desain program berkelanjutan, peran setara, dan keterlibatan ide mereka.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Mitra yang berani mengkritik dapat membantu perbaikan. Tanggapi isinya dengan data, lalu jadikan perbaikan itu bagian dari kesepakatan.",
+    "quickTip": "Nilai isi kritiknya sebelum menilai orangnya.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -4381,7 +4381,7 @@
       },
       {
         "key": "B",
-        "text": "Memecah kebekuan dengan mengusulkan pemetaan cepat beban kerja seluruh anggota tim, lalu menawarkan bagian tugas yang realistis dapat Anda ambil sambil mengajak rekan lain berbagi peran secara proporsional agar tugas selesai tepat waktu.",
+        "text": "Mengusulkan pemetaan beban kerja tim, lalu mengambil bagian yang realistis dan mengajak berbagi.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan inisiatif kolaboratif, kepemimpinan sejawat yang adil, dan orientasi solusi tim."
       },
@@ -4444,7 +4444,7 @@
       },
       {
         "key": "E",
-        "text": "Mengirimkan ucapan terima kasih beserta ringkasan capaian proyek yang mengapresiasi kontribusi mereka, serta menjaga komunikasi profesional secara berkala seperti berbagi informasi relevan atau ucapan pada momentum penting.",
+        "text": "Mengirim terima kasih beserta ringkasan capaian proyek, lalu menjaga komunikasi secara berkala.",
         "score": 5,
         "rationale": "Skor 5 merawat jejaring kerja secara berkelanjutan dengan etika profesional dan tidak sekadar saat butuh."
       }
@@ -4477,7 +4477,7 @@
       },
       {
         "key": "C",
-        "text": "Memberinya dorongan kepercayaan diri sebelum rapat, membantu membuka ruang bicara untuknya di forum rapat dengan merujuk pada analisis tertulisnya, dan memastikan gagasannya didengar serta diapresiasi tim.",
+        "text": "Menyemangatinya sebelum rapat dan membuka ruang bicara untuknya dengan merujuk analisisnya.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kepemimpinan inklusif yang memberdayakan rekan dan memaksimalkan potensi seluruh anggota tim."
       },
@@ -4528,7 +4528,7 @@
       },
       {
         "key": "D",
-        "text": "Menginisiasi rapat penyelarasan berbasis tujuan bersama (dampak bagi warga) dengan memetakan matriks peran, data, dan kontribusi masing-masing dinas secara transparan, memfasilitasi kesepakatan tata kelola berbagi data yang sah, serta mengusulkan eskalasi terukur ke pimpinan daerah jika ada hambatan regulasi.",
+        "text": "Mengajak rapat penyelarasan, memetakan peran dan data tiap dinas, serta menyepakati aturan berbagi data yang sah.",
         "score": 5,
         "rationale": "Skor 5 mengatasi ego sektoral secara sistemik: menyatukan visi publik, memperjelas matriks peran/data, dan memanfaatkan eskalasi kebijakan secara tepat."
       },
@@ -4573,7 +4573,7 @@
       },
       {
         "key": "D",
-        "text": "Merancang forum dialog lintas generasi yang aman dan saling menghargai, menginisiasi sistem kerja berpasangan (reverse mentoring) di mana pegawai muda membantu adaptasi alat digital dan senior berbagi pengalaman regulasi/konteks lapangan, sehingga keduanya merasa dibutuhkan dalam satu tim.",
+        "text": "Membuka dialog antargenerasi dan kerja berpasangan: yang muda berbagi alat digital, yang senior berbagi pengalaman.",
         "score": 5,
         "rationale": "Skor 5 membangun jembatan kolaborasi antargenerasi dengan mengakui keunggulan unik masing-masing pihak secara setara."
       },
@@ -4600,7 +4600,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Memfasilitasi kesepakatan berbasis keberlanjutan ekologis dan kepentingan mitra: menyusun pelaksanaan bertahap dengan penanaman simbolis terbatas pada zona yang bibit dan warganya sudah siap bulan depan, sementara penanaman massal dilakukan 2 minggu kemudian setelah seluruh standar kualitas bibit terpenuhi.",
+        "text": "Menyepakati penanaman simbolis terbatas bulan depan, lalu penanaman massal setelah bibit memenuhi standar.",
         "score": 5,
         "rationale": "Skor 5 menerapkan negosiasi integratif (win-win) yang menjaga substansi kualitas program lingkungan sekaligus mengakomodasi kebutuhan komunikasi mitra."
       },
@@ -4645,7 +4645,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Tetap bersikap profesional dan netral tanpa terbawa sentimen pribadi atasan, membangun komunikasi teknis yang hangat dan proaktif dengan staf pelaksana di bidang tersebut untuk menyiapkan seluruh kelengkapan data secara rapi, serta menyusun nota dinas objektif berbasis target bersama organisasi agar kedua pimpinan mudah menyetujuinya.",
+        "text": "Tetap netral, menjalin komunikasi dengan staf pelaksananya, dan menyusun nota dinas berdasarkan target bersama.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kecerdasan organisasional dan profesionalisme tinggi: menjembatani kerja di level teknis tanpa melangkahi hierarki atau terseret konflik pribadi."
       },
@@ -4702,7 +4702,7 @@
       },
       {
         "key": "C",
-        "text": "Segera menemui anggota IT tersebut secara empatik untuk mendengarkan keluhannya dan mengapresiasi kontribusi vitalnya, berkoordinasi dengan atasannya di unit asal untuk mendapatkan pengakuan formal (SK/surat tugas serta penyesuaian beban rutin), sekaligus menyiapkan rencana cadangan transfer pengetahuan kepada anggota tim lain.",
+        "text": "Mendengarkan keluhannya, mengurus pengakuan formal ke atasannya, dan menyiapkan transfer pengetahuan.",
         "score": 5,
         "rationale": "Skor 5 menyentuh akar masalah psikologis dan struktural sekaligus menyiapkan mitigasi risiko keberlanjutan tim."
       },
@@ -4735,7 +4735,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera menghubungi narahubung teknis instansi mitra secara privat dan santun dengan menyertakan temuan anomali datanya, mengajak verifikasi bersama secara cepat sebelum publikasi besok, serta mengoordinasikan penyesuaian jadwal rilis dengan pimpinan bila verifikasi membutuhkan tambahan waktu.",
+        "text": "Menghubungi mitra secara pribadi dengan bukti anomali, mengajak verifikasi cepat, dan menyiapkan opsi jadwal rilis baru.",
         "score": 5,
         "rationale": "Skor 5 menjaga akurasi kebijakan publik sekaligus melindungi reputasi dan kepercayaan instansi mitra melalui komunikasi konstruktif."
       },
@@ -4792,7 +4792,7 @@
       },
       {
         "key": "C",
-        "text": "Mengakui masukan mereka secara terbuka, mengintegrasikan perwakilan relawan lokal secara setara dalam tim penyusun rencana kontingensi, simulasi rutin, dan evaluasi pascabencana, serta menyusun protokol komunikasi bersama yang jelas antara pemerintah dan relawan.",
+        "text": "Menerima masukan itu dan melibatkan wakil relawan dalam rencana kontingensi, simulasi, serta evaluasi.",
         "score": 5,
         "rationale": "Skor 5 membangun kemitraan pentahelix yang sejati, inklusif, dan menghargai pengalaman lapangan relawan sejak tahap perencanaan."
       },
@@ -4831,7 +4831,7 @@
       },
       {
         "key": "B",
-        "text": "Menahan emosi agar tidak terjebak saling menyalahkan, meminta pertemuan teknis segera bersama ketiga unit untuk memetakan dampak perubahan spesifikasi, mencari opsi penyesuaian paling efisien agar pekerjaan sebelumnya tidak sepenuhnya terbuang, dan menyepakati protokol pengendalian perubahan (change control) bersama ke depannya.",
+        "text": "Menahan emosi, mengajak ketiga unit memetakan dampaknya, dan menyepakati aturan perubahan spesifikasi.",
         "score": 5,
         "rationale": "Skor 5 fokus pada penyelamatan proyek, kolaborasi adaptif, dan pencegahan sistemik agar komunikasi perubahan tidak lagi terputus."
       },
@@ -4894,7 +4894,7 @@
       },
       {
         "key": "E",
-        "text": "Segera mengaktifkan jejaring kerja untuk menghubungi pejabat eselon pengganti dari kementerian terkait atau pakar mitra yang kompeten di topik yang sama, menyelaraskan ulang susunan acara bersama tim inti, serta menginformasikan pembaruan jadwal secara transparan dan profesional kepada seluruh peserta.",
+        "text": "Menghubungi pejabat atau pakar pengganti di topik yang sama, menyesuaikan acara, dan mengabari peserta.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan ketangguhan koordinasi, pemanfaatan jejaring profesional secara cepat, dan komunikasi krisis yang tertata."
       }
@@ -4915,7 +4915,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menjaga suasana dialog tetap konstruktif, menegaskan prinsip perlindungan konsumen sebagai garis batas yang tidak bisa ditawar, lalu menggali titik keberatan spesifik pelaku usaha untuk merumuskan masa transisi, skema pendampingan, atau penyederhanaan prosedur agar regulasi tetap melindungi publik sekaligus realistis dijalankan usaha.",
+        "text": "Menegaskan perlindungan konsumen, menggali keberatan mereka, dan merumuskan masa transisi yang realistis.",
         "score": 5,
         "rationale": "Skor 5 menerapkan negosiasi berbasis prinsip (principled negotiation): tegas pada kepentingan publik, fleksibel pada mekanisme implementasi."
       },
@@ -4960,7 +4960,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Membangun budaya keamanan psikologis melalui forum berbagi progres dan kendala rutin yang bebas dari sikap menghakimi, merancang tugas kolaboratif lintas keahlian secara berpasangan, serta memberi apresiasi khusus atas inisiatif saling membantu antar-anggota.",
+        "text": "Membuka forum rutin yang bebas menghakimi, memasangkan tugas lintas keahlian, dan memberi apresiasi.",
         "score": 5,
         "rationale": "Skor 5 membangun fondasi kolaborasi sejati melalui keamanan psikologis, kerja lintas fungsi, dan penguatan budaya saling bantu."
       },
@@ -5029,7 +5029,7 @@
       },
       {
         "key": "E",
-        "text": "Segera menghubungi pihak kecamatan secara langsung untuk mengklarifikasi bahwa pemberitaan itu tidak mencerminkan sikap instansi Anda, menyusun pernyataan klarifikasi bersama berbasis data akurat untuk disampaikan secara santun kepada media, dan memperkuat koordinasi humas agar informasi satu pintu.",
+        "text": "Mengklarifikasi langsung ke kecamatan dan menyusun pernyataan bersama untuk media.",
         "score": 5,
         "rationale": "Skor 5 memulihkan kepercayaan mitra internal-eksternal, meluruskan fakta ke publik secara elegan, dan mencegah miskomunikasi berulang."
       }
@@ -5062,7 +5062,7 @@
       },
       {
         "key": "C",
-        "text": "Mengadakan dialog terbuka dengan para relawan untuk meminta maaf dan mendengarkan masukan, membangun sistem umpan balik transparan yang menampilkan status tindak lanjut setiap laporan (diterima, diverifikasi, dijadwalkan perbaikan), serta memberikan apresiasi rutin bagi kontribusi mereka.",
+        "text": "Meminta maaf, mendengarkan relawan, dan membuat sistem yang menampilkan tindak lanjut tiap laporan.",
         "score": 5,
         "rationale": "Skor 5 menyasar akar hilangnya kepercayaan mitra dengan transparansi tindak lanjut (feedback loop) dan penghargaan partisipasi."
       },
@@ -5119,7 +5119,7 @@
       },
       {
         "key": "E",
-        "text": "Menyusun analisis singkat mengenai potensi tumpang tindih dan peluang sinergi, melaporkannya kepada pimpinan untuk mengusulkan forum penyelarasan antar-dinas agar kedua kegiatan dapat diintegrasikan menjadi satu festival terpadu yang lebih berdampak dan efisien anggaran.",
+        "text": "Menganalisis tumpang tindihnya dan mengusulkan forum antar-dinas agar kegiatannya digabung.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan visi kolaborasi lintas instansi (whole-of-government) berbasis efisiensi anggaran dan manfaat optimal bagi UMKM."
       }
@@ -5152,7 +5152,7 @@
       },
       {
         "key": "C",
-        "text": "Mengawali kerja sama dengan mengapresiasi keahlian analisis datanya secara tulus, mendengarkan perspektifnya terlebih dahulu sebelum memberi masukan, menyepakati pembagian peran dan batas waktu kerja yang jelas, serta berkomunikasi berbasis data objektif agar terbangun rasa saling percaya.",
+        "text": "Mengapresiasi keahliannya, mendengarkan pandangannya lebih dulu, dan menyepakati pembagian peran.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kecerdasan interpersonal tinggi: menyesuaikan gaya komunikasi dengan karakter rekan untuk membangun kolaborasi produktif."
       },
@@ -5203,7 +5203,7 @@
       },
       {
         "key": "D",
-        "text": "Meminta izin berbicara secara sopan kepada moderator dan pimpinan, menjelaskan secara objektif dan tenang bahwa kedua data sama-sama valid namun menggunakan definisi tahun dasar yang berbeda, lalu mengusulkan sesi sinkronisasi teknis seusai rapat agar tersusun satu data rujukan bersama.",
+        "text": "Menjelaskan dengan tenang bahwa kedua data memakai tahun dasar berbeda, dan mengusulkan sinkronisasi seusai rapat.",
         "score": 5,
         "rationale": "Skor 5 mencairkan ketegangan tingkat tinggi secara elegan, menyelamatkan kehormatan kedua pihak, dan mendorong solusi satu data."
       },
@@ -5225,12 +5225,12 @@
     "category": "TKP",
     "subTopic": "Jejaring Kerja",
     "difficulty": "HOTS",
-    "stem": "Anda menjadi koordinator proyek percontohan kolaborasi antara dinas pendidikan, puskesmas, dan komite orang tua murid untuk program gizi anak sekolah. Di bulan pertama, beberapa sekolah mengeluhkan bahwa jadwal pemeriksaan kesehatan dari puskesmas sering bentrok dengan jadwal ujian sekolah, sementara orang tua bingung siapa yang harus dihubungi jika ada keluhan alergi makanan. Solusi tata kelola kolaborasi terbaik Anda adalah...",
+    "stem": "Anda mengoordinasi program gizi anak sekolah bersama dinas pendidikan, puskesmas, dan komite orang tua. Di bulan pertama, jadwal pemeriksaan puskesmas bentrok dengan ujian, dan orang tua bingung harus menghubungi siapa jika ada keluhan alergi. Solusi terbaik Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Menginisiasi kalender kegiatan terpadu yang disepakati bersama oleh sekolah dan puskesmas sejak awal semester, membentuk satu pusat kontak informasi (helpdesk) lintas pihak bagi orang tua, serta mengadakan evaluasi singkat bulanan untuk menyempurnakan alur koordinasi.",
+        "text": "Menyusun kalender bersama sejak awal semester, satu pusat informasi orang tua, dan evaluasi bulanan.",
         "score": 5,
         "rationale": "Skor 5 menyelesaikan masalah koordinasi secara sistemik melalui sinkronisasi jadwal terpadu, kejelasan kanal informasi, dan evaluasi rutin."
       },
@@ -5287,7 +5287,7 @@
       },
       {
         "key": "C",
-        "text": "Tetap merespons dengan hangat dan kooperatif, lalu berkoordinasi dengan pimpinan unit lama dan baru untuk menyepakati satu atau dua sesi serah terima pengetahuan (handover) terstruktur beserta dokumen panduan tertulis bagi pengganti Anda agar transisi tuntas tanpa mengganggu tugas unit baru secara berkepanjangan.",
+        "text": "Menyepakati dengan kedua pimpinan satu atau dua sesi serah terima, disertai panduan tertulis bagi pengganti.",
         "score": 5,
         "rationale": "Skor 5 menjaga tanggung jawab keberlanjutan organisasi, merawat relasi baik dengan unit lama, sekaligus melindungi fokus kinerja di unit baru."
       },
@@ -5315,12 +5315,12 @@
     "category": "TKP",
     "subTopic": "Jejaring Kerja",
     "difficulty": "HOTS",
-    "stem": "Anda diminta mengevaluasi kerja sama penyediaan pelatihan daring dengan tiga lembaga mitra. Lembaga A memiliki kualitas materi sangat baik tetapi komunikasinya sering lambat; Lembaga B komunikasinya cepat tetapi kualitas materinya sedang; Lembaga C kualitasnya baik dan komunikatif tetapi biayanya sedikit lebih tinggi dari pagu awal. Pimpinan meminta rekomendasi strategi kemitraan jangka panjang. Masukan terbaik Anda adalah...",
+    "stem": "Anda mengevaluasi tiga lembaga mitra pelatihan daring. Materi A sangat baik, tetapi komunikasinya lambat. Komunikasi B cepat, tetapi materinya sedang. C baik dalam keduanya, tetapi biayanya sedikit di atas pagu. Pimpinan meminta saran untuk kemitraan jangka panjang. Masukan terbaik Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Menyajikan matriks perbandingan objektif ketiga lembaga beserta risiko masing-masing, lalu merekomendasikan negosiasi perbaikan SLA komunikasi dengan Lembaga A dan/atau negosiasi efisiensi komponen biaya dengan Lembaga C melalui mekanisme transparan agar diperoleh kualitas terbaik sesuai pagu anggaran.",
+        "text": "Menyajikan perbandingan beserta risikonya, lalu mengusulkan negosiasi terbuka dengan Lembaga A atau C sesuai pagu.",
         "score": 5,
         "rationale": "Skor 5 memadukan analisis objektif berbasis data dengan strategi negosiasi kemitraan yang konstruktif demi nilai terbaik bagi negara."
       },
@@ -5371,7 +5371,7 @@
       },
       {
         "key": "B",
-        "text": "Mengambil peran penjembatan dengan merangkum kesamaan tujuan kedua pihak (percepatan kemajuan perbatasan), lalu mengusulkan kerangka kebijakan yang menjaga standar capaian utama nasional secara utuh namun memberi ruang fleksibilitas metode pelaksanaan sesuai kondisi geografis daerah.",
+        "text": "Merangkum tujuan yang sama, lalu mengusulkan standar nasional tetap dengan metode yang fleksibel sesuai kondisi daerah.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kemampuan sintesis tingkat tinggi dalam membangun konsensus pusat-daerah yang solutif dan harmonis."
       },
@@ -5434,7 +5434,7 @@
       },
       {
         "key": "E",
-        "text": "Bersikap terbuka dan antusias mempelajari adat istiadat, tata krama, serta bahasa lokal sehari-hari sebagai bentuk penghormatan kepada masyarakat setempat agar mudah berbaur.",
+        "text": "Bersikap terbuka dan aktif mempelajari adat, tata krama, serta bahasa setempat agar mudah berbaur.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan adaptabilitas budaya yang tinggi, kerendahan hati, dan penghormatan terhadap kearifan lokal."
       }
@@ -5455,7 +5455,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menghormati perayaannya dengan tulus, menyampaikan ucapan selamat sesuai norma saling menghargai, serta bersedia membantu menjaga kelancaran tugas tim jika ia mengambil cuti hari raya.",
+        "text": "Mengucapkan selamat dengan tulus dan bersedia menjaga tugas tim selama ia cuti.",
         "score": 5,
         "rationale": "Skor 5 mencerminkan toleransi beragama yang aktif, empati, dan solidaritas kerja dalam keberagaman."
       },
@@ -5518,7 +5518,7 @@
       },
       {
         "key": "D",
-        "text": "Tetap meluangkan waktu ikut serta dalam kerja bakti bersama warga dengan ramah dan antusias sebagai wujud kepedulian sosial dan upaya menyatu dengan masyarakat sekitar.",
+        "text": "Tetap ikut kerja bakti bersama warga dengan ramah sebagai wujud kepedulian dan upaya membaur.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan partisipasi aktif dalam gotong royong serta semangat membaur dengan masyarakat lingkungan tinggal."
       },
@@ -5563,7 +5563,7 @@
       },
       {
         "key": "D",
-        "text": "Menyampaikan dengan santai dan ramah bahwa Anda dan rekan pendatang lain masih belajar bahasa daerah tersebut, lalu mengajak sesekali menggunakan bahasa Indonesia atau mengajari arti kata-kata lokalnya agar semua merasa nyaman dan akrab.",
+        "text": "Menyampaikan dengan santai bahwa Anda masih belajar, lalu minta diajari atau sesekali berbahasa Indonesia bersama mereka.",
         "score": 5,
         "rationale": "Skor 5 inklusif, mencairkan suasana dengan ramah, menghargai bahasa daerah sekaligus menjaga persatuan lewat bahasa Indonesia."
       },
@@ -5602,7 +5602,7 @@
       },
       {
         "key": "C",
-        "text": "Memahami bahwa perbedaan intonasi dan gaya bicara merupakan kekayaan latar belakang budaya, tidak mengambil hati nada bicaranya, dan tetap berkomunikasi secara hangat serta profesional dengannya.",
+        "text": "Memahaminya sebagai kekayaan budaya dan tetap berkomunikasi dengan hangat serta profesional.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan literasi lintas budaya yang matang dan kemampuan melihat maksud baik di balik perbedaan gaya komunikasi."
       },
@@ -5647,7 +5647,7 @@
       },
       {
         "key": "C",
-        "text": "Memastikan seluruh menu konsumsi terjamin kehalalan dan keamanannya bagi seluruh pemeluk agama serta menyediakan pilihan menu alternatif (misalnya vegetarian) yang diberi label jelas agar semua pegawai dapat menikmati bersama tanpa ragu.",
+        "text": "Memastikan semua menu halal dan aman, serta menyediakan pilihan lain dengan label yang jelas.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kepekaan tinggi terhadap keberagaman keyakinan dan kebutuhan diet seluruh rekan kerja."
       },
@@ -5704,7 +5704,7 @@
       },
       {
         "key": "E",
-        "text": "Menerima suguhan tersebut dengan ramah dan mengucapkan terima kasih, mencicipinya secukupnya dengan sopan sebagai bentuk penghormatan atas keramahtamahan tuan rumah tanpa menunjukkan ekspresi kurang suka.",
+        "text": "Menerimanya dengan ramah dan mencicipi secukupnya sebagai penghormatan kepada tuan rumah yang menjamu.",
         "score": 5,
         "rationale": "Skor 5 menghargai adat bertamu dan keramahtamahan masyarakat lokal dengan santun."
       }
@@ -5731,7 +5731,7 @@
       },
       {
         "key": "B",
-        "text": "Menyampaikan belasungkawa secara tulus, datang melayat atau membantu keperluan yang dibutuhkan bersama rekan lain dengan tetap menghormati tata cara adat dan keyakinan keluarganya.",
+        "text": "Menyampaikan belasungkawa dan ikut melayat dengan menghormati adat keluarganya.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan empati sosial yang mendalam dan penghormatan lintas agama serta budaya pada saat duka."
       },
@@ -5776,7 +5776,7 @@
       },
       {
         "key": "B",
-        "text": "Menyesuaikan jadwal rapat agar selesai jauh sebelum waktu ibadah shalat Jumat atau dimulai kembali setelah waktu ibadah selesai, sehingga seluruh anggota tim dapat beribadah dengan tenang dan tetap hadir penuh.",
+        "text": "Mengatur rapat selesai sebelum atau dimulai setelah shalat Jumat agar semua bisa hadir penuh.",
         "score": 5,
         "rationale": "Skor 5 menghormati kebebasan dan kenyamanan beribadah seluruh pegawai dalam perencanaan kerja."
       },
@@ -5821,7 +5821,7 @@
       },
       {
         "key": "B",
-        "text": "Mengenakan pakaian batik/tenun daerah dengan bangga sesuai ketentuan, serta berbagi tips memilih bahan atau potongan yang tetap nyaman dan rapi agar rekan lain juga bersemangat melestarikan warisan budaya.",
+        "text": "Memakainya dengan bangga dan berbagi tips memilih bahan yang nyaman.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan kebanggaan terhadap budaya Nusantara, kepatuhan aturan, dan pengaruh positif bagi lingkungan kerja."
       },
@@ -5872,7 +5872,7 @@
       },
       {
         "key": "C",
-        "text": "Segera memayunginya, membantu membawakan belanjaannya, dan menuntunnya menyeberang jalan dengan aman hingga sampai ke tempat yang teduh atau dekat rumahnya.",
+        "text": "Memayunginya, membawakan belanjaannya, dan menuntunnya dengan aman sampai ke tempat yang teduh.",
         "score": 5,
         "rationale": "Skor 5 mencerminkan empati sosial yang tulus, kesigapan membantu sesama, dan keteladanan ASN di tengah masyarakat."
       },
@@ -5974,7 +5974,7 @@
       },
       {
         "key": "E",
-        "text": "Menghormati kearifan lokal dengan segera mengunjungi tetua adat dan tokoh masyarakat secara santun, menjelaskan tujuan serta manfaat proyek bagi warga, dan melibatkan mereka dalam dialog musyawarah agar pembangunan berjalan harmonis.",
+        "text": "Menemui tetua adat dengan santun, menjelaskan manfaat proyek, dan melibatkan mereka dalam musyawarah sejak awal.",
         "score": 5,
         "rationale": "Skor 5 memadukan pelaksanaan program negara dengan penghormatan pada struktur sosial budaya lokal melalui dialog partisipatif."
       }
@@ -6007,7 +6007,7 @@
       },
       {
         "key": "C",
-        "text": "Menyampaikan imbauan yang sejuk dan netral di grup agar warga tidak mudah terprovokasi, memeriksa fakta informasi tersebut dari sumber resmi lalu membagikan klarifikasinya dengan santun demi menjaga kerukunan bertetangga.",
+        "text": "Mengimbau warga tidak terprovokasi, memeriksa faktanya, dan membagikan klarifikasi dengan santun.",
         "score": 5,
         "rationale": "Skor 5 menjalankan peran ASN sebagai perekat bangsa dan penangkal hoaks SARA secara sejuk dan berbasis fakta."
       },
@@ -6046,7 +6046,7 @@
       },
       {
         "key": "B",
-        "text": "Merancang rangkaian acara bertema kebinekaan yang mengangkat kearifan budaya daerah setempat sekaligus memberi ruang bagi berbagai budaya Nusantara yang dimiliki para pegawai agar seluruh anggota merasa dihargai dan bangga.",
+        "text": "Merancang acara bertema kebinekaan yang mengangkat budaya setempat dan budaya asal para pegawai.",
         "score": 5,
         "rationale": "Skor 5 mewujudkan semangat Bhinneka Tunggal Ika yang inklusif, menghargai budaya tuan rumah sekaligus merangkul keberagaman."
       },
@@ -6085,7 +6085,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mendekatinya secara hangat dan personal, mendengarkan pengalamannya tanpa menghakimi, mengenalkan budaya kerja kantor secara bertahap, serta mengajak rekan lain menghormati ruang nyamannya agar ia bisa beradaptasi secara alami.",
+        "text": "Mendekatinya dengan hangat, mengenalkan budaya kerja bertahap, dan menjaga ruang nyamannya selama ia beradaptasi.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan empati sosial tinggi dan kemampuan menjembatani adaptasi lintas budaya di tempat kerja."
       },
@@ -6142,7 +6142,7 @@
       },
       {
         "key": "C",
-        "text": "Mendengarkan aspirasi kedua kelompok secara netral dan penuh hormat, lalu menyampaikan gagasan konstruktif mengenai konsep ekowisata/wisata berbasis budaya yang dapat meningkatkan ekonomi pemuda sekaligus melestarikan nilai adat luhur yang dijaga para sesepuh.",
+        "text": "Mendengarkan kedua pihak, lalu menawarkan gagasan wisata berbasis budaya yang menguntungkan keduanya.",
         "score": 5,
         "rationale": "Skor 5 berperan sebagai penengah inklusif yang menyelaraskan kemajuan ekonomi dengan pelestarian kearifan lokal."
       },
@@ -6193,7 +6193,7 @@
       },
       {
         "key": "D",
-        "text": "Mengusulkan penataan fasilitas kantor yang menghormati kebutuhan rohani seluruh pegawai secara adil, seperti menjaga kebersihan serta ketertiban musala sesuai fungsinya dan menyediakan ruang serbaguna/ruang tenang yang dapat dijadwalkan untuk kegiatan kerohanian semua agama.",
+        "text": "Mengusulkan musala tetap terjaga dan ada ruang tenang terjadwal untuk kegiatan rohani semua agama.",
         "score": 5,
         "rationale": "Skor 5 mendorong keadilan fasilitas kerohanian yang inklusif bagi seluruh pemeluk agama di lingkungan kerja."
       },
@@ -6238,7 +6238,7 @@
       },
       {
         "key": "D",
-        "text": "Mendekati tokoh masyarakat, tokoh agama, dan kader lokal terlebih dahulu untuk berdialog penuh hormat, mendengarkan kekhawatiran warga tanpa merendahkan tradisi mereka, lalu mengedukasi manfaat imunisasi dengan bahasa lokal yang mudah diterima bersama tokoh panutan setempat.",
+        "text": "Mendekati tokoh dan kader setempat, mendengarkan kekhawatiran warga, lalu mengedukasi dalam bahasa lokal.",
         "score": 5,
         "rationale": "Skor 5 menerapkan komunikasi persuasif berbasis kepekaan budaya tanpa menghakimi kepercayaan lokal."
       },
@@ -6283,7 +6283,7 @@
       },
       {
         "key": "D",
-        "text": "Mengajaknya dengan ramah untuk makan di kantin atau ruang makan khusus sebagai wujud tenggang rasa terhadap rekan yang sedang berpuasa, tanpa membuat siapa pun merasa tidak nyaman.",
+        "text": "Mengajaknya dengan ramah makan di kantin sebagai tenggang rasa kepada rekan yang berpuasa.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan tenggang rasa yang tulus dan saling menghormati antar-umat beragama di ruang kerja bersama."
       },
@@ -6322,7 +6322,7 @@
       },
       {
         "key": "C",
-        "text": "Mengajaknya berbincang hangat secara personal agar ia merasa diterima, sekaligus mengusulkan kepada rekan-rekan agar kegiatan kebersamaan kantor dibuat lebih sederhana dan terjangkau (seperti makan bersama di kantin atau potluck) sehingga semua pegawai dapat ikut tanpa beban ekonomi.",
+        "text": "Mengajaknya bicara hangat dan mengusulkan kegiatan bersama yang lebih terjangkau.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan empati sosial-ekonomi yang tinggi dan menciptakan budaya kebersamaan kantor yang inklusif."
       },
@@ -6355,7 +6355,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mendengarkan keluhan warga kampung A dengan empati dan tenang, menegaskan posisi netral pemerintah yang tidak memihak, mencatat fakta dari kedua kampung secara objektif dan berimbang, serta mendorong penyelesaian damai melalui musyawarah difasilitasi aparat dan tokoh setempat.",
+        "text": "Mendengarkan dengan empati, tetap netral, mencatat fakta dari kedua kampung, dan mendorong musyawarah.",
         "score": 5,
         "rationale": "Skor 5 menjaga netralitas ASN, objektivitas data lapangan, dan peran perekat kerukunan sosial."
       },
@@ -6400,7 +6400,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menghormati jalannya prosesi ritual masyarakat dengan sabar dan tertib, menginformasikan kendala lalu lintas secara sopan kepada atasan, serta ke depannya mempelajari kalender hari besar dan tradisi lokal agar dapat mengatur waktu berangkat atau rute alternatif lebih awal.",
+        "text": "Menghormati prosesi, mengabari atasan, dan mempelajari kalender tradisi setempat untuk ke depannya.",
         "score": 5,
         "rationale": "Skor 5 menggabungkan penghormatan terhadap tradisi keagamaan lokal dengan disiplin kerja dan adaptasi antisipatif."
       },
@@ -6469,7 +6469,7 @@
       },
       {
         "key": "E",
-        "text": "Menyambut pemberian rekan tersebut dengan hangat dan ucapan terima kasih, mencicipinya dengan antusias sambil menanyakan cerita budaya di balik makanan tersebut, serta mengajak rekan lain menghargai keragaman kuliner Nusantara.",
+        "text": "Menerimanya dengan hangat, mencicipinya, dan menanyakan cerita budaya di baliknya.",
         "score": 5,
         "rationale": "Skor 5 merayakan keberagaman budaya secara hangat, melindungi perasaan rekan, dan menjadi teladan sikap inklusif."
       }
@@ -6508,7 +6508,7 @@
       },
       {
         "key": "D",
-        "text": "Menginisiasi forum dialog bersama yang menekankan kesamaan kepentingan sebagai sesama petani desa, membentuk sub-kelompok kerja campuran yang mempertemukan keunggulan teknik bertani masing-masing budaya, dan merayakan hasil panen bersama untuk menumbuhkan rasa persaudaraan.",
+        "text": "Membuka dialog tentang kepentingan bersama dan membentuk kelompok kerja campuran antarbudaya bertani.",
         "score": 5,
         "rationale": "Skor 5 membangun integrasi sosial lintas etnis secara alami melalui kolaborasi ekonomi bersama dan saling menghargai kearifan bertani."
       },
@@ -6541,7 +6541,7 @@
       },
       {
         "key": "B",
-        "text": "Mendukung partisipasi setaranya dalam tim dengan menanyakan langsung kebutuhan aksesibilitas yang ia perlukan, memastikan lokasi dan transportasi dinas luar ramah disabilitas, serta mengajak rekan lain menilai kontribusi berdasarkan kompetensi bukan keterbatasan fisik.",
+        "text": "Menanyakan kebutuhan aksesnya, memastikan perjalanan ramah disabilitas, dan menilainya dari kompetensi.",
         "score": 5,
         "rationale": "Skor 5 menerapkan inklusi sosial yang sejati: menghargai kompetensi, menanyakan kebutuhan langsung, dan menghilangkan stigma."
       },
@@ -6586,7 +6586,7 @@
       },
       {
         "key": "B",
-        "text": "Menyampaikan pandangan secara objektif dan empatik bahwa kesenjangan fasilitas pendidikan tidak berarti rendahnya potensi pelajar pedalaman, lalu mengusulkan skema afirmasi yang adil atau pembinaan pendampingan agar seluruh wilayah daerah mendapat kesempatan setara.",
+        "text": "Menyampaikan bahwa fasilitas kurang bukan berarti potensi rendah, dan mengusulkan skema afirmasi yang adil.",
         "score": 5,
         "rationale": "Skor 5 memperjuangkan keadilan sosial dan pemerataan kesempatan tanpa menurunkan komitmen kualitas melalui pendekatan afirmasi."
       },
@@ -6649,7 +6649,7 @@
       },
       {
         "key": "E",
-        "text": "Segera mengingatkan rekan Anda secara sopan namun tegas untuk berhenti mengambil foto dan meminta izin kepada pemangku adat mengenai aturan dokumentasi di sana, serta meminta maaf secara santun kepada tokoh adat jika telah menimbulkan ketidaknyamanan.",
+        "text": "Meminta rekan berhenti memotret, menanyakan aturannya ke pemangku adat, dan meminta maaf dengan santun.",
         "score": 5,
         "rationale": "Skor 5 menjaga etika penghormatan adat istiadat dan mencegah ketersinggungan masyarakat lokal akibat kelalaian rekan."
       }
@@ -6670,7 +6670,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Tetap bersikap ramah dan menghormati semua rekan tanpa memandang suku, mencontohkan komunikasi hangat lintas suku di ruangan, serta dalam momen yang tepat mengajak diskusi santai atau menyampaikan masukan sopan mengenai pentingnya suasana komunikasi yang setara bagi seluruh pegawai.",
+        "text": "Tetap ramah lintas suku dan, pada saat yang tepat, memberi masukan sopan tentang komunikasi yang setara.",
         "score": 5,
         "rationale": "Skor 5 menjadi teladan inklusivitas lintas suku dan berani mendorong suasana kerja setara secara santun."
       },
@@ -6733,7 +6733,7 @@
       },
       {
         "key": "D",
-        "text": "Menerima amanah penempatan dengan ikhlas dan penuh semangat pengabdian, membaur aktif dengan masyarakat setempat untuk memahami kebutuhan mereka, mencari cara kerja kreatif di tengah keterbatasan fasilitas, serta menjaga kesehatan mental dengan dukungan keluarga secara positif.",
+        "text": "Menerimanya dengan ikhlas, membaur dengan warga, dan mencari cara kerja kreatif di tengah keterbatasan.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan ketangguhan adaptasi sosial budaya, jiwa pengabdian ASN di wilayah 3T, dan kreativitas kerja."
       },
@@ -6778,7 +6778,7 @@
       },
       {
         "key": "D",
-        "text": "Menyambut kepulangannya dengan hangat dan wajar seperti sediakala, mendukungnya secara empatik tanpa memberi stigma, serta mengajak rekan lain menciptakan suasana kerja yang suportif dan menghargai privasi kesehatannya.",
+        "text": "Menyambutnya dengan hangat seperti biasa, tanpa stigma, dan menjaga privasinya.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan empati sosial yang matang, anti-stigma terhadap kesehatan mental, dan menjaga keharmonisan ruang kerja."
       },
@@ -6829,7 +6829,7 @@
       },
       {
         "key": "E",
-        "text": "Menggunakan salam kebangsaan yang inklusif mewakili keberagaman keyakinan, merancang susunan acara yang menonjolkan nilai persaudaraan dan gotong royong lintas iman, serta melibatkan perwakilan tokoh berbagai agama dan budaya dalam sesi kebersamaan.",
+        "text": "Memakai salam yang inklusif dan melibatkan wakil berbagai agama serta budaya dalam acara.",
         "score": 5,
         "rationale": "Skor 5 merayakan keberagaman secara aktif dan membangun rasa memiliki seluruh elemen masyarakat."
       }
@@ -6874,7 +6874,7 @@
       },
       {
         "key": "E",
-        "text": "Berdialog dengan perangkat desa dan tokoh masyarakat secara persuasif tanpa menyalahkan, mengedukasi dampak kesehatan asap plastik dengan contoh nyata yang dekat dengan warga, serta memfasilitasi solusi pengelolaan sampah bersama (seperti bank sampah/pengangkutan rutin) yang mudah diterapkan.",
+        "text": "Berdialog tanpa menyalahkan, menjelaskan bahaya asapnya, dan memfasilitasi bank sampah.",
         "score": 5,
         "rationale": "Skor 5 mengubah kebiasaan masyarakat secara berkelanjutan melalui empati, edukasi kontekstual, dan penyediaan alternatif nyata."
       }
@@ -6907,7 +6907,7 @@
       },
       {
         "key": "C",
-        "text": "Mematuhi seluruh aturan dan pantangan adat setempat dengan penuh hormat, serta menjelaskan kepada rekan tim bahwa di balik pantangan tersebut sebenarnya terdapat kearifan lokal untuk menjaga kelestarian alam dan kebersihan sumber air warga.",
+        "text": "Mematuhi pantangan itu dan menjelaskan ke tim bahwa ada kearifan menjaga alam di baliknya.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan literasi kearifan lokal yang dalam, penghormatan adat, dan kemampuan mengedukasi rekan tim secara cerdas."
       },
@@ -6940,7 +6940,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menenangkan petugas kebersihan tersebut dengan sikap hormat dan penuh empati, lalu secara pribadi dan sopan mengajak bicara pegawai PNS tersebut mengenai pentingnya menghargai martabat setiap rekan kerja tanpa memandang status kepegawaian.",
+        "text": "Menenangkannya dengan hormat, lalu mengajak pegawai itu bicara secara pribadi soal menghargai sesama rekan kerja.",
         "score": 5,
         "rationale": "Skor 5 menjunjung tinggi nilai kemanusiaan, kesetaraan martabat, empati, dan keberanian moral yang santun."
       },
@@ -6991,7 +6991,7 @@
       },
       {
         "key": "B",
-        "text": "Tetap berpartisipasi aktif menyumbang sesuai kemampuan dan ikut membantu secara tulus tanpa membeda-bedakan latar belakang sosialnya, karena solidaritas kemanusiaan saat musibah adalah perekat kerukunan warga.",
+        "text": "Tetap menyumbang semampunya dan ikut membantu tanpa membedakan latar belakang.",
         "score": 5,
         "rationale": "Skor 5 mengedepankan empati kemanusiaan tanpa syarat dan menjadikan musibah sebagai momentum mempererat persaudaraan warga."
       },
@@ -7024,44 +7024,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Sosial Budaya",
-    "difficulty": "MEDIUM",
-    "stem": "Kantor Anda menerima kunjungan studi banding dari pemerintah daerah provinsi lain yang memiliki adat penyambutan sangat formal dan menghargai tata krama pemberian cenderamata. Sebagai panitia penerima tamu, persiapan terbaik Anda adalah...",
+    "difficulty": "HOTS",
+    "stem": "Panitia festival daerah ingin menampilkan upacara duka sebuah suku sebagai tontonan utama. Ketua adatnya setuju karena ingin budayanya dikenal, tetapi beberapa keluarga keberatan karena upacara itu dianggap suci. Sebagai penanggung jawab acara, Anda...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Mempelajari latar belakang budaya dan tata krama penyambutan daerah tamu sebelumnya, menyiapkan penyambutan yang hangat, santun, dan menghormati adat mereka sekaligus memperkenalkan keramahtamahan budaya daerah Anda secara harmonis.",
-        "score": 5,
-        "rationale": "Skor 5 menunjukkan kecerdasan lintas budaya (cultural intelligence) yang menghormati tamu sekaligus bangga pada budaya tuan rumah."
+        "text": "Menampilkan upacara itu dalam versi pendek supaya kedua pendapat sama-sama terpenuhi",
+        "score": 3,
+        "rationale": "Mencari jalan tengah tanpa bertanya apakah itu pantas."
       },
       {
         "key": "B",
-        "text": "Menyambut tamu dengan standar protokol resmi pemerintah daerah Anda yang rapi dan sopan.",
-        "score": 4,
-        "rationale": "Skor 4 sudah profesional secara protokoler, namun penyesuaian sentuhan pemahaman budaya tamu akan memberi kesan jauh lebih hangat."
+        "text": "Tetap menampilkannya karena izin ketua adat sudah cukup mewakili seluruh anggota suku",
+        "score": 2,
+        "rationale": "Mengabaikan keberatan yang mendasar."
       },
       {
         "key": "C",
-        "text": "Menganggap adat penyambutan formal terlalu bertele-tele dan langsung masuk ke rapat teknis saja.",
-        "score": 1,
-        "rationale": "Skor 1 tidak peka terhadap etika sosial budaya antar-daerah di Indonesia."
+        "text": "Mengganti upacara itu dengan pameran foto dan penjelasan yang disusun bersama ketua adat",
+        "score": 4,
+        "rationale": "Menghormati kesucian upacara, tetapi keluarga belum dilibatkan."
       },
       {
         "key": "D",
-        "text": "Menyambut secara santai saja agar tamu tidak merasa kaku selama berkunjung ke kantor Anda.",
-        "score": 3,
-        "rationale": "Skor 3 berisiko dianggap kurang menghormati bagi tamu yang terbiasa dengan tata krama formal."
+        "text": "Mengundang kelompok seni lain untuk memerankan upacara itu supaya keluarga tidak terlibat",
+        "score": 1,
+        "rationale": "Memakai budaya orang tanpa persetujuan."
       },
       {
         "key": "E",
-        "text": "Menyerahkan seluruh urusan penyambutan kepada bagian humas tanpa ikut memahami karakter tamu.",
-        "score": 2,
-        "rationale": "Skor 2 kurang menunjukkan tanggung jawab sebagai bagian dari panitia penerima tamu."
+        "text": "Mempertemukan ketua adat dan keluarga untuk memilih bagian budaya yang pantas ditampilkan",
+        "score": 5,
+        "rationale": "Pemilik budaya sendiri yang menentukan batasnya."
       }
     ],
-    "explanation": "Memahami dan menghormati tata krama budaya tamu antar-daerah memperkuat persahabatan kelembagaan dan persatuan nasional.",
-    "quickTip": "Pelajari budaya tamu terlebih dahulu dan padukan dengan keramahtamahan lokal secara santun.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Izin satu tokoh belum tentu mewakili semua pemilik budaya. Untuk hal yang suci, batasnya ditentukan bersama oleh mereka sendiri.",
+    "quickTip": "Tanyakan kepada pemilik budayanya, termasuk yang keberatan.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -7081,7 +7081,7 @@
       },
       {
         "key": "B",
-        "text": "Memberinya dukungan penuh dengan ramah, memastikan ia merasa nyaman menggunakan hak waktu laktasi tanpa rasa bersalah, serta bersedia saling bantu menjaga alur kerja tim saat ia sedang di ruang laktasi.",
+        "text": "Mendukungnya agar nyaman memakai hak laktasi dan ikut menjaga alur kerja tim selama ia di sana.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan empati sosial, dukungan kesetaraan gender di tempat kerja, dan budaya tim yang saling menopang."
       },
@@ -7120,7 +7120,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menilai seluruh karya secara murni objektif berdasarkan rubrik penilaian yang telah ditetapkan tanpa bias asal daerah, serta berdiskusi secara terbuka bersama dewan juri lain untuk memastikan keputusan paling adil.",
+        "text": "Menilai semua karya sesuai rubrik tanpa bias daerah dan mendiskusikannya secara terbuka dengan juri lain.",
         "score": 5,
         "rationale": "Skor 5 menegakkan keadilan, objektivitas, dan anti-primordialisme secara konsisten."
       },
@@ -7159,44 +7159,44 @@
     "examType": "SKD",
     "category": "TKP",
     "subTopic": "Sosial Budaya",
-    "difficulty": "MEDIUM",
-    "stem": "Di sekitar tempat tinggal Anda, terdapat sekelompok remaja dari berbagai latar belakang yang sering berkumpul hingga larut malam di dekat pos ronda dan membuat suara cukup bising sehingga warga mulai resah. Beberapa warga mengusulkan agar mereka langsung diusir oleh aparat keamanan. Sebagai ASN yang peduli kerukunan masyarakat, saran terbaik Anda dalam rapat RT adalah...",
+    "difficulty": "HOTS",
+    "stem": "Tim Anda memiliki rekan baru yang tunanetra. Belakangan Anda tahu bahwa anggota tim diam-diam mengerjakan ulang tugasnya \"supaya cepat\" tanpa memberitahunya. Ia mengira pekerjaannya selama ini baik-baik saja. Tindakan Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Mengusulkan pemasangan papan pengumuman jam tenang lingkungan di dekat pos ronda.",
-        "score": 3,
-        "rationale": "Skor 3 bersifat administratif pasif dan belum tentu dipatuhi tanpa dialog langsung."
+        "text": "Membiarkannya karena niat tim baik dan pekerjaan tetap selesai tepat pada waktunya",
+        "score": 2,
+        "rationale": "Membiarkan rekan tidak tahu keadaan sebenarnya."
       },
       {
         "key": "B",
-        "text": "Tidak ikut rapat RT karena merasa urusan remaja nongkrong bukan tanggung jawab Anda.",
-        "score": 1,
-        "rationale": "Skor 1 acuh tak acuh terhadap ketertiban dan kerukunan sosial di lingkungan tempat tinggal."
+        "text": "Meminta tim berhenti, lalu membahas terbuka bersamanya alat bantu yang ia perlukan",
+        "score": 5,
+        "rationale": "Ia diperlakukan setara dan hambatannya diselesaikan."
       },
       {
         "key": "C",
-        "text": "Mengusulkan agar pengurus RT menegur mereka secara baik-baik terlebih dahulu agar tidak membuat kebisingan di atas pukul 22.00.",
-        "score": 4,
-        "rationale": "Skor 4 persuasif dan damai, namun mengarahkan potensi mereka ke kegiatan positif lebih menyelesaikan akar masalahnya."
+        "text": "Meminta tim merahasiakannya lebih rapi supaya ia tidak tersinggung bila mengetahuinya",
+        "score": 1,
+        "rationale": "Memperkuat perlakuan yang tidak setara."
       },
       {
         "key": "D",
-        "text": "Mengusulkan pendekatan persuasif dan merangkul dengan mengajak perwakilan remaja tersebut berdialog bersama pengurus RT, menyepakati batas jam dan etika ketertiban lingkungan, serta menyalurkan energi mereka ke kegiatan positif karang taruna.",
-        "score": 5,
-        "rationale": "Skor 5 mengedepankan pendekatan sosial budaya yang merangkul, dialogis, dan memberdayakan pemuda demi kerukunan jangka panjang."
+        "text": "Memberi tahu ia secara pribadi tentang bagian yang keliru dan menawarkan diri untuk mendampinginya",
+        "score": 4,
+        "rationale": "Jujur dan membantu, tetapi kebiasaan tim belum berubah."
       },
       {
         "key": "E",
-        "text": "Menyetujui pemanggilan aparat keamanan untuk membubarkan mereka agar warga segera bisa tidur nyenyak.",
-        "score": 2,
-        "rationale": "Skor 2 terlalu represif untuk tahap awal dan berpotensi menumbuhkan sikap antipati remaja terhadap lingkungan."
+        "text": "Mengusulkan agar ia diberi tugas lain yang lebih mudah sehingga tidak perlu dikerjakan ulang",
+        "score": 3,
+        "rationale": "Mengurangi beban dengan membatasi perannya."
       }
     ],
-    "explanation": "Penyelesaian masalah sosial di masyarakat lebih efektif dan berkelanjutan jika diawali pendekatan persuasif, dialogis, dan memberdayakan.",
-    "quickTip": "Utamakan pendekatan persuasif, dialogis, dan merangkul ke kegiatan positif dibanding tindakan represif.",
-    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "explanation": "Bantuan yang disembunyikan menghilangkan kesempatan rekan untuk belajar dan memperoleh alat yang tepat. Kesetaraan berarti memberi umpan balik yang jujur.",
+    "quickTip": "Setara berarti jujur dan memberi alat yang tepat.",
+    "reference": "Kisi-kisi TKP SKD",
     "status": "PUBLISHED"
   },
   {
@@ -7222,7 +7222,7 @@
       },
       {
         "key": "C",
-        "text": "Menegaskan kembali kewajiban netralitas ASN dan nilai pelayanan setara tanpa diskriminasi secara sejuk namun tegas, mengajak seluruh pegawai berdialog untuk mengembalikan fokus pada profesionalisme kerja, melaporkan potensi pelanggaran netralitas sesuai mekanisme resmi bila berlanjut, serta terus menjadi teladan dalam melayani seluruh warga secara hangat dan netral.",
+        "text": "Mengingatkan netralitas ASN dengan sejuk, mengajak kembali ke pekerjaan, dan melapor bila berlanjut.",
         "score": 5,
         "rationale": "Skor 5 memadukan ketegasan regulasi netralitas ASN, pembinaan dialogis untuk meredam polarisasi identitas, dan keteladanan pelayanan publik non-diskriminatif."
       },
@@ -7279,7 +7279,7 @@
       },
       {
         "key": "E",
-        "text": "Memfasilitasi ruang dialog terbuka dan damai bersama Forum Kerukunan Umat Beragama (FKUB), tokoh agama, tokoh adat, dan perwakilan warga kedua pihak secara netral, meluruskan isu provokatif secara transparan, serta mengedukasi hak konstitusional beribadah dan aturan yang telah dipenuhi guna membangun kesepakatan hidup rukun.",
+        "text": "Memfasilitasi dialog netral bersama FKUB dan tokoh, meluruskan isu, dan menjelaskan hak beribadah.",
         "score": 5,
         "rationale": "Skor 5 menyeimbangkan penegakan hak konstitusional warga dengan pendekatan mediasi sosial budaya yang inklusif dan damai bersama FKUB."
       }
@@ -7306,7 +7306,7 @@
       },
       {
         "key": "B",
-        "text": "Menginisiasi musyawarah adat secara terbuka dan penuh hormat bersama tetua adat, pemerintah desa, dan tim teknis untuk memetakan batas tegas hutan larangan, mencari lahan alternatif terdekat yang tetap strategis dan disepakati bersama tanpa mengganggu area sakral, serta menyesuaikan desain bangunan yang ramah lingkungan dan menghormati kearifan lokal.",
+        "text": "Bermusyawarah dengan tetua adat untuk memetakan hutan larangan dan menyepakati lahan pengganti yang tetap strategis.",
         "score": 5,
         "rationale": "Skor 5 menghadirkan solusi berkelanjutan yang menyelaraskan hak kesehatan publik dengan penghormatan penuh terhadap wilayah adat."
       },
@@ -7357,7 +7357,7 @@
       },
       {
         "key": "C",
-        "text": "Segera turun menenangkan kedua kelompok secara netral, membuka data stok serta jadwal distribusi logistik secara transparan di papan informasi posko, membentuk tim dapur umum dan distribusi gabungan yang melibatkan perwakilan pemuda dari kedua desa secara setara, serta memprioritaskan kelompok rentan (anak, lansia, ibu hamil) tanpa memandang asal desa.",
+        "text": "Menenangkan kedua pihak, membuka data stok, dan membentuk tim distribusi gabungan yang mendahulukan kelompok rentan.",
         "score": 5,
         "rationale": "Skor 5 meredam konflik pengungsian melalui transparansi keadilan, pelibatan setara kedua kelompok, dan fokus kemanusiaan pada kelompok rentan."
       },
@@ -7414,7 +7414,7 @@
       },
       {
         "key": "E",
-        "text": "Segera melaporkan kepada pimpinan untuk memanggil pegawai terkait guna klarifikasi dan pembinaan disiplin sesuai kode etik ASN, menghubungi tokoh masyarakat secara proaktif malam itu juga untuk menyampaikan permohonan maaf resmi instansi dan menegaskan bahwa pernyataan pribadi tersebut tidak mewakili sikap lembaga, serta memfasilitasi pertemuan silaturahmi damai agar situasi kembali kondusif.",
+        "text": "Melapor untuk pembinaan pegawai itu, menghubungi tokoh masyarakat malam itu juga, dan meminta maaf atas nama instansi dengan tulus.",
         "score": 5,
         "rationale": "Skor 5 menunjukkan manajemen krisis sosial budaya yang cepat, bertanggung jawab secara etik, proaktif merangkul tokoh lokal, dan meredam potensi kerusuhan."
       }
@@ -7459,7 +7459,7 @@
       },
       {
         "key": "E",
-        "text": "Mengadakan dialog kultural yang menghormati tokoh masyarakat setempat dengan menekankan bahwa penguatan ekonomi perempuan kepala keluarga bertujuan menyelamatkan kesejahteraan keluarga dan anak-anak di desa tersebut sesuai nilai gotong royong lokal, serta melibatkan tokoh perempuan dan laki-laki desa sebagai pendukung program.",
+        "text": "Berdialog dengan hormat, menekankan manfaatnya bagi keluarga, dan melibatkan tokoh laki-laki serta perempuan desa.",
         "score": 5,
         "rationale": "Skor 5 membingkai pemberdayaan gender dalam nilai kesejahteraan keluarga dan kearifan lokal agar diterima luas tanpa mengorbankan sasaran program."
       }
@@ -7492,7 +7492,7 @@
       },
       {
         "key": "C",
-        "text": "Mengadaptasi penyampaian materi pusat ke dalam bahasa yang sederhana, kontekstual dengan kehidupan sehari-hari warga perbatasan, menggunakan media visual lokal serta pendampingan penerjemah bahasa daerah dari kader setempat tanpa mengurangi akurasi substansi, lalu menyampaikan umpan balik desain materi inklusif kepada pusat.",
+        "text": "Menyederhanakan materi sesuai keseharian warga, dibantu penerjemah lokal, dan memberi masukan ke pusat.",
         "score": 5,
         "rationale": "Skor 5 memadukan kepekaan sosial budaya, inovasi komunikasi kontekstual, pemberdayaan kader lokal, dan perbaikan sistemik ke pusat."
       },
@@ -7531,7 +7531,7 @@
       },
       {
         "key": "B",
-        "text": "Tidak ikut menyebarkan rumor berbasis identitas daerah, mengedepankan penilaian profesional berbasis kinerja dan sistem merit dalam setiap diskusi, membangun kolaborasi lintas daerah dalam proyek tim, serta menyampaikan masukan konstruktif kepada pimpinan/bagian SDM mengenai pentingnya transparansi kriteria promosi agar kecurigaan primordial hilang.",
+        "text": "Tidak menyebarkan rumor, mengedepankan kinerja, dan mengusulkan kriteria promosi yang lebih terbuka.",
         "score": 5,
         "rationale": "Skor 5 menolak primordialisme, memperkuat sistem merit dan transparansi kelembagaan, serta merawat persatuan lewat kerja nyata lintas daerah."
       },
@@ -7570,7 +7570,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Merancang relokasi secara partisipatif dan manusiawi dengan melibatkan warga sejak perencanaan, menjaga keutuhan kelompok tetangga/komunitas di blok rusunawa yang berdekatan, menyiapkan ruang usaha dan pendampingan transisi ekonomi lokal, serta menyediakan fasilitas sosial-ibadah bersama agar ikatan sosial mereka tetap terjaga di hunian yang lebih aman.",
+        "text": "Melibatkan warga sejak awal, menjaga tetangga tetap berdekatan, dan menyiapkan ruang usaha serta fasilitas bersama.",
         "score": 5,
         "rationale": "Skor 5 memahami dimensi sosial-ekonomi-kultural di balik penolakan relokasi dan menghadirkan solusi pemukiman yang manusiawi serta berkelanjutan."
       },
@@ -7639,7 +7639,7 @@
       },
       {
         "key": "E",
-        "text": "Segera menemui kedua kelompok secara tenang dan empatik, memfasilitasi dialog antarbudaya yang menjelaskan bahwa perbedaan gaya komunikasi (langsung vs tidak langsung) sering memicu salah tafsir tanpa niat merendahkan, mendorong saling memahami serta permintaan maaf tulus bila ada yang terluka, lalu merancang sesi pembuka esok hari yang mempererat apresiasi keragaman budaya.",
+        "text": "Menemui keduanya, menjelaskan bahwa gaya komunikasi yang berbeda memicu salah tafsir, dan mendorong mereka untuk saling memaafkan.",
         "score": 5,
         "rationale": "Skor 5 menyelesaikan konflik lintas budaya dengan kecerdasan kultural tinggi, memulihkan kehormatan kedua pihak, dan mengubah krisis menjadi pembelajaran kebinekaan."
       }
@@ -7660,7 +7660,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera memastikan perlindungan dan pendampingan psikologis bagi siswa korban, berdialog tegas namun konstruktif dengan kepala sekolah dan komite bahwa menutupi perundungan SARA melanggar nilai pendidikan dan hak anak, mewajibkan penanganan sesuai regulasi pencegahan kekerasan di satuan pendidikan, serta menginisiasi program pendidikan toleransi dan anti-perundungan bagi seluruh warga sekolah.",
+        "text": "Melindungi dan mendampingi korban, menegaskan kasus tidak boleh ditutupi, dan mendorong penanganan sesuai aturan.",
         "score": 5,
         "rationale": "Skor 5 melindungi korban secara cepat, menegakkan aturan anti-kekerasan berbasis SARA, dan membangun perubahan budaya sekolah yang inklusif."
       },
@@ -7723,7 +7723,7 @@
       },
       {
         "key": "D",
-        "text": "Memfasilitasi dialog antara seniman tradisi dan tim kreatif untuk memisahkan secara tegas mana ritual/tarian sakral yang harus dijaga keaslian pakemnya serta dihormati batas pementasannya, dan mana karya kreasi baru terinspirasi budaya lokal yang boleh dikemas modern-kreatif untuk menarik generasi muda.",
+        "text": "Mempertemukan seniman dan tim kreatif untuk memisahkan tarian sakral yang dijaga dan kreasi baru yang boleh modern.",
         "score": 5,
         "rationale": "Skor 5 melindungi kesakralan warisan budaya sekaligus membuka ruang kreativitas promosi modern melalui kesepakatan bersama yang saling menghormati."
       },
@@ -7756,7 +7756,7 @@
       },
       {
         "key": "B",
-        "text": "Segera berkoordinasi dengan pengurus RT/RW, tokoh agama, tokoh masyarakat, serta aparat kelurahan/Babinsa-Bhabinkamtibmas untuk meluruskan bahwa perselisihan tersebut murni persoalan individu bukan SARA, mendorong mediasi damai kedua individu, serta menyebarkan pesan sejuk persatuan dan mengimbau warga tetap menjaga kerukunan di pasar besok pagi.",
+        "text": "Mengajak RT/RW, tokoh, dan aparat meluruskan bahwa ini masalah pribadi, lalu memediasi keduanya.",
         "score": 5,
         "rationale": "Skor 5 menjalankan peran strategis ASN sebagai perekat bangsa: cepat mengisolasi konflik individu agar tidak menjadi konflik SARA melalui jejaring tokoh dan aparat lokal."
       },
@@ -7801,7 +7801,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak pengalihan tersebut secara tegas namun santun, menjelaskan bahwa bantuan negara diberikan berdasarkan kriteria objektif tingkat kerentanan dan data resmi tanpa membedakan penduduk asli atau pendatang, lalu mengajak ketua kelompok meninjau usulan warga asli lain yang mungkin belum terdata agar diusulkan melalui mekanisme pemutakhiran data resmi.",
+        "text": "Menolaknya dengan santun, menjelaskan kriteria kerentanan, dan mengajak mengusulkan warga yang belum terdata.",
         "score": 5,
         "rationale": "Skor 5 menegakkan keadilan sosial non-diskriminatif secara tegas sekaligus membuka saluran resmi yang solutif bagi aspirasi warga lokal."
       },
@@ -7840,7 +7840,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menunjukkan keteladanan dengan selalu hadir tepat waktu, menyepakati jam pertemuan yang realistis sesuai ritme aktivitas warga (misalnya usai bertani/melaut), memanfaatkan 15–30 menit awal untuk obrolan hangat membangun kedekatan budaya sebelum masuk agenda inti, dan secara konsisten mengapresiasi warga yang hadir tepat waktu agar budaya disiplin tumbuh secara alami.",
+        "text": "Memberi teladan tepat waktu, menyepakati jam sesuai ritme warga, dan mengapresiasi yang hadir awal.",
         "score": 5,
         "rationale": "Skor 5 menggabungkan empati ritme hidup warga lokal, keteladanan disiplin, pendekatan kultural hangat, dan penguatan positif."
       },
@@ -7903,7 +7903,7 @@
       },
       {
         "key": "D",
-        "text": "Mengajak keduanya berbicara secara tenang dan penuh hormat di luar jam kerja/ruang tertutup, menghargai keteguhan iman masing-masing, mengingatkan bahwa ruang kerja adalah ruang bersama yang majemuk untuk melayani publik, serta mengajak menyepakati etika saling menghormati keyakinan tanpa berdebat tafsir di kantor.",
+        "text": "Mengajak keduanya bicara di ruang tertutup dan menyepakati etika saling menghormati di kantor.",
         "score": 5,
         "rationale": "Skor 5 memadukan penghormatan terhadap kebebasan beragama dengan penjagaan keharmonisan serta profesionalisme ruang kerja bersama."
       },
@@ -7942,7 +7942,7 @@
       },
       {
         "key": "C",
-        "text": "Mengusulkan pendekatan multi-dimensi yang peka budaya: bermitra dengan tokoh adat, tokoh agama, dan organisasi perempuan lokal untuk mengedukasi dampak kesehatan dan masa depan anak dengan bahasa kearifan setempat, sekaligus mengintegrasikan program beasiswa pendidikan dan pemberdayaan ekonomi bagi keluarga rentan.",
+        "text": "Bermitra dengan tokoh adat, agama, dan organisasi perempuan, disertai beasiswa bagi keluarga rentan.",
         "score": 5,
         "rationale": "Skor 5 menyentuh akar sosial budaya sekaligus ekonomi melalui kemitraan tokoh lokal dan solusi kesejahteraan nyata."
       },
@@ -7970,12 +7970,12 @@
     "category": "TKP",
     "subTopic": "Sosial Budaya",
     "difficulty": "HOTS",
-    "stem": "Anda baru saja diangkat menjadi kepala unit pelayanan di daerah yang sebagian besar pegawainya berasal dari suku setempat, sementara Anda adalah pendatang dari luar pulau. Pada bulan pertama, Anda merasakan beberapa pegawai bersikap agak tertutup dan lambat merespons arahan karena menganggap Anda belum memahami kebiasaan kerja serta kondisi sosial daerah mereka. Strategi kepemimpinan sosial budaya terbaik Anda adalah...",
+    "stem": "Anda, seorang pendatang, baru menjadi kepala unit di daerah yang sebagian besar pegawainya berasal dari suku setempat. Beberapa pegawai bersikap tertutup dan lambat merespons karena menganggap Anda belum memahami kebiasaan mereka. Strategi terbaik Anda adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Membangun kepercayaan secara tulus dengan turun langsung mendengar aspirasi pegawai dan tokoh lokal, mempelajari budaya serta tantangan lapangan setempat tanpa menggurui, menghargai praktik baik yang sudah berjalan, lalu mengajak seluruh pegawai berkolaborasi menyusun perbaikan layanan bersama dengan tetap menjunjung profesionalisme.",
+        "text": "Turun mendengar pegawai dan tokoh setempat, menghargai praktik yang baik, lalu menyusun perbaikan bersama.",
         "score": 5,
         "rationale": "Skor 5 memadukan kerendahan hati kultural, kepemimpinan partisipatif, dan keteguhan visi profesionalisme untuk memenangkan hati tim."
       },
@@ -8038,7 +8038,7 @@
       },
       {
         "key": "D",
-        "text": "Memberikan ruang bicara yang setara bagi perwakilan disabilitas dan lansia, mengedukasi seluruh peserta Musrenbang bahwa fasilitas aksesibel sejatinya bermanfaat bagi semua warga (universal design), serta mengusulkan mekanisme kuota/prioritas afirmatif bagi usulan kelompok rentan dalam dokumen perencanaan kecamatan.",
+        "text": "Memberi ruang bicara yang setara, menjelaskan manfaat fasilitas aksesibel bagi semua, dan mengusulkan prioritas afirmatif.",
         "score": 5,
         "rationale": "Skor 5 mewujudkan demokrasi pembangunan yang inklusif dengan mengedukasi konsep desain universal dan memperjuangkan afirmasi kelompok rentan."
       },
@@ -8089,7 +8089,7 @@
       },
       {
         "key": "E",
-        "text": "Merancang ruang-ruang perjumpaan damai yang aman dan saling menguntungkan secara bertahap—seperti pasar bersama yang difasilitasi, festival seni budaya dan olahraga anak lintas komunitas, serta forum dialog tokoh agama/adat dan perempuan penjaga perdamaian—yang didukung pendampingan pemulihan trauma psikososial.",
+        "text": "Merancang perjumpaan bertahap seperti pasar bersama dan forum dialog, disertai pemulihan trauma.",
         "score": 5,
         "rationale": "Skor 5 membangun rekonsiliasi sosial sejati secara komprehensif melalui pemulihan trauma, interaksi ekonomi-budaya bersama, dan pelibatan tokoh perdamaian."
       }

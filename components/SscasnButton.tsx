@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
+import { copyText } from "@/lib/copy-text";
 import { SSCASN_FORMASI_URL } from "@/lib/site";
 
 type Props = {
@@ -10,18 +11,16 @@ type Props = {
   className?: string;
 };
 
-export function SscasnButton({ copyText, className = "" }: Props) {
+export function SscasnButton({ copyText: jabatan, className = "" }: Props) {
   const [toast, setToast] = useState(false);
 
   const onClick = () => {
-    if (!copyText) return;
-    try {
-      void navigator.clipboard.writeText(copyText);
+    if (!jabatan) return;
+    void copyText(jabatan).then((ok) => {
+      if (!ok) return;
       setToast(true);
       setTimeout(() => setToast(false), 3500);
-    } catch {
-      /* abaikan bila clipboard diblokir */
-    }
+    });
   };
 
   return (

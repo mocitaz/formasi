@@ -8,7 +8,7 @@ describe("Bank soal bawaan", () => {
     const packages = await generatePackages();
     expect(JSON.stringify(packages, null, 2) + "\n").toBe(await readFile(catalogPath, "utf8"));
     const original = JSON.stringify(packages.slice(0, 32), null, 2) + "\n";
-    expect(createHash("sha256").update(original).digest("hex")).toBe("76404008599a8da3719c832751f1f9c536bbd953fede72112c98bd0636284906");
+    expect(createHash("sha256").update(original).digest("hex")).toBe("6042c4c510292f06885bd3f55623f3bac5316ebd250b965043eaffb4836219fa");
   });
 
   it("membaca seluruh modul termasuk SKB tambahan dan mengecek gambar opsi", async () => {

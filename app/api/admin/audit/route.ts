@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { AUDIT_EXPORT_LIMIT, AUDIT_PAGE_SIZE, auditSummary, parseAuditFilter, queryAudit } from "@/lib/admin/audit";
+import { avatarsFor } from "@/lib/admin/avatars";
 import { csvCell } from "@/lib/admin/csv";
 import { staffRoute } from "@/lib/auth/admin-api";
 
@@ -25,5 +26,5 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
 
   const page = Math.max(1, Math.floor(Number(params.get("page")) || 1));
   const [{ logs, total }, summary] = await Promise.all([queryAudit(filter, AUDIT_PAGE_SIZE, (page - 1) * AUDIT_PAGE_SIZE), auditSummary()]);
-  return NextResponse.json({ summary, logs, total, page, pages: Math.max(1, Math.ceil(total / AUDIT_PAGE_SIZE)), size: AUDIT_PAGE_SIZE });
+  return NextResponse.json({ summary, logs, avatars: await avatarsFor(logs.map((l) => l.actor)), total, page, pages: Math.max(1, Math.ceil(total / AUDIT_PAGE_SIZE)), size: AUDIT_PAGE_SIZE });
 });

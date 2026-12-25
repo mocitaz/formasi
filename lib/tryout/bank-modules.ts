@@ -10,4 +10,5 @@ export const BANK_MODULE_FILES = [
   "skb-3.json",
   "skd-09.json",
   "skd-10.json",
+  "skd-11.json",
 ] as const;

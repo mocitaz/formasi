@@ -27,6 +27,7 @@ type SessionsResponse = {
   };
   packages: { id: string; title: string; slug: string }[];
   liveSessions: AdminLiveSessionItem[];
+  avatars: Record<string, string>;
   attempts: AdminAttemptRow[];
 };
 
@@ -255,7 +256,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                 const pct = Math.min(100, Math.round((s.elapsedSec / Math.max(1, s.durationSec)) * 100));
                 return (
                   <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 text-[13px]">
-                    <UserAvatar name={s.userName} size="sm" />
+                    <UserAvatar name={s.userName} avatarUrl={data.avatars[s.userEmail.toLowerCase()]} size="sm" />
                     <div className="min-w-0 flex-1 basis-48">
                       <p className="truncate font-semibold text-slate-900">{s.userName}</p>
                       <p className="truncate text-[11.5px] text-slate-500">{s.packageTitle} · mulai {relatif(s.startedAt)}</p>

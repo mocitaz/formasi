@@ -13,7 +13,7 @@ import { useAdminPage } from "./useAdminPage";
 
 const jam = (iso: string) => new Date(Date.parse(iso) + 7 * 3_600_000).toISOString().slice(11, 16).replace(":", ".");
 
-type Result = { summary: AuditSummary; logs: AdminAuditLog[]; total: number; page: number; pages: number; size: number };
+type Result = { summary: AuditSummary; logs: AdminAuditLog[]; avatars: Record<string, string>; total: number; page: number; pages: number; size: number };
 
 export function AuditLog() {
   const [filter, setFilter] = useState({ q: "", action: "", from: "", to: "" });
@@ -75,7 +75,7 @@ export function AuditLog() {
             <ul className="divide-y divide-black/[0.05]">
               {logs.map((l) => (
                 <li key={l.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3.5 px-4 py-3 sm:px-5 lg:grid-cols-[2rem_minmax(0,.9fr)_11rem_minmax(0,1.6fr)_3rem]">
-                  <UserAvatar name={l.actor} size="sm" />
+                  <UserAvatar name={l.actor} avatarUrl={data.avatars[l.actor.toLowerCase()]} size="sm" />
                   <span className="min-w-0">
                     <span className="block truncate text-[13px] font-semibold text-slate-900">{l.actor}</span>
                     <span className="line-clamp-2 text-[11.5px] text-slate-500 lg:hidden">{AUDIT_LABEL[l.action] ?? l.action} · {readableDetail(l.detail)}</span>

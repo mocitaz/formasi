@@ -3004,8 +3004,8 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "MEDIUM",
-    "stem": "Perbandingan uang Ani dan Budi adalah $3 : 5$. Jika jumlah uang mereka Rp400.000, $P$ adalah selisih uang mereka dan $Q = \\text{Rp}120.000$. Hubungan $P$ dan $Q$ adalah...",
+    "difficulty": "HOTS",
+    "stem": "Seutas kawat sepanjang $44$ cm dapat dibentuk menjadi persegi atau lingkaran.\n$P$ = luas persegi yang terbentuk\n$Q$ = luas lingkaran yang terbentuk $\\left(\\pi = \\frac{22}{7}\\right)$\n\nHubungan yang benar adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -3015,8 +3015,8 @@
       },
       {
         "key": "B",
-        "text": "$P < Q$",
-        "score": 5
+        "text": "$P = Q$",
+        "score": 0
       },
       {
         "key": "C",
@@ -3025,18 +3025,18 @@
       },
       {
         "key": "D",
-        "text": "$P = Q$",
-        "score": 0
+        "text": "$P < Q$",
+        "score": 5
       },
       {
         "key": "E",
-        "text": "Hubungan antara $P$ dan $Q$ tidak dapat ditentukan",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
         "score": 0
       }
     ],
-    "explanation": "Selisih $= \\frac{5-3}{5+3} \\times 400.000 = \\frac{2}{8} \\times 400.000 = 100.000 < 120.000$. Maka $P < Q$.",
-    "quickTip": "Selisih = (selisih rasio / jumlah rasio) × total.",
-    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "explanation": "Sisi persegi $44 : 4 = 11$ cm, sehingga luasnya $121$ cm². Jari-jari lingkaran $44 : \\left(2 \\times \\frac{22}{7}\\right) = 7$ cm, sehingga luasnya $154$ cm². Jadi $P < Q$.",
+    "quickTip": "Dengan keliling yang sama, lingkaran selalu paling luas.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -4124,39 +4124,39 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Soal Cerita",
-    "difficulty": "MEDIUM",
-    "stem": "Pada peta berskala $1 : 250.000$, jarak antara dua kantor pelayanan adalah $6\\text{ cm}$. Jarak sebenarnya kedua kantor tersebut adalah...",
+    "difficulty": "HOTS",
+    "stem": "Pedagang mencampur beras A seharga Rp12.000/kg dengan beras B seharga Rp15.000/kg hingga menjadi 30 kg. Campuran itu dijual Rp15.180/kg dan memberi untung 15%. Berat beras A dalam campuran adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "$18$ km",
+        "text": "10 kg",
         "score": 0
       },
       {
         "key": "B",
-        "text": "$12$ km",
-        "score": 0
+        "text": "18 kg",
+        "score": 5
       },
       {
         "key": "C",
-        "text": "$12{,}5$ km",
+        "text": "12 kg",
         "score": 0
       },
       {
         "key": "D",
-        "text": "$25$ km",
+        "text": "15 kg",
         "score": 0
       },
       {
         "key": "E",
-        "text": "$15$ km",
-        "score": 5
+        "text": "20 kg",
+        "score": 0
       }
     ],
-    "explanation": "Jarak sebenarnya $= 6 \\times 250.000\\text{ cm} = 1.500.000\\text{ cm} = 15\\text{ km}$.",
-    "quickTip": "1 km = 100.000 cm; coret lima nol dari skala (250.000 → 2,5 km/cm), lalu × 6.",
-    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "explanation": "Harga modal campuran $15.180 : 1{,}15 = 13.200$ rupiah/kg. Perbandingan berat $A : B = (15.000 - 13.200) : (13.200 - 12.000) = 1.800 : 1.200 = 3 : 2$. Berat beras A $\\frac{3}{5} \\times 30 = 18$ kg.",
+    "quickTip": "Cari harga modal dahulu, baru perbandingan beratnya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -4804,39 +4804,39 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "MEDIUM",
-    "stem": "Hasil dari $\\sqrt{2{,}25} + (0{,}4)^2 \\times 25 - \\frac{3}{8} \\times 4$ adalah...",
+    "difficulty": "HOTS",
+    "stem": "Jika $3^{x+1} + 3^x = 108$, nilai $x$ adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "$3$",
+        "text": "$2$",
         "score": 0
       },
       {
         "key": "B",
-        "text": "$4$",
-        "score": 5
-      },
-      {
-        "key": "C",
-        "text": "$4{,}5$",
+        "text": "$27$",
         "score": 0
       },
       {
+        "key": "C",
+        "text": "$3$",
+        "score": 5
+      },
+      {
         "key": "D",
-        "text": "$5$",
+        "text": "$9$",
         "score": 0
       },
       {
         "key": "E",
-        "text": "$5{,}5$",
+        "text": "$4$",
         "score": 0
       }
     ],
-    "explanation": "Hitung tiap suku sesuai urutan operasi: $\\sqrt{2{,}25} = 1{,}5$; $(0{,}4)^2 \\times 25 = 0{,}16 \\times 25 = 4$; dan $\\frac{3}{8} \\times 4 = \\frac{3}{2} = 1{,}5$. Jadi hasilnya $1{,}5 + 4 - 1{,}5 = 4$.",
-    "quickTip": "Perhatikan bahwa suku pertama ($1{,}5$) dan suku terakhir ($-1{,}5$) saling meniadakan, sehingga tinggal menghitung $0{,}16 \\times 25 = 4$.",
-    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "explanation": "$3^{x+1} = 3 \\times 3^x$, sehingga jumlahnya $4 \\times 3^x = 108$. Maka $3^x = 27 = 3^3$ dan $x = 3$.",
+    "quickTip": "Keluarkan $3^x$ sebagai faktor bersama.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -5004,39 +5004,39 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "MEDIUM",
-    "stem": "Bilangan berikutnya dari deret $3, 7, 16, 35, 74, \\dots$ adalah...",
+    "difficulty": "HOTS",
+    "stem": "Dua bilangan berikutnya dari deret $7, 4, 12, 9, 27, 24, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "$148$",
-        "score": 0
+        "text": "$72$ dan $69$",
+        "score": 5
       },
       {
         "key": "B",
-        "text": "$151$",
+        "text": "$48$ dan $45$",
         "score": 0
       },
       {
         "key": "C",
-        "text": "$153$",
-        "score": 5
+        "text": "$21$ dan $63$",
+        "score": 0
       },
       {
         "key": "D",
-        "text": "$155$",
+        "text": "$72$ dan $75$",
         "score": 0
       },
       {
         "key": "E",
-        "text": "$158$",
+        "text": "$69$ dan $66$",
         "score": 0
       }
     ],
-    "explanation": "Pola operasi tiap suku adalah dikali $2$ lalu ditambah bilangan asli berurutan ($+1, +2, +3, +4, +5$): $3\\times2+1=7$, $7\\times2+2=16$, $16\\times2+3=35$, $35\\times2+4=74$. Maka suku berikutnya adalah $74 \\times 2 + 5 = 153$.",
-    "quickTip": "Jika suku berikutnya selalu sedikit lebih besar dari dua kali suku sebelumnya, uji pola $(\\times 2) + k$ dengan $k$ bertambah teratur.",
-    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "explanation": "Polanya bergantian: dikurangi 3, lalu dikali 3. $7 - 3 = 4$, $4 \\times 3 = 12$, $12 - 3 = 9$, $9 \\times 3 = 27$, $27 - 3 = 24$. Berikutnya $24 \\times 3 = 72$ dan $72 - 3 = 69$.",
+    "quickTip": "Bila deret naik-turun, coba dua operasi yang bergantian.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {

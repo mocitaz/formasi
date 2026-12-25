@@ -4,7 +4,7 @@ import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
 import { rankingMin } from "@/lib/settings";
 import { readBankStore } from "@/lib/tryout/bank";
 import { readRuntimeStore, type AttemptRecord } from "@/lib/tryout/runtime";
-import { compareBknRank, publicPackages, SKD_COMPOSITION } from "@/lib/tryout/taxonomy";
+import { compareBknRank, publicPackages, rankedPackages } from "@/lib/tryout/taxonomy";
 
 const BOARD = 100;
 
@@ -24,9 +24,7 @@ const row = (a: Ranked, rank: number | null): AdminRankRow => ({
 
 export async function adminRanking() {
   // Sama dengan papan publik di /tryout
-  const ids = publicPackages(await readBankStore())
-    .filter((p) => p.examType === "SKD" && p.questionIds.length >= SKD_COMPOSITION.totalQuestions)
-    .map((p) => p.id);
+  const ids = rankedPackages(publicPackages(await readBankStore())).map((p) => p.id);
   let attempts: Ranked[] = [];
   if (ids.length) {
     if (isDbConfigured()) {

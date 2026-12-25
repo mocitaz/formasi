@@ -1,6 +1,7 @@
 import { PaymentMismatch, reconcileOrder } from "@/lib/payment/reconcile";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { avatarsFor } from "@/lib/admin/avatars";
 import { badRequest, staffRoute } from "@/lib/auth/admin-api";
 import { confirmAction } from "@/lib/auth/confirm";
 import { findOrderById, getOrderTotals, getProductSales, adminOrderPage, UnlinkedAccessError, updateOrderStatus } from "@/lib/tryout/orders";
@@ -16,7 +17,7 @@ const PatchSchema = z.object({
 
 export const GET = staffRoute("ADMIN", async ({ req }) => {
   const [page, totals, sales] = await Promise.all([adminOrderPage(new URL(req.url).searchParams), getOrderTotals(), getProductSales()]);
-  return NextResponse.json({ ...page, totals, sales });
+  return NextResponse.json({ ...page, totals, sales, avatars: await avatarsFor(page.orders.map((o) => o.userEmail)) });
 });
 
 export const PATCH = staffRoute("ADMIN", async ({ req, staff, user }) => {

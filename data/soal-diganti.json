@@ -1810,5 +1810,2840 @@
       "Kemampuan Khusus"
     ],
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-058",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Perhatikan hubungan perubahan dari gambar (1) ke gambar (2). Tentukan gambar (4) agar hubungan (3) ke (4) setara dengan (1) ke (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-058-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-058-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-058-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-058-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-058-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-058-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Transformasi dari (1) ke (2) menukar posisi bangun luar dan bangun dalam, membalik warna isi (putih ↔ hitam), serta menambah +1 titik merah di sudut. Menerapkan aturan yang sama pada (3) menghasilkan tepat satu opsi yang sesuai.",
+    "quickTip": "Cek tiga hal berurutan: tukar bangun luar-dalam → balik warna → tambah 1 titik merah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-065",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pilihlah gambar (4) yang tepat sehingga pola transformasi (3) → (4) sama persis dengan pola transformasi (1) → (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-065-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-065-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-065-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-065-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-065-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-065-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), simbol berputar 90° searah jarum jam, dicerminkan (posisi bendera dan titik berpindah sisi), dan warna bendera berubah dari merah menjadi putih. Terapkan transformasi identik pada gambar (3).",
+    "quickTip": "Pastikan arah kepala panah (rotasi +90°) DAN sisi bendera (pencerminan) keduanya cocok.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-060",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Tentukan padanan gambar (4) agar hubungan transformasi (3) ke (4) setara dengan (1) ke (2) di bawah ini.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-060-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-060-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-060-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-060-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-060-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-060-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Juring berpindah ke kuadran seberangnya (rotasi 180°) dan berubah warna menjadi hitam, titik luar bergeser 2 posisi searah jarum jam, serta isi titik luar berubah menjadi putih bertepi hitam.",
+    "quickTip": "Cari juring di kuadran seberang berwarna gelap dulu, lalu verifikasi titik putih di posisi +2 langkah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-070",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan perubahan dari gambar (1) ke gambar (2). Tentukan gambar (4) agar hubungan (3) ke (4) setara dengan (1) ke (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-070-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-070-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-070-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-070-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-070-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-070-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Transformasi dari (1) ke (2) menukar posisi bangun luar dan bangun dalam, membalik warna isi (putih ↔ hitam), serta menambah +1 titik merah di sudut. Menerapkan aturan yang sama pada (3) menghasilkan tepat satu opsi yang sesuai.",
+    "quickTip": "Cek tiga hal berurutan: tukar bangun luar-dalam → balik warna → tambah 1 titik merah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-069",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) agar hubungan transformasi (3) ke (4) setara dengan (1) ke (2) di bawah ini.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-069-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-069-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-069-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-069-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-069-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-069-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Juring berpindah ke kuadran seberangnya (rotasi 180°) dan berubah warna menjadi hitam, titik luar bergeser 2 posisi searah jarum jam, serta isi titik luar berubah menjadi putih bertepi hitam.",
+    "quickTip": "Cari juring di kuadran seberang berwarna gelap dulu, lalu verifikasi titik putih di posisi +2 langkah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-081",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Tentukan padanan gambar (4) agar hubungan transformasi (3) ke (4) setara dengan (1) ke (2) di bawah ini.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-081-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-081-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-081-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-081-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-081-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-081-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Juring berpindah ke kuadran seberangnya (rotasi 180°) dan berubah warna menjadi hitam, titik luar bergeser 2 posisi searah jarum jam, serta isi titik luar berubah menjadi putih bertepi hitam.",
+    "quickTip": "Cari juring di kuadran seberang berwarna gelap dulu, lalu verifikasi titik putih di posisi +2 langkah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-067",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan perubahan dari gambar (1) ke gambar (2). Tentukan gambar (4) agar hubungan (3) ke (4) setara dengan (1) ke (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-067-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-067-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-067-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-067-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-067-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-067-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Transformasi dari (1) ke (2) menukar posisi bangun luar dan bangun dalam, membalik warna isi (putih ↔ hitam), serta menambah +1 titik merah di sudut. Menerapkan aturan yang sama pada (3) menghasilkan tepat satu opsi yang sesuai.",
+    "quickTip": "Cek tiga hal berurutan: tukar bangun luar-dalam → balik warna → tambah 1 titik merah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-082",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan hubungan perubahan dari gambar (1) ke gambar (2). Tentukan gambar (4) agar hubungan (3) ke (4) setara dengan (1) ke (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-082-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-082-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-082-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-082-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-082-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-082-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Transformasi dari (1) ke (2) menukar posisi bangun luar dan bangun dalam, membalik warna isi (putih ↔ hitam), serta menambah +1 titik merah di sudut. Menerapkan aturan yang sama pada (3) menghasilkan tepat satu opsi yang sesuai.",
+    "quickTip": "Cek tiga hal berurutan: tukar bangun luar-dalam → balik warna → tambah 1 titik merah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-059",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "EASY",
+    "stem": "Pilihlah gambar (4) yang tepat sehingga pola transformasi (3) → (4) sama persis dengan pola transformasi (1) → (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-059-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-059-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-059-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-059-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-059-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-059-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), simbol berputar 90° searah jarum jam, dicerminkan (posisi bendera dan titik berpindah sisi), dan warna bendera berubah dari merah menjadi putih. Terapkan transformasi identik pada gambar (3).",
+    "quickTip": "Pastikan arah kepala panah (rotasi +90°) DAN sisi bendera (pencerminan) keduanya cocok.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-071",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Pilihlah gambar (4) yang tepat sehingga pola transformasi (3) → (4) sama persis dengan pola transformasi (1) → (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-071-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-071-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-071-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-071-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-071-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-071-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), simbol berputar 90° searah jarum jam, dicerminkan (posisi bendera dan titik berpindah sisi), dan warna bendera berubah dari merah menjadi putih. Terapkan transformasi identik pada gambar (3).",
+    "quickTip": "Pastikan arah kepala panah (rotasi +90°) DAN sisi bendera (pencerminan) keduanya cocok.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-080",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Pilihlah gambar (4) yang tepat sehingga pola transformasi (3) → (4) sama persis dengan pola transformasi (1) → (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-080-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-080-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-080-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-080-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-080-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-080-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Dari (1) ke (2), simbol berputar 90° searah jarum jam, dicerminkan (posisi bendera dan titik berpindah sisi), dan warna bendera berubah dari merah menjadi putih. Terapkan transformasi identik pada gambar (3).",
+    "quickTip": "Pastikan arah kepala panah (rotasi +90°) DAN sisi bendera (pencerminan) keduanya cocok.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-066",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) agar hubungan transformasi (3) ke (4) setara dengan (1) ke (2) di bawah ini.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-066-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-066-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-066-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-066-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-066-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-066-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Juring berpindah ke kuadran seberangnya (rotasi 180°) dan berubah warna menjadi hitam, titik luar bergeser 2 posisi searah jarum jam, serta isi titik luar berubah menjadi putih bertepi hitam.",
+    "quickTip": "Cari juring di kuadran seberang berwarna gelap dulu, lalu verifikasi titik putih di posisi +2 langkah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-072",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan padanan gambar (4) agar hubungan transformasi (3) ke (4) setara dengan (1) ke (2) di bawah ini.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-072-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-072-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-072-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-072-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-072-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-072-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Juring berpindah ke kuadran seberangnya (rotasi 180°) dan berubah warna menjadi hitam, titik luar bergeser 2 posisi searah jarum jam, serta isi titik luar berubah menjadi putih bertepi hitam.",
+    "quickTip": "Cari juring di kuadran seberang berwarna gelap dulu, lalu verifikasi titik putih di posisi +2 langkah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-079",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan hubungan perubahan dari gambar (1) ke gambar (2). Tentukan gambar (4) agar hubungan (3) ke (4) setara dengan (1) ke (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-079-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-079-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-079-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-079-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-079-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-079-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Transformasi dari (1) ke (2) menukar posisi bangun luar dan bangun dalam, membalik warna isi (putih ↔ hitam), serta menambah +1 titik merah di sudut. Menerapkan aturan yang sama pada (3) menghasilkan tepat satu opsi yang sesuai.",
+    "quickTip": "Cek tiga hal berurutan: tukar bangun luar-dalam → balik warna → tambah 1 titik merah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-073",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan hubungan perubahan dari gambar (1) ke gambar (2). Tentukan gambar (4) agar hubungan (3) ke (4) setara dengan (1) ke (2).",
+    "imageUrl": "/images/soal/v2/q-tiu-f-073-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-073-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-073-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-073-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-073-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-073-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Transformasi dari (1) ke (2) menukar posisi bangun luar dan bangun dalam, membalik warna isi (putih ↔ hitam), serta menambah +1 titik merah di sudut. Menerapkan aturan yang sama pada (3) menghasilkan tepat satu opsi yang sesuai.",
+    "quickTip": "Cek tiga hal berurutan: tukar bangun luar-dalam → balik warna → tambah 1 titik merah.",
+    "reference": "Kisi-kisi TIU Figural Analogi PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-047",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-047-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-047-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-047-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-047-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-047-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-041",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-041-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-041-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-041-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-041-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-041-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-050",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-050-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-050-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-050-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-050-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-050-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-032",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-032-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-032-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-032-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-032-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-032-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-042",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-042-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-042-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-042-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-042-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-042-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
+    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-043",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-043-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-043-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-043-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-043-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-043-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-052",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-052-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-052-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-052-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-052-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-052-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-038",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-038-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-038-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-038-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-038-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-038-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-044",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-044-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-044-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-044-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-044-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-044-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-053",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-053-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-053-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-053-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-053-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-053-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-039",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-039-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-039-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-039-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-039-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-039-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
+    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-045",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-045-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-045-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-045-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-045-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-045-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
+    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-054",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-054-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-054-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-054-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-054-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-054-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
+    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-002",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Amati pergerakan simbol di dalam petak 3×3 dari gambar (1) hingga (3). Susunan yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/v2/q-tiu-f-002-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-002-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-002-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-002-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-002-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-002-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran hitam bergerak menyusuri sisi luar petak sebanyak 1 langkah searah jarum jam, sementara persegi merah bergerak 1 langkah berlawanan arah jarum jam. Kombinasi posisi pada langkah ke-4 tepat ditunjukkan oleh kunci jawaban.",
+    "quickTip": "Pisahkan jalur lingkaran hitam (searah) dan persegi merah (berlawanan) agar tidak terkecoh.",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-012",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan gambar (4) yang paling tepat untuk melanjutkan pola rotasi dan perubahan elemen pada deret berikut.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-012-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-012-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-012-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-012-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-012-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-012-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Simbol panah berbendera berputar 90° berlawanan jarum jam tanpa dicerminkan, warna bendera bergantian merah-putih, dan jumlah titik samping berulang 1 → 2 → 3 → 1.",
+    "quickTip": "Perhatikan sisi bendera relatif terhadap ujung panah agar tidak tertipu oleh opsi yang terbalik (pencerminan).",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-003",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Perhatikan perubahan jumlah sisi poligon, warna bidang, dan arah jarum pada gambar (1) sampai (3). Gambar (4) yang sesuai pola adalah...",
+    "imageUrl": "/images/soal/v2/q-tiu-f-003-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-003-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-003-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-003-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-003-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-003-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah +1 tiap langkah (3 → 4 → 5 → 6 sisi), warna bidang bergantian terang-merah muda, dan jarum merah berputar 90° searah jarum jam setiap langkah.",
+    "quickTip": "Hitung jumlah sisi poligon terlebih dahulu—biasanya langsung menyisakan 2 kandidat, lalu cocokkan arah jarum.",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-010",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Amati pergerakan simbol di dalam petak 3×3 dari gambar (1) hingga (3). Susunan yang tepat pada gambar (4) adalah...",
+    "imageUrl": "/images/soal/v2/q-tiu-f-010-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-010-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-010-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-010-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-010-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-010-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran hitam bergerak menyusuri sisi luar petak sebanyak 1 langkah searah jarum jam, sementara persegi merah bergerak 1 langkah berlawanan arah jarum jam. Kombinasi posisi pada langkah ke-4 tepat ditunjukkan oleh kunci jawaban.",
+    "quickTip": "Pisahkan jalur lingkaran hitam (searah) dan persegi merah (berlawanan) agar tidak terkecoh.",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-028",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Tentukan gambar (4) yang paling tepat untuk melanjutkan pola rotasi dan perubahan elemen pada deret berikut.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-028-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-028-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-028-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-028-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-028-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-028-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Simbol panah berbendera berputar 90° berlawanan jarum jam tanpa dicerminkan, warna bendera bergantian merah-putih, dan jumlah titik samping berulang 1 → 2 → 3 → 1.",
+    "quickTip": "Perhatikan sisi bendera relatif terhadap ujung panah agar tidak tertipu oleh opsi yang terbalik (pencerminan).",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-011",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan perubahan jumlah sisi poligon, warna bidang, dan arah jarum pada gambar (1) sampai (3). Gambar (4) yang sesuai pola adalah...",
+    "imageUrl": "/images/soal/v2/q-tiu-f-011-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-011-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-011-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-011-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-011-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-011-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah sisi poligon bertambah +1 tiap langkah (3 → 4 → 5 → 6 sisi), warna bidang bergantian terang-merah muda, dan jarum merah berputar 90° searah jarum jam setiap langkah.",
+    "quickTip": "Hitung jumlah sisi poligon terlebih dahulu—biasanya langsung menyisakan 2 kandidat, lalu cocokkan arah jarum.",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-016",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Tentukan gambar (4) yang paling tepat untuk melanjutkan pola rotasi dan perubahan elemen pada deret berikut.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-016-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-016-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-016-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-016-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-016-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-016-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Simbol panah berbendera berputar 90° berlawanan jarum jam tanpa dicerminkan, warna bendera bergantian merah-putih, dan jumlah titik samping berulang 1 → 2 → 3 → 1.",
+    "quickTip": "Perhatikan sisi bendera relatif terhadap ujung panah agar tidak tertipu oleh opsi yang terbalik (pencerminan).",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-004",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "EASY",
+    "stem": "Tentukan gambar (4) yang paling tepat untuk melanjutkan pola rotasi dan perubahan elemen pada deret berikut.",
+    "imageUrl": "/images/soal/v2/q-tiu-f-004-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-004-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-004-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-004-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-004-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-004-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Simbol panah berbendera berputar 90° berlawanan jarum jam tanpa dicerminkan, warna bendera bergantian merah-putih, dan jumlah titik samping berulang 1 → 2 → 3 → 1.",
+    "quickTip": "Perhatikan sisi bendera relatif terhadap ujung panah agar tidak tertipu oleh opsi yang terbalik (pencerminan).",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-017",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan pola serial gambar (1), (2), dan (3) di bawah ini. Gambar lanjutan yang tepat untuk mengisi kotak (4) adalah...",
+    "imageUrl": "/images/soal/v2/q-tiu-f-017-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-017-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-017-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-017-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-017-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-017-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Juring berputar 90° searah jarum jam di setiap langkah, sedangkan titik luar bergeser 2 posisi searah jarum jam sambil bergantian warna isi (hitam-putih). Pada langkah ke-4, hanya satu opsi yang memenuhi semua perubahan tersebut secara bersamaan.",
+    "quickTip": "Lacak satu elemen dulu (arah rotasi juring) untuk langsung mengeliminasi 2–3 opsi, lalu cek posisi titik luar.",
+    "reference": "Kisi-kisi TIU Figural Serial PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-170",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Pasal 28I ayat (1) UUD NRI 1945 menetapkan sejumlah hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights). Berikut ini yang TERMASUK dalam kelompok hak tersebut adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hak untuk memperoleh izin mendirikan bangunan dan hak berdagang lintas negara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Hak untuk tidak mengikuti peraturan lalu lintas dalam kondisi tergesa-gesa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Hak untuk hidup, hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Hak untuk bebas dari kewajiban membayar pajak saat terjadi resesi ekonomi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hak untuk mendirikan partai politik lokal di seluruh provinsi tanpa syarat hukum",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 28I ayat (1) UUD NRI 1945 secara eksplisit menyebutkan tujuh hak asasi yang bersifat mutlak (non-derogable rights) dan tidak dapat dikurangi dalam keadaan apa pun, termasuk hak hidup, tidak disiksa, kemerdekaan pikiran/hati nurani, beragama, tidak diperbudak, pengakuan pribadi di hadapan hukum, dan asas non-retroaktif.",
+    "quickTip": "Pasal 28I(1) = 7 hak mutlak (non-derogable rights) yang tak boleh dikurangi dalam kondisi apa pun.",
+    "reference": "UUD NRI 1945 Pasal 28I ayat (1)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-161",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam hal ihwal kegentingan yang memaksa, Presiden berhak menetapkan Peraturan Pemerintah sebagai Pengganti Undang-Undang (Perppu) berdasarkan Pasal 22 UUD NRI 1945. Syarat konstitusional agar Perppu tersebut dapat terus berlaku sebagai undang-undang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Berlaku permanen otomatis selama lima tahun tanpa perlu persetujuan DPR",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Cukup disetujui oleh Mahkamah Agung dalam waktu 14 hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Harus disahkan terlebih dahulu melalui referendum nasional",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Cukup ditandatangani oleh Menteri Hukum dan Ketua DPD",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Harus mendapat persetujuan DPR dalam persidangan yang berikut; jika tidak mendapat persetujuan, maka Perppu tersebut harus dicabut",
+        "score": 5
+      }
+    ],
+    "explanation": "Pasal 22 ayat (2) dan (3) UUD NRI 1945 menentukan bahwa Perppu harus mendapat persetujuan DPR dalam persidangan berikut. Apabila disetujui, Perppu ditetapkan menjadi Undang-Undang; apabila ditolak, Perppu wajib dicabut.",
+    "quickTip": "Perppu (Pasal 22) wajib diajukan ke DPR pada masa sidang berikutnya: disetujui -> UU, ditolak -> dicabut.",
+    "reference": "UUD NRI 1945 Pasal 22 ayat (1)–(3)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-168",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Komisi Yudisial (KY) yang dibentuk berdasarkan Pasal 24B UUD NRI 1945 memiliki dua kewenangan utama dalam kekuasaan kehakiman Indonesia, yaitu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menetapkan anggaran tahunan seluruh pengadilan negeri di daerah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menguji peraturan pemerintah terhadap undang-undang serta memutus sengketa pemilu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyidik tindak pidana korupsi yang dilakukan oleh jaksa dan polisi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memutus perkara kasasi dan peninjauan kembali di seluruh Indonesia",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan, keluhuran martabat, dan perilaku hakim",
+        "score": 5
+      }
+    ],
+    "explanation": "Pasal 24B ayat (1) UUD NRI 1945 menegaskan KY bersifat mandiri, berwenang mengusulkan pengangkatan hakim agung dan mempunyai wewenang lain dalam rangka menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku hakim.",
+    "quickTip": "KY (Pasal 24B) = usul calon Hakim Agung + jaga martabat & kode etik perilaku hakim.",
+    "reference": "UUD NRI 1945 Pasal 24B ayat (1)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-166",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam sistem pemerintahan NKRI berdasarkan Pasal 18 ayat (5) UUD NRI 1945 dan UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat meliputi enam bidang, yaitu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pendidikan dasar, kesehatan, pariwisata, pertanian, koperasi, dan pekerjaan umum",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kependudukan, perhubungan darat, lingkungan hidup, kebudayaan, sosial, dan olahraga",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pertahanan, keamanan, pendidikan tinggi, kesehatan, perdagangan, dan pariwisata",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Pertanahan, kehutanan, kelautan, perdagangan daerah, perumahan, dan tenaga kerja",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 10 ayat (1) UU No. 23 Tahun 2014 menetapkan 6 urusan pemerintahan absolut (sepenuhnya wewenang Pusat): Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, dan Agama.",
+    "quickTip": "6 Urusan Absolut Pusat (Pol-Han-Kam-Yus-MonFis-Ag): Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, Agama.",
+    "reference": "UUD NRI 1945 Pasal 18 ayat (5) & UU No. 23 Tahun 2014 tentang Pemerintahan Daerah Pasal 10",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-254",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Nasionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Indische Partij yang didirikan pada tahun 1912 oleh Tiga Serangkai (Douwes Dekker, Tjipto Mangoenkoesoemo, dan Suwardi Suryaningrat) memiliki peran historis penting dalam perkembangan nasionalisme Indonesia karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menjadi organisasi pertama yang memperjuangkan pendidikan khusus bagi kaum bangsawan Jawa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Berhasil menyusun rancangan undang-undang dasar melalui sidang resmi Volksraad",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memelopori gagasan kebangsaan inklusif yang menyatukan seluruh penduduk Hindia tanpa memandang etnis maupun agama",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membentuk koalisi perdagangan pribumi untuk memboikot seluruh produk tekstil Eropa",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengutamakan perjuangan kooperatif di bawah pengawasan langsung Gubernur Jenderal Hindia Belanda",
+        "score": 0
+      }
+    ],
+    "explanation": "Indische Partij adalah organisasi politik pertama di Hindia Belanda yang secara terang-terangan menuntut kemerdekaan dan mengusung nasionalisme inklusif ('Hindia untuk orang Hindia') yang mencakup pribumi, Indo-Eropa, Tionghoa, dan Arab yang mencintai tanah Hindia.",
+    "quickTip": "Indische Partij (1912) = organisasi politik pertama yang mengusung nasionalisme inklusif lintas etnis.",
+    "reference": "Sejarah Pergerakan Nasional Indonesia (Indische Partij, 1912)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-261",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Integritas",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam klasifikasi tindak pidana korupsi, terdapat perbedaan penting antara suap, pemerasan, dan gratifikasi. Peristiwa di mana seorang petugas loket perizinan secara aktif meminta sejumlah uang di luar tarif resmi kepada pemohon dengan ancaman berkasnya tidak akan diproses termasuk kategori...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Gratifikasi yang dianggap suap",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Penggelapan dalam jabatan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Benturan kepentingan dalam pengadaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Pemerasan dalam jabatan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Perbuatan curang rekanan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemerasan dalam jabatan (Pasal 12 huruf e UU Tipikor) terjadi ketika pegawai negeri/penyelenggara negara dengan menyalahgunakan kekuasaannya memaksa seseorang memberikan sesuatu atau membayar di luar ketentuan. Berbeda dengan suap (kesepakatan dua pihak) atau gratifikasi (pemberian tanpa paksaan/kesepakatan transaksional awal).",
+    "quickTip": "Suap = kesepakatan 2 pihak; Gratifikasi = pemberian pasif; Pemerasan = pejabat memaksa/mengancam.",
+    "reference": "Pasal 12 huruf e UU No. 31 Tahun 1999 jo. UU No. 20 Tahun 2001 tentang Tipikor",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-266",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bela Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Pasal 30 ayat (2) UUD NRI 1945 menegaskan bahwa usaha pertahanan dan keamanan negara dilaksanakan melalui Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata). Pembagian peran yang tepat dalam sistem tersebut adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "TNI sebagai satu-satunya kekuatan pertahanan dan keamanan tanpa melibatkan Polri maupun rakyat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rakyat sebagai kekuatan utama, sedangkan TNI dan Polri sebagai kekuatan pendukung",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Polri sebagai kekuatan utama pertahanan luar negeri dan TNI sebagai kekuatan keamanan dalam negeri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "TNI dan Polri sebagai kekuatan utama, sedangkan rakyat sebagai kekuatan pendukung",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Pemerintah daerah sebagai kekuatan utama dan TNI-Polri sebagai unsur cadangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 30 ayat (2) UUD NRI 1945 menyatakan usaha pertahanan dan keamanan negara dilaksanakan melalui Sishankamrata oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.",
+    "quickTip": "Sishankamrata (Pasal 30 ayat 2): TNI & Polri = kekuatan utama; Rakyat = kekuatan pendukung.",
+    "reference": "Pasal 30 ayat (2) UUD NRI 1945",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-274",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam sistem kekuasaan kehakiman Indonesia, Komisi Yudisial (KY) dibentuk berdasarkan Pasal 24B UUD NRI 1945. Pernyataan yang tepat mengenai kedudukan dan kewenangan Komisi Yudisial dibandingkan dengan Mahkamah Agung adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "KY berwenang membatalkan putusan kasasi Mahkamah Agung apabila ditemukan pelanggaran etik hakim",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "KY berada di bawah struktur organisasi Mahkamah Agung sebagai badan pengawas internal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KY bersifat mandiri dengan wewenang mengusulkan pengangkatan hakim agung serta menjaga kehormatan, keluhuran martabat, dan perilaku hakim",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "KY berwenang memeriksa dan memutus perkara pidana yang melibatkan pejabat negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "KY berwenang memilih dan melantik langsung hakim konstitusi tanpa keterlibatan Presiden dan DPR",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 24B ayat (1) UUD NRI 1945 menegaskan KY bersifat mandiri dan berwenang mengusulkan pengangkatan hakim agung serta mempunyai wewenang lain dalam rangka menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku hakim. KY bukan lembaga peradilan yang memutus atau membatalkan putusan perkara.",
+    "quickTip": "KY = pengawas etik & pengusul calon Hakim Agung, BUKAN pemutus perkara atau pembatal putusan hakim.",
+    "reference": "Pasal 24B ayat (1) UUD NRI 1945",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-276",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Pasal 28I ayat (1) UUD NRI 1945 mengatur hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights). Berikut ini yang seluruhnya termasuk dalam kategori hak tersebut adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hak untuk hidup, hak bebas dari pajak, hak mendapatkan subsidi pendidikan, dan hak berunjuk rasa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Hak berkumpul secara bebas, hak memperoleh pekerjaan, hak memiliki properti, dan hak memilih dalam pemilu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Hak bepergian lintas negara, hak mendirikan serikat pekerja, hak atas cuti tahunan, dan hak berkomunikasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Hak untuk hidup, hak tidak disiksa, hak beragama, dan hak tidak dituntut atas dasar hukum yang berlaku surut",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Hak kebebasan pers, hak memperoleh informasi publik, hak atas lingkungan sehat, dan hak jaminan sosial",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 28I ayat (1) UUD NRI 1945 menyebutkan 7 non-derogable rights: hak untuk hidup, hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak untuk diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut.",
+    "quickTip": "Pasal 28I (1) = 7 hak absolut (hidup, tidak disiksa, pikiran/hati nurani, agama, tidak diperbudak, pribadi di depan hukum, non-retroaktif).",
+    "reference": "Pasal 28I ayat (1) UUD NRI 1945",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-twk-283",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bahasa Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Penulisan gelar akademik, nama jabatan, dan huruf kapital yang seluruhnya tepat sesuai kaidah EYD Edisi V terdapat pada kalimat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Seminar nasional itu dibuka oleh Gubernur jawa barat dan dihadiri oleh Dr. Ir. Rahmat Hidayat, M.Sc.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Seminar nasional itu dibuka oleh Gubernur Jawa Barat dan dihadiri oleh dr. Ir. Rahmat Hidayat, M.Sc.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Seminar Nasional itu dibuka oleh gubernur Jawa Barat dan dihadiri oleh Dr., Ir. Rahmat Hidayat M.Sc.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Seminar nasional itu dibuka oleh para Gubernur se-Indonesia dan dihadiri oleh Dr. Ir. Rahmat Hidayat, MSc.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Seminar nasional itu dibuka oleh Gubernur Jawa Barat dan dihadiri oleh Dr. Ir. Rahmat Hidayat, M.Sc.",
+        "score": 5
+      }
+    ],
+    "explanation": "Sesuai EYD Edisi V: (1) nama jabatan ditulis kapital jika diikuti nama wilayah/instansi ('Gubernur Jawa Barat'), tetapi huruf kecil jika tidak diikuti nama orang/wilayah ('para gubernur'); (2) singkatan gelar di depan nama diakhiri titik tanpa koma antargelar ('Dr. Ir.'), sedangkan gelar di belakang nama didahului koma dan menggunakan titik ('M.Sc.'); (3) 'Dr.' = Doktor, sedangkan 'dr.' = dokter.",
+    "quickTip": "Jabatan + nama/wilayah = Kapital ('Gubernur Jawa Barat'); gelar depan tanpa koma ('Dr. Ir.'), gelar belakang pakai koma (', M.Sc.').",
+    "reference": "EYD Edisi V (Huruf Kapital & Singkatan Gelar)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-064",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam peserta rapat (P, Q, R, S, T, dan U) duduk mengelilingi meja bundar berkapasitas enam kursi yang berjarak sama menghadap ke pusat meja. Diketahui: (1) P duduk berhadapan langsung dengan S; (2) Q duduk tepat di sebelah kanan P; (3) U duduk tepat di sebelah kanan S; (4) R duduk tepat di sebelah kanan Q. Siapakah yang duduk berhadapan langsung dengan T?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "P",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Q",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "U",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "R",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "S",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Beri nomor kursi melingkar 1 sampai 6 berlawanan arah jarum jam (sehingga 'sebelah kanan' saat menghadap pusat meja adalah +1). Tempatkan P di kursi 1, maka S di hadapannya yaitu kursi 4. Langkah 2: Q tepat di kanan P -> Q di kursi 2. R tepat di kanan Q -> R di kursi 3. U tepat di kanan S -> U di kursi 5. Langkah 3: Kursi terakhir yang tersisa adalah kursi 6 untuk T. Kursi yang berhadapan dengan kursi 6 adalah kursi 3, yang ditempati R. (Catatan: jika arah kanan dipilih searah jarum jam, seluruh posisi tercermin simetris dan R tetap berhadapan dengan T.) Jawaban yang tepat adalah D.",
+    "quickTip": "Nomorilah kursi melingkar 1–6; posisi berhadapan selalu berselisih 3 (1↔4, 2↔5, 3↔6).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-070",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam delegasi (A, B, C, D, E, dan F) duduk berderet pada kursi nomor 1 sampai 6 dari kiri ke kanan. Diketahui: (1) E duduk di kursi nomor 1; (2) B dan C duduk bersebelahan; (3) D duduk tepat di sebelah kanan C; (4) F duduk tepat di sebelah kiri B; (5) A tidak duduk di kursi nomor 6. Siapakah yang duduk di kursi nomor 6?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "B",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "C",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "F",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "D",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Karena D tepat di kanan C (C-D) dan B bersebelahan dengan C, maka B harus di sebelah kiri C sehingga membentuk B-C-D. Langkah 2: Karena F tepat di sebelah kiri B, terbentuk blok 4 kursi berurutan: F-B-C-D. Langkah 3: Kursi 1 sudah ditempati E. Tersisa kursi 2, 3, 4, 5, 6 untuk A dan blok F-B-C-D. Karena A tidak boleh di kursi 6, maka A harus di kursi 2 dan blok F-B-C-D menempati kursi 3, 4, 5, 6. Urutan lengkap: 1:E, 2:A, 3:F, 4:B, 5:C, 6:D. Jadi, yang duduk di kursi nomor 6 adalah D (E).",
+    "quickTip": "Rangkai syarat bersebelahan menjadi satu blok panjang (F-B-C-D) agar langsung terlihat posisinya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-101",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Tidak ada pegawai yang melanggar kode etik yang dapat diangkat menjadi pejabat struktural. Sebagian pegawai senior di dinas tersebut diangkat menjadi pejabat struktural. Simpulan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua pegawai senior di dinas tersebut tidak melanggar kode etik.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semua pejabat struktural adalah pegawai senior di dinas tersebut.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian pegawai senior di dinas tersebut melanggar kode etik.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sebagian pegawai senior di dinas tersebut tidak melanggar kode etik.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada pegawai senior di dinas tersebut yang melanggar kode etik.",
+        "score": 0
+      }
+    ],
+    "explanation": "Premis 1 berarti semua pejabat struktural tidak melanggar kode etik. Karena sebagian pegawai senior diangkat menjadi pejabat struktural, maka sebagian pegawai senior tersebut pasti tidak melanggar kode etik. Kita tidak dapat menyimpulkan kondisi pegawai senior lainnya.",
+    "quickTip": "Jangan menggeneralisasi 'sebagian' menjadi 'semua' atau 'tidak ada'. Fokus hanya pada kelompok irisan yang dijamin premis.",
+    "reference": "Kisi-kisi TIU Verbal Silogisme CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-107",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "MEDIUM",
+    "stem": "Enam divisi (Keuangan, Hukum, Humas, TI, SDM, dan Umum) menempati enam ruangan berderet bernomor 1 sampai 6 dari kiri ke kanan. Diketahui: (1) Humas menempati ruangan nomor 1; (2) Umum menempati ruangan nomor 6; (3) TI berada tepat di antara Keuangan dan SDM; (4) Hukum berada tepat di sebelah kiri Keuangan. Divisi manakah yang menempati ruangan nomor 4?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hukum",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Keuangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "SDM",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "TI",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Umum",
+        "score": 0
+      }
+    ],
+    "explanation": "Ruangan 1 = Humas dan 6 = Umum, sehingga tersisa ruangan 2, 3, 4, 5 untuk Hukum, Keuangan, TI, dan SDM. Syarat (3) memberi blok (Keuangan–TI–SDM) atau (SDM–TI–Keuangan). Syarat (4) mengharuskan Hukum tepat di kiri Keuangan. Jika bloknya (SDM–TI–Keuangan), kiri Keuangan sudah terisi TI (tidak mungkin). Maka bloknya wajib (Keuangan–TI–SDM) dengan Hukum di kirinya: 2 = Hukum, 3 = Keuangan, 4 = TI, 5 = SDM. Jadi, ruangan nomor 4 ditempati TI.",
+    "quickTip": "Gabungkan syarat blok bersebelahan menjadi satu rantai utuh: Hukum–Keuangan–TI–SDM langsung mengunci 4 kursi tersisa.",
+    "reference": "Kisi-kisi TIU Verbal Analitis CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-126",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "Bilangan berikutnya dari deret $3, 7, 16, 35, 74, \\dots$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$148$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$151$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$153$",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "$155$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$158$",
+        "score": 0
+      }
+    ],
+    "explanation": "Pola operasi tiap suku adalah dikali $2$ lalu ditambah bilangan asli berurutan ($+1, +2, +3, +4, +5$): $3\\times2+1=7$, $7\\times2+2=16$, $16\\times2+3=35$, $35\\times2+4=74$. Maka suku berikutnya adalah $74 \\times 2 + 5 = 153$.",
+    "quickTip": "Jika suku berikutnya selalu sedikit lebih besar dari dua kali suku sebelumnya, uji pola $(\\times 2) + k$ dengan $k$ bertambah teratur.",
+    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-121",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil dari $\\sqrt{2{,}25} + (0{,}4)^2 \\times 25 - \\frac{3}{8} \\times 4$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$3$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$4$",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$4{,}5$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$5$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$5{,}5$",
+        "score": 0
+      }
+    ],
+    "explanation": "Hitung tiap suku sesuai urutan operasi: $\\sqrt{2{,}25} = 1{,}5$; $(0{,}4)^2 \\times 25 = 0{,}16 \\times 25 = 4$; dan $\\frac{3}{8} \\times 4 = \\frac{3}{2} = 1{,}5$. Jadi hasilnya $1{,}5 + 4 - 1{,}5 = 4$.",
+    "quickTip": "Perhatikan bahwa suku pertama ($1{,}5$) dan suku terakhir ($-1{,}5$) saling meniadakan, sehingga tinggal menghitung $0{,}16 \\times 25 = 4$.",
+    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-076",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Perbandingan uang Ani dan Budi adalah $3 : 5$. Jika jumlah uang mereka Rp400.000, $P$ adalah selisih uang mereka dan $Q = \\text{Rp}120.000$. Hubungan $P$ dan $Q$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P = 2Q$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$P < Q$",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$P > Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$P = Q$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hubungan antara $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Selisih $= \\frac{5-3}{5+3} \\times 400.000 = \\frac{2}{8} \\times 400.000 = 100.000 < 120.000$. Maka $P < Q$.",
+    "quickTip": "Selisih = (selisih rasio / jumlah rasio) × total.",
+    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-n-104",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Pada peta berskala $1 : 250.000$, jarak antara dua kantor pelayanan adalah $6\\text{ cm}$. Jarak sebenarnya kedua kantor tersebut adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$18$ km",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$12$ km",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$12{,}5$ km",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$25$ km",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$15$ km",
+        "score": 5
+      }
+    ],
+    "explanation": "Jarak sebenarnya $= 6 \\times 250.000\\text{ cm} = 1.500.000\\text{ cm} = 15\\text{ km}$.",
+    "quickTip": "1 km = 100.000 cm; coret lima nol dari skala (250.000 → 2,5 km/cm), lalu × 6.",
+    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-037",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Anda menemukan kekeliruan redaksi pada papan maklumat pelayanan di lobi kantor yang mencantumkan waktu penyelesaian 2 hari kerja, padahal SOP terbaru yang telah disahkan menetapkan 1 hari kerja. Apa yang Anda lakukan?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkannya saja karena tertulis 2 hari justru memberi ruang aman bagi petugas bila terjadi keterlambatan.",
+        "score": 2,
+        "rationale": "Skor 2 tidak transparan dan mengurangi hak masyarakat mengetahui standar kecepatan layanan resmi."
+      },
+      {
+        "key": "B",
+        "text": "Tetap menjanjikan 2 hari kerja kepada warga mengikuti papan lama agar beban kerja lebih santai.",
+        "score": 1,
+        "rationale": "Skor 1 melanggar SOP terbaru dan menurunkan standar kinerja pelayanan publik."
+      },
+      {
+        "key": "C",
+        "text": "Melaporkannya agar papan segera diperbarui, dan memberi tahu warga standar yang benar, yaitu 1 hari kerja.",
+        "score": 5,
+        "rationale": "Skor 5 memastikan akurasi maklumat pelayanan publik dan keselarasan informasi antara aturan dan praktik lapangan."
+      },
+      {
+        "key": "D",
+        "text": "Mencatat temuan tersebut untuk diusulkan perbaikannya pada anggaran pengadaan tahun depan.",
+        "score": 3,
+        "rationale": "Skor 3 terlalu lambat padahal informasi publik yang keliru perlu segera diperbarui (minimal dengan ralat sementara)."
+      },
+      {
+        "key": "E",
+        "text": "Menyampaikan kepada setiap pemohon di loket bahwa layanan sekarang selesai 1 hari kerja meskipun di papan tertulis 2 hari.",
+        "score": 4,
+        "rationale": "Skor 4 jujur kepada pemohon di loket Anda, tetapi tidak memperbaiki sumber ketidaksesuaian di papan maklumat."
+      }
+    ],
+    "explanation": "Maklumat pelayanan merupakan janji resmi instansi kepada publik yang wajib mutakhir dan selaras dengan standar pelayanan terbaru.",
+    "quickTip": "Segera laporkan dan perbaiki informasi publik yang kedaluwarsa agar selaras dengan SOP terbaru.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-040",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Setelah jam pelayanan resmi berakhir pukul 15.00, seorang buruh harian datang tergesa-gesa pukul 15.05 sambil memohon agar berkasnya bisa diterima hari itu karena ia hanya mendapat izin kerja setengah hari dari tempatnya bekerja. Sistem aplikasi masih aktif hingga pukul 15.30. Tindakan Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menegurnya karena datang terlambat padahal jam layanan sudah tertulis jelas di pintu masuk.",
+        "score": 1,
+        "rationale": "Skor 1 tidak empatik dan merusak citra pelayanan ASN."
+      },
+      {
+        "key": "B",
+        "text": "Meminta izin atasan terlebih dahulu apakah boleh menerima pemohon yang datang 5 menit setelah loket tutup.",
+        "score": 3,
+        "rationale": "Skor 3 terlalu prosedural untuk diskresi kecil yang jelas masih dalam batas jam kerja dan sistem aktif."
+      },
+      {
+        "key": "C",
+        "text": "Menerima berkasnya karena sistem masih aktif, sambil mengingatkan jam layanan resmi dengan ramah.",
+        "score": 5,
+        "rationale": "Skor 5 menunjukkan empati sosial dan orientasi pelayanan warga yang tinggi tanpa melanggar batas sistem operasional."
+      },
+      {
+        "key": "D",
+        "text": "Menolak dengan sopan karena jam layanan loket sudah lewat 5 menit dan memintanya datang besok pagi.",
+        "score": 2,
+        "rationale": "Skor 2 kaku dan kurang peka terhadap kondisi warga pekerja harian padahal sistem masih terbuka."
+      },
+      {
+        "key": "E",
+        "text": "Menerima berkasnya untuk diperiksa kelengkapannya hari itu juga agar besok pagi langsung diproses tanpa ia harus mengantre lama lagi.",
+        "score": 4,
+        "rationale": "Skor 4 tetap membantu dan meringankan warga, meski sebenarnya masih bisa diproses tuntas saat itu juga."
+      }
+    ],
+    "explanation": "Dalam batas regulasi dan ketersediaan sistem, fleksibilitas yang empatik terhadap kondisi warga rentan mencerminkan jiwa pelayanan publik ASN.",
+    "quickTip": "Jika masih memungkinkan secara sistem dan aturan, utamakan empati untuk melayani warga.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-097",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Instansi Anda ingin menggandeng organisasi kepemudaan setempat untuk membantu kampanye literasi digital di masyarakat. Namun, pengurus organisasi tersebut ragu karena khawatir kegiatan hanya bersifat seremonial sesaat. Cara terbaik Anda meyakinkan mereka adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mencari organisasi lain saja yang lebih mudah diajak bekerja sama tanpa banyak bertanya.",
+        "score": 1,
+        "rationale": "Skor 1 menghindari dialog konstruktif dan kehilangan potensi mitra yang kritis serta berkualitas."
+      },
+      {
+        "key": "B",
+        "text": "Mengajak mereka mencoba ikut satu kali kegiatan dulu untuk membuktikan bahwa acaranya bermanfaat.",
+        "score": 3,
+        "rationale": "Skor 3 kurang meyakinkan di awal tanpa rancangan keberlanjutan yang konkret."
+      },
+      {
+        "key": "C",
+        "text": "Menawarkan piagam penghargaan dan publikasi besar-besaran bagi organisasi mereka jika bersedia bergabung.",
+        "score": 2,
+        "rationale": "Skor 2 bersifat transaksional dan justru menguatkan kesan seremonial."
+      },
+      {
+        "key": "D",
+        "text": "Memaparkan rencana yang terukur, menampung gagasan mereka, dan menyepakati peran yang setara bagi kedua pihak.",
+        "score": 5,
+        "rationale": "Skor 5 membangun kepercayaan mitra berbasis transparansi, kesetaraan peran, dan orientasi dampak nyata."
+      },
+      {
+        "key": "E",
+        "text": "Menjelaskan bahwa kegiatan ini didukung penuh oleh pimpinan daerah dan memiliki anggaran resmi yang jelas.",
+        "score": 4,
+        "rationale": "Skor 4 memberi jaminan dukungan formal, namun belum menjawab kekhawatiran mitra mengenai substansi keberlanjutan program."
+      }
+    ],
+    "explanation": "Kemitraan pemerintah dan komunitas akan kuat jika dibangun di atas transparansi tujuan, peran yang setara, dan rencana dampak berkelanjutan.",
+    "quickTip": "Yakinkan mitra dengan desain program berkelanjutan, peran setara, dan keterlibatan ide mereka.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-384",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Setelah menghadiri seminar nasional mengenai inovasi tata kelola pemerintahan, Anda memperoleh banyak kontak praktisi dari berbagai daerah serta materi praktik baik. Agar manfaat jejaring tersebut berdampak optimal bagi instansi Anda, tindakan terbaik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyimpan kontak dan materi tersebut untuk kepentingan pengembangan karier pribadi Anda saja.",
+        "score": 2,
+        "rationale": "Egois dan tidak membagikan nilai tambah organisasi dari penugasan dinas."
+      },
+      {
+        "key": "B",
+        "text": "Membagikan salinan materi ke grup kerja internal tanpa menjalin komunikasi lanjutan dengan para praktisi.",
+        "score": 4,
+        "rationale": "Berbagi pengetahuan secara internal, namun belum merawat jejaring eksternal untuk kolaborasi."
+      },
+      {
+        "key": "C",
+        "text": "Mengunggah foto kegiatan di media sosial agar rekan kantor tahu Anda aktif membangun relasi.",
+        "score": 1,
+        "rationale": "Sekadar pencitraan tanpa dampak substantif bagi kinerja organisasi."
+      },
+      {
+        "key": "D",
+        "text": "Menyerahkan seluruh materi seminar kepada atasan tanpa menyertakan ringkasan atau tindak lanjut jejaring.",
+        "score": 3,
+        "rationale": "Memenuhi kewajiban laporan dasar, tetapi belum mengoptimalkan jejaring yang didapat."
+      },
+      {
+        "key": "E",
+        "text": "Membagikan ringkasan praktik baik ke tim dan menjaga kontak untuk peluang kolaborasi.",
+        "score": 5,
+        "rationale": "Mengubah jejaring personal menjadi aset kolaborasi dan pembelajaran institusi."
+      }
+    ],
+    "explanation": "Jejaring kerja hasil kegiatan kedinasan bernilai tinggi bila dirawat secara profesional dan diterjemahkan menjadi transfer pengetahuan serta peluang kolaborasi bagi organisasi.",
+    "quickTip": "Pulang dari seminar/diklat → bagikan ringkasan ke tim + rawat jejaring untuk potensi kolaborasi instansi.",
+    "reference": "Core Values ASN BerAKHLAK (Kompeten & Kolaboratif)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-157",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Kantor Anda menerima kunjungan studi banding dari pemerintah daerah provinsi lain yang memiliki adat penyambutan sangat formal dan menghargai tata krama pemberian cenderamata. Sebagai panitia penerima tamu, persiapan terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mempelajari budaya tamu, lalu menyambut mereka dengan hangat sesuai adatnya.",
+        "score": 5,
+        "rationale": "Skor 5 menunjukkan kecerdasan lintas budaya (cultural intelligence) yang menghormati tamu sekaligus bangga pada budaya tuan rumah."
+      },
+      {
+        "key": "B",
+        "text": "Menyambut tamu dengan standar protokol resmi pemerintah daerah Anda yang rapi dan sopan.",
+        "score": 4,
+        "rationale": "Skor 4 sudah profesional secara protokoler, namun penyesuaian sentuhan pemahaman budaya tamu akan memberi kesan jauh lebih hangat."
+      },
+      {
+        "key": "C",
+        "text": "Menganggap adat penyambutan formal terlalu bertele-tele dan langsung masuk ke rapat teknis saja.",
+        "score": 1,
+        "rationale": "Skor 1 tidak peka terhadap etika sosial budaya antar-daerah di Indonesia."
+      },
+      {
+        "key": "D",
+        "text": "Menyambut secara santai saja agar tamu tidak merasa kaku selama berkunjung ke kantor Anda.",
+        "score": 3,
+        "rationale": "Skor 3 berisiko dianggap kurang menghormati bagi tamu yang terbiasa dengan tata krama formal."
+      },
+      {
+        "key": "E",
+        "text": "Menyerahkan seluruh urusan penyambutan kepada bagian humas tanpa ikut memahami karakter tamu.",
+        "score": 2,
+        "rationale": "Skor 2 kurang menunjukkan tanggung jawab sebagai bagian dari panitia penerima tamu."
+      }
+    ],
+    "explanation": "Memahami dan menghormati tata krama budaya tamu antar-daerah memperkuat persahabatan kelembagaan dan persatuan nasional.",
+    "quickTip": "Pelajari budaya tamu terlebih dahulu dan padukan dengan keramahtamahan lokal secara santun.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-160",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Di sekitar tempat tinggal Anda, terdapat sekelompok remaja dari berbagai latar belakang yang sering berkumpul hingga larut malam di dekat pos ronda dan membuat suara cukup bising sehingga warga mulai resah. Beberapa warga mengusulkan agar mereka langsung diusir oleh aparat keamanan. Sebagai ASN yang peduli kerukunan masyarakat, saran terbaik Anda dalam rapat RT adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengusulkan pemasangan papan pengumuman jam tenang lingkungan di dekat pos ronda.",
+        "score": 3,
+        "rationale": "Skor 3 bersifat administratif pasif dan belum tentu dipatuhi tanpa dialog langsung."
+      },
+      {
+        "key": "B",
+        "text": "Tidak ikut rapat RT karena merasa urusan remaja nongkrong bukan tanggung jawab Anda.",
+        "score": 1,
+        "rationale": "Skor 1 acuh tak acuh terhadap ketertiban dan kerukunan sosial di lingkungan tempat tinggal."
+      },
+      {
+        "key": "C",
+        "text": "Mengusulkan agar pengurus RT menegur mereka secara baik-baik terlebih dahulu agar tidak membuat kebisingan di atas pukul 22.00.",
+        "score": 4,
+        "rationale": "Skor 4 persuasif dan damai, namun mengarahkan potensi mereka ke kegiatan positif lebih menyelesaikan akar masalahnya."
+      },
+      {
+        "key": "D",
+        "text": "Mengajak para remaja berdialog dengan RT, menyepakati batas jam, dan menyalurkannya ke karang taruna.",
+        "score": 5,
+        "rationale": "Skor 5 mengedepankan pendekatan sosial budaya yang merangkul, dialogis, dan memberdayakan pemuda demi kerukunan jangka panjang."
+      },
+      {
+        "key": "E",
+        "text": "Menyetujui pemanggilan aparat keamanan untuk membubarkan mereka agar warga segera bisa tidur nyenyak.",
+        "score": 2,
+        "rationale": "Skor 2 terlalu represif untuk tahap awal dan berpotensi menumbuhkan sikap antipati remaja terhadap lingkungan."
+      }
+    ],
+    "explanation": "Penyelesaian masalah sosial di masyarakat lebih efektif dan berkelanjutan jika diawali pendekatan persuasif, dialogis, dan memberdayakan.",
+    "quickTip": "Utamakan pendekatan persuasif, dialogis, dan merangkul ke kegiatan positif dibanding tindakan represif.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-214",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "MEDIUM",
+    "stem": "Saat Anda sedang mengetik laporan di kantor, listrik padam mendadak dan komputer mati sebelum sempat menyimpan manual. Untungnya sebelumnya Anda mengaktifkan penyimpanan awan otomatis instansi. Pelajaran terbaik yang Anda terapkan dan tularkan ke tim adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengajak rekan kerja selalu bekerja di folder sinkronisasi awan resmi agar pekerjaan tidak hilang saat listrik padam.",
+        "score": 4,
+        "rationale": "Langkah pencegahan digital yang tepat bagi tim, meski belum mencakup mitigasi perangkat keras seperti UPS."
+      },
+      {
+        "key": "B",
+        "text": "Menyalahkan bagian umum atas pemadaman listrik tanpa mengubah cara penyimpanan dokumen.",
+        "score": 1,
+        "rationale": "Tidak reflektif dan tidak mengambil tindakan pencegahan berbasis teknologi."
+      },
+      {
+        "key": "C",
+        "text": "Membiasakan diri menekan tombol simpan setiap beberapa menit agar lebih aman.",
+        "score": 3,
+        "rationale": "Kebiasaan baik secara personal tetapi belum memanfaatkan penuh fitur backup otomatis tim."
+      },
+      {
+        "key": "D",
+        "text": "Memastikan simpan otomatis dan pencadangan aktif di semua perangkat, serta mengusulkan UPS.",
+        "score": 5,
+        "rationale": "Mengubah pengalaman insiden menjadi perbaikan sistemik keberlangsungan kerja berbasis TIK."
+      },
+      {
+        "key": "E",
+        "text": "Menyimpan salinan dokumen ke flashdisk pribadi setiap sore sebagai cadangan tambahan.",
+        "score": 2,
+        "rationale": "Kurang aman bagi data dinas dan tidak seefisien cloud resmi instansi."
+      }
+    ],
+    "explanation": "Kesinambungan kerja (business continuity) berbasis TIK memerlukan otomatisasi pencadangan (cloud auto-save) dan mitigasi risiko perangkat.",
+    "quickTip": "Aktifkan auto-save cloud resmi dan dorong standar backup berkala di seluruh tim.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-218",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "MEDIUM",
+    "stem": "Anda diminta menganalisis data survei ribuan responden yang masih tersebar dalam format teks bebas tidak seragam (misalnya penulisan nama kecamatan disingkat berbeda-beda). Cara paling efektif untuk mengolahnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membagi data kepada beberapa rekan kerja untuk dirapikan secara manual baris demi baris.",
+        "score": 3,
+        "rationale": "Memakan waktu banyak dan rentan kesalahan manusia dibanding teknik data cleaning."
+      },
+      {
+        "key": "B",
+        "text": "Memanfaatkan fitur pencarian, penggantian massal, dan rumus pembersihan teks di spreadsheet untuk menyeragamkan data.",
+        "score": 4,
+        "rationale": "Efisien menyelesaikan tugas saat ini, meski belum menyentuh perbaikan sumber formulir ke depan."
+      },
+      {
+        "key": "C",
+        "text": "Membuat perkiraan ringkasan secara garis besar saja tanpa membersihkan data mentah.",
+        "score": 1,
+        "rationale": "Menghasilkan analisis yang tidak akurat dan tidak dapat dipertanggungjawabkan."
+      },
+      {
+        "key": "D",
+        "text": "Hanya mengolah data yang penulisannya sudah rapi dan mengabaikan baris yang disingkat tidak jelas.",
+        "score": 2,
+        "rationale": "Mengurangi validitas dan keterwakilan hasil survei."
+      },
+      {
+        "key": "E",
+        "text": "Menstandarkan data dengan fitur pembersihan, lalu memakai menu pilihan baku pada survei berikutnya.",
+        "score": 5,
+        "rationale": "Menyelesaikan masalah saat ini dengan efisien sekaligus mencegah ketidakkonsistenan data di masa depan."
+      }
+    ],
+    "explanation": "Kompetensi pengolahan data modern mencakup teknik data cleaning yang efisien serta perbaikan validasi input di hulu.",
+    "quickTip": "Gunakan teknik pembersihan data terotomatisasi dan perbaiki validasi input di formulir berikutnya.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-280",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Anda baru menyadari bahwa target kerja pribadi Anda pada bulan ini berpotensi meleset karena Anda sempat terlalu lama mengerjakan satu berkas yang rumit di pekan pertama. Masih tersisa dua pekan sebelum akhir bulan. Langkah terbaik Anda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyusun ulang jadwal harian menurut prioritas dan melaporkan progres berkala ke atasan setiap pekan.",
+        "score": 5,
+        "rationale": "Reflektif, disiplin melakukan koreksi arah (course correction), dan berkomitmen menuntaskan target."
+      },
+      {
+        "key": "B",
+        "text": "Pasrah menerima keterlambatan bulan ini dan berencana menebusnya pada bulan depan saja.",
+        "score": 1,
+        "rationale": "Kurang gigih dan tidak bertanggung jawab terhadap komitmen target bulanan."
+      },
+      {
+        "key": "C",
+        "text": "Meminta bantuan rekan kerja untuk mengerjakan sebagian target saya agar bulan ini tetap penuh.",
+        "score": 3,
+        "rationale": "Kurang mandiri dalam memikul konsekuensi pengaturan waktu pribadi kecuali memang disetujui atasan."
+      },
+      {
+        "key": "D",
+        "text": "Mempercepat ritme kerja harian dan menambah fokus agar ketertinggalan di pekan pertama dapat terkejar.",
+        "score": 4,
+        "rationale": "Bersemangat mengejar ketertinggalan, meski perencanaan prioritas tertulis dan update ke atasan lebih terukur."
+      },
+      {
+        "key": "E",
+        "text": "Mengurangi ketelitian pemeriksaan pada berkas-berkas berikutnya agar jumlah target bulanan tercapai.",
+        "score": 2,
+        "rationale": "Mengorbankan mutu kerja demi mengejar kuantitas target."
+      }
+    ],
+    "explanation": "Profesionalisme menuntut kemampuan evaluasi diri (self-monitoring) dan koreksi jadwal secara disiplin saat target mulai tertinggal.",
+    "quickTip": "Lakukan evaluasi jadwal, susun prioritas ketat, jaga mutu, dan kejar ketertinggalan secara terukur.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tkp-339",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Instansi Anda menugaskan Anda menyusun materi pengenalan nilai BerAKHLAK bagi pegawai baru, khususnya pada aspek Harmonis dan Loyal dalam konteks pencegahan radikalisme. Contoh perilaku konkret yang paling tepat Anda angkat sebagai studi kasus adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunjukkan layanan yang adil bagi semua, etika bermedia sosial, dan keberanian melaporkan pelanggaran.",
+        "score": 5,
+        "rationale": "Mengintegrasikan nilai Harmonis dan Loyal secara utuh dan operasional dalam keseharian kerja ASN."
+      },
+      {
+        "key": "B",
+        "text": "Mengangkat contoh pentingnya mengikuti upacara bendera dengan khidmat dan menghafal teks Pancasila.",
+        "score": 4,
+        "rationale": "Positif sebagai simbol kebangsaan, namun terlalu sempit jika tidak disertai perilaku keseharian pelayanan dan digital."
+      },
+      {
+        "key": "C",
+        "text": "Menekankan bahwa pegawai baru harus selalu patuh tanpa syarat terhadap seluruh perintah atasan.",
+        "score": 3,
+        "rationale": "Loyalitas ASN bukan kepatuhan buta personal, melainkan kesetiaan pada Pancasila, UUD 1945, NKRI, dan pemerintahan yang sah."
+      },
+      {
+        "key": "D",
+        "text": "Mengimbau pegawai baru untuk tidak pernah membicarakan isu sosial apa pun dengan rekan kerja.",
+        "score": 2,
+        "rationale": "Terlalu kaku dan tidak melatih daya kritis serta dialog moderat yang sehat."
+      },
+      {
+        "key": "E",
+        "text": "Fokus hanya pada aturan sanksi pemecatan ASN tanpa menjelaskan nilai persatuan yang mendasarinya.",
+        "score": 1,
+        "rationale": "Pendekatan semata-mata hukuman kurang membangun kesadaran ideologis yang mendalam."
+      }
+    ],
+    "explanation": "Nilai Loyal dan Harmonis dalam ASN BerAKHLAK terwujud dalam pelayanan non-diskriminatif, etika digital anti-hoaks, dan kesetiaan konstitusional pada NKRI.",
+    "quickTip": "Hubungkan nilai Harmonis dan Loyal dengan pelayanan inklusif, etika digital, dan keteguhan pada NKRI.",
+    "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
+    "status": "PUBLISHED"
   }
 ]

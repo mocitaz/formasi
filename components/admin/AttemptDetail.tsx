@@ -56,7 +56,7 @@ export function AttemptDetail({ detail, onClose, onAction }: {
         <div className="relative overflow-hidden rounded-2xl bg-maroon-800 p-4 text-white sm:p-5">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[40%] bg-maroon-600 [clip-path:polygon(28%_0,100%_0,100%_100%,0_100%)]" />
           <div className="relative flex items-center gap-3.5">
-            <UserAvatar name={attempt.userName} size="md" />
+            <UserAvatar name={attempt.userName} avatarUrl={detail.avatarUrl} size="md" />
             <div className="min-w-0 flex-1">
               <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(attempt.userEmail)}`} title={attempt.userName} className="flex w-fit max-w-full items-center gap-1 text-[15px] font-bold hover:underline">
                 <span className="truncate">{attempt.userName}</span> <ArrowUpRight aria-hidden size={14} className="shrink-0" />

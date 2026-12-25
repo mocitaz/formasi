@@ -2525,38 +2525,38 @@
     "category": "TIU",
     "subTopic": "Verbal — Analitis",
     "difficulty": "MEDIUM",
-    "stem": "Enam peserta rapat (P, Q, R, S, T, dan U) duduk mengelilingi meja bundar berkapasitas enam kursi yang berjarak sama menghadap ke pusat meja. Diketahui: (1) P duduk berhadapan langsung dengan S; (2) Q duduk tepat di sebelah kanan P; (3) U duduk tepat di sebelah kanan S; (4) R duduk tepat di sebelah kanan Q. Siapakah yang duduk berhadapan langsung dengan T?",
+    "stem": "Tiga map berlabel \"Surat Masuk\", \"Surat Keluar\", dan \"Campuran\". Satu map berisi surat masuk saja, satu berisi surat keluar saja, dan satu berisi keduanya, tetapi ketiga labelnya salah. Dari map berlabel \"Campuran\" diambil satu surat, dan ternyata surat keluar. Isi map berlabel \"Surat Masuk\" adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "P",
+        "text": "Tidak dapat ditentukan",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Q",
+        "text": "Surat keluar saja",
         "score": 0
       },
       {
         "key": "C",
-        "text": "U",
+        "text": "Surat masuk saja",
         "score": 0
       },
       {
         "key": "D",
-        "text": "R",
-        "score": 5
+        "text": "Kosong",
+        "score": 0
       },
       {
         "key": "E",
-        "text": "S",
-        "score": 0
+        "text": "Surat masuk dan surat keluar",
+        "score": 5
       }
     ],
-    "explanation": "Langkah 1: Beri nomor kursi melingkar 1 sampai 6 berlawanan arah jarum jam (sehingga 'sebelah kanan' saat menghadap pusat meja adalah +1). Tempatkan P di kursi 1, maka S di hadapannya yaitu kursi 4. Langkah 2: Q tepat di kanan P -> Q di kursi 2. R tepat di kanan Q -> R di kursi 3. U tepat di kanan S -> U di kursi 5. Langkah 3: Kursi terakhir yang tersisa adalah kursi 6 untuk T. Kursi yang berhadapan dengan kursi 6 adalah kursi 3, yang ditempati R. (Catatan: jika arah kanan dipilih searah jarum jam, seluruh posisi tercermin simetris dan R tetap berhadapan dengan T.) Jawaban yang tepat adalah D.",
-    "quickTip": "Nomorilah kursi melingkar 1–6; posisi berhadapan selalu berselisih 3 (1↔4, 2↔5, 3↔6).",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Label \"Campuran\" salah, jadi map itu berisi satu jenis surat, yaitu surat keluar saja. Map berlabel \"Surat Masuk\" tidak mungkin berisi surat masuk saja, dan surat keluar saja sudah ada di map tadi. Maka isinya campuran, sedangkan map berlabel \"Surat Keluar\" berisi surat masuk saja.",
+    "quickTip": "Mulai dari map yang isinya sudah pasti, lalu gunakan fakta bahwa semua label salah.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -2765,38 +2765,38 @@
     "category": "TIU",
     "subTopic": "Verbal — Analitis",
     "difficulty": "MEDIUM",
-    "stem": "Enam delegasi (A, B, C, D, E, dan F) duduk berderet pada kursi nomor 1 sampai 6 dari kiri ke kanan. Diketahui: (1) E duduk di kursi nomor 1; (2) B dan C duduk bersebelahan; (3) D duduk tepat di sebelah kanan C; (4) F duduk tepat di sebelah kiri B; (5) A tidak duduk di kursi nomor 6. Siapakah yang duduk di kursi nomor 6?",
+    "stem": "Fajar adalah ayah Sari. Bima dan Citra adalah anak kandung Sari. Citra menikah dengan Doni dan memiliki seorang anak bernama Eka. Bima belum menikah. Pernyataan yang benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "A",
+        "text": "Eka adalah cucu Fajar.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "B",
+        "text": "Doni adalah anak Sari.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "C",
-        "score": 0
+        "text": "Bima adalah paman Eka.",
+        "score": 5
       },
       {
         "key": "D",
-        "text": "F",
+        "text": "Fajar adalah kakek Doni.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "D",
-        "score": 5
+        "text": "Sari adalah bibi Eka.",
+        "score": 0
       }
     ],
-    "explanation": "Langkah 1: Karena D tepat di kanan C (C-D) dan B bersebelahan dengan C, maka B harus di sebelah kiri C sehingga membentuk B-C-D. Langkah 2: Karena F tepat di sebelah kiri B, terbentuk blok 4 kursi berurutan: F-B-C-D. Langkah 3: Kursi 1 sudah ditempati E. Tersisa kursi 2, 3, 4, 5, 6 untuk A dan blok F-B-C-D. Karena A tidak boleh di kursi 6, maka A harus di kursi 2 dan blok F-B-C-D menempati kursi 3, 4, 5, 6. Urutan lengkap: 1:E, 2:A, 3:F, 4:B, 5:C, 6:D. Jadi, yang duduk di kursi nomor 6 adalah D (E).",
-    "quickTip": "Rangkai syarat bersebelahan menjadi satu blok panjang (F-B-C-D) agar langsung terlihat posisinya.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Bima adalah saudara kandung Citra, ibu Eka, sehingga ia paman Eka. Sari adalah nenek Eka, dan Fajar adalah kakek buyutnya, jadi Eka cicit Fajar, bukan cucunya. Doni adalah menantu Sari.",
+    "quickTip": "Gambar silsilah menurut generasi: Fajar, Sari, Bima dan Citra, lalu Eka.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -3285,7 +3285,7 @@
     "category": "TIU",
     "subTopic": "Verbal — Analitis",
     "difficulty": "HOTS",
-    "stem": "Seorang inspektur melakukan kunjungan kerja ke lima kota (J, K, L, M, dan N) pada hari Senin sampai Jumat, masing-masing satu kota per hari. Ketentuan: (1) J dikunjungi sebelum K, tetapi J tidak dikunjungi pada hari Senin; (2) N dikunjungi tepat satu hari sebelum J; (3) Tepat ada satu hari di antara kunjungan ke L dan M; (4) K tidak dikunjungi pada hari Jumat. Kota manakah yang PASTI dikunjungi pada hari Kamis?",
+    "stem": "Seorang inspektur mengunjungi lima kota (J, K, L, M, dan N) dari Senin sampai Jumat, satu kota per hari.\n(1) J dikunjungi sebelum K, tetapi bukan pada hari Senin.\n(2) N dikunjungi tepat satu hari sebelum J.\n(3) Tepat ada satu hari di antara kunjungan ke L dan M.\n(4) K tidak dikunjungi pada hari Jumat.\n\nKota yang pasti dikunjungi pada hari Kamis adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -3325,7 +3325,7 @@
     "category": "TIU",
     "subTopic": "Verbal — Analitis",
     "difficulty": "HOTS",
-    "stem": "Enam unit kerja (A, B, C, D, E, dan F) menempati gedung berlantai 6 (Lantai 1 paling bawah hingga Lantai 6 paling atas), dengan tepat satu unit kerja di setiap lantai. Diketahui: (1) E berada di Lantai 1; (2) A berada tepat 3 lantai di atas B (sehingga terdapat tepat dua lantai di antara A dan B); (3) F berada di lantai yang lebih tinggi daripada A; (4) C berada tepat satu lantai di bawah D. Unit kerja manakah yang menempati Lantai 4?",
+    "stem": "Enam unit kerja (A, B, C, D, E, dan F) menempati lantai 1 sampai 6, satu unit di setiap lantai.\n(1) E berada di lantai 1.\n(2) A berada tepat tiga lantai di atas B.\n(3) F berada lebih tinggi daripada A.\n(4) C berada tepat satu lantai di bawah D.\n\nUnit yang menempati lantai 4 adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -4004,39 +4004,39 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Verbal — Silogisme",
-    "difficulty": "MEDIUM",
-    "stem": "Tidak ada pegawai yang melanggar kode etik yang dapat diangkat menjadi pejabat struktural. Sebagian pegawai senior di dinas tersebut diangkat menjadi pejabat struktural. Simpulan yang paling tepat adalah...",
+    "difficulty": "HOTS",
+    "stem": "Semua pelamar yang lolos seleksi administrasi menerima kartu ujian.\nSebagian pemegang kartu ujian tidak hadir pada hari ujian.\nSemua yang tidak hadir pada hari ujian dinyatakan gugur.\n\nSimpulan yang pasti benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Semua pegawai senior di dinas tersebut tidak melanggar kode etik.",
+        "text": "Semua yang dinyatakan gugur memegang kartu ujian.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Semua pejabat struktural adalah pegawai senior di dinas tersebut.",
+        "text": "Sebagian pelamar yang lolos administrasi dinyatakan gugur.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Sebagian pegawai senior di dinas tersebut melanggar kode etik.",
+        "text": "Semua pemegang kartu ujian lolos seleksi administrasi.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Sebagian pegawai senior di dinas tersebut tidak melanggar kode etik.",
+        "text": "Sebagian pemegang kartu ujian dinyatakan gugur.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "Tidak ada pegawai senior di dinas tersebut yang melanggar kode etik.",
+        "text": "Sebagian yang hadir pada hari ujian dinyatakan gugur.",
         "score": 0
       }
     ],
-    "explanation": "Premis 1 berarti semua pejabat struktural tidak melanggar kode etik. Karena sebagian pegawai senior diangkat menjadi pejabat struktural, maka sebagian pegawai senior tersebut pasti tidak melanggar kode etik. Kita tidak dapat menyimpulkan kondisi pegawai senior lainnya.",
-    "quickTip": "Jangan menggeneralisasi 'sebagian' menjadi 'semua' atau 'tidak ada'. Fokus hanya pada kelompok irisan yang dijamin premis.",
-    "reference": "Kisi-kisi TIU Verbal Silogisme CAT BKN",
+    "explanation": "Pemegang kartu yang tidak hadir pasti gugur, jadi sebagian pemegang kartu gugur. Belum tentu mereka lolos administrasi, karena premis pertama tidak menyatakan bahwa kartu hanya diberikan kepada yang lolos.",
+    "quickTip": "\"Semua A menerima B\" tidak berarti semua B adalah A.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -4045,7 +4045,7 @@
     "category": "TIU",
     "subTopic": "Verbal — Silogisme",
     "difficulty": "HOTS",
-    "stem": "Diketahui empat pernyataan berikut: (1) Jika anggaran disetujui sebelum Maret, maka proyek jembatan dimulai pada April; (2) Jika proyek jembatan dimulai pada April, maka kontraktor menyerahkan jaminan pelaksanaan; (3) Kontraktor tidak menyerahkan jaminan pelaksanaan atau material baja mengalami keterlambatan; (4) Material baja tidak mengalami keterlambatan. Simpulan yang sah dari keempat pernyataan tersebut adalah...",
+    "stem": "(1) Jika anggaran disetujui sebelum Maret, proyek jembatan dimulai pada April.\n(2) Jika proyek jembatan dimulai pada April, kontraktor menyerahkan jaminan pelaksanaan.\n(3) Kontraktor tidak menyerahkan jaminan pelaksanaan atau material baja terlambat.\n(4) Material baja tidak terlambat.\n\nSimpulan yang sah adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -4244,39 +4244,39 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Verbal — Analitis",
-    "difficulty": "MEDIUM",
-    "stem": "Enam divisi (Keuangan, Hukum, Humas, TI, SDM, dan Umum) menempati enam ruangan berderet bernomor 1 sampai 6 dari kiri ke kanan. Diketahui: (1) Humas menempati ruangan nomor 1; (2) Umum menempati ruangan nomor 6; (3) TI berada tepat di antara Keuangan dan SDM; (4) Hukum berada tepat di sebelah kiri Keuangan. Divisi manakah yang menempati ruangan nomor 4?",
+    "difficulty": "HOTS",
+    "stem": "Lina, Maya, dan Nanda berasal dari Ambon, Bogor, dan Cirebon. Masing-masing bekerja di bagian Arsip, Hukum, atau TI. Asal dan bagian mereka semuanya berbeda.\n(1) Lina bukan dari Ambon dan bukan pegawai Arsip.\n(2) Pegawai dari Bogor bekerja di bagian Hukum.\n(3) Maya bekerja di bagian TI.\n(4) Nanda bukan dari Ambon.\n\nPegawai bagian Arsip adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Hukum",
+        "text": "Nanda, dari Ambon",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Keuangan",
-        "score": 0
+        "text": "Nanda, dari Cirebon",
+        "score": 5
       },
       {
         "key": "C",
-        "text": "SDM",
+        "text": "Lina, dari Cirebon",
         "score": 0
       },
       {
         "key": "D",
-        "text": "TI",
-        "score": 5
+        "text": "Maya, dari Ambon",
+        "score": 0
       },
       {
         "key": "E",
-        "text": "Umum",
+        "text": "Nanda, dari Bogor",
         "score": 0
       }
     ],
-    "explanation": "Ruangan 1 = Humas dan 6 = Umum, sehingga tersisa ruangan 2, 3, 4, 5 untuk Hukum, Keuangan, TI, dan SDM. Syarat (3) memberi blok (Keuangan–TI–SDM) atau (SDM–TI–Keuangan). Syarat (4) mengharuskan Hukum tepat di kiri Keuangan. Jika bloknya (SDM–TI–Keuangan), kiri Keuangan sudah terisi TI (tidak mungkin). Maka bloknya wajib (Keuangan–TI–SDM) dengan Hukum di kirinya: 2 = Hukum, 3 = Keuangan, 4 = TI, 5 = SDM. Jadi, ruangan nomor 4 ditempati TI.",
-    "quickTip": "Gabungkan syarat blok bersebelahan menjadi satu rantai utuh: Hukum–Keuangan–TI–SDM langsung mengunci 4 kursi tersisa.",
-    "reference": "Kisi-kisi TIU Verbal Analitis CAT BKN",
+    "explanation": "Maya bekerja di TI dan Lina bukan di Arsip, jadi Lina di Hukum dan Nanda di Arsip. Pegawai Hukum berasal dari Bogor, jadi Lina dari Bogor. Nanda bukan dari Ambon, sehingga ia dari Cirebon dan Maya dari Ambon.",
+    "quickTip": "Buat tabel nama, bagian, dan asal. Isi bagian lebih dahulu.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
