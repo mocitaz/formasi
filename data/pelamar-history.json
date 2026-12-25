@@ -1851,10 +1851,11 @@
       ]
     },
     {
+      "date": "2026-12-25",
+      "shortLabel": "25 Des",
       "updatedAt": "2026-12-25T10:30:00+07:00",
       "updatedLabel": "25 Desember 2026 pukul 10.30 WIB",
-      "totalPelamar": 3572881,
-      "totalSubmit": 3120545,
+      "source": "Statistik resmi BKN (@BKNgoidofficial)",
       "instansi": [
         {
           "nama": "Kementerian Kehutanan",
