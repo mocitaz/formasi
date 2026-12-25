@@ -46,12 +46,12 @@ it("soal yang kini benar dibuang dari salinan Buku Salah di perangkat", () => {
   expect(JSON.parse([...data.values()][0]).map((m: MistakeItem) => m.question.id)).toEqual(["b", "c"]);
 });
 
-it("SKD #01–#11 tidak memakai gambar yang sama dua kali", async () => {
+it("SKD #01–#16 tidak memakai gambar yang sama dua kali", async () => {
   const { questions, packages } = await readBankStore();
   const byId = new Map(questions.map((q) => [q.id, q]));
   const svg = (url?: string | null) => (url ? readFileSync(`public${url}`, "utf8") : "");
   const seen = new Map<string, string>();
-  for (const p of packages.filter((x) => /SKD #(0\d|10|11)\b/.test(x.title))) {
+  for (const p of packages.filter((x) => /SKD #(0\d|1[0-6])\b/.test(x.title))) {
     for (const id of p.questionIds) {
       const q = byId.get(id)!;
       if (!q.subTopic.startsWith("Figural")) continue;

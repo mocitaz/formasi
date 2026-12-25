@@ -1,0 +1,4667 @@
+[
+  {
+    "id": "q-skd13-twk-01",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Nasionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Museum sebuah kota menyimpan keris milik kerajaan dari provinsi lain. Warga provinsi asal meminta keris itu dipulangkan, sedangkan museum khawatir perawatannya terbengkalai. Langkah yang paling mencerminkan persatuan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyimpan keris itu di gudang sampai kedua pihak berhenti meminta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengakui asal keris itu dan menyepakati perawatan serta pameran bersama",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Membuat tiruannya, lalu tidak menjelaskan mana keris yang asli",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyerahkan keris itu saat itu juga tanpa membahas perawatannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mempertahankan keris itu karena sudah lama dirawat oleh museum kota",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengakuan asal-usul menghormati warga pemiliknya, dan kesepakatan perawatan menjawab kekhawatiran museum. Keduanya menempatkan keris sebagai warisan bersama.",
+    "quickTip": "Cari langkah yang menjawab kekhawatiran kedua pihak.",
+    "reference": "Kisi-kisi TWK Nasionalisme SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-02",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Nasionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah desa menggalang bantuan untuk korban banjir di provinsi lain. Seorang warga menolak karena jalan desanya sendiri masih rusak. Tanggapan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Korban banjir sebaiknya ditolong oleh provinsinya sendiri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Setiap warga diwajibkan menyumbang supaya desa terlihat peduli",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Perbaikan jalan tetap diusahakan, dan bantuan diberikan secara sukarela",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Bantuan harus dibatalkan sampai seluruh jalan desa selesai diperbaiki",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Warga itu tidak perlu dilibatkan lagi dalam kegiatan desa",
+        "score": 0
+      }
+    ],
+    "explanation": "Kebutuhan desa dan kesetiakawanan antardaerah tidak saling meniadakan. Bantuan yang sukarela menjaga keikhlasan, dan keluhan soal jalan tetap ditanggapi.",
+    "quickTip": "Dua kepentingan yang baik tidak selalu harus dipertentangkan.",
+    "reference": "Kisi-kisi TWK Nasionalisme SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-03",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Nasionalisme",
+    "difficulty": "HOTS",
+    "stem": "Alat ukur tekanan darah buatan dalam negeri sering memberi hasil keliru. Ketika dikritik, produsennya menjawab, \"Mengkritik produk lokal berarti tidak cinta tanah air.\" Kelemahan utama jawaban itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Terlalu banyak menjelaskan cara kerja alat kepada para pembeli",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menganggap bahwa semua produk lokal memiliki mutu yang rendah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyamakan kritik atas mutu dengan penolakan terhadap bangsa",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Lupa bahwa cinta tanah air hanya dapat ditunjukkan oleh prajurit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tidak menyebutkan harga alat buatan luar negeri sebagai pembanding",
+        "score": 0
+      }
+    ],
+    "explanation": "Yang dipersoalkan adalah ketelitian alat. Produsen mengalihkannya menjadi soal kesetiaan. Kritik mutu justru membantu produk dalam negeri dipercaya.",
+    "quickTip": "Periksa apakah jawabannya menanggapi isi kritik.",
+    "reference": "Kisi-kisi TWK Nasionalisme SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-04",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Nasionalisme",
+    "difficulty": "HOTS",
+    "stem": "Sejak sekolah di Kabupaten Asri mengajarkan bahasa asing, minat murid membaca sastra Indonesia turun. Seorang pengamat menyimpulkan bahwa pelajaran bahasa asing menjadi penyebabnya. Fakta yang paling melemahkan simpulan itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sebagian murid memperoleh nilai bahasa asing yang tinggi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Jumlah buku berbahasa asing di perpustakaan bertambah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pelajaran bahasa asing itu diberikan dua kali dalam satu minggu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Guru bahasa asing di kabupaten itu juga gemar membaca sastra",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Sekolah tanpa bahasa asing mengalami penurunan yang sama",
+        "score": 5
+      }
+    ],
+    "explanation": "Bila penurunan juga terjadi tanpa pelajaran bahasa asing, ada penyebab lain yang lebih mungkin. Fakta lain tidak menguji hubungan sebab-akibat itu.",
+    "quickTip": "Untuk menguji penyebab, lihat kelompok yang tidak mengalaminya.",
+    "reference": "Kisi-kisi TWK Nasionalisme SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-05",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Nasionalisme",
+    "difficulty": "HOTS",
+    "stem": "Budi Utomo (1908) pada awalnya memusatkan perhatian pada kemajuan masyarakat Jawa dan Madura. Indische Partij (1912) terbuka bagi semua golongan yang menganggap Hindia sebagai tanah airnya dan mencita-citakan kemerdekaan. Perubahan itu menunjukkan pergeseran...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dari penolakan terhadap penjajah menuju kerja sama dengan penjajah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dari perjuangan diplomasi menuju perlawanan bersenjata di daerah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dari gerakan politik menuju gerakan yang hanya mengurus pendidikan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dari perjuangan bersama menuju perjuangan yang bersifat kedaerahan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dari kemajuan kelompok budaya menuju cita-cita politik sebuah bangsa",
+        "score": 5
+      }
+    ],
+    "explanation": "Budi Utomo berangkat dari satu lingkungan budaya dan bidang pendidikan. Indische Partij memakai ikatan tanah air dan tujuan politik, yaitu kemerdekaan.",
+    "quickTip": "Bandingkan dua hal: siapa anggotanya dan apa tujuannya.",
+    "reference": "Sejarah Pergerakan Nasional Indonesia",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-06",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Nasionalisme",
+    "difficulty": "HOTS",
+    "stem": "Warga sebuah pulau perbatasan lebih sering berbelanja ke negara tetangga. Harga beras di sana setengah dari harga di pulau itu, dan kapal dari kabupaten hanya datang dua minggu sekali. Seorang pejabat menilai nasionalisme mereka rendah. Tanggapan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Masalah utamanya adalah pasokan dan harga, sehingga keduanya perlu dibenahi dahulu",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Kebiasaan itu wajar dan tidak memerlukan tindakan apa pun dari pemerintah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Perbatasan perlu ditutup supaya warga hanya dapat membeli barang dalam negeri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Warga perlu mengikuti lebih banyak upacara bendera supaya berhenti berbelanja di sana",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Warga sebaiknya dipindahkan ke kota agar tidak terpengaruh negara tetangga",
+        "score": 0
+      }
+    ],
+    "explanation": "Data menunjukkan alasan ekonomi, bukan hilangnya rasa kebangsaan. Kehadiran negara melalui pasokan yang teratur menjawab penyebabnya.",
+    "quickTip": "Baca datanya sebelum menilai sikap orangnya.",
+    "reference": "Kisi-kisi TWK Nasionalisme SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-07",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Integritas",
+    "difficulty": "MEDIUM",
+    "stem": "Saat perjalanan dinas, pemilik penginapan memberi Anda kuitansi kosong yang sudah dicap. Katanya, \"Isi sendiri saja, biasanya begitu.\" Sikap yang menunjukkan integritas adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberikannya kepada rekan yang kehilangan kuitansinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyimpan kuitansi kosong itu untuk perjalanan dinas berikutnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta kuitansi yang diisi sesuai dengan jumlah yang dibayar",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengisi sendiri jumlah yang benar supaya urusan cepat selesai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengisi kuitansi itu sesuai batas biaya tertinggi yang diizinkan",
+        "score": 0
+      }
+    ],
+    "explanation": "Bukti pembayaran harus dibuat oleh penerima uang sesuai keadaan sebenarnya. Mengisi sendiri, walaupun jumlahnya benar, tetap menghasilkan bukti yang tidak sah.",
+    "quickTip": "Bukan hanya angkanya yang harus benar, cara membuat buktinya juga.",
+    "reference": "Kisi-kisi TWK Integritas SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-08",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Integritas",
+    "difficulty": "HOTS",
+    "stem": "Inspektorat menerima surat tanpa nama yang menuduh seorang bendahara memotong honor. Surat itu menyebut tanggal dan nama kegiatan, tetapi tidak melampirkan bukti. Langkah pertama yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengumumkan isi surat itu dalam apel supaya ada pegawai yang mengaku",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mencocokkan keterangan surat itu dengan dokumen kegiatan secara tertutup",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Mengabaikan surat itu karena pengirimnya tidak berani menyebutkan nama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memberhentikan bendahara itu sementara sampai pengirim surat ditemukan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mencari siapa pengirim surat itu sebelum membaca dokumen kegiatannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Tanggal dan nama kegiatan dapat diperiksa, jadi tuduhan itu layak ditelaah walaupun tanpa nama. Pemeriksaan tertutup menjaga nama baik bendahara sebelum ada bukti.",
+    "quickTip": "Nilai isi laporannya, lindungi semua pihak.",
+    "reference": "Kisi-kisi TWK Integritas SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-09",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Integritas",
+    "difficulty": "HOTS",
+    "stem": "Pemborong gedung sekolah sengaja mengurangi besi tulangan sehingga bangunan membahayakan keselamatan. Pengawas mengetahuinya dan sengaja membiarkannya. Menurut undang-undang pemberantasan tindak pidana korupsi, keduanya dapat dijerat dengan kelompok...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "gratifikasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pemerasan dalam jabatan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "perbuatan curang",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "suap-menyuap",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penggelapan dalam jabatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 7 mengancam pemborong yang berbuat curang saat membuat bangunan sehingga membahayakan keamanan orang, dan juga pengawas yang sengaja membiarkannya. Kasus ini tidak menyebut pemberian, paksaan, atau uang yang digelapkan.",
+    "quickTip": "Lihat perbuatannya: mengurangi mutu, bukan memberi atau meminta uang.",
+    "reference": "UU 31/1999 jo. UU 20/2001, Pasal 7",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-10",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Integritas",
+    "difficulty": "HOTS",
+    "stem": "Dari 200 balita di sebuah kecamatan, hanya 150 yang diukur, dan 30 di antaranya mengalami tengkes. Kepala puskesmas meminta laporan ditulis \"angka tengkes 15%\". Penulisan yang paling jujur adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30 balita, tanpa menyebutkan berapa balita yang sudah diukur",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20% dari seluruh balita, karena sisanya pasti memiliki angka yang sama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "15% dari seluruh balita di kecamatan itu, tanpa keterangan lain",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "0% untuk 50 balita yang belum diukur, dan 15% untuk angka kecamatan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "20% dari balita yang diukur, dan 50 balita belum diukur",
+        "score": 5
+      }
+    ],
+    "explanation": "Angka 15% berasal dari 30 : 200 dan menganggap 50 balita yang belum diukur semuanya sehat. Yang diketahui hanya 30 : 150 = 20% dari yang diukur, dan keterbatasannya harus ditulis.",
+    "quickTip": "Periksa pembaginya, lalu tulis yang belum diketahui.",
+    "reference": "Kisi-kisi TWK Integritas SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-11",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Integritas",
+    "difficulty": "HOTS",
+    "stem": "Pada akhir Desember, pembangunan balai baru selesai 80%. Atasan meminta Anda lewat telepon agar membuat berita acara 100% supaya anggaran tidak hangus. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membuat berita acara 100% setelah pemborong berjanji secara tertulis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menunda semua laporan sampai atasan berhenti menanyakan pekerjaan itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta rekan lain menandatanganinya supaya nama Anda tidak tercantum",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membuat berita acara 100% karena pekerjaan itu pasti akan selesai juga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membuat berita acara 80% dan mengajukan penyelesaian sisanya sesuai aturan",
+        "score": 5
+      }
+    ],
+    "explanation": "Berita acara harus menggambarkan kemajuan yang sebenarnya. Janji pemborong maupun kekhawatiran anggaran hangus tidak mengubah kenyataan bahwa pekerjaan baru 80%.",
+    "quickTip": "Tulis kenyataannya, lalu cari jalan sah untuk sisanya.",
+    "reference": "Kisi-kisi TWK Integritas SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-12",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Integritas",
+    "difficulty": "HOTS",
+    "stem": "Setelah aplikasi pengaduan diluncurkan, laporan pungutan liar naik dari 5 menjadi 60 per bulan. Seorang pejabat menyimpulkan pungutan makin parah dan ingin menutup aplikasinya. Penilaian yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pungutan liar pasti sudah berkurang karena warga berani melapor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Warga mungkin makin mudah melapor, jadi laporannya ditindaklanjuti",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Aplikasi itu sebaiknya ditutup supaya nama baik kantor kembali pulih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Laporan itu dapat diabaikan karena sebagian besar pasti tidak benar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Simpulan pejabat itu pasti benar karena jumlah laporan naik dua belas kali lipat",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah laporan dipengaruhi oleh banyaknya kejadian dan kemudahan melapor. Karena salurannya berubah, kenaikan itu tidak membuktikan pungutan bertambah maupun berkurang.",
+    "quickTip": "Jumlah laporan tidak sama dengan jumlah kejadian.",
+    "reference": "Kisi-kisi TWK Integritas SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-13",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bela Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang mahasiswa berkata, \"Bela negara itu hak saya. Jadi, saya boleh memilih untuk tidak pernah melakukannya.\" Menurut Pasal 27 ayat (3) UUD NRI Tahun 1945, pernyataan itu keliru karena bela negara adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hak sekaligus kewajiban setiap warga negara",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "kewajiban yang hanya berlaku ketika negara berperang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tugas pemerintah yang dapat diwakilkan kepada warga",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kewajiban prajurit dan hak bagi warga lainnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hak yang diberikan setelah seseorang mengikuti latihan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 27 ayat (3) menyatakan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Bentuknya beragam, tidak hanya angkat senjata.",
+    "quickTip": "Kata kuncinya: berhak dan wajib.",
+    "reference": "UUD Negara Republik Indonesia Tahun 1945, Pasal 27 ayat (3)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-14",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bela Negara",
+    "difficulty": "HOTS",
+    "stem": "Sebuah kampus mewajibkan semua mahasiswa mendaftar sebagai Komponen Cadangan. Yang menolak tidak boleh mengikuti ujian. Menurut undang-undang tentang pengelolaan sumber daya nasional untuk pertahanan negara, aturan kampus itu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tepat, asalkan latihannya dilaksanakan di lingkungan kampus",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keliru, karena warga sipil dilarang ikut dalam pertahanan negara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keliru, karena Komponen Cadangan hanya terdiri atas prajurit aktif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "keliru, karena warga menjadi Komponen Cadangan secara sukarela",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "tepat, karena semua mahasiswa otomatis menjadi Komponen Cadangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Warga yang memenuhi syarat dapat mendaftar menjadi Komponen Cadangan secara sukarela dan melalui seleksi. Kampus boleh mengajak, tetapi tidak boleh memaksa.",
+    "quickTip": "Bedakan kewajiban bela negara secara umum dengan pendaftaran Komponen Cadangan.",
+    "reference": "UU 23/2019",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-15",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bela Negara",
+    "difficulty": "HOTS",
+    "stem": "Peneliti asing hendak membawa pulang contoh tanaman obat yang hanya tumbuh di sebuah pulau Indonesia. Ia berkata izinnya menyusul karena penerbangannya besok. Petugas taman nasional sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta sumbangan untuk taman nasional sebagai pengganti izin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengizinkannya karena penelitian itu akan bermanfaat bagi manusia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menahan contoh itu sampai izin dan perjanjian pemanfaatannya lengkap",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "memusnahkan contoh itu supaya tidak dapat dipakai oleh siapa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengizinkannya dengan syarat jumlah contohnya tidak terlalu banyak",
+        "score": 0
+      }
+    ],
+    "explanation": "Kekayaan hayati perlu dilindungi dari pengambilan tanpa izin. Menahan contohnya menjaga kepentingan negara tanpa menutup kerja sama penelitian yang sah.",
+    "quickTip": "Jangan menolak penelitiannya; pastikan izinnya mendahului pengiriman.",
+    "reference": "Kisi-kisi TWK Bela Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-16",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bela Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Badai memutus listrik satu kabupaten selama tiga hari. Anda pemilik toko dengan sepuluh generator. Puskesmas dan banyak warga membutuhkannya. Tindakan yang paling mencerminkan bela negara adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyimpan semuanya untuk berjaga-jaga bila badai datang kembali",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyumbangkan semuanya kepada kerabat yang rumahnya gelap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menjual satu per satu sesuai urutan orang yang datang ke toko",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mendahulukan puskesmas dan menjual sisanya dengan harga wajar",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menjual semuanya kepada pembeli yang berani membayar paling mahal",
+        "score": 0
+      }
+    ],
+    "explanation": "Dalam keadaan darurat, layanan yang menyangkut nyawa didahulukan. Harga wajar menunjukkan bahwa kesulitan bersama tidak dijadikan kesempatan mencari untung.",
+    "quickTip": "Dahulukan yang menyangkut nyawa, jangan memanfaatkan keadaan.",
+    "reference": "Kisi-kisi TWK Bela Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-17",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bela Negara",
+    "difficulty": "HOTS",
+    "stem": "Penyelidik menemukan satu jaringan akun asing mengelola dua grup sekaligus. Grup pertama menghina kelompok A, sedangkan grup kedua menghina kelompok B. Kedua grup saling menyerang. Tujuan yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memenangkan kelompok A dalam perselisihan itu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengumpulkan pendapat warga secara seimbang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memenangkan kelompok B dalam perselisihan itu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memperlebar perpecahan di antara kedua kelompok",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "mendamaikan kedua kelompok melalui debat terbuka",
+        "score": 0
+      }
+    ],
+    "explanation": "Karena pengelolanya sama, jaringan itu tidak memihak A maupun B. Yang diuntungkan dari serangan dua arah adalah pertengkaran itu sendiri.",
+    "quickTip": "Tanyakan siapa yang diuntungkan bila kedua pihak terus bertengkar.",
+    "reference": "Kisi-kisi TWK Bela Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-18",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bela Negara",
+    "difficulty": "HOTS",
+    "stem": "Kabel laut yang putus membuat tiga provinsi kehilangan internet selama lima hari. Semua layanan di sana bergantung pada kabel itu. Kebijakan yang paling memperkuat ketahanan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membangun jalur cadangan yang rutenya berbeda",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Mengumumkan jadwal perbaikan kabel dengan lebih cepat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memasang kabel kedua tepat di samping kabel yang lama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menambah kecepatan kabel lama setelah selesai diperbaiki",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meminta warga mengurangi pemakaian internet setiap hari",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelemahannya adalah ketergantungan pada satu jalur. Kabel kedua di tempat yang sama dapat putus oleh kejadian yang sama, sedangkan jalur dengan rute berbeda tidak.",
+    "quickTip": "Cadangan berguna bila tidak ikut rusak bersama yang utama.",
+    "reference": "Kisi-kisi TWK Bela Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-19",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "MEDIUM",
+    "stem": "DPR ingin menyelidiki pelaksanaan sebuah undang-undang oleh pemerintah yang diduga bertentangan dengan peraturan perundang-undangan dan berdampak luas bagi masyarakat. Hak DPR yang tepat untuk digunakan adalah hak...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "interpelasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menyatakan pendapat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "imunitas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengajukan usul rancangan undang-undang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "angket",
+        "score": 5
+      }
+    ],
+    "explanation": "Hak angket digunakan untuk melakukan penyelidikan. Hak interpelasi digunakan untuk meminta keterangan, sedangkan hak menyatakan pendapat digunakan antara lain untuk menindaklanjuti hasilnya.",
+    "quickTip": "Interpelasi bertanya, angket menyelidiki.",
+    "reference": "UUD Negara Republik Indonesia Tahun 1945, Pasal 20A; UU 17/2014",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-20",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "HOTS",
+    "stem": "Seorang pedagang menilai peraturan daerah kabupatennya bertentangan dengan undang-undang. Ia ingin peraturan daerah itu diuji. Permohonannya diajukan kepada...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Komisi Yudisial",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mahkamah Agung",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Mahkamah Konstitusi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Dewan Perwakilan Daerah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Badan Pemeriksa Keuangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Mahkamah Agung menguji peraturan di bawah undang-undang terhadap undang-undang. Mahkamah Konstitusi menguji undang-undang terhadap UUD.",
+    "quickTip": "Lihat apa yang diuji: di bawah undang-undang berarti ke Mahkamah Agung.",
+    "reference": "UUD Negara Republik Indonesia Tahun 1945, Pasal 24A ayat (1)",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-21",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "HOTS",
+    "stem": "MPR beranggotakan 732 orang. Dalam sidang perubahan pasal UUD, hadir 500 anggota dan 360 di antaranya menyetujui perubahan. Menurut Pasal 37 UUD NRI Tahun 1945, perubahan itu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tidak dapat diputuskan, karena yang hadir kurang dari dua pertiga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sah, karena anggota yang hadir sudah melebihi dua pertiga",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak dapat diputuskan, karena harus disetujui seluruh anggota",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sah, karena yang menyetujui lebih dari separuh anggota yang hadir",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak dapat diputuskan, karena persetujuan kurang dari 367 anggota",
+        "score": 5
+      }
+    ],
+    "explanation": "Sidang harus dihadiri sedikitnya 2/3 dari 732, yaitu 488 anggota, dan syarat ini terpenuhi. Putusan memerlukan persetujuan 50% ditambah satu dari seluruh anggota MPR, yaitu 367. Persetujuan 360 belum cukup.",
+    "quickTip": "Kehadiran dihitung 2/3, persetujuan dihitung dari seluruh anggota.",
+    "reference": "UUD Negara Republik Indonesia Tahun 1945, Pasal 37",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-22",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "HOTS",
+    "stem": "Perahu berisi pengungsi asing terdampar di sebuah desa pantai. Banyak anak sakit, dan tidak seorang pun membawa dokumen. Penerapan nilai Pancasila yang paling utuh adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menahan semua bantuan sampai pemeriksaan dokumen selesai dilakukan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mendorong perahu itu kembali ke laut karena mereka tidak membawa dokumen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Merawat mereka dahulu sambil mendata dan melapor kepada pihak berwenang",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Merawat mereka tanpa melapor supaya mereka tidak dipulangkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memberi bantuan hanya kepada pengungsi yang seagama dengan warga",
+        "score": 0
+      }
+    ],
+    "explanation": "Kemanusiaan menuntut pertolongan segera. Pendataan dan laporan menjaga hukum serta kedaulatan negara. Keduanya dapat dijalankan bersamaan.",
+    "quickTip": "Cari pilihan yang tidak mengorbankan satu nilai demi nilai lain.",
+    "reference": "Kisi-kisi TWK Pilar Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-23",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "HOTS",
+    "stem": "Dalam pembahasan rancangan undang-undang tentang pemekaran daerah, DPD menyatakan tidak setuju. Seorang warga menyimpulkan rancangan itu otomatis batal. Simpulan itu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tepat, karena semua rancangan undang-undang harus disetujui oleh DPD",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keliru, karena persetujuan ada pada DPR dan Presiden",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "tepat, karena rancangan itu menyangkut daerah yang diwakili oleh DPD",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "keliru, karena DPD tidak boleh membahas rancangan undang-undang apa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "keliru, karena hanya Presiden yang berwenang memutuskan pemekaran daerah",
+        "score": 0
+      }
+    ],
+    "explanation": "DPD dapat mengajukan dan ikut membahas rancangan undang-undang tertentu yang berkaitan dengan daerah. Persetujuan bersama menjadi undang-undang tetap dilakukan oleh DPR dan Presiden.",
+    "quickTip": "Bedakan ikut membahas dengan memberi persetujuan akhir.",
+    "reference": "UUD Negara Republik Indonesia Tahun 1945, Pasal 20 dan 22D",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-24",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Pilar Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Pengadilan memerintahkan sebuah kabupaten membayar ganti rugi tanah warga, dan putusannya sudah berkekuatan hukum tetap. Bupati menolak dengan alasan daerahnya memiliki otonomi. Penilaian yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Otonomi tidak membebaskan daerah dari kewajiban mematuhi hukum",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Putusan itu baru berlaku setelah disetujui oleh gubernur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bupati benar karena urusan tanah merupakan kewenangan penuh daerah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Warga harus menunggu bupati berikutnya untuk menerima ganti rugi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bupati boleh menolak asalkan DPRD kabupaten menyetujuinya",
+        "score": 0
+      }
+    ],
+    "explanation": "Indonesia adalah negara hukum. Otonomi mengatur pembagian urusan pemerintahan, bukan kebebasan untuk mengabaikan putusan pengadilan.",
+    "quickTip": "Otonomi berjalan di dalam hukum negara, bukan di luarnya.",
+    "reference": "UUD Negara Republik Indonesia Tahun 1945, Pasal 1 ayat (3) dan Pasal 18",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-25",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bahasa Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Penulisan bentuk terikat yang sesuai dengan EYD Edisi V terdapat pada kalimat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Program itu dinilai pro-rakyat oleh warga desa.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lomba pidato itu diikuti pelajar se-Jawa Barat.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Pameran dikunjungi banyak warga non Indonesia.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kantor kami mengadakan pekan anti-korupsi.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gedung itu dibangun pada awal abad ke 21.",
+        "score": 0
+      }
+    ],
+    "explanation": "Imbuhan yang diikuti kata berhuruf awal kapital ditulis dengan tanda hubung: se-Jawa Barat dan non-Indonesia. Bentuk yang benar lainnya adalah ke-21, antikorupsi, dan prorakyat.",
+    "quickTip": "Tanda hubung dipakai sebelum huruf kapital dan angka, selain itu dirangkai.",
+    "reference": "EYD Edisi V",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-26",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bahasa Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang rinciannya sejajar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tugas petugas arsip adalah pencatatan surat, menyusun berkas, dan melayani peminjaman.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tugas petugas arsip adalah pencatatan surat, berkas disusun, dan melayani peminjaman.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tugas petugas arsip adalah surat dicatat, menyusun berkas, dan pelayanan peminjaman.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tugas petugas arsip adalah mencatat surat, menyusun berkas, dan melayani peminjaman.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Tugas petugas arsip adalah mencatat surat, penyusunan berkas, dan peminjaman dilayani.",
+        "score": 0
+      }
+    ],
+    "explanation": "Rincian yang sejajar memakai bentuk yang sama. Mencatat, menyusun, dan melayani sama-sama kata kerja aktif, sedangkan pilihan lain mencampur beberapa bentuk.",
+    "quickTip": "Periksa bentuk kata pertama pada setiap rincian.",
+    "reference": "Kisi-kisi TWK Bahasa Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-27",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bahasa Negara",
+    "difficulty": "HOTS",
+    "stem": "Bacalah pernyataan berikut.\n\nPemerintah kota menambah 50 bus. Dengan demikian, kemacetan di pusat kota akan berkurang.\n\nAnggapan yang harus benar agar simpulan itu dapat diterima adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bus baru itu memakai bahan bakar listrik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tarif bus lebih murah daripada tarif parkir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "seluruh warga kota sudah pernah naik bus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sebagian pengendara akan beralih ke bus",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "jalan di pusat kota akan segera diperlebar",
+        "score": 0
+      }
+    ],
+    "explanation": "Bus tambahan hanya mengurangi kemacetan bila ada kendaraan lain yang berkurang. Tarif murah mungkin mendorongnya, tetapi simpulan itu tetap dapat berlaku karena alasan lain.",
+    "quickTip": "Cari jembatan yang hilang antara bukti dan simpulan.",
+    "reference": "Kisi-kisi TWK Bahasa Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-28",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bahasa Negara",
+    "difficulty": "HOTS",
+    "stem": "Bacalah paragraf berikut.\n\nKerja dari rumah menghemat waktu perjalanan pegawai. Beberapa kantor bahkan mencatat hasil kerja yang lebih baik. Namun, pegawai baru kehilangan kesempatan belajar langsung dari rekannya. Karena itu, kebijakan ini layak diteruskan asalkan pegawai baru mendapat pendampingan tatap muka.\n\nSikap penulis terhadap kerja dari rumah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mendukung dengan syarat",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menolak sepenuhnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak menyatakan sikap",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mendukung tanpa syarat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menolak khusus untuk pegawai lama",
+        "score": 0
+      }
+    ],
+    "explanation": "Penulis menyebut kebijakan itu layak diteruskan, lalu menambahkan syarat dengan kata asalkan. Jadi, ia mendukung dengan syarat.",
+    "quickTip": "Sikap penulis biasanya terlihat setelah kata karena itu.",
+    "reference": "Kisi-kisi TWK Bahasa Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-29",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bahasa Negara",
+    "difficulty": "MEDIUM",
+    "stem": "Bacalah paragraf berikut.\n\nPara penyuluh menemui petani di balai desa. Setelah mendengar keluhan tentang hama, mereka membagikan jadwal penyemprotan. Petani menerimanya dan mulai menyemprot pada pagi berikutnya.\n\nKata mereka dalam paragraf itu merujuk pada...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "para penyuluh",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pembuat jadwal hama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "petani dan penyuluh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "para petani",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "warga balai desa",
+        "score": 0
+      }
+    ],
+    "explanation": "Yang membagikan jadwal adalah pihak yang mendengar keluhan petani, yaitu para penyuluh. Kalimat berikutnya menegaskan bahwa petani adalah penerimanya.",
+    "quickTip": "Ganti kata mereka dengan setiap calon, lalu baca kalimat sesudahnya.",
+    "reference": "Kisi-kisi TWK Bahasa Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-twk-30",
+    "examType": "SKD",
+    "category": "TWK",
+    "subTopic": "Bahasa Negara",
+    "difficulty": "HOTS",
+    "stem": "Bacalah paragraf berikut.\n\nTiga puluh keluarga mengikuti kelas memasak hemat. Sebulan kemudian, belanja pangan mereka turun 10%. Pada bulan yang sama, harga beras dan sayur juga turun. Penulis menyimpulkan bahwa kelas itu berhasil.\n\nData yang paling diperlukan untuk menguji simpulan itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "harga peralatan dapur yang dipakai selama kelas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "nama juru masak yang mengajar di kelas tersebut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "daftar menu yang paling disukai para peserta kelas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "perubahan belanja keluarga yang tidak mengikuti kelas",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "jumlah keluarga yang ingin mengikuti kelas berikutnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Belanja dapat turun karena kelas atau karena harga turun. Bila keluarga yang tidak ikut juga turun 10%, penurunan itu tidak dapat dianggap sebagai hasil kelas.",
+    "quickTip": "Bandingkan dengan kelompok yang mengalami keadaan sama tanpa kelas.",
+    "reference": "Kisi-kisi TWK Bahasa Negara SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "RAWAN : AMAN = LANGKA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "MELIMPAH",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "BERHARGA",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TERBATAS",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PUNAH",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "JARANG",
+        "score": 0
+      }
+    ],
+    "explanation": "Rawan berlawanan makna dengan aman. Lawan kata langka adalah melimpah, sedangkan jarang dan terbatas justru sejalan dengannya.",
+    "quickTip": "Tentukan dahulu apakah pasangannya bersinonim atau berlawanan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "KARAT : BESI = JAMUR : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SPORA",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "RAGI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TANAH",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "LEMBAP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ROTI",
+        "score": 5
+      }
+    ],
+    "explanation": "Karat adalah kerusakan yang tumbuh pada besi yang dibiarkan. Jamur adalah kerusakan yang tumbuh pada roti yang dibiarkan. Lembap adalah penyebabnya, bukan benda yang rusak.",
+    "quickTip": "Buat kalimat: X merusak Y yang dibiarkan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-03",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "GERSANG : TUMBUHAN = GEGABAH : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "KEBERANIAN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "TINDAKAN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KESALAHAN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "KECEPATAN",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PERTIMBANGAN",
+        "score": 5
+      }
+    ],
+    "explanation": "Gersang adalah keadaan tanpa tumbuhan. Gegabah adalah bertindak tanpa pertimbangan. Kesalahan adalah akibat yang mungkin muncul, bukan sesuatu yang tidak ada.",
+    "quickTip": "Hubungannya: kata pertama berarti ketiadaan kata kedua.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-04",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "KELUHAN : DIAGNOSIS : TERAPI = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "GEJALA : PENYAKIT : DOKTER",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "LAPORAN : ARSIP : LEMARI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "SOLUSI : MASALAH : ANALISIS",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "MASALAH : ANALISIS : SOLUSI",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "RENCANA : ANGGARAN : RAPAT",
+        "score": 0
+      }
+    ],
+    "explanation": "Urutannya adalah keadaan awal, penelusuran penyebab, lalu penanganan. Masalah, analisis, dan solusi memiliki urutan yang sama.",
+    "quickTip": "Periksa urutan ketiganya, bukan hanya kedekatan bidangnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-05",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "MEDIUM",
+    "stem": "Semua penerima beasiswa wajib membuat laporan.\nSebagian mahasiswa tidak wajib membuat laporan.\n\nSimpulan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sebagian penerima beasiswa tidak membuat laporan.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semua mahasiswa bukan penerima beasiswa.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian mahasiswa bukan penerima beasiswa.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Sebagian mahasiswa adalah penerima beasiswa.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Semua yang membuat laporan menerima beasiswa.",
+        "score": 0
+      }
+    ],
+    "explanation": "Orang yang tidak wajib membuat laporan pasti bukan penerima beasiswa. Karena sebagian mahasiswa termasuk di dalamnya, sebagian mahasiswa bukan penerima beasiswa. Keadaan mahasiswa lainnya tidak diketahui.",
+    "quickTip": "Sebagian dalam premis menghasilkan sebagian dalam simpulan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-06",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Jika jalan utama ditutup, bus lewat jalan pantai.\nJika jembatan ditutup, bus lewat jalan bukit.\nHari ini bus tidak lewat jalan pantai dan tidak lewat jalan bukit.\n\nSimpulan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hanya salah satu dari keduanya yang ditutup.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Hari ini bus tidak beroperasi sama sekali.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Jalan utama ditutup, tetapi jembatan dibuka.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bus akan lewat jalan pantai bila jembatan ditutup.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jalan utama dan jembatan tidak ditutup.",
+        "score": 5
+      }
+    ],
+    "explanation": "Kedua akibat tidak terjadi, jadi kedua penyebabnya juga tidak terjadi. Tidak ada keterangan bahwa bus berhenti beroperasi.",
+    "quickTip": "Akibat tidak terjadi berarti syaratnya tidak terpenuhi.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-07",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "\"Rini pasti lulus ujian praktik mengemudi karena ia memiliki SIM.\"\n\nPernyataan yang harus ditambahkan agar penalaran itu sah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tidak semua orang yang bisa mengemudi memiliki SIM.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rini sudah lama belajar mengemudi sebelum ujian.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebagian pemilik SIM lulus ujian praktik mengemudi.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semua pemilik SIM lulus ujian praktik mengemudi.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Semua yang lulus ujian praktik mengemudi memiliki SIM.",
+        "score": 0
+      }
+    ],
+    "explanation": "Penalaran itu bergerak dari memiliki SIM menuju lulus ujian praktik. Jembatannya harus menyatakan bahwa semua pemilik SIM lulus. Bila arahnya dibalik, Rini dapat memiliki SIM tanpa pasti lulus.",
+    "quickTip": "Samakan arah panahnya: dari alasan ke simpulan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-08",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Silogisme",
+    "difficulty": "HOTS",
+    "stem": "Kepala bagian berkata, \"Setiap pegawai memiliki sedikitnya satu sertifikat.\" Ternyata pernyataan itu salah. Simpulan yang pasti benar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semua pegawai tidak memiliki sertifikat.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Setiap pegawai memiliki lebih dari satu sertifikat.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Ada pegawai yang tidak memiliki sertifikat.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Sebagian besar pegawai tidak memiliki sertifikat.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Ada pegawai yang hanya memiliki satu sertifikat.",
+        "score": 0
+      }
+    ],
+    "explanation": "Pernyataan tentang setiap pegawai menjadi salah cukup dengan satu pengecualian, yaitu seorang pegawai tanpa sertifikat. Banyaknya pegawai seperti itu tidak diketahui.",
+    "quickTip": "Lawan dari setiap adalah ada yang tidak.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-09",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Enam berkas, G, H, I, J, K, dan L, diperiksa satu per satu.\n(1) G diperiksa sebelum H.\n(2) I diperiksa tepat setelah H.\n(3) L diperiksa tepat dua urutan sebelum I.\n(4) J diperiksa pertama atau terakhir.\n(5) K diperiksa setelah I.\n\nPernyataan yang pasti benar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "H diperiksa pada urutan ketiga.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "L diperiksa pada urutan kedua.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "K diperiksa paling terakhir.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tepat dua berkas diperiksa di antara G dan I.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "J diperiksa paling pertama.",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan 2 dan 3 membentuk rangkaian L, H, I. G harus berada sebelum H, sehingga susunannya G, L, H, I, K dengan J di awal atau di akhir. Pada kedua susunan, L dan H selalu berada di antara G dan I. Urutan pasti berkas lain bergantung pada letak J.",
+    "quickTip": "Buat semua susunan yang mungkin, lalu uji tiap pilihan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-10",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Ani, Bimo, dan Citra pergi ke tiga kota berbeda, yaitu Bogor, Cirebon, dan Demak. Mereka memakai kendaraan berbeda, yaitu bus, kereta, dan mobil.\n(1) Ani tidak naik bus dan tidak pergi ke Demak.\n(2) Orang yang pergi ke Cirebon naik kereta.\n(3) Bimo naik mobil.\n(4) Orang yang pergi ke Demak tidak naik mobil.\n\nOrang yang pergi ke Demak dan kendaraannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Bimo, naik mobil",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Ani, naik kereta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Citra, naik bus",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Bimo, naik bus",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Citra, naik kereta",
+        "score": 0
+      }
+    ],
+    "explanation": "Bimo naik mobil dan Ani tidak naik bus, jadi Ani naik kereta ke Cirebon. Citra naik bus. Tujuan Demak tidak dengan mobil, sehingga bukan Bimo. Jadi, Citra pergi ke Demak naik bus.",
+    "quickTip": "Buat tabel orang, kota, dan kendaraan, lalu coret yang tidak mungkin.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-11",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Kode brankas terdiri atas tiga angka berbeda dari 1 sampai 6.\n(1) Jumlah ketiga angkanya 11.\n(2) Angka pertama dua kali angka ketiga.\n(3) Angka kedua lebih besar daripada angka pertama.\n\nKode brankas itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "452",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "623",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "254",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "425",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "263",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasangan angka pertama dan ketiga yang mungkin adalah 2 dan 1, 4 dan 2, atau 6 dan 3. Angka keduanya berturut-turut 8, 5, dan 2. Angka 8 di luar batas, dan 2 tidak lebih besar daripada 6. Jadi, kodenya 452.",
+    "quickTip": "Mulai dari aturan yang paling sedikit kemungkinannya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-12",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analitis",
+    "difficulty": "HOTS",
+    "stem": "Bus antarkota hanya berjalan satu arah pada rute berikut.\nP ke Q, Q ke R, R ke P, R ke S, S ke T, dan T ke Q.\n\nJika rute R ke P dihentikan, kota yang tidak lagi dapat dicapai dari Q adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "P saja",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "P, S, dan T",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "P dan T",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "T saja",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "S saja",
+        "score": 0
+      }
+    ],
+    "explanation": "Satu-satunya bus yang menuju P berasal dari R. Bila rute itu dihentikan, P tidak dapat dicapai. Dari Q penumpang masih dapat menuju R, lalu S, lalu T.",
+    "quickTip": "Cari semua panah yang masuk ke tiap kota.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-13",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "EASY",
+    "stem": "Nilai dari $35\\% \\times 60 + \\frac{4}{5} \\times 20$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$33$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$37$",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$29$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$41$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$36$",
+        "score": 0
+      }
+    ],
+    "explanation": "$35\\% \\times 60 = 21$ dan $\\frac{4}{5} \\times 20 = 16$. Jumlahnya $37$.",
+    "quickTip": "Kerjakan kedua perkalian dahulu, baru jumlahkan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-14",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai dari $\\left(\\frac{1}{2} + \\frac{1}{3}\\right) : \\frac{5}{12}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$\\frac{1}{2}$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$1$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{25}{72}$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$\\frac{12}{5}$",
+        "score": 0
+      }
+    ],
+    "explanation": "$\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}$. Lalu $\\frac{5}{6} \\times \\frac{12}{5} = 2$.",
+    "quickTip": "Membagi dengan pecahan sama dengan mengalikan kebalikannya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-15",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Angka satuan dari $7^{2026}$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$1$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "$7$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$9$",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "$3$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$6$",
+        "score": 0
+      }
+    ],
+    "explanation": "Angka satuan pangkat 7 berulang setiap empat langkah: 7, 9, 3, 1. Sisa pembagian 2026 oleh 4 adalah 2, jadi angka satuannya sama dengan $7^2 = 49$, yaitu 9.",
+    "quickTip": "Cari pola angka satuannya, lalu pakai sisa pembagian pangkat.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-16",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Berhitung & Pecahan",
+    "difficulty": "HOTS",
+    "stem": "Nilai dari $\\left(1 + \\frac{1}{2}\\right)\\left(1 + \\frac{1}{3}\\right)\\left(1 + \\frac{1}{4}\\right) \\cdots \\left(1 + \\frac{1}{29}\\right)$ adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$15$",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "$30$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$29$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{30}{29}$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$\\frac{29}{2}$",
+        "score": 0
+      }
+    ],
+    "explanation": "Bentuknya menjadi $\\frac{3}{2} \\times \\frac{4}{3} \\times \\frac{5}{4} \\times \\cdots \\times \\frac{30}{29}$. Pembilang dan penyebut yang berdekatan saling menghapus, sehingga tersisa $\\frac{30}{2} = 15$.",
+    "quickTip": "Tulis tiga faktor pertama, lalu lihat apa yang saling menghapus.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-17",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "4, 5, 8, 17, 44, ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "98",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "71",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "125",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "132",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "116",
+        "score": 0
+      }
+    ],
+    "explanation": "Selisihnya 1, 3, 9, 27, lalu 81. Jadi, 44 + 81 = 125.",
+    "quickTip": "Tulis selisihnya, lalu lihat kelipatannya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-18",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "MEDIUM",
+    "stem": "2, 7, 22, 67, ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "202",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "205",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "134",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "199",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "171",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap bilangan dikali 3, lalu ditambah 1. Jadi, 67 × 3 + 1 = 202.",
+    "quickTip": "Bila kenaikannya mendekati tiga kali lipat, coba kali tiga lalu lihat sisanya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-19",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "Z1, X4, T9, N16, ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "H25",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "G25",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "F24",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "F25",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "L20",
+        "score": 0
+      }
+    ],
+    "explanation": "Letak hurufnya 26, 24, 20, 14, lalu 6 karena berkurang 2, 4, 6, 8, jadi hurufnya F. Angkanya adalah kuadrat 1, 2, 3, 4, lalu 5, yaitu 25.",
+    "quickTip": "Kerjakan pola huruf dan pola angka secara terpisah.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-20",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Deret Angka",
+    "difficulty": "HOTS",
+    "stem": "2, 12, 36, 80, 150, ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "250",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "240",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "220",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "294",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "252",
+        "score": 5
+      }
+    ],
+    "explanation": "Suku ke-$n$ adalah $n^2(n+1)$: $1 \\times 2$, $4 \\times 3$, $9 \\times 4$, $16 \\times 5$, dan $25 \\times 6$. Suku berikutnya $36 \\times 7 = 252$.",
+    "quickTip": "Bila selisih tidak membantu, bagi tiap suku dengan kuadrat nomor urutnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-21",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "MEDIUM",
+    "stem": "Diketahui:\n$P = 2^{30}$\n$Q = 8^{10}$\n\nHubungan yang benar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P = Q$",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "$P = 3Q$",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$P > Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$P < Q$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Karena $8 = 2^3$, $8^{10} = 2^{30}$. Jadi, $P = Q$.",
+    "quickTip": "Samakan bilangan pokoknya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-22",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Keliling sebuah persegi panjang adalah 40 cm. Panjang dan lebarnya tidak sama.\n\n$P$ = luas persegi panjang itu (dalam cm²)\n$Q = 100$\n\nHubungan yang benar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$P = 2Q$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "$P = Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$P < Q$",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "$P > Q$",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah panjang dan lebarnya 20. Bila panjangnya $10 + d$ dan lebarnya $10 - d$, luasnya $100 - d^2$. Karena $d$ tidak nol, luasnya selalu kurang dari 100.",
+    "quickTip": "Pada keliling yang sama, persegi memiliki luas terbesar.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-23",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "HOTS",
+    "stem": "Bilangan $x$ memenuhi $x > 0$.\n\n$P = x^2$\n$Q = x^3$\n\nHubungan yang benar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "$Q = 3P$",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "$P = Q$",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "$P > Q$",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "$P < Q$",
+        "score": 0
+      }
+    ],
+    "explanation": "Bila $x = 2$, $P = 4$ dan $Q = 8$, sehingga $P < Q$. Bila $x = \\frac{1}{2}$, $P = \\frac{1}{4}$ dan $Q = \\frac{1}{8}$, sehingga $P > Q$. Hubungannya berubah-ubah.",
+    "quickTip": "Coba bilangan yang lebih besar dan lebih kecil daripada 1.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-24",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah meja berharga Rp250.000 mendapat potongan 20%. Harga setelah potongan dikenai pajak 10%. Uang yang harus dibayar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp230.000",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp200.000",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp245.000",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp225.000",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp220.000",
+        "score": 5
+      }
+    ],
+    "explanation": "Harga setelah potongan adalah 80% × 250.000 = Rp200.000. Pajaknya 10% × 200.000 = Rp20.000. Jumlah yang dibayar Rp220.000.",
+    "quickTip": "Pajak dihitung dari harga setelah potongan, bukan dari harga awal.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-25",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan grafik jumlah peserta pelatihan berikut.\n\nRata-rata peserta dari kelima angkatan adalah 116 orang. Jumlah peserta Angkatan 5 adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-25-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "144 orang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "140 orang",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "130 orang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "110 orang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "116 orang",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah seluruh peserta adalah 5 × 116 = 580 orang. Jumlah empat angkatan pertama 80 + 120 + 100 + 140 = 440 orang. Jadi, Angkatan 5 berisi 140 orang.",
+    "quickTip": "Kalikan rata-rata dengan banyak data, lalu kurangi yang sudah diketahui.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-26",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan tabel berikut.\n\nTabel: Biaya dua jasa pengiriman\n| Jasa | Biaya tetap | Biaya per paket |\n| --- | --- | --- |\n| Cepat | Rp500.000 | Rp20.000 |\n| Hemat | Rp200.000 | Rp26.000 |\n\nJasa Cepat mulai lebih murah daripada jasa Hemat bila jumlah paketnya sedikitnya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "26 paket",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "49 paket",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "50 paket",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "30 paket",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "51 paket",
+        "score": 5
+      }
+    ],
+    "explanation": "Selisih biaya tetapnya Rp300.000 dan selisih biaya per paketnya Rp6.000. Pada 300.000 : 6.000 = 50 paket biayanya sama. Jasa Cepat lebih murah mulai paket ke-51.",
+    "quickTip": "Cari titik biaya yang sama, lalu tambah satu.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-27",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Numerik — Soal Cerita",
+    "difficulty": "HOTS",
+    "stem": "Jarak dua kota 180 km. Pukul 08.00 Adi berangkat dari kota pertama dengan kecepatan 40 km/jam. Pukul 09.00 Budi berangkat dari kota kedua menuju Adi dengan kecepatan 60 km/jam. Mereka berpapasan pukul...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "10.40",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "10.24",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "10.48",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "10.14",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "09.48",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada pukul 09.00 Adi sudah menempuh 40 km, sehingga jarak mereka tinggal 140 km. Mereka saling mendekat 100 km/jam, jadi bertemu setelah 1,4 jam atau 1 jam 24 menit, yaitu pukul 10.24.",
+    "quickTip": "Kurangi dahulu jarak yang ditempuh sebelum keduanya bergerak.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-28",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Hubungan gambar (1) dengan (2) setara dengan hubungan gambar (3) dengan (4). Gambar yang tepat untuk (4) adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-28-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-28-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-28-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-28-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-28-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-28-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Banyak daun kiri dan kanan bertukar, lalu warna bulatan di ujung berubah. Gambar (3) memiliki 2 daun kiri, 5 daun kanan, dan bulatan hitam, sehingga gambar (4) memiliki 5 daun kiri, 2 daun kanan, dan bulatan putih.",
+    "quickTip": "Hitung daun tiap sisi, lalu periksa warna bulatannya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-29",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Hubungan gambar (1) dengan (2) setara dengan hubungan gambar (3) dengan (4). Gambar yang tepat untuk (4) adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-29-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-29-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-29-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-29-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-29-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-29-opt-E.svg",
+        "score": 5
+      }
+    ],
+    "explanation": "Kunci diputar 180° dan giginya berkurang satu, sedangkan bentuk kepalanya tetap. Kunci pada gambar (3) mengarah ke kanan dengan 4 gigi, jadi jawabannya mengarah ke kiri dengan 3 gigi dan kepala persegi.",
+    "quickTip": "Cek arah, banyak gigi, dan bentuk kepala satu per satu.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-30",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Hubungan gambar (1) dengan (2) setara dengan hubungan gambar (3) dengan (4). Gambar yang tepat untuk (4) adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-30-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-30-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-30-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-30-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-30-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-30-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Sisi merah berpindah dua sisi searah jarum jam dan titik di dalamnya bertambah satu. Banyak sisi bangunnya tetap, sehingga jawabannya segi enam dengan empat titik.",
+    "quickTip": "Hitung perpindahan sisi merah pada pasangan pertama sebelum melihat pilihan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, daun kiri tepat satu lebih banyak daripada daun kanan. Pada satu gambar selisihnya dua, yaitu 4 dan 2.",
+    "quickTip": "Hitung selisih daun kiri dan kanan, abaikan warna bulatannya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, banyak titik selalu satu lebih sedikit daripada banyak sisi. Pada satu gambar, segi enam hanya berisi empat titik. Letak sisi merah tidak membentuk pola.",
+    "quickTip": "Cari hubungan antara banyak sisi dan banyak titik.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-33",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan urutan gambar (1), (2), dan (3). Gambar yang tepat untuk melengkapi (4) adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-33-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-33-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-33-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-33-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-33-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-33-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Daun kiri bertambah satu, daun kanan bertambah dua, dan warna bulatan berganti-ganti. Berikutnya 4 daun kiri, 6 daun kanan, dan bulatan hitam.",
+    "quickTip": "Kerjakan daun kiri, daun kanan, lalu bulatan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-34",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan urutan gambar (1), (2), dan (3). Gambar yang tepat untuk melengkapi (4) adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-34-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-34-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-34-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-34-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-34-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-34-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Kunci berputar 90° searah jarum jam, giginya berkurang satu, dan kepalanya bergantian bulat dan persegi. Berikutnya kunci mengarah ke kiri dengan satu gigi dan kepala persegi.",
+    "quickTip": "Pisahkan tiga pola: arah, gigi, dan kepala.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-35",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Serial",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan urutan gambar (1), (2), dan (3). Gambar yang tepat untuk melengkapi (4) adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-35-stem.svg",
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-35-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-35-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-35-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-35-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-35-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Banyak sisi bertambah satu, titik berkurang satu, dan sisi merah berpindah satu urutan searah jarum jam dihitung dari puncak. Berikutnya segi enam dengan tiga titik dan sisi keempat berwarna merah.",
+    "quickTip": "Coret pilihan yang salah jumlah sisinya, lalu titiknya, lalu letak sisi merahnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-01",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "EASY",
+    "stem": "Seorang warga tampak bingung di depan mesin antrean. Anda sedang berjalan menuju ruang kerja dan bukan petugas loket hari itu. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunjuk papan petunjuk di samping mesin, lalu melanjutkan langkah",
+        "score": 3,
+        "rationale": "Bantuan minim."
+      },
+      {
+        "key": "B",
+        "text": "Memanggil petugas loket yang sedang bertugas supaya membantunya",
+        "score": 4,
+        "rationale": "Menolong lewat orang lain, lebih lama."
+      },
+      {
+        "key": "C",
+        "text": "Melanjutkan langkah karena hari itu bukan jadwal Anda",
+        "score": 1,
+        "rationale": "Tidak peduli."
+      },
+      {
+        "key": "D",
+        "text": "Membantunya mengambil nomor dan menunjukkan loket yang dituju",
+        "score": 5,
+        "rationale": "Tanggap walaupun bukan jadwalnya."
+      },
+      {
+        "key": "E",
+        "text": "Memperhatikannya dahulu sampai ia sendiri meminta bantuan kepada Anda",
+        "score": 2,
+        "rationale": "Menunggu diminta."
+      }
+    ],
+    "explanation": "Melayani tidak menunggu jadwal. Bantuan singkat sampai ke loket yang benar menyelesaikan kebingungan warga.",
+    "quickTip": "Pilih yang membantu sampai tuntas.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-02",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil uji air sumur sebuah dusun tidak layak minum. Laporan resminya baru terbit minggu depan, sedangkan warga masih meminumnya setiap hari. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunggu laporan resmi terbit supaya keterangan Anda tidak dipersoalkan",
+        "score": 2,
+        "rationale": "Mengutamakan rasa aman sendiri."
+      },
+      {
+        "key": "B",
+        "text": "Memberi tahu beberapa warga yang Anda kenal supaya berhenti meminumnya",
+        "score": 3,
+        "rationale": "Peduli, tetapi tidak merata."
+      },
+      {
+        "key": "C",
+        "text": "Mempercepat penyusunan laporan supaya dapat terbit beberapa hari lebih awal",
+        "score": 4,
+        "rationale": "Berusaha, tetapi warga tetap terpapar."
+      },
+      {
+        "key": "D",
+        "text": "Menyimpan hasil itu dan menjelaskannya hanya bila ada warga yang sakit",
+        "score": 1,
+        "rationale": "Membiarkan bahaya."
+      },
+      {
+        "key": "E",
+        "text": "Meminta izin memberi peringatan dini kepada warga hari ini juga",
+        "score": 5,
+        "rationale": "Keselamatan didahulukan melalui jalur yang sah."
+      }
+    ],
+    "explanation": "Risiko kesehatan tidak menunggu laporan selesai. Peringatan dini dengan izin atasan melindungi warga tanpa melangkahi kewenangan.",
+    "quickTip": "Dahulukan keselamatan, tetap lewat jalur resmi.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-03",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang warga datang dengan berkas lengkap, tetapi namanya di KTP dan akta kelahiran berbeda satu huruf. Ia sudah menempuh perjalanan tiga jam. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menerima berkasnya dan memberitahukan perbedaan itu lewat telepon nanti",
+        "score": 4,
+        "rationale": "Ramah, tetapi menunda kabar penting."
+      },
+      {
+        "key": "B",
+        "text": "Memproses yang bisa dan menjelaskan cara membetulkannya",
+        "score": 5,
+        "rationale": "Perjalanan warga tidak sia-sia dan data tetap benar."
+      },
+      {
+        "key": "C",
+        "text": "Memproses berkasnya tanpa menyebutkan perbedaan huruf tersebut",
+        "score": 2,
+        "rationale": "Masalah akan muncul kemudian."
+      },
+      {
+        "key": "D",
+        "text": "Mengganti satu huruf itu di sistem supaya kedua datanya tampak sama",
+        "score": 1,
+        "rationale": "Mengubah data tanpa dasar."
+      },
+      {
+        "key": "E",
+        "text": "Memintanya membetulkan akta dahulu, lalu datang lagi ke kantor",
+        "score": 3,
+        "rationale": "Benar, tetapi seluruh urusan tertunda."
+      }
+    ],
+    "explanation": "Data yang berbeda perlu dibetulkan, tetapi tidak semua proses harus berhenti. Mengerjakan bagian yang bisa menghargai usaha warga.",
+    "quickTip": "Kerjakan yang bisa, jelaskan yang belum.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-04",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Warga desa terpencil harus menyewa perahu Rp200.000 untuk mengurus surat yang gratis. Banyak yang akhirnya tidak mengurusnya. Anda mengusulkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Layanan keliling terjadwal ke desa itu bersama perangkat desa",
+        "score": 5,
+        "rationale": "Menghilangkan hambatan utama secara berkala."
+      },
+      {
+        "key": "B",
+        "text": "Pengumpulan berkas secara titipan melalui kepala desa setiap bulan",
+        "score": 4,
+        "rationale": "Membantu, tetapi berkas keliru sulit diperbaiki."
+      },
+      {
+        "key": "C",
+        "text": "Penyuluhan tentang pentingnya memiliki surat bagi warga desa",
+        "score": 2,
+        "rationale": "Menganggap masalahnya kesadaran."
+      },
+      {
+        "key": "D",
+        "text": "Pemberian teguran kepada warga yang terlambat mengurus suratnya",
+        "score": 1,
+        "rationale": "Menghukum warga yang terhambat."
+      },
+      {
+        "key": "E",
+        "text": "Penambahan jam buka kantor supaya warga desa itu tidak terburu-buru",
+        "score": 3,
+        "rationale": "Tidak menyentuh biaya perjalanan."
+      }
+    ],
+    "explanation": "Hambatannya adalah biaya perjalanan. Layanan yang mendatangi warga menjawab hambatan itu, sedangkan penyuluhan dan jam buka tidak.",
+    "quickTip": "Tanyakan dahulu apa yang menghalangi warga.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-05",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Dua warga mengklaim nomor antrean terakhir. Yang satu datang lebih dahulu tetapi lupa mengambil nomor, yang lain memegang nomor itu. Waktu hanya cukup untuk satu orang. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melayani pemegang nomor dan menyarankan yang lain datang lebih pagi besok",
+        "score": 4,
+        "rationale": "Sesuai aturan, tetapi tanpa kepastian."
+      },
+      {
+        "key": "B",
+        "text": "Meminta mereka berunding sendiri dan melayani siapa pun yang disepakati",
+        "score": 2,
+        "rationale": "Melepaskan tanggung jawab."
+      },
+      {
+        "key": "C",
+        "text": "Melayani pemegang nomor dan memberi yang lain nomor pertama untuk esok hari",
+        "score": 5,
+        "rationale": "Aturan ditaati dan pihak lain mendapat kepastian."
+      },
+      {
+        "key": "D",
+        "text": "Menanyakan urusan siapa yang lebih mendesak, lalu melayani orang itu dahulu",
+        "score": 3,
+        "rationale": "Berniat baik, tetapi aturan menjadi kabur."
+      },
+      {
+        "key": "E",
+        "text": "Tidak melayani keduanya supaya tidak ada yang merasa diperlakukan berbeda",
+        "score": 1,
+        "rationale": "Merugikan semua orang."
+      }
+    ],
+    "explanation": "Nomor antrean adalah aturan yang diketahui semua orang. Kepastian untuk esok hari menghargai kedatangan warga lain tanpa mengubah aturan.",
+    "quickTip": "Taati aturan, lalu kurangi kerugian pihak lain.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-06",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Data menunjukkan loket prioritas penyandang disabilitas hanya dipakai dua orang per minggu. Rekan mengusulkan loket itu ditutup. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mencari tahu mengapa penggunanya sedikit sebelum memutuskan nasib loket itu",
+        "score": 5,
+        "rationale": "Menguji penyebab sebelum mengurangi hak."
+      },
+      {
+        "key": "B",
+        "text": "Menutupnya karena dua orang per minggu tidak sebanding dengan biayanya",
+        "score": 1,
+        "rationale": "Hanya melihat angka."
+      },
+      {
+        "key": "C",
+        "text": "Mempertahankan loket itu karena aturan mewajibkan layanan bagi disabilitas",
+        "score": 4,
+        "rationale": "Benar, tetapi masalahnya tidak diselidiki."
+      },
+      {
+        "key": "D",
+        "text": "Membuka loket itu untuk semua warga dan mendahulukan penyandang disabilitas",
+        "score": 3,
+        "rationale": "Efisien, tetapi belum menjawab penyebabnya."
+      },
+      {
+        "key": "E",
+        "text": "Menutupnya dan melayani penyandang disabilitas di loket umum bila mereka datang",
+        "score": 2,
+        "rationale": "Mengurangi akses."
+      }
+    ],
+    "explanation": "Pengguna yang sedikit dapat berarti kebutuhannya kecil, tetapi dapat juga berarti mereka tidak tahu atau sulit mencapai loket. Keputusan harus menunggu jawabannya.",
+    "quickTip": "Angka kecil perlu dijelaskan sebelum dipakai.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-07",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Seorang ibu meminta alamat baru mantan suaminya dari data kantor dengan alasan menagih nafkah anak. Ia menangis dan membawa akta cerai. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghubungi mantan suaminya dan menyampaikan bahwa ibu itu mencarinya",
+        "score": 4,
+        "rationale": "Tidak membuka alamat, tetapi di luar kewenangan."
+      },
+      {
+        "key": "B",
+        "text": "Memberitahukan nama kecamatannya saja tanpa menyebutkan alamat lengkap",
+        "score": 2,
+        "rationale": "Tetap membocorkan sebagian data."
+      },
+      {
+        "key": "C",
+        "text": "Menjelaskan data itu dilindungi dan mengarahkannya ke jalur pengadilan",
+        "score": 5,
+        "rationale": "Melindungi data dan membuka jalan yang sah."
+      },
+      {
+        "key": "D",
+        "text": "Menolaknya dengan sopan karena data warga tidak boleh diberikan",
+        "score": 3,
+        "rationale": "Benar, tetapi ia pulang tanpa jalan keluar."
+      },
+      {
+        "key": "E",
+        "text": "Memberikan alamat itu karena ia sudah menunjukkan akta cerainya",
+        "score": 1,
+        "rationale": "Membuka data pribadi."
+      }
+    ],
+    "explanation": "Kebutuhannya nyata, tetapi alamat orang lain adalah data pribadi. Jalur pengadilan dapat menagih nafkah tanpa petugas membocorkan data.",
+    "quickTip": "Tolak caranya, bantu tujuannya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-08",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Pelayanan Publik",
+    "difficulty": "HOTS",
+    "stem": "Kantor Anda dapat memangkas waktu layanan dari 30 menit menjadi 10 menit dengan menghapus wawancara. Wawancara itu selama ini menemukan 3 dari 100 permohonan palsu. Anda mengusulkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Wawancara hanya untuk permohonan yang memiliki tanda risiko tertentu",
+        "score": 5,
+        "rationale": "Cepat bagi banyak warga dan pengawasan tetap ada."
+      },
+      {
+        "key": "B",
+        "text": "Wawancara diperpanjang supaya tidak ada satu pun pemalsu yang lolos",
+        "score": 1,
+        "rationale": "Membebani warga yang jujur."
+      },
+      {
+        "key": "C",
+        "text": "Wawancara dihapus karena hanya menemukan tiga permohonan palsu",
+        "score": 2,
+        "rationale": "Mengabaikan kerugian dari permohonan palsu."
+      },
+      {
+        "key": "D",
+        "text": "Wawancara dilakukan secara acak kepada sepuluh dari seratus pemohon",
+        "score": 3,
+        "rationale": "Ada pengawasan, tetapi tidak terarah."
+      },
+      {
+        "key": "E",
+        "text": "Wawancara tetap untuk semua orang, tetapi pertanyaannya dipersingkat",
+        "score": 4,
+        "rationale": "Lebih cepat, tetapi semua warga tetap menanggungnya."
+      }
+    ],
+    "explanation": "Sebagian besar pemohon jujur, tetapi pemalsuan tetap perlu dicegah. Pemeriksaan berdasarkan risiko memusatkan tenaga pada permohonan yang memang mencurigakan.",
+    "quickTip": "Arahkan pengawasan ke tempat risikonya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-09",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam grup kerja lintas kantor, seorang anggota membalas usulan Anda dengan kalimat pendek yang terasa kasar. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghubunginya langsung untuk menanyakan maksud dan keberatannya",
+        "score": 5,
+        "rationale": "Mencari kejelasan tanpa memperuncing."
+      },
+      {
+        "key": "B",
+        "text": "Menjawab di grup dengan penjelasan tambahan tentang usulan Anda",
+        "score": 4,
+        "rationale": "Tetap pada pokok, tetapi salah paham bisa berlanjut."
+      },
+      {
+        "key": "C",
+        "text": "Meminta ketua grup mengingatkan semua anggota agar berbahasa sopan",
+        "score": 2,
+        "rationale": "Membesarkan masalah yang belum jelas."
+      },
+      {
+        "key": "D",
+        "text": "Mengabaikan balasannya dan menunggu tanggapan dari anggota lain",
+        "score": 3,
+        "rationale": "Tidak memperuncing, tetapi tidak selesai."
+      },
+      {
+        "key": "E",
+        "text": "Membalas dengan kalimat yang sama pendeknya supaya ia menyadarinya",
+        "score": 1,
+        "rationale": "Membalas kekasaran."
+      }
+    ],
+    "explanation": "Pesan tertulis mudah disalahartikan. Percakapan langsung memisahkan nada pesan dari isi keberatannya.",
+    "quickTip": "Tanyakan maksudnya sebelum menilai orangnya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-10",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Anda membutuhkan ahli gizi untuk program desa, tetapi kantor Anda tidak memilikinya. Puskesmas memiliki satu orang yang jadwalnya padat. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menjalankan program tanpa ahli gizi karena jadwalnya terlalu padat",
+        "score": 1,
+        "rationale": "Mengorbankan mutu."
+      },
+      {
+        "key": "B",
+        "text": "Meminta bahan tertulis darinya, lalu menyampaikannya sendiri di desa",
+        "score": 3,
+        "rationale": "Hemat waktu, tetapi keahliannya kurang terpakai."
+      },
+      {
+        "key": "C",
+        "text": "Meminta kepala daerah menugaskan ahli gizi itu ke kantor Anda",
+        "score": 2,
+        "rationale": "Memaksa lewat kekuasaan."
+      },
+      {
+        "key": "D",
+        "text": "Meminta kesediaannya untuk satu hari dan menyesuaikan jadwal Anda",
+        "score": 4,
+        "rationale": "Menghargai waktunya, manfaatnya satu arah."
+      },
+      {
+        "key": "E",
+        "text": "Menawarkan jadwal bersama yang juga membantu kegiatan puskesmas",
+        "score": 5,
+        "rationale": "Kedua pihak memperoleh manfaat."
+      }
+    ],
+    "explanation": "Kerja sama bertahan bila kedua pihak terbantu. Menggabungkan jadwal dengan kebutuhan puskesmas membuat permintaan Anda menjadi kepentingan bersama.",
+    "quickTip": "Cari titik temu manfaatnya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-11",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "MEDIUM",
+    "stem": "Rekan satu tim berhalangan pada hari pelaksanaan. Tugasnya adalah memandu acara, dan tidak ada yang tahu urutannya. Acara dimulai satu jam lagi. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengusulkan acara diundur sampai rekan itu dapat hadir",
+        "score": 2,
+        "rationale": "Merugikan banyak undangan."
+      },
+      {
+        "key": "B",
+        "text": "Meminta catatannya lewat telepon dan membagi tugas pemandu dengan tim",
+        "score": 5,
+        "rationale": "Cepat, terarah, dan beban dibagi."
+      },
+      {
+        "key": "C",
+        "text": "Mengambil alih tugasnya sendiri dengan urutan yang Anda perkirakan",
+        "score": 4,
+        "rationale": "Berani, tetapi rawan keliru."
+      },
+      {
+        "key": "D",
+        "text": "Meminta ketua tim menunjuk siapa pun yang sanggup menjadi pemandu",
+        "score": 3,
+        "rationale": "Menunggu keputusan orang lain."
+      },
+      {
+        "key": "E",
+        "text": "Mengingatkan tim bahwa pemandu acara bukanlah tugas Anda",
+        "score": 1,
+        "rationale": "Melepaskan tanggung jawab bersama."
+      }
+    ],
+    "explanation": "Informasi dari rekan membuat pengganti tidak menebak-nebak, dan pembagian tugas meringankan semua orang dalam waktu yang singkat.",
+    "quickTip": "Dapatkan informasinya, lalu bagi bebannya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-12",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Dalam rapat, semua orang menyetujui rencana ketua tim. Seusai rapat, tiga anggota berkata kepada Anda bahwa rencana itu akan gagal. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menceritakannya kepada anggota lain supaya mereka ikut ragu",
+        "score": 1,
+        "rationale": "Memecah tim."
+      },
+      {
+        "key": "B",
+        "text": "Menyimpannya karena keputusan rapat sudah disetujui semua orang",
+        "score": 2,
+        "rationale": "Membiarkan risiko diketahui sebagian orang saja."
+      },
+      {
+        "key": "C",
+        "text": "Menyampaikan keraguan itu kepada ketua tanpa menyebutkan nama mereka",
+        "score": 4,
+        "rationale": "Informasi sampai, tetapi sulit didalami."
+      },
+      {
+        "key": "D",
+        "text": "Mengajak mereka menyampaikannya bersama Anda kepada ketua",
+        "score": 5,
+        "rationale": "Suara mereka sampai dan tanggung jawabnya dibagi."
+      },
+      {
+        "key": "E",
+        "text": "Menyarankan mereka menyampaikannya sendiri pada rapat berikutnya",
+        "score": 3,
+        "rationale": "Arahnya benar, tetapi mungkin terlambat."
+      }
+    ],
+    "explanation": "Persetujuan dalam rapat belum tentu berarti yakin. Menyampaikan alasan bersama-sama memberi ketua kesempatan memperbaiki rencana sebelum terlambat.",
+    "quickTip": "Bawa keraguan ke orang yang dapat mengubah rencana.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-13",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Kantor Anda dan kantor lain sama-sama mengumpulkan data warga miskin. Hasilnya berbeda 400 keluarga. Masing-masing yakin datanya benar. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membandingkan ukuran dan waktu pendataan, lalu memeriksa contoh keluarga",
+        "score": 5,
+        "rationale": "Menemukan sumber perbedaan dengan bukti."
+      },
+      {
+        "key": "B",
+        "text": "Menggabungkan kedua daftar supaya tidak ada satu keluarga pun terlewat",
+        "score": 3,
+        "rationale": "Peduli, tetapi kesalahan ikut tergabung."
+      },
+      {
+        "key": "C",
+        "text": "Memakai data kantor Anda sendiri karena Anda tahu cara mengumpulkannya",
+        "score": 1,
+        "rationale": "Menutup kemungkinan keliru."
+      },
+      {
+        "key": "D",
+        "text": "Memakai rata-rata kedua angka itu sebagai jalan tengah yang adil",
+        "score": 2,
+        "rationale": "Angka tengah tidak berarti benar."
+      },
+      {
+        "key": "E",
+        "text": "Mengusulkan pendataan ulang seluruh warga oleh kedua kantor bersama-sama",
+        "score": 4,
+        "rationale": "Teliti, tetapi mahal sebelum tahu penyebabnya."
+      }
+    ],
+    "explanation": "Perbedaan sering berasal dari ukuran miskin atau waktu pendataan yang tidak sama. Setelah sumbernya diketahui, barulah dapat ditentukan data mana yang perlu diperbaiki.",
+    "quickTip": "Cari sebab perbedaannya, jangan memilih atau membagi dua.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-14",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Seorang relawan sangat rajin, tetapi sering mengambil keputusan tanpa memberi tahu tim. Hasilnya kadang bagus, kadang mengacaukan rencana. Anda koordinatornya. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkannya karena relawan yang rajin seperti itu sulit dicari",
+        "score": 1,
+        "rationale": "Membiarkan kekacauan berulang."
+      },
+      {
+        "key": "B",
+        "text": "Menyepakati batas keputusan yang boleh ia ambil sendiri",
+        "score": 5,
+        "rationale": "Semangat dijaga dengan batas yang jelas."
+      },
+      {
+        "key": "C",
+        "text": "Memberinya tugas kecil yang tidak akan mengganggu rencana tim",
+        "score": 2,
+        "rationale": "Menyia-nyiakan kemampuannya."
+      },
+      {
+        "key": "D",
+        "text": "Memintanya melapor setiap kali hendak melakukan sesuatu dalam kegiatan",
+        "score": 4,
+        "rationale": "Tertib, tetapi mematikan inisiatif."
+      },
+      {
+        "key": "E",
+        "text": "Memujinya bila hasilnya bagus dan menegurnya bila rencana menjadi kacau",
+        "score": 3,
+        "rationale": "Menilai hasil, bukan caranya."
+      }
+    ],
+    "explanation": "Inisiatifnya berharga, tetapi tim memerlukan kepastian. Batas wewenang yang disepakati menjaga keduanya.",
+    "quickTip": "Atur batasnya, bukan mematikan semangatnya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-15",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Jejaring Kerja",
+    "difficulty": "HOTS",
+    "stem": "Mitra lama Anda selalu tepat waktu, tetapi biayanya naik 30%. Mitra baru lebih murah dan belum pernah bekerja dengan Anda. Kegiatan berikutnya penting. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menjajaki alasan kenaikan itu dan menguji mitra baru pada kegiatan kecil",
+        "score": 5,
+        "rationale": "Mempertimbangkan biaya dan risiko sekaligus."
+      },
+      {
+        "key": "B",
+        "text": "Memakai mitra baru karena penghematan 30% sulit ditolak",
+        "score": 2,
+        "rationale": "Mengabaikan risiko."
+      },
+      {
+        "key": "C",
+        "text": "Meminta mitra lama menurunkan harga dengan ancaman akan diganti",
+        "score": 1,
+        "rationale": "Merusak hubungan."
+      },
+      {
+        "key": "D",
+        "text": "Membagi kegiatan penting itu kepada kedua mitra supaya adil",
+        "score": 3,
+        "rationale": "Tampak seimbang, tetapi menambah kerumitan."
+      },
+      {
+        "key": "E",
+        "text": "Tetap memakai mitra lama karena kegiatan berikutnya terlalu penting",
+        "score": 4,
+        "rationale": "Aman, tetapi kenaikan biaya tidak diperiksa."
+      }
+    ],
+    "explanation": "Mitra baru perlu dibuktikan, dan kenaikan biaya perlu dijelaskan. Menguji pada kegiatan kecil memberi bukti tanpa mempertaruhkan kegiatan penting.",
+    "quickTip": "Uji pada taruhan kecil sebelum taruhan besar.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-16",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Tetangga baru Anda memelihara ayam jantan yang berkokok sejak pukul tiga pagi. Di kampung asalnya hal itu biasa. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memutar musik keras pada malam hari supaya ia ikut terganggu",
+        "score": 1,
+        "rationale": "Membalas gangguan."
+      },
+      {
+        "key": "B",
+        "text": "Membiasakan diri karena setiap orang membawa kebiasaannya",
+        "score": 4,
+        "rationale": "Lapang dada, tetapi masalah dipendam."
+      },
+      {
+        "key": "C",
+        "text": "Berkunjung, berkenalan, lalu membicarakan letak kandangnya",
+        "score": 5,
+        "rationale": "Hubungan dibangun dan masalah diselesaikan."
+      },
+      {
+        "key": "D",
+        "text": "Meminta ketua RT menyampaikan keluhan warga kepadanya",
+        "score": 3,
+        "rationale": "Melalui pihak lain sebelum berbicara langsung."
+      },
+      {
+        "key": "E",
+        "text": "Menulis keluhan di grup warga supaya ia membacanya sendiri",
+        "score": 2,
+        "rationale": "Menyindir di depan umum."
+      }
+    ],
+    "explanation": "Ia mungkin tidak tahu suara itu mengganggu. Perkenalan lebih dahulu membuat permintaan memindahkan kandang terasa sebagai urusan tetangga, bukan serangan.",
+    "quickTip": "Kenali dahulu, bicarakan kemudian.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-17",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Saat rapat, seorang pegawai perempuan tiga kali menyampaikan usulan yang diabaikan. Usulan yang sama lalu dipuji ketika disampaikan rekan laki-laki. Anda peserta rapat. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyarankannya berbicara lebih keras supaya didengar peserta lain",
+        "score": 2,
+        "rationale": "Membebankan masalah kepadanya."
+      },
+      {
+        "key": "B",
+        "text": "Menghampirinya seusai rapat dan mengatakan usulannya sangat bagus",
+        "score": 4,
+        "rationale": "Mendukung, tetapi rapat tidak mengetahuinya."
+      },
+      {
+        "key": "C",
+        "text": "Mengingatkan rapat siapa pengusul awalnya",
+        "score": 5,
+        "rationale": "Mengembalikan pengakuan secara santun."
+      },
+      {
+        "key": "D",
+        "text": "Mencatat dalam notula bahwa usulan itu berasal dari dua orang",
+        "score": 3,
+        "rationale": "Memberi pengakuan yang tidak tepat."
+      },
+      {
+        "key": "E",
+        "text": "Mendiamkannya karena yang penting usulan itu akhirnya diterima",
+        "score": 1,
+        "rationale": "Membiarkan ketidakadilan."
+      }
+    ],
+    "explanation": "Pengakuan yang keliru membuat orang enggan berpendapat. Mengembalikannya saat itu juga, tanpa menyalahkan siapa pun, memperbaiki keadaan di hadapan rapat.",
+    "quickTip": "Kembalikan pengakuan di tempat yang sama.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-18",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "MEDIUM",
+    "stem": "Anda baru bertugas di daerah yang warganya menganggap menolak suguhan sebagai penghinaan. Dokter melarang Anda minum kopi, dan tuan rumah menyuguhkannya. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolaknya dan menjelaskan bahwa kopi tidak baik bagi kesehatan",
+        "score": 1,
+        "rationale": "Menggurui tuan rumah."
+      },
+      {
+        "key": "B",
+        "text": "Menerimanya, lalu membiarkannya sampai Anda berpamitan pulang",
+        "score": 3,
+        "rationale": "Menghindar tanpa penjelasan."
+      },
+      {
+        "key": "C",
+        "text": "Meminta rekan yang ikut berkunjung menghabiskan kopi Anda",
+        "score": 2,
+        "rationale": "Tuan rumah dapat merasa disepelekan."
+      },
+      {
+        "key": "D",
+        "text": "Mencicipinya sedikit supaya tuan rumah tidak merasa tersinggung",
+        "score": 4,
+        "rationale": "Menghargai, tetapi melanggar pantangan."
+      },
+      {
+        "key": "E",
+        "text": "Berterima kasih, menjelaskan pantangan Anda, dan meminta air putih",
+        "score": 5,
+        "rationale": "Jujur dan tetap menghargai tuan rumah."
+      }
+    ],
+    "explanation": "Yang dihargai warga adalah kesediaan menerima keramahan. Alasan yang jujur dan permintaan pengganti memenuhi maksud itu tanpa membahayakan diri.",
+    "quickTip": "Terima keramahannya, jelaskan pantangannya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-19",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Aturan desa melarang warga membakar sampah. Sekelompok warga membakar kemenyan dalam ritual tahunan, dan tetangga melaporkannya sebagai pelanggaran. Anda perangkat desa. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengizinkan ritual itu kali ini dan meminta tetangga bersabar sampai acara selesai",
+        "score": 4,
+        "rationale": "Meredakan, tetapi keluhan tidak dijawab."
+      },
+      {
+        "key": "B",
+        "text": "Meminta ritual dipindahkan ke luar desa supaya tidak ada yang merasa terganggu",
+        "score": 3,
+        "rationale": "Menyisihkan kelompok itu."
+      },
+      {
+        "key": "C",
+        "text": "Melarang ritual itu supaya aturan berlaku sama bagi semua warga",
+        "score": 2,
+        "rationale": "Menerapkan aturan di luar tujuannya."
+      },
+      {
+        "key": "D",
+        "text": "Membedakannya dari membakar sampah dan membahas keluhan asapnya",
+        "score": 5,
+        "rationale": "Memahami tujuan aturan dan mendengar tetangga."
+      },
+      {
+        "key": "E",
+        "text": "Meminta kedua pihak menyelesaikannya sendiri tanpa melibatkan perangkat desa",
+        "score": 1,
+        "rationale": "Melepaskan tanggung jawab."
+      }
+    ],
+    "explanation": "Aturan itu dibuat untuk mencegah pembakaran sampah, bukan ritual. Namun, asapnya tetap dapat mengganggu dan perlu dibicarakan, misalnya soal tempat dan waktunya.",
+    "quickTip": "Tanyakan tujuan aturannya sebelum menerapkannya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-20",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Kantor membuat kelompok kerja menurut asal daerah supaya komunikasi lancar. Hasil kerja memang naik, tetapi antarkelompok mulai jarang bertegur sapa. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membubarkan semua kelompok hari itu juga dan mengacak anggotanya",
+        "score": 2,
+        "rationale": "Tergesa-gesa dan mengganggu pekerjaan."
+      },
+      {
+        "key": "B",
+        "text": "Mempertahankan kelompok itu karena hasil kerjanya terbukti meningkat",
+        "score": 3,
+        "rationale": "Hanya melihat angka."
+      },
+      {
+        "key": "C",
+        "text": "Mengusulkan acara makan bersama setiap bulan bagi seluruh kelompok kerja",
+        "score": 4,
+        "rationale": "Mendekatkan, tetapi pemisahnya tetap ada."
+      },
+      {
+        "key": "D",
+        "text": "Meminta setiap orang lebih ramah tanpa mengubah susunan kelompok",
+        "score": 1,
+        "rationale": "Imbauan tanpa perubahan."
+      },
+      {
+        "key": "E",
+        "text": "Mengusulkan kelompok campuran secara bertahap",
+        "score": 5,
+        "rationale": "Menjaga hasil kerja dan memulihkan pembauran."
+      }
+    ],
+    "explanation": "Pengelompokan itu sendiri yang membuat jarak. Perubahan bertahap dengan pendampingan mengurangi jarak tanpa menjatuhkan hasil kerja.",
+    "quickTip": "Ubah penyebabnya, dengan langkah yang terukur.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-21",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Seorang warga penganut kepercayaan meminta kolom isian pada formulir kegiatan tidak hanya menyediakan enam agama. Formulir sudah dicetak 1.000 lembar. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menjelaskan bahwa formulir tidak dapat diubah karena sudah dicetak",
+        "score": 1,
+        "rationale": "Mengutamakan kertas daripada warga."
+      },
+      {
+        "key": "B",
+        "text": "Menyarankannya memilih agama yang paling dekat dengan kepercayaannya",
+        "score": 2,
+        "rationale": "Meniadakan keyakinannya."
+      },
+      {
+        "key": "C",
+        "text": "Mencatat masukannya untuk dibahas ketika formulir lama sudah habis",
+        "score": 3,
+        "rationale": "Menerima, tetapi menunda."
+      },
+      {
+        "key": "D",
+        "text": "Menambahkan pilihannya sekarang dan pada cetakan berikutnya",
+        "score": 5,
+        "rationale": "Mengakui warga sekarang dan seterusnya."
+      },
+      {
+        "key": "E",
+        "text": "Memintanya menulis sendiri kepercayaannya di bagian kosong formulir",
+        "score": 4,
+        "rationale": "Memberi ruang, tetapi hanya untuk dirinya."
+      }
+    ],
+    "explanation": "Penganut kepercayaan memiliki hak yang sama untuk dicatat. Tambahan sederhana pada formulir yang ada menyelesaikan masalah hari ini, dan cetakan baru mencegahnya berulang.",
+    "quickTip": "Perbaiki sekarang, cegah untuk berikutnya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-22",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Sosial Budaya",
+    "difficulty": "HOTS",
+    "stem": "Warga lama marah karena anak-anak pendatang berenang di mata air yang mereka keramatkan. Orang tua pendatang berkata anak-anak tidak tahu. Anda tokoh pemuda di sana. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta orang tua pendatang menyampaikan permohonan maaf kepada warga lama",
+        "score": 4,
+        "rationale": "Meredakan, tetapi pemahaman belum terbangun."
+      },
+      {
+        "key": "B",
+        "text": "Mencarikan tempat berenang lain supaya anak-anak tidak kembali ke sana",
+        "score": 3,
+        "rationale": "Praktis, tetapi maknanya tidak tersampaikan."
+      },
+      {
+        "key": "C",
+        "text": "Mengajak warga lama bercerita dan memasang tanda bersama",
+        "score": 5,
+        "rationale": "Ketidaktahuan diatasi dan kedua pihak terlibat."
+      },
+      {
+        "key": "D",
+        "text": "Memagari mata air itu supaya hanya warga lama yang dapat memasukinya",
+        "score": 2,
+        "rationale": "Memisahkan warga."
+      },
+      {
+        "key": "E",
+        "text": "Menjelaskan kepada warga lama bahwa mata air adalah milik semua orang",
+        "score": 1,
+        "rationale": "Meremehkan keyakinan mereka."
+      }
+    ],
+    "explanation": "Pelanggaran terjadi karena tidak tahu. Cerita dari warga lama membangun penghormatan, dan tanda yang dibuat bersama mencegah kejadian serupa.",
+    "quickTip": "Atasi ketidaktahuan dengan cerita, bukan pagar.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-23",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "EASY",
+    "stem": "Anda akan meninggalkan meja selama sepuluh menit. Di layar komputer terbuka data warga. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengunci layar komputer sebelum meninggalkan meja",
+        "score": 5,
+        "rationale": "Data terlindungi dengan langkah sederhana."
+      },
+      {
+        "key": "B",
+        "text": "Meminta rekan di meja sebelah mengawasi komputer Anda",
+        "score": 3,
+        "rationale": "Bergantung pada orang lain."
+      },
+      {
+        "key": "C",
+        "text": "Meredupkan layar supaya tulisannya sulit dibaca orang",
+        "score": 2,
+        "rationale": "Tidak benar-benar melindungi."
+      },
+      {
+        "key": "D",
+        "text": "Membiarkannya karena Anda hanya pergi sebentar",
+        "score": 1,
+        "rationale": "Lalai."
+      },
+      {
+        "key": "E",
+        "text": "Menutup berkasnya dan membiarkan komputer tetap menyala",
+        "score": 4,
+        "rationale": "Lebih aman, tetapi berkas masih dapat dibuka."
+      }
+    ],
+    "explanation": "Mengunci layar hanya memerlukan sedetik dan mencegah orang lain membuka data warga.",
+    "quickTip": "Kunci layar setiap kali pergi.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-24",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "MEDIUM",
+    "stem": "Anda diminta membuat presentasi tentang kinerja kantor untuk warga desa. Bahan yang ada berupa 40 halaman tabel. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengubah seluruh tabel menjadi grafik berwarna supaya lebih menarik",
+        "score": 4,
+        "rationale": "Lebih enak dilihat, tetapi tetap terlalu banyak."
+      },
+      {
+        "key": "B",
+        "text": "Menampilkan tabel aslinya supaya warga dapat menilai sendiri",
+        "score": 3,
+        "rationale": "Terbuka, tetapi sulit dipahami."
+      },
+      {
+        "key": "C",
+        "text": "Membacakan tabel itu satu per satu supaya tidak ada yang terlewat",
+        "score": 1,
+        "rationale": "Tidak mempertimbangkan pendengar."
+      },
+      {
+        "key": "D",
+        "text": "Memilih tiga angka penting dan menjelaskannya dengan contoh sehari-hari",
+        "score": 5,
+        "rationale": "Pesan sampai kepada pendengarnya."
+      },
+      {
+        "key": "E",
+        "text": "Membagikan salinan 40 halaman itu dan membuka sesi tanya jawab",
+        "score": 2,
+        "rationale": "Memindahkan beban kepada warga."
+      }
+    ],
+    "explanation": "Pendengar warga desa memerlukan pesan, bukan kumpulan data. Tiga angka dengan contoh lebih mudah dipahami dan diingat.",
+    "quickTip": "Mulai dari pendengarnya, bukan dari datanya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-25",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "MEDIUM",
+    "stem": "Rekan menyarankan data warga dipindahkan lewat akun penyimpanan pribadinya karena server kantor penuh. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunda penyimpanan data baru sampai server kantor kembali kosong",
+        "score": 2,
+        "rationale": "Mengganggu layanan."
+      },
+      {
+        "key": "B",
+        "text": "Menerima sarannya dan meminta kata sandi akunnya untuk berjaga-jaga",
+        "score": 1,
+        "rationale": "Menambah risiko."
+      },
+      {
+        "key": "C",
+        "text": "Memakai akun pribadi Anda sendiri karena lebih dapat dipercaya",
+        "score": 3,
+        "rationale": "Tetap di luar pengawasan kantor."
+      },
+      {
+        "key": "D",
+        "text": "Memindahkan hanya berkas lama yang jarang dibuka ke akunnya",
+        "score": 4,
+        "rationale": "Mengurangi jumlah, tetapi data tetap keluar."
+      },
+      {
+        "key": "E",
+        "text": "Meminta tambahan ruang kepada bagian TI dan menata berkas yang ada",
+        "score": 5,
+        "rationale": "Menyelesaikan masalah di jalur resmi."
+      }
+    ],
+    "explanation": "Data warga harus berada di tempat yang diawasi kantor. Penataan berkas dan tambahan ruang menjawab masalahnya tanpa membuka risiko baru.",
+    "quickTip": "Data kantor tetap di sistem kantor.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-26",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "MEDIUM",
+    "stem": "Aplikasi presensi baru sering gagal mengenali wajah pegawai berkulit gelap. Mereka diminta mencoba berkali-kali setiap pagi. Anda anggota tim TI. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunggu pembaruan aplikasi yang biasanya terbit setiap enam bulan",
+        "score": 2,
+        "rationale": "Membiarkan perlakuan tidak setara."
+      },
+      {
+        "key": "B",
+        "text": "Menjelaskan bahwa setiap teknologi baru pasti memiliki kekurangan",
+        "score": 1,
+        "rationale": "Menganggap wajar."
+      },
+      {
+        "key": "C",
+        "text": "Menyediakan cara presensi lain dan melaporkan kelemahannya",
+        "score": 5,
+        "rationale": "Hak pegawai terjaga dan penyebabnya ditangani."
+      },
+      {
+        "key": "D",
+        "text": "Mengizinkan mereka datang lebih awal supaya memiliki waktu mencoba",
+        "score": 3,
+        "rationale": "Membebankan masalah kepada pegawai."
+      },
+      {
+        "key": "E",
+        "text": "Menambah lampu di dekat mesin supaya wajah pegawai lebih mudah dikenali",
+        "score": 4,
+        "rationale": "Membantu, tetapi belum tentu menyelesaikan."
+      }
+    ],
+    "explanation": "Alat yang gagal pada kelompok tertentu menimbulkan perlakuan tidak setara. Cara lain harus tersedia segera sambil pembuatnya memperbaiki.",
+    "quickTip": "Lindungi orangnya dahulu, perbaiki alatnya kemudian.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-27",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Sistem otomatis menolak permohonan bantuan seorang janda karena tercatat memiliki mobil. Ia berkata mobil itu sudah dijual lima tahun lalu. Anda petugas loket. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengubah datanya langsung supaya permohonannya diterima hari itu",
+        "score": 2,
+        "rationale": "Niat baik tanpa pemeriksaan."
+      },
+      {
+        "key": "B",
+        "text": "Menjelaskan bahwa keputusan sistem sudah berdasarkan data yang ada",
+        "score": 1,
+        "rationale": "Berlindung di balik mesin."
+      },
+      {
+        "key": "C",
+        "text": "Menyarankannya memperbarui data kendaraan, lalu mendaftar lagi tahun depan",
+        "score": 4,
+        "rationale": "Arahnya benar, tetapi haknya tertunda lama."
+      },
+      {
+        "key": "D",
+        "text": "Mencatat keluhannya dan menyampaikannya kepada pengelola sistem",
+        "score": 3,
+        "rationale": "Membantu, tetapi tanpa kepastian baginya."
+      },
+      {
+        "key": "E",
+        "text": "Memeriksa bukti penjualannya dan mengajukan peninjauan oleh petugas",
+        "score": 5,
+        "rationale": "Keputusan mesin diuji dengan bukti."
+      }
+    ],
+    "explanation": "Sistem hanya sebaik datanya. Peninjauan oleh manusia dengan bukti yang jelas memperbaiki kekeliruan tanpa melangkahi aturan.",
+    "quickTip": "Mesin boleh menyaring, manusia harus dapat meninjau.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-28",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Kantor ingin memakai kecerdasan buatan untuk membuat foto kegiatan karena dokumentasi aslinya buram. Gambar itu akan dimuat di laporan resmi. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta pegawai mengulang adegan kegiatan supaya dapat difoto kembali",
+        "score": 3,
+        "rationale": "Menciptakan bukti yang tidak asli."
+      },
+      {
+        "key": "B",
+        "text": "Memakai gambar buatan itu hanya untuk halaman sampul tanpa keterangan",
+        "score": 2,
+        "rationale": "Dapat menyesatkan pembaca."
+      },
+      {
+        "key": "C",
+        "text": "Memakai foto asli yang buram atau menulis keterangan tanpa gambar",
+        "score": 5,
+        "rationale": "Laporan tetap menggambarkan kenyataan."
+      },
+      {
+        "key": "D",
+        "text": "Memakai gambar buatan itu karena kegiatannya memang benar terjadi",
+        "score": 1,
+        "rationale": "Bukti palsu untuk kejadian nyata."
+      },
+      {
+        "key": "E",
+        "text": "Memakai gambar buatan itu dengan keterangan bahwa gambar tersebut ilustrasi",
+        "score": 4,
+        "rationale": "Jujur, tetapi kurang tepat sebagai bukti kegiatan."
+      }
+    ],
+    "explanation": "Foto dalam laporan resmi berfungsi sebagai bukti. Gambar buatan tidak membuktikan apa pun, walaupun kegiatannya memang terjadi.",
+    "quickTip": "Tanyakan fungsi gambarnya: hiasan atau bukti?",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-29",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Aplikasi kantor selalu lancar di ruang rapat, tetapi warga di pinggiran mengeluh tidak dapat membukanya. Tim yakin tidak ada yang rusak. Anda mengusulkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta warga mengirim tangkapan layar ketika aplikasi tidak terbuka",
+        "score": 4,
+        "rationale": "Memberi petunjuk, tetapi terbatas."
+      },
+      {
+        "key": "B",
+        "text": "Mencobanya di pinggiran dengan ponsel dan jaringan yang dipakai warga",
+        "score": 5,
+        "rationale": "Menguji pada keadaan pengguna yang sebenarnya."
+      },
+      {
+        "key": "C",
+        "text": "Membuat panduan pemakaian aplikasi yang lebih lengkap bagi warga",
+        "score": 2,
+        "rationale": "Menganggap warga yang keliru."
+      },
+      {
+        "key": "D",
+        "text": "Memasang jaringan internet gratis di semua kantor desa pinggiran",
+        "score": 3,
+        "rationale": "Membantu, tetapi mahal sebelum tahu penyebabnya."
+      },
+      {
+        "key": "E",
+        "text": "Menutup keluhan itu karena aplikasi terbukti lancar saat diuji",
+        "score": 1,
+        "rationale": "Menguji di tempat yang salah."
+      }
+    ],
+    "explanation": "Ruang rapat memiliki jaringan dan perangkat yang bagus. Masalah baru terlihat bila pengujian dilakukan pada keadaan yang dialami warga.",
+    "quickTip": "Uji di tempat penggunanya berada.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-30",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Teknologi Informasi & Komunikasi",
+    "difficulty": "HOTS",
+    "stem": "Anda menemukan akun palsu yang memakai nama kantor dan meminta uang kepada warga. Akun itu sudah memiliki 2.000 pengikut. Langkah pertama Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengumpulkan data korban lebih dahulu supaya laporannya lengkap",
+        "score": 3,
+        "rationale": "Berguna, tetapi korban dapat bertambah."
+      },
+      {
+        "key": "B",
+        "text": "Mengganti nama akun resmi kantor supaya berbeda dari akun palsu",
+        "score": 1,
+        "rationale": "Membingungkan warga."
+      },
+      {
+        "key": "C",
+        "text": "Melaporkan akun itu kepada pengelola media sosial dan menunggu hasilnya",
+        "score": 4,
+        "rationale": "Tepat, tetapi warga belum diperingatkan."
+      },
+      {
+        "key": "D",
+        "text": "Mengirim pesan kepada pengelola akun itu supaya segera menghapusnya",
+        "score": 2,
+        "rationale": "Memberi waktu untuk menghilangkan jejak."
+      },
+      {
+        "key": "E",
+        "text": "Menerbitkan peringatan di saluran resmi sambil melaporkan akun itu",
+        "score": 5,
+        "rationale": "Warga segera terlindungi dan akunnya ditindak."
+      }
+    ],
+    "explanation": "Selama akun itu aktif, korban dapat bertambah. Peringatan resmi menghentikan kerugian, sedangkan laporan menangani pelakunya. Keduanya berjalan bersamaan.",
+    "quickTip": "Hentikan korban baru dahulu.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-31",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "EASY",
+    "stem": "Anda meminjam buku pedoman milik rekan dan tanpa sengaja menumpahkan teh di beberapa halamannya. Rekan itu belum tahu. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberitahunya, meminta maaf, dan menawarkan penggantinya",
+        "score": 5,
+        "rationale": "Jujur dan bertanggung jawab."
+      },
+      {
+        "key": "B",
+        "text": "Mengeringkannya sebaik mungkin, lalu meminta maaf ketika mengembalikannya",
+        "score": 3,
+        "rationale": "Mengakui, tetapi terlambat."
+      },
+      {
+        "key": "C",
+        "text": "Menggantinya dengan buku baru tanpa menceritakan kejadiannya",
+        "score": 4,
+        "rationale": "Bertanggung jawab, tetapi tidak terbuka."
+      },
+      {
+        "key": "D",
+        "text": "Mengembalikannya dan menjelaskan hanya bila ia bertanya",
+        "score": 2,
+        "rationale": "Menunggu ketahuan."
+      },
+      {
+        "key": "E",
+        "text": "Mengembalikannya ke mejanya ketika ia sedang keluar",
+        "score": 1,
+        "rationale": "Menyembunyikan kesalahan."
+      }
+    ],
+    "explanation": "Kejujuran dalam hal kecil membangun kepercayaan. Mengaku lebih dahulu dan menawarkan pengganti menyelesaikan masalah dengan baik.",
+    "quickTip": "Beri tahu sebelum ditanya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-32",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Anda mendapat pujian dari pimpinan atas data yang sebenarnya dikumpulkan pegawai magang. Pegawai magang itu tidak hadir dalam rapat. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyampaikan pujian itu kepadanya setelah rapat berakhir",
+        "score": 4,
+        "rationale": "Baik, tetapi pimpinan tetap keliru."
+      },
+      {
+        "key": "B",
+        "text": "Menyebutkan namanya saat itu juga dan menjelaskan perannya",
+        "score": 5,
+        "rationale": "Jujur dan menghargai orang lain."
+      },
+      {
+        "key": "C",
+        "text": "Mengatakan bahwa hasil itu merupakan kerja keras seluruh tim",
+        "score": 3,
+        "rationale": "Rendah hati, tetapi kurang tepat."
+      },
+      {
+        "key": "D",
+        "text": "Menerima pujian itu karena Anda pembimbing pegawai magang tersebut",
+        "score": 2,
+        "rationale": "Mengambil pengakuan orang lain."
+      },
+      {
+        "key": "E",
+        "text": "Mengalihkan pembicaraan supaya pimpinan tidak bertanya lebih jauh",
+        "score": 1,
+        "rationale": "Menyembunyikan kenyataan."
+      }
+    ],
+    "explanation": "Pengakuan paling berarti ketika disampaikan di hadapan orang yang keliru menilainya. Ketidakhadiran pegawai magang justru membuat kejujuran Anda lebih penting.",
+    "quickTip": "Luruskan di tempat pujian itu diberikan.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-33",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Anda ditugasi menulis pidato pimpinan. Isinya memuat janji yang menurut data tidak dapat dipenuhi tahun ini. Pimpinan sendiri yang memintanya. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunjukkan datanya dan menawarkan janji yang realistis",
+        "score": 5,
+        "rationale": "Melindungi pimpinan dan warga dengan solusi."
+      },
+      {
+        "key": "B",
+        "text": "Menuliskannya dan memberi catatan bahwa datanya belum mendukung",
+        "score": 4,
+        "rationale": "Mengingatkan, tetapi tanpa pilihan lain."
+      },
+      {
+        "key": "C",
+        "text": "Menghapus janji itu tanpa memberi tahu pimpinan sebelumnya",
+        "score": 1,
+        "rationale": "Melangkahi pimpinan."
+      },
+      {
+        "key": "D",
+        "text": "Menuliskannya karena isi pidato adalah tanggung jawab pimpinan",
+        "score": 2,
+        "rationale": "Melepaskan tanggung jawab."
+      },
+      {
+        "key": "E",
+        "text": "Menuliskannya dengan kalimat yang samar supaya sulit ditagih",
+        "score": 3,
+        "rationale": "Mengaburkan kenyataan."
+      }
+    ],
+    "explanation": "Tugas penyusun pidato termasuk menjaga kebenarannya. Data dan usulan pengganti membuat pimpinan dapat memutuskan dengan baik.",
+    "quickTip": "Sampaikan datanya bersama jalan keluarnya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-34",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Anda sudah tiga hari sakit ringan, tetapi tetap masuk karena ada tenggat. Hari ini Anda membuat dua kekeliruan dan rekan di sebelah mulai batuk. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pulang tanpa memberi keterangan karena badan Anda sudah lemas",
+        "score": 1,
+        "rationale": "Meninggalkan pekerjaan begitu saja."
+      },
+      {
+        "key": "B",
+        "text": "Tetap bekerja sampai tenggat karena pekerjaan itu tanggung jawab Anda",
+        "score": 2,
+        "rationale": "Mengabaikan akibat bagi orang lain."
+      },
+      {
+        "key": "C",
+        "text": "Menyerahkan pekerjaan dengan catatan yang jelas, lalu beristirahat",
+        "score": 5,
+        "rationale": "Menjaga mutu kerja dan kesehatan bersama."
+      },
+      {
+        "key": "D",
+        "text": "Meminta izin bekerja dari rumah sampai pekerjaan itu selesai",
+        "score": 4,
+        "rationale": "Rekan terlindungi, tetapi pemulihan tertunda."
+      },
+      {
+        "key": "E",
+        "text": "Memakai masker dan memeriksa ulang setiap pekerjaan Anda",
+        "score": 3,
+        "rationale": "Berhati-hati, tetapi tetap memaksakan diri."
+      }
+    ],
+    "explanation": "Kekeliruan dan rekan yang ikut sakit menunjukkan bahwa memaksakan diri sudah merugikan. Penyerahan yang rapi menjaga pekerjaan tetap berjalan.",
+    "quickTip": "Bertanggung jawab juga berarti tahu kapan menyerahkan.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-35",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Anda diminta mempercepat laporan dari sepuluh hari menjadi empat hari. Dengan waktu itu, pemeriksaan lapangan tidak dapat dilakukan. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memakai hasil pemeriksaan lapangan tahun lalu tanpa memberi keterangan",
+        "score": 2,
+        "rationale": "Menyesatkan pembaca laporan."
+      },
+      {
+        "key": "B",
+        "text": "Menyerahkan laporan sementara yang menandai bagian yang belum diperiksa",
+        "score": 5,
+        "rationale": "Memenuhi kebutuhan waktu tanpa menutupi batasnya."
+      },
+      {
+        "key": "C",
+        "text": "Menyerahkan laporan lengkap dan mengisi bagian lapangan dengan perkiraan",
+        "score": 1,
+        "rationale": "Mengarang data."
+      },
+      {
+        "key": "D",
+        "text": "Meminta tambahan tenaga supaya pemeriksaan lapangan tetap dapat dilakukan",
+        "score": 4,
+        "rationale": "Layak dicoba, tetapi belum tentu terpenuhi."
+      },
+      {
+        "key": "E",
+        "text": "Menyampaikan bahwa laporan hanya dapat selesai dalam waktu sepuluh hari",
+        "score": 3,
+        "rationale": "Menjaga mutu, tetapi kebutuhan pimpinan terabaikan."
+      }
+    ],
+    "explanation": "Pimpinan memerlukan bahan sekarang, dan pembaca berhak tahu bagian yang belum pasti. Laporan sementara yang jujur memenuhi keduanya.",
+    "quickTip": "Cepat boleh, asal batasnya ditulis.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-36",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Setiap selesai rapat, Anda pulang membawa lima tugas baru karena Anda selalu berkata sanggup. Kini tiga tugas terlambat. Atasan menawarkan tugas keenam yang menarik. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menerimanya dan diam-diam meminta rekan mengerjakan tugas lama",
+        "score": 2,
+        "rationale": "Memindahkan beban tanpa sepengetahuan atasan."
+      },
+      {
+        "key": "B",
+        "text": "Menolaknya tanpa menjelaskan bahwa tiga tugas lain sudah terlambat",
+        "score": 3,
+        "rationale": "Mengurangi beban, tetapi masalahnya disembunyikan."
+      },
+      {
+        "key": "C",
+        "text": "Menerimanya dengan syarat tenggatnya lebih panjang daripada biasanya",
+        "score": 4,
+        "rationale": "Memberi ruang, tetapi beban tetap bertambah."
+      },
+      {
+        "key": "D",
+        "text": "Menunjukkan daftar tugas dan meminta urutan prioritas",
+        "score": 5,
+        "rationale": "Terbuka tentang kemampuan dan membantu keputusan."
+      },
+      {
+        "key": "E",
+        "text": "Menerimanya karena tugas yang menarik akan menambah semangat",
+        "score": 1,
+        "rationale": "Mengulangi kesalahan yang sama."
+      }
+    ],
+    "explanation": "Atasan tidak dapat mengatur beban yang tidak diketahuinya. Daftar yang terbuka memungkinkan keputusan bersama tentang yang didahulukan.",
+    "quickTip": "Buka bebannya sebelum menjawab sanggup.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-37",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Tim Anda diminta memilih satu dari dua cara kerja. Cara pertama memudahkan tim, cara kedua memudahkan warga tetapi menambah kerja tim satu jam sehari. Anda ketuanya. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memilih cara kedua dan meminta tim menerima tambahan kerja itu",
+        "score": 4,
+        "rationale": "Mengutamakan warga, tetapi mengabaikan beban tim."
+      },
+      {
+        "key": "B",
+        "text": "Meminta tim memutuskan lewat pemungutan suara tanpa pendapat Anda",
+        "score": 2,
+        "rationale": "Melepaskan kepemimpinan."
+      },
+      {
+        "key": "C",
+        "text": "Memilih cara kedua dan mencari pekerjaan lain yang dapat dipangkas",
+        "score": 5,
+        "rationale": "Mengutamakan warga dan menjaga beban tim."
+      },
+      {
+        "key": "D",
+        "text": "Memakai kedua cara secara bergantian setiap minggu supaya adil",
+        "score": 3,
+        "rationale": "Membingungkan warga dan tim."
+      },
+      {
+        "key": "E",
+        "text": "Memilih cara pertama karena tim yang nyaman akan bekerja lebih baik",
+        "score": 1,
+        "rationale": "Mendahulukan kenyamanan sendiri."
+      }
+    ],
+    "explanation": "Kepentingan warga menjadi alasan utama, tetapi tambahan beban harus dikelola agar pelayanan itu bertahan. Pimpinan yang baik mengurus keduanya.",
+    "quickTip": "Dahulukan warga, lalu urus akibatnya bagi tim.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-38",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Profesionalisme",
+    "difficulty": "HOTS",
+    "stem": "Rekan yang akan naik pangkat meminta Anda menulis surat rekomendasi. Kerjanya baik, tetapi ia sering merendahkan bawahan. Formulir menanyakan kemampuannya memimpin. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menuliskan sikap buruknya tanpa menyebutkan hasil kerjanya yang baik",
+        "score": 1,
+        "rationale": "Tidak adil."
+      },
+      {
+        "key": "B",
+        "text": "Menuliskan keduanya dengan contoh nyata dan memberitahunya lebih dahulu",
+        "score": 5,
+        "rationale": "Jujur, seimbang, dan terbuka kepadanya."
+      },
+      {
+        "key": "C",
+        "text": "Menuliskan kelebihannya dan mengosongkan bagian kemampuan memimpin",
+        "score": 4,
+        "rationale": "Tidak berbohong, tetapi menyembunyikan hal penting."
+      },
+      {
+        "key": "D",
+        "text": "Menuliskan bahwa ia pemimpin yang baik supaya hubungan tetap terjaga",
+        "score": 2,
+        "rationale": "Menyesatkan penilai."
+      },
+      {
+        "key": "E",
+        "text": "Menolak menulis surat itu dengan alasan pekerjaan Anda sedang banyak",
+        "score": 3,
+        "rationale": "Menghindar dengan alasan yang tidak benar."
+      }
+    ],
+    "explanation": "Penilai memerlukan gambaran yang utuh. Contoh nyata membuat penilaian adil, dan memberitahunya lebih dahulu memberinya kesempatan memperbaiki diri.",
+    "quickTip": "Utuh, berbukti, dan tidak di belakang orangnya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-39",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang rekan menyebarkan tulisan bahwa ikut pemilu adalah dosa. Ia mengirimkannya ke grup kantor sebulan sebelum pemungutan suara. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Keluar dari grup itu supaya Anda tidak ikut membaca tulisan serupa",
+        "score": 3,
+        "rationale": "Menjaga diri sendiri saja."
+      },
+      {
+        "key": "B",
+        "text": "Menunggu pengelola grup menghapusnya karena itu tugas pengelola",
+        "score": 2,
+        "rationale": "Pasif."
+      },
+      {
+        "key": "C",
+        "text": "Mengirim tulisan lain ke grup yang menjelaskan pentingnya ikut pemilu",
+        "score": 4,
+        "rationale": "Memberi imbangan, tetapi perdebatan dapat melebar."
+      },
+      {
+        "key": "D",
+        "text": "Mengajaknya berbicara dan meminta tulisan itu ditarik dari grup kantor",
+        "score": 5,
+        "rationale": "Menegur langsung dan menghentikan penyebaran."
+      },
+      {
+        "key": "E",
+        "text": "Membiarkannya karena keyakinan adalah urusan pribadi setiap orang",
+        "score": 1,
+        "rationale": "Mengabaikan ajakan menolak demokrasi."
+      }
+    ],
+    "explanation": "Keyakinan pribadi dihormati, tetapi mengajak orang lain menolak pemilu lewat saluran kantor adalah hal lain. Pembicaraan langsung menjadi langkah pertama yang tepat.",
+    "quickTip": "Bedakan keyakinan dengan ajakan di ruang kantor.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-40",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Perusahaan bus wisata menolak rombongan dari satu daerah karena \"orang sana suka rusuh\". Anda pegawai dinas pariwisata yang menerima laporannya. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menerima alasan itu karena perusahaan berhak memilih penumpangnya",
+        "score": 1,
+        "rationale": "Membenarkan diskriminasi."
+      },
+      {
+        "key": "B",
+        "text": "Memanggil perusahaan itu dan menghentikan diskriminasinya",
+        "score": 5,
+        "rationale": "Menindak perlakuan yang tidak adil."
+      },
+      {
+        "key": "C",
+        "text": "Mencatat laporan itu sebagai bahan evaluasi perusahaan pada akhir tahun",
+        "score": 3,
+        "rationale": "Ditindaklanjuti terlalu lama."
+      },
+      {
+        "key": "D",
+        "text": "Meminta rombongan itu membuat surat jaminan bahwa mereka akan tertib",
+        "score": 2,
+        "rationale": "Membebani korban prasangka."
+      },
+      {
+        "key": "E",
+        "text": "Mencarikan perusahaan bus lain yang bersedia melayani rombongan tersebut",
+        "score": 4,
+        "rationale": "Rombongan terbantu, tetapi diskriminasi dibiarkan."
+      }
+    ],
+    "explanation": "Penolakan karena asal daerah menghukum orang atas sesuatu yang tidak mereka lakukan. Dinas perlu menghentikan praktik itu, bukan hanya memindahkan korbannya.",
+    "quickTip": "Selesaikan perlakuannya, bukan hanya perjalanannya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-41",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "MEDIUM",
+    "stem": "Sepupu Anda ingin menyumbang ke luar negeri lewat rekening pribadi seseorang yang ia kenal di media sosial. Orang itu sering memuji kelompok bersenjata. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melarangnya menyumbang ke mana pun supaya tidak tertipu lagi",
+        "score": 2,
+        "rationale": "Mematikan niat baik."
+      },
+      {
+        "key": "B",
+        "text": "Menyarankannya mengirim jumlah kecil dahulu untuk melihat hasilnya",
+        "score": 3,
+        "rationale": "Tetap berisiko mendanai kekerasan."
+      },
+      {
+        "key": "C",
+        "text": "Memintanya menunda sumbangan itu sampai identitas orangnya jelas",
+        "score": 4,
+        "rationale": "Hati-hati, tetapi belum memberi pilihan."
+      },
+      {
+        "key": "D",
+        "text": "Membiarkannya karena sumbangan adalah urusan dirinya dengan Tuhan",
+        "score": 1,
+        "rationale": "Mengabaikan bahaya."
+      },
+      {
+        "key": "E",
+        "text": "Menjelaskan risikonya dan menunjukkan lembaga resmi yang dapat diperiksa",
+        "score": 5,
+        "rationale": "Niat baiknya disalurkan dengan aman."
+      }
+    ],
+    "explanation": "Sumbangan yang tidak jelas dapat mendanai kekerasan. Lembaga resmi yang dapat diperiksa menjaga niat baik sepupu Anda sampai kepada yang membutuhkan.",
+    "quickTip": "Jaga niatnya, ganti salurannya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-42",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Dalam pelatihan pegawai baru, seorang peserta berkata, \"Saya setia kepada negara, tetapi hanya mau dipimpin orang yang seagama.\" Peserta lain mengangguk. Anda pelatihnya. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melaporkannya kepada panitia supaya ia dikeluarkan dari pelatihan",
+        "score": 2,
+        "rationale": "Menghukum sebelum membina."
+      },
+      {
+        "key": "B",
+        "text": "Mengajaknya berbicara empat mata setelah seluruh pelatihan selesai",
+        "score": 3,
+        "rationale": "Menjaga perasaannya, tetapi peserta lain terabaikan."
+      },
+      {
+        "key": "C",
+        "text": "Menjelaskan singkat bahwa pandangan itu tidak sesuai, lalu melanjutkan materi",
+        "score": 4,
+        "rationale": "Meluruskan, tetapi peserta lain belum memahami."
+      },
+      {
+        "key": "D",
+        "text": "Melanjutkan materi supaya suasana pelatihan tidak menjadi tegang",
+        "score": 1,
+        "rationale": "Membiarkan pandangan itu dianggap benar."
+      },
+      {
+        "key": "E",
+        "text": "Membuka diskusi tentang arti setia pada konstitusi dalam pekerjaan sehari-hari",
+        "score": 5,
+        "rationale": "Meluruskan pemahaman tanpa mempermalukan."
+      }
+    ],
+    "explanation": "Pandangan itu bertentangan dengan kesetaraan warga negara, dan beberapa peserta menyetujuinya. Pelatihan adalah tempat yang tepat untuk membahasnya secara terbuka.",
+    "quickTip": "Bila banyak yang mengangguk, bahas bersama.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-43",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Kedai kopi milik keluarga mantan pelaku teror sepi karena ajakan pemboikotan. Istri dan anaknya tidak pernah terlibat. Anda lurah di sana. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkannya karena warga bebas memilih tempat minum kopi",
+        "score": 1,
+        "rationale": "Membiarkan pengucilan."
+      },
+      {
+        "key": "B",
+        "text": "Mengajak warga tidak menghukum keluarganya dan melibatkan kedai itu",
+        "score": 5,
+        "rationale": "Menghentikan stigma dengan tindakan nyata."
+      },
+      {
+        "key": "C",
+        "text": "Memberi keluarga itu bantuan sembako sampai kedainya kembali ramai",
+        "score": 3,
+        "rationale": "Meringankan, tetapi stigma tetap ada."
+      },
+      {
+        "key": "D",
+        "text": "Membeli kopi di kedai itu setiap pagi supaya warga lain mengikuti contoh Anda",
+        "score": 4,
+        "rationale": "Memberi teladan, tetapi ajakan boikot tidak dibahas."
+      },
+      {
+        "key": "E",
+        "text": "Menyarankan keluarga itu membuka kedai di kelurahan yang belum mengenalnya",
+        "score": 2,
+        "rationale": "Mengusir secara halus."
+      }
+    ],
+    "explanation": "Keluarga tidak memikul kesalahan pelaku. Pengucilan dapat melahirkan dendam baru, sedangkan pelibatan dalam kegiatan warga memulihkan hubungan.",
+    "quickTip": "Kesalahan tidak diwariskan kepada keluarga.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-44",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Sebuah gim yang populer di kalangan pelajar memuat ruang obrolan tempat orang dewasa mengajak anak berlatih \"perang sungguhan\". Anda kepala sekolah. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengumumkan nama gim itu kepada orang tua supaya mereka lebih waspada di rumah",
+        "score": 4,
+        "rationale": "Memberi tahu, tetapi tanpa cara menghadapinya."
+      },
+      {
+        "key": "B",
+        "text": "Memeriksa ponsel semua murid setiap pagi tanpa memberi tahu orang tuanya",
+        "score": 2,
+        "rationale": "Melanggar privasi dan kepercayaan."
+      },
+      {
+        "key": "C",
+        "text": "Melarang murid membawa ponsel ke sekolah selama satu semester",
+        "score": 3,
+        "rationale": "Memindahkan kejadiannya ke rumah."
+      },
+      {
+        "key": "D",
+        "text": "Melaporkan ruang obrolan itu dan melatih orang tua serta murid",
+        "score": 5,
+        "rationale": "Menindak sumbernya dan membangun ketahanan."
+      },
+      {
+        "key": "E",
+        "text": "Menganggapnya permainan biasa karena belum ada murid yang mengikutinya",
+        "score": 1,
+        "rationale": "Menunggu korban."
+      }
+    ],
+    "explanation": "Perekrut memanfaatkan ruang yang akrab bagi anak. Laporan menutup salurannya, dan kemampuan mengenali ajakan melindungi murid di gim lain.",
+    "quickTip": "Tutup sumbernya, kuatkan anaknya.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tkp-45",
+    "examType": "SKD",
+    "category": "TKP",
+    "subTopic": "Anti-Radikalisme",
+    "difficulty": "HOTS",
+    "stem": "Sebuah organisasi menolong warga saat banjir dan sangat disukai. Setelah surut, organisasi itu meminta warga menandatangani dukungan untuk mengganti dasar negara. Anda kepala desa. Anda...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengusir organisasi itu dan meminta warga mengembalikan semua bantuan yang diterima",
+        "score": 2,
+        "rationale": "Merugikan warga dan memancing kemarahan."
+      },
+      {
+        "key": "B",
+        "text": "Meminta organisasi itu menunda pengumpulan tanda tangan sampai warga selesai membersihkan rumah",
+        "score": 3,
+        "rationale": "Hanya menunda masalah."
+      },
+      {
+        "key": "C",
+        "text": "Membiarkan warga menandatanganinya sebagai balas budi atas bantuan",
+        "score": 1,
+        "rationale": "Menukar dasar negara dengan bantuan."
+      },
+      {
+        "key": "D",
+        "text": "Berterima kasih, menolak permintaan itu, dan menjelaskannya",
+        "score": 5,
+        "rationale": "Menghargai kebaikan tanpa mengorbankan dasar negara."
+      },
+      {
+        "key": "E",
+        "text": "Menyarankan warga membaca isi surat dukungan itu sebelum memutuskan untuk menandatanganinya",
+        "score": 4,
+        "rationale": "Mendorong kehati-hatian, tetapi tidak tegas."
+      }
+    ],
+    "explanation": "Bantuan kemanusiaan tidak menciptakan utang politik. Penjelasan kepada warga membantu mereka berterima kasih tanpa merasa wajib mendukung.",
+    "quickTip": "Pisahkan rasa terima kasih dari dukungan.",
+    "reference": "Kisi-kisi TKP SKD",
+    "status": "PUBLISHED"
+  }
+]

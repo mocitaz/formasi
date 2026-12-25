@@ -1,0 +1,4602 @@
+[
+  {
+    "id": "q-skb-arh-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Lembaga negara yang membina kearsipan secara nasional adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "LAN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "BSSN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "BPS",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ANRI",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "BPK",
+        "score": 0
+      }
+    ],
+    "explanation": "Arsip Nasional Republik Indonesia (ANRI) menyelenggarakan pembinaan kearsipan nasional.",
+    "quickTip": "Arsip Nasional: ANRI.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Dasar Kearsipan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Prinsip asal usul (provenance) mengharuskan arsip...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "disusun menurut ukuran kertas yang terbesar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dipisahkan menurut usia petugas pengelolanya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dijaga menurut penciptanya dan tidak dicampur",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "ditata menurut abjad judul dari semua instansi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "disimpan menurut warna sampul setiap berkas",
+        "score": 0
+      }
+    ],
+    "explanation": "Arsip dari satu pencipta tetap terkelola sebagai satu kesatuan sehingga konteksnya tidak hilang.",
+    "quickTip": "Provenance berarti asal.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Dasar Kearsipan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Prinsip aturan asli (original order) berarti arsip...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ditata sesuai susunan ketika dipakai penciptanya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "diurutkan ulang oleh setiap pengguna yang datang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dicetak pada kertas yang sama dengan masa lalu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ditulis ulang supaya bentuknya sama dengan aslinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "disusun dari dokumen yang paling mahal nilainya",
+        "score": 0
+      }
+    ],
+    "explanation": "Susunan asli memperlihatkan bagaimana kegiatan berlangsung dan hubungan antar dokumennya.",
+    "quickTip": "Original order: susunan semula.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Dasar Kearsipan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Arsip dua dinas yang sudah digabung ditemukan bercampur dalam satu gudang. Petugas ingin menyusun semuanya menurut tahun. Saran arsiparis yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mencampurnya terus karena kedua dinas kini menjadi satu kantor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyusunnya menurut tahun supaya semua orang mudah mencari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyimpan arsip dinas yang lebih besar dan memusnahkan sisanya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyusunnya menurut tebal berkas supaya raknya tampak rapi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memisahkannya menurut dinas pencipta sebelum menata isinya",
+        "score": 5
+      }
+    ],
+    "explanation": "Penyusunan menurut tahun menghapus hubungan arsip dengan penciptanya. Pisahkan dahulu menurut asalnya, lalu ikuti susunan aslinya.",
+    "quickTip": "Asal dahulu, urutan kemudian.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Dasar Kearsipan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Sebuah notula tidak memiliki tanggal, nama rapat, dan tanda tangan. Isinya mendukung klaim suatu pihak. Masalah utama notula itu sebagai bukti adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ukurannya terlalu kecil sehingga tidak dapat disimpan di dalam boks",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bahasanya terlalu sederhana sehingga tidak dapat dibaca oleh hakim",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "autentisitasnya sulit dibuktikan karena konteksnya tidak lengkap",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "isinya pasti palsu karena tidak dicetak pada kertas berkop resmi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "warnanya sudah pudar sehingga nilainya sama dengan arsip statis",
+        "score": 0
+      }
+    ],
+    "explanation": "Arsip yang autentik memiliki struktur, isi, dan konteks. Tanpa keterangan pembuat, waktu, dan kegiatannya, keandalannya lemah.",
+    "quickTip": "Periksa isi, struktur, dan konteks.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Dasar Kearsipan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Arsip yang masih sering digunakan dalam kegiatan kantor disebut arsip...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "inaktif",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "statis",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "vital",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "aktif",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "musnah",
+        "score": 0
+      }
+    ],
+    "explanation": "Arsip aktif frekuensi gunanya tinggi. Arsip inaktif frekuensi gunanya sudah menurun.",
+    "quickTip": "Sering dipakai: aktif.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Daur Hidup Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Arsip yang memiliki nilai guna kesejarahan dan sudah habis retensinya menjadi arsip...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "statis",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "dinamis",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "aktif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "korespondensi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "inaktif",
+        "score": 0
+      }
+    ],
+    "explanation": "Arsip statis berketerangan dipermanenkan dan diserahkan kepada lembaga kearsipan.",
+    "quickTip": "Permanen dan bersejarah: statis.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Daur Hidup Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Urutan daur hidup arsip dinamis yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penggunaan, penyusutan, penciptaan, pemeliharaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pemeliharaan, penggunaan, penyusutan, penciptaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penciptaan, penggunaan, pemeliharaan, penyusutan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "penciptaan, penyusutan, penggunaan, pemeliharaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penyusutan, penciptaan, pemeliharaan, penggunaan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengelolaan arsip dinamis dimulai dari penciptaan dan berakhir pada penyusutan.",
+    "quickTip": "Lahir, dipakai, dirawat, disusutkan.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Daur Hidup Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Rak unit kerja penuh. Sebanyak 70% isinya tidak pernah dibuka selama tiga tahun, tetapi retensinya belum habis. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyerahkan arsip itu ke ANRI karena umurnya sudah tiga tahun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkan arsip itu ke unit kearsipan sebagai arsip inaktif",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Memusnahkan arsip itu karena sudah tidak pernah dibuka lagi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membagikan arsip itu kepada pegawai untuk disimpan di rumah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membeli rak baru setiap kali rak lama di ruangan sudah penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Retensi yang belum habis berarti arsip belum boleh dimusnahkan. Frekuensi guna yang rendah berarti arsip dipindahkan ke pusat arsip inaktif.",
+    "quickTip": "Jarang dipakai: pindahkan, bukan musnahkan.",
+    "reference": "PP 28/2012 tentang Pelaksanaan UU Kearsipan",
+    "skbTags": [
+      "Daur Hidup Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Foto peresmian gedung tahun 1968 ditemukan di laci dan tidak tercantum dalam daftar mana pun. Petugas ingin membuangnya. Langkah arsiparis yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memotong bagian yang rusak supaya fotonya tampak lebih menarik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menjualnya kepada kolektor karena usianya lebih dari lima puluh tahun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menilai isi dan konteksnya, lalu mendaftarkannya bila bernilai",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membuangnya karena tidak tercantum dalam daftar arsip kantor",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengunggahnya ke media sosial, kemudian membuang foto aslinya",
+        "score": 0
+      }
+    ],
+    "explanation": "Tidak terdaftar bukan berarti tidak bernilai. Penilaian menentukan apakah foto itu layak dipermanenkan.",
+    "quickTip": "Nilai dahulu sebelum memutuskan nasibnya.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Daur Hidup Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Naskah dinas untuk komunikasi intern antar pejabat dalam satu instansi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "piagam penghargaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "siaran pers",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "surat undangan umum",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "nota kesepahaman",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "nota dinas",
+        "score": 5
+      }
+    ],
+    "explanation": "Nota dinas bersifat intern dan memuat laporan, pemberitahuan, atau permintaan yang ringkas.",
+    "quickTip": "Internal dan ringkas: nota dinas.",
+    "reference": "Peraturan ANRI 5/2021 tentang Pedoman Umum Tata Naskah Dinas",
+    "skbTags": [
+      "Tata Naskah Dinas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Kepala Biro menandatangani surat untuk Sekretaris Jenderal sebagai penerima mandat langsung. Singkatan yang dicantumkan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "u.b.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Plt.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Plh.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "a.n.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "u.p.",
+        "score": 0
+      }
+    ],
+    "explanation": "Atas nama (a.n.) dipakai bila pejabat yang berwenang melimpahkan penandatanganan kepada pejabat di bawahnya. Untuk beliau (u.b.) dipakai bila penerima a.n. melimpahkan lagi satu tingkat.",
+    "quickTip": "Satu tingkat ke bawah: a.n.",
+    "reference": "Peraturan ANRI 5/2021 tentang Pedoman Umum Tata Naskah Dinas",
+    "skbTags": [
+      "Tata Naskah Dinas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Singkatan u.p. pada alamat surat berfungsi untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyatakan bahwa penandatangan surat sedang berhalangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menunjuk pejabat yang diharapkan menangani suratnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menerangkan jumlah lampiran yang disertakan dalam surat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menandai bahwa surat harus dijawab pada hari yang sama",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menunjukkan bahwa suratnya bersifat sangat rahasia",
+        "score": 0
+      }
+    ],
+    "explanation": "Untuk perhatian (u.p.) mempercepat penyampaian kepada pejabat yang tepat tanpa mengubah alamat instansinya.",
+    "quickTip": "u.p.: untuk perhatian.",
+    "reference": "Peraturan ANRI 5/2021 tentang Pedoman Umum Tata Naskah Dinas",
+    "skbTags": [
+      "Tata Naskah Dinas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Draf surat berbunyi, \"Demi untuk kelancaran acara, maka kami harap agar supaya Saudara dapat hadir.\" Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Untuk demi acara, kami mengharapkan supaya agar Saudara hadir.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Maka kami harap agar supaya Saudara hadir demi untuk acara.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Agar supaya acara lancar, maka Saudara diharap untuk hadir.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Demi kelancaran acara, kami mengharapkan kehadiran Saudara.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Demi untuk kelancaran acara, kami harap Saudara dapat hadir.",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasangan demi untuk dan agar supaya bermakna sama sehingga cukup dipakai satu. Kata maka tidak diperlukan setelah keterangan tujuan.",
+    "quickTip": "Buang kata yang maknanya berulang.",
+    "reference": "KBBI dan EYD Edisi V",
+    "skbTags": [
+      "Tata Naskah Dinas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Surat keluar yang sudah bernomor ternyata salah menulis tanggal rapat. Sebanyak 40 penerima sudah menerimanya. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunggu penerima bertanya, kemudian menjawabnya satu per satu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghubungi beberapa penerima saja karena yang lain pasti mengerti",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengirim surat baru dengan nomor yang sama tanpa memberi penjelasan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menghapus arsip suratnya dan meminta penerima melupakan isinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengirim ralat resmi yang menyebut nomor surat dan tanggalnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Ralat resmi memberi kepastian kepada semua penerima dan meninggalkan jejak perubahan yang jelas.",
+    "quickTip": "Kesalahan resmi diperbaiki secara resmi.",
+    "reference": "Peraturan ANRI 5/2021 tentang Pedoman Umum Tata Naskah Dinas",
+    "skbTags": [
+      "Tata Naskah Dinas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Kode klasifikasi arsip terutama disusun berdasarkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nama pegawai pengelolanya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "fungsi dan tugas kantor",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "harga alat penyimpanannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ukuran ruang penyimpanan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jenis tinta yang digunakan",
+        "score": 0
+      }
+    ],
+    "explanation": "Klasifikasi mengikuti fungsi dan kegiatan sehingga tetap berlaku ketika pegawainya berganti.",
+    "quickTip": "Fungsi lebih tetap daripada orang.",
+    "reference": "PP 28/2012 tentang Pelaksanaan UU Kearsipan",
+    "skbTags": [
+      "Klasifikasi dan Pemberkasan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Mengumpulkan surat undangan, daftar hadir, dan notula satu rapat dalam satu berkas disebut pemberkasan berdasarkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jenis kertas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kegiatan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "abjad",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tanggal cetak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "warna",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemberkasan menurut kegiatan (dosir) menyatukan seluruh dokumen dari satu urusan sehingga ceritanya lengkap.",
+    "quickTip": "Satu urusan, satu berkas.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: pemberkasan",
+    "skbTags": [
+      "Klasifikasi dan Pemberkasan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Kumpulan arsip dengan jenis dokumen yang sama, seperti seluruh kuitansi bulan Juni, disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "seri",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "rubrik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "indeks",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dosir",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "fonds",
+        "score": 0
+      }
+    ],
+    "explanation": "Seri menghimpun jenis yang sama, rubrik menghimpun masalah yang sama, dan dosir menghimpun satu kegiatan atau urusan.",
+    "quickTip": "Jenis sama: seri.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: pemberkasan",
+    "skbTags": [
+      "Klasifikasi dan Pemberkasan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Surat permohonan cuti diberkaskan pada \"Keuangan\" karena pegawainya bekerja di bagian keuangan. Kesalahannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "klasifikasinya harus mengikuti abjad nama belakang pegawainya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bagian keuangan tidak boleh memiliki arsip dalam bentuk apa pun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "cuti selalu termasuk arsip statis yang harus diserahkan ke ANRI",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "klasifikasinya mengikuti unit orangnya, bukan isi urusannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "suratnya terlalu pendek sehingga tidak memerlukan klasifikasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Isi suratnya adalah urusan kepegawaian. Kode klasifikasi ditentukan dari fungsi yang tercermin dalam isi.",
+    "quickTip": "Tanyakan: ini urusan apa?",
+    "reference": "PP 28/2012 tentang Pelaksanaan UU Kearsipan",
+    "skbTags": [
+      "Klasifikasi dan Pemberkasan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Dalam satu bulan, 30 dari 200 permintaan arsip gagal ditemukan karena berkasnya memakai istilah berbeda untuk hal yang sama. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menetapkan daftar istilah baku dan tunjuk silang untuk padanannya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menambah jumlah lemari supaya setiap istilah memiliki lemari sendiri",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus indeks supaya petugas mencari langsung di seluruh rak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menolak permintaan yang memakai istilah berbeda dari judul berkas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membolehkan setiap petugas memakai istilah yang paling disukainya",
+        "score": 0
+      }
+    ],
+    "explanation": "Istilah tak seragam menyebabkan 15% kegagalan. Istilah baku dan tunjuk silang mengarahkan pencari ke berkas yang sama.",
+    "quickTip": "Satu hal, satu istilah, dan penunjuk padanan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: temu balik",
+    "skbTags": [
+      "Klasifikasi dan Pemberkasan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Sistem penyimpanan yang menyusun berkas menurut urutan nama disebut sistem...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "numerik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "subjek",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kronologis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "abjad",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "geografis",
+        "score": 0
+      }
+    ],
+    "explanation": "Sistem kronologis memakai tanggal, geografis memakai wilayah, dan subjek memakai pokok masalah.",
+    "quickTip": "Nama diurutkan menurut abjad.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: penyimpanan arsip",
+    "skbTags": [
+      "Penyimpanan dan Temu Balik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Lembar yang diletakkan di tempat arsip yang sedang dipinjam disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "label boks",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kartu nama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "cover sheet",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "routing slip",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "out indicator",
+        "score": 5
+      }
+    ],
+    "explanation": "Penanda keluar menunjukkan peminjam dan tanggal pinjam sehingga arsip tidak dianggap hilang.",
+    "quickTip": "Out: sedang keluar.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: penyimpanan arsip",
+    "skbTags": [
+      "Penyimpanan dan Temu Balik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Angka kecermatan arsip dihitung dari arsip yang tidak ditemukan dibagi arsip yang ditemukan, dikali 100%. Bila 2 tidak ditemukan dan 200 ditemukan, hasilnya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "1%",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "0,5%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "99%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "2%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "10%",
+        "score": 0
+      }
+    ],
+    "explanation": "2 : 200 × 100% = 1%. Makin kecil angkanya, makin baik penataannya.",
+    "quickTip": "Yang hilang dibagi yang ditemukan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: penyimpanan arsip",
+    "skbTags": [
+      "Penyimpanan dan Temu Balik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Sebuah rak memiliki 60 papan yang masing-masing sepanjang 1 meter. Lebar boks arsip 20 cm. Banyak boks yang dapat disusun satu lapis di rak itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "300 boks",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "120 boks",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "600 boks",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "200 boks",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1.200 boks",
+        "score": 0
+      }
+    ],
+    "explanation": "Satu meter memuat 5 boks. 60 × 5 = 300 boks.",
+    "quickTip": "Hitung dahulu isi satu meter.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: penyimpanan arsip",
+    "skbTags": [
+      "Penyimpanan dan Temu Balik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Arsip pasien disusun menurut nama, tetapi banyak nama yang sama sehingga berkas sering tertukar. Perubahan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyusun berkas menurut tanggal kunjungan terakhir setiap pasien",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta pasien membawa pulang berkasnya setiap selesai berobat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memisahkan pasien menurut warna baju ketika pertama kali mendaftar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menambah gelar pada setiap nama supaya tampak lebih mudah dibedakan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memakai nomor unik setiap pasien dengan indeks nama sebagai bantuan",
+        "score": 5
+      }
+    ],
+    "explanation": "Nomor unik tidak pernah sama untuk dua orang. Indeks nama membantu ketika pasien lupa nomornya.",
+    "quickTip": "Pakai penanda yang tidak mungkin kembar.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: penyimpanan arsip",
+    "skbTags": [
+      "Penyimpanan dan Temu Balik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Daftar yang memuat jenis arsip, jangka simpan, dan nasib akhirnya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rencana Kerja Tahunan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kartu Kendali Barang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Jadwal Retensi Arsip",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Buku Agenda Surat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Daftar Hadir Pegawai",
+        "score": 0
+      }
+    ],
+    "explanation": "JRA menjadi dasar penyusutan arsip: dipindahkan, dimusnahkan, atau dipermanenkan.",
+    "quickTip": "Retensi berarti masa simpan.",
+    "reference": "PP 28/2012 tentang Pelaksanaan UU Kearsipan",
+    "skbTags": [
+      "Penyusutan dan JRA",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Pemusnahan arsip harus disertai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "salinan lengkap semua arsip yang dimusnahkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "berita acara dan daftar arsip yang musnah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "surat permintaan maaf kepada seluruh pegawai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengumuman lelang kertas bekas di surat kabar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "foto semua pegawai yang pernah membuat arsip",
+        "score": 0
+      }
+    ],
+    "explanation": "Berita acara dan daftar menjadi bukti pemusnahan dilakukan sah menurut prosedur, dan keduanya disimpan sebagai arsip.",
+    "quickTip": "Yang musnah tetap memiliki catatan.",
+    "reference": "PP 28/2012 tentang Pelaksanaan UU Kearsipan",
+    "skbTags": [
+      "Penyusutan dan JRA",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Arsip yang retensinya sudah habis tidak boleh dimusnahkan bila...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "salinannya pernah dibaca oleh pimpinan kantor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pegawai yang membuatnya sudah lama pensiun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "raknya masih memiliki ruang yang cukup luas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "masih dipakai dalam perkara yang berjalan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kertasnya sudah mulai menguning karena usianya",
+        "score": 0
+      }
+    ],
+    "explanation": "Syarat pemusnahan antara lain habis retensi, berketerangan musnah, tidak dilarang peraturan, dan tidak berkaitan dengan proses perkara.",
+    "quickTip": "Ada perkara: tahan pemusnahannya.",
+    "reference": "PP 28/2012 tentang Pelaksanaan UU Kearsipan",
+    "skbTags": [
+      "Penyusutan dan JRA",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Gudang arsip akan dipakai untuk kantor baru minggu depan. Pimpinan meminta semua arsip dibakar. Sebagian belum memiliki daftar. Tanggapan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memilih arsip yang tampak bagus dan membakar yang lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membakar yang belum terdaftar karena tidak ada yang mencarinya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Membakarnya malam ini supaya pembangunan tidak terlambat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyerahkan semuanya kepada pengepul kertas di sekitar kantor",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memindahkannya sementara, lalu menilai dan mendaftarkannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pemusnahan tanpa prosedur dapat menghilangkan bukti dan melanggar hukum. Pemindahan sementara memenuhi kebutuhan ruang tanpa mengorbankan arsip.",
+    "quickTip": "Pindahkan dahulu, putuskan setelah dinilai.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Penyusutan dan JRA",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Retensi arsip kontrak: aktif 2 tahun setelah kontrak berakhir, inaktif 8 tahun, lalu dimusnahkan. Kontrak berakhir 31 Desember 2020. Arsip itu paling cepat dapat diusulkan musnah setelah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "31 Desember 2028",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "31 Desember 2029",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "31 Desember 2032",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "31 Desember 2022",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "31 Desember 2030",
+        "score": 5
+      }
+    ],
+    "explanation": "Retensi aktif sampai 31 Desember 2022, lalu inaktif 8 tahun sampai 31 Desember 2030.",
+    "quickTip": "Jumlahkan masa aktif dan inaktif dari titik mulainya.",
+    "reference": "PP 28/2012 tentang Pelaksanaan UU Kearsipan",
+    "skbTags": [
+      "Penyusutan dan JRA",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Musuh utama arsip kertas di ruangan lembap adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "udara kering",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jamur",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "debu logam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "cahaya bulan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "gelombang radio",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelembapan tinggi mempercepat tumbuhnya jamur dan kerusakan kertas.",
+    "quickTip": "Lembap: jamur.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: preservasi arsip",
+    "skbTags": [
+      "Preservasi Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Suhu dan kelembapan ruang simpan arsip kertas yang baik adalah sekitar...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "20 °C dan 50%",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "35 °C dan 20%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "30 °C dan 80%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "10 °C dan 90%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "28 °C dan 75%",
+        "score": 0
+      }
+    ],
+    "explanation": "Suhu sejuk dan kelembapan sedang yang stabil memperlambat kerusakan. Perubahan yang naik turun juga merusak kertas.",
+    "quickTip": "Sejuk, sedang, dan stabil.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: preservasi arsip",
+    "skbTags": [
+      "Preservasi Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Fumigasi arsip dilakukan untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menebalkan tulisan yang pudar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengubah arsip menjadi digital",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membasmi serangga dan jamur",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "memberi nomor pada setiap boks",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menambah ukuran kertas arsip",
+        "score": 0
+      }
+    ],
+    "explanation": "Fumigasi memakai bahan kimia dan harus dilakukan tenaga terlatih di ruang tertutup.",
+    "quickTip": "Fumigasi: pembasmian hama.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: preservasi arsip",
+    "skbTags": [
+      "Preservasi Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Sebanyak 40 boks arsip basah karena banjir. Listrik baru menyala dua hari lagi. Tindakan yang paling tepat dalam jam-jam pertama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyetrika setiap lembar dengan suhu setinggi mungkin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkannya ke tempat kering dan mengalirkan udara",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menjemur semuanya di bawah matahari terik supaya cepat selesai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menutup semua boks rapat-rapat sampai listriknya menyala",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membuka paksa lembar yang menempel supaya cepat terpisah",
+        "score": 0
+      }
+    ],
+    "explanation": "Jamur dapat tumbuh dalam sekitar 48 jam. Panas dan paksaan merusak kertas, sedangkan aliran udara mengeringkannya lebih aman. Arsip yang belum tertangani dapat dibekukan.",
+    "quickTip": "Lawan jamur dengan udara, bukan panas.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: preservasi arsip",
+    "skbTags": [
+      "Preservasi Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Peta tahun 1920 sangat rapuh, tetapi diminta 15 peneliti setiap bulan. Cara melayani tanpa mempercepat kerusakannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menutup peta itu selamanya dan menghapusnya dari daftar arsip",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberikan peta asli kepada siapa pun yang datang paling pagi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Melipat peta menjadi kecil supaya mudah dibawa ke ruang baca",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mendigitalkan peta itu dan menyediakan salinannya kepada peneliti",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Melaminasi peta itu dengan plastik panas supaya tidak mudah sobek",
+        "score": 0
+      }
+    ],
+    "explanation": "Alih media mengurangi penggunaan fisik aslinya. Laminasi panas tidak dapat dikembalikan dan merusak kertas.",
+    "quickTip": "Layani salinannya, lindungi aslinya.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: preservasi arsip",
+    "skbTags": [
+      "Preservasi Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Arsip yang menjadi syarat kelangsungan operasional instansi dan tidak dapat diperbarui bila rusak atau hilang disebut arsip...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "vital",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "statis",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "terjaga",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "inaktif",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "umum",
+        "score": 0
+      }
+    ],
+    "explanation": "Contohnya sertifikat tanah kantor dan gambar rancang bangun gedung.",
+    "quickTip": "Tanpa itu, organisasi terganggu: vital.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Arsip Vital dan Kesiapsiagaan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Arsip yang berkaitan dengan keberadaan dan kelangsungan hidup bangsa, seperti perjanjian batas wilayah, disebut arsip...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "umum",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "inaktif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "perseorangan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "vital",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "terjaga",
+        "score": 5
+      }
+    ],
+    "explanation": "Arsip terjaga mencakup antara lain kependudukan, kewilayahan, kepulauan, perbatasan, dan perjanjian internasional.",
+    "quickTip": "Menyangkut negara: terjaga.",
+    "reference": "UU 43/2009 tentang Kearsipan",
+    "skbTags": [
+      "Arsip Vital dan Kesiapsiagaan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Cara melindungi arsip vital dengan menyimpan salinannya di lokasi lain disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penyusutan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengindeksan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penyiangan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pemberkasan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemencaran",
+        "score": 5
+      }
+    ],
+    "explanation": "Pemencaran (dispersal) memastikan satu bencana tidak menghilangkan asli dan salinannya sekaligus.",
+    "quickTip": "Pencar: beda tempat.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: arsip vital",
+    "skbTags": [
+      "Arsip Vital dan Kesiapsiagaan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Asli sertifikat dan salinannya disimpan dalam lemari tahan api yang sama. Lantai satu kantor itu sering kebanjiran. Kelemahan utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sertifikat tidak boleh memiliki salinan dalam bentuk apa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "satu kejadian dapat merusak asli dan salinannya sekaligus",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "lemari tahan api hanya boleh dipakai untuk menyimpan uang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "salinan harus disimpan di atas aslinya, bukan di bawahnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "lemari tahan api membuat sertifikatnya lebih cepat menguning",
+        "score": 0
+      }
+    ],
+    "explanation": "Pelindungan terhadap api tidak melindungi dari banjir. Salinan perlu berada di lokasi yang risikonya berbeda.",
+    "quickTip": "Pikirkan semua bencana, bukan hanya api.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: arsip vital",
+    "skbTags": [
+      "Arsip Vital dan Kesiapsiagaan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Saat kebakaran, petugas hanya dapat menyelamatkan sebagian arsip. Penentuan mana yang didahulukan seharusnya berasal dari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "arsip yang letaknya paling dekat dengan pintu keluar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "arsip yang paling tebal karena memuat paling banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "daftar arsip vital yang dibuat sebelum bencana",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pilihan pegawai yang kebetulan sedang berada di sana",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "arsip yang sampulnya paling baru dan paling bersih",
+        "score": 0
+      }
+    ],
+    "explanation": "Dalam keadaan darurat tidak ada waktu menilai. Daftar, lokasi, dan penanggung jawab harus disiapkan sebelumnya.",
+    "quickTip": "Keputusan dibuat sebelum darurat.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: arsip vital",
+    "skbTags": [
+      "Arsip Vital dan Kesiapsiagaan",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Aplikasi umum pemerintah untuk pengelolaan arsip dinamis terintegrasi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SRIKANDI",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "SIMRS",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "SIAKAD",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SIPD",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "SAKTI",
+        "score": 0
+      }
+    ],
+    "explanation": "SRIKANDI adalah Sistem Informasi Kearsipan Dinamis Terintegrasi.",
+    "quickTip": "K dan D: kearsipan dinamis.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: arsip elektronik",
+    "skbTags": [
+      "Arsip Elektronik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Format berkas yang dirancang untuk penyimpanan dokumen jangka panjang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "DOCX",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "TMP",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PDF/A",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "XLSM",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PSD",
+        "score": 0
+      }
+    ],
+    "explanation": "PDF/A menyertakan huruf dan informasi tampilan di dalam berkasnya serta tidak bergantung pada sumber luar.",
+    "quickTip": "A untuk archive.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: arsip elektronik",
+    "skbTags": [
+      "Arsip Elektronik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai hash suatu berkas berubah setelah dipindahkan ke server baru. Artinya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berkasnya sudah dicetak ke kertas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "berkasnya dibuka oleh dua pengguna",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "nama foldernya menjadi lebih panjang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "isi berkasnya berubah atau rusak",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "server barunya bekerja lebih cepat",
+        "score": 0
+      }
+    ],
+    "explanation": "Hash dihitung dari isi berkas. Isi yang sama menghasilkan nilai yang sama, apa pun nama atau lokasinya.",
+    "quickTip": "Hash berubah, isinya berubah.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: arsip elektronik",
+    "skbTags": [
+      "Arsip Elektronik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Arsip tahun 2002 tersimpan rapi di disket, tetapi kantor tidak lagi memiliki alat pembacanya. Pelajaran terpenting untuk arsip digital sekarang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengunci media penyimpanannya supaya tidak pernah lagi disentuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memindahkannya secara berkala ke media dan format yang didukung",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menyimpan semuanya di satu disket cadangan dengan label yang jelas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mencetak kode programnya supaya dapat diketik ulang setiap tahun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghindari arsip digital karena pasti hilang dalam dua puluh tahun",
+        "score": 0
+      }
+    ],
+    "explanation": "Media dan perangkat lunak dapat usang walaupun fisiknya utuh. Migrasi terencana menjaga keterbacaan.",
+    "quickTip": "Tersimpan belum tentu terbaca.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: arsip elektronik",
+    "skbTags": [
+      "Arsip Elektronik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Surat bertanda tangan elektronik dicetak, lalu hanya hasil cetaknya yang disimpan. Mengapa cara ini lemah?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tanda tangan elektronik hanya berlaku selama satu hari kerja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tanda tangannya hanya dapat diperiksa pada berkas elektroniknya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Printer mengubah isi surat setiap kali dipakai untuk mencetak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Hasil cetak selalu memiliki huruf yang lebih kecil dari aslinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kertas tidak pernah boleh dipakai untuk membaca surat dinas",
+        "score": 0
+      }
+    ],
+    "explanation": "Keabsahan tanda tangan elektronik tersertifikasi melekat pada datanya. Berkas elektronik aslinya yang harus dikelola sebagai arsip.",
+    "quickTip": "Aslinya adalah berkasnya.",
+    "reference": "UU 11/2008 jo. UU 1/2024 tentang ITE",
+    "skbTags": [
+      "Arsip Elektronik",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Alat bantu yang menerangkan isi dan susunan arsip statis supaya mudah ditemukan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "surat jalan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kartu pegawai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "daftar gaji",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "buku tamu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "inventaris arsip",
+        "score": 5
+      }
+    ],
+    "explanation": "Inventaris, daftar, dan guide arsip termasuk sarana bantu temu balik arsip statis.",
+    "quickTip": "Sarana bantu: inventaris.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: layanan arsip",
+    "skbTags": [
+      "Layanan dan Akses Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Pengguna datang untuk meneliti sejarah desa. Pertanyaan pertama arsiparis yang paling membantu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Berapa lama Anda sanggup menunggu di ruang baca kami?",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Peristiwa, tempat, dan kurun waktu apa yang Anda cari?",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Apakah Anda memiliki kenalan yang bekerja di kantor ini?",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengapa Anda tidak mencari di internet terlebih dahulu?",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Dapatkah Anda kembali ketika kami tidak sedang sibuk?",
+        "score": 0
+      }
+    ],
+    "explanation": "Tempat, waktu, dan peristiwa mengarahkan pencarian ke pencipta arsip dan khazanah yang tepat.",
+    "quickTip": "Persempit: apa, di mana, kapan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: layanan arsip",
+    "skbTags": [
+      "Layanan dan Akses Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Arsip berklasifikasi rahasia hanya boleh dibuka oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "siapa saja yang mengisi buku tamu kantor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "wartawan yang memiliki kartu identitas pers",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "petugas kebersihan yang memegang kunci",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pegawai yang bekerja lebih dari lima tahun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "orang yang berwenang menurut aturannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Klasifikasi keamanan dan akses menetapkan siapa yang boleh menggunakan arsip dan untuk keperluan apa.",
+    "quickTip": "Akses mengikuti kewenangan.",
+    "reference": "PP 28/2012 tentang Pelaksanaan UU Kearsipan",
+    "skbTags": [
+      "Layanan dan Akses Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Peneliti meminta arsip kepegawaian yang memuat riwayat penyakit pegawai yang masih hidup. Layanan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta peneliti menghubungi setiap dokter yang pernah merawat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menolak setiap peneliti yang meminta arsip kepegawaian apa pun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memberi berkas asli dengan syarat peneliti berjanji lisan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memberi data yang sudah disamarkan sesuai ketentuannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Memberi seluruh berkas karena penelitian selalu bermanfaat",
+        "score": 0
+      }
+    ],
+    "explanation": "Riwayat kesehatan adalah data pribadi yang bersifat spesifik. Penyamaran menjaga privasi sekaligus mendukung penelitian.",
+    "quickTip": "Lindungi orangnya, layani penelitiannya.",
+    "reference": "UU 27/2022 tentang Pelindungan Data Pribadi",
+    "skbTags": [
+      "Layanan dan Akses Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Arsip yang dipinjam belum kembali setelah 90 hari, padahal batasnya 7 hari. Dari 60 pinjaman, 21 terlambat. Perbaikan yang paling mencegah kejadian berulang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghapus batas waktunya supaya tidak ada lagi yang terlambat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberi pengingat sebelum jatuh tempo dan memantau daftarnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Meminjamkan arsip asli tanpa mencatat supaya layanannya cepat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membuat arsip pengganti dari ingatan pegawai yang meminjam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memarahi peminjam terakhir di depan seluruh pegawai kantor",
+        "score": 0
+      }
+    ],
+    "explanation": "Sebanyak 35% terlambat, sehingga masalahnya sistemik. Pengingat dan pemantauan mencegah keterlambatan sebelum terjadi.",
+    "quickTip": "Masalah sistem diperbaiki dengan sistem.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: layanan arsip",
+    "skbTags": [
+      "Layanan dan Akses Arsip",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Fungsi utama humas pemerintah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyusun anggaran untuk seluruh unit kerja kantor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menjembatani komunikasi pemerintah dan masyarakat",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menyembunyikan informasi yang merugikan pejabat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menjual produk milik badan usaha milik negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menentukan hukuman bagi pegawai yang melanggar",
+        "score": 0
+      }
+    ],
+    "explanation": "Humas menyampaikan kebijakan sekaligus menyerap aspirasi dan tanggapan masyarakat.",
+    "quickTip": "Jembatan dua arah.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: kehumasan",
+    "skbTags": [
+      "Dasar Kehumasan Pemerintah",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Model komunikasi Grunig yang mengutamakan dialog dan saling menyesuaikan adalah model...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "satu arah penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "publisitas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "asimetris dua arah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "informasi publik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "simetris dua arah",
+        "score": 5
+      }
+    ],
+    "explanation": "Model simetris membuka peluang organisasi ikut berubah berdasarkan masukan publik.",
+    "quickTip": "Simetris: kedua pihak menyesuaikan diri.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: kehumasan",
+    "skbTags": [
+      "Dasar Kehumasan Pemerintah",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Perbedaan utama humas dengan iklan adalah humas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tidak memerlukan pesan karena cukup menampilkan gambar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dilarang memakai media massa untuk menyampaikan pesannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membangun kepercayaan, bukan sekadar membeli ruang promosi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "hanya dilakukan perusahaan swasta yang mencari keuntungan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "selalu lebih mahal daripada membeli ruang iklan di televisi",
+        "score": 0
+      }
+    ],
+    "explanation": "Iklan menguasai isi dan penempatannya karena dibayar. Humas bertumpu pada hubungan dan kredibilitas.",
+    "quickTip": "Iklan membeli ruang, humas membangun kepercayaan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: kehumasan",
+    "skbTags": [
+      "Dasar Kehumasan Pemerintah",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Survei: 72% warga pernah mendengar program bantuan, tetapi hanya 18% yang tahu cara mendaftar. Konten humas berikutnya sebaiknya berfokus pada...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "langkah pendaftaran, syarat, dan tempat bertanya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "nama program dan logonya supaya makin dikenal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "jumlah tayangan konten program selama sebulan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "foto pejabat pada acara peluncuran programnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sejarah kementerian yang menjalankan programnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesadaran sudah tinggi, sedangkan pengetahuan cara mendaftar rendah. Konten harus menutup kekurangan itu.",
+    "quickTip": "Isi celahnya, bukan mengulang yang sudah tahu.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: strategi komunikasi",
+    "skbTags": [
+      "Dasar Kehumasan Pemerintah",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Pimpinan meminta humas hanya melaporkan komentar yang memuji. Dalam laporan, 60% komentar sebenarnya mengeluhkan aplikasi yang macet. Sikap pranata humas yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengirim keluhannya kepada media tanpa memberi tahu pimpinan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membalas keluhan dengan meminta warga lebih sabar dan bersyukur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus keluhan supaya laporan dan kolom komentarnya sejalan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Melaporkan keduanya beserta usulan tindakan perbaikannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Melaporkan pujian saja karena itu yang diminta oleh pimpinannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Humas juga menjadi telinga organisasi. Keluhan yang disembunyikan menghilangkan kesempatan memperbaiki layanan.",
+    "quickTip": "Sampaikan kabar baik dan buruk dengan jujur.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: etika humas",
+    "skbTags": [
+      "Dasar Kehumasan Pemerintah",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Susunan berita yang menempatkan informasi terpenting pada bagian awal disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "piramida terbalik",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "alur mundur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "narasi lingkaran",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "piramida tegak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kronologi penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembaca langsung memperoleh inti berita, dan redaktur dapat memotong dari bagian bawah.",
+    "quickTip": "Terpenting di atas.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: penulisan berita",
+    "skbTags": [
+      "Siaran Pers",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Teras berita (lead) yang paling baik untuk siaran pers adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mudik merupakan tradisi yang sudah lama dilakukan warga Indonesia.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Pemerintah selalu berusaha memberikan yang terbaik untuk warganya.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gubernur mengucapkan terima kasih kepada semua pihak yang terlibat.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Pemprov membuka 5.000 kuota mudik gratis mulai Senin, 1 Maret 2027.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Acara berlangsung meriah dan dihadiri banyak tamu undangan penting.",
+        "score": 0
+      }
+    ],
+    "explanation": "Teras memuat siapa, apa, berapa, dan kapan, serta langsung berguna bagi pembaca.",
+    "quickTip": "Pilih yang menjawab 5W1H.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: penulisan berita",
+    "skbTags": [
+      "Siaran Pers",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Embargo pada siaran pers berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berita tidak boleh dimuat oleh media mana pun selamanya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "berita harus dibayar sebelum dimuat oleh media massa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "berita hanya boleh dimuat media milik pemerintah pusat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "berita harus dimuat tanpa menyebut nama sumbernya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berita baru boleh dimuat setelah waktu yang ditentukan",
+        "score": 5
+      }
+    ],
+    "explanation": "Embargo memberi wartawan waktu menyiapkan berita, tetapi penayangannya ditahan sampai waktu tertentu.",
+    "quickTip": "Embargo: tahan sampai waktunya.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: hubungan media",
+    "skbTags": [
+      "Siaran Pers",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Draf siaran pers berisi 14 paragraf. Pembukaannya memuat nama 11 pejabat, sedangkan jadwal vaksinasi baru muncul di paragraf ke-12. Suntingan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambah paragraf tentang jabatan kesebelas pejabat tersebut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mempertahankan susunannya karena pejabat harus disebut dahulu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memindahkan jadwal ke awal dan meringkas daftar pejabatnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mencetak seluruh nama pejabat dengan huruf besar dan tebal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menghapus jadwalnya supaya siaran persnya menjadi lebih pendek",
+        "score": 0
+      }
+    ],
+    "explanation": "Warga memerlukan jadwal. Informasi yang berguna harus muncul lebih dahulu daripada kelengkapan protokoler.",
+    "quickTip": "Apa yang dicari pembaca?",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: penulisan berita",
+    "skbTags": [
+      "Siaran Pers",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Siaran pers yang sudah dikirim menyebut bantuan Rp500.000 per keluarga, padahal seharusnya Rp300.000. Beberapa media sudah memuatnya. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Segera mengirim koreksi dan menghubungi media pemuatnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menaikkan bantuannya menjadi Rp500.000 tanpa izin dan anggaran",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyalahkan media karena tidak memeriksa ulang angka tersebut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menunggu sehari karena beritanya mungkin akan dilupakan pembaca",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengganti angka di situs web tanpa menerangkan ada perubahan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesalahan angka menimbulkan harapan keliru. Koreksi cepat dan terbuka menjaga kepercayaan.",
+    "quickTip": "Salah cepat, koreksi harus lebih cepat.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: hubungan media",
+    "skbTags": [
+      "Siaran Pers",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Undang-undang yang mengatur pers di Indonesia adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "UU 32 Tahun 2002",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "UU 43 Tahun 2009",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "UU 14 Tahun 2008",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "UU 25 Tahun 2009",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "UU 40 Tahun 1999",
+        "score": 5
+      }
+    ],
+    "explanation": "UU 40/1999 mengatur kebebasan pers, hak jawab, dan Dewan Pers. UU 32/2002 mengatur penyiaran.",
+    "quickTip": "Pers: 40/1999.",
+    "reference": "UU 40/1999 tentang Pers",
+    "skbTags": [
+      "Hubungan Media",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Instansi menilai sebuah berita memuat fakta yang merugikan nama baiknya. Hak yang dapat digunakan untuk menanggapinya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hak veto",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hak cipta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hak jawab",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "hak angket",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hak tolak",
+        "score": 0
+      }
+    ],
+    "explanation": "Hak jawab dipakai pihak yang dirugikan untuk memberi tanggapan. Hak tolak dimiliki wartawan untuk melindungi identitas sumbernya.",
+    "quickTip": "Menanggapi berita: hak jawab.",
+    "reference": "UU 40/1999 tentang Pers",
+    "skbTags": [
+      "Hubungan Media",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Narasumber memberi keterangan dan meminta namanya tidak disebut, tetapi isinya boleh dimuat. Kesepakatan ini termasuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "informasi latar belakang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "hak koreksi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "off the record",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "siaran langsung",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "embargo berita",
+        "score": 0
+      }
+    ],
+    "explanation": "Informasi latar belakang boleh dimuat tanpa menyebut sumbernya. Off the record tidak boleh dimuat.",
+    "quickTip": "Boleh dimuat, tanpa nama: latar belakang.",
+    "reference": "Kode Etik Jurnalistik",
+    "skbTags": [
+      "Hubungan Media",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Wartawan menelepon pukul 16.00 dan meminta data untuk berita pukul 18.00. Humas belum memiliki datanya. Tanggapan yang paling profesional adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta wartawan membatalkan berita karena waktunya terlalu sempit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberi angka perkiraan supaya beritanya tidak menunggu terlalu lama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menjawab \"tidak ada komentar\" tanpa menjelaskan alasannya sama sekali",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengakui datanya belum ada dan memberi waktu pasti untuk menjawab",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Tidak mengangkat telepon berikutnya sampai batas waktunya terlewat",
+        "score": 0
+      }
+    ],
+    "explanation": "Kejujuran dan kepastian waktu menjaga hubungan. Angka tebakan dapat menjadi berita yang salah.",
+    "quickTip": "Belum tahu? Katakan dan beri waktunya.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: hubungan media",
+    "skbTags": [
+      "Hubungan Media",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Sebuah media menawarkan tidak menerbitkan berita dugaan pungutan bila instansi membeli iklan Rp50 juta. Humas sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta media lain memberitakan keburukan media itu lebih dahulu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengancam wartawannya supaya beritanya tidak diterbitkan sama sekali",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menolak, memeriksa dugaannya, dan melapor ke Dewan Pers bila perlu",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menawar menjadi Rp25 juta supaya kedua pihak sama-sama diuntungkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membeli iklannya karena biayanya lebih kecil daripada kerugian nama",
+        "score": 0
+      }
+    ],
+    "explanation": "Tawaran itu adalah pemerasan yang melanggar etika pers. Dugaan pungutannya tetap harus diperiksa karena menyangkut warga.",
+    "quickTip": "Tolak pemerasannya, periksa masalahnya.",
+    "reference": "UU 40/1999 tentang Pers",
+    "skbTags": [
+      "Hubungan Media",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Orang yang ditunjuk memberikan pernyataan resmi selama krisis disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "moderator",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penerjemah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "juru bicara",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "penyunting",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "notulis",
+        "score": 0
+      }
+    ],
+    "explanation": "Satu juru bicara menjaga pesan tetap sejalan dan mencegah keterangan yang berbeda-beda.",
+    "quickTip": "Satu suara: juru bicara.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: komunikasi krisis",
+    "skbTags": [
+      "Komunikasi Krisis",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Pernyataan pertama ketika krisis baru terjadi dan faktanya belum lengkap sebaiknya memuat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "permintaan supaya masyarakat dan media berhenti menanyakan kejadian",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penjelasan panjang tentang prestasi instansi selama sepuluh tahun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "janji bahwa kejadian serupa tidak akan pernah terjadi lagi selamanya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "yang sudah diketahui, yang sedang dilakukan, dan waktu kabar berikutnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "dugaan penyebab dan nama orang yang dianggap paling bertanggung jawab",
+        "score": 0
+      }
+    ],
+    "explanation": "Pernyataan awal mengisi kekosongan informasi tanpa berspekulasi, lalu diperbarui berkala.",
+    "quickTip": "Tahu apa, sedang apa, kabar lagi kapan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: komunikasi krisis",
+    "skbTags": [
+      "Komunikasi Krisis",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam bencana dengan korban, pesan yang didahulukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ucapan terima kasih kepada para sponsornya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keselamatan warga dan empati kepada korban",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kerugian aset dan rencana lelang barangnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bantahan terhadap semua kritik dari warga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "daftar pejabat yang berkunjung ke lokasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Warga perlu tahu apa yang harus dilakukan supaya selamat. Empati menunjukkan bahwa korban menjadi perhatian utama.",
+    "quickTip": "Manusia dahulu.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: komunikasi krisis",
+    "skbTags": [
+      "Komunikasi Krisis",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Data pengguna aplikasi diduga bocor. Tim teknis perlu 12 jam untuk memastikan, sedangkan media sosial sudah ramai. Langkah humas yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membantah tegas supaya masyarakat tidak khawatir selama pemeriksaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghapus komentar warga supaya pembicaraan tentang kebocoran berhenti",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyebut peretas dari negara tertentu berdasarkan dugaan di media sosial",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengakui laporannya, menjelaskan pemeriksaan, dan memberi saran aman",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Diam sampai pemeriksaan selesai supaya tidak ada pernyataan yang keliru",
+        "score": 0
+      }
+    ],
+    "explanation": "Diam menimbulkan spekulasi, sedangkan bantahan dini dapat terbukti salah. Saran seperti mengganti kata sandi langsung berguna bagi warga.",
+    "quickTip": "Akui, jelaskan prosesnya, beri tindakan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: komunikasi krisis",
+    "skbTags": [
+      "Komunikasi Krisis",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Dua pejabat memberi jumlah korban yang berbeda, 14 dan 21 orang, pada jam yang sama. Langkah yang paling segera diperlukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghapus kedua pernyataan tanpa menerbitkan penjelasan lanjutan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menetapkan satu sumber data dan menjelaskan perbedaan angkanya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Meminta media memilih angka yang menurut mereka paling masuk akal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memakai rata-ratanya supaya kedua pejabat tidak merasa disalahkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memilih angka terendah supaya masyarakat tidak menjadi panik",
+        "score": 0
+      }
+    ],
+    "explanation": "Angka yang bertentangan merusak kepercayaan. Satu pusat informasi menetapkan data dengan waktu pembaruan yang jelas.",
+    "quickTip": "Satu sumber, satu angka, satu waktu.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: komunikasi krisis",
+    "skbTags": [
+      "Komunikasi Krisis",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Jumlah akun berbeda yang melihat suatu konten disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "komentar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tayangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "jangkauan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "klik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengikut",
+        "score": 0
+      }
+    ],
+    "explanation": "Jangkauan (reach) menghitung akun unik. Tayangan (impressions) menghitung berapa kali konten ditampilkan.",
+    "quickTip": "Akun unik: jangkauan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: media sosial",
+    "skbTags": [
+      "Media Sosial Instansi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Konten mendapat 480 interaksi dari 12.000 akun yang dijangkau. Tingkat interaksinya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "25%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "40%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "2,5%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "0,4%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "4%",
+        "score": 5
+      }
+    ],
+    "explanation": "480 : 12.000 × 100% = 4%.",
+    "quickTip": "Interaksi dibagi jangkauan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: media sosial",
+    "skbTags": [
+      "Media Sosial Instansi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Warga menulis keluhan beserta NIK-nya di kolom komentar. Admin sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membalas dengan menulis ulang NIK itu supaya tidak keliru",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "membiarkannya karena warga sendiri yang menuliskan nomornya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menyembunyikannya dan melanjutkan lewat pesan pribadi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "membagikan tangkapan layarnya sebagai contoh layanan cepat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "meminta warga lain menulis NIK mereka supaya mudah diperiksa",
+        "score": 0
+      }
+    ],
+    "explanation": "Data pribadi harus dilindungi walaupun pemiliknya sendiri yang menuliskannya. Tindak lanjut tetap diberikan lewat saluran pribadi.",
+    "quickTip": "Lindungi datanya, lanjutkan bantuannya.",
+    "reference": "UU 27/2022 tentang Pelindungan Data Pribadi",
+    "skbTags": [
+      "Media Sosial Instansi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Konten A dilihat 100.000 akun dan 50 orang mendaftar. Konten B dilihat 20.000 akun dan 300 orang mendaftar. Tujuannya menambah pendaftar. Keputusan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menganggap keduanya sama karena total pendaftarnya hanya 350",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengembangkan gaya A karena jauh lebih banyak dilihat pengguna",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus B karena jangkauannya hanya seperlima dari konten A",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengembangkan gaya B karena lebih banyak menghasilkan pendaftar",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menghentikan keduanya karena tidak semua penonton mendaftar",
+        "score": 0
+      }
+    ],
+    "explanation": "B menghasilkan 1,5% dan 300 pendaftar, sedangkan A 0,05% dan 50 pendaftar. Ukuran keberhasilan harus mengikuti tujuannya.",
+    "quickTip": "Ukur sesuai tujuan, bukan keramaian.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: media sosial",
+    "skbTags": [
+      "Media Sosial Instansi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-075",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Admin akun resmi tidak sengaja mengunggah pendapat politik pribadinya. Unggahan itu tersebar luas. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghapusnya diam-diam dan memblokir setiap orang yang bertanya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membiarkannya karena unggahan yang ramai menaikkan jumlah pengikut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengaku akunnya diretas walaupun mengetahui penyebab sebenarnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengunggah pendapat dari pihak lain supaya terlihat lebih berimbang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menghapusnya, meminta maaf terbuka, dan memperbaiki kendali akun",
+        "score": 5
+      }
+    ],
+    "explanation": "Akun resmi harus netral. Pengakuan jujur dan pemisahan akses, misalnya persetujuan dua orang, mencegah kejadian berulang.",
+    "quickTip": "Akui, perbaiki, cegah.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: media sosial",
+    "skbTags": [
+      "Media Sosial Instansi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-076",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Kelompok orang yang menjadi tujuan utama suatu pesan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dewan redaksi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penyedia media",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "khalayak sasaran",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "tim kreatif",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "juru kamera",
+        "score": 0
+      }
+    ],
+    "explanation": "Memahami khalayak menentukan pesan, bahasa, dan saluran yang dipakai.",
+    "quickTip": "Kepada siapa pesan ini?",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: kampanye komunikasi",
+    "skbTags": [
+      "Kampanye Komunikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-077",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Tujuan kampanye yang paling terukur adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menjadikan imunisasi sebagai pembicaraan hangat di tengah warga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membuat masyarakat makin peduli terhadap pentingnya imunisasi anak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menaikkan cakupan imunisasi dari 70% menjadi 85% sampai Desember",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengajak semua pihak mendukung program imunisasi dengan gembira",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyebarkan informasi imunisasi sebanyak-banyaknya di semua media",
+        "score": 0
+      }
+    ],
+    "explanation": "Tujuan itu memuat keadaan awal, target, dan batas waktu.",
+    "quickTip": "Ada angka awal, target, dan waktu.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: kampanye komunikasi",
+    "skbTags": [
+      "Kampanye Komunikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-078",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Untuk menjangkau petani lansia di daerah tanpa internet, saluran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "iklan pada aplikasi video pendek",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "situs web dengan animasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "siaran langsung di media sosial",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "radio lokal dan pertemuan kelompok tani",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "surat elektronik mingguan",
+        "score": 0
+      }
+    ],
+    "explanation": "Saluran dipilih menurut kebiasaan khalayak, bukan menurut saluran yang sedang populer.",
+    "quickTip": "Datangi tempat khalayaknya berada.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: kampanye komunikasi",
+    "skbTags": [
+      "Kampanye Komunikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-079",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Poster menakut-nakuti dengan gambar penyakit parah dipasang selama tiga bulan. Orang ingat gambarnya, tetapi tidak datang memeriksakan diri karena tidak tahu tempatnya. Perbaikannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mencetak lebih banyak poster yang sama untuk dipasang di jalan lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menambahkan tindakan yang mudah dilakukan beserta tempatnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menghapus semua informasi penyakit supaya posternya tidak menakutkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengganti bahasanya dengan istilah kedokteran supaya lebih dipercaya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memakai gambar yang jauh lebih menakutkan supaya orang segera datang",
+        "score": 0
+      }
+    ],
+    "explanation": "Rasa takut tanpa jalan keluar membuat orang menghindar. Pesan harus memberi langkah yang jelas dan terasa mampu dilakukan.",
+    "quickTip": "Ancaman harus disertai jalan keluar.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: kampanye komunikasi",
+    "skbTags": [
+      "Kampanye Komunikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-080",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Radio berbiaya Rp6 juta dan menghasilkan 200 pendaftar. Media sosial berbiaya Rp3 juta dan menghasilkan 60 pendaftar. Bila yang dicari biaya per pendaftar terendah, pilihannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keduanya sama, yaitu Rp30.000 per pendaftar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "radio, dengan Rp30.000 per pendaftar",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "media sosial, dengan Rp50.000 per pendaftar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "media sosial, dengan Rp20.000 per pendaftar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "radio, dengan Rp33.000 per pendaftar",
+        "score": 0
+      }
+    ],
+    "explanation": "Radio 6.000.000 : 200 = Rp30.000. Media sosial 3.000.000 : 60 = Rp50.000.",
+    "quickTip": "Bagi biaya dengan hasil yang dituju.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: kampanye komunikasi",
+    "skbTags": [
+      "Kampanye Komunikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-081",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Kegiatan mengumpulkan dan menganalisis pemberitaan tentang instansi disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pemantauan media",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pengarsipan surat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pelatihan pegawai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengadaan barang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penyusunan anggaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemantauan media membantu mengetahui isu, nada pemberitaan, dan kebutuhan tanggapan.",
+    "quickTip": "Memantau berita: media monitoring.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: riset humas",
+    "skbTags": [
+      "Riset dan Evaluasi Humas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-082",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Diskusi terarah dengan 6–10 orang untuk menggali pendapat secara mendalam disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sensus",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "polling cepat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "FGD",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "audit keuangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "uji laboratorium",
+        "score": 0
+      }
+    ],
+    "explanation": "Focus group discussion menggali alasan dan perasaan. Hasilnya tidak dapat dihitung sebagai persentase seluruh penduduk.",
+    "quickTip": "Kelompok kecil, gali mendalam.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: riset humas",
+    "skbTags": [
+      "Riset dan Evaluasi Humas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-083",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Dari 200 berita, 90 positif, 70 netral, dan 40 negatif. Persentase berita negatif adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "16%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20%",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "35%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "40%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "45%",
+        "score": 0
+      }
+    ],
+    "explanation": "40 : 200 × 100% = 20%.",
+    "quickTip": "Bagi dengan jumlah seluruh berita.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: riset humas",
+    "skbTags": [
+      "Riset dan Evaluasi Humas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-084",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Berita negatif naik dari 10 menjadi 15, tetapi jumlah seluruh berita naik dari 50 menjadi 150. Simpulan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Porsi berita negatif naik sebesar 50% dari semula",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Porsi berita negatif turun dari 50% menjadi 15%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Porsi berita negatif naik dari 10% menjadi 15%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Porsi berita negatif turun dari 20% menjadi 10%",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Porsi berita negatif tetap karena beritanya bertambah",
+        "score": 0
+      }
+    ],
+    "explanation": "10 : 50 = 20% dan 15 : 150 = 10%. Jumlahnya naik, tetapi porsinya turun. Isi kelima belas berita itu tetap perlu dibaca.",
+    "quickTip": "Bedakan jumlah dan porsi.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: riset humas",
+    "skbTags": [
+      "Riset dan Evaluasi Humas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-085",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Laporan tahunan humas hanya berisi 300 siaran pers, 1.200 unggahan, dan 40 acara. Pimpinan bertanya apakah warga makin paham kebijakan. Yang perlu ditambahkan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ukuran perubahan pemahaman warga sebelum dan sesudah kegiatan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "foto setiap acara yang diurutkan menurut jumlah tamu undangannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "daftar kamera dan komputer yang dipakai membuat setiap unggahan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jumlah halaman yang dicetak untuk seluruh siaran pers tahun itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "perbandingan jumlah unggahan dengan akun instansi yang lebih kecil",
+        "score": 0
+      }
+    ],
+    "explanation": "Data itu hanya menunjukkan keluaran. Survei pemahaman sebelum dan sesudah menunjukkan hasilnya.",
+    "quickTip": "Pimpinan bertanya hasil, bukan kegiatan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: evaluasi humas",
+    "skbTags": [
+      "Riset dan Evaluasi Humas",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-086",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Informasi keliru yang disebarkan dengan sengaja untuk menipu disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "konfirmasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "misinformasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "disinformasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "publikasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sosialisasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Misinformasi disebarkan tanpa niat menipu. Disinformasi disebarkan dengan sengaja.",
+    "quickTip": "Sengaja: disinformasi.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: literasi informasi",
+    "skbTags": [
+      "Hoaks dan Klarifikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-087",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Cara cepat memeriksa apakah sebuah foto lama dipakai untuk peristiwa baru adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghitung jumlah komentar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "melihat jumlah pengikut akun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mencetak foto pada kertas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memperbesar ukuran fotonya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pencarian gambar terbalik",
+        "score": 5
+      }
+    ],
+    "explanation": "Pencarian gambar terbalik menunjukkan kapan dan di mana foto itu pernah dimuat.",
+    "quickTip": "Telusuri asal fotonya.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: literasi informasi",
+    "skbTags": [
+      "Hoaks dan Klarifikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-088",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Tangkapan layar surat edaran beredar tanpa nomor surat dan tanda tangan. Langkah pertama humas adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memeriksa keasliannya kepada unit yang disebut",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "mengabaikannya karena bentuknya bukan surat asli",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membagikannya supaya warga dapat menilai sendiri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "meminta maaf atas isi surat edaran yang beredar itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membantahnya langsung sebelum memeriksa ke unitnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Klarifikasi harus berdasarkan fakta. Surat itu mungkin palsu, mungkin juga draf yang bocor.",
+    "quickTip": "Verifikasi sebelum membantah.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: klarifikasi",
+    "skbTags": [
+      "Hoaks dan Klarifikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-089",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Judul klarifikasi yang paling baik untuk membantah kabar bahwa kartu bansos harus dibayar Rp50.000 adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kartu Bansos Gratis: Laporkan Pihak yang Meminta Uang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Kartu Bansos Harus Dibayar Rp50.000? Simak Penjelasannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pemerintah Prihatin atas Beredarnya Kabar Tidak Benar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Benarkah Bansos Berbayar? Ini yang Perlu Diketahui Warga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Heboh Warga Diminta Bayar Rp50.000 untuk Kartu Bansos",
+        "score": 0
+      }
+    ],
+    "explanation": "Banyak orang hanya membaca judul. Fakta yang benar ditempatkan di depan tanpa mengulang kabar bohongnya, lalu diikuti tindakan.",
+    "quickTip": "Mulai dari fakta, bukan dari hoaksnya.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: klarifikasi",
+    "skbTags": [
+      "Hoaks dan Klarifikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-090",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Hoaks tentang vaksin beredar di grup percakapan satu desa. Akun resmi kementerian sudah membantah, tetapi warga tetap percaya. Tindakan yang paling mungkin efektif adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyebut warga desa itu kurang pandai supaya mereka merasa malu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengunggah bantahan yang sama setiap jam di akun kementerian",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Melibatkan bidan dan tokoh setempat untuk menjelaskan langsung",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mematikan jaringan internet desa sampai pembicaraannya berhenti",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengirim naskah peraturan lengkap kepada setiap anggota grupnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kepercayaan bergantung pada siapa yang menyampaikan. Tokoh yang dikenal dapat menjawab kekhawatiran warga dalam percakapan dua arah.",
+    "quickTip": "Pakai penyampai yang dipercaya.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: klarifikasi",
+    "skbTags": [
+      "Hoaks dan Klarifikasi",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-091",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Teks yang menerangkan isi gambar bagi pembaca layar tunanetra disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tanda air",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "judul berita",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tagar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kode warna",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "teks alternatif",
+        "score": 5
+      }
+    ],
+    "explanation": "Teks alternatif (alt text) menjelaskan isi atau fungsi gambar sehingga informasinya dapat diakses semua orang.",
+    "quickTip": "Alt text untuk pembaca layar.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: konten aksesibel",
+    "skbTags": [
+      "Produksi Konten",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-092",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Video layanan publik diberi takarir (subtitle) dan juru bahasa isyarat terutama supaya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penyandang tuli dapat memahami isinya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "ukuran berkas videonya menjadi kecil",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "durasi videonya menjadi lebih pendek",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "warna videonya tampak lebih cerah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penonton tidak dapat menyimpannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Takarir juga membantu penonton yang menonton tanpa suara.",
+    "quickTip": "Akses untuk semua.",
+    "reference": "UU 8/2016 tentang Penyandang Disabilitas",
+    "skbTags": [
+      "Produksi Konten",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-093",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Humas ingin memakai foto dari internet untuk poster resmi. Hal yang harus dipastikan lebih dahulu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lisensi atau izin pemakaian",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "jumlah orang yang menyukainya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "warna yang paling mencolok",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "waktu foto itu diunggah ulang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jenis kamera yang dipakainya",
+        "score": 0
+      }
+    ],
+    "explanation": "Foto dilindungi hak cipta walaupun mudah diunduh. Pencantuman nama saja tidak menggantikan izin.",
+    "quickTip": "Mudah diunduh tidak berarti bebas dipakai.",
+    "reference": "UU 28/2014 tentang Hak Cipta",
+    "skbTags": [
+      "Produksi Konten",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-094",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Infografis bansos memuat 420 kata, 9 warna, dan huruf berukuran kecil. Uji coba menunjukkan hanya 2 dari 10 warga menemukan syaratnya. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta warga membacanya lebih lama sampai syaratnya ditemukan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memilih satu pesan utama dan menonjolkan syaratnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menambah foto pejabat supaya infografisnya tampak lebih resmi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengecilkan huruf supaya semua penjelasannya dapat dimasukkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menambah warna supaya setiap bagian memiliki ciri yang berbeda",
+        "score": 0
+      }
+    ],
+    "explanation": "Terlalu banyak unsur bersaing meminta perhatian. Hierarki yang jelas membantu orang menemukan informasi yang dibutuhkan.",
+    "quickTip": "Kurangi, lalu tonjolkan yang terpenting.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: desain informasi",
+    "skbTags": [
+      "Produksi Konten",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-095",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Fotografer humas memotret anak korban kekerasan dengan wajah terlihat jelas untuk laporan kegiatan. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tidak memublikasikannya dan melindungi identitas anak itu",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Memublikasikannya asalkan nama lengkapnya ditulis benar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memublikasikannya setelah acara lewat selama satu bulan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memublikasikannya di media sosial, tetapi bukan di situs",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memublikasikannya karena wajah anak itu menggugah empati",
+        "score": 0
+      }
+    ],
+    "explanation": "Identitas anak korban wajib dirahasiakan. Kegiatan dapat digambarkan dengan foto yang tidak menunjukkan identitasnya.",
+    "quickTip": "Kepentingan anak di atas kebutuhan konten.",
+    "reference": "UU 35/2014 tentang Perlindungan Anak",
+    "skbTags": [
+      "Produksi Konten",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-096",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "EASY",
+    "stem": "Catatan resmi jalannya rapat dan keputusan yang dihasilkannya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "agenda",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memo",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "disposisi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "notula",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kuitansi",
+        "score": 0
+      }
+    ],
+    "explanation": "Notula memuat waktu, peserta, pembahasan, keputusan, dan penanggung jawab tindak lanjutnya.",
+    "quickTip": "Hasil rapat: notula.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: administrasi perkantoran",
+    "skbTags": [
+      "Administrasi Perkantoran",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-097",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Petunjuk tertulis pimpinan pada surat masuk tentang tindak lanjutnya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lampiran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ekspedisi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tembusan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "notula",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "disposisi",
+        "score": 5
+      }
+    ],
+    "explanation": "Disposisi memuat instruksi, penerima, dan batas waktu tindak lanjut.",
+    "quickTip": "Instruksi pada surat: disposisi.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: administrasi perkantoran",
+    "skbTags": [
+      "Administrasi Perkantoran",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-098",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "MEDIUM",
+    "stem": "Bagian notula yang paling penting supaya hasil rapat dijalankan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hidangan yang disajikan selama rapat berjalan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "urutan tempat duduk seluruh peserta rapat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ucapan pembukaan yang ditulis kata demi kata",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "keputusan, penanggung jawab, dan tenggatnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "warna spanduk dan hiasan ruang rapatnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Tanpa penanggung jawab dan tenggat, keputusan mudah tidak ditindaklanjuti.",
+    "quickTip": "Apa, siapa, kapan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: administrasi perkantoran",
+    "skbTags": [
+      "Administrasi Perkantoran",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-099",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Pimpinan memiliki rapat pukul 09.00–10.30 di kantor dan undangan pukul 11.00 di tempat yang berjarak 50 menit. Tidak ada rapat lain. Langkah sekretaris yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengganti jam di undangan supaya terlihat tidak bertabrakan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membiarkannya karena rapat pertama mungkin selesai lebih cepat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menunggu sampai pukul 10.30, lalu memberi tahu pimpinannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menghapus salah satu jadwal tanpa memberi tahu pimpinannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memberi tahu bentroknya dan menawarkan pilihan jadwal",
+        "score": 5
+      }
+    ],
+    "explanation": "Perjalanan 50 menit membuat pimpinan tiba pukul 11.20. Masalah yang disampaikan lebih awal masih dapat diatur, misalnya hadir daring atau mewakilkan.",
+    "quickTip": "Hitung juga waktu perjalanan.",
+    "reference": "Kisi-kisi SKB Arsiparis dan Pranata Humas: administrasi perkantoran",
+    "skbTags": [
+      "Administrasi Perkantoran",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-arh-100",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Arsiparis, Pengadministrasi & Pranata Humas",
+    "difficulty": "HOTS",
+    "stem": "Surat undangan bertanda \"segera\" diterima pukul 08.00. Buku agenda menunjukkan surat itu baru sampai ke pimpinan pukul 15.00, setelah acaranya selesai. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghapus kolom waktu supaya keterlambatannya tidak tercatat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memilah surat menurut tingkat kesegeraannya saat diterima",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Mengantar semua surat bersamaan pada akhir jam kerja setiap hari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meminta pengirim menuliskan kata segera dengan huruf lebih besar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membiarkan pimpinan mengambil suratnya sendiri di meja penerima",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesegeraan harus dikenali ketika surat masuk, lalu diberi jalur dan batas waktu penyampaian sendiri.",
+    "quickTip": "Segera berarti didahulukan sejak pintu masuk.",
+    "reference": "Peraturan ANRI 5/2021 tentang Pedoman Umum Tata Naskah Dinas",
+    "skbTags": [
+      "Administrasi Perkantoran",
+      "Arsiparis",
+      "Pranata Humas",
+      "Pengadministrasi"
+    ],
+    "status": "PUBLISHED"
+  }
+]

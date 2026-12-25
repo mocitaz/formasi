@@ -1,0 +1,3287 @@
+[
+  {
+    "id": "q-skb-imi-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Paspor diplomatik dan paspor dinas Republik Indonesia diterbitkan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kementerian Luar Negeri",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Mahkamah Agung",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sekretariat Negara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kementerian Perhubungan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kementerian Dalam Negeri",
+        "score": 0
+      }
+    ],
+    "explanation": "Paspor biasa diterbitkan imigrasi. Paspor diplomatik dan dinas diterbitkan Menteri Luar Negeri.",
+    "quickTip": "Diplomatik dan dinas: Kemlu.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Dokumen Perjalanan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Paspor seorang WNI hilang di luar negeri dan ia harus segera pulang. Dokumen pengganti yang dapat diberikan perwakilan RI adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Visa Kunjungan Saat Tiba",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Surat Perjalanan Laksana Paspor",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Kartu Perjalanan Pebisnis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Surat Keterangan Domisili",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kartu Izin Tinggal Terbatas",
+        "score": 0
+      }
+    ],
+    "explanation": "SPLP adalah dokumen pengganti paspor dalam keadaan tertentu dan berlaku untuk waktu terbatas.",
+    "quickTip": "Laksana paspor: pengganti sementara.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Dokumen Perjalanan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Data paspor elektronik disimpan dalam cip. Manfaat utamanya di tempat pemeriksaan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memperpanjang masa berlaku paspor tanpa perlu permohonan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "membebaskan pemegangnya dari semua pemeriksaan negara lain",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menyimpan uang elektronik untuk biaya perjalanan pemegangnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menggantikan visa untuk semua negara yang akan dikunjungi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mempermudah pencocokan identitas dan menyulitkan pemalsuan",
+        "score": 5
+      }
+    ],
+    "explanation": "Cip memuat data biometrik yang dapat dibandingkan dengan pemegangnya. Kewajiban visa tetap mengikuti aturan negara tujuan.",
+    "quickTip": "Cip menguatkan identitas, bukan menghapus visa.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: dokumen perjalanan",
+    "skbTags": [
+      "Dokumen Perjalanan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Petugas menemukan foto pada paspor sesuai dengan pembawanya, tetapi jahitan halaman biodata berbeda dan cipnya tidak terbaca. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyobek paspornya supaya tidak dapat dipakai lagi oleh siapa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meloloskannya karena foto pada paspor sudah sesuai dengan wajahnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyuruhnya kembali ke antrean lain yang pemeriksaannya lebih cepat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengarahkannya ke pemeriksaan lanjutan dan menguji dokumennya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menahan semua penumpang yang datang dengan pesawat yang sama",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesesuaian foto tidak cukup karena halaman dapat diganti. Pemeriksaan sekunder dan laboratorium forensik memastikan keaslian tanpa menghambat antrean.",
+    "quickTip": "Satu cocok, dua janggal: periksa lanjutan.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pemeriksaan keimigrasian",
+    "skbTags": [
+      "Dokumen Perjalanan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Seorang ibu mengajukan paspor untuk anaknya yang berusia 9 tahun. Ayah anak itu menelepon dan menyatakan keberatan karena hak asuh masih disidangkan. Petugas sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta anak itu memilih orang tua yang paling disukainya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menerbitkannya karena ibu datang langsung bersama anaknya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menerbitkan dua paspor supaya kedua orang tuanya merasa adil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memeriksa dokumen hak asuh dan persetujuan sebelum memproses",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menolaknya selamanya karena orang tuanya sedang bercerai",
+        "score": 0
+      }
+    ],
+    "explanation": "Paspor anak menyangkut kepentingan terbaik anak dan risiko dibawa ke luar negeri tanpa izin. Status hak asuh harus jelas dahulu.",
+    "quickTip": "Kepentingan anak dan dasar hukumnya.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Dokumen Perjalanan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Pemegang izin tinggal terbatas akan berlibur ke negaranya, lalu kembali ke Indonesia tanpa mengurus visa baru. Dokumen yang ia perlukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "paspor diplomatik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "surat jaminan bank",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "surat bebas pajak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kartu lintas batas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "izin masuk kembali",
+        "score": 5
+      }
+    ],
+    "explanation": "Izin masuk kembali (re-entry permit) diberikan kepada pemegang izin tinggal terbatas atau tetap supaya dapat masuk lagi selama izinnya berlaku.",
+    "quickTip": "Pergi dan kembali: izin masuk kembali.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Visa dan Izin Tinggal",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Penjamin orang asing berkewajiban antara lain...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "melaporkan perubahan status dan alamat orang yang dijaminnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "membayar seluruh pajak orang asing di negara asalnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menikahi orang asing yang dijaminnya dalam waktu setahun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memberi pekerjaan tetap kepada setiap orang asing yang datang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyimpan paspor orang asing itu selama tinggal di Indonesia",
+        "score": 0
+      }
+    ],
+    "explanation": "Penjamin bertanggung jawab atas keberadaan dan kegiatan orang asing yang dijaminnya. Menahan paspor orang lain bukan kewajibannya.",
+    "quickTip": "Menjamin berarti ikut melapor.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Visa dan Izin Tinggal",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Investor asing memiliki izin tinggal untuk penanaman modal. Pemeriksaan menunjukkan kantornya kosong, tidak ada kegiatan usaha, dan ia mengajar di tempat kursus. Langkah yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberinya status warga negara supaya ia bebas bekerja di mana saja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta tempat kursusnya mengaku sebagai kantor milik investor itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memeriksa kebenaran izinnya dan mengenakan tindakan sesuai hasilnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Memperpanjang izinnya dahulu supaya ia sempat membuka usahanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membiarkannya karena mengajar bermanfaat bagi masyarakat sekitar",
+        "score": 0
+      }
+    ],
+    "explanation": "Izin investasi yang fiktif dan kegiatan yang tidak sesuai tujuan merupakan pelanggaran. Bukti dikumpulkan sebelum tindakan ditetapkan.",
+    "quickTip": "Cocokkan izin dengan kenyataannya.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Visa dan Izin Tinggal",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Izin tinggal seorang pasien asing berakhir besok. Dokter menyatakan ia tidak dapat terbang selama tiga minggu. Penanganan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membantu pengajuan izinnya dengan keterangan medis",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menunggu ia sembuh, lalu memberi sanksi yang paling berat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta rumah sakit memulangkannya walaupun belum stabil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membiarkan izinnya habis tanpa catatan karena ia sedang sakit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mendeportasinya malam ini supaya izinnya tidak sempat berakhir",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan tetap berlaku, tetapi keadaan kemanusiaan memiliki jalur resmi. Pengajuan sebelum izin berakhir menghindarkan pelanggaran.",
+    "quickTip": "Cari jalur sah sebelum tenggat.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pelayanan izin tinggal",
+    "skbTags": [
+      "Visa dan Izin Tinggal",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Pemilik penginapan wajib memberikan data tamu asing apabila diminta oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengurus koperasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "agen perjalanan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "petugas parkir",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pejabat imigrasi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "tamu lainnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kewajiban ini membantu pengawasan keberadaan orang asing. Pelaporannya kini dilakukan secara elektronik.",
+    "quickTip": "Pengawasan orang asing: imigrasi.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Pengawasan Orang Asing",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Pengawasan administratif terhadap orang asing dilakukan dengan cara...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengikuti kegiatan orang asing secara terbuka setiap saat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menggeledah rumah setiap orang asing pada malam hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menahan semua orang asing yang baru tiba di bandara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "melarang orang asing berbicara dengan warga setempat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengumpulkan dan mengolah data perlintasan serta izinnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pengawasan administratif bertumpu pada data. Pengawasan lapangan dilakukan lewat pemantauan, patroli, atau operasi.",
+    "quickTip": "Administratif: data dan dokumen.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Pengawasan Orang Asing",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Aplikasi menunjukkan 14 orang asing tinggal di satu kamar kos berukuran kecil. Pemilik kos berkata hanya ada dua orang. Penjelasan yang paling perlu diperiksa adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "alamat itu dipakai sebagai alamat fiktif oleh pihak pengurusnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "empat belas orang itu tidur bergantian sehingga pemiliknya lupa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "aplikasinya menghitung setiap orang asing sebanyak tujuh kali",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kamar itu bertambah luas setiap kali ada tamu asing yang datang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemilik kos wajib menampung semua orang asing di kota tersebut",
+        "score": 0
+      }
+    ],
+    "explanation": "Banyak orang pada satu alamat adalah tanda alamat fiktif, sering terkait dengan penjamin atau biro yang sama. Pola itu menjadi arah penyelidikan.",
+    "quickTip": "Data tidak masuk akal: telusuri pengurusnya.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pengawasan orang asing",
+    "skbTags": [
+      "Pengawasan Orang Asing",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Warga melaporkan seorang asing hanya karena wajahnya tampak mencurigakan. Tidak ada kegiatan yang melanggar. Tanggapan petugas yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyebarkan fotonya supaya seluruh warga ikut mengawasi gerakannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menangkapnya karena laporan warga selalu menjadi bukti pelanggaran",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengabaikan semua laporan warga tentang orang asing sejak hari itu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memeriksa datanya secara wajar tanpa menganggapnya pelaku",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Meminta orang asing itu pindah supaya warga kembali merasa nyaman",
+        "score": 0
+      }
+    ],
+    "explanation": "Penampilan bukan dasar kecurigaan yang sah. Pemeriksaan data dilakukan proporsional dan menghormati martabat orang.",
+    "quickTip": "Nilai kegiatan, bukan wajah.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pengawasan orang asing",
+    "skbTags": [
+      "Pengawasan Orang Asing",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Memaksa orang asing keluar dari wilayah Indonesia disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "transmigrasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ekstradisi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "deportasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "naturalisasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "repatriasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Deportasi adalah tindakan administratif keimigrasian. Ekstradisi adalah penyerahan tersangka atau terpidana kepada negara yang memintanya.",
+    "quickTip": "Dikeluarkan dari negara: deportasi.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Penegakan Hukum Keimigrasian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Perbedaan deportasi dan ekstradisi adalah ekstradisi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hanya berlaku bagi wisatawan yang izinnya habis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memerlukan permintaan negara lain terkait perkara pidana",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "bertujuan memberi kewarganegaraan kepada pelaku",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dilakukan tanpa memperhatikan perjanjian apa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "selalu diputuskan oleh petugas konter di bandara",
+        "score": 0
+      }
+    ],
+    "explanation": "Ekstradisi adalah kerja sama hukum pidana antarnegara. Deportasi adalah keputusan administratif negara tempat orang itu berada.",
+    "quickTip": "Ekstradisi: ada negara peminta.",
+    "reference": "UU 1/1979 tentang Ekstradisi",
+    "skbTags": [
+      "Penegakan Hukum Keimigrasian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Orang yang memasukkan rombongan orang asing secara tidak sah untuk memperoleh keuntungan melakukan tindak pidana...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pencucian uang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pemalsuan merek",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "persaingan curang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penyelundupan manusia",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "penggelapan pajak",
+        "score": 0
+      }
+    ],
+    "explanation": "Penyelundupan manusia berpusat pada pelintasan batas secara tidak sah demi keuntungan. Perdagangan orang berpusat pada eksploitasi.",
+    "quickTip": "Melintas ilegal demi untung: penyelundupan.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Penegakan Hukum Keimigrasian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Warga asing kehilangan paspor dan izin tinggalnya masih berlaku tiga bulan. Seorang calo menawarkan \"surat keterangan imigrasi\" dalam satu jam. Tindakan yang benar bagi warga asing itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membeli surat dari calo supaya ia tidak perlu melapor ke mana pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "melapor ke polisi, kedutaannya, dan kantor imigrasi setempat",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menunggu izin tinggalnya habis, lalu baru mengurus paspornya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bersembunyi sampai paspornya ditemukan oleh orang lain",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memakai paspor temannya untuk sementara ketika bepergian",
+        "score": 0
+      }
+    ],
+    "explanation": "Laporan kehilangan menjadi dasar kedutaan menerbitkan dokumen pengganti. Imigrasi lalu memindahkan data izinnya. Surat dari calo adalah dokumen palsu.",
+    "quickTip": "Polisi, kedutaan, imigrasi.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Penegakan Hukum Keimigrasian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Tersangka penyelundupan menawarkan nama jaringan bila petugas mengembalikan ponselnya tanpa mencatat. Petugas sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolak dan mencatat keterangan itu melalui pemeriksaan resmi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Mengembalikannya karena nama jaringan lebih penting dari ponsel",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyalin isi ponselnya diam-diam, lalu menghapus semua datanya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membuang ponsel itu supaya tidak menjadi masalah bagi keduanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meminta uang tambahan supaya kesepakatannya menjadi seimbang",
+        "score": 0
+      }
+    ],
+    "explanation": "Ponsel adalah barang bukti yang justru dapat mengungkap jaringan. Kesepakatan tanpa catatan merusak perkara dan integritas.",
+    "quickTip": "Bukti tidak ditukar.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: penyidikan keimigrasian",
+    "skbTags": [
+      "Penegakan Hukum Keimigrasian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Unsur tindak pidana perdagangan orang meliputi proses, cara, dan tujuan. Yang termasuk tujuan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengangkutan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "perekrutan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ancaman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "eksploitasi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "penipuan",
+        "score": 0
+      }
+    ],
+    "explanation": "Perekrutan dan pengangkutan adalah proses. Penipuan dan ancaman adalah cara. Eksploitasi adalah tujuannya.",
+    "quickTip": "Untuk apa? Eksploitasi.",
+    "reference": "UU 21/2007 tentang Pemberantasan TPPO",
+    "skbTags": [
+      "Perdagangan Orang",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Korban perdagangan orang yang melakukan tindak pidana karena dipaksa pelakunya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tidak dipidana atas perbuatan yang dipaksakan itu",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "wajib membayar ganti rugi kepada orang yang memaksanya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "harus dideportasi dari negara kewarganegaraannya sendiri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kehilangan hak atas bantuan hukum dan pemulihan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dipidana lebih berat daripada pelaku utamanya",
+        "score": 0
+      }
+    ],
+    "explanation": "UU 21/2007 melindungi korban dari pemidanaan atas perbuatan yang dipaksakan. Penanganannya mengutamakan pemulihan.",
+    "quickTip": "Korban dipulihkan, bukan dihukum.",
+    "reference": "UU 21/2007, Pasal 18",
+    "skbTags": [
+      "Perdagangan Orang",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Lima pemuda akan terbang dengan visa wisata. Tiketnya dibeli orang yang sama, jawabannya persis sama, dan mereka tidak tahu nama perusahaan yang menjanjikan gaji Rp15 juta. Tindakan petugas yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mewawancarai terpisah, menunda keberangkatan, dan menghubungi unit TPPO",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menyita uang mereka sebagai jaminan agar tidak kembali ke bandara itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta mereka mengganti jawaban supaya tidak terdengar seperti dihafal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meloloskan mereka karena visanya masih berlaku dan tiketnya sudah lunas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memarahi mereka di depan antrean karena mudah tertipu oleh lowongan kerja",
+        "score": 0
+      }
+    ],
+    "explanation": "Beberapa tanda perekrutan nonprosedural muncul sekaligus. Wawancara terpisah melindungi calon korban dan membuka jejak perekrutnya.",
+    "quickTip": "Banyak tanda, pisahkan dan lindungi.",
+    "reference": "UU 21/2007 dan UU 18/2017 tentang Pelindungan PMI",
+    "skbTags": [
+      "Perdagangan Orang",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Korban yang dipulangkan menolak bicara dan ketakutan ketika melihat petugas berseragam. Pendekatan pertama yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengundang wartawan supaya kasusnya segera mendapat perhatian",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menuntutnya bercerita malam itu supaya ingatannya masih jelas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mempertemukannya dengan perekrutnya supaya ceritanya cocok",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memulangkannya sendirian tanpa memeriksa keadaan keluarganya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memastikan ia aman dan didampingi sebelum meminta keterangan",
+        "score": 5
+      }
+    ],
+    "explanation": "Korban trauma memerlukan rasa aman, pendamping, dan layanan kesehatan. Keterangan yang diperoleh setelahnya pun lebih baik.",
+    "quickTip": "Aman dahulu, keterangan kemudian.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: perlindungan korban",
+    "skbTags": [
+      "Perdagangan Orang",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Asas kewarganegaraan yang didasarkan pada keturunan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ius soli",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ius sanguinis",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "ius civile",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ius cogens",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ius gentium",
+        "score": 0
+      }
+    ],
+    "explanation": "Ius soli didasarkan pada tempat lahir. Indonesia pada dasarnya memakai keturunan, dengan ius soli terbatas.",
+    "quickTip": "Sanguinis: darah.",
+    "reference": "UU 12/2006 tentang Kewarganegaraan",
+    "skbTags": [
+      "Kewarganegaraan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Anak hasil perkawinan campuran yang berkewarganegaraan ganda terbatas harus memilih kewarganegaraannya paling lambat pada usia...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "17 tahun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "21 tahun",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "18 tahun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "25 tahun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "23 tahun",
+        "score": 0
+      }
+    ],
+    "explanation": "Kewarganegaraan ganda terbatas berlaku sampai usia 18 tahun, dan pilihannya disampaikan paling lambat tiga tahun setelahnya.",
+    "quickTip": "18 ditambah 3.",
+    "reference": "UU 12/2006 tentang Kewarganegaraan, Pasal 6",
+    "skbTags": [
+      "Kewarganegaraan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Orang asing yang mengajukan pewarganegaraan umumnya harus sudah tinggal di Indonesia paling singkat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "15 tahun berturut-turut atau 25 tahun tidak berturut-turut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "10 tahun berturut-turut atau 20 tahun tidak berturut-turut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "3 tahun berturut-turut atau 5 tahun tidak berturut-turut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "5 tahun berturut-turut atau 10 tahun tidak berturut-turut",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "1 tahun berturut-turut atau 2 tahun tidak berturut-turut",
+        "score": 0
+      }
+    ],
+    "explanation": "Syarat lain antara lain berusia 18 tahun atau sudah menikah, sehat, dan dapat berbahasa Indonesia.",
+    "quickTip": "Lima berturut-turut, sepuluh terputus.",
+    "reference": "UU 12/2006 tentang Kewarganegaraan, Pasal 9",
+    "skbTags": [
+      "Kewarganegaraan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Seorang WNI memperoleh kewarganegaraan negara lain atas kemauannya sendiri. Dua tahun kemudian, ia meminta perpanjangan paspor Indonesia. Tanggapan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengabulkannya karena orang tuanya masih tinggal di Indonesia",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengabulkannya karena paspor Indonesianya yang lama masih disimpan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menolaknya dan melarangnya masuk ke wilayah Indonesia selamanya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menolaknya setelah memastikan ia sudah kehilangan kewarganegaraan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Mengabulkannya asalkan ia bersedia membayar biaya dua kali lipat",
+        "score": 0
+      }
+    ],
+    "explanation": "Memperoleh kewarganegaraan lain atas kemauan sendiri menyebabkan hilangnya kewarganegaraan Indonesia. Ia dapat masuk sebagai orang asing atau menempuh prosedur memperolehnya kembali.",
+    "quickTip": "Paspor lama bukan bukti status sekarang.",
+    "reference": "UU 12/2006 tentang Kewarganegaraan, Pasal 23",
+    "skbTags": [
+      "Kewarganegaraan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Orang yang masuk atau keluar wilayah Indonesia wajib melewati pemeriksaan di...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kantor Kecamatan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tempat Pemeriksaan Imigrasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Unit Layanan Paspor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Balai Pemasyarakatan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rumah Detensi Imigrasi",
+        "score": 0
+      }
+    ],
+    "explanation": "TPI berada di pelabuhan, bandara, pos lintas batas, atau tempat lain yang ditetapkan.",
+    "quickTip": "TPI: pintu masuk dan keluar.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Tempat Pemeriksaan Imigrasi",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Alat angkut yang membawa penumpang asing tanpa dokumen perjalanan yang sah dapat dikenai kewajiban...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghentikan seluruh penerbangan selama satu tahun penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menerbitkan paspor baru untuk penumpang yang dibawanya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membayar biaya beban dan membawa penumpangnya kembali",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "menyediakan rumah bagi penumpang itu di wilayah Indonesia",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengganti pesawatnya dengan kapal penumpang yang lain",
+        "score": 0
+      }
+    ],
+    "explanation": "Penanggung jawab alat angkut harus memeriksa dokumen penumpang sebelum berangkat.",
+    "quickTip": "Pengangkut ikut bertanggung jawab.",
+    "reference": "UU 6/2011 jo. UU 63/2024 tentang Keimigrasian",
+    "skbTags": [
+      "Tempat Pemeriksaan Imigrasi",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Tersedia tiga konter. Setiap pemeriksaan memerlukan 1 menit. Sebanyak 240 penumpang tiba bersamaan dan ada 90 orang yang memakai pintu otomatis. Lama antrean konter selesai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30 menit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "90 menit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "80 menit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "150 menit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "50 menit",
+        "score": 5
+      }
+    ],
+    "explanation": "Yang memakai konter 240 − 90 = 150 orang. 150 : 3 = 50 menit.",
+    "quickTip": "Kurangi pengguna pintu otomatis dahulu.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pengelolaan TPI",
+    "skbTags": [
+      "Tempat Pemeriksaan Imigrasi",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Penumpang asing ditolak masuk dan berkata akan disiksa bila dipulangkan ke negaranya. Tindakan petugas yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengejek pengakuannya karena banyak orang memakai alasan sama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mencatat pengakuannya dan berkoordinasi sebelum memulangkannya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Memulangkannya dengan pesawat pertama tanpa mencatat ucapannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meloloskannya ke dalam kota tanpa pemeriksaan identitas lanjutan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meminta ia membuktikan penyiksaannya dalam waktu lima menit",
+        "score": 0
+      }
+    ],
+    "explanation": "Prinsip non-refoulement melarang pemulangan ke tempat yang mengancam nyawa atau kebebasan seseorang. Pengakuan itu harus diteruskan sesuai prosedur.",
+    "quickTip": "Ada ancaman jiwa: jangan langsung dipulangkan.",
+    "reference": "Konvensi Menentang Penyiksaan (UU 5/1998), Pasal 3",
+    "skbTags": [
+      "Tempat Pemeriksaan Imigrasi",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Tempat pelayanan bagi tahanan selama proses peradilan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rudenim",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lapas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rutan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Bapas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "LPKA",
+        "score": 0
+      }
+    ],
+    "explanation": "Rutan untuk tahanan, Lapas untuk pembinaan narapidana, LPKA untuk pembinaan anak binaan, dan Bapas untuk pembimbingan kemasyarakatan.",
+    "quickTip": "Tahanan: Rutan.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Fungsi Pemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Fungsi pemasyarakatan menurut UU 22/2022 meliputi pelayanan, pembinaan, pembimbingan kemasyarakatan, perawatan, pengamanan, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "peradilan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengamatan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "penyidikan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penuntutan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengampunan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengamatan dilakukan untuk mengetahui perkembangan serta risiko tahanan, anak, dan warga binaan.",
+    "quickTip": "Enam fungsi, yang terakhir pengamatan.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Fungsi Pemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Tujuan akhir pembinaan narapidana adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menerima hukuman tambahan sesuai penilaian petugasnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memutus hubungan dengan keluarga dan lingkungan asalnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "merasakan penderitaan yang sama dengan korban kejahatannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kembali ke masyarakat sebagai warga yang bertanggung jawab",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menjadi tenaga kerja tetap di lembaga pemasyarakatan itu",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemasyarakatan bertumpu pada reintegrasi sosial. Yang dihukum adalah kemerdekaannya, sedangkan martabatnya tetap dijaga.",
+    "quickTip": "Memasyarakatkan kembali.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Fungsi Pemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Lapas memiliki pelatihan las yang selalu penuh, tetapi hanya 10% lulusannya bekerja setelah bebas. Perusahaan meminta sertifikat dan rujukan. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambah jumlah peserta supaya angka sepuluh persennya bertambah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengganti seluruh pelatihan las dengan kegiatan olahraga setiap hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menambah sertifikasi dan menghubungkan peserta dengan perusahaan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Meminta peserta menyembunyikan riwayatnya ketika melamar pekerjaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menghentikan pelatihan karena mantan narapidana sulit memperoleh kerja",
+        "score": 0
+      }
+    ],
+    "explanation": "Keterampilannya ada, tetapi pengakuan dan jaringannya belum ada. Sertifikat dan kemitraan menutup kedua celah itu.",
+    "quickTip": "Isi celah yang disebut perusahaan.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pembinaan narapidana",
+    "skbTags": [
+      "Fungsi Pemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Narapidana berhak menjalankan ibadah sesuai dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lamanya masa pidana",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "agama atau kepercayaannya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "agama mayoritas di blok",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "persetujuan sesama napi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "keputusan kepala kamar",
+        "score": 0
+      }
+    ],
+    "explanation": "Hak beribadah tetap melekat selama menjalani pidana.",
+    "quickTip": "Kemerdekaannya dibatasi, imannya tidak.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Hak Warga Binaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Menurut Nelson Mandela Rules, penempatan sendirian yang berkepanjangan dilarang. Lamanya adalah lebih dari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "3 hari berturut-turut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "60 hari berturut-turut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "15 hari berturut-turut",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "24 jam berturut-turut",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "90 hari berturut-turut",
+        "score": 0
+      }
+    ],
+    "explanation": "Penempatan sendirian lebih dari 15 hari berturut-turut dianggap berkepanjangan dan dilarang.",
+    "quickTip": "Batas berkepanjangan: 15 hari.",
+    "reference": "Nelson Mandela Rules (PBB, 2015)",
+    "skbTags": [
+      "Hak Warga Binaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Standar PBB yang secara khusus mengatur perlakuan terhadap tahanan dan narapidana perempuan dikenal sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Havana Rules",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Geneva Rules",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bangkok Rules",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Tokyo Rules",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Beijing Rules",
+        "score": 0
+      }
+    ],
+    "explanation": "Bangkok Rules mengatur perempuan. Beijing Rules mengatur peradilan anak, dan Tokyo Rules mengatur tindakan nonpenahanan.",
+    "quickTip": "Perempuan: Bangkok.",
+    "reference": "Bangkok Rules (PBB, 2010)",
+    "skbTags": [
+      "Hak Warga Binaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Narapidana perempuan melahirkan. Bayinya sehat dan ibunya ingin menyusui, tetapi blok itu penuh dan pengap. Penanganan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memisahkan bayi itu segera supaya bloknya tidak semakin penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membiarkan keduanya di blok yang sama tanpa perubahan apa pun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta narapidana lain bergantian merawat bayi itu pada malam hari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyediakan ruang layak bagi keduanya beserta layanan kesehatan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Memulangkan ibunya tanpa putusan supaya masalahnya segera selesai",
+        "score": 0
+      }
+    ],
+    "explanation": "Kepentingan terbaik anak dan kesehatan ibu harus dipenuhi. Anak dapat tinggal bersama ibunya dalam batas usia yang ditentukan dengan fasilitas yang layak.",
+    "quickTip": "Dua orang, dua kebutuhan.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Hak Warga Binaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Narapidana mengeluh sakit dada. Petugas curiga ia berpura-pura karena kemarin melanggar aturan. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberinya obat milik petugas tanpa memeriksa kondisinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memintanya meminta maaf dahulu atas pelanggaran kemarin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menunggu sampai pagi untuk melihat apakah ia masih mengeluh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memanggil tenaga kesehatan segera dan mencatat keluhannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Memindahkannya ke sel hukuman supaya ia tidak mengulangi",
+        "score": 0
+      }
+    ],
+    "explanation": "Nyeri dada dapat mengancam nyawa. Perawatan adalah hak dan tidak boleh dijadikan alat hukuman.",
+    "quickTip": "Sakit diperiksa, bukan dinilai kelakuannya.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Hak Warga Binaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Pembimbingan warga binaan di luar lapas dengan membaurkannya dalam kehidupan masyarakat disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "asimilasi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "remisi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "abolisi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "grasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "amnesti",
+        "score": 0
+      }
+    ],
+    "explanation": "Remisi adalah pengurangan masa pidana. Grasi, amnesti, dan abolisi adalah wewenang Presiden.",
+    "quickTip": "Membaur: asimilasi.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Integrasi dan Pengurangan Pidana",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Pengampunan dari Presiden berupa perubahan, peringanan, atau penghapusan pidana atas permohonan terpidana disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "abolisi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "rehabilitasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "grasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "remisi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "amnesti",
+        "score": 0
+      }
+    ],
+    "explanation": "Grasi diajukan terpidana dan diberikan dengan memperhatikan pertimbangan Mahkamah Agung. Amnesti dan abolisi memperhatikan pertimbangan DPR.",
+    "quickTip": "Permohonan terpidana: grasi.",
+    "reference": "UU 22/2002 jo. UU 5/2010 tentang Grasi",
+    "skbTags": [
+      "Integrasi dan Pengurangan Pidana",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Kesempatan bagi narapidana untuk berada bersama keluarganya di rumah dalam waktu singkat selama menjalani pidana disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "remisi hari raya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "cuti mengunjungi keluarga",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "cuti menjelang bebas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "asimilasi kerja sosial",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pembebasan bersyarat",
+        "score": 0
+      }
+    ],
+    "explanation": "Cuti menjelang bebas diberikan pada akhir masa pidana, sedangkan cuti mengunjungi keluarga berlangsung singkat dan narapidana kembali ke lapas.",
+    "quickTip": "Pulang sebentar, lalu kembali.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Integrasi dan Pengurangan Pidana",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Dua narapidana sama-sama memenuhi syarat cuti bersyarat. Keluarga salah satunya menawarkan uang supaya usulnya didahulukan. Petugas sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolak uangnya dan memproses keduanya menurut urutan yang berlaku",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menunda keduanya supaya tidak ada yang merasa diperlakukan berbeda",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta keluarga lain membayar jumlah yang sama supaya menjadi adil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menerima uangnya karena narapidana itu memang sudah memenuhi syarat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mendahulukan yang membayar, lalu membagikan uangnya kepada petugas",
+        "score": 0
+      }
+    ],
+    "explanation": "Hak integrasi tidak diperjualbelikan. Urutan dan status usul yang terbuka mencegah pungutan.",
+    "quickTip": "Hak tidak memiliki tarif.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Integrasi dan Pengurangan Pidana",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Pencatatan identitas, barang bawaan, dan keadaan kesehatan ketika narapidana baru datang dilakukan pada tahap...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pelepasan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pembimbingan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "asimilasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kunjungan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penerimaan",
+        "score": 5
+      }
+    ],
+    "explanation": "Penerimaan memastikan dasar hukum penahanan, identitas, dan kondisi awal seseorang.",
+    "quickTip": "Baru datang: penerimaan.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pengamanan lapas",
+    "skbTags": [
+      "Pengamanan Lapas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Penggunaan kekuatan oleh petugas harus memenuhi asas perlu dan sebanding. Artinya, kekuatan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dipakai oleh narapidana senior atas perintah petugas jaga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dipakai setelah keadaan terkendali sebagai hukuman tambahan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dipakai setiap kali narapidana menolak menjawab salam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dipakai sekeras mungkin supaya kejadiannya tidak berulang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dipakai seminimal mungkin sesuai ancaman yang dihadapi",
+        "score": 5
+      }
+    ],
+    "explanation": "Kekuatan adalah pilihan terakhir untuk menghentikan ancaman, bukan hukuman. Setiap penggunaannya dilaporkan.",
+    "quickTip": "Secukupnya untuk menghentikan ancaman.",
+    "reference": "Nelson Mandela Rules (PBB, 2015)",
+    "skbTags": [
+      "Pengamanan Lapas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Dalam seminggu, dua blok saling mengejek, pesanan barang kantin naik tajam, dan beberapa narapidana minta pindah kamar. Petugas keamanan sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menganggapnya hal biasa karena belum ada seorang pun yang terluka",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menggabungkan kedua blok supaya mereka terbiasa satu sama lain",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menganggapnya tanda dini kericuhan dan menyusun pencegahannya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menutup kantin selamanya tanpa mencari penyebab perubahan itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengumumkan nama orang yang meminta pindah kamar kepada bloknya",
+        "score": 0
+      }
+    ],
+    "explanation": "Perubahan pola adalah peringatan dini. Penggalian informasi, mediasi, dan pemisahan dilakukan sebelum terjadi kekerasan, dengan merahasiakan sumbernya.",
+    "quickTip": "Baca polanya sebelum meledak.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: deteksi dini lapas",
+    "skbTags": [
+      "Pengamanan Lapas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Terjadi kebakaran di blok hunian. Petugas khawatir narapidana melarikan diri bila pintu dibuka. Prioritas yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyelamatkan penghuni ke titik aman yang dijaga petugas",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Membuka semua gerbang luar supaya penghuni lari ke jalan raya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menunggu izin tertulis dari kantor pusat sebelum membuka pintu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyelamatkan berkas registrasi sebelum membuka pintu kamar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menutup semua pintu sampai apinya padam dengan sendirinya",
+        "score": 0
+      }
+    ],
+    "explanation": "Nyawa adalah prioritas. Evakuasi bertahap ke area aman yang dijaga memenuhi keselamatan dan keamanan sekaligus.",
+    "quickTip": "Selamatkan orang, jaga titik kumpulnya.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: tanggap darurat lapas",
+    "skbTags": [
+      "Pengamanan Lapas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Seorang petugas muda diminta narapidana membelikan pulsa sebagai \"balas jasa\" karena pernah membantunya. Risiko utama bila ia menurutinya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ia terikat utang budi dan dapat ditekan memberi bantuan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "narapidana itu menjadi lebih rajin sehingga pembinaannya berhasil",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ia kehilangan kesempatan menerima barang dari narapidana yang lain",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "harga pulsa di sekitar lapas menjadi lebih mahal daripada biasanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ia harus membelikan pulsa dengan jumlah sama untuk seluruh petugas",
+        "score": 0
+      }
+    ],
+    "explanation": "Manipulasi sering dimulai dari permintaan kecil. Petugas menolak, mencatat, dan melaporkannya.",
+    "quickTip": "Permintaan kecil dapat menjadi jerat.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: integritas petugas",
+    "skbTags": [
+      "Pengamanan Lapas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Warga binaan yang berada dalam pembimbingan Bapas disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "terdakwa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "klien",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "saksi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penjamin",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tahanan",
+        "score": 0
+      }
+    ],
+    "explanation": "Tahanan berada di Rutan, narapidana di Lapas, dan klien dalam pembimbingan kemasyarakatan Bapas.",
+    "quickTip": "Di Bapas: klien.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Pembimbingan Kemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Sidang yang memberi saran tentang program pembinaan dan hak warga binaan dilakukan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Majelis Hakim Agung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Komisi Pemilihan Umum",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tim Pengamat Pemasyarakatan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Tim Pengawasan Orang Asing",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Dewan Pertimbangan Presiden",
+        "score": 0
+      }
+    ],
+    "explanation": "Tim Pengamat Pemasyarakatan (TPP) membahas hasil asesmen dan memberi pertimbangan kepada pimpinan.",
+    "quickTip": "TPP: pengamat pemasyarakatan.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Pembimbingan Kemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Klien Bapas rajin melapor, tetapi baru kehilangan pekerjaan dan kembali bergaul dengan kelompok lamanya. Tindakan pembimbing yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tidak berbuat apa-apa karena ia selalu datang melapor tepat waktu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengurangi jadwal lapornya supaya ia memiliki waktu mencari teman",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengusulkan pencabutan bebas bersyaratnya karena ia menganggur",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menilai ulang risikonya dan membantu akses pekerjaan serta dukungan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Melarangnya keluar rumah tanpa dasar aturan sampai masa pidananya habis",
+        "score": 0
+      }
+    ],
+    "explanation": "Kepatuhan melapor tidak menunjukkan seluruh risiko. Hilangnya pekerjaan dan pergaulan lama adalah faktor pengulangan tindak pidana yang harus ditangani.",
+    "quickTip": "Lihat risikonya, bukan hanya absennya.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pembimbingan kemasyarakatan",
+    "skbTags": [
+      "Pembimbingan Kemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Warga desa menolak kepulangan mantan narapidana pencurian. Keluarganya bersedia menerimanya. Peran Bapas yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta klien memberi uang kepada setiap warga yang menolaknya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkan klien ke kota lain tanpa bertanya kepada keluarganya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mempertemukan warga, keluarga, dan klien untuk menyepakati dukungannya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengembalikannya ke lapas sampai seluruh warga desa berubah pikiran",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Merahasiakan kepulangannya, lalu membiarkan klien menghadapinya sendiri",
+        "score": 0
+      }
+    ],
+    "explanation": "Reintegrasi memerlukan penerimaan masyarakat. Dialog menjawab kekhawatiran dan membagi peran, misalnya pendamping dan pekerjaan.",
+    "quickTip": "Pulihkan hubungan, bukan hanya memulangkan.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: reintegrasi sosial",
+    "skbTags": [
+      "Pembimbingan Kemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Lembaga tempat anak menjalani masa pidananya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rutan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bapas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "LPAS",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "LPKS",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "LPKA",
+        "score": 5
+      }
+    ],
+    "explanation": "LPKA untuk pembinaan khusus anak. LPAS untuk penempatan sementara selama proses peradilan. LPKS untuk penyelenggaraan kesejahteraan sosial.",
+    "quickTip": "Pidana anak: LPKA.",
+    "reference": "UU 11/2012 tentang SPPA",
+    "skbTags": [
+      "Anak dalam Pemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Anak dapat dijatuhi pidana menurut UU SPPA bila berumur paling sedikit...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "14 tahun",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "12 tahun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "17 tahun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "16 tahun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "10 tahun",
+        "score": 0
+      }
+    ],
+    "explanation": "Anak yang berkonflik dengan hukum berumur 12 sampai belum 18 tahun, tetapi yang belum 14 tahun hanya dapat dikenai tindakan.",
+    "quickTip": "Di bawah 14: tindakan.",
+    "reference": "UU 11/2012, Pasal 69",
+    "skbTags": [
+      "Anak dalam Pemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Anak binaan sering menyendiri dan nilainya turun. Teman sekamarnya memakai barang-barangnya. Ia berkata \"tidak apa-apa\". Pembina sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkannya ke lapas dewasa supaya ia menjadi lebih kuat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menerima jawabannya karena ia sudah menyatakan tidak apa-apa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Berbicara secara pribadi dan memeriksa kemungkinan perundungan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengurangi jam belajarnya supaya nilainya tidak lagi diperhatikan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menanyainya di depan teman sekamarnya supaya semuanya terbuka",
+        "score": 0
+      }
+    ],
+    "explanation": "Perubahan perilaku dan barang yang dipakai teman adalah tanda perundungan. Percakapan harus aman bagi anak itu.",
+    "quickTip": "Dengarkan tandanya, bukan hanya ucapannya.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pembinaan anak",
+    "skbTags": [
+      "Anak dalam Pemasyarakatan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Lapas berkapasitas 600 orang dihuni 900 orang. Kelebihan penghuninya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "33%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "150%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "67%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "50%",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "30%",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelebihan 300 : 600 = 50%. Tingkat huniannya 150%.",
+    "quickTip": "Kelebihan dibagi kapasitas.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: data pemasyarakatan",
+    "skbTags": [
+      "Data dan Perencanaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Dari 400 mantan narapidana, 60 kembali dipidana dalam tiga tahun. Tingkat residivismenya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "24%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "40%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "6%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "60%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "15%",
+        "score": 5
+      }
+    ],
+    "explanation": "60 : 400 × 100% = 15%.",
+    "quickTip": "Yang mengulangi dibagi seluruh yang bebas.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: data pemasyarakatan",
+    "skbTags": [
+      "Data dan Perencanaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Program A diikuti narapidana berisiko rendah dan residivismenya 8%. Program B diikuti yang berisiko tinggi dan residivismenya 20%. Kepala bagian ingin menutup B. Catatan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Program A terbukti lebih baik karena angkanya jauh lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Program B terbukti menyebabkan pesertanya kembali melanggar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pesertanya berbeda, jadi bandingkan dengan yang berisiko sama",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Kedua program harus ditutup karena residivismenya bukan nol",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Peserta B harus dipindahkan ke A supaya angkanya ikut rendah",
+        "score": 0
+      }
+    ],
+    "explanation": "Peserta berisiko tinggi memang lebih mungkin mengulang. Program B mungkin menurunkan angka dari 40% menjadi 20%.",
+    "quickTip": "Bandingkan yang setara.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: evaluasi pembinaan",
+    "skbTags": [
+      "Data dan Perencanaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Kantor imigrasi menerima 180 pemohon per hari. Survei menunjukkan 60 di antaranya datang dua kali karena syaratnya tidak lengkap. Perbaikan yang paling mengurangi antrean adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membatasi pemohon menjadi 120 orang tanpa memperbaiki informasinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memeriksa kelengkapan syarat secara daring sebelum hari kedatangan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Memulangkan pemohon lebih cepat tanpa memberi tahu kekurangannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meminta pemohon datang lebih pagi supaya antreannya selesai siang hari",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menambah kursi tunggu supaya semua pemohon dapat duduk dengan nyaman",
+        "score": 0
+      }
+    ],
+    "explanation": "Sepertiga kedatangan adalah ulangan. Pemeriksaan awal mencegahnya dan menghemat waktu warga serta petugas.",
+    "quickTip": "Hilangkan kedatangan yang tidak perlu.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pelayanan keimigrasian",
+    "skbTags": [
+      "Data dan Perencanaan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Pemohon paspor lansia dan penyandang disabilitas sebaiknya diberi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "syarat lebih banyak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "biaya tambahan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "antrean terpanjang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "layanan prioritas",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "jadwal paling akhir",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelompok rentan berhak atas perlakuan khusus tanpa biaya tambahan.",
+    "quickTip": "Rentan: didahulukan.",
+    "reference": "UU 25/2009 tentang Pelayanan Publik",
+    "skbTags": [
+      "Pelayanan dan Integritas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Calo menjual kuota antrean paspor daring Rp300.000. Pengendalian yang paling langsung mencegahnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menaikkan biaya paspor supaya calonya memperoleh lebih sedikit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengurangi jumlah kuota supaya calonya kesulitan membelinya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memasang poster antikorupsi dengan ukuran yang lebih besar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membuka kuota pada tengah malam tanpa pengumuman apa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengaitkan setiap kuota dengan NIK pemohonnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Kuota yang terikat identitas tidak berguna bagi pembeli lain sehingga pasar calo hilang.",
+    "quickTip": "Buat kuotanya tidak dapat dijual.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: antipungutan liar",
+    "skbTags": [
+      "Pelayanan dan Integritas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Atasan meminta Anda meloloskan tamu asing tanpa pencatatan karena \"kenalan pejabat\". Sikap yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meloloskannya, lalu mencatat datanya dengan tanggal yang lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menahannya berjam-jam sebagai bentuk protes kepada atasan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meloloskannya karena perintah atasan harus selalu dijalankan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meminta rekan lain melakukannya supaya Anda tidak terlibat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tetap memeriksa sesuai prosedur dan melaporkan permintaan itu",
+        "score": 5
+      }
+    ],
+    "explanation": "Perintah yang melanggar hukum tidak wajib ditaati. Pencatatan perlintasan adalah dasar keamanan negara.",
+    "quickTip": "Prosedur berlaku untuk semua orang.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: integritas petugas",
+    "skbTags": [
+      "Pelayanan dan Integritas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Keluarga pengunjung marah karena makanan yang dibawanya diperiksa. Ia berkata petugas menuduhnya menyelundupkan barang. Tanggapan terbaik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menjelaskan aturan berlaku bagi semua dan memeriksa dengan sopan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Membuang makanannya karena ia sudah berbicara dengan nada tinggi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Melarangnya berkunjung selamanya karena mempertanyakan aturan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memeriksa barangnya lebih lama daripada pengunjung yang lain",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membatalkan pemeriksaan supaya ia tidak marah di depan pengunjung lain",
+        "score": 0
+      }
+    ],
+    "explanation": "Penjelasan yang sama untuk semua orang dan perlakuan sopan menurunkan ketegangan tanpa melonggarkan keamanan.",
+    "quickTip": "Tegas pada aturan, sopan pada orang.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: pelayanan kunjungan",
+    "skbTags": [
+      "Pelayanan dan Integritas",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Penduduk perbatasan dapat memakai dokumen khusus untuk melintas di wilayah tertentu, yaitu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Surat Izin Berlayar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kartu Tanda Pencari Kerja",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Izin Tinggal Tetap",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Paspor Diplomatik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pas Lintas Batas",
+        "score": 5
+      }
+    ],
+    "explanation": "Pas lintas batas berlaku bagi penduduk di kawasan perbatasan sesuai perjanjian kedua negara.",
+    "quickTip": "Warga perbatasan: pas lintas batas.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: perbatasan",
+    "skbTags": [
+      "Kerja Sama dan Perbatasan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Red notice Interpol pada dasarnya merupakan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dokumen perjalanan untuk orang yang kehilangan paspornya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "permintaan mencari dan menahan sementara orang untuk diekstradisi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "daftar wisatawan yang memperoleh bebas visa kunjungan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "izin bagi polisi asing menangkap orang di wilayah Indonesia",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "putusan bersalah yang berlaku di semua negara anggota Interpol",
+        "score": 0
+      }
+    ],
+    "explanation": "Red notice bukan surat perintah penangkapan internasional yang mengikat. Tindakannya mengikuti hukum setiap negara.",
+    "quickTip": "Permintaan, bukan putusan.",
+    "reference": "Interpol",
+    "skbTags": [
+      "Kerja Sama dan Perbatasan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Di sebuah desa perbatasan, warga melintas setiap hari untuk berdagang lewat jalan kecil tanpa pos. Penanganan yang paling seimbang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkan desa itu ke kota yang jauh dari perbatasan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membuka layanan lintas batas berkala dan mendata warganya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Membiarkan semua orang lewat tanpa pencatatan apa pun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memagari seluruh perbatasan dan melarang perdagangan warga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menangkap setiap warga yang membawa barang dagangannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Pendataan dan layanan bergerak memenuhi kebutuhan warga sekaligus membedakannya dari pelintas ilegal.",
+    "quickTip": "Atur pelintasannya, jangan matikan penghidupannya.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: perbatasan",
+    "skbTags": [
+      "Kerja Sama dan Perbatasan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Negara mitra meminta data perlintasan seorang WNI lewat pesan pribadi kepada petugas. Alasannya penyidikan mendesak. Petugas sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengarahkan permintaannya ke jalur resmi kerja sama antarnegara",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menghapus data WNI itu supaya tidak dapat diminta negara lain",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengirim datanya karena yang meminta adalah aparat penegak hukum",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengunggah datanya supaya dapat dilihat oleh semua negara mitra",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengirim sebagian data supaya hubungan baiknya tetap terjaga",
+        "score": 0
+      }
+    ],
+    "explanation": "Data perlintasan adalah data pribadi yang dilindungi. Bantuan antarnegara memiliki jalur, dasar hukum, dan pencatatan.",
+    "quickTip": "Mendesak pun lewat jalur resmi.",
+    "reference": "UU 1/2006 tentang Bantuan Timbal Balik dalam Masalah Pidana",
+    "skbTags": [
+      "Kerja Sama dan Perbatasan",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "EASY",
+    "stem": "Skrining yang paling penting ketika narapidana batuk lebih dari dua minggu adalah skrining...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "rabun jauh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "patah tulang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tuberkulosis",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "kolesterol",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "buta warna",
+        "score": 0
+      }
+    ],
+    "explanation": "Hunian yang padat mempercepat penularan tuberkulosis sehingga penemuan dini sangat penting.",
+    "quickTip": "Batuk lama di tempat padat: TBC.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: kesehatan warga binaan",
+    "skbTags": [
+      "Kesehatan dan Lingkungan Hunian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Asas bahwa layanan kesehatan di lapas setara dengan yang tersedia di masyarakat disebut asas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "efisiensi anggaran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pembalasan setimpal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "praduga bersalah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kerahasiaan negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kesetaraan perawatan",
+        "score": 5
+      }
+    ],
+    "explanation": "Narapidana kehilangan kemerdekaan bergerak, bukan hak atas kesehatan.",
+    "quickTip": "Mutu di dalam sama dengan di luar.",
+    "reference": "Nelson Mandela Rules (PBB, 2015)",
+    "skbTags": [
+      "Kesehatan dan Lingkungan Hunian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Data kesehatan narapidana pada dasarnya hanya boleh diketahui oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pemasok makanan untuk dapur lembaga itu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "semua petugas yang bertugas pada hari itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "narapidana yang tinggal di kamar yang sama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengunjung yang datang membawa identitas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tenaga kesehatan dan pihak yang berwenang",
+        "score": 5
+      }
+    ],
+    "explanation": "Kerahasiaan medis tetap berlaku di lapas. Pengecualiannya terbatas pada kepentingan yang diatur, misalnya pencegahan penularan.",
+    "quickTip": "Rahasia medis tetap rahasia.",
+    "reference": "Nelson Mandela Rules (PBB, 2015)",
+    "skbTags": [
+      "Kesehatan dan Lingkungan Hunian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Sebanyak 24 penghuni diare dalam dua hari. Semuanya berasal dari blok yang memakai tandon air yang sama. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghentikan pemakaian tandon itu, merawat yang sakit, dan menguji air",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Mengurangi jatah minum semua penghuni sampai jumlah penderitanya turun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menunggu seminggu untuk melihat apakah penyakitnya sembuh sendiri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membagikan obat diare kepada semua blok tanpa memeriksa sumber airnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memindahkan yang sakit ke blok lain supaya penyakitnya cepat berkurang",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesamaan tandon menunjuk pada sumber bersama. Menghentikan paparan dan mengobati penderita dilakukan bersamaan.",
+    "quickTip": "Sumber sama, putuskan sumbernya.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: kesehatan warga binaan",
+    "skbTags": [
+      "Kesehatan dan Lingkungan Hunian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Narapidana lansia berusia 74 tahun ditempatkan di lantai dua dan pernah jatuh di tangga. Perlakuan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkannya karena semua narapidana harus diperlakukan sama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkannya ke kamar lantai dasar dan menilai kebutuhannya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Memintanya membayar narapidana lain untuk membantunya berjalan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Melarangnya keluar kamar supaya ia tidak perlu memakai tangga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meminta ia berlatih naik tangga setiap pagi supaya lebih kuat",
+        "score": 0
+      }
+    ],
+    "explanation": "Perlakuan yang adil memperhitungkan kebutuhan khusus kelompok rentan. Penyesuaian sederhana mencegah cedera.",
+    "quickTip": "Adil berarti sesuai kebutuhan.",
+    "reference": "UU 22/2022 tentang Pemasyarakatan",
+    "skbTags": [
+      "Kesehatan dan Lingkungan Hunian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-imi-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Seorang narapidana berkata kepada temannya bahwa ia tidak ingin hidup lagi dan mulai membagikan barangnya. Petugas yang menerima kabar itu sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menempatkannya sendirian tanpa pengawasan supaya ia dapat menenangkan diri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menunggu ia mengatakannya langsung kepada petugas yang sedang berjaga",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mendampinginya segera, mengawasi, dan menghubungi tenaga kesehatan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengumumkannya di blok supaya semua penghuni dapat memberikan semangat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menganggapnya mencari perhatian dan meminta temannya tidak menanggapinya",
+        "score": 0
+      }
+    ],
+    "explanation": "Ucapan dan perilaku membagikan barang adalah tanda bahaya. Kehadiran orang lain, pengawasan, dan bantuan profesional diperlukan saat itu juga.",
+    "quickTip": "Tanda bahaya ditanggapi segera.",
+    "reference": "Kisi-kisi SKB Imigrasi dan Pemasyarakatan: kesehatan jiwa warga binaan",
+    "skbTags": [
+      "Kesehatan dan Lingkungan Hunian",
+      "Imigrasi",
+      "Pemasyarakatan"
+    ],
+    "status": "PUBLISHED"
+  }
+]

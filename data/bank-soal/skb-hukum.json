@@ -1,0 +1,3360 @@
+[
+  {
+    "id": "q-skb-huk-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Hukum yang mengatur hubungan antar perseorangan dan kepentingan pribadinya disebut hukum...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "privat",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "tata negara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "formal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pidana",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "publik",
+        "score": 0
+      }
+    ],
+    "explanation": "Hukum privat atau perdata mengatur hubungan antar orang. Hukum publik mengatur hubungan negara dengan warga.",
+    "quickTip": "Pribadi dengan pribadi: privat.",
+    "reference": "Kisi-kisi SKB Hukum: dasar ilmu hukum",
+    "skbTags": [
+      "Dasar Ilmu Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Yurisprudensi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "peraturan tertulis yang dibuat oleh pemerintah daerah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "perjanjian antarnegara yang telah disahkan oleh parlemen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pendapat sarjana hukum terkenal yang dimuat dalam buku ajar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kebiasaan masyarakat adat yang belum pernah disengketakan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "putusan hakim terdahulu yang diikuti dalam perkara serupa",
+        "score": 5
+      }
+    ],
+    "explanation": "Pendapat sarjana disebut doktrin, dan perjanjian antarnegara disebut traktat.",
+    "quickTip": "Putusan yang diikuti: yurisprudensi.",
+    "reference": "Kisi-kisi SKB Hukum: sumber hukum",
+    "skbTags": [
+      "Dasar Ilmu Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Hukum yang mengatur cara menegakkan hukum materiil di pengadilan disebut hukum...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "adat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "alam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "internasional",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "objektif",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "formil",
+        "score": 5
+      }
+    ],
+    "explanation": "Hukum materiil menentukan hak dan kewajiban. Hukum formil atau hukum acara menentukan cara mempertahankannya.",
+    "quickTip": "Cara menegakkan: formil.",
+    "reference": "Kisi-kisi SKB Hukum: dasar ilmu hukum",
+    "skbTags": [
+      "Dasar Ilmu Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Warga membuang sampah ke selokan tetangga. Tidak ada kontrak di antara mereka, tetapi rumah tetangganya kebanjiran. Tetangganya ingin ganti rugi. Bidang hukum yang dipakai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tata negara, atas dasar sengketa kewenangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "perdata, atas dasar perbuatan melawan hukum",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "perdata, atas dasar wanprestasi perjanjian",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "niaga, atas dasar kepailitan salah satu pihak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tata usaha negara, atas dasar keputusan pejabat",
+        "score": 0
+      }
+    ],
+    "explanation": "Tanpa perjanjian, dasarnya bukan wanprestasi. Kerugian akibat perbuatan yang melanggar hukum dituntut dengan Pasal 1365 KUHPerdata.",
+    "quickTip": "Tidak ada kontrak: perbuatan melawan hukum.",
+    "reference": "KUHPerdata, Pasal 1365",
+    "skbTags": [
+      "Dasar Ilmu Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Penafsiran undang-undang menurut arti kata dan tata bahasanya disebut penafsiran...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "historis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "gramatikal",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "ekstensif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sistematis",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "teleologis",
+        "score": 0
+      }
+    ],
+    "explanation": "Penafsiran historis melihat sejarahnya, teleologis melihat tujuannya, dan sistematis menghubungkannya dengan pasal lain.",
+    "quickTip": "Tata bahasa: gramatikal.",
+    "reference": "Kisi-kisi SKB Hukum: penafsiran hukum",
+    "skbTags": [
+      "Penafsiran Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Aturan: \"Perempuan hamil dilarang bekerja malam.\" Hakim menyimpulkan bahwa perempuan yang tidak hamil boleh. Cara penalaran ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "a contrario",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "fiksi hukum",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "historis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "analogi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ekstensif",
+        "score": 0
+      }
+    ],
+    "explanation": "Argumentum a contrario menarik kesimpulan kebalikan untuk hal yang tidak disebut dalam aturan.",
+    "quickTip": "Kebalikan dari aturan: a contrario.",
+    "reference": "Kisi-kisi SKB Hukum: penalaran hukum",
+    "skbTags": [
+      "Penafsiran Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Memakai analogi untuk memidana perbuatan yang tidak diatur dilarang dalam hukum pidana karena bertentangan dengan asas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "publisitas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "subsidiaritas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "legalitas",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "oportunitas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "konsensualisme",
+        "score": 0
+      }
+    ],
+    "explanation": "KUHP baru menegaskan larangan analogi dalam menetapkan adanya tindak pidana. Orang harus tahu lebih dahulu perbuatan yang dilarang.",
+    "quickTip": "Tidak ada aturan, tidak ada pidana.",
+    "reference": "UU 1/2023 tentang KUHP, Pasal 1",
+    "skbTags": [
+      "Penafsiran Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Peraturan taman: \"Kendaraan dilarang masuk.\" Ambulans masuk untuk menolong orang pingsan. Penafsiran yang paling sesuai dengan tujuan aturan itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Ambulans dibolehkan karena semua peraturan taman tidak mengikat siapa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Ambulans dibolehkan karena aturan itu melindungi keselamatan pengunjung",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Ambulans dilarang karena menurut kamus kendaraan mencakup segala jenisnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Ambulans dibolehkan asalkan pengemudinya membayar denda setelah selesai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Ambulans dilarang karena petugas taman tidak boleh menafsirkan peraturan",
+        "score": 0
+      }
+    ],
+    "explanation": "Penafsiran teleologis bertanya apa yang dilindungi aturan. Melarang ambulans justru bertentangan dengan tujuannya.",
+    "quickTip": "Untuk apa aturan itu dibuat?",
+    "reference": "Kisi-kisi SKB Hukum: penafsiran hukum",
+    "skbTags": [
+      "Penafsiran Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Pasal 5 menyebut \"pemohon wajib hadir\". Pasal 9 menyebut \"pemohon penyandang disabilitas dapat diwakili\". Petugas menolak wakil seorang pemohon tunanetra. Kesalahannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menerapkan aturan umum kepada pemohon yang tidak istimewa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menganggap kedua pasal berada dalam peraturan yang sama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memakai penafsiran menurut sejarah pembentukan pasalnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membaca Pasal 5 tanpa menghubungkannya dengan Pasal 9",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "membaca Pasal 9 lebih dahulu sebelum membaca Pasal 5",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal harus dibaca sebagai satu sistem. Pasal 9 adalah pengecualian khusus atas kewajiban umum dalam Pasal 5.",
+    "quickTip": "Cari pengecualiannya di pasal lain.",
+    "reference": "Kisi-kisi SKB Hukum: penafsiran hukum",
+    "skbTags": [
+      "Penafsiran Hukum",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Lembaga yang berwenang memutus perselisihan hasil pemilihan umum adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mahkamah Agung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Badan Pengawas Pemilu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mahkamah Konstitusi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Komisi Yudisial",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Komisi Pemilihan Umum",
+        "score": 0
+      }
+    ],
+    "explanation": "Mahkamah Konstitusi juga menguji undang-undang terhadap UUD, memutus sengketa kewenangan lembaga negara, dan memutus pembubaran partai politik.",
+    "quickTip": "Hasil pemilu: MK.",
+    "reference": "UUD 1945, Pasal 24C",
+    "skbTags": [
+      "Hukum Tata Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Presiden mengangkat duta setelah memperhatikan pertimbangan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "BPK",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "MK",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "MPR",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "DPD",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "DPR",
+        "score": 5
+      }
+    ],
+    "explanation": "Pasal 13 UUD 1945 mewajibkan Presiden memperhatikan pertimbangan DPR ketika mengangkat dan menerima duta.",
+    "quickTip": "Duta: pertimbangan DPR.",
+    "reference": "UUD 1945, Pasal 13",
+    "skbTags": [
+      "Hukum Tata Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "RUU yang sudah disetujui bersama DPR dan Presiden, tetapi tidak disahkan Presiden dalam waktu 30 hari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sah menjadi undang-undang dan wajib diundangkan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "batal dan tidak dapat diajukan pada masa sidang itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dikirim ke Mahkamah Konstitusi untuk disahkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dikembalikan ke DPR untuk dibahas dari awal lagi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "diubah menjadi peraturan pemerintah pengganti",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketentuan ini mencegah RUU yang sudah disetujui bersama tertahan tanpa batas waktu.",
+    "quickTip": "Disetujui bersama, 30 hari, tetap sah.",
+    "reference": "UUD 1945, Pasal 20 ayat (5)",
+    "skbTags": [
+      "Hukum Tata Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "DPD mengajukan RUU tentang pajak kendaraan yang seluruhnya menjadi wewenang pusat dan tidak berkaitan dengan daerah. Penilaian yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sah karena setiap pajak pada akhirnya dibayar oleh penduduk di daerah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sah asalkan disetujui paling sedikit setengah jumlah gubernur Indonesia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Di luar bidang DPD karena lembaga itu tidak pernah boleh mengajukan RUU",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Di luar bidang DPD karena wewenangnya terkait otonomi dan daerah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Sah karena DPD dapat mengajukan RUU dalam semua bidang seperti DPR",
+        "score": 0
+      }
+    ],
+    "explanation": "DPD dapat mengajukan RUU yang berkaitan dengan otonomi daerah, hubungan pusat dan daerah, pembentukan daerah, sumber daya alam, serta perimbangan keuangan.",
+    "quickTip": "DPD: urusan yang berkaitan dengan daerah.",
+    "reference": "UUD 1945, Pasal 22D",
+    "skbTags": [
+      "Hukum Tata Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Dua lembaga negara yang wewenangnya diberikan UUD bersengketa tentang siapa yang berhak mengangkat pejabat tertentu. Jalur penyelesaiannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "permohonan uji materiil peraturan ke Mahkamah Agung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "permohonan sengketa kewenangan ke Mahkamah Konstitusi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "gugatan keputusan pejabat ke pengadilan tata usaha negara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "gugatan perdata biasa ke pengadilan negeri di ibu kota",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "laporan dugaan pelanggaran etik ke Komisi Yudisial",
+        "score": 0
+      }
+    ],
+    "explanation": "Sengketa kewenangan lembaga negara yang wewenangnya diberikan UUD diputus Mahkamah Konstitusi.",
+    "quickTip": "Wewenang dari UUD: sengketanya di MK.",
+    "reference": "UUD 1945, Pasal 24C",
+    "skbTags": [
+      "Hukum Tata Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Pengundangan undang-undang dilakukan dengan menempatkannya dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Lembaran Negara",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Berita Negara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Lembaran Daerah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tambahan Lembaran Negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Berita Daerah",
+        "score": 0
+      }
+    ],
+    "explanation": "Batang tubuh undang-undang dimuat dalam Lembaran Negara, dan penjelasannya dalam Tambahan Lembaran Negara.",
+    "quickTip": "Undang-undang: Lembaran Negara.",
+    "reference": "UU 12/2011 jo. UU 13/2022",
+    "skbTags": [
+      "Perancangan Peraturan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Kata yang dipakai untuk menyatakan kewajiban yang bila tidak dipenuhi dikenai sanksi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "diharapkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "berhak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "wajib",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "berwenang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dapat",
+        "score": 0
+      }
+    ],
+    "explanation": "Kata dapat menyatakan pilihan, berhak menyatakan hak, dan berwenang menyatakan kekuasaan.",
+    "quickTip": "Ada sanksi: wajib.",
+    "reference": "UU 12/2011, Lampiran II",
+    "skbTags": [
+      "Perancangan Peraturan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Peraturan memuat frasa \"pelanggar dapat dikenai sanksi yang setimpal\". Kelemahan utama rumusan itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sanksinya terlalu berat bagi pelanggar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kalimatnya terlalu pendek untuk pasal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sanksinya hanya berlaku untuk pejabat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jenis dan batas sanksinya tidak pasti",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kata pelanggar tidak boleh dipakai lagi",
+        "score": 0
+      }
+    ],
+    "explanation": "Norma sanksi harus menyebut jenis, besaran, dan pejabat yang berwenang supaya ada kepastian hukum.",
+    "quickTip": "Setimpal menurut siapa?",
+    "reference": "UU 12/2011, Pasal 5",
+    "skbTags": [
+      "Perancangan Peraturan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Rancangan perda memuat definisi \"pedagang adalah orang yang berdagang di trotoar\". Pasal berikutnya mengatur izin pedagang di pasar. Masalahnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pedagang pasar tidak boleh diatur dengan peraturan daerah kabupaten",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "definisinya tidak mencakup pedagang pasar yang diatur pasal berikutnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "definisi hanya boleh dipakai di dalam undang-undang dan bukan di perda",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "definisi harus memuat nama semua pedagang yang ada di kabupaten itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "definisi harus selalu ditempatkan pada bagian penutup suatu peraturan",
+        "score": 0
+      }
+    ],
+    "explanation": "Istilah harus dipakai konsisten. Definisi yang lebih sempit daripada pengaturannya membuat pasal izin kehilangan subjek.",
+    "quickTip": "Cocokkan definisi dengan semua pasalnya.",
+    "reference": "UU 12/2011, Lampiran II",
+    "skbTags": [
+      "Perancangan Peraturan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Peraturan baru menyatakan \"semua izin lama tidak berlaku sejak hari ini\". Sebanyak 600 pemegang izin sah masih memiliki sisa waktu. Analis hukum sebaiknya mengusulkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ketentuan pidana bagi semua pemegang izin yang lama tersebut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penghapusan seluruh bab perizinan dari peraturan yang baru",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ketentuan peralihan yang mengatur nasib izin yang masih berlaku",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pencabutan izin lama secara diam-diam satu per satu oleh dinas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemberlakuan surut peraturan baru sejak tahun izinnya diterbitkan",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketentuan peralihan melindungi hak yang sudah diperoleh secara sah dan mencegah gugatan.",
+    "quickTip": "Hak lama perlu masa peralihan.",
+    "reference": "UU 12/2011, Lampiran II",
+    "skbTags": [
+      "Perancangan Peraturan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Asas bahwa perjanjian yang dibuat secara sah berlaku sebagai undang-undang bagi para pihaknya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pacta sunt servanda",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "ne bis in idem",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "audi et alteram partem",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "nemo plus iuris",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "presumptio iustae causa",
+        "score": 0
+      }
+    ],
+    "explanation": "Asas ini tercermin dalam Pasal 1338 KUHPerdata.",
+    "quickTip": "Janji harus ditepati.",
+    "reference": "KUHPerdata, Pasal 1338",
+    "skbTags": [
+      "Hukum Perjanjian",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Perjanjian dibuat karena salah satu pihak diancam. Akibat hukumnya adalah perjanjian itu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "batal demi hukum",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "beralih kepada ahli waris",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dapat dibatalkan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "tetap mengikat penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menjadi perjanjian lisan",
+        "score": 0
+      }
+    ],
+    "explanation": "Paksaan merusak kesepakatan, yaitu syarat subjektif. Akibatnya dapat dibatalkan. Batal demi hukum terjadi bila syarat objektif tidak dipenuhi.",
+    "quickTip": "Syarat subjektif cacat: dapat dibatalkan.",
+    "reference": "KUHPerdata, Pasal 1320 dan 1323",
+    "skbTags": [
+      "Hukum Perjanjian",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Gempa menghancurkan gudang sehingga penjual tidak dapat menyerahkan barang tertentu. Ia tidak lalai. Alasan pembebasannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penyalahgunaan keadaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keadaan memaksa",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "perbuatan curang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "perbuatan melawan hukum",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "wanprestasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Force majeure membebaskan debitur dari ganti rugi bila peristiwanya tak terduga, di luar kesalahannya, dan menghalangi prestasi.",
+    "quickTip": "Tak terduga dan bukan salahnya.",
+    "reference": "KUHPerdata, Pasal 1244–1245",
+    "skbTags": [
+      "Hukum Perjanjian",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Penyedia terlambat 45 hari pada kontrak Rp200 juta. Dendanya satu permil per hari dari nilai kontrak. Denda yang harus dibayar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp20 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp9 juta",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Rp4,5 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp900 ribu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp90 juta",
+        "score": 0
+      }
+    ],
+    "explanation": "Satu permil dari Rp200 juta = Rp200 ribu per hari. 45 × 200.000 = Rp9 juta.",
+    "quickTip": "Satu permil berarti satu per seribu.",
+    "reference": "Kisi-kisi SKB Hukum: hukum kontrak",
+    "skbTags": [
+      "Hukum Perjanjian",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Klausul kontrak: \"Pihak Pertama dapat mengubah harga kapan saja tanpa persetujuan Pihak Kedua.\" Sebagai penelaah kontrak Pihak Kedua, saran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta klausulnya dicetak dengan huruf kecil supaya tidak mencolok",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyetujuinya karena perubahan harga hampir tidak pernah terjadi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus semua pasal harga supaya kontraknya menjadi lebih singkat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menandatanganinya, lalu menolak setiap kali harganya diubah nanti",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengusulkan perubahan harga hanya sah dengan persetujuan tertulis",
+        "score": 5
+      }
+    ],
+    "explanation": "Kewenangan sepihak menghilangkan kepastian dan keseimbangan. Harga adalah unsur pokok sehingga perubahannya harus disepakati.",
+    "quickTip": "Unsur pokok berubah hanya dengan sepakat.",
+    "reference": "Kisi-kisi SKB Hukum: hukum kontrak",
+    "skbTags": [
+      "Hukum Perjanjian",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Jaminan yang dibebankan khusus atas tanah beserta benda di atasnya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hak tanggungan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "fidusia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "borgtocht",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "gadai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "cessie",
+        "score": 0
+      }
+    ],
+    "explanation": "Gadai mensyaratkan penyerahan benda bergerak. Fidusia mengalihkan hak kepemilikan, sedangkan bendanya tetap dikuasai pemberi jaminan.",
+    "quickTip": "Tanah: hak tanggungan.",
+    "reference": "UU 4/1996 tentang Hak Tanggungan",
+    "skbTags": [
+      "Hukum Perdata dan Jaminan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Motor kredit dijadikan jaminan, tetapi tetap dipakai pembelinya. Jenis jaminan ini adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hak tanggungan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "gadai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "jaminan perorangan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "fidusia",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "hipotek",
+        "score": 0
+      }
+    ],
+    "explanation": "Benda tetap berada dalam penguasaan pemberi fidusia, sedangkan hak kepemilikannya dialihkan atas dasar kepercayaan.",
+    "quickTip": "Tetap dipakai: fidusia.",
+    "reference": "UU 42/1999 tentang Jaminan Fidusia",
+    "skbTags": [
+      "Hukum Perdata dan Jaminan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Bagian warisan yang menurut KUHPerdata tidak dapat dikurangi oleh surat wasiat bagi ahli waris garis lurus disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hak servituut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "boedel pailit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hibah wasiat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "harta bersama",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "legitieme portie",
+        "score": 5
+      }
+    ],
+    "explanation": "Legitieme portie melindungi ahli waris tertentu dari pewarisan yang mengabaikannya sama sekali.",
+    "quickTip": "Bagian mutlak: legitieme portie.",
+    "reference": "KUHPerdata, Pasal 913",
+    "skbTags": [
+      "Hukum Perdata dan Jaminan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Penagih utang menarik mobil secara paksa di jalan. Debitur menyangkal wanprestasi dan menolak menyerahkan mobilnya. Menurut putusan Mahkamah Konstitusi tentang fidusia, kreditur harus...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menambah jumlah penagih supaya debitur mau menyerahkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengambil mobil itu pada malam hari supaya tidak ribut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meminta pelaksanaan eksekusi melalui pengadilan negeri",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "melaporkan debitur ke pengadilan tata usaha negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menjual mobil itu kepada penagih dengan harga termurah",
+        "score": 0
+      }
+    ],
+    "explanation": "Bila tidak ada kesepakatan tentang wanprestasi dan debitur menolak menyerahkan benda, eksekusi tidak boleh dilakukan sepihak.",
+    "quickTip": "Tidak sepakat: lewat pengadilan.",
+    "reference": "Putusan MK 18/PUU-XVII/2019",
+    "skbTags": [
+      "Hukum Perdata dan Jaminan",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Pihak yang mendalilkan suatu hak wajib membuktikannya. Asas ini menyangkut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sita jaminan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "upaya hukum",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kompetensi relatif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "putusan sela",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "beban pembuktian",
+        "score": 5
+      }
+    ],
+    "explanation": "Siapa yang mendalilkan, ia yang membuktikan.",
+    "quickTip": "Mendalilkan berarti membuktikan.",
+    "reference": "KUHPerdata, Pasal 1865",
+    "skbTags": [
+      "Hukum Acara Perdata",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai gugatan materiil paling besar yang dapat diperiksa dengan acara gugatan sederhana adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp50 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp5 miliar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp200 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp500 juta",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Rp1 miliar",
+        "score": 0
+      }
+    ],
+    "explanation": "Batasnya dinaikkan dari Rp200 juta menjadi Rp500 juta oleh Perma 4/2019.",
+    "quickTip": "Sederhana: sampai Rp500 juta.",
+    "reference": "Perma 2/2015 jo. Perma 4/2019",
+    "skbTags": [
+      "Hukum Acara Perdata",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Tergugat yang sudah dipanggil secara sah tidak pernah hadir tanpa alasan. Hakim dapat menjatuhkan putusan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "damai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "provisi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "deklarator",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sela",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "verstek",
+        "score": 5
+      }
+    ],
+    "explanation": "Verstek adalah putusan tanpa hadirnya tergugat. Tergugat dapat melawannya dengan verzet.",
+    "quickTip": "Tergugat tidak hadir: verstek.",
+    "reference": "HIR, Pasal 125",
+    "skbTags": [
+      "Hukum Acara Perdata",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Rumah sengketa hendak dijual tergugat ketika perkara masih berjalan. Upaya penggugat yang paling tepat untuk mencegahnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengajukan peninjauan kembali ke Mahkamah Agung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "melaporkan hakim yang memeriksa ke Komisi Yudisial",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mencabut gugatannya dan menunggu rumah itu dijual",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengajukan permohonan sita jaminan kepada hakim",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "mengunci rumah tersebut tanpa meminta izin siapa pun",
+        "score": 0
+      }
+    ],
+    "explanation": "Sita jaminan (conservatoir beslag) menjaga supaya putusan nanti tidak sia-sia.",
+    "quickTip": "Amankan objeknya: sita jaminan.",
+    "reference": "HIR, Pasal 227",
+    "skbTags": [
+      "Hukum Acara Perdata",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Gugatan menyebut tanah \"di sebelah rumah Pak Budi\" tanpa luas, batas, atau nomor sertifikat. Risiko terbesarnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "gugatannya tidak dapat diterima karena objeknya kabur",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "gugatannya berubah menjadi perkara pidana penyerobotan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "gugatannya dianggap selesai dengan perdamaian para pihak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "gugatannya dipindahkan ke pengadilan tata usaha negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "gugatannya otomatis dikabulkan karena tergugat bingung",
+        "score": 0
+      }
+    ],
+    "explanation": "Gugatan kabur (obscuur libel) membuat putusan tidak dapat dilaksanakan. Objek tanah harus jelas letak, luas, dan batasnya.",
+    "quickTip": "Objek harus dapat ditemukan juru sita.",
+    "reference": "Kisi-kisi SKB Hukum: hukum acara perdata",
+    "skbTags": [
+      "Hukum Acara Perdata",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Unsur kesalahan berupa kehendak dan pengetahuan melakukan tindak pidana disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kealpaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "percobaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kesengajaan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pembelaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengulangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesengajaan berarti menghendaki dan mengetahui. Kealpaan terjadi karena kurang hati-hati.",
+    "quickTip": "Mengetahui dan menghendaki: sengaja.",
+    "reference": "UU 1/2023 tentang KUHP",
+    "skbTags": [
+      "Hukum Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Seseorang memukul perampok yang sedang menusuknya, sebatas untuk menghentikan serangan. Alasan yang menghapus sifat melawan hukumnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "perintah jabatan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "daya paksa ekonomi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pembelaan terpaksa",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "gangguan kejiwaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "persetujuan korban",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembelaan terpaksa mensyaratkan serangan seketika yang melawan hukum serta pembelaan yang perlu dan seimbang.",
+    "quickTip": "Serangan nyata, pembelaan seimbang.",
+    "reference": "UU 1/2023 tentang KUHP, Pasal 34",
+    "skbTags": [
+      "Hukum Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam KUHP baru, pidana mati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dihapus sepenuhnya dan tidak lagi disebut dalam undang-undang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hanya dapat dijatuhkan oleh pengadilan tata usaha negara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dilaksanakan paling lambat 30 hari setelah putusannya dibaca",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "diancamkan secara alternatif dengan masa percobaan 10 tahun",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menjadi pidana pokok pertama bagi semua tindak pidana berat",
+        "score": 0
+      }
+    ],
+    "explanation": "Bila selama masa percobaan terpidana menunjukkan sikap terpuji, pidananya dapat diubah menjadi penjara seumur hidup.",
+    "quickTip": "Alternatif, dengan masa percobaan.",
+    "reference": "UU 1/2023 tentang KUHP, Pasal 98–100",
+    "skbTags": [
+      "Hukum Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "A menyuruh B, anak berusia 6 tahun, mengambil tas orang. B mengira tas itu milik A. Orang yang dapat dimintai pertanggungjawaban adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A, karena memakai orang yang tidak dapat dipersalahkan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "A dan B dengan pidana yang sama karena bekerja sama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak seorang pun, karena tasnya diambil oleh seorang anak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pemilik tas, karena tidak menjaga barangnya dengan baik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "B, karena ia yang mengambil tas itu dengan tangannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Ini penyertaan berupa menyuruh melakukan (doen pleger). Pelaku langsungnya hanya menjadi alat.",
+    "quickTip": "Pelakunya alat, penyuruhnya bertanggung jawab.",
+    "reference": "UU 1/2023 tentang KUHP, Pasal 20",
+    "skbTags": [
+      "Hukum Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "C menembak D yang sedang tidur. Ternyata D sudah meninggal satu jam sebelumnya karena sakit. Unsur pembunuhan yang tidak terpenuhi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "adanya waktu dan tempat kejadiannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "adanya alat yang dipakai untuk menembak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hilangnya nyawa orang akibat perbuatan C",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "adanya kehendak C untuk membunuh D",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "adanya hubungan kenal antara C dan D",
+        "score": 0
+      }
+    ],
+    "explanation": "D sudah tidak bernyawa sehingga tembakan C bukan penyebab kematiannya. Perbuatannya masih dapat dinilai menurut ketentuan lain, misalnya percobaan.",
+    "quickTip": "Apakah perbuatannya menyebabkan kematian?",
+    "reference": "Kisi-kisi SKB Hukum: hukum pidana",
+    "skbTags": [
+      "Hukum Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Setiap orang harus dianggap tidak bersalah sampai ada putusan berkekuatan hukum tetap. Asas ini disebut praduga...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cakap",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tak bersalah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "tahu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "adil",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sah",
+        "score": 0
+      }
+    ],
+    "explanation": "Praduga tak bersalah melindungi tersangka dan terdakwa selama proses peradilan.",
+    "quickTip": "Belum ada putusan tetap, belum bersalah.",
+    "reference": "UU 48/2009 tentang Kekuasaan Kehakiman",
+    "skbTags": [
+      "Hukum Acara Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Serangkaian tindakan untuk mencari dan mengumpulkan bukti supaya tindak pidana menjadi terang dan tersangkanya ditemukan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penuntutan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "peninjauan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penyelidikan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengamatan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penyidikan",
+        "score": 5
+      }
+    ],
+    "explanation": "Penyelidikan menentukan ada tidaknya peristiwa pidana. Penyidikan mencari bukti dan tersangkanya.",
+    "quickTip": "Mencari tersangka: penyidikan.",
+    "reference": "Kisi-kisi SKB Hukum: hukum acara pidana",
+    "skbTags": [
+      "Hukum Acara Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Orang yang sudah diputus dengan putusan berkekuatan hukum tetap tidak dapat dituntut kedua kali atas perbuatan yang sama. Asasnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "in dubio pro reo",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "lex posterior",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "audi et alteram partem",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ne bis in idem",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "nullum crimen",
+        "score": 0
+      }
+    ],
+    "explanation": "In dubio pro reo berarti keragu-raguan menguntungkan terdakwa.",
+    "quickTip": "Bis berarti dua kali.",
+    "reference": "UU 1/2023 tentang KUHP, Pasal 134",
+    "skbTags": [
+      "Hukum Acara Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Penyidik memperoleh rekaman dengan memasuki rumah tanpa izin dan tanpa keadaan mendesak. Isinya memperlihatkan kejahatan. Persoalan utama rekaman itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cara memperolehnya melawan hukum sehingga sah tidaknya dipersoalkan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "rekaman selalu dianggap palsu sehingga tidak perlu diperiksa ahlinya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hakim tidak boleh melihat bukti yang tersimpan dalam bentuk digital",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penyidik harus mengubah isinya supaya dapat diterima di persidangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "rekaman hanya dapat dipakai bila gambarnya berwarna dan bersuara",
+        "score": 0
+      }
+    ],
+    "explanation": "Bukti harus relevan, dapat dipercaya, dan diperoleh secara sah. Perolehan yang melawan hukum mengancam hak warga dan perkara itu sendiri.",
+    "quickTip": "Isi benar, caranya juga harus sah.",
+    "reference": "Kisi-kisi SKB Hukum: hukum acara pidana",
+    "skbTags": [
+      "Hukum Acara Pidana",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Pegawai negeri harus melaporkan gratifikasi kepada KPK paling lambat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "60 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "30 hari kerja",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "14 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "7 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "90 hari kerja",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketentuan suap tidak berlaku bila penerima melapor paling lambat 30 hari kerja sejak menerima gratifikasi.",
+    "quickTip": "Lapor KPK: 30 hari kerja.",
+    "reference": "UU 31/1999 jo. UU 20/2001 tentang Tindak Pidana Korupsi, Pasal 12C",
+    "skbTags": [
+      "Hukum Antikorupsi",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Gratifikasi Rp15 juta kepada pegawai negeri terkait jabatannya. Pembuktian bahwa pemberian itu bukan suap dilakukan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penasihat hukum KPK",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "majelis hakim",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pemberi gratifikasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penerima gratifikasi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "penuntut umum",
+        "score": 0
+      }
+    ],
+    "explanation": "Untuk nilai Rp10 juta atau lebih, penerima yang membuktikan bahwa itu bukan suap. Di bawah Rp10 juta, penuntut umum yang membuktikan.",
+    "quickTip": "Rp10 juta ke atas: penerima.",
+    "reference": "UU 31/1999 jo. UU 20/2001 tentang Tindak Pidana Korupsi, Pasal 12B",
+    "skbTags": [
+      "Hukum Antikorupsi",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Pidana tambahan yang khas dalam perkara korupsi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kerja paksa seumur hidup",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pembayaran uang muka",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pembayaran uang pengganti",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pengasingan ke pulau lain",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pencabutan kewarganegaraan",
+        "score": 0
+      }
+    ],
+    "explanation": "Uang pengganti paling banyak sama dengan harta yang diperoleh dari korupsi.",
+    "quickTip": "Hasil korupsi dikembalikan.",
+    "reference": "UU 31/1999 jo. UU 20/2001 tentang Tindak Pidana Korupsi, Pasal 18",
+    "skbTags": [
+      "Hukum Antikorupsi",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Kepala dinas memberi proyek kepada perusahaan istrinya. Harganya wajar dan pekerjaannya selesai. Ia merasa tidak bersalah karena negara tidak rugi. Analisis yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pelanggaran baru terjadi bila pekerjaan proyek itu tidak diselesaikan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Benturan kepentingan dalam pengadaan tetap dapat melanggar hukum",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Tidak ada masalah karena korupsi selalu mensyaratkan kerugian negara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tidak ada masalah karena perusahaan istrinya memiliki izin usaha sah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pelanggaran baru terjadi bila istrinya menerima keuntungan dua kali",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 12 huruf i UU Tipikor melarang pejabat turut serta dalam pengadaan yang ditugaskan kepadanya untuk diurus atau diawasi. Kerugian negara bukan unsurnya.",
+    "quickTip": "Tidak semua korupsi mensyaratkan kerugian.",
+    "reference": "UU 31/1999 jo. UU 20/2001 tentang Tindak Pidana Korupsi, Pasal 12 huruf i",
+    "skbTags": [
+      "Hukum Antikorupsi",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Lembaga mandiri yang melakukan pengkajian, pemantauan, dan mediasi tentang hak asasi manusia adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "LPSK",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Ombudsman RI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Komnas HAM",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "KPAI",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Komisi Yudisial",
+        "score": 0
+      }
+    ],
+    "explanation": "Komnas HAM diatur dalam UU 39/1999. LPSK melindungi saksi dan korban.",
+    "quickTip": "HAM: Komnas HAM.",
+    "reference": "UU 39/1999 tentang HAM",
+    "skbTags": [
+      "Hak Asasi Manusia",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Pelanggaran HAM berat menurut UU 26/2000 terdiri atas genosida dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kejahatan perbankan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kejahatan siber",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kejahatan korupsi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kejahatan lingkungan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kejahatan terhadap kemanusiaan",
+        "score": 5
+      }
+    ],
+    "explanation": "Kejahatan terhadap kemanusiaan dilakukan sebagai bagian serangan yang meluas atau sistematis terhadap penduduk sipil.",
+    "quickTip": "Dua jenis: genosida dan kemanusiaan.",
+    "reference": "UU 26/2000 tentang Pengadilan HAM",
+    "skbTags": [
+      "Hak Asasi Manusia",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Pemda melarang semua unjuk rasa selama setahun karena \"mengganggu lalu lintas\". Penilaian menurut prinsip pembatasan hak adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Proporsional karena setiap unjuk rasa selalu menimbulkan kemacetan panjang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sah asalkan larangannya diumumkan melalui papan pengumuman di balai kota",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Proporsional karena pemda bebas menghapus hak warga selama satu tahun penuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tidak proporsional karena lalu lintas dapat diatur dengan cara lebih ringan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Tidak sah karena hak berunjuk rasa tidak pernah dapat dibatasi sedikit pun",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembatasan harus berdasar undang-undang, memiliki tujuan sah, perlu, dan proporsional. Pengaturan rute dan waktu sudah cukup.",
+    "quickTip": "Adakah cara yang lebih ringan?",
+    "reference": "UUD 1945, Pasal 28J",
+    "skbTags": [
+      "Hak Asasi Manusia",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Perusahaan menolak pelamar yang memenuhi semua syarat hanya karena ia memakai kursi roda. Pekerjaannya dilakukan di depan komputer. Pernyataan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Itu wajar karena gedungnya memiliki tangga dan perusahaan tidak mau repot",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Itu wajar karena perusahaan bebas memilih pelamar dengan alasan apa pun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Itu diskriminasi hanya bila pelamarnya sudah pernah bekerja di tempat itu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Itu diskriminasi karena alasannya tidak berkaitan dengan pekerjaannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Itu bukan urusan hukum karena belum ada perjanjian kerja yang ditandatangani",
+        "score": 0
+      }
+    ],
+    "explanation": "Penyandang disabilitas berhak atas kesempatan kerja yang sama dan akomodasi yang layak.",
+    "quickTip": "Hubungkan alasan dengan pekerjaannya.",
+    "reference": "UU 8/2016 tentang Penyandang Disabilitas",
+    "skbTags": [
+      "Hak Asasi Manusia",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Gugatan ke pengadilan tata usaha negara pada dasarnya diajukan paling lambat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "180 hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "90 hari",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "14 hari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "60 hari",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "30 hari",
+        "score": 0
+      }
+    ],
+    "explanation": "Tenggatnya 90 hari sejak keputusan diterima atau diumumkan. Bila upaya administratif ditempuh, waktunya dihitung setelah upaya itu selesai.",
+    "quickTip": "PTUN: 90 hari.",
+    "reference": "UU 5/1986 jo. UU 51/2009 tentang PTUN, Pasal 55",
+    "skbTags": [
+      "Hukum Tata Usaha Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Selama digugat, keputusan tata usaha negara pada dasarnya tetap dapat dilaksanakan. Asas ini adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "praduga tak bersalah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "praduga sah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "peradilan cepat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kebebasan berkontrak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hakim pasif",
+        "score": 0
+      }
+    ],
+    "explanation": "Presumptio iustae causa menganggap keputusan sah sampai dibatalkan. Penggugat dapat memohon penundaan bila ada keadaan mendesak.",
+    "quickTip": "Dianggap sah sampai dibatalkan.",
+    "reference": "UU 5/1986 jo. UU 51/2009 tentang PTUN, Pasal 67",
+    "skbTags": [
+      "Hukum Tata Usaha Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Contoh keputusan yang bersifat konkret, individual, dan final adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "undang-undang tentang aparatur negara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "rancangan izin yang belum ditandatangani",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "peraturan daerah tentang pajak parkir",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "surat pemberhentian pegawai bernama Rudi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "surat edaran imbauan kepada semua warga",
+        "score": 0
+      }
+    ],
+    "explanation": "Keputusan itu ditujukan kepada orang tertentu, menyangkut hal tertentu, dan sudah menimbulkan akibat hukum.",
+    "quickTip": "Tertentu orangnya, tertentu halnya, sudah selesai.",
+    "reference": "UU 5/1986 jo. UU 51/2009 tentang PTUN",
+    "skbTags": [
+      "Hukum Tata Usaha Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Izin rumah makan dicabut dengan alasan limbah. Pemilik membuktikan bahwa hasil uji limbah yang dipakai ternyata milik usaha lain. Alasan pembatalan yang paling kuat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keputusannya sah karena pejabat selalu benar dalam menilai limbah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keputusannya batal karena pemilik menyatakan keberatan secara lisan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keputusannya tidak cermat karena didasarkan pada fakta yang salah",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "keputusannya sah karena usaha lain juga menghasilkan limbah cairnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "keputusannya tidak sah karena rumah makan tidak perlu memiliki izin",
+        "score": 0
+      }
+    ],
+    "explanation": "Asas kecermatan mewajibkan pejabat memeriksa fakta dan dokumen sebelum memutuskan.",
+    "quickTip": "Fakta salah, keputusan rapuh.",
+    "reference": "UU 30/2014, Pasal 10",
+    "skbTags": [
+      "Hukum Tata Usaha Negara",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Hak atas tanah yang terkuat dan terpenuh menurut UUPA adalah hak...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "guna usaha",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sewa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pakai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "guna bangunan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "milik",
+        "score": 5
+      }
+    ],
+    "explanation": "Hak milik turun-temurun, terkuat, dan terpenuh, tetapi tetap memiliki fungsi sosial.",
+    "quickTip": "Terkuat dan terpenuh: milik.",
+    "reference": "UU 5/1960 tentang UUPA, Pasal 20",
+    "skbTags": [
+      "Hukum Agraria",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Perusahaan ingin mengusahakan perkebunan di tanah negara. Hak yang paling sesuai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hak membuka tanah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hak guna bangunan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hak guna usaha",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "hak milik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hak sewa rumah",
+        "score": 0
+      }
+    ],
+    "explanation": "HGU diberikan untuk pertanian, perikanan, atau peternakan. HGB untuk mendirikan bangunan.",
+    "quickTip": "Kebun: guna usaha.",
+    "reference": "UU 5/1960 tentang UUPA, Pasal 28",
+    "skbTags": [
+      "Hukum Agraria",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Jual beli tanah yang akan didaftarkan harus dibuktikan dengan akta yang dibuat oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PPAT",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pengacara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ketua RT",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "juru sita",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "camat adat",
+        "score": 0
+      }
+    ],
+    "explanation": "Pejabat Pembuat Akta Tanah (PPAT) membuat akta jual beli sebagai dasar pendaftaran peralihan hak.",
+    "quickTip": "Akta tanah: PPAT.",
+    "reference": "PP 24/1997 tentang Pendaftaran Tanah",
+    "skbTags": [
+      "Hukum Agraria",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Dua orang memiliki sertifikat atas bidang tanah yang sama. Langkah awal analis hukum yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membagi tanah itu sama luas tanpa bertanya kepada kedua pihak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta keduanya berunding tanpa memeriksa satu pun dokumennya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Membatalkan kedua sertifikat dan menyerahkan tanahnya ke desa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memenangkan pemegang sertifikat yang kertasnya tampak lebih baru",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memeriksa riwayat penerbitan kedua sertifikat dan data ukurnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Tumpang tindih diselesaikan dengan menelusuri warkah, surat ukur, waktu penerbitan, dan penguasaan fisiknya.",
+    "quickTip": "Telusuri asal kedua dokumen.",
+    "reference": "Kisi-kisi SKB Hukum: hukum agraria",
+    "skbTags": [
+      "Hukum Agraria",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Pemerintah membutuhkan tanah warga untuk bendungan. Warga menolak nilai ganti kerugian, tetapi tidak menolak bendungannya. Jalur yang tersedia bagi warga adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengajukan keberatan atas nilainya ke pengadilan negeri",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "mengajukan pembubaran panitia ke Mahkamah Konstitusi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menjual tanahnya kepada pihak lain sebelum musyawarah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menahan alat berat sampai pemerintah mengganti lokasinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menunggu sampai bendungannya selesai sebelum berkeberatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Keberatan atas bentuk atau besarnya ganti kerugian diajukan ke pengadilan negeri. Bila tetap ditolak, ganti kerugian dapat dititipkan di pengadilan.",
+    "quickTip": "Yang disengketakan nilainya: pengadilan negeri.",
+    "reference": "UU 2/2012 tentang Pengadaan Tanah",
+    "skbTags": [
+      "Hukum Agraria",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Pelindungan merek terdaftar berlaku selama...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "5 tahun dan tidak dapat diperpanjang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20 tahun dan tidak dapat diperpanjang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "10 tahun dan dapat diperpanjang",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "50 tahun setelah pemiliknya meninggal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1 tahun dan harus diperbarui terus",
+        "score": 0
+      }
+    ],
+    "explanation": "Merek dilindungi 10 tahun sejak tanggal penerimaan dan dapat diperpanjang. Paten berlaku 20 tahun dan tidak dapat diperpanjang.",
+    "quickTip": "Merek: 10 tahun, boleh diperpanjang.",
+    "reference": "UU 20/2016 tentang Merek dan Indikasi Geografis",
+    "skbTags": [
+      "Hukum Bisnis dan Kekayaan Intelektual",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Organ perseroan terbatas yang memegang wewenang yang tidak diberikan kepada direksi atau dewan komisaris adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "auditor eksternal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "serikat pekerja",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "komite audit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "RUPS",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "sekretaris perusahaan",
+        "score": 0
+      }
+    ],
+    "explanation": "Direksi mengurus perseroan, komisaris mengawasi, dan Rapat Umum Pemegang Saham memutus hal pokok.",
+    "quickTip": "Pemegang saham bertemu: RUPS.",
+    "reference": "UU 40/2007 tentang Perseroan Terbatas",
+    "skbTags": [
+      "Hukum Bisnis dan Kekayaan Intelektual",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "PT memiliki utang Rp9 miliar dan aset Rp6 miliar. Pemegang saham sudah menyetor penuh dan tidak menyalahgunakan perusahaan. Pada dasarnya, sisa utang itu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ditanggung seluruhnya oleh pemegang saham terbesar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ditanggung negara karena perusahaannya berbadan hukum",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menjadi kewajiban keluarga direktur yang terakhir",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dibagi rata kepada semua karyawan perusahaan itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak ditanggung harta pribadi pemegang sahamnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Tanggung jawab pemegang saham terbatas pada sahamnya. Pengecualiannya, antara lain, bila ia memakai perseroan untuk kepentingan pribadi dengan iktikad buruk.",
+    "quickTip": "Terbatas berarti sebatas saham.",
+    "reference": "UU 40/2007 tentang Perseroan Terbatas, Pasal 3",
+    "skbTags": [
+      "Hukum Bisnis dan Kekayaan Intelektual",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "UMKM memakai nama kopi yang sudah lima tahun didaftarkan orang lain untuk kelas barang yang sama. Ia tidak tahu soal itu. Nasihat hukum yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengganti nama atau meminta lisensi dan memeriksa merek lebih awal",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menunggu sampai digugat karena usaha kecil dikecualikan dari UU merek",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Terus memakainya karena ketidaktahuan membebaskan dari segala risiko",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menggugat pemilik merek karena mendaftarkan nama kopi lebih dahulu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Terus memakainya asalkan kemasannya memakai warna yang berbeda sedikit",
+        "score": 0
+      }
+    ],
+    "explanation": "Hak merek diperoleh melalui pendaftaran. Pemakaian tanpa hak berisiko gugatan dan penghentian penjualan.",
+    "quickTip": "Siapa mendaftar lebih dahulu?",
+    "reference": "UU 20/2016 tentang Merek dan Indikasi Geografis",
+    "skbTags": [
+      "Hukum Bisnis dan Kekayaan Intelektual",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Klausula baku pada nota \"barang yang sudah dibeli tidak dapat dikembalikan\" yang mengalihkan tanggung jawab pelaku usaha dilarang oleh undang-undang tentang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hak cipta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jaminan fidusia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "persaingan usaha",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "perseroan terbatas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "perlindungan konsumen",
+        "score": 5
+      }
+    ],
+    "explanation": "Pasal 18 UU 8/1999 melarang klausula baku yang antara lain mengalihkan tanggung jawab pelaku usaha.",
+    "quickTip": "Pembeli dilindungi: UU 8/1999.",
+    "reference": "UU 8/1999 tentang Perlindungan Konsumen",
+    "skbTags": [
+      "Ketenagakerjaan dan Konsumen",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Jangka waktu paling lama perjanjian kerja waktu tertentu berdasarkan jangka waktu, termasuk perpanjangannya, adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "2 tahun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "5 tahun",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "3 tahun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "10 tahun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1 tahun",
+        "score": 0
+      }
+    ],
+    "explanation": "PP 35/2021 mengatur PKWT berdasarkan jangka waktu paling lama lima tahun, termasuk perpanjangannya.",
+    "quickTip": "PKWT: total 5 tahun.",
+    "reference": "PP 35/2021",
+    "skbTags": [
+      "Ketenagakerjaan dan Konsumen",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Pekerja diputus hubungan kerjanya lewat pesan singkat tanpa alasan. Ia tidak menerima keputusan itu. Upaya pertama yang harus ditempuh adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "laporan sengketa ke pengadilan niaga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "perundingan bipartit dengan pengusaha",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kasasi langsung ke Mahkamah Agung RI",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "permohonan uji materiil ke Mahkamah Konstitusi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "gugatan ke pengadilan hubungan industrial",
+        "score": 0
+      }
+    ],
+    "explanation": "Perselisihan hubungan industrial dimulai dengan perundingan bipartit. Bila gagal, dilanjutkan mediasi atau konsiliasi, lalu pengadilan hubungan industrial.",
+    "quickTip": "Mulai dari dua pihak.",
+    "reference": "UU 2/2004 tentang PPHI",
+    "skbTags": [
+      "Ketenagakerjaan dan Konsumen",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Konsumen membeli obat herbal berlabel \"pasti sembuh dalam 3 hari\". Penyakitnya tidak sembuh. Pelanggaran utama pelaku usaha adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membuat kemasan yang ukurannya berbeda dari merek yang lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memberi waktu tiga hari, padahal seharusnya diberi seminggu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menjual obat herbal yang selalu dilarang di seluruh Indonesia",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menetapkan harga tanpa meminta persetujuan semua konsumen",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memberi janji yang menyesatkan tentang khasiat barangnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pelaku usaha dilarang mempromosikan barang secara tidak benar atau menjanjikan sesuatu yang belum pasti.",
+    "quickTip": "Kata pasti harus dapat dibuktikan.",
+    "reference": "UU 8/1999, Pasal 8–10",
+    "skbTags": [
+      "Ketenagakerjaan dan Konsumen",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "EASY",
+    "stem": "Urutan penulisan pendapat hukum yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "isu hukum, kesimpulan, analisis, fakta, aturan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "analisis, fakta, kesimpulan, aturan, isu hukum",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "aturan, kesimpulan, isu hukum, fakta, analisis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "fakta, isu hukum, aturan, analisis, kesimpulan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kesimpulan, aturan, fakta, analisis, isu hukum",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan diterapkan pada fakta untuk menjawab isu. Ringkasan jawaban boleh ditampilkan di awal untuk pimpinan.",
+    "quickTip": "Fakta dahulu, simpulan terakhir.",
+    "reference": "Kisi-kisi SKB Hukum: pendapat hukum",
+    "skbTags": [
+      "Opini Hukum dan Advokasi",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Bantuan hukum cuma-cuma bagi orang miskin menurut UU 16/2011 diberikan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pemberi bantuan hukum yang terverifikasi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pihak lawan yang memiliki uang lebih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hakim yang memeriksa perkara penerima",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jaksa yang menuntut perkara penerima",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penyidik yang menangani perkara penerima",
+        "score": 0
+      }
+    ],
+    "explanation": "Lembaga bantuan hukum atau organisasi kemasyarakatan yang memenuhi syarat dan terakreditasi memberikan layanannya.",
+    "quickTip": "Yang membela tidak boleh yang mengadili.",
+    "reference": "UU 16/2011 tentang Bantuan Hukum",
+    "skbTags": [
+      "Opini Hukum dan Advokasi",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Pimpinan ingin pendapat hukum yang membenarkan pencairan dana, padahal aturan melarangnya. Sikap analis hukum yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghilangkan pasal yang melarang supaya pendapatnya mendukung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menulis dua pendapat yang berlawanan tanpa menyebut kesimpulan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menulis risikonya dengan jujur dan menawarkan cara yang sah",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menolak menulis apa pun dan tidak menjelaskan alasannya kepada pimpinan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menulis sesuai permintaan karena tanggung jawabnya ada pada pimpinan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pendapat hukum harus independen. Nilai tambahnya adalah menunjukkan jalan lain yang memenuhi tujuan secara sah.",
+    "quickTip": "Katakan risikonya, tawarkan jalan sahnya.",
+    "reference": "Kisi-kisi SKB Hukum: pendapat hukum",
+    "skbTags": [
+      "Opini Hukum dan Advokasi",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Instansi digugat karena kontrak. Arsip menunjukkan pejabat memang terlambat membayar 90 hari. Lawan menawarkan damai tanpa bunga. Saran yang paling rasional adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolak damai supaya instansi terlihat tegas walaupun biayanya besar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mempertimbangkan perdamaian yang sah karena posisi hukumnya lemah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menghancurkan arsip keterlambatan sebelum sidang pertama dimulai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meminta pejabat itu membayar seluruh kontrak dari uang pribadinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menunda sidang selama mungkin supaya lawannya kehabisan biaya",
+        "score": 0
+      }
+    ],
+    "explanation": "Bukti menunjukkan kelalaian, sedangkan tawarannya menghemat bunga dan biaya. Perdamaian tetap harus melewati persetujuan pejabat yang berwenang.",
+    "quickTip": "Nilai bukti dan biayanya.",
+    "reference": "Kisi-kisi SKB Hukum: strategi penyelesaian sengketa",
+    "skbTags": [
+      "Opini Hukum dan Advokasi",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Perjanjian internasional tentang masalah politik, perdamaian, pertahanan, atau perubahan wilayah negara disahkan dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "undang-undang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "peraturan presiden",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keputusan gubernur",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "peraturan daerah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "peraturan menteri",
+        "score": 0
+      }
+    ],
+    "explanation": "Perjanjian yang menyangkut hal pokok disahkan dengan undang-undang. Perjanjian lainnya disahkan dengan peraturan presiden.",
+    "quickTip": "Hal pokok negara: undang-undang.",
+    "reference": "UU 24/2000 tentang Perjanjian Internasional",
+    "skbTags": [
+      "Hukum Lingkungan dan Internasional",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-huk-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Organisasi lingkungan menggugat pabrik yang merusak hutan bakau. Organisasi itu tidak mengalami kerugian langsung. Dasar kewenangannya menggugat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hak gugat organisasi untuk pelestarian lingkungan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "hak menerima ganti rugi berupa uang bagi pengurusnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hak setiap organisasi mewakili pabrik di pengadilan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hak milik organisasi atas seluruh hutan bakau itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hak menghentikan pabrik tanpa memerlukan putusan hakim",
+        "score": 0
+      }
+    ],
+    "explanation": "Undang-undang lingkungan memberi legal standing kepada organisasi yang memenuhi syarat. Tuntutannya terbatas pada tindakan tertentu tanpa ganti rugi, kecuali biaya nyata.",
+    "quickTip": "Menggugat demi lingkungan: legal standing.",
+    "reference": "UU 32/2009, Pasal 92",
+    "skbTags": [
+      "Hukum Lingkungan dan Internasional",
+      "Analis Hukum",
+      "Perancang Peraturan",
+      "Hukum"
+    ],
+    "status": "PUBLISHED"
+  }
+]

@@ -10,7 +10,8 @@ describe("paket bawaan yang isinya diganti", () => {
     const byId = new Map(def.questions.map((q) => [q.id, q]));
     for (const [id, old] of Object.entries(retired)) {
       const pkg = def.packages.find((p) => p.id === id)!;
-      expect(pkg.questionIds).toHaveLength(110);
+      // Paket yang hanya diganti sebagian mencatat soal yang keluar saja.
+      expect(old.length).toBeLessThanOrEqual(pkg.questionIds.length);
       expect(pkg.questionIds.some((q) => old.includes(q))).toBe(false);
       for (const q of old) {
         expect(byId.get(q)?.practice).toBeFalsy();
