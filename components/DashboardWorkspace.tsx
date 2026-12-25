@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { NoticeFeed } from "@/lib/tryout/notifications";
 import type {
   TabId,
@@ -20,13 +19,13 @@ import { useEffect, useState, useMemo } from "react";
 import { sendInteraction } from "@/lib/analytics/browser";
 import { LogoutDialog } from "./dashboard/LogoutDialog";
 import { useShortlist } from "@/lib/shortlist";
-import type { DailyStreakData } from "@/components/InteractiveDrill";
-import { computeDailyStreak } from "@/lib/tryout/streak";
+import type { PlanTopic } from "@/lib/tryout/plan";
 import { TIER_META } from "@/components/dashboard/format";
 import { useDashboardProgress } from "@/components/dashboard/useDashboardProgress";
 import { DashboardHome } from "./dashboard/DashboardHome";
 import { DashboardTarget } from "./dashboard/DashboardTarget";
 import { DashboardFrame } from "./dashboard/DashboardFrame";
+import { FormasiBanner } from "./dashboard/FormasiBanner";
 import type { PackageQuota } from "@/lib/tryout/quota";
 import { TryoutCatalog } from "@/components/dashboard/TryoutCatalog";
 import { AttemptHistory } from "@/components/dashboard/AttemptHistory";
@@ -54,7 +53,6 @@ const VALID_TABS: TabId[] = [
   "profil",
   "target",
 ];
-const STREAK_KEY_PREFIX = "formasi_daily_streak_v1";
 
 export function DashboardWorkspace({
   user,
@@ -68,6 +66,7 @@ export function DashboardWorkspace({
   packageTitles,
   notices,
   seatInfo = null,
+  topics = [],
 }: {
   user: SessionUser;
   instansiOptions: DashboardInstansiOption[];
@@ -80,6 +79,7 @@ export function DashboardWorkspace({
   packageTitles: Record<string, string>;
   notices: NoticeFeed;
   seatInfo?: DashboardSeatInfo | null;
+  topics?: PlanTopic[];
 }) {
   const router = useRouter();
   const sp = useSearchParams();
@@ -99,19 +99,6 @@ export function DashboardWorkspace({
   const emailLower = user.email.toLowerCase();
   const { saved: savedIds, compare: compareIds } = useShortlist(emailLower);
   const [selectedTrendIdx, setSelectedTrendIdx] = useState<number | null>(null);
-
-  // Streak state (dihitung dari riwayat Tryout CAT nyata + fallback localStorage per akun)
-  const [streak, setStreak] = useState<DailyStreakData>(() => computeDailyStreak(userAttempts));
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(`${STREAK_KEY_PREFIX}:${emailLower}`);
-      const parsed = raw ? (JSON.parse(raw) as DailyStreakData) : null;
-      setStreak(computeDailyStreak(userAttempts, parsed));
-    } catch {
-      setStreak(computeDailyStreak(userAttempts));
-    }
-  }, [emailLower, userAttempts]);
 
   // Filter Tryout, Riwayat & Transaksi
   const [pkgFilter, setPkgFilter] = useState<PackageFilter>("ALL");
@@ -156,8 +143,8 @@ export function DashboardWorkspace({
         switchTab={switchTab} notices={notices}
         search={q => { setPkgQuery(q); setPkgFilter("ALL"); switchTab("tryout"); }}>
           {activeTab === "ringkasan" && (
-            <DashboardHome firstName={name.trim().split(/\s+/)[0] || "Peserta"} email={emailLower} progress={progress}
-              attempts={userAttempts} packages={packages} titles={packageTitles} streak={streak}
+            <DashboardHome firstName={name.trim().split(/\s+/)[0] || "Peserta"} progress={progress}
+              attempts={userAttempts} packages={packages} titles={packageTitles} topics={topics}
               seat={seatInfo} agency={selectedInstansi} selectTrend={setSelectedTrendIdx} />
           )}
 
@@ -196,25 +183,7 @@ export function DashboardWorkspace({
 
           {(activeTab === "tersimpan" || activeTab === "bandingkan") && (
             <div className="space-y-4 sm:space-y-5">
-              <header className="flex flex-col justify-between gap-4 rounded-[18px] bg-maroon-600 bg-[url('/dashboard/civic-skyline.svg')] bg-size-[auto_100%] bg-right-bottom bg-no-repeat p-4 text-white sm:p-5 xl:flex-row xl:items-center">
-                <div>
-                  <h1 className="text-xl font-semibold tracking-tight sm:text-[24px]">
-                    {activeTab === "tersimpan" ? "Formasi tersimpan" : "Bandingkan formasi"}
-                  </h1>
-                  <p className="mt-1 text-[13px] leading-5 text-maroon-50">
-                    {activeTab === "tersimpan" ? "Tandai prioritas dan catat syarat penting." : "Cek kuota, gaji, dan syarat hingga 4 formasi."}
-                  </p>
-                </div>
-                <nav aria-label="Pilihan formasi" className="grid grid-cols-2 gap-1 rounded-2xl bg-maroon-700/80 p-1 sm:w-fit">
-                  {(["tersimpan", "bandingkan"] as const).map(id => (
-                    <Link key={id} href={`/dashboard?tab=${id}`} aria-current={activeTab === id ? "page" : undefined}
-                      className={`flex min-h-11 items-center justify-center gap-1 rounded-xl text-xs font-semibold sm:gap-2 sm:px-4 sm:text-sm ${activeTab === id ? "bg-white text-maroon-700" : "hover:bg-white/10"}`}>
-                      {id === "tersimpan" ? "Tersimpan" : "Bandingkan"}
-                      <span className="tabular-nums opacity-80">{id === "tersimpan" ? savedIds.length : compareIds.length}</span>
-                    </Link>
-                  ))}
-                </nav>
-              </header>
+              <FormasiBanner active={activeTab} savedCount={savedIds.length} compareCount={compareIds.length} />
               {activeTab === "tersimpan" ? <TersimpanPage embedded userEmail={emailLower} /> : <BandingkanPage embedded userEmail={emailLower} />}
             </div>
           )}

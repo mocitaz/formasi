@@ -397,3 +397,9 @@ html:has(.mobile-drawer[open]) {
     .mobile-drawer[open]::backdrop { opacity: 0; }
   }
 }
+
+/* Teks ruang ujian (lihat QuestionContent locked) */
+.locked-text::before {
+  content: attr(data-t);
+  white-space: pre-wrap;
+}

@@ -390,7 +390,7 @@ export function QuestionEditor({
                   <p className="text-[13px] font-medium text-ink">Tampilkan di latihan publik</p>
                   <p className="text-xs text-muted">Siapa pun bisa melihat kunci dan pembahasannya. Soal ini tidak ikut dirakit ke paket.</p>
                 </div>
-                <Switch label="Tampilkan di latihan publik" checked={Boolean(draft.practice)} onChange={(practice) => set({ practice })} />
+                <Switch label="Soal latihan (tidak masuk paket)" checked={Boolean(draft.practice)} onChange={(practice) => set({ practice })} />
               </div>
             )}
           </Panel>

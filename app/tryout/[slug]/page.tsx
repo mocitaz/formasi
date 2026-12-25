@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileCheck2, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, FileCheck2 } from "lucide-react";
 import { CatExamRoom } from "@/components/CatExamRoom";
 import { TryoutLanding } from "@/components/TryoutLanding";
+import { PACKAGE_COLOR } from "@/components/dashboard/PackageCard";
+import { Composition, PackageHero, briefingPanel } from "@/components/exam/briefing";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { nf } from "@/lib/format";
@@ -59,15 +61,6 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
     getPackageAccessWithQuota(user),
   ]);
 
-  const pkgIconSrc =
-    pkg.examType === "SKB"
-      ? "/tryout/icon-skb.webp"
-      : pkg.isScheduled
-        ? "/tryout/icon-nasional.webp"
-        : pkg.isFree
-          ? "/tryout/icon-starter.webp"
-          : "/tryout/icon-hots.webp";
-
   // Paywall enforcement untuk paket berbayar
   if (!existingAttempt && !session && !canAccess(pkg)) {
     const unlocksPackage = (tier: string) => {
@@ -78,9 +71,6 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
       .filter((p) => p.isActive && unlocksPackage(p.tier))
       .sort((a, b) => a.priceIdr - b.priceIdr);
     const totalSoal = pkg.questionIds.length || (pkg.examType === "SKD" ? 110 : 100);
-    const tipeLabel = pkg.examType === "SKB" ? "SKB CAT" : pkg.examType === "DRILL" ? "Mini-Drill" : "SKD CAT";
-    const tipeSub = pkg.examType === "SKB" ? "Bobot 60%" : "TWK · TIU · TKP";
-
     const benefits = [
       "Simulasi CAT berwaktu sesuai standar BKN 2026",
       "Kunci jawaban & pembahasan lengkap seluruh soal",
@@ -105,110 +95,38 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
           </div>
         </header>
 
-        <main className="flex flex-1 items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
-          <div className="w-full max-w-[940px] overflow-hidden rounded-[26px] border border-slate-200/85 bg-white shadow-[0_20px_50px_-32px_rgba(15,23,42,0.16)]">
-            <div className="grid lg:grid-cols-12">
-              {/* Kolom Kiri: Informasi Paket & Benefit */}
-              <div className="p-6 sm:p-8 lg:col-span-7">
-                <div className="flex items-start gap-4">
-                  <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-50 p-1.5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={pkgIconSrc} alt="" width={48} height={48} className="size-full object-contain" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-maroon-600">
-                      <Lock aria-hidden className="size-3" />
-                      <span>Akses Premium</span>
-                      <span aria-hidden className="text-slate-300">·</span>
-                      <span className="text-slate-500">
-                        {pkg.isScheduled ? "Tryout Nasional" : pkg.examType}
-                      </span>
-                    </div>
-                    <h1 className="mt-1.5 text-[22px] font-semibold leading-snug tracking-[-0.03em] text-ink sm:text-[26px]">
-                      {pkg.title}
-                    </h1>
-                  </div>
-                </div>
-
-                {pkg.description ? (
-                  <p className="mt-4 text-[13.5px] leading-relaxed text-muted">
-                    {pkg.description}
-                  </p>
-                ) : null}
-
-                {/* Spesifikasi Ringkas — Tanpa Terpotong di Mobile & Desktop */}
-                <dl className="mt-6 grid grid-cols-3 divide-x divide-slate-200/80 rounded-2xl border border-slate-200/80 bg-slate-50 py-3.5">
-                  <div className="px-3 sm:px-4">
-                    <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-muted sm:text-[10px] sm:tracking-[0.08em]">
-                      Jumlah Soal
-                    </dt>
-                    <dd className="mt-1 font-mono text-[13.5px] font-bold tabular-nums text-ink sm:text-[15px]">
-                      {totalSoal} Soal
-                    </dd>
-                  </div>
-                  <div className="px-3 sm:px-4">
-                    <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-muted sm:text-[10px] sm:tracking-[0.08em]">
-                      Durasi
-                    </dt>
-                    <dd className="mt-1 font-mono text-[13.5px] font-bold tabular-nums text-ink sm:text-[15px]">
-                      {pkg.durationMinutes} Menit
-                    </dd>
-                  </div>
-                  <div className="px-3 sm:px-4">
-                    <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-muted sm:text-[10px] sm:tracking-[0.08em]">
-                      Format
-                    </dt>
-                    <dd className="mt-1 text-[13px] font-bold leading-tight text-ink sm:text-[14px]">
-                      {tipeLabel}
-                    </dd>
-                    <dd className="mt-0.5 text-[10.5px] text-muted sm:text-[11px]">{tipeSub}</dd>
-                  </div>
-                </dl>
-
-                {/* Fasilitas yang Terbuka */}
-                <div className="mt-6">
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted">
-                    Termasuk dalam paket ini
-                  </p>
-                  <ul className="mt-3 space-y-2.5">
-                    {benefits.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink/80">
-                        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-maroon-600" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Kolom Kanan: Status Akun & Pilihan Buka Akses */}
-              <div className="flex flex-col justify-between border-t border-slate-200/80 bg-slate-50 p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
-                <div>
-                  <div className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
-                        Status Akun
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
-                        {TIER_LABEL[user.activeTier]}
-                      </span>
-                    </div>
-                    <p className="mt-1 truncate text-[13px] font-semibold text-ink" title={user.email}>
-                      {user.email}
-                    </p>
-                  </div>
-
+        <main className="mx-auto w-full max-w-[1040px] flex-1 px-3 py-4 sm:px-6 sm:py-6">
+          <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="min-w-0 space-y-4 sm:space-y-5">
+              <PackageHero slug={pkg.slug} title={pkg.title} description={pkg.description} isSkb={pkg.examType === "SKB"}
+                access={pkg.isScheduled ? "Nasional · Terkunci" : "Premium · Terkunci"} questionCount={totalSoal} minutes={pkg.durationMinutes} />
+              <Composition questions={pkgQuestions} isSkb={pkg.examType === "SKB"} />
+              <section className={briefingPanel}>
+                <h2 className="text-base font-semibold tracking-tight">Termasuk dalam paket</h2>
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {benefits.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 rounded-2xl bg-slate-50 p-3 text-[12.5px] leading-relaxed text-slate-600">
+                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-maroon-600" /> {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+            <aside className={`min-w-0 space-y-3 lg:sticky lg:top-20 ${briefingPanel}`}>
+              <p className="text-xs text-slate-500">
+                Masuk sebagai <strong className="font-semibold text-ink [overflow-wrap:anywhere]">{user.email}</strong> · {TIER_LABEL[user.activeTier]}
+              </p>
                   {activeProducts.length > 0 ? (
-                    <div className="mt-5">
-                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
-                        Pilih Paket Akses
+                    <div>
+                      <p className="text-base font-semibold tracking-tight">
+                        Pilih paket akses
                       </p>
                       <div className="mt-2.5 space-y-2">
                         {activeProducts.map((prod) => (
                           <Link
                             key={prod.id}
                             href={`/checkout/${prod.slug}`}
-                            className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 transition-all hover:border-maroon-600/45 hover:shadow-xs"
+                            className="group flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3 hover:bg-maroon-50"
                           >
                             <div className="min-w-0">
                               <p className="truncate text-[13.5px] font-semibold text-ink transition-colors group-hover:text-maroon-600">
@@ -217,7 +135,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                               <p className="text-[11.5px] text-muted">Aktif {prod.durationDays} hari</p>
                             </div>
                             <div className="flex shrink-0 items-center gap-1.5">
-                              <span className="font-mono text-[14px] font-bold tabular-nums text-ink">
+                              <span className="text-[14px] font-bold tabular-nums text-ink">
                                 Rp{nf.format(prod.priceIdr)}
                               </span>
                               <ArrowRight
@@ -230,28 +148,11 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                       </div>
                     </div>
                   ) : null}
-                </div>
-
-                <div className="mt-6 space-y-2.5 pt-2">
-                  <Link
-                    href="/paket"
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
-                  >
-                    Bandingkan &amp; Buka Akses
-                    <ArrowRight aria-hidden className="size-4" />
-                  </Link>
-                  <Link
-                    href="/tryout"
-                    className="inline-flex h-10 w-full items-center justify-center rounded-full border border-slate-200 bg-white px-5 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50"
-                  >
-                    Kembali ke Daftar Tryout
-                  </Link>
-                  <p className="pt-1 text-center text-[11.5px] text-muted">
-                    Akses otomatis aktif setelah pembayaran terverifikasi.
-                  </p>
-                </div>
-              </div>
-            </div>
+              <Link href="/paket" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-[13.5px] font-semibold text-white hover:bg-maroon-700">
+                Bandingkan &amp; buka akses <ArrowRight aria-hidden className="size-4" />
+              </Link>
+              <p className="text-center text-[11.5px] text-muted">Akses otomatis aktif setelah pembayaran terverifikasi.</p>
+            </aside>
           </div>
         </main>
       </div>
@@ -294,133 +195,47 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
           </div>
         </header>
 
-        <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-6">
-          <div className="w-full max-w-[740px] overflow-hidden rounded-[26px] border border-slate-200/85 bg-white shadow-[0_20px_50px_-32px_rgba(15,23,42,0.16)]">
-            {/* Header Kartu Hasil */}
-            <div
-              className="border-b border-slate-200/75 px-6 py-6 sm:px-8"
-              style={{
-                background:
-                  "radial-gradient(60% 100% at 95% 0%, rgba(248,229,229, 0.55) 0%, transparent 70%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
-              }}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <div className="flex size-13 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-1.5 shadow-2xs">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={pkgIconSrc} alt="" width={44} height={44} className="size-full object-contain" />
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em]">
-                      <span className="inline-flex items-center gap-1 text-emerald-600">
-                        <CheckCircle2 aria-hidden className="size-3.5" />
-                        Selesai Dikerjakan
-                      </span>
-                      <span aria-hidden className="text-slate-300">·</span>
-                      <span className="text-muted">{completedDate}</span>
-                    </div>
-                    <h1 className="mt-1 text-[21px] font-semibold tracking-[-0.03em] text-ink sm:text-[24px]">
-                      {pkg.title}
-                    </h1>
-                  </div>
-                </div>
-
-                {!isSkbPkg && (
-                  <span
-                    className={`font-mono text-[11.5px] font-semibold uppercase tracking-[0.08em] ${
-                      existingAttempt.passedPg ? "text-emerald-600" : "text-maroon-600"
-                    }`}
-                  >
-                    {existingAttempt.passedPg ? "Lolos Passing Grade" : "Belum Memenuhi PG"}
-                  </span>
-                )}
-              </div>
+        <main className="mx-auto w-full max-w-[720px] flex-1 space-y-4 px-3 py-5 sm:px-6 sm:py-8">
+          <section className={`rounded-[24px] bg-linear-to-br p-6 text-center text-white sm:p-8 ${PACKAGE_COLOR[isSkbPkg ? "SKB" : "SKD"]}`}>
+            <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-900">
+              {isSkbPkg ? "Sudah dikerjakan" : existingAttempt.passedPg ? "Lolos passing grade" : "Belum lolos passing grade"}
+            </span>
+            <h1 className="mt-3 text-lg leading-snug font-semibold tracking-tight sm:text-2xl">{pkg.title.replace(/\s*\(Gratis\)$/, "")}</h1>
+            <p className="mt-1 text-xs text-white/70">Dikerjakan {completedDate}</p>
+            <p className="mt-4 text-[64px] leading-none font-bold tracking-tight tabular-nums sm:text-[80px]">
+              {displayTotal}<span className="ml-2 text-lg font-medium tracking-normal text-white/60">/ {maxTotal}</span>
+            </p>
+            <div aria-hidden className="mx-auto mt-4 h-2 max-w-xs overflow-hidden rounded-full bg-white/20">
+              <div className="h-full rounded-full bg-white" style={{ width: `${totalPct}%` }} />
             </div>
+          </section>
 
-            {/* Ringkasan Skor */}
-            <div className="p-6 sm:p-8">
-              {/* Total Skor Utama */}
-              <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-slate-200/80 bg-slate-50 px-5 py-4">
-                <div>
-                  <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted">
-                    {isSkbPkg ? "Skor Akhir SKB CAT" : "Total Skor SKD"}
-                  </p>
-                  <p className="mt-1 flex items-baseline gap-1.5 font-mono text-[32px] font-bold leading-none tracking-[-0.03em] text-ink tabular-nums">
-                    <span>{displayTotal}</span>
-                    <span className="text-[14px] font-medium text-muted">/ {maxTotal}</span>
-                  </p>
-                </div>
-                <div className="w-full max-w-[240px]">
-                  <div className="flex items-center justify-between text-[11.5px] text-muted">
-                    <span>Capaian skor</span>
-                    <span className="font-mono font-semibold text-ink tabular-nums">{totalPct}%</span>
+          {!isSkbPkg && (
+            <dl className="grid grid-cols-3 gap-2 sm:gap-4">
+              {subtestRows.map((st) => {
+                const passed = st.score >= st.pg;
+                return (
+                  <div key={st.code} className="rounded-[20px] bg-white p-3 text-center shadow-[0_3px_18px_#401a2008] sm:p-4">
+                    <dt className="text-xs font-semibold text-slate-500">{st.code}</dt>
+                    <dd className="mt-1 text-2xl leading-tight font-bold tabular-nums sm:text-3xl">{st.score}</dd>
+                    <dd className={`text-[11.5px] font-semibold ${passed ? "text-emerald-700" : "text-maroon-700"}`}>
+                      {passed ? "Lolos PG" : `PG ${st.pg}`}
+                    </dd>
                   </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-200/80">
-                    <div
-                      className={`h-full rounded-full ${existingAttempt.passedPg || isSkbPkg ? "bg-emerald-600" : "bg-maroon-600"}`}
-                      style={{ width: `${Math.max(3, totalPct)}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
+                );
+              })}
+            </dl>
+          )}
 
-              {/* Rincian Subtes TWK / TIU / TKP */}
-              {!isSkbPkg && (
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  {subtestRows.map((st) => {
-                    const passed = st.score >= st.pg;
-                    const pct = Math.min(100, Math.round((st.score / st.max) * 100));
-                    return (
-                      <div key={st.code} className="rounded-2xl border border-slate-200/80 bg-white p-4">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
-                            {st.code}
-                          </span>
-                          <span
-                            className={`text-[11px] font-semibold ${
-                              passed ? "text-emerald-600" : "text-maroon-600"
-                            }`}
-                          >
-                            {passed ? "Lolos PG" : `PG ${st.pg}`}
-                          </span>
-                        </div>
-                        <p className="mt-2 font-mono text-[24px] font-bold leading-none text-ink tabular-nums">
-                          {st.score}
-                          <span className="ml-1 text-[12px] font-normal text-muted">/ {st.max}</span>
-                        </p>
-                        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                          <div
-                            className={`h-full rounded-full ${passed ? "bg-emerald-600" : "bg-slate-900"}`}
-                            style={{ width: `${Math.max(3, pct)}%` }}
-                          />
-                        </div>
-                        <p className="mt-2 text-[11px] text-muted">{st.label}</p>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              <p className="mt-5 text-[12.5px] leading-relaxed text-muted">
-                Setiap paket hanya dapat dikerjakan <strong className="font-semibold text-ink">1 kali</strong> untuk menjaga validitas skor. Buka rapor untuk meninjau pembahasan lengkap seluruh nomor soal.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-5">
-                <Link
-                  href={`/dashboard/riwayat/${existingAttempt.id}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-maroon-600 px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
-                >
-                  <FileCheck2 aria-hidden className="size-4" /> Lihat Rapor &amp; Pembahasan
-                </Link>
-                <Link
-                  href="/tryout"
-                  className="inline-flex h-11 items-center rounded-full border border-slate-200 bg-white px-5 text-[13.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
-                >
-                  Pilih Tryout Lain
-                </Link>
-              </div>
-            </div>
+          <div className="space-y-2">
+            <Link href={`/dashboard/riwayat/${existingAttempt.id}`} className="flex h-13 items-center justify-center gap-2 rounded-full bg-maroon-600 text-sm font-semibold text-white hover:bg-maroon-700">
+              <FileCheck2 aria-hidden className="size-4" /> Lihat rapor &amp; pembahasan
+            </Link>
+            <Link href="/tryout" className="flex h-11 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-semibold text-ink hover:bg-slate-50">
+              Pilih tryout lain
+            </Link>
           </div>
+          <p className="text-center text-xs text-muted">Setiap paket hanya dapat dikerjakan 1 kali supaya skornya valid.</p>
         </main>
       </div>
     );
@@ -437,6 +252,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
     slug: i.slug,
     nama: i.nama,
     singkatan: i.singkatan,
+    logo: i.logo,
   }));
 
   return (

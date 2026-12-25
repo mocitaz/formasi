@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { BannerWaves } from "@/components/dashboard/BannerWaves";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -13,12 +12,13 @@ import {
   CircleX,
   Eye,
   EyeOff,
-  FileCheck2,
   KeyRound,
   Loader2,
   LogOut,
+  Moon,
+  Sun,
+  Sunrise,
   Search,
-  ShieldCheck,
   Shuffle,
   SlidersHorizontal,
   Trash2,
@@ -34,6 +34,8 @@ import type {
 } from "@/components/DashboardWorkspace";
 
 type ProfileSection = "biodata" | "preferensi" | "keamanan";
+
+const panel = "rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5";
 
 type LocalExtraPrefs = {
   domisili: string;
@@ -498,8 +500,6 @@ export function DashboardProfileHub({
     }
   };
 
-  const upcoming = !prodiLabel.trim() ? "Lengkapi program studi" : !extra.domisili.trim() ? "Isi domisili" :
-    name.trim().length < 2 ? "Lengkapi nama" : "Profil sudah lengkap";
   return (
     <div className="min-w-0 space-y-4 sm:space-y-5 [overflow-wrap:anywhere] max-sm:[&_input]:text-base">
               <input
@@ -514,51 +514,60 @@ export function DashboardProfileHub({
                 className="hidden"
               />
 
-        <div className="grid gap-4 xl:grid-cols-[1.7fr_1fr]">
-          <header className="flex min-w-0 items-center gap-4 rounded-[18px] bg-maroon-600 relative isolate overflow-hidden px-4 py-6 text-white sm:gap-5 sm:p-6">
-            <BannerWaves />
+        <div className="grid gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
+          <header className="relative flex min-h-[152px] min-w-0 items-center gap-4 overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:gap-5 sm:p-6">
+            <div aria-hidden className="absolute inset-y-0 right-0 w-[38%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
             <div className="relative shrink-0">
               <UserAvatar
                 name={name.trim() || user.name}
                 avatarUrl={avatarUrl}
                 size="xl"
-                className="size-16 rounded-full ring-[3px] ring-white/80 shadow-[0_8px_22px_-10px_rgba(15,23,42,0.22)] sm:size-[84px]"
+                className="size-[72px] rounded-full ring-[3px] ring-white/80 sm:size-24"
               />
               <button
                 type="button"
                 disabled={avatarBusy}
-                onClick={() => avatarInputRef.current?.click()}
+                onClick={() => { setAvatarMsg(null); setAvatarModalOpen(true); }}
                 title="Ganti foto profil"
                 aria-label="Ganti foto profil"
-                className="absolute bottom-0 right-0 inline-flex size-9 items-center justify-center rounded-full border-2 border-white bg-white text-maroon-600 shadow-xs transition-colors hover:bg-maroon-50 disabled:opacity-50"
+                className="absolute -right-1 -bottom-1 inline-flex size-9 items-center justify-center rounded-full border-2 border-maroon-800 bg-white text-maroon-600 hover:bg-maroon-50 disabled:opacity-50"
               >
                 <Camera aria-hidden className="size-3.5" />
               </button>
             </div>
-
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-maroon-100">Profil peserta · {tierShort}</p>
-              <h1 className="mt-1 text-xl leading-tight font-semibold tracking-tight sm:text-[24px]">{name.trim() || user.name}</h1>
-              <p className="mt-1 text-xs text-maroon-50 sm:text-sm">{user.email}</p>
+            <div className="relative min-w-0">
+              <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[28px]">{name.trim() || user.name}</h1>
+              <p className="mt-1 text-xs text-maroon-100 sm:text-sm">{user.email}</p>
+              <Link href="/dashboard?tab=transaksi" className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-maroon-700 hover:bg-maroon-50">
+                Paket {tierShort} <ArrowRight aria-hidden size={14} />
+              </Link>
             </div>
           </header>
-          <section className="flex items-center gap-4 rounded-[18px] bg-white p-4 sm:gap-5 sm:p-5">
-            <div className="relative grid size-[68px] shrink-0 place-items-center sm:size-20">
-              <svg viewBox="0 0 80 80" className="absolute size-full -rotate-90" fill="none" strokeWidth={7} aria-hidden>
-                <circle cx="40" cy="40" r="35" className="stroke-maroon-50" />
-                <circle cx="40" cy="40" r="35" className="stroke-maroon-600" pathLength="100" strokeLinecap="round" strokeDasharray={`${completeness} 100`} />
-              </svg>
-              <strong className="font-semibold tabular-nums">{completeness}%</strong>
+
+          <section className={`${panel} flex flex-col justify-center gap-3`}>
+            <div className="flex items-baseline justify-between">
+              <h2 className="text-sm font-semibold tracking-tight sm:text-base">Kelengkapan profil</h2>
+              <strong className="text-lg font-bold text-maroon-700 tabular-nums">{completeness}%</strong>
             </div>
-            <div className="min-w-0">
-              <h2 className="font-semibold tracking-tight">Kelengkapan profil</h2>
-              <p className="mt-0.5 text-[13px] text-slate-500">{upcoming}</p>
-              <Link href="/dashboard?tab=transaksi" className="mt-1 inline-flex items-center gap-1 py-1 text-[13px] font-semibold text-maroon-600">Paket &amp; tagihan <ArrowRight size={15} /></Link>
+            <div aria-hidden className="h-2 overflow-hidden rounded-full bg-slate-100">
+              <div className="h-full rounded-full bg-maroon-600" style={{ width: `${completeness}%` }} />
             </div>
+            <ul className="grid grid-cols-3 gap-1.5 text-xs">
+              {([
+                ["Nama", name.trim().length >= 2],
+                ["Jurusan", prodiLabel.trim().length >= 2],
+                ["Domisili", Boolean(extra.domisili.trim())],
+              ] as const).map(([label, done]) => (
+                <li key={label} className={`flex items-center justify-center gap-1 rounded-xl py-2 font-semibold ${done ? "bg-maroon-50 text-maroon-700" : "bg-slate-50 text-slate-500"}`}>
+                  {done ? <Check aria-hidden className="size-3.5" /> : <span aria-hidden className="size-3 rounded-full border-2 border-slate-300" />}
+                  {label}<span className="sr-only">{done ? " lengkap" : " belum diisi"}</span>
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
 
-      <nav aria-label="Pengaturan akun" className="grid grid-cols-3 gap-1 rounded-[18px] bg-white p-1.5">
+      <nav aria-label="Pengaturan akun" className="grid grid-cols-3 gap-1 rounded-full bg-white p-1 shadow-[0_3px_18px_#401a2008] sm:inline-grid sm:min-w-[420px]">
         {([
           ["biodata", "Biodata", UserCog],
           ["preferensi", "Belajar", SlidersHorizontal],
@@ -566,8 +575,8 @@ export function DashboardProfileHub({
         ] as const).map(([key, label, Icon]) => (
           <button key={key} type="button" aria-current={section === key ? "page" : undefined}
             onClick={() => router.push(`/dashboard?tab=profil&section=${key}`, { scroll: false })}
-            className={`flex min-h-11 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors sm:flex-row sm:gap-2 sm:text-sm ${section === key ? "bg-maroon-50 font-semibold text-maroon-700" : "text-slate-600 hover:bg-slate-50"}`}>
-            <Icon size={17} aria-hidden /> {label}
+            className={`flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors ${section === key ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-slate-50"}`}>
+            <Icon size={16} aria-hidden className="max-sm:hidden" /> <span className="whitespace-nowrap">{label}</span>
           </button>
         ))}
       </nav>
@@ -578,91 +587,43 @@ export function DashboardProfileHub({
 
         {/* ================= SUB-TAB 1: BIODATA & PRODI ================= */}
         {section === "biodata" ? (
-          <form id="participant-profile" onSubmit={handleSaveProfile} className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-            <div className="min-w-0 space-y-4">
-            {/* Row 1: Profil Peserta */}
-            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
-              <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Profil Peserta</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
-                  Identitas ini tampil di kartu ujian CAT dan papan peringkat simulasi.
-                </p>
+          <form id="participant-profile" onSubmit={handleSaveProfile} className="grid min-w-0 items-start gap-4 sm:gap-5 lg:grid-cols-2">
+            {/* Data diri */}
+            <section className={`${panel} grid min-w-0 gap-3.5 sm:grid-cols-2`}>
+              <h3 className="text-base font-semibold tracking-tight sm:col-span-2">Data diri</h3>
+              <div className="sm:col-span-2">
+                <label htmlFor="prof-name" className="block text-[13px] font-medium text-slate-700">Nama lengkap</label>
+                <input id="prof-name" type="text" required minLength={2} value={name}
+                  onChange={(e) => { setName(e.target.value); setSaved(false); }} className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10" />
+                <p className="mt-1 text-[11.5px] text-slate-500">Tampil di kartu ujian dan papan peringkat.</p>
               </div>
-              <div className="grid min-w-0 gap-3.5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="prof-name" className="block text-[13px] font-medium text-slate-700">
-                    Nama Lengkap
-                  </label>
-                  <input
-                    id="prof-name"
-                    type="text"
-                    required
-                    minLength={2}
-                    value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      setSaved(false);
-                    }}
-                    className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="prof-email" className="block text-[13px] font-medium text-slate-700">
-                    Email Akun
-                  </label>
-                  <input
-                    id="prof-email"
-                    type="email"
-                    disabled
-                    value={user.email}
-                    className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 text-[13px] text-slate-500"
-                  />
-                </div>
-                <div className="sm:col-span-2">
-                  <span className="block text-[13px] font-medium text-slate-700">Jalur Kebutuhan (PG BKN 2026)</span>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {JALUR_OPTIONS.map((opt) => {
-                      const active = jalur === opt.key;
-                      return (
-                        <button
-                          key={opt.key}
-                          aria-pressed={active}
-                          type="button"
-                          onClick={() => {
-                            setJalur(opt.key);
-                            setSaved(false);
-                          }}
-                          className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[13px] font-medium transition-all ${
-                            active
-                              ? "bg-maroon-50 text-maroon-700 ring-1 ring-maroon-300"
-                              : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
-                          }`}
-                        >
-                          <span>{opt.label}</span>
-                          {active ? <Check aria-hidden className="size-3.5" /> : null}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-1.5 text-[11.5px] text-slate-500">
-                    Ambang batas aktif:{" "}
-                    <span className="font-medium text-slate-900">
-                      {JALUR_OPTIONS.find((j) => j.key === jalur)?.pg}
+              <div className="sm:col-span-2">
+                <label htmlFor="prof-email" className="block text-[13px] font-medium text-slate-700">Email akun</label>
+                <input id="prof-email" type="email" disabled value={user.email}
+                  className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 text-[13px] text-slate-500" />
+              </div>
+              <div>
+                <label htmlFor="prof-domisili" className="block text-[13px] font-medium text-slate-700">Domisili</label>
+                <input id="prof-domisili" type="text" value={extra.domisili} placeholder="Bandung, Jawa Barat"
+                  onChange={(e) => updateExtra({ domisili: e.target.value })} className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10" />
+              </div>
+              <div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <label htmlFor="prof-birthyear" className="block text-[13px] font-medium text-slate-700">Tahun lahir</label>
+                  {computedAge !== null && (
+                    <span className={`text-[11.5px] font-semibold tabular-nums ${computedAge >= 18 && computedAge <= 35 ? "text-emerald-700" : "text-amber-700"}`}>
+                      {computedAge} tahun
                     </span>
-                  </p>
+                  )}
                 </div>
+                <input id="prof-birthyear" type="number" min={1960} max={2010} value={extra.birthYear} placeholder="1999"
+                  onChange={(e) => updateExtra({ birthYear: e.target.value })} className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10 tabular-nums" />
               </div>
-            </div>
+            </section>
 
-            {/* Row 2: Pendidikan & Prodi (dipindah ke atas agar dropdown selalu terbuka penuh & tidak terpotong) */}
-            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
-              <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Pendidikan &amp; Jurusan</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
-                  Dipakai untuk mencocokkan formasi 1-to-1 sesuai ijazah resmi SSCASN.
-                </p>
-              </div>
-              <div className="grid min-w-0 gap-3.5 sm:grid-cols-2">
+            {/* Pendidikan dan jalur */}
+            <section className={`${panel} grid min-w-0 gap-3.5`}>
+              <h3 className="text-base font-semibold tracking-tight">Pendidikan &amp; jalur</h3>
                 <div ref={eduRef} className="relative">
                   <span className="block text-[13px] font-medium text-slate-700">Jenjang Terakhir</span>
                   <button
@@ -803,338 +764,134 @@ export function DashboardProfileHub({
                     ) : null}
                   </div>
                 ) : null}
-              </div>
-            </div>
-
-            </div>
-            <div className="min-w-0 space-y-4">
-            {/* Row 3: Foto Profil */}
-            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Foto Profil</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
-                  Unggah foto formal atau kasual (JPG, PNG, WebP maks. 5 MB).
-                </p>
-              </div>
-              <div className="min-w-0 space-y-3">
-                <div
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setDragOver(true);
-                  }}
-                  onDragLeave={() => setDragOver(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setDragOver(false);
-                    const file = e.dataTransfer.files?.[0];
-                    if (file) void processAvatarFile(file);
-                  }}
-                  onClick={() => !avatarBusy && avatarInputRef.current?.click()}
-                  className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed px-5 py-6 text-center transition-colors ${
-                    dragOver
-                      ? "border-slate-900 bg-slate-100"
-                      : "border-slate-200 bg-slate-50 hover:border-slate-300 hover:bg-slate-100"
-                  }`}
-                >
-                  <span className="inline-flex size-10 items-center justify-center rounded-full bg-white text-slate-900 shadow-2xs ring-1 ring-slate-200/80">
-                    <Upload aria-hidden className="size-4" />
-                  </span>
-                  <p className="mt-2.5 text-[13px] text-slate-600">
-                    <span className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-2">
-                      {avatarBusy ? "Mengunggah foto…" : "Klik untuk unggah"}
-                    </span>{" "}
-                    atau seret file ke sini
-                  </p>
-                  <p className="mt-0.5 text-[11.5px] text-slate-400">JPG, PNG, atau WebP (otomatis dipotong persegi)</p>
+                <span className="block text-[13px] font-medium text-slate-700">Jalur kebutuhan</span>
+                <div className="mt-1.5 grid grid-cols-2 gap-2 xl:grid-cols-3">
+                  {JALUR_OPTIONS.map((opt) => {
+                    const active = jalur === opt.key;
+                    return (
+                      <button key={opt.key} type="button" aria-pressed={active}
+                        onClick={() => { setJalur(opt.key); setSaved(false); }}
+                        className={`min-w-0 rounded-2xl px-3 py-2.5 text-left transition-colors ${active ? "bg-maroon-600 text-white" : "bg-slate-50 text-slate-900 hover:bg-maroon-50"}`}>
+                        <span className="flex items-center justify-between gap-1 text-[13px] font-semibold">
+                          {opt.label}{active && <Check aria-hidden className="size-3.5 shrink-0" />}
+                        </span>
+                        <span className={`mt-0.5 block text-[10.5px] leading-snug ${active ? "text-maroon-100" : "text-slate-500"}`}>{opt.pg}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={avatarBusy}
-                    onClick={() => setAvatarModalOpen(true)}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[12px] font-medium text-white transition-colors hover:bg-maroon-700 disabled:opacity-50"
-                  >
-                    <Camera aria-hidden className="size-3.5" />
-                    Pilih Avatar ({PRESET_AVATARS.length})
-                  </button>
-                  <button
-                    type="button"
-                    disabled={avatarBusy}
-                    onClick={() => {
-                      const others = PRESET_AVATARS.filter((u) => u !== avatarUrl);
-                      const pick = others[Math.floor(Math.random() * others.length)] ?? PRESET_AVATARS[0];
-                      void updateAvatar(pick, "Avatar acak dipasang.");
-                    }}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-maroon-50 px-3.5 text-[12px] font-medium text-maroon-600 ring-1 ring-maroon-100/80 transition-colors hover:bg-maroon-100 disabled:opacity-50"
-                  >
-                    <Shuffle aria-hidden className="size-3.5" />
-                    Acak Avatar
-                  </button>
-                  <button
-                    type="button"
-                    disabled={avatarBusy}
-                    onClick={() => void handleUseGoogleAvatar()}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12px] font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-50"
-                  >
-                    Pakai Foto Google
-                  </button>
-                  {avatarUrl ? (
-                    <button
-                      type="button"
-                      disabled={avatarBusy}
-                      onClick={() => void updateAvatar(null, "Foto profil dikembalikan ke avatar acak otomatis.")}
-                      className="inline-flex h-11 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[12px] font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
-                    >
-                      <Trash2 aria-hidden className="size-3.5" />
-                      Reset
-                    </button>
-                  ) : null}
-                </div>
-
-                {avatarMsg ? (
-                  <p
-                    className={`rounded-xl px-3.5 py-2 text-[12px] font-medium ${
-                      avatarMsg.type === "ok"
-                        ? "bg-emerald-50 text-emerald-700"
-                        : avatarMsg.type === "err"
-                          ? "bg-amber-50 text-amber-900"
-                          : "bg-slate-100 text-slate-600"
-                    }`}
-                  >
-                    {avatarMsg.text}
-                  </p>
-                ) : null}
+                <p className="mt-1.5 text-[11.5px] text-slate-500">Menentukan ambang batas yang dipakai di rapormu.</p>
               </div>
-            </div>
-
-            {/* Row 4: Domisili & Tahun Lahir */}
-            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
-              <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Domisili &amp; Usia</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
-                  Membantu cek kelayakan batas usia CPNS (18–35 th) dan preferensi penempatan.
-                </p>
-              </div>
-              <div className="grid min-w-0 gap-3.5 sm:grid-cols-2 xl:grid-cols-1">
-                <div>
-                  <label htmlFor="prof-domisili" className="block text-[13px] font-medium text-slate-700">
-                    Kota / Provinsi Domisili
-                  </label>
-                  <input
-                    id="prof-domisili"
-                    type="text"
-                    value={extra.domisili}
-                    onChange={(e) => updateExtra({ domisili: e.target.value })}
-                    placeholder="Contoh: Bandung, Jawa Barat"
-                    className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="prof-birthyear" className="block text-[13px] font-medium text-slate-700">
-                    Tahun Lahir
-                  </label>
-                  <div className="mt-1.5 flex items-center gap-2">
-                    <input
-                      id="prof-birthyear"
-                      type="number"
-                      min={1960}
-                      max={2010}
-                      value={extra.birthYear}
-                      onChange={(e) => updateExtra({ birthYear: e.target.value })}
-                      placeholder="1999"
-                      className="h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
-                    />
-                    {computedAge !== null ? (
-                      <span
-                        className={`shrink-0 rounded-full px-3 py-1 text-[11.5px] font-medium tabular-nums ${
-                          computedAge >= 18 && computedAge <= 35
-                            ? "bg-emerald-50 text-emerald-700"
-                            : "bg-amber-50 text-amber-800"
-                        }`}
-                      >
-                        {computedAge} th
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div>
+            </section>
           </form>
         ) : null}
 
         {/* ================= SUB-TAB 3: PREFERENSI & BERKAS CPNS ================= */}
         {section === "preferensi" ? (
-          <div className="space-y-4">
-            {/* Target Skor SKD Pribadi */}
-            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
+          <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+            <section className={`${panel} flex min-w-0 flex-col gap-4`}>
+              <h3 className="text-base font-semibold tracking-tight">Target skor SKD</h3>
+              <p className="text-[44px] leading-none font-bold tracking-tight text-maroon-700 tabular-nums">
+                {extra.targetScore}<span className="ml-1.5 text-sm font-medium tracking-normal text-slate-400">/ 550</span>
+              </p>
               <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Target Skor SKD</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
-                  Tetapkan target skor pribadi di atas ambang minimal 311 agar lebih aman ke SKB.
-                </p>
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap gap-2">
-                  {[350, 400, 420, 450, 480].map((val) => {
-                    const active = extra.targetScore === val;
-                    return (
-                      <button
-                        key={val}
-                        type="button"
-                        onClick={() => updateExtra({ targetScore: val })}
-                        className={`rounded-full px-4 py-1.5 text-[12.5px] font-medium tabular-nums transition-all ${
-                          active
-                            ? "bg-maroon-50 text-maroon-700 ring-1 ring-maroon-300"
-                            : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
-                        }`}
-                      >
-                        {val} poin
-                      </button>
-                    );
-                  })}
+                <div aria-hidden className="relative h-2.5 rounded-full bg-slate-100">
+                  <div className="h-full rounded-full bg-maroon-600" style={{ width: `${(extra.targetScore / 550) * 100}%` }} />
+                  <span className="absolute -top-1 h-[18px] w-0.5 rounded-full bg-slate-900" style={{ left: `${(311 / 550) * 100}%` }} />
                 </div>
-                <p className="mt-2 text-[12px] text-slate-500">
-                  Target aktif: <strong className="font-semibold text-slate-900">{extra.targetScore} / 550</strong>
+                <p className="mt-2 text-[11.5px] text-slate-500">
+                  Garis hitam: total minimal 311. Targetmu {extra.targetScore - 311} poin di atasnya.
                 </p>
               </div>
-            </div>
+              <div role="group" aria-label="Pilih target skor" className="mt-auto grid grid-cols-5 gap-1 rounded-full bg-slate-100 p-1">
+                {[350, 400, 420, 450, 480].map((val) => (
+                  <button key={val} type="button" aria-pressed={extra.targetScore === val} onClick={() => updateExtra({ targetScore: val })}
+                    className={`min-h-10 rounded-full text-[13px] font-semibold tabular-nums transition-colors ${extra.targetScore === val ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-white"}`}>
+                    {val}
+                  </button>
+                ))}
+              </div>
+            </section>
 
-            {/* Preferensi Sesi & Latihan */}
-            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
+            <section className={`${panel} flex min-w-0 flex-col gap-4`}>
+              <h3 className="text-base font-semibold tracking-tight">Ritme belajar</h3>
               <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Ritme Belajar</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
-                  Pilih jumlah soal mini-drill harian dan waktu belajar favoritmu.
-                </p>
-              </div>
-              <div className="min-w-0 space-y-4">
-                <div>
-                  <span className="block text-[13px] font-medium text-slate-700">Target Mini-Drill Harian</span>
-                  <div className="mt-1.5 flex flex-wrap gap-2">
-                    {[10, 20, 30].map((n) => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => updateExtra({ dailyGoal: n })}
-                        className={`rounded-full px-4 py-1.5 text-[12.5px] font-medium tabular-nums transition-all ${
-                          extra.dailyGoal === n
-                            ? "bg-maroon-50 text-maroon-700 ring-1 ring-maroon-300"
-                            : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
-                        }`}
-                      >
-                        {n} soal / hari
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="block text-[13px] font-medium text-slate-700">Preferensi Sesi Belajar</span>
-                  <div className="mt-1.5 flex flex-wrap gap-2">
-                    {(
-                      [
-                        ["pagi", "Pagi Fresh (06.00–09.00)"],
-                        ["siang", "Siang Simulasi Ramadhan (13.00–15.00)"],
-                        ["malam", "Malam Fokus (19.30–22.00)"],
-                      ] as const
-                    ).map(([id, label]) => (
-                      <button
-                        key={id}
-                        type="button"
-                        onClick={() => updateExtra({ studySession: id })}
-                        className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all ${
-                          extra.studySession === id
-                            ? "bg-maroon-50 text-maroon-700 ring-1 ring-maroon-300"
-                            : "bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
+                <span className="block text-[13px] font-medium text-slate-700">Soal per hari</span>
+                <div role="group" aria-label="Soal per hari" className="mt-1.5 grid grid-cols-3 gap-2">
+                  {[10, 20, 30].map((n) => (
+                    <button key={n} type="button" aria-pressed={extra.dailyGoal === n} onClick={() => updateExtra({ dailyGoal: n })}
+                      className={`rounded-2xl py-2.5 transition-colors ${extra.dailyGoal === n ? "bg-maroon-600 text-white" : "bg-slate-50 hover:bg-maroon-50"}`}>
+                      <span className="block text-xl leading-tight font-bold tabular-nums">{n}</span>
+                      <span className={`text-[11px] ${extra.dailyGoal === n ? "text-maroon-100" : "text-slate-500"}`}>soal</span>
+                    </button>
+                  ))}
                 </div>
               </div>
-            </div>
-
-            {/* Checklist Pemberkasan SSCASN 2026 */}
-            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
               <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Checklist Berkas SSCASN</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
-                  Pantau kesiapan dokumen wajib sebelum submit agar aman dari TMS.
-                </p>
-                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-900 tabular-nums">
-                  <FileCheck2 aria-hidden className="size-3.5 text-slate-600" />
-                  {docsDoneCount} / {DOC_CHECKLIST.length} siap
-                </p>
+                <span className="block text-[13px] font-medium text-slate-700">Waktu favorit</span>
+                <div role="group" aria-label="Waktu favorit" className="mt-1.5 grid grid-cols-3 gap-2">
+                  {([
+                    ["pagi", "Pagi", "06–09", Sunrise],
+                    ["siang", "Siang", "13–15", Sun],
+                    ["malam", "Malam", "19.30–22", Moon],
+                  ] as const).map(([id, label, hours, Icon]) => (
+                    <button key={id} type="button" aria-pressed={extra.studySession === id} onClick={() => updateExtra({ studySession: id })}
+                      className={`flex min-w-0 flex-col items-center gap-0.5 rounded-2xl py-2.5 transition-colors ${extra.studySession === id ? "bg-maroon-600 text-white" : "bg-slate-50 hover:bg-maroon-50"}`}>
+                      <Icon aria-hidden className={`size-4 ${extra.studySession === id ? "" : "text-maroon-600"}`} />
+                      <span className="text-[13px] font-semibold">{label}</span>
+                      <span className={`text-[11px] tabular-nums ${extra.studySession === id ? "text-maroon-100" : "text-slate-500"}`}>{hours}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="grid max-w-2xl gap-2.5 sm:grid-cols-2">
-                {DOC_CHECKLIST.map((doc) => {
+            </section>
+
+            <section className={`${panel} min-w-0 space-y-3 lg:col-span-2`}>
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-base font-semibold tracking-tight">Berkas SSCASN</h3>
+                <span className="text-xs font-semibold text-maroon-700 tabular-nums">{docsDoneCount} / {DOC_CHECKLIST.length} siap</span>
+              </div>
+              <div aria-hidden className="h-2 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-full rounded-full bg-maroon-600" style={{ width: `${(docsDoneCount / DOC_CHECKLIST.length) * 100}%` }} />
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                {DOC_CHECKLIST.map((doc, i) => {
                   const checked = Boolean(extra.docs[doc.id]);
                   return (
-                    <button
-                      key={doc.id}
-                      type="button"
-                      onClick={() =>
-                        updateExtra({
-                          docs: { ...extra.docs, [doc.id]: !checked },
-                        })
-                      }
-                      className={`flex items-start gap-3 rounded-2xl px-3.5 py-3 text-left transition-all ${
-                        checked
-                          ? "bg-emerald-50/75 ring-1 ring-emerald-200/80"
-                          : "bg-slate-50 ring-1 ring-slate-200/70 hover:bg-slate-100"
-                      }`}
-                    >
-                      <span
-                        className={`mt-0.5 inline-flex size-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${
-                          checked
-                            ? "border-emerald-600 bg-emerald-600 text-white"
-                            : "border-slate-300 bg-white"
-                        }`}
-                      >
-                        {checked ? <Check aria-hidden className="size-3" /> : null}
+                    <button key={doc.id} type="button" aria-pressed={checked}
+                      onClick={() => updateExtra({ docs: { ...extra.docs, [doc.id]: !checked } })}
+                      className={`flex min-w-0 items-center gap-3 rounded-2xl p-2.5 text-left transition-colors ${checked ? "bg-maroon-50" : "bg-slate-50 hover:bg-maroon-50"}`}>
+                      <span className={`grid size-9 shrink-0 place-items-center rounded-xl text-sm font-bold ${checked ? "bg-maroon-600 text-white" : "bg-white text-slate-400"}`}>
+                        {checked ? <Check aria-hidden className="size-4" /> : i + 1}
                       </span>
                       <span className="min-w-0">
-                        <span
-                          className={`block text-[12.5px] font-medium ${
-                            checked ? "text-emerald-950 line-through opacity-80" : "text-slate-900"
-                          }`}
-                        >
-                          {doc.label}
-                        </span>
-                        <span className="block text-[11px] text-slate-500">{doc.desc}</span>
+                        <span className={`block text-[12.5px] leading-snug font-semibold ${checked ? "text-maroon-800" : "text-slate-900"}`}>{doc.label}</span>
+                        <span className="block text-[11px] leading-snug text-slate-500">{doc.desc}</span>
                       </span>
                     </button>
                   );
                 })}
               </div>
-            </div>
+            </section>
           </div>
         ) : null}
 
         {/* ================= SUB-TAB 4: KEAMANAN (LIVE PASSWORD CHECK + RULES) ================= */}
         {section === "keamanan" ? (
-          <div className="space-y-4">
+          <div className="grid items-start gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <form
               onSubmit={handleChangePassword}
-              className="grid grid-cols-1 gap-5 rounded-[18px] bg-white p-4 sm:p-5 md:grid-cols-[200px_minmax(0,1fr)]"
+              className="grid grid-cols-1 gap-4 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5"
             >
               <div>
-                <div className="inline-flex size-9 items-center justify-center rounded-xl bg-slate-100 text-slate-900">
-                  <ShieldCheck aria-hidden className="size-4.5" />
-                </div>
-                <h3 className="mt-2.5 text-[14px] font-semibold text-slate-900">Ubah Kata Sandi</h3>
-                <p className="mt-1 text-[12px] leading-relaxed text-slate-500">
-                  Verifikasi password saat ini secara langsung, lalu buat kombinasi huruf besar, huruf kecil, dan angka.
-                </p>
+                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Ubah Kata Sandi</h3>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">Buat kombinasi huruf besar, huruf kecil, dan angka.</p>
               </div>
 
-              <div className="max-w-lg space-y-4">
+              <div className="grid min-w-0 gap-4 md:grid-cols-2">
                 {/* 1. Password Saat Ini + Live Match Verification */}
-                <div>
+                <div className="md:col-span-2">
                   <div className="flex items-center justify-between gap-2">
                     <label htmlFor="pwd-cur" className="block text-[12px] font-medium text-slate-700">
                       Password Saat Ini
@@ -1166,7 +923,7 @@ export function DashboardProfileHub({
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="Password saat ini"
-                      className={`h-10.5 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                      className={`h-11 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         currentPwdCheck === "match"
                           ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15"
                           : currentPwdCheck === "mismatch"
@@ -1210,7 +967,7 @@ export function DashboardProfileHub({
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Password baru"
-                      className="h-10.5 w-full rounded-xl border border-slate-200/90 bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
+                      className="h-11 w-full rounded-xl border border-slate-200/90 bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
                     />
                     <button
                       type="button"
@@ -1241,21 +998,21 @@ export function DashboardProfileHub({
                   </div>
 
                   {/* Interactive 4-Rule Checklist */}
-                  <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="mt-2 flex flex-wrap gap-1.5">
                     {(
                       [
-                        [pwdRules.minLen, "Minimal 8 karakter"],
-                        [pwdRules.hasUpper, "Huruf besar (A–Z)"],
-                        [pwdRules.hasLower, "Huruf kecil (a–z)"],
-                        [pwdRules.hasNumber, "Angka (0–9)"],
+                        [pwdRules.minLen, "8 karakter"],
+                        [pwdRules.hasUpper, "A–Z"],
+                        [pwdRules.hasLower, "a–z"],
+                        [pwdRules.hasNumber, "0–9"],
                       ] as const
                     ).map(([ok, label]) => (
                       <div
                         key={label}
-                        className={`flex items-center gap-2 rounded-xl px-3 py-2 text-[11.5px] font-medium transition-all ${
+                        className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-all ${
                           ok
                             ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/80"
-                            : "bg-surface text-slate-500"
+                            : "bg-slate-50 text-slate-500"
                         }`}
                       >
                         <span
@@ -1300,7 +1057,7 @@ export function DashboardProfileHub({
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Ulangi password"
-                      className={`h-10.5 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                      className={`h-11 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         confirmPassword
                           ? confirmMatches
                             ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15"
@@ -1321,7 +1078,7 @@ export function DashboardProfileHub({
 
                 {pwdMsg ? (
                   <p
-                    className={`rounded-xl px-3.5 py-2.5 text-[12px] font-medium ${
+                    className={`rounded-xl px-3.5 py-2.5 text-[12px] font-medium md:col-span-2 ${
                       pwdMsg.ok ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-900"
                     }`}
                   >
@@ -1332,7 +1089,7 @@ export function DashboardProfileHub({
                 <button
                   type="submit"
                   disabled={!canSubmitPassword}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-maroon-600 px-5 text-[12.5px] font-medium text-white transition-colors hover:bg-maroon-700 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:cursor-not-allowed disabled:opacity-45 md:col-span-2 md:justify-self-start"
                 >
                   {pwdBusy ? <Loader2 aria-hidden className="size-3.5 animate-spin" /> : <KeyRound aria-hidden className="size-3.5" />}
                   <span>{pwdBusy ? "Memperbarui…" : "Perbarui Kata Sandi"}</span>
@@ -1340,29 +1097,22 @@ export function DashboardProfileHub({
               </div>
             </form>
 
-            {/* Status Akun & Sesi */}
-            <div className="grid min-w-0 grid-cols-1 gap-4 rounded-[18px] bg-white p-4 sm:p-5">
-              <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Sesi &amp; Status Akun</h3>
-                <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
-                  Informasi paket aktif dan kontrol sesi perangkat saat ini.
-                </p>
+            {/* Akun dan sesi */}
+            <section className={`${panel} flex min-w-0 flex-col items-center gap-3 text-center`}>
+              <UserAvatar name={name.trim() || user.name} avatarUrl={avatarUrl} size="xl" className="size-20 rounded-full" />
+              <div className="min-w-0 max-w-full">
+                <p className="text-base font-semibold tracking-tight">{tierLabel}</p>
+                <p className="mt-0.5 text-xs text-slate-500">{user.email}</p>
               </div>
-              <div className="flex max-w-lg flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3.5 ring-1 ring-slate-200/75">
-                <div>
-                  <p className="text-[13px] font-semibold text-slate-900">{tierLabel}</p>
-                  <p className="text-[12px] text-slate-500">Masuk sebagai {user.email}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={onRequestLogout}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-[12px] font-medium text-slate-900 transition-colors hover:bg-slate-900 hover:text-white"
-                >
-                  <LogOut aria-hidden className="size-3.5" />
-                  Keluar Akun
-                </button>
-              </div>
-            </div>
+              <Link href="/dashboard?tab=transaksi" className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-maroon-50 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-100">
+                Paket &amp; tagihan <ArrowRight aria-hidden size={15} />
+              </Link>
+              <button type="button" onClick={onRequestLogout}
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-900 hover:text-white">
+                <LogOut aria-hidden className="size-4" /> Keluar akun
+              </button>
+              <p className="text-[11.5px] text-slate-500">Mengakhiri sesi di perangkat ini.</p>
+            </section>
           </div>
         ) : null}
       </div>
@@ -1389,16 +1139,25 @@ export function DashboardProfileHub({
           onClick={() => setAvatarModalOpen(false)}
         >
           <div
-            className="max-h-[90dvh] w-full max-w-[540px] overflow-y-auto rounded-[18px] bg-white p-5 shadow-[0_24px_64px_-24px_rgba(15,23,42,0.4)] ring-1 ring-black/[0.06] sm:p-5"
+            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragOver(false);
+              const file = e.dataTransfer.files?.[0];
+              if (file) void processAvatarFile(file);
+            }}
+            data-drag={dragOver || undefined}
+            className="data-drag:ring-2 data-drag:ring-maroon-600 max-h-[90dvh] w-full max-w-[540px] overflow-y-auto rounded-[18px] bg-white p-5 shadow-[0_24px_64px_-24px_rgba(15,23,42,0.4)] ring-1 ring-black/[0.06] sm:p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 id="avatar-picker-title" className="text-[16px] font-semibold tracking-[-0.015em] text-slate-900">
-                  Pilih Avatar Karakter
+                  Foto profil
                 </h3>
                 <p className="mt-0.5 text-[12.5px] text-slate-500">
-                  {PRESET_AVATARS.length} pilihan karakter — klik salah satu untuk langsung dipasang.
+                  Pilih satu dari {PRESET_AVATARS.length} avatar, atau unggah fotomu (maks. 5 MB).
                 </p>
               </div>
               <button
@@ -1411,7 +1170,23 @@ export function DashboardProfileHub({
               </button>
             </div>
 
-            <div className="mt-4 grid max-h-[60vh] grid-cols-5 gap-2.5 overflow-y-auto p-1 sm:grid-cols-6">
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:flex">
+              <button type="button" disabled={avatarBusy} onClick={() => avatarInputRef.current?.click()}
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-50">
+                <Upload aria-hidden className="size-3.5" /> {avatarBusy ? "Menyimpan…" : "Unggah foto"}
+              </button>
+              <button type="button" disabled={avatarBusy} onClick={() => void handleUseGoogleAvatar()}
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-maroon-50 px-4 text-[12.5px] font-semibold text-maroon-700 hover:bg-maroon-100 disabled:opacity-50">
+                Pakai foto Google
+              </button>
+            </div>
+            {avatarMsg ? (
+              <p role="status" className={`mt-2 rounded-xl px-3.5 py-2 text-[12px] font-medium ${avatarMsg.type === "ok" ? "bg-emerald-50 text-emerald-700" : avatarMsg.type === "err" ? "bg-amber-50 text-amber-900" : "bg-slate-100 text-slate-600"}`}>
+                {avatarMsg.text}
+              </p>
+            ) : null}
+
+            <div className="mt-4 grid max-h-[46vh] grid-cols-5 gap-2.5 overflow-y-auto p-1 sm:grid-cols-6">
               {PRESET_AVATARS.map((url, i) => {
                 const active = avatarUrl === url;
                 return (
@@ -1462,6 +1237,13 @@ export function DashboardProfileHub({
                 <Shuffle aria-hidden className="size-3.5" />
                 Acak Avatar
               </button>
+              {avatarUrl ? (
+                <button type="button" disabled={avatarBusy}
+                  onClick={() => void updateAvatar(null, "Foto profil dikembalikan ke avatar acak otomatis.")}
+                  className="mr-auto inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium text-slate-500 hover:bg-slate-100 disabled:opacity-50">
+                  <Trash2 aria-hidden className="size-3.5" /> Reset
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={() => setAvatarModalOpen(false)}

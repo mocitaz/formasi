@@ -94,7 +94,7 @@ export function predictBknSafeZone(input: {
     summary = `Sudah lolos Passing Grade, namun masih di zona perbatasan. Butuh tambahan ~${safeScoreMin - projectedSkd550} poin agar lebih aman masuk peringkat Top 3× kuota SKB.`;
   } else {
     status = "RAWAN";
-    summary = `Lolos Passing Grade, tetapi persaingan instansi ini ketat. Gunakan Radar Kelemahan & Mini-Drill untuk menaikkan skor menuju target aman ${safeScoreMin}+.`;
+    summary = `Lolos Passing Grade, tetapi persaingan instansi ini ketat. Gunakan Radar Kelemahan & Buku Salah untuk menaikkan skor menuju target aman ${safeScoreMin}+.`;
   }
 
   return {

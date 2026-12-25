@@ -23,7 +23,6 @@ const EXCLUDED_PREFIXES = [
   "/checkout",
   "/paket",
   "/tryout",
-  "/latihan",
   "/maintenance",
   "/error",
 ];

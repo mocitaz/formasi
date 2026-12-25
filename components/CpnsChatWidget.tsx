@@ -419,7 +419,7 @@ function CardLogo({ logo, singkatan }: { logo?: string | null; singkatan?: strin
 
 const PROMO_BUBBLE_KEY = "portalcpns_zoey_tryout_bubble_ts";
 const PROMO_COOLDOWN_MS = 30 * 60 * 1000; // 30 menit
-const PROMO_EXCLUDED_PREFIXES = ["/tryout", "/checkout", "/admin", "/masuk", "/daftar", "/lupa-password", "/dashboard", "/latihan"];
+const PROMO_EXCLUDED_PREFIXES = ["/tryout", "/checkout", "/admin", "/masuk", "/daftar", "/lupa-password", "/dashboard"];
 
 export function CpnsChatWidget() {
   const pathname = usePathname() || "/";

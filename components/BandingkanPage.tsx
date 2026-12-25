@@ -23,7 +23,6 @@ import {
   MapPin,
   Plus,
   Ruler,
-  Scale,
   ShieldCheck,
   Tag,
   Trash2,
@@ -400,9 +399,6 @@ export function BandingkanPage({
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
                 Ada SK Resmi
               </span>
-              <Link href="/padanan" className="mt-1 block text-[11.5px] font-medium text-maroon-600 hover:underline">
-                Cek daftar padanan →
-              </Link>
             </div>
           );
         }
@@ -412,9 +408,6 @@ export function BandingkanPage({
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
                 Info IG Resmi
               </span>
-              <Link href="/padanan" className="mt-1 block text-[11.5px] font-medium text-maroon-600 hover:underline">
-                Lihat catatan →
-              </Link>
             </div>
           );
         }
@@ -516,7 +509,7 @@ export function BandingkanPage({
       {!embedded || items.length > 0 ? (
         <header
           className={`flex flex-wrap items-center justify-between gap-3 ${
-            embedded ? "rounded-[20px] bg-white p-3 sm:p-4" : "border-b border-slate-100 pb-5"
+            embedded ? "rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008] sm:px-4" : "border-b border-slate-100 pb-5"
           }`}
         >
           {!embedded ? (
@@ -684,7 +677,7 @@ export function BandingkanPage({
         const win = verdict.winner;
         const winStat = instansiStats[win.instansi.slug];
         return (
-          <section className="rounded-[18px] border border-slate-200/90 bg-white px-5 py-4 shadow-[0_10px_28px_-22px_rgba(15,23,42,0.12)] sm:px-6 sm:py-5">
+          <section className="rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 flex-1 items-center gap-4">
                 <div className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-slate-50 ring-1 ring-slate-200/70 sm:flex">
@@ -697,7 +690,7 @@ export function BandingkanPage({
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10.5px] font-bold tracking-[0.12em] text-maroon-600 uppercase">
+                  <p className="text-xs font-semibold text-maroon-600">
                     Pilihan berdasarkan data
                   </p>
                   <div className="mt-1 flex flex-col gap-1">
@@ -731,7 +724,7 @@ export function BandingkanPage({
 
               <Link
                 href={`/formasi/${win.id}`}
-                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-xl bg-maroon-600 max-sm:hidden px-4 text-[12.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(166,51,60,0.65)] transition-colors hover:bg-maroon-700 sm:self-center"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 self-start rounded-full bg-maroon-600 max-sm:hidden px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700 sm:self-center"
               >
                 Lihat detail
                 <ArrowRight aria-hidden className="size-3.5" />
@@ -753,7 +746,7 @@ export function BandingkanPage({
         )}
 
         {!loading && loadError && (
-          <section role="alert" className="rounded-[18px] bg-white px-5 py-8 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
+          <section role="alert" className="rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008] px-5 py-8 text-center">
             <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-maroon-50 text-maroon-600">
               <CloudOff aria-hidden className="size-5.5" />
             </span>
@@ -772,24 +765,24 @@ export function BandingkanPage({
         )}
 
         {!loading && !loadError && (ready || hasSharedIds) && items.length === 0 && (
-          <section className="rounded-[18px] bg-white px-5 py-8 text-center shadow-[0_10px_30px_-22px_rgba(15,23,42,0.1)] ring-1 ring-black/[0.04]">
-            <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-maroon-50 text-maroon-600">
-              <Scale aria-hidden className="size-5.5" />
-            </span>
-            <h2 className="mt-3.5 text-[16px] font-semibold tracking-[-0.015em] text-slate-900">
-              Belum ada formasi untuk dibandingkan
+          <section className="rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008] px-5 py-8 text-center">
+            <div aria-hidden className="mx-auto grid max-w-2xl grid-cols-4 gap-2 sm:gap-3">
+              {[..."ABCD"].map((slot, i) => (
+                <div key={slot} className={`grid h-24 place-content-center justify-items-center gap-1.5 rounded-2xl sm:h-28 ${i < 2 ? "bg-maroon-50 text-maroon-600" : "bg-slate-50 text-slate-400"}`}>
+                  <span className="text-xl font-bold">{slot}</span>
+                  <Plus className="size-4" />
+                </div>
+              ))}
+            </div>
+            <h2 className="mt-4 text-base font-semibold tracking-tight text-slate-900">
+              Isi minimal dua slot
             </h2>
             <p className="mx-auto mt-1 max-w-md text-[13px] text-slate-500">
               Pilih 2–{MAX_COMPARE} formasi dari hasil pencarian atau daftar tersimpan.
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              <Link
-                href="/cari"
-                className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-maroon-600 px-5 text-[13px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(166,51,60,0.65)] transition-all hover:-translate-y-0.5 hover:bg-maroon-700"
-              >
-                Cari Formasi <ArrowRight aria-hidden className="size-3.5" />
-              </Link>
-            </div>
+            <Link href="/cari" className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white hover:bg-maroon-700">
+              Cari formasi <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
 
             {savedItems.length > 0 && (
               <div className="mx-auto mt-7 max-w-3xl border-t border-slate-100 pt-6 text-left">
@@ -830,10 +823,10 @@ export function BandingkanPage({
         {!loading && items.length > 0 && (
           <div className="@container min-w-0 [overflow-wrap:anywhere]">
             <div className="space-y-4 @min-[950px]:hidden">
-              <div className="divide-y divide-slate-100 rounded-[20px] bg-white px-3 sm:px-5">
+              <div className="divide-y divide-slate-100 rounded-[20px] bg-white px-3 shadow-[0_3px_18px_#401a2008] sm:px-5">
                 {items.map((f, index) => (
                   <div key={f.id} className="flex items-center gap-2 py-3">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-maroon-50 text-sm font-semibold text-maroon-600">{"ABCD"[index]}</span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-maroon-600 text-sm font-semibold text-white">{"ABCD"[index]}</span>
                     <Link href={`/formasi/${f.id}`} className="min-w-0 flex-1 text-sm font-semibold leading-snug hover:text-maroon-600">
                       {prettyJabatan(f.jabatan.nama)}
                       <span className="mt-1 block text-xs font-normal text-slate-500">{f.instansi.nama} · {lokasiLabel(f.lokasi.nama, f.instansi.nama)}</span>
@@ -850,7 +843,7 @@ export function BandingkanPage({
                 const criteria = visibleRows.filter(row => row.group === group);
                 if (!criteria.length) return null;
                 return (
-                  <details key={group} open className="rounded-[20px] bg-white px-3 sm:px-5">
+                  <details key={group} open className="rounded-[20px] bg-white px-3 shadow-[0_3px_18px_#401a2008] sm:px-5">
                     <summary className="cursor-pointer py-4 text-[15px] font-semibold text-maroon-700">{group}</summary>
                     {criteria.map(row => (
                       <section key={row.label} className="border-t border-slate-100 py-4">
@@ -882,7 +875,7 @@ export function BandingkanPage({
               </div>
             </div>
             {visibleRows.length === 0 && <p role="status" className="my-3 rounded-2xl bg-white p-4 text-sm">Semua kriteria sama. Matikan filter “Beda saja” untuk melihat rinciannya.</p>}
-            <div className="hidden overflow-x-auto rounded-[18px] bg-white @min-[950px]:block">
+            <div className="hidden overflow-x-auto rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008] @min-[950px]:block">
               <table className="w-full table-fixed border-collapse text-[13px]">
                 <thead>
                   <tr className="align-top">

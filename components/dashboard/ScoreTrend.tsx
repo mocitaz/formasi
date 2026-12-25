@@ -42,7 +42,7 @@ export function ScoreTrend({
                   trendSummary.delta >= 0 ? "bg-[#28735A]" : "bg-maroon-600"
                 }`}
               >
-                {trendSummary.delta >= 0 ? `+${trendSummary.delta}` : trendSummary.delta}
+                {trendSummary.delta >= 0 ? `+${trendSummary.delta}` : trendSummary.delta} dari sebelumnya
               </span>
             ) : null}
           </div>

@@ -93,7 +93,7 @@ function buildPaketFaqs(counts: {
     },
     {
       q: "Apakah saya harus bayar dulu sebelum bisa mencoba fitur Portal CPNS?",
-      a: `Tidak. Dengan paket Starter (Rp0), kamu langsung mendapatkan ${counts.skdFree} Paket Tryout SKD gratis dan ${counts.skbFree} Paket Tryout SKB gratis, mencari 28.000+ formasi SSCASN, memantau statistik pelamar BKN, serta memakai Mini-Drill tanpa syarat share ke grup.`,
+      a: `Tidak. Dengan paket Starter (Rp0), kamu langsung mendapatkan ${counts.skdFree} Paket Tryout SKD gratis dan ${counts.skbFree} Paket Tryout SKB gratis, mencari 28.000+ formasi SSCASN, serta memantau statistik pelamar BKN, tanpa syarat share ke grup.`,
     },
   ];
 }

@@ -2,7 +2,7 @@ import type { BankQuestion, TryoutPackage, JalurKebutuhan } from "@/lib/tryout/t
 import type { Leaderboards } from "@/lib/tryout/leaderboard";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
 
-export type InstansiChoice = { slug: string; nama: string; singkatan: string };
+export type InstansiChoice = { slug: string; nama: string; singkatan: string; logo?: string | null };
 
 /** Komposisi soal untuk layar konfirmasi. Isi soal baru dikirim server setelah ujian dimulai. */
 export type QuestionOutline = Pick<BankQuestion, "category" | "subTopic">;

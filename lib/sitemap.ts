@@ -15,7 +15,7 @@ export type SitemapName = (typeof SITEMAP_NAMES)[number];
 export type SitemapEntry = { path: string; lastmod?: string };
 
 const STATIC_PATHS = [
-  "/", "/informasi", "/tryout", "/skb", "/cari", "/padanan", "/statistik", "/rekomendasi", "/paket",
+  "/", "/informasi", "/tryout", "/skb", "/cari", "/statistik", "/rekomendasi", "/paket",
   "/instansi", "/jabatan", "/panduan", "/sanggah", "/faq", "/tentang",
 ];
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { Bell, BookOpen, CheckCheck, CircleCheck, Clock3, FileText, Mail, Megaphone, ReceiptText, RefreshCw, Target, UserRound, X } from "lucide-react";
+import { Bell, BookOpen, CheckCheck, Clock3, FileText, Mail, Megaphone, ReceiptText, RefreshCw, Target, UserRound, X } from "lucide-react";
 import type { Notice, NoticeFeed } from "@/lib/tryout/notifications";
 
 const icons = { announcement: Megaphone, report: FileText, session: Clock3, order: ReceiptText, target: Target, profile: UserRound, tryout: BookOpen };
@@ -136,51 +136,58 @@ export function NotificationBell({ initial, open, setOpen, bell }: {
         </div>
       )}
       {open && (
-        <section id="dashboard-notices" aria-label="Pemberitahuan" className="absolute top-full right-3 mt-2 flex max-h-[min(72dvh,560px)] w-[min(390px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-sm shadow-xl sm:right-0">
-          <div className="flex items-center px-3 pt-2">
-            <h2 className="mr-auto pl-1 text-base font-semibold">Pemberitahuan</h2>
-            <button type="button" className="grid size-10 place-items-center text-slate-600 hover:text-maroon-700" aria-label="Perbarui pemberitahuan" disabled={loading} onClick={() => void refresh()}>
-              <RefreshCw size={16} className={loading ? "motion-safe:animate-spin" : ""} />
+        <section id="dashboard-notices" aria-label="Pemberitahuan" className="absolute top-full right-3 mt-2 flex max-h-[min(72dvh,560px)] w-[min(384px,calc(100vw-24px))] flex-col overflow-hidden rounded-[20px] bg-white text-sm shadow-[0_18px_50px_-12px_rgba(15,23,42,0.28)] ring-1 ring-slate-200/70 sm:right-0">
+          <div className="flex items-center gap-1 py-1.5 pr-1.5 pl-4">
+            <h2 className="mr-auto text-base font-bold tracking-tight">Pemberitahuan</h2>
+            <button type="button" className="grid size-10 place-items-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-maroon-700" aria-label="Perbarui pemberitahuan" disabled={loading} onClick={() => void refresh()}>
+              <RefreshCw size={15} className={loading ? "motion-safe:animate-spin" : ""} />
             </button>
-            <button type="button" className="grid size-10 place-items-center text-slate-600" aria-label="Tutup pemberitahuan" onClick={close}><X size={18} /></button>
+            <button type="button" className="grid size-10 place-items-center rounded-full text-slate-500 hover:bg-slate-100" aria-label="Tutup pemberitahuan" onClick={close}><X size={17} /></button>
           </div>
-          <div className="flex flex-wrap items-center gap-x-2 border-b border-slate-100 px-4 pb-1 text-xs font-medium">
+          <div className="flex flex-wrap items-center gap-1 px-3 pb-2.5 text-xs font-semibold">
             {[false,true].map(filter => (
               <button type="button" key={String(filter)} aria-pressed={onlyUnread === filter} onClick={() => setOnlyUnread(filter)}
-                className="min-h-10 border-b-2 border-transparent text-slate-600 aria-pressed:border-maroon-600 aria-pressed:text-maroon-700">
-                {filter ? `Belum dibaca (${unread.length})` : "Semua"}
+                className="min-h-8 rounded-full px-3 text-slate-600 hover:bg-slate-100 aria-pressed:bg-maroon-600 aria-pressed:text-white">
+                {filter ? <>Belum dibaca <span className="tabular-nums opacity-70">{unread.length}</span></> : "Semua"}
               </button>
             ))}
-            {!!unread.length && <button type="button" className="ml-auto inline-flex min-h-10 items-center gap-1 text-maroon-700" onClick={() => mark(unread.map(n => n.id))}>
-              <CheckCheck size={15} /> Tandai semua dibaca
+            {!!unread.length && <button type="button" className="ml-auto inline-flex min-h-8 items-center gap-1 rounded-full px-2 text-maroon-700 hover:bg-maroon-50" onClick={() => mark(unread.map(n => n.id))}>
+              <CheckCheck size={14} /> Baca semua
             </button>}
           </div>
           {error && <p role="alert" className="bg-amber-50 px-4 py-2 text-xs text-amber-900">{error}</p>}
-          <ul className="divide-y divide-slate-100 overflow-y-auto overscroll-contain">
+          <ul className="space-y-1 overflow-y-auto overscroll-contain border-t border-slate-100 p-1.5">
             {visible.map(n => {
               const Icon = icons[n.kind];
               const done = read.includes(n.id);
               const label = done ? "Tandai belum dibaca" : "Tandai dibaca";
               const content = <>
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-maroon-100 text-maroon-700"><Icon size={17} /></span>
-                <span className="min-w-0 space-y-1 [overflow-wrap:anywhere]">
-                  <span className={`block ${done ? "font-medium" : "font-semibold"}`}>{n.title}</span>
-                  <span className="block text-[13px] leading-5 text-slate-600">{n.detail}</span>
-                  <NoticeTime item={n} />
-                  {n.href && <span className="block text-[13px] font-semibold text-maroon-700 group-hover:underline">{n.action} →</span>}
+                <span className={`grid size-9 shrink-0 place-items-center rounded-full ${done ? "bg-slate-100 text-slate-500" : "bg-maroon-50 text-maroon-700"}`}><Icon size={16} /></span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                  <span className={`line-clamp-2 text-[13.5px] leading-5 ${done ? "font-medium text-slate-700" : "font-semibold text-slate-900"}`}>{n.title}</span>
+                  <span className="line-clamp-2 text-[12.5px] leading-[18px] text-slate-500">{n.detail}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-2 text-[11.5px] leading-4">
+                    <NoticeTime item={n} />
+                    {n.href && <span className="font-semibold text-maroon-700 group-hover:underline">{n.action}</span>}
+                  </span>
                 </span>
               </>;
-              const row = "group flex min-w-0 flex-1 gap-3 py-3 pl-4 text-left";
-              return <li key={n.id} className={`flex items-start ${done ? "bg-white" : "bg-maroon-50/60"}`}>
+              const row = "group flex min-w-0 flex-1 gap-3 py-2.5 pl-2.5 text-left";
+              return <li key={n.id} className="flex items-start rounded-2xl hover:bg-slate-50">
                 {n.href ? <Link prefetch={false} className={row} href={n.href} onClick={() => { mark([n.id]); setOpen(false); }}>{content}</Link>
                   : <button type="button" className={row} onClick={() => mark([n.id])}>{content}</button>}
                 <button type="button" title={label} aria-label={`${label} · ${n.title}`} onClick={() => mark([n.id], !done)}
-                  className="grid size-11 shrink-0 place-items-center text-slate-500 hover:text-maroon-700">
-                  {done ? <Mail size={15} /> : <CircleCheck size={17} className="text-maroon-600" />}
+                  className="group/mark grid size-10 shrink-0 place-items-center text-slate-400 hover:text-maroon-700">
+                  {done
+                    ? <Mail size={14} className="sm:opacity-0 sm:group-hover/mark:opacity-100 sm:group-focus-visible/mark:opacity-100" />
+                    : <span aria-hidden className="size-2 rounded-full bg-maroon-600" />}
                 </button>
               </li>;
             })}
-            {!visible.length && <li className="px-4 py-8 text-center text-slate-600">{onlyUnread ? "Semua pemberitahuan sudah dibaca." : "Belum ada pemberitahuan."}</li>}
+            {!visible.length && <li className="grid justify-items-center gap-2 px-4 py-9 text-center text-[13px] text-slate-500">
+              <span className="grid size-11 place-items-center rounded-full bg-maroon-50 text-maroon-600"><Bell size={18} aria-hidden /></span>
+              {onlyUnread ? "Semua pemberitahuan sudah dibaca." : "Belum ada pemberitahuan."}
+            </li>}
           </ul>
         </section>
       )}
@@ -191,5 +198,5 @@ export function NotificationBell({ initial, open, setOpen, bell }: {
 function NoticeTime({ item }: { item: Notice }) {
   const date = item.expiresAt ?? Date.parse(item.date ?? "");
   if (!Number.isFinite(date)) return null;
-  return <span className="block text-xs text-slate-500">{item.expiresAt ? "Berakhir " : ""}{dateFormat.format(date)} WIB</span>;
+  return <span className="text-slate-400">{item.expiresAt ? "Berakhir " : ""}{dateFormat.format(date)} WIB</span>;
 }

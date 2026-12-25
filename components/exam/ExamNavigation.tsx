@@ -1,127 +1,84 @@
 import type { SafeQuestion } from "@/lib/tryout/taxonomy";
 import type { ExamAnswers } from "@/lib/tryout/exam-draft";
-import { fmtClock } from "@/components/exam/clock";
 
-type Props = {
-  isTimeCritical: boolean;
-  isTimeWarning: boolean;
-  remainingSec: number;
-  progressPct: number;
-  answeredCount: number;
-  unansweredCount: number;
+type GridProps = {
   questions: SafeQuestion[];
   flagged: Set<string>;
   answers: ExamAnswers;
   currentIdx: number;
-  setCurrentIdx: (value: number) => void;
-  setConfirmSubmit: (open: boolean) => void;
+  onPick: (index: number) => void;
 };
 
-export function ExamNavigation({
-  isTimeCritical, isTimeWarning, remainingSec, progressPct, answeredCount,
-  unansweredCount, questions, flagged, answers, currentIdx,
-  setCurrentIdx, setConfirmSubmit,
-}: Props) {
+/** Tab subtes dan kotak nomor. Yang tampil hanya subtes dari soal yang sedang dibuka. */
+export function QuestionGrid({ questions, flagged, answers, currentIdx, onPick, className = "" }: GridProps & { className?: string }) {
+  const categories = [...new Set(questions.map((q) => q.category))];
+  const active = questions[currentIdx]?.category;
   return (
-    <aside className="hidden overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-[0_8px_28px_-20px_rgba(15,23,42,0.12)] lg:sticky lg:top-[76px] lg:block">
-      {/* Blok Jam Digital Sisa Waktu */}
-      <div
-        className={`border-b px-5 py-4 ${
-          isTimeCritical
-            ? "border-maroon-200 bg-maroon-50/70"
-            : isTimeWarning
-              ? "border-amber-200 bg-amber-50/70"
-              : "border-slate-100 bg-slate-50"
-        }`}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
-            Sisa Waktu Ujian
-          </span>
-          <span
-            className={`font-mono text-[11px] font-semibold tabular-nums ${
-              isTimeCritical ? "text-maroon-600" : isTimeWarning ? "text-amber-700" : "text-muted"
-            }`}
-          >
-            {answeredCount}/{questions.length}
-          </span>
-        </div>
-        <p
-          className={`mt-1 font-mono text-[30px] font-bold leading-none tracking-[-0.03em] tabular-nums ${
-            isTimeCritical ? "text-maroon-600" : isTimeWarning ? "text-amber-900" : "text-ink"
-          }`}
-        >
-          {fmtClock(remainingSec)}
-        </p>
-      </div>
-
-      <div className="p-5">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-ink">Navigasi Soal</h2>
-          <span className="font-mono text-[11px] text-muted tabular-nums">{progressPct}%</span>
-        </div>
-
-        {/* Ringkasan Status 3 Kolom */}
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <div className="rounded-xl bg-emerald-50/70 px-2.5 py-2 text-center">
-            <p className="font-mono text-[15px] font-bold leading-none text-emerald-700 tabular-nums">{answeredCount}</p>
-            <p className="mt-1 text-[10.5px] font-medium text-emerald-800/80">Terjawab</p>
-          </div>
-          <div className="rounded-xl bg-amber-50/80 px-2.5 py-2 text-center">
-            <p className="font-mono text-[15px] font-bold leading-none text-amber-700 tabular-nums">{flagged.size}</p>
-            <p className="mt-1 text-[10.5px] font-medium text-amber-800/80">Ragu</p>
-          </div>
-          <div className="rounded-xl bg-slate-100/80 px-2.5 py-2 text-center">
-            <p className="font-mono text-[15px] font-bold leading-none text-slate-700 tabular-nums">{unansweredCount}</p>
-            <p className="mt-1 text-[10.5px] font-medium text-slate-500">Belum</p>
-          </div>
-        </div>
-
-        {/* Grid Nomor 5 Kolom */}
-        <div className="-mx-1.5 mt-3 grid max-h-[300px] grid-cols-5 gap-2 overflow-y-auto p-1.5">
-          {questions.map((q, idx) => {
-            const isAns = Boolean(answers[q.id]?.selected);
-            const isFlg = flagged.has(q.id);
-            const isCur = idx === currentIdx;
+    <div className={`flex min-h-0 flex-col ${className}`}>
+      {categories.length > 1 && (
+        <div role="group" aria-label="Subtes" className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
+          {categories.map((category) => {
+            const items = questions.filter((q) => q.category === category);
+            const done = items.filter((q) => answers[q.id]?.selected).length;
+            const on = category === active;
             return (
-              <button
-                key={q.id}
-                type="button"
-                onClick={() => setCurrentIdx(idx)}
-                className={`h-9 rounded-lg border font-mono text-[12px] font-bold tabular-nums transition-all ${
-                  isFlg
-                    ? "border-amber-400 bg-amber-400 text-amber-950"
-                    : isAns
-                      ? "border-emerald-600 bg-emerald-600 text-white"
-                      : "border-slate-200/90 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50"
-                } ${isCur ? "ring-2 ring-maroon-600 ring-offset-2 ring-offset-white" : ""}`}
-              >
-                {idx + 1}
+              <button key={category} type="button" aria-pressed={on}
+                onClick={() => { if (!on) onPick(questions.findIndex((q) => q.category === category)); }}
+                className={`rounded-xl py-1.5 transition-colors ${on ? "bg-white shadow-sm" : "hover:bg-white/60"}`}>
+                <span className={`block text-[12.5px] font-bold ${on ? "text-maroon-700" : "text-slate-600"}`}>{category}</span>
+                <span className="block text-[10.5px] text-slate-500 tabular-nums">{done}/{items.length}</span>
               </button>
             );
           })}
         </div>
-
-        {/* Tombol Selesai di Bawah Navigasi */}
-        <button
-          type="button"
-          onClick={() => setConfirmSubmit(true)}
-          className={`mt-4 inline-flex h-10 w-full items-center justify-center rounded-full text-[13px] font-semibold text-white transition-colors ${
-            unansweredCount === 0
-              ? "bg-maroon-600 hover:bg-maroon-700"
-              : "bg-slate-900 hover:bg-slate-800"
-          }`}
-        >
-          Selesai &amp; Kumpulkan
-        </button>
-
-        {/* Footer Pintasan */}
-        <div className="mt-3 text-center text-[11px] text-slate-400">
-          <span className="font-mono font-semibold text-slate-600">A–E</span> pilih ·{" "}
-          <span className="font-mono font-semibold text-slate-600">←/→</span> pindah ·{" "}
-          <span className="font-mono font-semibold text-slate-600">R</span> ragu
-        </div>
+      )}
+      <div className="-mx-1.5 mt-2 grid min-h-0 grid-cols-6 content-start gap-1.5 overflow-y-auto p-1.5">
+        {questions.map((q, idx) => {
+          if (q.category !== active) return null;
+          const current = idx === currentIdx;
+          return (
+            <button key={q.id} type="button" onClick={() => onPick(idx)} aria-current={current ? "step" : undefined}
+              aria-label={`Soal ${idx + 1}${flagged.has(q.id) ? ", ragu" : answers[q.id]?.selected ? ", terjawab" : ""}`}
+              className={`h-9 rounded-lg text-[12px] font-bold tabular-nums max-lg:h-10 ${
+                flagged.has(q.id) ? "bg-amber-400 text-amber-950" : answers[q.id]?.selected ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              } ${current ? "ring-2 ring-maroon-600 ring-offset-2" : ""}`}>
+              {idx + 1}
+            </button>
+          );
+        })}
       </div>
+    </div>
+  );
+}
+
+export function ExamNavigation({ answeredCount, unansweredCount, setConfirmSubmit, ...grid }: Omit<GridProps, "onPick"> & {
+  answeredCount: number;
+  unansweredCount: number;
+  setCurrentIdx: (value: number) => void;
+  setConfirmSubmit: (open: boolean) => void;
+}) {
+  return (
+    <aside className="hidden max-h-[calc(100dvh-104px)] flex-col rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] lg:sticky lg:top-[88px] lg:flex">
+      <dl className="mb-3 grid grid-cols-3 gap-2 text-center tabular-nums">
+        {([["Terjawab", answeredCount, "bg-emerald-50 text-emerald-700"], ["Ragu", grid.flagged.size, "bg-amber-50 text-amber-700"], ["Belum", unansweredCount, "bg-slate-100 text-slate-700"]] as const).map(([label, value, tone]) => (
+          <div key={label} className={`rounded-xl py-1.5 ${tone}`}>
+            <dd className="text-[15px] leading-tight font-bold">{value}</dd>
+            <dt className="text-[10.5px] font-medium">{label}</dt>
+          </div>
+        ))}
+      </dl>
+
+      <QuestionGrid {...grid} onPick={grid.setCurrentIdx} className="flex-1" />
+
+      <button type="button" onClick={() => setConfirmSubmit(true)}
+        className={`mt-3 inline-flex h-10 w-full shrink-0 items-center justify-center rounded-full text-[13px] font-semibold transition-colors ${
+          unansweredCount === 0 ? "bg-maroon-600 text-white hover:bg-maroon-700" : "border border-slate-300 text-slate-700 hover:bg-slate-50"
+        }`}>
+        Selesai &amp; Kumpulkan
+      </button>
+      <p className="mt-2 shrink-0 text-center text-[11px] text-slate-400">
+        <strong className="text-slate-600">A–E</strong> pilih · <strong className="text-slate-600">←/→</strong> pindah · <strong className="text-slate-600">R</strong> ragu
+      </p>
     </aside>
   );
 }

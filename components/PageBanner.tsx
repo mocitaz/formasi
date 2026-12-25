@@ -1,6 +1,12 @@
 import type React from "react";
 import Image from "next/image";
 import duoImg from "@/public/hero/cpns-duo-banner.webp";
+import korpriDuoImg from "@/public/hero/korpri-duo.webp";
+import korpriNgobrolImg from "@/public/hero/korpri-ngobrol.webp";
+import pesertaImg from "@/public/hero/peserta-cpns.webp";
+
+/** Foto banner; selain "duo", dipakai juga di dashboard peserta. */
+const PHOTOS = { duo: duoImg, korpriDuo: korpriDuoImg, korpriNgobrol: korpriNgobrolImg, peserta: pesertaImg };
 
 export type BannerCard = {
   icon: React.ReactNode;
@@ -30,6 +36,7 @@ type Props = {
   /** Tampilkan dalam wrapper container-page framed. */
   fullBleed?: boolean;
   titleId?: string;
+  photo?: keyof typeof PHOTOS;
 };
 
 /**
@@ -45,6 +52,7 @@ export function PageBanner({
   hidePortrait = false,
   fullBleed = false,
   titleId,
+  photo = "duo",
 }: Props) {
   const inner = (
     <section className="relative z-30 rounded-[24px] border border-slate-200/80 bg-[#EFF5FD] text-ink sm:rounded-[28px]">
@@ -95,7 +103,7 @@ export function PageBanner({
                 className="pointer-events-none absolute bottom-0 left-1/2 h-[186px] w-[300px] -translate-x-1/2 rounded-t-full border border-b-0 border-white/75 bg-gradient-to-b from-[#BFDBFE]/70 via-[#DBEAFE]/45 to-transparent xl:h-[202px] xl:w-[330px]"
               />
               <Image
-                src={duoImg}
+                src={PHOTOS[photo]}
                 alt="Peserta CPNS 2026 siap menghadapi seleksi"
                 priority
                 unoptimized

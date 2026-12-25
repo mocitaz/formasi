@@ -61,7 +61,7 @@ const TESTIMONIALS: TestimonialCard[] = [
     name: "Bagas Mahendra",
     role: "PELAMAR S-1 HUKUM · MEDAN",
     quote:
-      "Biasanya cuma sempat latihan 10–15 menit sepulang kerja. Mini-drill harian sama buku salahnya ngebantu banget biar nggak ngulangin salah yang sama pas simulasi penuh.",
+      "Biasanya cuma sempat latihan 10–15 menit sepulang kerja. Pembahasan sama buku salahnya ngebantu banget biar nggak ngulangin salah yang sama pas simulasi penuh.",
     variant: "photo",
     photo: "/testimonials/t3-casual-man.webp",
   },

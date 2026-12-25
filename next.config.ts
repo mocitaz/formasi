@@ -92,6 +92,7 @@ const nextConfig: NextConfig = {
       { source: "/mau-lulus-tes-cpns/:path*", destination: "/tryout", permanent: true },
       { source: "/formasi", destination: "/cari", permanent: false },
       { source: "/pelamar", destination: "/statistik", permanent: false },
+      { source: "/latihan", destination: "/tryout", permanent: true },
       { source: "/terbaru", destination: "/cari", permanent: true },
       { source: "/terbaru/feed.xml", destination: "/cari", permanent: true },
     ];

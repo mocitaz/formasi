@@ -13,3 +13,17 @@ function stageWindow(no: number): { start: Date; end: Date } {
 export const PENDAFTARAN_WINDOW = stageWindow(2);
 export const SKD_WINDOW = stageWindow(11);
 export const SKB_WINDOW = stageWindow(18);
+
+const wibDay = (d: Date) => Math.floor((d.getTime() + 7 * 3_600_000) / 86_400_000);
+
+/** Tonggak seleksi terdekat untuk hitung mundur. Null setelah semua tahapan yang dipantau lewat. */
+export function nextMilestone(now: Date): { label: string; days: number } | null {
+  const milestones: [label: string, at: Date][] = [
+    ["Pendaftaran ditutup", PENDAFTARAN_WINDOW.end],
+    ["SKD dimulai", SKD_WINDOW.start],
+    ["SKD berakhir", SKD_WINDOW.end],
+    ["SKB dimulai", SKB_WINDOW.start],
+  ];
+  const next = milestones.find(([, at]) => now <= at);
+  return next ? { label: next[0], days: Math.max(0, wibDay(next[1]) - wibDay(now)) } : null;
+}

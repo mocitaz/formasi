@@ -4,7 +4,6 @@ import { canAccessPackage, summarizeQuota } from "@/lib/tryout/access";
 import { quotaForPackage } from "@/lib/tryout/quota";
 import { gradeAnswers } from "@/lib/tryout/attempts";
 import { diffFromDefault, mergeWithModularDefault, readBankStore } from "@/lib/tryout/bank";
-import { drillPool, pickDrillQuestions } from "@/lib/tryout/drill";
 import { computeEntitlementExpiry, generateOrderCode } from "@/lib/tryout/orders";
 import { toSafeQuestion, type TryoutPackage } from "@/lib/tryout/taxonomy";
 
@@ -44,14 +43,6 @@ describe("akses paket per tier", () => {
 });
 
 describe("kebocoran & pemalsuan skor", () => {
-  it("latihan publik tidak pernah memakai soal dari paket tryout", async () => {
-    const bank = await readBankStore();
-    const reserved = new Set(bank.packages.flatMap((p) => p.questionIds));
-    const pool = drillPool(bank);
-    expect(pool.length).toBeGreaterThan(100);
-    expect(pool.some((q) => reserved.has(q.id))).toBe(false);
-    expect(pickDrillQuestions(bank, { kategori: "TIU" })).toHaveLength(10);
-  });
   it("soal ruang ujian tidak memuat skor atau pembahasan", async () => {
     const bank = await readBankStore();
     const json = JSON.stringify(bank.questions.slice(0, 50).map(toSafeQuestion));

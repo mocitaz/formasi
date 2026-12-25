@@ -738,6 +738,7 @@ export default async function StatistikPage() {
       <JsonLd data={statistikJsonLd} />
       <PageBanner
         fullBleed
+        photo="peserta"
         eyebrow={<Breadcrumbs items={[{ label: "Statistik" }]} />}
         title="Statistik CASN 2026."
         desc="Pelamar, rasio persaingan, tren peringkat, dan sebaran gaji dari data resmi BKN."

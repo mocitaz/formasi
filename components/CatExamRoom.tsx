@@ -13,7 +13,6 @@ import { ExamLobby } from "@/components/exam/ExamLobby";
 import {
   Minimize2,
   Maximize2,
-  Clock,
   AlertTriangle,
   X,
   Strikethrough,
@@ -22,11 +21,13 @@ import {
   Flag,
   ChevronRight,
   LayoutGrid,
+  Clock,
 } from "lucide-react";
 import { fmtClock } from "@/components/exam/clock";
 import { QuestionContent } from "@/components/QuestionContent";
-import { ExamNavigation } from "@/components/exam/ExamNavigation";
-import { ExamFooter } from "@/components/exam/ExamFooter";
+import { Logo, LogoSymbol } from "@/components/Logo";
+import { SubmitReview } from "@/components/exam/SubmitReview";
+import { ExamNavigation, QuestionGrid } from "@/components/exam/ExamNavigation";
 import { ExamResults } from "@/components/exam/ExamResults";
 
 export type { QuestionOutline, ActiveExamSession } from "@/components/exam/types";
@@ -161,9 +162,23 @@ export function CatExamRoom({
     });
   };
 
+  useEffect(() => {
+    if (tabSwitchCount <= dismissedTabWarnAt) return;
+    let timer = 0;
+    const arm = () => {
+      if (!document.hidden) timer = window.setTimeout(() => setDismissedTabWarnAt(tabSwitchCount), 6000);
+    };
+    arm();
+    document.addEventListener("visibilitychange", arm);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", arm);
+    };
+  }, [tabSwitchCount, dismissedTabWarnAt]);
+
   // Keyboard shortcuts: A-E, ArrowLeft/Right, R
   useEffect(() => {
-    if (phase !== "exam") return;
+    if (phase !== "exam" || confirmSubmit) return;
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -184,7 +199,7 @@ export function CatExamRoom({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [phase, pickOption, toggleFlag, questions.length]);
+  }, [phase, confirmSubmit, pickOption, toggleFlag, questions.length]);
 
   /** Mulai ujian baru atau lanjutkan sesi berjalan. Server menentukan mode, soal, dan sisa waktu. */
   const beginExam = async () => {
@@ -284,8 +299,8 @@ export function CatExamRoom({
     const textSizeClass = fontScale === "sm" ? "text-[14px]" : fontScale === "lg" ? "text-[17px]" : "text-[15.5px]";
     const progressPct = questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0;
     const unansweredCount = Math.max(0, questions.length - answeredCount);
-    const isTimeCritical = remainingSec < 120;
-    const isTimeWarning = remainingSec >= 120 && remainingSec < 300;
+    const isTimeCritical = remainingSec < 300;
+    const saveOk = !backup.localFailed && ["pending", "saved"].includes(backup.status);
 
     return (
       <div
@@ -301,98 +316,66 @@ export function CatExamRoom({
             Menyalin soal &amp; klik kanan dinonaktifkan selama ujian berlangsung.
           </div>
         )}
-        {/* Topbar Ujian Minimalis — Hanya Identitas + Ukuran Teks & Layar Penuh (Desktop) */}
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-          <div className="mx-auto flex h-12 max-w-[1300px] items-center justify-between gap-2 px-3 sm:h-14 sm:gap-3 sm:px-6">
-            {/* Kiri: Identitas Ujian */}
-            <div className="flex min-w-0 items-center gap-2.5">
-              <svg aria-hidden viewBox="0 0 18 18" className="hidden size-4 shrink-0 sm:block">
-                <circle cx="3" cy="3" r="1.7" fill="#0F172A" />
-                <circle cx="9" cy="3" r="1.7" fill="#0F172A" />
-                <circle cx="15" cy="3" r="1.7" fill="#0F172A" />
-                <circle cx="3" cy="9" r="1.7" fill="#0F172A" />
-                <circle cx="9" cy="9" r="1.7" fill="#0F172A" />
-                <circle cx="15" cy="9" r="1.7" fill="#0F172A" />
-                <circle cx="3" cy="15" r="1.7" fill="#0F172A" />
-                <circle cx="9" cy="15" r="1.7" fill="#0F172A" />
-                <circle cx="15" cy="15" r="1.7" fill="#a6333c" />
-              </svg>
-              <span
-                className={`shrink-0 font-mono text-[11px] font-bold uppercase tracking-[0.1em] ${
-                  mode === "EXAM" ? "text-maroon-600" : "text-emerald-600"
-                }`}
-              >
-                {mode === "EXAM" ? "Simulasi CAT" : "Mode Belajar"}
-              </span>
-              <span aria-hidden className="hidden text-slate-300 md:inline">/</span>
-              <span className="hidden truncate text-[13.5px] font-semibold text-ink md:inline">
-                {pkg.title}
-              </span>
+        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white">
+          <div className="mx-auto grid h-16 max-w-[1300px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 sm:px-6">
+            {/* Logo tanpa tautan supaya tidak terklik keluar saat ujian */}
+            <div className="flex min-w-0 items-center gap-3">
+              <Logo size="md" className="max-md:hidden" />
+              <LogoSymbol size={22} title="Portal CPNS" className="shrink-0 md:hidden" />
+              <span aria-hidden className="hidden h-8 w-px bg-slate-200 md:block" />
+              <div className="min-w-0">
+                <p className={`text-[11.5px] leading-tight font-bold max-sm:hidden ${mode === "EXAM" ? "text-maroon-600" : "text-emerald-600"}`}>
+                  {mode === "EXAM" ? "Simulasi CAT" : "Mode Belajar"}
+                </p>
+                <p className="hidden truncate text-[12.5px] font-medium text-slate-600 xl:block">{pkg.title}</p>
+                <p className="text-[11.5px] font-semibold text-slate-500 tabular-nums xl:hidden">{answeredCount}/{questions.length}</p>
+              </div>
             </div>
 
-            {/* Kanan: Hanya Ukuran Teks & Layar Penuh di Desktop (Timer & Selesai pindah ke Sidebar Navigasi) */}
-            <div className="flex shrink-0 items-center gap-2">
-              <div className="hidden items-center rounded-lg border border-slate-200/80 bg-slate-50 p-0.5 sm:inline-flex">
+            <div className={`inline-flex h-11 items-center gap-2 rounded-full pr-4 pl-1.5 text-white sm:gap-2.5 sm:pr-5 ${isTimeCritical ? "bg-red-600" : "bg-maroon-800"}`}>
+              <span className="grid size-8 place-items-center rounded-full bg-white/15"><Clock aria-hidden className="size-4" /></span>
+              <span className="sr-only">Sisa waktu</span>
+              <p role="timer" className="text-lg leading-none font-bold tracking-wide tabular-nums sm:text-[22px]">{fmtClock(remainingSec)}</p>
+            </div>
+
+            <div className="flex min-w-0 items-center justify-end gap-2">
+              {mode === "EXAM" && tabSwitchCount > 0 && (
+                <span title="Pindah tab tercatat" className="hidden sm:inline-flex h-8 items-center gap-1 rounded-full bg-amber-50 px-2 text-[11.5px] font-semibold text-amber-800 tabular-nums">
+                  <AlertTriangle aria-hidden className="size-3.5" /> {tabSwitchCount}<span className="sr-only"> kali pindah tab</span>
+                </span>
+              )}
+              <span role="status" title={backup.message} className="hidden items-center gap-1.5 text-[11.5px] font-medium text-slate-500 md:inline-flex">
+                <span aria-hidden className={`size-2 shrink-0 rounded-full ${saveOk ? (backup.status === "saved" ? "bg-emerald-500" : "bg-slate-300") : "bg-amber-500"}`} />
+                <span className="hidden xl:inline">{saveOk ? (backup.status === "saved" ? "Tersimpan" : "Menyimpan…") : "Belum tersimpan"}</span>
+                <span className="sr-only">{backup.message}</span>
+              </span>
+              <div className="hidden items-center rounded-lg bg-slate-100 p-0.5 sm:inline-flex">
                 {(["sm", "md", "lg"] as const).map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => setFontScale(sz)}
-                    className={`h-7 rounded-md px-2 text-[11.5px] font-semibold transition-colors ${
-                      fontScale === sz ? "bg-white text-ink shadow-2xs" : "text-slate-500 hover:text-ink"
-                    }`}
-                  >
+                  <button key={sz} type="button" onClick={() => setFontScale(sz)} aria-pressed={fontScale === sz}
+                    aria-label={`Ukuran huruf ${sz === "sm" ? "kecil" : sz === "md" ? "sedang" : "besar"}`}
+                    className={`h-7 rounded-md px-2 text-[11.5px] font-semibold ${fontScale === sz ? "bg-white text-ink shadow-sm" : "text-slate-500 hover:text-ink"}`}>
                     {sz === "sm" ? "A-" : sz === "md" ? "A" : "A+"}
                   </button>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={() => void toggleFullscreen()}
-                title={isFullscreen ? "Keluar layar penuh" : "Mode layar penuh"}
-                aria-label={isFullscreen ? "Keluar layar penuh" : "Mode layar penuh"}
-                className="hidden h-8 items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white px-2.5 text-[12px] font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-ink sm:inline-flex"
-              >
-                {isFullscreen ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
-                <span className="hidden lg:inline">{isFullscreen ? "Keluar" : "Layar Penuh"}</span>
+              <button type="button" onClick={() => void toggleFullscreen()}
+                title={isFullscreen ? "Keluar layar penuh" : "Mode layar penuh"} aria-label={isFullscreen ? "Keluar layar penuh" : "Mode layar penuh"}
+                className="hidden size-8 place-items-center rounded-lg border border-slate-200 text-slate-600 hover:text-ink sm:grid">
+                {isFullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
               </button>
-
-              {/* Timer & Selesai ringkas khusus layar mobile (< lg) karena sidebar tersembunyi */}
-              <div
-                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 font-mono text-[12.5px] font-bold tabular-nums lg:hidden ${
-                  isTimeCritical
-                    ? "border-maroon-200 bg-maroon-50 text-maroon-600"
-                    : isTimeWarning
-                      ? "border-amber-200 bg-amber-50 text-amber-800"
-                      : "border-slate-200/90 bg-slate-50 text-ink"
-                }`}
-              >
-                <Clock aria-hidden className="size-3.5" />
-                {fmtClock(remainingSec)}
-              </div>
-              <button
-                type="button"
-                onClick={() => setConfirmSubmit(true)}
-                className="inline-flex h-8 items-center rounded-lg bg-maroon-600 px-3 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700 lg:hidden"
-              >
+              <button type="button" onClick={() => setConfirmSubmit(true)}
+                className={`inline-flex h-8 items-center rounded-full border border-slate-300 px-3 text-[12px] font-semibold text-slate-700 lg:hidden ${confirmSubmit ? "invisible" : ""}`}>
                 Selesai
               </button>
             </div>
           </div>
-          {/* Progress Bar Tipis di Bawah Topbar */}
-          <div className="h-[2.5px] w-full bg-slate-100">
-            <div
-              className="h-full bg-maroon-600 transition-all duration-300"
-              style={{ width: `${progressPct}%` }}
-            />
+          <div aria-hidden className="h-1 w-full bg-slate-100">
+            <div className="h-full bg-maroon-600 transition-all duration-300" style={{ width: `${progressPct}%` }} />
           </div>
         </header>
 
-        <div className="mx-auto w-full max-w-[1300px] flex-1 space-y-4 px-3.5 pb-24 pt-3.5 sm:px-6 sm:pt-5 lg:pb-8 lg:pt-6">
-          <p role="status" className={backup.localFailed || !["pending", "saved"].includes(backup.status)
-            ? "rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-950" : "text-xs text-slate-600"}>
-            {backup.message}
-          </p>
+        <div className="mx-auto flex w-full max-w-[1300px] flex-1 flex-col gap-3 px-3 pt-4 pb-24 sm:px-6 lg:pt-11 lg:pb-8">
+          {!saveOk && <p role="status" className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-950">{backup.message}</p>}
           {backup.conflicts.length > 0 && (
             <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
               <p className="font-semibold">Jawaban berbeda di perangkat lain. Pilih sebelum melanjutkan sinkronisasi dan pengumpulan.</p>
@@ -420,40 +403,34 @@ export function CatExamRoom({
             </div>
           )}
 
-          {/* Peringatan Pindah Tab — Kuning Amber Standar Ujian dengan Tanda Seru */}
           {mode === "EXAM" && tabSwitchCount > dismissedTabWarnAt && (
-            <div
-              role="status"
-              className="flex items-center justify-between gap-3 rounded-xl border border-amber-300/90 bg-amber-50 px-4 py-2.5 text-[12.5px] text-amber-950"
-            >
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-lg bg-amber-200/75 text-amber-800">
-                  <AlertTriangle aria-hidden className="size-3.5" />
-                </span>
-                <p className="min-w-0 truncate">
-                  <strong className="font-semibold">Peringatan: Pindah tab terdeteksi ({tabSwitchCount}×)</strong>
-                  <span className="mx-1.5 text-amber-400">·</span>
-                  <span className="text-amber-900">Tetap fokus di layar ujian CAT.</span>
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDismissedTabWarnAt(tabSwitchCount)}
-                aria-label="Tutup peringatan"
-                title="Tutup peringatan"
-                className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-amber-700/70 transition-colors hover:bg-amber-100 hover:text-amber-950"
-              >
+            <div role="alert" className="fixed top-20 left-1/2 z-40 flex w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-2 rounded-full bg-amber-100 py-1.5 pr-1.5 pl-4 text-[12.5px] font-medium text-amber-950 shadow-lg">
+              <AlertTriangle aria-hidden className="size-4 shrink-0 text-amber-700" />
+              <span>Pindah tab terdeteksi ({tabSwitchCount}×). Tetap di layar ujian.</span>
+              <button type="button" onClick={() => setDismissedTabWarnAt(tabSwitchCount)} aria-label="Tutup peringatan" className="grid size-7 shrink-0 place-items-center rounded-full hover:bg-amber-200">
                 <X aria-hidden className="size-3.5" />
               </button>
             </div>
           )}
 
-          {/* Workspace Utama 2 Kolom */}
-          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_320px]">
+          {confirmSubmit ? (
+            <SubmitReview
+              questions={questions}
+              answers={answers}
+              flagged={flagged}
+              submitting={submitting}
+              disabled={backup.conflicts.length > 0}
+              onBack={() => setConfirmSubmit(false)}
+              onJump={(index) => { setCurrentIdx(index); setConfirmSubmit(false); }}
+              onConfirm={() => void handleSubmit()}
+            />
+          ) : (
+          /* Workspace Utama 2 Kolom */
+          <div className="grid w-full grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
             {/* KIRI: Lembar Soal Utama */}
-            <section className="overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-[0_8px_28px_-20px_rgba(15,23,42,0.12)]">
+            <section className="min-w-0 rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]">
               {/* Header Soal — Bersih Text-Only Tanpa Tumpukan Badge */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-[#FAFAFB]/75 px-5 py-3.5 sm:px-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3 sm:px-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[14.5px] font-bold text-ink tabular-nums">
                     Soal {currentIdx + 1}
@@ -472,7 +449,7 @@ export function CatExamRoom({
                   {questionElapsedSec >= 90 && dismissedPaceQId !== currentQ.id ? (
                     <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-amber-50 py-1 pl-2.5 pr-1.5 text-[11.5px] font-medium text-amber-950">
                       <AlertTriangle aria-hidden className="size-3.5 text-amber-600" />
-                      <span className="font-mono font-semibold tabular-nums">{fmtClock(questionElapsedSec)}</span>
+                      <span>Sudah lama di soal ini</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -492,26 +469,21 @@ export function CatExamRoom({
                         <X aria-hidden className="size-3" />
                       </button>
                     </div>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-slate-400 tabular-nums">
-                      <Clock aria-hidden className="size-3.5" />
-                      {fmtClock(questionElapsedSec)}
-                    </span>
-                  )}
+                  ) : null}
                 </div>
               </div>
 
               {/* Isi Soal & Pilihan Jawaban */}
-              <div className="px-5 py-6 sm:px-7 sm:py-7">
+              <div className="px-4 py-4 sm:px-6 sm:py-5">
                 <div className={`leading-relaxed text-ink ${textSizeClass}`}>
-                  <QuestionContent text={currentQ.stem} imageUrl={currentQ.imageUrl} />
+                  <QuestionContent locked text={currentQ.stem} imageUrl={currentQ.imageUrl} />
                 </div>
 
                 <ul
                   className={
                     currentQ.options.some((o) => Boolean(o.imageUrl))
                       ? "mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5"
-                      : "mt-6 space-y-2.5"
+                      : "mt-4 space-y-2"
                   }
                 >
                   {currentQ.options.map((opt) => {
@@ -547,7 +519,7 @@ export function CatExamRoom({
                                 className={`inline-flex size-6 items-center justify-center rounded-md transition-all ${
                                   isCrossed
                                     ? "bg-slate-800 text-white"
-                                    : "text-slate-300 hover:bg-slate-100 hover:text-slate-700"
+                                    : "text-slate-400 hover:bg-slate-100 hover:text-slate-800"
                                 }`}
                               >
                                 <Strikethrough className="size-3" />
@@ -564,7 +536,7 @@ export function CatExamRoom({
                                 isCrossed ? "opacity-35 grayscale" : ""
                               }`}
                             >
-                              <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact className="w-full" />
+                              <QuestionContent locked text={opt.text} imageUrl={opt.imageUrl} compact className="w-full" />
                               {studyOpt && (
                                 <p className="mt-1.5 text-[11px] font-semibold text-emerald-700">
                                   Poin {studyOpt.score}
@@ -591,7 +563,7 @@ export function CatExamRoom({
                               e.preventDefault();
                               toggleCross(currentQ.id, opt.key);
                             }}
-                            className={`flex min-w-0 flex-1 items-start gap-3.5 px-4 py-3.5 text-left ${textSizeClass} ${
+                            className={`flex min-w-0 flex-1 items-start gap-3 px-3 py-2.5 text-left ${textSizeClass} ${
                               isCrossed ? "opacity-45 line-through" : ""
                             }`}
                           >
@@ -605,7 +577,7 @@ export function CatExamRoom({
                               {opt.key}
                             </span>
                             <div className="min-w-0 flex-1 pt-0.5">
-                              <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact />
+                              <QuestionContent locked text={opt.text} imageUrl={opt.imageUrl} compact />
                               {studyOpt && (
                                 <p className="mt-1.5 text-[12px] font-semibold text-emerald-700">
                                   Poin {studyOpt.score} {studyOpt.rationale ? `— ${studyOpt.rationale}` : ""}
@@ -623,7 +595,7 @@ export function CatExamRoom({
                             className={`mr-2.5 inline-flex size-8 shrink-0 items-center justify-center rounded-lg transition-all ${
                               isCrossed
                                 ? "bg-slate-800 text-white"
-                                : "text-slate-300 opacity-70 hover:bg-slate-100 hover:text-slate-700 group-hover:opacity-100"
+                                : "text-slate-400 hover:bg-slate-100 hover:text-slate-800"
                             }`}
                           >
                             <Strikethrough className="size-3.5" />
@@ -648,10 +620,10 @@ export function CatExamRoom({
                     ) : (
                       <div className="rounded-xl border border-slate-200/80 bg-[#F8F9FB] p-4 text-[13px]">
                         <p className="font-semibold text-ink">Pembahasan</p>
-                        <QuestionContent text={studyData.explanation} className="mt-1.5 text-ink/90" />
+                        <QuestionContent locked text={studyData.explanation} className="mt-1.5 text-ink/90" />
                         {studyData.quickTip && (
                           <div className="mt-2.5 rounded-lg bg-amber-50 px-3 py-2 text-[12.5px] text-amber-950">
-                            <strong>Trik Cepat:</strong> <QuestionContent text={studyData.quickTip} className="inline" />
+                            <strong>Trik Cepat:</strong> <QuestionContent locked text={studyData.quickTip} className="inline" />
                           </div>
                         )}
                       </div>
@@ -661,7 +633,7 @@ export function CatExamRoom({
               </div>
 
               {/* Footer Navigasi Soal Docked: Sebelumnya · Ragu-ragu · Selanjutnya */}
-              <div className="flex items-center justify-between gap-2.5 border-t border-slate-100 bg-[#FAFAFB]/80 px-4 py-3 sm:gap-3 sm:px-7 sm:py-3.5">
+              <div className="sticky bottom-0 z-10 hidden items-center justify-between gap-3 rounded-b-[20px] border-t border-slate-100 bg-white px-6 py-3 lg:flex">
                 <button
                   type="button"
                   disabled={currentIdx === 0}
@@ -677,11 +649,11 @@ export function CatExamRoom({
                   onClick={toggleFlag}
                   className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-[12.5px] font-semibold transition-colors ${
                     isFlagged
-                      ? "border-amber-300 bg-amber-50 text-amber-900"
+                      ? "border-amber-400 bg-amber-400 text-amber-950"
                       : "border-slate-200/90 bg-white text-slate-600 hover:border-amber-300 hover:text-amber-800"
                   }`}
                 >
-                  <Flag aria-hidden className={`size-3.5 ${isFlagged ? "fill-amber-400 text-amber-600" : ""}`} />
+                  <Flag aria-hidden className={`size-3.5 ${isFlagged ? "fill-amber-950" : ""}`} />
                   <span>{isFlagged ? "Ditandai Ragu" : "Tandai Ragu"}</span>
                 </button>
 
@@ -708,10 +680,6 @@ export function CatExamRoom({
 
             {/* KANAN: Panel Konsol Ujian — Jam Digital + Navigasi Soal + Tombol Selesai (Desktop) */}
             <ExamNavigation
-              isTimeCritical={isTimeCritical}
-              isTimeWarning={isTimeWarning}
-              remainingSec={remainingSec}
-              progressPct={progressPct}
               answeredCount={answeredCount}
               unansweredCount={unansweredCount}
               questions={questions}
@@ -722,9 +690,11 @@ export function CatExamRoom({
               setConfirmSubmit={setConfirmSubmit}
             />
           </div>
+          )}
         </div>
 
         {/* Sticky Action Bar Navigasi Soal khusus Mobile (< lg, desktop 100% tetap sidebar) */}
+        {!confirmSubmit && (
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-2 border-t border-slate-200/90 bg-white/95 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.12)] backdrop-blur-md lg:hidden">
           <button
             type="button"
@@ -734,15 +704,19 @@ export function CatExamRoom({
             className="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50 disabled:opacity-40"
           >
             <ChevronLeft aria-hidden className="size-4" />
-            <span className="hidden xs:inline">Prev</span>
+            <span className="sr-only">Sebelumnya</span>
+          </button>
+          <button type="button" onClick={toggleFlag} aria-pressed={isFlagged}
+            className={`inline-flex h-10 items-center justify-center gap-1 rounded-xl border px-3 text-[12.5px] font-semibold ${isFlagged ? "border-amber-400 bg-amber-400 text-amber-950" : "border-slate-200 bg-white text-slate-700"}`}>
+            <Flag aria-hidden className="size-3.5" /> Ragu
           </button>
           <button
             type="button"
             onClick={() => setMobileNavOpen(true)}
-            className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 text-[12.5px] font-semibold text-white shadow-sm"
+            className="inline-flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-2 text-[12.5px] font-semibold text-ink"
           >
-            <LayoutGrid aria-hidden className="size-3.5 text-maroon-400" />
-            <span className="truncate">Nomor ({answeredCount}/{questions.length})</span>
+            <LayoutGrid aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
+            <span className="truncate tabular-nums">No. {currentIdx + 1}</span>
           </button>
           {currentIdx < questions.length - 1 ? (
             <button
@@ -763,6 +737,7 @@ export function CatExamRoom({
             </button>
           )}
         </div>
+        )}
 
         {/* Drawer Navigasi Nomor Mobile */}
         {mobileNavOpen && (
@@ -787,32 +762,12 @@ export function CatExamRoom({
                   <X className="size-4" />
                 </button>
               </div>
-              <div className="-mx-1.5 mt-2 grid grid-cols-6 gap-2 p-1.5">
-                {questions.map((q, idx) => {
-                  const isAns = Boolean(answers[q.id]?.selected);
-                  const isFlg = flagged.has(q.id);
-                  const isCur = idx === currentIdx;
-                  return (
-                    <button
-                      key={q.id}
-                      type="button"
-                      onClick={() => {
-                        setCurrentIdx(idx);
-                        setMobileNavOpen(false);
-                      }}
-                      className={`h-10 rounded-xl text-[13px] font-bold tabular-nums ${
-                        isFlg
-                          ? "bg-amber-400 text-amber-950"
-                          : isAns
-                            ? "bg-emerald-500 text-white"
-                            : "bg-[#F5F5F7] text-ink"
-                      } ${isCur ? "ring-2 ring-maroon-600 ring-offset-2" : ""}`}
-                    >
-                      {idx + 1}
-                    </button>
-                  );
-                })}
-              </div>
+              <QuestionGrid questions={questions} flagged={flagged} answers={answers} currentIdx={currentIdx}
+                onPick={(idx) => {
+                  // Ganti tab subtes tidak menutup laci; memilih nomor menutupnya
+                  if (questions[idx]?.category === currentQ.category) setMobileNavOpen(false);
+                  setCurrentIdx(idx);
+                }} />
             </div>
           </div>
         )}
@@ -857,37 +812,6 @@ export function CatExamRoom({
           </div>
         )}
 
-        {/* Modal Konfirmasi Submit */}
-        {confirmSubmit && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-xs">
-            <div className="w-full max-w-md rounded-[28px] bg-white p-6 shadow-2xl">
-              <h3 className="text-[18px] font-semibold text-ink">Kumpulkan Jawaban Sekarang?</h3>
-              <p className="mt-2 text-[13.5px] text-muted">
-                Kamu telah menjawab <strong className="text-ink">{answeredCount}</strong> dari{" "}
-                <strong className="text-ink">{questions.length}</strong> soal
-                {flagged.size > 0 ? ` (${flagged.size} ditandai ragu-ragu)` : ""}. Nilai akan langsung dihitung di server sesuai aturan BKN 2026.
-              </p>
-              <div className="mt-5 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setConfirmSubmit(false)}
-                  className="h-10 rounded-xl bg-[#F5F5F7] px-4 text-[13px] font-semibold text-ink"
-                >
-                  Cek Lagi
-                </button>
-                <button
-                  type="button"
-                  disabled={submitting || backup.conflicts.length > 0}
-                  onClick={() => void handleSubmit()}
-                  className="h-10 rounded-xl bg-maroon-600 px-5 text-[13px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-50"
-                >
-                  {submitting ? "Menghitung Skor…" : "Ya, Kumpulkan"}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-        <ExamFooter compact />
       </div>
     );
   }

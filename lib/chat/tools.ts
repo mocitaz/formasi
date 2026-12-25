@@ -110,13 +110,13 @@ export const TOOLS = [
     type: "function",
     function: {
       name: "rekomendasi_fitur_belajar",
-      description: "Tampilkan kartu rekomendasi fitur Portal CPNS (Tryout SKD/SKB Gratis, Padanan Jurusan, Statistik Pelamar, Kursi Saya, Bantuan Sanggah, atau Paket Belajar) yang relevan dengan pertanyaan user.",
+      description: "Tampilkan kartu rekomendasi fitur Portal CPNS (Tryout SKD/SKB Gratis, Statistik Pelamar, Kursi Saya, Bantuan Sanggah, atau Paket Belajar) yang relevan dengan pertanyaan user.",
       parameters: {
         type: "object",
         properties: {
           topik: {
             type: "string",
-            enum: ["tryout", "padanan", "statistik", "kursi_saya", "sanggah", "paket"],
+            enum: ["tryout", "statistik", "kursi_saya", "sanggah", "paket"],
             description: "Jenis fitur yang paling relevan untuk disarankan.",
           },
         },
@@ -408,13 +408,6 @@ export async function runTool(
         href: "/tryout",
         badge: "Gratis",
         singkatan: "CAT",
-      },
-      padanan: {
-        title: "Cek Padanan Jurusan CPNS 2026",
-        subtitle: "Cocokkan nama prodi ijazah dengan kualifikasi resmi SSCASN",
-        href: "/padanan",
-        badge: "Alat Bantu",
-        singkatan: "PRD",
       },
       statistik: {
         title: "Statistik Pelamar & Rasio Persaingan BKN",

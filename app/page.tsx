@@ -43,7 +43,7 @@ function buildFaq(releasedCount: number, totalTarget: number, totalRows: number)
     },
     {
       q: "Apakah saya bisa mencoba gratis tanpa syarat share ke grup WhatsApp?",
-      a: "Bisa. Setelah daftar akun gratis, kamu langsung mendapat Tryout SKD & SKB Diagnostik, Latihan Harian, Buku Salah, jadwal & edaran 23 instansi, serta pencarian formasi penuh tanpa syarat share.",
+      a: "Bisa. Setelah daftar akun gratis, kamu langsung mendapat Tryout SKD & SKB Diagnostik, Buku Salah, jadwal & edaran 23 instansi, serta pencarian formasi penuh tanpa syarat share.",
     },
     {
       q: "Kenapa prodi seperti S-1 Informatika dan S-1 Teknik Informatika dipisah?",
@@ -257,7 +257,7 @@ export default async function Home() {
                   Simulasi CAT SKD &amp; SKB sesuai standar BKN
                 </h3>
                 <p className="mt-2.5 text-[13.5px] leading-relaxed text-white/70">
-                  110 soal 100 menit, tie-breaker resmi, mini-drill harian, hingga buku salah otomatis.
+                  110 soal 100 menit, tie-breaker resmi, hingga buku salah otomatis.
                 </p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
                   Mulai tryout gratis
@@ -373,7 +373,7 @@ export default async function Home() {
               {
                 step: "03",
                 title: "Latihan CAT & Evaluasi",
-                desc: "Uji kesiapan lewat 2 Tryout SKD 110 soal gratis, mini-drill harian, dan buku salah.",
+                desc: "Uji kesiapan lewat 2 Tryout SKD 110 soal gratis dan buku salah.",
                 href: "/tryout",
                 cta: "Mulai tryout",
               },

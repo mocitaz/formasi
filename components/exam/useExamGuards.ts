@@ -51,6 +51,8 @@ export function useExamGuards(phase: ExamPhase, mode: ExamMode) {
     const blockCopy = (e: Event) => {
       if (isEditable(e.target)) return;
       e.preventDefault();
+      // Papan klip ikut dikosongkan, kalau-kalau ada extension yang membatalkan preventDefault
+      (e as ClipboardEvent).clipboardData?.setData("text/plain", "");
       flashCopyNotice();
     };
 
@@ -74,16 +76,17 @@ export function useExamGuards(phase: ExamPhase, mode: ExamMode) {
       }
     };
 
-    document.addEventListener("copy", blockCopy);
-    document.addEventListener("cut", blockCopy);
+    // Fase capture di window supaya berjalan sebelum penangan lain di halaman
+    window.addEventListener("copy", blockCopy, true);
+    window.addEventListener("cut", blockCopy, true);
     document.addEventListener("contextmenu", blockCopy);
     document.addEventListener("dragstart", blockDragSelect);
     document.addEventListener("selectstart", blockDragSelect);
     document.addEventListener("keydown", onKeyDown, true);
 
     return () => {
-      document.removeEventListener("copy", blockCopy);
-      document.removeEventListener("cut", blockCopy);
+      window.removeEventListener("copy", blockCopy, true);
+      window.removeEventListener("cut", blockCopy, true);
       document.removeEventListener("contextmenu", blockCopy);
       document.removeEventListener("dragstart", blockDragSelect);
       document.removeEventListener("selectstart", blockDragSelect);

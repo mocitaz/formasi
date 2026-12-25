@@ -40,7 +40,7 @@ const SECTIONS = [
     ],
     bullets: [
       "Setiap paket Tryout (baik gratis maupun berbayar) hanya dapat dikerjakan 1 (satu) kali per akun untuk menjaga validitas skor dan peringkat.",
-      "Untuk latihan berulang setiap hari, pengguna dapat memanfaatkan fitur Mini-Drill Harian dan Buku Salah yang tersedia di halaman Latihan maupun Dashboard.",
+      "Untuk latihan berulang setiap hari, pengguna dapat memanfaatkan fitur Buku Salah yang tersedia di Dashboard.",
       "Seluruh bank soal, ilustrasi figural, pembahasan, desain sertifikat, dan perangkat lunak di Portal CPNS dilindungi hak cipta. Dilarang menyalin, mengikis data (scraping), merekam massal, atau memperjualbelikan ulang materi tanpa izin tertulis dari pengelola.",
     ],
   },

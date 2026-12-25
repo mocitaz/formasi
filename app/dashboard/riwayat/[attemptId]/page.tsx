@@ -9,6 +9,7 @@ import { attemptQuestions, ExamFlowError } from "@/lib/tryout/question-versions"
 import { readBankStore } from "@/lib/tryout/bank";
 import { predictBknSafeZone } from "@/lib/tryout/predictor";
 import { findAttemptById } from "@/lib/tryout/attempts";
+import { getPackageLeaderboard } from "@/lib/tryout/leaderboard";
 
 export const dynamic = "force-dynamic";
 
@@ -74,6 +75,10 @@ export default async function AttemptReportPage({
   });
 
   const notices = await loadNoticeFeed(user, bank);
+  // Hanya percobaan pertama yang ikut peringkat
+  const board = attempt.isFirstAttempt ? await getPackageLeaderboard(attempt) : null;
+  const position = board?.leaderboard.find((r) => r.id === attempt.id)?.rank;
+  const rank = board && position ? { position, total: board.leaderboardTotal } : null;
   const proProduct =
     bank.products.find((p) => p.isActive && p.tier === "SKD_INTENSIF") ??
     bank.products.find((p) => p.isActive) ??
@@ -82,6 +87,7 @@ export default async function AttemptReportPage({
   return (
     <AttemptReportClient
       notices={notices}
+      rank={rank}
       user={{
         name: user.name,
         email: user.email,

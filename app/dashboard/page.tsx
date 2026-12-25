@@ -24,6 +24,7 @@ import { listAttemptsForUser, unfinishedPackages } from "@/lib/tryout/attempts";
 import { getAnnouncement } from "@/lib/tryout/growth";
 import { listOrdersForUser } from "@/lib/tryout/orders";
 import { computeUpgradePricing } from "@/lib/tryout/upgrade";
+import { rankTopics } from "@/lib/tryout/plan";
 
 export const dynamic = "force-dynamic";
 
@@ -167,7 +168,7 @@ export default async function DashboardPage({ searchParams }: {
     <Suspense
       fallback={
         <div className="dashboard-theme flex min-h-dvh bg-slate-50">
-          <div className="hidden w-[240px] border-r border-slate-200 bg-white lg:block" />
+          <div className="hidden w-[216px] bg-white lg:block" />
           <div className="flex-1 p-7">
             <div className="skeleton h-96 w-full rounded-xl" />
           </div>
@@ -186,6 +187,9 @@ export default async function DashboardPage({ searchParams }: {
         packageTitles={packageTitles}
         notices={buildNoticeFeed({ user, announcement, orders: userOrders, attempts: userAttempts, sessions, packages, products: bank.products })}
         seatInfo={seatInfo}
+        topics={!tab || tab === "ringkasan"
+          ? rankTopics(userAttempts, bank.questions).filter((t) => t.answered > 0)
+          : []}
       />
     </Suspense>
   );

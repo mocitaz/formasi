@@ -68,57 +68,61 @@ export function DashboardSidebar({ compact = false, activeTab, savedCount, compa
           setDestination({ label, href });
           confirmation.current?.showModal();
         }}
-        className={`group flex min-h-11 items-center overflow-hidden rounded-xl text-[13px] transition-colors
-          ${active ? "bg-maroon-600 font-semibold text-white shadow-[0_6px_14px_-6px_#902a3366]" : "font-medium text-slate-600 hover:bg-maroon-50 hover:text-maroon-600"}`}>
+        className={`group relative flex min-h-10 items-center overflow-hidden rounded-xl text-[13px] transition-colors lg:min-h-9
+          ${active ? "bg-maroon-50 font-semibold text-maroon-700 before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-r-full before:bg-maroon-600" : "font-medium text-slate-600 hover:bg-surface hover:text-ink"}`}>
         <span className="grid w-[52px] shrink-0 place-items-center">
-          <Icon aria-hidden className={`size-5 ${active ? "fill-white/20" : "text-slate-500 group-hover:text-maroon-600"}`} strokeWidth={active ? 2.2 : 1.8} />
+          <Icon aria-hidden className={`size-[18px] ${active ? "text-maroon-600" : "text-slate-400 group-hover:text-slate-700"}`} strokeWidth={active ? 2.2 : 1.8} />
         </span>
         <span className={`flex min-w-0 flex-1 items-center gap-1 whitespace-nowrap pr-3 motion-safe:transition-opacity ${fade}`}>
           {label}
-          {!!count && <span className="ml-auto rounded-lg bg-maroon-50 px-2 text-xs leading-5 text-maroon-700">{count}</span>}
-          {href && !href.startsWith("/dashboard") && <ArrowUpRight className="ml-auto size-4 shrink-0 text-slate-400" />}
+          {!!count && <span className="ml-auto rounded-md bg-maroon-600 px-1.5 text-[11px] leading-[18px] font-semibold text-white tabular-nums">{count}</span>}
+          {href && !href.startsWith("/dashboard") && <ArrowUpRight className="ml-auto size-3.5 shrink-0 text-slate-300 group-hover:text-slate-500" />}
         </span>
       </Link>
     );
   }
 
   return (
-    <div className="flex h-full flex-col bg-white px-4" onKeyDown={e => { if (e.key === "Escape") setTip(null); }}>
+    <div className="flex h-full flex-col bg-white px-3" onKeyDown={e => { if (e.key === "Escape") setTip(null); }}>
       <Link href="/" aria-label="Portal CPNS, beranda publik" {...hint("Beranda publik")}
-        className="flex h-16 shrink-0 items-center overflow-hidden lg:h-14">
+        className="flex h-16 shrink-0 items-center overflow-hidden lg:h-[72px]">
         <span className="grid w-[52px] shrink-0 place-items-center">
-          <LogoSymbol size={23} />
+          <LogoSymbol size={21} />
         </span>
-        <span className={`whitespace-nowrap text-[17px] font-bold tracking-tight motion-safe:transition-opacity ${fade}`}>Portal <span className="text-maroon-600">CPNS</span></span>
+        <span className={`whitespace-nowrap text-base font-bold tracking-tight motion-safe:transition-opacity ${fade}`}>Portal <span className="text-maroon-600">CPNS</span></span>
       </Link>
       <nav aria-label="Ruang peserta" onScroll={() => setTip(null)}
-        className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-4 [scrollbar-width:none] lg:pt-2">
+        className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-3 [scrollbar-width:none]">
         {groups.map(([label, items]) => (
-          <section key={label} className="mb-3 shrink-0 space-y-1">
-            <div className="relative flex h-8 items-center overflow-hidden">
+          <section key={label} className="mb-2 shrink-0 space-y-0.5">
+            <div className="relative flex h-7 items-center overflow-hidden">
               <span aria-hidden className={`absolute left-3.5 h-px w-6 bg-slate-200 motion-safe:transition-opacity ${compact ? "opacity-100" : "opacity-0"}`} />
-              <h2 className={`px-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 motion-safe:transition-opacity ${fade}`}>{label}</h2>
+              <h2 className={`px-3.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 motion-safe:transition-opacity ${fade}`}>{label}</h2>
             </div>
             {items.map(item)}
           </section>
         ))}
-        <div className="mt-auto shrink-0 border-t border-slate-100 pt-3">
+        <div className="mt-auto shrink-0 space-y-0.5 border-t border-slate-100 pt-3">
           <Link href="/dashboard?tab=transaksi" onClick={close} aria-current={activeTab === "transaksi" ? "page" : undefined}
             aria-label="Paket & Tagihan" {...hint("Paket & Tagihan")}
-            className={`relative mb-1 flex items-center overflow-hidden rounded-xl bg-maroon-50 text-maroon-800 hover:bg-maroon-100 aria-[current=page]:ring-2 aria-[current=page]:ring-inset motion-safe:transition-[height] motion-safe:duration-300 ${compact ? "h-11" : "h-16"}`}>
-            <CreditCard size={20} className={`absolute left-4 motion-safe:transition-opacity ${compact ? "opacity-100" : "opacity-0"}`} />
-            <span className={`flex w-full flex-col whitespace-nowrap pl-3.5 motion-safe:transition-opacity ${fade}`}>
-              <span className="text-[13px] font-semibold">Paket belajar</span>
-              <span className="mt-1 flex items-center gap-1 text-xs">Akses &amp; tagihan <ArrowUpRight size={13} /></span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/tryout/icon-nasional.webp" alt="" className="absolute -right-1 bottom-1 w-16 -rotate-12 mix-blend-multiply" />
+            className={`group relative mb-2 flex items-center overflow-hidden rounded-2xl bg-maroon-800 text-white aria-[current=page]:ring-2 aria-[current=page]:ring-maroon-300 motion-safe:transition-[height] motion-safe:duration-300 ${compact ? "h-10" : "h-[76px]"}`}>
+            <span aria-hidden className="absolute inset-y-0 right-0 w-[46%] bg-maroon-600 [clip-path:polygon(38%_0,100%_0,100%_100%,0_100%)]" />
+            <CreditCard size={18} className={`absolute left-[17px] motion-safe:transition-opacity ${compact ? "opacity-100" : "opacity-0"}`} />
+            <span className={`relative flex w-full items-center justify-between gap-2 px-3.5 whitespace-nowrap motion-safe:transition-opacity ${fade}`}>
+              <span>
+                <span className="block text-[13px] font-semibold">Paket belajar</span>
+                <span className="mt-0.5 block text-[11px] text-maroon-100">Akses &amp; tagihan</span>
+              </span>
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-maroon-700 motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight aria-hidden size={15} />
+              </span>
             </span>
           </Link>
           {item({ label: "Profil & Akun", icon: UserRound, tab: "profil" })}
           {staff && item({ label: "Admin", icon: ShieldCheck, href: "/admin" })}
           <button type="button" aria-label="Keluar" {...hint("Keluar")} onClick={() => { close?.(); logout(); }}
-            className="flex h-11 w-full items-center overflow-hidden rounded-xl text-[13px] font-medium text-slate-600 hover:bg-maroon-50 hover:text-maroon-800">
-            <span className="grid w-[52px] shrink-0 place-items-center"><LogOut size={20} /></span>
+            className="flex min-h-10 w-full items-center overflow-hidden rounded-xl text-[13px] font-medium text-slate-600 hover:bg-maroon-50 hover:text-maroon-800 lg:min-h-9">
+            <span className="grid w-[52px] shrink-0 place-items-center"><LogOut size={18} className="text-slate-400" /></span>
             <span className={`motion-safe:transition-opacity ${fade}`}>Keluar</span>
           </button>
         </div>
@@ -143,7 +147,7 @@ export function DashboardSidebar({ compact = false, activeTab, savedCount, compa
       </dialog>
       {compact && tip && (
         <span role="tooltip" style={{ top: tip.top }}
-          className="pointer-events-none fixed left-[94px] z-50 -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white shadow-md">
+          className="pointer-events-none fixed left-[86px] z-50 -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white shadow-md">
           {tip.label}
         </span>
       )}

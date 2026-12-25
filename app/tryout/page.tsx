@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Brain,
-  CheckCircle2,
-  Clock,
-  FileCheck2,
+  ArrowRight,
   HeartHandshake,
   Landmark,
-  Lock,
+  LockKeyhole,
   Play,
   Target,
+  Trophy,
 } from "lucide-react";
+import { PackageCard } from "@/components/dashboard/PackageCard";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
@@ -18,9 +18,12 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages, SKD_COMPOSITION } from "@/lib/tryout/taxonomy";
+import { getSkdRanking } from "@/lib/tryout/skd-ranking";
+import { SkdRankingSection } from "@/components/SkdRankingSection";
 import { QuotaStrip } from "@/components/QuotaStrip";
 import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { listAttemptsForUser } from "@/lib/tryout/attempts";
+import { quotaForPackage } from "@/lib/tryout/quota";
 
 export const dynamic = "force-dynamic";
 
@@ -115,6 +118,12 @@ export default async function TryoutPage() {
   );
   const starterPkg = activePackages.find((p) => p.isFree) ?? activePackages[0];
 
+  // Peringkat gabungan hanya dari paket SKD penuh, supaya skornya sebanding
+  const fullSkd = activePackages.filter((p) => p.examType === "SKD" && p.questionIds.length === SKD_COMPOSITION.totalQuestions);
+  const ranking = await getSkdRanking(fullSkd.map((p) => p.id), user?.email);
+  const freeSkd = fullSkd.find((p) => p.isFree && !userAttempts.some((a) => a.packageSlug === p.slug));
+  const rankingHref = !user ? "/daftar?next=/tryout" : freeSkd ? `/tryout/${freeSkd.slug}` : "#paket";
+
   // Rekap progres pribadi user per paket tryout
   const userPkgStats = new Map<
     string,
@@ -162,6 +171,7 @@ export default async function TryoutPage() {
       {/* 1. BANNER TERANG BERSIH + ASET ORANG PRESISI */}
       <PageBanner
         fullBleed
+        photo="peserta"
         eyebrow={<Breadcrumbs items={[{ label: "Tryout CAT" }]} />}
         title="Simulasi CAT CPNS 2026."
         desc="Simulasi SKD & SKB standar BKN 2026 lengkap dengan pembahasan."
@@ -177,6 +187,13 @@ export default async function TryoutPage() {
             </Link>
           )}
           <Link
+            href="#peringkat"
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-1 text-xs font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 max-sm:col-span-2 sm:px-4 sm:text-[13px]"
+          >
+            <Trophy aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
+            <span>Peringkat</span>
+          </Link>
+          <Link
             href="/skb"
             className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-1 text-xs font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 sm:px-4 sm:text-[13px]"
           >
@@ -188,7 +205,7 @@ export default async function TryoutPage() {
 
       <div className="container-page space-y-10 pb-16 pt-6 sm:space-y-16 sm:pb-20 sm:pt-12 lg:pb-24">
         {/* 2. PILIH PAKET TRYOUT CAT (Grid 3 Kolom — Selaras dengan /cari & /instansi) */}
-        <section>
+        <section id="paket" className="scroll-mt-24">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-5 sm:gap-3">
             <h2 className="text-[19px] font-bold tracking-[-0.025em] text-ink sm:text-[24px]">
               Pilih Paket Tryout CAT
@@ -202,173 +219,36 @@ export default async function TryoutPage() {
             <QuotaStrip quota={quota} />
           </div>
 
-          <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {activePackages.map((pkg) => {
               const stat = userPkgStats.get(pkg.slug);
-              const isSkb = pkg.examType === "SKB";
-              // Ambang 65/80/166 hanya berlaku untuk komposisi SKD penuh; paket pendek dihitung dari jumlah soalnya
-              const isFullSkd = !isSkb && pkg.questionIds.length === SKD_COMPOSITION.totalQuestions;
-              const iconSrc = isSkb
-                ? "/tryout/icon-skb.webp"
-                : pkg.isScheduled
-                  ? "/tryout/icon-nasional.webp"
-                  : pkg.isFree
-                    ? "/tryout/icon-starter.webp"
-                    : "/tryout/icon-hots.webp";
-
-              const statusPillClass =
-                stat?.passedAny && !isSkb
-                  ? "bg-[#0D9488] text-white"
-                  : pkg.isFree
-                    ? "bg-[#0D9488] text-white"
-                    : pkg.isScheduled
-                      ? "bg-maroon-600 text-white"
-                      : isSkb
-                        ? "bg-[#D97706] text-white"
-                        : "bg-maroon-600 text-white";
-
-              const statusLabel =
-                stat?.passedAny && !isSkb
-                  ? "Lolos PG"
-                  : pkg.isFree
-                    ? "Gratis"
-                    : pkg.isScheduled
-                      ? "Nasional"
-                      : isSkb
-                        ? "SKB · 60%"
-                        : "Premium";
-
-              const categoryLabel = isSkb
-                ? "SKB CAT 2026"
-                : pkg.isScheduled
-                  ? "Tryout Akbar"
-                  : pkg.isFree
-                    ? "SKD Starter"
-                    : "SKD HOTS";
-
-              const highlightTag = isSkb
-                ? "Bobot 60%"
-                : pkg.isScheduled
-                  ? "Tie-Breaker BKN"
-                  : pkg.isFree
-                    ? "Tanpa Syarat Share"
-                    : "Penalaran & Pace";
-
+              const locked = !!user && !stat && !canAccess(pkg);
+              const slot = !user || stat || pkg.isFree ? null : quotaForPackage(quota, pkg);
+              const action = stat ? "Buka rapor" : locked ? "Buka akses"
+                : pkg.isScheduled || !pkg.questionIds.length ? "Lihat detail" : "Mulai";
+              const badge = stat ? <><Trophy aria-hidden size={11} />{stat.bestScore} poin</>
+                : locked ? <><LockKeyhole aria-hidden size={11} />{slot?.left === 0 ? "Jatah habis" : "Terkunci"}</>
+                : pkg.isScheduled ? "Terjadwal" : pkg.isFree ? "Gratis" : "Premium";
               return (
-                <article
+                <PackageCard
                   key={pkg.id}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] transition-colors duration-150 hover:border-slate-300 hover:bg-[#FAFAFB] sm:p-5"
-                >
-                  <div>
-                    {/* Baris Atas: Custom 3D Icon Image + Solid Status Badge */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1.5 sm:size-12">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={iconSrc}
-                          alt=""
-                          width={44}
-                          height={44}
-                          className="size-full object-contain"
-                        />
-                      </div>
-
-                      <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${statusPillClass}`}
-                      >
-                        {statusLabel}
-                      </span>
-                    </div>
-
-                    {/* Kategori, Judul & Deskripsi */}
-                    <div className="mt-3.5">
-                      <p className="text-[11px] font-semibold text-slate-400">
-                        {categoryLabel}
-                      </p>
-                      <h3 className="mt-0.5 text-[16px] font-bold leading-snug tracking-[-0.02em] text-ink">
-                        {pkg.title}
-                      </h3>
-                      <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-slate-500">
-                        {pkg.description}
-                      </p>
-                    </div>
-
-                    {/* Baris Metadata Ringkas */}
-                    <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-slate-500 tabular-nums">
-                      <span className="inline-flex items-center gap-1 font-semibold text-slate-700">
-                        <FileCheck2 aria-hidden className="size-3.5 text-slate-400" />
-                        {pkg.questionIds.length} soal
-                      </span>
-                      <span aria-hidden className="text-slate-300">·</span>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock aria-hidden className="size-3.5 text-slate-400" />
-                        {pkg.durationMinutes} menit
-                      </span>
-                      <span aria-hidden className="text-slate-300">·</span>
-                      <span>{highlightTag}</span>
-                    </div>
-                  </div>
-
-                  {/* Footer Hairline: Metrik Kiri + Tombol Aksi Kanan */}
-                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
-                    <div className="min-w-0">
-                      {user && stat ? (
-                        <>
-                          <p className="text-[14px] font-extrabold leading-tight text-ink tabular-nums">
-                            Skor {stat.bestScore}
-                          </p>
-                          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-                            {stat.count}× percobaan
-                          </p>
-                        </>
-                      ) : (
-                        <>
-                          <p className="text-[13px] font-bold leading-tight text-ink tabular-nums">
-                            {isSkb ? "Format SKB" : `Skor maks ${isFullSkd ? SKD_COMPOSITION.totalMaxScore : pkg.questionIds.length * 5}`}
-                          </p>
-                          <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-                            {isSkb ? "Simulasi bidang" : isFullSkd ? "PG 65 / 80 / 166" : "Diagnostik singkat"}
-                          </p>
-                        </>
-                      )}
-                    </div>
-
-                    {pkg.questionIds.length > 0 ? (
-                      stat ? (
-                        <Link
-                          href={`/dashboard/riwayat/${stat.latestAttemptId}`}
-                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-teal-50 px-3.5 text-[12.5px] font-semibold text-[#0F766E] transition-colors hover:bg-teal-100"
-                        >
-                          <CheckCircle2 aria-hidden className="size-3.5" /> Rapor
-                        </Link>
-                      ) : !canAccess(pkg) && user ? (
-                        <Link
-                          href={`/tryout/${pkg.slug}`}
-                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:border-slate-300 hover:bg-slate-50"
-                        >
-                          <Lock aria-hidden className="size-3.5 text-slate-500" /> Buka
-                        </Link>
-                      ) : (
-                        <Link
-                          href={`/tryout/${pkg.slug}`}
-                          className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-[12.5px] font-semibold text-white transition-colors ${
-                            pkg.isFree
-                              ? "bg-maroon-600 hover:bg-maroon-700"
-                              : "bg-slate-900 hover:bg-slate-800"
-                          }`}
-                        >
-                          <Play aria-hidden className="size-3 fill-current" /> Mulai
-                        </Link>
-                      )
-                    ) : (
-                      <span className="text-[12px] font-medium text-slate-400">Segera</span>
-                    )}
-                  </div>
-                </article>
+                  pkg={{ slug: pkg.slug, title: pkg.title, examType: pkg.examType, durationMinutes: pkg.durationMinutes, questionCount: pkg.questionIds.length }}
+                  label={action}
+                  badge={badge}
+                  compact
+                  done={!!stat}
+                  note={slot && !locked ? `Pakai 1 jatah ${slot.type}` : undefined}
+                  href={stat ? `/dashboard/riwayat/${stat.latestAttemptId}` : `/tryout/${pkg.slug}`}
+                  action={action === "Mulai"
+                    ? <><Play aria-hidden size={12} className="fill-current" />{action}</>
+                    : <>{action}<ArrowRight aria-hidden size={13} /></>}
+                />
               );
             })}
           </div>
         </section>
+
+        <SkdRankingSection ranking={ranking} avatarUrl={user?.avatarUrl ?? null} signedIn={!!user} startHref={rankingHref} />
 
         {/* 3. STRUKTUR UJIAN SKD CAT 2026 */}
         <section>
