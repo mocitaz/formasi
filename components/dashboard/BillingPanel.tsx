@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, Clock3, Crown, Layers3, ReceiptText, Ticket } from "lucide-react";
+import { ArrowRight, Clock3, ReceiptText } from "lucide-react";
 import { num } from "@/lib/format";
 import type { PackageQuota } from "@/lib/tryout/quota";
 import type { SandboxOrder } from "@/lib/tryout/runtime";
@@ -25,61 +28,61 @@ const statusLabels = {
   CANCELLED: "Dibatalkan",
 };
 
-const planIcons = { ECERAN: BookOpen, SKD_INTENSIF: Layers3, ALL_ACCESS: Crown };
+const panel = "rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]";
 
 function PlanCard({ product }: { product: DashboardProductItem }) {
   const { pricing, tier, name, durationDays, strikePriceIdr, priceIdr, slug, description } = product;
   const { finalPriceIdr, creditIdr, isUpgrade, isCurrentTier, isCurrentOrLower } = pricing;
   const original = isUpgrade ? priceIdr : strikePriceIdr;
-  const Icon = planIcons[tier];
+  const off = original && original > finalPriceIdr ? Math.round((1 - finalPriceIdr / original) * 100) : 0;
   return (
-    <article className={`flex min-w-0 flex-col rounded-[20px] bg-white p-4 sm:p-5 ${isCurrentTier ? "ring-2 ring-maroon-500" : "ring-1 ring-slate-200"}`}>
-      <div className="flex items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-maroon-50 text-maroon-600">
-          <Icon size={21} aria-hidden />
-        </span>
-        <div>
-          <h3 className="font-semibold leading-snug tracking-tight">{name}</h3>
-          <p className="mt-0.5 text-xs text-slate-500">Akses {durationDays} hari</p>
+    <article className={`flex min-w-0 flex-col overflow-hidden ${panel} ${isCurrentTier ? "ring-2 ring-maroon-500" : ""}`}>
+      <div className="relative overflow-hidden bg-maroon-800 p-4 text-white sm:p-5">
+        <div aria-hidden className="absolute inset-y-0 right-0 w-[44%] bg-maroon-600 [clip-path:polygon(34%_0,100%_0,100%_100%,0_100%)]" />
+        <div className="relative">
+          <h3 className="text-base leading-snug font-bold tracking-tight">{name}</h3>
+          <p className="mt-0.5 text-xs text-maroon-100">Akses {durationDays} hari</p>
+          <p className="mt-3 text-[28px] leading-none font-bold tracking-tight tabular-nums">Rp{num(finalPriceIdr)}</p>
+          <p className="mt-1.5 min-h-4 text-xs text-maroon-100 tabular-nums">
+            {off > 0 && <><del>Rp{num(original!)}</del> · hemat {off}%</>}
+          </p>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap items-baseline gap-x-2 tabular-nums">
-        <span className="text-[22px] font-semibold tracking-tight">Rp{num(finalPriceIdr)}</span>
-        {!!original && original > finalPriceIdr && <del className="text-xs text-slate-500">Rp{num(original)}</del>}
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        {isUpgrade && <p className="mb-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">Potongan paket aktif Rp{num(creditIdr)}</p>}
+        <p className="text-[12.5px] leading-5 text-slate-500">{description}</p>
+        <ul className="mt-3 flex-1 space-y-2 text-[13px] leading-5">
+          {TIER_META[tier].perks.map(perk => (
+            <li key={perk} className="border-t border-slate-100 pt-2">{perk}</li>
+          ))}
+        </ul>
+        {isCurrentOrLower ? (
+          <p className="mt-4 grid min-h-11 place-items-center rounded-full bg-slate-100 text-[13px] font-semibold text-slate-500">
+            {isCurrentTier ? "Paket aktif" : "Sudah termasuk"}
+          </p>
+        ) : (
+          <Link href={`/checkout/${slug}`} className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-maroon-600 px-3 text-[13px] font-semibold text-white hover:bg-maroon-700">
+            {isUpgrade ? "Upgrade paket" : "Pilih paket"}
+          </Link>
+        )}
       </div>
-      {isUpgrade && <p className="mt-1 text-xs font-medium text-emerald-700">Potongan paket aktif Rp{num(creditIdr)}</p>}
-      <p className="mt-2 text-[13px] leading-5 text-slate-600">{description}</p>
-      <ul className="mt-4 flex-1 space-y-2 border-t border-slate-100 pt-4 text-[13px] leading-5">
-        {TIER_META[tier].perks.map(perk => (
-          <li key={perk} className="flex items-start gap-2">
-            <Check size={15} strokeWidth={2.5} aria-hidden className="mt-0.5 shrink-0 text-maroon-600" />{perk}
-          </li>
-        ))}
-      </ul>
-      {isCurrentOrLower ? (
-        <p className="mt-5 grid min-h-11 place-items-center rounded-xl bg-surface text-sm font-medium text-slate-600">
-          {isCurrentTier ? "Paket aktif" : "Sudah termasuk"}
-        </p>
-      ) : (
-        <Link href={`/checkout/${slug}`} className="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-maroon-600 px-3 text-sm font-semibold text-white transition-colors hover:bg-maroon-700">
-          {isUpgrade ? "Upgrade paket" : "Pilih paket"} <ArrowRight size={16} aria-hidden />
-        </Link>
-      )}
     </article>
   );
 }
 
 function OrderHistory({ userOrders, orderFilter, setOrderFilter, getOrderCheckoutHref }:
   Pick<Props, "userOrders" | "orderFilter" | "setOrderFilter" | "getOrderCheckoutHref">) {
+  const [showAll, setShowAll] = useState(false);
   const visible = userOrders.filter(o => orderFilter === "ALL" || o.status === orderFilter);
+  const shown = showAll ? visible : visible.slice(0, 5);
   return (
-    <section id="riwayat-transaksi" className="scroll-mt-20 rounded-[18px] bg-white p-4 sm:p-5">
+    <section id="riwayat-transaksi" className={`scroll-mt-20 p-4 sm:p-5 ${panel}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold tracking-tight">Riwayat transaksi <span className="text-sm font-normal text-slate-500">({visible.length})</span></h2>
-        <div className="grid w-full grid-cols-[1fr_1fr_1.35fr] gap-1 rounded-xl bg-surface p-1 sm:flex sm:w-auto">
+        <div className="grid w-full grid-cols-3 gap-1 rounded-full bg-slate-100 p-1 sm:flex sm:w-auto">
           {([["ALL","Semua"], ["PAID","Lunas"], ["PENDING","Menunggu"]] as const).map(([key,label]) => (
             <button type="button" key={key} onClick={() => setOrderFilter(key)} aria-pressed={orderFilter === key}
-              className={`min-h-11 rounded-lg text-xs font-semibold sm:min-h-9 sm:px-4 sm:text-[13px] ${orderFilter === key ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-maroon-50"}`}>
+              className={`min-h-11 rounded-full text-xs font-semibold sm:min-h-9 sm:px-4 sm:text-[13px] ${orderFilter === key ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-maroon-50"}`}>
               {label}
             </button>
           ))}
@@ -94,25 +97,25 @@ function OrderHistory({ userOrders, orderFilter, setOrderFilter, getOrderCheckou
           ) : <p className="mt-1 text-[13px] text-slate-500">Pesanan dan status pembayaran akan muncul di sini.</p>}
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-slate-100 border-t border-slate-100">
-          {visible.map(order => (
-            <li key={order.id} className="flex flex-col gap-3 py-4 last:pb-0 md:flex-row md:items-center md:justify-between">
+        <ul className="mt-4 space-y-2">
+          {shown.map(order => (
+            <li key={order.id} className="flex flex-col gap-2.5 rounded-2xl bg-slate-50 p-3 md:flex-row md:items-center md:justify-between">
               <div className="flex min-w-0 items-start gap-3">
-                <span className="hidden size-10 shrink-0 place-items-center rounded-xl bg-maroon-50 text-maroon-600 sm:grid"><ReceiptText size={19} aria-hidden /></span>
+                <span className={`grid size-11 shrink-0 place-items-center rounded-xl text-white ${order.status === "PAID" ? "bg-emerald-600" : order.status === "PENDING" ? "bg-maroon-600" : "bg-slate-400"}`}><ReceiptText size={19} aria-hidden /></span>
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold">{order.productName}{order.snapshot && ` · ${order.snapshot.product.durationDays} hari`}</h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-500">{fmtDateShort(order.createdAt)} · {order.paymentMethod}</p>
-                  <p className="break-all text-xs leading-5 tabular-nums text-slate-500">{order.orderCode}</p>
+                  <p className="mt-0.5 text-xs leading-5 text-slate-500">{fmtDateShort(order.createdAt)} · {order.paymentMethod}</p>
+                  <p className="break-all text-[11px] leading-4 tabular-nums text-slate-400">{order.orderCode}</p>
                   {order.paymentIssue && <p className="mt-1 text-xs text-amber-800">Hubungi admin untuk pemeriksaan pesanan.</p>}
                 </div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 md:shrink-0 md:justify-end md:gap-4">
                 <strong className="text-[15px] font-semibold tabular-nums">Rp{num(order.amountIdr)}</strong>
-                <span className={`rounded-lg px-2 py-1 text-xs font-medium ${order.status === "PAID" ? "bg-emerald-50 text-emerald-700" : order.status === "PENDING" ? "bg-amber-50 text-amber-800" : "bg-slate-100 text-slate-600"}`}>
+                <span className={`text-xs font-semibold ${order.status === "PAID" ? "text-emerald-700" : order.status === "PENDING" ? "text-amber-700" : "text-slate-500"}`}>
                   {statusLabels[order.status]}
                 </span>
                 {order.status === "PENDING" && (
-                  <Link href={getOrderCheckoutHref(order)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-maroon-50 px-4 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-100 max-sm:w-full">
+                  <Link href={getOrderCheckoutHref(order)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 px-4 text-[13px] font-semibold text-white hover:bg-maroon-700 max-sm:w-full">
                     {order.paymentIssue ? "Detail pesanan" : "Lanjut bayar"} <ArrowRight size={15} aria-hidden />
                   </Link>
                 )}
@@ -120,6 +123,11 @@ function OrderHistory({ userOrders, orderFilter, setOrderFilter, getOrderCheckou
             </li>
           ))}
         </ul>
+      )}
+      {visible.length > 5 && (
+        <button type="button" aria-expanded={showAll} onClick={() => setShowAll(v => !v)} className="mt-2 min-h-11 w-full rounded-full text-[13px] font-semibold text-maroon-700 hover:bg-maroon-50">
+          {showAll ? "Ringkas" : `Lihat ${visible.length - 5} transaksi lainnya`}
+        </button>
       )}
     </section>
   );
@@ -133,46 +141,48 @@ export function BillingPanel(props: Props) {
   const access = totalPackages ? Math.round(unlockedCount / totalPackages * 100) : 0;
   return (
     <div className="space-y-5 [overflow-wrap:anywhere] sm:space-y-6">
-      <div className="grid gap-4 xl:grid-cols-[1.55fr_1fr] xl:gap-5">
-        <header className="relative isolate flex min-w-0 flex-col justify-center overflow-hidden rounded-[18px] bg-maroon-600 p-5 text-white sm:p-6">
-          <div aria-hidden className="absolute -right-24 -bottom-32 -z-10 size-80 rounded-full bg-maroon-500 ring-[26px] ring-white/5" />
-          <div className="flex items-center gap-2 text-[13px] font-medium text-maroon-50"><Ticket size={18} aria-hidden /> Paket aktif</div>
-          <h1 className="mt-2 text-xl font-semibold tracking-tight sm:text-[24px]">{tierMeta.label}</h1>
-          <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-maroon-50">{tierMeta.desc}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-4">
-            <div className="min-w-36 flex-1">
-              <p className="text-[13px] font-medium tabular-nums">{unlockedCount} dari {totalPackages} simulasi terbuka</p>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/25" aria-hidden><div className="h-full rounded-full bg-white" style={{ width: `${access}%` }} /></div>
+      <div className="grid gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
+        <header className="relative flex min-h-[188px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:p-6">
+          <div aria-hidden className="absolute inset-y-0 right-0 w-[44%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[58%] w-[32%] object-contain object-bottom sm:right-4 sm:h-[92%]" />
+          <div className="relative w-full min-w-0">
+            <p className="text-xs font-medium text-maroon-100">Paket aktif</p>
+            <h1 className="mt-1 w-[66%] text-xl leading-tight font-bold tracking-tight sm:text-[28px]">{tierMeta.label}</h1>
+            <div className="mt-3 w-[62%] max-w-sm">
+              <p className="text-xs text-maroon-50 tabular-nums">{unlockedCount} dari {totalPackages} simulasi terbuka</p>
+              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/20" aria-hidden><div className="h-full rounded-full bg-white" style={{ width: `${access}%` }} /></div>
+              {(quota.SKD || quota.SKB) && (
+                <p className="mt-2 flex flex-wrap gap-x-4 text-xs text-maroon-100 tabular-nums">
+                  {(["SKD", "SKB"] as const).map(type => {
+                    const slot = quota[type];
+                    return slot && <span key={type}>Sisa {type} premium <strong className="text-white">{slot.left}/{slot.total}</strong></span>;
+                  })}
+                </p>
+              )}
             </div>
-            <Link href="/dashboard?tab=tryout" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-4 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-50 max-sm:w-full">
+            <Link href="/dashboard?tab=tryout" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-50">
               Buka tryout <ArrowRight size={15} aria-hidden />
             </Link>
           </div>
-          {(quota.SKD || quota.SKB) && (
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-white/20 pt-3 text-[13px] text-maroon-50">
-              {(["SKD", "SKB"] as const).map(type => {
-                const slot = quota[type];
-                return slot && <p key={type}>Sisa {type} premium <strong className="text-white">{slot.left}/{slot.total}</strong></p>;
-              })}
-            </div>
-          )}
         </header>
 
-        <section className="flex min-w-0 flex-col justify-between gap-4 rounded-[18px] bg-white p-5 sm:p-5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-semibold tracking-tight sm:text-lg">Ringkasan tagihan</h2>
-            <ReceiptText className="text-maroon-600" size={20} aria-hidden />
+        <section className={`flex min-w-0 flex-col justify-between gap-3 p-3 sm:p-5 ${panel}`}>
+          <h2 className="text-sm font-semibold tracking-tight max-sm:px-1 sm:text-base">Ringkasan tagihan</h2>
+          <div className="text-center">
+            <p className="text-[32px] leading-none font-bold tracking-tight text-maroon-700 tabular-nums">Rp{num(spent)}</p>
+            <p className="mt-1 text-[11px] text-slate-500">total pembayaran lunas</p>
           </div>
-          <div>
-            <p className="text-xs text-slate-500">Total pembayaran lunas</p>
-            <p className="mt-1 text-[24px] leading-tight font-semibold tracking-tight tabular-nums">Rp{num(spent)}</p>
-            <p className="mt-1 text-[13px] text-slate-500">{userOrders.length ? `${paid.length} lunas dari ${userOrders.length} transaksi` : "Belum ada transaksi"}</p>
-          </div>
+          <dl className="grid grid-cols-3 divide-x divide-slate-100 text-center tabular-nums">
+            {([["Lunas", paid.length], ["Menunggu", pending.length], ["Transaksi", userOrders.length]] as const).map(([label, value]) => (
+              <div key={label}><dd className="text-lg leading-tight font-bold">{value}</dd><dt className="text-[11px] text-slate-500">{label}</dt></div>
+            ))}
+          </dl>
           <a href="#riwayat-transaksi" onClick={() => setOrderFilter(pending.length ? "PENDING" : "ALL")}
-            className={`flex min-h-11 items-center gap-2 rounded-xl px-3 text-[13px] font-semibold ${pending.length ? "bg-amber-50 text-amber-900 hover:bg-amber-100" : "bg-maroon-50 text-maroon-700 hover:bg-maroon-100"}`}>
+            className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-[13px] font-semibold ${pending.length ? "bg-amber-50 text-amber-900 hover:bg-amber-100" : "bg-maroon-50 text-maroon-700 hover:bg-maroon-100"}`}>
             {pending.length > 0 && <Clock3 size={16} aria-hidden />}
             {pending.length ? `${pending.length} menunggu pembayaran` : "Riwayat transaksi"}
-            <ArrowRight className="ml-auto shrink-0" size={16} aria-hidden />
+            <ArrowRight className="shrink-0" size={16} aria-hidden />
           </a>
         </section>
       </div>

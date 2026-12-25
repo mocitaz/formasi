@@ -4,9 +4,7 @@ import { SSCASN_URL } from "@/lib/site";
 
 const MAIN_LINKS = [
   { href: "/tryout", label: "Tryout" },
-  // { href: "/latihan", label: "Latihan" }, // Disembunyikan sementara
   { href: "/cari", label: "Formasi" },
-  { href: "/padanan", label: "Padanan" },
   { href: "/informasi", label: "Informasi" },
   { href: "/statistik", label: "Statistik" },
   { href: "/panduan", label: "Panduan" },

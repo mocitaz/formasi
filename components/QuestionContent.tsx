@@ -29,15 +29,23 @@ function tokenizeMath(input: string): Segment[] {
   return out;
 }
 
-function renderBold(text: string): React.ReactNode[] {
+/**
+ * Teks ujian ditaruh di atribut lalu digambar lewat CSS (::before). Isi pseudo-elemen tidak bisa diblok atau
+ * disalin, termasuk saat extension "allow copy" memaksa user-select. Pembaca layar tetap membacanya.
+ */
+function plain(value: string, locked: boolean) {
+  return locked ? <span className="locked-text" data-t={value} /> : value;
+}
+
+function renderBold(text: string, locked: boolean): React.ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts.map((p, idx) =>
     p.startsWith("**") && p.endsWith("**") ? (
       <strong key={idx} className="font-semibold text-ink">
-        {p.slice(2, -2)}
+        {plain(p.slice(2, -2), locked)}
       </strong>
     ) : (
-      <span key={idx}>{p}</span>
+      <span key={idx}>{plain(p, locked)}</span>
     ),
   );
 }
@@ -51,11 +59,14 @@ export function QuestionContent({
   imageUrl,
   className = "",
   compact = false,
+  locked = false,
 }: {
   text: string;
   imageUrl?: string | null;
   className?: string;
   compact?: boolean;
+  /** Ruang ujian: teks tidak bisa disalin. */
+  locked?: boolean;
 }) {
   const [zoomed, setZoomed] = useState(false);
   const hasText = text.trim().length > 0;
@@ -68,11 +79,13 @@ export function QuestionContent({
       return (
         <span key={li} className={li > 0 ? "mt-2 block" : "block"}>
           {segs.map((s, si) => {
-            if (s.type === "text") return <span key={si}>{renderBold(s.value)}</span>;
+            if (s.type === "text") return <span key={si}>{renderBold(s.value, locked)}</span>;
             const html = katex.renderToString(s.value, {
               displayMode: s.type === "math-block",
               throwOnError: false,
               strict: false,
+              // MathML membawa sumber TeX sebagai teks; saat dikunci cukup tampilan HTML-nya
+              output: locked ? "html" : "htmlAndMathml",
             });
             return s.type === "math-block" ? (
               <span
@@ -87,15 +100,16 @@ export function QuestionContent({
         </span>
       );
     });
-  }, [text, hasText]);
+  }, [text, hasText, locked]);
 
   return (
     <div className={className}>
-      {hasText && <div className="leading-relaxed">{rendered}</div>}
+      {hasText && <div className={locked ? "leading-relaxed select-none" : "leading-relaxed"}>{rendered}</div>}
       {imageUrl && compact && (
         <div className={hasText ? "mt-2" : ""}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            draggable={!locked}
             src={imageUrl}
             alt="Gambar opsi jawaban"
             className="mx-auto max-h-[116px] w-full rounded-lg bg-white object-contain"
@@ -112,6 +126,7 @@ export function QuestionContent({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              draggable={!locked}
               src={imageUrl}
               alt="Ilustrasi soal"
               className="mx-auto max-h-[320px] w-full rounded-xl object-contain"

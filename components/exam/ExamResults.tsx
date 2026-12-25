@@ -5,7 +5,6 @@ import { LEADERBOARD_LIMIT } from "@/lib/tryout/taxonomy";
 import {
   ArrowLeft,
   CheckCircle2,
-  XCircle,
   Award,
   Download,
   BookmarkCheck,
@@ -15,7 +14,9 @@ import {
   X,
 } from "lucide-react";
 import { fmtClock } from "@/components/exam/clock";
-import { downloadScoreCardPng, ExamDiagnosisPanel } from "@/components/ExamDiagnosisPanel";
+import { ExamDiagnosisPanel } from "@/components/ExamDiagnosisPanel";
+import { downloadScoreCardPng } from "./score-card";
+import { PACKAGE_COLOR } from "@/components/dashboard/PackageCard";
 import { ExamReview, type ReviewFilter } from "./ExamReview";
 import { UserAvatar } from "@/components/UserAvatar";
 import { ExamFooter } from "@/components/exam/ExamFooter";
@@ -68,7 +69,6 @@ export function ExamResults({
 
   const { attempt, questions: fullQuestions, leaderboard, isFullSkd } = result;
   const maxTotalScore = fullQuestions.length * 5;
-  const accuracyPct = maxTotalScore > 0 ? Math.round((attempt.scoreTotal / maxTotalScore) * 100) : 0;
   const wrongCount = fullQuestions.filter((q) => (attempt.answers[q.id]?.score ?? 0) < 5).length;
 
   const twkMax = fullQuestions.filter((q) => q.category === "TWK").length * 5;
@@ -82,9 +82,11 @@ export function ExamResults({
   const extraRow = myRank !== undefined && myRank > LEADERBOARD_LIMIT;
   const topCount = Math.min(total, LEADERBOARD_LIMIT);
   const correctCount = fullQuestions.length - wrongCount;
-  const ringRadius = 54;
-  const ringCircumference = 2 * Math.PI * ringRadius;
-  const ringDashOffset = ringCircumference * (1 - Math.min(100, Math.max(0, accuracyPct)) / 100);
+  const blankCount = fullQuestions.filter((q) => !attempt.answers[q.id]?.selected).length;
+  const nationalPosition = leaderboard.find(r => r.id === attempt.id)?.rank;
+  const cardRank = nationalPosition ? { position: nationalPosition, total: result.leaderboardTotal } : null;
+  const skbScore = attempt.scoreSkb ?? attempt.scoreTotal;
+  const skbRatio = (scale: number) => (maxTotalScore > 0 ? (skbScore / maxTotalScore) * scale : 0).toFixed(1).replace(".", ",");
 
   const skdSubCards = [
     {
@@ -115,14 +117,6 @@ export function ExamResults({
       passed: isFullSkd ? attempt.scoreTkp >= 166 : tkpMax > 0 ? attempt.scoreTkp / tkpMax >= 0.73 : true,
     },
   ];
-
-  const pkgIconSrc = isSkb
-    ? "/tryout/icon-skb.webp"
-    : pkg.isScheduled
-      ? "/tryout/icon-nasional.webp"
-      : pkg.isFree
-        ? "/tryout/icon-starter.webp"
-        : "/tryout/icon-hots.webp";
 
   return (
     <div
@@ -187,251 +181,99 @@ export function ExamResults({
       </header>
 
       {/* 2. FRAMED EDITORIAL SCORE HERO + TABS */}
-      <div className="mx-auto w-full max-w-[1200px] flex-1 space-y-6 px-4 pb-16 pt-6 sm:px-6">
-        <section className="overflow-hidden rounded-[26px] border border-slate-200/85 bg-white shadow-[0_18px_46px_-30px_rgba(15,23,42,0.16)]">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr]">
-            {/* Kiri: Identitas Paket, 3 Kartu Metrik Rapi, dan Tombol Aksi */}
-            <div
-              className="flex flex-col justify-between p-6 sm:p-8"
-              style={{
-                background:
-                  "radial-gradient(60% 95% at 96% 8%, rgba(248,229,229, 0.52) 0%, transparent 68%), radial-gradient(45% 85% at 4% 100%, rgba(254, 226, 226, 0.28) 0%, transparent 65%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)",
-              }}
-            >
-              <div>
-                <div className="flex items-start gap-4">
-                  <div className="flex size-13 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 shadow-2xs">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={pkgIconSrc} alt="" width={44} height={44} className="size-full object-contain" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em]">
-                      <span
-                        className={`inline-flex items-center gap-1 ${
-                          isSkb || attempt.passedPg ? "text-emerald-600" : "text-maroon-600"
-                        }`}
-                      >
-                        {isSkb || attempt.passedPg ? (
-                          <CheckCircle2 className="size-3.5" />
-                        ) : (
-                          <XCircle className="size-3.5" />
-                        )}
-                        {isSkb
-                          ? "Simulasi SKB Selesai"
-                          : attempt.passedPg
-                            ? "Lolos Passing Grade"
-                            : "Belum Memenuhi PG"}
-                      </span>
-                      <span aria-hidden className="text-slate-300">·</span>
-                      <span className="text-muted tabular-nums">{fmtClock(attempt.durationSec)}</span>
-                      {myRank !== undefined && (
-                        <>
-                          <span aria-hidden className="text-slate-300">·</span>
-                          <span className="text-ink tabular-nums">{byInstansi ? "Instansi" : "Nasional"} #{myRank} dari {total}</span>
-                        </>
-                      )}
-                    </div>
-                    <h1 className="mt-1.5 text-[22px] font-semibold leading-[1.2] tracking-[-0.03em] text-ink sm:text-[28px]">
-                      {pkg.title}
-                    </h1>
-                  </div>
-                </div>
-
-                {/* 3 Micro-Card Metrik yang Solid & Terstruktur */}
-                {isSkb ? (
-                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-2xs">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
-                        Skor SKB CAT
-                      </p>
-                      <p className="mt-1.5 font-mono text-[22px] font-bold leading-none text-ink tabular-nums">
-                        {attempt.scoreSkb ?? attempt.scoreTotal}
-                        <span className="ml-1 text-[12px] font-normal text-muted">/ {maxTotalScore}</span>
-                      </p>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-2xs">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
-                        Skala 100
-                      </p>
-                      <p className="mt-1.5 font-mono text-[22px] font-bold leading-none text-ink tabular-nums">
-                        {maxTotalScore > 0
-                          ? (((attempt.scoreSkb ?? attempt.scoreTotal) / maxTotalScore) * 100).toFixed(1)
-                          : "0.0"}
-                      </p>
-                    </div>
-                    <div className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-2xs">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">
-                        Kontribusi 60%
-                      </p>
-                      <p className="mt-1.5 font-mono text-[22px] font-bold leading-none text-emerald-600 tabular-nums">
-                        {maxTotalScore > 0
-                          ? (((attempt.scoreSkb ?? attempt.scoreTotal) / maxTotalScore) * 60).toFixed(1)
-                          : "0.0"}
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {skdSubCards.map((s) => {
-                      const pct = s.max > 0 ? Math.min(100, Math.round((s.score / s.max) * 100)) : 0;
-                      const diff = s.score - s.pgVal;
-                      return (
-                        <div
-                          key={s.code}
-                          className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-2xs"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
-                              {s.code}
-                            </span>
-                            <span
-                              className={`font-mono text-[10.5px] font-semibold tabular-nums ${
-                                s.passed ? "text-emerald-600" : "text-maroon-600"
-                              }`}
-                            >
-                              {isFullSkd ? (diff >= 0 ? `+${diff} PG` : `${diff} PG`) : s.pgLabel}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 font-mono text-[22px] font-bold leading-none text-ink tabular-nums">
-                            {s.score}
-                            <span className="ml-1 text-[11.5px] font-normal text-muted">/ {s.max}</span>
-                          </p>
-                          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                            <div
-                              className={`h-full rounded-full ${s.passed ? "bg-emerald-500" : "bg-maroon-600"}`}
-                              style={{ width: `${Math.max(4, pct)}%` }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+      <div className="mx-auto w-full max-w-[1100px] flex-1 space-y-4 px-3 pt-4 pb-16 sm:space-y-5 sm:px-6 sm:pt-6">
+        <section className={`relative overflow-hidden rounded-[24px] bg-gradient-to-br p-5 text-white sm:p-8 ${PACKAGE_COLOR[isSkb ? "SKB" : "SKD"]}`}>
+          <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
+            <div className="min-w-0">
+              <p className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span className="rounded-full bg-white px-3 py-1 text-slate-900">
+                  {isSkb ? "SKB selesai" : !isFullSkd ? "Latihan SKD selesai" : attempt.passedPg ? "Lolos passing grade" : "Belum lolos passing grade"}
+                </span>
+                <span className="rounded-full bg-white/15 px-3 py-1 tabular-nums">Waktu {fmtClock(attempt.durationSec)}</span>
+                {myRank !== undefined && (
+                  <span className="rounded-full bg-white/15 px-3 py-1 tabular-nums">{byInstansi ? "Instansi" : "Nasional"} #{myRank} dari {total}</span>
                 )}
-              </div>
-
-              {/* Bar Aksi Rapi */}
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <Link
-                  href={`/dashboard/riwayat/${attempt.id}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
-                >
-                  <Award aria-hidden className="size-4" />
-                  <span>Rapor &amp; Sertifikat</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => downloadScoreCardPng(attempt, pkg.title, fullQuestions.length)}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50"
-                >
-                  <Download aria-hidden className="size-3.5 text-muted" />
-                  <span>Unduh PNG</span>
-                </button>
-                <Link
-                  href="/dashboard?tab=tryout&section=buku-salah"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50"
-                >
-                  <BookmarkCheck aria-hidden className="size-3.5 text-maroon-600" />
-                  <span>Buku Salah</span>
-                </Link>
-              </div>
+              </p>
+              <h1 className="mt-3 text-lg leading-snug font-semibold tracking-tight sm:text-2xl">{pkg.title.replace(/\s*\(Gratis\)$/, "")}</h1>
+              <p className="mt-3 text-[64px] leading-none font-bold tracking-tight tabular-nums sm:text-[88px]">
+                {attempt.scoreTotal}
+                <span className="ml-2 text-xl font-medium tracking-normal text-white/60">/ {maxTotalScore}</span>
+              </p>
             </div>
-
-            {/* Kanan: Focal Ring Skor Tunggal yang Proporsional */}
-            <div className="flex flex-col items-center justify-center border-t border-slate-200/75 bg-white px-6 py-7 lg:border-l lg:border-t-0">
-              <div className="relative flex size-40 items-center justify-center">
-                <svg viewBox="0 0 128 128" className="size-full -rotate-90">
-                  <circle cx="64" cy="64" r={ringRadius} fill="none" stroke="#F1F5F9" strokeWidth="9" />
-                  <circle
-                    cx="64"
-                    cy="64"
-                    r={ringRadius}
-                    fill="none"
-                    stroke={isSkb || attempt.passedPg ? "#10B981" : "#a6333c"}
-                    strokeWidth="9"
-                    strokeLinecap="round"
-                    strokeDasharray={ringCircumference}
-                    strokeDashoffset={ringDashOffset}
-                    className="transition-all duration-700"
-                  />
+            <div className="flex items-center gap-5 rounded-[20px] bg-white/10 p-4 sm:p-5">
+              <div className="relative grid size-28 shrink-0 place-items-center sm:size-32">
+                <svg aria-hidden viewBox="0 0 80 80" className="absolute size-full -rotate-90" fill="none" strokeWidth={8}>
+                  <circle cx="40" cy="40" r="35" stroke="rgba(255,255,255,0.18)" />
+                  <circle cx="40" cy="40" r="35" stroke="#fff" strokeLinecap="round" pathLength="100" strokeDasharray={`${Math.round((correctCount / Math.max(1, fullQuestions.length)) * 100)} 100`} />
                 </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.12em] text-muted">
-                    Skor Total
-                  </span>
-                  <span className="mt-0.5 font-mono text-[36px] font-bold leading-none tracking-[-0.04em] text-ink tabular-nums">
-                    {attempt.scoreTotal}
-                  </span>
-                  <span className="mt-1 font-mono text-[11px] font-medium text-muted tabular-nums">
-                    dari {maxTotalScore}
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center gap-3 text-[12.5px]">
-                <span className="font-semibold text-ink tabular-nums">Akurasi {accuracyPct}%</span>
-                <span aria-hidden className="text-slate-300">·</span>
-                <span className="text-muted tabular-nums">
-                  {correctCount}/{fullQuestions.length} tepat
+                <span className="text-center">
+                  <span className="block text-2xl leading-none font-bold tabular-nums">{Math.round((correctCount / Math.max(1, fullQuestions.length)) * 100)}%</span>
+                  <span className="text-[11px] text-white/70">soal tepat</span>
                 </span>
               </div>
+              <dl className="min-w-28 space-y-2 text-[13px] tabular-nums">
+                {([["Tepat", correctCount, "bg-emerald-400"], ["Belum tepat", fullQuestions.length - correctCount - blankCount, "bg-amber-300"], ["Kosong", blankCount, "bg-white/40"]] as const).map(([label, value, dot]) => (
+                  <div key={label} className="flex items-center gap-2">
+                    <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${dot}`} />
+                    <dt className="text-white/75">{label}</dt>
+                    <dd className="ml-auto pl-3 font-bold">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
 
-        {/* 3. KONTEN TABS (Segmented Pill Navigation) */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-full border border-slate-200/80 bg-white p-1 shadow-2xs">
-            <button
-              type="button"
-              onClick={() => setResultTab("diagnosis")}
-              className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-all ${
-                resultTab === "diagnosis"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "text-muted hover:text-ink"
-              }`}
-            >
-              <BarChart3 aria-hidden className="size-3.5" />
-              <span>Diagnosis</span>
+        <dl className="grid grid-cols-3 gap-2 sm:gap-4">
+          {(isSkb
+            ? [
+                { label: "Skor SKB", value: String(skbScore), suffix: `/ ${maxTotalScore}`, pct: skbScore / Math.max(1, maxTotalScore), note: "CAT", ok: null },
+                { label: "Skala 100", value: skbRatio(100), suffix: "", pct: skbScore / Math.max(1, maxTotalScore), note: "Nilai konversi", ok: null },
+                { label: "Bobot 60%", value: skbRatio(60), suffix: "/ 60", pct: skbScore / Math.max(1, maxTotalScore), note: "Ke nilai akhir", ok: null },
+              ]
+            : skdSubCards.map((c) => ({
+                label: c.code, value: String(c.score), suffix: isFullSkd ? `/ ${c.pgVal}` : `/ ${c.max}`,
+                pct: c.score / Math.max(1, isFullSkd ? c.pgVal : c.max),
+                note: isFullSkd ? (c.passed ? "Lolos ambang" : `Kurang ${c.pgVal - c.score}`) : c.name,
+                ok: isFullSkd ? c.passed : null,
+              }))
+          ).map((item) => (
+            <div key={item.label} className="min-w-0 rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008] sm:p-5">
+              <dt className="text-xs font-semibold text-slate-500 sm:text-[13px]">{item.label}</dt>
+              <dd className="mt-1 text-2xl leading-tight font-bold tracking-tight tabular-nums sm:text-[34px]">
+                {item.value}
+                {item.suffix && <span className="ml-1 text-xs font-medium tracking-normal text-slate-400 sm:text-sm">{item.suffix}</span>}
+              </dd>
+              <dd aria-hidden className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                <div className={`h-full rounded-full ${item.ok ? "bg-emerald-500" : "bg-maroon-600"}`} style={{ width: `${Math.min(100, item.pct * 100)}%` }} />
+              </dd>
+              <dd className={`mt-1.5 text-[11.5px] font-semibold ${item.ok === null ? "text-slate-500" : item.ok ? "text-emerald-700" : "text-maroon-700"}`}>{item.note}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <Link href={`/dashboard/riwayat/${attempt.id}`} className="col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-maroon-600 px-6 text-sm font-semibold text-white hover:bg-maroon-700">
+            <Award aria-hidden className="size-4" /> Rapor &amp; sertifikat
+          </Link>
+          <button type="button" onClick={() => downloadScoreCardPng(attempt, pkg.title, fullQuestions.length, cardRank)}
+            className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 text-sm font-semibold text-ink hover:bg-slate-50">
+            <Download aria-hidden className="size-4 text-muted" /> Unduh kartu
+          </button>
+          <Link href="/dashboard?tab=tryout&section=buku-salah" className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 text-sm font-semibold text-ink hover:bg-slate-50">
+            <BookmarkCheck aria-hidden className="size-4 text-maroon-600" /> Buku Salah
+          </Link>
+        </div>
+
+        <div role="group" aria-label="Bagian hasil" className="grid grid-cols-3 gap-1 rounded-full bg-white p-1 shadow-[0_3px_18px_#401a2008]">
+          {([["diagnosis", "Diagnosis", BarChart3, null], ["review", "Pembahasan", ShieldCheck, fullQuestions.length], ["ranking", "Peringkat", Trophy, total]] as const).map(([key, label, Icon, count]) => (
+            <button key={key} type="button" aria-pressed={resultTab === key} onClick={() => setResultTab(key)}
+              className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-semibold ${resultTab === key ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-slate-50"}`}>
+              <Icon aria-hidden className="hidden size-4 sm:block" />
+              {label}
+              {count !== null && <span className="text-[11.5px] tabular-nums opacity-70">{count}</span>}
             </button>
-            <button
-              type="button"
-              onClick={() => setResultTab("review")}
-              className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-all ${
-                resultTab === "review"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "text-muted hover:text-ink"
-              }`}
-            >
-              <ShieldCheck aria-hidden className="size-3.5" />
-              <span>Pembahasan</span>
-              <span
-                className={`font-mono text-[11px] tabular-nums ${
-                  resultTab === "review" ? "text-white/75" : "text-muted"
-                }`}
-              >
-                {fullQuestions.length}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setResultTab("ranking")}
-              className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-all ${
-                resultTab === "ranking"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "text-muted hover:text-ink"
-              }`}
-            >
-              <Trophy aria-hidden className="size-3.5" />
-              <span>Peringkat</span>
-              <span
-                className={`font-mono text-[11px] tabular-nums ${
-                  resultTab === "ranking" ? "text-white/75" : "text-muted"
-                }`}
-              >
-                {total}
-              </span>
-            </button>
-          </div>
+          ))}
         </div>
 
         {reportMsg && (
@@ -442,7 +284,7 @@ export function ExamResults({
 
         {/* TAB 1: DIAGNOSIS & KARTU SKOR */}
         {resultTab === "diagnosis" && (
-          <ExamDiagnosisPanel attempt={attempt} questions={fullQuestions} pkgTitle={pkg.title} />
+          <ExamDiagnosisPanel attempt={attempt} questions={fullQuestions} pkgTitle={pkg.title} rank={cardRank} />
         )}
 
         {/* TAB 2: PEMBAHASAN & KUNCI */}
@@ -465,125 +307,63 @@ export function ExamResults({
 
         {/* TAB 3: PERINGKAT BKN */}
         {resultTab === "ranking" && (
-          <section className="overflow-hidden rounded-[24px] border border-slate-200/85 bg-white shadow-[0_12px_32px_-24px_rgba(15,23,42,0.12)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5">
-              <div>
-                <h2 className="flex items-center gap-2 text-[15.5px] font-semibold tracking-[-0.02em] text-ink">
-                  <Trophy aria-hidden className="size-4 text-maroon-600" />
-                  <span>Peringkat Simulasi</span>
-                </h2>
-                <p className="mt-0.5 text-[12px] text-muted">
-                  {isSkb ? "Status kelulusan → Total → Waktu tercepat" : "Lolos PG → Total → TKP → TIU → TWK → Waktu tercepat"}
+          <section className="rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008] sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+              <div className="min-w-0">
+                <h2 className="text-base font-semibold tracking-tight">Peringkat simulasi</h2>
+                <p className="text-xs text-slate-500">
+                  {isSkb ? "Urutan: total, lalu waktu tercepat." : "Urutan: lolos PG, total, TKP, TIU, TWK, lalu waktu tercepat."}
                 </p>
-                <p className="mt-1 text-[12px] text-muted" aria-live="polite">
+                <p className="text-xs text-slate-500" aria-live="polite">
                   {total === 0 ? "Belum ada peserta yang masuk peringkat." :
                     total > topCount ? `Menampilkan ${topCount} teratas dari ${total} peserta${extraRow ? " dan posisi kamu" : ""}.` :
                     `${total} peserta masuk peringkat.`}
                   {!attempt.isFirstAttempt && " Hasil kamu tersimpan di riwayat dan tidak masuk peringkat."}
                 </p>
               </div>
-              <div className="inline-flex rounded-full border border-slate-200/80 bg-slate-50 p-1 text-[12px] font-semibold">
-                <button
-                  type="button"
-                  onClick={() => setRankScope("NATIONAL")}
-                  className={`rounded-full px-3.5 py-1 transition-colors ${
-                    rankScope === "NATIONAL" ? "bg-slate-900 text-white" : "text-muted hover:text-ink"
-                  }`}
-                >
-                  Nasional
-                </button>
-                <button
-                  type="button"
-                  disabled={!attempt.instansiSlug}
-                  onClick={() => setRankScope("INSTANSI")}
-                  className={`rounded-full px-3.5 py-1 transition-colors disabled:opacity-40 ${
-                    rankScope === "INSTANSI" ? "bg-slate-900 text-white" : "text-muted hover:text-ink"
-                  }`}
-                >
-                  Instansi {attempt.instansiNama ? `(${attempt.instansiNama.slice(0, 16)})` : ""}
-                </button>
+              <div className="grid w-full grid-cols-2 gap-1 rounded-full bg-slate-100 p-1 text-[12.5px] font-semibold sm:w-auto">
+                {(["NATIONAL", "INSTANSI"] as const).map((scope) => (
+                  <button key={scope} type="button" aria-pressed={rankScope === scope} disabled={scope === "INSTANSI" && !attempt.instansiSlug} onClick={() => setRankScope(scope)}
+                    className={`min-h-9 rounded-full px-4 disabled:opacity-40 ${rankScope === scope ? "bg-maroon-600 text-white" : "text-slate-600 hover:text-ink"}`}>
+                    {scope === "NATIONAL" ? "Nasional" : "Instansi"}
+                  </button>
+                ))}
               </div>
             </div>
+            {byInstansi && <p className="mt-2 px-1 text-xs font-semibold text-maroon-700">{attempt.instansiNama}</p>}
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-[13px]">
-                <thead className="border-b border-slate-100 bg-slate-50 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
-                  <tr>
-                    <th className="py-3 pl-6 pr-3">Rank</th>
-                    <th className="py-3 pr-3">Peserta</th>
-                    <th className="py-3 pr-3">Status</th>
-                    {!isSkb && (
-                      <>
-                        <th className="py-3 pr-3 text-right">TWK</th>
-                        <th className="py-3 pr-3 text-right">TIU</th>
-                        <th className="py-3 pr-3 text-right">TKP</th>
-                      </>
-                    )}
-                    <th className="py-3 pr-3 text-right">Total</th>
-                    <th className="py-3 pl-2 pr-6 text-right">Waktu</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {shownLeaderboard.map((row) => {
-                    const isMe = row.id === attempt.id;
-                    return (
-                      <tr key={row.id} className={isMe ? "bg-maroon-50/45 font-semibold" : "hover:bg-slate-50/70"}>
-                        <td className="py-3.5 pl-6 pr-3 font-mono text-[12.5px] font-bold tabular-nums">
-                          <span className={row.rank === 1 ? "text-maroon-600" : row.rank <= 3 ? "text-ink" : "text-muted"}>
-                            {String(row.rank).padStart(2, "0")}
-                          </span>
-                        </td>
-                        <td className="py-3.5 pr-3">
-                          <div className="flex items-center gap-2.5">
-                            <UserAvatar
-                              name={row.userName}
-                              avatarUrl={isMe ? defaultUser?.avatarUrl : null}
-                              size="sm"
-                              tone={isMe ? "crimson" : "soft"}
-                            />
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-1.5">
-                                <span className="text-ink">{row.userName}</span>
-                                {isMe && (
-                                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-maroon-600">
-                                    · Kamu
-                                  </span>
-                                )}
-                              </div>
-                              {row.instansiNama && (
-                                <span className="block text-[11px] font-normal text-muted">{row.instansiNama}</span>
-                              )}
-                            </div>
-                          </div>
-                        </td>
-                        <td className="py-3.5 pr-3">
-                          <span
-                            className={`font-mono text-[11px] font-semibold uppercase tracking-[0.06em] ${
-                              row.passedPg ? "text-emerald-600" : "text-maroon-600"
-                            }`}
-                          >
-                            {isSkb ? "Selesai" : row.passedPg ? "Lolos PG" : "Belum PG"}
-                          </span>
-                        </td>
-                        {!isSkb && (
-                          <>
-                            <td className="py-3.5 pr-3 text-right font-mono text-muted tabular-nums">{row.scoreTwk}</td>
-                            <td className="py-3.5 pr-3 text-right font-mono text-muted tabular-nums">{row.scoreTiu}</td>
-                            <td className="py-3.5 pr-3 text-right font-mono text-muted tabular-nums">{row.scoreTkp}</td>
-                          </>
-                        )}
-                        <td className="py-3.5 pr-3 text-right font-mono text-[14px] font-bold text-ink tabular-nums">
-                          {row.scoreTotal}
-                        </td>
-                        <td className="py-3.5 pl-2 pr-6 text-right font-mono text-[12px] text-muted tabular-nums">
-                          {fmtClock(row.durationSec)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <ol className="mt-3 space-y-2">
+              {shownLeaderboard.map((row) => {
+                const isMe = row.id === attempt.id;
+                return (
+                  <li key={row.id} className={`flex items-center gap-3 rounded-2xl p-2.5 sm:p-3 ${isMe ? "bg-maroon-50 ring-1 ring-maroon-200" : "bg-slate-50"}`}>
+                    <span className={`grid size-9 shrink-0 place-items-center rounded-xl text-[13px] font-bold tabular-nums ${row.rank === 1 ? "bg-amber-400 text-amber-950" : row.rank <= 3 ? "bg-maroon-600 text-white" : "bg-white text-slate-500"}`}>
+                      {row.rank}
+                    </span>
+                    <UserAvatar name={row.userName} avatarUrl={isMe ? defaultUser?.avatarUrl ?? row.avatarUrl : row.avatarUrl} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[13.5px] font-semibold text-ink">
+                        {row.userName}
+                        {isMe && <span className="ml-1.5 rounded-full bg-maroon-600 px-1.5 py-0.5 text-[10px] font-bold text-white">Kamu</span>}
+                      </p>
+                      <p className="truncate text-[11.5px] text-slate-500">
+                        {row.instansiNama ?? "Umum / Nasional"}
+                      </p>
+                      {!isSkb && (
+                        <p className="text-[11px] text-slate-500 tabular-nums">
+                          TWK {row.scoreTwk} · TIU {row.scoreTiu} · TKP {row.scoreTkp}
+                          <span className={`ml-1.5 font-semibold ${row.passedPg ? "text-emerald-700" : "text-maroon-700"}`}>{row.passedPg ? "Lolos PG" : "Belum PG"}</span>
+                        </p>
+                      )}
+                    </div>
+                    <div className="shrink-0 text-right tabular-nums">
+                      <p className="text-lg leading-tight font-bold">{row.scoreTotal}</p>
+                      <p className="text-[11px] text-slate-500">{fmtClock(row.durationSec)}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
           </section>
         )}
 

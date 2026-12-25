@@ -117,10 +117,9 @@ describe("batas wewenang editor", () => {
   });
 });
 
-describe("latihan publik", () => {
-  it("soal baru tertutup sampai admin membukanya, dan soal paket tidak bisa dibuka", async () => {
-    const { drillPool } = await import("@/lib/tryout/drill");
-    const inPool = async (id: string) => drillPool(await store()).some((q) => q.id === id);
+describe("penanda soal latihan", () => {
+  it("soal baru tidak bertanda sampai admin menandainya, dan soal paket tidak bisa ditandai", async () => {
+    const marked = async (id: string) => (await store()).questions.some((q) => q.id === id && q.practice && q.status === "PUBLISHED");
     const bank = await store();
     const { id: _id, practice: _practice, ...base } = bank.questions.find((q) => q.practice && q.category === "TIU")!;
     void _id;
@@ -128,15 +127,15 @@ describe("latihan publik", () => {
 
     as("ADMIN");
     const made = (await call("questions", "POST", { ...base, status: "PUBLISHED" })).json.question as { id: string };
-    expect(await inPool(made.id)).toBe(false);
+    expect(await marked(made.id)).toBe(false);
     expect((await call("questions", "POST", { ...base, id: made.id, status: "PUBLISHED", practice: true })).status).toBe(201);
-    expect(await inPool(made.id)).toBe(true);
+    expect(await marked(made.id)).toBe(true);
 
     // Penanda tetap ada walau simpanan tidak menyebutnya, dan bisa dicabut
     await call("questions", "POST", { ...base, id: made.id, status: "PUBLISHED" });
-    expect(await inPool(made.id)).toBe(true);
+    expect(await marked(made.id)).toBe(true);
     await call("questions", "POST", { ...base, id: _id, status: "PUBLISHED", practice: false });
-    expect(await inPool(_id)).toBe(false);
+    expect(await marked(_id)).toBe(false);
 
     const packaged = bank.questions.find((q) => q.id === bank.packages[0].questionIds[5])!;
     expect((await call("questions", "POST", { ...packaged, practice: true })).status).toBe(400);
@@ -147,20 +146,17 @@ describe("latihan publik", () => {
     const draft = (await store()).questions.find((q) => q.id === "uji-latihan")!;
     expect(draft.practice).toBe(false);
     await call("questions", "POST", { ...draft, status: "PUBLISHED" });
-    expect(await inPool("uji-latihan")).toBe(false);
+    expect(await marked("uji-latihan")).toBe(false);
   });
 });
 
 describe("paket yang dihapus", () => {
-  it("soalnya tidak bocor ke latihan publik, dan paketnya bisa dipulihkan", async () => {
-    const { drillPool } = await import("@/lib/tryout/drill");
+  it("paketnya bisa dipulihkan", async () => {
     as("ADMIN");
     const pkg = (await store()).packages.find((p) => p.slug === "skd-2026-akbar-nasional-1")!;
     expect((await call("packages", "DELETE", undefined, `?id=${pkg.id}`)).status).toBe(200);
-    const ids = new Set(pkg.questionIds);
     const bank = await store();
     expect(bank.packages.some((p) => p.id === pkg.id)).toBe(false);
-    expect(drillPool(bank).some((q) => ids.has(q.id))).toBe(false);
 
     const [rev] = (await call("revisions", "GET", undefined, "?kind=PACKAGE")).json.revisions as { id: string }[];
     expect((await call("revisions", "POST", { restore: rev.id })).status).toBe(200);

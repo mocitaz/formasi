@@ -5,8 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarClock, Flame, Megaphone, TrendingUp } from "lucide-react";
 import type { AttemptRecord, DashboardAnnouncement } from "@/lib/tryout/runtime";
 import { SKB_WINDOW, SKD_WINDOW } from "@/lib/jadwal";
-import { computeDailyStreak } from "@/lib/tryout/streak";
-import type { DailyStreakData } from "./InteractiveDrill";
+import { computeDailyStreak, type ComputedStreak } from "@/lib/tryout/streak";
 
 const STREAK_KEY_PREFIX = "formasi_daily_streak_v1";
 
@@ -26,12 +25,12 @@ export function DashboardRetention({
   attempts: AttemptRecord[];
   storageScope?: string;
 }) {
-  const [streak, setStreak] = useState<DailyStreakData>(() => computeDailyStreak(attempts));
+  const [streak, setStreak] = useState<ComputedStreak>(() => computeDailyStreak(attempts));
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(`${STREAK_KEY_PREFIX}:${storageScope}`);
-      const parsed = raw ? (JSON.parse(raw) as DailyStreakData) : null;
+      const parsed = raw ? (JSON.parse(raw) as ComputedStreak) : null;
       setStreak(computeDailyStreak(attempts, parsed));
     } catch {
       setStreak(computeDailyStreak(attempts));

@@ -1,3 +1,4 @@
+import { findSimilarProdi } from "./similar-prodi";
 import MiniSearch, { type SearchResult } from "minisearch";
 import aliasJson from "@/data/alias.json";
 import pelamarData from "@/data/pelamar.json";
@@ -277,6 +278,48 @@ function prodiNamaKey(label: string): string {
     .trim();
 }
 
+export type SimilarProdi = { slug: string; label: string; formasi: number };
+
+/**
+ * Prodi sejenjang yang namanya mirip dengan yang dicari, mis. "D-IV Kebidanan" dan "D-IV Ilmu Kebidanan".
+ * Targetnya jurusan yang difilter, atau kueri yang menyebut jenjang dan nama prodi ("s1 hukum").
+ */
+export function similarProdi(engine: Engine, outcome: SearchOutcome, selected: string[] = [], limit = 6) {
+  const { data } = engine;
+  let targets = selected;
+  if (!targets.length) {
+    const { jenjang, text } = outcome.parsed;
+    const kata = text.split(" ").filter(Boolean);
+    // Kata di luar nama prodi (mis. kota) membuat kueri tidak diperlakukan sebagai pencarian prodi
+    const prodiOnly = jenjang.length > 0 && outcome.hits.length > 0 && outcome.hits.every(
+      (h) => h.t === "jurusan" && kata.every((k) => h.label.toLowerCase().includes(k)),
+    );
+    targets = prodiOnly ? outcome.hits.slice(0, 3).map((h) => h.slug) : [];
+  }
+  if (!targets.length) return { targets, items: [] as SimilarProdi[] };
+
+  const count = new Array<number>(data.prodi.length).fill(0);
+  const kuota = new Array<number>(data.prodi.length).fill(0);
+  for (const f of data.formasi) {
+    for (const p of f.p) {
+      count[p] += 1;
+      kuota[p] += f.n;
+    }
+  }
+  const all = data.prodi.map(([slug, label, jenjang], i) => ({
+    slug, label, jenjang, nama: prodiNamaKey(label).toUpperCase(), totalKuota: kuota[i], formasi: count[i],
+  }));
+  const found = new Map<string, SimilarProdi>();
+  for (const slug of targets) {
+    const target = all[engine.prodiBySlug.get(slug) ?? -1];
+    if (!target) continue;
+    // Jenjang lain tidak relevan dengan ijazah yang dicari
+    const sejenjang = all.filter((p) => p.jenjang === target.jenjang && !targets.includes(p.slug));
+    for (const p of findSimilarProdi(sejenjang, target, limit)) found.set(p.slug, { slug: p.slug, label: p.label, formasi: p.formasi });
+  }
+  return { targets, items: [...found.values()].slice(0, limit) };
+}
+
 /**
  * Skor kecocokan teks untuk saran & dropdown: sama persis > awalan > kata utuh > potongan kata.
  * Varian alias sedikit di bawah kueri asli.
@@ -546,7 +589,8 @@ function matchJobdesc(engine: Engine, text: string, jenjangQ: Jenjang[]): Map<nu
     if (!f.jd) return;
     if (jenjangQ.length && !jenjangQ.some((j) => engine.formasiJenjang[idx].has(j))) return;
     const words = f.jd.split(" ");
-    const ok = tokens.every((t) => words.some((w) => (t.length >= 5 ? w.startsWith(t) : w === t)));
+    // Kata utuh: awalan membuat "bidan" cocok dengan "bidang" di hampir semua uraian tugas
+    const ok = tokens.every((t) => words.includes(t));
     if (ok) {
       out.set(idx, { idx, score: 0.25, matchedProdi: new Set(), viaWildcard: false, viaJobdesc: true });
     }

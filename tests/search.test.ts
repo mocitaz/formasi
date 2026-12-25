@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { resolveProvinsiFromLokasi } from "@/lib/lokasi-provinsi";
-import { computeFacets, createEngine, expandAlias, extractUnitKerja, matchesFilter, parseQuery, runSearch, scoreProdi, searchFormasi, sortMatches, suggest } from "@/lib/search-engine";
+import { computeFacets, createEngine, expandAlias, extractUnitKerja, matchesFilter, parseQuery, runSearch, scoreProdi, searchFormasi, sortMatches, suggest, similarProdi } from "@/lib/search-engine";
 import { parseFilters, parseSort } from "@/lib/search-params";
 import type { SearchIndexFile } from "@/lib/search-config";
 import { createFixtureSearchIndex, localSearchFile } from "./fixtures";
@@ -195,6 +195,20 @@ describe("relevansi pencarian", () => {
       expect(m.viaJobdesc).toBe(true);
       expect(engine!.data.formasi[m.idx].jd).toContain("investigatif");
     }
+  });
+
+  it("uraian tugas hanya cocok per kata utuh", () => {
+    // "investigatif" ada di uraian tugas; potongannya tidak boleh ikut cocok
+    const r = searchFormasi(engine!, "investig");
+    expect([...r.matches.values()].some((m) => m.viaJobdesc)).toBe(false);
+  });
+
+  it("menawarkan prodi sejenjang yang namanya mirip", () => {
+    const r = searchFormasi(engine!, "s1 hukum");
+    const sim = similarProdi(engine!, r);
+    expect(sim.items.map((p) => p.label.toUpperCase())).toContain("S-1 ILMU HUKUM");
+    expect(sim.items.every((p) => p.label.startsWith("S-1") && !sim.targets.includes(p.slug) && p.formasi > 0)).toBe(true);
+    expect(similarProdi(engine!, searchFormasi(engine!, "hukum")).items).toEqual([]);
   });
 
   it("filter STR, ramah disabilitas, gaji minimal, dan tipe penempatan berjalan akurat", () => {

@@ -52,8 +52,8 @@ export function DashboardTopbar({ name, avatarUrl, tier, openMenu, search, notic
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-30 bg-white shadow-[0_1px_0_#ece9e9]">
-      <div className="mx-auto flex h-[52px] max-w-[1344px] items-center px-2 sm:h-14 sm:gap-2 sm:px-6 lg:gap-3 lg:px-6">
+    <header className="sticky top-0 z-30 bg-surface/90 backdrop-blur-md">
+      <div className="mx-auto flex h-[56px] max-w-[1344px] items-center px-2 sm:h-[72px] sm:gap-2 sm:px-6 lg:gap-3 lg:px-6">
         <button type="button" onClick={openMenu} aria-label="Buka navigasi" className="grid size-11 place-items-center lg:hidden">
           <Menu size={21} />
         </button>
@@ -61,7 +61,7 @@ export function DashboardTopbar({ name, avatarUrl, tier, openMenu, search, notic
           <LogoSymbol className="min-[390px]:hidden" />
           <Logo size="sm" className="whitespace-nowrap max-[390px]:hidden" />
         </Link>
-        <form role="search" className={`${searching ? "flex" : "hidden"} h-9 min-w-0 max-w-md flex-1 items-center gap-2.5 rounded-xl bg-surface px-3.5 text-slate-500 focus-within:ring-2 focus-within:ring-maroon-300 sm:flex`}
+        <form role="search" className={`${searching ? "flex" : "hidden"} h-11 min-w-0 max-w-md flex-1 items-center gap-2.5 rounded-2xl bg-white px-4 shadow-[0_3px_14px_#401a200a] text-slate-500 focus-within:ring-2 focus-within:ring-maroon-300 sm:flex`}
           onSubmit={e => {
             e.preventDefault();
             const q = input.current?.value.trim();
@@ -76,7 +76,7 @@ export function DashboardTopbar({ name, avatarUrl, tier, openMenu, search, notic
           {searching ? <X size={20} /> : <Search size={20} />}
         </button>
         <button type="button" aria-label="Tanya Zoey" id="dashboard-zoey" onClick={() => window.dispatchEvent(new Event("dashboard:zoey"))}
-          className={`${searching ? "hidden" : "flex"} size-11 items-center justify-center gap-1.5 rounded-full text-[13px] font-medium text-maroon-700 hover:bg-maroon-50 sm:ml-auto sm:flex md:w-auto md:px-2.5 lg:h-9 lg:bg-maroon-50`}>
+          className={`${searching ? "hidden" : "flex"} size-11 items-center justify-center gap-1.5 rounded-full text-[13px] font-medium text-maroon-700 hover:bg-maroon-50 sm:ml-auto sm:flex md:w-auto md:px-3 lg:h-11 lg:bg-white lg:shadow-[0_3px_14px_#401a200a]`}>
           <span className="relative size-7 shrink-0 overflow-hidden rounded-full bg-maroon-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/dashboard/zoey-avatar.webp" alt="" className="absolute -top-[8%] -left-[35%] w-[174%] max-w-none" />

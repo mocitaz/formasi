@@ -102,6 +102,7 @@ export default async function InformasiPage() {
       <JsonLd data={informasiJsonLd} />
       <PageBanner
         fullBleed
+        photo="korpriDuo"
         eyebrow={<Breadcrumbs items={[{ label: "Informasi" }]} />}
         title="Informasi & Jadwal CPNS 2026."
         desc="Pantau 27 tahapan resmi BKN dan baca rangkuman surat edaran tiap instansi."

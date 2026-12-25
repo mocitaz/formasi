@@ -248,9 +248,6 @@ export function InstansiEdaranTabs({
                         <ArrowUpRight aria-hidden className="size-3.5" />
                       </a>
                     )}
-                    <Link href="/padanan" className="text-ink underline decoration-slate-300 underline-offset-4 hover:text-slate-600">
-                      Direktori Padanan Nasional →
-                    </Link>
                   </div>
                 </div>
               </div>

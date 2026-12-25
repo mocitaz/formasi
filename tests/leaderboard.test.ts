@@ -38,7 +38,8 @@ it("mempertahankan urutan nilai dan menggunakan ID sebagai pemutus seri terakhir
   const tied = { ...attempt(2), durationSec: 1 };
   const b = localLeaderboards([tied, attempt(1), { ...attempt(3), scoreTkp: 165, scoreTiu: 135 },
     { ...attempt(4), scoreTotal: 450, passedPg: false }], attempt(1));
-  expect(b.leaderboard.map(r => r.userName)).toEqual(["Uji 3", "Uji 1", "Uji 2", "Uji 4"]);
+  // Hanya nama peserta sendiri yang utuh
+  expect(b.leaderboard.map(r => r.userName)).toEqual(["U** 3", "Uji 1", "U** 2", "U** 4"]);
   expect(localLeaderboards(rows, attempt(0)).leaderboard).toHaveLength(50);
 });
 

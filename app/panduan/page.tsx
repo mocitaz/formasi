@@ -32,7 +32,7 @@ const PANDUAN_FAQS: FaqItem[] = [
   },
   {
     q: "Bagaimana cara langsung mempraktikkan strategi yang dijelaskan di panduan?",
-    a: "Setiap artikel panduan terhubung langsung ke Simulasi CAT SKD/SKB gratis dan Mini-Drill Harian, sehingga kamu bisa langsung menguji strategi pengerjaan soal dan melihat analisis kelemahan per subtopik.",
+    a: "Setiap artikel panduan terhubung langsung ke Simulasi CAT SKD/SKB gratis, sehingga kamu bisa langsung menguji strategi pengerjaan soal dan melihat analisis kelemahan per subtopik.",
   },
   {
     q: "Apakah semua artikel panduan bisa dibaca gratis tanpa login?",

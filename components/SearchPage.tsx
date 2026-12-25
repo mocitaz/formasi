@@ -4,7 +4,7 @@ import { sendInteraction } from "@/lib/analytics/browser";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpDown, Check, CheckCircle2, ChevronDown, LayoutGrid, Link2, List, Lock, RotateCcw, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpDown, Check, CheckCircle2, ChevronDown, LayoutGrid, Link2, List, Lock, RotateCcw, Plus, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { PageBanner } from "./PageBanner";
 import { FormasiCard } from "./FormasiCard";
@@ -179,6 +179,11 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     if (filters.jurusan?.length) for (const slug of filters.jurusan) s.add(slug);
     return s;
   }, [eng, result, filters.jurusan, limit]);
+
+  const similar = useMemo(
+    () => (eng && result ? eng.lib.similarProdi(eng.engine, result.outcome, filters.jurusan) : null),
+    [eng, result, filters.jurusan],
+  );
 
   const instansiMap = useMemo(() => {
     const m = new Map<string, InstansiMeta>();
@@ -383,6 +388,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     <div className="bg-white">
       <PageBanner
         fullBleed
+        photo="korpriNgobrol"
         titleId="hasil"
         eyebrow="Cari Formasi · CASN 2026"
         title={
@@ -628,6 +634,32 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 </li>
               )}
             </ul>
+          )}
+
+          {similar && similar.items.length > 0 && (
+            <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50/60 px-3.5 py-3">
+              <p className="text-[13px] font-semibold text-ink">Prodi mirip, cocokkan dengan ijazahmu</p>
+              <p className="mt-0.5 text-[12px] text-muted">
+                Nama di ijazah harus sama persis. Tambahkan hanya jika sesuai.
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {similar.items.map((p) => (
+                  <li key={p.slug}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setParams({ jurusan: [...similar.targets, p.slug].join(","), jenjang: null, q: null, sort: null })
+                      }
+                      className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-left text-[12px] font-medium text-ink transition-colors hover:border-maroon-300 hover:text-maroon-700"
+                    >
+                      <Plus aria-hidden className="size-3 shrink-0" />
+                      {p.label}
+                      <span className="whitespace-nowrap text-muted tabular-nums">· {num(p.formasi)} formasi</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
 
           {ignored.length > 0 && (

@@ -94,7 +94,7 @@ export function buildStudyPlan(input: {
       date,
       kind: "DRILL",
       title: `${t.category} · ${t.topic}`,
-      detail: t.accuracyPct === null ? "Belum pernah kamu kerjakan. Mulai dari satu sesi latihan." : `Akurasimu ${t.accuracyPct}% dari ${t.answered} soal.`,
+      detail: t.accuracyPct === null ? "Belum pernah kamu kerjakan. Pelajari dulu konsep dasarnya." : `Akurasimu ${t.accuracyPct}% dari ${t.answered} soal.`,
       href: "/tryout",
     });
   }

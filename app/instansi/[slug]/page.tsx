@@ -683,7 +683,7 @@ export default async function InstansiPage({ params }: Props) {
                   rank={false}
                   items={prodi.slice(0, 10).map((p) => ({
                     key: p.slug,
-                    href: majorHref(p.slug, majors),
+                    href: `/cari?instansi=${slug}&jurusan=${encodeURIComponent(p.slug)}`,
                     label: titleCase(p.label),
                     value: p.kuota,
                   }))}
@@ -697,7 +697,7 @@ export default async function InstansiPage({ params }: Props) {
                   rank={false}
                   items={provinsi.map(([pv, v]) => ({
                     key: pv,
-                    href: `/lokasi/${provinsiSlug(pv)}`,
+                    href: `/cari?instansi=${slug}&lokasi=${provinsiSlug(pv)}`,
                     label: pv,
                     value: v.kuota,
                   }))}

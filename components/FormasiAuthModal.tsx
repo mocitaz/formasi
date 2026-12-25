@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Eye, EyeOff, GraduationCap } from "lucide-react";
+import { ArrowLeft, ArrowRight, GraduationCap, Lock, Mail } from "lucide-react";
+import { AuthDivider, AuthField, GoogleIcon, googleButton } from "@/components/AuthShell";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { goBack } from "@/lib/nav-back";
 import { withNext } from "@/lib/next-path";
@@ -36,7 +37,6 @@ export function FormasiAuthModal({
   const [tab, setTab] = useState<"daftar" | "masuk">("daftar");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPwd, setShowPwd] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -166,28 +166,19 @@ export function FormasiAuthModal({
           {/* Google 1-Click */}
           <a
             href={`/api/auth/google?next=${encodedNext}`}
-            className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-4 text-[13.5px] font-semibold text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300 hover:bg-slate-50"
+            className={googleButton}
           >
-            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-              <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z" />
-              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-              <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
-            </svg>
+            <GoogleIcon />
             <span>Lanjut dengan Google</span>
           </a>
 
-          <div className="my-3.5 flex items-center gap-3 text-[11.5px] font-medium text-slate-400">
-            <span className="h-px flex-1 bg-slate-200/80" />
-            <span>atau</span>
-            <span className="h-px flex-1 bg-slate-200/80" />
-          </div>
+          <div className="my-2.5"><AuthDivider>atau</AuthDivider></div>
 
           {tab === "daftar" ? (
             <div className="space-y-3">
               <Link
                 href={`/daftar?next=${encodedNext}`}
-                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-maroon-500 to-maroon-600 px-4 text-[13.5px] font-semibold text-white shadow-[0_12px_24px_-10px_rgba(166,51,60,0.65)] transition-all hover:brightness-105"
+                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-sm font-semibold text-white hover:bg-maroon-700"
               >
                 <span>Daftar dengan Email</span>
                 <ArrowRight aria-hidden className="size-4" />
@@ -208,52 +199,13 @@ export function FormasiAuthModal({
               </p>
             </div>
           ) : (
-            <form onSubmit={(e) => void handleLogin(e)} className="space-y-3">
-              <div>
-                <label htmlFor="modal-login-email" className="block text-[12px] font-semibold text-slate-900">
-                  Email
-                </label>
-                <input
-                  id="modal-login-email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="nama@email.com"
-                  className="mt-1 h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13.5px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between">
-                  <label htmlFor="modal-login-password" className="block text-[12px] font-semibold text-slate-900">
-                    Kata Sandi
-                  </label>
-                  <Link href={withNext("/lupa-password", nextUrl)} className="text-[11.5px] font-medium text-maroon-600 hover:underline">
-                    Lupa sandi?
-                  </Link>
-                </div>
-                <div className="relative mt-1">
-                  <input
-                    id="modal-login-password"
-                    type={showPwd ? "text" : "password"}
-                    required
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Masukkan kata sandi"
-                    className="h-10 w-full rounded-xl border border-slate-200 bg-white pr-10 pl-3 text-[13.5px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPwd((v) => !v)}
-                    aria-label={showPwd ? "Sembunyikan sandi" : "Lihat sandi"}
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
-                  >
-                    {showPwd ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                  </button>
-                </div>
+            <form onSubmit={(e) => void handleLogin(e)} className="space-y-2.5">
+              <AuthField id="modal-login-email" label="Email" icon={Mail} type="email" required autoComplete="email"
+                value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+              <AuthField id="modal-login-password" label="Kata sandi" icon={Lock} type="password" required autoComplete="current-password"
+                value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Kata sandi" />
+              <div className="text-right">
+                <Link href={withNext("/lupa-password", nextUrl)} className="text-xs font-medium text-maroon-600 hover:underline">Lupa kata sandi?</Link>
               </div>
 
               {error && (
@@ -265,7 +217,7 @@ export function FormasiAuthModal({
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13.5px] font-semibold text-white shadow-[0_10px_22px_-10px_rgba(15,23,42,0.55)] transition-colors hover:bg-maroon-700 disabled:opacity-60"
+                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-sm font-semibold text-white hover:bg-maroon-700 disabled:opacity-60"
               >
                 <span>{busy ? "Memproses…" : "Masuk & Buka Formasi"}</span>
                 {!busy && <ArrowRight aria-hidden className="size-4" />}

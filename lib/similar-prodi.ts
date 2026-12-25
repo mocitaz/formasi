@@ -14,13 +14,13 @@ function tokensOf(nama: string): string[] {
  * Cari prodi lain yang namanya mirip / serumpun (untuk saran terpisah dengan peringatan ijazah).
  * Mis. "S-1 INFORMATIKA" -> "S-1 ILMU INFORMATIKA", "S-1 TEKNIK INFORMATIKA", "D-IV INFORMATIKA".
  */
-export function findSimilarProdi(all: ProdiAgg[], target: ProdiAgg, limit = 8): ProdiAgg[] {
+export function findSimilarProdi<T extends Pick<ProdiAgg, "slug" | "nama" | "jenjang" | "totalKuota">>(all: T[], target: T, limit = 8): T[] {
   const baseNama = target.nama.toUpperCase().trim();
   const baseCore = baseNama.replace(/^(ILMU|TEKNIK|PENDIDIKAN)\s+/, "");
   const baseTokens = new Set(tokensOf(baseNama));
   if (!baseTokens.size) return [];
 
-  const scored: { p: ProdiAgg; score: number }[] = [];
+  const scored: { p: T; score: number }[] = [];
   for (const p of all) {
     if (p.slug === target.slug) continue;
     const pNama = p.nama.toUpperCase().trim();

@@ -93,7 +93,7 @@ export function MistakeNotebook({ storageScope = "guest", onCount, onCatalog }: 
   return (
     <div className="space-y-4">
       {!!items.length && (
-        <div className="flex flex-col gap-3 rounded-[18px] bg-white p-3 sm:rounded-[22px] sm:p-4 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex flex-col gap-3 rounded-[20px] bg-white p-3 sm:rounded-[20px] sm:p-4 xl:flex-row xl:items-center xl:justify-between">
           <div className="grid grid-cols-5 gap-1 xl:flex" role="group" aria-label="Kategori Buku Salah">
             {(["ALL", "TWK", "TIU", "TKP", "SKB"] as const).map(key => (
               <button key={key} type="button" aria-pressed={catFilter === key}

@@ -29,7 +29,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "tryout-gratis",
     category: "Akun & Paket",
     q: "Apakah saya bisa mencoba Tryout gratis tanpa syarat share WA?",
-    a: "Bisa. Setelah daftar akun gratis (langsung dengan Google atau verifikasi OTP email), kamu langsung bisa mengerjakan Tryout SKD & SKB Diagnostik, Latihan Harian, Buku Salah, mengakses jadwal & edaran 23 instansi, serta pencarian formasi lengkap.",
+    a: "Bisa. Setelah daftar akun gratis (langsung dengan Google atau verifikasi OTP email), kamu langsung bisa mengerjakan Tryout SKD & SKB Diagnostik, Buku Salah, mengakses jadwal & edaran 23 instansi, serta pencarian formasi lengkap.",
   },
   {
     id: "riwayat-sertifikat",

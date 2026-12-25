@@ -95,9 +95,9 @@ export function QuestionList({
             onClick: () => set({ status: counts.review > 0 ? "REVIEW" : "DRAFT" }),
           },
           {
-            label: "Latihan Publik",
+            label: "Soal Latihan",
             value: num(counts.practice),
-            note: "tampil di /latihan",
+            note: "tidak dipakai paket",
             icon: Sparkles,
             onClick: () => set({ practice: "YES" }),
           },

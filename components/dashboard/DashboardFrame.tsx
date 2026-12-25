@@ -37,13 +37,13 @@ export function DashboardFrame({ sidebar, name, avatarUrl, tier, notices, search
   }, []);
   return (
     <div className="dashboard-theme flex min-h-dvh bg-surface text-slate-900">
-      <aside className={`sticky top-0 z-[31] hidden h-dvh shrink-0 bg-white shadow-[1px_0_0_var(--color-slate-100)] lg:block ${animate ? "motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.4,0,.2,1)]" : ""} ${locked ? "w-[232px]" : "w-[84px]"}`}>
+      <aside className={`sticky top-0 z-[31] hidden h-dvh shrink-0 bg-white shadow-[1px_0_0_var(--color-slate-100)] lg:block ${animate ? "motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.4,0,.2,1)]" : ""} ${locked ? "w-[216px]" : "w-[76px]"}`}>
         <div id="dashboard-sidebar" className="h-full">
           <DashboardSidebar {...sidebar} compact={!locked} />
         </div>
         <button type="button" onClick={toggleLock}
           aria-label={toggleLabel} title={toggleLabel} aria-expanded={locked} aria-controls="dashboard-sidebar"
-          className="group absolute top-7 right-0 grid size-10 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-maroon-600">
+          className="group absolute top-9 right-0 grid size-10 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-maroon-600">
           <span className="grid size-7 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors group-hover:border-maroon-200 group-hover:bg-maroon-50 group-hover:text-maroon-600">
             <LockIcon aria-hidden size={14} strokeWidth={2} className={locked ? "text-maroon-600" : ""} />
           </span>

@@ -163,7 +163,7 @@ export function QuickReadinessWidget() {
                   ? "Pondasimu kuat — lanjut uji ketahanan di simulasi CAT penuh."
                   : projected550 >= 311
                     ? "Melewati ambang dasar — tingkatkan kecepatan TIU & poin 5 TKP."
-                    : "Perlu penguatan konsep dasar — mulai dari Materi & Mini-Drill."}
+                    : "Perlu penguatan konsep dasar — mulai dari materi dasar."}
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 <Link

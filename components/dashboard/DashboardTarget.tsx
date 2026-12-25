@@ -2,12 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { BannerWaves } from "@/components/dashboard/BannerWaves";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Briefcase, Check, Loader2, MapPin, Pencil, Search } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import type { SessionUser } from "@/lib/auth/session";
-import { num } from "@/lib/format";
+import { fmtRasio, num } from "@/lib/format";
 import { prettyJabatan } from "@/lib/normalize";
 import { TargetCompetition } from "./TargetCompetition";
 import type { DashboardInstansiOption, DashboardSeatInfo } from "./types";
@@ -90,8 +89,11 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
           (i) => i.nama.toLowerCase().includes(q) || i.singkatan.toLowerCase().includes(q),
         )
       : [...instansiOptions].sort((a, b) => b.totalKuota - a.totalKuota);
-    return list.slice(0, 9);
-  }, [instansiOptions, instansiSearch]);
+    const top = list.slice(0, 9);
+    // Instansi yang sedang dipilih tetap terlihat walau di luar sembilan kuota terbesar
+    const selected = q ? null : instansiOptions.find((i) => i.slug === targetInstansiSlug);
+    return selected && !top.includes(selected) ? [selected, ...top] : top;
+  }, [instansiOptions, instansiSearch, targetInstansiSlug]);
 
   const filteredFormasi = useMemo(() => {
     const q = formasiSearch.trim().toLowerCase();
@@ -152,45 +154,66 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
     <div className="min-w-0 space-y-4 sm:space-y-5 [overflow-wrap:anywhere] max-sm:[&_input]:text-base">
       {seatInfo ? (
         <>
-          <header className="flex min-w-0 flex-col justify-between gap-5 rounded-[18px] bg-maroon-600 relative isolate overflow-hidden p-5 text-white sm:p-6">
-            <BannerWaves />
-            <div className="flex items-center gap-3">
-              <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white text-maroon-800">
-                <InstansiLogo logo={agency?.logo ?? null} nama={seatInfo.instansiNama} singkatan={agency?.singkatan ?? seatInfo.instansiNama} size={34} />
+          <div className="grid gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
+            <header className="relative flex min-h-[208px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:p-6">
+              <div aria-hidden className="absolute inset-y-0 right-0 w-[46%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[62%] w-[34%] object-contain object-bottom sm:right-4 sm:h-[92%]" />
+              <div className="relative w-full min-w-0">
+                <div className="flex items-center gap-2.5 sm:w-[64%]">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-maroon-800">
+                    <InstansiLogo logo={agency?.logo ?? null} nama={seatInfo.instansiNama} singkatan={agency?.singkatan ?? seatInfo.instansiNama} size={26} />
+                  </span>
+                  <p className="text-xs font-medium text-maroon-50 sm:text-[13px]">{seatInfo.instansiNama}</p>
+                </div>
+                <div className="w-[66%] sm:w-[64%]">
+                  <h1 className="mt-2.5 text-lg leading-tight font-bold tracking-tight sm:text-[24px]">{seatInfo.jabatan}</h1>
+                  <p className="mt-1.5 flex items-start gap-1.5 text-xs text-maroon-100"><MapPin aria-hidden className="mt-px size-3.5 shrink-0" />{seatInfo.lokasi}</p>
+                  {salary && <p className="mt-1 flex items-center gap-1.5 text-xs text-maroon-100"><Briefcase aria-hidden className="size-3.5 shrink-0" />Gaji {salary}</p>}
+                </div>
+                <div className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold">
+                  <button type="button" aria-expanded={editingTarget} onClick={() => {
+                    if (editingTarget) {
+                      setTargetInstansiSlug(user.targetInstansiSlug ?? "");
+                      setInstansiSearch("");
+                      setFormasiSearch("");
+                    }
+                    setEditingTarget(!editingTarget);
+                  }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-maroon-700 hover:bg-maroon-50">
+                    <Pencil size={15} aria-hidden />{editingTarget ? "Tutup" : "Ganti target"}
+                  </button>
+                  <Link href={`/formasi/${seatInfo.formasiId}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-white/10">Detail <ArrowRight size={15} aria-hidden /></Link>
+                </div>
               </div>
-              <div>
-                <p className="text-xs font-medium text-maroon-50">Target aktif</p>
-                <p className="mt-0.5 text-sm font-medium">{seatInfo.instansiNama}</p>
-              </div>
-            </div>
-            <div>
-              <h1 className="max-w-3xl text-xl leading-tight font-semibold tracking-tight sm:text-[24px]">{seatInfo.jabatan}</h1>
-              <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-maroon-50 sm:text-sm">
-                <p className="flex items-start gap-2"><MapPin aria-hidden className="mt-0.5 size-4 shrink-0" />{seatInfo.lokasi}</p>
-                {salary && <p className="flex items-center gap-2"><Briefcase size={16} aria-hidden />Gaji {salary}</p>}
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
-              <button type="button" aria-expanded={editingTarget} onClick={() => {
-                if (editingTarget) {
-                  setTargetInstansiSlug(user.targetInstansiSlug ?? "");
-                  setInstansiSearch("");
-                  setFormasiSearch("");
-                }
-                setEditingTarget(!editingTarget);
-              }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-4 text-maroon-700 hover:bg-maroon-50">
-                <Pencil size={15} aria-hidden />{editingTarget ? "Tutup" : "Ganti target"}
-              </button>
-              <Link href={`/formasi/${seatInfo.formasiId}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 hover:bg-white/10">Detail <ArrowRight size={15} /></Link>
-            </div>
-          </header>
+            </header>
+
+            <section className="flex flex-col justify-center gap-3 rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008] sm:p-5">
+              <h2 className="text-sm font-semibold tracking-tight max-sm:px-1 sm:text-base">Peta persaingan</h2>
+              <dl className="grid grid-cols-3 divide-x divide-slate-100 text-center tabular-nums min-[80rem]:grid-cols-1 min-[80rem]:divide-x-0 min-[80rem]:divide-y min-[80rem]:text-left">
+                {[
+                  { label: "Kursi", value: num(seatInfo.kuota) },
+                  { label: "Est. pelamar", value: num(seatInfo.competition?.estimasi.pelamarMid) },
+                  { label: "Rasio", value: seatInfo.competition?.estimasi.rasioMid == null ? "—" : fmtRasio(seatInfo.competition.estimasi.rasioMid) },
+                ].map((item) => (
+                  <div key={item.label} className="px-1 min-[80rem]:flex min-[80rem]:items-baseline min-[80rem]:justify-between min-[80rem]:py-2.5">
+                    <dt className="text-[11px] text-slate-500 min-[80rem]:text-[13px]">{item.label}</dt>
+                    <dd className="mt-1 text-xl leading-none font-bold tracking-tight text-maroon-700 sm:text-2xl min-[80rem]:mt-0">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </div>
           {!editingTarget && <TargetCompetition target={seatInfo} />}
         </>
       ) : (
-        <header className="rounded-[18px] bg-maroon-600 relative isolate overflow-hidden p-5 text-white sm:p-6">
-          <BannerWaves />
-          <h1 className="text-xl font-semibold tracking-tight sm:text-[24px]">Pilih target formasi</h1>
-          <p className="mt-1 max-w-md text-sm leading-relaxed text-maroon-50">Pilih instansi dan jabatan untuk melihat kuota dan prediksi rasio pelamar per kursi.</p>
+        <header className="relative flex min-h-[168px] items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:min-h-[200px] sm:p-6">
+          <div aria-hidden className="absolute inset-y-0 right-0 w-[52%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[40%] object-contain object-bottom sm:right-4 sm:h-[94%]" />
+          <div className="relative w-[62%]">
+            <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[28px]">Pilih target formasi</h1>
+            <p className="mt-1.5 max-w-md text-xs leading-relaxed text-maroon-50 sm:text-sm">Lihat kuota dan prediksi pelamar per kursi.</p>
+          </div>
         </header>
       )}
       {targetMsg ? (
@@ -206,7 +229,7 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
       {editingTarget || !seatInfo ? (
         <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           {/* B. Langkah 1: Cari & Pilih Instansi */}
-          <div className="grid min-w-0 grid-cols-1 content-start gap-4 rounded-[18px] bg-white p-4 sm:p-5">
+          <div className="grid min-w-0 grid-cols-1 content-start gap-4 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5">
             <div>
               <h3 className="text-[17px] tracking-tight font-semibold text-slate-900"><span className="mr-2 inline-grid size-7 place-items-center rounded-lg bg-maroon-50 text-sm text-maroon-600">1</span>Pilih instansi</h3>
               <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
@@ -271,7 +294,7 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
             </div>
           </div>
           {/* C. Langkah 2: Pilih Lowongan / Formasi di Instansi Terpilih */}
-          <div className="grid min-w-0 grid-cols-1 content-start gap-4 rounded-[18px] bg-white p-4 sm:p-5">
+          <div className="grid min-w-0 grid-cols-1 content-start gap-4 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5">
             <div>
               <h3 className="text-[17px] tracking-tight font-semibold text-slate-900"><span className="mr-2 inline-grid size-7 place-items-center rounded-lg bg-maroon-50 text-sm text-maroon-600">2</span>Pilih lowongan</h3>
               <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
@@ -340,7 +363,7 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
                           <div
                             key={f.id}
                             className={`flex flex-col gap-3 px-4 py-3.5 transition-colors sm:flex-row sm:items-center sm:justify-between ${
-                              isCurrent ? "bg-[#ECFDF5]/45" : "hover:bg-slate-50"
+                              isCurrent ? "bg-maroon-50/50" : "hover:bg-slate-50"
                             }`}
                           >
                             <div className="min-w-0 flex-1">
@@ -362,10 +385,10 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
                               type="button"
                               disabled={savingTargetId !== null || isCurrent}
                               onClick={() => void handleSelectTargetFormasi(f)}
-                              className={`inline-flex h-11 min-w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium transition-colors ${
+                              className={`inline-flex h-11 min-w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
                                 isCurrent
-                                  ? "bg-emerald-600 text-white"
-                                  : "bg-maroon-600 text-white hover:bg-maroon-700"
+                                  ? "bg-maroon-600 text-white"
+                                  : "bg-maroon-50 text-maroon-700 hover:bg-maroon-100"
                               }`}
                             >
                               {savingTargetId === f.id ? (
