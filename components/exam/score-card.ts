@@ -1,6 +1,7 @@
 import { isStandardSkd } from "@/components/dashboard/recommendation";
 import { skdChecks } from "@/components/dashboard/useDashboardProgress";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
+import { summarizeAttempt } from "@/lib/tryout/attempt-summary";
 
 /**
  * Kartu skor PNG 1080×1350 (rasio 4:5) dengan header dan footer paten poster Portal CPNS.
@@ -42,7 +43,8 @@ export async function downloadScoreCardPng(attempt: AttemptRecord, pkgTitle: str
   await Promise.all([400, 500, 600, 700, 800].map((w) => document.fonts.load(`${w} 24px ${family}`))).catch(() => {});
 
   const isSkb = attempt.examType === "SKB" || (attempt.scoreSkb ?? 0) > 0;
-  const standard = isStandardSkd(attempt);
+  const summary = summarizeAttempt(attempt);
+  const standard = isStandardSkd(summary);
   const maxScore = Math.max(1, totalQuestions * 5);
   const score = isSkb ? (attempt.scoreSkb ?? attempt.scoreTotal) : attempt.scoreTotal;
 
@@ -124,7 +126,7 @@ export async function downloadScoreCardPng(attempt: AttemptRecord, pkgTitle: str
       { label: "Soal tepat", name: "Jawaban bernilai penuh", value: `${correct} dari ${totalQuestions}`, ratio: correct / Math.max(1, totalQuestions) },
     ];
   } else {
-    const checks = standard ? skdChecks(attempt, attempt.jalurKebutuhan) : [];
+    const checks = standard ? skdChecks(summary, attempt.jalurKebutuhan) : [];
     rows = ([["TWK", "Wawasan Kebangsaan", attempt.scoreTwk, 150], ["TIU", "Intelegensia Umum", attempt.scoreTiu, 175], ["TKP", "Karakteristik Pribadi", attempt.scoreTkp, 225]] as const)
       .map(([code, name, value, max]) => {
         const check = checks.find((c) => c.code === code);

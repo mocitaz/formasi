@@ -447,13 +447,13 @@ export function buildSeoAdvisor(summary: Omit<SeoMonitorSummary, "advisor">): Se
 
   let verdict: string;
   if (summaryCounts.kritis > 0) {
-    verdict = `Ada ${summaryCounts.kritis} masalah teknis kritis yang perlu dibereskan lebih dulu sebelum mengejar konten baru.`;
+    verdict = `Ada ${summaryCounts.kritis} masalah teknis kritis. Bereskan dulu sebelum konten baru.`;
   } else if (overallScore >= 80) {
-    verdict = `Fondasi SEO sudah kuat (${overallScore}/100). Fokus utama sekarang: konversi Quick Wins CTR halaman 1 dan ekspansi konten panduan.`;
+    verdict = `Fondasi SEO sudah kuat. Fokus ke CTR halaman 1 dan panduan baru.`;
   } else if (overallScore >= 65) {
-    verdict = `Performa SEO cukup sehat, tapi ada peluang cepat di peningkatan CTR halaman 1 dan aktivasi AI Search (GEO).`;
+    verdict = `Cukup sehat. Peluang tercepat: CTR halaman 1 dan AI Search.`;
   } else {
-    verdict = `Masih banyak ruang pertumbuhan. Mulai dari membereskan metadata halaman utama lalu garap kata kunci Quick Wins dari GSC.`;
+    verdict = `Mulai dari metadata halaman utama, lalu kata kunci dari GSC.`;
   }
 
   return {

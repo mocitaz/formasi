@@ -34,6 +34,12 @@ it("membatasi tampilan setelah menentukan posisi nasional dan instansi, termasuk
   expect(first.leaderboard.at(-1)?.rank).toBe(2001);
 });
 
+it("hanya mengirim foto milik peserta yang membuka rapor", () => {
+  const users = [1, 2, 3].map((n) => ({ email: n + "@contoh.id", avatarUrl: "foto-" + n }));
+  const b = localLeaderboards([attempt(1), attempt(2), attempt(3)], attempt(2), users);
+  expect(b.leaderboard.map((r) => r.avatarUrl)).toEqual([null, "foto-2", null]);
+});
+
 it("mempertahankan urutan nilai dan menggunakan ID sebagai pemutus seri terakhir", () => {
   const tied = { ...attempt(2), durationSec: 1 };
   const b = localLeaderboards([tied, attempt(1), { ...attempt(3), scoreTkp: 165, scoreTiu: 135 },

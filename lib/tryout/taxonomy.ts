@@ -82,6 +82,10 @@ export function publicPackages(bank: { packages: TryoutPackage[]; questions: Ban
     .filter((p) => p.questionIds.length > 0);
 }
 
+/** Paket yang ikut peringkat gabungan: hanya SKD dengan jumlah soal resmi, supaya skornya sebanding. */
+export const rankedPackages = (packages: TryoutPackage[]) =>
+  packages.filter((p) => p.examType === "SKD" && p.questionIds.length === SKD_COMPOSITION.totalQuestions);
+
 export const SKD_COMPOSITION = {
   TWK: { count: 30, maxScore: 150, pgUmum: 65 },
   TIU: { count: 35, maxScore: 175, pgUmum: 80 },

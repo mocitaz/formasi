@@ -1,0 +1,4602 @@
+[
+  {
+    "id": "q-skb-aud-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Lembaga yang melakukan pengawasan intern terhadap akuntabilitas keuangan negara dan bertanggung jawab kepada Presiden adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "MA",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "BPKP",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "KPK",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "DPR",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "BPK",
+        "score": 0
+      }
+    ],
+    "explanation": "BPKP adalah pengawas intern pemerintah. BPK adalah lembaga negara yang memeriksa dari luar pemerintah.",
+    "quickTip": "Dalam pemerintah: BPKP. Luar: BPK.",
+    "reference": "PP 60/2008 tentang SPIP",
+    "skbTags": [
+      "Pengawasan Intern Pemerintah",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Kegiatan APIP membandingkan hasil suatu kegiatan dengan standar, rencana, atau norma untuk menentukan keberhasilannya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pemantauan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penyidikan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "evaluasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "reviu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "konsultansi",
+        "score": 0
+      }
+    ],
+    "explanation": "Reviu menelaah ulang bukti untuk memastikan kesesuaian. Pemantauan menilai kemajuan. Evaluasi menilai keberhasilan dan faktor yang memengaruhinya.",
+    "quickTip": "Menilai keberhasilan: evaluasi.",
+    "reference": "PP 60/2008 tentang SPIP",
+    "skbTags": [
+      "Pengawasan Intern Pemerintah",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Inspektorat diminta menyusun prosedur persediaan sekaligus mengauditnya tiga bulan kemudian dengan tim yang sama. Masalah utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "inspektorat dilarang memberi saran apa pun kepada satuan kerjanya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tim terlalu memahami prosedurnya sehingga auditnya berjalan lebih cepat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "audit persediaan harus menunggu tepat satu tahun setelah prosedurnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tim akan menilai pekerjaannya sendiri sehingga objektivitasnya terganggu",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "prosedur persediaan hanya boleh dibuat oleh pemeriksa dari luar negeri",
+        "score": 0
+      }
+    ],
+    "explanation": "Ini ancaman menilai karya sendiri (self-review). APIP boleh memberi konsultansi, tetapi auditnya dilakukan orang lain atau setelah jeda yang memadai.",
+    "quickTip": "Yang membuat tidak menilai buatannya.",
+    "reference": "Standar Audit Intern Pemerintah Indonesia",
+    "skbTags": [
+      "Pengawasan Intern Pemerintah",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Selama tiga tahun, inspektorat selalu menemukan kesalahan yang sama setelah kegiatan selesai. Peran yang lebih memberi nilai tambah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghentikan audit karena kesalahannya sudah diketahui semua orang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menambah jumlah temuan yang sama supaya laporannya makin tebal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengambil alih seluruh pekerjaan satuan kerja yang sering keliru",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengumumkan nama satuan kerja itu tanpa memberi rekomendasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengawal perbaikan proses dan risikonya sebelum kesalahan terjadi",
+        "score": 5
+      }
+    ],
+    "explanation": "APIP yang efektif memberi peringatan dini, memperbaiki tata kelola, dan membantu manajemen risiko, bukan hanya mencari kesalahan.",
+    "quickTip": "Cegah, jangan hanya mencatat.",
+    "reference": "PP 60/2008 tentang SPIP",
+    "skbTags": [
+      "Pengawasan Intern Pemerintah",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Sikap auditor yang selalu mempertanyakan dan menilai bukti secara kritis disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "skeptisisme profesional",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "solidaritas tim",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "loyalitas organisasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "toleransi risiko",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "orientasi hasil",
+        "score": 0
+      }
+    ],
+    "explanation": "Auditor tidak menganggap pihak yang diperiksa pasti jujur ataupun pasti tidak jujur.",
+    "quickTip": "Kritis terhadap bukti: skeptis.",
+    "reference": "Standar Audit Intern Pemerintah Indonesia",
+    "skbTags": [
+      "Standar dan Etika Auditor",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Auditor memiliki saham di perusahaan yang akan diperiksanya. Ancaman terhadap independensinya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kesalahan prosedur",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keterbatasan waktu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tekanan pekerjaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kekurangan keahlian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kepentingan pribadi",
+        "score": 5
+      }
+    ],
+    "explanation": "Nilai saham dapat dipengaruhi hasil audit. Auditor harus mengungkapkannya dan tidak ikut dalam penugasan itu.",
+    "quickTip": "Ada untung pribadi: kepentingan pribadi.",
+    "reference": "Standar Audit Intern Pemerintah Indonesia",
+    "skbTags": [
+      "Standar dan Etika Auditor",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Independen dalam penampilan berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memiliki kantor yang terpisah jauh dari pihak yang diaudit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menandatangani laporan tanpa membaca kertas kerjanya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak terlihat memiliki hubungan yang meragukan sikapnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "tidak pernah berbicara dengan pegawai yang diperiksanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "selalu berpakaian formal ketika berada di lokasi audit",
+        "score": 0
+      }
+    ],
+    "explanation": "Auditor harus independen dalam pikiran dan tampak independen di mata pihak ketiga yang memahami keadaannya.",
+    "quickTip": "Bebas, dan terlihat bebas.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Standar dan Etika Auditor",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Anda menemukan kelebihan bayar di kantor yang dipimpin sahabat Anda. Ia meminta temuannya diturunkan. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyelesaikan auditnya diam-diam tanpa memberi tahu ketua tim",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengungkapkan hubungan itu, menjaga temuannya, dan minta diganti",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menaikkan nilainya supaya terlihat tegas kepada sahabat sendiri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menghapus temuannya karena sahabat itu berjanji memperbaikinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menurunkan nilainya sedikit supaya hubungan baiknya tetap terjaga",
+        "score": 0
+      }
+    ],
+    "explanation": "Hubungan dekat mengancam objektivitas. Pengungkapan dan pergantian menjaga kepercayaan, dan bukti yang ada tidak boleh diubah.",
+    "quickTip": "Ungkapkan, jaga bukti, mundur.",
+    "reference": "Standar Audit Intern Pemerintah Indonesia",
+    "skbTags": [
+      "Standar dan Etika Auditor",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Pihak yang diaudit menyediakan hotel mewah, tiket pesawat, dan uang saku. Ketua tim berkata semua auditor sebelumnya menerimanya. Sikap yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menerima, lalu menulis laporan yang lebih keras dari biasa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menerima hotelnya saja karena uang sakunya dapat ditolak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menerima karena sudah menjadi kebiasaan tim sebelumnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menunggu sampai audit selesai sebelum menerima fasilitasnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menolak dan memakai pembiayaan resmi dari kantor sendiri",
+        "score": 5
+      }
+    ],
+    "explanation": "Fasilitas itu gratifikasi yang mengancam independensi. Kebiasaan tidak menjadikannya sah, dan penerimaan yang tidak dapat ditolak dilaporkan.",
+    "quickTip": "Kebiasaan bukan pembenaran.",
+    "reference": "UU 20/2001, Pasal 12B",
+    "skbTags": [
+      "Standar dan Etika Auditor",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Penegakan integritas dan kepemimpinan yang kondusif termasuk unsur...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lingkungan pengendalian",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "informasi dan komunikasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penilaian risiko",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pemantauan pengendalian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kegiatan pengendalian",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkungan pengendalian menjadi fondasi unsur lainnya karena membentuk perilaku.",
+    "quickTip": "Integritas dan kepemimpinan: lingkungan.",
+    "reference": "PP 60/2008 tentang SPIP",
+    "skbTags": [
+      "Unsur SPIP",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Tujuan SPIP mencakup kegiatan yang efektif dan efisien, laporan keuangan yang andal, pengamanan aset negara, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kepuasan para penyedianya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kenaikan jumlah pegawai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ketaatan terhadap peraturan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "penambahan jumlah gedung",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kerahasiaan semua laporan",
+        "score": 0
+      }
+    ],
+    "explanation": "Keempat tujuan itu disebut dalam pengertian Sistem Pengendalian Intern.",
+    "quickTip": "Efektif, andal, aman, taat.",
+    "reference": "PP 60/2008 tentang SPIP",
+    "skbTags": [
+      "Unsur SPIP",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Kantor memiliki prosedur lengkap, tetapi pimpinan sering memerintahkan pembayaran tanpa dokumen. Pegawai menurut karena takut dipindahkan. Kelemahan paling mendasar berada pada unsur...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kegiatan pengendalian, karena prosedurnya belum pernah dibuat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penilaian risiko, karena jumlah dokumennya terlalu banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "lingkungan pengendalian, karena teladan pimpinannya lemah",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "informasi, karena pegawai tidak mengetahui ada dokumen",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemantauan, karena pembayarannya dilakukan terlalu lambat",
+        "score": 0
+      }
+    ],
+    "explanation": "Prosedurnya sudah ada, tetapi pimpinan mengabaikannya. Pengendalian apa pun tidak berjalan bila pimpinan dapat melanggarnya.",
+    "quickTip": "Prosedur kalah oleh teladan buruk.",
+    "reference": "PP 60/2008 tentang SPIP",
+    "skbTags": [
+      "Unsur SPIP",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Laporan pemantauan menemukan kata sandi kasir dipakai bersama sejak dua tahun lalu. Temuan itu selalu dicatat, tetapi tidak pernah diperbaiki. Yang gagal terutama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jumlah kasir yang bekerja dalam satu ruang pelayanan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kemampuan auditor membaca laporan pemantauannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "jadwal kerja kasir pada hari libur dan akhir pekan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "warna dan ukuran layar komputer yang dipakai kasir",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tindak lanjut atas hasil pemantauan pengendaliannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pemantauan hanya bermanfaat bila kelemahannya segera diperbaiki. Dua tahun tanpa tindakan menunjukkan pemantauan berhenti di catatan.",
+    "quickTip": "Ditemukan harus diikuti diperbaiki.",
+    "reference": "PP 60/2008 tentang SPIP",
+    "skbTags": [
+      "Unsur SPIP",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Tingkat risiko umumnya dihitung dari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jenis dan merek asetnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kemungkinan dan dampaknya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "biaya dan jumlah pegawainya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "waktu dan jarak lokasinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "usia dan luas gedungnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Risiko dengan kemungkinan tinggi dan dampak besar didahulukan penanganannya.",
+    "quickTip": "Seberapa mungkin, seberapa parah.",
+    "reference": "Kisi-kisi SKB Auditor: manajemen risiko",
+    "skbTags": [
+      "Manajemen Risiko",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Risiko yang masih tersisa setelah pengendalian diterapkan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "risiko deteksi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "risiko spekulatif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "risiko sampling",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "risiko inheren",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "risiko residual",
+        "score": 5
+      }
+    ],
+    "explanation": "Risiko inheren adalah risiko sebelum ada pengendalian. Risiko residual adalah sisanya.",
+    "quickTip": "Residu berarti sisa.",
+    "reference": "Kisi-kisi SKB Auditor: manajemen risiko",
+    "skbTags": [
+      "Manajemen Risiko",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Instansi mengasuransikan gedung terhadap kebakaran. Tanggapan risiko ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menaikkan risiko",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghindari risiko",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membagi risiko",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "mengabaikan risiko",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menerima risiko",
+        "score": 0
+      }
+    ],
+    "explanation": "Sebagian akibat keuangannya dialihkan kepada perusahaan asuransi. Risiko kebakarannya sendiri tetap perlu dikurangi.",
+    "quickTip": "Asuransi: berbagi beban.",
+    "reference": "Kisi-kisi SKB Auditor: manajemen risiko",
+    "skbTags": [
+      "Manajemen Risiko",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Risiko A: kemungkinan 5, dampak 2. Risiko B: kemungkinan 4, dampak 5. Risiko C: kemungkinan 3, dampak 4. Pengendalian menurunkan kemungkinan B menjadi 2. Urutan risiko yang tersisa dari terbesar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "B, lalu C, dan terakhir A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "C, lalu A dan B yang sama besar",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "C, lalu B, dan terakhir A",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "A dan C sama besar, lalu B",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "A, lalu C, dan terakhir B",
+        "score": 0
+      }
+    ],
+    "explanation": "A = 10, B = 2 × 5 = 10, dan C = 12. C paling besar, sedangkan A dan B sama. Risiko berdampak 5 tetap perlu diperhatikan.",
+    "quickTip": "Hitung ulang setelah pengendalian.",
+    "reference": "Kisi-kisi SKB Auditor: manajemen risiko",
+    "skbTags": [
+      "Manajemen Risiko",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Peta risiko suatu dinas tidak berubah selama empat tahun, padahal layanannya kini sepenuhnya daring. Saran auditor yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memperbarui risikonya, termasuk gangguan sistem dan kebocoran data",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menyalin peta risiko dinas lain supaya bentuknya menjadi seragam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus peta itu karena layanan daring tidak lagi memiliki risiko",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mempertahankannya karena peta risiko dibuat hanya sekali untuk selamanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menurunkan semua nilai risiko karena petugas loketnya sudah berkurang",
+        "score": 0
+      }
+    ],
+    "explanation": "Perubahan cara kerja memunculkan risiko baru. Penilaian risiko harus mengikuti perubahan tujuan, proses, dan lingkungan.",
+    "quickTip": "Proses berubah, risikonya ikut berubah.",
+    "reference": "Kisi-kisi SKB Auditor: manajemen risiko",
+    "skbTags": [
+      "Manajemen Risiko",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Memisahkan petugas yang memesan, menerima, dan membayar barang merupakan pengendalian berupa...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pencatatan ganda",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pemisahan fungsi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "reviu kinerja",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "otorisasi umum",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "rotasi pegawai",
+        "score": 0
+      }
+    ],
+    "explanation": "Tidak seorang pun menguasai seluruh tahap transaksi sehingga kecurangan lebih sulit dilakukan sendirian.",
+    "quickTip": "Tugas dibagi: pemisahan fungsi.",
+    "reference": "PP 60/2008 tentang SPIP",
+    "skbTags": [
+      "Kegiatan Pengendalian",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Contoh pengendalian preventif adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penelusuran setelah uang hilang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penghitungan fisik akhir tahun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "persetujuan sebelum pembayaran",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "rekonsiliasi bank akhir bulan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "laporan kerugian kepada polisi",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengendalian preventif mencegah kesalahan. Rekonsiliasi dan penghitungan fisik bersifat detektif.",
+    "quickTip": "Sebelum terjadi: preventif.",
+    "reference": "Kisi-kisi SKB Auditor: pengendalian intern",
+    "skbTags": [
+      "Kegiatan Pengendalian",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Saldo kas menurut buku berbeda dari saldo menurut bank. Kegiatan untuk menjelaskan perbedaannya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "amortisasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "rekonsiliasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "konsolidasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "likuidasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kapitalisasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Rekonsiliasi menelusuri setoran dalam perjalanan, biaya bank, dan kesalahan pencatatan.",
+    "quickTip": "Dua catatan dicocokkan: rekonsiliasi.",
+    "reference": "Kisi-kisi SKB Auditor: pengendalian intern",
+    "skbTags": [
+      "Kegiatan Pengendalian",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Kantor kecil hanya memiliki dua pegawai keuangan sehingga fungsi tidak dapat dipisahkan sepenuhnya. Pengendalian pengganti yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "reviu rutin oleh pimpinan atas transaksi dan rekening korannya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "penghapusan semua pencatatan supaya pekerjaannya lebih ringan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penundaan pemeriksaan sampai jumlah pegawainya menjadi sepuluh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penyimpanan seluruh uang di rumah pegawai yang paling senior",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemberian semua kata sandi kepada satu pegawai yang dipercaya",
+        "score": 0
+      }
+    ],
+    "explanation": "Bila pemisahan fungsi tidak mungkin, pengawasan langsung oleh pimpinan menjadi pengendalian kompensasi.",
+    "quickTip": "Tidak dapat dipisah, harus diawasi.",
+    "reference": "Kisi-kisi SKB Auditor: pengendalian intern",
+    "skbTags": [
+      "Kegiatan Pengendalian",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Kasir yang sama bertugas sembilan tahun, tidak pernah cuti, dan menolak digantikan. Laporannya selalu tepat waktu. Penilaian auditor yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Ada tanda risiko sehingga cuti wajib dan pemeriksaan perlu dilakukan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Ada alasan memberi kasir itu wewenang menyetujui transaksinya sendiri",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tidak ada risiko karena pengalaman panjang menjamin kejujurannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Ada bukti kasir itu mencuri sehingga harus dilaporkan ke polisi hari ini",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tidak ada risiko karena laporan kasir itu selalu selesai tepat waktu",
+        "score": 0
+      }
+    ],
+    "explanation": "Menolak cuti dapat menjadi tanda penyembunyian, tetapi bukan bukti. Cuti wajib dan rotasi memberi kesempatan pemeriksaan silang.",
+    "quickTip": "Tanda bahaya bukan bukti, tetapi harus diperiksa.",
+    "reference": "Kisi-kisi SKB Auditor: pengendalian intern",
+    "skbTags": [
+      "Kegiatan Pengendalian",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Pemeriksaan yang menghasilkan opini atas kewajaran laporan keuangan adalah pemeriksaan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tujuan tertentu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "investigatif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keuangan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "kepegawaian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kinerja",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemeriksaan kinerja menilai aspek ekonomi, efisiensi, dan efektivitas. Pemeriksaan keuangan menghasilkan opini.",
+    "quickTip": "Opini: pemeriksaan keuangan.",
+    "reference": "UU 15/2004 tentang Pemeriksaan Keuangan Negara",
+    "skbTags": [
+      "Jenis Pemeriksaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Audit yang menilai apakah program mencapai tujuannya dengan sumber daya yang hemat disebut audit...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keuangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "forensik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kinerja",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pajak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kepatuhan",
+        "score": 0
+      }
+    ],
+    "explanation": "Audit kinerja menilai 3E: ekonomi, efisiensi, dan efektivitas.",
+    "quickTip": "3E: kinerja.",
+    "reference": "UU 15/2004 tentang Pemeriksaan Keuangan Negara",
+    "skbTags": [
+      "Jenis Pemeriksaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Pemeriksaan investigatif dilakukan untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghitung kebutuhan pegawai pada setiap satuan kerja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memberi opini atas kewajaran laporan keuangan tahunan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menilai kepuasan masyarakat terhadap layanan instansi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengungkap indikasi kerugian negara atau unsur pidana",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menyusun rencana kerja dan anggaran tahun berikutnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemeriksaan investigatif termasuk pemeriksaan dengan tujuan tertentu.",
+    "quickTip": "Indikasi pidana: investigatif.",
+    "reference": "UU 15/2004 tentang Pemeriksaan Keuangan Negara",
+    "skbTags": [
+      "Jenis Pemeriksaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Pimpinan ingin tahu mengapa puskesmas baru sepi, padahal pembangunannya sesuai aturan dan anggarannya. Jenis audit yang paling menjawab pertanyaan itu adalah audit...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pajak, terutama pelaporan penyedianya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keuangan, terutama kewajaran saldonya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kinerja, terutama aspek efektivitasnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "investigatif, terutama pihak yang mencuri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kepatuhan, terutama syarat kontraknya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kepatuhan dan anggarannya sudah baik. Yang ditanyakan adalah apakah gedung itu mencapai tujuannya.",
+    "quickTip": "Sesuai aturan belum tentu efektif.",
+    "reference": "Kisi-kisi SKB Auditor: jenis audit",
+    "skbTags": [
+      "Jenis Pemeriksaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Saat audit keuangan, auditor menemukan tiga faktur dari perusahaan yang tidak pernah ada. Langkah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta bendahara menandatangani pengakuan tanpa pendamping",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengembalikan fakturnya supaya diganti dengan perusahaan lain",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengamankan buktinya dan mengusulkan perluasan atau investigasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Langsung menyebut pelakunya di media supaya mendapat dukungan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengabaikannya karena tujuan auditnya hanya memberikan opini",
+        "score": 0
+      }
+    ],
+    "explanation": "Indikasi kecurangan harus ditanggapi dengan bukti yang terjaga dan dilaporkan kepada pihak berwenang dalam organisasi audit untuk ditentukan tindak lanjutnya.",
+    "quickTip": "Amankan bukti, laporkan berjenjang.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Jenis Pemeriksaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam pengawasan berbasis risiko, satuan kerja yang diaudit lebih dahulu adalah yang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lokasinya paling dekat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memiliki risiko paling tinggi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "gedungnya paling baru",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pimpinannya paling ramah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "anggarannya paling kecil",
+        "score": 0
+      }
+    ],
+    "explanation": "Sumber daya audit terbatas sehingga dipusatkan pada area yang paling dapat mengganggu pencapaian tujuan.",
+    "quickTip": "Risiko tertinggi didahulukan.",
+    "reference": "Standar Audit Intern Pemerintah Indonesia",
+    "skbTags": [
+      "Perencanaan Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Survei pendahuluan dalam audit terutama bertujuan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta auditi menyusun sendiri temuannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghitung honor seluruh anggota tim auditnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menetapkan hukuman bagi pegawai yang bersalah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memahami auditi dan menentukan area yang penting",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menyelesaikan laporan audit sebelum bukti terkumpul",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemahaman atas proses dan risikonya membuat audit berikutnya terarah.",
+    "quickTip": "Kenali dahulu, baru dalami.",
+    "reference": "Kisi-kisi SKB Auditor: perencanaan audit",
+    "skbTags": [
+      "Perencanaan Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Tim memiliki 60 hari orang. Unit A berisiko tinggi memerlukan 40 hari, B berisiko sedang 25 hari, dan C berisiko rendah 20 hari. Rencana terbaik yang sesuai prinsip berbasis risiko adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "C dan B penuh, sisanya untuk memotret A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "B dan C penuh karena jumlah unitnya lebih banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "A ditunda karena memerlukan waktu paling lama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "A, B, dan C dibagi rata masing-masing 20 hari",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "A penuh, sisanya untuk area terpenting di B",
+        "score": 5
+      }
+    ],
+    "explanation": "A mendapat 40 hari. Sisa 20 hari dipakai untuk area berisiko di B dengan lingkup yang disesuaikan, bukan disebar tanpa prioritas.",
+    "quickTip": "Penuhi risiko terbesar dahulu.",
+    "reference": "Kisi-kisi SKB Auditor: perencanaan audit",
+    "skbTags": [
+      "Perencanaan Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Program audit tahun lalu disalin seluruhnya, padahal auditi mengganti sistem manual dengan aplikasi. Akibat yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "auditnya selesai lebih lambat karena programnya terlalu baru",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "prosedurnya tidak menyentuh risiko baru pada aplikasi itu",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "auditi tidak dapat lagi diperiksa selama aplikasinya dipakai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "semua transaksi pada aplikasi baru pasti mengandung kesalahan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "opini tahun lalu otomatis berlaku untuk tahun yang sekarang",
+        "score": 0
+      }
+    ],
+    "explanation": "Risiko akses, perubahan program, dan antarmuka tidak ada pada sistem manual. Program audit harus disesuaikan.",
+    "quickTip": "Salinan lama tidak melihat risiko baru.",
+    "reference": "Kisi-kisi SKB Auditor: perencanaan audit",
+    "skbTags": [
+      "Perencanaan Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Besarnya salah saji yang dapat memengaruhi keputusan pengguna laporan keuangan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "akuntabilitas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "likuiditas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "solvabilitas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "materialitas",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "rentabilitas",
+        "score": 0
+      }
+    ],
+    "explanation": "Materialitas mempertimbangkan jumlah dan sifat salah sajinya.",
+    "quickTip": "Dapat mengubah keputusan: material.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Materialitas dan Risiko Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Risiko auditor memberi opini yang tidak tepat atas laporan yang salah saji material disebut risiko...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "audit",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pengendalian",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bisnis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "inheren",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kredit",
+        "score": 0
+      }
+    ],
+    "explanation": "Risiko audit dibentuk oleh risiko inheren, risiko pengendalian, dan risiko deteksi.",
+    "quickTip": "Opininya keliru: risiko audit.",
+    "reference": "Kisi-kisi SKB Auditor: risiko audit",
+    "skbTags": [
+      "Materialitas dan Risiko Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Risiko pengendalian dinilai tinggi. Agar risiko audit tetap rendah, auditor harus...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menaikkan risiko deteksi dengan mengurangi pengujian",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menerima semua penjelasan lisan dari manajemennya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghilangkan risiko inheren dari usaha yang diperiksa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menurunkan risiko deteksi dengan memperluas pengujian",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "mengurangi bukti karena pengendaliannya sudah lemah",
+        "score": 0
+      }
+    ],
+    "explanation": "Risiko deteksi adalah satu-satunya yang dikendalikan auditor, lewat sifat, waktu, dan luas prosedurnya.",
+    "quickTip": "Pengendalian lemah, pengujian diperluas.",
+    "reference": "Kisi-kisi SKB Auditor: risiko audit",
+    "skbTags": [
+      "Materialitas dan Risiko Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Risiko audit yang diinginkan 5%, risiko inheren 80%, dan risiko pengendalian 50%. Risiko deteksi yang dapat diterima adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "12,5%",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "2%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "10%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "6,25%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "40%",
+        "score": 0
+      }
+    ],
+    "explanation": "Risiko deteksi = 0,05 : (0,8 × 0,5) = 0,125 = 12,5%.",
+    "quickTip": "Bagi risiko audit dengan dua risiko lainnya.",
+    "reference": "Kisi-kisi SKB Auditor: risiko audit",
+    "skbTags": [
+      "Materialitas dan Risiko Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Materialitas laporan Rp2 miliar. Auditor menemukan pejabat menerima pembayaran fiktif Rp60 juta. Sikap yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengabaikannya karena jumlahnya jauh di bawah materialitas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menggabungkannya dengan belanja lain supaya tidak terlihat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tetap melaporkannya karena sifatnya kecurangan oleh pejabat",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menaikkan materialitas supaya temuannya tidak perlu dibahas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengabaikannya setelah pejabat itu mengembalikan separuhnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Materialitas juga bersifat kualitatif. Kecurangan, pelanggaran hukum, dan keterlibatan pejabat penting walaupun nilainya kecil.",
+    "quickTip": "Lihat sifatnya, bukan hanya jumlahnya.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Materialitas dan Risiko Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Memilih sebagian transaksi untuk menyimpulkan keadaan seluruh transaksi disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "observasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "rekonsiliasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "konfirmasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "inspeksi fisik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sampling audit",
+        "score": 5
+      }
+    ],
+    "explanation": "Sampel harus mewakili populasi supaya simpulannya dapat diandalkan.",
+    "quickTip": "Sebagian mewakili seluruhnya.",
+    "reference": "Kisi-kisi SKB Auditor: sampling audit",
+    "skbTags": [
+      "Sampling Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Populasi 4.000 faktur dan sampel 80 faktur dipilih secara sistematik. Interval pengambilannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "50",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "40",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "80",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "20",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "320",
+        "score": 0
+      }
+    ],
+    "explanation": "4.000 : 80 = 50. Bila mulai dari faktur ke-17, berikutnya ke-67, ke-117, dan seterusnya.",
+    "quickTip": "Populasi dibagi sampel.",
+    "reference": "Kisi-kisi SKB Auditor: sampling audit",
+    "skbTags": [
+      "Sampling Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Auditor sengaja memeriksa semua transaksi di atas Rp1 miliar dan sebagian transaksi kecil secara acak. Cara ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sensus penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "stratifikasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "sampling kebetulan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sampling bola salju",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "konfirmasi negatif",
+        "score": 0
+      }
+    ],
+    "explanation": "Populasi dibagi menjadi lapisan menurut nilainya sehingga transaksi besar mendapat perhatian penuh.",
+    "quickTip": "Strata berarti lapisan.",
+    "reference": "Kisi-kisi SKB Auditor: sampling audit",
+    "skbTags": [
+      "Sampling Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Dari 120 dokumen sampel, 6 tidak memiliki persetujuan. Batas penyimpangan yang dapat diterima 3%. Simpulan awal yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Penyimpangan sampelnya 3%, jadi pengendaliannya dapat diandalkan penuh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Penyimpangan sampelnya 2%, jadi pengendaliannya lebih baik dari batasnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Penyimpangan sampelnya 6%, jadi seluruh dokumennya harus dimusnahkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penyimpangan sampelnya 5%, jadi tepat 5% dari seluruh dokumen pasti salah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Penyimpangan sampelnya 5%, jadi pengendaliannya belum dapat diandalkan",
+        "score": 5
+      }
+    ],
+    "explanation": "6 : 120 = 5%, melebihi 3%. Pengujian substantif perlu diperluas. Angka populasi dapat berbeda karena ada risiko sampling.",
+    "quickTip": "Bandingkan dengan batasnya, lalu ingat risiko sampling.",
+    "reference": "Kisi-kisi SKB Auditor: sampling audit",
+    "skbTags": [
+      "Sampling Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Auditor hanya mengambil sampel faktur dari map yang diserahkan bendahara. Kelemahan paling serius cara ini adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "auditor harus membuat faktur baru untuk melengkapi mapnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "map tidak boleh digunakan sebagai tempat menyimpan faktur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bendahara dapat menyisihkan faktur yang bermasalah lebih dahulu",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "faktur dalam map selalu memiliki ukuran kertas yang berbeda",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jumlah faktur dalam map terlalu banyak untuk dibaca auditor",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelengkapan populasi belum diuji. Daftar pembayaran dari sistem atau bank harus dicocokkan sebelum memilih sampel.",
+    "quickTip": "Pastikan populasinya lengkap.",
+    "reference": "Kisi-kisi SKB Auditor: sampling audit",
+    "skbTags": [
+      "Sampling Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Bukti audit harus memenuhi dua syarat utama, yaitu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "murah dan cepat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "panjang dan rinci",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "lisan dan tertulis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "cukup dan tepat",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "baru dan berwarna",
+        "score": 0
+      }
+    ],
+    "explanation": "Cukup menyangkut jumlah. Tepat menyangkut relevansi dan keandalannya.",
+    "quickTip": "Jumlah dan mutunya.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Bukti Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Bukti yang umumnya paling andal adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "salinan rekening koran yang diberikan bendahara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "konfirmasi bank yang diterima langsung oleh auditor",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "catatan yang dibuat pegawai setelah audit dimulai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penjelasan lisan dari kepala bagian keuangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ringkasan saldo yang diketik ulang oleh auditi",
+        "score": 0
+      }
+    ],
+    "explanation": "Bukti dari pihak luar yang independen dan diterima langsung lebih andal daripada bukti yang melewati auditi.",
+    "quickTip": "Dari luar dan langsung.",
+    "reference": "Kisi-kisi SKB Auditor: bukti audit",
+    "skbTags": [
+      "Bukti Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Untuk memastikan persediaan yang tercatat benar-benar ada, prosedur yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "analisis rasio",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "wawancara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penjumlahan ulang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pembacaan notula",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemeriksaan fisik",
+        "score": 5
+      }
+    ],
+    "explanation": "Keberadaan aset diuji dengan melihat dan menghitungnya langsung.",
+    "quickTip": "Ada atau tidak? Lihat barangnya.",
+    "reference": "Kisi-kisi SKB Auditor: bukti audit",
+    "skbTags": [
+      "Bukti Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Auditor ingin menguji apakah semua barang di gudang sudah dicatat. Arah pengujian yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dari kartu persediaan ke barang di gudang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dari anggaran belanja ke kartu persediaannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dari laporan tahunan ke kartu persediaannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dari barang di gudang ke kartu persediaannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "dari kartu persediaan ke laporan tahunannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelengkapan diuji dari fisik ke catatan. Keberadaan diuji dari catatan ke fisik.",
+    "quickTip": "Kelengkapan: mulai dari barangnya.",
+    "reference": "Kisi-kisi SKB Auditor: bukti audit",
+    "skbTags": [
+      "Bukti Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Kontraktor menunjukkan foto pekerjaan jalan. Data berkas foto menunjukkan tanggal delapan bulan sebelum kontrak, dan bukitnya berbeda dari lokasi. Simpulan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "fotonya cukup karena memperlihatkan jalan yang sudah selesai diaspal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kontraktornya pasti bersalah sehingga pemeriksaannya dapat dihentikan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pekerjaannya pasti sudah selesai lebih cepat dari jadwal kontraknya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tanggalnya tidak berarti karena semua kamera selalu salah mencatatnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "fotonya tidak mendukung klaim itu sehingga lokasinya perlu diperiksa",
+        "score": 5
+      }
+    ],
+    "explanation": "Bukti itu tidak relevan dan tidak andal. Pemeriksaan fisik dan pengukuran menentukan keadaan sebenarnya.",
+    "quickTip": "Uji keaslian bukti, lalu cari yang lebih kuat.",
+    "reference": "Kisi-kisi SKB Auditor: bukti audit",
+    "skbTags": [
+      "Bukti Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Meminta pernyataan tertulis langsung dari pihak ketiga untuk memastikan saldo disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "vouching",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "footing",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "observasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "konfirmasi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "inspeksi",
+        "score": 0
+      }
+    ],
+    "explanation": "Contohnya konfirmasi saldo kepada bank atau penyedia.",
+    "quickTip": "Bertanya ke pihak ketiga: konfirmasi.",
+    "reference": "Kisi-kisi SKB Auditor: prosedur audit",
+    "skbTags": [
+      "Prosedur Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Menelusuri catatan pembukuan ke dokumen sumbernya untuk menguji keabsahan transaksi disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tracing",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sampling",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "scanning",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "vouching",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "footing",
+        "score": 0
+      }
+    ],
+    "explanation": "Vouching dari catatan ke dokumen. Tracing dari dokumen ke catatan untuk menguji kelengkapan.",
+    "quickTip": "Vouching: buku ke bukti.",
+    "reference": "Kisi-kisi SKB Auditor: prosedur audit",
+    "skbTags": [
+      "Prosedur Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Biaya listrik kantor naik 90%, padahal tarif dan jumlah gedung tetap. Prosedur yang menemukan kejanggalan ini adalah prosedur...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "observasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penghitungan fisik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "analitis",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "inspeksi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "konfirmasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Prosedur analitis membandingkan data dengan harapan yang masuk akal, lalu mencari penjelasan atas perbedaannya.",
+    "quickTip": "Membandingkan pola: analitis.",
+    "reference": "Kisi-kisi SKB Auditor: prosedur audit",
+    "skbTags": [
+      "Prosedur Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Kas dihitung pada pukul 09.00 dengan pemberitahuan tiga hari sebelumnya dan saldonya cocok. Pukul 13.00, auditor menerima kabar bendahara meminjam uang pagi itu. Prosedur berikutnya yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta bendahara membuat catatan pinjaman dengan tanggal kemarin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghitung kas kembali tanpa pemberitahuan dan memeriksa mutasinya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menghapus hasil hitungan pertama supaya laporannya lebih sederhana",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memberi tahu bendahara jadwal penghitungan kas yang berikutnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menerima hasil pertama karena jumlah kasnya sudah terbukti cocok",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemberitahuan memungkinkan kekurangan ditutup sementara. Penghitungan mendadak dan pemeriksaan mutasi mengungkap keadaan sebenarnya.",
+    "quickTip": "Kas diperiksa mendadak.",
+    "reference": "Kisi-kisi SKB Auditor: prosedur audit",
+    "skbTags": [
+      "Prosedur Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Rumah sakit mencatat 300 pasien operasi per bulan dengan 2 ruang operasi. Setiap ruang dipakai 25 hari dan paling banyak menangani 4 operasi per hari. Kesimpulan analitisnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "catatannya melebihi kapasitas 200 operasi sehingga perlu diperiksa",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "catatannya wajar karena setiap pasien dapat memakai dua ruang operasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "catatannya tidak dapat dinilai karena nama pasiennya tidak disebutkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "catatannya sesuai karena kapasitasnya tepat 300 operasi per bulan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "catatannya terlalu rendah karena kapasitasnya 400 operasi per bulan",
+        "score": 0
+      }
+    ],
+    "explanation": "2 × 25 × 4 = 200 operasi. Kelebihan 100 operasi mungkin karena jam tambahan atau klaim fiktif, dan harus ditelusuri.",
+    "quickTip": "Bandingkan klaim dengan kapasitas.",
+    "reference": "Kisi-kisi SKB Auditor: prosedur audit",
+    "skbTags": [
+      "Prosedur Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Catatan auditor tentang prosedur, bukti, dan simpulannya selama audit disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "laporan auditi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "surat tugas audit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "buku besar umum",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "nota debit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kertas kerja audit",
+        "score": 5
+      }
+    ],
+    "explanation": "Kertas kerja menjadi penghubung antara bukti dan laporan serta dasar reviu berjenjang.",
+    "quickTip": "Rekaman pekerjaan auditor.",
+    "reference": "Standar Audit Intern Pemerintah Indonesia",
+    "skbTags": [
+      "Kertas Kerja Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Kertas kerja yang baik memungkinkan auditor lain yang berpengalaman untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memahami pekerjaan dan simpulannya tanpa penjelasan lisan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menebak nama pegawai yang tidak disukai oleh ketua tim",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menyelesaikan audit di tempat lain tanpa prosedur baru",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengubah temuan tanpa memeriksa kembali bukti asalnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghapus bukti yang tidak mendukung simpulan akhirnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Ukuran kecukupan dokumentasi adalah dapat dipahami auditor lain yang tidak ikut dalam penugasan.",
+    "quickTip": "Berdiri sendiri tanpa penjelasan.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Kertas Kerja Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Reviu berjenjang atas kertas kerja dilakukan untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memastikan mutu pekerjaan dan kecukupan bukti",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menambah jumlah halaman pada laporan akhir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengganti temuan sesuai permintaan auditi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mencari anggota tim yang akan dipindahkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memperlambat penerbitan laporan kepada auditi",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketua tim, pengendali teknis, dan pengendali mutu memeriksa apakah simpulan didukung bukti.",
+    "quickTip": "Berjenjang untuk menjaga mutu.",
+    "reference": "Standar Audit Intern Pemerintah Indonesia",
+    "skbTags": [
+      "Kertas Kerja Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Kertas kerja menyatakan \"sudah diperiksa, semua sesuai\", tanpa sampel, tanggal, atau dokumen yang diperiksa. Tindakan pereviu yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghapus kertas kerja itu dan menyimpan simpulannya di laporan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyetujuinya karena simpulannya sudah ditulis dengan sangat jelas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta auditi menulis bukti yang mungkin sudah pernah diperiksa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Melengkapinya sendiri dengan data perkiraan supaya cepat selesai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengembalikannya supaya prosedur, sampel, dan buktinya dilengkapi",
+        "score": 5
+      }
+    ],
+    "explanation": "Simpulan tanpa jejak tidak dapat diuji. Bila pekerjaannya tidak terdokumentasi, pekerjaan itu tidak dapat dibuktikan pernah dilakukan.",
+    "quickTip": "Tidak tercatat sama dengan tidak terbukti.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Kertas Kerja Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Setelah laporan terbit, auditor menemukan salah jumlah dalam kertas kerja yang mengubah nilai temuan dari Rp90 juta menjadi Rp19 juta. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membiarkannya karena laporan yang sudah terbit tidak dapat diubah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengganti kertas kerjanya diam-diam supaya sama dengan laporan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus berkas digitalnya supaya kesalahannya tidak diketahui",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Melaporkannya kepada atasan dan memproses koreksi laporannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Meminta auditi menyetor Rp90 juta karena sudah tertulis di laporan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesalahan yang memengaruhi simpulan harus diperbaiki secara resmi dan diberitahukan kepada pengguna laporan.",
+    "quickTip": "Koreksi resmi, bukan diam-diam.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Kertas Kerja Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Unsur temuan yang menerangkan keadaan yang seharusnya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kondisi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kriteria",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "rekomendasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sebab",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "akibat",
+        "score": 0
+      }
+    ],
+    "explanation": "Kondisi adalah keadaan yang ditemukan. Kriteria adalah ukuran pembandingnya.",
+    "quickTip": "Seharusnya: kriteria.",
+    "reference": "Kisi-kisi SKB Auditor: temuan audit",
+    "skbTags": [
+      "Penyusunan Temuan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "\"Sebanyak 45 laptop tidak ditemukan saat pemeriksaan fisik.\" Kalimat ini termasuk unsur...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "akibat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "rekomendasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kriteria",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sebab",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kondisi",
+        "score": 5
+      }
+    ],
+    "explanation": "Kalimat itu menyatakan fakta yang ditemukan di lapangan.",
+    "quickTip": "Yang ditemukan: kondisi.",
+    "reference": "Kisi-kisi SKB Auditor: temuan audit",
+    "skbTags": [
+      "Penyusunan Temuan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Rekomendasi audit yang paling baik adalah yang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta semua pihak lebih berhati-hati",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghilangkan penyebab masalahnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mengulang isi peraturan yang dilanggar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghukum pegawai yang paling muda",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memakai kalimat yang paling panjang",
+        "score": 0
+      }
+    ],
+    "explanation": "Rekomendasi diarahkan pada sebab supaya masalah tidak berulang, dan harus dapat dilaksanakan.",
+    "quickTip": "Obati sebabnya.",
+    "reference": "Kisi-kisi SKB Auditor: temuan audit",
+    "skbTags": [
+      "Penyusunan Temuan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Temuan: obat kedaluwarsa Rp400 juta. Penyebab yang ditulis: \"petugas lalai\". Data menunjukkan pusat mengirim obat tiga kali lebih banyak dari permintaan. Perbaikan temuan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambahkan nama petugas supaya penyebabnya menjadi lebih jelas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghapus nilai obatnya supaya petugas gudang tidak perlu disalahkan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengubah penyebabnya menjadi perencanaan yang mengabaikan kebutuhan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengubah kriterianya supaya obat kedaluwarsa dianggap masih layak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mempertahankan penyebabnya karena petugas gudang memang menyimpannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelalaian tidak menjelaskan kelebihan kiriman. Sebab yang benar menghasilkan rekomendasi yang benar, yaitu perbaikan perencanaan.",
+    "quickTip": "Ikuti data sampai ke sebab dasarnya.",
+    "reference": "Kisi-kisi SKB Auditor: temuan audit",
+    "skbTags": [
+      "Penyusunan Temuan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Auditi membantah temuan dan menyerahkan dokumen baru yang asli dan sah. Dokumen itu membuktikan separuh barang memang sudah diterima. Auditor sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyimpan dokumennya tanpa memberi tahu ketua tim dan auditinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menaikkan nilai temuannya karena auditi berani membantah auditor",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus seluruh temuan karena auditi sudah memberi tanggapan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menguji dokumennya, lalu memperbaiki nilai temuannya sesuai bukti",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menolak dokumennya karena diserahkan setelah temuan disampaikan",
+        "score": 0
+      }
+    ],
+    "explanation": "Tujuan pembahasan adalah temuan yang benar. Bukti baru yang sah harus dipertimbangkan, dan bagian yang tidak terbantah tetap dilaporkan.",
+    "quickTip": "Ikuti bukti, bukan gengsi.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Penyusunan Temuan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Laporan yang mudah dipahami, langsung pada pokoknya, dan tidak berbelit memenuhi syarat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "umum dan samar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "teknis dan panjang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rahasia dan terbatas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jelas dan ringkas",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "lama dan lengkap",
+        "score": 0
+      }
+    ],
+    "explanation": "Laporan audit juga harus tepat waktu, akurat, objektif, dan meyakinkan.",
+    "quickTip": "Mudah dan langsung.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Pelaporan Hasil Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Rancangan temuan dibahas dengan auditi sebelum laporan final diterbitkan supaya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "faktanya dapat diuji dan tanggapannya dimuat",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "auditi dapat menghapus temuan yang merugikan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "laporannya tidak perlu lagi memuat rekomendasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "auditor dapat menerima imbalan atas perubahannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jumlah temuannya sama dengan laporan tahun lalu",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembahasan menguji kebenaran fakta dan memperoleh komitmen perbaikan. Simpulan akhir tetap milik auditor.",
+    "quickTip": "Uji fakta, minta tanggapan.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Pelaporan Hasil Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat temuan yang paling objektif adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pengelola kontraknya sangat ceroboh dan sama sekali tidak peduli aturan.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Banyak sekali kontrak yang bermasalah dan keadaannya mengkhawatirkan.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Semua orang mengetahui bahwa kontrak di kantor ini selalu bermasalah.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Dari 80 kontrak yang diperiksa, 12 tidak memiliki jaminan pelaksanaan.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Kontrak di kantor ini kelihatannya kurang baik bila dibandingkan lainnya.",
+        "score": 0
+      }
+    ],
+    "explanation": "Kalimat itu menyebut lingkup, jumlah, dan kondisi tanpa penilaian pribadi.",
+    "quickTip": "Angka dan fakta, tanpa kata sifat.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Pelaporan Hasil Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Laporan audit 180 halaman diserahkan tujuh bulan setelah pemeriksaan. Anggaran program yang diaudit sudah disahkan untuk tahun berikutnya. Kelemahan utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "laporannya seharusnya dikirim sebelum pemeriksaannya dimulai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "laporannya harus lebih dari dua ratus halaman supaya lengkap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "laporannya terlalu rinci sehingga seluruh temuannya tidak sah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "laporannya tidak boleh dipakai karena programnya masih berjalan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "laporannya terlambat sehingga tidak lagi membantu keputusan",
+        "score": 5
+      }
+    ],
+    "explanation": "Nilai laporan bergantung pada ketepatan waktunya. Temuan penting dapat disampaikan lewat laporan sementara sebelum laporan lengkap selesai.",
+    "quickTip": "Benar tetapi terlambat, kurang berguna.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Pelaporan Hasil Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Auditor tidak diberi akses ke rekening yang memuat 40% belanja. Dalam laporan, pembatasan itu sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "diungkapkan beserta pengaruhnya terhadap simpulan audit",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "diganti dengan perkiraan auditor tanpa memberi keterangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dihapus karena auditor hanya melaporkan yang sudah diperiksa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ditulis sebagai bukti bahwa belanjanya pasti dikorupsi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "disembunyikan supaya hubungan dengan auditi tetap terjaga",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengguna laporan harus tahu bagian yang tidak dapat diperiksa. Pembatasan seluas itu dapat memengaruhi opini.",
+    "quickTip": "Ungkapkan yang tidak dapat diperiksa.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Pelaporan Hasil Audit",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Pejabat wajib memberi jawaban atau penjelasan kepada BPK tentang tindak lanjut rekomendasi paling lambat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30 hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "90 hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "14 hari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "60 hari",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "180 hari",
+        "score": 0
+      }
+    ],
+    "explanation": "Batas 60 hari dihitung sejak laporan hasil pemeriksaan diterima.",
+    "quickTip": "Tindak lanjut BPK: 60 hari.",
+    "reference": "UU 15/2004 tentang Pemeriksaan Keuangan Negara, Pasal 20",
+    "skbTags": [
+      "Tindak Lanjut",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Rekomendasi dinyatakan selesai ditindaklanjuti ketika...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tindakannya terbukti dilaksanakan sesuai rekomendasi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "auditor sudah tidak bertugas di wilayah auditi itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "auditi mengirim surat janji akan segera memperbaikinya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pimpinan yang bertanggung jawab sudah berganti orang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tahun anggaran pemeriksaannya sudah berakhir",
+        "score": 0
+      }
+    ],
+    "explanation": "Status ditentukan dari bukti pelaksanaan, bukan dari niat atau surat pengantar.",
+    "quickTip": "Bukti, bukan janji.",
+    "reference": "Kisi-kisi SKB Auditor: tindak lanjut audit",
+    "skbTags": [
+      "Tindak Lanjut",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Dari 240 rekomendasi, 18 belum ditindaklanjuti. Persentasenya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "7,5%",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "18%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "75%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "4,3%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "13,3%",
+        "score": 0
+      }
+    ],
+    "explanation": "18 : 240 × 100% = 7,5%.",
+    "quickTip": "Belum selesai dibagi seluruh rekomendasi.",
+    "reference": "Kisi-kisi SKB Auditor: tindak lanjut audit",
+    "skbTags": [
+      "Tindak Lanjut",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Rekomendasi: \"memperbaiki pengendalian persediaan\". Auditi mengirim foto rak yang baru dicat. Penilaian auditor yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sudah selesai karena rak yang baru dicat mengurangi kehilangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tidak dapat dinilai karena persediaan bukan urusan auditor",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sudah selesai karena auditi telah menunjukkan adanya perubahan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Belum sesuai karena pencatatan dan penghitungannya belum terbukti",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Belum sesuai karena foto raknya seharusnya memakai warna lain",
+        "score": 0
+      }
+    ],
+    "explanation": "Bukti harus menjawab kelemahannya. Rekomendasi yang terlalu umum juga perlu dirumuskan lebih jelas pada audit berikutnya.",
+    "quickTip": "Apakah buktinya menjawab sebabnya?",
+    "reference": "Kisi-kisi SKB Auditor: tindak lanjut audit",
+    "skbTags": [
+      "Tindak Lanjut",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Rekomendasi memakai mesin pengaman Rp900 juta tidak dilaksanakan. Auditi memasang cara lain Rp80 juta yang hasil ujinya menurunkan risiko sama besar. Auditor sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melaporkan auditi karena memakai biaya yang lebih rendah dari saran audit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta auditi membeli kedua pengaman supaya laporannya lebih lengkap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus rekomendasinya tanpa memeriksa hasil pengujian yang diberikan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menolaknya karena setiap rekomendasi harus dilaksanakan kata demi kata",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menilai apakah cara itu mengatasi sebabnya dan mendokumentasikannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Tujuan rekomendasi adalah menurunkan risiko. Cara lain yang terbukti setara dapat diterima dengan alasan yang terdokumentasi.",
+    "quickTip": "Lihat risikonya, bukan bentuk alatnya.",
+    "reference": "Kisi-kisi SKB Auditor: tindak lanjut audit",
+    "skbTags": [
+      "Tindak Lanjut",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Salah saji material yang tidak menyebar, misalnya hanya pada akun persediaan, umumnya menghasilkan opini...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tidak Memberikan Pendapat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Wajar Dengan Pengecualian",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Tidak Wajar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Wajar Tanpa Bersyarat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Wajar Tanpa Pengecualian",
+        "score": 0
+      }
+    ],
+    "explanation": "Bila salah sajinya material dan menyebar, opininya Tidak Wajar.",
+    "quickTip": "Material, tetapi terbatas: WDP.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Laporan Keuangan dan Opini",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Gedung baru Rp12 miliar dicatat sebagai belanja pemeliharaan. Dampaknya terhadap laporan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "aset tetap terlalu tinggi dan beban terlalu rendah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "aset tetap terlalu rendah dan beban terlalu tinggi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "aset tetap dan beban sama-sama terlalu tinggi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tidak ada dampak karena jumlah uang keluarnya sama",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "utang terlalu tinggi dan kas menjadi terlalu rendah",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengeluaran yang menambah aset harus dikapitalisasi. Mencatatnya sebagai beban mengecilkan aset dan membesarkan beban tahun berjalan.",
+    "quickTip": "Seharusnya aset, ditulis beban.",
+    "reference": "PP 71/2010 tentang Standar Akuntansi Pemerintahan",
+    "skbTags": [
+      "Laporan Keuangan dan Opini",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-075",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Instansi memperoleh WTP lima kali, tetapi layanannya makin buruk dan targetnya tidak tercapai. Penjelasan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "WTP menilai kewajaran laporan, sedangkan kinerja memerlukan audit lain",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "WTP harus dicabut setiap kali instansi gagal mencapai target layanannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "WTP pasti keliru karena layanan yang buruk membuat laporannya tidak wajar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "WTP hanya diberikan kepada instansi yang layanannya sudah dinilai buruk",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "WTP membuktikan layanan sebenarnya baik sehingga keluhannya diabaikan",
+        "score": 0
+      }
+    ],
+    "explanation": "Laporan keuangan yang wajar tidak menjamin program efektif. Audit kinerja menjawab pertanyaan tentang hasil layanan.",
+    "quickTip": "Wajar tidak sama dengan efektif.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Laporan Keuangan dan Opini",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-076",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Memperoleh barang dengan mutu yang sesuai pada biaya terendah merupakan aspek...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ekuitas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "efisiensi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ekonomi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "ekologi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "efektivitas",
+        "score": 0
+      }
+    ],
+    "explanation": "Ekonomi menyangkut biaya masukan. Efisiensi menyangkut perbandingan masukan dan keluaran. Efektivitas menyangkut tujuan.",
+    "quickTip": "Hemat masukan: ekonomi.",
+    "reference": "Kisi-kisi SKB Auditor: audit kinerja",
+    "skbTags": [
+      "Audit Kinerja",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-077",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Biaya Rp900 juta menghasilkan 1.200 sertifikat. Tahun lalu biayanya Rp600.000 per sertifikat. Dilihat dari biaya satuan, tahun ini...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lebih efisien karena total biayanya lebih besar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sama efisien karena jumlah sertifikatnya tetap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "lebih efisien karena Rp500.000 per sertifikat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kurang efisien karena Rp1.200.000 per sertifikat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kurang efisien karena Rp750.000 per sertifikat",
+        "score": 5
+      }
+    ],
+    "explanation": "900.000.000 : 1.200 = Rp750.000, lebih tinggi daripada Rp600.000. Mutu dan inflasi tetap perlu diperiksa.",
+    "quickTip": "Biaya dibagi keluaran.",
+    "reference": "Kisi-kisi SKB Auditor: audit kinerja",
+    "skbTags": [
+      "Audit Kinerja",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-078",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Kriteria audit kinerja sebaiknya disepakati dengan auditi pada awal audit supaya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hasil auditnya pasti menguntungkan kedua pihak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "auditi dapat memilih temuan yang akan dimuat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "laporannya dapat diterbitkan tanpa rekomendasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ukuran penilaiannya jelas dan dapat diterima",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "auditor tidak perlu mengumpulkan bukti lapangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Audit kinerja sering tidak memiliki satu kriteria baku. Kesepakatan awal mengurangi perdebatan tentang ukuran pada akhir audit.",
+    "quickTip": "Sepakati ukurannya sejak awal.",
+    "reference": "SPKN (Peraturan BPK 1/2017)",
+    "skbTags": [
+      "Audit Kinerja",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-079",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Program membagikan 10.000 kompor hemat energi dengan harga termurah dan tepat waktu. Enam bulan kemudian, 7.000 kompor tidak dipakai karena bahan bakarnya tidak dijual di desa. Penilaiannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "efektif karena semua kompor sudah dibagikan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tidak ekonomis karena harganya paling murah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "efektif dan ekonomis, tetapi tidak tepat waktu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ekonomis dan tepat waktu, tetapi tidak efektif",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "efisien dan efektif karena jumlahnya tercapai",
+        "score": 0
+      }
+    ],
+    "explanation": "Tujuannya adalah pemakaian energi yang lebih hemat. Dengan 70% kompor tidak dipakai, tujuannya tidak tercapai.",
+    "quickTip": "Dibagikan belum berarti dimanfaatkan.",
+    "reference": "Kisi-kisi SKB Auditor: audit kinerja",
+    "skbTags": [
+      "Audit Kinerja",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-080",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Waktu tunggu rumah sakit A 40 menit dan B 90 menit. Pasien darurat di B 60%, sedangkan di A 10%. Sebelum menyebut B berkinerja buruk, auditor harus...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghapus data pasien darurat dari seluruh rumah sakit lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "membandingkan waktu tunggu pada jenis pasien yang setara",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "meminta B menolak pasien darurat supaya waktunya menurun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menyimpulkan A terbaik karena angkanya jauh lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghitung rata-rata waktu kedua rumah sakit, yaitu 65 menit",
+        "score": 0
+      }
+    ],
+    "explanation": "Komposisi pasien berbeda. Perbandingan yang adil dilakukan menurut kelompok kegawatan yang sama.",
+    "quickTip": "Bandingkan yang setara.",
+    "reference": "Kisi-kisi SKB Auditor: audit kinerja",
+    "skbTags": [
+      "Audit Kinerja",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-081",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Tiga unsur segitiga kecurangan (fraud triangle) adalah tekanan, kesempatan, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penghasilan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengawasan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pembenaran",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "penghargaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengetahuan",
+        "score": 0
+      }
+    ],
+    "explanation": "Rasionalisasi atau pembenaran membuat pelaku merasa tindakannya wajar. Pengendalian yang baik terutama mengurangi kesempatan.",
+    "quickTip": "Tekanan, kesempatan, pembenaran.",
+    "reference": "Kisi-kisi SKB Auditor: kecurangan",
+    "skbTags": [
+      "Kecurangan dan Antikorupsi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-082",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Banyak pembayaran bernilai Rp199 juta, tepat di bawah batas Rp200 juta yang memerlukan persetujuan tambahan. Pola ini menunjukkan kemungkinan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penghematan anggaran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penurunan harga pasar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pemecahan transaksi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "penyusutan aset tetap",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kesalahan pembulatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Transaksi dapat dipecah untuk menghindari pengendalian. Tanggal, penyedia, dan jenis barangnya perlu dihubungkan.",
+    "quickTip": "Berkumpul di bawah batas: curigai pemecahan.",
+    "reference": "Kisi-kisi SKB Auditor: kecurangan",
+    "skbTags": [
+      "Kecurangan dan Antikorupsi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-083",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Saluran pelaporan pelanggaran (whistleblowing) paling dipercaya bila...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "laporannya hanya diterima bila sudah dilengkapi putusan hakim",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "laporannya diterima langsung oleh pejabat yang dilaporkan itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pelapornya diwajibkan membayar biaya pemeriksaan laporannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "nama pelapornya diumumkan supaya laporannya terlihat serius",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "identitas pelapornya dilindungi dan laporannya ditindaklanjuti",
+        "score": 5
+      }
+    ],
+    "explanation": "Tanpa perlindungan dan tindak lanjut, orang memilih diam.",
+    "quickTip": "Aman bagi pelapor, nyata tindak lanjutnya.",
+    "reference": "Kisi-kisi SKB Auditor: kecurangan",
+    "skbTags": [
+      "Kecurangan dan Antikorupsi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-084",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Menurut hukum Benford, angka 1 menjadi digit pertama pada sekitar 30% data alami. Pada pembayaran sebuah kantor, digit pertama 9 muncul 34%. Penggunaan hasil ini yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sebagai dasar menghapus semua transaksi berawalan angka 9",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sebagai tanda bahwa seluruh pembayaran sudah dicatat benar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sebagai alasan mengubah angka supaya sesuai dengan polanya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sebagai petunjuk untuk memilih transaksi yang akan diperiksa",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "sebagai bukti cukup untuk menuntut bendahara di pengadilan",
+        "score": 0
+      }
+    ],
+    "explanation": "Penyimpangan pola hanya petunjuk. Mungkin ada harga tetap yang berawalan 9, sehingga dokumennya harus diperiksa.",
+    "quickTip": "Analisis data memilih, bukan memvonis.",
+    "reference": "Kisi-kisi SKB Auditor: analisis data audit",
+    "skbTags": [
+      "Kecurangan dan Antikorupsi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-085",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Penyedia yang selalu menang memiliki alamat sama dengan rumah kakak pejabat pengadaan. Harganya 30% di atas pasar. Langkah auditor yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mendalami kepemilikan, proses pemilihan, dan kewajaran harganya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Meminta penyedia itu mengganti alamatnya sebelum audit berakhir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghitung ulang harga pasar supaya selisihnya menjadi lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengabaikannya karena keluarga pejabat juga berhak berusaha",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyimpulkan terjadi korupsi dan langsung menghubungi wartawan",
+        "score": 0
+      }
+    ],
+    "explanation": "Ada tanda benturan kepentingan dan kemahalan harga. Akta perusahaan, dokumen pemilihan, dan survei harga akan menguatkan atau membantah dugaan itu.",
+    "quickTip": "Hubungkan orang, proses, dan harga.",
+    "reference": "Kisi-kisi SKB Auditor: kecurangan",
+    "skbTags": [
+      "Kecurangan dan Antikorupsi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-086",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Dokumen yang memuat perkiraan harga barang atau jasa yang ditetapkan PPK sebelum pemilihan penyedia disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "HPS",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "SPM",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "SPK",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "DIPA",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "BAST",
+        "score": 0
+      }
+    ],
+    "explanation": "Harga Perkiraan Sendiri (HPS) dipakai menilai kewajaran penawaran.",
+    "quickTip": "Perkiraan harga: HPS.",
+    "reference": "Perpres 16/2018 jo. Perpres 12/2021 jo. Perpres 46/2025",
+    "skbTags": [
+      "Audit Pengadaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-087",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Volume beton menurut kontrak 1.200 m³, sedangkan hasil ukur 1.050 m³. Harga satuannya Rp2 juta per m³ dan sudah dibayar penuh. Kelebihan bayarnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp210 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp150 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp600 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp240 juta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp300 juta",
+        "score": 5
+      }
+    ],
+    "explanation": "Kekurangan 150 m³ × Rp2 juta = Rp300 juta.",
+    "quickTip": "Selisih volume kali harga satuan.",
+    "reference": "Kisi-kisi SKB Auditor: audit pengadaan",
+    "skbTags": [
+      "Audit Pengadaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-088",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Dua peserta tender memiliki dokumen dengan kesalahan ketik yang sama dan nomor telepon yang sama. Hal itu mengindikasikan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "persaingan harga yang sehat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penghematan biaya cetak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "persekongkolan antar peserta",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "kesesuaian dengan spesifikasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kemampuan teknis yang setara",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesamaan yang tidak wajar menunjukkan dokumennya mungkin disusun pihak yang sama.",
+    "quickTip": "Salah yang sama, penyusun yang sama?",
+    "reference": "Kisi-kisi SKB Auditor: audit pengadaan",
+    "skbTags": [
+      "Audit Pengadaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-089",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Berita acara serah terima ditandatangani 20 Desember. Catatan pos jaga menunjukkan barang baru datang 14 Januari. Pembayaran dilakukan 22 Desember. Masalah utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pembayaran dilakukan atas barang yang belum diterima",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pos jaga tidak boleh mencatat barang yang masuk kantor",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "berita acaranya terlambat dibuat setelah barangnya tiba",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "barangnya datang lebih cepat dari tanggal pembayarannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pembayaran harus menunggu tepat tiga puluh hari kerja",
+        "score": 0
+      }
+    ],
+    "explanation": "Berita acara tidak sesuai kenyataan. Risikonya barang tidak datang, dan denda keterlambatan mungkin tidak dikenakan.",
+    "quickTip": "Urutkan tanggalnya.",
+    "reference": "Kisi-kisi SKB Auditor: audit pengadaan",
+    "skbTags": [
+      "Audit Pengadaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-090",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Spesifikasi tender menyebut ukuran 41,7 cm dan warna khusus yang hanya dimiliki satu merek. Barang dari merek lain sama fungsinya. Risiko utama spesifikasi itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penyedianya akan menurunkan harga sampai mengalami kerugian",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jumlah penawarannya terlalu banyak sehingga sulit dinilai panitia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "barangnya terlalu mudah diperoleh dari banyak penyedia sekaligus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "barangnya tidak dapat dipakai karena ukurannya memiliki koma",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "persaingan tertutup sehingga harganya dapat menjadi lebih mahal",
+        "score": 5
+      }
+    ],
+    "explanation": "Spesifikasi yang mengarah pada satu merek tanpa alasan teknis membatasi persaingan. Spesifikasi sebaiknya berdasarkan fungsi dan kinerja.",
+    "quickTip": "Spesifikasi terlalu khusus: siapa yang diuntungkan?",
+    "reference": "Kisi-kisi SKB Auditor: audit pengadaan",
+    "skbTags": [
+      "Audit Pengadaan",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-091",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Surat yang berisi kesanggupan seseorang mengganti kerugian negara disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SP2D",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "SPPT",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "SKTJM",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "SKCK",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "SPPD",
+        "score": 0
+      }
+    ],
+    "explanation": "Surat Keterangan Tanggung Jawab Mutlak (SKTJM) dibuat oleh pihak yang bertanggung jawab atas kerugian.",
+    "quickTip": "Tanggung jawab mutlak: SKTJM.",
+    "reference": "UU 1/2004 tentang Perbendaharaan Negara",
+    "skbTags": [
+      "Kerugian Negara",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-092",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Menurut UU Perbendaharaan Negara, kerugian negara adalah kekurangan uang, surat berharga, dan barang yang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tercatat lebih tinggi daripada anggaran tahun sebelumnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "nyata dan pasti jumlahnya akibat perbuatan melawan hukum",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "disebabkan oleh penurunan harga barang di pasar dunia",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "terjadi karena bencana alam yang tidak dapat dihindari",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "diperkirakan mungkin terjadi pada tahun anggaran berikutnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kerugiannya harus nyata dan pasti jumlahnya, serta timbul dari perbuatan melawan hukum, baik sengaja maupun lalai.",
+    "quickTip": "Nyata, pasti, melawan hukum.",
+    "reference": "UU 1/2004 tentang Perbendaharaan Negara",
+    "skbTags": [
+      "Kerugian Negara",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-093",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Barang senilai Rp500 juta dibayar lunas, tetapi hanya Rp380 juta yang diterima. Penyedia kemudian mengembalikan Rp45 juta. Sisa yang harus dipulihkan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp120 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp165 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp45 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp75 juta",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Rp335 juta",
+        "score": 0
+      }
+    ],
+    "explanation": "Kekurangan 500 − 380 = Rp120 juta. Dikurangi pengembalian Rp45 juta menjadi Rp75 juta.",
+    "quickTip": "Hitung kekurangannya, lalu kurangi pengembalian.",
+    "reference": "Kisi-kisi SKB Auditor: kerugian negara",
+    "skbTags": [
+      "Kerugian Negara",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-094",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Pejabat yang terbukti korupsi mengembalikan seluruh uangnya sebelum disidangkan. Ia meminta perkaranya dihentikan. Pernyataan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pengembalian menghapus pidana karena negara tidak lagi merugi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Pengembalian tidak menghapus pidana, tetapi dapat meringankan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Pengembalian membuktikan bahwa korupsinya tidak pernah terjadi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Pengembalian hanya berlaku bila uangnya dilipatgandakan dahulu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pengembalian menghapus pidana asalkan disaksikan oleh auditor",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 4 UU Tipikor menegaskan bahwa pengembalian kerugian negara tidak menghapus pidana pelakunya.",
+    "quickTip": "Uang kembali, pidananya tetap.",
+    "reference": "UU 31/1999 jo. UU 20/2001, Pasal 4",
+    "skbTags": [
+      "Kerugian Negara",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-095",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Motor dinas hilang ketika diparkir terkunci di halaman kantor yang dijaga. Pemakainya mengikuti semua prosedur. Penentuan ganti rugi yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "langsung membebankan seluruh harga motor kepada pemakainya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memeriksa dahulu ada tidaknya kelalaian sebelum menetapkannya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "membebankan harga motor baru kepada semua pegawai di kantor itu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghapus motor dari daftar aset tanpa membuat laporan kehilangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membebankan setengah harganya kepada satpam tanpa pemeriksaan",
+        "score": 0
+      }
+    ],
+    "explanation": "Tuntutan ganti kerugian memerlukan perbuatan melawan hukum atau kelalaian. Laporan polisi dan hasil pemeriksaan menjadi dasarnya.",
+    "quickTip": "Tidak ada ganti rugi tanpa kesalahan.",
+    "reference": "UU 1/2004 tentang Perbendaharaan Negara",
+    "skbTags": [
+      "Kerugian Negara",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-096",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "EASY",
+    "stem": "Catatan sistem yang menunjukkan siapa melakukan apa dan kapan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "antarmuka",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kata sandi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "jejak audit",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "basis data",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "salinan cadangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Jejak audit (audit trail) memungkinkan auditor menelusuri transaksi dan perubahan data.",
+    "quickTip": "Siapa, apa, kapan: jejak audit.",
+    "reference": "Kisi-kisi SKB Auditor: audit TI",
+    "skbTags": [
+      "Audit Teknologi Informasi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-097",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Prinsip pemberian akses yang paling aman adalah pengguna hanya memperoleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "akses yang sama dengan pimpinan unitnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "akses minimum yang diperlukan tugasnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "akses menurut lamanya bekerja di kantor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "akses penuh supaya tidak sering meminta izin",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "akses sementara tanpa batas berakhirnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Prinsip hak akses minimum (least privilege) membatasi kerusakan akibat kesalahan atau penyalahgunaan akun.",
+    "quickTip": "Secukupnya untuk bekerja.",
+    "reference": "Kisi-kisi SKB Auditor: audit TI",
+    "skbTags": [
+      "Audit Teknologi Informasi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-098",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "MEDIUM",
+    "stem": "Pengendalian aplikasi yang menolak tanggal lahir 31 Februari termasuk pengendalian...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "masukan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "cadangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keluaran",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jaringan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "fisik",
+        "score": 0
+      }
+    ],
+    "explanation": "Validasi masukan mencegah data yang salah masuk ke dalam sistem.",
+    "quickTip": "Ditolak saat dimasukkan: masukan.",
+    "reference": "Kisi-kisi SKB Auditor: audit TI",
+    "skbTags": [
+      "Audit Teknologi Informasi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-099",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Dari 640 akun aktif, 38 akun milik pegawai yang sudah pensiun. Tiga di antaranya masih menyetujui pembayaran bulan lalu. Prioritas auditor adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta pensiunan datang ke kantor untuk mengganti kata sandinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghitung persentase akun pensiunan tanpa memeriksa transaksinya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menunggu pembaruan sistem tahun depan untuk membersihkan akunnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menambah akun baru supaya persentase akun pensiunannya menurun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menelusuri transaksi ketiga akun itu dan menonaktifkan aksesnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Akun yang sudah menyetujui pembayaran adalah risiko yang mungkin telah terjadi. Penonaktifan mencegah kerugian lanjutan, lalu seluruh akun dibersihkan.",
+    "quickTip": "Dahulukan yang sudah dipakai.",
+    "reference": "Kisi-kisi SKB Auditor: audit TI",
+    "skbTags": [
+      "Audit Teknologi Informasi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-aud-100",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Auditor & Pengawasan (BPKP / BPK / Itjen)",
+    "difficulty": "HOTS",
+    "stem": "Auditor menggabungkan data bansos dengan data kematian. Ditemukan 1.150 penerima yang tercatat meninggal. Sebelum menyatakan salah sasaran, auditor perlu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghitung kerugian dari seluruh penerima bansos di provinsi itu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus 1.150 nama dari data bansos tanpa pemeriksaan lanjutan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menganggap data kematiannya keliru karena jumlahnya terlalu banyak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memeriksa tanggal wafat, waktu bayar, dan kemungkinan salah cocok",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "mengumumkan 1.150 nama itu supaya keluarganya segera mengaku",
+        "score": 0
+      }
+    ],
+    "explanation": "Penerima dapat meninggal setelah pembayaran, atau tercocokkan karena nama dan NIK yang keliru. Hasil pencocokan data adalah petunjuk yang harus diverifikasi.",
+    "quickTip": "Cocok di data belum tentu salah di lapangan.",
+    "reference": "Kisi-kisi SKB Auditor: analisis data audit",
+    "skbTags": [
+      "Audit Teknologi Informasi",
+      "Auditor",
+      "APIP",
+      "Pengawasan"
+    ],
+    "status": "PUBLISHED"
+  }
+]

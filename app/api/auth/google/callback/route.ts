@@ -74,11 +74,12 @@ export async function GET(req: Request) {
     }
     userId = existing[0].id;
     userRole = existing[0].role;
-    if (!existing[0].googleId || (!existing[0].avatarUrl && profile.picture)) {
+    // Foto Google hanya mengisi akun yang baru ditautkan. Setelah itu, foto kosong berarti sengaja dihapus.
+    if (!existing[0].googleId) {
       await db
         .update(schema.users)
         .set({
-          googleId: existing[0].googleId ?? profile.sub,
+          googleId: profile.sub,
           avatarUrl: existing[0].avatarUrl ?? profile.picture ?? null,
           updatedAt: new Date(),
         })

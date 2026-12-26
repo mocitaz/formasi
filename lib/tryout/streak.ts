@@ -1,4 +1,4 @@
-import type { AttemptRecord } from "./runtime";
+import type { AttemptSummary } from "./attempt-summary";
 
 export type ComputedStreak = {
   lastDate: string;
@@ -24,7 +24,7 @@ function prevDateKey(dateKey: string): string {
  * digabung dengan data localStorage lama (jika ada), sehingga streak tidak lagi macet di 0.
  */
 export function computeDailyStreak(
-  attempts: AttemptRecord[],
+  attempts: AttemptSummary[],
   local?: { lastDate?: string; streakDays?: number; todayAnswered?: number; dailyGoal?: number } | null,
 ): ComputedStreak {
   const today = toWibDateKey(new Date());
@@ -39,8 +39,7 @@ export function computeDailyStreak(
     if (!day) continue;
     activeDays.add(day);
     if (day === today) {
-      const answeredCount = Object.values(a.answers ?? {}).filter((v) => v && v.selected).length;
-      todayFromAttempts += answeredCount > 0 ? answeredCount : Object.keys(a.answers ?? {}).length;
+      todayFromAttempts += a.answeredCount || a.questionCount;
     }
   }
 

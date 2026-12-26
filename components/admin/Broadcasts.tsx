@@ -49,7 +49,7 @@ export function Broadcasts({ notify }: { notify: Notify }) {
     <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Notifikasi"
-        title={live ? `${num(live)} pemberitahuan sedang tampil` : "Belum ada pemberitahuan yang tampil"}
+        title={live ? `${num(live)} pemberitahuan sedang tampil` : "Belum ada yang tampil"}
         detail="Muncul di lonceng dashboard peserta. Bukan email."
         art="korpri-ngobrol"
         actions={<button type="button" className={heroPrimary} onClick={() => document.getElementById("judul-notifikasi")?.focus()}><PenLine aria-hidden className="size-4" /> Tulis pemberitahuan</button>}

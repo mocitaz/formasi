@@ -2,10 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { PageLoading, RowsLoading } from "./Loading";
+import { useRefreshStatus } from "./Refresh";
 import { Button, Empty, Panel } from "./ui";
 
-// Pertahankan kolom pencarian saat mengetik, abaikan respons dari filter sebelumnya.
-// `shape` "rows" untuk data yang mengisi satu panel saja, bukan seluruh halaman.
+/**
+ * Mengambil data satu halaman admin. Kerangka (`message`) hanya untuk pemuatan pertama. Setelah itu data lama
+ * tetap tampil sampai penggantinya datang, dan prosesnya terlihat di `RefreshBar`.
+ * `shape` "rows" untuk data yang mengisi satu panel saja, bukan seluruh halaman.
+ */
 export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "page") {
   const [revision, setRevision] = useState(0);
   const [state, setState] = useState<{ key: string; data?: T; error?: string }>({ key: "" });
@@ -13,6 +17,7 @@ export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "pa
   useEffect(() => {
     if (!url) return;
     const controller = new AbortController();
+    const query = new URLSearchParams(url.split("?")[1]);
     const timer = setTimeout(async () => {
       try {
         const response = await fetch(url, { cache: "no-store", signal: controller.signal });
@@ -22,13 +27,17 @@ export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "pa
       } catch (e) {
         if (!controller.signal.aborted) setState(prev => ({ ...prev, key, error: e instanceof Error ? e.message : "Gagal memuat data." }));
       }
-    }, new URLSearchParams(url.split("?")[1]).get("search") ? 300 : 0);
+    }, query.get("search") || query.get("q") ? 300 : 0);
     return () => { clearTimeout(timer); controller.abort(); };
   }, [url, key]);
   const reload = () => setRevision(v => v + 1);
   const pending = state.key !== key;
-  const whole = shape === "page" && !state.data;
-  const failed = (
+  const loaded = state.data !== undefined;
+  const refreshing = Boolean(url) && loaded && pending;
+  useRefreshStatus(refreshing, url && loaded && !pending && state.error ? reload : undefined);
+
+  const page = shape === "page";
+  const problem = (
     <div role="alert">
       <Empty title="Data belum bisa dimuat">
         {state.error}
@@ -36,8 +45,9 @@ export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "pa
       </Empty>
     </div>
   );
-  const message = pending ? (whole ? <PageLoading /> : <RowsLoading />) : state.error ? (whole ? <Panel>{failed}</Panel> : failed) : null;
+  const failed = !pending && state.error ? (page ? <Panel>{problem}</Panel> : problem) : null;
+  const message = loaded ? null : pending ? (page ? <PageLoading /> : <RowsLoading />) : failed;
   const update = (change: (data: T) => T) => setState(prev =>
     prev.key === key && prev.data ? { ...prev, data: change(prev.data) } : prev);
-  return { data: state.data, pending, message, reload, update };
+  return { data: state.data, pending, refreshing, failed, message, reload, update };
 }

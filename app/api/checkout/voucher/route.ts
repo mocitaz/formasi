@@ -28,7 +28,7 @@ export async function POST(req: Request) {
 
   const calc = calculateVoucherDiscount(voucher, parsed.data.amountIdr);
   if (!calc.ok) return NextResponse.json({ error: calc.error }, { status: 400 });
-  if (await hasUsedVoucher(user.email, voucher.id)) return NextResponse.json({ error: VOUCHER_USED }, { status: 400 });
+  if (await hasUsedVoucher(user.email, voucher.id, user.id)) return NextResponse.json({ error: VOUCHER_USED }, { status: 400 });
   if (
     voucher.code.toUpperCase() === WELCOME_VOUCHER_CODE &&
     (user.activeTier !== "FREE" || (await hasPaidOrder(user.email, user.id)))

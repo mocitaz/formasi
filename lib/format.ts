@@ -19,6 +19,14 @@ function jt(n: number): string {
   return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");
 }
 
+/** Rp12,3 jt · Rp850 rb · untuk tempat sempit */
+export function rupiahRingkas(n: number): string {
+  if (n >= 999_500_000) return `Rp${(n / 1_000_000_000).toFixed(1).replace(".", ",").replace(",0", "")} M`;
+  if (n >= 999_500) return `Rp${(n / 1_000_000).toFixed(1).replace(".", ",").replace(",0", "")} jt`;
+  if (n >= 1_000) return `Rp${Math.round(n / 1_000)} rb`;
+  return `Rp${nf.format(n)}`;
+}
+
 /** Rp18–19 jt */
 export function gajiRange(min: number | null, max: number | null): string | null {
   if (!min && !max) return null;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { isAllowedAvatar } from "@/lib/avatar";
 
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -55,7 +56,7 @@ export function UserAvatar({
   className?: string;
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const showCustom = Boolean(avatarUrl) && failedUrl !== avatarUrl;
+  const showCustom = Boolean(avatarUrl) && isAllowedAvatar(avatarUrl!) && failedUrl !== avatarUrl;
   const fallbackSrc = withAvatarVersion(getDefaultPresetAvatar(name));
 
   return (

@@ -1,0 +1,3314 @@
+[
+  {
+    "id": "q-skb-kes-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Penyakit yang terus-menerus ada di suatu wilayah dengan tingkat yang relatif tetap disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sporadis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "endemi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "pandemi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "eradikasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "epidemi",
+        "score": 0
+      }
+    ],
+    "explanation": "Epidemi adalah peningkatan melebihi keadaan biasa. Pandemi meluas ke banyak negara.",
+    "quickTip": "Selalu ada di satu tempat: endemi.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: epidemiologi",
+    "skbTags": [
+      "Epidemiologi Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Prevalensi penyakit kronis naik walaupun insidensinya tetap. Penjelasan yang mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "alat diagnosisnya tidak lagi dipakai di puskesmas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pasien hidup lebih lama karena pengobatan membaik",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "jumlah kasus baru setiap tahunnya makin bertambah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "lebih banyak pasien meninggal segera setelah sakit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pasien sembuh lebih cepat daripada tahun sebelumnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Prevalensi kira-kira sebanding dengan insidensi dikali lama sakit.",
+    "quickTip": "Lebih lama sakit, lebih banyak kasus terkumpul.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: ukuran penyakit",
+    "skbTags": [
+      "Epidemiologi Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Waktu antara masuknya kuman dan munculnya gejala pertama disebut masa...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "laten sosial",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "karantina",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pemulihan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "inkubasi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kekebalan",
+        "score": 0
+      }
+    ],
+    "explanation": "Masa inkubasi dipakai untuk memperkirakan waktu paparan dan lama karantina.",
+    "quickTip": "Masuk sampai bergejala: inkubasi.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: epidemiologi",
+    "skbTags": [
+      "Epidemiologi Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Kurva kasus naik tajam, lalu turun dalam satu masa inkubasi setelah pesta desa. Pola ini paling sesuai dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penyakit keturunan yang muncul dalam satu keluarga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penyakit kronis dengan masa laten puluhan tahun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penularan orang ke orang selama beberapa generasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sumber bersama yang memapar dalam waktu singkat",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "penyakit endemis yang jumlahnya tetap setiap minggu",
+        "score": 0
+      }
+    ],
+    "explanation": "Kurva epidemi point source memiliki satu puncak. Penularan antarmanusia membentuk beberapa puncak yang makin besar.",
+    "quickTip": "Satu puncak cepat: satu sumber.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kurva epidemi",
+    "skbTags": [
+      "Epidemiologi Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Risiko penyakit pada kelompok terpapar 20 per 1.000 dan pada kelompok tidak terpapar 5 per 1.000. Tambahan kasus yang berkaitan dengan paparan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "4 per 1.000",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20 per 1.000",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "15 per 1.000",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "25 per 1.000",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "100 per 1.000",
+        "score": 0
+      }
+    ],
+    "explanation": "Selisih risiko = 20 − 5 = 15 per 1.000. Angka 4 adalah risiko relatifnya.",
+    "quickTip": "Tambahan kasus: kurangkan.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: ukuran asosiasi",
+    "skbTags": [
+      "Epidemiologi Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Penelitian yang mengukur paparan dan penyakit pada satu waktu yang sama disebut studi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "eksperimen",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "meta-analisis",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kohort",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "potong lintang",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kasus berseri",
+        "score": 0
+      }
+    ],
+    "explanation": "Studi potong lintang menghasilkan prevalensi, tetapi sulit menentukan mana yang lebih dahulu terjadi.",
+    "quickTip": "Satu waktu: potong lintang.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: desain penelitian",
+    "skbTags": [
+      "Desain Penelitian Kesehatan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Studi menemukan peminum kopi lebih sering terkena kanker paru. Setelah dikelompokkan menurut kebiasaan merokok, hubungannya hilang. Merokok berperan sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "perantara kopi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kesalahan alat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "perancu",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "akibat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "variabel terikat",
+        "score": 0
+      }
+    ],
+    "explanation": "Merokok berkaitan dengan minum kopi dan menyebabkan kanker paru sehingga menimbulkan hubungan semu.",
+    "quickTip": "Hilang setelah dikelompokkan: perancu.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: perancu",
+    "skbTags": [
+      "Desain Penelitian Kesehatan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Peneliti ingin mewawancarai pasien HIV. Pasien khawatir statusnya diketahui tetangga. Syarat etik yang paling utama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pencantuman nama pasien supaya datanya mudah diperiksa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "persetujuan setelah penjelasan dan jaminan kerahasiaan data",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "izin kepala desa sebagai pengganti persetujuan dari pasien",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "wawancara di ruang tunggu supaya prosesnya terlihat terbuka",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pembayaran besar supaya pasien tidak menolak diwawancarai",
+        "score": 0
+      }
+    ],
+    "explanation": "Informed consent harus sukarela. Kerahasiaan melindungi peserta dari stigma dan kerugian.",
+    "quickTip": "Paham, sukarela, dirahasiakan.",
+    "reference": "Deklarasi Helsinki",
+    "skbTags": [
+      "Desain Penelitian Kesehatan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Pemisahan orang yang sudah sakit supaya tidak menularkan penyakitnya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "isolasi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "vaksinasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rujukan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "skrining",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "karantina",
+        "score": 0
+      }
+    ],
+    "explanation": "Karantina dilakukan pada orang sehat yang mungkin terpapar. Isolasi dilakukan pada orang sakit.",
+    "quickTip": "Sakit: isolasi. Terpapar: karantina.",
+    "reference": "UU 17/2023 tentang Kesehatan",
+    "skbTags": [
+      "Surveilans dan Wabah",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Petugas menghubungi rumah sakit setiap hari untuk menanyakan kasus baru. Surveilans ini termasuk surveilans...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berbasis klaim",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pasif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rutin bulanan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sentinel laboratorium",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "aktif",
+        "score": 5
+      }
+    ],
+    "explanation": "Pada surveilans pasif, petugas menunggu laporan masuk.",
+    "quickTip": "Mencari data: aktif.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: surveilans",
+    "skbTags": [
+      "Surveilans dan Wabah",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Angka reproduksi efektif (Rt) 0,8 menunjukkan bahwa...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penularannya meningkat cepat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "wabahnya baru akan mulai muncul",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "delapan puluh persen warga sudah kebal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penularannya cenderung menurun",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "setiap pasien menulari delapan orang",
+        "score": 0
+      }
+    ],
+    "explanation": "Bila Rt < 1, rata-rata satu kasus menulari kurang dari satu orang sehingga wabah mereda.",
+    "quickTip": "Di bawah satu: mereda.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: dinamika penularan",
+    "skbTags": [
+      "Surveilans dan Wabah",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Laporan diare turun 70% dalam sebulan. Pada bulan yang sama, 6 dari 10 puskesmas tidak mengirim laporan karena gangguan jaringan. Tafsir yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Program air bersih terbukti berhasil menurunkan diare sebesar tujuh puluh",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Penurunannya belum dapat dipercaya karena kelengkapan laporannya rendah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Kasusnya harus dikalikan tujuh supaya sama dengan jumlah pada bulan lalu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Puskesmas yang tidak melapor pasti tidak memiliki seorang pun pasien diare",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Surveilansnya dapat dihentikan karena penyakitnya sudah hampir menghilang",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelengkapan dan ketepatan waktu laporan harus diperiksa sebelum menafsirkan tren.",
+    "quickTip": "Periksa kelengkapan sebelum tren.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: mutu surveilans",
+    "skbTags": [
+      "Surveilans dan Wabah",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Tiga anak dari satu sekolah demam dan muncul ruam. Dua belum diimunisasi campak. Hasil laboratorium keluar lima hari lagi. Tindakan yang tepat hari ini adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "melaporkan suspek, melacak kontak, dan memeriksa status imunisasi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menunggu hasil laboratorium sebelum memberi tahu dinas kesehatan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meminta orang tua merahasiakannya supaya warga tidak menjadi panik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memberi antibiotik kepada semua siswa tanpa memeriksa keadaannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menutup semua sekolah di provinsi itu sampai akhir tahun ajaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Campak sangat menular. Respons cepat pada suspek mencegah penyebaran selama menunggu konfirmasi.",
+    "quickTip": "Bertindak pada suspek, jangan menunggu.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: respons kejadian luar biasa",
+    "skbTags": [
+      "Surveilans dan Wabah",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Jumlah kematian ibu dinyatakan per...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100 persalinan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "100.000 kelahiran hidup",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "1.000 kelahiran total",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "1.000 penduduk",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "10.000 perempuan",
+        "score": 0
+      }
+    ],
+    "explanation": "Angka kematian ibu per 100.000 kelahiran hidup. Angka kematian bayi per 1.000 kelahiran hidup.",
+    "quickTip": "Ibu: seratus ribu kelahiran hidup.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: statistik vital",
+    "skbTags": [
+      "Statistik Vital",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Dari 120 pasien penyakit X, 6 meninggal. Angka fatalitas kasusnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "20%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "0,5%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "6%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "5%",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "2%",
+        "score": 0
+      }
+    ],
+    "explanation": "6 : 120 × 100% = 5%. Penyebutnya adalah orang yang sakit, bukan seluruh penduduk.",
+    "quickTip": "Meninggal dibagi yang sakit.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: ukuran kematian",
+    "skbTags": [
+      "Statistik Vital",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Kabupaten kecil memiliki 400 kelahiran hidup dan satu kematian ibu tahun ini, tetapi nol tahun lalu. Bupati berkata angkanya memburuk dari 0 menjadi 250. Saran terbaik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengumumkan bahwa pelayanan ibu di kabupaten itu memburuk drastis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghapus kematian itu dari laporan karena jumlahnya hanya satu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menunggu sampai terjadi sepuluh kematian sebelum mulai bertindak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengganti penyebutnya dengan seluruh penduduk supaya angkanya kecil",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memakai rata-rata beberapa tahun dan mengaudit kasus kematiannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Angka dari jumlah kecil sangat bergejolak. Audit maternal tetap penting karena setiap kematian memberi pelajaran.",
+    "quickTip": "Jumlah kecil: lihat beberapa tahun.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: statistik vital",
+    "skbTags": [
+      "Statistik Vital",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Kekurangan yodium terutama menyebabkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "rakhitis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "gondok",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "rabun senja",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "beri-beri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sariawan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kekurangan vitamin A menyebabkan rabun senja, vitamin C sariawan, vitamin D rakhitis, dan vitamin B1 beri-beri.",
+    "quickTip": "Yodium: kelenjar tiroid.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: gizi masyarakat",
+    "skbTags": [
+      "Gizi Masyarakat",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Berat badan 64 kg dan tinggi 1,6 m. Indeks massa tubuhnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "40",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "22",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "28",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "25",
+        "score": 5
+      }
+    ],
+    "explanation": "64 : (1,6 × 1,6) = 64 : 2,56 = 25.",
+    "quickTip": "Berat dibagi tinggi kuadrat.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: gizi masyarakat",
+    "skbTags": [
+      "Gizi Masyarakat",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Indikator yang menunjukkan kekurangan gizi akut pada balita adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "umur ibu ketika melahirkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tinggi badan menurut umur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "lingkar kepala menurut umur",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "berat badan menurut tinggi badan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "berat lahir menurut jenis kelamin",
+        "score": 0
+      }
+    ],
+    "explanation": "BB/TB rendah menunjukkan wasting. TB/U rendah menunjukkan stunting.",
+    "quickTip": "Akut: berat terhadap tinggi.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: gizi masyarakat",
+    "skbTags": [
+      "Gizi Masyarakat",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Tablet tambah darah dibagikan kepada 900 remaja putri, tetapi hanya 30% meminumnya karena mual dan lupa. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membagikan tablet dua kali lebih banyak tanpa penjelasan apa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengganti sasarannya dengan remaja putra supaya cakupannya naik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "minum bersama di sekolah setelah makan dan penjelasan efeknya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "mencatat semua tablet yang dibagikan sebagai tablet yang diminum",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghentikan programnya karena remaja putri tidak menyukai obat",
+        "score": 0
+      }
+    ],
+    "explanation": "Hambatannya efek samping dan lupa. Minum setelah makan pada jadwal bersama menjawab keduanya.",
+    "quickTip": "Tujuannya diminum, bukan dibagikan.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: program gizi",
+    "skbTags": [
+      "Gizi Masyarakat",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Balita berat badannya tidak naik dua bulan berturut-turut, tetapi masih di atas garis merah KMS. Tindakan kader yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta ibunya mengganti ASI dengan air gula selama seminggu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "merujuknya ke puskesmas untuk mencari penyebabnya sejak dini",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menunggu sampai berat badannya turun melewati garis merah itu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menyatakan aman karena titiknya masih berada di atas garis merah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menulis angka lebih besar supaya ibunya tidak merasa khawatir",
+        "score": 0
+      }
+    ],
+    "explanation": "Gagal tumbuh terlihat dari arah grafik. Deteksi dini mencegah gizi kurang.",
+    "quickTip": "Baca arah garisnya, bukan hanya posisinya.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: pemantauan pertumbuhan",
+    "skbTags": [
+      "Gizi Masyarakat",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "ASI eksklusif diberikan tanpa makanan atau minuman lain sampai bayi berusia...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "4 bulan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "9 bulan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "3 bulan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "24 bulan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "6 bulan",
+        "score": 5
+      }
+    ],
+    "explanation": "Setelah 6 bulan diberikan makanan pendamping, dan ASI dilanjutkan sampai 2 tahun atau lebih.",
+    "quickTip": "Eksklusif: 6 bulan.",
+    "reference": "UU 17/2023 tentang Kesehatan",
+    "skbTags": [
+      "Kesehatan Ibu dan Anak",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Kontak pertama kulit bayi dengan kulit ibu dan menyusu segera setelah lahir disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "stimulasi tumbuh kembang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "inisiasi menyusu dini",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "imunisasi dasar lengkap",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "rawat gabung keluarga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "perawatan nifas lanjutan",
+        "score": 0
+      }
+    ],
+    "explanation": "Inisiasi menyusu dini membantu menjaga suhu bayi, ikatan dengan ibu, dan keberhasilan ASI.",
+    "quickTip": "Segera setelah lahir: IMD.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kesehatan ibu dan anak",
+    "skbTags": [
+      "Kesehatan Ibu dan Anak",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Tiga keterlambatan yang sering menyebabkan kematian ibu adalah terlambat mengambil keputusan, terlambat mencapai fasilitas, dan terlambat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mendaftar sekolah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengurus akta lahir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membeli perlengkapan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memilih nama anaknya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memperoleh layanan",
+        "score": 5
+      }
+    ],
+    "explanation": "Kerangka tiga keterlambatan dipakai untuk mengaudit kematian ibu dan menentukan perbaikannya.",
+    "quickTip": "Putuskan, capai, tangani.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kesehatan ibu dan anak",
+    "skbTags": [
+      "Kesehatan Ibu dan Anak",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Audit lima kematian ibu menunjukkan empat di antaranya meninggal di perjalanan karena menunggu mobil lebih dari dua jam. Intervensi yang paling menjawab temuan itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lomba bayi sehat yang diadakan setiap tahun di kecamatan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penambahan poster gizi di ruang tunggu semua puskesmas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pelatihan memasak makanan sehat bagi kelompok ibu hamil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengadaan komputer baru untuk ruang rekam medis pasien",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sistem transportasi rujukan desa yang siaga setiap waktu",
+        "score": 5
+      }
+    ],
+    "explanation": "Masalahnya keterlambatan mencapai fasilitas. Ambulans desa, peta ibu hamil, dan rumah tunggu kelahiran menjawabnya.",
+    "quickTip": "Atasi keterlambatan yang ditemukan.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kesehatan ibu dan anak",
+    "skbTags": [
+      "Kesehatan Ibu dan Anak",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Vaksin BCG diberikan untuk mencegah bentuk berat dari penyakit...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tuberkulosis",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "campak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hepatitis B",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "polio",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "difteri",
+        "score": 0
+      }
+    ],
+    "explanation": "BCG melindungi anak terutama dari meningitis tuberkulosis dan tuberkulosis milier.",
+    "quickTip": "BCG: TBC.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: imunisasi",
+    "skbTags": [
+      "Imunisasi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Sebagian besar vaksin rutin disimpan di lemari pendingin pada suhu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0 sampai −2°C",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "15–25°C",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "10–15°C",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "2–8°C",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "−25 sampai −15°C",
+        "score": 0
+      }
+    ],
+    "explanation": "Suhu di luar 2–8°C dapat merusak vaksin. Beberapa vaksin rusak bila membeku.",
+    "quickTip": "Rantai dingin: 2 sampai 8.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: rantai dingin",
+    "skbTags": [
+      "Imunisasi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Sasaran imunisasi 1.200 bayi dan 900 di antaranya menerima imunisasi lengkap. Cakupannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "133%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "90%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "70%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "80%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "75%",
+        "score": 5
+      }
+    ],
+    "explanation": "900 : 1.200 × 100% = 75%.",
+    "quickTip": "Yang lengkap dibagi sasaran.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: imunisasi",
+    "skbTags": [
+      "Imunisasi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Cakupan imunisasi kabupaten 95%, tetapi campak muncul di satu lembah. Data desa menunjukkan cakupan di lembah itu 41%. Pelajaran utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "vaksin campak tidak bekerja bagi penduduk yang tinggal di lembah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "imunisasi harus dihentikan sampai penyebab wabahnya ditemukan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "cakupan 95% menjamin tidak ada kasus di seluruh kabupatennya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "rata-rata dapat menutupi kantong yang cakupannya rendah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "data desa selalu salah bila berbeda dari rata-rata kabupatennya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kekebalan kelompok bersifat lokal. Pemetaan per desa menemukan kantong yang rentan.",
+    "quickTip": "Pecah rata-ratanya menurut wilayah.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: imunisasi",
+    "skbTags": [
+      "Imunisasi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Orang tua menolak imunisasi karena mendengar bahwa vaksin menyebabkan kemandulan. Pendekatan kader yang paling efektif adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membagikan selebaran teknis tanpa membicarakan isinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menyuntik anaknya tanpa memberi tahu orang tuanya dahulu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengancam akan menghentikan semua bantuan bagi keluarganya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mendengarkan kekhawatirannya, lalu memberi penjelasan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menyebut mereka bodoh supaya malu dan mau berubah pikiran",
+        "score": 0
+      }
+    ],
+    "explanation": "Komunikasi yang menghargai dan melibatkan tokoh tepercaya lebih efektif daripada ancaman.",
+    "quickTip": "Dengar dahulu, luruskan kemudian.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: komunikasi risiko",
+    "skbTags": [
+      "Imunisasi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Pertemuan internasional yang melahirkan piagam promosi kesehatan pada 1986 berlangsung di...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Helsinki",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Ottawa",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Alma-Ata",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Jakarta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jenewa",
+        "score": 0
+      }
+    ],
+    "explanation": "Piagam Ottawa memuat lima strategi, antara lain kebijakan berwawasan kesehatan dan penguatan gerakan masyarakat.",
+    "quickTip": "Promosi kesehatan 1986: Ottawa.",
+    "reference": "Piagam Ottawa (WHO, 1986)",
+    "skbTags": [
+      "Promosi Kesehatan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam model tahapan perubahan, orang yang berniat berhenti merokok bulan ini dan sudah membuat rencana berada pada tahap...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kontemplasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tindakan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "prakontemplasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pemeliharaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "persiapan",
+        "score": 5
+      }
+    ],
+    "explanation": "Kontemplasi berarti mulai mempertimbangkan. Persiapan berarti sudah merencanakan dalam waktu dekat.",
+    "quickTip": "Sudah punya rencana: persiapan.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: perubahan perilaku",
+    "skbTags": [
+      "Promosi Kesehatan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Mendekati bupati supaya menerbitkan aturan kawasan tanpa rokok merupakan strategi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bina suasana",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kunjungan rumah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "advokasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "rehabilitasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "konseling pribadi",
+        "score": 0
+      }
+    ],
+    "explanation": "Advokasi ditujukan kepada pengambil keputusan. Bina suasana membangun dukungan sosial.",
+    "quickTip": "Sasaran pembuat kebijakan: advokasi.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: promosi kesehatan",
+    "skbTags": [
+      "Promosi Kesehatan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Penyuluhan cuci tangan membuat 95% siswa menjawab benar. Pengamatan menunjukkan hanya 20% yang mencuci tangan karena tidak ada sabun dan keran jauh. Langkah berikutnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghapus pengamatan karena hasil tesnya sudah sangat baik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memasang poster lebih besar di kantor kepala sekolahnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengulang penyuluhan yang sama sampai semua siswa hafal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memberi hukuman kepada siswa yang tidak mencuci tangannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyediakan sarana cuci tangan yang dekat dan bersabun",
+        "score": 5
+      }
+    ],
+    "explanation": "Pengetahuan sudah tinggi. Hambatannya adalah sarana, yaitu faktor pemungkin perilaku.",
+    "quickTip": "Tahu belum tentu bisa.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: perubahan perilaku",
+    "skbTags": [
+      "Promosi Kesehatan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Pesan bahaya diabetes ditulis \"hiperglikemia memicu mikroangiopati\". Sasarannya pedagang pasar. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hiperglikemia kronis memicu mikroangiopati, retinopati, dan nefropati.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semua pedagang harus mempelajari patofisiologi diabetes secara mandiri.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gula darah tinggi dapat merusak mata dan ginjal. Cek gratis di pasar.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Waspadalah terhadap diabetes karena penyakit ini sangat berbahaya sekali.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Diabetes melitus adalah gangguan metabolisme yang bersifat multifaktorial.",
+        "score": 0
+      }
+    ],
+    "explanation": "Pesan memakai kata sehari-hari, menyebut akibat nyata, dan memberi tindakan yang mudah dilakukan.",
+    "quickTip": "Kata sederhana, akibat nyata, langkah jelas.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: literasi kesehatan",
+    "skbTags": [
+      "Promosi Kesehatan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Bakteri yang dipakai sebagai petunjuk pencemaran tinja dalam air adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Streptococcus mutans",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Clostridium tetani",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mycobacterium tuberculosis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Escherichia coli",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Lactobacillus casei",
+        "score": 0
+      }
+    ],
+    "explanation": "E. coli hidup di usus sehingga keberadaannya menunjukkan kontaminasi tinja.",
+    "quickTip": "Tinja: E. coli.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kesehatan lingkungan",
+    "skbTags": [
+      "Kesehatan Lingkungan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Jarak aman minimum yang umum dianjurkan antara sumur dan resapan tangki septik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "10 meter",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "5 meter",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "3 meter",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "50 meter",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1 meter",
+        "score": 0
+      }
+    ],
+    "explanation": "Jarak itu mengurangi risiko bakteri mencapai sumur. Kondisi tanah dan arah aliran air juga perlu diperhatikan.",
+    "quickTip": "Sumur dan resapan: 10 meter.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kesehatan lingkungan",
+    "skbTags": [
+      "Kesehatan Lingkungan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Wadah limbah jarum suntik bekas yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ember yang juga dipakai mencuci",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kardus terbuka di samping pasien",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kotak khusus yang tahan tusuk",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "keranjang rotan tanpa penutup",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kantong plastik hitam yang tipis",
+        "score": 0
+      }
+    ],
+    "explanation": "Kotak pengaman (safety box) mencegah luka tusuk dan penularan hepatitis B, hepatitis C, atau HIV.",
+    "quickTip": "Benda tajam: wadah tahan tusuk.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: limbah fasilitas kesehatan",
+    "skbTags": [
+      "Kesehatan Lingkungan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Ilmu yang menyesuaikan pekerjaan dan alat dengan kemampuan tubuh manusia disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "farmakologi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "toksikologi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "demografi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "virologi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ergonomi",
+        "score": 5
+      }
+    ],
+    "explanation": "Ergonomi mencegah keluhan otot dan kelelahan lewat rancangan kerja yang sesuai.",
+    "quickTip": "Pas untuk manusia: ergonomi.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kesehatan kerja",
+    "skbTags": [
+      "Kesehatan dan Keselamatan Kerja",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Pekerja tambang yang bertahun-tahun menghirup debu silika berisiko terkena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dermatitis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "siderosis",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "asbestosis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "silikosis",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "bisinosis",
+        "score": 0
+      }
+    ],
+    "explanation": "Asbestosis disebabkan asbes, bisinosis oleh debu kapas, dan siderosis oleh debu besi.",
+    "quickTip": "Silika: silikosis.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: penyakit akibat kerja",
+    "skbTags": [
+      "Kesehatan dan Keselamatan Kerja",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Delapan perawat mengalami nyeri punggung dalam sebulan. Semuanya sering memindahkan pasien sendirian. Rumah sakit memberi obat nyeri. Perbaikan yang lebih mendasar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyediakan alat angkat dan aturan pemindahan berdua",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "memilih perawat yang bertubuh besar untuk semua bangsal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meminta perawat menandatangani surat tidak akan menuntut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memindahkan pencatatan nyeri punggung ke laporan tahunan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menambah dosis obat supaya perawat dapat terus mengangkat",
+        "score": 0
+      }
+    ],
+    "explanation": "Obat hanya mengatasi gejala. Alat dan cara kerja mengurangi beban penyebabnya.",
+    "quickTip": "Kurangi bebannya, bukan rasa sakitnya.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kesehatan kerja",
+    "skbTags": [
+      "Kesehatan dan Keselamatan Kerja",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Peserta JKN yang iurannya dibayar pemerintah disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ASN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "BP",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PBI",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "PBPU",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PPU",
+        "score": 0
+      }
+    ],
+    "explanation": "Penerima Bantuan Iuran (PBI) adalah fakir miskin dan orang tidak mampu.",
+    "quickTip": "Dibantu iurannya: PBI.",
+    "reference": "UU 40/2004 tentang SJSN",
+    "skbTags": [
+      "Kebijakan dan Pembiayaan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Pembayaran tetap per peserta terdaftar kepada puskesmas tanpa melihat jumlah kunjungannya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kapitasi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "INA-CBG",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bayar per layanan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "gaji harian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "subsidi silang",
+        "score": 0
+      }
+    ],
+    "explanation": "Kapitasi mendorong pencegahan. INA-CBG dipakai untuk membayar rumah sakit menurut kelompok diagnosis.",
+    "quickTip": "Per kepala: kapitasi.",
+    "reference": "Perpres 82/2018 jo. perubahannya",
+    "skbTags": [
+      "Kebijakan dan Pembiayaan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Prinsip JKN bahwa peserta sehat membantu yang sakit dan yang mampu membantu yang kurang mampu disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "persaingan bebas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "gotong royong",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kepesertaan sukarela",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "laba maksimal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "portabilitas",
+        "score": 0
+      }
+    ],
+    "explanation": "Gotong royong, nirlaba, portabilitas, dan kepesertaan wajib termasuk prinsip SJSN.",
+    "quickTip": "Saling menanggung: gotong royong.",
+    "reference": "UU 40/2004 tentang SJSN",
+    "skbTags": [
+      "Kebijakan dan Pembiayaan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Keluarga berpenghasilan Rp3 juta membayar Rp1,8 juta untuk pengobatan bulan ini sehingga anaknya berhenti sekolah. Keadaan ini paling tepat disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "biaya kesempatan rumah sakit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengeluaran kesehatan preventif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pengeluaran kesehatan katastropik",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "keuntungan dari layanan swasta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "subsidi iuran jaminan kesehatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Biaya kesehatan yang menyita sebagian besar kemampuan membayar dapat memiskinkan keluarga. Jaminan kesehatan dirancang untuk mencegahnya.",
+    "quickTip": "Biaya sakit merusak ekonomi: katastropik.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: pembiayaan kesehatan",
+    "skbTags": [
+      "Kebijakan dan Pembiayaan",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Fasilitas kesehatan tingkat pertama yang bertanggung jawab atas kesehatan masyarakat di wilayah kerjanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "laboratorium rujukan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "apotek swasta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "puskesmas",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "klinik kecantikan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "rumah sakit khusus",
+        "score": 0
+      }
+    ],
+    "explanation": "Puskesmas menjalankan upaya kesehatan masyarakat dan perseorangan tingkat pertama.",
+    "quickTip": "Memiliki wilayah kerja: puskesmas.",
+    "reference": "UU 17/2023 tentang Kesehatan",
+    "skbTags": [
+      "Manajemen Puskesmas",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Metode USG untuk menentukan prioritas masalah menilai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "unit, sasaran, dan gudang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ukuran, satuan, dan golongan masalah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "upah, sarana, dan gedung",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "usia, status, dan gender pasien",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "urgensi, keseriusan, pertumbuhan",
+        "score": 5
+      }
+    ],
+    "explanation": "USG = urgency, seriousness, growth.",
+    "quickTip": "Mendesak, serius, berkembang.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: manajemen puskesmas",
+    "skbTags": [
+      "Manajemen Puskesmas",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Puskesmas menilai masalah A: urgensi 5, keseriusan 4, pertumbuhan 3; masalah B: 4, 5, 4; masalah C: 3, 3, 5. Prioritas pertamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "B, dengan jumlah skor 13",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "C, karena pertumbuhannya 5",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "C, dengan jumlah skor 11",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "A, karena urgensinya 5",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "A, dengan jumlah skor 13",
+        "score": 0
+      }
+    ],
+    "explanation": "A = 12, B = 13, C = 11.",
+    "quickTip": "Jumlahkan ketiganya.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: manajemen puskesmas",
+    "skbTags": [
+      "Manajemen Puskesmas",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Identitas pasien sebaiknya dipastikan dengan paling sedikit...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "warna selimut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dua penanda",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "nomor kamar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "satu penanda",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "nama dokternya",
+        "score": 0
+      }
+    ],
+    "explanation": "Misalnya nama lengkap dan tanggal lahir. Nomor kamar tidak boleh dipakai karena dapat berubah.",
+    "quickTip": "Dua penanda, bukan kamar.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: keselamatan pasien",
+    "skbTags": [
+      "Mutu dan Keselamatan Pasien",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Obat salah hampir diberikan, tetapi perawat menyadarinya sebelum diminum pasien. Kejadian ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kejadian nyaris cedera",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "kejadian sentinel",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kejadian tidak diharapkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "komplikasi penyakit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "malapraktik pidana",
+        "score": 0
+      }
+    ],
+    "explanation": "Kejadian nyaris cedera (KNC) belum mengenai pasien, tetapi tetap dilaporkan untuk pencegahan.",
+    "quickTip": "Belum sampai ke pasien: nyaris cedera.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: keselamatan pasien",
+    "skbTags": [
+      "Mutu dan Keselamatan Pasien",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Dua obat berkemasan serupa disimpan bersebelahan. Dalam tiga bulan, empat perawat berbeda salah mengambil. Direktur ingin menghukum keempatnya. Tindakan yang lebih efektif adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "melarang perawat melaporkan kesalahan yang tidak merugikan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memisahkan tempat dan memberi label pembeda pada kedua obat",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mengganti keempat perawat dengan pegawai yang baru lulus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "meminta pasien memeriksa sendiri obat yang akan diminumnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memberi hukuman lebih berat supaya perawat makin berhati-hati",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesalahan yang sama pada orang berbeda menunjukkan masalah sistem. Hukuman membuat kesalahan disembunyikan.",
+    "quickTip": "Orang berbeda, salah sama: perbaiki sistem.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: keselamatan pasien",
+    "skbTags": [
+      "Mutu dan Keselamatan Pasien",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Audit menunjukkan kepatuhan cuci tangan 90% ketika diawasi, tetapi 45% menurut kamera anonim. Tafsir terbaik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kepatuhan yang sebenarnya adalah jumlah keduanya, yaitu 135%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kameranya salah karena angkanya lebih kecil dari pengamatan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "petugas berubah perilaku karena mengetahui bahwa ia diamati",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "cuci tangan tidak lagi diperlukan karena petugas sudah patuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengawasan langsung harus dihentikan karena tidak bermanfaat",
+        "score": 0
+      }
+    ],
+    "explanation": "Ini efek Hawthorne. Angka tanpa pengamat lebih mendekati kebiasaan sehari-hari.",
+    "quickTip": "Orang berubah ketika diamati.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: mutu layanan",
+    "skbTags": [
+      "Mutu dan Keselamatan Pasien",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Vektor utama penyakit malaria adalah nyamuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Aedes aegypti",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Anopheles",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Aedes albopictus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mansonia",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Culex",
+        "score": 0
+      }
+    ],
+    "explanation": "Aedes menularkan dengue dan chikungunya. Anopheles betina menularkan malaria.",
+    "quickTip": "Malaria: Anopheles.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: penyakit menular",
+    "skbTags": [
+      "Penyakit Menular",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Seseorang digigit anjing yang diduga rabies. Pertolongan pertama yang paling penting adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengoleskan kopi pada lukanya, lalu menunggu gejalanya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "meminum obat demam dan beristirahat selama tiga hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mencuci luka dengan sabun dan air mengalir 15 menit",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "mengikat anggota tubuhnya supaya darahnya berhenti",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membalut luka rapat-rapat supaya kumannya tidak keluar",
+        "score": 0
+      }
+    ],
+    "explanation": "Pencucian luka mengurangi virus. Korban lalu segera dibawa ke fasilitas kesehatan untuk vaksin dan serum bila diperlukan.",
+    "quickTip": "Cuci 15 menit, lalu segera ke puskesmas.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: penyakit zoonosis",
+    "skbTags": [
+      "Penyakit Menular",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Pasien TBC berhenti minum obat pada bulan kedua karena merasa sembuh. Risiko terpenting bagi masyarakat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kuman menjadi kebal obat dan menular kepada orang lain",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "anggota keluarganya tidak mungkin lagi tertular penyakit itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "obatnya kedaluwarsa sehingga gudang puskesmas penuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penyakitnya berubah menjadi penyakit keturunan keluarganya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pasiennya menjadi kebal seumur hidup terhadap semua kuman",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengobatan tidak tuntas menimbulkan TBC resistan obat. Pendampingan minum obat menjaga keteraturannya.",
+    "quickTip": "Merasa sembuh belum berarti tuntas.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: pengendalian TBC",
+    "skbTags": [
+      "Penyakit Menular",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Hasil tes HIV seorang karyawan sampai ke tangan atasannya lewat petugas klinik. Atasannya memecatnya. Pelanggaran pertama yang terjadi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pembukaan rahasia medis tanpa persetujuan pasiennya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "penggunaan laboratorium di luar jam kerja kliniknya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pemeriksaan HIV yang selalu dilarang bagi karyawan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ketidakmampuan karyawan membayar biaya tesnya sendiri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kegagalan klinik memberi hasil tes kepada semua rekan",
+        "score": 0
+      }
+    ],
+    "explanation": "Status HIV adalah rahasia medis. Pemecatan karena status itu juga merupakan diskriminasi.",
+    "quickTip": "Rahasia medis milik pasien.",
+    "reference": "UU 17/2023 tentang Kesehatan",
+    "skbTags": [
+      "Penyakit Menular",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Posyandu untuk lansia terutama berfungsi untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberikan pinjaman modal usaha kepada peserta lansia",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "melakukan operasi katarak bagi seluruh peserta lansia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menerbitkan kartu identitas baru untuk peserta lansia",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memantau kesehatan dan mendeteksi penyakit sejak dini",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menggantikan perawatan rumah sakit bagi lansia kritis",
+        "score": 0
+      }
+    ],
+    "explanation": "Kegiatannya antara lain pengukuran tekanan darah, gula darah, penyuluhan, dan aktivitas fisik.",
+    "quickTip": "Pantau dan temukan dini.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: kesehatan lansia",
+    "skbTags": [
+      "Kesehatan Jiwa dan Kelompok Khusus",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Mengurung atau merantai orang dengan gangguan jiwa di rumah disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "konseling",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "observasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rawat jalan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pemasungan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "rehabilitasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemasungan melanggar hak asasi dan memperburuk keadaan pasien. Penderitanya harus dibebaskan dan diobati.",
+    "quickTip": "Dirantai: pasung, dan dilarang.",
+    "reference": "UU 17/2023 tentang Kesehatan",
+    "skbTags": [
+      "Kesehatan Jiwa dan Kelompok Khusus",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Sistem penyimpanan yang mengeluarkan obat dengan tanggal kedaluwarsa terdekat lebih dahulu disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "FEFO",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "FIFO",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "LIFO",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "VEN",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ABC",
+        "score": 0
+      }
+    ],
+    "explanation": "First Expired, First Out. FIFO mendahulukan barang yang masuk lebih dahulu.",
+    "quickTip": "E untuk expired.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: logistik obat",
+    "skbTags": [
+      "Obat, Logistik, dan Teknologi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Pemakaian rata-rata 60 kotak per bulan. Puskesmas ingin stok untuk 5 bulan ditambah cadangan 20%. Jumlah yang diperlukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "360 kotak",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "420 kotak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "372 kotak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "300 kotak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "320 kotak",
+        "score": 0
+      }
+    ],
+    "explanation": "60 × 5 = 300. Ditambah 20% (60) menjadi 360 kotak.",
+    "quickTip": "Kalikan bulan, lalu tambah cadangan.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: logistik obat",
+    "skbTags": [
+      "Obat, Logistik, dan Teknologi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Penggunaan antibiotik untuk batuk pilek biasa karena virus sebaiknya dihindari karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hanya boleh dipakai oleh pasien di atas 60 tahun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "selalu menyebabkan pasien kehilangan pendengarannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membuat batuk pileknya berubah menjadi diabetes",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membuat vaksin yang pernah diterima tidak berlaku",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak membunuh virus dan mendorong kuman kebal",
+        "score": 5
+      }
+    ],
+    "explanation": "Antibiotik bekerja terhadap bakteri. Pemakaian yang tidak tepat mempercepat resistansi antimikroba.",
+    "quickTip": "Virus bukan sasaran antibiotik.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: resistansi antimikroba",
+    "skbTags": [
+      "Obat, Logistik, dan Teknologi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Suhu lemari vaksin tercatat 14°C pada pagi hari setelah listrik padam semalam. Petugas ingin langsung memakainya karena sasaran sudah datang. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengubah catatan suhunya menjadi 8°C supaya laporannya sesuai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memakainya dengan cepat sebelum suhunya naik lebih tinggi lagi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membuang seluruh vaksin tanpa mencatat jumlah dan penyebabnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membekukan semua vaksin supaya suhunya segera menjadi rendah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menandai dan memisahkannya sampai kelayakannya pasti",
+        "score": 5
+      }
+    ],
+    "explanation": "Vaksin yang mengalami penyimpangan suhu dikarantina, diperiksa indikator paparannya, dan dilaporkan sebelum diputuskan.",
+    "quickTip": "Tahan, periksa, baru putuskan.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: rantai dingin",
+    "skbTags": [
+      "Obat, Logistik, dan Teknologi",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Jumlah kader yang sudah dilatih termasuk indikator...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keluaran",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "konteks",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dampak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hasil akhir",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "masukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Masukan: dana dan tenaga. Keluaran: kader terlatih. Dampak: turunnya kesakitan atau kematian.",
+    "quickTip": "Hasil langsung kegiatan: keluaran.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: evaluasi program",
+    "skbTags": [
+      "Perencanaan dan Evaluasi Program",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Target kunjungan 30 rumah per kader setiap bulan. Sebanyak 12 kader hanya melakukan 300 kunjungan dalam sebulan. Pencapaiannya mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "25%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "83%",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "75%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "120%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "90%",
+        "score": 0
+      }
+    ],
+    "explanation": "Target 30 × 12 = 360. 300 : 360 = 83%.",
+    "quickTip": "Hitung target seluruh kader dahulu.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: evaluasi program",
+    "skbTags": [
+      "Perencanaan dan Evaluasi Program",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Tingkat merokok remaja turun 4 poin setelah kampanye di kota A. Di kota B, yang tidak memiliki kampanye, turun 3 poin pada waktu yang sama. Pengaruh kampanye yang masuk akal kira-kira...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "3 poin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "7 poin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "1 poin",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "12 poin",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "4 poin",
+        "score": 0
+      }
+    ],
+    "explanation": "Sebagian penurunan juga terjadi tanpa kampanye. 4 − 3 = 1 poin, dengan anggapan tren kedua kota serupa.",
+    "quickTip": "Kurangi perubahan yang tetap akan terjadi.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: evaluasi program",
+    "skbTags": [
+      "Perencanaan dan Evaluasi Program",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Dana hanya cukup untuk satu program. Program X mencegah 40 kasus dengan Rp240 juta. Program Y mencegah 25 kasus dengan Rp200 juta. Bila keparahan kasusnya sama, pilihan yang lebih efisien adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Y, karena biayanya Rp8 juta per kasus",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sama saja, karena keduanya mencegah kasus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "X, karena biayanya Rp6 juta per kasus",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "X, karena biayanya Rp8 juta per kasus",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Y, karena total anggarannya lebih kecil",
+        "score": 0
+      }
+    ],
+    "explanation": "X: 240 : 40 = Rp6 juta per kasus. Y: 200 : 25 = Rp8 juta per kasus.",
+    "quickTip": "Bagi biaya dengan kasus yang dicegah.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: ekonomi kesehatan",
+    "skbTags": [
+      "Perencanaan dan Evaluasi Program",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "EASY",
+    "stem": "Urutan proses keperawatan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "perencanaan, pengkajian, diagnosis, evaluasi, implementasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengkajian, diagnosis, perencanaan, implementasi, evaluasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "diagnosis, pengkajian, implementasi, perencanaan, evaluasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengkajian, perencanaan, diagnosis, implementasi, evaluasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "evaluasi, pengkajian, perencanaan, diagnosis, implementasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Data dikumpulkan dahulu, lalu masalahnya dirumuskan, direncanakan, dikerjakan, dan dinilai.",
+    "quickTip": "Kaji, diagnosis, rencana, kerjakan, nilai.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: asuhan keperawatan",
+    "skbTags": [
+      "Keperawatan dan Klinis Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Dokter meresepkan 750 mg obat. Sediaannya 250 mg per 5 mL. Volume yang diberikan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "20 mL",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "3 mL",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "7,5 mL",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "10 mL",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "15 mL",
+        "score": 5
+      }
+    ],
+    "explanation": "750 : 250 = 3 takaran. 3 × 5 mL = 15 mL.",
+    "quickTip": "Yang diminta dibagi yang tersedia, kali volumenya.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: perhitungan obat",
+    "skbTags": [
+      "Keperawatan dan Klinis Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Cairan 500 mL harus habis dalam 8 jam dengan faktor tetes 20 tetes per mL. Kecepatannya mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "21 tetes per menit",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "16 tetes per menit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "42 tetes per menit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "63 tetes per menit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "31 tetes per menit",
+        "score": 0
+      }
+    ],
+    "explanation": "(500 × 20) : (8 × 60) = 10.000 : 480 = 20,8, dibulatkan menjadi 21 tetes per menit.",
+    "quickTip": "Volume kali faktor tetes, dibagi menit.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: perhitungan cairan",
+    "skbTags": [
+      "Keperawatan dan Klinis Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Empat pasien datang bersamaan. Pasien yang harus ditangani lebih dahulu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pria yang sesak berat dan bibirnya membiru",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "wanita dengan luka gores kecil di lengannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "anak yang demam 38°C dan masih mau minum",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "lansia yang meminta perpanjangan resep",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "remaja yang pergelangan kakinya terkilir",
+        "score": 0
+      }
+    ],
+    "explanation": "Triase mendahulukan gangguan jalan napas, pernapasan, dan sirkulasi. Bibir membiru menunjukkan kekurangan oksigen.",
+    "quickTip": "Jalan napas dan pernapasan dahulu.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: triase",
+    "skbTags": [
+      "Keperawatan dan Klinis Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Pasien pascaoperasi: nadi naik dari 82 menjadi 124, tekanan darah turun dari 120/80 menjadi 86/50, dan kulitnya dingin. Tindakan perawat yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta pasien berjalan supaya tekanan darahnya kembali naik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memberi selimut dan meminta keluarga menunggu sampai pasien tidur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mematikan alarm monitor supaya pasien dapat beristirahat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "segera melapor ke dokter dan menilai kemungkinan perdarahan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "mencatatnya, lalu memeriksa kembali pada pergantian jaga berikutnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Nadi cepat, tekanan rendah, dan kulit dingin adalah tanda syok. Penanganannya tidak boleh ditunda.",
+    "quickTip": "Nadi naik, tekanan turun: curigai syok.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: pemantauan pasien",
+    "skbTags": [
+      "Keperawatan dan Klinis Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-kes-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "HOTS",
+    "stem": "Perawat menerima perintah obat lewat telepon dengan nama yang terdengar mirip dua obat berbeda. Tindakan yang paling aman adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberikan obat yang paling sering dipakai di bangsal tersebut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menanyakan kepada keluarga obat mana yang biasa diminum pasien",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mencatat, membacakan ulang, dan meminta ejaan serta dosisnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "memberikan kedua obat itu dengan dosis masing-masing separuhnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menunda selamanya karena perintah lewat telepon selalu dilarang",
+        "score": 0
+      }
+    ],
+    "explanation": "Teknik tulis, baca kembali, dan konfirmasi (TBaK) mencegah kesalahan pada obat yang namanya mirip.",
+    "quickTip": "Tulis, baca, konfirmasi.",
+    "reference": "Kisi-kisi SKB Kesehatan Masyarakat: komunikasi efektif",
+    "skbTags": [
+      "Keperawatan dan Klinis Dasar",
+      "Kesehatan Masyarakat",
+      "Epidemiolog",
+      "Promosi Kesehatan"
+    ],
+    "status": "PUBLISHED"
+  }
+]

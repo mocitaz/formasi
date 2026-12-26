@@ -45,7 +45,7 @@ export function PageLoading() {
     <Status className="space-y-4 sm:space-y-5">
       <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="relative flex min-h-[190px] items-center overflow-hidden rounded-[20px] bg-maroon-800 p-5 sm:min-h-[264px] sm:p-7">
-          <span aria-hidden className="absolute inset-y-0 right-0 w-[52%] bg-maroon-600 [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]" />
+          <span aria-hidden className="absolute inset-y-0 right-0 w-[48%] bg-maroon-600 [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]" />
           <span className="relative w-full space-y-3.5 sm:w-[46%]">
             <Bar className="on-maroon h-3 w-24" />
             <Bar className="on-maroon h-7 w-full" />

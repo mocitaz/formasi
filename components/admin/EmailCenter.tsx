@@ -42,7 +42,7 @@ export function EmailCenter({ notify }: { notify: Notify }) {
   const [testEmail, setTestEmail] = useState("");
   const [sending, setSending] = useState(false);
   const [onlyFailed, setOnlyFailed] = useState(false);
-  const { data: log, message: logMessage, reload: reloadLog } = useAdminPage<{ entries: EmailLogEntry[] }>("/api/admin/email/log");
+  const { data: log, message: logMessage, refreshing: logRefreshing, reload: reloadLog } = useAdminPage<{ entries: EmailLogEntry[] }>("/api/admin/email/log");
 
   useEffect(() => {
     let alive = true;
@@ -89,7 +89,7 @@ export function EmailCenter({ notify }: { notify: Notify }) {
       <PageHero
         eyebrow="Email Center"
         title={!data ? "Memuat email…" : data.configured ? "Email siap dikirim" : "Pengiriman email belum aktif"}
-        detail={!data ? "Mengambil template dan log pengiriman." : data.configured ? `Dikirim dari ${data.senderEmail} lewat Brevo.` : "Pratinjau tetap bisa dilihat. Pasang BREVO_API_KEY di server untuk mengirim."}
+        detail={!data ? "Mengambil template dan log pengiriman." : data.configured ? `Dikirim dari ${data.senderEmail} lewat Brevo.` : "Pratinjau tersedia. Pengiriman belum diaktifkan di server."}
         art="cpns-auth-group"
         actions={<button type="button" className={heroPrimary} onClick={() => document.getElementById("email-tes")?.focus()}><Send aria-hidden className="size-4" /> Kirim email tes</button>}
         stats={[
@@ -143,15 +143,16 @@ export function EmailCenter({ notify }: { notify: Notify }) {
         </div>
       )}
 
-      <EmailLog entries={entries} onlyFailed={onlyFailed} message={log ? null : logMessage} onReload={reloadLog} onFailed={setOnlyFailed} />
+      <EmailLog entries={entries} onlyFailed={onlyFailed} message={logMessage} refreshing={logRefreshing} onReload={reloadLog} onFailed={setOnlyFailed} />
     </div>
   );
 }
 
-function EmailLog({ entries, onlyFailed, message, onReload, onFailed }: {
+function EmailLog({ entries, onlyFailed, message, refreshing, onReload, onFailed }: {
   entries: EmailLogEntry[];
   onlyFailed: boolean;
   message: React.ReactNode;
+  refreshing: boolean;
   onReload: () => void;
   onFailed: (v: boolean) => void;
 }) {
@@ -159,7 +160,7 @@ function EmailLog({ entries, onlyFailed, message, onReload, onFailed }: {
   const rows = entries.filter((e) => (!onlyFailed || !e.ok) && `${e.toEmail} ${e.subject}`.toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <Panel>
-      <PanelHeader title="Log pengiriman" desc="200 terakhir. Isi email tidak disimpan." action={<Button size="sm" onClick={onReload}>Muat ulang</Button>} />
+      <PanelHeader title="Log pengiriman" desc="200 terakhir. Isi email tidak disimpan." action={<Button size="sm" disabled={refreshing} onClick={onReload}>Muat ulang</Button>} />
       <div className="grid gap-2.5 border-b border-black/[0.05] p-4 sm:grid-cols-[minmax(0,1fr)_200px] sm:px-5">
         <SearchInput value={query} onChange={setQuery} placeholder="Cari email atau judul…" />
         <Select aria-label="Status pengiriman" value={onlyFailed ? "failed" : "all"} onChange={(e) => onFailed(e.target.value === "failed")}>
@@ -168,7 +169,7 @@ function EmailLog({ entries, onlyFailed, message, onReload, onFailed }: {
         </Select>
       </div>
       {message ?? (rows.length === 0 ? <Empty title={entries.length ? "Tidak ada yang cocok" : "Belum ada email tercatat"} /> : (
-        <ul className="max-h-[440px] divide-y divide-black/[0.05] overflow-y-auto">
+        <ul data-stale={refreshing} className="admin-rows max-h-[440px] divide-y divide-black/[0.05] overflow-y-auto">
           {rows.map((e) => (
             <li key={e.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_10rem_5.5rem]">
               <span className="min-w-0">

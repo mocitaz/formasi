@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth/session";
+import { checkRateLimitAsync } from "@/lib/cache/store";
 import { ExamFlowError, submitExamSession } from "@/lib/tryout/attempts";
 import { DraftConflict } from "@/lib/tryout/draft-store";
 import { answersSchema, jalurSchema } from "@/lib/tryout/draft-schema";
@@ -22,6 +23,11 @@ export async function POST(req: Request) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Silakan masuk terlebih dahulu untuk mengumpulkan jawaban." }, { status: 401 });
+  }
+
+  // Longgar: ruang ujian mengulang sendiri paling cepat tiap 5 detik, dan status 429 membuatnya mencoba lagi
+  if (!(await checkRateLimitAsync(`tryout:submit:${user.id}`, 30, 60)).allowed) {
+    return NextResponse.json({ error: "Terlalu banyak percobaan. Jawabanmu akan dikirim ulang sebentar lagi." }, { status: 429 });
   }
 
   const parsed = SubmitSchema.safeParse(await req.json().catch(() => null));

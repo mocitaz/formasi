@@ -1,0 +1,4602 @@
+[
+  {
+    "id": "q-skb-laut-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Menurut UNCLOS 1982, lebar laut teritorial suatu negara paling jauh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "24 mil laut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "350 mil laut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "200 mil laut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "12 mil laut",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "4 mil laut",
+        "score": 0
+      }
+    ],
+    "explanation": "Laut teritorial 12 mil laut, zona tambahan sampai 24 mil laut, dan zona ekonomi eksklusif sampai 200 mil laut dari garis pangkal.",
+    "quickTip": "12, 24, 200.",
+    "reference": "UNCLOS 1982 (UU 17/1985)",
+    "skbTags": [
+      "Zona Maritim",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Di zona ekonomi eksklusif, negara pantai memiliki...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kewajiban membagi rata hasil ikannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hak menarik pajak penumpang pesawat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hak berdaulat atas sumber daya alamnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "hak melarang semua kapal asing melintas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kedaulatan penuh seperti di daratannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Di ZEE, negara pantai berhak mengeksplorasi dan mengelola sumber daya. Kapal negara lain tetap bebas berlayar.",
+    "quickTip": "Hak berdaulat berbeda dengan kedaulatan.",
+    "reference": "UNCLOS 1982 (UU 17/1985)",
+    "skbTags": [
+      "Zona Maritim",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Kapal niaga asing melintasi laut teritorial Indonesia tanpa berhenti dan tanpa mengganggu keamanan. Hak yang digunakannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lintas damai",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "lintas udara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hak suaka",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hak penangkapan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hak pengejaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Lintas damai berlaku bagi kapal semua negara selama tidak merugikan perdamaian, ketertiban, dan keamanan negara pantai.",
+    "quickTip": "Melintas saja, tanpa mengganggu.",
+    "reference": "UNCLOS 1982 (UU 17/1985)",
+    "skbTags": [
+      "Zona Maritim",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kapal asing tertangkap menangkap ikan tanpa izin pada jarak 150 mil laut dari garis pangkal Indonesia. Dasar penindakannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pelanggaran atas hak berdaulat Indonesia di zona ekonomi eksklusif",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "tidak ada, karena ikan di zona itu bebas ditangkap semua negara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak ada, karena jaraknya melebihi 24 mil laut dari garis pangkal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pelanggaran di laut lepas yang hanya dapat ditindak negara bendera",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pelanggaran atas kedaulatan Indonesia di dalam laut teritorialnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Jarak 150 mil laut berada di ZEE. Negara pantai berwenang menegakkan aturan perikanannya di zona tersebut.",
+    "quickTip": "Tentukan zonanya dari jaraknya.",
+    "reference": "UNCLOS 1982 (UU 17/1985)",
+    "skbTags": [
+      "Zona Maritim",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kapal pengawas mengejar kapal pelaku dari ZEE Indonesia. Kapal itu masuk ke laut teritorial negara tetangga. Tindakan yang sesuai hukum laut adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunggu di tempat itu dan menahan kapal lain dari negara sama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghentikan pengejaran dan menghubungi negara tersebut",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Meminta kapal nelayan Indonesia masuk untuk menangkapnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menembak kapal itu sebelum jaraknya menjadi terlalu jauh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Melanjutkan pengejaran sampai kapal itu merapat di pelabuhannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Hak pengejaran seketika berakhir ketika kapal memasuki laut teritorial negaranya sendiri atau negara ketiga.",
+    "quickTip": "Pengejaran berhenti di laut teritorial negara lain.",
+    "reference": "UNCLOS 1982 (UU 17/1985)",
+    "skbTags": [
+      "Zona Maritim",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Wilayah perairan Indonesia untuk pengelolaan perikanan dibagi menjadi satuan yang disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "WPPNRI",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "ALKI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KKPN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "RZWP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ZEEI",
+        "score": 0
+      }
+    ],
+    "explanation": "Wilayah Pengelolaan Perikanan Negara Republik Indonesia (WPPNRI) terdiri atas 11 wilayah dengan nomor tertentu.",
+    "quickTip": "WPP: wilayah pengelolaan perikanan.",
+    "reference": "UU 31/2004 jo. UU 45/2009 tentang Perikanan",
+    "skbTags": [
+      "Pengelolaan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Tangkapan maksimum lestari (MSY) berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tangkapan terbesar yang dapat diambil terus-menerus tanpa mengurangi stok",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "jumlah kapal terbanyak yang boleh bersandar di satu pelabuhan perikanan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "jumlah ikan yang harus dilepaskan kembali oleh nelayan setiap harinya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "seluruh ikan yang hidup di suatu perairan pada akhir musim penangkapan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tangkapan terbanyak yang pernah dicapai oleh armada pada satu tahun",
+        "score": 0
+      }
+    ],
+    "explanation": "Bila penangkapan terus melampaui MSY, stok akan menurun karena pertumbuhannya tidak mampu mengganti yang diambil.",
+    "quickTip": "Kata kuncinya lestari dan terus-menerus.",
+    "reference": "Kisi-kisi SKB Kelautan: pengelolaan perikanan",
+    "skbTags": [
+      "Pengelolaan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Potensi lestari suatu jenis ikan 12.000 ton dan jumlah tangkapan yang diperbolehkan 80% dari potensi itu. Angkanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "10.800 ton",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "15.000 ton",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "8.000 ton",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "9.600 ton",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "2.400 ton",
+        "score": 0
+      }
+    ],
+    "explanation": "12.000 × 0,8 = 9.600 ton. Selisihnya menjadi penyangga kehati-hatian.",
+    "quickTip": "Kalikan potensi dengan persentasenya.",
+    "reference": "Kisi-kisi SKB Kelautan: pengelolaan perikanan",
+    "skbTags": [
+      "Pengelolaan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Dalam lima tahun, hasil per hari melaut turun dari 80 kg menjadi 35 kg, dan ukuran ikan makin kecil. Jumlah kapal naik dua kali lipat. Kesimpulan awal yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ada tanda penangkapan berlebih sehingga upayanya perlu diatur",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "stok ikan bertambah sehingga jumlah kapalnya masih dapat dinaikkan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "cuaca pasti menjadi satu-satunya penyebab turunnya hasil tangkapan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "nelayan makin tidak terampil sehingga perlu kapal yang lebih besar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ikan kecil lebih digemari pasar sehingga keadaannya menguntungkan",
+        "score": 0
+      }
+    ],
+    "explanation": "Hasil per upaya yang turun dan ukuran yang mengecil adalah tanda tekanan penangkapan. Pengkajian stok menjadi dasar pengendalian upaya.",
+    "quickTip": "CPUE turun dan ikan mengecil: waspada.",
+    "reference": "Kisi-kisi SKB Kelautan: pengelolaan perikanan",
+    "skbTags": [
+      "Pengelolaan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Tangkapan total naik dari 2.400 ton menjadi 3.000 ton, sedangkan jumlah trip naik dari 30.000 menjadi 50.000. Hasil per trip...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tetap sebesar 80 kg setiap trip",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "turun dari 80 kg menjadi 60 kg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "naik dari 60 kg menjadi 80 kg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "naik dari 80 kg menjadi 100 kg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "turun dari 125 kg menjadi 60 kg",
+        "score": 0
+      }
+    ],
+    "explanation": "2.400.000 : 30.000 = 80 kg dan 3.000.000 : 50.000 = 60 kg. Tangkapan total dapat naik ketika hasil per upaya turun.",
+    "quickTip": "Bagi tangkapan dengan upayanya.",
+    "reference": "Kisi-kisi SKB Kelautan: pengelolaan perikanan",
+    "skbTags": [
+      "Pengelolaan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Penangkapan Ikan Terukur di Indonesia diatur dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PP 94 Tahun 2021",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "PP 11 Tahun 2023",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "PP 71 Tahun 2014",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PP 26 Tahun 2023",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PP 45 Tahun 2004",
+        "score": 0
+      }
+    ],
+    "explanation": "PP 11/2023 mengatur zona, kuota, dan pelabuhan pangkalan. PP 26/2023 mengatur pengelolaan hasil sedimentasi di laut.",
+    "quickTip": "Terukur: PP 11/2023.",
+    "reference": "PP 11/2023 tentang Penangkapan Ikan Terukur",
+    "skbTags": [
+      "Penangkapan Ikan Terukur",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Unsur utama yang dikendalikan dalam Penangkapan Ikan Terukur adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "warna kapal dan nama nakhoda",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "harga jual ikan di pasar kota",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "umur nelayan dan pendidikannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jenis umpan yang boleh dibeli",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "zona dan kuota penangkapan",
+        "score": 5
+      }
+    ],
+    "explanation": "Kebijakan ini membatasi keluaran (jumlah tangkapan) menurut zona, dengan pendaratan di pelabuhan yang ditentukan.",
+    "quickTip": "Terukur berarti ada kuota di zona tertentu.",
+    "reference": "PP 11/2023 tentang Penangkapan Ikan Terukur",
+    "skbTags": [
+      "Penangkapan Ikan Terukur",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Kewajiban mendaratkan ikan di pelabuhan pangkalan membantu pemerintah terutama dalam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memindahkan semua pabrik pengolahan ke ibu kota negara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mencatat tangkapan dan menggerakkan ekonomi daerah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menghapus kewajiban nelayan mengisi catatan tangkapannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengurangi jumlah pelabuhan yang ada di seluruh Indonesia",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menentukan agama dan suku setiap awak kapal perikanan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pendaratan yang tertib membuat pemakaian kuota dapat dihitung dan nilai tambahnya dinikmati daerah penangkapan.",
+    "quickTip": "Didaratkan, ditimbang, dicatat.",
+    "reference": "PP 11/2023 tentang Penangkapan Ikan Terukur",
+    "skbTags": [
+      "Penangkapan Ikan Terukur",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kuota sebuah kapal 100 ton. Catatan pendaratan 92 ton, tetapi pemeriksaan pembeli menunjukkan kapal itu menjual 118 ton. Langkah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menaikkan kuotanya menjadi 118 ton supaya datanya menjadi sesuai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mencocokkan catatan tangkapan, timbangan, dan penjualan kapal itu",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menghapus data pembeli karena bukan berasal dari petugas pelabuhan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meminta pembeli mengubah notanya supaya jumlahnya menjadi 92 ton",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menganggapnya wajar karena berat ikan bertambah setelah dibekukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Selisih 26 ton menunjukkan kemungkinan tangkapan tidak dilaporkan. Penelusuran dokumen silang memastikan sebabnya sebelum sanksi dijatuhkan.",
+    "quickTip": "Bandingkan tiga catatan yang terpisah.",
+    "reference": "PP 11/2023 tentang Penangkapan Ikan Terukur",
+    "skbTags": [
+      "Penangkapan Ikan Terukur",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kuota zona sudah terpakai 95% pada bulan Agustus. Pelaku usaha meminta kapal tambahan karena ikan sedang banyak. Keputusan yang paling sesuai dengan tujuan kebijakan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membagi tambahan kuota kepada kapal yang paling banyak menyumbang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menambah kapal selama ikannya masih banyak terlihat di zona tersebut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tidak menambah kapal dan mengendalikan sisa kuota sampai akhir tahun",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Memindahkan pencatatan tangkapan ke zona lain yang kuotanya masih ada",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menghentikan pencatatan supaya kuotanya tidak terlihat sudah terpakai",
+        "score": 0
+      }
+    ],
+    "explanation": "Kuota disusun dari kajian stok. Ikan yang tampak banyak dalam satu musim bukan alasan melampaui batas.",
+    "quickTip": "Batasnya kuota, bukan ramainya ikan.",
+    "reference": "PP 11/2023 tentang Penangkapan Ikan Terukur",
+    "skbTags": [
+      "Penangkapan Ikan Terukur",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "IUU Fishing adalah kegiatan penangkapan ikan yang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "internasional, terpadu, dan berkelanjutan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memakai kapal kayu tanpa mesin tempel",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ilegal, tidak dilaporkan, dan tidak diatur",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "dilakukan pada malam hari di laut dalam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ilegal, tidak dibayar, dan tidak diasuransikan",
+        "score": 0
+      }
+    ],
+    "explanation": "IUU berarti illegal, unreported, and unregulated.",
+    "quickTip": "Tiga huruf, tiga pelanggaran.",
+    "reference": "FAO, IPOA-IUU",
+    "skbTags": [
+      "IUU Fishing",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Kapal berizin menangkap 40 ton ikan, tetapi hanya menulis 15 ton dalam buku catatannya. Pelanggaran ini tergolong...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "scientific fishing",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "unreported fishing",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "recreational fishing",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "unregulated fishing",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "selective fishing",
+        "score": 0
+      }
+    ],
+    "explanation": "Kapalnya memiliki izin, tetapi tangkapannya tidak dilaporkan dengan benar.",
+    "quickTip": "Ada izin, laporannya salah: unreported.",
+    "reference": "FAO, IPOA-IUU",
+    "skbTags": [
+      "IUU Fishing",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Tujuan utama Port State Measures Agreement (PSMA) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "melatih nakhoda kapal niaga memasuki alur yang sempit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "membebaskan biaya sandar bagi semua kapal perikanan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mencegah ikan hasil IUU Fishing masuk lewat pelabuhan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "menentukan harga ikan yang dilelang di setiap pelabuhan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyamakan bentuk pelabuhan perikanan di seluruh dunia",
+        "score": 0
+      }
+    ],
+    "explanation": "Negara pelabuhan memeriksa kapal asing dan dapat menolak masuk atau pembongkaran ikan yang diduga hasil IUU Fishing.",
+    "quickTip": "Senjatanya adalah pintu pelabuhan.",
+    "reference": "Perpres 43/2016 tentang Pengesahan PSMA",
+    "skbTags": [
+      "IUU Fishing",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Data pemantau menunjukkan dua kapal berdampingan 3 jam di tengah laut pada malam hari. Setelah itu, salah satunya langsung menuju luar negeri. Dugaan yang perlu diperiksa pertama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "perbaikan jaring yang dilakukan bersama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penelitian arus laut pada malam hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "perlombaan kapal antar perusahaan ikan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "alih muatan ikan yang tidak dilaporkan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "latihan pemadaman kebakaran di laut",
+        "score": 0
+      }
+    ],
+    "explanation": "Pertemuan lama di laut lalu berlayar ke luar negeri adalah pola alih muatan ilegal. Data itu menjadi petunjuk awal, bukan bukti akhir.",
+    "quickTip": "Dua kapal menempel lama: periksa alih muatan.",
+    "reference": "Kisi-kisi SKB Kelautan: pengawasan SDKP",
+    "skbTags": [
+      "IUU Fishing",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kapal ikan mengganti nama dan bendera tiga kali dalam dua tahun, tetapi ciri fisik dan nomor IMO-nya sama. Pemeriksa sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta nakhoda memilih bendera yang paling disukainya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menelusuri riwayat kapal melalui nomor IMO-nya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Memeriksa nama yang terakhir saja karena berlaku",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memperlakukannya sebagai tiga kapal yang berbeda",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengabaikannya karena nomor IMO boleh dipakai siapa saja",
+        "score": 0
+      }
+    ],
+    "explanation": "Nomor IMO melekat pada kapal walaupun nama dan benderanya berubah. Pergantian yang sering dapat dipakai untuk menghindari sanksi.",
+    "quickTip": "Nama berubah, nomor IMO tetap.",
+    "reference": "Kisi-kisi SKB Kelautan: pengawasan SDKP",
+    "skbTags": [
+      "IUU Fishing",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Alat yang mengirimkan posisi kapal perikanan secara berkala kepada pusat pemantauan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "VMS",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "radio pantai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "echosounder",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "barometer",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "GPS genggam",
+        "score": 0
+      }
+    ],
+    "explanation": "Vessel Monitoring System (VMS) atau sistem pemantauan kapal perikanan mengirim posisi, kecepatan, dan arah lewat satelit.",
+    "quickTip": "M untuk monitoring.",
+    "reference": "Kisi-kisi SKB Kelautan: pengawasan SDKP",
+    "skbTags": [
+      "Pengawasan Kapal Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Dokumen yang menyatakan kapal perikanan memenuhi syarat administrasi dan teknis untuk melakukan kegiatan perikanan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Surat Setoran Pajak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Sertifikat Hak Milik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Surat Izin Mengemudi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Surat Keterangan Asal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Standar Laik Operasi",
+        "score": 5
+      }
+    ],
+    "explanation": "Standar Laik Operasi (SLO) diterbitkan pengawas perikanan sebelum kapal berangkat. Dulu namanya Surat Laik Operasi.",
+    "quickTip": "Laik operasi berarti siap dan memenuhi syarat.",
+    "reference": "UU 31/2004 jo. UU 45/2009 jo. UU 6/2023",
+    "skbTags": [
+      "Pengawasan Kapal Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Kapal di ZEE bergerak dengan kecepatan 2–3 knot, maju mundur di area sempit selama enam jam. Pola itu paling sesuai dengan kegiatan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menarik tongkang batu bara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "berlabuh di pelabuhan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengangkut penumpang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menangkap ikan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "berlayar antarpulau",
+        "score": 0
+      }
+    ],
+    "explanation": "Kapal yang menebar atau menarik alat tangkap bergerak lambat dan berputar di area yang sama. Kapal yang berpindah tempat umumnya bergerak lurus dan lebih cepat.",
+    "quickTip": "Lambat dan berputar: sedang menangkap.",
+    "reference": "Kisi-kisi SKB Kelautan: pengawasan SDKP",
+    "skbTags": [
+      "Pengawasan Kapal Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Pemantau kapal berhenti mengirim posisi selama 18 jam di dekat batas zona. Nakhoda berkata alatnya rusak karena petir. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta nakhoda mematikan alatnya setiap kali cuaca memburuk",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mencabut izin semua kapal yang berada di dekat batas zona itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memeriksa alat dan catatan pelayaran selama 18 jam itu",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menyita seluruh ikan tanpa memeriksa alat dan catatan kapalnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menerima penjelasan nakhoda karena petir memang sering terjadi",
+        "score": 0
+      }
+    ],
+    "explanation": "Penjelasan itu mungkin benar, mungkin tidak. Keadaan alat, data radar atau satelit, dan catatan tangkapan dapat mengujinya.",
+    "quickTip": "Uji alasan dengan data lain.",
+    "reference": "Kisi-kisi SKB Kelautan: pengawasan SDKP",
+    "skbTags": [
+      "Pengawasan Kapal Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Hanya ada 5 kapal pengawas untuk wilayah yang luas. Data menunjukkan 70% pelanggaran terjadi di dua blok saat bulan purnama. Penempatan yang paling efektif adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menempatkan semua kapal di pelabuhan supaya hemat bahan bakar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memusatkan kapal di blok yang tidak pernah memiliki pelanggaran",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengumumkan jadwal patroli supaya pelanggar dapat menghindarinya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membagi wilayah menjadi lima bagian yang sama luas sepanjang tahun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memusatkan kapal di dua blok itu pada masa rawan dan mengacak jadwalnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Patroli berbasis risiko memakai sumber daya terbatas di tempat dan waktu rawan. Jadwal yang acak membuatnya sulit ditebak.",
+    "quickTip": "Pusatkan pada risiko, acak waktunya.",
+    "reference": "Kisi-kisi SKB Kelautan: pengawasan SDKP",
+    "skbTags": [
+      "Pengawasan Kapal Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Selain PPNS Perikanan, penyidik tindak pidana perikanan di ZEE adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "petugas bea dan cukai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "perwira TNI AL",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "satuan polisi pamong praja",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "syahbandar pelabuhan umum",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kepala desa pesisir",
+        "score": 0
+      }
+    ],
+    "explanation": "UU Perikanan menetapkan penyidik adalah PPNS Perikanan, perwira TNI AL, dan pejabat Polri. Di ZEE, penyidikannya dilakukan PPNS Perikanan dan perwira TNI AL.",
+    "quickTip": "Di ZEE: PPNS dan TNI AL.",
+    "reference": "UU 31/2004 jo. UU 45/2009 tentang Perikanan",
+    "skbTags": [
+      "Penyidikan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Ikan sitaan mudah rusak. Agar nilai buktinya tidak hilang, penyidik dapat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengembalikannya kepada pemilik kapal supaya tidak membusuk",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menyimpannya di dek kapal sampai sidang perkaranya selesai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menyisihkan contoh dan melelang sisanya dengan izin pengadilan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "membuang seluruhnya ke laut sebelum difoto dan dicatat jumlahnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membagikannya kepada petugas yang ikut dalam operasi penangkapan",
+        "score": 0
+      }
+    ],
+    "explanation": "Barang bukti yang mudah rusak dapat dilelang dengan persetujuan yang berwenang. Contoh, dokumentasi, dan uang hasil lelangnya menjadi bukti.",
+    "quickTip": "Simpan contohnya, lelang sisanya.",
+    "reference": "UU 31/2004 jo. UU 45/2009 tentang Perikanan",
+    "skbTags": [
+      "Penyidikan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Pemeriksaan menemukan insang ikan memar, gelembung renangnya pecah, dan tulang belakangnya patah. Dugaan cara penangkapannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "rawai dasar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jaring insang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pancing ulur",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bahan peledak",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "perangkap bubu",
+        "score": 0
+      }
+    ],
+    "explanation": "Tekanan ledakan merusak organ berisi udara dan tulang. Uji laboratorium memperkuat dugaan tersebut.",
+    "quickTip": "Kerusakan dari dalam: ledakan.",
+    "reference": "Kisi-kisi SKB Kelautan: penyidikan perikanan",
+    "skbTags": [
+      "Penyidikan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Seorang nakhoda mengaku kapalnya hanya melintas. Palkanya berisi ikan segar, jaringnya basah, dan mesin pendinginnya baru dinyalakan. Nilai fakta itu dalam penyidikan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "petunjuk yang saling menguatkan bahwa kapal baru saja menangkap ikan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "bukti bahwa kapal itu mengangkut penumpang dari pelabuhan terdekat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bukti bahwa pengakuan nakhoda pasti benar dan kapal harus dilepaskan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hal yang tidak berguna karena hanya pengakuan yang dapat menjadi bukti",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "alasan untuk membakar kapal sebelum pemeriksaan selesai dilakukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengakuan bukan satu-satunya bukti. Keadaan palka, alat, dan mesin yang konsisten membangun petunjuk dan harus didokumentasikan.",
+    "quickTip": "Rangkai fakta, jangan bergantung pada pengakuan.",
+    "reference": "UU 31/2004 jo. UU 45/2009 tentang Perikanan",
+    "skbTags": [
+      "Penyidikan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Penyidik menerima tawaran perusahaan untuk \"menyelesaikan di tempat\" dengan membayar sejumlah uang tanpa berita acara. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunda jawaban sampai jumlah yang ditawarkan bertambah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menerima karena perusahaan sudah mengakui kesalahannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menolak, tetapi melepaskan kapalnya supaya tidak ada masalah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menerima, lalu menyetorkan sebagian uangnya ke kas kantor",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menolak, melaporkan tawaran itu, dan melanjutkan prosesnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Tawaran itu adalah upaya suap. Penolakan dan pelaporan melindungi proses hukum serta diri penyidik.",
+    "quickTip": "Tolak, laporkan, lanjutkan.",
+    "reference": "UU 31/1999 jo. UU 20/2001 tentang Tindak Pidana Korupsi",
+    "skbTags": [
+      "Penyidikan Perikanan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Alat tangkap yang melingkari gerombolan ikan pelagis, lalu bagian bawahnya dikerutkan, adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "rawai dasar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bubu lipat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "jala tebar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "huhate",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pukat cincin",
+        "score": 5
+      }
+    ],
+    "explanation": "Pukat cincin (purse seine) memakai tali kerut melalui cincin di bagian bawah jaring.",
+    "quickTip": "Cincin tempat tali kerut.",
+    "reference": "Kisi-kisi SKB Kelautan: penangkapan ikan",
+    "skbTags": [
+      "Alat Tangkap",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Alat yang paling sesuai untuk menangkap cakalang satu per satu dengan joran dan umpan hidup adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "huhate",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pukat hela",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sero",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bubu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jaring insang",
+        "score": 0
+      }
+    ],
+    "explanation": "Huhate (pole and line) dikenal selektif karena ikan ditangkap satu per satu.",
+    "quickTip": "Satu joran, satu ikan.",
+    "reference": "Kisi-kisi SKB Kelautan: penangkapan ikan",
+    "skbTags": [
+      "Alat Tangkap",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Memperbesar ukuran mata jaring terutama bertujuan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meloloskan ikan yang belum dewasa",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "membuat jaring lebih berat di dalam air",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengurangi jumlah nelayan di atas kapal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mempercepat ikan membusuk di dalam palka",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menangkap semua ukuran ikan sekaligus",
+        "score": 0
+      }
+    ],
+    "explanation": "Ikan muda yang lolos dapat tumbuh dan berkembang biak sebelum tertangkap.",
+    "quickTip": "Mata besar, ikan kecil lolos.",
+    "reference": "Kisi-kisi SKB Kelautan: penangkapan ikan",
+    "skbTags": [
+      "Alat Tangkap",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Rawai tuna banyak menangkap penyu secara tidak sengaja. Perubahan yang mengurangi masalah itu tanpa menghentikan penangkapan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkan rawai ke pantai tempat penyu biasanya bertelur",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mencatat penyu sebagai ikan supaya laporan kapalnya sederhana",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memasang rawai lebih lama supaya penyu dapat melepaskan dirinya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memakai kail yang lebih kecil dan menambah jumlahnya dua kali lipat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memakai kail lingkar, umpan ikan, dan melatih pelepasan penyu",
+        "score": 5
+      }
+    ],
+    "explanation": "Kail lingkar lebih jarang tertelan penyu. Pelepasan yang benar menaikkan peluang hidupnya.",
+    "quickTip": "Ubah alat dan cara penanganannya.",
+    "reference": "Kisi-kisi SKB Kelautan: tangkapan sampingan",
+    "skbTags": [
+      "Alat Tangkap",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Ukuran pertama kali matang gonad kakap 42 cm. Dari sampel tangkapan, 65% berukuran di bawah 42 cm. Kebijakan yang paling sesuai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkan tempat pelelangan supaya ikannya terlihat lebih besar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberi hadiah kepada nelayan yang membawa ikan paling kecil",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menambah kapal supaya jumlah ikan yang besar ikut bertambah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengatur ukuran mata alat tangkap dan ukuran minimum pendaratan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Mengubah angka 42 cm menjadi 30 cm supaya datanya memenuhi syarat",
+        "score": 0
+      }
+    ],
+    "explanation": "Sebagian besar ikan ditangkap sebelum sempat memijah. Selektivitas alat dan ukuran minimum memberi kesempatan berkembang biak.",
+    "quickTip": "Biarkan memijah sekali dahulu.",
+    "reference": "Kisi-kisi SKB Kelautan: pengelolaan perikanan",
+    "skbTags": [
+      "Alat Tangkap",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Satu mil laut sama dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "1.200 meter",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "1.609 meter",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "2.500 meter",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "1.000 meter",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1.852 meter",
+        "score": 5
+      }
+    ],
+    "explanation": "Mil laut 1.852 meter, sedangkan mil darat sekitar 1.609 meter.",
+    "quickTip": "Mil laut lebih panjang daripada mil darat.",
+    "reference": "Kisi-kisi SKB Kelautan: navigasi",
+    "skbTags": [
+      "Kapal dan Navigasi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Kapal berlayar dengan kecepatan 10 knot selama 6 jam. Jarak yang ditempuh mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "97 km",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "111 km",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "60 km",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "37 km",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "185 km",
+        "score": 0
+      }
+    ],
+    "explanation": "10 × 6 = 60 mil laut. 60 × 1,852 = sekitar 111 km.",
+    "quickTip": "Knot berarti mil laut per jam.",
+    "reference": "Kisi-kisi SKB Kelautan: navigasi",
+    "skbTags": [
+      "Kapal dan Navigasi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "GT (gross tonnage) kapal menunjukkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "panjang kapal dari haluan ke buritan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jumlah ikan yang ditangkap setiap tahun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kecepatan kapal pada muatan penuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "volume seluruh ruang tertutup kapal",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "berat mesin utama beserta bahan bakarnya",
+        "score": 0
+      }
+    ],
+    "explanation": "GT dihitung dari volume ruang tertutup, bukan berat kapal. Ukuran ini dipakai dalam perizinan.",
+    "quickTip": "GT adalah ukuran ruang, bukan berat.",
+    "reference": "Kisi-kisi SKB Kelautan: kapal perikanan",
+    "skbTags": [
+      "Kapal dan Navigasi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kapal memuat ikan di dek atas karena palkanya penuh. Setelah itu, kapal oleng lama dan lambat tegak kembali. Penjelasan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mesin kapal terlalu kuat dibandingkan berat muatannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "titik berat turun sehingga kapal menjadi terlalu stabil",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "titik berat naik sehingga stabilitas kapal berkurang",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "daya apung hilang karena ikan menyerap air laut",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "air laut menjadi lebih ringan ketika kapal penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Muatan di atas menaikkan titik berat dan mengecilkan tinggi metasentrum. Kapal yang oleng lambat berisiko terbalik.",
+    "quickTip": "Muatan tinggi, stabilitas rendah.",
+    "reference": "Kisi-kisi SKB Kelautan: kapal perikanan",
+    "skbTags": [
+      "Kapal dan Navigasi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Nakhoda kapal kecil melihat awan kumulonimbus, angin menguat, dan pesan BMKG tentang gelombang 3 meter. Daerah ikan tinggal satu jam lagi. Keputusan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Berlindung ke pelabuhan terdekat dan mengabarkan posisinya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Melanjutkan sebentar karena ikan sudah hampir terlihat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menambah kecepatan supaya sampai sebelum ombak datang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membuang jaket keselamatan supaya kapalnya menjadi ringan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mematikan mesin dan menunggu badai lewat di laut terbuka",
+        "score": 0
+      }
+    ],
+    "explanation": "Gelombang 3 meter berbahaya bagi kapal kecil. Tangkapan dapat dicari pada hari lain.",
+    "quickTip": "Keselamatan mendahului tangkapan.",
+    "reference": "BMKG, peringatan gelombang",
+    "skbTags": [
+      "Kapal dan Navigasi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Organ yang digunakan sebagian besar ikan bertulang untuk mengatur daya apungnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lengkung insang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tutup insang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sirip ekor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "gurat sisi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "gelembung renang",
+        "score": 5
+      }
+    ],
+    "explanation": "Volume gas dalam gelembung renang mengatur kedudukan ikan di kolom air. Gurat sisi merasakan getaran dan tekanan.",
+    "quickTip": "Mengapung: gelembung renang.",
+    "reference": "Kisi-kisi SKB Kelautan: biologi ikan",
+    "skbTags": [
+      "Biologi Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Ikan air laut mempertahankan cairan tubuhnya dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyerap garam sebanyak-banyaknya melalui insang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengurangi pernapasan ketika salinitasnya naik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "banyak minum dan mengeluarkan sedikit urine pekat",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "mengeluarkan air sebanyak-banyaknya lewat kulit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak minum dan mengeluarkan banyak urine encer",
+        "score": 0
+      }
+    ],
+    "explanation": "Air laut lebih pekat daripada cairan tubuh ikan sehingga air cenderung keluar. Ikan minum air laut dan membuang garam lewat insang.",
+    "quickTip": "Di air laut, ikan kehilangan air.",
+    "reference": "Kisi-kisi SKB Kelautan: biologi ikan",
+    "skbTags": [
+      "Biologi Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Tuna, cakalang, dan tongkol termasuk kelompok ikan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "karang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "demersal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "anadrom",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pelagis",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "bentik",
+        "score": 0
+      }
+    ],
+    "explanation": "Ikan pelagis hidup di permukaan sampai kolom air. Ikan demersal hidup di dekat dasar.",
+    "quickTip": "Pelagis di kolom air, demersal di dasar.",
+    "reference": "Kisi-kisi SKB Kelautan: biologi ikan",
+    "skbTags": [
+      "Biologi Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Nelayan panen besar pada bulan April ketika ikan berkumpul untuk memijah. Tiga tahun kemudian, jumlah anak ikan turun tajam. Pengaturan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menangkap induknya lebih awal pada bulan Maret",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menebar ikan hias di lokasi pemijahan tersebut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menutup lokasi pemijahan pada musim memijah",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menutup lokasi yang tidak pernah ada ikannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menambah alat tangkap hanya pada bulan April",
+        "score": 0
+      }
+    ],
+    "explanation": "Menangkap kumpulan induk mengurangi telur yang dihasilkan. Penutupan musiman melindungi masa yang paling menentukan.",
+    "quickTip": "Lindungi induk ketika memijah.",
+    "reference": "Kisi-kisi SKB Kelautan: pengelolaan perikanan",
+    "skbTags": [
+      "Biologi Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Dua jenis ikan memiliki stok sama besar. Jenis X matang pada umur 1 tahun dan bertelur jutaan butir. Jenis Y matang umur 15 tahun dan beranak sedikit. Pernyataan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Y dapat ditangkap lebih banyak karena umurnya panjang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "X lebih mudah habis karena telurnya terlalu banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Y lebih mudah habis karena pemulihannya jauh lebih lambat",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "X tidak akan pernah berkurang walaupun ditangkap terus",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Keduanya sama rentan karena jumlah stoknya sama besar",
+        "score": 0
+      }
+    ],
+    "explanation": "Jenis yang lambat dewasa dan sedikit keturunannya, seperti banyak hiu, pulih sangat lambat setelah ditangkap berlebih.",
+    "quickTip": "Lambat dewasa berarti lambat pulih.",
+    "reference": "Kisi-kisi SKB Kelautan: biologi ikan",
+    "skbTags": [
+      "Biologi Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Alat untuk mengukur salinitas air tambak adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "higrometer",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "refraktometer",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "anemometer",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "termometer",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "luxmeter",
+        "score": 0
+      }
+    ],
+    "explanation": "Refraktometer membaca salinitas dari pembiasan cahaya, umumnya dalam satuan ppt.",
+    "quickTip": "Salinitas: refraktometer.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Kualitas Air Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Oksigen terlarut di kolam dengan banyak plankton biasanya paling rendah pada...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sore menjelang matahari terbenam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "setelah matahari meninggi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "awal sore hari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tengah hari yang cerah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menjelang matahari terbit",
+        "score": 5
+      }
+    ],
+    "explanation": "Sepanjang malam tidak ada fotosintesis, sedangkan semua makhluk terus bernapas. Oksigen mencapai titik terendah sebelum fajar.",
+    "quickTip": "Malam hanya memakai, tidak menghasilkan.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Kualitas Air Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Amonia dalam air menjadi lebih beracun bagi ikan ketika...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pH dan suhunya naik",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "cahaya mataharinya berkurang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "airnya menjadi lebih jernih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pH dan suhunya turun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "salinitasnya sedikit naik",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada pH dan suhu lebih tinggi, amonia tak terionisasi (NH₃) yang beracun bertambah dibandingkan ion amonium.",
+    "quickTip": "pH naik, NH₃ naik.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Kualitas Air Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Pukul 05.00 ikan megap-megap di permukaan. Oksigen terlarut 1,8 mg/L dan warna air hijau pekat. Tindakan pertama yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunggu siang hari karena oksigen akan naik dengan sendirinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyalakan aerator, menambah air baru, dan menunda pakan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Memupuk kolam supaya planktonnya bertambah banyak lagi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menebar kapur sebanyak mungkin tanpa mengukur pH airnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menambah pakan supaya ikan memperoleh tenaga tambahan",
+        "score": 0
+      }
+    ],
+    "explanation": "Oksigen 1,8 mg/L sangat rendah dan harus segera dinaikkan. Pakan menambah kebutuhan oksigen, dan pupuk memperparah kepadatan plankton.",
+    "quickTip": "Naikkan oksigen lebih dahulu.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Kualitas Air Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kolam A: oksigen 5,5 mg/L, amonia 0,02 mg/L. Kolam B: oksigen 5,2 mg/L, amonia 1,4 mg/L. Ikan di B lesu dan kurang makan. Tindakan yang paling tepat di B adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambah aerator saja karena oksigennya lebih rendah dari kolam A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberi pakan berprotein lebih tinggi supaya ikan kembali lahap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menambah jumlah ikan supaya persaingan makannya menjadi lebih baik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengganti sebagian air, mengurangi pakan, dan membuang sisanya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menyamakan warna airnya dengan kolam A supaya ikannya tidak lesu",
+        "score": 0
+      }
+    ],
+    "explanation": "Oksigen kedua kolam hampir sama. Yang berbeda adalah amonia, yang berasal dari sisa pakan dan kotoran. Protein tambahan akan memperburuknya.",
+    "quickTip": "Cari parameter yang paling berbeda.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Kualitas Air Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Pemberian aklimatisasi ketika menebar benih bertujuan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyesuaikan benih dengan suhu dan air kolam",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "membuat benih berpuasa selama satu minggu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengurangi ukuran benih sebelum ditebar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menandai benih supaya mudah dihitung kembali",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mempercepat benih menghasilkan telur pertama",
+        "score": 0
+      }
+    ],
+    "explanation": "Perubahan suhu, pH, atau salinitas yang mendadak membuat benih stres dan mati.",
+    "quickTip": "Sesuaikan pelan-pelan.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Teknik Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Sebanyak 5.000 benih ditebar. Tingkat hidupnya 90% dan berat rata-rata saat panen 200 gram. Hasil panennya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "450 kg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "1.000 kg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "900 kg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "800 kg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "9.000 kg",
+        "score": 0
+      }
+    ],
+    "explanation": "5.000 × 0,9 × 0,2 kg = 900 kg.",
+    "quickTip": "Kalikan jumlah hidup dengan berat rata-ratanya.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Teknik Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Menanam rumput laut, memelihara kerang, dan ikan dalam satu sistem sehingga limbah satu jenis dimanfaatkan jenis lain disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "monokultur",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "domestikasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pembenihan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "restocking",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "IMTA",
+        "score": 5
+      }
+    ],
+    "explanation": "Integrated Multi-Trophic Aquaculture (IMTA) memadukan jenis dari tingkat makanan berbeda.",
+    "quickTip": "Multi-trophic: banyak tingkat makanan.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Teknik Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Biomassa ikan 1.500 kg dan pakannya 3% per hari. Pakan dibagi tiga kali. Banyak pakan setiap pemberian adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30 kg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "50 kg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "5 kg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "45 kg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "15 kg",
+        "score": 5
+      }
+    ],
+    "explanation": "1.500 × 3% = 45 kg per hari. Dibagi tiga menjadi 15 kg setiap pemberian.",
+    "quickTip": "Hitung jatah sehari, lalu bagi frekuensinya.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Teknik Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Penambak menaikkan padat tebar udang dari 80 menjadi 200 ekor per meter persegi tanpa mengubah aerasi dan pengolahan limbah. Akibat yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "salinitas tambak naik karena jumlah udangnya bertambah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kebutuhan oksigennya turun karena udang saling berdekatan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kualitas air turun dan risiko penyakit serta kematian naik",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "hasil panen pasti naik dua setengah kali lipat dengan biaya sama",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sisa pakan berkurang karena udang makan lebih sedikit",
+        "score": 0
+      }
+    ],
+    "explanation": "Daya dukung ditentukan oleh oksigen dan pengolahan limbah. Padat tebar yang naik tanpa dukungan itu mempertinggi risiko gagal panen.",
+    "quickTip": "Padat tebar mengikuti daya dukung.",
+    "reference": "Kisi-kisi SKB Kelautan: budi daya",
+    "skbTags": [
+      "Teknik Budi Daya",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Penyakit bintik putih pada udang yang disebabkan virus dikenal dengan singkatan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "WSSV",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "VNN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KHV",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "EHP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "TiLV",
+        "score": 0
+      }
+    ],
+    "explanation": "White Spot Syndrome Virus (WSSV) menyerang udang. KHV menyerang ikan mas dan koi, dan TiLV menyerang nila.",
+    "quickTip": "White spot: WSSV.",
+    "reference": "Kisi-kisi SKB Kelautan: kesehatan ikan",
+    "skbTags": [
+      "Kesehatan Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Bintik putih seperti butiran garam pada kulit ikan air tawar umumnya disebabkan parasit...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Saprolegnia sp.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Vibrio harveyi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Argulus sp.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Ichthyophthirius multifiliis",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Aeromonas hydrophila",
+        "score": 0
+      }
+    ],
+    "explanation": "Penyakit ich atau white spot disebabkan protozoa. Aeromonas dan Vibrio adalah bakteri, dan Saprolegnia adalah jamur air.",
+    "quickTip": "Ich: butiran garam di kulit.",
+    "reference": "Kisi-kisi SKB Kelautan: kesehatan ikan",
+    "skbTags": [
+      "Kesehatan Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Penggunaan antibiotik tanpa dosis dan diagnosis yang tepat pada budi daya berisiko...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghilangkan kebutuhan ikan terhadap pakannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menimbulkan bakteri kebal dan residu pada ikan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mengubah ikan air tawar menjadi ikan air laut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membuat ikan tumbuh terlalu lambat selamanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menaikkan kadar oksigen terlarut di dalam kolam",
+        "score": 0
+      }
+    ],
+    "explanation": "Resistensi antimikroba membahayakan ikan dan manusia, dan residunya membuat produk ditolak pasar.",
+    "quickTip": "Pikirkan resistensi dan residu.",
+    "reference": "Kisi-kisi SKB Kelautan: kesehatan ikan",
+    "skbTags": [
+      "Kesehatan Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Ikan mas mati massal dengan insang rusak. Kolam lain di hulu berisi nila tetap sehat. Kemungkinan yang paling perlu diperiksa di laboratorium adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keracunan garam karena airnya berasal dari hulu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kekurangan cahaya karena kolamnya terlalu dalam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "infeksi WSSV karena menyerang semua ikan tawar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "infeksi TiLV karena hanya menyerang ikan mas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "infeksi KHV karena menyerang ikan mas dan koi",
+        "score": 5
+      }
+    ],
+    "explanation": "KHV khas menyerang ikan mas dan koi. Nila yang tetap sehat memperkuat dugaan penyakit khusus inang.",
+    "quickTip": "Lihat jenis mana yang mati dan mana yang selamat.",
+    "reference": "Kisi-kisi SKB Kelautan: kesehatan ikan",
+    "skbTags": [
+      "Kesehatan Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Satu petak tambak terjangkit penyakit menular. Pekerja memakai jaring dan ember yang sama untuk semua petak. Tindakan yang paling mendesak adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkan udang yang sakit ke petak yang paling kosong",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengisolasi petak itu dan memisahkan alat kerjanya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Membuang air petak yang sakit ke saluran masuk petak lain",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memanen semua petak dan menjual udangnya sebagai benih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menambah pakan di semua petak supaya udangnya lebih kuat",
+        "score": 0
+      }
+    ],
+    "explanation": "Biosekuriti memutus penularan melalui alat, air, dan pekerja. Air petak yang sakit harus diolah sebelum dibuang.",
+    "quickTip": "Putuskan jalur penularannya.",
+    "reference": "Kisi-kisi SKB Kelautan: kesehatan ikan",
+    "skbTags": [
+      "Kesehatan Ikan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Suhu penyimpanan ikan beku yang dianjurkan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "−5 °C sampai 0 °C",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "4 °C sampai 10 °C",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0 °C sampai 4 °C",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "−18 °C atau lebih rendah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "10 °C atau lebih rendah",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada −18 °C, bakteri tidak tumbuh dan kerusakan berjalan sangat lambat. Ikan segar berpendingin es disimpan mendekati 0 °C.",
+    "quickTip": "Beku: minus 18.",
+    "reference": "Kisi-kisi SKB Kelautan: pascapanen perikanan",
+    "skbTags": [
+      "Penanganan Hasil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Tuna yang dibiarkan pada suhu tinggi dapat menyebabkan keracunan mirip alergi akibat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sianida",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "formalin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "histamin",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "merkuri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "aflatoksin",
+        "score": 0
+      }
+    ],
+    "explanation": "Bakteri mengubah histidin menjadi histamin. Zat ini tahan panas, sehingga memasak tidak menghilangkannya.",
+    "quickTip": "Tuna dan suhu buruk: histamin.",
+    "reference": "Kisi-kisi SKB Kelautan: keamanan produk perikanan",
+    "skbTags": [
+      "Penanganan Hasil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Ciri ikan yang masih segar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "perut lembek dan baunya menyengat seperti amonia",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "daging lunak dan bekas tekanannya tidak kembali",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mata cekung keruh dan insang cokelat pucat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mata cembung jernih dan insang merah cerah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "sisik mudah lepas dan lendirnya berbau asam",
+        "score": 0
+      }
+    ],
+    "explanation": "Ikan segar juga berdaging kenyal dan berbau khas laut yang ringan.",
+    "quickTip": "Cembung, jernih, merah.",
+    "reference": "Kisi-kisi SKB Kelautan: pascapanen perikanan",
+    "skbTags": [
+      "Penanganan Hasil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Ikan yang ditangkap pukul 02.00 disusun setinggi satu meter tanpa es, lalu dibekukan pukul 11.00. Setelah dicairkan, mutunya tetap buruk. Penjelasan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pembekuan selalu membuat ikan membusuk lebih cepat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ikan malam hari memiliki mutu lebih rendah dari siang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "suhu beku mengaktifkan kembali bakteri yang sudah mati",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kerusakan sebelum pembekuan tidak dapat dipulihkan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "ikan harus dicairkan dahulu sebelum masuk pembeku",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembekuan hanya memperlambat penurunan mutu. Rantai dingin harus dimulai segera setelah ikan ditangkap, dan tumpukan tinggi merusak daging.",
+    "quickTip": "Membekukan berarti menahan, bukan memperbaiki.",
+    "reference": "Kisi-kisi SKB Kelautan: pascapanen perikanan",
+    "skbTags": [
+      "Penanganan Hasil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Eksportir ditolak karena histamin tinggi pada 3 dari 20 lot. Ketiganya berasal dari kapal yang tiba pada hari yang sama. Penyelidikan yang paling tepat dimulai dari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "suhu gudang negara tujuan setelah penolakan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "catatan suhu dan lama penanganan di kapal itu",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "jumlah pekerja di bagian penjualan ekspor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ukuran huruf pada label nama perusahaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "warna kemasan pada kedua puluh lot tersebut",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesamaan ketiga lot adalah kapal dan waktunya. Histamin terbentuk karena suhu dan waktu, sehingga catatan rantai dingin harus diperiksa.",
+    "quickTip": "Cari kesamaan pada lot yang bermasalah.",
+    "reference": "Kisi-kisi SKB Kelautan: keamanan produk perikanan",
+    "skbTags": [
+      "Penanganan Hasil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Bahan yang dilarang digunakan untuk mengawetkan ikan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "garam dapur",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "formalin",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "es batu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "asap cair",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "cuka makan",
+        "score": 0
+      }
+    ],
+    "explanation": "Formalin berbahaya bagi kesehatan dan bukan bahan tambahan pangan.",
+    "quickTip": "Formalin bukan untuk pangan.",
+    "reference": "Kisi-kisi SKB Kelautan: keamanan produk perikanan",
+    "skbTags": [
+      "Pengolahan dan Mutu",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Penggaraman mengawetkan ikan terutama dengan cara...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menambah oksigen ke dalam jaringan daging ikan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menaikkan suhu ikan sampai seluruh bakterinya mati",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghilangkan seluruh mineral yang ada pada ikan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menurunkan kadar air yang tersedia bagi mikroba",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "mengubah protein ikan menjadi lemak yang padat",
+        "score": 0
+      }
+    ],
+    "explanation": "Garam menarik air dari daging dan sel mikroba sehingga aktivitas airnya turun.",
+    "quickTip": "Garam mengikat air.",
+    "reference": "Kisi-kisi SKB Kelautan: pengolahan ikan",
+    "skbTags": [
+      "Pengolahan dan Mutu",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Bahan utama pembuatan agar-agar adalah rumput laut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Gracilaria",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Ulva",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sargassum",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Padina",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Caulerpa",
+        "score": 0
+      }
+    ],
+    "explanation": "Gracilaria dan Gelidium menghasilkan agar. Eucheuma menghasilkan karaginan, dan Sargassum menghasilkan alginat.",
+    "quickTip": "Agar: Gracilaria. Karaginan: Eucheuma.",
+    "reference": "Kisi-kisi SKB Kelautan: pengolahan rumput laut",
+    "skbTags": [
+      "Pengolahan dan Mutu",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Ikan Rp20.000 per kg diolah menjadi abon. Dari 5 kg ikan diperoleh 2 kg abon dengan biaya olah Rp60.000. Abon dijual Rp120.000 per kg. Keuntungan dari 5 kg ikan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp240.000",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp100.000",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp140.000",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp80.000",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Rp180.000",
+        "score": 0
+      }
+    ],
+    "explanation": "Penjualan 2 × 120.000 = Rp240.000. Biaya 100.000 + 60.000 = Rp160.000. Keuntungannya Rp80.000.",
+    "quickTip": "Kurangi biaya bahan dan biaya olah.",
+    "reference": "Kisi-kisi SKB Kelautan: pengolahan ikan",
+    "skbTags": [
+      "Pengolahan dan Mutu",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Pelaku usaha kecil ingin mengekspor kerupuk ikan, tetapi hasil uji mutunya berubah-ubah. Pendampingan yang paling tepat didahulukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Merancang kemasan mewah sebelum memperbaiki prosesnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menambah jumlah produksi supaya harga satuannya menurun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mencari pembeli yang tidak pernah meminta hasil uji mutu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membakukan resep, proses, dan pencatatan di setiap tahap",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Mengirim contoh terbaik supaya lolos pemeriksaan pertama",
+        "score": 0
+      }
+    ],
+    "explanation": "Mutu yang konsisten memerlukan proses baku. Catatan produksi juga membantu menemukan penyebab ketika hasil ujinya berubah.",
+    "quickTip": "Stabilkan prosesnya sebelum memperbesar pasar.",
+    "reference": "Kisi-kisi SKB Kelautan: pengolahan ikan",
+    "skbTags": [
+      "Pengolahan dan Mutu",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Contoh satwa laut yang dilindungi penuh di Indonesia adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cumi-cumi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penyu hijau",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "ikan bandeng",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "udang vaname",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ikan kembung",
+        "score": 0
+      }
+    ],
+    "explanation": "Semua jenis penyu laut di Indonesia dilindungi, termasuk telurnya.",
+    "quickTip": "Penyu: semua jenis dilindungi.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Konservasi Perairan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Manfaat zona inti kawasan konservasi bagi nelayan di sekitarnya disebut efek limpahan, yaitu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "air tawar mengalir keluar dari zona inti",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sampah laut berpindah ke luar kawasan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "terumbu karang berpindah mengikuti arus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ikan dewasa dan larva menyebar ke luar zona",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "nelayan berpindah ke pekerjaan di darat",
+        "score": 0
+      }
+    ],
+    "explanation": "Perlindungan memungkinkan ikan tumbuh besar dan memijah, lalu sebagian menyebar ke daerah penangkapan.",
+    "quickTip": "Limpahan: ikan keluar dari zona aman.",
+    "reference": "Kisi-kisi SKB Kelautan: konservasi perairan",
+    "skbTags": [
+      "Konservasi Perairan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Terumbu karang memutih (bleaching) terutama karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ikan karang memakan seluruh kapur pada permukaan karang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "air laut menjadi terlalu jernih sehingga karangnya terbakar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "suhu air laut naik sehingga karang kehilangan alga simbionnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "suhu air laut turun sehingga karang membentuk lapisan es",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "karang memasuki musim berbunga seperti tumbuhan di darat",
+        "score": 0
+      }
+    ],
+    "explanation": "Zooxanthellae keluar ketika karang tertekan panas. Karang masih dapat pulih bila tekanannya segera berkurang.",
+    "quickTip": "Memutih karena kehilangan alga.",
+    "reference": "Kisi-kisi SKB Kelautan: konservasi perairan",
+    "skbTags": [
+      "Konservasi Perairan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kawasan konservasi baru ditolak nelayan karena menutup tempat mereka mencari ikan. Pendekatan yang paling mungkin berhasil adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memasang pelampung batas lalu menghukum pelanggar sejak hari pertama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkan perkampungan nelayan sejauh mungkin dari pantai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Membatalkan kawasan konservasi di seluruh provinsi secara permanen",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membuka seluruh zona inti pada hari pasar supaya nelayan senang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyusun zonasi bersama nelayan dan memantau hasilnya terbuka",
+        "score": 5
+      }
+    ],
+    "explanation": "Pengetahuan nelayan membantu menentukan zona yang tepat. Keterlibatan dan hasil yang terlihat meningkatkan kepatuhan.",
+    "quickTip": "Libatkan yang terdampak sejak penyusunan.",
+    "reference": "Kisi-kisi SKB Kelautan: konservasi perairan",
+    "skbTags": [
+      "Konservasi Perairan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-075",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Tutupan karang hidup di lokasi A turun dari 60% menjadi 45%, dan di lokasi B dari 30% menjadi 20%. Pernyataan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tutupan B kini lebih tinggi daripada tutupan di lokasi A",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Penurunan relatif A lebih besar, yaitu separuh dari semula",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Penurunan relatif B lebih besar, yaitu sepertiga dari semula",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Penurunan relatif keduanya sama besar, yaitu seperempatnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Penurunan A dalam poin persen lebih kecil daripada di B",
+        "score": 0
+      }
+    ],
+    "explanation": "A turun 15 poin atau 25% dari semula. B turun 10 poin atau 33% dari semula.",
+    "quickTip": "Bedakan poin persen dan perubahan relatif.",
+    "reference": "Kisi-kisi SKB Kelautan: konservasi perairan",
+    "skbTags": [
+      "Konservasi Perairan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-076",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Pulau kecil menurut undang-undang adalah pulau dengan luas paling besar...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "200 km²",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "500 km²",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "2.000 km²",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "5.000 km²",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "20.000 km²",
+        "score": 0
+      }
+    ],
+    "explanation": "Pulau kecil memiliki luas lebih kecil atau sama dengan 2.000 km² beserta kesatuan ekosistemnya.",
+    "quickTip": "Dua ribu kilometer persegi.",
+    "reference": "UU 27/2007 jo. UU 1/2014 tentang Pengelolaan Wilayah Pesisir dan Pulau-Pulau Kecil",
+    "skbTags": [
+      "Pesisir dan Pulau Kecil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-077",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Sempadan pantai ditetapkan paling sedikit 100 meter dari titik...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "surut terendah ke arah darat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "surut terendah ke arah laut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pasang tertinggi ke arah laut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pecah gelombang ke arah darat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pasang tertinggi ke arah darat",
+        "score": 5
+      }
+    ],
+    "explanation": "Sempadan melindungi pantai dari kerusakan dan menjaga keselamatan serta akses publik.",
+    "quickTip": "Dari pasang tertinggi menuju darat.",
+    "reference": "UU 27/2007 jo. UU 1/2014 tentang Pengelolaan Wilayah Pesisir dan Pulau-Pulau Kecil",
+    "skbTags": [
+      "Pesisir dan Pulau Kecil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-078",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Pemerintah memprioritaskan sebuah pulau kecil terluar yang menjadi tempat titik dasar garis pangkal. Alasan utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pulau itu menentukan batas wilayah laut negara",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pulau itu selalu memiliki penduduk paling banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pulau itu selalu menghasilkan minyak dan gas bumi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pulau itu berada paling dekat dengan ibu kota negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pulau itu tidak pernah terkena abrasi dan gelombang",
+        "score": 0
+      }
+    ],
+    "explanation": "Titik dasar di pulau terluar dipakai menarik garis pangkal kepulauan. Kerusakannya dapat memengaruhi pengelolaan batas wilayah.",
+    "quickTip": "Titik dasar menentukan garis pangkal.",
+    "reference": "UU 27/2007 jo. UU 1/2014 tentang Pengelolaan Wilayah Pesisir dan Pulau-Pulau Kecil",
+    "skbTags": [
+      "Pesisir dan Pulau Kecil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-079",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Setelah pemecah ombak dibangun di desa A, pantai di A bertambah, tetapi pantai desa B di sebelahnya terkikis 12 meter. Penjelasan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bangunan itu menahan pasir yang biasanya bergerak ke desa B",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "bangunan itu menurunkan permukaan laut hanya di depan desa B",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "warga desa B memindahkan pasirnya ke desa A pada malam hari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "gelombang laut berhenti di A dan tidak pernah mencapai desa B",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "bangunan itu menambah curah hujan di sepanjang pantai desa B",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasir bergerak sejajar pantai. Bangunan yang menahannya di satu tempat mengurangi pasokan di tempat berikutnya.",
+    "quickTip": "Pasir yang tertahan di sini hilang di sebelah.",
+    "reference": "Kisi-kisi SKB Kelautan: pesisir",
+    "skbTags": [
+      "Pesisir dan Pulau Kecil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-080",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Investor ingin membangun vila di pulau seluas 60 hektare. Sumur warga sudah mulai asin. Pertimbangan yang paling menentukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kecepatan perahu wisata dari daratan ke pulau itu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "lama kontrak karyawan yang bekerja di vila tersebut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "warna bangunan yang serasi dengan pemandangan laut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jumlah kamar yang paling menguntungkan bagi investor",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "daya dukung air tawar pulau dan kebutuhan warganya",
+        "score": 5
+      }
+    ],
+    "explanation": "Sumur yang asin menandakan intrusi air laut. Pengambilan air tambahan dapat memperparahnya, sehingga daya dukung menentukan boleh tidaknya pembangunan.",
+    "quickTip": "Pulau kecil dibatasi air tawarnya.",
+    "reference": "UU 27/2007 jo. UU 1/2014 tentang Pengelolaan Wilayah Pesisir dan Pulau-Pulau Kecil",
+    "skbTags": [
+      "Pesisir dan Pulau Kecil",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-081",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Izin dasar yang menyatakan kesesuaian lokasi kegiatan menetap di laut dengan rencana tata ruangnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SLO",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "AMDAL",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "NIB",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SIM",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "KKPRL",
+        "score": 5
+      }
+    ],
+    "explanation": "Kesesuaian Kegiatan Pemanfaatan Ruang Laut (KKPRL) diperiksa sebelum kegiatan memanfaatkan ruang laut.",
+    "quickTip": "RL berarti ruang laut.",
+    "reference": "Kisi-kisi SKB Kelautan: tata ruang laut",
+    "skbTags": [
+      "Tata Ruang Laut",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-082",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Perencanaan ruang laut diperlukan terutama untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menentukan harga tiket kapal penumpang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengurangi benturan antar kegiatan di laut",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menyamakan kedalaman laut di setiap daerah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghapus jalur pelayaran antar pulau besar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membagi laut menjadi milik perseorangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Penangkapan ikan, pelayaran, pipa, wisata, dan konservasi memakai ruang yang sama sehingga perlu diatur.",
+    "quickTip": "Satu ruang, banyak kepentingan.",
+    "reference": "UU 32/2014 tentang Kelautan",
+    "skbTags": [
+      "Tata Ruang Laut",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-083",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "ALKI adalah jalur yang ditetapkan untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penangkapan ikan oleh kapal asing tanpa perizinan khusus",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pelayaran dan penerbangan internasional melintasi kepulauan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "lomba perahu layar tahunan antar provinsi di Indonesia",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pembuangan limbah kapal niaga dari seluruh dunia ke laut",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemasangan rumpon dan keramba oleh kelompok nelayan",
+        "score": 0
+      }
+    ],
+    "explanation": "Alur Laut Kepulauan Indonesia (ALKI) digunakan untuk hak lintas alur laut kepulauan.",
+    "quickTip": "Alur untuk melintas, bukan menangkap.",
+    "reference": "UU 32/2014 tentang Kelautan",
+    "skbTags": [
+      "Tata Ruang Laut",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-084",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Rencana keramba jaring apung seluas 5 hektare bertumpang tindih 1 hektare dengan alur pelayaran. Jalan keluar yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta kapal penumpang berhati-hati ketika melewati keramba",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengizinkan keramba karena hanya seperlima luasnya yang bermasalah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menggeser atau memperkecil keramba sehingga berada di luar alur",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Memasang keramba tanpa lampu supaya tidak terlihat dari kapal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menutup alur pelayaran selama masa pemeliharaan ikan berlangsung",
+        "score": 0
+      }
+    ],
+    "explanation": "Tumpang tindih kecil pun membahayakan keselamatan pelayaran. Lokasi keramba masih dapat diubah, sedangkan alurnya sudah dipakai.",
+    "quickTip": "Pindahkan yang masih dapat dipindahkan.",
+    "reference": "Kisi-kisi SKB Kelautan: tata ruang laut",
+    "skbTags": [
+      "Tata Ruang Laut",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-085",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Perusahaan sudah membangun dermaga khusus sebelum memiliki persetujuan ruang laut. Alasannya, izin usaha di darat sudah lengkap. Pernyataan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Persetujuannya boleh diurus kapan saja setelah dermaganya digunakan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Izin di darat tidak menggantikan persetujuan pemanfaatan ruang laut",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Dermaga tidak termasuk kegiatan pemanfaatan ruang laut yang menetap",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Izin di darat otomatis berlaku sampai 12 mil laut dari garis pantai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Persetujuan ruang laut hanya diperlukan untuk kapal penangkap ikan",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap ruang memiliki persetujuannya sendiri. Kegiatan menetap di laut tanpa kesesuaian ruang dapat dikenai sanksi administratif.",
+    "quickTip": "Darat dan laut diperiksa terpisah.",
+    "reference": "Kisi-kisi SKB Kelautan: tata ruang laut",
+    "skbTags": [
+      "Tata Ruang Laut",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-086",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Naiknya massa air dalam yang dingin dan kaya hara ke permukaan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sedimentasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "evaporasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "abrasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "upwelling",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "downwelling",
+        "score": 0
+      }
+    ],
+    "explanation": "Upwelling menyuburkan perairan karena haranya dimanfaatkan fitoplankton sehingga ikan berkumpul.",
+    "quickTip": "Up berarti naik.",
+    "reference": "Kisi-kisi SKB Kelautan: oseanografi",
+    "skbTags": [
+      "Oseanografi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-087",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Pasang purnama (spring tide) terjadi ketika...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bumi berada paling jauh dari matahari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "suhu permukaan laut mencapai puncaknya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "angin bertiup dari darat menuju laut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bulan, bumi, dan matahari berada segaris",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "bulan dan matahari membentuk sudut siku-siku",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada bulan baru dan purnama, gaya tarik bulan dan matahari saling menguatkan. Pasang perbani terjadi pada kedudukan siku-siku.",
+    "quickTip": "Segaris: kuat. Siku-siku: lemah.",
+    "reference": "Kisi-kisi SKB Kelautan: oseanografi",
+    "skbTags": [
+      "Oseanografi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-088",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Citra satelit menunjukkan klorofil-a tinggi dan suhu permukaan laut lebih rendah daripada sekitarnya. Daerah itu kemungkinan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "miskin hara dan tidak memiliki makhluk hidup sama sekali",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tertutup es sehingga tidak dapat dilayari kapal kayu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "subur dan berpotensi menjadi daerah penangkapan ikan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "tercemar minyak sehingga kapal harus segera menjauhinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sangat dangkal sehingga kapal akan kandas di dalamnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Klorofil-a menunjukkan fitoplankton, dan suhu rendah menandakan upwelling. Keduanya dipakai dalam peta prakiraan daerah penangkapan ikan.",
+    "quickTip": "Hijau dan dingin: subur.",
+    "reference": "Kisi-kisi SKB Kelautan: oseanografi",
+    "skbTags": [
+      "Oseanografi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-089",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Peta daerah penangkapan menunjukkan titik potensial, tetapi nelayan tidak menemukan ikan karena berangkat empat hari setelah peta terbit. Pelajaran yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "peta itu cepat berubah sehingga ada batas masa pakainya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "peta itu menunjukkan jumlah ikan yang pasti tertangkap di jaring",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "satelit tidak pernah dapat dipakai untuk membantu nelayan kecil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "peta berlaku lebih lama ketika arus dan anginnya sedang kencang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "nelayan harus mencari di titik yang sama selama satu bulan penuh",
+        "score": 0
+      }
+    ],
+    "explanation": "Suhu dan klorofil berpindah mengikuti arus. Prakiraan berlaku beberapa hari dan menunjukkan peluang, bukan kepastian.",
+    "quickTip": "Data laut memiliki masa pakai.",
+    "reference": "Kisi-kisi SKB Kelautan: oseanografi",
+    "skbTags": [
+      "Oseanografi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-090",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Air pasang tertinggi diperkirakan pukul 13.00, bersamaan dengan gelombang tinggi dan hujan lebat. Desa pesisir hanya memiliki waktu tiga jam. Prioritas pertama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menambatkan perahu lebih dekat ke pantai supaya mudah dipakai nelayan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menunggu air masuk ke rumah warga sebagai tanda waktunya mengungsi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memindahkan kelompok rentan dari daerah rendah lewat jalur aman",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "memotret gelombang di dermaga supaya kejadiannya tercatat dengan baik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memperkirakan kerugian tambak untuk laporan bulanan kepada kecamatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketiga faktor memperbesar banjir rob. Jiwa manusia, terutama lansia, anak, dan penyandang disabilitas, didahulukan sebelum aset.",
+    "quickTip": "Orang dahulu, terutama yang rentan.",
+    "reference": "Kisi-kisi SKB Kelautan: kebencanaan pesisir",
+    "skbTags": [
+      "Oseanografi",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-091",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Undang-undang tentang perlindungan dan pemberdayaan nelayan, pembudi daya ikan, dan petambak garam adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "UU 27 Tahun 2007",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "UU 32 Tahun 2014",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "UU 16 Tahun 2006",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "UU 31 Tahun 2004",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "UU 7 Tahun 2016",
+        "score": 5
+      }
+    ],
+    "explanation": "UU 7/2016 mengatur antara lain sarana, kepastian usaha, perlindungan risiko, dan pemberdayaan.",
+    "quickTip": "Nelayan, pembudi daya, petambak garam: 7/2016.",
+    "reference": "UU 7/2016",
+    "skbTags": [
+      "Pemberdayaan Nelayan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-092",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Nelayan meminjam modal dari pembeli ikan dan wajib menjual kepadanya dengan harga lebih rendah. Hubungan ini menyebabkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "posisi tawar nelayan menjadi lemah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "nelayan bebas memilih pembeli lain",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "nelayan memperoleh bunga simpanan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "harga ikan nelayan selalu tertinggi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "utang nelayan hilang setiap musim",
+        "score": 0
+      }
+    ],
+    "explanation": "Keterikatan utang menghapus pilihan pembeli. Koperasi dan pembiayaan yang mudah dijangkau dapat mengurangi ketergantungan itu.",
+    "quickTip": "Utang mengikat harga jual.",
+    "reference": "Kisi-kisi SKB Kelautan: pemberdayaan nelayan",
+    "skbTags": [
+      "Pemberdayaan Nelayan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-093",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Manfaat pelelangan ikan yang dilakukan terbuka adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ikan tidak perlu lagi diperiksa mutunya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "semua ikan memperoleh harga yang sama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pembeli dapat menentukan harga sendiri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "harga terbentuk dari persaingan pembeli",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "nelayan tidak perlu mencatat tangkapan",
+        "score": 0
+      }
+    ],
+    "explanation": "Beberapa pembeli yang bersaing secara terbuka membuat harga lebih adil dan tercatat.",
+    "quickTip": "Terbuka berarti bersaing.",
+    "reference": "Kisi-kisi SKB Kelautan: pemberdayaan nelayan",
+    "skbTags": [
+      "Pemberdayaan Nelayan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-094",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Istri nelayan sudah dilatih membuat bakso ikan. Enam bulan kemudian hanya 3 dari 30 orang yang berjualan. Yang lain tidak memiliki lemari pembeku dan pembeli. Tindak lanjut yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membantu alat bersama, izin produk, dan hubungan dengan pembeli",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menilai program berhasil karena semua peserta sudah hadir dan lulus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memilih peserta baru karena peserta yang lama dianggap kurang giat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengulang pelatihan membuat bakso dengan resep yang sama persis",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengganti pelatihannya dengan materi yang tidak berkaitan dengan ikan",
+        "score": 0
+      }
+    ],
+    "explanation": "Keterampilan sudah dimiliki. Hambatannya adalah sarana dan pasar, sehingga dukungan perlu menyentuh keduanya.",
+    "quickTip": "Pelatihan selesai ketika usahanya berjalan.",
+    "reference": "Kisi-kisi SKB Kelautan: pemberdayaan nelayan",
+    "skbTags": [
+      "Pemberdayaan Nelayan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-095",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Bantuan mesin perahu datang 20 unit, sedangkan nelayan yang memenuhi syarat 45 orang. Kepala desa mengusulkan saudaranya didahulukan. Cara penetapan yang paling adil adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunda pembagian sampai jumlah mesinnya mencapai 45 unit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengikuti usul kepala desa karena ia paling mengenal seluruh nelayannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memakai kriteria tertulis, memeriksa datanya, dan mengumumkan hasilnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membagikan mesin kepada yang datang paling pagi ke kantor desa",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menjual semua mesin lalu membagi uangnya sama rata kepada warga",
+        "score": 0
+      }
+    ],
+    "explanation": "Kriteria yang terbuka membuat keputusan dapat diperiksa dan mencegah benturan kepentingan.",
+    "quickTip": "Kriteria dahulu, nama kemudian.",
+    "reference": "Kisi-kisi SKB Kelautan: pemberdayaan nelayan",
+    "skbTags": [
+      "Pemberdayaan Nelayan",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-096",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "EASY",
+    "stem": "Ekonomi biru berarti memanfaatkan sumber daya laut untuk kesejahteraan sambil...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menutup laut dari semua kegiatan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengurangi jumlah penduduk pesisir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghabiskan stok ikan secepatnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengekspor semua hasil laut mentah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menjaga kesehatan ekosistemnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Ekonomi biru menyeimbangkan pertumbuhan ekonomi, kesejahteraan, dan kelestarian ekosistem laut.",
+    "quickTip": "Untung dan lestari sekaligus.",
+    "reference": "Kisi-kisi SKB Kelautan: ekonomi biru",
+    "skbTags": [
+      "Ekonomi Biru",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-097",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Karbon biru adalah karbon yang tersimpan terutama di...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "batu bara, minyak, dan gas lepas pantai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mangrove, lamun, dan rawa pasang surut",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "pasir, kerikil, dan batu karang yang mati",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kapal, dermaga, dan pabrik es pelabuhan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "awan, hujan, dan uap air di atas laut",
+        "score": 0
+      }
+    ],
+    "explanation": "Ekosistem pesisir menyimpan karbon dalam biomassa dan terutama di sedimennya untuk waktu yang lama.",
+    "quickTip": "Karbon biru: ekosistem pesisir.",
+    "reference": "Kisi-kisi SKB Kelautan: ekonomi biru",
+    "skbTags": [
+      "Ekonomi Biru",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-098",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "MEDIUM",
+    "stem": "Contoh hilirisasi rumput laut adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengolahnya menjadi karaginan di dalam negeri",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "mengekspornya kering tanpa pengolahan lanjut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengurangi panen supaya harganya naik tinggi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menanam bibit yang sama di lokasi lain",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menjualnya basah kepada pengepul terdekat",
+        "score": 0
+      }
+    ],
+    "explanation": "Hilirisasi mengolah bahan mentah menjadi produk bernilai lebih tinggi sehingga nilai tambahnya tetap di dalam negeri.",
+    "quickTip": "Hilir berarti diolah lebih lanjut.",
+    "reference": "Kisi-kisi SKB Kelautan: ekonomi biru",
+    "skbTags": [
+      "Ekonomi Biru",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-099",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Pilihan A menghasilkan Rp10 miliar per tahun selama 3 tahun, lalu ekosistemnya rusak. Pilihan B menghasilkan Rp4 miliar per tahun selama 20 tahun. Tanpa memperhitungkan nilai waktu uang, pernyataan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "B menghasilkan Rp24 miliar lebih banyak, tetapi berumur pendek",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "A lebih menguntungkan karena hasil tahunannya selalu lebih besar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Keduanya menghasilkan jumlah yang sama sehingga A lebih cepat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "A menghasilkan Rp6 miliar lebih banyak dan ekosistemnya terjaga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "B menghasilkan Rp50 miliar lebih banyak dan ekosistemnya terjaga",
+        "score": 5
+      }
+    ],
+    "explanation": "A menghasilkan 3 × 10 = Rp30 miliar dan B 20 × 4 = Rp80 miliar. Selisihnya Rp50 miliar.",
+    "quickTip": "Hitung sampai akhir masa manfaatnya.",
+    "reference": "Kisi-kisi SKB Kelautan: ekonomi biru",
+    "skbTags": [
+      "Ekonomi Biru",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-laut-100",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
+    "difficulty": "HOTS",
+    "stem": "Kota pesisir memiliki 12 ton sampah plastik per hari dan 40% di antaranya masuk ke laut lewat sungai. Dana hanya cukup untuk satu program tahun ini. Pilihan yang paling menekan sumbernya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memotret sampah pantai dan memasang fotonya di balai kota",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengecat jembatan sungai dengan gambar ikan dan terumbu karang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengumpulkan sampah di laut lepas dengan kapal setiap akhir bulan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memindahkan sampah pantai ke muara sungai yang jauh dari wisata",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengumpulkan sampah rumah tangga dan menahannya sebelum sungai",
+        "score": 5
+      }
+    ],
+    "explanation": "Sekitar 4,8 ton per hari masuk lewat sungai. Pengumpulan di sumber dan penahan di sungai lebih murah serta lebih efektif daripada mencari sampah di laut lepas.",
+    "quickTip": "Cegah sebelum sampai ke laut.",
+    "reference": "Kisi-kisi SKB Kelautan: sampah laut",
+    "skbTags": [
+      "Ekonomi Biru",
+      "Kelautan",
+      "Perikanan",
+      "KKP"
+    ],
+    "status": "PUBLISHED"
+  }
+]

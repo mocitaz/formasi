@@ -1,0 +1,3406 @@
+[
+  {
+    "id": "q-skb-uang-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Tahun anggaran di Indonesia berlangsung dari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "1 Juli sampai 30 Juni",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "1 April sampai 31 Maret",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "17 Agustus sampai 16 Agustus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "1 Januari sampai 31 Desember",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "1 Oktober sampai 30 September",
+        "score": 0
+      }
+    ],
+    "explanation": "Tahun anggaran mengikuti tahun kalender.",
+    "quickTip": "Sama dengan tahun kalender.",
+    "reference": "UU 17/2003 tentang Keuangan Negara, Pasal 4",
+    "skbTags": [
+      "Dasar Keuangan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Menurut UU Keuangan Negara, menteri atau pimpinan lembaga berkedudukan sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pemeriksa keuangan negara yang mandiri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bendahara umum negara dan pengelola kas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pemegang kekuasaan moneter negara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengguna anggaran dan pengguna barang",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "wakil pemerintah dalam BUMN dan BUMD",
+        "score": 0
+      }
+    ],
+    "explanation": "Menteri Keuangan adalah pengelola fiskal dan bendahara umum negara. Menteri lainnya adalah pengguna anggaran.",
+    "quickTip": "Memakai anggaran: pengguna anggaran.",
+    "reference": "UU 17/2003 tentang Keuangan Negara, Pasal 6",
+    "skbTags": [
+      "Dasar Keuangan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Semua penerimaan dan pengeluaran negara harus dicantumkan utuh dalam anggaran tanpa saling dikurangkan. Asas ini disebut asas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keseimbangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "spesialitas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tahunan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kesatuan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "bruto",
+        "score": 5
+      }
+    ],
+    "explanation": "Asas bruto melarang mencatat jumlah bersih setelah penerimaan dikurangi biaya pemungutannya.",
+    "quickTip": "Tanpa dikurangi: bruto.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: asas anggaran",
+    "skbTags": [
+      "Dasar Keuangan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Satker menerima sewa aula Rp40 juta, memakai Rp15 juta untuk perbaikan, lalu menyetor Rp25 juta. Kesalahannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyetor terlalu banyak karena seharusnya hanya menyetor Rp15 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memakai penerimaan langsung sebelum menyetorkannya ke kas negara",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mencatat Rp40 juta karena yang harus dicatat hanya jumlah bersihnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menyewakan aula karena aset negara tidak pernah boleh dimanfaatkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memperbaiki aula karena perbaikan harus dibayar oleh pihak penyewanya",
+        "score": 0
+      }
+    ],
+    "explanation": "Penerimaan disetor seluruhnya pada waktunya. Belanja perbaikan dibiayai lewat anggaran, kecuali ada izin penggunaan PNBP atau pola BLU.",
+    "quickTip": "Setor utuh, belanja lewat anggaran.",
+    "reference": "UU 1/2004 tentang Perbendaharaan Negara, Pasal 16",
+    "skbTags": [
+      "Dasar Keuangan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Fungsi anggaran untuk mengurangi pengangguran dan pemborosan sumber daya serta meningkatkan efisiensi perekonomian adalah fungsi alokasi. Contoh yang paling menunjukkan fungsi distribusi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penurunan belanja ketika perekonomian tumbuh terlalu cepat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pencocokan anggaran dengan realisasi oleh lembaga pemeriksa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pembangunan jembatan supaya biaya angkut barang menurun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bantuan tunai bagi keluarga miskin dari penerimaan pajak",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "penetapan target kinerja untuk setiap kementerian negara",
+        "score": 0
+      }
+    ],
+    "explanation": "Fungsi distribusi memperhatikan keadilan. Jembatan mencerminkan alokasi, dan penurunan belanja mencerminkan stabilisasi.",
+    "quickTip": "Pemerataan: distribusi.",
+    "reference": "UU 17/2003 tentang Keuangan Negara, penjelasan Pasal 3",
+    "skbTags": [
+      "Dasar Keuangan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "RUU APBN beserta Nota Keuangan diajukan Presiden kepada DPR pada bulan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Agustus",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Januari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Oktober",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Desember",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Maret",
+        "score": 0
+      }
+    ],
+    "explanation": "DPR mengambil keputusan paling lambat dua bulan sebelum tahun anggaran dimulai.",
+    "quickTip": "Pidato Nota Keuangan: Agustus.",
+    "reference": "UU 17/2003 tentang Keuangan Negara, Pasal 15",
+    "skbTags": [
+      "Siklus APBN",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Laporan pertanggungjawaban pelaksanaan APBN yang sudah diperiksa BPK disampaikan Presiden kepada DPR paling lambat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "3 bulan setelah tahun anggaran berakhir",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "1 bulan setelah tahun anggaran berakhir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "6 bulan setelah tahun anggaran berakhir",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "12 bulan setelah tahun anggaran berakhir",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "9 bulan setelah tahun anggaran berakhir",
+        "score": 0
+      }
+    ],
+    "explanation": "Laporan berbentuk RUU pertanggungjawaban dan dilampiri laporan keuangan yang sudah diperiksa.",
+    "quickTip": "Akhir Juni.",
+    "reference": "UU 17/2003 tentang Keuangan Negara, Pasal 30",
+    "skbTags": [
+      "Siklus APBN",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Prakiraan kebutuhan anggaran untuk tahun-tahun setelah tahun yang direncanakan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "anggaran kas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "saldo awal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "prakiraan maju",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pagu minus",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "revisi anggaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Forward estimate adalah bagian dari kerangka pengeluaran jangka menengah.",
+    "quickTip": "Melihat ke depan: prakiraan maju.",
+    "reference": "UU 17/2003 tentang Keuangan Negara",
+    "skbTags": [
+      "Siklus APBN",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Pada Juli, harga minyak dunia naik jauh di atas asumsi dan penerimaan pajak turun tajam. Langkah formal yang tersedia bagi pemerintah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengganti UU APBN dengan surat edaran menteri keuangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menunggu tahun berikutnya tanpa menyesuaikan apa pun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mencatat penerimaan yang diharapkan sebagai sudah diterima",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengajukan perubahan APBN untuk dibahas bersama DPR",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menghentikan pembayaran gaji sampai asumsinya kembali",
+        "score": 0
+      }
+    ],
+    "explanation": "Perubahan APBN dapat dilakukan bila perkembangan ekonomi makro tidak sesuai asumsi, pokok kebijakan fiskal berubah, atau terjadi pergeseran anggaran antarunit.",
+    "quickTip": "Asumsi berubah: APBN-P.",
+    "reference": "UU 17/2003 tentang Keuangan Negara, Pasal 27",
+    "skbTags": [
+      "Siklus APBN",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Hingga 30 November, satker menyerap 41% anggaran. Pada Desember, satker berencana membeli barang yang tidak ada dalam rencana supaya serapannya 95%. Penilaian yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kesalahan kecil yang selesai bila barangnya disimpan di gudang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keberhasilan karena kinerja anggaran hanya diukur dari serapannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pemborosan karena belanjanya mengejar serapan, bukan kebutuhan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "kewenangan penuh satker karena anggarannya sudah tersedia",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kewajiban karena anggaran yang tidak dipakai akan menjadi utang",
+        "score": 0
+      }
+    ],
+    "explanation": "Kinerja anggaran menilai hasil dan manfaat. Rendahnya serapan harus diperbaiki lewat perencanaan pengadaan sejak awal tahun.",
+    "quickTip": "Terserap belum tentu bermanfaat.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: pelaksanaan anggaran",
+    "skbTags": [
+      "Siklus APBN",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Tarif PPh badan yang berlaku umum saat ini adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "20%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "30%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "10%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "25%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "22%",
+        "score": 5
+      }
+    ],
+    "explanation": "UU HPP menetapkan tarif PPh badan 22%.",
+    "quickTip": "Badan: 22%.",
+    "reference": "UU PPh jo. UU 7/2021 (HPP)",
+    "skbTags": [
+      "Pajak Penghasilan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Wajib pajak lajang tanpa tanggungan memiliki penghasilan neto Rp114 juta setahun. PTKP-nya Rp54 juta. Tarif lapisan pertamanya 5% sampai Rp60 juta. PPh terutangnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp9 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp2,7 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp6 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp5,7 juta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp3 juta",
+        "score": 5
+      }
+    ],
+    "explanation": "Penghasilan kena pajak 114 − 54 = Rp60 juta. 5% × 60 = Rp3 juta.",
+    "quickTip": "Kurangi PTKP dahulu.",
+    "reference": "UU PPh jo. UU 7/2021 (HPP)",
+    "skbTags": [
+      "Pajak Penghasilan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Penghasilan kena pajak Rp100 juta. Tarif 5% sampai Rp60 juta dan 15% untuk bagian di atasnya. Pajaknya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp9 juta",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Rp15 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp12 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp10 juta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp5 juta",
+        "score": 0
+      }
+    ],
+    "explanation": "5% × 60 = 3 dan 15% × 40 = 6. Jumlahnya Rp9 juta.",
+    "quickTip": "Tarif tinggi hanya untuk kelebihannya.",
+    "reference": "UU PPh jo. UU 7/2021 (HPP)",
+    "skbTags": [
+      "Pajak Penghasilan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Pegawai menolak kenaikan gaji karena takut \"masuk lapisan 15% sehingga gaji bersihnya turun\". Penjelasan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Seluruh gajinya memang langsung dikenai tarif lima belas persen",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kenaikan gaji tidak pernah dikenai pajak pada tahun yang sama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Hanya bagian di atas batas lapisan yang dikenai tarif lebih tinggi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Tarif lebih tinggi baru berlaku setelah pegawai itu pensiun nanti",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gaji bersihnya pasti turun, tetapi akan dikembalikan pada akhir tahun",
+        "score": 0
+      }
+    ],
+    "explanation": "Tarif progresif bersifat berlapis sehingga kenaikan penghasilan tetap menambah penghasilan bersih.",
+    "quickTip": "Lapis demi lapis.",
+    "reference": "UU PPh jo. UU 7/2021 (HPP)",
+    "skbTags": [
+      "Pajak Penghasilan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Pemilik warung perseorangan beromzet Rp620 juta setahun dan memakai PPh final UMKM 0,5%. Bagian omzet sampai Rp500 juta tidak dikenai. Pajaknya setahun adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp3,1 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp6 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp1,2 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp2,5 juta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp600 ribu",
+        "score": 5
+      }
+    ],
+    "explanation": "0,5% × (620 − 500) = 0,5% × Rp120 juta = Rp600 ribu.",
+    "quickTip": "Hitung kelebihan dari Rp500 juta.",
+    "reference": "PP 55/2022 jo. PP 20/2026",
+    "skbTags": [
+      "Pajak Penghasilan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Perusahaan membayar konsultan perseorangan Rp50 juta. Bagian keuangan mentransfer penuh dan meminta konsultan \"mengurus pajaknya sendiri\". Kekurangan perusahaan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tidak mencatat honornya sebagai pendapatan milik perusahaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tidak memotong dan menyetor PPh yang menjadi kewajibannya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "tidak membayar konsultan dengan uang tunai di hadapan saksi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tidak mendaftarkan konsultan itu sebagai pemegang sahamnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak meminta konsultan mengembalikan separuh honornya itu",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemberi penghasilan wajib memotong PPh Pasal 21 atas jasa orang pribadi, menyetorkannya, dan memberi bukti potong.",
+    "quickTip": "Pembayar ikut memungut.",
+    "reference": "UU PPh jo. UU 7/2021 (HPP)",
+    "skbTags": [
+      "Pajak Penghasilan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Sistem yang memberi kepercayaan kepada wajib pajak untuk menghitung, membayar, dan melaporkan pajaknya sendiri disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tax amnesty",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "withholding",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tax holiday",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "official assessment",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "self assessment",
+        "score": 5
+      }
+    ],
+    "explanation": "Official assessment berarti petugas yang menetapkan. Withholding berarti pihak ketiga yang memotong.",
+    "quickTip": "Menghitung sendiri: self assessment.",
+    "reference": "UU KUP jo. UU 7/2021 (HPP)",
+    "skbTags": [
+      "Ketentuan Umum Perpajakan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Batas akhir penyampaian SPT Tahunan PPh orang pribadi untuk tahun pajak kalender adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30 Juni",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "31 Januari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "31 Desember",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "30 April",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "31 Maret",
+        "score": 5
+      }
+    ],
+    "explanation": "Orang pribadi paling lambat tiga bulan setelah tahun pajak berakhir. Badan paling lambat empat bulan.",
+    "quickTip": "Pribadi 3 bulan, badan 4 bulan.",
+    "reference": "UU KUP jo. UU 7/2021 (HPP), Pasal 3",
+    "skbTags": [
+      "Ketentuan Umum Perpajakan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Wajib pajak yang tidak setuju dengan surat ketetapan pajak pertama-tama mengajukan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "banding langsung kepada Mahkamah Agung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "gugatan kepada pengadilan negeri setempat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keberatan kepada Direktur Jenderal Pajak",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "uji materiil kepada Mahkamah Konstitusi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengaduan kepada Komisi Yudisial RI",
+        "score": 0
+      }
+    ],
+    "explanation": "Keberatan diajukan dalam tiga bulan. Bila ditolak, wajib pajak dapat mengajukan banding ke Pengadilan Pajak.",
+    "quickTip": "Keberatan dahulu, banding kemudian.",
+    "reference": "UU KUP jo. UU 7/2021 (HPP), Pasal 25–27",
+    "skbTags": [
+      "Ketentuan Umum Perpajakan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Wajib pajak menemukan penghasilan yang lupa dilaporkan tahun lalu dan belum diperiksa. Tindakan yang paling menguntungkan dan sesuai aturan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memasukkannya sebagai biaya tahun ini supaya jumlahnya seimbang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus bukti penerimaannya sebelum petugas meminta datanya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "melaporkannya atas nama saudaranya yang penghasilannya lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menunggu diperiksa karena mungkin petugas tidak akan menemukannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membetulkan SPT sendiri dan membayar kekurangan beserta sanksinya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pembetulan sukarela sebelum pemeriksaan dikenai sanksi yang lebih ringan daripada hasil pemeriksaan.",
+    "quickTip": "Betulkan sebelum diperiksa.",
+    "reference": "UU KUP jo. UU 7/2021 (HPP), Pasal 8",
+    "skbTags": [
+      "Ketentuan Umum Perpajakan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Petugas pajak menceritakan omzet sebuah toko kepada pesaingnya yang juga temannya. Pelanggaran utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berteman dengan orang yang juga memiliki kewajiban pajak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghitung omzet tanpa meminta bantuan konsultan pajak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak menyebut omzet pesaing itu kepada pemilik tokonya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membicarakan pajak pada waktu di luar jam kerja kantornya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membuka rahasia wajib pajak karena jabatannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pejabat dilarang memberitahukan data wajib pajak kepada pihak yang tidak berhak.",
+    "quickTip": "Data pajak adalah rahasia jabatan.",
+    "reference": "UU KUP jo. UU 7/2021 (HPP), Pasal 34",
+    "skbTags": [
+      "Ketentuan Umum Perpajakan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Barang yang dikenai cukai di Indonesia adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hasil tembakau",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "kain batik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "buku pelajaran",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "beras medium",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sayuran segar",
+        "score": 0
+      }
+    ],
+    "explanation": "Barang kena cukai meliputi etil alkohol, minuman yang mengandung etil alkohol, dan hasil tembakau.",
+    "quickTip": "Konsumsinya perlu dikendalikan.",
+    "reference": "UU 39/2007 tentang Cukai",
+    "skbTags": [
+      "PPN, Bea, dan Cukai",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Barang nonmewah dijual dengan harga Rp120 juta. PPN 12% dihitung dari dasar pengenaan 11/12 harga jual. PPN-nya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp14,4 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp12 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp13,2 juta",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Rp15,8 juta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp11 juta",
+        "score": 0
+      }
+    ],
+    "explanation": "11/12 × 120 = Rp110 juta. 12% × 110 = Rp13,2 juta, setara 11% dari harga jual.",
+    "quickTip": "Hasilnya setara 11%.",
+    "reference": "PMK 131/2024",
+    "skbTags": [
+      "PPN, Bea, dan Cukai",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "PPN disebut pajak tidak langsung karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "besarnya ditentukan oleh masing-masing pembeli",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bebannya dapat dialihkan kepada pembeli",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "dibayar satu kali dalam lima tahun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dipungut tanpa dasar undang-undang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hanya dikenakan kepada perusahaan asing",
+        "score": 0
+      }
+    ],
+    "explanation": "Penjual menyetor pajaknya, sedangkan konsumen akhir menanggung bebannya.",
+    "quickTip": "Penyetor bukan penanggungnya.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: perpajakan",
+    "skbTags": [
+      "PPN, Bea, dan Cukai",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Importir mencantumkan harga tekstil Rp200 juta. Data pembanding dan bukti transfernya menunjukkan Rp600 juta. Dampak langsung perbuatan ini adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nilai tukar rupiah menguat sebesar empat ratus juta rupiah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bea masuknya terbayar terlalu tinggi sehingga harus dikembalikan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tekstil itu berubah menjadi barang yang dikenai cukai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bea masuk dan pajak impornya terbayar terlalu rendah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "volume tekstil yang masuk berkurang menjadi sepertiganya saja",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemberitahuan nilai yang lebih rendah (under-invoicing) mengurangi dasar penghitungan bea masuk, PPN, dan PPh impor.",
+    "quickTip": "Nilai turun, pungutan turun.",
+    "reference": "UU 17/2006 tentang Kepabeanan",
+    "skbTags": [
+      "PPN, Bea, dan Cukai",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Tarif cukai rokok naik. Tahun itu produksi resmi turun 8%, tetapi rokok tanpa pita cukai yang disita naik tiga kali lipat. Kebijakan pendamping yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memperkuat pengawasan rokok ilegal dari pabrik sampai pengecer",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menghentikan penyitaan supaya angka rokok ilegalnya menurun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghapus cukai supaya rokok ilegal tidak lagi memiliki pasar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "meminta pabrik resmi menjual rokoknya tanpa memakai pita cukai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengganti target penerimaan dengan jumlah perokok yang baru",
+        "score": 0
+      }
+    ],
+    "explanation": "Kenaikan tarif memperlebar selisih harga dengan rokok ilegal. Tujuan pengendalian konsumsi hanya tercapai bila pasar ilegal ditekan.",
+    "quickTip": "Tarif naik, pengawasan ikut naik.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: kebijakan cukai",
+    "skbTags": [
+      "PPN, Bea, dan Cukai",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Royalti yang dibayar perusahaan tambang batu bara kepada negara termasuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penerimaan negara bukan pajak",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "penerimaan pajak penghasilan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penerimaan hibah luar negeri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penerimaan pembiayaan utang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penerimaan bea dan cukai",
+        "score": 0
+      }
+    ],
+    "explanation": "Royalti dipungut atas pemanfaatan sumber daya alam dan termasuk PNBP.",
+    "quickTip": "Royalti tambang bukan pajak.",
+    "reference": "UU 9/2018 tentang PNBP",
+    "skbTags": [
+      "PNBP dan Kekayaan yang Dipisahkan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Jenis dan tarif PNBP pada kementerian pada dasarnya harus ditetapkan dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "surat pribadi kepala kantor kepada setiap pengguna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kesepakatan lisan antara petugas dan pengguna layanan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "peraturan pemerintah atau peraturan menteri keuangan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pengumuman yang ditempel petugas di depan loketnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "keputusan ketua koperasi pegawai di kementerian itu",
+        "score": 0
+      }
+    ],
+    "explanation": "Pungutan tanpa dasar hukum adalah pungutan liar.",
+    "quickTip": "Setiap pungutan memerlukan dasar hukum.",
+    "reference": "UU 9/2018 tentang PNBP",
+    "skbTags": [
+      "PNBP dan Kekayaan yang Dipisahkan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Loket memungut Rp50.000 untuk \"biaya map\" yang tidak tercantum dalam daftar tarif. Uangnya dipakai membeli air minum bagi pengunjung. Penilaian yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pungutan resmi karena dilakukan petugas pada jam kerja kantornya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sah asalkan setiap pengunjung menerima satu map dan segelas air",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sah karena uangnya dipakai kembali untuk kepentingan pengunjung",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sah asalkan jumlah pungutannya kurang dari seratus ribu rupiah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pungutan liar karena tidak berdasar hukum dan tidak disetor",
+        "score": 5
+      }
+    ],
+    "explanation": "Niat baik tidak menggantikan dasar hukum. Kebutuhan air minum dianggarkan lewat DIPA.",
+    "quickTip": "Tidak ada dalam tarif: tidak boleh dipungut.",
+    "reference": "UU 9/2018 tentang PNBP",
+    "skbTags": [
+      "PNBP dan Kekayaan yang Dipisahkan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Pembelian alat tulis untuk kegiatan sehari-hari kantor termasuk belanja...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pegawai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hibah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "barang",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "subsidi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "modal",
+        "score": 0
+      }
+    ],
+    "explanation": "Belanja modal menghasilkan aset yang bermanfaat lebih dari satu periode dan memenuhi batas kapitalisasi.",
+    "quickTip": "Habis dipakai: belanja barang.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: klasifikasi belanja",
+    "skbTags": [
+      "Belanja Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Anggaran pendidikan menurut UUD 1945 diprioritaskan sekurang-kurangnya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "25% dari APBN dan APBD",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20% dari APBN dan APBD",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "10% dari APBN dan APBD",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "5% dari APBN dan APBD",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "30% dari APBN dan APBD",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 31 ayat (4) menetapkan sekurang-kurangnya 20% dari APBN dan APBD.",
+    "quickTip": "Pendidikan: seperlima.",
+    "reference": "UUD 1945, Pasal 31 ayat (4)",
+    "skbTags": [
+      "Belanja Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Standar biaya masukan dipakai dalam penyusunan anggaran sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bukti pembayaran kepada penyedia barang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengganti rencana kerja kementerian negara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "batas biaya satuan untuk komponen kegiatan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "daftar harga eceran yang berlaku di semua toko",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jaminan bahwa semua kegiatannya akan berhasil",
+        "score": 0
+      }
+    ],
+    "explanation": "Standar biaya mendukung efisiensi dan keseragaman, misalnya honor atau perjalanan dinas.",
+    "quickTip": "Biaya satuan komponen: SBM.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: penganggaran",
+    "skbTags": [
+      "Belanja Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Subsidi pupuk Rp4 triliun dinikmati 25% oleh petani berlahan luas yang tidak berhak. Kebijakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membiarkannya karena petani berlahan luas juga memakai pupuk",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengganti pupuk dengan uang tunai tanpa memeriksa penerimanya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menambah subsidinya supaya petani kecil ikut memperolehnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memperbaiki data penerima dan cara penyaluran subsidinya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menghapus seluruh subsidi pada pertengahan musim tanam",
+        "score": 0
+      }
+    ],
+    "explanation": "Kebocorannya Rp1 triliun berasal dari ketepatan sasaran. Data lahan, NIK, dan pengawasan distribusi memperbaikinya.",
+    "quickTip": "Perbaiki sasarannya.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: belanja subsidi",
+    "skbTags": [
+      "Belanja Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Rapat koordinasi diadakan di hotel Rp180 juta. Aula kantor kosong pada tanggal itu dan peserta seluruhnya dari kota yang sama. Prinsip belanja yang paling dilanggar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "efisiensi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "periodisitas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "legalitas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "keterbukaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "universalitas",
+        "score": 0
+      }
+    ],
+    "explanation": "Hasil yang sama dapat dicapai dengan biaya jauh lebih kecil.",
+    "quickTip": "Hasil sama, biaya lebih murah: efisiensi.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: kualitas belanja",
+    "skbTags": [
+      "Belanja Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Pejabat yang membuat keputusan yang berakibat pengeluaran anggaran belanja negara disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "auditor internal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kuasa bendahara umum negara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pejabat pembuat komitmen",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "bendahara penerimaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pejabat penanda tangan SPM",
+        "score": 0
+      }
+    ],
+    "explanation": "PPK menandatangani kontrak atau perjanjian. PPSPM menguji tagihan dan menerbitkan SPM.",
+    "quickTip": "Membuat komitmen: PPK.",
+    "reference": "PP 45/2013 jo. PP 50/2018",
+    "skbTags": [
+      "Perbendaharaan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Pembayaran langsung (LS) berbeda dengan uang persediaan karena dananya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dibayar pegawai dahulu dari tabungan pribadinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "disimpan bendahara di dalam brankas kantornya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dibagikan tunai kepada penyedia pada akhir tahun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dipinjam dari bank tanpa persetujuan siapa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dikirim dari kas negara ke rekening penerima",
+        "score": 5
+      }
+    ],
+    "explanation": "LS mengurangi uang tunai yang dipegang bendahara dan dipakai, antara lain, untuk kontrak dan gaji.",
+    "quickTip": "Langsung ke yang berhak.",
+    "reference": "PP 45/2013",
+    "skbTags": [
+      "Perbendaharaan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Pembayaran atas beban APBN pada prinsipnya dilakukan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "setelah barang atau jasanya diterima",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "setelah tahun anggarannya berakhir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ketika penyedianya mulai meminta uang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sebelum anggarannya disahkan DPR",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sebelum kontraknya ditandatangani",
+        "score": 0
+      }
+    ],
+    "explanation": "Uang muka hanya diperbolehkan dengan syarat dan jaminan tertentu.",
+    "quickTip": "Terima dahulu, bayar kemudian.",
+    "reference": "UU 1/2004 tentang Perbendaharaan Negara, Pasal 21",
+    "skbTags": [
+      "Perbendaharaan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Pada 28 Desember pekerjaan baru selesai 80%. Penyedia meminta dibuatkan berita acara 100% supaya dananya tidak hangus. PPK sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta auditor menandatangani berita acaranya sebagai penggantinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menolak dan membayar sesuai prestasi serta aturan akhir tahun",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menandatanganinya setelah penyedia membuat surat pernyataan lisan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menandatanganinya karena sisanya pasti selesai pada bulan Januari",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membayar 100% ke rekening pribadinya, lalu menyerahkannya bertahap",
+        "score": 0
+      }
+    ],
+    "explanation": "Berita acara fiktif adalah pelanggaran. Aturan akhir tahun menyediakan perpanjangan dengan denda dan mekanisme penampungan dana.",
+    "quickTip": "Bayar sesuai yang sudah dikerjakan.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: akhir tahun anggaran",
+    "skbTags": [
+      "Perbendaharaan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Bendahara tidak dapat mempertanggungjawabkan uang Rp35 juta. Ia berkata uang itu dicuri, tetapi tidak ada tanda pembobolan. Langkah yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memeriksa kas, melapor, dan memproses tuntutan ganti ruginya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "mengganti catatan kasnya supaya saldonya sama dengan uangnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghapus kekurangannya karena bendahara sudah memberi alasan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menunggu pemeriksaan BPK berikutnya sebelum memeriksa kasnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "meminta semua pegawai patungan supaya masalahnya tidak tersebar",
+        "score": 0
+      }
+    ],
+    "explanation": "Kekurangan kas dilaporkan dan diperiksa segera. Bendahara bertanggung jawab secara pribadi atas uang yang dikelolanya, dan BPK menetapkan ganti ruginya.",
+    "quickTip": "Hitung, lapor, tuntut sesuai aturan.",
+    "reference": "UU 1/2004 tentang Perbendaharaan Negara, Pasal 62",
+    "skbTags": [
+      "Perbendaharaan Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Persamaan dasar akuntansi pemerintahan adalah aset sama dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kas ditambah persediaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kewajiban ditambah ekuitas",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kewajiban dikurangi ekuitas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "belanja dikurangi pembiayaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pendapatan ditambah belanja",
+        "score": 0
+      }
+    ],
+    "explanation": "Neraca menyajikan aset, kewajiban, dan ekuitas pada tanggal tertentu.",
+    "quickTip": "Aset = kewajiban + ekuitas.",
+    "reference": "PP 71/2010 tentang SAP",
+    "skbTags": [
+      "Akuntansi Pemerintahan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Kendaraan dibeli Rp100 juta dengan nilai sisa Rp10 juta dan masa manfaat 6 tahun. Penyusutan garis lurus per tahunnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp18 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp90 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp16,7 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp15 juta",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Rp10 juta",
+        "score": 0
+      }
+    ],
+    "explanation": "(100 − 10) : 6 = Rp15 juta per tahun.",
+    "quickTip": "Kurangi nilai sisa, bagi masa manfaat.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: akuntansi aset tetap",
+    "skbTags": [
+      "Akuntansi Pemerintahan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Laporan yang menyajikan perbandingan anggaran dan realisasi pendapatan, belanja, serta pembiayaan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "LRA",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "neraca",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "laporan operasional",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "laporan arus kas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "laporan perubahan ekuitas",
+        "score": 0
+      }
+    ],
+    "explanation": "Laporan Realisasi Anggaran memakai basis kas atau mengikuti basis anggarannya.",
+    "quickTip": "Anggaran dan realisasi: LRA.",
+    "reference": "PP 71/2010 tentang SAP",
+    "skbTags": [
+      "Akuntansi Pemerintahan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Sewa gedung Rp120 juta untuk 12 bulan dibayar pada 1 Oktober. Beban sewa pada laporan operasional sampai 31 Desember adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nol",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp120 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp90 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp40 juta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp30 juta",
+        "score": 5
+      }
+    ],
+    "explanation": "Beban per bulan Rp10 juta. Tiga bulan = Rp30 juta. Sisanya Rp90 juta adalah beban dibayar di muka.",
+    "quickTip": "Akui sebatas manfaat yang sudah diterima.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: akuntansi akrual",
+    "skbTags": [
+      "Akuntansi Pemerintahan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Persediaan obat: saldo awal Rp90 juta, pembelian Rp20 juta, dan saldo akhir hasil hitung fisik Rp95 juta. Beban persediaannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp5 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp25 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp15 juta",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Rp110 juta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp20 juta",
+        "score": 0
+      }
+    ],
+    "explanation": "90 + 20 − 95 = Rp15 juta.",
+    "quickTip": "Awal tambah beli kurang akhir.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: akuntansi persediaan",
+    "skbTags": [
+      "Akuntansi Pemerintahan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Laporan operasional menunjukkan defisit, tetapi kas satker naik. Pegawai menganggap laporannya salah. Penjelasan yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kas dan beban dicatat dengan dua mata uang berbeda",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ada beban nonkas, seperti penyusutan, dalam laporan itu",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "defisit selalu membuat kasnya bertambah dua kali lipat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kenaikan kas harus selalu sama dengan jumlah defisitnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "laporan operasional tidak boleh memuat beban apa pun",
+        "score": 0
+      }
+    ],
+    "explanation": "Basis akrual mengakui beban tanpa pengeluaran kas dan pendapatan sebelum diterima kasnya.",
+    "quickTip": "Akrual tidak sama dengan kas.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: akuntansi akrual",
+    "skbTags": [
+      "Akuntansi Pemerintahan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Rasio lancar dihitung dengan membagi aset lancar dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "aset tetap",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pendapatan pajak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "total ekuitas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kewajiban jangka pendek",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "belanja modal",
+        "score": 0
+      }
+    ],
+    "explanation": "Rasio lancar menunjukkan kemampuan memenuhi kewajiban yang segera jatuh tempo.",
+    "quickTip": "Lancar dibagi jangka pendek.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: analisis rasio",
+    "skbTags": [
+      "Analisis Laporan Keuangan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Aset lancar Rp600 miliar dan kewajiban jangka pendek Rp400 miliar. Rasio lancarnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "1,0",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "0,67",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "200",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "1,5",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "2,4",
+        "score": 0
+      }
+    ],
+    "explanation": "600 : 400 = 1,5.",
+    "quickTip": "Aset lancar dibagi kewajiban lancar.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: analisis rasio",
+    "skbTags": [
+      "Analisis Laporan Keuangan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "PAD kabupaten Rp300 miliar dari total pendapatan Rp1.200 miliar. Tahun lalu rasionya 18%. Tafsir yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kabupaten itu sudah mandiri penuh karena PAD-nya sudah bertambah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ketergantungannya pada transfer menurun karena rasio PAD menjadi 25%",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "ketergantungannya pada transfer meningkat karena PAD menjadi 25%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PAD-nya turun tujuh persen dibandingkan dengan tahun sebelumnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "total pendapatannya pasti turun karena rasio PAD-nya mengalami kenaikan",
+        "score": 0
+      }
+    ],
+    "explanation": "300 : 1.200 = 25%, naik dari 18%. Namun, periksa juga apakah kenaikannya karena transfernya turun.",
+    "quickTip": "PAD dibagi total pendapatan.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: kemandirian daerah",
+    "skbTags": [
+      "Analisis Laporan Keuangan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Piutang pajak daerah naik dari Rp40 miliar menjadi Rp95 miliar. Sebanyak 70% berumur lebih dari lima tahun. Pertanyaan pertama yang paling penting adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berapa yang masih dapat ditagih dan sudah disisihkan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "bagaimana menambah piutang supaya asetnya makin besar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bagaimana warna sampul laporan keuangan tahun depan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "siapa yang akan menerima penghargaan dari kenaikannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berapa jumlah pegawai yang mencatat piutang setiap hari",
+        "score": 0
+      }
+    ],
+    "explanation": "Piutang tua mungkin sudah kedaluwarsa. Tanpa penyisihan yang cukup, asetnya tersaji terlalu tinggi.",
+    "quickTip": "Umur piutang menentukan nilainya.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: analisis piutang",
+    "skbTags": [
+      "Analisis Laporan Keuangan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Barang yang diperoleh atas beban APBN atau perolehan lain yang sah disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "barang gadai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "barang kena pajak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "barang milik negara",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "barang bukti",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "barang konsinyasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Barang yang diperoleh atas beban APBD disebut barang milik daerah.",
+    "quickTip": "APBN: BMN.",
+    "reference": "PP 27/2014 jo. PP 28/2020",
+    "skbTags": [
+      "Barang Milik Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Menyerahkan tanah negara kepada swasta untuk dibangun, dipakai dalam jangka waktu tertentu, lalu dikembalikan beserta bangunannya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tukar-menukar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hibah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bangun guna serah",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "penghapusan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pinjam pakai",
+        "score": 0
+      }
+    ],
+    "explanation": "Bangun guna serah: bangun, pakai, lalu serahkan. Bangun serah guna: bangun, serahkan, lalu pakai.",
+    "quickTip": "Ikuti urutan katanya.",
+    "reference": "PP 27/2014 jo. PP 28/2020",
+    "skbTags": [
+      "Barang Milik Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Inventarisasi menemukan 14 laptop tercatat tetapi tidak ada, dan 6 laptop ada tetapi tidak tercatat. Tindak lanjut yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menelusuri keduanya dan memproses selisihnya sesuai aturan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menyimpan 6 laptop itu di rumah pegawai sampai ada pemeriksaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membeli 14 laptop bekas supaya jumlah fisiknya menjadi sesuai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengurangkan keduanya sehingga hanya melaporkan delapan yang hilang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghapus catatan 14 laptop hari itu tanpa mencari penyebabnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Barang hilang dan barang tidak tercatat adalah dua masalah berbeda. Saling mengurangkan menyembunyikan keduanya.",
+    "quickTip": "Dua selisih, dua penelusuran.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: penatausahaan BMN",
+    "skbTags": [
+      "Barang Milik Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Mobil dinas rusak berat dan biaya perbaikannya lebih besar daripada nilainya. Kepala kantor ingin memberikannya kepada sopir yang akan pensiun. Cara yang benar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mencatat mobil itu hilang supaya prosesnya menjadi singkat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memberikannya karena sopir itu sudah lama merawat mobilnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menjualnya kepada sopir dengan harga yang disepakati berdua",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengusulkan penghapusan dan menjualnya melalui lelang",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "membiarkannya di halaman sampai seluruh bagiannya berkarat",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemindahtanganan BMN memerlukan persetujuan pengelola barang dan umumnya melalui lelang. Sopir dapat ikut lelang sesuai aturan.",
+    "quickTip": "BMN dilepas lewat lelang.",
+    "reference": "PP 27/2014 jo. PP 28/2020",
+    "skbTags": [
+      "Barang Milik Negara",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Penawaran terendah untuk pembangunan gedung hanya 62% dari HPS, sedangkan penawaran lain berkisar 88–95%. Langkah pejabat pemilihan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengganti HPS supaya harganya terlihat lebih wajar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "meminta klarifikasi kewajaran harga dan jaminannya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menaikkan penawarannya menjadi 88% supaya setara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "langsung menetapkannya karena harganya paling murah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menggugurkannya tanpa bertanya karena terlalu murah",
+        "score": 0
+      }
+    ],
+    "explanation": "Harga yang terlalu rendah berisiko pada mutu atau pekerjaan mangkrak. Untuk pekerjaan konstruksi, penawaran di bawah 80% HPS diklarifikasi dan jaminan pelaksanaannya disesuaikan.",
+    "quickTip": "Terlalu murah: klarifikasi dahulu.",
+    "reference": "Perpres 16/2018 jo. perubahannya",
+    "skbTags": [
+      "Pengadaan Barang dan Jasa",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Dinas membutuhkan 400 meja senilai Rp480 juta. Pejabat membaginya menjadi tiga paket Rp160 juta kepada toko yang sama supaya dapat memakai pengadaan langsung. Ini merupakan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pemecahan paket untuk menghindari metode pemilihan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "tender terbatas karena hanya satu toko yang ikut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "konsolidasi pengadaan yang menghemat anggarannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pembelian darurat karena mejanya dibutuhkan cepat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "swakelola karena paketnya dikelola dinas sendiri",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemecahan paket untuk menghindari tender dilarang. Kebutuhan sejenis sebaiknya digabungkan.",
+    "quickTip": "Satu kebutuhan, satu paket.",
+    "reference": "Perpres 16/2018 jo. perubahannya",
+    "skbTags": [
+      "Pengadaan Barang dan Jasa",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Contoh pajak yang dipungut kabupaten atau kota adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pajak pertambahan nilai barang dan jasa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pajak kendaraan bermotor dan bahan bakarnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pajak penghasilan orang pribadi dan badan usaha",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bea masuk atas barang impor dari luar negeri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pajak bumi dan bangunan perdesaan dan perkotaan",
+        "score": 5
+      }
+    ],
+    "explanation": "PBB-P2 dipungut kabupaten/kota. PKB dipungut provinsi dengan opsen untuk kabupaten/kota.",
+    "quickTip": "Rumah di kota: PBB-P2.",
+    "reference": "UU 1/2022 tentang HKPD",
+    "skbTags": [
+      "Keuangan Daerah",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Dana transfer yang dibagikan berdasarkan persentase penerimaan tertentu kepada daerah penghasil dan daerah lain adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dana hibah asing",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dana desa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dana bagi hasil",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "dana cadangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dana darurat",
+        "score": 0
+      }
+    ],
+    "explanation": "DBH bersumber dari pajak dan sumber daya alam. DAU bertujuan mengurangi ketimpangan kemampuan keuangan antardaerah.",
+    "quickTip": "Hasilnya dibagi: DBH.",
+    "reference": "UU 1/2022 tentang HKPD",
+    "skbTags": [
+      "Keuangan Daerah",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Selisih lebih realisasi penerimaan dan pengeluaran anggaran selama satu periode disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SiLPA",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "PDRB",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "NJOP",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "HPS",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "SPM",
+        "score": 0
+      }
+    ],
+    "explanation": "SiLPA tahun lalu dapat menjadi penerimaan pembiayaan pada tahun berikutnya.",
+    "quickTip": "Sisa lebih: SiLPA.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: APBD",
+    "skbTags": [
+      "Keuangan Daerah",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "SiLPA sebuah kota mencapai 27% dari belanja, sedangkan 40 sekolahnya rusak. Penafsiran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pendapatan kota terlalu kecil untuk memperbaiki sekolah yang rusak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kota itu paling hemat sehingga cara kerjanya perlu dipertahankan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sekolah yang rusak tidak berkaitan dengan pelaksanaan anggarannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SiLPA tidak boleh dipakai sehingga sekolahnya tidak dapat diperbaiki",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "banyak rencana tidak terlaksana sehingga perlu diperbaiki sejak awal",
+        "score": 5
+      }
+    ],
+    "explanation": "Uang tersedia, tetapi kegiatan tidak berjalan, misalnya karena pengadaan terlambat. SiLPA tinggi bukan selalu tanda efisiensi.",
+    "quickTip": "Sisa besar, kebutuhan besar: masalah pelaksanaan.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: APBD",
+    "skbTags": [
+      "Keuangan Daerah",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Daerah menaikkan target pajak restoran 60% tanpa menambah data atau pengawasan. Realisasinya hanya 58% dari target dan belanjanya sudah terikat. Pelajaran utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pajak restoran sebaiknya dihapus karena sulit mencapai target",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "target pendapatan harus didasarkan pada potensi yang terukur",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "belanja sebaiknya diikat sebelum target pendapatannya dibahas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "target pendapatan sebaiknya selalu dinaikkan setiap triwulan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kekurangannya dapat ditutup dengan mengubah angka realisasinya",
+        "score": 0
+      }
+    ],
+    "explanation": "Target yang terlalu tinggi menimbulkan utang belanja. Pendataan objek pajak memberi dasar proyeksi yang realistis.",
+    "quickTip": "Target mengikuti potensi.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: perencanaan pendapatan",
+    "skbTags": [
+      "Keuangan Daerah",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Surat berharga negara yang diterbitkan berdasarkan prinsip syariah disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "wesel bayar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "reksa dana",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "saham preferen",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sukuk negara",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "obligasi korporasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Surat Berharga Syariah Negara (SBSN) mewakili bagian kepemilikan atas aset yang menjadi dasarnya.",
+    "quickTip": "Syariah: sukuk.",
+    "reference": "UU 19/2008 tentang SBSN",
+    "skbTags": [
+      "Pembiayaan dan Utang",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Pendapatan negara Rp2.400 triliun, belanja Rp2.650 triliun, dan PDB Rp10.000 triliun. Defisitnya terhadap PDB adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "24%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "2,5%",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "10,4%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "9,4%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,25%",
+        "score": 0
+      }
+    ],
+    "explanation": "2.650 − 2.400 = Rp250 triliun. 250 : 10.000 = 2,5%.",
+    "quickTip": "Selisihnya dibagi PDB.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: defisit anggaran",
+    "skbTags": [
+      "Pembiayaan dan Utang",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Suku bunga pasar naik setelah pemerintah menerbitkan obligasi berkupon tetap 6%. Harga obligasi itu di pasar sekunder cenderung...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "naik karena pembelinya memperoleh kupon yang lebih besar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menjadi nol karena pemerintah tidak lagi membayar kuponnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "naik karena semua obligasi mengikuti arah suku bunga pasar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "turun karena kuponnya kalah menarik dari obligasi baru",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "tetap karena kuponnya tidak berubah sampai jatuh temponya",
+        "score": 0
+      }
+    ],
+    "explanation": "Harga dan imbal hasil obligasi bergerak berlawanan arah.",
+    "quickTip": "Bunga naik, harga turun.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: surat berharga negara",
+    "skbTags": [
+      "Pembiayaan dan Utang",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Utang dalam dolar AS sebesar 1 miliar. Rupiah melemah dari Rp15.000 menjadi Rp16.000 per dolar. Dampaknya terhadap nilai utang dalam rupiah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "naik Rp1 miliar karena selisih kursnya seribu rupiah saja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "turun Rp1 triliun karena nilai rupiahnya menjadi lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "naik Rp16 triliun karena seluruh utangnya dihitung kembali",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "naik Rp1 triliun walaupun pinjamannya tidak bertambah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "tetap karena jumlah utang dalam dolarnya tidak berubah",
+        "score": 0
+      }
+    ],
+    "explanation": "1 miliar × Rp1.000 = Rp1 triliun. Inilah risiko nilai tukar.",
+    "quickTip": "Kalikan pokok dengan perubahan kurs.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: risiko utang",
+    "skbTags": [
+      "Pembiayaan dan Utang",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Kebijakan yang mengatur penerimaan dan pengeluaran pemerintah untuk memengaruhi perekonomian disebut kebijakan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ketenagakerjaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "fiskal",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kependudukan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "perdagangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "moneter",
+        "score": 0
+      }
+    ],
+    "explanation": "Kebijakan moneter dijalankan Bank Indonesia lewat suku bunga dan likuiditas.",
+    "quickTip": "Pajak dan belanja: fiskal.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: kebijakan fiskal",
+    "skbTags": [
+      "Kebijakan Fiskal dan Makro",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Kecenderungan mengonsumsi marginal (MPC) 0,75. Angka pengganda belanja pemerintah dalam model sederhana adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0,75",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "7,5",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "1,33",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "4",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "3",
+        "score": 0
+      }
+    ],
+    "explanation": "1 : (1 − 0,75) = 1 : 0,25 = 4.",
+    "quickTip": "Satu dibagi satu kurang MPC.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: ekonomi makro",
+    "skbTags": [
+      "Kebijakan Fiskal dan Makro",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Penerimaan pajak otomatis turun dan bantuan pengangguran otomatis naik ketika ekonomi lesu. Mekanisme ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ilusi moneter",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "stabilisator otomatis",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "efek desakan keluar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "operasi pasar terbuka",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kebijakan diskresioner",
+        "score": 0
+      }
+    ],
+    "explanation": "Stabilisator otomatis bekerja tanpa keputusan baru dan mengurangi gejolak.",
+    "quickTip": "Bekerja sendiri: otomatis.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: kebijakan fiskal",
+    "skbTags": [
+      "Kebijakan Fiskal dan Makro",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Pemerintah meminjam sangat besar di pasar dalam negeri. Suku bunga naik dan perusahaan menunda investasinya. Gejala ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "surplus konsumen",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "stagflasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "efek pendapatan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "efek desakan keluar",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "deflasi utang",
+        "score": 0
+      }
+    ],
+    "explanation": "Crowding out terjadi ketika pinjaman pemerintah mengurangi investasi swasta.",
+    "quickTip": "Swasta terdesak keluar.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: ekonomi makro",
+    "skbTags": [
+      "Kebijakan Fiskal dan Makro",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "PDB nominal Rp1.000 triliun. Tahun depan ekonomi tumbuh riil 5% dan harga (deflator) naik 3%. PDB nominalnya menjadi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp1.150 triliun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp1.081,5 triliun",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Rp1.050 triliun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp1.030 triliun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp1.080 triliun",
+        "score": 0
+      }
+    ],
+    "explanation": "1.000 × 1,05 × 1,03 = 1.081,5.",
+    "quickTip": "Kalikan kedua pertumbuhannya.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: asumsi makro",
+    "skbTags": [
+      "Kebijakan Fiskal dan Makro",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "EASY",
+    "stem": "Perbandingan antara hasil yang dicapai dan sumber daya yang dipakai disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "efisiensi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "keterbukaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "efektivitas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "keberlanjutan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "relevansi",
+        "score": 0
+      }
+    ],
+    "explanation": "Efektivitas membandingkan hasil dengan tujuannya.",
+    "quickTip": "Hasil per sumber daya: efisiensi.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: evaluasi kinerja",
+    "skbTags": [
+      "Evaluasi dan Manfaat Biaya",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai kini manfaat proyek Rp40 miliar dan nilai kini biayanya Rp25 miliar. Rasio manfaat terhadap biayanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "15",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "0,625",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "1,0",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "2,5",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1,6",
+        "score": 5
+      }
+    ],
+    "explanation": "40 : 25 = 1,6. Nilai di atas 1 menunjukkan manfaat melebihi biaya.",
+    "quickTip": "Manfaat dibagi biaya.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: analisis manfaat biaya",
+    "skbTags": [
+      "Evaluasi dan Manfaat Biaya",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Proyek sudah menghabiskan Rp60 miliar. Penyelesaiannya memerlukan Rp30 miliar lagi, sedangkan manfaat totalnya hanya Rp20 miliar. Pejabat ingin melanjutkan \"supaya Rp60 miliar tidak sia-sia\". Kekeliruannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "proyek yang sudah dimulai tidak boleh dihentikan karena alasan apa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "biaya yang sudah keluar tidak seharusnya menentukan keputusannya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "tambahan biayanya lebih kecil daripada biaya yang sudah dikeluarkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "manfaatnya harus dibandingkan dengan Rp60 miliar yang sudah keluar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "biaya yang sudah keluar harus dihitung dua kali dalam keputusannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Sunk cost tidak dapat kembali. Tambahan Rp30 miliar hanya menghasilkan manfaat Rp20 miliar.",
+    "quickTip": "Lihat ke depan, bukan ke belakang.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: analisis manfaat biaya",
+    "skbTags": [
+      "Evaluasi dan Manfaat Biaya",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "MEDIUM",
+    "stem": "Bendahara tidak boleh merangkap sebagai pejabat pembuat komitmen terutama untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberi bendahara waktu mengurus kegiatan lainnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengurangi jumlah dokumen yang harus ditandatangani",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memisahkan yang memerintahkan dan yang membayar",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "mempercepat pembayaran tanpa pemeriksaan dokumen",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menambah jumlah pegawai yang menerima honorarium",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemisahan kewenangan menciptakan saling uji dan mempersempit peluang penyimpangan.",
+    "quickTip": "Pemerintah bukan pembayar.",
+    "reference": "UU 1/2004 tentang Perbendaharaan Negara",
+    "skbTags": [
+      "Integritas Pengelola Keuangan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-uang-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Atasan meminta Anda membuat kuitansi hotel tiga malam, padahal perjalanan dinasnya hanya satu malam. \"Semua orang juga begitu,\" katanya. Sikap yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menolak dan membuat pertanggungjawaban sesuai kenyataannya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "meminta atasan menandatangani kuitansi itu supaya Anda aman",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membuat dua malam saja supaya kesalahannya menjadi lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membuatnya karena kebiasaan kantor sudah berlangsung lama",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membuatnya, lalu menyumbangkan selisihnya ke kas sosial kantor",
+        "score": 0
+      }
+    ],
+    "explanation": "Kuitansi fiktif adalah pemalsuan yang merugikan negara. Kebiasaan tidak menghapus kesalahannya.",
+    "quickTip": "Bayar yang nyata.",
+    "reference": "Kisi-kisi SKB Keuangan Negara: integritas keuangan",
+    "skbTags": [
+      "Integritas Pengelola Keuangan",
+      "Keuangan Negara",
+      "Perpajakan",
+      "Analis Anggaran"
+    ],
+    "status": "PUBLISHED"
+  }
+]

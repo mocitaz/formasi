@@ -1,0 +1,3287 @@
+[
+  {
+    "id": "q-skb-ti-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Bilangan biner 1101 sama dengan bilangan desimal...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "15",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "14",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "13",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "12",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "11",
+        "score": 0
+      }
+    ],
+    "explanation": "8 + 4 + 0 + 1 = 13.",
+    "quickTip": "Jumlahkan 8, 4, 2, 1 yang bernilai satu.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: sistem bilangan",
+    "skbTags": [
+      "Dasar Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Bilangan heksadesimal 2F sama dengan bilangan desimal...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "32",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "62",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "215",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "45",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "47",
+        "score": 5
+      }
+    ],
+    "explanation": "2 × 16 + 15 = 47.",
+    "quickTip": "F bernilai 15.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: sistem bilangan",
+    "skbTags": [
+      "Dasar Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Hasil operasi XOR antara 0101 dan 0011 adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0001",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "0110",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "1001",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "1000",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0111",
+        "score": 0
+      }
+    ],
+    "explanation": "XOR bernilai 1 bila kedua bitnya berbeda: 0-1-1-0.",
+    "quickTip": "Beda berarti satu.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: logika digital",
+    "skbTags": [
+      "Dasar Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Laptop kantor lambat saat membuka banyak aplikasi. Pemantau menunjukkan CPU 15%, memori 97%, dan lampu disk terus menyala. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghapus antivirus karena lampu disk tidak seharusnya pernah menyala",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menambah memori karena sistem terus memakai disk sebagai penggantinya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menambah kecepatan internet karena semua aplikasi memakai jaringan kantor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengganti monitor karena aplikasinya terlambat tampil di layar pengguna",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengganti prosesor karena bebannya masih berada di angka lima belas persen",
+        "score": 0
+      }
+    ],
+    "explanation": "Memori penuh memaksa sistem melakukan swapping ke disk yang jauh lebih lambat.",
+    "quickTip": "Cari sumber daya yang penuh.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kinerja komputer",
+    "skbTags": [
+      "Dasar Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Struktur data yang memakai prinsip masuk terakhir, keluar pertama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "array",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "graph",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tree",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "stack",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "queue",
+        "score": 0
+      }
+    ],
+    "explanation": "Stack: LIFO. Queue: FIFO.",
+    "quickTip": "Seperti tumpukan piring: stack.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: struktur data",
+    "skbTags": [
+      "Algoritma dan Pemrograman",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Pencarian biner pada 1.000 data terurut memerlukan paling banyak kira-kira...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100 perbandingan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "10 perbandingan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "500 perbandingan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "50 perbandingan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "999 perbandingan",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap langkah membagi data menjadi dua. 2¹⁰ = 1.024.",
+    "quickTip": "Berapa kali dibagi dua sampai habis?",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: algoritma",
+    "skbTags": [
+      "Algoritma dan Pemrograman",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Fungsi f(n) mengembalikan 1 bila n < 2, dan n × f(n − 1) untuk nilai lain. Nilai f(4) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "10",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "120",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "16",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "24",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "12",
+        "score": 0
+      }
+    ],
+    "explanation": "4 × 3 × 2 × 1 = 24.",
+    "quickTip": "Uraikan rekursinya.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: rekursi",
+    "skbTags": [
+      "Algoritma dan Pemrograman",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Program menghitung total: total = 0; untuk i dari 1 sampai kurang dari 5: total = total + i. Pengguna mengharapkan 1 + 2 + 3 + 4 + 5 = 15. Hasil program dan kesalahannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "15, karena seluruh angkanya sudah dihitung",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "14, karena angka 1 tidak ikut dihitung",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "10, karena angka 5 tidak ikut dihitung",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "20, karena angka 5 dihitung sebanyak dua kali",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0, karena totalnya dihapus di setiap putaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Batas kurang dari 5 berhenti pada 4. Ini kesalahan off-by-one.",
+    "quickTip": "Periksa batas akhirnya.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: penelusuran program",
+    "skbTags": [
+      "Algoritma dan Pemrograman",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Modul membandingkan setiap data dengan semua data lain. Untuk 1.000 data diperlukan 1 detik. Untuk 10.000 data, waktunya kira-kira...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "50 detik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "10 detik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "100 detik",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "11 detik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1.000 detik",
+        "score": 0
+      }
+    ],
+    "explanation": "Kompleksitasnya O(n²). Data 10 kali lipat berarti pekerjaan 100 kali lipat.",
+    "quickTip": "Kuadrat: 10 menjadi 100.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kompleksitas algoritma",
+    "skbTags": [
+      "Algoritma dan Pemrograman",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Kolom yang mengenali setiap baris secara unik dalam tabel disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "indeks teks",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kunci tamu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "nilai bawaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kunci utama",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "tampilan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kunci tamu (foreign key) merujuk ke kunci utama tabel lain.",
+    "quickTip": "Unik dan tidak kosong: primary key.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: basis data",
+    "skbTags": [
+      "Basis Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Sifat transaksi basis data bahwa semua langkah berhasil atau semuanya dibatalkan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "atomisitas",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "redundansi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "konsistensi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "isolasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "durabilitas",
+        "score": 0
+      }
+    ],
+    "explanation": "Atomicity adalah huruf A dalam ACID.",
+    "quickTip": "Semua atau tidak sama sekali.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: transaksi basis data",
+    "skbTags": [
+      "Basis Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Untuk menampilkan unit kerja yang memiliki lebih dari 10 pegawai setelah GROUP BY, klausa yang dipakai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "HAVING",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "DISTINCT",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ORDER BY",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "WHERE",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "LIMIT",
+        "score": 0
+      }
+    ],
+    "explanation": "WHERE menyaring baris sebelum dikelompokkan. HAVING menyaring hasil kelompok.",
+    "quickTip": "Menyaring kelompok: HAVING.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: SQL",
+    "skbTags": [
+      "Basis Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Tabel Pegawai menyimpan nama unit dan alamat unit pada setiap baris. Ketika unit pindah, sebagian alamat berubah dan sebagian tidak. Perbaikannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta setiap pegawai memperbaiki alamat unitnya sendiri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menyimpan alamatnya dalam gambar supaya tidak berubah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghapus kunci utama supaya barisnya dapat digandakan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menambah kolom alamat kedua untuk menyimpan alamat barunya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memisahkan tabel Unit dan merujuknya dengan kunci tamu",
+        "score": 5
+      }
+    ],
+    "explanation": "Alamat bergantung pada unit, bukan pegawai. Normalisasi menghilangkan anomali pembaruan.",
+    "quickTip": "Satu fakta disimpan di satu tempat.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: normalisasi",
+    "skbTags": [
+      "Basis Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Dua petugas membuka saldo stok 10 pada saat yang sama. Petugas pertama mengurangi 3 dan menyimpan 7. Petugas kedua mengurangi 4 dan menyimpan 6. Stok seharusnya 3. Masalah dan solusinya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "salah tipe data, jadi simpan stoknya dalam bentuk teks",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "salah hitung, jadi minta petugas memakai kalkulator bersama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pembaruan hilang, jadi pakai penguncian data",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "data ganda, jadi tambahkan kunci utama pada kolom stoknya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "indeks rusak, jadi hapus semua indeks pada tabel stoknya",
+        "score": 0
+      }
+    ],
+    "explanation": "Lost update terjadi bila dua transaksi membaca nilai lama yang sama. Pengurangan langsung di basis data juga dapat mencegahnya.",
+    "quickTip": "Dua orang, satu nilai lama.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kendali konkurensi",
+    "skbTags": [
+      "Basis Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Layanan yang menerjemahkan nama domain menjadi alamat IP adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SMTP",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "DHCP",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "FTP",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "DNS",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "NTP",
+        "score": 0
+      }
+    ],
+    "explanation": "DHCP memberi alamat IP kepada perangkat. SMTP mengirim surel.",
+    "quickTip": "Nama menjadi alamat: DNS.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: jaringan",
+    "skbTags": [
+      "Jaringan Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Perbedaan utama TCP dan UDP adalah TCP...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "selalu lebih cepat dalam semua keadaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tidak pernah membuat koneksi lebih dahulu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak dapat dipakai untuk halaman web",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memastikan data sampai dan berurutan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "hanya dipakai untuk siaran video langsung",
+        "score": 0
+      }
+    ],
+    "explanation": "TCP andal dan berorientasi koneksi. UDP lebih ringan dan cocok untuk suara atau video waktu nyata.",
+    "quickTip": "TCP: andal. UDP: ringan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: jaringan",
+    "skbTags": [
+      "Jaringan Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Berkas 200 megabita diunduh lewat koneksi 40 megabit per detik. Waktu idealnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "5 detik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20 detik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "40 detik",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "80 detik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "8 detik",
+        "score": 0
+      }
+    ],
+    "explanation": "200 MB × 8 = 1.600 megabit. 1.600 : 40 = 40 detik.",
+    "quickTip": "Satu bita sama dengan 8 bit.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: jaringan",
+    "skbTags": [
+      "Jaringan Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Komputer dapat membuka situs lewat alamat IP, tetapi tidak lewat nama domain. Komputer lain di ruangan yang sama normal. Pemeriksaan pertama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "izin usaha penyedia layanan internetnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kapasitas penyimpanan pada server situsnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kabel utama yang menuju ke gedung kantor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ukuran monitor yang dipakai pada komputer itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengaturan server DNS pada komputer itu",
+        "score": 5
+      }
+    ],
+    "explanation": "Konektivitas berjalan karena alamat IP dapat dibuka. Yang gagal adalah penerjemahan nama pada satu komputer.",
+    "quickTip": "IP bisa, nama tidak: DNS.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: penelusuran gangguan",
+    "skbTags": [
+      "Jaringan Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Kantor ingin memisahkan jaringan tamu dari server kepegawaian tanpa menambah kabel gedung. Rancangan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nama Wi-Fi tersembunyi tanpa pengaturan jaringan lainnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "stiker larangan pada setiap meja yang dipakai oleh tamu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "satu jaringan dengan kata sandi Wi-Fi yang lebih panjang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "alamat IP yang sama untuk tamu dan server kepegawaiannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "VLAN terpisah dengan aturan akses di antara keduanya",
+        "score": 5
+      }
+    ],
+    "explanation": "VLAN memisahkan jaringan secara logis pada perangkat yang sama, dan aturan akses membatasi lalu lintasnya.",
+    "quickTip": "Pisah secara logis: VLAN.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: segmentasi jaringan",
+    "skbTags": [
+      "Jaringan Komputer",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Contoh autentikasi dua faktor adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kata sandi dan kode aplikasi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "nama pengguna dan alamat surel",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dua kata sandi yang berbeda",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tanggal lahir dan nama ibu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kata sandi dan nama pengguna",
+        "score": 0
+      }
+    ],
+    "explanation": "Faktornya berbeda jenis: sesuatu yang diketahui dan sesuatu yang dimiliki. Dua kata sandi tetap satu jenis.",
+    "quickTip": "Jenis faktornya harus berbeda.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: autentikasi",
+    "skbTags": [
+      "Keamanan Akses",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Memberi pegawai hak akses sebatas kebutuhan pekerjaannya merupakan prinsip...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "satu akun bersama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kepercayaan penuh",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hak akses minimum",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "akses tanpa batas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "keamanan lewat kerahasiaan",
+        "score": 0
+      }
+    ],
+    "explanation": "Least privilege membatasi dampak ketika akun disalahgunakan.",
+    "quickTip": "Secukupnya untuk bekerja.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kendali akses",
+    "skbTags": [
+      "Keamanan Akses",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Pegawai mutasi masih dapat mengunduh data gaji unit lama setelah delapan bulan. Pengendalian yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghapus catatan akses supaya kelebihan haknya tidak lagi terlihat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengganti warna tampilan aplikasi supaya pegawai ingat unit barunya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meminta pegawai berjanji tidak membuka data gaji di unit yang lama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mencabut akses otomatis ketika jabatannya berubah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "memberi semua pegawai akses yang sama supaya tidak ada perbedaan",
+        "score": 0
+      }
+    ],
+    "explanation": "Hak akses yang menumpuk (privilege creep) dicegah dengan menghubungkan sistem kepegawaian dan peninjauan hak akses.",
+    "quickTip": "Jabatan berubah, akses ikut berubah.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kendali akses",
+    "skbTags": [
+      "Keamanan Akses",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Operator memasukkan data vendor, menyetujuinya, dan mencairkan pembayarannya sendiri. Kelemahan kendalinya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tidak ada halaman bantuan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tidak ada pemisahan tugas",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "tidak ada cadangan listrik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tidak ada pemampatan data",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak ada penyeimbang beban",
+        "score": 0
+      }
+    ],
+    "explanation": "Satu orang dapat membuat vendor fiktif dan membayarnya. Peran pembuat dan penyetuju harus dipisahkan.",
+    "quickTip": "Pembuat bukan penyetuju.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kendali intern TI",
+    "skbTags": [
+      "Keamanan Akses",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Surel palsu yang meminta korban memasukkan kata sandi di situs tiruan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "caching",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "patching",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "debugging",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "phishing",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "hashing",
+        "score": 0
+      }
+    ],
+    "explanation": "Phishing memancing korban menyerahkan data rahasia.",
+    "quickTip": "Memancing korban: phishing.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: ancaman siber",
+    "skbTags": [
+      "Ancaman dan Rekayasa Sosial",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Serangan yang membanjiri layanan dari ribuan perangkat sehingga pengguna sah tidak dapat mengaksesnya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keylogger",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "spoofing DNS",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "DDoS",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "brute force",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "XSS",
+        "score": 0
+      }
+    ],
+    "explanation": "Distributed denial of service menyerang ketersediaan layanan.",
+    "quickTip": "Membanjiri dari banyak arah: DDoS.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: ancaman siber",
+    "skbTags": [
+      "Ancaman dan Rekayasa Sosial",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Bendahara menerima pesan dari nomor baru dengan foto kepala dinas: \"Saya rapat, transfer Rp85 juta sekarang, jangan telepon.\" Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meneruskan pesan itu ke grup kantor dan meminta orang lain mengirimnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengirim uangnya karena fotonya sama dengan foto kepala dinasnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengirim sebagian dahulu supaya pimpinannya tidak marah kepadanya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membalas pesan itu untuk menanyakan apakah pengirimnya memang pimpinan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memastikan lewat nomor resmi atau bertemu langsung sebelum bertindak",
+        "score": 5
+      }
+    ],
+    "explanation": "Mendesak, melarang telepon, dan memakai nomor baru adalah tanda penipuan. Verifikasi harus lewat saluran lain.",
+    "quickTip": "Jangan verifikasi lewat saluran yang sama.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: rekayasa sosial",
+    "skbTags": [
+      "Ancaman dan Rekayasa Sosial",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Diska lepas bertuliskan \"Daftar Gaji 2026\" ditemukan di parkiran kantor. Pegawai penasaran ingin membukanya. Tindakan yang benar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyerahkannya kepada tim keamanan tanpa menghubungkannya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "memformatnya di komputer kantor, lalu memakainya untuk bekerja",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membukanya sebentar hanya untuk mencari nama pemiliknya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membukanya di komputer rekan supaya komputernya sendiri aman",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membukanya di rumah karena jaringan kantor tidak ikut terhubung",
+        "score": 0
+      }
+    ],
+    "explanation": "Ini teknik baiting. Perangkat dapat menjalankan program jahat begitu dihubungkan.",
+    "quickTip": "Umpan: jangan dicolokkan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: rekayasa sosial",
+    "skbTags": [
+      "Ancaman dan Rekayasa Sosial",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Fungsi yang mengubah data menjadi sidik tetap dan tidak dapat dikembalikan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kompresi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tokenisasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "enkode Base64",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hash",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "enkripsi",
+        "score": 0
+      }
+    ],
+    "explanation": "Enkripsi dapat dibuka dengan kunci. Hash dipakai untuk memeriksa keutuhan data.",
+    "quickTip": "Satu arah: hash.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kriptografi",
+    "skbTags": [
+      "Kriptografi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Ani ingin mengirim pesan rahasia kepada Budi dengan kriptografi kunci publik. Ani mengenkripsinya memakai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kata sandi Budi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kunci privat Budi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kunci publik Ani",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kunci privat Ani",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kunci publik Budi",
+        "score": 5
+      }
+    ],
+    "explanation": "Hanya kunci privat Budi yang dapat membukanya.",
+    "quickTip": "Rahasia untuk penerima: kunci publik penerima.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kriptografi",
+    "skbTags": [
+      "Kriptografi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Peramban memperingatkan bahwa sertifikat situs instansi sudah kedaluwarsa. Admin menyarankan pengguna mengeklik \"tetap lanjutkan\". Penilaian yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Saran itu aman asalkan pengguna memakai jaringan Wi-Fi di tempat umum",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Saran itu berbahaya karena membiasakan pengguna mengabaikan peringatan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Saran itu aman asalkan pengguna mengganti perambannya setiap minggu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Saran itu benar karena situs pemerintah tidak mungkin dapat dipalsukan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Saran itu benar karena sertifikat hanya memengaruhi tampilan situsnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengguna tidak dapat membedakan situs asli dan penyadap. Sertifikat harus diperbarui, sebaiknya secara otomatis.",
+    "quickTip": "Perbaiki sertifikatnya, jangan abaikan peringatannya.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: sertifikat digital",
+    "skbTags": [
+      "Kriptografi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Kunci API ditemukan dalam repositori kode publik dan sudah berada di sana selama dua minggu. Tindakan pertama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menunggu sampai terlihat ada penyalahgunaan pada tagihan layanannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus baris kuncinya dan menganggap masalahnya sudah selesai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mencabut dan mengganti kuncinya, lalu memeriksa pemakaiannya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "mengubah nama repositorinya supaya lebih sulit ditemukan orang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "meminta pengunjung repositori supaya tidak memakai kunci tersebut",
+        "score": 0
+      }
+    ],
+    "explanation": "Riwayat kode masih menyimpan kunci itu, dan orang lain mungkin sudah menyalinnya. Kunci harus dianggap bocor.",
+    "quickTip": "Sudah terlihat berarti sudah bocor.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: pengelolaan rahasia",
+    "skbTags": [
+      "Kriptografi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Pemeriksaan masukan pengguna yang tidak boleh diabaikan karena sisi peramban dapat dilewati dilakukan di...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "papan ketik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pencetak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ikon",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "layar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "server",
+        "score": 5
+      }
+    ],
+    "explanation": "Validasi di peramban membantu kenyamanan. Validasi di server menjaga keamanan.",
+    "quickTip": "Jangan percaya peramban: periksa di server.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: keamanan aplikasi",
+    "skbTags": [
+      "Keamanan Aplikasi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Penyerang membuat peramban korban yang sudah masuk mengirim permintaan tanpa sepengetahuannya. Pencegahannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "indeks tambahan pada tabel pengguna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "token anti-CSRF dan cookie SameSite",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "warna tombol yang lebih mencolok",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penyimpanan tembolok yang lebih lama",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kompresi gambar pada halaman masuk",
+        "score": 0
+      }
+    ],
+    "explanation": "CSRF memanfaatkan sesi korban. Token acak membuktikan bahwa permintaan berasal dari halaman yang sah.",
+    "quickTip": "Permintaan palsu: token.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: keamanan aplikasi",
+    "skbTags": [
+      "Keamanan Aplikasi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Fitur unggah foto menerima berkas bernama foto.php.jpg dan menyimpannya di folder yang dapat menjalankan program. Perbaikan yang paling kuat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menampilkan pesan terima kasih setelah berkasnya berhasil diunggah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengganti warna tombol unggah supaya penggunanya lebih berhati-hati",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memeriksa isi berkas dan menyimpannya di tempat yang tidak dieksekusi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "membatasi panjang nama berkasnya menjadi paling banyak dua puluh huruf",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "meminta pengguna tidak mengunggah berkas yang dapat membahayakan server",
+        "score": 0
+      }
+    ],
+    "explanation": "Ekstensi mudah dipalsukan. Pemeriksaan isi, nama acak, dan penyimpanan terpisah mencegah eksekusi.",
+    "quickTip": "Periksa isinya, larang eksekusinya.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: keamanan unggah berkas",
+    "skbTags": [
+      "Keamanan Aplikasi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Halaman galat menampilkan versi basis data, jalur folder, dan potongan kueri kepada pengunjung. Perbaikannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menampilkan pesan umum dan menyimpan rinciannya di log internal",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menampilkan rinciannya hanya kepada pengunjung yang bertanya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghapus seluruh log supaya tidak ada rincian yang tersimpan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memperkecil hurufnya supaya pengunjung sulit membaca rinciannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menerjemahkan pesan galatnya supaya lebih mudah dipahami pengunjung",
+        "score": 0
+      }
+    ],
+    "explanation": "Rincian teknis membantu penyerang. Kode referensi cukup untuk membantu dukungan pengguna.",
+    "quickTip": "Umum di layar, rinci di log.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: penanganan galat",
+    "skbTags": [
+      "Keamanan Aplikasi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Pembagian permintaan pengguna ke beberapa server dilakukan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penyeimbang beban",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pemindai virus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penyunting teks",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengelola surel",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penerjemah kode",
+        "score": 0
+      }
+    ],
+    "explanation": "Load balancer juga dapat berhenti mengirim permintaan ke server yang gagal.",
+    "quickTip": "Beban dibagi rata.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: ketersediaan layanan",
+    "skbTags": [
+      "Operasi dan Ketersediaan",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Target ketersediaan 99,9% dalam setahun membolehkan gangguan paling lama kira-kira...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "3,7 hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "24 jam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "8,8 jam",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "87,6 jam",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "52 menit",
+        "score": 0
+      }
+    ],
+    "explanation": "365 × 24 × 0,1% = 8,76 jam.",
+    "quickTip": "Tiga angka sembilan: hampir 9 jam.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: tingkat layanan",
+    "skbTags": [
+      "Operasi dan Ketersediaan",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Batas banyaknya data yang boleh hilang, diukur dalam waktu sejak pencadangan terakhir, disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "RPO",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "KPI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ROI",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SLA",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "MTBF",
+        "score": 0
+      }
+    ],
+    "explanation": "Recovery Point Objective berkaitan dengan data. Recovery Time Objective berkaitan dengan lama pemulihan.",
+    "quickTip": "Point: titik data terakhir.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: pemulihan bencana",
+    "skbTags": [
+      "Operasi dan Ketersediaan",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Layanan bergantung pada aplikasi (99%) dan basis data (99%). Keduanya harus berjalan dan gangguannya saling bebas. Ketersediaan layanannya mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "99,5%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "99%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "98%",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "90%",
+        "score": 0
+      }
+    ],
+    "explanation": "0,99 × 0,99 = 0,9801.",
+    "quickTip": "Rangkaian seri: kalikan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: ketersediaan layanan",
+    "skbTags": [
+      "Operasi dan Ketersediaan",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Pencadangan harian berstatus \"berhasil\" selama setahun. Saat server rusak, berkasnya ternyata kosong. Pelajaran utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cadangan tidak berguna sehingga sebaiknya dihentikan saja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "status berhasil selalu menjamin isi cadangannya lengkap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "cadangan sebaiknya dilakukan setiap jam tanpa diperiksa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "cadangan harus rutin diuji dengan pemulihan sungguhan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "server baru tidak memerlukan cadangan selama masih bergaransi",
+        "score": 0
+      }
+    ],
+    "explanation": "Cadangan yang belum pernah dipulihkan belum terbukti berguna.",
+    "quickTip": "Yang penting bisa dipulihkan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: pencadangan",
+    "skbTags": [
+      "Operasi dan Ketersediaan",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Kebutuhan \"halaman harus terbuka dalam dua detik\" termasuk kebutuhan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nonfungsional",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pemasaran",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kepegawaian",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "keuangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "fungsional",
+        "score": 0
+      }
+    ],
+    "explanation": "Kebutuhan fungsional menjelaskan apa yang dilakukan sistem. Kebutuhan nonfungsional menjelaskan mutunya.",
+    "quickTip": "Seberapa cepat: nonfungsional.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: analisis kebutuhan",
+    "skbTags": [
+      "Rekayasa Perangkat Lunak",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Pengujian ulang untuk memastikan perubahan tidak merusak fitur lama disebut uji...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "regresi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "penetrasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kegunaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "beban",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penerimaan",
+        "score": 0
+      }
+    ],
+    "explanation": "Uji regresi paling baik dijalankan otomatis pada setiap perubahan.",
+    "quickTip": "Fitur lama tetap jalan: regresi.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: pengujian",
+    "skbTags": [
+      "Rekayasa Perangkat Lunak",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Sistem Git dipakai terutama untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengirim surel kepada pengguna aplikasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengubah kode menjadi gambar diagram",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mempercepat koneksi internet pada kantor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menyimpan kata sandi seluruh pengguna",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mencatat dan menggabungkan versi kode",
+        "score": 5
+      }
+    ],
+    "explanation": "Riwayat perubahan memungkinkan kerja paralel dan pengembalian ke versi sebelumnya.",
+    "quickTip": "Riwayat kode: Git.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: manajemen versi",
+    "skbTags": [
+      "Rekayasa Perangkat Lunak",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Dinas meminta 60 fitur dalam tiga bulan. Tim hanya mampu mengerjakan 25. Pengguna utama menyebut 12 fitur yang dipakai setiap hari. Rencana terbaik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengerjakan 25 fitur yang paling mudah walaupun jarang dipakai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menolak proyeknya karena jumlah permintaannya terlalu banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengerjakan ke-60 fitur sekaligus tanpa melakukan pengujian apa pun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menunggu sampai semua fiturnya selesai sebelum menunjukkannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "merilis 12 fitur utama dahulu, lalu menambah menurut umpan baliknya",
+        "score": 5
+      }
+    ],
+    "explanation": "Rilis bertahap memberi manfaat lebih awal dan mengurangi risiko salah bangun.",
+    "quickTip": "Yang dipakai setiap hari lebih dahulu.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: manajemen proyek TI",
+    "skbTags": [
+      "Rekayasa Perangkat Lunak",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Sistem baru lulus uji teknis, tetapi petugas loket kembali memakai buku tulis. Mereka berkata sistemnya memerlukan 14 klik untuk satu layanan. Perbaikan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengganti petugas loket dengan orang yang lebih muda usianya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mewajibkan sistem itu dengan ancaman pemotongan tunjangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menambah petunjuk setebal lima puluh halaman di setiap loket",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menyederhanakan alurnya bersama petugas yang memakainya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menghapus buku tulisnya supaya tidak ada pilihan yang lain",
+        "score": 0
+      }
+    ],
+    "explanation": "Lulus uji teknis tidak berarti mudah digunakan. Pengamatan pekerjaan nyata menunjukkan langkah yang tidak perlu.",
+    "quickTip": "Cocokkan dengan cara kerja nyata.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kegunaan sistem",
+    "skbTags": [
+      "Rekayasa Perangkat Lunak",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Prinsip SPBE yang menghendaki sistem antarinstansi dapat saling bertukar data adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "interoperabilitas",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "akuntabilitas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "efektivitas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kesinambungan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "efisiensi",
+        "score": 0
+      }
+    ],
+    "explanation": "Interoperabilitas memerlukan standar format, makna data, dan antarmuka yang disepakati.",
+    "quickTip": "Saling berbicara: interoperabel.",
+    "reference": "Perpres 95/2018 tentang SPBE",
+    "skbTags": [
+      "Tata Kelola SPBE dan Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Dokumen yang menggambarkan hubungan proses bisnis, data, aplikasi, dan infrastruktur instansi disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berita acara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "arsitektur SPBE",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "anggaran kas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "rencana strategis pegawai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "naskah akademik",
+        "score": 0
+      }
+    ],
+    "explanation": "Arsitektur membantu mencegah aplikasi ganda dan menyelaraskan investasi TI.",
+    "quickTip": "Peta besar TI: arsitektur.",
+    "reference": "Perpres 95/2018 tentang SPBE",
+    "skbTags": [
+      "Tata Kelola SPBE dan Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Kabupaten memiliki 214 aplikasi. Audit menunjukkan 70 tidak dipakai dan 38 memiliki fungsi yang sama. Kebijakan pertama yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memindahkan semuanya ke server baru tanpa meninjau fungsinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mendata, menggabungkan, dan mematikan yang tidak diperlukan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "membiarkannya karena jumlah aplikasi menunjukkan kemajuan daerah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membagi anggaran sama besar kepada seluruh 214 aplikasinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membuat aplikasi baru untuk memantau semua aplikasi yang ada",
+        "score": 0
+      }
+    ],
+    "explanation": "Aplikasi tak terpakai menambah biaya dan celah keamanan. Data penting diarsipkan sebelum aplikasi dimatikan.",
+    "quickTip": "Rapikan sebelum menambah.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: tata kelola TI",
+    "skbTags": [
+      "Tata Kelola SPBE dan Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Instansi A menyimpan jenis kelamin sebagai L/P, instansi B sebagai 1/2, dan instansi C sebagai M/F. Integrasi datanya sering salah. Solusi yang paling mendasar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menetapkan kode referensi bersama dan memetakan data lamanya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "mencetak datanya, lalu mengetik ulang di satu komputer pusat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meminta petugas menghafal arti kode dari ketiga instansinya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memilih data instansi yang paling banyak jumlah pegawainya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghapus kolom jenis kelamin dari ketiga sistem instansi itu",
+        "score": 0
+      }
+    ],
+    "explanation": "Kode referensi menyamakan makna sehingga pertukaran data dapat dilakukan otomatis.",
+    "quickTip": "Samakan artinya, bukan hanya formatnya.",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
+    "skbTags": [
+      "Tata Kelola SPBE dan Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Teknologi yang menjalankan beberapa sistem operasi pada satu server fisik disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "defragmentasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "fragmentasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kompilasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "digitalisasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "virtualisasi",
+        "score": 5
+      }
+    ],
+    "explanation": "Hypervisor membagi sumber daya server kepada mesin-mesin virtual.",
+    "quickTip": "Banyak server dalam satu mesin.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: infrastruktur",
+    "skbTags": [
+      "Komputasi Awan dan Infrastruktur",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Perbedaan utama kontainer dengan mesin virtual adalah kontainer...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hanya dapat menjalankan basis data",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "berbagi kernel dengan sistem induknya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "selalu memerlukan server fisik sendiri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tidak dapat dipindahkan ke server lain",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berisi sistem operasi lengkap sendiri",
+        "score": 0
+      }
+    ],
+    "explanation": "Kontainer lebih ringan dan cepat dimulai karena tidak membawa kernel sendiri.",
+    "quickTip": "Kernel dipakai bersama.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: infrastruktur",
+    "skbTags": [
+      "Komputasi Awan dan Infrastruktur",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Trafik pendaftaran naik 20 kali lipat selama tiga hari dalam setahun. Pada hari lain, server hanya terpakai 5%. Pilihan yang paling efisien adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menutup pendaftaran ketika penggunanya mulai bertambah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kapasitas awan yang bertambah dan berkurang otomatis",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mengurangi server tetap supaya tagihan listriknya menurun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membeli server untuk kebutuhan puncak sepanjang tahun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "meminta pendaftar bergantian menurut huruf awal namanya",
+        "score": 0
+      }
+    ],
+    "explanation": "Elastisitas awan cocok untuk beban yang sangat berubah. Biayanya mengikuti pemakaian.",
+    "quickTip": "Beban sesaat: elastis.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: komputasi awan",
+    "skbTags": [
+      "Komputasi Awan dan Infrastruktur",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "RAID 1 dipasang pada server. Pegawai tidak sengaja menghapus folder penting dan berharap RAID dapat mengembalikannya. Penjelasan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "RAID melindungi dari kerusakan disk, bukan dari penghapusan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "RAID selalu menyimpan versi lama dari setiap folder pegawai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "RAID mengembalikan folder setelah server dimatikan sebentar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "RAID gagal karena seharusnya memakai tiga puluh disk sekaligus",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "RAID hanya bekerja bila foldernya dihapus oleh administrator",
+        "score": 0
+      }
+    ],
+    "explanation": "Penghapusan disalin langsung ke kedua disk. Pemulihannya memerlukan cadangan terpisah.",
+    "quickTip": "RAID bukan cadangan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: penyimpanan data",
+    "skbTags": [
+      "Komputasi Awan dan Infrastruktur",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Pembelajaran mesin yang memakai data berlabel disebut pembelajaran...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mandiri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "terawasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "tanpa pengawasan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "acak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penguatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Contohnya klasifikasi surel sampah dari surel yang sudah diberi label.",
+    "quickTip": "Ada label: terawasi.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: pembelajaran mesin",
+    "skbTags": [
+      "Kecerdasan Artifisial dan Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Jawaban chatbot yang terdengar meyakinkan, tetapi isinya salah atau dibuat-buat, disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "latensi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "enkripsi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "halusinasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "indeksasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "migrasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Keluaran model bahasa harus diperiksa dengan sumber tepercaya, terutama untuk layanan publik.",
+    "quickTip": "Yakin tetapi salah: halusinasi.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kecerdasan artifisial",
+    "skbTags": [
+      "Kecerdasan Artifisial dan Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Pegawai ingin meringkas daftar 3.000 penerima bantuan beserta NIK memakai layanan AI gratis di internet. Pilihan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memakai alat resmi dan menghilangkan data pribadinya lebih dahulu",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "mengunggahnya pada malam hari ketika pengguna layanannya lebih sedikit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengunggah separuhnya supaya risiko kebocorannya berkurang setengah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengunggah seluruhnya karena hasil ringkasannya akan segera dihapus",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengunggahnya dari akun pribadi supaya tidak terkait dengan kantornya",
+        "score": 0
+      }
+    ],
+    "explanation": "Data yang diunggah berada di luar kendali instansi. Penyamaran dan alat yang disetujui menjaga pelindungan data pribadi.",
+    "quickTip": "Data pribadi jangan keluar.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: etika AI",
+    "skbTags": [
+      "Kecerdasan Artifisial dan Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Model seleksi penerima bantuan menolak hampir semua warga satu kecamatan. Data latihnya hanya memuat 12 orang dari kecamatan itu. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "merahasiakan hasilnya supaya warganya tidak mengajukan protes",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus kecamatan itu dari daftar wilayah yang dilayani",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memakainya karena keputusan mesin selalu lebih objektif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menaikkan nilai semua warga supaya hasilnya terlihat merata",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menahan pemakaiannya, menambah data, dan menguji keadilannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Kelompok yang kurang terwakili menyebabkan bias. Keputusan yang memengaruhi hak warga harus dapat ditinjau manusia.",
+    "quickTip": "Data timpang, keputusan timpang.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: etika AI",
+    "skbTags": [
+      "Kecerdasan Artifisial dan Data",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Catatan otomatis tentang kejadian pada sistem disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bug",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "proxy",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "log",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "port",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "patch",
+        "score": 0
+      }
+    ],
+    "explanation": "Log dipakai untuk pemantauan, penelusuran gangguan, dan penyelidikan insiden.",
+    "quickTip": "Jejak kejadian: log.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: pemantauan sistem",
+    "skbTags": [
+      "Insiden dan Forensik",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Untuk menjaga keaslian bukti digital, pemeriksaan sebaiknya dilakukan pada...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "salinan berkas yang dipilih oleh pemilik komputernya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "media asli setelah berkas yang tidak perlu dihapus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tangkapan layar yang dikirim lewat pesan singkat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "media asli supaya hasilnya paling lengkap",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "salinan bit demi bit yang nilai hash-nya cocok",
+        "score": 5
+      }
+    ],
+    "explanation": "Salinan forensik dan hash membuktikan bahwa buktinya tidak berubah.",
+    "quickTip": "Periksa salinannya, simpan aslinya.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: forensik digital",
+    "skbTags": [
+      "Insiden dan Forensik",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Log server menunjukkan 4.000 kegagalan masuk dari satu alamat, lalu satu keberhasilan pada akun admin pukul 02.14. Tindakan paling mendesak adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menunggu admin datang pagi hari untuk bertanya apakah ia lupa sandi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memblokir seluruh pengguna internet dari negara lain selama setahun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghapus lognya supaya ukuran penyimpanannya tidak terlalu besar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memutus sesinya, mengunci akun, dan menelusuri aktivitas setelahnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "mengabaikannya karena akhirnya admin berhasil masuk dengan benar",
+        "score": 0
+      }
+    ],
+    "explanation": "Pola itu menunjukkan brute force yang berhasil. Penyerang mungkin sudah membuat akun atau pintu belakang.",
+    "quickTip": "Banyak gagal, satu berhasil: curigai pembobolan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: analisis log",
+    "skbTags": [
+      "Insiden dan Forensik",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Data pribadi 12.000 pengguna bocor. Pimpinan ingin menunggu sebulan sebelum memberi tahu pengguna. Ketentuan UU Pelindungan Data Pribadi mewajibkan pemberitahuan tertulis paling lambat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "3 × 24 jam",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "14 × 24 jam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "90 hari kalender",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "7 × 24 jam",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengendali data wajib memberi tahu subjek data dan lembaga paling lambat 3 × 24 jam, dengan memuat data yang bocor, waktu dan caranya, serta penanganannya.",
+    "quickTip": "Bocor: tiga hari.",
+    "reference": "UU 27/2022, Pasal 46",
+    "skbTags": [
+      "Insiden dan Forensik",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Pusat kontak pertama pengguna untuk melaporkan gangguan TI disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ruang server",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "gudang data",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meja layanan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "dewan pengarah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "komite audit",
+        "score": 0
+      }
+    ],
+    "explanation": "Service desk mencatat, menyelesaikan, atau meneruskan laporan kepada tim yang sesuai.",
+    "quickTip": "Tempat melapor: meja layanan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: manajemen layanan TI",
+    "skbTags": [
+      "Layanan TI",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam ITIL, penyebab mendasar dari satu atau beberapa insiden disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "masalah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "permintaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rilis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "perubahan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "aset",
+        "score": 0
+      }
+    ],
+    "explanation": "Manajemen insiden memulihkan layanan secepatnya. Manajemen masalah mencari akar penyebabnya.",
+    "quickTip": "Akar penyebab: problem.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: manajemen layanan TI",
+    "skbTags": [
+      "Layanan TI",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Printer di lantai tiga macet 11 kali sebulan. Setiap kali dilaporkan, teknisi memperbaikinya dalam 10 menit. Tindakan berikutnya yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menambah target waktu perbaikannya menjadi dua puluh menit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mencatat ke-11 laporan itu sebagai satu laporan saja",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meminta pegawai berhenti melaporkan kemacetan printernya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memuji teknisi karena waktu perbaikannya sangat singkat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyelidiki akar penyebabnya sebagai satu masalah",
+        "score": 5
+      }
+    ],
+    "explanation": "Insiden berulang menunjukkan penyebab yang belum diatasi walaupun setiap perbaikannya cepat.",
+    "quickTip": "Berulang: cari akarnya.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: manajemen layanan TI",
+    "skbTags": [
+      "Layanan TI",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Pembaruan sistem dipasang Jumat sore tanpa pengujian dan rencana pengembalian. Layanan mati sampai Senin. Pengendalian yang seharusnya ada adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pemasangan langsung oleh siapa saja yang sedang tidak sibuk",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengelolaan perubahan dengan uji, jadwal, dan rencana mundur",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "pemberitahuan kepada pengguna setelah layanannya kembali normal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pemindahan jadwal pemasangan ke Sabtu tanpa pengujian apa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "larangan memasang pembaruan apa pun sepanjang tahun anggaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Manajemen perubahan menilai risiko, menguji, memilih waktu, dan menyiapkan rollback.",
+    "quickTip": "Uji, jadwalkan, siapkan jalan kembali.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: manajemen perubahan",
+    "skbTags": [
+      "Layanan TI",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Perintah Linux untuk menampilkan isi suatu folder adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cp",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "rm",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ls",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "mv",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "cd",
+        "score": 0
+      }
+    ],
+    "explanation": "cd berpindah folder, rm menghapus, cp menyalin, dan mv memindahkan.",
+    "quickTip": "ls dari list.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: sistem operasi",
+    "skbTags": [
+      "Sistem Operasi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Izin berkas Linux 640 berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "semua pengguna baca-tulis dan hanya pemilik yang menjalankan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pemilik tanpa akses, grup baca-tulis, dan pengguna lain baca",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pemilik baca-jalankan, grup tulis, dan pengguna lain baca saja",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pemilik baca, grup baca-tulis, dan pengguna lain baca-jalankan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemilik baca-tulis, grup baca, dan pengguna lain tanpa akses",
+        "score": 5
+      }
+    ],
+    "explanation": "Baca = 4, tulis = 2, jalankan = 1. Jadi 6 = 4 + 2, 4 = baca, dan 0 = tanpa akses.",
+    "quickTip": "Baca 4, tulis 2, jalankan 1.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: sistem operasi",
+    "skbTags": [
+      "Sistem Operasi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Dua proses saling menunggu sumber daya yang dipegang proses lainnya sehingga keduanya berhenti. Keadaan ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "paging",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "booting",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "caching",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "deadlock",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "threading",
+        "score": 0
+      }
+    ],
+    "explanation": "Deadlock dapat dicegah, antara lain, dengan urutan pengambilan sumber daya yang sama.",
+    "quickTip": "Saling menunggu: deadlock.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: sistem operasi",
+    "skbTags": [
+      "Sistem Operasi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Skrip pencadangan berjalan baik ketika diketik manual, tetapi gagal ketika dijadwalkan lewat cron. Kemungkinan pertama yang perlu diperiksa adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jumlah huruf dalam nama skrip yang disimpan di folder tersebut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "warna latar terminal yang dipakai ketika skripnya diketik manual",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ukuran layar administrator yang mengetik perintah pencadangannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "lingkungan dan jalur berkas yang berbeda ketika dijalankan cron",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "masa berlaku lisensi monitor yang terpasang pada servernya",
+        "score": 0
+      }
+    ],
+    "explanation": "Cron memakai variabel lingkungan dan folder kerja yang terbatas. Pakai jalur lengkap dan simpan keluarannya ke log.",
+    "quickTip": "Beda cara jalan, beda lingkungan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: administrasi server",
+    "skbTags": [
+      "Sistem Operasi",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "EASY",
+    "stem": "Bahasa yang dipakai untuk mengatur tampilan halaman web, misalnya warna dan tata letak, adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "HTML",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "CSS",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "PHP",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SQL",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "JSON",
+        "score": 0
+      }
+    ],
+    "explanation": "HTML menyusun struktur isi. CSS mengatur tampilannya.",
+    "quickTip": "Gaya tampilan: CSS.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: pengembangan web",
+    "skbTags": [
+      "Pengembangan Web",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "MEDIUM",
+    "stem": "Kode status HTTP 404 berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "permintaan berhasil diproses",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "halaman tidak ditemukan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "halaman dipindahkan permanen",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengguna belum masuk ke akunnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "server mengalami galat internal",
+        "score": 0
+      }
+    ],
+    "explanation": "200 berhasil, 301 dipindahkan permanen, 401 belum terautentikasi, dan 500 galat server.",
+    "quickTip": "404: tidak ditemukan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: pengembangan web",
+    "skbTags": [
+      "Pengembangan Web",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Formulir layanan memakai teks abu-abu muda di latar putih, tanpa label, dan hanya dapat diisi dengan tetikus. Pengguna tunanetra dan lansia gagal mengisinya. Perbaikan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberi label, kontras yang cukup, dan dukungan papan ketik",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "membuat formulir terpisah yang isinya lebih sedikit bagi mereka",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memperkecil formulirnya supaya seluruhnya terlihat dalam satu layar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menambah animasi supaya kolom isiannya lebih menarik perhatian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "meminta mereka datang ke kantor karena formulirnya sudah modern",
+        "score": 0
+      }
+    ],
+    "explanation": "Aksesibilitas web (WCAG) mensyaratkan label, kontras, dan navigasi papan ketik. Pembaca layar bergantung pada label itu.",
+    "quickTip": "Dapat dilihat, dibaca, dan dioperasikan semua orang.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: aksesibilitas",
+    "skbTags": [
+      "Pengembangan Web",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-ti-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Teknologi Informasi & Keamanan Siber",
+    "difficulty": "HOTS",
+    "stem": "Halaman daftar 100 surat menjalankan satu kueri untuk daftar, lalu satu kueri lagi untuk nama pengirim setiap surat. Jumlah kueri dan perbaikannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100 kueri, jadi tampilkan nama pengirimnya dalam huruf kecil",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "200 kueri, jadi tambahkan server basis data yang jauh lebih besar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "101 kueri, jadi ambil nama pengirimnya sekaligus dengan JOIN",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "2 kueri, jadi tidak ada yang perlu diperbaiki pada halamannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "101 kueri, jadi hapus kolom nama pengirim dari basis datanya",
+        "score": 0
+      }
+    ],
+    "explanation": "Ini masalah N + 1. Penggabungan tabel atau pengambilan sekaligus mengurangi perjalanan ke basis data.",
+    "quickTip": "Satu tambah N: gabungkan.",
+    "reference": "Kisi-kisi SKB Teknologi Informasi: kinerja aplikasi",
+    "skbTags": [
+      "Pengembangan Web",
+      "Pranata Komputer",
+      "Keamanan Siber"
+    ],
+    "status": "PUBLISHED"
+  }
+]

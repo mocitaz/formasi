@@ -13,7 +13,7 @@ import { useAdminPage } from "./useAdminPage";
 
 const jam = (iso: string) => new Date(Date.parse(iso) + 7 * 3_600_000).toISOString().slice(11, 16).replace(":", ".");
 
-type Result = { summary: AuditSummary; logs: AdminAuditLog[]; total: number; page: number; pages: number; size: number };
+type Result = { summary: AuditSummary; logs: AdminAuditLog[]; avatars: Record<string, string>; total: number; page: number; pages: number; size: number };
 
 export function AuditLog() {
   const [filter, setFilter] = useState({ q: "", action: "", from: "", to: "" });
@@ -23,7 +23,7 @@ export function AuditLog() {
     setPage(1);
   };
   const query = new URLSearchParams(filter);
-  const { data, message } = useAdminPage<Result>(`/api/admin/audit?${query}&page=${page}`);
+  const { data, message, refreshing } = useAdminPage<Result>(`/api/admin/audit?${query}&page=${page}`);
 
   if (!data) return message;
   const { summary } = data;
@@ -35,7 +35,7 @@ export function AuditLog() {
       <PageHero
         eyebrow="Riwayat tindakan"
         title={summary.today ? `${num(summary.today)} tindakan hari ini` : "Belum ada tindakan hari ini"}
-        detail="Siapa mengubah apa, dan kapan. Catatan ini tidak bisa diubah dari panel."
+        detail="Siapa mengubah apa. Catatan ini tidak bisa diubah."
         art="korpri-ngobrol"
         actions={<a href={`/api/admin/audit?${query}&format=csv`} className={heroPrimary}><Download aria-hidden className="size-4" /> Unduh CSV</a>}
         stats={[
@@ -69,13 +69,13 @@ export function AuditLog() {
             <Input type="date" aria-label="Sampai tanggal" value={filter.to} min={filter.from || undefined} onChange={(e) => set({ to: e.target.value })} />
           </div>
         </div>
-        {message ?? (data.logs.length === 0 ? <Empty title="Tidak ada tindakan yang cocok" /> : [...days].map(([day, logs]) => (
+        <div className="admin-rows" data-stale={refreshing}>{data.logs.length === 0 ? <Empty title="Tidak ada tindakan yang cocok" /> : [...days].map(([day, logs]) => (
           <section key={day}>
             <h2 className="border-b border-black/[0.05] bg-surface px-5 py-2 text-[11.5px] font-semibold text-slate-500">{day}</h2>
             <ul className="divide-y divide-black/[0.05]">
               {logs.map((l) => (
                 <li key={l.id} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3.5 px-4 py-3 sm:px-5 lg:grid-cols-[2rem_minmax(0,.9fr)_11rem_minmax(0,1.6fr)_3rem]">
-                  <UserAvatar name={l.actor} size="sm" />
+                  <UserAvatar name={l.actor} avatarUrl={data.avatars[l.actor.toLowerCase()]} size="sm" />
                   <span className="min-w-0">
                     <span className="block truncate text-[13px] font-semibold text-slate-900">{l.actor}</span>
                     <span className="line-clamp-2 text-[11.5px] text-slate-500 lg:hidden">{AUDIT_LABEL[l.action] ?? l.action} · {readableDetail(l.detail)}</span>
@@ -90,7 +90,7 @@ export function AuditLog() {
               ))}
             </ul>
           </section>
-        )))}
+        ))}</div>
         <Pagination page={data.page} pages={data.pages} total={data.total} size={data.size} unit="tindakan" onPage={setPage} />
       </Panel>
     </div>

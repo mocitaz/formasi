@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Award, BookOpenCheck, Check, CreditCard, FileCheck2, History, KeyRound, LogOut, RotateCcw, Save, ShieldCheck, Sparkles, Target } from "lucide-react";
 import type { SessionUser } from "@/lib/auth/session";
-import type { AttemptRecord, SandboxOrder } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
+import type { SandboxOrder } from "@/lib/tryout/runtime";
 import { num } from "@/lib/format";
 import { InstansiLogo } from "./InstansiLogo";
 
@@ -52,7 +53,7 @@ export function DashboardClient({
   user: SessionUser;
   instansiOptions: InstansiOption[];
   userOrders?: SandboxOrder[];
-  userAttempts?: AttemptRecord[];
+  userAttempts?: AttemptSummary[];
   packageTitles?: Record<string, string>;
 }) {
   const router = useRouter();

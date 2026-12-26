@@ -1,7 +1,7 @@
 import { logActivity } from "@/lib/activity";
 import { PAGE_SIZE, pageInfo, searchPattern } from "@/lib/admin/page";
 import crypto from "node:crypto";
-import { and, desc, eq, gt, gte, ilike, count, getTableColumns, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm";
+import { and, desc, eq, gt, gte, ilike, inArray, count, getTableColumns, isNotNull, isNull, lt, ne, or, sql } from "drizzle-orm";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
 import { activePaymentProvider, type PaymentProviderName } from "@/lib/payment/adapter";
 import { sendOrderPaidEmail } from "@/lib/email/brevo";
@@ -17,6 +17,7 @@ import {
   writeRuntimeStore,
   type OrderPaymentData,
   type SandboxOrder,
+  type VoucherRecord,
 } from "./runtime";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -179,38 +180,51 @@ export const VOUCHER_USED = "Kode voucher ini sudah pernah kamu pakai. Setiap ak
 export const WELCOME_VOUCHER_CODE = "WELCOME30";
 export const VOUCHER_FIRST_BUY_ONLY = "Kode WELCOME30 khusus untuk pembelian paket pertama kamu.";
 
-/** Cek apakah akun sudah pernah memiliki order lunas (untuk voucher khusus pembeli pertama). */
-export async function hasPaidOrder(email: string, buyerId?: string): Promise<boolean> {
+/** Email yang sama bisa dipakai akun baru setelah akun lama dihapus, jadi ID pembeli ikut dicocokkan bila tercatat. */
+const ownedBy = (o: { snapshot?: SandboxOrder["snapshot"] | null }, buyerId?: string) =>
+  !buyerId || !o.snapshot?.buyerId || o.snapshot.buyerId === buyerId;
+
+async function paidOrderExists(email: string, buyerId?: string, voucherId?: string): Promise<boolean> {
   const key = email.trim().toLowerCase();
   if (!isDbConfigured()) {
     return (await readRuntimeStore()).orders.some(
-      (o) => o.status === "PAID" && o.userEmail.toLowerCase() === key && (!buyerId || !o.snapshot?.buyerId || o.snapshot.buyerId === buyerId),
+      (o) => o.status === "PAID" && o.userEmail.toLowerCase() === key && (!voucherId || o.voucherId === voucherId) && ownedBy(o, buyerId),
     );
   }
   await ensureRuntimeSchema();
   const t = schema.appOrders;
   const rows = await getDb()
-    .select({ id: t.id, snapshot: t.snapshot })
+    .select({ snapshot: t.snapshot })
     .from(t)
-    .where(and(eq(t.userEmail, key), eq(t.status, "PAID")))
-    .limit(5);
-  return rows.some((r) => !buyerId || !r.snapshot?.buyerId || r.snapshot.buyerId === buyerId);
+    .where(and(eq(t.userEmail, key), eq(t.status, "PAID"), voucherId ? eq(t.voucherId, voucherId) : undefined));
+  return rows.some((r) => ownedBy(r, buyerId));
 }
 
+/** Cek apakah akun sudah pernah memiliki order lunas (untuk voucher khusus pembeli pertama). */
+export const hasPaidOrder = (email: string, buyerId?: string) => paidOrderExists(email, buyerId);
+
 /** Voucher berlaku sekali per akun. Yang dihitung hanya order lunas, jadi order yang batal atau belum dibayar tidak menghanguskannya. */
-export async function hasUsedVoucher(email: string, voucherId: string): Promise<boolean> {
-  const key = email.trim().toLowerCase();
-  if (!isDbConfigured()) {
-    return (await readRuntimeStore()).orders.some((o) => o.voucherId === voucherId && o.status === "PAID" && o.userEmail.toLowerCase() === key);
-  }
-  await ensureRuntimeSchema();
-  const t = schema.appOrders;
-  const rows = await getDb()
-    .select({ id: t.id })
-    .from(t)
-    .where(and(eq(t.userEmail, key), eq(t.voucherId, voucherId), eq(t.status, "PAID")))
-    .limit(1);
-  return rows.length > 0;
+export const hasUsedVoucher = (email: string, voucherId: string, buyerId?: string) => paidOrderExists(email, buyerId, voucherId);
+
+/** Popup menjanjikan diskon 30% untuk semua paket, jadi hanya tampil bila voucher benar-benar memberikannya saat ini. */
+export function welcomeVoucherLive(voucher: VoucherRecord | null, prices: number[]): boolean {
+  return Boolean(voucher && voucher.discountType === "PERCENT" && voucher.value === 30 && prices.length > 0 &&
+    calculateVoucherDiscount(voucher, Math.min(...prices)).ok);
+}
+
+/** Tagihan tanpa batas waktu dari gateway dianggap masih bisa dibayar selama sehari. */
+function stillPayable(o: Pick<SandboxOrder, "createdAt" | "paymentData">, now = Date.now()) {
+  const expiry = Date.parse(o.paymentData?.expiresAt ?? "");
+  return now < (Number.isFinite(expiry) ? expiry : Date.parse(o.createdAt) + DAY_MS);
+}
+
+/** Tolak voucher yang sudah dipakai atau masih menempel di tagihan lain, supaya dua tagihan tidak sama-sama dibayar. */
+function assertVoucherFree(orders: SandboxOrder[], voucherId: string, email: string, buyerId?: string) {
+  const mine = orders.filter((o) => o.voucherId === voucherId && o.userEmail.toLowerCase() === email && ownedBy(o, buyerId));
+  if (mine.some((o) => o.status === "PAID")) throw new Error(VOUCHER_USED);
+  // Order gratis sudah dijaga saat diaktifkan (markOrderPaidPg)
+  const open = mine.find((o) => o.status === "PENDING" && o.amountIdr > 0 && stillPayable(o));
+  if (open) throw new Error(`Kode ini masih dipakai di tagihan ${open.orderCode}. Bayar atau batalkan dulu lewat Riwayat transaksi di Dashboard.`);
 }
 
 export function generateOrderCode(now = new Date()): string {
@@ -244,7 +258,7 @@ export async function createOrder(input: {
     if (!voucher) throw new Error("Kode voucher tidak ditemukan.");
     const calc = calculateVoucherDiscount(voucher, upgrade.finalPriceIdr);
     if (!calc.ok) throw new Error(calc.error);
-    if (await hasUsedVoucher(input.userEmail, voucher.id)) throw new Error(VOUCHER_USED);
+    if (await hasUsedVoucher(input.userEmail, voucher.id, input.buyerId)) throw new Error(VOUCHER_USED);
     if (
       voucher.code.toUpperCase() === WELCOME_VOUCHER_CODE &&
       ((input.userActiveTier && input.userActiveTier !== "FREE") || (await hasPaidOrder(input.userEmail, input.buyerId)))
@@ -286,17 +300,27 @@ export async function createOrder(input: {
 
   if (isDbConfigured()) {
     await ensureRuntimeSchema();
-    await getDb()
-      .insert(schema.appOrders)
-      .values({
+    await getDb().transaction(async (tx) => {
+      const t = schema.appOrders;
+      if (voucherId) {
+        // Kunci baris voucher, supaya dua checkout bersamaan tidak lolos keduanya
+        const v = schema.appVouchers;
+        await tx.select({ id: v.id }).from(v).where(eq(v.id, voucherId)).for("update");
+        const rows = await tx.select().from(t)
+          .where(and(eq(t.userEmail, order.userEmail), eq(t.voucherId, voucherId), inArray(t.status, ["PENDING", "PAID"])));
+        assertVoucherFree(rows.map(mapOrderRow), voucherId, order.userEmail, input.buyerId);
+      }
+      await tx.insert(t).values({
         ...order, paymentData: null, createdAt: new Date(order.createdAt), paidAt: null,
         reconcileAt: provider === "borderpay" ? new Date(Date.now() + 120_000) : null,
       });
+    });
     await logOrder("order", order);
     return order;
   }
 
   const runtime = await readRuntimeStore();
+  if (voucherId) assertVoucherFree(runtime.orders, voucherId, order.userEmail, input.buyerId);
   runtime.orders.unshift(order);
   await writeRuntimeStore(runtime);
   await logOrder("order", order);

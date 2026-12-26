@@ -1,6 +1,6 @@
-import { and, count, desc, eq, gt, ilike, inArray, or, sql } from "drizzle-orm";
+import { and, count, desc, eq, gt, ilike, inArray, isNull, or, sql } from "drizzle-orm";
 import { ensureRuntimeSchema, ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
-import { tierDurationDays } from "@/lib/tryout/access";
+import { TIER_RANK, tierDurationDays } from "@/lib/tryout/access";
 import { readRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
 import { pageInfo, PAGE_SIZE, searchPattern } from "@/lib/admin/page";
 
@@ -181,13 +181,36 @@ export async function getManagedUser(id: string) {
   return (await selectUsers(new URLSearchParams(), id)).users[0];
 }
 
+/** Akses dari pesanan lunas hanya boleh dicabut lewat pembatalan pesanan. */
+export class PaidAccessError extends Error {}
+
+/** Atur akses manual. Akses yang dibeli, yaitu yang tertaut ke pesanan, tidak pernah dihapus dari sini. */
 export async function setPgUserTier(userId: string, tier: ManagedUser["activeTier"]): Promise<void> {
   await ensureRuntimeSchema();
   const days = tier === "FREE" ? 0 : await tierDurationDays(tier);
   // Satu transaksi, supaya kegagalan di tengah jalan tidak menghapus akses yang sudah dibeli
   await getDb().transaction(async (tx) => {
-    await tx.delete(schema.userEntitlements).where(eq(schema.userEntitlements.userId, userId));
-    if (tier === "FREE") return;
+    // Penguncian yang sama dengan aktivasi pesanan, supaya pembayaran yang masuk bersamaan tidak terlewat
+    const [owner] = await tx.select({ email: u.email }).from(u).where(eq(u.id, userId)).for("update");
+    if (!owner) return;
+    const active = await tx.select({ tier: e.tier, appOrderId: e.appOrderId }).from(e)
+      .where(and(eq(e.userId, userId), gt(e.expiresAt, new Date())));
+    const manual = active.filter((r) => !r.appOrderId);
+    if (manual.length) {
+      // Pembelian lama belum menautkan aksesnya ke pesanan. Jangan menebak: minta admin memeriksa dulu.
+      const o = schema.appOrders;
+      const unlinked = await tx.select({ tier: o.tier }).from(o).leftJoin(e, eq(e.appOrderId, o.id))
+        .where(and(eq(o.userEmail, owner.email.toLowerCase()), eq(o.status, "PAID"), isNull(e.id)));
+      if (unlinked.some((x) => manual.some((m) => m.tier === x.tier))) {
+        throw new PaidAccessError("Akses aktif akun ini mungkin berasal dari pesanan lama yang belum tertaut. Periksa pesanannya dulu.");
+      }
+    }
+    const paidRank = Math.max(0, ...active.filter((r) => r.appOrderId).map((r) => TIER_RANK[r.tier]));
+    if (paidRank > TIER_RANK[tier]) {
+      throw new PaidAccessError("Akun ini punya akses dari pesanan lunas yang lebih tinggi. Batalkan pesanannya di menu Pesanan bila aksesnya memang harus dicabut.");
+    }
+    await tx.delete(e).where(and(eq(e.userId, userId), isNull(e.appOrderId)));
+    if (tier === "FREE" || paidRank === TIER_RANK[tier]) return;
     await tx.insert(schema.userEntitlements).values({ userId, tier, expiresAt: new Date(Date.now() + days * 24 * 60 * 60 * 1000) });
   });
 }

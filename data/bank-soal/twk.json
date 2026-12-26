@@ -510,7 +510,7 @@
       },
       {
         "key": "E",
-        "text": "Sebelum 1908 bersifat kedaerahan dan bergantung pada pemimpin karismatik, sedangkan sesudah 1908 bersifat nasional dan terorganisasi modern",
+        "text": "Sebelum 1908 bersifat kedaerahan, sedangkan sesudah 1908 bersifat nasional dan terorganisasi",
         "score": 5
       }
     ],
@@ -550,7 +550,7 @@
       },
       {
         "key": "E",
-        "text": "Kehendak bersama untuk bersatu (le désir d'être ensemble) akibat kesamaan sejarah",
+        "text": "Kehendak bersama untuk bersatu karena kesamaan sejarah",
         "score": 5
       }
     ],
@@ -570,7 +570,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengritik ironi pemerintah kolonial yang memungut biaya rakyat terjajah untuk merayakan kemerdekaan penjajah",
+        "text": "Mengkritik penjajah yang memungut biaya rakyat untuk pesta kemerdekaannya",
         "score": 5
       },
       {
@@ -660,7 +660,7 @@
       },
       {
         "key": "C",
-        "text": "Menguatnya polarisasi sosial akibat paparan informasi sepihak yang mempersempit toleransi",
+        "text": "Menguatnya polarisasi sosial akibat informasi yang sepihak",
         "score": 5
       },
       {
@@ -700,7 +700,7 @@
       },
       {
         "key": "C",
-        "text": "Meningkatkan nilai tambah di dalam negeri, membuka lapangan kerja, dan mengurangi ketergantungan ekspor komoditas mentah",
+        "text": "Meningkatkan nilai tambah dan membuka lapangan kerja di dalam negeri",
         "score": 5
       },
       {
@@ -745,7 +745,7 @@
       },
       {
         "key": "D",
-        "text": "Menyatukan berbagai organisasi perempuan lintas daerah dan agama untuk memperjuangkan emansipasi serta kemerdekaan bangsa",
+        "text": "Menyatukan organisasi perempuan lintas daerah demi kemajuan bangsa",
         "score": 5
       },
       {
@@ -780,7 +780,7 @@
       },
       {
         "key": "C",
-        "text": "Diskriminasi dalam pengisian jabatan dan pelayanan terhadap warga dari suku lain",
+        "text": "Diskriminasi pengisian jabatan terhadap suku lain",
         "score": 5
       },
       {
@@ -825,7 +825,7 @@
       },
       {
         "key": "D",
-        "text": "Komitmen bersama terhadap konstitusi, Pancasila, hukum, dan hak-kewajiban kewarganegaraan yang setara",
+        "text": "Komitmen bersama pada konstitusi dan hak yang setara",
         "score": 5
       },
       {
@@ -865,7 +865,7 @@
       },
       {
         "key": "D",
-        "text": "Menumbuhkan rasa keadilan sosial dan kehadiran negara sehingga mencegah kecemburuan antarwilayah",
+        "text": "Mewujudkan keadilan sosial dan mencegah kecemburuan antarwilayah",
         "score": 5
       },
       {
@@ -895,7 +895,7 @@
       },
       {
         "key": "B",
-        "text": "Kebudayaan nasional Indonesia merupakan puncak-puncak kebudayaan daerah yang saling memperkaya dalam semangat persatuan",
+        "text": "Kebudayaan nasional adalah puncak kebudayaan daerah yang saling memperkaya",
         "score": 5
       },
       {
@@ -950,7 +950,7 @@
       },
       {
         "key": "E",
-        "text": "Kesepakatan kolektif melalui jaminan Achmad Soebardjo bahwa proklamasi dilaksanakan selambat-lambatnya 17 Agustus 1945 di Jakarta",
+        "text": "Jaminan Achmad Soebardjo bahwa proklamasi dilaksanakan paling lambat 17 Agustus 1945",
         "score": 5
       }
     ],
@@ -970,7 +970,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Memegang teguh ideologi Pancasila, UUD NRI 1945, setia kepada NKRI serta pemerintahan yang sah, dan menjaga rahasia jabatan serta negara",
+        "text": "Setia kepada Pancasila, UUD NRI 1945, NKRI, dan pemerintah yang sah",
         "score": 5
       },
       {
@@ -1030,7 +1030,7 @@
       },
       {
         "key": "E",
-        "text": "Mempromosikan diplomasi budaya, transfer ilmu pengetahuan, serta remitansi yang mendorong pembangunan nasional",
+        "text": "Memperkenalkan budaya, berbagi ilmu, dan mengirim devisa bagi pembangunan",
         "score": 5
       }
     ],
@@ -1044,7 +1044,7 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Nasionalisme",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Sikap menganggap segala produk, gaya hidup, dan budaya negara Barat selalu lebih superior dibanding budaya bangsa sendiri disebut...",
     "imageUrl": null,
     "options": [
@@ -1100,7 +1100,7 @@
       },
       {
         "key": "C",
-        "text": "Menyatukan berbagai partai politik lintas aliran untuk menuntut kedaulatan rakyat melalui lembaga perwakilan yang dipilih rakyat",
+        "text": "Menyatukan partai lintas aliran untuk menuntut lembaga perwakilan rakyat",
         "score": 5
       },
       {
@@ -1130,7 +1130,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Asas kepentingan umum, kesatuan hukum nasional, dan jaminan hak konstitusional warga negara",
+        "text": "Asas kepentingan umum dan jaminan hak konstitusional warga",
         "score": 5
       },
       {
@@ -1180,7 +1180,7 @@
       },
       {
         "key": "C",
-        "text": "Regenerasi perajin dan seniman, perlindungan kekayaan intelektual, serta integrasi dalam pendidikan",
+        "text": "Regenerasi perajin dan perlindungan kekayaan intelektualnya",
         "score": 5
       },
       {
@@ -1215,7 +1215,7 @@
       },
       {
         "key": "B",
-        "text": "Membentuk ruang publik bersama dalam bahasa Melayu untuk menyuarakan kritik kolonialisme dan kesadaran kebangsaan",
+        "text": "Menyuarakan kritik terhadap penjajah dalam bahasa Melayu",
         "score": 5
       },
       {
@@ -1260,7 +1260,7 @@
       },
       {
         "key": "C",
-        "text": "Rasa senasib sepenanggungan dan semangat gotong royong sebagai satu keluarga bangsa",
+        "text": "Rasa senasib dan gotong royong sebagai satu bangsa",
         "score": 5
       },
       {
@@ -1310,7 +1310,7 @@
       },
       {
         "key": "E",
-        "text": "Menyusun konsep festival yang menempatkan budaya lokal sebagai tuan rumah sekaligus menyediakan ruang kolaborasi bagi seluruh komunitas budaya di daerah tersebut",
+        "text": "Menempatkan budaya lokal sebagai tuan rumah dan memberi ruang bagi komunitas lain",
         "score": 5
       }
     ],
@@ -1335,7 +1335,7 @@
       },
       {
         "key": "B",
-        "text": "Mengingatkan rekan kerja secara santun mengenai kewajiban netralitas ASN dan pentingnya menjaga persatuan dari isu SARA serta mengajak grup kembali fokus pada koordinasi kedinasan",
+        "text": "Mengingatkan netralitas ASN dengan santun dan mengajak grup kembali ke urusan dinas",
         "score": 5
       },
       {
@@ -1385,7 +1385,7 @@
       },
       {
         "key": "D",
-        "text": "Menyediakan layanan hibrida berupa pendampingan petugas lokal, loket luring, serta aplikasi ringan yang mendukung mode luring sambil berkoordinasi memperluas infrastruktur digital",
+        "text": "Menyediakan pendampingan petugas, loket luring, dan aplikasi ringan yang bisa luring",
         "score": 5
       },
       {
@@ -1420,7 +1420,7 @@
       },
       {
         "key": "C",
-        "text": "Memilih Penyedia X sesuai ketentuan preferensi produk dalam negeri dan kewajiban penggunaan produk ber-TKDN selama memenuhi spesifikasi serta pagu anggaran",
+        "text": "Memilih Penyedia X karena memenuhi spesifikasi, pagu, dan ketentuan produk ber-TKDN",
         "score": 5
       },
       {
@@ -1434,9 +1434,9 @@
         "score": 0
       }
     ],
-    "explanation": "Sesuai Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 dan Inpres No. 2 Tahun 2022, instansi pemerintah wajib memprioritaskan produk dalam negeri yang memiliki nilai TKDN dan BMP minimal 40% serta memberikan preferensi harga demi kemandirian industri nasional.",
+    "explanation": "Pasal 66 Perpres Nomor 46 Tahun 2025 mewajibkan instansi pemerintah memakai produk dalam negeri. Bila tersedia produk dengan nilai TKDN ditambah BMP minimal 40%, yang digunakan adalah produk dalam negeri dengan TKDN minimal 25%. Penyedia X dengan TKDN 45% memenuhi ketentuan itu, sesuai spesifikasi, dan masih dalam pagu.",
     "quickTip": "Pengadaan pemerintah wajib memprioritaskan produk dalam negeri ber-TKDN yang memenuhi syarat teknis dan pagu.",
-    "reference": "Perpres No. 12 Tahun 2021 tentang Pengadaan Barang/Jasa Pemerintah & Inpres No. 2 Tahun 2022",
+    "reference": "Perpres Nomor 16 Tahun 2018 jo. Perpres Nomor 46 Tahun 2025 tentang Pengadaan Barang/Jasa Pemerintah, Pasal 66",
     "status": "PUBLISHED"
   },
   {
@@ -1450,7 +1450,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menegosiasikan skema investasi strategis atau lisensi yang tetap mempertahankan kepemilikan paten di Indonesia serta menjamin akses teknologi bagi petani nasional",
+        "text": "Merundingkan lisensi yang mempertahankan paten di Indonesia dan akses bagi petani",
         "score": 5
       },
       {
@@ -1495,7 +1495,7 @@
       },
       {
         "key": "B",
-        "text": "Menahan diri dari menyebarkan konten provokatif, meluruskan informasi dengan merujuk klarifikasi resmi, dan menegaskan bahwa tanggung jawab hukum bersifat individual bukan kolektif-etnis",
+        "text": "Tidak menyebarkannya, merujuk klarifikasi resmi, dan menegaskan kesalahan bersifat perorangan",
         "score": 5
       },
       {
@@ -1535,7 +1535,7 @@
       },
       {
         "key": "B",
-        "text": "Mengintegrasikan kisah kepahlawanan lokal, kekayaan budaya Nusantara, dan manfaat nyata kehadiran negara dalam pembelajaran kontekstual sambil tetap mengajarkan hubungan bertetangga yang baik",
+        "text": "Memasukkan kisah pahlawan lokal dan budaya Nusantara ke dalam pembelajaran",
         "score": 5
       },
       {
@@ -1590,7 +1590,7 @@
       },
       {
         "key": "E",
-        "text": "Menyampaikan sanggahan secara diplomatis dengan menyajikan data resmi terbaru yang terverifikasi, transparansi kebijakan konservasi, serta dampak sosial-ekonomi bagi petani kecil Indonesia",
+        "text": "Menyanggah secara diplomatis dengan data resmi dan bukti kebijakan konservasi",
         "score": 5
       }
     ],
@@ -1615,7 +1615,7 @@
       },
       {
         "key": "B",
-        "text": "Mendorong prinsip trigatra bahasa: mengutamakan bahasa Indonesia di ruang resmi negara, melestarikan bahasa daerah melalui media kreatif generasi muda, serta menguasai bahasa asing secara proporsional",
+        "text": "Mengutamakan bahasa Indonesia, melestarikan bahasa daerah, dan menguasai bahasa asing",
         "score": 5
       },
       {
@@ -1670,7 +1670,7 @@
       },
       {
         "key": "E",
-        "text": "Merusak kepercayaan sosial, menghambat pertumbuhan ekonomi daerah, dan memperlemah kohesi kebangsaan",
+        "text": "Merusak kepercayaan sosial dan memperlemah kohesi kebangsaan",
         "score": 5
       }
     ],
@@ -1710,7 +1710,7 @@
       },
       {
         "key": "E",
-        "text": "Kembali ke Indonesia sesuai komitmen kontrak beasiswa untuk mengabdikan keahliannya membangun sektor energi nasional, sembari tetap menjalin kolaborasi riset internasional",
+        "text": "Kembali ke Indonesia sesuai kontrak beasiswa sambil tetap menjalin kerja sama riset internasional",
         "score": 5
       }
     ],
@@ -1740,7 +1740,7 @@
       },
       {
         "key": "C",
-        "text": "Menata kawasan pesisir secara berkeadilan dengan menjamin ruang publik dan akses tambat perahu nelayan tradisional sekaligus mengatur zona pariwisata berkelanjutan",
+        "text": "Menjamin ruang publik dan akses perahu nelayan sambil mengatur zona pariwisata",
         "score": 5
       },
       {
@@ -1790,7 +1790,7 @@
       },
       {
         "key": "E",
-        "text": "Tetap melaksanakan upacara bendera secara khidmat sebagai penghormatan terhadap perjuangan bangsa, lalu melanjutkannya dengan kegiatan kebersamaan atau bakti sosial yang mempererat semangat gotong royong",
+        "text": "Tetap mengadakan upacara dengan khidmat, lalu kegiatan bakti sosial bersama",
         "score": 5
       }
     ],
@@ -1805,7 +1805,7 @@
     "category": "TWK",
     "subTopic": "Nasionalisme",
     "difficulty": "HOTS",
-    "stem": "Di sebuah rumah sakit daerah, seorang pasien dari kelompok masyarakat adat terpencil mengalami kesulitan berkomunikasi saat mendaftar karena tidak fasih berbahasa Indonesia. Petugas loket yang sedang sibuk sempat menunjukkan sikap tidak sabar sehingga pasien hampir pulang tanpa mendapat pengobatan. Jika Anda adalah supervisor layanan di rumah sakit tersebut, langkah korektif yang paling mencerminkan nilai nasionalisme dan pelayanan publik adalah...",
+    "stem": "Seorang pasien dari masyarakat adat terpencil kesulitan mendaftar di rumah sakit daerah karena tidak fasih berbahasa Indonesia. Petugas loket sempat bersikap tidak sabar sehingga pasien hampir pulang tanpa berobat. Sebagai supervisor layanan, langkah korektif yang paling mencerminkan nilai nasionalisme dan pelayanan publik adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -1825,7 +1825,7 @@
       },
       {
         "key": "D",
-        "text": "Segera mendampingi pasien dengan melibatkan staf atau relawan yang memahami bahasa daerah setempat agar pasien terlayani, lalu membina petugas tentang empati dan layanan inklusif",
+        "text": "Mendampingi pasien bersama staf yang memahami bahasanya, lalu membina petugas",
         "score": 5
       },
       {
@@ -1850,7 +1850,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menggeser loyalitas dari kepentingan bangsa dan objektivitas kinerja menuju fanatisme kelompok yang memecah persatuan",
+        "text": "Menggeser loyalitas dari bangsa menuju fanatisme kelompok yang memecah belah",
         "score": 5
       },
       {
@@ -1895,7 +1895,7 @@
       },
       {
         "key": "B",
-        "text": "Melindungi keamanan data pribadi warga negara, kemandirian strategis negara, serta mencegah ketergantungan pada yurisdiksi asing",
+        "text": "Melindungi data warga dan mencegah ketergantungan pada pihak asing",
         "score": 5
       },
       {
@@ -1940,7 +1940,7 @@
       },
       {
         "key": "C",
-        "text": "Keselarasan antara pikiran, perkataan, dan perbuatan yang berlandaskan nilai moral serta hukum",
+        "text": "Keselarasan pikiran, perkataan, dan perbuatan dengan nilai moral",
         "score": 5
       },
       {
@@ -2250,7 +2250,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menggunakan kekayaan dan barang milik negara secara bertanggung jawab, efektif, dan efisien serta tidak menyalahgunakan kewenangan jabatan",
+        "text": "Memakai barang milik negara secara bertanggung jawab dan efisien",
         "score": 5
       },
       {
@@ -2415,7 +2415,7 @@
       },
       {
         "key": "B",
-        "text": "Gratifikasi bersifat pemberian tanpa paksaan namun berpotensi memengaruhi jabatan, sedangkan pemerasan mengandung unsur paksaan oleh pejabat dengan menyalahgunakan kekuasaan",
+        "text": "Gratifikasi diberikan tanpa paksaan, sedangkan pemerasan mengandung paksaan oleh pejabat",
         "score": 5
       },
       {
@@ -2444,7 +2444,7 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Integritas",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Situasi ketika seorang pejabat publik memiliki kepentingan pribadi, keluarga, atau finansial yang dapat memengaruhi objektivitas dan kualitas keputusannya dalam menjalankan tugas kedinasan disebut...",
     "imageUrl": null,
     "options": [
@@ -2490,7 +2490,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Tekanan (pressure), kesempatan (opportunity), dan rasionalisasi (rationalization)",
+        "text": "Tekanan, kesempatan, dan rasionalisasi",
         "score": 5
       },
       {
@@ -2530,7 +2530,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Penolakan Bung Hatta menggunakan sisa dana taktis negara untuk keperluan pribadi maupun pengobatan keluarganya dan mengembalikannya ke kas negara",
+        "text": "Bung Hatta menolak memakai sisa dana taktis negara untuk keperluan pribadi",
         "score": 5
       },
       {
@@ -2580,7 +2580,7 @@
       },
       {
         "key": "C",
-        "text": "Pencegahan korupsi dan peningkatan kualitas pelayanan publik melalui enam area perubahan reformasi birokrasi",
+        "text": "Pencegahan korupsi dan peningkatan kualitas pelayanan publik",
         "score": 5
       },
       {
@@ -2620,7 +2620,7 @@
       },
       {
         "key": "C",
-        "text": "Karena menormalisasi praktik gratifikasi ilegal yang perlahan mengikis objektivitas dan memicu layanan diskriminatif",
+        "text": "Karena menormalkan gratifikasi dan memicu layanan diskriminatif",
         "score": 5
       },
       {
@@ -2650,7 +2650,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menjamin tata tertib, kelancaran pelaksanaan tugas, dan menjaga kehormatan serta integritas ASN",
+        "text": "Menjaga tata tertib, kelancaran tugas, dan martabat ASN",
         "score": 5
       },
       {
@@ -2745,7 +2745,7 @@
       },
       {
         "key": "D",
-        "text": "Seminar kit berupa buku catatan dan pulpen yang dibagikan secara merata kepada seluruh peserta seminar resmi",
+        "text": "Buku catatan dan pulpen yang dibagikan merata kepada semua peserta seminar",
         "score": 5
       },
       {
@@ -2790,7 +2790,7 @@
       },
       {
         "key": "E",
-        "text": "Menegakkan kebenaran dan menolak intervensi kekuasaan meskipun menghadapi risiko ancaman atau ketidakpopuleran",
+        "text": "Menegakkan kebenaran dan menolak intervensi walaupun berisiko",
         "score": 5
       }
     ],
@@ -2815,7 +2815,7 @@
       },
       {
         "key": "B",
-        "text": "Meminimalkan pertemuan tatap muka antara pejabat pengadaan dan penyedia sehingga mempersempit ruang kolusi dan suap",
+        "text": "Mengurangi tatap muka pejabat dan penyedia sehingga mempersempit kolusi",
         "score": 5
       },
       {
@@ -2836,7 +2836,7 @@
     ],
     "explanation": "Digitalisasi pengadaan melalui LPSE dan e-Katalog meningkatkan keterbukaan harga, jejak audit (audit trail), dan membatasi interaksi langsung yang rawan transaksi gelap antara panitia pengadaan dan penyedia.",
     "quickTip": "e-Procurement/e-Katalog = kurangi tatap muka, perkuat transparansi dan jejak audit.",
-    "reference": "Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021 tentang Pengadaan Barang/Jasa Pemerintah",
+    "reference": "Perpres No. 16 Tahun 2018 jo. Perpres No. 46 Tahun 2025 tentang Pengadaan Barang/Jasa Pemerintah",
     "status": "PUBLISHED"
   },
   {
@@ -2860,7 +2860,7 @@
       },
       {
         "key": "C",
-        "text": "Jujur berkaitan dengan kesesuaian informasi/tindakan dengan fakta sebenarnya, sedangkan adil berkaitan dengan perlakuan proporsional dan tidak berat sebelah",
+        "text": "Jujur berkaitan dengan kesesuaian fakta, sedangkan adil berkaitan dengan perlakuan yang tidak berat sebelah",
         "score": 5
       },
       {
@@ -2895,7 +2895,7 @@
       },
       {
         "key": "B",
-        "text": "Kerugian keuangan negara melalui penyalahgunaan kewenangan dan manipulasi dokumen",
+        "text": "Kerugian keuangan negara melalui manipulasi dokumen",
         "score": 5
       },
       {
@@ -2940,7 +2940,7 @@
       },
       {
         "key": "C",
-        "text": "Penjamin mutu tata kelola, pendeteksi dini penyimpangan, dan konsultan perbaikan sistem pengendalian internal",
+        "text": "Pendeteksi dini penyimpangan dan konsultan perbaikan sistem",
         "score": 5
       },
       {
@@ -3010,7 +3010,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menghancurkan prinsip keadilan, transparansi yang sehat, dan kepercayaan publik terhadap sistem merit",
+        "text": "Menghancurkan keadilan dan kepercayaan pada sistem merit",
         "score": 5
       },
       {
@@ -3070,7 +3070,7 @@
       },
       {
         "key": "E",
-        "text": "Karena bawahan cenderung meniru perilaku nyata pimpinan daripada sekadar imbauan lisan atau slogan",
+        "text": "Karena bawahan lebih meniru perilaku pimpinan daripada slogannya",
         "score": 5
       }
     ],
@@ -3105,7 +3105,7 @@
       },
       {
         "key": "D",
-        "text": "Memberikan kepastian layanan bagi warga sekaligus menutup celah pungutan liar dan percaloan",
+        "text": "Memberi kepastian layanan sekaligus menutup celah pungli",
         "score": 5
       },
       {
@@ -3135,7 +3135,7 @@
       },
       {
         "key": "B",
-        "text": "Kepekaan terhadap kondisi lingkungan, saling mengingatkan dalam kebaikan, serta tidak bersikap apatis saat melihat ketidakadilan atau pemborosan aset negara",
+        "text": "Saling mengingatkan dan tidak apatis saat melihat pemborosan aset negara",
         "score": 5
       },
       {
@@ -3185,7 +3185,7 @@
       },
       {
         "key": "D",
-        "text": "Mengembalikan bingkisan kepada pengirim atau melaporkannya kepada Unit Pengendalian Gratifikasi (UPG) / KPK dalam batas waktu 30 hari kerja untuk ditetapkan status kepemilikannya",
+        "text": "Mengembalikannya atau melaporkannya ke UPG/KPK dalam 30 hari kerja",
         "score": 5
       },
       {
@@ -3210,7 +3210,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera mendeklarasikan potensi benturan kepentingan secara tertulis kepada pimpinan dan mengundurkan diri dari keanggotaan tim penilai tender tersebut",
+        "text": "Menyatakan benturan kepentingan secara tertulis dan mundur dari tim penilai tender",
         "score": 5
       },
       {
@@ -3255,7 +3255,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak dengan santun namun tegas sambil menjelaskan bahwa pembuatan SPJ fiktif melanggar aturan keuangan negara dan berisiko pidana, lalu menawarkan solusi pelaporan realisasi apa adanya atau mekanisme luncuran/revisi sesuai ketentuan",
+        "text": "Menolak dengan santun karena SPJ fiktif melanggar hukum, lalu menawarkan pelaporan apa adanya",
         "score": 5
       },
       {
@@ -3305,7 +3305,7 @@
       },
       {
         "key": "D",
-        "text": "Menolak permintaan tersebut dengan tetap menghormati seniornya secara pribadi, mencatat seluruh temuan secara objektif berdasarkan bukti dalam laporan resmi, dan menyerahkan proses tindak lanjut pengembalian serta sanksi sesuai mekanisme hukum",
+        "text": "Menolak dengan hormat, mencatat temuan secara objektif, dan menyerahkan tindak lanjutnya",
         "score": 5
       },
       {
@@ -3345,7 +3345,7 @@
       },
       {
         "key": "D",
-        "text": "Menolak permintaan secara tegas namun komunikatif dengan menjelaskan kriteria objektif penerima bansos dan konsekuensi hukum manipulasi data, serta melaporkan potensi tekanan tersebut kepada pimpinan",
+        "text": "Menolak dengan menjelaskan kriteria penerima, lalu melaporkan tekanan itu kepada pimpinan",
         "score": 5
       },
       {
@@ -3370,7 +3370,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Mengingatkan rekan tersebut secara empat mata mengenai pelanggaran aturan dan risiko hukum pungli; jika tidak diindahkan, melaporkannya melalui saluran pengawasan internal/WBS sambil mendorong sosialisasi layanan gratis yang lebih masif",
+        "text": "Mengingatkannya empat mata, dan melapor lewat saluran pengawasan bila berlanjut",
         "score": 5
       },
       {
@@ -3410,7 +3410,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Segera mengakui secara jujur di forum rapat bahwa kesalahan berasal dari kekeliruan Anda, memohon maaf, melindungi staf baru dari tuduhan keliru, serta memaparkan rencana perbaikan data secara cepat",
+        "text": "Mengakui kekeliruan Anda di forum rapat, melindungi staf baru, dan memaparkan rencana perbaikan",
         "score": 5
       },
       {
@@ -3460,7 +3460,7 @@
       },
       {
         "key": "C",
-        "text": "Menggerus kepercayaan publik terhadap integritas birokrasi, menimbulkan kecurigaan korupsi, dan mencederai rasa keadilan masyarakat",
+        "text": "Menggerus kepercayaan publik dan mencederai rasa keadilan warga",
         "score": 5
       },
       {
@@ -3505,7 +3505,7 @@
       },
       {
         "key": "D",
-        "text": "Menyajikan seluruh temuan riset secara utuh, objektif, dan berbasis bukti—termasuk kelemahan program—disertai rekomendasi perbaikan desain kebijakan agar anggaran publik digunakan lebih efektif",
+        "text": "Menyajikan seluruh temuan apa adanya, termasuk kelemahannya, disertai saran perbaikan",
         "score": 5
       },
       {
@@ -3550,7 +3550,7 @@
       },
       {
         "key": "E",
-        "text": "Menolak tawaran hotel, meminta kuitansi sesuai penginapan riil dua malam, dan mengembalikan sisa anggaran perjalanan dinas yang tidak terpakai ke kas negara/bendahara",
+        "text": "Menolak tawaran itu, memakai kuitansi riil dua malam, dan mengembalikan sisa anggaran",
         "score": 5
       }
     ],
@@ -3590,7 +3590,7 @@
       },
       {
         "key": "E",
-        "text": "Menerapkan jejak audit (audit trail) yang tidak dapat dihapus, memisahkan kewenangan pengelolaan aduan kepada unit independen/Inspektorat, serta menindak pelaku manipulasi data",
+        "text": "Menerapkan jejak audit yang tidak dapat dihapus dan memisahkan pengelola aduannya",
         "score": 5
       }
     ],
@@ -3620,7 +3620,7 @@
       },
       {
         "key": "C",
-        "text": "Menolak permintaan meluluskan di bawah ambang batas secara tegas dan santun, menjelaskan bahwa seleksi harus adil berbasis merit, serta menegaskan bahwa sumbangan institusi tidak boleh dikaitkan dengan kelulusan individu",
+        "text": "Menolak dengan santun karena seleksi harus adil dan sumbangan tidak boleh dikaitkan dengan kelulusan",
         "score": 5
       },
       {
@@ -3670,7 +3670,7 @@
       },
       {
         "key": "E",
-        "text": "Karena melanggar pemisahan aset negara dan kepentingan pribadi, menimbulkan risiko penyusutan/kerusakan yang dibebankan pada anggaran negara, serta melanggar etika penggunaan BMN",
+        "text": "Karena mencampur aset negara dengan kepentingan pribadi dan membebani anggaran",
         "score": 5
       }
     ],
@@ -3695,7 +3695,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak memanipulasi persyaratan administratif secara santun sambil menjelaskan ketentuan peraturan kepegawaian, serta mengusulkan bentuk apresiasi lain yang sah atas pengabdian pegawai tersebut",
+        "text": "Menolak memanipulasi syarat secara santun dan mengusulkan apresiasi lain yang sah",
         "score": 5
       },
       {
@@ -3725,7 +3725,7 @@
     "category": "TWK",
     "subTopic": "Integritas",
     "difficulty": "HOTS",
-    "stem": "Sebuah perusahaan farmasi mengundang para dokter ASN di rumah sakit pemerintah untuk menghadiri seminar internasional di luar negeri yang seluruh biaya tiket pesawat, akomodasi hotel bintang lima, dan tur wisatanya ditanggung penuh oleh perusahaan tersebut, disertai harapan agar dokter meresepkan produk obat perusahaan itu. Dari perspektif pengendalian gratifikasi dan integritas profesi, sikap paling tepat adalah...",
+    "stem": "Sebuah perusahaan farmasi mengundang dokter ASN ke seminar di luar negeri. Tiket, hotel bintang lima, dan tur wisata ditanggung perusahaan, dengan harapan dokter meresepkan produknya. Dari sudut pengendalian gratifikasi dan integritas profesi, sikap paling tepat adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -3750,7 +3750,7 @@
       },
       {
         "key": "E",
-        "text": "Menolak sponsorship yang mengandung unsur konflik kepentingan, fasilitas wisata, dan ikatan peresepan obat; peningkatan kompetensi harus ditempuh melalui mekanisme resmi instansi yang transparan dan bebas ikatan komersial",
+        "text": "Menolak undangan itu dan menempuh pelatihan melalui jalur resmi yang bebas ikatan",
         "score": 5
       }
     ],
@@ -3780,7 +3780,7 @@
       },
       {
         "key": "C",
-        "text": "Memperkuat ekosistem integritas melalui keteladanan pimpinan, penegakan sanksi yang konsisten tanpa pandang bulu, digitalisasi layanan, dan perlindungan pelapor",
+        "text": "Memperkuat keteladanan pimpinan, sanksi yang konsisten, dan perlindungan pelapor",
         "score": 5
       },
       {
@@ -3805,7 +3805,7 @@
     "category": "TWK",
     "subTopic": "Integritas",
     "difficulty": "HOTS",
-    "stem": "Seorang pejabat pembuat komitmen (PPK) menyadari bahwa rekanan pemenang tender pembangunan jembatan desa menggunakan spesifikasi besi beton di bawah standar kontrak demi menghemat biaya. Rekanan tersebut menawarkan sejumlah uang agar PPK tetap menandatangani berita acara serah terima pekerjaan 100%. Jika PPK menolak suap dan menghentikan serah terima hingga spesifikasi diperbaiki, nilai integritas apa saja yang sekaligus ia tegakkan?",
+    "stem": "Seorang pejabat pembuat komitmen (PPK) mengetahui bahwa rekanan memakai besi beton di bawah standar kontrak. Rekanan menawarkan uang agar PPK menandatangani serah terima pekerjaan 100%. PPK menolak uang itu dan menghentikan serah terima sampai spesifikasinya diperbaiki. Nilai integritas yang sekaligus ia tegakkan adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -3820,7 +3820,7 @@
       },
       {
         "key": "C",
-        "text": "Kejujuran, keberanian, tanggung jawab, serta kepedulian terhadap keselamatan publik dan keuangan negara",
+        "text": "Kejujuran, keberanian, tanggung jawab, dan kepedulian",
         "score": 5
       },
       {
@@ -3895,7 +3895,7 @@
       },
       {
         "key": "B",
-        "text": "Pembentukan Pemerintahan Darurat Republik Indonesia (PDRI) di Bukittinggi tahun 1948",
+        "text": "Pembentukan PDRI di Bukittinggi tahun 1948",
         "score": 5
       },
       {
@@ -4004,7 +4004,7 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Bela Negara",
-    "difficulty": "EASY",
+    "difficulty": "MEDIUM",
     "stem": "Berdasarkan Pasal 30 ayat (3) dan ayat (4) UUD NRI 1945, perbedaan tugas pokok antara TNI dan Polri adalah...",
     "imageUrl": null,
     "options": [
@@ -4020,7 +4020,7 @@
       },
       {
         "key": "C",
-        "text": "TNI bertugas mempertahankan, melindungi, dan memelihara keutuhan dan kedaulatan negara, sedangkan Polri bertugas menjaga keamanan dan ketertiban masyarakat, melindungi, mengayomi, melayani masyarakat, serta menegakkan hukum",
+        "text": "TNI mempertahankan kedaulatan dan keutuhan negara, sedangkan Polri menjaga keamanan dan menegakkan hukum",
         "score": 5
       },
       {
@@ -4095,7 +4095,7 @@
       },
       {
         "key": "B",
-        "text": "Mengikuti mata pelajaran Pendidikan Pancasila dan Kewarganegaraan di sekolah atau perguruan tinggi",
+        "text": "Mengikuti pelajaran Pendidikan Pancasila dan Kewarganegaraan",
         "score": 5
       },
       {
@@ -4340,7 +4340,7 @@
       },
       {
         "key": "C",
-        "text": "Menempatkan lembaga pemerintah di luar bidang pertahanan sebagai unsur utama sesuai bentuk dan sifat ancamannya dengan didukung unsur lain dari kekuatan bangsa",
+        "text": "Menempatkan lembaga di luar bidang pertahanan sebagai unsur utama sesuai ancamannya",
         "score": 5
       },
       {
@@ -4390,7 +4390,7 @@
       },
       {
         "key": "E",
-        "text": "Komponen Utama adalah TNI; Komponen Cadangan adalah sumber daya nasional yang telah disiapkan untuk dikerahkan melalui mobilisasi guna memperbesar dan memperkuat Komponen Utama; Komponen Pendukung adalah sumber daya nasional yang dapat digunakan untuk meningkatkan kekuatan dan kemampuan Komponen Utama dan Cadangan",
+        "text": "Komponen Utama adalah TNI, sedangkan Komponen Cadangan dan Pendukung memperkuatnya",
         "score": 5
       }
     ],
@@ -4410,7 +4410,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menggabungkan ancaman militer dan nonmiliter secara simultan, seperti disinformasi, serangan siber, tekanan ekonomi, dan konflik bersenjata terselubung",
+        "text": "Memadukan ancaman militer dan nonmiliter secara bersamaan",
         "score": 5
       },
       {
@@ -4460,7 +4460,7 @@
       },
       {
         "key": "C",
-        "text": "Ideologi, politik, ekonomi, sosial budaya, serta pertahanan dan keamanan (Ipoleksosbudhankam)",
+        "text": "Ideologi, politik, ekonomi, sosial budaya, dan hankam",
         "score": 5
       },
       {
@@ -4505,7 +4505,7 @@
       },
       {
         "key": "D",
-        "text": "Membuktikan kepada dunia internasional bahwa pemerintahan RI tetap eksis dan berdaulat meskipun ibu kota Yogyakarta diduduki Belanda dan Presiden-Wapres ditawan",
+        "text": "Membuktikan kepada dunia bahwa pemerintahan RI tetap ada dan berdaulat",
         "score": 5
       },
       {
@@ -4585,7 +4585,7 @@
       },
       {
         "key": "D",
-        "text": "Menjaga kelestarian lingkungan hidup, mengurangi sampah plastik, menghemat energi, dan mendukung konservasi ekosistem lokal",
+        "text": "Menjaga lingkungan, menghemat energi, dan mengurangi sampah plastik",
         "score": 5
       },
       {
@@ -4610,7 +4610,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Konfrontasi kepentingan kekuatan luar yang memanfaatkan pihak ketiga—seperti kelompok tertentu, narkoba, disinformasi, atau penguasaan ekonomi—untuk melemahkan suatu negara dari dalam tanpa terlibat perang langsung",
+        "text": "Konflik yang memakai pihak ketiga untuk melemahkan negara dari dalam",
         "score": 5
       },
       {
@@ -4660,7 +4660,7 @@
       },
       {
         "key": "C",
-        "text": "Ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial",
+        "text": "Ikut melaksanakan ketertiban dunia berdasarkan perdamaian abadi",
         "score": 5
       },
       {
@@ -4676,7 +4676,7 @@
     ],
     "explanation": "Pengiriman pasukan penjaga perdamaian (Kontingen Garuda) sejalan dengan politik luar negeri bebas aktif dan amanat Pembukaan UUD NRI 1945 Alinea IV untuk ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.",
     "quickTip": "Kontingen Garuda (PBB) = wujud politik bebas aktif & amanat Pembukaan UUD 1945 Alinea IV.",
-    "reference": "Pembukaan UUD NRI 1945 Alinea IV & UU No. 34 Tahun 2004 tentang TNI Pasal 7",
+    "reference": "Pembukaan UUD NRI 1945 Alinea IV dan UU Nomor 34 Tahun 2004 jo. UU Nomor 3 Tahun 2025 tentang TNI, Pasal 7",
     "status": "PUBLISHED"
   },
   {
@@ -4685,7 +4685,7 @@
     "category": "TWK",
     "subTopic": "Bela Negara",
     "difficulty": "MEDIUM",
-    "stem": "Operasi Militer Selain Perang (OMSP) yang dilaksanakan TNI menurut Pasal 7 ayat (2) UU No. 34 Tahun 2004 mencakup berbagai tugas berikut, KECUALI...",
+    "stem": "Operasi Militer Selain Perang (OMSP) yang dilaksanakan TNI menurut Pasal 7 ayat (2) UU TNI sebagaimana diubah dengan UU Nomor 3 Tahun 2025 mencakup berbagai tugas berikut, KECUALI...",
     "imageUrl": null,
     "options": [
       {
@@ -4714,9 +4714,9 @@
         "score": 0
       }
     ],
-    "explanation": "Pasal 7 ayat (2) UU No. 34 Tahun 2004 memuat 14 tugas OMSP TNI (termasuk mengatasi separatisme, terorisme, pengamanan perbatasan, objek vital nasional, penanggulangan bencana, SAR, dll.). Penyelenggaraan pemilu adalah wewenang KPU (Pasal 22E UUD 1945), bukan tugas OMSP TNI.",
-    "quickTip": "OMSP TNI meliputi penanggulangan terorisme, bencana, SAR, perbatasan—bukan penyelenggaraan pemilu.",
-    "reference": "UU No. 34 Tahun 2004 tentang Tentara Nasional Indonesia Pasal 7 ayat (2)",
+    "explanation": "Pasal 7 ayat (2) huruf b UU TNI hasil perubahan UU Nomor 3 Tahun 2025 memuat 16 tugas OMSP, bertambah dari 14. Dua yang baru adalah membantu menanggulangi ancaman pertahanan siber serta melindungi warga negara dan kepentingan nasional di luar negeri. Separatisme, terorisme, perbatasan, objek vital, bencana, dan SAR tetap termasuk. Pemilu diselenggarakan oleh komisi pemilihan umum (Pasal 22E UUD 1945).",
+    "quickTip": "OMSP kini 16 tugas, termasuk siber dan pelindungan WNI di luar negeri. Pemilu bukan tugas TNI.",
+    "reference": "UU Nomor 34 Tahun 2004 jo. UU Nomor 3 Tahun 2025 tentang Tentara Nasional Indonesia, Pasal 7 ayat (2)",
     "status": "PUBLISHED"
   },
   {
@@ -4745,7 +4745,7 @@
       },
       {
         "key": "D",
-        "text": "Menjaga kerahasiaan data negara, menerapkan autentikasi ganda, waspada terhadap tautan phishing, dan tidak menggunakan perangkat lunak bajakan pada komputer dinas",
+        "text": "Memakai autentikasi ganda, menjaga data, dan mewaspadai tautan phishing",
         "score": 5
       },
       {
@@ -4785,7 +4785,7 @@
       },
       {
         "key": "D",
-        "text": "Karena memutus rantai hoaks dan ujaran kebencian yang dapat memecah belah persatuan bangsa serta melemahkan ketahanan sosial",
+        "text": "Karena memutus rantai hoaks yang dapat memecah belah bangsa",
         "score": 5
       },
       {
@@ -4865,7 +4865,7 @@
       },
       {
         "key": "D",
-        "text": "Memberi Indonesia kemandirian menentukan sikap sesuai kepentingan nasional tanpa memihak blok militer, sekaligus aktif memperjuangkan perdamaian dunia",
+        "text": "Memberi kebebasan bersikap sesuai kepentingan nasional sekaligus ikut menjaga perdamaian",
         "score": 5
       },
       {
@@ -4900,7 +4900,7 @@
       },
       {
         "key": "C",
-        "text": "Mengurangi ketergantungan pada impor alutsista asing serta menghindari risiko embargo senjata pada situasi krisis",
+        "text": "Mengurangi ketergantungan pada impor dan risiko embargo senjata",
         "score": 5
       },
       {
@@ -4940,7 +4940,7 @@
       },
       {
         "key": "C",
-        "text": "Peran rakyat sebagai kekuatan pendukung dalam menjaga keamanan dan ketertiban lingkungan secara tertib hukum",
+        "text": "Peran rakyat menjaga keamanan lingkungan secara tertib hukum",
         "score": 5
       },
       {
@@ -4980,7 +4980,7 @@
       },
       {
         "key": "C",
-        "text": "Negara yang bergantung penuh pada impor pangan pokok rentan terhadap tekanan politik, gejolak harga global, dan krisis sosial",
+        "text": "Negara yang bergantung pada impor pangan rentan terhadap tekanan dan gejolak harga",
         "score": 5
       },
       {
@@ -5030,7 +5030,7 @@
       },
       {
         "key": "E",
-        "text": "Menanamkan disiplin, kepemimpinan, kepedulian kemanusiaan, kerja sama tim, dan kesiapsiagaan bencana sejak dini",
+        "text": "Menanamkan disiplin, kerja sama, dan kesiapsiagaan sejak dini",
         "score": 5
       }
     ],
@@ -5070,7 +5070,7 @@
       },
       {
         "key": "E",
-        "text": "Perlindungan kekayaan sumber daya alam maritim dan hak berdaulat negara berdasarkan hukum laut internasional",
+        "text": "Perlindungan sumber daya laut dan hak berdaulat negara",
         "score": 5
       }
     ],
@@ -5110,7 +5110,7 @@
       },
       {
         "key": "E",
-        "text": "Meningkatkan daya saing birokrasi nasional dan memperkuat kepercayaan rakyat terhadap negara melalui pengabdian sesuai profesi",
+        "text": "Memperkuat kepercayaan rakyat melalui pengabdian sesuai profesi",
         "score": 5
       }
     ],
@@ -5135,7 +5135,7 @@
       },
       {
         "key": "B",
-        "text": "Tidak mengklik tautan maupun mengirim data, segera melakukan verifikasi langsung kepada atasan melalui saluran resmi lain, dan melaporkan upaya phishing tersebut kepada tim keamanan informasi/CSIRT instansi",
+        "text": "Tidak mengklik tautannya, memastikan ke atasan lewat jalur lain, dan melapor ke CSIRT",
         "score": 5
       },
       {
@@ -5175,7 +5175,7 @@
       },
       {
         "key": "B",
-        "text": "Segera berkoordinasi dengan dinas pangan dan BPOM/laboratorium resmi untuk memverifikasi fakta, menyampaikan edukasi berbasis bukti kepada masyarakat, dan melaporkan penyebaran disinformasi yang merugikan petani lokal",
+        "text": "Memeriksa faktanya bersama dinas pangan, mengedukasi warga, dan melaporkan hoaksnya",
         "score": 5
       },
       {
@@ -5220,7 +5220,7 @@
       },
       {
         "key": "C",
-        "text": "Rela berkorban untuk bangsa dan negara serta kemampuan awal bela negara dalam aksi kemanusiaan",
+        "text": "Rela berkorban dan memiliki kemampuan awal bela negara",
         "score": 5
       },
       {
@@ -5270,7 +5270,7 @@
       },
       {
         "key": "E",
-        "text": "Menolak tegas paham ekstrem tersebut, meninggalkan kelompok, memperkuat pemahaman moderasi dan nilai Pancasila, serta melaporkan indikasi rekrutmen radikal kepada pihak kampus atau aparat berwenang",
+        "text": "Menolak paham itu, meninggalkan kelompoknya, dan melaporkannya kepada pihak kampus",
         "score": 5
       }
     ],
@@ -5295,7 +5295,7 @@
       },
       {
         "key": "B",
-        "text": "Ancaman terhadap kedaulatan bangsa masa kini justru semakin kompleks dan bersifat nonmiliter maupun hibrida—seperti serangan siber, narkotika, radikalisme, krisis pangan, dan disinformasi—yang menuntut kesiapsiagaan seluruh warga negara sepanjang waktu",
+        "text": "Ancaman masa kini juga bersifat nonmiliter dan hibrida, sehingga semua warga perlu siaga",
         "score": 5
       },
       {
@@ -5335,7 +5335,7 @@
       },
       {
         "key": "B",
-        "text": "Mencatat dan mendokumentasikan bukti pencemaran sesuai prosedur, melaporkannya secara resmi kepada aparat penegak hukum lingkungan dan pimpinan agar dilakukan penindakan serta kewajiban pemulihan lingkungan",
+        "text": "Mendokumentasikan bukti pencemaran dan melaporkannya kepada penegak hukum",
         "score": 5
       },
       {
@@ -5385,7 +5385,7 @@
       },
       {
         "key": "D",
-        "text": "Memadukan penegakan hukum tegas terhadap sindikat penyelundup dengan pemberdayaan ekonomi pesisir, edukasi bahaya narkotika, serta pelibatan tokoh masyarakat dalam pengawasan wilayah",
+        "text": "Menindak tegas sindikatnya sambil memberdayakan ekonomi warga pesisir",
         "score": 5
       },
       {
@@ -5420,7 +5420,7 @@
       },
       {
         "key": "C",
-        "text": "Menghubungkan nilai ketangguhan, solidaritas, dan strategi para pahlawan dengan tantangan kontemporer seperti menjaga kedaulatan digital, inovasi teknologi, dan integritas profesi",
+        "text": "Menghubungkan ketangguhan para pahlawan dengan tantangan masa kini, seperti dunia digital",
         "score": 5
       },
       {
@@ -5450,7 +5450,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Rela berkorban untuk bangsa dan negara serta kesadaran berbangsa yang mengutamakan kepentingan umum di atas keuntungan pribadi yang merugikan rakyat",
+        "text": "Rela berkorban dan mengutamakan kepentingan umum",
         "score": 5
       },
       {
@@ -5495,7 +5495,7 @@
       },
       {
         "key": "B",
-        "text": "Tetap memperoleh hak ketenagakerjaan/kepegawaiannya dan tidak menyebabkan putusnya hubungan kerja atau kehilangan status ASN",
+        "text": "Tetap memperoleh hak kepegawaiannya dan tidak kehilangan pekerjaan",
         "score": 5
       },
       {
@@ -5535,7 +5535,7 @@
       },
       {
         "key": "B",
-        "text": "Mengisolasi sistem terdampak agar serangan tidak menyebar, mengaktifkan prosedur darurat layanan manual dan pemulihan cadangan data (backup) aman, serta segera melapor ke BSSN/CSIRT dan otoritas pelindungan data",
+        "text": "Mengisolasi sistem, menjalankan layanan manual, dan segera melapor ke BSSN/CSIRT",
         "score": 5
       },
       {
@@ -5570,7 +5570,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Memperkuat pengawasan dan patroli maritim mandiri di wilayah yurisdiksi Indonesia, mengedepankan diplomasi dialog melalui ASEAN, serta menjaga jalur pelayaran tetap damai sesuai UNCLOS 1982",
+        "text": "Memperkuat patroli maritim dan mengedepankan diplomasi melalui ASEAN sesuai UNCLOS 1982",
         "score": 5
       },
       {
@@ -5630,7 +5630,7 @@
       },
       {
         "key": "E",
-        "text": "Menunda publikasi detail taktis operasional hingga operasi selesai atau berkoordinasi mengenai batas informasi yang aman, sambil tetap memberitakan perkembangan secara akurat tanpa membahayakan keselamatan sandera dan aparat",
+        "text": "Menunda rincian operasi yang berbahaya, sambil tetap memberitakan secara akurat",
         "score": 5
       }
     ],
@@ -5650,7 +5650,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Menetapkan Lahan Pertanian Pangan Berkelanjutan (LP2B), mendorong modernisasi pertanian berbasis teknologi bagi petani muda, serta menjamin akses pembiayaan dan rantai pasok yang adil",
+        "text": "Melindungi lahan pangan, memodernkan pertanian, dan membuka akses pembiayaan",
         "score": 5
       },
       {
@@ -5710,7 +5710,7 @@
       },
       {
         "key": "E",
-        "text": "Menyusun standar layanan pengaduan ramah disabilitas, memangkas prosedur berbelit, menerapkan paperless untuk efisiensi anggaran dan lingkungan, serta aktif mengedukasi warga tentang layanan bebas pungli",
+        "text": "Menyusun layanan pengaduan yang ringkas, ramah disabilitas, dan bebas pungli",
         "score": 5
       }
     ],
@@ -5730,7 +5730,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Membangun komunikasi risiko yang empatik dan transparan bersama tenaga kesehatan serta tokoh agama/masyarakat lokal, meluruskan hoaks dengan bahasa yang mudah dipahami, dan mempermudah akses layanan vaksinasi",
+        "text": "Menjelaskan risikonya secara terbuka bersama tenaga kesehatan dan tokoh setempat",
         "score": 5
       },
       {
@@ -5964,7 +5964,7 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Pilar Negara",
-    "difficulty": "EASY",
+    "difficulty": "MEDIUM",
     "stem": "Berdasarkan Pasal 14 ayat (1) dan ayat (2) UUD NRI 1945, dalam memberikan grasi dan rehabilitasi Presiden wajib memperhatikan pertimbangan dari...",
     "imageUrl": null,
     "options": [
@@ -6260,7 +6260,7 @@
       },
       {
         "key": "C",
-        "text": "Pasal-pasal dalam UUD NRI 1945, undang-undang, peraturan pemerintah, dan kebijakan publik yang menjabarkan nilai dasar",
+        "text": "Pasal-pasal UUD, undang-undang, dan kebijakan publik yang menjabarkan nilai dasar",
         "score": 5
       },
       {
@@ -6335,7 +6335,7 @@
       },
       {
         "key": "B",
-        "text": "DPR mengajukan usul dengan dukungan min. 2/3 anggota hadir (dari kuorum 2/3) -> Mahkamah Konstitusi memeriksa dan memutus pendapat DPR -> MPR memutus pemberhentian jika MK membenarkan pelanggaran",
+        "text": "DPR mengajukan usul, Mahkamah Konstitusi memutus pendapat DPR, lalu MPR memutuskan",
         "score": 5
       },
       {
@@ -6375,7 +6375,7 @@
       },
       {
         "key": "B",
-        "text": "Presidensial yang menjamin keseimbangan kekuasaan (checks and balances) antara eksekutif dan legislatif",
+        "text": "Presidensial dengan keseimbangan antarlembaga",
         "score": 5
       },
       {
@@ -6404,39 +6404,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Pilar Negara",
-    "difficulty": "MEDIUM",
-    "stem": "Dalam hal ihwal kegentingan yang memaksa, Presiden berhak menetapkan Peraturan Pemerintah sebagai Pengganti Undang-Undang (Perppu) berdasarkan Pasal 22 UUD NRI 1945. Syarat konstitusional agar Perppu tersebut dapat terus berlaku sebagai undang-undang adalah...",
+    "difficulty": "HOTS",
+    "stem": "Kabupaten A dan Kabupaten B berada di provinsi yang sama. Keduanya sama-sama menarik retribusi dari satu terminal di perbatasan sehingga sopir membayar dua kali. Beberapa kali perundingan gagal. Penyelesaian yang sesuai dengan pembagian kewenangan pemerintahan daerah adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Berlaku permanen otomatis selama lima tahun tanpa perlu persetujuan DPR",
-        "score": 0
+        "text": "Perselisihan itu diselesaikan oleh gubernur, dan bila tetap gagal diselesaikan oleh menteri",
+        "score": 5
       },
       {
         "key": "B",
-        "text": "Cukup disetujui oleh Mahkamah Agung dalam waktu 14 hari",
+        "text": "Presiden langsung mengambil alih terminal itu karena kedua kabupaten gagal bersepakat",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Harus disahkan terlebih dahulu melalui referendum nasional",
+        "text": "DPRD kedua kabupaten melakukan pemungutan suara bersama untuk menentukan pemiliknya",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Cukup ditandatangani oleh Menteri Hukum dan Ketua DPD",
+        "text": "Kabupaten yang lebih dahulu menarik retribusi berhak meneruskan karena kebiasaan yang berlaku",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Harus mendapat persetujuan DPR dalam persidangan yang berikut; jika tidak mendapat persetujuan, maka Perppu tersebut harus dicabut",
-        "score": 5
+        "text": "Mahkamah Konstitusi memutusnya karena menyangkut sengketa kewenangan antarlembaga negara",
+        "score": 0
       }
     ],
-    "explanation": "Pasal 22 ayat (2) dan (3) UUD NRI 1945 menentukan bahwa Perppu harus mendapat persetujuan DPR dalam persidangan berikut. Apabila disetujui, Perppu ditetapkan menjadi Undang-Undang; apabila ditolak, Perppu wajib dicabut.",
-    "quickTip": "Perppu (Pasal 22) wajib diajukan ke DPR pada masa sidang berikutnya: disetujui -> UU, ditolak -> dicabut.",
-    "reference": "UUD NRI 1945 Pasal 22 ayat (1)–(3)",
+    "explanation": "Perselisihan urusan pemerintahan antarkabupaten dalam satu provinsi diselesaikan gubernur sebagai wakil pemerintah pusat. Jika tidak selesai, penyelesaiannya beralih ke menteri. Mahkamah Konstitusi menangani lembaga negara yang kewenangannya diberikan oleh UUD.",
+    "quickTip": "Dalam satu provinsi: gubernur. Lintas provinsi atau belum selesai: menteri.",
+    "reference": "Pasal 370 UU Nomor 23 Tahun 2014",
     "status": "PUBLISHED"
   },
   {
@@ -6505,7 +6505,7 @@
       },
       {
         "key": "D",
-        "text": "MK menguji UU terhadap UUD, sedangkan MA menguji peraturan perundang-undangan di bawah UU terhadap UU",
+        "text": "MK menguji UU terhadap UUD, sedangkan MA menguji peraturan di bawah UU",
         "score": 5
       },
       {
@@ -6535,7 +6535,7 @@
       },
       {
         "key": "B",
-        "text": "Dalil objektif penolakan terhadap segala bentuk penjajahan karena tidak sesuai dengan perikemanusiaan dan perikeadilan, serta dalil subjektif aspirasi kemerdekaan Indonesia",
+        "text": "Penolakan terhadap segala penjajahan dan pernyataan aspirasi kemerdekaan bangsa Indonesia",
         "score": 5
       },
       {
@@ -6570,7 +6570,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Otonomi daerah, hubungan pusat dan daerah, pembentukan/pemekaran/penggabungan daerah, pengelolaan SDA dan sumber ekonomi lainnya, serta perimbangan keuangan pusat dan daerah",
+        "text": "Otonomi daerah, hubungan pusat dan daerah, serta pengelolaan sumber daya",
         "score": 5
       },
       {
@@ -6604,39 +6604,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Pilar Negara",
-    "difficulty": "MEDIUM",
-    "stem": "Dalam sistem pemerintahan NKRI berdasarkan Pasal 18 ayat (5) UUD NRI 1945 dan UU No. 23 Tahun 2014 tentang Pemerintahan Daerah, urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat meliputi enam bidang, yaitu...",
+    "difficulty": "HOTS",
+    "stem": "DPD menilai haknya untuk ikut membahas rancangan undang-undang tentang otonomi daerah diabaikan oleh DPR dan Presiden. DPD tidak menggugat isi undang-undang, tetapi meminta kepastian tentang kewenangannya sendiri. Perkara ini tergolong...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Pendidikan dasar, kesehatan, pariwisata, pertanian, koperasi, dan pekerjaan umum",
-        "score": 0
+        "text": "Sengketa kewenangan lembaga negara yang diputus oleh Mahkamah Konstitusi",
+        "score": 5
       },
       {
         "key": "B",
-        "text": "Kependudukan, perhubungan darat, lingkungan hidup, kebudayaan, sosial, dan olahraga",
+        "text": "Perselisihan antardaerah yang diselesaikan oleh Menteri Dalam Negeri",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Pertahanan, keamanan, pendidikan tinggi, kesehatan, perdagangan, dan pariwisata",
+        "text": "Pengujian peraturan di bawah undang-undang yang diputus oleh Mahkamah Agung",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama",
-        "score": 5
+        "text": "Sengketa tata usaha negara yang diputus oleh pengadilan tata usaha negara",
+        "score": 0
       },
       {
         "key": "E",
-        "text": "Pertanahan, kehutanan, kelautan, perdagangan daerah, perumahan, dan tenaga kerja",
+        "text": "Pelanggaran etik anggota dewan yang diperiksa oleh Komisi Yudisial",
         "score": 0
       }
     ],
-    "explanation": "Pasal 10 ayat (1) UU No. 23 Tahun 2014 menetapkan 6 urusan pemerintahan absolut (sepenuhnya wewenang Pusat): Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, dan Agama.",
-    "quickTip": "6 Urusan Absolut Pusat (Pol-Han-Kam-Yus-MonFis-Ag): Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, Agama.",
-    "reference": "UUD NRI 1945 Pasal 18 ayat (5) & UU No. 23 Tahun 2014 tentang Pemerintahan Daerah Pasal 10",
+    "explanation": "DPD, DPR, dan Presiden memperoleh kewenangan langsung dari UUD. Bila salah satunya merasa kewenangannya diabaikan oleh yang lain, perkaranya adalah sengketa kewenangan lembaga negara, dan Mahkamah Konstitusi yang memutusnya.",
+    "quickTip": "Tanyakan dulu: yang dipersoalkan isi aturan atau kewenangan lembaga?",
+    "reference": "Pasal 22D ayat (2) dan Pasal 24C ayat (1) UUD NRI Tahun 1945",
     "status": "PUBLISHED"
   },
   {
@@ -6684,39 +6684,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Pilar Negara",
-    "difficulty": "MEDIUM",
-    "stem": "Komisi Yudisial (KY) yang dibentuk berdasarkan Pasal 24B UUD NRI 1945 memiliki dua kewenangan utama dalam kekuasaan kehakiman Indonesia, yaitu...",
+    "difficulty": "HOTS",
+    "stem": "Sebuah undang-undang disahkan hanya dalam beberapa hari, dan rancangannya tidak pernah dibuka kepada publik. Sekelompok warga tidak mempersoalkan isi pasalnya, tetapi menilai cara pembentukannya melanggar UUD. Langkah hukum yang paling tepat adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Menetapkan anggaran tahunan seluruh pengadilan negeri di daerah",
+        "text": "Mengajukan pengujian materiil pasal demi pasal kepada Mahkamah Konstitusi",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Menguji peraturan pemerintah terhadap undang-undang serta memutus sengketa pemilu",
+        "text": "Meminta Komisi Yudisial memeriksa anggota DPR yang mengesahkan undang-undang",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Menyidik tindak pidana korupsi yang dilakukan oleh jaksa dan polisi",
+        "text": "Mengajukan pengujian undang-undang itu terhadap UUD kepada Mahkamah Agung",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Memutus perkara kasasi dan peninjauan kembali di seluruh Indonesia",
+        "text": "Meminta DPD membatalkan undang-undang itu melalui sidang paripurna terbuka",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Mengusulkan pengangkatan hakim agung serta menjaga dan menegakkan kehormatan, keluhuran martabat, dan perilaku hakim",
+        "text": "Mengajukan pengujian formil undang-undang itu kepada Mahkamah Konstitusi",
         "score": 5
       }
     ],
-    "explanation": "Pasal 24B ayat (1) UUD NRI 1945 menegaskan KY bersifat mandiri, berwenang mengusulkan pengangkatan hakim agung dan mempunyai wewenang lain dalam rangka menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku hakim.",
-    "quickTip": "KY (Pasal 24B) = usul calon Hakim Agung + jaga martabat & kode etik perilaku hakim.",
-    "reference": "UUD NRI 1945 Pasal 24B ayat (1)",
+    "explanation": "Pengujian formil mempersoalkan proses pembentukan undang-undang, sedangkan pengujian materiil mempersoalkan isinya. Keduanya merupakan kewenangan Mahkamah Konstitusi. Karena yang dipersoalkan prosesnya, jalurnya adalah pengujian formil.",
+    "quickTip": "Proses = formil. Isi = materiil. Undang-undang selalu ke MK.",
+    "reference": "Pasal 24C ayat (1) UUD NRI Tahun 1945; Pasal 51A UU Nomor 8 Tahun 2011",
     "status": "PUBLISHED"
   },
   {
@@ -6740,7 +6740,7 @@
       },
       {
         "key": "C",
-        "text": "Kenegarawanan, kelapangan dada, dan pengutamaan persatuan seluruh wilayah NKRI di atas kepentingan golongan",
+        "text": "Kenegarawanan dan pengutamaan persatuan di atas kepentingan golongan",
         "score": 5
       },
       {
@@ -6764,39 +6764,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Pilar Negara",
-    "difficulty": "MEDIUM",
-    "stem": "Pasal 28I ayat (1) UUD NRI 1945 menetapkan sejumlah hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights). Berikut ini yang TERMASUK dalam kelompok hak tersebut adalah...",
+    "difficulty": "HOTS",
+    "stem": "Mahkamah Konstitusi menyatakan satu pasal undang-undang bertentangan dengan UUD NRI Tahun 1945. Sebulan kemudian, seorang kepala dinas tetap menolak permohonan warga berdasarkan pasal itu. Alasannya, DPR belum mengubah undang-undangnya. Penilaian yang tepat adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Hak untuk memperoleh izin mendirikan bangunan dan hak berdagang lintas negara",
+        "text": "Tepat, karena putusan itu hanya mengikat pihak yang mengajukan permohonan pengujian",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Hak untuk tidak mengikuti peraturan lalu lintas dalam kondisi tergesa-gesa",
-        "score": 0
-      },
-      {
-        "key": "C",
-        "text": "Hak untuk hidup, hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut",
+        "text": "Keliru, karena putusan itu final dan pasalnya kehilangan kekuatan mengikat sejak putusan diucapkan",
         "score": 5
       },
       {
+        "key": "C",
+        "text": "Tepat, karena pemerintah daerah hanya terikat pada peraturan daerah dan arahan kementerian",
+        "score": 0
+      },
+      {
         "key": "D",
-        "text": "Hak untuk bebas dari kewajiban membayar pajak saat terjadi resesi ekonomi",
+        "text": "Tepat, karena putusan Mahkamah Konstitusi baru berlaku setelah undang-undangnya diubah DPR",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Hak untuk mendirikan partai politik lokal di seluruh provinsi tanpa syarat hukum",
+        "text": "Keliru, karena kepala dinas seharusnya meminta Mahkamah Agung membatalkan putusan itu lebih dahulu",
         "score": 0
       }
     ],
-    "explanation": "Pasal 28I ayat (1) UUD NRI 1945 secara eksplisit menyebutkan tujuh hak asasi yang bersifat mutlak (non-derogable rights) dan tidak dapat dikurangi dalam keadaan apa pun, termasuk hak hidup, tidak disiksa, kemerdekaan pikiran/hati nurani, beragama, tidak diperbudak, pengakuan pribadi di hadapan hukum, dan asas non-retroaktif.",
-    "quickTip": "Pasal 28I(1) = 7 hak mutlak (non-derogable rights) yang tak boleh dikurangi dalam kondisi apa pun.",
-    "reference": "UUD NRI 1945 Pasal 28I ayat (1)",
+    "explanation": "Putusan Mahkamah Konstitusi dalam pengujian undang-undang bersifat final dan berlaku bagi semua orang sejak diucapkan. Pasal yang dibatalkan tidak dapat lagi dijadikan dasar, walaupun naskah undang-undangnya belum diubah.",
+    "quickTip": "Final, berlaku untuk semua, sejak diucapkan.",
+    "reference": "Pasal 24C ayat (1) UUD NRI Tahun 1945; Pasal 47 UU Nomor 24 Tahun 2003",
     "status": "PUBLISHED"
   },
   {
@@ -6810,7 +6810,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Undang-undang, semata-mata untuk menjamin pengakuan serta penghormatan atas hak dan kebebasan orang lain dan memenuhi tuntutan yang adil sesuai pertimbangan moral, nilai-nilai agama, keamanan, dan ketertiban umum dalam suatu masyarakat demokratis",
+        "text": "Undang-undang, demi menghormati hak orang lain",
         "score": 5
       },
       {
@@ -6895,7 +6895,7 @@
       },
       {
         "key": "B",
-        "text": "Musyawarah untuk mencapai mufakat yang diliputi semangat kekeluargaan, dan apabila tidak tercapai, ditempuh pemungutan suara secara demokratis dengan menghormati hasilnya",
+        "text": "Musyawarah untuk mufakat, dan pemungutan suara bila tidak tercapai",
         "score": 5
       },
       {
@@ -6945,7 +6945,7 @@
       },
       {
         "key": "D",
-        "text": "Pulau-pulau dan perairan di antaranya merupakan satu kesatuan wilayah yang utuh dan tidak terpisahkan",
+        "text": "Pulau-pulau dan perairan di antaranya adalah satu kesatuan wilayah",
         "score": 5
       },
       {
@@ -6990,7 +6990,7 @@
       },
       {
         "key": "E",
-        "text": "Sila ke-2 menekankan pengakuan martabat dan hak asasi manusia secara setara tanpa diskriminasi, sedangkan Sila ke-5 menekankan pemerataan kesejahteraan, keseimbangan hak-kewajiban, dan perlindungan bagi kelompok rentan",
+        "text": "Sila ke-2 menekankan martabat yang setara, sedangkan Sila ke-5 menekankan pemerataan kesejahteraan",
         "score": 5
       }
     ],
@@ -7070,7 +7070,7 @@
       },
       {
         "key": "E",
-        "text": "Mahkamah Agung, karena Perda adalah peraturan perundang-undangan di bawah undang-undang sehingga diuji terhadap undang-undang (seperti UU Pemda dan UU HKPD) serta bertentangan dengan asas kesatuan NKRI dan nondiskriminasi",
+        "text": "Mahkamah Agung, karena Perda adalah peraturan di bawah undang-undang",
         "score": 5
       }
     ],
@@ -7095,7 +7095,7 @@
       },
       {
         "key": "B",
-        "text": "Memfasilitasi dialog berbasis hikmat kebijaksanaan dengan memaparkan data urgensi kebutuhan air bersih sebagai hak dasar warga, sehingga musyawarah memprioritaskan air bersih sambil merencanakan penataan ruang publik secara bertahap dan proporsional",
+        "text": "Mengajak bermusyawarah dengan data kebutuhan air bersih, lalu menata ruang publik secara bertahap",
         "score": 5
       },
       {
@@ -7150,7 +7150,7 @@
       },
       {
         "key": "E",
-        "text": "Menjamin hak konstitusional warga untuk beribadah sesuai aturan hukum yang sah, memfasilitasi dialog bersama Forum Kerukunan Umat Beragama (FKUB), dan menegakkan ketertiban terhadap segala bentuk intimidasi",
+        "text": "Menjamin hak beribadah sesuai hukum, memfasilitasi dialog, dan mencegah intimidasi",
         "score": 5
       }
     ],
@@ -7175,7 +7175,7 @@
       },
       {
         "key": "B",
-        "text": "Mengajukan permohonan pengujian undang-undang (judicial review) terhadap UUD NRI 1945 kepada Mahkamah Konstitusi",
+        "text": "Mengajukan pengujian undang-undang itu kepada Mahkamah Konstitusi",
         "score": 5
       },
       {
@@ -7225,7 +7225,7 @@
       },
       {
         "key": "D",
-        "text": "Bertentangan dengan asas persamaan kedudukan warga negara di dalam hukum dan pemerintahan (Pasal 27 ayat 1), hak bebas dari perlakuan diskriminatif (Pasal 28I ayat 2), serta semangat Bhinneka Tunggal Ika",
+        "text": "Bertentangan dengan persamaan kedudukan warga di dalam hukum",
         "score": 5
       },
       {
@@ -7255,7 +7255,7 @@
       },
       {
         "key": "B",
-        "text": "Usulan tersebut secara tegas dilarang oleh Pasal 37 ayat (5) UUD NRI 1945 yang menetapkan bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan; percepatan pembangunan daerah ditempuh melalui penguatan otonomi daerah dalam kerangka NKRI",
+        "text": "Usulan itu dilarang Pasal 37 ayat (5) UUD NRI 1945 karena mengubah bentuk negara",
         "score": 5
       },
       {
@@ -7310,7 +7310,7 @@
       },
       {
         "key": "E",
-        "text": "Negara mengakui dan menghormati kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya sepanjang masih hidup dan sesuai dengan perkembangan masyarakat serta prinsip NKRI (Pasal 18B ayat 2), sehingga hutan adat bukan hutan negara dan hak masyarakat adat wajib dilindungi",
+        "text": "Negara mengakui masyarakat hukum adat sepanjang masih hidup, sehingga haknya wajib dilindungi",
         "score": 5
       }
     ],
@@ -7385,7 +7385,7 @@
       },
       {
         "key": "D",
-        "text": "Ketentuan pidana hanya dapat dimuat dalam Undang-Undang, Peraturan Daerah Provinsi, atau Peraturan Daerah Kabupaten/Kota, bukan dalam Peraturan Menteri",
+        "text": "Ketentuan pidana hanya dapat dimuat dalam undang-undang dan Perda",
         "score": 5
       },
       {
@@ -7410,7 +7410,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Karena kekuasaan kehakiman merupakan kekuasaan yang merdeka untuk menyelenggarakan peradilan guna menegakkan hukum dan keadilan berdasarkan alat bukti yang sah serta asas praduga tak bersalah, bukan tekanan opini massa",
+        "text": "Karena kekuasaan kehakiman merdeka dan memutus berdasarkan bukti, bukan opini massa",
         "score": 5
       },
       {
@@ -7470,7 +7470,7 @@
       },
       {
         "key": "E",
-        "text": "Sila ke-2 dan Pasal 27 ayat (2) serta Pasal 28H ayat (2) UUD NRI 1945 tentang hak atas pekerjaan yang layak serta kemudahan dan perlakuan khusus untuk memperoleh kesempatan dan manfaat yang sama guna mencapai persamaan dan keadilan",
+        "text": "Sila ke-2 dan Pasal 28H ayat (2) UUD NRI 1945 tentang perlakuan khusus",
         "score": 5
       }
     ],
@@ -7495,7 +7495,7 @@
       },
       {
         "key": "B",
-        "text": "Menjalankan fungsi penguasaan negara berupa pengaturan (regelendaad), pengurusan, pengelolaan, dan pengawasan tarif serta penyediaan akses listrik yang terjangkau demi sebesar-besar kemakmuran rakyat",
+        "text": "Menjalankan penguasaan negara melalui pengaturan tarif dan penyediaan akses listrik",
         "score": 5
       },
       {
@@ -7535,7 +7535,7 @@
       },
       {
         "key": "B",
-        "text": "BPK menyerahkan hasil pemeriksaan kepada DPR untuk fungsi pengawasan serta melaporkan temuan berindikasi tindak pidana kepada instansi penegak hukum (Kepolisian, Kejaksaan, atau KPK) untuk diproses secara hukum",
+        "text": "BPK menyerahkan hasilnya kepada DPR dan melaporkan indikasi pidana kepada penegak hukum",
         "score": 5
       },
       {
@@ -7590,7 +7590,7 @@
       },
       {
         "key": "E",
-        "text": "Membangun kurikulum nasional yang menanamkan nilai kebangsaan bersama sekaligus menyediakan ruang muatan lokal, pendidikan agama sesuai keyakinan masing-masing siswa, serta dialog lintas budaya di sekolah",
+        "text": "Menanamkan nilai kebangsaan bersama sambil memberi ruang muatan lokal dan dialog budaya",
         "score": 5
       }
     ],
@@ -7625,7 +7625,7 @@
       },
       {
         "key": "D",
-        "text": "Hak konstitusional warga negara atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat secara bertanggung jawab yang justru memperkuat kualitas demokrasi dan pengawasan publik",
+        "text": "Hak warga negara untuk berserikat dan berpendapat secara bertanggung jawab",
         "score": 5
       },
       {
@@ -7665,7 +7665,7 @@
       },
       {
         "key": "D",
-        "text": "Mengabaikan mandat konstitusi bahwa fakir miskin dan anak-anak yang terlantar dipelihara oleh negara serta kewajiban negara mengembangkan sistem jaminan sosial dan fasilitas pelayanan umum yang layak",
+        "text": "Mengabaikan kewajiban negara memelihara fakir miskin dan anak terlantar",
         "score": 5
       },
       {
@@ -7905,7 +7905,7 @@
       },
       {
         "key": "D",
-        "text": "Percakapan akrab antaranggota keluarga menggunakan bahasa daerah di rumah",
+        "text": "Percakapan keluarga di rumah memakai bahasa daerah",
         "score": 5
       },
       {
@@ -7924,7 +7924,7 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Bahasa Negara",
-    "difficulty": "EASY",
+    "difficulty": "MEDIUM",
     "stem": "Salah satu pembaruan penting pada EYD Edisi V (2022) dibandingkan PUEBI (2015) adalah penambahan gabungan huruf vokal (monoftong) yang melambangkan satu bunyi vokal, yaitu...",
     "imageUrl": null,
     "options": [
@@ -8170,7 +8170,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Tidak memiliki subjek yang jelas akibat penggunaan preposisi 'Bagi' di awal kalimat serta mengandung pemborosan kata (pleonasme) 'para seluruh' dan 'diharapkan agar'",
+        "text": "Tidak bersubjek karena diawali 'Bagi' dan boros karena 'para seluruh'",
         "score": 5
       },
       {
@@ -8370,7 +8370,7 @@
     "options": [
       {
         "key": "A",
-        "text": "'mempersingkat waktu' karena waktu tidak dapat dipersingkat atau diperpanjang, melainkan dihemat atau diefisienkan",
+        "text": "'mempersingkat waktu' karena waktu tidak dapat dipersingkat",
         "score": 5
       },
       {
@@ -8545,7 +8545,7 @@
       },
       {
         "key": "D",
-        "text": "Tepat pada kedua kalimat, karena kalimat (1) berada di awal kalimat sekaligus mengacu pada jabatan spesifik, sedangkan kalimat (2) mengacu pada pengertian umum jabatan",
+        "text": "Tepat pada keduanya, karena kalimat (1) mengacu jabatan tertentu dan kalimat (2) umum",
         "score": 5
       },
       {
@@ -8830,7 +8830,7 @@
       },
       {
         "key": "E",
-        "text": "Tidak memiliki predikat utama (hanya berupa frasa subjek yang diperluas dengan klausa keterangan 'yang...')",
+        "text": "Tidak memiliki predikat, hanya frasa subjek yang panjang",
         "score": 5
       }
     ],
@@ -8970,7 +8970,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Penerapan kecerdasan buatan dalam birokrasi perlu diimbangi pengawasan manusia, empati, dan akuntabilitas agar percepatan layanan tetap adil bagi kelompok rentan",
+        "text": "Kecerdasan buatan dalam birokrasi perlu diimbangi pengawasan manusia agar layanan tetap adil",
         "score": 5
       },
       {
@@ -9070,7 +9070,7 @@
       },
       {
         "key": "E",
-        "text": "Sebab-akibat yang menjelaskan akar masalah ekonomi di balik belum turunnya disparitas harga",
+        "text": "Sebab-akibat yang menjelaskan akar masalah disparitas harga",
         "score": 5
       }
     ],
@@ -9140,7 +9140,7 @@
       },
       {
         "key": "C",
-        "text": "Penggunaan preposisi 'Berdasarkan' di awal kalimat bersamaan dengan kata kerja aktif 'menunjukkan' sehingga kalimat kehilangan subjek",
+        "text": "Pemakaian 'Berdasarkan' bersama 'menunjukkan' menghilangkan subjek",
         "score": 5
       },
       {
@@ -9185,7 +9185,7 @@
       },
       {
         "key": "D",
-        "text": "Pernyataan 2 merupakan bukti konkret sekaligus konsekuensi strategis dari fungsi internasional bahasa Indonesia yang ditegaskan pada Pernyataan 1",
+        "text": "Pernyataan 2 merupakan bukti nyata fungsi internasional bahasa Indonesia pada Pernyataan 1",
         "score": 5
       },
       {
@@ -9210,7 +9210,7 @@
     "options": [
       {
         "key": "A",
-        "text": "Melakukan sosialisasi dan pembinaan bertahap bersama Balai Bahasa, mengintegrasikan kepatuhan pengutamaan bahasa negara dalam syarat perizinan reklame, serta menyediakan layanan konsultasi pemadanan istilah yang menarik dalam bahasa Indonesia",
+        "text": "Membina bertahap bersama Balai Bahasa dan memasukkannya ke syarat izin reklame",
         "score": 5
       },
       {
@@ -9270,7 +9270,7 @@
       },
       {
         "key": "E",
-        "text": "Beban administratif yang tumpang tindih dapat memicu kelelahan kerja yang berdampak negatif pada kualitas keputusan",
+        "text": "Beban administratif yang tumpang tindih dapat menurunkan kualitas keputusan",
         "score": 5
       }
     ],
@@ -9305,7 +9305,7 @@
       },
       {
         "key": "D",
-        "text": "Penulisan lambang mata uang 'Rp. 2.500.000.000,-' yang seharusnya ditulis 'Rp2.500.000.000,00' (tanpa titik setelah Rp, tanpa spasi, dan tanpa tanda hubung setelah koma)",
+        "text": "Penulisan 'Rp. 2.500.000.000,-' yang seharusnya 'Rp2.500.000.000,00'",
         "score": 5
       },
       {
@@ -9385,7 +9385,7 @@
       },
       {
         "key": "D",
-        "text": "Empat kesalahan, yakni 'guna untuk' (pleonasme), 'produktifitas' (seharusnya produktivitas), 'kreatifitas' (seharusnya kreativitas), dan 'analisa' (seharusnya analisis)",
+        "text": "Empat kesalahan, yakni 'guna untuk', 'produktifitas', 'kreatifitas', dan 'analisa'",
         "score": 5
       },
       {
@@ -9425,7 +9425,7 @@
       },
       {
         "key": "D",
-        "text": "Keberhasilan sistem kerja fleksibel bergantung pada kedewasaan disiplin pegawai dan sistem penilaian kinerja berbasis keluaran yang objektif",
+        "text": "Keberhasilan kerja fleksibel bergantung pada disiplin dan penilaian berbasis keluaran",
         "score": 5
       },
       {
@@ -9460,7 +9460,7 @@
       },
       {
         "key": "C",
-        "text": "Tepat, karena tidak menggunakan 'Kepada' yang mubazir bersama 'Yth.', tidak menyingkat 'Jalan', tidak memakai sapaan 'Bapak/Ibu' sebelum nama jabatan, dan tidak memakai tanda titik di akhir baris",
+        "text": "Tepat, karena tidak memakai 'Kepada' bersama 'Yth.' dan tidak menyingkat 'Jalan'",
         "score": 5
       },
       {
@@ -9485,7 +9485,7 @@
     "category": "TWK",
     "subTopic": "Bahasa Negara",
     "difficulty": "HOTS",
-    "stem": "Bacalah paragraf berikut dengan cermat! 'Penggunaan istilah asing secara berlebihan dalam paparan kebijakan publik—seperti melontarkan deretan jargon tanpa padanan bahasa Indonesia di hadapan masyarakat desa—sering menciptakan jarak komunikasi antara pemerintah dan warga. Padahal, tujuan utama komunikasi publik adalah memastikan pesan kebijakan dipahami secara utuh sehingga masyarakat dapat berpartisipasi aktif. Mengutamakan bahasa Indonesia yang lugas dan mudah dicerna bukan berarti anti-modernisasi, melainkan wujud keberpihakan pada hak warga atas informasi.' Sikap penulis yang tercermin dalam paragraf tersebut adalah...",
+    "stem": "Bacalah paragraf berikut.\n\"Deretan istilah asing tanpa padanan dalam paparan kebijakan sering menciptakan jarak antara pemerintah dan warga. Padahal, tujuan komunikasi publik adalah memastikan pesan dipahami agar masyarakat dapat berpartisipasi. Mengutamakan bahasa Indonesia yang lugas bukan berarti anti-modernisasi, melainkan wujud keberpihakan pada hak warga atas informasi.\"\nSikap penulis yang tercermin dalam paragraf tersebut adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -9500,7 +9500,7 @@
       },
       {
         "key": "C",
-        "text": "Kritis terhadap penggunaan jargon asing yang tidak perlu dalam komunikasi publik serta mendukung pemakaian bahasa Indonesia yang komunikatif dan berpihak kepada warga",
+        "text": "Kritis terhadap istilah asing yang tidak perlu dan mendukung bahasa yang lugas",
         "score": 5
       },
       {
@@ -9565,12 +9565,12 @@
     "category": "TWK",
     "subTopic": "Bahasa Negara",
     "difficulty": "HOTS",
-    "stem": "Bacalah teks berikut! 'Banyak pihak mengira bahwa kesalahan berbahasa dalam surat keputusan atau peraturan perundang-undangan hanyalah persoalan estetika belaka. Sesungguhnya, satu kesalahan tanda koma, rujukan kata ganti yang kabur, atau pilihan kata yang multitafsir dalam norma hukum dapat melahirkan celah sengketa dan merugikan kepastian hukum warga negara. Oleh karena itu, kemahiran berbahasa Indonesia baku merupakan kompetensi teknis yang mutlak dimiliki setiap perancang kebijakan dan aparatur negara.' Manakah pernyataan yang paling tepat menggambarkan hubungan antara bahasa negara dan negara hukum berdasarkan teks tersebut?",
+    "stem": "Bacalah teks berikut.\n\"Kesalahan bahasa dalam peraturan sering dianggap persoalan keindahan belaka. Padahal, satu tanda koma, rujukan yang kabur, atau kata yang bermakna ganda dapat melahirkan sengketa dan merugikan kepastian hukum warga. Karena itu, kemahiran berbahasa Indonesia baku wajib dimiliki perancang kebijakan.\"\nPernyataan yang paling tepat menggambarkan hubungan antara bahasa negara dan negara hukum menurut teks tersebut adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Ketepatan kaidah bahasa Indonesia baku (tanda baca, diksi, dan struktur) berperan langsung menjaga kepastian hukum dan mencegah multitafsir dalam produk kebijakan negara",
+        "text": "Ketepatan bahasa ikut menjaga kepastian hukum dan mencegah tafsir ganda dalam peraturan",
         "score": 5
       },
       {
@@ -9615,7 +9615,7 @@
       },
       {
         "key": "B",
-        "text": "Berkoordinasi dengan Bank Indonesia dan perbankan nasional untuk memperluas layanan kas keliling, QRIS perbatasan, serta edukasi kewajiban penggunaan Rupiah sebagai simbol kedaulatan negara",
+        "text": "Memperluas kas keliling dan edukasi kewajiban memakai Rupiah bersama Bank Indonesia",
         "score": 5
       },
       {
@@ -9660,7 +9660,7 @@
       },
       {
         "key": "C",
-        "text": "Membuka forum musyawarah inklusif bersama tokoh adat untuk menyelaraskan kepentingan pembangunan nasional dengan perlindungan hak ulayat secara transparan",
+        "text": "Bermusyawarah dengan tokoh adat untuk menyelaraskan pembangunan dan hak ulayat",
         "score": 5
       },
       {
@@ -9695,7 +9695,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak permintaan tersebut dengan tegas, melaporkan potensi benturan kepentingan secara tertulis kepada atasan/UKPBJ, dan mengajukan pengunduran diri dari penilaian paket terkait bila diperlukan sesuai aturan",
+        "text": "Menolaknya, melaporkan benturan kepentingan secara tertulis, dan mundur bila perlu",
         "score": 5
       },
       {
@@ -9735,7 +9735,7 @@
       },
       {
         "key": "B",
-        "text": "Menolak menandatangani dokumen yang tidak sesuai bukti riil, menyampaikan temuan secara sopan namun objektif agar selisih disetorkan kembali ke kas negara sesuai prosedur",
+        "text": "Menolak menandatangani dan meminta selisihnya disetorkan ke kas negara",
         "score": 5
       },
       {
@@ -9780,7 +9780,7 @@
       },
       {
         "key": "C",
-        "text": "Mematuhi protokol insiden siber instansi, menjaga kerahasiaan data warga, membantu layanan darurat manual/alternatif, dan melawan disinformasi publik lewat kanal resmi",
+        "text": "Mematuhi protokol insiden, menjaga data warga, dan membantu layanan manual",
         "score": 5
       },
       {
@@ -9815,7 +9815,7 @@
       },
       {
         "key": "B",
-        "text": "Memverifikasi fakta dari sumber resmi, menghentikan rantai hoaks, melaporkan konten provokatif ke kanal resmi, serta mengedukasi masyarakat secara santun berbasis data",
+        "text": "Memeriksa sumber resmi, tidak meneruskannya, dan melaporkan konten provokatif",
         "score": 5
       },
       {
@@ -10124,39 +10124,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Nasionalisme",
-    "difficulty": "MEDIUM",
-    "stem": "Indische Partij yang didirikan pada tahun 1912 oleh Tiga Serangkai (Douwes Dekker, Tjipto Mangoenkoesoemo, dan Suwardi Suryaningrat) memiliki peran historis penting dalam perkembangan nasionalisme Indonesia karena...",
+    "difficulty": "HOTS",
+    "stem": "Sebuah media asing memberitakan kebakaran hutan di Indonesia. Luas lahannya sesuai dengan data resmi, tetapi lokasi salah satu fotonya keliru. Warganet ramai-ramai menyerang wartawannya atas nama cinta tanah air. Tanggapan yang paling mencerminkan nasionalisme yang sehat adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Menjadi organisasi pertama yang memperjuangkan pendidikan khusus bagi kaum bangsawan Jawa",
+        "text": "Mendiamkan berita itu supaya warga tidak mengetahui bahwa datanya memang sesuai",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Berhasil menyusun rancangan undang-undang dasar melalui sidang resmi Volksraad",
+        "text": "Membela warganet karena serangan kepada pihak asing selalu menguatkan persatuan",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Memelopori gagasan kebangsaan inklusif yang menyatukan seluruh penduduk Hindia tanpa memandang etnis maupun agama",
-        "score": 5
+        "text": "Menuntut seluruh berita itu ditarik karena satu kekeliruan membuat semua datanya tidak sah",
+        "score": 0
       },
       {
         "key": "D",
-        "text": "Membentuk koalisi perdagangan pribumi untuk memboikot seluruh produk tekstil Eropa",
+        "text": "Membalas dengan menyebarkan berita buruk tentang negara asal wartawan yang menulisnya",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Mengutamakan perjuangan kooperatif di bawah pengawasan langsung Gubernur Jenderal Hindia Belanda",
-        "score": 0
+        "text": "Meluruskan foto yang keliru, mengakui data yang benar, dan mendorong pencegahan kebakaran",
+        "score": 5
       }
     ],
-    "explanation": "Indische Partij adalah organisasi politik pertama di Hindia Belanda yang secara terang-terangan menuntut kemerdekaan dan mengusung nasionalisme inklusif ('Hindia untuk orang Hindia') yang mencakup pribumi, Indo-Eropa, Tionghoa, dan Arab yang mencintai tanah Hindia.",
-    "quickTip": "Indische Partij (1912) = organisasi politik pertama yang mengusung nasionalisme inklusif lintas etnis.",
-    "reference": "Sejarah Pergerakan Nasional Indonesia (Indische Partij, 1912)",
+    "explanation": "Cinta tanah air tidak menuntut penyangkalan fakta. Kekeliruan diluruskan dengan bukti, sedangkan data yang benar diakui agar masalahnya dapat diperbaiki.",
+    "quickTip": "Pisahkan bagian yang salah dari bagian yang benar.",
+    "reference": "Pasal 28F dan Pasal 28H ayat (1) UUD NRI Tahun 1945",
     "status": "PUBLISHED"
   },
   {
@@ -10340,7 +10340,7 @@
       },
       {
         "key": "C",
-        "text": "Melaporkan secara tertulis adanya hubungan keluarga kepada atasan/ketua panitia dan mengundurkan diri dari tim penilai",
+        "text": "Melaporkan hubungan keluarga itu secara tertulis dan mundur dari tim penilai",
         "score": 5
       },
       {
@@ -10404,39 +10404,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Integritas",
-    "difficulty": "MEDIUM",
-    "stem": "Dalam klasifikasi tindak pidana korupsi, terdapat perbedaan penting antara suap, pemerasan, dan gratifikasi. Peristiwa di mana seorang petugas loket perizinan secara aktif meminta sejumlah uang di luar tarif resmi kepada pemohon dengan ancaman berkasnya tidak akan diproses termasuk kategori...",
+    "difficulty": "HOTS",
+    "stem": "Sebuah kantor memberi penghargaan kepada unit yang tidak memiliki laporan pelanggaran. Enam bulan kemudian, laporan internal turun menjadi nol, tetapi pengaduan warga justru naik dua kali lipat. Dugaan yang paling perlu diuji lebih dahulu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Gratifikasi yang dianggap suap",
+        "text": "Penghargaan berhasil menghapus seluruh pelanggaran di dalam kantor",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Penggelapan dalam jabatan",
+        "text": "Pengaduan warga tidak berkaitan dengan perilaku pegawai di unit itu",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Benturan kepentingan dalam pengadaan",
-        "score": 0
-      },
-      {
-        "key": "D",
-        "text": "Pemerasan dalam jabatan",
+        "text": "Pelanggaran tidak dilaporkan karena unit takut kehilangan penghargaan",
         "score": 5
       },
       {
+        "key": "D",
+        "text": "Jumlah pegawai yang jujur berkurang setelah penghargaan diberikan",
+        "score": 0
+      },
+      {
         "key": "E",
-        "text": "Perbuatan curang rekanan",
+        "text": "Warga mengadu lebih sering karena iri terhadap penghargaan pegawai",
         "score": 0
       }
     ],
-    "explanation": "Pemerasan dalam jabatan (Pasal 12 huruf e UU Tipikor) terjadi ketika pegawai negeri/penyelenggara negara dengan menyalahgunakan kekuasaannya memaksa seseorang memberikan sesuatu atau membayar di luar ketentuan. Berbeda dengan suap (kesepakatan dua pihak) atau gratifikasi (pemberian tanpa paksaan/kesepakatan transaksional awal).",
-    "quickTip": "Suap = kesepakatan 2 pihak; Gratifikasi = pemberian pasif; Pemerasan = pejabat memaksa/mengancam.",
-    "reference": "Pasal 12 huruf e UU No. 31 Tahun 1999 jo. UU No. 20 Tahun 2001 tentang Tipikor",
+    "explanation": "Penghargaan yang hanya menghitung laporan memberi alasan untuk menyembunyikan masalah. Naiknya pengaduan warga menunjukkan bahwa pelanggaran mungkin tetap ada, hanya tidak tercatat.",
+    "quickTip": "Bila dua data bertolak belakang, periksa apa yang mendorong orang melapor atau diam.",
+    "reference": "Kisi-kisi TWK Integritas SKD",
     "status": "PUBLISHED"
   },
   {
@@ -10604,39 +10604,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Bela Negara",
-    "difficulty": "MEDIUM",
-    "stem": "Pasal 30 ayat (2) UUD NRI 1945 menegaskan bahwa usaha pertahanan dan keamanan negara dilaksanakan melalui Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata). Pembagian peran yang tepat dalam sistem tersebut adalah...",
+    "difficulty": "HOTS",
+    "stem": "Sebuah pulau kecil di perbatasan perlahan ditinggalkan penduduknya karena tidak ada sekolah dan kapal hanya datang sebulan sekali. Seorang pejabat berkata, \"Tidak masalah, patroli laut sudah cukup.\" Kelemahan utama pendapat itu dari sudut bela negara adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "TNI sebagai satu-satunya kekuatan pertahanan dan keamanan tanpa melibatkan Polri maupun rakyat",
+        "text": "Menganggap setiap pulau kecil harus dihuni oleh prajurit beserta seluruh keluarganya",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Rakyat sebagai kekuatan utama, sedangkan TNI dan Polri sebagai kekuatan pendukung",
+        "text": "Mengabaikan kenyataan bahwa penjagaan wilayah laut merupakan tugas pokok penduduk pulau itu",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Polri sebagai kekuatan utama pertahanan luar negeri dan TNI sebagai kekuatan keamanan dalam negeri",
+        "text": "Menganggap patroli laut dapat dilakukan tanpa persetujuan penduduk yang masih tinggal di sana",
         "score": 0
       },
       {
         "key": "D",
-        "text": "TNI dan Polri sebagai kekuatan utama, sedangkan rakyat sebagai kekuatan pendukung",
+        "text": "Mengabaikan kehadiran warga sebagai bagian dari pengawasan dan penguasaan nyata atas wilayah",
         "score": 5
       },
       {
         "key": "E",
-        "text": "Pemerintah daerah sebagai kekuatan utama dan TNI-Polri sebagai unsur cadangan",
+        "text": "Mengabaikan aturan bahwa pulau tanpa penduduk otomatis menjadi milik negara tetangga",
         "score": 0
       }
     ],
-    "explanation": "Pasal 30 ayat (2) UUD NRI 1945 menyatakan usaha pertahanan dan keamanan negara dilaksanakan melalui Sishankamrata oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.",
-    "quickTip": "Sishankamrata (Pasal 30 ayat 2): TNI & Polri = kekuatan utama; Rakyat = kekuatan pendukung.",
-    "reference": "Pasal 30 ayat (2) UUD NRI 1945",
+    "explanation": "Pertahanan negara melibatkan rakyat dan kesejahteraannya. Warga yang tinggal, bekerja, dan bersekolah di pulau terluar menunjukkan kehadiran negara sehari-hari. Pulau kosong tidak otomatis berpindah milik, tetapi pengawasannya melemah.",
+    "quickTip": "Waspadai opsi yang memakai kata otomatis atau setiap.",
+    "reference": "Pasal 30 ayat (2) UUD NRI Tahun 1945",
     "status": "PUBLISHED"
   },
   {
@@ -10710,7 +10710,7 @@
       },
       {
         "key": "E",
-        "text": "Kementerian atau lembaga pemerintah di luar bidang pertahanan sesuai bentuk dan sifat ancamannya, didukung unsur lain kekuatan bangsa",
+        "text": "Kementerian atau lembaga di luar bidang pertahanan sesuai ancamannya",
         "score": 5
       }
     ],
@@ -10924,39 +10924,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Pilar Negara",
-    "difficulty": "MEDIUM",
-    "stem": "Dalam sistem kekuasaan kehakiman Indonesia, Komisi Yudisial (KY) dibentuk berdasarkan Pasal 24B UUD NRI 1945. Pernyataan yang tepat mengenai kedudukan dan kewenangan Komisi Yudisial dibandingkan dengan Mahkamah Agung adalah...",
+    "difficulty": "HOTS",
+    "stem": "Dalam musyawarah desa, 70% peserta menyetujui penutupan satu-satunya jalan menuju rumah ibadah kelompok kecil agar lapangan desa lebih luas. Ketua musyawarah menyebut keputusan itu sah karena diambil secara demokratis. Penilaian yang paling tepat menurut Pancasila adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "KY berwenang membatalkan putusan kasasi Mahkamah Agung apabila ditemukan pelanggaran etik hakim",
-        "score": 0
+        "text": "Tidak dapat dibenarkan, karena suara terbanyak tidak boleh menghapus hak dasar warga lain",
+        "score": 5
       },
       {
         "key": "B",
-        "text": "KY berada di bawah struktur organisasi Mahkamah Agung sebagai badan pengawas internal",
+        "text": "Tidak dapat dibenarkan, karena lapangan desa tidak termasuk urusan musyawarah warga",
         "score": 0
       },
       {
         "key": "C",
-        "text": "KY bersifat mandiri dengan wewenang mengusulkan pengangkatan hakim agung serta menjaga kehormatan, keluhuran martabat, dan perilaku hakim",
-        "score": 5
+        "text": "Tidak dapat dibenarkan, karena musyawarah desa baru sah bila semua peserta setuju",
+        "score": 0
       },
       {
         "key": "D",
-        "text": "KY berwenang memeriksa dan memutus perkara pidana yang melibatkan pejabat negara",
+        "text": "Dapat dibenarkan, karena sila keempat menempatkan suara terbanyak di atas pertimbangan lain",
         "score": 0
       },
       {
         "key": "E",
-        "text": "KY berwenang memilih dan melantik langsung hakim konstitusi tanpa keterlibatan Presiden dan DPR",
+        "text": "Dapat dibenarkan, asalkan kelompok kecil itu diundang dan hadir dalam musyawarah",
         "score": 0
       }
     ],
-    "explanation": "Pasal 24B ayat (1) UUD NRI 1945 menegaskan KY bersifat mandiri dan berwenang mengusulkan pengangkatan hakim agung serta mempunyai wewenang lain dalam rangka menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku hakim. KY bukan lembaga peradilan yang memutus atau membatalkan putusan perkara.",
-    "quickTip": "KY = pengawas etik & pengusul calon Hakim Agung, BUKAN pemutus perkara atau pembatal putusan hakim.",
-    "reference": "Pasal 24B ayat (1) UUD NRI 1945",
+    "explanation": "Sila-sila Pancasila saling menjiwai. Kerakyatan dijalankan dengan hikmat kebijaksanaan dan dibatasi oleh Ketuhanan, kemanusiaan, serta keadilan. Hak beribadah tidak dapat dihapus lewat pemungutan suara.",
+    "quickTip": "Prosedur yang benar belum menjamin isi keputusannya adil.",
+    "reference": "Pasal 28E ayat (1) dan Pasal 29 ayat (2) UUD NRI Tahun 1945",
     "status": "PUBLISHED"
   },
   {
@@ -11004,39 +11004,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Pilar Negara",
-    "difficulty": "MEDIUM",
-    "stem": "Pasal 28I ayat (1) UUD NRI 1945 mengatur hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights). Berikut ini yang seluruhnya termasuk dalam kategori hak tersebut adalah...",
+    "difficulty": "HOTS",
+    "stem": "Saat wabah, sebuah daerah menerapkan lima kebijakan darurat. Kebijakan yang tetap tidak dapat dibenarkan walaupun keadaannya darurat adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Hak untuk hidup, hak bebas dari pajak, hak mendapatkan subsidi pendidikan, dan hak berunjuk rasa",
+        "text": "Mengalihkan kegiatan belajar di sekolah menjadi jarak jauh",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Hak berkumpul secara bebas, hak memperoleh pekerjaan, hak memiliki properti, dan hak memilih dalam pemilu",
+        "text": "Meminta pendatang menjalani pemeriksaan kesehatan saat tiba",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Hak bepergian lintas negara, hak mendirikan serikat pekerja, hak atas cuti tahunan, dan hak berkomunikasi",
-        "score": 0
-      },
-      {
-        "key": "D",
-        "text": "Hak untuk hidup, hak tidak disiksa, hak beragama, dan hak tidak dituntut atas dasar hukum yang berlaku surut",
+        "text": "Mewajibkan warga berpindah keyakinan untuk menerima bantuan pangan",
         "score": 5
       },
       {
+        "key": "D",
+        "text": "Membatasi jumlah penumpang di dalam setiap kendaraan umum",
+        "score": 0
+      },
+      {
         "key": "E",
-        "text": "Hak kebebasan pers, hak memperoleh informasi publik, hak atas lingkungan sehat, dan hak jaminan sosial",
+        "text": "Menutup sementara tempat hiburan yang ruangannya tertutup",
         "score": 0
       }
     ],
-    "explanation": "Pasal 28I ayat (1) UUD NRI 1945 menyebutkan 7 non-derogable rights: hak untuk hidup, hak untuk tidak disiksa, hak kemerdekaan pikiran dan hati nurani, hak beragama, hak untuk tidak diperbudak, hak untuk diakui sebagai pribadi di hadapan hukum, dan hak untuk tidak dituntut atas dasar hukum yang berlaku surut.",
-    "quickTip": "Pasal 28I (1) = 7 hak absolut (hidup, tidak disiksa, pikiran/hati nurani, agama, tidak diperbudak, pribadi di depan hukum, non-retroaktif).",
-    "reference": "Pasal 28I ayat (1) UUD NRI 1945",
+    "explanation": "Hak berpindah tempat, berkumpul, atau berusaha dapat dibatasi undang-undang demi keselamatan umum. Hak beragama termasuk hak yang tidak dapat dikurangi dalam keadaan apa pun, sehingga pemaksaan keyakinan tidak pernah dibenarkan.",
+    "quickTip": "Cari hak yang tidak dapat dikurangi dalam keadaan apa pun.",
+    "reference": "Pasal 28I ayat (1) dan Pasal 28J ayat (2) UUD NRI Tahun 1945",
     "status": "PUBLISHED"
   },
   {
@@ -11284,39 +11284,39 @@
     "examType": "SKD",
     "category": "TWK",
     "subTopic": "Bahasa Negara",
-    "difficulty": "MEDIUM",
-    "stem": "Penulisan gelar akademik, nama jabatan, dan huruf kapital yang seluruhnya tepat sesuai kaidah EYD Edisi V terdapat pada kalimat...",
+    "difficulty": "HOTS",
+    "stem": "Bacalah paragraf berikut.\n(1) Kebun warga di belakang balai desa kini menghasilkan sayur setiap pekan. (2) Hasilnya dibagikan kepada keluarga yang memiliki balita. (3) Sejak pembagian itu berjalan, jumlah balita dengan berat badan kurang turun dari 14 menjadi 9 anak. (4) Balai desa dibangun pada tahun 1998 dan pernah dua kali dicat ulang. (5) Kader posyandu berencana memperluas kebun agar anak usia sekolah ikut menerima.\nKalimat yang membuat paragraf itu tidak padu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Seminar nasional itu dibuka oleh Gubernur jawa barat dan dihadiri oleh Dr. Ir. Rahmat Hidayat, M.Sc.",
+        "text": "Kalimat (3)",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Seminar nasional itu dibuka oleh Gubernur Jawa Barat dan dihadiri oleh dr. Ir. Rahmat Hidayat, M.Sc.",
-        "score": 0
+        "text": "Kalimat (4)",
+        "score": 5
       },
       {
         "key": "C",
-        "text": "Seminar Nasional itu dibuka oleh gubernur Jawa Barat dan dihadiri oleh Dr., Ir. Rahmat Hidayat M.Sc.",
+        "text": "Kalimat (5)",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Seminar nasional itu dibuka oleh para Gubernur se-Indonesia dan dihadiri oleh Dr. Ir. Rahmat Hidayat, MSc.",
+        "text": "Kalimat (1)",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Seminar nasional itu dibuka oleh Gubernur Jawa Barat dan dihadiri oleh Dr. Ir. Rahmat Hidayat, M.Sc.",
-        "score": 5
+        "text": "Kalimat (2)",
+        "score": 0
       }
     ],
-    "explanation": "Sesuai EYD Edisi V: (1) nama jabatan ditulis kapital jika diikuti nama wilayah/instansi ('Gubernur Jawa Barat'), tetapi huruf kecil jika tidak diikuti nama orang/wilayah ('para gubernur'); (2) singkatan gelar di depan nama diakhiri titik tanpa koma antargelar ('Dr. Ir.'), sedangkan gelar di belakang nama didahului koma dan menggunakan titik ('M.Sc.'); (3) 'Dr.' = Doktor, sedangkan 'dr.' = dokter.",
-    "quickTip": "Jabatan + nama/wilayah = Kapital ('Gubernur Jawa Barat'); gelar depan tanpa koma ('Dr. Ir.'), gelar belakang pakai koma (', M.Sc.').",
-    "reference": "EYD Edisi V (Huruf Kapital & Singkatan Gelar)",
+    "explanation": "Gagasan utama paragraf adalah manfaat kebun warga bagi gizi anak. Kalimat (4) membahas riwayat bangunan balai desa, yang tidak menjelaskan gagasan itu. Kalimat (5) tetap padu karena merupakan rencana lanjutan kebun.",
+    "quickTip": "Tentukan gagasan utama, lalu tanyakan apakah tiap kalimat membantunya.",
+    "reference": "Kisi-kisi TWK Bahasa Negara SKD",
     "status": "PUBLISHED"
   },
   {
@@ -11325,7 +11325,7 @@
     "category": "TWK",
     "subTopic": "Bahasa Negara",
     "difficulty": "HOTS",
-    "stem": "Bacalah paragraf berikut dengan saksama! 'Penerapan Sistem Pemerintahan Berbasis Elektronik (SPBE) di berbagai instansi daerah memangkas waktu pengurusan izin hingga 60 persen. Meskipun demikian, indeks kepuasan masyarakat di beberapa kabupaten belum meningkat signifikan karena antarmuka aplikasi masih membingungkan warga lanjut usia dan belum tersedia loket pendampingan. Artinya, digitalisasi birokrasi tidak cukup hanya memindahkan formulir kertas ke layar gawai, melainkan harus dibarengi desain layanan yang inklusif.' Simpulan utama paragraf tersebut adalah...",
+    "stem": "Bacalah paragraf berikut.\n\"Layanan elektronik memangkas waktu pengurusan izin hingga 60 persen. Namun, kepuasan masyarakat di beberapa kabupaten belum naik karena aplikasinya membingungkan warga lanjut usia dan belum ada loket pendampingan. Artinya, digitalisasi tidak cukup memindahkan formulir ke layar, tetapi harus dibarengi desain layanan yang inklusif.\"\nSimpulan utama paragraf tersebut adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -11340,7 +11340,7 @@
       },
       {
         "key": "C",
-        "text": "Keberhasilan digitalisasi birokrasi tidak hanya ditentukan oleh kecepatan sistem, tetapi juga oleh desain layanan yang inklusif dan ramah bagi seluruh pengguna",
+        "text": "Digitalisasi baru berhasil bila cepat sekaligus ramah bagi seluruh penggunanya",
         "score": 5
       },
       {

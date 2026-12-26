@@ -31,7 +31,7 @@ export function Ranking({ notify }: { notify: Notify }) {
     setAction({ action: "rank", attemptId: row.attemptId, excluded, name: row.name, packageTitle: row.packageTitle });
 
   const table = (rows: AdminRankRow[], excluded: boolean) => (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[760px] text-[13px]">
         <thead className="border-b border-black/[0.05] bg-slate-50">
           <tr>
@@ -93,7 +93,7 @@ export function Ranking({ notify }: { notify: Notify }) {
       <PageHero
         eyebrow="Peringkat SKD"
         title={visible ? `Papan tampil dengan ${num(data.total)} peserta` : `Butuh ${num(data.min - data.total)} peserta lagi untuk tampil`}
-        detail={`Skor terbaik tiap peserta dari ${num(data.packages)} paket SKD penuh. Di halaman publik, nama peserta lain disensor.`}
+        detail={"Skor terbaik tiap peserta. Nama disensor di halaman publik."}
         art="cpns-auth-group"
         actions={
           <>
@@ -110,7 +110,7 @@ export function Ranking({ notify }: { notify: Notify }) {
       />
 
       {/* Tiga teratas, sejajar */}
-      <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+      <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         {[0, 1, 2].map((i) => {
           const r = data.rows[i];
           return (

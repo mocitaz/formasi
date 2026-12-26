@@ -174,13 +174,43 @@
   animation: admin-fade 220ms ease-out 90ms both;
 }
 .admin-content > * {
-  animation: admin-fade 260ms ease-out both;
+  animation: admin-fade 180ms ease-out both;
 }
-.admin-content [aria-busy="true"] {
-  opacity: 0.6;
+/* Daftar lama meredup hanya bila penggantinya lama datang */
+.admin-rows {
+  transition: opacity 180ms ease;
 }
-.admin-content [aria-busy] {
-  transition: opacity 200ms ease;
+.admin-rows[data-stale="true"] {
+  opacity: 0.55;
+  transition-delay: 150ms;
+}
+.admin-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.admin-progress[data-busy="true"] {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+.admin-progress::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: var(--color-maroon-600);
+}
+.admin-progress[data-busy="true"]::before {
+  animation: admin-progress 1.1s ease-in-out infinite;
+}
+@keyframes admin-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
 }
 @keyframes admin-shimmer {
   from { background-position: 160% 0; }

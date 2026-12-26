@@ -13,7 +13,8 @@ import type {
   OrderFilter,
 } from "@/components/dashboard/types";
 import type { SessionUser } from "@/lib/auth/session";
-import type { SandboxOrder, AttemptRecord } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
+import type { SandboxOrder } from "@/lib/tryout/runtime";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useMemo } from "react";
 import { sendInteraction } from "@/lib/analytics/browser";
@@ -63,6 +64,7 @@ export function DashboardWorkspace({
   quota,
   products,
   userOrders,
+  welcomePromo,
   userAttempts,
   packageTitles,
   notices,
@@ -76,7 +78,8 @@ export function DashboardWorkspace({
   quota: PackageQuota;
   products: DashboardProductItem[];
   userOrders: SandboxOrder[];
-  userAttempts: AttemptRecord[];
+  welcomePromo: boolean;
+  userAttempts: AttemptSummary[];
   packageTitles: Record<string, string>;
   notices: NoticeFeed;
   seatInfo?: DashboardSeatInfo | null;
@@ -233,10 +236,7 @@ export function DashboardWorkspace({
         <LogoutDialog name={name} email={user.email} avatarUrl={avatarUrl}
           onDismiss={() => setConfirmLogout(false)} />
       )}
-      <WelcomeVoucherPopup
-        userId={user.id}
-        eligible={user.activeTier === "FREE" && !userOrders.some((o) => o.status === "PAID")}
-      />
+      <WelcomeVoucherPopup eligible={welcomePromo} />
     </>
   );
 }

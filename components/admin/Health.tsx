@@ -5,7 +5,8 @@ import { Archive, BellRing, ChevronRight, CreditCard, Database, Gauge, HardDrive
 import { relatif, tanggalJam } from "@/lib/format";
 import type { HealthStatus, systemHealth } from "@/lib/admin/health";
 import { useAdminPage } from "./useAdminPage";
-import { heroPrimary, PageHero } from "./PageHero";
+import { PageHero } from "./PageHero";
+import { ReloadButton } from "./Refresh";
 import { Badge } from "./ui";
 
 const BADGE: Record<HealthStatus, { tone: "green" | "amber" | "red" | "neutral"; label: string }> = {
@@ -23,7 +24,7 @@ const ICON: Record<string, LucideIcon> = { database: Database, redis: Gauge, syn
 const LINK: Record<string, [string, string]> = { sync: ["formasi-sync", "Buka Radar formasi"], payment: ["pesanan", "Buka Pesanan"], email: ["email", "Buka Email Center"] };
 
 export function Health() {
-  const { data, message, reload } = useAdminPage<Awaited<ReturnType<typeof systemHealth>>>("/api/admin/health");
+  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof systemHealth>>>("/api/admin/health");
   if (!data) return message;
   const count = (s: HealthStatus) => data.checks.filter((c) => c.status === s).length;
   const urgent = data.checks.filter((c) => c.status === "error" || c.status === "warn").sort((a, b) => (a.status === b.status ? 0 : a.status === "error" ? -1 : 1));
@@ -36,10 +37,10 @@ export function Health() {
         title={urgent.length ? `${urgent.length} hal perlu diperiksa` : "Semua berjalan baik"}
         detail={urgent[0] ? `${urgent[0].label}: ${urgent[0].value.toLowerCase()}.` : `Terakhir dicek ${tanggalJam(data.checkedAt)}.`}
         art="korpri-duo"
-        actions={<button type="button" className={heroPrimary} onClick={reload}><RefreshCw aria-hidden className="size-4" /> Cek lagi</button>}
+        actions={<ReloadButton busy={refreshing} stamp={data} onClick={reload} label="Cek lagi" />}
         stats={[
           { label: "Baik", value: String(count("ok")), note: `dari ${data.checks.length} pemeriksaan` },
-          { label: "Bermasalah", value: String(count("error") + count("warn")), note: count("off") ? `${count("off")} tidak aktif di sini` : "perlu dilihat", warn: urgent.length > 0 },
+          { label: "Bermasalah", value: String(count("error") + count("warn")), note: count("off") ? `${count("off")} tidak aktif di sini` : urgent.length ? "perlu dilihat" : "tidak ada", warn: urgent.length > 0 },
           { label: "Server menyala", value: hours >= 48 ? `${Math.floor(hours / 24)} hari` : hours ? `${hours} jam` : `${Math.floor(data.uptimeSec / 60)} mnt`, note: "sejak dimulai ulang" },
           { label: "Versi", value: data.version.slice(0, 7), note: "yang sedang jalan" },
         ]}

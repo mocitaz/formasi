@@ -60,8 +60,8 @@ export function Pricing({
     <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Harga dan pembayaran"
-        title={cheapest === undefined ? "Belum ada paket yang dijual" : `${num(activeProducts)} paket dijual, mulai Rp${num(cheapest)}`}
-        detail={running ? `${num(running)} harga promo sedang berjalan.` : "Perubahan harga berlaku untuk pesanan berikutnya."}
+        title={cheapest === undefined ? "Belum ada paket yang dijual" : `${num(activeProducts)} paket dijual`}
+        detail={cheapest === undefined ? "Aktifkan paket supaya bisa dibeli peserta." : `Mulai Rp${num(cheapest)}.${running ? ` ${num(running)} harga promo sedang berjalan.` : ""}`}
         art="cpns-duo-banner"
         actions={<a href="/paket" target="_blank" className={heroPrimary}><ExternalLink aria-hidden className="size-4" /> Lihat halaman paket</a>}
         stats={[

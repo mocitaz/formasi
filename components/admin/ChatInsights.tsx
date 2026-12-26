@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, Copy, RefreshCw } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import type { ChatInsightsSummary } from "@/lib/chat/insights";
 import { num, relatif } from "@/lib/format";
-import { BarList, heroPrimary, HeroRange, PageHero } from "./PageHero";
+import { BarList, HeroRange, PageHero } from "./PageHero";
+import { ReloadButton, useRefreshStatus } from "./Refresh";
 import { Button, callApi, Empty, Panel, PanelHeader, SearchInput, Select, type Notify } from "./ui";
 import { PageLoading } from "./Loading";
 
@@ -18,6 +19,7 @@ export function ChatInsights({ notify }: { notify: Notify }) {
   const [data, setData] = useState<ChatInsightsSummary | null>(null);
   const [days, setDays] = useState<7 | 14 | 30>(14);
   const [loading, setLoading] = useState(true);
+  useRefreshStatus(loading && Boolean(data));
   const [search, setSearch] = useState("");
   const [mark, setMark] = useState<"ALL" | "BAD" | "FAQ" | "ARTICLE">("ALL");
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -84,22 +86,20 @@ export function ChatInsights({ notify }: { notify: Notify }) {
   const rt = data.runtime;
 
   return (
-    <div aria-busy={loading} className="space-y-4 sm:space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Insight AI Chat"
         title={data.totalQuestions ? `${num(data.totalQuestions)} pertanyaan ke Zoey` : "Belum ada pertanyaan ke Zoey"}
-        detail={data.topics[0] ? `Paling banyak soal ${data.topics[0].topic}, ${data.topics[0].pct}% dari semua pertanyaan.` : "Pertanyaan peserta terkumpul di sini sebagai bahan konten."}
+        detail={data.topics[0] ? `Terbanyak: ${data.topics[0].topic}, ${data.topics[0].pct}%.` : "Pertanyaan peserta terkumpul di sini."}
         art="peserta-cpns"
         actions={
           <>
-            <button type="button" className={heroPrimary} disabled={loading} onClick={() => void load(days)}>
-              <RefreshCw aria-hidden className={`size-4 ${loading ? "animate-spin" : ""}`} /> Muat ulang
-            </button>
+            <ReloadButton busy={loading} stamp={data.topics} onClick={() => void load(days)} />
             <HeroRange value={String(days) as "7" | "14" | "30"} options={RANGES} disabled={loading} onChange={(v) => { const n = Number(v) as 7 | 14 | 30; setDays(n); void load(n); }} />
           </>
         }
         stats={[
-          { label: "Pakai data asli", value: `${data.toolHitRatePct}%`, note: "mencari formasi atau jadwal dulu" },
+          { label: "Pakai data asli", value: `${data.toolHitRatePct}%`, note: "dari semua jawaban" },
           { label: "Gagal terjawab", value: num(data.fallbackCount), note: data.fallbackCount ? "perlu dievaluasi" : "semua terjawab", warn: data.fallbackCount > 0 },
           { label: "Ditandai", value: num(flagged), note: "dari 50 terbaru" },
           { label: "Jawaban buruk", value: num(data.recentLogs.filter((l) => l.flag === "BAD").length), note: "klik untuk menyaring", active: mark === "BAD", onClick: () => setMark(mark === "BAD" ? "ALL" : "BAD") },

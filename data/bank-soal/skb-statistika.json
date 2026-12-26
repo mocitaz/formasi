@@ -1,0 +1,3332 @@
+[
+  {
+    "id": "q-skb-sta-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Suhu udara dalam derajat Celsius termasuk skala interval karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nilainya hanya dapat disusun menurut abjad",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "nilainya selalu berupa bilangan bulat positif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "nilainya dapat dibandingkan sebagai kelipatan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "nilainya hanya menunjukkan nama tanpa urutan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "selisihnya bermakna dan nolnya tidak mutlak",
+        "score": 5
+      }
+    ],
+    "explanation": "Suhu 40°C tidak berarti dua kali lebih panas daripada 20°C karena 0°C bukan ketiadaan suhu.",
+    "quickTip": "Nol tidak mutlak: interval.",
+    "reference": "Kisi-kisi SKB Statistika: skala pengukuran",
+    "skbTags": [
+      "Dasar Statistika",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Jumlah anak dalam keluarga dan berat badan berturut-turut merupakan data...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kontinu dan nominal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ordinal dan diskret",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kontinu dan diskret",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "diskret dan kontinu",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "nominal dan ordinal",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah anak diperoleh dengan mencacah. Berat badan diperoleh dengan mengukur.",
+    "quickTip": "Mencacah: diskret. Mengukur: kontinu.",
+    "reference": "Kisi-kisi SKB Statistika: jenis data",
+    "skbTags": [
+      "Dasar Statistika",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Peneliti memberi kode 1 = Islam, 2 = Kristen, 3 = Hindu, lalu melaporkan \"rata-rata agama 1,4\". Kesalahannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyebut variabelnya agama, padahal seharusnya kepercayaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memakai angka satu, bukan angka nol, sebagai kode awal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghitung rata-rata dari kode yang hanya berupa label",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "tidak mengurutkan kodenya menurut jumlah pemeluk terbesar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memakai satu angka desimal, padahal seharusnya memakai dua",
+        "score": 0
+      }
+    ],
+    "explanation": "Data nominal hanya dapat dihitung frekuensi, proporsi, dan modusnya.",
+    "quickTip": "Kode bukan jumlah.",
+    "reference": "Kisi-kisi SKB Statistika: skala pengukuran",
+    "skbTags": [
+      "Dasar Statistika",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Judul berita: \"Kejahatan naik 100%.\" Datanya: 1 kasus pada 2024 dan 2 kasus pada 2025 di sebuah desa. Catatan statistisi yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Persentasenya salah hitung karena seharusnya naik lima puluh persen",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Beritanya sudah lengkap karena persentase selalu paling informatif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Kenaikannya membuktikan desa itu paling berbahaya di kabupatennya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Angka dasarnya sangat kecil, jadi tampilkan jumlah kasusnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Datanya harus dihapus karena jumlah kasusnya kurang dari sepuluh",
+        "score": 0
+      }
+    ],
+    "explanation": "Persentase dari dasar kecil mudah menyesatkan. Penyajiannya harus disertai angka mutlak dan tren yang lebih panjang.",
+    "quickTip": "Selalu tanya dari berapa.",
+    "reference": "Kisi-kisi SKB Statistika: penyajian data",
+    "skbTags": [
+      "Dasar Statistika",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Selisih antara nilai terbesar dan terkecil disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kuartil",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "modus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "median",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "varians",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jangkauan",
+        "score": 5
+      }
+    ],
+    "explanation": "Jangkauan atau rentang mudah dihitung, tetapi sangat dipengaruhi nilai ekstrem.",
+    "quickTip": "Terbesar dikurangi terkecil.",
+    "reference": "Kisi-kisi SKB Statistika: ukuran penyebaran",
+    "skbTags": [
+      "Ukuran Pemusatan dan Penyebaran",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Harga naik 10% pada tahun pertama dan 20% pada tahun kedua. Rata-rata kenaikan per tahun yang tepat mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30,0%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "14,9%",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "15,0%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "15,1%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "16,0%",
+        "score": 0
+      }
+    ],
+    "explanation": "Pakai rata-rata geometrik: √(1,10 × 1,20) − 1 = √1,32 − 1 = 14,9%.",
+    "quickTip": "Pertumbuhan: rata-rata geometrik.",
+    "reference": "Kisi-kisi SKB Statistika: ukuran pemusatan",
+    "skbTags": [
+      "Ukuran Pemusatan dan Penyebaran",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Rata-rata berat bayi 3 kg dengan simpangan baku 0,3 kg. Rata-rata berat sapi 300 kg dengan simpangan baku 15 kg. Data yang relatif lebih beragam adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bayi, karena rata-ratanya lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sama saja, karena keduanya data berat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bayi, karena koefisien variasinya 10%",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "sapi, karena simpangan bakunya 15 kg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sapi, karena koefisien variasinya 15%",
+        "score": 0
+      }
+    ],
+    "explanation": "KV bayi = 0,3/3 = 10%. KV sapi = 15/300 = 5%.",
+    "quickTip": "Beda skala: pakai koefisien variasi.",
+    "reference": "Kisi-kisi SKB Statistika: ukuran penyebaran",
+    "skbTags": [
+      "Ukuran Pemusatan dan Penyebaran",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Kuartil pertama data adalah 9 dan kuartil ketiganya 17. Menurut aturan 1,5 kali rentang antarkuartil, nilai yang termasuk pencilan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "28",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "30",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "25",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "17",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0",
+        "score": 0
+      }
+    ],
+    "explanation": "Rentang antarkuartil 8. Batas atas 17 + 12 = 29 dan batas bawah 9 − 12 = −3. Hanya 30 yang berada di luar batas.",
+    "quickTip": "Q3 ditambah 1,5 kali RAK.",
+    "reference": "Kisi-kisi SKB Statistika: pencilan",
+    "skbTags": [
+      "Ukuran Pemusatan dan Penyebaran",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Setiap pegawai mendapat kenaikan gaji tetap Rp500 ribu. Akibatnya terhadap data gaji adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "rata-ratanya naik, simpangan bakunya tetap",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "rata-ratanya tetap, simpangan bakunya naik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rata-ratanya naik, simpangan bakunya menurun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "rata-rata dan simpangan bakunya sama-sama tetap",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "rata-rata dan simpangan bakunya sama-sama naik",
+        "score": 0
+      }
+    ],
+    "explanation": "Menambah konstanta menggeser seluruh data tanpa mengubah jarak antarnilai.",
+    "quickTip": "Digeser: sebaran tetap.",
+    "reference": "Kisi-kisi SKB Statistika: transformasi data",
+    "skbTags": [
+      "Ukuran Pemusatan dan Penyebaran",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Peluang muncul angka genap pada pelemparan satu dadu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "1/6",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "5/6",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "1/2",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "1/3",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "2/3",
+        "score": 0
+      }
+    ],
+    "explanation": "Angka genap: 2, 4, 6. Peluangnya 3/6 = 1/2.",
+    "quickTip": "Yang diinginkan dibagi semua.",
+    "reference": "Kisi-kisi SKB Statistika: peluang",
+    "skbTags": [
+      "Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "P(A) = 0,3, P(B) = 0,4, dan P(A dan B) = 0,1. Nilai P(A atau B) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0,6",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "0,5",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0,8",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "0,12",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,7",
+        "score": 0
+      }
+    ],
+    "explanation": "0,3 + 0,4 − 0,1 = 0,6.",
+    "quickTip": "Kurangi irisannya.",
+    "reference": "Kisi-kisi SKB Statistika: peluang",
+    "skbTags": [
+      "Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Sebanyak 40% pegawai adalah perempuan. Sebanyak 12% dari seluruh pegawai adalah perempuan dan bergelar magister. Peluang seorang pegawai perempuan bergelar magister adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30%",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "12%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "52%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "28%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "4,8%",
+        "score": 0
+      }
+    ],
+    "explanation": "P(magister | perempuan) = 0,12 : 0,40 = 0,30.",
+    "quickTip": "Bersyarat: bagi dengan syaratnya.",
+    "reference": "Kisi-kisi SKB Statistika: peluang bersyarat",
+    "skbTags": [
+      "Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Tiga server bekerja bebas satu sama lain. Peluang setiap server berfungsi 0,9. Sistem hanya berjalan bila ketiganya berfungsi. Peluang sistem berjalan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0,900",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "0,270",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0,970",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "0,999",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,729",
+        "score": 5
+      }
+    ],
+    "explanation": "0,9³ = 0,729. Bila cukup satu yang berfungsi, peluangnya 1 − 0,1³ = 0,999.",
+    "quickTip": "Semua harus jalan: kalikan.",
+    "reference": "Kisi-kisi SKB Statistika: kejadian bebas",
+    "skbTags": [
+      "Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Koin seimbang muncul gambar lima kali berturut-turut. Seseorang yakin lemparan berikutnya pasti angka \"supaya seimbang\". Penjelasan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Peluang angka naik setiap kali gambar muncul secara berturut-turut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Peluang gambar lebih besar karena koinnya sedang beruntung hari itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Peluangnya baru dapat dihitung setelah koin itu dilempar 1.000 kali",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Peluang angka menjadi nol sampai jumlah gambarnya mencapai sepuluh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Peluangnya tetap setengah karena setiap lemparan saling bebas",
+        "score": 5
+      }
+    ],
+    "explanation": "Ini kekeliruan penjudi (gambler's fallacy). Koin tidak mengingat hasil sebelumnya.",
+    "quickTip": "Koin tidak memiliki ingatan.",
+    "reference": "Kisi-kisi SKB Statistika: kejadian bebas",
+    "skbTags": [
+      "Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Distribusi untuk jumlah sukses dari n percobaan bebas dengan peluang sukses tetap adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "binomial",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "gamma",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "seragam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "eksponensial",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "normal",
+        "score": 0
+      }
+    ],
+    "explanation": "Ciri binomial: jumlah percobaan tetap, dua hasil, bebas, dan peluang tetap.",
+    "quickTip": "Sukses atau gagal sebanyak n kali.",
+    "reference": "Kisi-kisi SKB Statistika: distribusi peluang",
+    "skbTags": [
+      "Distribusi Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Banyaknya kedatangan pelanggan per jam yang jarang dan saling bebas paling sering dimodelkan dengan distribusi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "F",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Weibull",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Poisson",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "chi-kuadrat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "t-Student",
+        "score": 0
+      }
+    ],
+    "explanation": "Distribusi Poisson memodelkan jumlah kejadian pada selang waktu atau ruang tertentu.",
+    "quickTip": "Jumlah kejadian per selang: Poisson.",
+    "reference": "Kisi-kisi SKB Statistika: distribusi peluang",
+    "skbTags": [
+      "Distribusi Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai ujian berdistribusi normal dengan rata-rata 70 dan simpangan baku 8. Nilai baku (z) untuk skor 82 adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "1,5",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "2,0",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0,8",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "12",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1,2",
+        "score": 0
+      }
+    ],
+    "explanation": "(82 − 70) : 8 = 1,5.",
+    "quickTip": "Selisih dibagi simpangan baku.",
+    "reference": "Kisi-kisi SKB Statistika: distribusi normal",
+    "skbTags": [
+      "Distribusi Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Empat kelahiran dianggap bebas dengan peluang laki-laki 0,5. Peluang tepat dua bayi laki-laki adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0,375",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "0,250",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0,625",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "0,0625",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,500",
+        "score": 0
+      }
+    ],
+    "explanation": "C(4,2) × 0,5⁴ = 6 × 0,0625 = 0,375.",
+    "quickTip": "Hitung banyaknya susunan dahulu.",
+    "reference": "Kisi-kisi SKB Statistika: distribusi binomial",
+    "skbTags": [
+      "Distribusi Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Pendapatan penduduk sangat menceng. Peneliti mengambil banyak sampel acak berukuran 200 dan mencatat rata-ratanya. Sebaran rata-rata sampel itu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "selalu lebih lebar daripada sebaran populasinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "seragam karena sampelnya diambil secara acak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak dapat diketahui sama sekali bentuknya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tetap menceng seperti populasi asalnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mendekati normal menurut teorema limit pusat",
+        "score": 5
+      }
+    ],
+    "explanation": "Rata-rata sampel besar mendekati normal walaupun populasinya tidak normal. Simpangannya mengecil menurut √n.",
+    "quickTip": "Sampel besar: rata-ratanya menormal.",
+    "reference": "Kisi-kisi SKB Statistika: teorema limit pusat",
+    "skbTags": [
+      "Distribusi Peluang",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Pengambilan sampel yang memberi setiap unit peluang terpilih yang diketahui dan bukan nol disebut sampling...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kemudahan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "probabilitas",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "bola salju",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pertimbangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kuota",
+        "score": 0
+      }
+    ],
+    "explanation": "Hanya sampling probabilitas yang memungkinkan penghitungan galat sampling secara sah.",
+    "quickTip": "Peluangnya diketahui: probabilitas.",
+    "reference": "Kisi-kisi SKB Statistika: sampling",
+    "skbTags": [
+      "Teknik Sampling",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Dari 1.200 nama berurutan akan diambil 40 secara sistematis. Interval pengambilannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "48",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "40",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "24",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "30",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "12",
+        "score": 0
+      }
+    ],
+    "explanation": "1.200 : 40 = 30. Titik awalnya dipilih acak dari 1 sampai 30.",
+    "quickTip": "N dibagi n.",
+    "reference": "Kisi-kisi SKB Statistika: sampling sistematis",
+    "skbTags": [
+      "Teknik Sampling",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Peneliti memilih 20 desa secara acak, lalu mendata semua rumah tangga di desa terpilih. Teknik ini adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sampling acak sederhana",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sampling purposif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sampling klaster",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "sampling kuota",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sampling bola salju",
+        "score": 0
+      }
+    ],
+    "explanation": "Klaster dipilih sebagai kelompok utuh. Biayanya lebih murah, tetapi galatnya biasanya lebih besar.",
+    "quickTip": "Kelompoknya diambil utuh: klaster.",
+    "reference": "Kisi-kisi SKB Statistika: sampling klaster",
+    "skbTags": [
+      "Teknik Sampling",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Survei kepuasan disebar lewat aplikasi instansi. Pengguna aplikasi sebagian besar berusia di bawah 35 tahun, padahal penerima layanannya sebagian besar lansia. Menambah responden dari 1.000 menjadi 50.000 dengan cara yang sama akan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengurangi bias menjadi seperlima puluh dari semula",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus kebutuhan memeriksa karakteristik responden",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membuat hasilnya mewakili seluruh penerima layanan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghilangkan bias karena sampelnya sangat besar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tetap bias karena lansia tidak terjangkau",
+        "score": 5
+      }
+    ],
+    "explanation": "Bias cakupan tidak berkurang karena ukuran sampel. Yang berkurang hanya galat acaknya.",
+    "quickTip": "Besar bukan berarti mewakili.",
+    "reference": "Kisi-kisi SKB Statistika: bias sampling",
+    "skbTags": [
+      "Teknik Sampling",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Sampel 900 unit diambil dari populasi 45.000. Peneliti lain mengambil 900 unit dari populasi 4,5 juta. Bila keragamannya sama, ketelitian keduanya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berbeda seratus kali karena ukuran populasinya berbeda",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "lebih baik pada populasi besar karena unitnya lebih banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tidak dapat dibandingkan karena populasinya tidak sama besar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sama-sama nol karena kedua sampelnya diambil secara acak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hampir sama karena ditentukan terutama oleh ukuran sampel",
+        "score": 5
+      }
+    ],
+    "explanation": "Bila sampel hanya sebagian kecil populasi, koreksi populasi terbatas hampir tidak berpengaruh.",
+    "quickTip": "Lihat n, bukan persentasenya.",
+    "reference": "Kisi-kisi SKB Statistika: galat sampling",
+    "skbTags": [
+      "Teknik Sampling",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Simpangan baku dari distribusi suatu penduga disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "galat jenis I",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "galat baku",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "taraf nyata",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "nilai kritis",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "derajat bebas",
+        "score": 0
+      }
+    ],
+    "explanation": "Galat baku rata-rata = simpangan baku dibagi akar ukuran sampel.",
+    "quickTip": "Sebaran penduga: galat baku.",
+    "reference": "Kisi-kisi SKB Statistika: pendugaan",
+    "skbTags": [
+      "Pendugaan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Simpangan baku 15 dan ukuran sampel 225. Galat baku rata-ratanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0,067",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "1",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "5",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "15",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,5",
+        "score": 0
+      }
+    ],
+    "explanation": "15 : √225 = 15 : 15 = 1.",
+    "quickTip": "Bagi dengan akar n.",
+    "reference": "Kisi-kisi SKB Statistika: pendugaan",
+    "skbTags": [
+      "Pendugaan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Untuk memperkecil galat baku menjadi setengahnya, ukuran sampel harus menjadi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "setengah kali",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "2 kali",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "8 kali",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "16 kali",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "4 kali",
+        "score": 5
+      }
+    ],
+    "explanation": "Galat baku berbanding terbalik dengan akar n sehingga n harus dikalikan 2² = 4.",
+    "quickTip": "Setengah galat, empat kali sampel.",
+    "reference": "Kisi-kisi SKB Statistika: pendugaan",
+    "skbTags": [
+      "Pendugaan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Selang kepercayaan 95% untuk rata-rata pengeluaran adalah Rp1,8 juta–Rp2,2 juta. Tafsir yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sebanyak 95% rumah tangga memiliki pengeluaran di antara kedua angka tersebut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Cara ini menghasilkan selang yang memuat rata-rata populasi pada 95% sampel",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Rata-rata sampel berikutnya pasti berada di antara kedua angka tersebut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Peluang data ini salah adalah 95% sehingga surveinya harus diulang kembali",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pengeluaran tertinggi rumah tangga di populasi itu adalah Rp2,2 juta sebulan",
+        "score": 0
+      }
+    ],
+    "explanation": "Tingkat kepercayaan melekat pada prosedurnya. Selang ini menyangkut rata-rata, bukan sebaran rumah tangga.",
+    "quickTip": "95% milik metodenya.",
+    "reference": "Kisi-kisi SKB Statistika: selang kepercayaan",
+    "skbTags": [
+      "Pendugaan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Hubungan antara jenis kelamin dan pilihan moda transportasi (kategorik) diuji dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "korelasi Pearson",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "uji Levene",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "regresi linear",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "uji chi-kuadrat",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "uji t berpasangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kedua variabelnya kategorik sehingga dipakai tabel kontingensi dan uji chi-kuadrat.",
+    "quickTip": "Kategorik dengan kategorik: chi-kuadrat.",
+    "reference": "Kisi-kisi SKB Statistika: uji hipotesis",
+    "skbTags": [
+      "Uji Hipotesis",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Rata-rata sampel 520, hipotesis nol 500, simpangan baku populasi 60, dan n = 36. Nilai statistik z adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "12",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "2,0",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "3,0",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "0,33",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1,2",
+        "score": 0
+      }
+    ],
+    "explanation": "Galat baku 60 : 6 = 10. (520 − 500) : 10 = 2.",
+    "quickTip": "Hitung galat bakunya dahulu.",
+    "reference": "Kisi-kisi SKB Statistika: uji hipotesis",
+    "skbTags": [
+      "Uji Hipotesis",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Uji obat baru dengan 12 pasien menghasilkan p = 0,18. Peneliti menulis \"obat terbukti tidak berkhasiat\". Kekeliruannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nilai p harus lebih besar dari 0,5 supaya obatnya terbukti gagal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "uji obat tidak boleh memakai statistik karena menyangkut manusia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "gagal menolak H₀ bukan bukti H₀ benar, apalagi sampelnya kecil",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "nilai p sebesar 0,18 seharusnya dibaca sebagai khasiat 18 persen",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "peneliti seharusnya menulis bahwa obatnya terbukti sangat berkhasiat",
+        "score": 0
+      }
+    ],
+    "explanation": "Kuasa uji yang rendah membuat efek nyata sulit terdeteksi. Simpulannya adalah belum cukup bukti.",
+    "quickTip": "Belum terbukti bukan terbukti tidak.",
+    "reference": "Kisi-kisi SKB Statistika: kuasa uji",
+    "skbTags": [
+      "Uji Hipotesis",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Data waktu tunggu 9 pasien sangat menceng dan berisi pencilan. Dua klinik akan dibandingkan. Uji yang paling sesuai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mann-Whitney",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "uji t dua sampel",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "uji z proporsi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ANOVA satu arah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "korelasi Pearson",
+        "score": 0
+      }
+    ],
+    "explanation": "Uji nonparametrik Mann-Whitney memakai peringkat sehingga tidak memerlukan kenormalan. Kruskal-Wallis dipakai untuk tiga kelompok atau lebih.",
+    "quickTip": "Kecil, menceng, dua kelompok: peringkat.",
+    "reference": "Kisi-kisi SKB Statistika: statistik nonparametrik",
+    "skbTags": [
+      "Uji Hipotesis",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Nilai koefisien korelasi yang menunjukkan hubungan linear paling kuat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0,10",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "−0,40",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "−0,92",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "0,75",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,00",
+        "score": 0
+      }
+    ],
+    "explanation": "Kekuatan dilihat dari nilai mutlaknya. Tanda minus menunjukkan arahnya.",
+    "quickTip": "Abaikan tandanya untuk menilai kekuatan.",
+    "reference": "Kisi-kisi SKB Statistika: korelasi",
+    "skbTags": [
+      "Korelasi dan Regresi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Model Ŷ = 10 + 2,5X. Untuk X = 8, nilai pengamatannya 34. Residualnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "−4",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "6",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "24",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "4",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "30",
+        "score": 0
+      }
+    ],
+    "explanation": "Ŷ = 10 + 20 = 30. Residual = 34 − 30 = 4.",
+    "quickTip": "Pengamatan dikurangi dugaan.",
+    "reference": "Kisi-kisi SKB Statistika: regresi",
+    "skbTags": [
+      "Korelasi dan Regresi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Dua variabel bebas berkorelasi sangat tinggi sehingga galat baku koefisiennya membesar. Masalah ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "autokorelasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "multikolinearitas",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "nonstasioneritas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "overdispersi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "endogenitas",
+        "score": 0
+      }
+    ],
+    "explanation": "Multikolinearitas dapat diperiksa dengan VIF. Autokorelasi menyangkut galat antarwaktu.",
+    "quickTip": "Antarvariabel bebas: multikolinearitas.",
+    "reference": "Kisi-kisi SKB Statistika: asumsi regresi",
+    "skbTags": [
+      "Korelasi dan Regresi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Penjualan es krim dan jumlah orang tenggelam berkorelasi 0,85. Penjelasan yang paling masuk akal adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "korelasi setinggi itu selalu membuktikan sebab akibat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "es krim menyebabkan orang sulit untuk berenang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "orang tenggelam meningkatkan penjualan es krim",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "suhu udara yang panas meningkatkan keduanya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "korelasinya salah karena variabelnya tidak sejenis",
+        "score": 0
+      }
+    ],
+    "explanation": "Suhu adalah variabel perancu. Korelasi saja tidak menunjukkan sebab akibat.",
+    "quickTip": "Cari penyebab bersama.",
+    "reference": "Kisi-kisi SKB Statistika: korelasi dan kausalitas",
+    "skbTags": [
+      "Korelasi dan Regresi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Model harga rumah dibuat dari rumah seluas 36–120 m². Staf memakainya untuk menduga harga gedung 5.000 m². Masalahnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ekstrapolasi jauh di luar rentang data",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "jumlah variabel terikatnya terlalu banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "interpolasi di dalam rentang data asalnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "satuan luasnya harus diubah menjadi hektare",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "modelnya hanya boleh dipakai untuk satu rumah",
+        "score": 0
+      }
+    ],
+    "explanation": "Hubungan yang berlaku dalam rentang data belum tentu berlaku di luarnya.",
+    "quickTip": "Jangan menduga di luar jangkauan.",
+    "reference": "Kisi-kisi SKB Statistika: regresi",
+    "skbTags": [
+      "Korelasi dan Regresi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Variabel terikatnya adalah \"menerima bantuan\" (ya/tidak). Regresi linear menghasilkan peluang dugaan 1,3. Model yang lebih sesuai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "analisis faktor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "regresi logistik",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "rata-rata bergerak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "analisis varians",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "regresi Poisson",
+        "score": 0
+      }
+    ],
+    "explanation": "Regresi logistik membatasi peluang di antara 0 dan 1.",
+    "quickTip": "Ya atau tidak: logistik.",
+    "reference": "Kisi-kisi SKB Statistika: regresi logistik",
+    "skbTags": [
+      "Korelasi dan Regresi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Pola yang berulang pada bulan yang sama setiap tahun, misalnya kenaikan menjelang Lebaran atau panen, disebut komponen...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "siklus",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "musiman",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "konstan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "acak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tren",
+        "score": 0
+      }
+    ],
+    "explanation": "Tren adalah arah jangka panjang. Siklus berlangsung lebih dari setahun dengan panjang yang tidak tetap.",
+    "quickTip": "Berulang setiap tahun: musiman.",
+    "reference": "Kisi-kisi SKB Statistika: deret waktu",
+    "skbTags": [
+      "Deret Waktu dan Peramalan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Permintaan tiga bulan terakhir: 100, 110, 120. Ramalan bulan berikutnya dengan rata-rata bergerak tiga bulan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "120",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "115",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "110",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "130",
+        "score": 0
+      }
+    ],
+    "explanation": "(100 + 110 + 120) : 3 = 110. Metode ini tertinggal ketika ada tren.",
+    "quickTip": "Rata-ratakan tiga data terakhir.",
+    "reference": "Kisi-kisi SKB Statistika: peramalan",
+    "skbTags": [
+      "Deret Waktu dan Peramalan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Galat mutlak ramalan tiga periode adalah 2, 0, dan 4. Nilai MAD-nya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "2",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "4",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "6",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "3",
+        "score": 0
+      }
+    ],
+    "explanation": "(2 + 0 + 4) : 3 = 2.",
+    "quickTip": "Rata-rata galat mutlak.",
+    "reference": "Kisi-kisi SKB Statistika: ukuran galat ramalan",
+    "skbTags": [
+      "Deret Waktu dan Peramalan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Wisatawan Desember 2025 turun 12% dibanding Desember 2024, tetapi naik 30% dibanding November 2025. Kepala dinas menyatakan pariwisata pulih. Catatan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Penurunan tahunan harus diabaikan karena datanya sudah terlalu lama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kenaikan 30% membuktikan wisatawan melebihi jumlah pada tahun lalu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pariwisata pulih karena angka positifnya lebih besar dari angka negatif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kedua angka itu tidak mungkin terjadi sekaligus sehingga datanya salah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kenaikan bulanan dapat berasal dari pola musiman liburan akhir tahun",
+        "score": 5
+      }
+    ],
+    "explanation": "Perbandingan dengan bulan yang sama tahun lalu mengurangi pengaruh musiman.",
+    "quickTip": "Data musiman: bandingkan bulan yang sama.",
+    "reference": "Kisi-kisi SKB Statistika: analisis musiman",
+    "skbTags": [
+      "Deret Waktu dan Peramalan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Sensus yang diselenggarakan BPS pada tahun 2003, 2013, dan 2023 adalah sensus...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penduduk",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ekonomi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pertanian",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pendidikan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kesehatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Sensus Pertanian diadakan pada 2003, 2013, dan 2023. Sensus Penduduk diadakan pada 2000, 2010, dan 2020, sedangkan Sensus Ekonomi pada 2006, 2016, dan 2026.",
+    "quickTip": "Berakhiran 3: pertanian.",
+    "reference": "Publikasi sensus BPS",
+    "skbTags": [
+      "Statistik Kependudukan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Penduduk usia 0–14 tahun 30 juta, usia 65 tahun ke atas 20 juta, dan usia 15–64 tahun 100 juta. Rasio ketergantungannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "20",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "75",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "33",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "50",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "30",
+        "score": 0
+      }
+    ],
+    "explanation": "(30 + 20) : 100 × 100 = 50. Artinya, 100 penduduk usia produktif menanggung 50 penduduk usia nonproduktif.",
+    "quickTip": "Nonproduktif dibagi produktif.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Kependudukan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Rata-rata banyaknya anak yang dilahirkan seorang perempuan selama masa reproduksinya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "angka migrasi neto",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "angka kelahiran total",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "rasio jenis kelamin",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "angka harapan hidup",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "angka kelahiran kasar",
+        "score": 0
+      }
+    ],
+    "explanation": "Angka kelahiran total (TFR) sekitar 2,1 menunjukkan tingkat penggantian penduduk.",
+    "quickTip": "Per perempuan seumur reproduksi: TFR.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Kependudukan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Sebuah kota memiliki kelahiran 5.000, kematian 2.000, migrasi masuk 4.000, dan migrasi keluar 9.000. Penduduk kota itu...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berkurang 2.000 orang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "bertambah 8.000 orang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bertambah 2.000 orang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "berkurang 5.000 orang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "bertambah 3.000 orang",
+        "score": 0
+      }
+    ],
+    "explanation": "Alami: 5.000 − 2.000 = +3.000. Migrasi: 4.000 − 9.000 = −5.000. Jumlahnya −2.000.",
+    "quickTip": "Lahir − mati + masuk − keluar.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Kependudukan",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Nilai seluruh barang dan jasa akhir yang dihasilkan di suatu wilayah dalam waktu tertentu disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nilai tukar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "indeks harga",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pendapatan daerah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "neraca berjalan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PDB atau PDRB",
+        "score": 5
+      }
+    ],
+    "explanation": "PDB untuk nasional dan PDRB untuk daerah.",
+    "quickTip": "Barang dan jasa akhir di satu wilayah.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Ekonomi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Indeks harga yang diterima petani 126 dan indeks harga yang dibayar petani 120. Nilai Tukar Petani adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "106",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "105",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "146",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "120",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "95",
+        "score": 0
+      }
+    ],
+    "explanation": "126 : 120 × 100 = 105. Di atas 100 berarti daya tukarnya lebih baik daripada tahun dasar.",
+    "quickTip": "Diterima dibagi dibayar.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Ekonomi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "PDB menurut pengeluaran terdiri atas konsumsi, investasi, belanja pemerintah, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ekspor ditambah impor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "impor dikurangi ekspor",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pajak dikurangi subsidi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ekspor dikurangi impor",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "upah ditambah laba",
+        "score": 0
+      }
+    ],
+    "explanation": "Y = C + I + G + (X − M). Impor dikurangkan karena tidak diproduksi di dalam negeri.",
+    "quickTip": "X dikurangi M.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Ekonomi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Inflasi bulan ini 0,2%, padahal harga cabai naik 60%. Warga menuduh datanya palsu. Penjelasan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Harga cabai tidak pernah dihitung dalam inflasi karena sering berubah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kenaikan 60% dibagi tiga ratus barang sehingga hasilnya selalu 0,2%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bobot cabai dalam keranjang konsumsi kecil dan harga lain dapat turun",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Inflasi hanya menghitung harga barang yang turun selama satu bulan itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Warga salah melihat harga karena cabai dijual dengan satuan berbeda",
+        "score": 0
+      }
+    ],
+    "explanation": "Inflasi adalah perubahan harga tertimbang dari banyak barang dan jasa. Pengalaman satu barang dapat jauh berbeda.",
+    "quickTip": "Kalikan perubahan dengan bobotnya.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Ekonomi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Produksi padi naik dari 400 ribu menjadi 440 ribu ton, sedangkan luas panennya naik 10%. Simpulan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "produktivitasnya tetap, kenaikannya berasal dari luas panen",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "produktivitasnya tidak berkaitan dengan produksi dan luas panen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "produktivitasnya turun karena luas panen yang dipakai bertambah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "produktivitasnya naik sepuluh persen karena produksinya naik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "produktivitasnya naik dua puluh persen setelah keduanya dijumlah",
+        "score": 0
+      }
+    ],
+    "explanation": "Produksi naik 10%, luas panen naik 10%, sehingga hasil per hektare tetap.",
+    "quickTip": "Hasil per hektare = produksi dibagi luas.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Ekonomi",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Persentase penduduk yang pengeluarannya di bawah garis kemiskinan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "P1",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "IPG",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "P2",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "P0",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Gini",
+        "score": 0
+      }
+    ],
+    "explanation": "P0 adalah persentase penduduk miskin, P1 kedalaman kemiskinan, dan P2 keparahan kemiskinan.",
+    "quickTip": "Berapa persen yang miskin: P0.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Sosial",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Persentase penduduk miskin tetap, tetapi indeks kedalaman kemiskinan (P1) naik. Artinya, rata-rata pengeluaran penduduk miskin...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tidak lagi dapat diukur dengan survei",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "makin jauh di bawah garis kemiskinan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "sama dengan penduduk kaya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "makin dekat dengan garis kemiskinannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sudah melewati garis kemiskinan",
+        "score": 0
+      }
+    ],
+    "explanation": "P1 mengukur rata-rata jarak pengeluaran penduduk miskin terhadap garis kemiskinan.",
+    "quickTip": "Kedalaman: seberapa jauh jaraknya.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Sosial",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Sebanyak 8.000 anak usia 7–12 tahun bersekolah dari 10.000 anak seusianya. Ukuran 80% ini adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "harapan lama sekolah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "angka putus sekolah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "angka melek huruf",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "rata-rata lama sekolah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "angka partisipasi sekolah",
+        "score": 5
+      }
+    ],
+    "explanation": "APS menghitung penduduk usia sekolah yang masih bersekolah pada jenjang apa pun.",
+    "quickTip": "Usia tertentu yang bersekolah: APS.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Sosial",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Seseorang bekerja 10 jam dalam seminggu terakhir untuk upah. Ia ingin menambah jam kerja. Menurut konsep BPS, ia termasuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bekerja penuh, karena sudah menerima upahnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengangguran, karena bekerja kurang dari 35 jam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bekerja, dengan status setengah pengangguran",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pengangguran, karena masih mencari jam tambahan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "bukan angkatan kerja, karena jam kerjanya sedikit",
+        "score": 0
+      }
+    ],
+    "explanation": "Bekerja paling sedikit satu jam dalam seminggu terakhir termasuk bekerja. Di bawah 35 jam dan masih mencari atau bersedia menerima pekerjaan disebut setengah pengangguran.",
+    "quickTip": "Satu jam sudah bekerja.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Statistik Sosial",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Pertanyaan kuesioner yang paling netral adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Apakah Anda setuju layanan buruk ini diganti?",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bukankah layanan ini lebih baik dari dahulu?",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bagaimana penilaian Anda terhadap layanan ini?",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Seberapa puas Anda dengan layanan hebat ini?",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengapa Anda menyukai layanan unggulan kami?",
+        "score": 0
+      }
+    ],
+    "explanation": "Pertanyaan lain mengarahkan jawaban lewat kata hebat, buruk, unggulan, atau bukankah.",
+    "quickTip": "Hindari kata yang menilai.",
+    "reference": "Kisi-kisi SKB Statistika: rancangan kuesioner",
+    "skbTags": [
+      "Survei dan Kuesioner",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Pertanyaan \"Apakah petugas ramah dan cepat?\" bermasalah karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hanya dapat dijawab oleh petugasnya sendiri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "terlalu pendek untuk dipahami responden",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memakai kata tanya yang tidak baku",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menanyakan dua hal dalam satu pertanyaan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "tidak menyebut nama petugas yang dinilai",
+        "score": 0
+      }
+    ],
+    "explanation": "Petugas dapat ramah, tetapi lambat. Pertanyaannya harus dipisahkan.",
+    "quickTip": "Satu pertanyaan, satu hal.",
+    "reference": "Kisi-kisi SKB Statistika: rancangan kuesioner",
+    "skbTags": [
+      "Survei dan Kuesioner",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Dari 1.000 rumah tangga sampel, 420 menolak dan sebagian besar berpendapatan tinggi. Petugas mengganti mereka dengan tetangga yang bersedia. Dampak yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "rata-rata pendapatannya terduga lebih rendah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "hasilnya bebas bias karena jumlahnya tetap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "galat samplingnya menjadi sama dengan nol",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ukuran populasinya berkurang 420 rumah tangga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "rata-rata pendapatannya terduga lebih tinggi",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelompok berpendapatan tinggi kurang terwakili. Mengganti dengan yang bersedia tidak menghilangkan bias nonrespons.",
+    "quickTip": "Siapa yang menolak menentukan arah biasnya.",
+    "reference": "Kisi-kisi SKB Statistika: nonrespons",
+    "skbTags": [
+      "Survei dan Kuesioner",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Petugas lapangan mengirim 30 kuesioner dalam satu hari. Lama wawancara rata-rata 40 menit. Tindakan pengawas yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengurangi jumlah pertanyaan supaya waktunya menjadi masuk akal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberi penghargaan karena target hariannya jauh terlampaui",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengirim data itu ke pusat sebelum ada yang mempertanyakannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memeriksa waktu dan menghubungi ulang sebagian responden",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menghapus semua data petugas lain supaya hasilnya seimbang",
+        "score": 0
+      }
+    ],
+    "explanation": "30 × 40 menit = 20 jam, belum termasuk perjalanan. Ini tanda data direkayasa sehingga perlu verifikasi.",
+    "quickTip": "Uji kewajaran waktunya.",
+    "reference": "Kisi-kisi SKB Statistika: pengawasan lapangan",
+    "skbTags": [
+      "Survei dan Kuesioner",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Data usia memuat nilai 230 tahun. Pemeriksaan yang paling langsung menangkap kesalahan ini adalah pemeriksaan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ukuran berkas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ejaan nama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rentang nilai",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "urutan abjad",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "keunikan kode",
+        "score": 0
+      }
+    ],
+    "explanation": "Validasi rentang menetapkan batas masuk akal, misalnya 0–120 tahun.",
+    "quickTip": "Nilai mustahil: periksa rentangnya.",
+    "reference": "Kisi-kisi SKB Statistika: validasi data",
+    "skbTags": [
+      "Pengolahan dan Mutu Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Data pendapatan kosong pada 25% responden, terutama kelompok kaya. Staf menghapus semua baris kosong. Akibat dan saran yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hasilnya lebih baik bila data kelompok miskin juga ikut dihapus",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Hasilnya bias, jadi isi semua nilai kosong dengan angka nol rupiah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Hasilnya bias, jadi periksa pola kosong dan pakai imputasi yang sesuai",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Hasilnya tidak berubah karena data kosong selalu tersebar secara acak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Hasilnya lebih akurat karena hanya data lengkap yang dihitung kemudian",
+        "score": 0
+      }
+    ],
+    "explanation": "Data yang hilang berkaitan dengan nilainya (tidak acak). Penghapusan menurunkan rata-rata, dan penggantinya harus memakai informasi lain.",
+    "quickTip": "Tanya mengapa datanya kosong.",
+    "reference": "Kisi-kisi SKB Statistika: data hilang",
+    "skbTags": [
+      "Pengolahan dan Mutu Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Dua dinas melaporkan jumlah UMKM 12.000 dan 19.000. Dinas pertama hanya menghitung yang berizin. Langkah terbaik sebelum menerbitkan data kabupaten adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menjumlahkan keduanya sehingga menjadi 31.000 UMKM",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memilih angka terbesar supaya bantuannya lebih banyak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengambil rata-ratanya sehingga menjadi 15.500 UMKM",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menerbitkan keduanya tanpa menjelaskan perbedaannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyepakati definisi, lalu memadankan kedua datanya",
+        "score": 5
+      }
+    ],
+    "explanation": "Perbedaannya berasal dari konsep. Penyatuan definisi dan pemadanan NIK atau NIB mencegah hitung ganda.",
+    "quickTip": "Samakan definisi sebelum angkanya.",
+    "reference": "Kisi-kisi SKB Statistika: integrasi data",
+    "skbTags": [
+      "Pengolahan dan Mutu Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Grafik yang paling tepat untuk menunjukkan perkembangan inflasi bulanan selama tiga tahun adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "diagram pencar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "peta tematik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "diagram Venn",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "grafik garis",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "diagram lingkaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Grafik garis menonjolkan perubahan menurut waktu.",
+    "quickTip": "Waktu: garis.",
+    "reference": "Kisi-kisi SKB Statistika: visualisasi data",
+    "skbTags": [
+      "Visualisasi Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Untuk melihat hubungan antara lama sekolah dan pendapatan 500 orang, grafik yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "piktogram",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "grafik batang bertumpuk",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "diagram pohon",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "diagram pencar",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "diagram lingkaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Diagram pencar menampilkan pasangan nilai dua variabel numerik.",
+    "quickTip": "Dua variabel numerik: pencar.",
+    "reference": "Kisi-kisi SKB Statistika: visualisasi data",
+    "skbTags": [
+      "Visualisasi Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Grafik batang memulai sumbu tegaknya dari 95. Nilai 96 dan 98 tampak berbeda tiga kali lipat. Perbaikannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memulai sumbunya dari nol supaya panjang batangnya sebanding",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menambah batang kosong di antara kedua nilai yang dibandingkan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memakai tiga dimensi supaya perbedaannya terlihat lebih jelas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengganti warna batang yang lebih tinggi menjadi merah menyala",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghapus angka pada sumbu supaya pembacanya tidak kebingungan",
+        "score": 0
+      }
+    ],
+    "explanation": "Batang dibaca dari panjangnya. Sumbu yang dipotong melebih-lebihkan perbedaan 2%.",
+    "quickTip": "Batang dimulai dari nol.",
+    "reference": "Kisi-kisi SKB Statistika: visualisasi data",
+    "skbTags": [
+      "Visualisasi Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Diagram lingkaran memuat 14 irisan dengan warna yang mirip. Pimpinan ingin tahu tiga kategori terbesar. Penyajian yang lebih baik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tabel tanpa urutan yang memuat seluruh angka mentahnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "grafik garis yang menghubungkan keempat belas kategori",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "diagram batang mendatar yang diurutkan dari terbesar",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "empat belas diagram lingkaran untuk setiap kategorinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "diagram lingkaran yang sama dengan ukuran dua kali lipat",
+        "score": 0
+      }
+    ],
+    "explanation": "Mata lebih mudah membandingkan panjang yang sejajar daripada sudut. Urutan langsung menunjukkan yang terbesar.",
+    "quickTip": "Bandingkan panjang, bukan sudut.",
+    "reference": "Kisi-kisi SKB Statistika: visualisasi data",
+    "skbTags": [
+      "Visualisasi Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Teknik mengelompokkan pelanggan berdasarkan kemiripannya tanpa label sebelumnya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "klasifikasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "imputasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "peramalan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "regresi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengklasteran",
+        "score": 5
+      }
+    ],
+    "explanation": "Klasifikasi memerlukan label. Pengklasteran, misalnya K-means, mencari kelompok dari datanya.",
+    "quickTip": "Tanpa label: klaster.",
+    "reference": "Kisi-kisi SKB Statistika: sains data",
+    "skbTags": [
+      "Analisis Multivariat dan Sains Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Analisis komponen utama (PCA) terutama dipakai untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meringkas banyak variabel menjadi beberapa komponen",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menentukan sebab akibat antara dua variabel",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengisi data yang hilang dengan nilai tengahnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghitung jumlah sampel minimum untuk survei",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menguji perbedaan rata-rata dua kelompok yang bebas",
+        "score": 0
+      }
+    ],
+    "explanation": "PCA membentuk komponen yang tidak berkorelasi dan mempertahankan keragaman sebanyak mungkin.",
+    "quickTip": "Banyak variabel diringkas: PCA.",
+    "reference": "Kisi-kisi SKB Statistika: analisis multivariat",
+    "skbTags": [
+      "Analisis Multivariat dan Sains Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Model memiliki galat 2% pada data latih dan 31% pada data uji. Penyebab dan penanganan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "model sudah baik, jadi laporkan galat yang dua persen",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sampel terlalu besar, jadi kurangi data latihnya segera",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "data uji salah, jadi pakai data latih untuk menilainya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "overfitting, jadi sederhanakan model atau tambah data",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "underfitting, jadi buat modelnya jauh lebih rumit lagi",
+        "score": 0
+      }
+    ],
+    "explanation": "Model menghafal data latih. Regularisasi dan validasi silang membantu generalisasi.",
+    "quickTip": "Hebat di latihan, gagal di ujian.",
+    "reference": "Kisi-kisi SKB Statistika: pembelajaran mesin",
+    "skbTags": [
+      "Analisis Multivariat dan Sains Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "K-means dijalankan pada pendapatan (rupiah) dan usia (tahun). Klasternya hanya mengikuti pendapatan. Penyebabnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jumlah klasternya selalu harus sama dengan jumlah variabel",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "K-means hanya dapat membaca satu variabel setiap dijalankan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pendapatan seharusnya diubah menjadi kategori huruf dahulu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "usia tidak pernah boleh dipakai dalam pengklasteran data",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "skala pendapatan jauh lebih besar dan belum dibakukan",
+        "score": 5
+      }
+    ],
+    "explanation": "Jarak didominasi variabel berskala besar. Pembakuan membuat setiap variabel memiliki pengaruh yang sebanding.",
+    "quickTip": "Samakan skalanya dahulu.",
+    "reference": "Kisi-kisi SKB Statistika: pengklasteran",
+    "skbTags": [
+      "Analisis Multivariat dan Sains Data",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "EASY",
+    "stem": "Data yang berasal dari catatan pelayanan instansi, misalnya akta kelahiran, disebut data...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "administratif",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "simulasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "eksperimen",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "geospasial",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sampel",
+        "score": 0
+      }
+    ],
+    "explanation": "Data administratif dicatat ketika layanan diberikan, bukan dikumpulkan lewat survei. Data ini dapat melengkapi sensus dan survei.",
+    "quickTip": "Catatan layanan: administratif.",
+    "reference": "Konsep dan definisi BPS",
+    "skbTags": [
+      "Etika dan Kelembagaan Statistik",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Keterangan perseorangan yang diperoleh BPS dari responden menurut UU Statistik harus...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ditempel di kantor desa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "diserahkan kepada atasan responden",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dijamin kerahasiaannya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "diumumkan kepada tetangga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dijual kepada perusahaan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kerahasiaan responden wajib dijaga. Data disebarluaskan dalam bentuk agregat.",
+    "quickTip": "Individu dirahasiakan, agregat disebarkan.",
+    "reference": "UU 16/1997, Pasal 21",
+    "skbTags": [
+      "Etika dan Kelembagaan Statistik",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Tabel desa menunjukkan hanya satu usaha hotel dengan omzet Rp4 miliar. Sebelum menerbitkannya, statistisi harus...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membulatkan omzetnya menjadi Rp4,1 miliar dan tetap menerbitkannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menyamarkan atau menggabungkan selnya agar usahanya tidak dikenali",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menerbitkannya karena data tabel tidak pernah memuat rahasia responden",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "meminta hotel itu membuka cabang supaya jumlah usahanya menjadi dua",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menambahkan nama pemilik hotel supaya tabelnya semakin informatif",
+        "score": 0
+      }
+    ],
+    "explanation": "Sel dengan sedikit unit membuka identitas responden. Pengendaliannya berupa penggabungan wilayah atau penyembunyian sel.",
+    "quickTip": "Satu unit dalam sel berarti dapat dikenali.",
+    "reference": "Kisi-kisi SKB Statistika: pengendalian penyingkapan",
+    "skbTags": [
+      "Etika dan Kelembagaan Statistik",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-sta-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "HOTS",
+    "stem": "Kepala daerah meminta angka kemiskinan diturunkan 0,5 poin sebelum rilis karena akan ada pemilihan. Sikap statistisi yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menurunkan sedikit karena masih berada di dalam galat surveinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menolak dan merilis sesuai jadwal dengan metode yang terbuka",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menunda rilis sampai pemilihan selesai tanpa memberi penjelasan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Merilis dua angka dan membiarkan masyarakat memilih salah satunya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengganti garis kemiskinannya diam-diam supaya angkanya menurun",
+        "score": 0
+      }
+    ],
+    "explanation": "Independensi, jadwal rilis tetap, dan metode terbuka adalah dasar kepercayaan pada statistik resmi.",
+    "quickTip": "Angka mengikuti data, bukan jadwal politik.",
+    "reference": "Prinsip Dasar Statistik Resmi PBB",
+    "skbTags": [
+      "Etika dan Kelembagaan Statistik",
+      "Statistisi",
+      "Analis Data"
+    ],
+    "status": "PUBLISHED"
+  }
+]

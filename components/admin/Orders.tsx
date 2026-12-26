@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, Copy, Download, TriangleAlert } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
-import { num, tanggal, tanggalJam } from "@/lib/format";
+import { num, tanggal, tanggalJam, rupiahRingkas } from "@/lib/format";
 import { PAGE_SIZE } from "@/lib/admin/page";
 import { useAdminPage } from "./useAdminPage";
 import type { adminOrderPage, OrderTotals, ProductSales } from "@/lib/tryout/orders";
@@ -33,7 +33,7 @@ export function Orders({ notify }: { notify: Notify }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const params = new URLSearchParams({ status, search, from, to, page: String(pageNo) });
-  const { data, message, reload } = useAdminPage<Awaited<ReturnType<typeof adminOrderPage>> & { totals: OrderTotals; sales: ProductSales[] }>("/api/admin/orders?" + params);
+  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof adminOrderPage>> & { totals: OrderTotals; sales: ProductSales[]; avatars: Record<string, string> }>("/api/admin/orders?" + params);
   if (!data) return message;
   const { orders: rows, review, total, page, pages, totals, sales } = data;
   const all = Object.values(totals.count).reduce((a, n) => a + n, 0);
@@ -93,7 +93,7 @@ export function Orders({ notify }: { notify: Notify }) {
     <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Pesanan"
-        title={`Rp${num(totals.revenueIdr)} dari ${num(totals.count.PAID)} pesanan lunas`}
+        title={`${rupiahRingkas(totals.revenueIdr)} pendapatan`}
         detail={review ? `${num(review)} pembayaran perlu ditinjau.` : totals.count.PENDING ? `${num(totals.count.PENDING)} pesanan masih menunggu pembayaran.` : "Tidak ada pembayaran yang tertahan."}
         art="korpri-ngobrol"
         actions={
@@ -105,8 +105,8 @@ export function Orders({ notify }: { notify: Notify }) {
         stats={[
           { label: "Lunas", value: num(totals.count.PAID), note: `${paidPct}% dari semua pesanan`, active: status === "PAID", onClick: () => pick("PAID") },
           { label: "Menunggu bayar", value: num(totals.count.PENDING), note: "klik untuk melihat", active: status === "PENDING", onClick: () => pick("PENDING") },
-          { label: "Perlu ditinjau", value: num(review), note: "nominal atau akun janggal", warn: review > 0, active: status === "REVIEW", onClick: () => pick("REVIEW") },
-          { label: "Tidak jadi", value: num(closed), note: `${num(totals.count.EXPIRED)} kedaluwarsa · ${num(totals.count.CANCELLED)} batal`, active: status === "CANCELLED", onClick: () => pick("CANCELLED") },
+          { label: "Perlu ditinjau", value: num(review), note: "pembayaran janggal", warn: review > 0, active: status === "REVIEW", onClick: () => pick("REVIEW") },
+          { label: "Tidak jadi", value: num(closed), note: `${num(totals.count.EXPIRED)} lewat · ${num(totals.count.CANCELLED)} batal`, active: status === "CANCELLED", onClick: () => pick("CANCELLED") },
         ]}
       />
 
@@ -163,7 +163,7 @@ export function Orders({ notify }: { notify: Notify }) {
           </div>
         </div>
 
-        {message ?? (rows.length === 0 ? (
+        <div className="admin-rows" data-stale={refreshing}>{rows.length === 0 ? (
           <Empty title={!all ? "Belum ada pesanan" : "Tidak ada pesanan yang cocok"} />
         ) : (
           <ul className="divide-y divide-black/[0.05]">
@@ -172,7 +172,7 @@ export function Orders({ notify }: { notify: Notify }) {
                 <button type="button" aria-label={`Detail ${o.orderCode}`} onClick={() => setOpened(o.id)}
                   className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 text-left hover:bg-slate-50 sm:px-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1.2fr)_minmax(0,1fr)_7rem_7.5rem_1rem]">
                   <span className="flex min-w-0 items-center gap-3">
-                    <UserAvatar name={o.userName} size="sm" />
+                    <UserAvatar name={o.userName} avatarUrl={data.avatars[o.userEmail.toLowerCase()]} size="sm" />
                     <span className="min-w-0">
                       <span className="block truncate text-[13px] font-semibold text-slate-900">{o.userName}</span>
                       <span className="block truncate text-[11.5px] text-slate-500">{o.userEmail}</span>
@@ -196,12 +196,13 @@ export function Orders({ notify }: { notify: Notify }) {
               </li>
             ))}
           </ul>
-        ))}
+        )}</div>
         <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="pesanan" onPage={setPageNo} />
       </Panel>
 
       {detail && !pending && (
         <OrderDetail
+          avatarUrl={data.avatars[detail.userEmail.toLowerCase()]}
           order={detail}
           busy={busy}
           notify={notify}
@@ -238,8 +239,9 @@ export function Orders({ notify }: { notify: Notify }) {
   );
 }
 
-function OrderDetail({ order: o, busy, notify, onClose, onCheck, onStatus }: {
+function OrderDetail({ order: o, avatarUrl, busy, notify, onClose, onCheck, onStatus }: {
   order: SandboxOrder;
+  avatarUrl?: string;
   busy: boolean;
   notify: Notify;
   onClose: () => void;
@@ -339,7 +341,7 @@ function OrderDetail({ order: o, busy, notify, onClose, onCheck, onStatus }: {
         )}
 
         <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(o.userEmail)}`} className="group flex items-center gap-3 rounded-2xl border border-black/[0.06] p-3.5 hover:bg-slate-50">
-          <UserAvatar name={o.userName} size="md" />
+          <UserAvatar name={o.userName} avatarUrl={avatarUrl} size="md" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[13.5px] font-semibold text-slate-900">{o.userName}</span>
             <span className="block truncate text-[12px] text-slate-500">{o.userEmail}</span>
