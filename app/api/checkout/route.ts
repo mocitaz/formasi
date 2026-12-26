@@ -5,7 +5,6 @@ import { checkRateLimitAsync, clientIp } from "@/lib/cache/store";
 import { activePaymentProvider, checkoutPaymentOptions, createBorderPayPayment, isSandboxSelfPayAllowed } from "@/lib/payment/adapter";
 import { BankUnavailableError, readBankStore } from "@/lib/tryout/bank";
 import { SITE_URL } from "@/lib/site";
-import { appendAuditLog } from "@/lib/tryout/runtime";
 import { attachOrderPaymentData, createOrder, findOrderById, updateOrderStatus } from "@/lib/tryout/orders";
 import { sendOrderPendingEmail } from "@/lib/email/brevo";
 
@@ -174,16 +173,16 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Status order tidak valid." }, { status: 400 });
   }
 
-  // Proteksi IDOR: hanya pemilik order atau ADMIN yang boleh mengubah order
+  // Hanya pemilik order. Admin mengubah pesanan lewat menu Pesanan, yang mewajibkan alasan dan mencatatnya.
   const target = await findOrderById(parsed.data.orderId);
   if (!target) return NextResponse.json({ error: "Order tidak ditemukan." }, { status: 404 });
   const isOwner = target.snapshot?.buyerId ? target.snapshot.buyerId === user.id : target.userEmail.toLowerCase() === user.email.toLowerCase();
-  if (!isOwner && user.role !== "ADMIN") {
+  if (!isOwner) {
     return NextResponse.json({ error: "Kamu tidak berhak mengubah transaksi ini." }, { status: 403 });
   }
 
   // Proteksi produksi: self-mark PAID hanya diizinkan pada mode SANDBOX di luar production
-  if (parsed.data.status === "PAID" && (!isSandboxSelfPayAllowed() || (target.snapshot && target.snapshot.provider !== "sandbox")) && user.role !== "ADMIN") {
+  if (parsed.data.status === "PAID" && (!isSandboxSelfPayAllowed() || (target.snapshot && target.snapshot.provider !== "sandbox"))) {
     return NextResponse.json(
       { error: "Konfirmasi pembayaran produksi diproses otomatis melalui webhook gateway." },
       { status: 403 },
@@ -191,6 +190,5 @@ export async function PATCH(req: Request) {
   }
 
   const order = await updateOrderStatus(parsed.data.orderId, parsed.data.status);
-  if (!isOwner) await appendAuditLog(user.email, "UPDATE_ORDER", target.orderCode, `${target.status} → ${order?.status ?? parsed.data.status}`);
   return NextResponse.json({ order });
 }

@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { staffRoute } from "@/lib/auth/admin-api";
 import { confirmAction } from "@/lib/auth/confirm";
-import { getManagedUser, userPage, setPgUserTier } from "@/lib/auth/admin-users";
+import { getManagedUser, PaidAccessError, userPage, setPgUserTier } from "@/lib/auth/admin-users";
 import { hashPassword } from "@/lib/auth/session";
 import { ensureUserStatusColumn, getDb, isDbConfigured, schema, type DbOrTx } from "@/lib/db";
 import { appendAuditLog, readRuntimeStore, writeRuntimeStore, type ManagedUser } from "@/lib/tryout/runtime";
@@ -68,6 +68,8 @@ export const POST = staffRoute("ADMIN", async ({ req, user: me }) => {
     const db = getDb();
     const dup = await db.select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.email, parsed.data.email)).limit(1);
     if (dup.length > 0) return NextResponse.json({ error: "Email sudah terdaftar." }, { status: 409 });
+    const confirmed = await confirmAction(me, body);
+    if (confirmed instanceof NextResponse) return confirmed;
 
     const [created] = await db
       .insert(schema.users)
@@ -84,7 +86,7 @@ export const POST = staffRoute("ADMIN", async ({ req, user: me }) => {
       await setPgUserTier(created.id, parsed.data.activeTier);
     }
 
-    await appendAuditLog(me.email, "CREATE_USER", created.email, `Role ${created.role} · Paket ${parsed.data.activeTier}`);
+    await appendAuditLog(me.email, "CREATE_USER", created.email, `Role ${created.role} · Paket ${parsed.data.activeTier} · alasan: ${confirmed.reason}`);
     const user: Omit<ManagedUser, "passwordHash"> = {
       id: created.id,
       name: created.name,
@@ -105,6 +107,8 @@ export const POST = staffRoute("ADMIN", async ({ req, user: me }) => {
   if (runtime.users.some((u) => u.email.toLowerCase() === parsed.data.email)) {
     return NextResponse.json({ error: "Email sudah terdaftar." }, { status: 409 });
   }
+  const confirmed = await confirmAction(me, body);
+  if (confirmed instanceof NextResponse) return confirmed;
 
   const user: ManagedUser = {
     id: `usr-${crypto.randomBytes(4).toString("hex")}`,
@@ -121,7 +125,7 @@ export const POST = staffRoute("ADMIN", async ({ req, user: me }) => {
   };
   runtime.users.unshift(user);
   await writeRuntimeStore(runtime);
-  await appendAuditLog(me.email, "CREATE_USER", user.email, `Role ${user.role} · Paket ${user.activeTier}`);
+  await appendAuditLog(me.email, "CREATE_USER", user.email, `Role ${user.role} · Paket ${user.activeTier} · alasan: ${confirmed.reason}`);
   return NextResponse.json({ user: stripPassword(user), tempPassword }, { status: 201 });
 });
 
@@ -140,6 +144,13 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
     const target = rows[0];
     if (!target) return NextResponse.json({ error: "User tidak ditemukan." }, { status: 404 });
 
+    const losesAdmin = target.role === "ADMIN" && ((parsed.data.role ?? "ADMIN") !== "ADMIN" || parsed.data.status === "SUSPENDED");
+    if (parsed.data.action === "update" && target.id === me.id && (losesAdmin || parsed.data.status === "SUSPENDED")) {
+      return NextResponse.json({ error: SELF }, { status: 400 });
+    }
+    const confirmed = await confirmAction(me, body);
+    if (confirmed instanceof NextResponse) return confirmed;
+
     if (parsed.data.action === "reset_password") {
       const tempPassword = newTempPassword();
       await db
@@ -147,13 +158,20 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
         .set({ passwordHash: await hashPassword(tempPassword), updatedAt: new Date() })
         .where(eq(schema.users.id, target.id));
       await db.delete(schema.sessions).where(eq(schema.sessions.userId, target.id));
-      await appendAuditLog(me.email, "RESET_PASSWORD", target.email, "Password direset & sesi lama dicabut");
+      await appendAuditLog(me.email, "RESET_PASSWORD", target.email, `Password direset & sesi lama dicabut · alasan: ${confirmed.reason}`);
       const updated = await getManagedUser(target.id);
       return NextResponse.json({ user: updated, tempPassword });
     }
 
-    const losesAdmin = target.role === "ADMIN" && ((parsed.data.role ?? "ADMIN") !== "ADMIN" || parsed.data.status === "SUSPENDED");
-    if (target.id === me.id && (losesAdmin || parsed.data.status === "SUSPENDED")) return NextResponse.json({ error: SELF }, { status: 400 });
+    // Lebih dulu, karena bisa ditolak. Dengan begitu peran dan status tidak berubah sebagian.
+    if (parsed.data.activeTier) {
+      try {
+        await setPgUserTier(target.id, parsed.data.activeTier);
+      } catch (error) {
+        if (error instanceof PaidAccessError) return NextResponse.json({ error: error.message }, { status: 409 });
+        throw error;
+      }
+    }
 
     const userPatch: { role?: "USER" | "EDITOR" | "ADMIN"; status?: string; updatedAt: Date } = {
       updatedAt: new Date(),
@@ -175,10 +193,6 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
     if (parsed.data.status === "SUSPENDED") {
       await db.delete(schema.sessions).where(eq(schema.sessions.userId, target.id));
     }
-    if (parsed.data.activeTier) {
-      await setPgUserTier(target.id, parsed.data.activeTier);
-    }
-
     await appendAuditLog(
       me.email,
       "UPDATE_USER",
@@ -187,9 +201,10 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
         userPatch.role ? `Peran ${target.role} → ${userPatch.role}` : "",
         userPatch.status ? `Status ${target.status} → ${userPatch.status}` : "",
         parsed.data.activeTier ? `Paket → ${parsed.data.activeTier}` : "",
+        `alasan: ${confirmed.reason}`,
       ]
         .filter(Boolean)
-        .join(", ") || "Tidak ada perubahan",
+        .join(" · "),
     );
     const updated = await getManagedUser(target.id);
     return NextResponse.json({ user: updated });
@@ -199,18 +214,20 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
   const idx = runtime.users.findIndex((u) => u.id === parsed.data.id);
   if (idx < 0) return NextResponse.json({ error: "User tidak ditemukan." }, { status: 404 });
 
+  // Admin yang sedang login selalu tersisa sebagai admin aktif, jadi cukup melindungi akunnya sendiri
+  if (parsed.data.action === "update" && parsed.data.id === me.id && (parsed.data.status === "SUSPENDED" || (parsed.data.role ?? "ADMIN") !== "ADMIN")) {
+    return NextResponse.json({ error: SELF }, { status: 400 });
+  }
+  const confirmed = await confirmAction(me, body);
+  if (confirmed instanceof NextResponse) return confirmed;
+
   if (parsed.data.action === "reset_password") {
     const tempPassword = newTempPassword();
     runtime.users[idx].passwordHash = await hashPassword(tempPassword);
     runtime.localSessions = runtime.localSessions.filter((s) => s.userId !== runtime.users[idx].id);
     await writeRuntimeStore(runtime);
-    await appendAuditLog(me.email, "RESET_PASSWORD", runtime.users[idx].email, "Password direset & sesi lama dicabut");
+    await appendAuditLog(me.email, "RESET_PASSWORD", runtime.users[idx].email, `Password direset & sesi lama dicabut · alasan: ${confirmed.reason}`);
     return NextResponse.json({ user: stripPassword(runtime.users[idx]), tempPassword });
-  }
-
-  // Admin yang sedang login selalu tersisa sebagai admin aktif, jadi cukup melindungi akunnya sendiri
-  if (parsed.data.id === me.id && (parsed.data.status === "SUSPENDED" || (parsed.data.role ?? "ADMIN") !== "ADMIN")) {
-    return NextResponse.json({ error: SELF }, { status: 400 });
   }
 
   runtime.users[idx] = {
@@ -227,7 +244,7 @@ export const PATCH = staffRoute("ADMIN", async ({ req, user: me }) => {
     me.email,
     "UPDATE_USER",
     runtime.users[idx].email,
-    `Role=${runtime.users[idx].role}, Status=${runtime.users[idx].status}, Tier=${runtime.users[idx].activeTier}`,
+    `Role=${runtime.users[idx].role}, Status=${runtime.users[idx].status}, Tier=${runtime.users[idx].activeTier} · alasan: ${confirmed.reason}`,
   );
   return NextResponse.json({ user: stripPassword(runtime.users[idx]) });
 });

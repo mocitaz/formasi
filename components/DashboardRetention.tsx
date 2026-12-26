@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarClock, Flame, Megaphone, TrendingUp } from "lucide-react";
-import type { AttemptRecord, DashboardAnnouncement } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
+import type { DashboardAnnouncement } from "@/lib/tryout/runtime";
 import { SKB_WINDOW, SKD_WINDOW } from "@/lib/jadwal";
 import { computeDailyStreak, type ComputedStreak } from "@/lib/tryout/streak";
 
@@ -22,7 +23,7 @@ export function DashboardRetention({
   storageScope = "guest",
 }: {
   announcement: DashboardAnnouncement;
-  attempts: AttemptRecord[];
+  attempts: AttemptSummary[];
   storageScope?: string;
 }) {
   const [streak, setStreak] = useState<ComputedStreak>(() => computeDailyStreak(attempts));

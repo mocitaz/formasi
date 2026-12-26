@@ -1,6 +1,6 @@
 import { isStandardSkd } from "./recommendation";
 import Link from "next/link";
-import type { AttemptRecord } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
 import type { TrendSummary, HistoryFilter, DashboardPackageItem } from "@/components/dashboard/types";
 import { useMemo } from "react";
 import { Search, History, ArrowRight, ChevronRight } from "lucide-react";
@@ -8,7 +8,7 @@ import { PACKAGE_COLOR } from "./PackageCard";
 import { fmtDateShort } from "@/components/dashboard/format";
 
 type Props = {
-  userAttempts: AttemptRecord[];
+  userAttempts: AttemptSummary[];
   bestScore: number;
   trendSummary: TrendSummary;
   histFilter: HistoryFilter;
@@ -20,7 +20,7 @@ type Props = {
 };
 
 const panel = "rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]";
-const isSkbAttempt = (a: AttemptRecord) => a.examType === "SKB" || a.packageSlug.toLowerCase().includes("skb");
+const isSkbAttempt = (a: AttemptSummary) => a.examType === "SKB" || a.packageSlug.toLowerCase().includes("skb");
 
 export function AttemptHistory({
   userAttempts, bestScore, trendSummary, histFilter, setHistFilter,
@@ -44,7 +44,7 @@ export function AttemptHistory({
   const passedCount = skdAttempts.filter((a) => a.passedPg).length;
 
   const latest = userAttempts[0];
-  const titleOf = (a: AttemptRecord) => (a.packageTitle || packageTitles[a.packageSlug] || a.packageSlug).replace(/\s*\(Gratis\)$/, "");
+  const titleOf = (a: AttemptSummary) => (a.packageTitle || packageTitles[a.packageSlug] || a.packageSlug).replace(/\s*\(Gratis\)$/, "");
   const count = skdAttempts.length;
   const stats = [
     { label: "Terbaik", value: count ? bestScore : "—", suffix: count ? "/550" : "" },
@@ -146,7 +146,7 @@ export function AttemptHistory({
                       <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 tabular-nums sm:gap-x-2 sm:text-xs">
                         <span>{fmtDateShort(a.submittedAt)}</span>
                         <span aria-hidden>·</span>
-                        <span>{skb ? `${Object.keys(a.answers).length} soal` : `TWK ${a.scoreTwk} · TIU ${a.scoreTiu} · TKP ${a.scoreTkp}`}</span>
+                        <span>{skb ? `${a.questionCount} soal` : `TWK ${a.scoreTwk} · TIU ${a.scoreTiu} · TKP ${a.scoreTkp}`}</span>
                         {isStandardSkd(a) && <span className={`font-semibold ${a.passedPg ? "text-success" : "text-maroon-700"}`}>{a.passedPg ? "Lolos PG" : "Belum PG"}</span>}
                       </span>
                     </span>

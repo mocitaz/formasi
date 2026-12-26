@@ -324,7 +324,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Hasil dari $15\\% \\text{ dari } 240 + 25\\% \\text{ dari } 160$ adalah...",
     "imageUrl": null,
     "options": [
@@ -364,7 +364,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Hasil dari $20\\% \\text{ dari } 350 + 15\\% \\text{ dari } 200$ adalah...",
     "imageUrl": null,
     "options": [
@@ -404,7 +404,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Hasil dari $12\\% \\text{ dari } 250 + 30\\% \\text{ dari } 150$ adalah...",
     "imageUrl": null,
     "options": [
@@ -444,7 +444,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Hasil dari $25\\% \\text{ dari } 320 + 40\\% \\text{ dari } 125$ adalah...",
     "imageUrl": null,
     "options": [
@@ -484,7 +484,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Hasil dari $35\\% \\text{ dari } 200 + 15\\% \\text{ dari } 300$ adalah...",
     "imageUrl": null,
     "options": [
@@ -524,7 +524,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Hasil dari $18\\% \\text{ dari } 250 + 22\\% \\text{ dari } 150$ adalah...",
     "imageUrl": null,
     "options": [
@@ -804,7 +804,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Nilai dari $\\left(\\sqrt{125} + \\sqrt{45} - \\sqrt{20}\\right)^2$ adalah...",
     "imageUrl": null,
     "options": [
@@ -844,7 +844,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Nilai dari $\\left(\\sqrt{144} + \\sqrt{225} - \\sqrt{81}\\right) \\times 4 + 12{,}5\\% \\times 80$ adalah...",
     "imageUrl": null,
     "options": [
@@ -884,7 +884,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Nilai dari $\\left(\\sqrt{196} + \\sqrt{169} - \\sqrt{25}\\right) \\times 2 + 12{,}5\\% \\times 80$ adalah...",
     "imageUrl": null,
     "options": [
@@ -924,7 +924,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Nilai dari $\\left(\\sqrt{256} + \\sqrt{121} - \\sqrt{49}\\right) \\times 5 + 12{,}5\\% \\times 80$ adalah...",
     "imageUrl": null,
     "options": [
@@ -964,7 +964,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Nilai dari $\\left(\\sqrt{324} + \\sqrt{100} - \\sqrt{64}\\right) \\times 3 + 12{,}5\\% \\times 80$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1004,7 +1004,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Nilai dari $\\left(\\sqrt{400} + \\sqrt{144} - \\sqrt{36}\\right) \\times 4 + 12{,}5\\% \\times 80$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1044,7 +1044,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Nilai dari $\\left(\\sqrt{484} + \\sqrt{169} - \\sqrt{81}\\right) \\times 2 + 12{,}5\\% \\times 80$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1084,7 +1084,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Nilai dari $\\left(\\sqrt{625} + \\sqrt{196} - \\sqrt{121}\\right) \\times 3 + 12{,}5\\% \\times 80$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1234,7 +1234,7 @@
         "score": 0
       }
     ],
-    "explanation": "Deret geometri rasio $\\\\times 2$: $48\\\\times 2=96$ dan $96\\\\times 2=192$.",
+    "explanation": "Deret geometri rasio $\\times 2$: $48\\times 2=96$ dan $96\\times 2=192$.",
     "quickTip": "Jika lonjakan makin besar dua kali lipat, cek rasio perkalian.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1244,7 +1244,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "EASY",
+    "difficulty": "MEDIUM",
     "stem": "Dua bilangan berikutnya dari deret $2, 5, 10, 17, 26, 37, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1324,7 +1324,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "EASY",
+    "difficulty": "MEDIUM",
     "stem": "Dua bilangan berikutnya dari deret $100, 96, 91, 85, 78, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1364,7 +1364,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "EASY",
+    "difficulty": "MEDIUM",
     "stem": "Dua bilangan berikutnya dari deret $5, 7, 11, 17, 25, 35, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1434,7 +1434,7 @@
         "score": 0
       }
     ],
-    "explanation": "Deret geometri rasio $\\\\times 3$: $162 \\\\times 3 = 486$.",
+    "explanation": "Deret geometri rasio $\\times 3$: $162 \\times 3 = 486$.",
     "quickTip": "Uji hasil bagi suku kedua dengan suku pertama untuk mencari rasio.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1554,7 +1554,7 @@
         "score": 5
       }
     ],
-    "explanation": "Pola $\\\\times 2 + 1$: $47\\\\times 2 + 1 = 95$, lalu $95\\\\times 2 + 1 = 191$.",
+    "explanation": "Pola $\\times 2 + 1$: $47\\times 2 + 1 = 95$, lalu $95\\times 2 + 1 = 191$.",
     "quickTip": "Uji kombinasi perkalian 2 lalu tambah/kurang konstanta.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1594,7 +1594,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola $\\\\times 2 - 1$ (atau selisih $+3, +6, +12, +24, +48, +96$): $49\\\\times 2 - 1 = 97$ dan $97\\\\times 2 - 1 = 193$.",
+    "explanation": "Pola $\\times 2 - 1$ (atau selisih $+3, +6, +12, +24, +48, +96$): $49\\times 2 - 1 = 97$ dan $97\\times 2 - 1 = 193$.",
     "quickTip": "Selisih yang berlipat dua menandakan pola 2x ± konstanta.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1674,7 +1674,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola faktorial ($\\\\times 2, \\\\times 3, \\\\times 4, \\\\times 5$), berikutnya $120 \\\\times 6 = 720$.",
+    "explanation": "Pola faktorial ($\\times 2, \\times 3, \\times 4, \\times 5$), berikutnya $120 \\times 6 = 720$.",
     "quickTip": "Hafalkan deret faktorial: $1, 2, 6, 24, 120, 720$.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1714,7 +1714,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola bergantian $\\\\times 2$, lalu $-2$: $28-2=26$, lalu $26\\\\times 2=52$.",
+    "explanation": "Pola bergantian $\\times 2$, lalu $-2$: $28-2=26$, lalu $26\\times 2=52$.",
     "quickTip": "Uji pola operasi bergantian dua langkah seperti ×2 lalu -2.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1754,7 +1754,7 @@
         "score": 5
       }
     ],
-    "explanation": "Pola bergantian $\\\\times 3$ dan $+3$: $117+3=120$, lalu $120\\\\times 3=360$.",
+    "explanation": "Pola bergantian $\\times 3$ dan $+3$: $117+3=120$, lalu $120\\times 3=360$.",
     "quickTip": "Perhatikan pasangan lonjakan besar dan kecil yang berulang.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1794,7 +1794,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola bergantian $\\\\div 2$ dan $+4$: $11 + 4 = 15$.",
+    "explanation": "Pola bergantian $\\div 2$ dan $+4$: $11 + 4 = 15$.",
     "quickTip": "Jika angka tiba-tiba separuhnya lalu naik sedikit, uji pola ÷2 dan +k.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1884,7 +1884,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Dua bilangan berikutnya dari deret $2, 3, 5, 7, 11, 13, 17, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1924,7 +1924,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Dua bilangan berikutnya dari deret $1, 3, 7, 15, 31, 63, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -1954,7 +1954,7 @@
         "score": 5
       }
     ],
-    "explanation": "Pola $2^n - 1$ (atau $\\\\times 2 + 1$): $63\\\\times 2+1=127$ dan $127\\\\times 2+1=255$.",
+    "explanation": "Pola $2^n - 1$ (atau $\\times 2 + 1$): $63\\times 2+1=127$ dan $127\\times 2+1=255$.",
     "quickTip": "Angka tepat satu kurang dari pangkat 2 ($2,4,8,16,32,64,128,256$).",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -1964,7 +1964,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Dua bilangan berikutnya dari deret $0, 7, 26, 63, 124, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -2004,7 +2004,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Dua bilangan berikutnya dari deret $2, 6, 12, 20, 30, 42, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -2034,7 +2034,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola $n(n+1)$: $1\\\\times 2, 2\\\\times 3, \\\\dots, 6\\\\times 7$, berikutnya $7\\\\times 8=56$ dan $8\\\\times 9=72$.",
+    "explanation": "Pola $n(n+1)$: $1\\times 2, 2\\times 3, \\dots, 6\\times 7$, berikutnya $7\\times 8=56$ dan $8\\times 9=72$.",
     "quickTip": "Deret pronic $n(n+1)$ juga memiliki selisih $+4, +6, +8, +10, +12, +14, +16$.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -2044,7 +2044,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Dua bilangan berikutnya dari deret $3, 5, 9, 15, 23, 33, 45, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -2124,7 +2124,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Bilangan berikutnya dari deret $4, 12, 6, 18, 9, 27, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -2154,7 +2154,7 @@
         "score": 5
       }
     ],
-    "explanation": "Pola bergantian $\\\\times 3$ dan $\\\\div 2$: $27 \\\\div 2 = 13{,}5$.",
+    "explanation": "Pola bergantian $\\times 3$ dan $\\div 2$: $27 \\div 2 = 13{,}5$.",
     "quickTip": "Jangan ragu jika hasil deret berupa bilangan desimal separuh.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -2194,7 +2194,7 @@
         "score": 0
       }
     ],
-    "explanation": "Deret 2 larik geometri: ganjil ($5, 15, 45, \\\\mathbf{135}$ pola $\\\\times 3$) dan genap ($6, 12, 24, \\\\mathbf{48}$ pola $\\\\times 2$).",
+    "explanation": "Deret 2 larik geometri: ganjil ($5, 15, 45, \\mathbf{135}$ pola $\\times 3$) dan genap ($6, 12, 24, \\mathbf{48}$ pola $\\times 2$).",
     "quickTip": "Larik selang-seling juga bisa berupa perkalian geometri berbeda.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -2204,7 +2204,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Bilangan berikutnya dari deret $2, 5, 14, 41, 122, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
@@ -2234,7 +2234,7 @@
         "score": 0
       }
     ],
-    "explanation": "Pola $\\\\times 3 - 1$: $2\\\\times 3-1=5$, $5\\\\times 3-1=14$, $14\\\\times 3-1=41$, $41\\\\times 3-1=122$, berikutnya $122\\\\times 3-1=365$.",
+    "explanation": "Pola $\\times 3 - 1$: $2\\times 3-1=5$, $5\\times 3-1=14$, $14\\times 3-1=41$, $41\\times 3-1=122$, berikutnya $122\\times 3-1=365$.",
     "quickTip": "Uji pola 3x ± konstanta bila lonjakan mendekati tiga kali lipat.",
     "reference": "Kisi-kisi TIU Numerik CAT BKN",
     "status": "PUBLISHED"
@@ -2724,7 +2724,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Persegi $A$ memiliki keliling $36\\text{ cm}$. Diketahui $P$ adalah luas persegi $A$ (dalam $\\text{cm}^2$) dan $Q = 80$. Hubungan $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -2804,7 +2804,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Diketahui $P = \\frac{1}{15} + \\frac{1}{30}$ dan $Q = \\frac{1}{10}$. Hubungan antara $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -2844,7 +2844,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "MEDIUM",
+    "difficulty": "EASY",
     "stem": "Sebuah mobil menempuh $150\\text{ km}$ dalam $2{,}5\\text{ jam}$. $P$ adalah kecepatan rata-rata mobil (dalam km/jam) dan $Q = 65$. Hubungan $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -3004,8 +3004,8 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "MEDIUM",
-    "stem": "Perbandingan uang Ani dan Budi adalah $3 : 5$. Jika jumlah uang mereka Rp400.000, $P$ adalah selisih uang mereka dan $Q = \\text{Rp}120.000$. Hubungan $P$ dan $Q$ adalah...",
+    "difficulty": "HOTS",
+    "stem": "Seutas kawat sepanjang $44$ cm dapat dibentuk menjadi persegi atau lingkaran.\n$P$ = luas persegi yang terbentuk\n$Q$ = luas lingkaran yang terbentuk $\\left(\\pi = \\frac{22}{7}\\right)$\n\nHubungan yang benar adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -3015,8 +3015,8 @@
       },
       {
         "key": "B",
-        "text": "$P < Q$",
-        "score": 5
+        "text": "$P = Q$",
+        "score": 0
       },
       {
         "key": "C",
@@ -3025,18 +3025,18 @@
       },
       {
         "key": "D",
-        "text": "$P = Q$",
-        "score": 0
+        "text": "$P < Q$",
+        "score": 5
       },
       {
         "key": "E",
-        "text": "Hubungan antara $P$ dan $Q$ tidak dapat ditentukan",
+        "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan",
         "score": 0
       }
     ],
-    "explanation": "Selisih $= \\frac{5-3}{5+3} \\times 400.000 = \\frac{2}{8} \\times 400.000 = 100.000 < 120.000$. Maka $P < Q$.",
-    "quickTip": "Selisih = (selisih rasio / jumlah rasio) × total.",
-    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "explanation": "Sisi persegi $44 : 4 = 11$ cm, sehingga luasnya $121$ cm². Jari-jari lingkaran $44 : \\left(2 \\times \\frac{22}{7}\\right) = 7$ cm, sehingga luasnya $154$ cm². Jadi $P < Q$.",
+    "quickTip": "Dengan keliling yang sama, lingkaran selalu paling luas.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -3084,7 +3084,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Diketahui $P = 999^2 - 998^2$ dan $Q = 2.000$. Hubungan antara $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -3124,7 +3124,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Suatu pekerjaan selesai dalam $12\\text{ hari}$ oleh $8\\text{ pekerja}$. $P$ adalah jumlah pekerja tambahan agar selesai dalam $8\\text{ hari}$, dan $Q = 4$. Hubungan $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -3164,7 +3164,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Diketahui $2^x = 16$ dan $3^y = 27$. Jika $P = x^y$ dan $Q = y^x$, hubungan antara $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -3204,7 +3204,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "HOTS",
+    "difficulty": "EASY",
     "stem": "Dalam sebuah kotak terdapat $4$ bola merah dan $6$ bola biru. Diambil 1 bola secara acak. $P$ adalah peluang terambil bola merah dan $Q = \\frac{2}{5}$. Hubungan $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -3244,7 +3244,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Jika $x > 2$, diketahui $P = \\frac{x^2 - 4}{x - 2}$ dan $Q = x + 2$. Hubungan antara $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -3284,7 +3284,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Sebuah tabung memiliki jari-jari $r$ dan tinggi $t$. Jika jari-jari diperbesar menjadi $2r$ dan tinggi tetap, $P$ adalah rasio volume baru terhadap volume awal dan $Q = 2$. Hubungan paling tepat adalah...",
     "imageUrl": null,
     "options": [
@@ -3324,7 +3324,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Diketahui $P = \\sqrt{50} + \\sqrt{32}$ dan $Q = \\sqrt{162}$. Hubungan antara $P$ dan $Q$ adalah...",
     "imageUrl": null,
     "options": [
@@ -4124,39 +4124,39 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Soal Cerita",
-    "difficulty": "MEDIUM",
-    "stem": "Pada peta berskala $1 : 250.000$, jarak antara dua kantor pelayanan adalah $6\\text{ cm}$. Jarak sebenarnya kedua kantor tersebut adalah...",
+    "difficulty": "HOTS",
+    "stem": "Pedagang mencampur beras A seharga Rp12.000/kg dengan beras B seharga Rp15.000/kg hingga menjadi 30 kg. Campuran itu dijual Rp15.180/kg dan memberi untung 15%. Berat beras A dalam campuran adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "$18$ km",
+        "text": "10 kg",
         "score": 0
       },
       {
         "key": "B",
-        "text": "$12$ km",
-        "score": 0
+        "text": "18 kg",
+        "score": 5
       },
       {
         "key": "C",
-        "text": "$12{,}5$ km",
+        "text": "12 kg",
         "score": 0
       },
       {
         "key": "D",
-        "text": "$25$ km",
+        "text": "15 kg",
         "score": 0
       },
       {
         "key": "E",
-        "text": "$15$ km",
-        "score": 5
+        "text": "20 kg",
+        "score": 0
       }
     ],
-    "explanation": "Jarak sebenarnya $= 6 \\times 250.000\\text{ cm} = 1.500.000\\text{ cm} = 15\\text{ km}$.",
-    "quickTip": "1 km = 100.000 cm; coret lima nol dari skala (250.000 → 2,5 km/cm), lalu × 6.",
-    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "explanation": "Harga modal campuran $15.180 : 1{,}15 = 13.200$ rupiah/kg. Perbandingan berat $A : B = (15.000 - 13.200) : (13.200 - 12.000) = 1.800 : 1.200 = 3 : 2$. Berat beras A $\\frac{3}{5} \\times 30 = 18$ kg.",
+    "quickTip": "Cari harga modal dahulu, baru perbandingan beratnya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -4204,7 +4204,7 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Soal Cerita",
-    "difficulty": "HOTS",
+    "difficulty": "MEDIUM",
     "stem": "Sebuah laptop kantor berharga Rp10.000.000 mendapat diskon $20\\%$ lalu diskon tambahan $10\\%$, kemudian dikenai PPN $11\\%$ dari harga setelah diskon. Harga akhir yang harus dibayar adalah...",
     "imageUrl": null,
     "options": [
@@ -4804,39 +4804,39 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Berhitung & Pecahan",
-    "difficulty": "MEDIUM",
-    "stem": "Hasil dari $\\sqrt{2{,}25} + (0{,}4)^2 \\times 25 - \\frac{3}{8} \\times 4$ adalah...",
+    "difficulty": "HOTS",
+    "stem": "Jika $3^{x+1} + 3^x = 108$, nilai $x$ adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "$3$",
+        "text": "$2$",
         "score": 0
       },
       {
         "key": "B",
-        "text": "$4$",
-        "score": 5
-      },
-      {
-        "key": "C",
-        "text": "$4{,}5$",
+        "text": "$27$",
         "score": 0
       },
       {
+        "key": "C",
+        "text": "$3$",
+        "score": 5
+      },
+      {
         "key": "D",
-        "text": "$5$",
+        "text": "$9$",
         "score": 0
       },
       {
         "key": "E",
-        "text": "$5{,}5$",
+        "text": "$4$",
         "score": 0
       }
     ],
-    "explanation": "Hitung tiap suku sesuai urutan operasi: $\\sqrt{2{,}25} = 1{,}5$; $(0{,}4)^2 \\times 25 = 0{,}16 \\times 25 = 4$; dan $\\frac{3}{8} \\times 4 = \\frac{3}{2} = 1{,}5$. Jadi hasilnya $1{,}5 + 4 - 1{,}5 = 4$.",
-    "quickTip": "Perhatikan bahwa suku pertama ($1{,}5$) dan suku terakhir ($-1{,}5$) saling meniadakan, sehingga tinggal menghitung $0{,}16 \\times 25 = 4$.",
-    "reference": "Kisi-kisi TIU Numerik CAT BKN",
+    "explanation": "$3^{x+1} = 3 \\times 3^x$, sehingga jumlahnya $4 \\times 3^x = 108$. Maka $3^x = 27 = 3^3$ dan $x = 3$.",
+    "quickTip": "Keluarkan $3^x$ sebagai faktor bersama.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -5004,39 +5004,39 @@
     "examType": "SKD",
     "category": "TIU",
     "subTopic": "Numerik — Deret Angka",
-    "difficulty": "MEDIUM",
-    "stem": "Bilangan berikutnya dari deret $3, 7, 16, 35, 74, \\dots$ adalah...",
+    "difficulty": "HOTS",
+    "stem": "Dua bilangan berikutnya dari deret $7, 4, 12, 9, 27, 24, \\dots, \\dots$ adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "$148$",
-        "score": 0
+        "text": "$72$ dan $69$",
+        "score": 5
       },
       {
         "key": "B",
-        "text": "$151$",
+        "text": "$48$ dan $45$",
         "score": 0
       },
       {
         "key": "C",
-        "text": "$153$",
-        "score": 5
+        "text": "$21$ dan $63$",
+        "score": 0
       },
       {
         "key": "D",
-        "text": "$155$",
+        "text": "$72$ dan $75$",
         "score": 0
       },
       {
         "key": "E",
-        "text": "$158$",
+        "text": "$69$ dan $66$",
         "score": 0
       }
     ],
-    "explanation": "Pola operasi tiap suku adalah dikali $2$ lalu ditambah bilangan asli berurutan ($+1, +2, +3, +4, +5$): $3\\times2+1=7$, $7\\times2+2=16$, $16\\times2+3=35$, $35\\times2+4=74$. Maka suku berikutnya adalah $74 \\times 2 + 5 = 153$.",
-    "quickTip": "Jika suku berikutnya selalu sedikit lebih besar dari dua kali suku sebelumnya, uji pola $(\\times 2) + k$ dengan $k$ bertambah teratur.",
-    "reference": "Kisi-kisi TIU Numerik Deret Angka CAT BKN",
+    "explanation": "Polanya bergantian: dikurangi 3, lalu dikali 3. $7 - 3 = 4$, $4 \\times 3 = 12$, $12 - 3 = 9$, $9 \\times 3 = 27$, $27 - 3 = 24$. Berikutnya $24 \\times 3 = 72$ dan $72 - 3 = 69$.",
+    "quickTip": "Bila deret naik-turun, coba dua operasi yang bergantian.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {

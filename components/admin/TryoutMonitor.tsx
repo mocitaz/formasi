@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ChevronRight, Download, RefreshCw } from "lucide-react";
+import { ChevronRight, Download } from "lucide-react";
 import type {
   AdminAttemptDetail,
   AdminAttemptRow,
@@ -13,7 +13,8 @@ import { ParticipantConfirm, type ParticipantAction } from "./ParticipantActions
 import { Button, callApi, Empty, Input, paginate, Pagination, Panel, PanelHeader, SearchInput, Segmented, Select, type Notify } from "./ui";
 import { PageLoading } from "./Loading";
 import { AttemptDetail, fmtDuration } from "./AttemptDetail";
-import { heroPrimary, heroSecondary, PageHero } from "./PageHero";
+import { heroSecondary, PageHero } from "./PageHero";
+import { ReloadButton, useRefreshStatus } from "./Refresh";
 
 type SessionsResponse = {
   summary: {
@@ -26,6 +27,7 @@ type SessionsResponse = {
   };
   packages: { id: string; title: string; slug: string }[];
   liveSessions: AdminLiveSessionItem[];
+  avatars: Record<string, string>;
   attempts: AdminAttemptRow[];
 };
 
@@ -34,6 +36,7 @@ const PAGE_SIZE = 20;
 export function TryoutMonitor({ notify }: { notify: Notify }) {
   const [data, setData] = useState<SessionsResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  useRefreshStatus(loading && Boolean(data));
   const [view, setView] = useState<"finished" | "live">("finished");
   const [pkgId, setPkgId] = useState("ALL");
   const [pgFilter, setPgFilter] = useState<"ALL" | "PASSED" | "FAILED">("ALL");
@@ -167,7 +170,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
   const live = filteredLive;
 
   return (
-    <div aria-busy={loading} className="space-y-4 sm:space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Pantau tryout"
         title={data.summary.liveCount ? `${num(data.summary.liveCount)} peserta sedang ujian` : "Tidak ada yang sedang ujian"}
@@ -175,9 +178,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
         art="cpns-duo-banner"
         actions={
           <>
-            <button type="button" className={heroPrimary} disabled={loading} onClick={() => void load(false)}>
-              <RefreshCw aria-hidden className={`size-4 ${loading ? "animate-spin" : ""}`} /> Muat ulang
-            </button>
+            <ReloadButton busy={loading} stamp={data} onClick={() => void load(false)} />
             <button type="button" className={heroSecondary} disabled={!filteredAttempts.length} onClick={exportCsv}><Download aria-hidden className="size-4" /> Unduh CSV</button>
           </>
         }
@@ -255,7 +256,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                 const pct = Math.min(100, Math.round((s.elapsedSec / Math.max(1, s.durationSec)) * 100));
                 return (
                   <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3.5 text-[13px]">
-                    <UserAvatar name={s.userName} size="sm" />
+                    <UserAvatar name={s.userName} avatarUrl={data.avatars[s.userEmail.toLowerCase()]} size="sm" />
                     <div className="min-w-0 flex-1 basis-48">
                       <p className="truncate font-semibold text-slate-900">{s.userName}</p>
                       <p className="truncate text-[11.5px] text-slate-500">{s.packageTitle} · mulai {relatif(s.startedAt)}</p>

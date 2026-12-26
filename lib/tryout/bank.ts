@@ -62,7 +62,7 @@ const retiredIds = [...retired.values()].flatMap((ids) => [...ids]);
 /** Suntingan admin yang tersimpan sebelum isi paket diganti masih membawa susunan lama. */
 function isRetiredArrangement(p: TryoutPackage): boolean {
   const old = retired.get(p.id);
-  return Boolean(old) && p.questionIds.filter((id) => old!.has(id)).length * 2 > p.questionIds.length;
+  return Boolean(old) && p.questionIds.filter((id) => old!.has(id)).length * 2 > old!.size;
 }
 
 let cachedModularDefault: LocalBankStore | null = null;

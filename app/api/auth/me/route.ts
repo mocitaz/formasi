@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { destroyOtherSessions, getCurrentUser, hashPassword, verifyPassword } from "@/lib/auth/session";
+import { isAllowedAvatar } from "@/lib/avatar";
 import { sendPasswordChangedEmail } from "@/lib/email/brevo";
 import { checkRateLimitAsync } from "@/lib/cache/store";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
@@ -11,13 +12,7 @@ const AvatarUrlSchema = z
   .string()
   .trim()
   .max(300_000, "Ukuran foto terlalu besar (maks. ~200 KB).")
-  .refine(
-    (v) =>
-      /^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(v) ||
-      /^https:\/\/.+/.test(v) ||
-      /^\/avatars\/preset-(0[1-9]|[12][0-9]|30)\.webp$/.test(v),
-    "Format foto profil tidak valid.",
-  );
+  .refine(isAllowedAvatar, "Format foto profil tidak valid.");
 
 const PatchProfileSchema = z.object({
   name: z.string().trim().min(2, "Nama minimal 2 karakter").max(80).optional(),

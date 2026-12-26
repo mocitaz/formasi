@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { eq, desc, gte, lte, isNull, and } from "drizzle-orm";
+import { avatarsFor } from "@/lib/admin/avatars";
 import { staffRoute } from "@/lib/auth/admin-api";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { findAttemptById } from "@/lib/tryout/attempts";
@@ -71,6 +72,7 @@ export type AdminAttemptWrongItem = {
 
 export type AdminAttemptDetail = {
   attempt: AdminAttemptRow;
+  avatarUrl: string | null;
   avgSecPerQuestion: number;
   speedFlag: "FAST_SUSPECT" | "NORMAL" | "SLOW";
   /** Ambang per subtes; hanya untuk jalur Umum, jalur lain memakai ambang gabungan. */
@@ -233,6 +235,7 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
 
     const detail: AdminAttemptDetail = {
       attempt: row,
+      avatarUrl: (await avatarsFor([row.userEmail]))[row.userEmail.toLowerCase()] ?? null,
       avgSecPerQuestion,
       speedFlag,
       passing: found.examType !== "SKB" && questions.length >= 100
@@ -341,6 +344,7 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
     },
     packages: bank.packages.map((p) => ({ id: p.id, title: p.title, slug: p.slug })),
     liveSessions,
+    avatars: await avatarsFor(liveSessions.map((s) => s.userEmail)),
     attempts,
   });
 });

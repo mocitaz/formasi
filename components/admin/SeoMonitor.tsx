@@ -10,7 +10,6 @@ import {
   Globe,
   Lightbulb,
   Monitor,
-  RefreshCw,
   Search,
   Smartphone,
   Sparkles,
@@ -20,7 +19,8 @@ import {
 import { num } from "@/lib/format";
 import type { SeoAiStrategy } from "@/lib/seo/advisor";
 import type { SeoMonitorSummary, SeoPageAudit } from "@/lib/seo/monitor";
-import { heroPrimary, HeroRange, PageHero } from "./PageHero";
+import { HeroRange, PageHero } from "./PageHero";
+import { ReloadButton, useRefreshStatus } from "./Refresh";
 import { Badge, Button, callApi, Empty, Input, Panel, Segmented, type Notify } from "./ui";
 import { PageLoading } from "./Loading";
 
@@ -37,6 +37,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
   const [days, setDays] = useState<7 | 14 | 30>(14);
   const [section, setSection] = useState<SectionTab>("advisor");
   const [loading, setLoading] = useState(true);
+  useRefreshStatus(loading && Boolean(data));
   const [error, setError] = useState<string | null>(null);
 
   const [serpPath, setSerpPath] = useState("/");
@@ -152,7 +153,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
   const activeSerp = serpAudit ?? data.audits[0] ?? null;
 
   return (
-    <div aria-busy={loading} className="space-y-4 sm:space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Pantau SEO"
         title={data.auditsPending ? "Memeriksa halaman kunci…" : `Skor SEO ${data.advisor.overallScore} dari 100`}
@@ -160,9 +161,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
         art="korpri-duo"
         actions={
           <>
-            <button type="button" className={heroPrimary} disabled={loading} onClick={() => void load(days, true)}>
-              <RefreshCw aria-hidden className={`size-4 ${loading ? "animate-spin" : ""}`} /> Audit ulang
-            </button>
+            <ReloadButton busy={loading} stamp={data} onClick={() => void load(days, true)} label="Audit ulang" />
             <HeroRange value={String(days) as "7" | "14" | "30"} options={RANGES} disabled={loading} onChange={(v) => { const n = Number(v) as 7 | 14 | 30; setDays(n); void load(n, false); }} />
           </>
         }

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Copy, X } from "lucide-react";
+import { copyText } from "@/lib/copy-text";
 
 const VOUCHER_CODE = "WELCOME30";
 const WELCOME_PROMO_COOKIE = "formasi_welcome_promo";
@@ -19,18 +20,14 @@ function consumeLoginPromoFlag(): boolean {
 
 /**
  * Popup interaktif promo WELCOME30 (diskon 30% semua paket).
- * Selalu tampil setiap kali login bagi user gratis yang belum pernah membeli paket.
+ * Tampil setiap kali login bagi user gratis yang belum pernah membeli paket, selama vouchernya masih berlaku (dicek di server).
  * Satu kanvas putih menyatu tanpa pembatas warna; foto KORPRI menyatu mulus di kanan.
  */
-export function WelcomeVoucherPopup({
-  eligible,
-}: {
-  userId?: string;
-  eligible: boolean;
-}) {
+export function WelcomeVoucherPopup({ eligible }: { eligible: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"ok" | "gagal" | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!eligible) {
@@ -43,43 +40,45 @@ export function WelcomeVoucherPopup({
   }, [eligible]);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+    const el = dialog.current;
+    if (!open || !el) return;
+    // showModal mengunci fokus di dalam popup; halaman di belakangnya ikut dikunci supaya tidak tergulir
+    el.showModal();
+    const { overflow } = document.documentElement.style;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = overflow;
+      el.close();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   if (!open) return null;
 
-  const copyCode = () => {
-    try {
-      void navigator.clipboard?.writeText(VOUCHER_CODE);
-    } catch {
-      /* abaikan bila clipboard tidak tersedia */
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+  const copyCode = async () => {
+    setCopied((await copyText(VOUCHER_CODE)) ? "ok" : "gagal");
+    window.setTimeout(() => setCopied(null), 2000);
   };
 
   const handleClaim = () => {
-    copyCode();
+    void copyCode();
     setOpen(false);
     router.push("/paket");
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialog}
+      onCancel={(e) => {
+        e.preventDefault();
+        setOpen(false);
+      }}
       aria-label="Promo Diskon 30% Semua Paket — Kode Voucher WELCOME30"
       onClick={() => setOpen(false)}
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-[2px] print:hidden"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center overflow-y-auto bg-slate-950/50 p-4 backdrop-blur-[2px] backdrop:bg-transparent open:flex print:hidden"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[368px] overflow-hidden rounded-[24px] bg-white shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] ring-1 ring-slate-200/90 sm:max-w-[616px]"
+        className="relative m-auto w-full max-w-[368px] overflow-hidden rounded-[24px] bg-white shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45)] ring-1 ring-slate-200/90 sm:max-w-[616px]"
       >
         {/* Tombol Tutup */}
         <button
@@ -174,14 +173,14 @@ export function WelcomeVoucherPopup({
 
                 <button
                   type="button"
-                  onClick={copyCode}
+                  onClick={() => void copyCode()}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-bold shadow-xs ring-1 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
-                    copied
+                    copied === "ok"
                       ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
                       : "bg-white text-slate-900 ring-slate-200/90 hover:bg-slate-100"
                   }`}
                 >
-                  {copied ? (
+                  {copied === "ok" ? (
                     <>
                       <Check className="size-3.5" />
                       <span>Tersalin</span>
@@ -189,7 +188,7 @@ export function WelcomeVoucherPopup({
                   ) : (
                     <>
                       <Copy className="size-3.5" />
-                      <span>Salin</span>
+                      <span aria-live="polite">{copied ? "Gagal disalin" : "Salin"}</span>
                     </>
                   )}
                 </button>
@@ -226,6 +225,6 @@ export function WelcomeVoucherPopup({
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

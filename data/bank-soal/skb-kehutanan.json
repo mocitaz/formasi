@@ -1,0 +1,4602 @@
+[
+  {
+    "id": "q-skb-hut-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Hutan di hulu sebuah kabupaten tidak boleh ditebang karena mengatur tata air dan mencegah banjir. Fungsi pokok hutan itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hutan produksi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "suaka margasatwa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "taman buru",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hutan rakyat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hutan lindung",
+        "score": 5
+      }
+    ],
+    "explanation": "Mengatur tata air, mencegah banjir dan erosi, serta memelihara kesuburan tanah adalah fungsi pokok hutan lindung.",
+    "quickTip": "Kata kuncinya tata air dan erosi.",
+    "reference": "UU 41/1999 tentang Kehutanan",
+    "skbTags": [
+      "Fungsi dan Status Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Perusahaan sudah memiliki sertifikat hak guna usaha, lalu diketahui 40 hektare kebunnya berada di kawasan hutan produksi. Kepala seksi berkata, \"Tidak masalah, sertifikatnya sah.\" Tanggapan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sertifikat selalu mengalahkan status kawasan hutan yang lebih dahulu ditetapkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kebun itu otomatis menjadi hutan rakyat karena sudah ditanami oleh perusahaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Kawasan hutan produksi memang boleh ditanami apa saja tanpa perizinan khusus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Status kawasan dan sertifikatnya perlu diperiksa dan diselesaikan secara hukum",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Tanaman di areal itu harus langsung ditebang oleh regu patroli pada hari itu",
+        "score": 0
+      }
+    ],
+    "explanation": "Tumpang tindih tidak selesai dengan satu dokumen. Riwayat penetapan kawasan dan penerbitan hak harus diperiksa, lalu diselesaikan menurut ketentuan yang berlaku.",
+    "quickTip": "Dua dokumen bertentangan berarti telusuri riwayatnya.",
+    "reference": "UU 41/1999 tentang Kehutanan",
+    "skbTags": [
+      "Fungsi dan Status Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Di hutan lindung, warga memungut rotan dan madu tanpa menebang pohon. Seorang petugas ingin melarang semua kegiatan. Arahan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Warga boleh memungut apa saja karena hutan lindung tidak memiliki aturan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Pemungutan hanya boleh dilakukan oleh perusahaan yang berbadan hukum",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Semua pemanfaatan dilarang karena hutan lindung sama dengan cagar alam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Warga boleh menebang pohon asalkan menanam kembali dua kali lipat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pemungutan hasil bukan kayu dapat diizinkan tanpa merusak hutannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Di hutan lindung, pemanfaatan kawasan, jasa lingkungan, dan pemungutan hasil hutan bukan kayu dimungkinkan dengan perizinan dan tanpa merusak fungsinya.",
+    "quickTip": "Lindung berarti dibatasi, bukan tertutup sama sekali.",
+    "reference": "UU 41/1999 tentang Kehutanan",
+    "skbTags": [
+      "Fungsi dan Status Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Yang termasuk kawasan suaka alam adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "taman nasional dan taman wisata alam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hutan adat dan hutan desa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "cagar alam dan suaka margasatwa",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "taman hutan raya dan hutan lindung",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "taman buru dan hutan produksi",
+        "score": 0
+      }
+    ],
+    "explanation": "Kawasan suaka alam terdiri atas cagar alam dan suaka margasatwa. Taman nasional, taman hutan raya, dan taman wisata alam termasuk kawasan pelestarian alam.",
+    "quickTip": "Suaka alam: cagar dan suaka.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Kawasan Konservasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Taman nasional dikelola dengan sistem zonasi. Zona yang harus tetap asli dan tidak boleh diubah oleh kegiatan manusia adalah zona...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "inti",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "khusus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tradisional",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "rehabilitasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemanfaatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Zona inti mutlak dilindungi. Kegiatan di dalamnya terbatas pada penelitian dan pemantauan yang tidak mengubah keadaan alaminya.",
+    "quickTip": "Inti berarti paling ketat.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Kawasan Konservasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Perbedaan utama taman wisata alam dengan cagar alam adalah taman wisata alam...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dimiliki swasta, sedangkan cagar alam dimiliki negara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tidak memiliki satwa, sedangkan cagar alam memilikinya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dapat dipakai untuk rekreasi, sedangkan cagar alam tidak",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "boleh ditebang, sedangkan cagar alam hanya boleh dipanen",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berada di laut, sedangkan cagar alam berada di daratan",
+        "score": 0
+      }
+    ],
+    "explanation": "Keduanya kawasan konservasi, tetapi tujuan utamanya berbeda. Cagar alam menjaga keaslian, sedangkan taman wisata alam terutama untuk pariwisata dan rekreasi alam.",
+    "quickTip": "Lihat tujuan utama kawasannya.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Kawasan Konservasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Warga telah mengambil daun obat di sebuah taman nasional secara turun-temurun. Balai ingin menjaga hutan tanpa memutus kebutuhan mereka. Pilihan pengelolaan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membolehkan pengambilan di seluruh zona tanpa batas jumlah dan waktu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkan warga ke luar kabupaten supaya kawasannya bersih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengubah status seluruh taman nasional menjadi hutan produksi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengatur pengambilannya di zona tradisional bersama warga setempat",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menutup kawasan dan membagikan obat dari apotek kepada warga",
+        "score": 0
+      }
+    ],
+    "explanation": "Zona tradisional disediakan bagi pemanfaatan oleh masyarakat yang sudah bergantung pada kawasan. Kerja sama menetapkan jenis, jumlah, lokasi, dan pemantauannya.",
+    "quickTip": "Cocokkan kebutuhan dengan zonanya.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Kawasan Konservasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Air terjun di dalam cagar alam menjadi terkenal di media sosial. Bupati meminta jalan dan warung dibangun di sana. Anda kepala seksi konservasi. Jawaban yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menolaknya di dalam cagar alam dan mengusulkan lokasi wisata lain di luarnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menerimanya asalkan sebagian pendapatannya disetorkan kepada balai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menerimanya asalkan bangunannya terbuat dari kayu dan mudah dibongkar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menolaknya dan melarang bupati mengadakan wisata alam di seluruh kabupaten",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menerimanya pada hari libur supaya hewan terbiasa dengan pengunjung",
+        "score": 0
+      }
+    ],
+    "explanation": "Cagar alam tidak diperuntukkan bagi wisata umum. Usulan lokasi di luar kawasan tetap menjawab kepentingan daerah.",
+    "quickTip": "Tolak lokasinya, tawarkan alternatifnya.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Kawasan Konservasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Urutan pengukuhan kawasan hutan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pemetaan, penetapan, penunjukan, penataan batas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penunjukan, penetapan, penataan batas, pemetaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penetapan, penunjukan, pemetaan, penataan batas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penataan batas, penetapan, pemetaan, penunjukan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penunjukan, penataan batas, pemetaan, penetapan",
+        "score": 5
+      }
+    ],
+    "explanation": "Proses dimulai dengan penunjukan sebagai penetapan awal, dilanjutkan penataan batas di lapangan, pemetaan, dan diakhiri penetapan.",
+    "quickTip": "Tunjuk, tata, petakan, tetapkan.",
+    "reference": "UU 41/1999 tentang Kehutanan, Pasal 15",
+    "skbTags": [
+      "Pengukuhan dan Tata Batas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Petugas menemukan pal batas hutan bergeser 60 meter dari koordinat pada berita acara. Tindakan pertama yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menandai pohon di sekitarnya sebagai batas pengganti",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menganggap letak yang baru sebagai batas kawasan yang berlaku",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mendokumentasikan letaknya dan melaporkannya untuk diperiksa",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mencabut pal itu supaya tidak membingungkan warga setempat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengembalikan pal itu ke tempat semula tanpa membuat catatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pergeseran pal dapat menjadi bukti pelanggaran. Foto, koordinat, dan laporan dibuat sebelum rekonstruksi batas dilakukan pihak berwenang.",
+    "quickTip": "Catat dahulu, perbaiki lewat rekonstruksi.",
+    "reference": "Kisi-kisi SKB Kehutanan: tata batas",
+    "skbTags": [
+      "Pengukuhan dan Tata Batas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Rekonstruksi batas kawasan hutan dilakukan untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memperluas kawasan hutan sesuai kebutuhan tahun berjalan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengembalikan tanda batas yang hilang ke posisi semula",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "membagi kawasan hutan kepada pemilik lahan di sekitarnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memperbarui warna cat pada seluruh pal yang masih berdiri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengubah fungsi hutan lindung menjadi hutan produksi",
+        "score": 0
+      }
+    ],
+    "explanation": "Rekonstruksi memakai data ukur sebelumnya untuk memasang kembali batas yang hilang atau rusak. Luas dan fungsinya tidak berubah.",
+    "quickTip": "Rekonstruksi berarti menyusun kembali, bukan mengubah.",
+    "reference": "Kisi-kisi SKB Kehutanan: tata batas",
+    "skbTags": [
+      "Pengukuhan dan Tata Batas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Saat penataan batas, 25 keluarga menunjukkan bukti kebun mereka sudah ada sebelum penunjukan kawasan. Ketua tim ingin tetap memasang pal sesuai peta. Langkah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memasang pal sesuai peta, lalu meminta warga menggugat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memeriksa klaim itu sebelum batas kawasan disepakati",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menghentikan pengukuhan kawasan di seluruh kabupaten itu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memindahkan pal ke tempat yang diminta oleh setiap warga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menghapus seluruh desa dari peta tanpa memeriksa bukti",
+        "score": 0
+      }
+    ],
+    "explanation": "Penataan batas juga bertujuan menyelesaikan hak pihak ketiga. Klaim diverifikasi dan dituangkan dalam berita acara sehingga penetapannya kuat.",
+    "quickTip": "Hak pihak ketiga diselesaikan sebelum penetapan.",
+    "reference": "Kisi-kisi SKB Kehutanan: tata batas",
+    "skbTags": [
+      "Pengukuhan dan Tata Batas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Peta kehutanan berskala 1:250.000 menunjukkan sebuah sekolah tepat di garis batas kawasan. Tebal garis pada peta 0,5 mm. Mengapa petugas belum dapat memastikan sekolah itu berada di dalam kawasan?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Skala itu terlalu besar sehingga semua bangunan tampak berhimpitan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Garis itu setara 12,5 meter di lapangan sehingga letaknya tidak dapat diukur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Peta kehutanan tidak pernah boleh dipakai untuk melihat letak bangunan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sekolah selalu berada di luar kawasan hutan walaupun petanya berbeda",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Garis itu setara 125 meter di lapangan sehingga perlu data yang rinci",
+        "score": 5
+      }
+    ],
+    "explanation": "0,5 mm × 250.000 = 125.000 mm = 125 meter. Ketidakpastian selebar itu mengharuskan pemeriksaan data tata batas atau pengukuran lapangan.",
+    "quickTip": "Ubah tebal garis menjadi jarak lapangan.",
+    "reference": "Kisi-kisi SKB Kehutanan: tata batas",
+    "skbTags": [
+      "Pengukuhan dan Tata Batas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Kegiatan perlindungan hutan yang bertujuan mencegah gangguan sebelum terjadi disebut tindakan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "yustisi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "rehabilitatif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kuratif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "preventif",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "represif",
+        "score": 0
+      }
+    ],
+    "explanation": "Tindakan preventif meliputi patroli, penyuluhan, dan pemasangan papan larangan. Tindakan represif dilakukan setelah pelanggaran terjadi.",
+    "quickTip": "Pre berarti sebelum.",
+    "reference": "PP 45/2004 tentang Perlindungan Hutan",
+    "skbTags": [
+      "Patroli dan Perlindungan Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Data tiga bulan menunjukkan jerat paling banyak ditemukan di sekitar sungai pada malam bulan gelap. Rencana patroli yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membagi patroli sama rata ke seluruh blok setiap hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkan pos jaga ke pusat kota supaya mudah dijangkau",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengurangi patroli karena polanya sudah diketahui petugas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memusatkan patroli di jalur sungai pada masa tersebut",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Melakukan patroli hanya pada siang hari saat cuaca cerah",
+        "score": 0
+      }
+    ],
+    "explanation": "Patroli berbasis data menempatkan petugas pada tempat dan waktu yang paling rawan. Temuannya lalu dipakai untuk memperbarui rencana.",
+    "quickTip": "Ikuti pola ancamannya.",
+    "reference": "Kisi-kisi SKB Kehutanan: patroli",
+    "skbTags": [
+      "Patroli dan Perlindungan Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Aplikasi SMART dipakai dalam patroli kawasan konservasi terutama untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mencatat temuan dan mengevaluasi hasil patroli",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "mengendalikan pesawat pemadam kebakaran hutan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghitung gaji petugas berdasarkan jarak berjalan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menerbitkan izin penebangan pohon di kawasan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menjual tiket masuk kawasan kepada wisatawan",
+        "score": 0
+      }
+    ],
+    "explanation": "SMART (Spatial Monitoring and Reporting Tool) mengumpulkan data jalur dan temuan patroli untuk dianalisis dan menjadi dasar patroli berikutnya.",
+    "quickTip": "Huruf M dan R: monitoring dan reporting.",
+    "reference": "Kisi-kisi SKB Kehutanan: patroli",
+    "skbTags": [
+      "Patroli dan Perlindungan Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Regu patroli berempat bertemu 15 pembalak bergergaji mesin. Dua di antaranya membawa senjata api rakitan. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melepaskan tembakan ke arah mereka sebagai peringatan pertama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyergap mereka segera supaya tidak sempat melarikan diri",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meninggalkan lokasi dan tidak melaporkannya kepada siapa pun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengambil jarak aman, mencatat bukti, dan meminta bantuan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Mengajak mereka berunding supaya membagi hasil tebangannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah dan persenjataan pelaku membahayakan regu. Bukti, koordinat, dan bantuan membuat penindakan dapat dilakukan dengan aman.",
+    "quickTip": "Keselamatan regu dahulu, bukti menyusul bersama bantuan.",
+    "reference": "Kisi-kisi SKB Kehutanan: patroli",
+    "skbTags": [
+      "Patroli dan Perlindungan Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Setelah patroli ditambah dua kali lipat, jumlah jerat yang ditemukan naik 70%. Seorang pejabat menyimpulkan perburuan meningkat. Pemeriksaan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membandingkan jumlah jerat per kilometer patroli pada kedua masa",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menganggap simpulan itu benar karena angkanya memang naik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghitung jerat hanya di blok yang paling dekat dengan kantor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengurangi patroli supaya jumlah jerat yang ditemukan kembali turun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membandingkan jumlah petugas laki-laki dan perempuan dalam regu",
+        "score": 0
+      }
+    ],
+    "explanation": "Usaha pencarian bertambah 100%, sedangkan temuan hanya naik 70%. Per kilometer, jeratnya justru dapat menurun. Data harus dibandingkan menurut upaya patroli.",
+    "quickTip": "Bagi temuan dengan upaya mencarinya.",
+    "reference": "Kisi-kisi SKB Kehutanan: patroli",
+    "skbTags": [
+      "Patroli dan Perlindungan Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Pejabat pegawai negeri sipil yang diberi wewenang khusus menyidik tindak pidana kehutanan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pengawas Internal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Manggala Agni",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pengendali Ekosistem Hutan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PPNS Kehutanan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Penyuluh Kehutanan",
+        "score": 0
+      }
+    ],
+    "explanation": "Penyidik Pegawai Negeri Sipil memperoleh wewenang penyidikan dari undang-undang, di bawah koordinasi penyidik Polri.",
+    "quickTip": "S dalam PPNS adalah sipil, P pertama penyidik.",
+    "reference": "UU 41/1999 tentang Kehutanan",
+    "skbTags": [
+      "Penyidikan dan Barang Bukti",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Petugas menyita gergaji mesin dan 12 batang kayu. Agar dapat dipakai di pengadilan, barang itu terutama harus...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dijual segera supaya nilainya tidak menurun di gudang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "diberi label dan dicatat perpindahannya dalam berita acara",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "disimpan di rumah petugas yang pertama kali menemukannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dicampur dengan sitaan lain supaya gudang tidak penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dibersihkan supaya terlihat jelas ketika difoto oleh penyidik",
+        "score": 0
+      }
+    ],
+    "explanation": "Rantai penguasaan barang bukti harus jelas: siapa menemukan, menyimpan, dan memindahkannya. Tanpa itu, keasliannya mudah dibantah.",
+    "quickTip": "Setiap perpindahan memiliki catatan.",
+    "reference": "Kisi-kisi SKB Kehutanan: penyidikan",
+    "skbTags": [
+      "Penyidikan dan Barang Bukti",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam memeriksa lokasi penebangan liar, benda yang paling mungkin menghubungkan kayu di truk dengan tunggak di hutan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jumlah penumpang truk ketika dihentikan petugas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "harga kayu yang berlaku di pasar pada minggu itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "cuaca di hutan pada waktu truk sedang melintas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "warna cat truk dan merek ban yang dipakainya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kecocokan jenis, diameter, dan bekas potongannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Lacak balak membandingkan ciri kayu dan tunggaknya, seperti jenis, ukuran, lingkar tumbuh, dan bentuk potongan. Uji DNA dapat memperkuatnya.",
+    "quickTip": "Cari ciri yang dimiliki keduanya.",
+    "reference": "Kisi-kisi SKB Kehutanan: penyidikan",
+    "skbTags": [
+      "Penyidikan dan Barang Bukti",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Sopir truk menunjukkan dokumen angkutan kayu 20 batang meranti. Petugas menghitung 28 batang, dan sebagian berjenis ulin. Langkah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mempersilakan truk lewat karena sopir sudah memiliki dokumen resmi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengamankan truk dan mencatat ketidaksesuaian jumlah serta jenisnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menurunkan delapan batang, lalu mempersilakan truk melanjutkan perjalanan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meminta sopir menulis angka 28 pada dokumen yang dibawanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menahan seluruh pegawai perusahaan yang namanya ada di dokumen",
+        "score": 0
+      }
+    ],
+    "explanation": "Dokumen harus sesuai dengan fisik kayu. Perbedaan jumlah dan jenis menjadi petunjuk pelanggaran yang perlu diperiksa penyidik.",
+    "quickTip": "Cocokkan dokumen dengan fisiknya: jumlah, jenis, ukuran.",
+    "reference": "UU 18/2013 tentang P3H",
+    "skbTags": [
+      "Penyidikan dan Barang Bukti",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Tersangka pembalakan adalah buruh harian yang dibayar Rp100.000. Ia menyebut seorang pemodal yang menyediakan alat dan truk. Agar kasus serupa tidak berulang, penyidikan sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berhenti pada buruh itu karena ia tertangkap tangan di lokasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "membebaskan buruh itu dan menutup perkara karena ia miskin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meminta pemodal mengganti upah buruh selama ia ditahan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menelusuri aliran uang dan pemilik alat sampai ke pemodalnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menambah hukuman buruh itu supaya pemodalnya merasa takut",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembalakan terorganisasi digerakkan oleh pemodal. Aliran uang, kepemilikan alat, dan komunikasi dapat membuktikan perannya.",
+    "quickTip": "Ikuti uangnya, bukan hanya orang di lapangan.",
+    "reference": "UU 18/2013 tentang P3H",
+    "skbTags": [
+      "Penyidikan dan Barang Bukti",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Pada lereng, api umumnya menjalar lebih cepat ke arah atas karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bahan bakar di atas lereng selalu lebih basah daripada di bawah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "gaya tarik bumi mendorong nyala api menuju tempat yang tinggi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "asap yang turun ke lembah memadamkan api di bagian bawah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bahan bakar di atasnya lebih dahulu dipanaskan dan mengering",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "oksigen di puncak lereng selalu lebih banyak daripada di lembah",
+        "score": 0
+      }
+    ],
+    "explanation": "Nyala api lebih dekat ke bahan bakar di atasnya, sehingga panas konveksi dan radiasi mengeringkannya lebih cepat.",
+    "quickTip": "Api mendaki, bahaya berada di atas.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Perilaku Api",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Kebakaran yang membakar serasah, semak, dan rumput di permukaan tanah disebut kebakaran...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tajuk",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "permukaan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "loncat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bawah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "gambut",
+        "score": 0
+      }
+    ],
+    "explanation": "Kebakaran permukaan membakar bahan di lantai hutan. Kebakaran tajuk membakar mahkota pohon, dan kebakaran bawah membakar bahan organik di dalam tanah.",
+    "quickTip": "Sebutannya mengikuti letak bahan yang terbakar.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Perilaku Api",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Bahan bakar yang paling cepat mengering dan mudah tersulut setelah beberapa jam panas adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tunggak pohon yang besar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "lapisan gambut yang dalam",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "batang pohon yang rebah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "rumput dan daun kering",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "cabang berdiameter 10 cm",
+        "score": 0
+      }
+    ],
+    "explanation": "Bahan bakar halus memiliki permukaan luas dibandingkan volumenya, sehingga cepat kehilangan air dan cepat terbakar.",
+    "quickTip": "Makin halus, makin cepat kering.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Perilaku Api",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pukul 13.00 suhu 35 °C, kelembapan 40%, dan angin 25 km/jam. Pukul 05.00 suhu 23 °C, kelembapan 92%, dan angin tenang. Regu hanya cukup untuk satu serangan besar. Waktu yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dini hari, karena api melemah dan bahan bakar lebih lembap",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "kapan saja, karena cuaca tidak memengaruhi penjalaran api",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "siang hari, karena titik api terlihat lebih jelas dari udara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dini hari, karena bahan bakar gambut berhenti menyala sendiri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "siang hari, karena angin membantu mendorong api ke arah regu",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelembapan tinggi, suhu rendah, dan angin tenang memperlambat api sehingga serangan lebih aman dan efektif. Jarak pandang malam tetap harus diperhitungkan.",
+    "quickTip": "Serang ketika api paling lemah.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Perilaku Api",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Angin bertiup dari timur. Api berada di sebelah timur desa dan sebuah sungai lebar berada di sebelah barat desa. Prioritas pertama regu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memadamkan sisa asap di belakang api karena bagian itu paling cepat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "melindungi desa di sisi timurnya karena api bergerak ke arah barat",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "membuat sekat di sebelah timur titik api karena api menjauhi desa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menunggu api mencapai sungai karena sungai akan memadamkannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menjaga tepi sungai karena api akan bergerak dari sungai ke desa",
+        "score": 0
+      }
+    ],
+    "explanation": "Angin dari timur mendorong api ke barat, yaitu ke arah desa. Sungai berada di belakang desa sehingga tidak melindunginya.",
+    "quickTip": "Nama angin menunjukkan asalnya, api bergerak ke arah sebaliknya.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Perilaku Api",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Sekat bakar memadamkan atau menahan api terutama dengan cara...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menurunkan curah hujan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mempercepat aliran angin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghilangkan bahan bakar",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "menambah pasokan oksigen",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menaikkan suhu di sekitarnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Sekat bakar adalah jalur yang dibersihkan dari bahan bakar sehingga api kehilangan jalannya.",
+    "quickTip": "Tanyakan sisi segitiga api mana yang diputus.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Teknik Pemadaman",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Pemadaman langsung paling tepat dilakukan ketika...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "asap sangat tebal sehingga jarak pandang hanya dua meter",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "nyala api setinggi pohon dan anginnya bertiup sangat kencang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "regu belum memiliki jalur mundur menuju tempat yang aman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "api berada di lereng curam dan regu berada di atasnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "nyala api rendah sehingga tepinya dapat didekati dengan aman",
+        "score": 5
+      }
+    ],
+    "explanation": "Pada pemadaman langsung, regu bekerja di tepi api. Bila panas atau penjalarannya berbahaya, pemadaman tidak langsung dengan sekat lebih aman.",
+    "quickTip": "Dekat hanya bila apinya rendah dan jalurnya aman.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Teknik Pemadaman",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Setelah nyala api padam, regu membongkar tunggak dan membasahi bara. Kegiatan itu bertujuan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mencegah api menyala kembali dari sisa bara",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menambah kelembapan udara di atas hutan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menyiapkan lahan supaya segera dapat ditanami",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghitung luas lahan yang sudah terbakar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mencari barang bukti milik pembakar lahan",
+        "score": 0
+      }
+    ],
+    "explanation": "Tahap ini disebut mopping up atau pembersihan sisa api. Bara yang tertinggal dapat menyala kembali ketika angin bertiup.",
+    "quickTip": "Padam di mata belum tentu padam di bara.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Teknik Pemadaman",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pompa regu mengalirkan 180 liter per menit. Tangki berisi 5.400 liter, sedangkan titik air berjarak 45 menit pulang pergi. Kelemahan utama rencana itu dan perbaikannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "air habis dalam 45 menit, sehingga satu tangki sudah tepat waktunya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "air habis dalam 3 menit, sehingga pemadaman tidak dapat dilakukan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "air habis dalam 30 menit, sehingga perlu tangki kedua yang bergantian",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "air habis dalam 60 menit, sehingga pompa dapat diperbesar alirannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "air habis dalam 30 menit, sehingga regu harus memakai air laut saja",
+        "score": 0
+      }
+    ],
+    "explanation": "5.400 : 180 = 30 menit, sedangkan pengisian memerlukan 45 menit. Tanpa pasokan bergantian, regu tidak memiliki air sedikitnya 15 menit.",
+    "quickTip": "Bandingkan lama pemakaian dengan lama pengisian.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Teknik Pemadaman",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Api mendekati jalan tanah selebar 5 meter. Komandan mempertimbangkan pembakaran balik dari jalan itu. Syarat yang paling menentukan sebelum melakukannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "waktu sudah siang supaya api balik cepat membesar ke segala arah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jalan itu sudah ditutup rumput kering supaya api mudah menyala",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "regu ahli, arah angin sesuai, dan tidak ada orang di antara kedua api",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "warga setempat sudah berkumpul di tengah untuk membantu mengawasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jumlah korek api cukup dan setiap petugas menyalakan titik apinya sendiri",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembakaran balik sangat berisiko. Kegiatan itu hanya dilakukan oleh regu terlatih dengan komando jelas, cuaca mendukung, dan tidak ada orang di antara kedua api.",
+    "quickTip": "Api balik hanya dengan kendali penuh.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Teknik Pemadaman",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Alat pelindung yang paling sesuai untuk mengurangi hirupan partikel asap saat memadamkan api adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sarung tangan berbahan kulit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "respirator atau masker partikel",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kacamata pelindung bening",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sepatu lapangan berbahan tebal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "helm dengan penutup leher",
+        "score": 0
+      }
+    ],
+    "explanation": "Respirator yang pas di wajah menyaring partikel halus. Alat lain melindungi bagian tubuh yang berbeda dan tetap diperlukan.",
+    "quickTip": "Cocokkan alat dengan bahayanya.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Keselamatan Regu",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam pedoman keselamatan LCES, huruf E berarti escape routes. Maksudnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jalur mundur yang sudah diketahui semua anggota regu",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "tempat istirahat yang disediakan bagi para relawan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "alat komunikasi yang dipakai oleh komandan regu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "peralatan cadangan yang disimpan di dalam kendaraan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "petugas pengamat yang mengawasi perubahan arah api",
+        "score": 0
+      }
+    ],
+    "explanation": "LCES terdiri atas lookouts (pengamat), communications (komunikasi), escape routes (jalur mundur), dan safety zones (daerah aman).",
+    "quickTip": "Escape berarti meloloskan diri.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Keselamatan Regu",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang pemadam tiba-tiba berhenti berkeringat, bingung, dan kulitnya sangat panas. Pertolongan pertama yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberinya kopi panas dan memintanya duduk di dekat kendaraan yang menyala",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menyelimutinya dengan jaket tebal supaya ia dapat mengeluarkan keringat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memindahkannya ke tempat teduh, mendinginkannya, dan memanggil medis",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "membiarkannya tidur sendirian di tenda sampai kegiatan pemadaman selesai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memintanya terus bekerja perlahan sampai tubuhnya terbiasa dengan suhu panas",
+        "score": 0
+      }
+    ],
+    "explanation": "Tanda itu mengarah pada serangan panas yang mengancam nyawa. Pendinginan segera dan bantuan medis tidak boleh ditunda.",
+    "quickTip": "Bingung dan sangat panas berarti darurat.",
+    "reference": "Kisi-kisi SKB Kehutanan: keselamatan kerja",
+    "skbTags": [
+      "Keselamatan Regu",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Regu bekerja di lembah sempit. Pengamat melaporkan angin berubah dan asap mulai menutup jalur mundur. Pekerjaan tinggal sepuluh menit lagi. Komandan sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta regu bekerja lebih cepat selama lima menit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menyelesaikan sekat karena waktunya sebentar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menunggu laporan pengamat yang kedua sebagai kepastian",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengirim dua orang untuk memeriksa jalur mundur",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menarik regu ke daerah aman sekarang juga",
+        "score": 5
+      }
+    ],
+    "explanation": "Hilangnya jalur mundur adalah batas mutlak. Lembah sempit dapat menjadi perangkap api dalam hitungan menit.",
+    "quickTip": "Jalur mundur terancam, pekerjaan berhenti.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Keselamatan Regu",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Dalam satu musim, tiga petugas cedera ketika bekerja lebih dari 14 jam. Petugas lain yang bekerja kurang dari 10 jam tidak ada yang cedera. Tindakan pencegahan yang paling sesuai dengan data itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta petugas menandatangani pernyataan siap cedera",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkan ketiga petugas itu ke bagian administrasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Membatasi jam kerja dan menyusun pergantian regu",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membeli kendaraan baru untuk seluruh daerah operasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengurangi jumlah petugas supaya pengawasannya mudah",
+        "score": 0
+      }
+    ],
+    "explanation": "Data mengarah pada kelelahan sebagai faktor risiko. Walaupun jumlahnya kecil, pembatasan jam kerja adalah pencegahan yang masuk akal dan murah.",
+    "quickTip": "Pilih tindakan yang menyentuh pola pada data.",
+    "reference": "Kisi-kisi SKB Kehutanan: keselamatan kerja",
+    "skbTags": [
+      "Keselamatan Regu",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Titik panas (hotspot) dari satelit menunjukkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "luas lahan terbakar yang dihitung dalam satuan hektare",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tempat berkumpulnya regu pemadam di suatu kabupaten",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "lokasi yang sudah dipastikan terbakar oleh petugas lapangan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jumlah pohon yang mati akibat kebakaran pada hari itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "lokasi bersuhu permukaan lebih tinggi daripada sekitarnya",
+        "score": 5
+      }
+    ],
+    "explanation": "Hotspot adalah petunjuk adanya suhu tinggi, belum tentu kebakaran. Atap seng, cerobong industri, atau lahan terbuka juga dapat terdeteksi.",
+    "quickTip": "Hotspot adalah dugaan yang harus diperiksa.",
+    "reference": "Kisi-kisi SKB Kehutanan: deteksi dini",
+    "skbTags": [
+      "Titik Panas dan Peringkat Bahaya",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Lima hotspot muncul di lokasi yang sama selama tiga hari dengan tingkat kepercayaan tinggi. Tindak lanjut yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengirim regu untuk memeriksa lokasi itu secepatnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Mengumumkan luas kebakaran tanpa memeriksa lapangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapusnya karena dianggap kesalahan alat satelit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menunggu jumlahnya mencapai lima puluh titik api",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mencatatnya untuk laporan akhir tahun kantor daerah",
+        "score": 0
+      }
+    ],
+    "explanation": "Kemunculan berulang dengan kepercayaan tinggi memperkuat dugaan kebakaran. Pemeriksaan lapangan memastikan keadaan dan mempercepat pemadaman.",
+    "quickTip": "Berulang dan berkepercayaan tinggi berarti segera periksa.",
+    "reference": "Kisi-kisi SKB Kehutanan: deteksi dini",
+    "skbTags": [
+      "Titik Panas dan Peringkat Bahaya",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Sistem Peringkat Bahaya Kebakaran (SPBK) terutama dihitung dari data...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jumlah penduduk, luas desa, dan harga lahan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "suhu, kelembapan, angin, dan curah hujan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "jumlah petugas, kendaraan, dan pompa air",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jenis tanah, warna daun, dan umur pohon",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tinggi gelombang, arus, dan pasang surut",
+        "score": 0
+      }
+    ],
+    "explanation": "SPBK mengolah unsur cuaca menjadi kode kekeringan bahan bakar dan indeks perilaku api, lalu menghasilkan tingkat bahaya.",
+    "quickTip": "Bahaya kebakaran mengikuti cuaca.",
+    "reference": "Kisi-kisi SKB Kehutanan: deteksi dini",
+    "skbTags": [
+      "Titik Panas dan Peringkat Bahaya",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Kabupaten A mencatat 30 hotspot dan 27 di antaranya terbukti kebakaran. Kabupaten B mencatat 80 hotspot dan 20 di antaranya terbukti. Simpulan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kebakaran terbukti lebih banyak di B karena hotspotnya jauh lebih banyak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kebakaran terbukti lebih banyak di A, walaupun hotspotnya lebih sedikit",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Satelit tidak dapat dipakai di kedua kabupaten karena ada yang keliru",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kabupaten B tidak memerlukan patroli karena hotspotnya sering keliru",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kedua kabupaten memiliki jumlah kebakaran terbukti yang sama banyak",
+        "score": 0
+      }
+    ],
+    "explanation": "Di A terbukti 27 kebakaran (90%), di B 20 kebakaran (25%). Jumlah hotspot saja tidak menunjukkan jumlah kebakaran.",
+    "quickTip": "Bandingkan yang terbukti, bukan yang terdeteksi.",
+    "reference": "Kisi-kisi SKB Kehutanan: deteksi dini",
+    "skbTags": [
+      "Titik Panas dan Peringkat Bahaya",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Peringkat bahaya naik dari sedang menjadi ekstrem, tetapi belum ada hotspot. Kepala daerah meminta regu tetap libur. Saran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memadamkan lahan yang belum terbakar dengan bom air dari helikopter",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meliburkan regu karena belum ada satu pun titik panas yang terdeteksi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyiagakan regu dan menambah patroli karena api akan mudah menjalar",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menunggu asap terlihat dari kantor sebelum mengumpulkan peralatan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengubah peringkatnya menjadi sedang supaya masyarakat tidak khawatir",
+        "score": 0
+      }
+    ],
+    "explanation": "Peringkat bahaya memperkirakan mudahnya api muncul dan menjalar, sedangkan hotspot menunjukkan panas yang sudah ada. Pencegahan dilakukan sebelum titik api muncul.",
+    "quickTip": "Peringkat adalah peringatan, hotspot adalah kejadian.",
+    "reference": "Kisi-kisi SKB Kehutanan: deteksi dini",
+    "skbTags": [
+      "Titik Panas dan Peringkat Bahaya",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Tanah gambut terbentuk terutama dari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pasir pantai yang terbawa angin menuju daerah pedalaman",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sisa tumbuhan basah yang tidak terurai dengan sempurna",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "lumpur sungai yang mengeras karena panas matahari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "batu kapur yang larut oleh air hujan selama ribuan tahun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "abu gunung api yang mengendap di dasar danau yang mengering",
+        "score": 0
+      }
+    ],
+    "explanation": "Genangan membuat oksigen sangat sedikit sehingga penguraian bahan organik berjalan lambat dan menumpuk menjadi gambut.",
+    "quickTip": "Gambut: bahan organik dan genangan.",
+    "reference": "PP 71/2014 jo. PP 57/2016",
+    "skbTags": [
+      "Ekosistem Gambut",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Pembangunan sekat kanal di lahan gambut bertujuan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menahan air supaya gambut tetap basah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "memudahkan perahu mengangkut kayu tebangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memisahkan lahan milik warga dan perusahaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengurangi curah hujan di daerah sekitarnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mempercepat aliran air menuju laut lepas",
+        "score": 0
+      }
+    ],
+    "explanation": "Kanal terbuka mengeringkan gambut. Sekat menaikkan muka air sehingga gambut tidak mudah terbakar dan tidak cepat turun.",
+    "quickTip": "Gambut basah sulit terbakar.",
+    "reference": "PP 71/2014 jo. PP 57/2016",
+    "skbTags": [
+      "Ekosistem Gambut",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Kebakaran gambut lebih sulit dipadamkan daripada kebakaran rumput karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "regu dilarang memakai air ketika berada di lahan gambut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "nyala apinya selalu lebih tinggi daripada pohon di sekitarnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kebakaran gambut hanya terjadi pada malam hari yang lembap",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "gambut mengandung minyak yang tidak dapat bercampur air",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "bara merambat di bawah permukaan dan sering tidak terlihat",
+        "score": 5
+      }
+    ],
+    "explanation": "Api membara di dalam lapisan gambut dan dapat muncul di tempat lain. Pemadaman memerlukan penyuntikan air dan pembasahan yang menyeluruh.",
+    "quickTip": "Musuhnya bara di bawah tanah.",
+    "reference": "Pedoman pengendalian kebakaran hutan dan lahan",
+    "skbTags": [
+      "Ekosistem Gambut",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Muka air tanah di kebun pada fungsi budi daya gambut terukur 75 cm di bawah permukaan. Batas kerusakan menurut peraturan adalah lebih dari 40 cm. Langkah yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta pengelola menaikkan muka air dan memantaunya secara berkala",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menunggu musim hujan karena angka itu masih di bawah satu meter",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta pengelola memperdalam kanal supaya airnya cepat mengalir",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memindahkan alat ukur ke tepi kanal supaya angkanya menjadi kecil",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memujinya karena gambut yang kering lebih subur bagi semua tanaman",
+        "score": 0
+      }
+    ],
+    "explanation": "Kedalaman 75 cm melampaui batas 40 cm (0,4 meter), sehingga gambut dinyatakan rusak dan rawan terbakar. Pengelola wajib memulihkan tata airnya.",
+    "quickTip": "Lebih dalam airnya, lebih kering gambutnya.",
+    "reference": "PP 71/2014 jo. PP 57/2016",
+    "skbTags": [
+      "Ekosistem Gambut",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Desa ingin mencari penghasilan dari lahan gambut tanpa mengeringkannya. Usul yang paling sesuai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menanam sawit setelah muka air diturunkan sampai satu meter",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membakar semak setiap tahun supaya abunya menyuburkan lahan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menanam sagu dan memelihara ikan pada lahan yang tetap basah",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menanam jagung setelah membuat kanal sedalam dua meter",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menggali gambut dan menjualnya sebagai media tanam ke kota",
+        "score": 0
+      }
+    ],
+    "explanation": "Budi daya di lahan basah atau paludikultur memakai jenis yang tahan genangan, seperti sagu, dan perikanan. Tata air gambut tetap terjaga.",
+    "quickTip": "Pilih usaha yang menyukai air.",
+    "reference": "Kisi-kisi SKB Kehutanan: gambut",
+    "skbTags": [
+      "Ekosistem Gambut",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Akar tunjang pada Rhizophora terutama berfungsi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menopang pohon di lumpur dan membantu pertukaran udara",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menghasilkan bunga ketika air laut sedang surut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengusir ikan supaya tidak memakan daun muda",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menyimpan buah supaya tidak terbawa arus air pasang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyerap pasir supaya pantai menjadi lebih dalam",
+        "score": 0
+      }
+    ],
+    "explanation": "Lumpur mangrove lunak dan miskin oksigen. Akar tunjang memperkuat pohon dan memiliki pori untuk pertukaran gas.",
+    "quickTip": "Hubungkan bentuk akar dengan lumpurnya.",
+    "reference": "Kisi-kisi SKB Kehutanan: mangrove",
+    "skbTags": [
+      "Mangrove",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Di tepi laut terbuka dengan substrat berpasir dan sering tergenang, mangrove yang umumnya tumbuh paling depan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Nypa dan Heritiera",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Avicennia dan Sonneratia",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Shorea dan Dipterocarpus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tectona dan Swietenia",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bruguiera dan Xylocarpus",
+        "score": 0
+      }
+    ],
+    "explanation": "Avicennia dan Sonneratia adalah jenis perintis di garis depan. Bruguiera umumnya lebih ke darat, dan Nypa di daerah berair payau.",
+    "quickTip": "Ingat pelopornya: api-api dan pedada.",
+    "reference": "Kisi-kisi SKB Kehutanan: mangrove",
+    "skbTags": [
+      "Mangrove",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Hutan mangrove di belakang pantai ditebang untuk tambak. Dampak yang paling mungkin terjadi lebih dahulu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pasang surut berhenti karena tidak ada akar yang menahannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "suhu air laut turun karena tidak ada daun yang jatuh",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pantai lebih mudah terkikis dan tempat asuhan ikan hilang",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "air laut berubah menjadi tawar di sepanjang garis pantai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "curah hujan di daerah itu langsung bertambah dua kali lipat",
+        "score": 0
+      }
+    ],
+    "explanation": "Mangrove meredam gelombang, menahan sedimen, dan menjadi tempat asuhan ikan serta udang.",
+    "quickTip": "Pikirkan pelindung pantai dan tempat asuhan.",
+    "reference": "Kisi-kisi SKB Kehutanan: mangrove",
+    "skbTags": [
+      "Mangrove",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Sepuluh ribu bibit Rhizophora ditanam di hamparan lumpur yang selalu terendam. Setelah enam bulan, 90% mati. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menanam pada malam hari supaya bibit tidak terkena panas matahari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberi pupuk urea pada seluruh hamparan lumpur setiap minggu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menanam jumlah dua kali lipat dengan jenis dan tempat yang sama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memeriksa kecocokan jenis dan lama genangan sebelum menanam lagi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Mengecat ajir dengan warna terang supaya bibitnya mudah terlihat",
+        "score": 0
+      }
+    ],
+    "explanation": "Kegagalan rehabilitasi mangrove sering disebabkan lokasi yang salah. Lama genangan, ketinggian tempat, dan jenis harus sesuai, bukan sekadar jumlah bibit.",
+    "quickTip": "Cari sebab matinya sebelum mengulang.",
+    "reference": "Kisi-kisi SKB Kehutanan: mangrove",
+    "skbTags": [
+      "Mangrove",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Desa pesisir menginginkan pendapatan tambak dan perlindungan pantai. Rancangan yang paling memenuhi keduanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tambak dipindahkan ke tengah laut tanpa mengubah garis pantai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tambak wanamina dengan sebagian besar mangrove tetap dipertahankan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Tambak penuh, lalu dinding beton dibangun setelah pantai terkikis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mangrove ditebang bergiliran sampai seluruhnya menjadi tambak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mangrove dipagari dan warga dilarang menangkap ikan di sekitarnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Wanamina (silvofishery) memadukan mangrove dan budi daya ikan. Pantai tetap terlindungi, dan warga tetap memperoleh hasil.",
+    "quickTip": "Cari rancangan yang memadukan, bukan memilih salah satu.",
+    "reference": "Kisi-kisi SKB Kehutanan: mangrove",
+    "skbTags": [
+      "Mangrove",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Wilayah daratan yang menampung air hujan dan mengalirkannya melalui sungai utama ke laut atau danau disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "daerah aliran sungai",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "daerah irigasi teknis",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sempadan sungai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "cekungan air tanah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "daerah genangan waduk",
+        "score": 0
+      }
+    ],
+    "explanation": "Batas DAS adalah punggung bukit yang memisahkan arah aliran air.",
+    "quickTip": "Batasnya mengikuti topografi, bukan administrasi.",
+    "reference": "UU 37/2014 tentang Konservasi Tanah dan Air",
+    "skbTags": [
+      "Pengelolaan DAS",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Debit sungai pada musim hujan 300 m³/detik dan pada musim kemarau 3 m³/detik. Lima tahun lalu angkanya 150 dan 10. Perubahan itu menunjukkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kemampuan DAS menyimpan air menurun",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "kemampuan DAS menyimpan air meningkat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "alat ukurnya tidak dapat dipakai lagi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "curah hujan tahunan pasti berkurang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sungai itu berpindah ke DAS yang lain",
+        "score": 0
+      }
+    ],
+    "explanation": "Perbandingan debit terbesar dan terkecil naik dari 15 menjadi 100. Air hujan lebih banyak langsung mengalir dan lebih sedikit tersimpan di tanah.",
+    "quickTip": "Bagi debit terbesar dengan debit terkecil.",
+    "reference": "Kisi-kisi SKB Kehutanan: DAS",
+    "skbTags": [
+      "Pengelolaan DAS",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam rumus USLE, A = R × K × LS × C × P, faktor yang paling langsung diubah dengan menanam tanaman penutup tanah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "LS",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "A",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "R",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "K",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "C",
+        "score": 5
+      }
+    ],
+    "explanation": "C adalah faktor penutup dan pengelolaan tanaman. R erosivitas hujan, K erodibilitas tanah, LS panjang dan kemiringan lereng, dan P tindakan konservasi.",
+    "quickTip": "C untuk cover.",
+    "reference": "Kisi-kisi SKB Kehutanan: DAS",
+    "skbTags": [
+      "Pengelolaan DAS",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Sebidang lahan memiliki R × K = 180, LS = 1,5, C = 0,4, dan P = 0,2 menurut keadaan teras yang baik. Terasnya kemudian rusak sehingga P menjadi 1. Besar erosi berubah menjadi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lima kali semula",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "dua kali semula",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "satu setengah kali semula",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "delapan kali semula",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "seperlima semula",
+        "score": 0
+      }
+    ],
+    "explanation": "Faktor lain tetap, jadi perubahan mengikuti P: 1 : 0,2 = 5. Erosinya naik dari 21,6 menjadi 108 ton per hektare per tahun.",
+    "quickTip": "Cukup bandingkan faktor yang berubah.",
+    "reference": "Kisi-kisi SKB Kehutanan: DAS",
+    "skbTags": [
+      "Pengelolaan DAS",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Kota di hilir selalu banjir, sedangkan lahan kritis berada di kabupaten hulu. Kota hanya meninggikan tanggul setiap tahun. Pendekatan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkan kabupaten hulu ke provinsi lain supaya mudah diawasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kerja sama antardaerah untuk memulihkan hulu sekaligus menata hilir",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Meninggikan tanggul terus karena banjir hanya terjadi di wilayah kota",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Melarang hujan buatan di wilayah hulu selama musim kemarau panjang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menutup sungai di perbatasan supaya air tidak masuk ke wilayah kota",
+        "score": 0
+      }
+    ],
+    "explanation": "DAS melintasi batas administrasi. Penyebab di hulu tidak dapat diselesaikan hanya dengan bangunan di hilir.",
+    "quickTip": "Satu DAS, satu rencana pengelolaan.",
+    "reference": "UU 37/2014 tentang Konservasi Tanah dan Air",
+    "skbTags": [
+      "Pengelolaan DAS",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Memindahkan bibit dari tempat teduh ke tempat yang lebih terbuka secara bertahap sebelum ditanam bertujuan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mempercepat bibit menghasilkan buah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengurangi jumlah daun yang dimiliki bibit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membiasakan bibit dengan keadaan lapangan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "menghilangkan akar yang tumbuh terlalu panjang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memudahkan petugas menghitung jumlah bibit",
+        "score": 0
+      }
+    ],
+    "explanation": "Kegiatan ini disebut aklimatisasi atau pengerasan bibit, sehingga bibit lebih tahan panas dan kekeringan.",
+    "quickTip": "Bibit perlu dilatih sebelum pindah.",
+    "reference": "Kisi-kisi SKB Kehutanan: persemaian",
+    "skbTags": [
+      "Persemaian dan Rehabilitasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Dari 300 benih, 80% berkecambah. Dari yang berkecambah, 90% menjadi bibit siap tanam. Banyak bibit siap tanam adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "216",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "210",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "270",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "240",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "255",
+        "score": 0
+      }
+    ],
+    "explanation": "300 × 0,8 = 240 kecambah. 240 × 0,9 = 216 bibit.",
+    "quickTip": "Kalikan bertahap, jangan menjumlahkan persentasenya.",
+    "reference": "Kisi-kisi SKB Kehutanan: persemaian",
+    "skbTags": [
+      "Persemaian dan Rehabilitasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Benih yang kulitnya sangat keras direndam air panas atau dikikir sebelum ditanam. Tujuannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengurangi kebutuhan cahaya setelah bibit menjadi pohon",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mematahkan dormansi supaya benih cepat berkecambah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mengubah jenis benih menjadi jenis yang lebih unggul",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menambah berat benih supaya mudah ditanam di lereng",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membunuh lembaga supaya benih dapat disimpan lama",
+        "score": 0
+      }
+    ],
+    "explanation": "Kulit keras menghalangi air dan udara masuk. Perlakuan pendahuluan atau skarifikasi membukanya.",
+    "quickTip": "Kulit keras menahan air, jadi perlu dibuka.",
+    "reference": "Kisi-kisi SKB Kehutanan: persemaian",
+    "skbTags": [
+      "Persemaian dan Rehabilitasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Jarak tanam 3 m × 2 m dipakai pada lahan 1 hektare. Setelah setahun, 1.250 pohon hidup. Persentase tumbuhnya mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "90%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "67%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "80%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "75%",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "60%",
+        "score": 0
+      }
+    ],
+    "explanation": "10.000 : 6 = sekitar 1.667 bibit. 1.250 : 1.667 = sekitar 75%.",
+    "quickTip": "Hitung jumlah bibit awal dari jarak tanamnya.",
+    "reference": "Kisi-kisi SKB Kehutanan: rehabilitasi",
+    "skbTags": [
+      "Persemaian dan Rehabilitasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Program menanam sejuta pohon berhasil 95% pada bulan pertama, tetapi hanya 30% yang hidup pada tahun kedua. Anggaran seluruhnya habis untuk penanaman. Pelajaran terpenting adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Bibit harus ditanam lebih rapat supaya saling menopang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Program berikutnya sebaiknya memakai pohon plastik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Penanaman berikutnya harus memakai dua juta pohon",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Anggaran harus mencakup pemeliharaan dan penyulaman",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Penilaian cukup dilakukan pada bulan pertama saja",
+        "score": 0
+      }
+    ],
+    "explanation": "Kematian terjadi setelah penanaman, ketika tidak ada penyiangan, penyulaman, dan perlindungan. Keberhasilan diukur dari pohon yang hidup.",
+    "quickTip": "Menanam adalah awal, bukan akhir.",
+    "reference": "Kisi-kisi SKB Kehutanan: rehabilitasi",
+    "skbTags": [
+      "Persemaian dan Rehabilitasi",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Penjarangan dalam hutan tanaman dilakukan untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menambah jumlah pohon pada setiap hektare",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengganti jenis pohon dengan tanaman pangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memberi ruang tumbuh bagi pohon yang terbaik",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "mempercepat semua pohon menggugurkan daunnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengurangi cahaya yang mencapai lantai hutan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pohon yang kalah bersaing atau berbentuk buruk ditebang sehingga pohon pilihan memperoleh cahaya, air, dan hara lebih banyak.",
+    "quickTip": "Kurangi jumlah untuk menaikkan mutu.",
+    "reference": "Kisi-kisi SKB Kehutanan: silvikultur",
+    "skbTags": [
+      "Silvikultur",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Pada sistem Tebang Pilih Tanam Indonesia (TPTI), pohon yang ditebang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pohon induk yang menghasilkan benih paling banyak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pohon niagawi yang mencapai batas diameter tertentu",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "semua pohon yang tumbuh di sepanjang tepi sungai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "seluruh pohon dalam satu petak tanpa melihat ukurannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pohon muda yang diameternya paling kecil dalam petak",
+        "score": 0
+      }
+    ],
+    "explanation": "TPTI menebang pohon komersial di atas batas diameter dan menyisakan pohon inti serta pohon induk untuk rotasi berikutnya.",
+    "quickTip": "Tebang pilih berarti ada batas ukuran.",
+    "reference": "Kisi-kisi SKB Kehutanan: silvikultur",
+    "skbTags": [
+      "Silvikultur",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Jenis pohon yang memerlukan cahaya penuh sejak kecil disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "endemik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "toleran",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "epifit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "parasit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "intoleran",
+        "score": 5
+      }
+    ],
+    "explanation": "Jenis intoleran tidak tahan naungan dan cocok untuk lahan terbuka, misalnya jati dan sengon.",
+    "quickTip": "Toleran berarti tahan naungan, intoleran sebaliknya.",
+    "reference": "Kisi-kisi SKB Kehutanan: silvikultur",
+    "skbTags": [
+      "Silvikultur",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Bekas tebangan memiliki banyak anakan meranti yang sehat di bawah naungan sedang. Pilihan yang paling hemat dan sesuai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkan semua anakan ke lahan terbuka di tepi jalan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membersihkan semua anakan, lalu menanam jati di seluruh petak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memelihara permudaan alam itu dan membebaskannya dari gulma",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membuka seluruh tajuk supaya anakan memperoleh panas penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membakar lantai hutan supaya benih baru mudah berkecambah",
+        "score": 0
+      }
+    ],
+    "explanation": "Meranti muda umumnya memerlukan naungan. Permudaan alam yang cukup tidak perlu diganti, hanya dibantu tumbuh.",
+    "quickTip": "Manfaatkan yang sudah tumbuh dengan baik.",
+    "reference": "Kisi-kisi SKB Kehutanan: silvikultur",
+    "skbTags": [
+      "Silvikultur",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Hutan tanaman satu jenis diserang hama yang menyebar dalam dua bulan. Petak campuran di sebelahnya hanya rusak sedikit. Untuk penanaman berikutnya, saran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyemprot seluruh hutan dengan insektisida setiap minggu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menunda penanaman sampai semua serangga di daerah itu punah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menanam jenis yang sama dengan jarak yang lebih rapat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menanam jenis yang sama, tetapi pada bulan yang berbeda",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menanam beberapa jenis dalam petak dan memantau hamanya",
+        "score": 5
+      }
+    ],
+    "explanation": "Tegakan campuran memutus sumber makanan hama dan mendukung musuh alaminya, sehingga serangan tidak mudah meluas.",
+    "quickTip": "Keragaman menahan penyebaran hama.",
+    "reference": "Kisi-kisi SKB Kehutanan: silvikultur",
+    "skbTags": [
+      "Silvikultur",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Alat yang dipakai untuk mengukur tinggi pohon dari jarak tertentu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hagameter",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "barometer",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "higrometer",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "anemometer",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "planimeter",
+        "score": 0
+      }
+    ],
+    "explanation": "Hagameter atau klinometer mengukur tinggi berdasarkan sudut dan jarak. Higrometer mengukur kelembapan dan anemometer mengukur kecepatan angin.",
+    "quickTip": "Kenali besaran yang diukur setiap alat.",
+    "reference": "Kisi-kisi SKB Kehutanan: inventarisasi",
+    "skbTags": [
+      "Inventarisasi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam petak ukur 20 m × 20 m terdapat 4 pohon jati. Perkiraan banyak pohon jati per hektare adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100 pohon",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "160 pohon",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "80 pohon",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "200 pohon",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "400 pohon",
+        "score": 0
+      }
+    ],
+    "explanation": "Luas petak 400 m² = 0,04 hektare. 4 : 0,04 = 100 pohon per hektare.",
+    "quickTip": "Ubah luas petak menjadi hektare.",
+    "reference": "Kisi-kisi SKB Kehutanan: inventarisasi",
+    "skbTags": [
+      "Inventarisasi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Sebatang pohon berdiameter 40 cm, tinggi bebas cabang 20 m, dan angka bentuk 0,7. Dengan π = 3,14, volumenya mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "2,51 m³",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "7,03 m³",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0,88 m³",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "17,6 m³",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1,76 m³",
+        "score": 5
+      }
+    ],
+    "explanation": "V = ¼ × 3,14 × 0,4² × 20 × 0,7 = 1,76 m³. Tanpa angka bentuk hasilnya 2,51 m³.",
+    "quickTip": "Pakai diameter dalam meter dan jangan lupa angka bentuk.",
+    "reference": "Kisi-kisi SKB Kehutanan: inventarisasi",
+    "skbTags": [
+      "Inventarisasi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Surveyor menempatkan semua petak ukur di tepi jalan karena mudah dijangkau, lalu menyimpulkan potensi kayu seluruh hutan. Kelemahan utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "potensi kayu tidak dapat diperkirakan memakai petak ukur",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "petak di tepi jalan belum tentu mewakili seluruh hutan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "pohon di tepi jalan tidak memiliki diameter yang jelas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "petak di tepi jalan selalu memiliki luas yang lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "surveyor harus mengukur seluruh pohon tanpa pengecualian",
+        "score": 0
+      }
+    ],
+    "explanation": "Hutan di tepi jalan biasanya lebih terganggu. Petak harus disebar secara acak atau sistematik supaya mewakili seluruh kawasan.",
+    "quickTip": "Mudah dijangkau tidak berarti mewakili.",
+    "reference": "Kisi-kisi SKB Kehutanan: inventarisasi",
+    "skbTags": [
+      "Inventarisasi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Pada peta berskala 1:50.000, jarak 4 cm mewakili jarak sebenarnya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "20 km",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "4 km",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0,2 km",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "2 km",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "5 km",
+        "score": 0
+      }
+    ],
+    "explanation": "4 × 50.000 = 200.000 cm = 2 km.",
+    "quickTip": "Seratus ribu sentimeter sama dengan satu kilometer.",
+    "reference": "Kisi-kisi SKB Kehutanan: pemetaan",
+    "skbTags": [
+      "Pemetaan dan SIG",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Garis kontur yang digambar sangat rapat menunjukkan lereng yang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "datar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "terbuka",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "curam",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "berair",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berhutan",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap garis mewakili beda tinggi yang sama. Garis rapat berarti ketinggian berubah dalam jarak pendek.",
+    "quickTip": "Rapat berarti curam.",
+    "reference": "Kisi-kisi SKB Kehutanan: pemetaan",
+    "skbTags": [
+      "Pemetaan dan SIG",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-075",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Petugas ingin mengetahui bagian izin tambang yang masuk ke hutan lindung. Analisis SIG yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengubahan warna salah satu peta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penggabungan kedua legenda peta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pencetakan peta dalam ukuran besar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penghitungan jumlah titik koordinat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tumpang susun kedua peta",
+        "score": 5
+      }
+    ],
+    "explanation": "Tumpang susun (overlay) memotong dua lapisan sehingga wilayah irisan dan luasnya dapat dihitung.",
+    "quickTip": "Cari irisan dua wilayah: overlay.",
+    "reference": "Kisi-kisi SKB Kehutanan: pemetaan",
+    "skbTags": [
+      "Pemetaan dan SIG",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-076",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Sebuah petak berukuran 5 cm × 8 cm pada peta berskala 1:25.000. Luas sebenarnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100 hektare",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "400 hektare",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "250 hektare",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "25 hektare",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1.000 hektare",
+        "score": 0
+      }
+    ],
+    "explanation": "5 cm = 1.250 m dan 8 cm = 2.000 m. Luasnya 2.500.000 m² = 250 hektare.",
+    "quickTip": "Ubah kedua sisi sebelum mengalikan.",
+    "reference": "Kisi-kisi SKB Kehutanan: pemetaan",
+    "skbTags": [
+      "Pemetaan dan SIG",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-077",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Dua regu mencatat lokasi yang sama, tetapi titiknya berselisih ratusan meter pada peta. Alat keduanya berfungsi baik dan titiknya diambil di pohon yang sama. Penyebab yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "salah satu regu mengambil titik pada waktu siang hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "datum atau sistem koordinat yang dipakai berbeda",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "pohon itu berpindah karena akarnya terus tumbuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "baterai salah satu alat lebih penuh daripada yang lain",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "warna simbol titik pada kedua peta tidak sama",
+        "score": 0
+      }
+    ],
+    "explanation": "Datum yang berbeda, misalnya WGS 84 dan datum lama, menggeser koordinat secara tetap. Sistem acuan harus disamakan sebelum data digabung.",
+    "quickTip": "Selisih yang tetap mengarah pada sistem acuan.",
+    "reference": "Kisi-kisi SKB Kehutanan: pemetaan",
+    "skbTags": [
+      "Pemetaan dan SIG",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-078",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Perubahan bertahap dari lahan terbuka menjadi semak, lalu hutan, disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "adaptasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "suksesi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "migrasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "erosi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "evolusi",
+        "score": 0
+      }
+    ],
+    "explanation": "Suksesi adalah pergantian komunitas tumbuhan menuju keadaan yang lebih stabil.",
+    "quickTip": "Kata kuncinya: pergantian bertahap.",
+    "reference": "Kisi-kisi SKB Kehutanan: ekologi",
+    "skbTags": [
+      "Ekologi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-079",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Hubungan anggrek yang menempel di batang pohon tanpa merugikan pohon itu disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kompetisi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mutualisme",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "komensalisme",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "predasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "parasitisme",
+        "score": 0
+      }
+    ],
+    "explanation": "Anggrek memperoleh tempat dan cahaya, sedangkan pohon tidak diuntungkan dan tidak dirugikan.",
+    "quickTip": "Satu untung, satu netral.",
+    "reference": "Kisi-kisi SKB Kehutanan: ekologi",
+    "skbTags": [
+      "Ekologi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-080",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Spesies kunci (keystone species) adalah spesies yang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengaruhnya terhadap ekosistem jauh lebih besar daripada jumlahnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "hanya hidup di satu pulau dan tidak ditemukan di tempat yang lain",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "paling mudah dilihat pengunjung karena warnanya sangat mencolok",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jumlahnya paling banyak dibandingkan semua spesies di suatu tempat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "didatangkan dari negara lain lalu menyebar tanpa dapat dikendalikan",
+        "score": 0
+      }
+    ],
+    "explanation": "Hilangnya spesies kunci mengubah seluruh komunitas. Contohnya ara (Ficus) yang menyediakan buah sepanjang tahun bagi banyak satwa.",
+    "quickTip": "Ukurannya pengaruh, bukan jumlah.",
+    "reference": "Kisi-kisi SKB Kehutanan: ekologi",
+    "skbTags": [
+      "Ekologi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-081",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Hutan P memiliki 5 jenis pohon dengan jumlah merata. Hutan Q juga memiliki 5 jenis, tetapi 95% pohonnya satu jenis. Pernyataan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kekayaan jenis P lebih tinggi karena pohonnya lebih merata",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kedua hutan tidak dapat dibandingkan karena jenisnya sedikit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Keanekaragaman keduanya sama karena jumlah jenisnya sama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kekayaan jenisnya sama, tetapi keanekaragaman P lebih tinggi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Keanekaragaman Q lebih tinggi karena memiliki jenis dominan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kekayaan adalah jumlah jenis, sedangkan keanekaragaman juga memperhitungkan kemerataan. Indeks Shannon untuk P lebih tinggi.",
+    "quickTip": "Pisahkan jumlah jenis dan kemerataannya.",
+    "reference": "Kisi-kisi SKB Kehutanan: ekologi",
+    "skbTags": [
+      "Ekologi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-082",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Jalan raya akan membelah hutan menjadi dua. Populasi monyet daun di dalamnya jarang turun ke tanah. Upaya yang paling tepat untuk mengurangi dampaknya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberi makan satwa di bahu jalan pada pagi dan sore hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memasang papan nama jenis satwa di sepanjang tepi jalan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menebang pohon tepi jalan supaya satwanya mudah terlihat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memindahkan semua monyet ke salah satu sisi hutan saja",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mempertahankan atau membangun penghubung tajuk di atas jalan",
+        "score": 5
+      }
+    ],
+    "explanation": "Satwa arboreal memerlukan hubungan antartajuk. Tanpa itu, populasi terpisah, kawin sekerabat, dan lebih rentan punah.",
+    "quickTip": "Sesuaikan jalur dengan cara satwa bergerak.",
+    "reference": "Kisi-kisi SKB Kehutanan: ekologi",
+    "skbTags": [
+      "Ekologi Hutan",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-083",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Spesies yang terancam punah dan perdagangan komersialnya dari alam dilarang tercantum dalam CITES...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Appendix I",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Appendix II",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Annex B",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Appendix III",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Annex D",
+        "score": 0
+      }
+    ],
+    "explanation": "Appendix I memuat jenis yang terancam punah. Appendix II memuat jenis yang perdagangannya dikendalikan supaya tidak terancam.",
+    "quickTip": "Angka I berarti paling ketat.",
+    "reference": "CITES",
+    "skbTags": [
+      "Satwa Liar",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-084",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Orang utan hasil sitaan yang sudah lama dipelihara manusia sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dijual kepada kebun binatang yang menawar paling tinggi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "langsung dilepas ke hutan terdekat pada hari yang sama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dikembalikan kepada pemelihara lamanya supaya tidak stres",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dirawat dan direhabilitasi sebelum dilepasliarkan ke hutan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "ditempatkan di kantor sebagai sarana pendidikan pengunjung",
+        "score": 0
+      }
+    ],
+    "explanation": "Satwa perlu diperiksa kesehatannya dan dilatih mencari makan serta menghindari manusia. Pelepasan tanpa persiapan membahayakan satwa itu dan populasi liar.",
+    "quickTip": "Periksa, pulihkan, nilai, baru lepaskan.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Satwa Liar",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-085",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Kamera jebak mencatat harimau yang sama berdasarkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tinggi pohon yang berada di belakangnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "waktu satwa itu melintas pada malam hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "arah berjalan satwa ketika melewati kamera",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "warna mata yang berubah menurut musimnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pola loreng yang berbeda pada setiap individu",
+        "score": 5
+      }
+    ],
+    "explanation": "Pola loreng setiap harimau unik seperti sidik jari, sehingga jumlah individu dapat diperkirakan.",
+    "quickTip": "Loreng adalah sidik jari harimau.",
+    "reference": "Kisi-kisi SKB Kehutanan: satwa liar",
+    "skbTags": [
+      "Satwa Liar",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-086",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Gajah memasuki kebun jagung setiap panen dan warga mulai memasang racun. Solusi yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Penembakan gajah terbesar supaya anggota kawanan lainnya merasa takut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Pembiaran karena kerusakan kebun merupakan risiko yang wajar bagi petani",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pemindahan seluruh gajah ke kebun binatang di provinsi yang berbeda",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penghalauan bersama, peringatan dini, dan tanaman yang dihindari gajah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Pemberian pagar listrik bertegangan tinggi yang dapat mematikan gajah",
+        "score": 0
+      }
+    ],
+    "explanation": "Tindakan harus melindungi gajah sekaligus penghidupan warga. Pola masuk saat panen dapat diantisipasi, dan pilihan tanaman mengurangi daya tariknya.",
+    "quickTip": "Lindungi keduanya: satwa dan warga.",
+    "reference": "Kisi-kisi SKB Kehutanan: konflik satwa",
+    "skbTags": [
+      "Satwa Liar",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-087",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Penjual daring menawarkan \"burung hasil penangkaran\" berjenis dilindungi. Ia tidak dapat menunjukkan izin, dan burungnya tidak bercincin. Simpulan awal yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Penjualannya sah karena ia sudah menuliskan kata penangkaran dalam iklannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Penjualannya sah selama burung itu tidak dikirimkan ke luar negeri",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Asal-usulnya diragukan dan perlu diselidiki lebih lanjut oleh petugas",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Burung itu pasti hasil penangkaran karena tampak sehat dan jinak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pembeli yang harus mengurus izin setelah burungnya sampai di rumah",
+        "score": 0
+      }
+    ],
+    "explanation": "Satwa hasil penangkaran harus dapat ditelusuri lewat izin, sertifikat, dan penandaan seperti cincin. Ketiadaannya menjadi petunjuk, dan pembuktiannya dilakukan lewat penyelidikan.",
+    "quickTip": "Klaim penangkaran harus dapat ditelusuri.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Satwa Liar",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-088",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Skema yang termasuk perhutanan sosial adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cagar alam, suaka margasatwa, dan taman nasional",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hutan desa, hutan kemasyarakatan, dan hutan tanaman rakyat",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "taman buru, kebun raya, dan taman safari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hutan primer, hutan sekunder, dan hutan rawa",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hutan kota, jalur hijau, dan taman bermain",
+        "score": 0
+      }
+    ],
+    "explanation": "Selain ketiganya, perhutanan sosial mencakup hutan adat dan kemitraan kehutanan.",
+    "quickTip": "Lima skema: desa, kemasyarakatan, tanaman rakyat, adat, kemitraan.",
+    "reference": "PermenLHK 9/2021 tentang Perhutanan Sosial",
+    "skbTags": [
+      "Perhutanan Sosial",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-089",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Persetujuan pengelolaan perhutanan sosial memberi masyarakat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kebebasan menebang seluruh pohon di dalamnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hak mengubah kawasan itu menjadi permukiman",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hak menjual lahan hutan itu kepada pihak lain",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sertifikat hak milik atas nama ketua kelompok",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hak mengelola, bukan hak memiliki kawasan hutannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Kawasan hutannya tetap berstatus semula. Persetujuan tidak boleh diperjualbelikan atau dijadikan agunan.",
+    "quickTip": "Kelola, bukan miliki.",
+    "reference": "PermenLHK 9/2021 tentang Perhutanan Sosial",
+    "skbTags": [
+      "Perhutanan Sosial",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-090",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Menanam kopi di bawah tegakan pohon di areal hutan kemasyarakatan merupakan contoh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tebang habis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hidroponik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "agroforestri",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "monokultur",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "transmigrasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Agroforestri memadukan pohon dan tanaman pertanian pada lahan yang sama sehingga hutan tetap berfungsi dan warga memperoleh hasil.",
+    "quickTip": "Agro + forestri: tani dan hutan.",
+    "reference": "PermenLHK 9/2021 tentang Perhutanan Sosial",
+    "skbTags": [
+      "Perhutanan Sosial",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-091",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Kelompok hutan desa memperoleh persetujuan, tetapi dua tahun kemudian tidak ada kegiatan. Anggotanya berkata tidak tahu cara menyusun rencana dan menjual hasil. Penyuluh sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membagikan bibit sebanyak-banyaknya tanpa bertanya kebutuhannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mendampingi penyusunan rencana kelola dan membuka akses pasar",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menyusun sendiri rencananya, lalu meminta ketua menandatangani",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menunggu kelompok itu belajar sendiri dari desa yang lebih maju",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengusulkan pencabutan persetujuan karena kelompoknya malas",
+        "score": 0
+      }
+    ],
+    "explanation": "Masalahnya adalah kemampuan, bukan kemauan. Pendampingan membuat kelompok mampu menyusun rencana dan menjalankannya sendiri.",
+    "quickTip": "Jawab hambatan yang disebutkan warga.",
+    "reference": "Kisi-kisi SKB Kehutanan: penyuluhan",
+    "skbTags": [
+      "Perhutanan Sosial",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-092",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Hasil madu hutan kelompok A dijual mentah Rp80.000 per kilogram. Setelah disaring dan dikemas dengan biaya Rp25.000, harganya Rp150.000. Untuk 200 kg, tambahan keuntungannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp30.000.000",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp5.000.000",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp14.000.000",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp9.000.000",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Rp16.000.000",
+        "score": 0
+      }
+    ],
+    "explanation": "Tambahan per kilogram 150.000 − 25.000 − 80.000 = Rp45.000. Untuk 200 kg, Rp9.000.000.",
+    "quickTip": "Kurangi biaya pengolahan dan harga jual semula.",
+    "reference": "Kisi-kisi SKB Kehutanan: penyuluhan",
+    "skbTags": [
+      "Perhutanan Sosial",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-093",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Contoh hasil hutan bukan kayu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kayu bulat dan kayu lapis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "arang kayu dan serbuk gergaji",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kayu gergajian dan venir",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "papan, balok, dan kusen",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "damar, rotan, dan madu",
+        "score": 5
+      }
+    ],
+    "explanation": "Hasil hutan bukan kayu adalah hasil hayati selain kayu, baik nabati maupun hewani.",
+    "quickTip": "Coret semua yang berasal dari kayu.",
+    "reference": "UU 41/1999 tentang Kehutanan",
+    "skbTags": [
+      "Hasil Hutan dan Legalitas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-094",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Pungutan negara atas hasil hutan yang dipungut dari hutan negara berupa...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pajak Pertambahan Nilai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Bea Balik Nama Kendaraan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pajak Bumi dan Bangunan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Provisi Sumber Daya Hutan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Retribusi Parkir Kawasan",
+        "score": 0
+      }
+    ],
+    "explanation": "Provisi Sumber Daya Hutan (PSDH) adalah pengganti nilai intrinsik hasil hutan dan termasuk penerimaan negara bukan pajak.",
+    "quickTip": "PSDH termasuk PNBP, bukan pajak.",
+    "reference": "PP tentang PNBP bidang kehutanan",
+    "skbTags": [
+      "Hasil Hutan dan Legalitas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-095",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pabrik menerima 1.000 m³ kayu bulat dan menghasilkan 850 m³ papan. Rendemen wajar jenis itu sekitar 55%. Pemeriksa sebaiknya mencurigai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mesin pabrik yang bekerja terlalu lambat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kayu bulat yang dibeli terlalu mahal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "papan yang kadar airnya terlalu rendah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "adanya kayu masuk yang tidak tercatat",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "jumlah pekerja yang terlalu sedikit",
+        "score": 0
+      }
+    ],
+    "explanation": "Dengan rendemen 55%, hasil wajarnya sekitar 550 m³. Kelebihan 300 m³ menandakan bahan baku lain yang belum dilaporkan, dan perlu diperiksa.",
+    "quickTip": "Bandingkan bahan masuk, rendemen, dan hasil.",
+    "reference": "Kisi-kisi SKB Kehutanan: legalitas kayu",
+    "skbTags": [
+      "Hasil Hutan dan Legalitas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-096",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pengrajin rotan mengeluh rotan alam makin jauh dicari. Data menunjukkan pengambilan 60 ton per tahun, sedangkan pertumbuhannya 40 ton. Kebijakan yang paling berkelanjutan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambah pemungut supaya rotan yang jauh dapat segera diangkut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membiarkannya karena rotan termasuk hasil hutan yang tidak terbatas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menaikkan panen menjadi 80 ton sebelum rotannya benar-benar habis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Melarang kerajinan rotan dan mengganti pekerjaannya dengan tambang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membatasi panen di bawah pertumbuhan dan membudidayakan rotan",
+        "score": 5
+      }
+    ],
+    "explanation": "Panen melampaui pertumbuhan 20 ton per tahun sehingga stok menurun. Pembatasan menjaga stok, dan budi daya menjaga pasokan pengrajin.",
+    "quickTip": "Panen tidak boleh melebihi pertumbuhan.",
+    "reference": "Kisi-kisi SKB Kehutanan: hasil hutan bukan kayu",
+    "skbTags": [
+      "Hasil Hutan dan Legalitas",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-097",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Pohon mengurangi karbon dioksida di udara melalui proses...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "gutasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "respirasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "transpirasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dekomposisi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "fotosintesis",
+        "score": 5
+      }
+    ],
+    "explanation": "Fotosintesis mengubah karbon dioksida dan air menjadi karbohidrat yang tersimpan sebagai biomassa.",
+    "quickTip": "Yang menyerap CO₂ adalah fotosintesis.",
+    "reference": "Kisi-kisi SKB Kehutanan: perubahan iklim",
+    "skbTags": [
+      "Karbon dan Perubahan Iklim",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-098",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Lima tempat penyimpanan karbon di hutan mencakup biomassa atas tanah, biomassa bawah tanah, kayu mati, serasah, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bahan organik tanah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "batuan induk",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "air hujan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "uap air daun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "udara di bawah tajuk",
+        "score": 0
+      }
+    ],
+    "explanation": "Tanah menyimpan karbon organik dalam jumlah besar, terutama di lahan gambut dan mangrove.",
+    "quickTip": "Lengkapi dari atas ke bawah: pohon, akar, kayu mati, serasah, tanah.",
+    "reference": "Pedoman IPCC",
+    "skbTags": [
+      "Karbon dan Perubahan Iklim",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-099",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Tegakan memiliki biomassa kering 100 ton per hektare. Dengan fraksi karbon 0,47 dan faktor 44/12, simpanan setara CO₂-nya mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100 ton per hektare",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "213 ton per hektare",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "367 ton per hektare",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "172 ton per hektare",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "47 ton per hektare",
+        "score": 0
+      }
+    ],
+    "explanation": "100 × 0,47 = 47 ton karbon. 47 × 44/12 = sekitar 172 ton CO₂.",
+    "quickTip": "Dua langkah: biomassa ke karbon, lalu karbon ke CO₂.",
+    "reference": "Pedoman IPCC",
+    "skbTags": [
+      "Karbon dan Perubahan Iklim",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-hut-100",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Proyek melindungi hutan 1.000 hektare dan mengklaim penurunan emisi. Pada masa yang sama, penebangan berpindah ke hutan sebelah. Masalah pada klaim itu disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kesalahan datum",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kemurnian benih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kebocoran emisi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "penyusutan peta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kelebihan tajuk",
+        "score": 0
+      }
+    ],
+    "explanation": "Kebocoran (leakage) terjadi ketika emisi hanya berpindah ke luar batas proyek. Penurunan bersihnya harus dikurangi emisi yang berpindah itu.",
+    "quickTip": "Periksa apa yang terjadi di luar batas proyek.",
+    "reference": "Kisi-kisi SKB Kehutanan: perubahan iklim",
+    "skbTags": [
+      "Karbon dan Perubahan Iklim",
+      "Kehutanan",
+      "Polhut",
+      "Manggala Agni"
+    ],
+    "status": "PUBLISHED"
+  }
+]

@@ -117,8 +117,8 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
     <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Radar formasi"
-        title={failing ? `Sinkron gagal ${num(failing)}× berturut-turut` : stale ? "Data belum disinkronkan lebih dari sehari" : `${num(data.summary.totalFormasi)} formasi, data terbaru`}
-        detail={`Terakhir berhasil ${checked ? relatif(checked) : "belum pernah"}.${data.sync?.lastError ? ` ${data.sync.lastError}` : ""}`}
+        title={failing ? `Sinkron gagal ${num(failing)}× berturut-turut` : stale ? "Data lebih dari sehari belum disinkronkan" : `${num(data.summary.totalFormasi)} formasi, data terbaru`}
+        detail={`${checked ? `Terakhir berhasil ${relatif(checked)}.` : "Belum pernah berhasil sinkron."}${failing ? " Lihat rincian di bawah." : ""}`}
         art="cpns-duo-banner"
         actions={
           <>
@@ -135,6 +135,10 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
           { label: "Belum ada edaran", value: num(missing), note: "klik untuk melihat", warn: missing > 0, active: edaranFilter === "MISSING", onClick: () => pick("MISSING") },
         ]}
       />
+
+      {failing > 0 && data.sync?.lastError && (
+        <p role="alert" className="rounded-2xl bg-amber-50 px-4 py-2.5 text-[13px] text-amber-950 [overflow-wrap:anywhere]">Pesan kegagalan terakhir: {data.sync.lastError}</p>
+      )}
 
       <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
         <Panel className="flex flex-col">

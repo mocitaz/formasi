@@ -1,0 +1,4502 @@
+[
+  {
+    "id": "q-skb-jak-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Tahap ketika suatu masalah mulai mendapat perhatian serius dari pemerintah disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "implementasi kebijakan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penetapan agenda",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "formulasi kebijakan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "evaluasi kebijakan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "adopsi kebijakan",
+        "score": 0
+      }
+    ],
+    "explanation": "Siklusnya: agenda, formulasi, adopsi, implementasi, evaluasi. Masalah harus masuk agenda sebelum pilihan kebijakannya dirumuskan.",
+    "quickTip": "Mendapat perhatian: masuk agenda.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: siklus kebijakan",
+    "skbTags": [
+      "Siklus Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam model Kingdon, jendela kebijakan terbuka ketika tiga aliran bertemu, yaitu aliran masalah, aliran kebijakan, dan aliran...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "anggaran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "budaya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hukum",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "informasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "politik",
+        "score": 5
+      }
+    ],
+    "explanation": "Masalah yang diakui, solusi yang tersedia, dan suasana politik yang mendukung harus hadir bersamaan.",
+    "quickTip": "Masalah, solusi, politik.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: siklus kebijakan",
+    "skbTags": [
+      "Siklus Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Kementerian memperbaiki program tahun lalu sedikit demi sedikit tanpa mengubah arah dasarnya. Pendekatan ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "revolusioner",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "inkremental",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "tong sampah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "elite murni",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "rasional menyeluruh",
+        "score": 0
+      }
+    ],
+    "explanation": "Model inkremental (Lindblom) menghasilkan perubahan kecil dari kebijakan yang sudah ada. Risikonya rendah, tetapi masalah mendasar dapat terlewat.",
+    "quickTip": "Sedikit demi sedikit: inkremental.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: model kebijakan",
+    "skbTags": [
+      "Siklus Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Banjir besar membuat pembenahan drainase yang ditolak tiga tahun lalu kini didukung semua pihak. Kajian teknisnya sudah selesai. Langkah penelaah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunggu perhatian publik mereda supaya pembahasannya lebih tenang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memulai kajian baru dari awal dengan jadwal tiga tahun berikutnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengusulkan proyek lain yang tidak berkaitan supaya ikut disetujui",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memperbarui kajian itu dan segera menyiapkan usulan keputusannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menyimpan kajian itu karena pernah ditolak pada masa sebelumnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesempatan kebijakan sering singkat. Kajian yang sudah siap cukup diperbarui datanya, lalu diajukan ketika dukungan tersedia.",
+    "quickTip": "Jendela terbuka, solusinya harus siap.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: siklus kebijakan",
+    "skbTags": [
+      "Siklus Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Peraturan daerah larangan plastik sudah terbit, tetapi petugas, anggaran, dan sanksinya tidak pernah disiapkan. Dua tahun kemudian tidak ada perubahan. Kelemahan utamanya terletak pada tahap...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "implementasi, karena sarana pelaksanaannya tidak disediakan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "formulasi, karena plastik tidak dapat diatur oleh daerah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penetapan agenda, karena masalah plastiknya belum diakui",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "evaluasi, karena hasilnya sudah tercapai sebelum diukur",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "adopsi, karena peraturannya belum pernah disahkan pemerintah",
+        "score": 0
+      }
+    ],
+    "explanation": "Masalahnya sudah masuk agenda dan aturannya sudah disahkan. Yang tidak berjalan adalah pelaksanaan, walaupun penyebabnya dapat bermula dari perancangan yang mengabaikan sumber daya.",
+    "quickTip": "Cari tahap terakhir yang berhasil.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: siklus kebijakan",
+    "skbTags": [
+      "Siklus Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Teknik bertanya \"mengapa\" berulang kali untuk menemukan sebab dasar suatu masalah disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "5 Whys",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "SWOT",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pareto",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Delphi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Gantt",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap jawaban ditanyakan lagi sebabnya sampai ditemukan sebab yang dapat ditindaklanjuti.",
+    "quickTip": "Whys berarti mengapa.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis masalah",
+    "skbTags": [
+      "Perumusan Masalah",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Rumusan masalah kebijakan yang paling baik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Obat sebaiknya dibeli lebih banyak supaya masyarakat menjadi puas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Petugas puskesmas kurang peduli terhadap kebutuhan obat para pasiennya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sebanyak 38% puskesmas kehabisan obat dasar lebih dari 7 hari pada 2025",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Pemerintah belum membangun gudang obat baru di setiap kecamatan yang ada",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pelayanan kesehatan di daerah ini masih sangat buruk dan mengecewakan",
+        "score": 0
+      }
+    ],
+    "explanation": "Rumusan yang baik menyebut apa, seberapa besar, di mana, dan kapan. Rumusan tidak menuduh orang dan tidak menyelipkan solusi.",
+    "quickTip": "Terukur, tanpa solusi tersembunyi.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis masalah",
+    "skbTags": [
+      "Perumusan Masalah",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam pohon masalah, akar pohon menggambarkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tujuan program",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pelaku kebijakan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "akibat masalah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penyebab masalah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "anggaran program",
+        "score": 0
+      }
+    ],
+    "explanation": "Batangnya adalah masalah utama, akarnya penyebab, dan cabangnya akibat.",
+    "quickTip": "Akar di bawah: sebab.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis masalah",
+    "skbTags": [
+      "Perumusan Masalah",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Dinas menyatakan masalahnya \"kurang mesin antrean\". Data menunjukkan 70% waktu tunggu terjadi karena berkas diperiksa dua kali oleh dua bagian. Tindakan penelaah yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Merumuskan ulang masalahnya menjadi pemeriksaan berkas yang berulang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menghapus semua pemeriksaan berkas supaya antreannya cepat berakhir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengusulkan pembelian mesin antrean dengan jumlah dua kali lebih banyak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menambah satu bagian lagi untuk mengawasi kedua pemeriksaan tersebut",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyatakan masalah selesai karena penyebabnya sudah diketahui dinas",
+        "score": 0
+      }
+    ],
+    "explanation": "\"Kurang mesin\" adalah solusi yang disamarkan sebagai masalah. Data menunjuk pada proses ganda, sehingga prosesnya yang perlu diperbaiki.",
+    "quickTip": "Waspadai solusi yang menyamar sebagai masalah.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis masalah",
+    "skbTags": [
+      "Perumusan Masalah",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Angka kecelakaan naik 20%, sedangkan jumlah kendaraan naik 50%. Kepala bagian ingin menulis \"jalan makin berbahaya\". Saran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunda laporan sampai jumlah kecelakaannya kembali seperti semula",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghapus data kendaraan supaya simpulannya menjadi lebih sederhana",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menulisnya karena jumlah kecelakaan memang terbukti bertambah banyak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menghitung kecelakaan per kendaraan dan melihat keparahannya dahulu",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menulis bahwa jalan makin aman tanpa memeriksa data korban jiwanya",
+        "score": 0
+      }
+    ],
+    "explanation": "Per kendaraan, risikonya turun (1,2 : 1,5 = 0,8). Namun jumlah korban dan keparahannya tetap perlu dilihat sebelum menyimpulkan.",
+    "quickTip": "Bandingkan dengan jumlah paparannya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis masalah",
+    "skbTags": [
+      "Perumusan Masalah",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Dalam analisis kebijakan, pilihan \"tidak melakukan apa-apa\" dimasukkan sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "syarat anggaran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hasil evaluasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pilihan terbaik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bukti kelalaian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pembanding dasar",
+        "score": 5
+      }
+    ],
+    "explanation": "Keadaan tanpa kebijakan baru menunjukkan tambahan manfaat dan biaya dari setiap pilihan.",
+    "quickTip": "Status quo menjadi garis dasar.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis alternatif",
+    "skbTags": [
+      "Penyusunan Alternatif",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Kriteria yang menilai apakah manfaat dan beban kebijakan terbagi secara adil disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kelayakan teknis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "efektivitas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "efisiensi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "responsivitas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ekuitas",
+        "score": 5
+      }
+    ],
+    "explanation": "Efektivitas menilai tercapainya tujuan. Efisiensi membandingkan hasil dengan biaya. Ekuitas menilai keadilan pembagiannya.",
+    "quickTip": "Adil: ekuitas.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis alternatif",
+    "skbTags": [
+      "Penyusunan Alternatif",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Memberi potongan pajak kepada perusahaan yang mengurangi limbah merupakan alat kebijakan berupa...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sanksi pidana",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penyediaan langsung",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "insentif ekonomi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "kampanye informasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "larangan langsung",
+        "score": 0
+      }
+    ],
+    "explanation": "Insentif mengubah perilaku lewat keuntungan atau biaya. Larangan mengubahnya lewat kewajiban dan sanksi.",
+    "quickTip": "Potongan pajak: insentif.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: instrumen kebijakan",
+    "skbTags": [
+      "Penyusunan Alternatif",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Bobot kriteria: dampak 50%, biaya 30%, kemudahan 20%. Nilai A berturut-turut 60, 80, 90 dan nilai B 80, 60, 70. Hasil yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A 70 dan B 72, sehingga selisihnya sudah meyakinkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "A unggul dengan nilai 77, sehingga langsung dapat dipilih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "B unggul dengan nilai 70, sehingga langsung dapat dipilih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "A dan B sama-sama 72, sehingga perlu uji kepekaan bobotnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "A 72 dan B 70, sehingga selisihnya sudah meyakinkan",
+        "score": 0
+      }
+    ],
+    "explanation": "A = 30 + 24 + 18 = 72. B = 40 + 18 + 14 = 72. Karena sama, periksa bagaimana hasil berubah bila bobotnya digeser.",
+    "quickTip": "Kalikan sesuai urutan bobotnya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis alternatif",
+    "skbTags": [
+      "Penyusunan Alternatif",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Tim hanya menyajikan satu pilihan kepada menteri dan dua pilihan lain yang jelas tidak masuk akal. Masalah utama pada naskah itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "naskahnya terlalu jujur karena memperlihatkan pilihan yang tidak baik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "naskahnya tidak boleh memuat pilihan karena itu wewenang menteri",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pilihannya semu sehingga pengambil keputusan tidak benar-benar memilih",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pilihannya harus selalu berjumlah lima supaya memenuhi syarat formal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pilihannya terlalu banyak sehingga menteri memerlukan waktu yang lama",
+        "score": 0
+      }
+    ],
+    "explanation": "Alternatif boneka menyembunyikan pilihan yang nyata. Setiap alternatif harus layak dan dinilai dengan ukuran yang sama.",
+    "quickTip": "Setiap pilihan harus sungguh-sungguh layak.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis alternatif",
+    "skbTags": [
+      "Penyusunan Alternatif",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Program dengan manfaat Rp150 miliar dan biaya Rp100 miliar memiliki rasio manfaat terhadap biaya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0,5",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "2,5",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0,67",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "1,5",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "15",
+        "score": 0
+      }
+    ],
+    "explanation": "150 : 100 = 1,5. Nilai di atas 1 berarti manfaatnya melebihi biaya.",
+    "quickTip": "Manfaat dibagi biaya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis biaya manfaat",
+    "skbTags": [
+      "Analisis Biaya dan Manfaat",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Uang yang sudah dikeluarkan dan tidak dapat kembali, sehingga tidak boleh menentukan keputusan berikutnya, disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "biaya sosial",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "biaya hangus",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "biaya peluang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "biaya marginal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "biaya tetap",
+        "score": 0
+      }
+    ],
+    "explanation": "Keputusan melanjutkan proyek harus melihat biaya dan manfaat yang akan datang, bukan uang yang telanjur habis.",
+    "quickTip": "Sudah hangus, jangan dijadikan alasan.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis biaya manfaat",
+    "skbTags": [
+      "Analisis Biaya dan Manfaat",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Bila hasil program sulit dinilai dengan uang, seperti jumlah nyawa yang selamat, metode yang lebih tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "analisis laba rugi tahunan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "analisis penyusutan aset",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "analisis titik impas usaha",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "analisis harga pokok jual",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "analisis efektivitas biaya",
+        "score": 5
+      }
+    ],
+    "explanation": "Analisis efektivitas biaya membandingkan biaya per satuan hasil, misalnya biaya untuk setiap nyawa yang selamat.",
+    "quickTip": "Hasilnya tetap dalam satuan alaminya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis biaya manfaat",
+    "skbTags": [
+      "Analisis Biaya dan Manfaat",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Program membutuhkan Rp50 miliar sekarang dan menghasilkan manfaat Rp66 miliar setahun lagi. Dengan tingkat diskonto 10%, nilai bersih sekarangnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp10 miliar",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Rp6 miliar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp11 miliar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp4 miliar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rp16 miliar",
+        "score": 0
+      }
+    ],
+    "explanation": "66 : 1,1 = Rp60 miliar. Dikurangi biaya Rp50 miliar menjadi Rp10 miliar.",
+    "quickTip": "Ubah manfaat ke nilai sekarang dahulu.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis biaya manfaat",
+    "skbTags": [
+      "Analisis Biaya dan Manfaat",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Program X menyelamatkan 40 nyawa dengan Rp20 miliar. Program Y menyelamatkan 60 nyawa dengan Rp36 miliar. Dana tersedia Rp40 miliar, dan setiap program hanya dapat dijalankan sekali. Bila tujuannya menyelamatkan nyawa sebanyak mungkin, pilihannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Y, karena hasilnya terbesar walaupun biaya per nyawanya lebih tinggi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "X, karena biaya per nyawanya lebih rendah walaupun hasilnya lebih kecil",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "X dua kali, karena sisa dananya cukup untuk mengulang program itu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tidak keduanya, karena biaya per nyawanya lebih dari Rp400 juta",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "X dan Y, karena jumlah biaya keduanya masih di bawah dana yang ada",
+        "score": 0
+      }
+    ],
+    "explanation": "X Rp500 juta per nyawa dan Y Rp600 juta per nyawa. Keduanya sekaligus memerlukan Rp56 miliar. Karena tidak dapat diulang, Y menyelamatkan nyawa paling banyak.",
+    "quickTip": "Perhatikan batas dana dan tujuan yang diminta.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis biaya manfaat",
+    "skbTags": [
+      "Analisis Biaya dan Manfaat",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Lampu jalan dapat dinikmati semua orang, dan pemakaian seseorang tidak mengurangi pemakaian orang lain. Lampu jalan adalah contoh barang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "privat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "klub",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mewah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "inferior",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "publik",
+        "score": 5
+      }
+    ],
+    "explanation": "Barang publik tidak dapat dikecualikan dan tidak bersaing dalam pemakaiannya.",
+    "quickTip": "Semua dapat memakai, tidak saling mengurangi.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: ekonomi publik",
+    "skbTags": [
+      "Ekonomi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Asap pabrik mengganggu kesehatan warga, tetapi kerugiannya tidak dihitung dalam harga produk. Keadaan ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "eksternalitas negatif",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "eksternalitas positif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "surplus konsumen",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "inflasi biaya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "monopoli alamiah",
+        "score": 0
+      }
+    ],
+    "explanation": "Biaya ditanggung pihak lain di luar transaksi. Pajak, standar emisi, atau larangan dapat memperbaikinya.",
+    "quickTip": "Pihak luar menanggung biaya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: ekonomi publik",
+    "skbTags": [
+      "Ekonomi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Pemerintah menetapkan harga tertinggi beras jauh di bawah harga pasar tanpa menambah pasokan. Akibat yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "beras berlimpah di semua toko",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "beras menjadi langka di pasar resmi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "permintaan beras langsung menurun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penjual menambah pasokan berasnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "petani menanam padi lebih banyak",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada harga rendah, permintaan naik dan penawaran turun sehingga terjadi kekurangan.",
+    "quickTip": "Harga ditekan, pasokan menghilang.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: ekonomi publik",
+    "skbTags": [
+      "Ekonomi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Subsidi bahan bakar Rp100 miliar dinikmati 60% oleh kelompok kaya. Pemerintah ingin membantu keluarga miskin dengan dana yang sama. Pilihan yang paling tepat sasaran adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambah subsidi yang sama supaya bagian keluarga miskin ikut naik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengalihkannya bertahap menjadi bantuan langsung bagi keluarga miskin",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menghapusnya seketika tanpa bantuan pengganti bagi keluarga miskin",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menurunkan harga bahan bakar supaya pemakaian semua orang bertambah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membagikannya kepada semua pemilik mobil supaya pembagiannya merata",
+        "score": 0
+      }
+    ],
+    "explanation": "Subsidi harga dinikmati lebih banyak oleh yang memakai lebih banyak. Bantuan langsung dengan data penerima yang baik lebih tepat sasaran, dan peralihan bertahap mengurangi guncangan.",
+    "quickTip": "Bantu orangnya, bukan harganya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: ekonomi publik",
+    "skbTags": [
+      "Ekonomi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Setelah asuransi pertanian diberikan, sebagian petani tidak lagi merawat tanamannya karena kerugian akan diganti. Masalah ini dan perbaikannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "seleksi merugikan, dengan menambah jumlah penggantinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "barang publik, dengan melarang petani membeli asuransi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "bahaya moral, dengan risiko sendiri dan pemeriksaan lahan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "monopoli, dengan menyerahkan semua lahan kepada negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "eksternalitas positif, dengan menghapus semua preminya",
+        "score": 0
+      }
+    ],
+    "explanation": "Bahaya moral terjadi ketika orang kurang berhati-hati karena kerugiannya ditanggung pihak lain. Risiko sendiri membuat petani tetap berkepentingan merawat tanaman.",
+    "quickTip": "Perilaku berubah setelah dijamin.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: ekonomi publik",
+    "skbTags": [
+      "Ekonomi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Peraturan yang berada tepat di bawah undang-undang dalam hierarki peraturan perundang-undangan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Peraturan Presiden",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Peraturan Pemerintah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Peraturan Daerah Provinsi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Peraturan Menteri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Ketetapan MPR",
+        "score": 0
+      }
+    ],
+    "explanation": "Urutannya: UUD 1945, Ketetapan MPR, UU/Perppu, PP, Perpres, Perda Provinsi, Perda Kabupaten/Kota.",
+    "quickTip": "UU, PP, Perpres, Perda.",
+    "reference": "UU 12/2011 jo. UU 15/2019 jo. UU 13/2022",
+    "skbTags": [
+      "Hierarki Peraturan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Pengujian peraturan menteri terhadap undang-undang merupakan wewenang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mahkamah Agung",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Dewan Perwakilan Rakyat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Badan Pemeriksa Keuangan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mahkamah Konstitusi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Komisi Yudisial",
+        "score": 0
+      }
+    ],
+    "explanation": "Mahkamah Konstitusi menguji undang-undang terhadap UUD 1945. Mahkamah Agung menguji peraturan di bawah undang-undang.",
+    "quickTip": "Di bawah UU: Mahkamah Agung.",
+    "reference": "UUD 1945, Pasal 24A dan 24C",
+    "skbTags": [
+      "Hierarki Peraturan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Dua undang-undang mengatur hal yang sama. Satu bersifat umum dan satu khusus. Asas yang mendahulukan aturan khusus adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ne bis in idem",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "lex superior derogat legi inferiori",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "lex specialis derogat legi generali",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "lex posterior derogat legi priori",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pacta sunt servanda",
+        "score": 0
+      }
+    ],
+    "explanation": "Specialis berarti khusus. Lex superior mendahulukan yang lebih tinggi, dan lex posterior mendahulukan yang lebih baru.",
+    "quickTip": "Specialis: khusus.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: asas peraturan",
+    "skbTags": [
+      "Hierarki Peraturan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Peraturan bupati menambah syarat izin yang tidak ada dalam undang-undang dan peraturan pemerintah. Pelaku usaha mengeluh. Telaahan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menguji apakah syarat itu memiliki dasar dan sesuai aturan di atasnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menambah syarat lain supaya semua pelaku usaha merasa sama beratnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menerapkannya hanya kepada pelaku usaha dari luar kabupaten tersebut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mencabut undang-undangnya karena tidak memuat syarat dari bupati",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mempertahankannya karena bupati paling memahami keadaan daerahnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Peraturan yang lebih rendah tidak boleh bertentangan dengan yang lebih tinggi. Bila tidak berdasar, syarat itu direkomendasikan untuk dihapus.",
+    "quickTip": "Periksa dasar dan kesesuaiannya ke atas.",
+    "reference": "UU 12/2011 jo. UU 15/2019 jo. UU 13/2022",
+    "skbTags": [
+      "Hierarki Peraturan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Pemerintah menetapkan Perppu. Pada masa sidang berikutnya, DPR tidak memberikan persetujuan. Akibat hukumnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Perppu itu tetap berlaku sampai masa jabatan presiden berakhir",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Perppu itu dikirim ke Mahkamah Agung untuk mendapat persetujuan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Perppu itu harus dicabut dan dinyatakan tidak berlaku",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Perppu itu berlaku sebagai undang-undang setelah tiga puluh hari",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Perppu itu otomatis berubah menjadi peraturan pemerintah",
+        "score": 0
+      }
+    ],
+    "explanation": "Perppu harus mendapat persetujuan DPR pada persidangan berikutnya. Bila tidak disetujui, Perppu dicabut.",
+    "quickTip": "Tidak disetujui berarti dicabut.",
+    "reference": "UUD 1945, Pasal 22",
+    "skbTags": [
+      "Hierarki Peraturan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Naskah hasil penelitian atau kajian hukum yang menjadi dasar ilmiah rancangan undang-undang disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lembaran negara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "surat edaran",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "naskah akademik",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "nota dinas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berita acara",
+        "score": 0
+      }
+    ],
+    "explanation": "Naskah akademik memuat masalah, landasan, dan arah pengaturan rancangan peraturan.",
+    "quickTip": "Dasar ilmiah: akademik.",
+    "reference": "UU 12/2011 jo. UU 15/2019 jo. UU 13/2022",
+    "skbTags": [
+      "Penyusunan Regulasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Bagian konsiderans \"Menimbang\" dalam peraturan memuat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tanggal mulai berlakunya peraturan secara resmi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "daftar peraturan yang menjadi dasar wewenangnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ancaman sanksi terhadap orang yang melanggarnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pokok pikiran yang menjadi alasan pembentukannya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "pengertian istilah yang dipakai di dalam pasalnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Menimbang memuat alasan filosofis, sosiologis, dan yuridis. Dasar hukum dimuat pada bagian Mengingat.",
+    "quickTip": "Menimbang: alasan. Mengingat: dasar hukum.",
+    "reference": "UU 12/2011 jo. UU 15/2019 jo. UU 13/2022",
+    "skbTags": [
+      "Penyusunan Regulasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Rumusan pasal yang paling jelas adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pemohon mendaftar paling lambat 10 hari kerja sejak pengumuman",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Pemohon yang berkepentingan mendaftar pada waktu yang sesuai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pemohon diharapkan mendaftar secepatnya setelah ada pengumuman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Pemohon sebaiknya tidak terlalu lama mendaftar bila diperlukan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pendaftaran dilakukan dengan memperhatikan keadaan yang berlaku",
+        "score": 0
+      }
+    ],
+    "explanation": "Norma harus tegas: siapa, melakukan apa, dan batasnya. Kata secepatnya, sesuai, dan bila diperlukan menimbulkan banyak tafsir.",
+    "quickTip": "Cari pelaku, kewajiban, dan batas yang pasti.",
+    "reference": "UU 12/2011 jo. UU 15/2019 jo. UU 13/2022",
+    "skbTags": [
+      "Penyusunan Regulasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Rancangan peraturan menteri mewajibkan laporan bulanan. Instansi lain sudah meminta data yang sama setiap tiga bulan. Hasil analisis dampak regulasi sebaiknya menyarankan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mewajibkan pelapor memilih instansi mana yang akan diberi laporannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menerbitkan peraturan lebih dahulu, lalu menilai bebannya sesudah itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memakai data yang sudah ada supaya beban pelapornya tidak berlipat",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "menambah laporan mingguan supaya kedua instansi mendapat data lengkap",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghapus seluruh kewajiban pelaporan dari kedua instansi tersebut",
+        "score": 0
+      }
+    ],
+    "explanation": "Analisis dampak menilai perlunya aturan dan beban kepatuhannya. Berbagi data mencapai tujuan tanpa kewajiban ganda.",
+    "quickTip": "Tanyakan: apakah aturan baru memang perlu?",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis dampak regulasi",
+    "skbTags": [
+      "Penyusunan Regulasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Peraturan baru mulai berlaku pada tanggal diundangkan, padahal pelaku usaha perlu mengganti seluruh alatnya. Ketentuan yang sebaiknya ditambahkan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ketentuan peralihan dengan waktu penyesuaian yang wajar",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "ketentuan umum yang memuat daftar merek alat yang dianjurkan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ketentuan pidana bagi seluruh pelaku usaha sejak hari pertama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ketentuan bahwa pelaku usaha dilarang mengajukan pertanyaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ketentuan yang memberlakukan aturan itu sejak tahun sebelumnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketentuan peralihan menjaga kepastian hukum dan memberi kesempatan mematuhi aturan baru.",
+    "quickTip": "Perubahan besar memerlukan masa transisi.",
+    "reference": "UU 12/2011 jo. UU 15/2019 jo. UU 13/2022",
+    "skbTags": [
+      "Penyusunan Regulasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Keputusan atau tindakan pejabat untuk mengatasi persoalan konkret ketika peraturan tidak mengatur atau tidak jelas disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "atribusi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "diskresi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mandat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "delegasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "dekonsentrasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Diskresi memiliki syarat: sesuai tujuan, tidak bertentangan dengan aturan, berdasarkan AUPB dan alasan objektif, tanpa benturan kepentingan, dan beriktikad baik.",
+    "quickTip": "Mengisi kekosongan: diskresi.",
+    "reference": "UU 30/2014 tentang Administrasi Pemerintahan",
+    "skbTags": [
+      "Administrasi Pemerintahan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Kepala dinas menandatangani izin \"atas nama gubernur\", dan tanggung jawabnya tetap pada gubernur. Pelimpahan wewenang ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "desentralisasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "atribusi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "delegasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "diskresi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mandat",
+        "score": 5
+      }
+    ],
+    "explanation": "Pada mandat, tanggung jawab tetap pada pemberi mandat. Pada delegasi, tanggung jawab beralih kepada penerimanya.",
+    "quickTip": "Atas nama: mandat.",
+    "reference": "UU 30/2014 tentang Administrasi Pemerintahan",
+    "skbTags": [
+      "Administrasi Pemerintahan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Warga dapat mengajukan keberatan atas suatu keputusan kepada pejabat yang menetapkannya paling lama...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "7 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "21 hari kerja",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "90 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "60 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "10 hari kerja",
+        "score": 0
+      }
+    ],
+    "explanation": "Keberatan diajukan paling lama 21 hari kerja sejak keputusan diumumkan. Bila tidak menerima hasilnya, warga dapat mengajukan banding kepada atasan pejabat.",
+    "quickTip": "Keberatan: 21 hari kerja.",
+    "reference": "UU 30/2014 tentang Administrasi Pemerintahan",
+    "skbTags": [
+      "Administrasi Pemerintahan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Pejabat memindahkan lokasi pasar ke tanah milik adiknya dengan alasan diskresi. Peraturan tentang lokasi pasar sebenarnya sudah jelas. Penilaian yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Diskresinya sah karena setiap pejabat bebas memilih lokasi yang disukai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Diskresinya tidak sah karena ada aturan jelas dan benturan kepentingan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Diskresinya tidak sah karena pasar hanya boleh diatur undang-undang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Diskresinya sah karena pasar termasuk kepentingan masyarakat umum",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Diskresinya sah asalkan adiknya menurunkan harga sewa tanahnya sedikit",
+        "score": 0
+      }
+    ],
+    "explanation": "Dua syarat dilanggar: tidak ada kekosongan aturan, dan pejabat memiliki kepentingan pribadi. Tujuan umum tidak menghapus pelanggaran itu.",
+    "quickTip": "Periksa satu per satu syarat diskresi.",
+    "reference": "UU 30/2014 tentang Administrasi Pemerintahan",
+    "skbTags": [
+      "Administrasi Pemerintahan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Izin usaha dicabut tanpa memberi pemiliknya kesempatan menjelaskan. Alasannya hanya ditulis \"tidak sesuai ketentuan\". Asas umum pemerintahan yang baik yang paling terlanggar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "efisiensi biaya pelayanan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ketidakberpihakan ekonomi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kesatuan wilayah negara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kecermatan dan keterbukaan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kemanfaatan dan kecepatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Keputusan harus didasarkan pada pemeriksaan yang cermat dan alasan yang jelas. Pihak yang dirugikan perlu didengar sebelum keputusan ditetapkan.",
+    "quickTip": "Alasan jelas dan pihak terkait didengar.",
+    "reference": "UU 30/2014 tentang Administrasi Pemerintahan",
+    "skbTags": [
+      "Administrasi Pemerintahan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Dalam telaahan staf, saran tindakan yang diusulkan kepada pimpinan ditulis pada bagian...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "simpulan dan saran",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "lampiran",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "latar belakang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "praanggapan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "fakta dan data",
+        "score": 0
+      }
+    ],
+    "explanation": "Telaahan staf umumnya memuat persoalan, praanggapan, fakta, analisis, simpulan, dan saran.",
+    "quickTip": "Saran berada setelah analisis.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: telaahan staf",
+    "skbTags": [
+      "Telaahan dan Naskah Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Ringkasan kebijakan (policy brief) untuk pimpinan yang sibuk sebaiknya dibuka dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sejarah lengkap sejak awal masalah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "daftar pustaka dan ucapan terima kasih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tabel data mentah dari seluruh survei",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "riwayat hidup para penyusun naskahnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pesan utama dan rekomendasinya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pembaca harus segera mengetahui masalah, pilihan, dan keputusan yang diperlukan. Rinciannya disimpan di bagian berikutnya.",
+    "quickTip": "Yang terpenting di depan.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: naskah kebijakan",
+    "skbTags": [
+      "Telaahan dan Naskah Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat rekomendasi yang paling dapat ditindaklanjuti adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pemerintah diharapkan terus berupaya mencari jalan keluar yang terbaik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Dinas Kesehatan menambah 12 bidan di 6 kecamatan paling lambat Juni 2027",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Masalah tenaga kesehatan merupakan tanggung jawab kita semua bersama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semua pihak hendaknya memberi perhatian yang lebih besar kepada ibu hamil",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pelayanan kesehatan ibu dan anak perlu ditingkatkan di masa yang akan datang",
+        "score": 0
+      }
+    ],
+    "explanation": "Rekomendasi yang baik menyebut pelaku, tindakan, jumlah, tempat, dan waktu.",
+    "quickTip": "Siapa, melakukan apa, kapan.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: naskah kebijakan",
+    "skbTags": [
+      "Telaahan dan Naskah Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Pimpinan menyukai pilihan A, tetapi data tim menunjukkan pilihan B lebih baik. Penelaah yang profesional sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghapus pilihan B supaya pimpinan tidak perlu membandingkan keduanya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengirim data ke media supaya pimpinan terpaksa memilih pilihan B",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menulis bahwa kedua pilihan sama baik supaya semua pihak merasa senang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyajikan bukti kedua pilihan dan menyatakan alasannya dengan jujur",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Mengubah angka supaya pilihan A terlihat sedikit lebih baik dari pilihan B",
+        "score": 0
+      }
+    ],
+    "explanation": "Tugas penelaah adalah menyediakan bukti yang jujur. Keputusan tetap pada pimpinan, dengan akibat yang sudah diketahui.",
+    "quickTip": "Jujur pada bukti, hormat pada kewenangan.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: telaahan staf",
+    "skbTags": [
+      "Telaahan dan Naskah Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Naskah menyebut \"program berhasil karena 5.000 orang dilatih\". Tujuan programnya menurunkan pengangguran. Koreksi yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambahkan foto pelatihan supaya hasilnya lebih menarik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menambahkan data peserta yang bekerja dan pembandingnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Mengganti angkanya menjadi 10.000 supaya lebih meyakinkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menghapus kata pengangguran dari seluruh bagian naskahnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengubah tujuannya menjadi melatih sebanyak-banyaknya orang",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah peserta adalah keluaran. Keberhasilan harus dinilai dari hasilnya, yaitu peserta yang bekerja dibandingkan dengan yang tidak dilatih.",
+    "quickTip": "Bedakan keluaran dan hasil.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: naskah kebijakan",
+    "skbTags": [
+      "Telaahan dan Naskah Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Orang atau kelompok yang memengaruhi atau terpengaruh oleh suatu kebijakan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penerbit izin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pemegang saham",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pengawas internal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penyedia jasa",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pemangku kepentingan",
+        "score": 5
+      }
+    ],
+    "explanation": "Pemangku kepentingan dipetakan sejak awal supaya pihak yang terdampak tidak terlewat.",
+    "quickTip": "Memengaruhi atau terpengaruh.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: konsultasi publik",
+    "skbTags": [
+      "Konsultasi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam matriks pengaruh dan kepentingan, pihak dengan pengaruh besar dan kepentingan besar sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dikeluarkan dari rapat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dilibatkan secara erat",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "cukup dipantau sesekali",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "diberi tahu setelah selesai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak perlu dihubungi",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengaruh besar dan kepentingan kecil: jaga kepuasannya. Pengaruh kecil dan kepentingan besar: beri informasi. Keduanya kecil: pantau.",
+    "quickTip": "Besar keduanya: libatkan penuh.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: pemetaan pemangku kepentingan",
+    "skbTags": [
+      "Konsultasi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Partisipasi masyarakat yang bermakna mencakup hak untuk didengar, hak pendapatnya dipertimbangkan, dan hak untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menolak membayar pajak selama setahun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memperoleh penjelasan atas pendapatnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "memperoleh honor setiap menghadiri rapat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menunjuk pejabat yang menyusun aturannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membatalkan peraturan secara langsung",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketiganya ditegaskan dalam Putusan MK 91/PUU-XVIII/2020 dan dimuat dalam UU 13/2022.",
+    "quickTip": "Didengar, dipertimbangkan, dijelaskan.",
+    "reference": "UU 12/2011 jo. UU 15/2019 jo. UU 13/2022",
+    "skbTags": [
+      "Konsultasi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Konsultasi publik dilakukan pada hari kerja di hotel ibu kota provinsi. Dari 80 peserta, tidak ada petani, padahal aturannya tentang pupuk. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengundang 80 peserta lagi ke hotel yang sama dengan jamuan lebih baik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mencatat bahwa petani setuju karena tidak ada yang datang membantah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengirim naskah 200 halaman kepada petani lewat surat elektronik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengganti kata petani dengan pelaku usaha di dalam daftar hadirnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengadakan pertemuan di desa pada waktu yang sesuai bagi petani",
+        "score": 5
+      }
+    ],
+    "explanation": "Pihak yang paling terdampak tidak terwakili. Tempat, waktu, dan bahasa harus disesuaikan dengan mereka.",
+    "quickTip": "Jumlah peserta tidak sama dengan keterwakilan.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: konsultasi publik",
+    "skbTags": [
+      "Konsultasi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Dari 1.200 tanggapan daring, 900 di antaranya memakai kalimat yang sama persis dan dikirim dalam dua jam. Cara mengolahnya yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambah tanggapan tandingan supaya jumlahnya berimbang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghitungnya sebagai bukti bahwa 75% masyarakat setuju",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengumumkan nama semua pengirim supaya mereka merasa malu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menghapus seluruh tanggapan karena konsultasinya pasti gagal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mencatatnya sebagai satu gagasan dan menilai isi alasannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Konsultasi bukan pemungutan suara. Kiriman terkoordinasi tetap dicatat, tetapi yang ditimbang adalah isi alasannya, bukan jumlahnya.",
+    "quickTip": "Timbang alasan, bukan jumlah salinan.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: konsultasi publik",
+    "skbTags": [
+      "Konsultasi Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Empat faktor implementasi menurut Edward III adalah komunikasi, sumber daya, disposisi, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tekanan pasar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "opini publik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dukungan media",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "struktur birokrasi",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kondisi geografis",
+        "score": 0
+      }
+    ],
+    "explanation": "Struktur birokrasi mencakup pembagian tugas dan prosedur. Disposisi adalah sikap pelaksana.",
+    "quickTip": "Komunikasi, sumber daya, sikap, struktur.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: implementasi kebijakan",
+    "skbTags": [
+      "Implementasi Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Petugas loket yang memutuskan sendiri bagaimana aturan diterapkan kepada setiap warga disebut Lipsky sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengawas eksternal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pemimpin transformasional",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "konsultan kebijakan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pembuat undang-undang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "birokrat tingkat jalanan",
+        "score": 5
+      }
+    ],
+    "explanation": "Street-level bureaucrats memiliki ruang keputusan yang besar sehingga ikut membentuk kebijakan yang dirasakan warga.",
+    "quickTip": "Berhadapan langsung dengan warga.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: implementasi kebijakan",
+    "skbTags": [
+      "Implementasi Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Menguji kebijakan di beberapa kabupaten sebelum diterapkan secara nasional bertujuan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menunda kebijakan sampai masa jabatannya selesai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memastikan kabupaten lain tidak menerima program",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membuktikan kebijakan itu pasti berhasil di mana pun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menemukan kendala lebih awal dengan risiko terbatas",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menghindari penilaian dari masyarakat dan media",
+        "score": 0
+      }
+    ],
+    "explanation": "Uji coba memberi pelajaran untuk perbaikan. Lokasinya perlu mewakili keadaan yang beragam.",
+    "quickTip": "Kecil dahulu, belajar, lalu perluas.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: implementasi kebijakan",
+    "skbTags": [
+      "Implementasi Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Aturan pusat meminta data penerima dikirim lewat aplikasi. Di 14 desa tidak ada internet, sehingga petugas mengarang data supaya tidak ditegur. Perbaikan yang paling mendasar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengganti petugas desa tanpa mengubah cara pengiriman datanya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menambah teguran supaya petugas desa mengirim data tepat waktu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengeluarkan 14 desa itu dari daftar penerima program bantuan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyediakan cara pengiriman luring dan waktu yang masuk akal",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Memakai data karangan itu karena seluruh desa sudah melapor",
+        "score": 0
+      }
+    ],
+    "explanation": "Aturan tidak sesuai dengan keadaan lapangan, dan tekanan melahirkan data palsu. Jalur luring menghilangkan penyebabnya.",
+    "quickTip": "Ubah rancangan, bukan hanya menekan pelaksana.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: implementasi kebijakan",
+    "skbTags": [
+      "Implementasi Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Tiga kementerian menjalankan program gizi di desa yang sama. Satu keluarga didata tiga kali, sedangkan keluarga lain tidak terdata. Langkah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambah kementerian keempat untuk mengawasi ketiga kementerian",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta keluarga memilih program yang paling menguntungkannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghentikan semua program sampai datanya sempurna seluruhnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membiarkannya karena makin banyak program berarti makin baik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyatukan daftar sasaran dan membagi peran ketiga kementerian",
+        "score": 5
+      }
+    ],
+    "explanation": "Masalahnya adalah koordinasi. Satu daftar sasaran mengurangi tumpang tindih dan menutup keluarga yang terlewat.",
+    "quickTip": "Satu sasaran, satu daftar, peran jelas.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: koordinasi kebijakan",
+    "skbTags": [
+      "Implementasi Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Kegiatan rutin memeriksa pelaksanaan program terhadap rencananya selama program berjalan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "perencanaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "evaluasi dampak",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "audit forensik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pemantauan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "penganggaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemantauan dilakukan terus-menerus. Evaluasi menilai hasil atau sebab akibat pada waktu tertentu.",
+    "quickTip": "Rutin selama berjalan: pemantauan.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: evaluasi kebijakan",
+    "skbTags": [
+      "Pemantauan dan Evaluasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Evaluasi yang dilakukan ketika program masih berjalan untuk memperbaiki pelaksanaannya disebut evaluasi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ex-ante",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "normatif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "formatif",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "forensik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sumatif",
+        "score": 0
+      }
+    ],
+    "explanation": "Evaluasi formatif memperbaiki program. Evaluasi sumatif menilai keberhasilannya pada akhir program.",
+    "quickTip": "Formatif: membentuk.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: evaluasi kebijakan",
+    "skbTags": [
+      "Pemantauan dan Evaluasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Kelompok pembanding dalam evaluasi dampak digunakan untuk memperkirakan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keuntungan perusahaan penyedia barangnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jumlah anggaran yang diperlukan tahun depan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keadaan peserta seandainya program tidak ada",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "jumlah peserta yang mendaftar tahun depan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kepuasan petugas terhadap pimpinan program",
+        "score": 0
+      }
+    ],
+    "explanation": "Keadaan tanpa program tidak dapat diamati langsung pada peserta. Kelompok pembanding yang serupa menjadi perkiraannya.",
+    "quickTip": "Pembanding menjawab: bagaimana bila tanpa program?",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: evaluasi dampak",
+    "skbTags": [
+      "Pemantauan dan Evaluasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Pendapatan peserta naik dari Rp2,0 juta menjadi Rp2,6 juta. Pendapatan kelompok pembanding naik dari Rp2,1 juta menjadi Rp2,4 juta. Perkiraan dampak program adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Rp0,9 juta",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Rp0,6 juta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Rp0,5 juta",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rp0,3 juta",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Rp0,2 juta",
+        "score": 0
+      }
+    ],
+    "explanation": "Kenaikan peserta Rp0,6 juta dikurangi kenaikan pembanding Rp0,3 juta. Cara ini disebut difference-in-differences.",
+    "quickTip": "Selisih dari selisih.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: evaluasi dampak",
+    "skbTags": [
+      "Pemantauan dan Evaluasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Peserta pelatihan yang mendaftar sukarela berpendapatan lebih tinggi daripada yang tidak mendaftar. Mengapa hal itu belum membuktikan dampak pelatihan?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pelatihan selalu menurunkan pendapatan semua pesertanya yang bekerja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Jumlah peserta sukarela pasti lebih sedikit daripada peserta undangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pendaftar mungkin sejak awal lebih termotivasi atau lebih terampil",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Pendapatan tidak pernah dapat diukur dengan satuan mata uang rupiah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Orang yang tidak mendaftar selalu memiliki pendidikan lebih tinggi",
+        "score": 0
+      }
+    ],
+    "explanation": "Ini disebut bias seleksi. Pengacakan atau pembanding yang serupa diperlukan untuk memisahkan pengaruh program dari sifat awal peserta.",
+    "quickTip": "Siapa yang memilih ikut?",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: evaluasi dampak",
+    "skbTags": [
+      "Pemantauan dan Evaluasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Huruf M dalam indikator SMART berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "measurable",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "maximum",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "manageable",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "modern",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mandatory",
+        "score": 0
+      }
+    ],
+    "explanation": "SMART: specific, measurable, achievable, relevant, time-bound.",
+    "quickTip": "M: dapat diukur.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: indikator kinerja",
+    "skbTags": [
+      "Indikator Kinerja",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Program imunisasi: vaksin dibeli, 10.000 anak diimunisasi, lalu kasus campak turun. Yang merupakan hasil (outcome) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kasus campak turun",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "anggaran terserap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "vaksin dibeli",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "petugas dilatih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "10.000 anak diimunisasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Vaksin adalah masukan, anak yang diimunisasi adalah keluaran, dan turunnya kasus adalah hasil.",
+    "quickTip": "Hasil adalah perubahan yang dirasakan.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: indikator kinerja",
+    "skbTags": [
+      "Indikator Kinerja",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Target penyelesaian 45 izin per hari, sedangkan realisasinya 36 izin. Capaian kinerjanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "64%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "125%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "90%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "75%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "80%",
+        "score": 5
+      }
+    ],
+    "explanation": "36 : 45 × 100% = 80%.",
+    "quickTip": "Realisasi dibagi target.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: indikator kinerja",
+    "skbTags": [
+      "Indikator Kinerja",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Target waktu pelayanan 10 hari dan realisasinya 8 hari. Pegawai menghitung capaian 8 : 10 = 80% dan menulis \"tidak tercapai\". Koreksi yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Targetnya harus dinaikkan menjadi 8 hari untuk tahun yang lalu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Indikator waktu tidak boleh dipakai untuk menilai pelayanan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Makin kecil makin baik, sehingga targetnya sudah terlampaui",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Capaiannya tetap 80% sehingga pegawai harus diberi teguran",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Realisasinya harus diubah menjadi 10 hari supaya tercapai",
+        "score": 0
+      }
+    ],
+    "explanation": "Untuk indikator yang makin kecil makin baik, rumusnya dibalik. Pelayanan 8 hari lebih cepat daripada target 10 hari.",
+    "quickTip": "Tentukan dahulu arah indikatornya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: indikator kinerja",
+    "skbTags": [
+      "Indikator Kinerja",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Polisi dinilai dari jumlah tilang. Setelah itu, tilang naik 60%, tetapi kecelakaan tidak berubah dan pengaduan warga naik. Pelajaran utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengaduan warga menunjukkan bahwa programnya sudah berhasil",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "indikator yang mudah dihitung dapat menggeser perhatian dari tujuan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "indikator sebaiknya dihapus supaya petugas bekerja tanpa sasaran",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kecelakaan tidak dapat dipakai untuk menilai keselamatan di jalan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jumlah tilang harus dinaikkan lagi sampai kecelakaannya berkurang",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketika ukuran menjadi target, perilaku menyesuaikan diri dengan ukurannya. Indikator hasil dan keseimbangan perlu ditambahkan.",
+    "quickTip": "Yang diukur akan dikejar.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: indikator kinerja",
+    "skbTags": [
+      "Indikator Kinerja",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Pendapatan lima warga (juta rupiah): 2, 2, 3, 3, 40. Ukuran yang paling menggambarkan warga pada umumnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nilai terbesar, yaitu 40",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jumlah, yaitu 50",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rata-rata, yaitu 10",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "rentang, yaitu 38",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "median, yaitu 3",
+        "score": 5
+      }
+    ],
+    "explanation": "Rata-ratanya 10 juta karena tertarik nilai 40 juta. Median tidak terpengaruh nilai ekstrem itu.",
+    "quickTip": "Ada nilai ekstrem: pakai median.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: statistik dasar",
+    "skbTags": [
+      "Data untuk Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Angka kemiskinan turun dari 12% menjadi 9%. Pernyataan yang benar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "turun 12 poin persen atau 9% dari semula",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "turun 3% dari semula atau 25 poin persen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "turun 25 poin persen atau 3% dari semula",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "turun 3 poin persen atau 25% dari semula",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "turun 9 poin persen atau 75% dari semula",
+        "score": 0
+      }
+    ],
+    "explanation": "12 − 9 = 3 poin persen. 3 : 12 = 25% dari angka semula.",
+    "quickTip": "Poin persen dan persen tidak sama.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: statistik dasar",
+    "skbTags": [
+      "Data untuk Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Survei kepuasan hanya diisi pengunjung situs web. Kelompok yang paling mungkin tidak terwakili adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "warga yang mengunjungi situs",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "warga yang mengisi formulir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "warga tanpa akses internet",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "warga yang memiliki telepon pintar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "warga yang memakai komputer",
+        "score": 0
+      }
+    ],
+    "explanation": "Cara pengambilan data menentukan siapa yang terjangkau. Hasilnya tidak dapat langsung diberlakukan untuk semua warga.",
+    "quickTip": "Siapa yang tidak terjangkau?",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: statistik dasar",
+    "skbTags": [
+      "Data untuk Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Daerah yang memiliki lebih banyak petugas kebersihan ternyata lebih banyak sampahnya. Simpulan yang paling hati-hati adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jumlah petugas dan sampah tidak dapat dihitung bersama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "petugas kebersihan menjadi penyebab bertambahnya sampah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sampah berkurang bila petugas dipindahkan ke daerah lain",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "petugas mungkin ditambah justru karena sampahnya banyak",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "pengurangan petugas pasti menurunkan jumlah sampahnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Arah sebab akibatnya dapat terbalik, atau keduanya dipengaruhi jumlah penduduk. Hubungan tidak membuktikan sebab.",
+    "quickTip": "Coba balik arah sebabnya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis data",
+    "skbTags": [
+      "Data untuk Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Kelulusan siswa program: sekolah A 90% (dari 10 siswa), sekolah B 80% (dari 200 siswa). Kepala dinas ingin menyebut A terbaik. Catatan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kedua sekolah tidak boleh dibandingkan dalam keadaan apa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Jumlah siswa A sangat kecil sehingga persentasenya mudah berubah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Persentase A lebih tinggi sehingga tidak diperlukan pemeriksaan lagi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Persentase B harus dikalikan dua puluh supaya setara dengan A",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Sekolah B lebih baik karena jumlah siswanya selalu lebih menentukan",
+        "score": 0
+      }
+    ],
+    "explanation": "Satu siswa di A bernilai 10 poin persen. Data beberapa tahun atau selang ketidakpastian diperlukan sebelum memberi peringkat.",
+    "quickTip": "Lihat penyebutnya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis data",
+    "skbTags": [
+      "Data untuk Kebijakan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Rencana pembangunan nasional berjangka waktu lima tahun adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "DIPA",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "RKA-KL",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "RPJPN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "RKP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "RPJMN",
+        "score": 5
+      }
+    ],
+    "explanation": "RPJPN 20 tahun, RPJMN 5 tahun, dan RKP 1 tahun.",
+    "quickTip": "M untuk menengah.",
+    "reference": "UU 25/2004 tentang SPPN",
+    "skbTags": [
+      "Perencanaan Pembangunan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Dokumen perencanaan perangkat daerah untuk jangka satu tahun disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Renstra",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "RPJMD",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Renja",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "RTRW",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "RPJPD",
+        "score": 0
+      }
+    ],
+    "explanation": "Renstra perangkat daerah berjangka lima tahun, sedangkan Renja berjangka satu tahun dan berpedoman pada RKPD.",
+    "quickTip": "Kerja tahunan: Renja.",
+    "reference": "UU 25/2004 tentang SPPN",
+    "skbTags": [
+      "Perencanaan Pembangunan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Musrenbang desa mengusulkan jalan, sedangkan dinas mengusulkan taman. Musrenbang berfungsi terutama untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memeriksa dugaan korupsi pada proyek tahun lalu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memilih kepala desa dan perangkatnya yang baru",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengesahkan anggaran negara untuk tahun yang lalu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menentukan besarnya pajak penghasilan setiap warga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyelaraskan usulan warga dengan rencana pemerintah",
+        "score": 5
+      }
+    ],
+    "explanation": "Musyawarah perencanaan mempertemukan pendekatan dari bawah dan dari atas untuk menyepakati prioritas.",
+    "quickTip": "Bertemu dari bawah dan dari atas.",
+    "reference": "UU 25/2004 tentang SPPN",
+    "skbTags": [
+      "Perencanaan Pembangunan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Renstra dinas menargetkan jumlah pelatihan, sedangkan RPJMD menargetkan penurunan pengangguran. Selama tiga tahun, pelatihannya 120% target, tetapi pengangguran naik. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyusun ulang hubungan kegiatan dinas dengan sasaran daerah",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menaikkan target pelatihan menjadi dua kali lipat tahun berikutnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus sasaran pengangguran dari RPJMD supaya semuanya tercapai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyatakan dinas berhasil karena target kegiatannya terlampaui",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memindahkan tanggung jawab pengangguran kepada pemerintah pusat",
+        "score": 0
+      }
+    ],
+    "explanation": "Kegiatan yang terlaksana tidak menjamin sasaran tercapai. Logika programnya perlu diperiksa: jenis pelatihan, kebutuhan perusahaan, dan penempatan.",
+    "quickTip": "Kegiatan harus menjawab sasaran.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: perencanaan pembangunan",
+    "skbTags": [
+      "Perencanaan Pembangunan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-075",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Dana cukup untuk satu dari dua usulan: air bersih bagi 4.000 warga yang memakai air tercemar, atau gapura kota bagi seluruh warga. Skala prioritas yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Gapura kota, karena jumlah orang yang melihatnya jauh lebih banyak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tidak keduanya, supaya dananya tersisa sampai akhir tahun anggaran",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gapura kota, karena pembangunannya lebih cepat dan mudah diresmikan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Air bersih, karena memenuhi kebutuhan dasar dan mencegah penyakit",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Separuh keduanya, walaupun masing-masing tidak dapat digunakan",
+        "score": 0
+      }
+    ],
+    "explanation": "Mendesaknya kebutuhan, besarnya dampak, dan kewajiban pelayanan dasar lebih menentukan daripada jumlah orang yang melihat hasilnya.",
+    "quickTip": "Kebutuhan dasar didahulukan.",
+    "reference": "UU 23/2014 tentang Pemerintahan Daerah",
+    "skbTags": [
+      "Perencanaan Pembangunan",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-076",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Penganggaran berbasis kinerja menghubungkan anggaran dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keluaran dan hasil yang ingin dicapai",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "nama pejabat yang mengusulkan kegiatannya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "luas gedung yang dimiliki setiap instansi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jumlah pegawai yang akan segera pensiun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "besarnya anggaran pada sepuluh tahun lalu",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap rupiah harus dapat dikaitkan dengan kinerja yang terukur.",
+    "quickTip": "Uang mengikuti kinerja.",
+    "reference": "UU 17/2003 tentang Keuangan Negara",
+    "skbTags": [
+      "Penganggaran",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-077",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Prinsip money follows program berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "anggaran dibagi rata ke semua bagian",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "program mengikuti sisa anggaran tahun lalu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "anggaran diarahkan pada program prioritas",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "program dibuat setelah anggaran habis",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "anggaran hanya boleh dipakai untuk gaji",
+        "score": 0
+      }
+    ],
+    "explanation": "Prinsip ini menggantikan kebiasaan membagi anggaran menurut fungsi atau unit tanpa melihat prioritas.",
+    "quickTip": "Program dahulu, uang mengikuti.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: penganggaran",
+    "skbTags": [
+      "Penganggaran",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-078",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Anggaran suatu kegiatan Rp1,2 miliar tahun ini dan Rp1,26 miliar tahun depan. Inflasi diperkirakan 5%. Secara riil, anggarannya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "naik 10%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "naik 5%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tetap",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "naik 6%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "turun 5%",
+        "score": 0
+      }
+    ],
+    "explanation": "1,26 : 1,2 = 1,05. Kenaikan 5% habis untuk mengimbangi inflasi 5%.",
+    "quickTip": "Bandingkan kenaikan dengan inflasi.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: penganggaran",
+    "skbTags": [
+      "Penganggaran",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-079",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Sampai November, penyerapan anggaran baru 55%. Kepala bagian mengusulkan perjalanan dinas dan pembelian barang yang tidak direncanakan. Saran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membayar kegiatan tahun depan supaya anggarannya cepat habis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mencatat belanja yang belum terjadi sebagai belanja November",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyetujui semua usulan supaya penyerapannya mencapai 100%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyimpan sisa anggarannya di rekening pribadi bendahara kantor",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memprioritaskan kegiatan yang berdampak dan melaporkan sisanya",
+        "score": 5
+      }
+    ],
+    "explanation": "Penyerapan bukan tujuan. Belanja tanpa kebutuhan adalah pemborosan, dan perencanaannya perlu diperbaiki untuk tahun berikutnya.",
+    "quickTip": "Serapan tinggi tidak sama dengan kinerja baik.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: penganggaran",
+    "skbTags": [
+      "Penganggaran",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-080",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Biaya pelatihan luring Rp3 juta per orang dengan 80% peserta menerapkan hasilnya. Pelatihan daring Rp1 juta per orang dengan 40% yang menerapkan. Biaya untuk setiap peserta yang menerapkan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "daring Rp2,5 juta dan luring Rp3,75 juta, jadi daring lebih hemat",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "daring Rp4 juta dan luring Rp3,75 juta, jadi luring lebih hemat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "daring Rp1,4 juta dan luring Rp3,8 juta, jadi daring lebih hemat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "daring Rp0,4 juta dan luring Rp2,4 juta, jadi daring lebih hemat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "daring Rp2,5 juta dan luring Rp2,4 juta, jadi luring lebih hemat",
+        "score": 0
+      }
+    ],
+    "explanation": "Daring 1 : 0,4 = Rp2,5 juta. Luring 3 : 0,8 = Rp3,75 juta. Bila yang dicari jumlah penerap terbanyak dari peserta terbatas, luring tetap perlu dipertimbangkan.",
+    "quickTip": "Bagi biaya dengan tingkat penerapannya.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: penganggaran",
+    "skbTags": [
+      "Penganggaran",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-081",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Dokumen yang memuat janji penyelenggara untuk memberikan pelayanan sesuai standar disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "maklumat pelayanan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "surat perintah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "nota kesepahaman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "berita acara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "surat keputusan",
+        "score": 0
+      }
+    ],
+    "explanation": "Maklumat pelayanan wajib disusun dan diumumkan sehingga masyarakat dapat menagih janjinya.",
+    "quickTip": "Janji pelayanan: maklumat.",
+    "reference": "UU 25/2009 tentang Pelayanan Publik",
+    "skbTags": [
+      "Pelayanan Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-082",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Lembaga negara yang mengawasi penyelenggaraan pelayanan publik dan menerima laporan maladministrasi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Komisi Pemilihan Umum",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Ombudsman",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Mahkamah Konstitusi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Lembaga Administrasi Negara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Komisi Yudisial",
+        "score": 0
+      }
+    ],
+    "explanation": "Ombudsman Republik Indonesia memeriksa laporan dugaan maladministrasi dan memberikan saran atau rekomendasi.",
+    "quickTip": "Maladministrasi: Ombudsman.",
+    "reference": "UU 37/2008 tentang Ombudsman RI",
+    "skbTags": [
+      "Pelayanan Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-083",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Mal Pelayanan Publik terutama bertujuan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengurangi jumlah jenis layanan pemerintah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menjual barang murah kepada pemohon izin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menambah syarat yang harus dibawa warga",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menyatukan berbagai layanan di satu tempat",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "memindahkan semua dinas ke pusat belanja",
+        "score": 0
+      }
+    ],
+    "explanation": "Warga dapat mengurus layanan pusat, daerah, dan badan usaha dalam satu kunjungan.",
+    "quickTip": "Banyak layanan, satu tempat.",
+    "reference": "Perpres 89/2021 tentang Mal Pelayanan Publik",
+    "skbTags": [
+      "Pelayanan Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-084",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Nilai kepuasan rata-rata 86, tetapi kelompok penyandang disabilitas hanya memberi 52. Laporan sementara menulis \"pelayanan sangat baik\". Tindak lanjut yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta kelompok itu mengisi survei lagi sampai nilainya naik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menulis sangat baik karena rata-ratanya sudah lebih dari 80",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Melaporkan kesenjangan itu dan memperbaiki hambatan aksesnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menghapus data kelompok itu karena jumlah respondennya sedikit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memisahkan mereka dari survei pada tahun-tahun berikutnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Rata-rata dapat menyembunyikan kelompok yang tertinggal. Data terpilah menunjukkan siapa yang belum terlayani.",
+    "quickTip": "Pilah datanya, jangan hanya rata-ratanya.",
+    "reference": "UU 25/2009 tentang Pelayanan Publik",
+    "skbTags": [
+      "Pelayanan Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-085",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Dari 500 pengaduan, 320 mengenai syarat yang berbeda antara situs web dan loket. Pimpinan ingin menambah petugas pengaduan. Tindakan yang paling mengatasi sumbernya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghapus saluran pengaduan supaya jumlah keluhannya berkurang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menutup situs web supaya warga hanya mengikuti syarat di loket",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyamakan syarat di semua saluran dan menunjuk penanggung jawabnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menambah petugas pengaduan supaya setiap keluhan cepat dijawab",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memasang tulisan bahwa syarat dapat berubah tanpa pemberitahuan",
+        "score": 0
+      }
+    ],
+    "explanation": "Sebanyak 64% pengaduan berasal dari satu penyebab. Memperbaikinya mengurangi keluhan, sedangkan menambah petugas hanya mengurus akibatnya.",
+    "quickTip": "Hilangkan sebab terbesar.",
+    "reference": "UU 25/2009 tentang Pelayanan Publik",
+    "skbTags": [
+      "Pelayanan Publik",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-086",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Pejabat yang bertugas mengelola dan melayani permintaan informasi di badan publik disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PPATK",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "PPID",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "PPNS",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PPAT",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PPK",
+        "score": 0
+      }
+    ],
+    "explanation": "Pejabat Pengelola Informasi dan Dokumentasi (PPID) menyimpan, mendokumentasikan, dan menyediakan informasi publik.",
+    "quickTip": "ID: informasi dan dokumentasi.",
+    "reference": "UU 14/2008 tentang Keterbukaan Informasi Publik",
+    "skbTags": [
+      "Keterbukaan Informasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-087",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Badan publik wajib menjawab permohonan informasi paling lambat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "10 hari kerja dan dapat diperpanjang 7 hari kerja",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "3 hari kerja dan tidak dapat diperpanjang sama sekali",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "60 hari kerja dan dapat diperpanjang 7 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "14 hari kerja dan dapat diperpanjang 14 hari kerja",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "30 hari kerja dan dapat diperpanjang 30 hari kerja",
+        "score": 0
+      }
+    ],
+    "explanation": "Perpanjangan harus diberitahukan secara tertulis beserta alasannya.",
+    "quickTip": "Sepuluh tambah tujuh.",
+    "reference": "UU 14/2008 tentang Keterbukaan Informasi Publik",
+    "skbTags": [
+      "Keterbukaan Informasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-088",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Informasi tentang bencana yang mengancam keselamatan warga termasuk informasi yang wajib...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "diumumkan serta-merta",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "diumumkan setiap enam bulan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "disediakan setiap saat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dikecualikan dari publik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "diberikan setelah ada permohonan",
+        "score": 0
+      }
+    ],
+    "explanation": "Informasi yang dapat mengancam hajat hidup orang banyak diumumkan segera, tanpa menunggu permohonan.",
+    "quickTip": "Mengancam keselamatan: segera.",
+    "reference": "UU 14/2008 tentang Keterbukaan Informasi Publik",
+    "skbTags": [
+      "Keterbukaan Informasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-089",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Warga meminta kontrak pengadaan. Di dalamnya terdapat nomor KTP direktur perusahaan. Tanggapan PPID yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberikan seluruh kontrak tanpa menutup bagian apa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta persetujuan pesaing perusahaan itu terlebih dahulu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta warga menjelaskan pekerjaan dan pilihan politiknya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menolak seluruh kontrak karena memuat data pribadi seseorang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memberikan kontraknya dengan menghitamkan data pribadinya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pengecualian hanya berlaku untuk bagian yang dilindungi. Bagian lain tetap dibuka.",
+    "quickTip": "Tutup bagiannya, bukan dokumennya.",
+    "reference": "UU 14/2008 tentang Keterbukaan Informasi Publik",
+    "skbTags": [
+      "Keterbukaan Informasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-090",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Dinas menolak memberi laporan kegiatan dengan alasan \"rahasia\", tanpa pernah melakukan uji konsekuensi. Pemohon sudah mengajukan keberatan dan tetap ditolak. Langkah pemohon berikutnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta putusan Badan Pemeriksa Keuangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mengajukan sengketa informasi ke Komisi Informasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mengajukan pengujian ke Mahkamah Konstitusi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "melaporkan sengketa ke Komisi Yudisial",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengajukan gugatan waris ke pengadilan agama",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengecualian harus didasarkan pada undang-undang dan uji konsekuensi. Setelah keberatan, sengketa diselesaikan lewat Komisi Informasi.",
+    "quickTip": "Keberatan, lalu Komisi Informasi.",
+    "reference": "UU 14/2008 tentang Keterbukaan Informasi Publik",
+    "skbTags": [
+      "Keterbukaan Informasi",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-091",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Dokumen yang memuat langkah baku untuk melaksanakan suatu pekerjaan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SKP",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "LHKPN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "DIPA",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SOP",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "RKP",
+        "score": 0
+      }
+    ],
+    "explanation": "Standar operasional prosedur menjelaskan langkah, pelaksana, waktu, dan hasil setiap tahap.",
+    "quickTip": "Prosedur baku: SOP.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: tata laksana",
+    "skbTags": [
+      "Organisasi dan Tata Laksana",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-092",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Analisis yang menghasilkan jumlah pegawai yang diperlukan suatu unit adalah analisis...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "risiko",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "SWOT",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kebutuhan diklat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "beban kerja",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "jabatan",
+        "score": 0
+      }
+    ],
+    "explanation": "Analisis jabatan menghasilkan uraian dan syarat jabatan. Analisis beban kerja menghitung volume pekerjaan dan waktu untuk menentukan jumlah pegawai.",
+    "quickTip": "Jumlah pegawai: beban kerja.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: organisasi",
+    "skbTags": [
+      "Organisasi dan Tata Laksana",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-093",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Dua bagian mengerjakan rekapitulasi data yang sama. Dalam penataan organisasi, keadaan ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tumpang tindih fungsi",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pendelegasian wewenang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rentang kendali sempit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "spesialisasi pekerjaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "desentralisasi asimetris",
+        "score": 0
+      }
+    ],
+    "explanation": "Fungsi yang sama di dua unit memboroskan tenaga dan dapat menghasilkan data berbeda.",
+    "quickTip": "Kerja sama atau kerja ganda?",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: organisasi",
+    "skbTags": [
+      "Organisasi dan Tata Laksana",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-094",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Setahun ada 500 berkas yang masing-masing memerlukan 60 menit dan 4.000 berkas yang masing-masing memerlukan 30 menit. Jam kerja efektif seorang pegawai 1.250 jam. Kebutuhan pegawainya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "1 orang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "2 orang",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "3 orang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "4 orang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "5 orang",
+        "score": 0
+      }
+    ],
+    "explanation": "500 × 1 jam + 4.000 × 0,5 jam = 2.500 jam. 2.500 : 1.250 = 2 orang.",
+    "quickTip": "Jumlahkan jam kerja, lalu bagi jam efektif.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: analisis beban kerja",
+    "skbTags": [
+      "Organisasi dan Tata Laksana",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-095",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Alur surat melewati 9 meja selama 12 hari. Waktu kerja sebenarnya hanya 3 jam. Perbaikan yang paling berdampak adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menambah satu meja untuk mencatat keterlambatan pada kesembilan meja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengganti ukuran kertas suratnya supaya lebih mudah dibaca petugas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghapus paraf yang tidak menambah nilai dan memproses secara paralel",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Meminta setiap petugas bekerja lebih cepat supaya tiga jamnya berkurang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membeli kendaraan supaya surat lebih cepat berpindah antar ruangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Hampir seluruh waktu habis untuk menunggu, bukan bekerja. Mengurangi perpindahan dan antrean memberi hasil terbesar.",
+    "quickTip": "Pangkas waktu tunggu, bukan waktu kerja.",
+    "reference": "Kisi-kisi SKB Penelaah Kebijakan: tata laksana",
+    "skbTags": [
+      "Organisasi dan Tata Laksana",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-096",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "EASY",
+    "stem": "Undang-undang yang mengatur Satu Data Indonesia adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "UU 14 Tahun 2008",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "UU 28 Tahun 2026",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "UU 43 Tahun 2009",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "UU 25 Tahun 2009",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "UU 27 Tahun 2022",
+        "score": 0
+      }
+    ],
+    "explanation": "UU 28/2026 menggantikan Perpres 39/2019. UU 14/2008 mengatur keterbukaan informasi publik, dan UU 27/2022 mengatur pelindungan data pribadi.",
+    "quickTip": "Satu Data: 28/2026.",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
+    "skbTags": [
+      "Pemerintahan Digital dan Satu Data",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-097",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Menurut UU 28/2026, Satu Data Indonesia dilaksanakan melalui penetapan standar data, metadata, serta...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "server yang terpisah di setiap desa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kata sandi yang sama di semua kantor",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "aplikasi berbayar dari satu merek",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kertas berwarna untuk setiap instansi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kode referensi dan data induk",
+        "score": 5
+      }
+    ],
+    "explanation": "Kode referensi dan data induk membuat data dari instansi berbeda dapat dihubungkan dengan tepat.",
+    "quickTip": "Standar data, metadata, kode referensi.",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
+    "skbTags": [
+      "Pemerintahan Digital dan Satu Data",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-098",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "MEDIUM",
+    "stem": "Penjelasan tentang isi, sumber, waktu, dan cara pengumpulan suatu data disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cadangan data",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "data mentah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "data sampah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "basis data",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "metadata",
+        "score": 5
+      }
+    ],
+    "explanation": "Metadata membantu pengguna memahami arti dan batas pemakaian data.",
+    "quickTip": "Data tentang data.",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
+    "skbTags": [
+      "Pemerintahan Digital dan Satu Data",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-099",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Jumlah nelayan menurut dinas A 4.200 orang dan menurut dinas B 6.100 orang. A menghitung nelayan penuh, sedangkan B juga menghitung nelayan sambilan. Langkah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta kedua dinas menyamakan angkanya tanpa mengubah definisinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghapus kedua data karena salah satunya pasti merupakan kebohongan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memilih angka yang lebih besar supaya anggaran bantuannya bertambah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyepakati definisi baku dan mencatat perbedaannya dalam metadata",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Memakai rata-rata kedua angka itu, yaitu 5.150 orang, untuk laporan",
+        "score": 0
+      }
+    ],
+    "explanation": "Perbedaannya berasal dari definisi. Kedua angka dapat sama-sama benar, tetapi harus memakai konsep yang jelas sebelum dibandingkan.",
+    "quickTip": "Angka berbeda? Periksa definisinya.",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
+    "skbTags": [
+      "Pemerintahan Digital dan Satu Data",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-jak-100",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
+    "difficulty": "HOTS",
+    "stem": "Sebuah dinas ingin membuat aplikasi pengaduan baru, padahal kanal nasional SP4N-LAPOR! dapat dihubungkan. Alasan dinas adalah ingin memiliki logo sendiri. Telaahan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta warga mengirim pengaduan yang sama ke kedua aplikasi itu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyetujui aplikasi baru karena setiap dinas berhak memiliki logonya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengintegrasikan layanan ke kanal yang ada karena kebutuhannya sama",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membuat dua aplikasi supaya warga dapat memilih warna yang disukainya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menghentikan semua pengaduan sampai aplikasi barunya selesai dibuat",
+        "score": 0
+      }
+    ],
+    "explanation": "Aplikasi berulang menambah biaya dan membingungkan warga. Kebutuhan yang sama dilayani dengan integrasi, sesuai arah pemerintahan digital.",
+    "quickTip": "Kebutuhan sama: berbagi, bukan membuat baru.",
+    "reference": "Perpres 95/2018 tentang SPBE",
+    "skbTags": [
+      "Pemerintahan Digital dan Satu Data",
+      "Penelaah Teknis Kebijakan",
+      "Kebijakan Publik"
+    ],
+    "status": "PUBLISHED"
+  }
+]

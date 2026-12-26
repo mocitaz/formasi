@@ -1,0 +1,3287 @@
+[
+  {
+    "id": "q-skb-lh-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Nilai pH air 4,5 menunjukkan bahwa air itu bersifat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "payau",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tawar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "asam",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "netral",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "basa",
+        "score": 0
+      }
+    ],
+    "explanation": "pH di bawah 7 bersifat asam dan di atas 7 bersifat basa.",
+    "quickTip": "Di bawah 7: asam.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: kualitas air",
+    "skbTags": [
+      "Pencemaran Air",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Danau dipenuhi ganggang setelah menerima limpasan pupuk. Kelebihan nitrogen dan fosfor ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "klorinasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "salinisasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sedimentasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "aerasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "eutrofikasi",
+        "score": 5
+      }
+    ],
+    "explanation": "Ganggang yang mati diuraikan mikroba sehingga oksigen terlarut turun dan ikan mati.",
+    "quickTip": "Kelebihan hara: eutrofikasi.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pencemaran air",
+    "skbTags": [
+      "Pencemaran Air",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Air sungai yang keruh oleh lumpur menghambat pertumbuhan tumbuhan air terutama karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membuat arus sungainya berhenti mengalir",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menurunkan suhu air sampai mendekati titik beku",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menambah kadar garam di seluruh aliran sungai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghilangkan semua nitrogen dari dalam airnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengurangi cahaya yang masuk ke dalam air",
+        "score": 5
+      }
+    ],
+    "explanation": "Partikel tersuspensi menghalangi cahaya sehingga fotosintesis menurun. Kekeruhan diukur dalam satuan NTU.",
+    "quickTip": "Keruh: cahaya terhalang.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: kualitas air",
+    "skbTags": [
+      "Pencemaran Air",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Sungai mengalir 8 m³/detik dengan BOD 5 mg/L. Limbah masuk 2 m³/detik dengan BOD 30 mg/L. Setelah tercampur sempurna, BOD-nya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "35 mg/L",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "10 mg/L",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "6 mg/L",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "25 mg/L",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "17,5 mg/L",
+        "score": 0
+      }
+    ],
+    "explanation": "(8 × 5 + 2 × 30) : 10 = 100 : 10 = 10 mg/L.",
+    "quickTip": "Rata-rata tertimbang menurut debit.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: neraca massa",
+    "skbTags": [
+      "Pencemaran Air",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Ikan mati di hilir tiga pabrik. Contoh air di hilir pabrik A bersih, di hilir B tercemar, dan di hilir C juga tercemar. Urutannya dari hulu adalah A, B, C. Langkah berikutnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengambil contoh di antara B dan C serta di saluran limbahnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menghukum C karena letaknya paling dekat dengan ikan yang mati",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengambil contoh hanya di muara karena airnya sudah tercampur",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membebaskan B karena pencemarannya sudah sampai ke pabrik C",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menutup ketiganya tanpa mengambil contoh air tambahan apa pun",
+        "score": 0
+      }
+    ],
+    "explanation": "Pencemaran mulai tampak setelah B. Contoh di antara B dan C serta di outlet menunjukkan apakah C ikut menambah.",
+    "quickTip": "Ambil contoh sebelum dan sesudah setiap sumber.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pelacakan sumber pencemar",
+    "skbTags": [
+      "Pencemaran Air",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Gas beracun tanpa warna dan bau dari pembakaran tidak sempurna adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "karbon dioksida",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ozon",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "nitrogen",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "karbon monoksida",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "amonia",
+        "score": 0
+      }
+    ],
+    "explanation": "CO mengikat hemoglobin lebih kuat daripada oksigen sehingga dapat mematikan.",
+    "quickTip": "Tidak sempurna: monoksida.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pencemaran udara",
+    "skbTags": [
+      "Pencemaran Udara",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Hujan asam terutama disebabkan oleh emisi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "helium dan argon dari proses industri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "debu tanah dan garam dari permukaan laut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sulfur dioksida dan nitrogen oksida",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "karbon dioksida dan uap air bersih",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "metana dan gas nitrogen di atmosfer",
+        "score": 0
+      }
+    ],
+    "explanation": "SO₂ dan NOx bereaksi dengan air membentuk asam sulfat dan asam nitrat.",
+    "quickTip": "Sulfur dan nitrogen menjadi asam.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pencemaran udara",
+    "skbTags": [
+      "Pencemaran Udara",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Pada pagi berkabut, asap terperangkap karena lapisan udara hangat berada di atas udara dingin. Keadaan ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "efek Coriolis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "konveksi kuat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "badai tropis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "angin monsun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "inversi suhu",
+        "score": 5
+      }
+    ],
+    "explanation": "Inversi menghambat pencampuran vertikal sehingga pencemar menumpuk di dekat permukaan.",
+    "quickTip": "Terbalik: hangat di atas.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: meteorologi pencemaran",
+    "skbTags": [
+      "Pencemaran Udara",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Cerobong diuji bulan lalu dan memenuhi baku mutu. Warga tetap mengeluh jelaga setiap pukul dua pagi. Pemeriksaan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memantau emisi pada jam keluhan tanpa pemberitahuan sebelumnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "memindahkan alat pantaunya ke kecamatan lain yang udaranya bersih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "meminta warga menutup jendela rumahnya setiap malam sampai pagi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengulang uji pada siang hari dengan jadwal yang sudah diumumkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyatakan keluhan warga salah karena hasil ujinya memenuhi syarat",
+        "score": 0
+      }
+    ],
+    "explanation": "Uji sesaat tidak mewakili operasi malam hari. Pemantauan kontinu atau mendadak dapat menangkap alat pengendali yang dimatikan.",
+    "quickTip": "Ukur ketika masalahnya terjadi.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pengawasan emisi",
+    "skbTags": [
+      "Pencemaran Udara",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Alat penangkap debu mengurangi emisi dari 80 menjadi 20 mg/m³. Efisiensinya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "75%",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "80%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "40%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "60%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "25%",
+        "score": 0
+      }
+    ],
+    "explanation": "(80 − 20) : 80 = 60 : 80 = 75%.",
+    "quickTip": "Yang ditangkap dibagi yang masuk.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pengendalian emisi",
+    "skbTags": [
+      "Pencemaran Udara",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Urutan prinsip 3R adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "reduce, recycle, reuse",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "reuse, recycle, reduce",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "reduce, reuse, recycle",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "recycle, reuse, reduce",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "recycle, reduce, reuse",
+        "score": 0
+      }
+    ],
+    "explanation": "Mengurangi lebih baik daripada menggunakan kembali, dan menggunakan kembali lebih baik daripada mendaur ulang.",
+    "quickTip": "Cegah dahulu, olah terakhir.",
+    "reference": "UU 18/2008 tentang Pengelolaan Sampah",
+    "skbTags": [
+      "Pengelolaan Sampah",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Kota berpenduduk 200.000 orang menghasilkan 0,7 kg sampah per orang per hari. Timbulannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "70 ton per hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "140 ton per hari",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "14 ton per hari",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "285 ton per hari",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "1.400 ton per hari",
+        "score": 0
+      }
+    ],
+    "explanation": "200.000 × 0,7 = 140.000 kg = 140 ton.",
+    "quickTip": "Kalikan, lalu ubah ke ton.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pengelolaan sampah",
+    "skbTags": [
+      "Pengelolaan Sampah",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Tanggung jawab produsen atas kemasan setelah produknya dipakai konsumen dikenal sebagai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bank sampah milik kelompok warga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kewajiban produsen yang diperluas",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "subsidi pengangkutan sampah daerah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "asuransi pencemaran lingkungan hidup",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "retribusi pelayanan kebersihan kota",
+        "score": 0
+      }
+    ],
+    "explanation": "Extended producer responsibility (EPR) mendorong rancangan kemasan yang mudah dikumpulkan dan didaur ulang.",
+    "quickTip": "Produsen ikut mengurus sisanya.",
+    "reference": "UU 18/2008 tentang Pengelolaan Sampah",
+    "skbTags": [
+      "Pengelolaan Sampah",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Tempat pemrosesan akhir penuh dua tahun lagi. Komposisi sampahnya 58% sisa makanan, 17% plastik, dan 25% lainnya. Program yang paling cepat memperpanjang umurnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mendaur ulang botol kaca yang jumlahnya paling kecil di sana",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "membeli lahan taman kota untuk menggantikan tempat sampahnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "melarang warga membeli makanan selama dua tahun berikutnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengganti warna truk sampah supaya masyarakat lebih peduli",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengolah sampah organik menjadi kompos sejak dari sumbernya",
+        "score": 5
+      }
+    ],
+    "explanation": "Bagian terbesar adalah organik. Memilahnya sejak dari rumah mengurangi volume, lindi, dan metana.",
+    "quickTip": "Serang bagian terbesar.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pengelolaan sampah",
+    "skbTags": [
+      "Pengelolaan Sampah",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Warga sudah memilah sampah, tetapi truk mencampurnya kembali. Tiga bulan kemudian, pemilahan turun dari 60% menjadi 12%. Perbaikan utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengangkutan terpisah dengan jadwal menurut jenis sampahnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "penyuluhan ulang tentang cara membedakan warna tempat sampah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "lomba slogan kebersihan di tingkat rukun tetangga setiap bulan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penambahan truk yang mencampur sampahnya dengan lebih cepat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hukuman bagi warga yang tidak lagi memilah sampah rumahnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Warga berhenti karena usahanya sia-sia. Sistem pengangkutan harus mendukung perilaku yang diminta.",
+    "quickTip": "Perbaiki sistem, bukan menyalahkan warga.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pengelolaan sampah",
+    "skbTags": [
+      "Pengelolaan Sampah",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Contoh limbah B3 dari rumah tangga adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kertas koran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "baterai lama",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "daun kering",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kulit pisang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "gelas kaca",
+        "score": 0
+      }
+    ],
+    "explanation": "Baterai, lampu neon, dan kaleng pestisida mengandung bahan berbahaya sehingga tidak boleh dicampur dengan sampah biasa.",
+    "quickTip": "Mengandung logam berat: baterai.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: limbah B3",
+    "skbTags": [
+      "Limbah Berbahaya",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Dokumen yang mencatat perpindahan limbah B3 dari penghasil ke pengangkut dan pengolah disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "faktur pajak",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "berita negara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "nota kesepahaman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "manifes",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "sertifikat laik fungsi",
+        "score": 0
+      }
+    ],
+    "explanation": "Manifes limbah B3 (Festronik) memungkinkan pelacakan dari awal sampai akhir.",
+    "quickTip": "Mengikuti perjalanannya: manifes.",
+    "reference": "PP 22/2021",
+    "skbTags": [
+      "Limbah Berbahaya",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Bengkel menghasilkan 500 liter oli bekas per bulan dan menjualnya kepada pengumpul tanpa izin yang membakarnya untuk tungku. Tindakan pengawas yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membiarkannya karena oli bekas masih memiliki nilai jual tinggi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memberi sanksi dan mewajibkan penyerahan kepada pihak berizin",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "meminta pengumpulnya membayar harga oli yang lebih mahal lagi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menyuruh bengkel menyimpan oli selamanya tanpa batas waktu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "meminta bengkel menuangkan olinya ke selokan sedikit demi sedikit",
+        "score": 0
+      }
+    ],
+    "explanation": "Oli bekas termasuk limbah B3. Penghasil bertanggung jawab memastikan pihak penerimanya berizin.",
+    "quickTip": "Penghasil bertanggung jawab sampai akhir.",
+    "reference": "PP 22/2021",
+    "skbTags": [
+      "Limbah Berbahaya",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Drum tanpa label ditemukan bocor di gudang kosong. Baunya menyengat. Petugas pertama yang datang sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menutup kebocorannya dengan tangan sampai bantuan tiba",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memindahkan drum ke mobil dinas dan membawanya ke kantor",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menjauhkan orang, membatasi area, dan memanggil tim khusus",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "membuka tutup drum untuk mencium dan mengenali isinya lebih dekat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyiram drum dengan air sebanyak mungkin supaya baunya hilang",
+        "score": 0
+      }
+    ],
+    "explanation": "Bahan yang belum dikenal dapat beracun, mudah terbakar, atau bereaksi dengan air. Identifikasi dilakukan tim berperalatan lengkap.",
+    "quickTip": "Tidak dikenal: jauhi, batasi, panggil ahlinya.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: tanggap darurat B3",
+    "skbTags": [
+      "Limbah Berbahaya",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Asas bahwa pihak yang mencemari wajib menanggung biaya pemulihannya disebut asas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kedaulatan negara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "manfaat ekonomi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "praduga tak bersalah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pencemar membayar",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kebebasan berkontrak",
+        "score": 0
+      }
+    ],
+    "explanation": "Polluter pays principle termuat dalam UU 32/2009.",
+    "quickTip": "Yang mencemari yang membayar.",
+    "reference": "UU 32/2009 tentang PPLH",
+    "skbTags": [
+      "Asas dan Sanksi Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Belum ada kepastian ilmiah penuh, tetapi ada ancaman kerusakan serius. Pencegahan tetap dilakukan berdasarkan asas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "netralitas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "retroaktif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kehati-hatian",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "legalitas formal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kompetisi",
+        "score": 0
+      }
+    ],
+    "explanation": "Asas kehati-hatian menyatakan bahwa ketidakpastian bukan alasan menunda pencegahan.",
+    "quickTip": "Belum pasti pun dicegah.",
+    "reference": "UU 32/2009 tentang PPLH",
+    "skbTags": [
+      "Asas dan Sanksi Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Sanksi administratif di bidang lingkungan hidup mencakup teguran tertulis, paksaan pemerintah, denda administratif, pembekuan izin, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ganti rugi perdata",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pidana penjara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kurungan rumah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pencabutan izin",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kerja sosial",
+        "score": 0
+      }
+    ],
+    "explanation": "Penjara termasuk sanksi pidana dan dijatuhkan pengadilan, sedangkan sanksi administratif dijatuhkan pejabat.",
+    "quickTip": "Pejabat mencabut, hakim memenjarakan.",
+    "reference": "UU 32/2009 jo. UU 6/2023 dan PP 22/2021",
+    "skbTags": [
+      "Asas dan Sanksi Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pabrik selesai membayar denda karena mencemari sungai. Direkturnya berkata kewajibannya sudah habis, sedangkan sungainya masih tercemar. Pernyataan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kewajiban pabrik habis karena sungai akan pulih sendiri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Pemulihan menjadi kewajiban warga yang memakai sungai itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Denda selalu mencakup seluruh biaya pemulihan lingkungannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Pemulihan baru wajib setelah pabrik itu mencemari lagi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Denda tidak menghapus kewajiban memulihkan lingkungannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Penanggung jawab usaha wajib menanggulangi pencemaran dan memulihkan fungsi lingkungan. Sanksi tidak membebaskannya.",
+    "quickTip": "Bayar dan pulihkan.",
+    "reference": "UU 32/2009 tentang PPLH, Pasal 53–54",
+    "skbTags": [
+      "Asas dan Sanksi Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Warga yang melaporkan pencemaran digugat perusahaan dengan tuduhan pencemaran nama baik. Laporannya disertai foto dan hasil uji. Ketentuan yang melindungi warga itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "setiap warga bebas dari semua hukum bila memiliki foto",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "laporan warga selalu dianggap benar tanpa perlu diperiksa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "gugatan perusahaan harus menunggu sampai sungainya pulih",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "perusahaan dilarang mengajukan gugatan dalam perkara apa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pejuang lingkungan yang beriktikad baik tidak dapat digugat",
+        "score": 5
+      }
+    ],
+    "explanation": "Pasal 66 UU PPLH melindungi orang yang memperjuangkan lingkungan yang baik dan sehat dari tuntutan pidana dan gugatan perdata.",
+    "quickTip": "Pasal 66: anti-SLAPP.",
+    "reference": "UU 32/2009 tentang PPLH, Pasal 66",
+    "skbTags": [
+      "Asas dan Sanksi Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Usaha berisiko kecil yang tidak wajib AMDAL atau UKL-UPL cukup memiliki...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SPPL",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "ANDAL",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PROPER",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "KLHS",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "RKL-RPL",
+        "score": 0
+      }
+    ],
+    "explanation": "Surat Pernyataan Kesanggupan Pengelolaan dan Pemantauan Lingkungan (SPPL) dibuat oleh pelaku usaha.",
+    "quickTip": "Risiko kecil: surat kesanggupan.",
+    "reference": "PP 22/2021",
+    "skbTags": [
+      "Persetujuan Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Dokumen yang memuat cara mengelola dan memantau dampak penting hasil AMDAL adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SPPL",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "RTRW",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "NPWP",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SIUP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "RKL-RPL",
+        "score": 5
+      }
+    ],
+    "explanation": "Rencana Pengelolaan Lingkungan (RKL) dan Rencana Pemantauan Lingkungan (RPL) menjadi pegangan selama kegiatan berjalan.",
+    "quickTip": "Kelola dan pantau: RKL-RPL.",
+    "reference": "PP 22/2021",
+    "skbTags": [
+      "Persetujuan Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pemrakarsa membagi satu pabrik besar menjadi empat permohonan kecil supaya tidak wajib AMDAL. Keempatnya bersebelahan dan memakai satu cerobong. Penilai sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "meminta keempatnya memakai nama perusahaan yang berbeda-beda",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menyetujui dua permohonan dan menolak dua permohonan lainnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menunggu pabriknya beroperasi sebelum menilai besar dampaknya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menerima keempatnya karena setiap permohonan berukuran kecil",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menilainya sebagai satu kegiatan yang wajib memiliki AMDAL",
+        "score": 5
+      }
+    ],
+    "explanation": "Kegiatan yang terpadu dinilai secara keseluruhan. Pemecahan menyembunyikan dampak kumulatif.",
+    "quickTip": "Satu sistem, satu penilaian.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: persetujuan lingkungan",
+    "skbTags": [
+      "Persetujuan Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Konsultasi publik AMDAL dihadiri 60 orang, semuanya karyawan pemrakarsa. Nelayan yang terdampak tidak diundang. Kekurangan utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jumlah pesertanya kurang dari seratus orang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "karyawan dilarang berbicara tentang lingkungan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rapatnya tidak disiarkan di televisi nasional",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "masyarakat terkena dampak tidak dilibatkan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "pemrakarsa tidak memberi uang kepada peserta",
+        "score": 0
+      }
+    ],
+    "explanation": "Pelibatan masyarakat yang terkena dampak langsung adalah inti prosesnya, bukan jumlah hadirin.",
+    "quickTip": "Siapa yang menanggung dampaknya?",
+    "reference": "PP 22/2021",
+    "skbTags": [
+      "Persetujuan Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Pejabat fungsional yang mengawasi ketaatan usaha terhadap peraturan lingkungan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PPLH",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Pengawas Tera",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Juru Sita",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penilik Sekolah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PPNS Bea Cukai",
+        "score": 0
+      }
+    ],
+    "explanation": "Pejabat Pengawas Lingkungan Hidup (PPLH) berwenang memasuki tempat, mengambil contoh, dan meminta keterangan.",
+    "quickTip": "Pengawas lingkungan: PPLH.",
+    "reference": "UU 32/2009 tentang PPLH, Pasal 74",
+    "skbTags": [
+      "Pengawasan Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Contoh air untuk uji logam berat biasanya diawetkan dengan asam dan didinginkan supaya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "volumenya bertambah selama perjalanan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "baunya hilang sehingga nyaman dibawa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "logamnya menguap sebelum tiba di laboratorium",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kadarnya tidak berubah sebelum dianalisis",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "warnanya menjadi lebih mudah untuk difoto",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengawetan mencegah pengendapan, penempelan pada wadah, atau perubahan kimia.",
+    "quickTip": "Jaga supaya sama seperti di lapangan.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pengambilan contoh",
+    "skbTags": [
+      "Pengawasan Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Laporan swapantau pabrik selama 12 bulan menunjukkan angka yang sama persis, yaitu 48,0 mg/L. Hal yang paling perlu dicurigai adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengolahan limbahnya sangat stabil sehingga layak dihargai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "alat ukurnya terlalu teliti sehingga hasilnya tidak berubah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "datanya disalin dan bukan hasil pengukuran sebenarnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "limbahnya tidak mengandung zat pencemar dalam jumlah apa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "baku mutunya berubah setiap bulan mengikuti produksi pabrik",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengukuran alami selalu bervariasi. Pengawas meminta data mentah laboratorium dan mengambil contoh pembanding.",
+    "quickTip": "Terlalu sempurna patut diperiksa.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pengawasan lingkungan",
+    "skbTags": [
+      "Pengawasan Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Petugas satpam menolak pengawas masuk dengan alasan pimpinan sedang rapat. Dari pagar terlihat pipa gelap mengalir ke sungai. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mendokumentasikan, mengambil contoh, dan mencatat penolakan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pulang dan membuat janji temu baru untuk bulan yang akan datang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menulis bahwa pabriknya taat karena tidak dapat masuk memeriksa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memanjat pagar tanpa memberi tahu siapa pun di lokasi pabriknya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menerima makan siang sambil menunggu rapat pimpinan itu selesai",
+        "score": 0
+      }
+    ],
+    "explanation": "Menghalangi pengawas adalah pelanggaran. Bukti di sungai dapat hilang, jadi contoh dan berita acara dibuat segera.",
+    "quickTip": "Amankan bukti, catat penolakannya.",
+    "reference": "UU 32/2009 tentang PPLH",
+    "skbTags": [
+      "Pengawasan Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Pembangunan yang memenuhi kebutuhan sekarang tanpa mengurangi kemampuan generasi mendatang disebut pembangunan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kompetitif",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "terpusat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "sektoral",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "berkelanjutan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "bertahap",
+        "score": 0
+      }
+    ],
+    "explanation": "Tiga pilarnya adalah ekonomi, sosial, dan lingkungan.",
+    "quickTip": "Generasi nanti ikut diperhitungkan.",
+    "reference": "UU 32/2009 tentang PPLH",
+    "skbTags": [
+      "Ekonomi dan Pembangunan Hijau",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Menyewa mesin cuci industri, memperbaikinya, lalu memakai kembali komponennya merupakan contoh ekonomi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "subsisten",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sirkular",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "informal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "linear",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ekstraktif",
+        "score": 0
+      }
+    ],
+    "explanation": "Ekonomi linear berpola ambil, pakai, dan buang. Ekonomi sirkular mempertahankan bahan selama mungkin.",
+    "quickTip": "Berputar kembali: sirkular.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: ekonomi hijau",
+    "skbTags": [
+      "Ekonomi dan Pembangunan Hijau",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Pembayaran dari perusahaan air minum di hilir kepada petani yang menjaga hutan di hulu disebut pembayaran...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pajak penghasilan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "denda lingkungan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ganti rugi tanah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "cukai lingkungan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jasa lingkungan",
+        "score": 5
+      }
+    ],
+    "explanation": "Penerima manfaat membayar penyedia jasa, misalnya tata air yang terjaga.",
+    "quickTip": "Hilir membayar jasa hulu.",
+    "reference": "PP 46/2017 tentang IELH",
+    "skbTags": [
+      "Ekonomi dan Pembangunan Hijau",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Sebuah hotel mengiklankan diri \"100% ramah lingkungan\" karena mengganti sedotan plastik. Limbah cairnya langsung dibuang ke laut. Iklan ini merupakan contoh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "greenwashing",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "produksi bersih",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "audit energi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ekolabel resmi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ekonomi biru",
+        "score": 0
+      }
+    ],
+    "explanation": "Klaim hijau yang menutupi dampak utama menyesatkan konsumen.",
+    "quickTip": "Hijau di iklan, tidak di limbahnya.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: klaim lingkungan",
+    "skbTags": [
+      "Ekonomi dan Pembangunan Hijau",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Menanam varietas padi yang tahan kekeringan merupakan contoh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "restorasi gambut",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "perdagangan karbon",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "rehabilitasi satwa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mitigasi emisi industri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "adaptasi perubahan iklim",
+        "score": 5
+      }
+    ],
+    "explanation": "Mitigasi mengurangi penyebab. Adaptasi menyesuaikan diri terhadap dampaknya.",
+    "quickTip": "Menyesuaikan diri: adaptasi.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: perubahan iklim",
+    "skbTags": [
+      "Iklim dan Adaptasi",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Gas rumah kaca yang banyak dihasilkan dari sawah tergenang dan ternak ruminansia adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ozon",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sulfur dioksida",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "metana",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "karbon monoksida",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "argon",
+        "score": 0
+      }
+    ],
+    "explanation": "Metana terbentuk dari penguraian tanpa oksigen dan pencernaan ruminansia.",
+    "quickTip": "Tanpa oksigen: metana.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: gas rumah kaca",
+    "skbTags": [
+      "Iklim dan Adaptasi",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Dokumen komitmen iklim setiap negara dalam Persetujuan Paris disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "NDC",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "AMDAL",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "SDGs",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "RSPO",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "CITES",
+        "score": 0
+      }
+    ],
+    "explanation": "Nationally Determined Contribution (NDC) memuat target penurunan emisi dan adaptasi.",
+    "quickTip": "Ditentukan setiap negara: NDC.",
+    "reference": "UU 16/2016 tentang Pengesahan Persetujuan Paris",
+    "skbTags": [
+      "Iklim dan Adaptasi",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Desa pesisir mengalami rob 20 hari per tahun pada 2015 dan 110 hari pada 2025. Pengukuran menunjukkan tanahnya turun 9 cm per tahun akibat pengambilan air tanah. Tindakan yang mengenai penyebab utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membagikan sepatu bot kepada semua warga setiap musim rob datang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "meninggikan jalan desa setiap tahun tanpa mengatur sumur-sumurnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memindahkan jadwal sekolah supaya siswa tidak bertemu dengan rob",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengurangi pengambilan air tanah dan menyediakan air perpipaan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menunggu permukaan laut turun kembali pada musim kemarau berikutnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Penurunan tanah 9 cm per tahun jauh melebihi kenaikan muka laut yang beberapa milimeter per tahun.",
+    "quickTip": "Bandingkan besarnya kedua penyebab.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: adaptasi pesisir",
+    "skbTags": [
+      "Iklim dan Adaptasi",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Spesies yang hanya hidup secara alami di satu wilayah tertentu disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "migran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "eksotik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kosmopolitan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "invasif",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "endemik",
+        "score": 5
+      }
+    ],
+    "explanation": "Komodo dan anoa adalah contoh satwa endemik Indonesia.",
+    "quickTip": "Hanya ada di sana: endemik.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: keanekaragaman hayati",
+    "skbTags": [
+      "Keanekaragaman Hayati",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Garis khayal yang memisahkan fauna tipe Asia dengan fauna peralihan di Indonesia adalah garis...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Weber",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lydekker",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Khatulistiwa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Greenwich",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Wallace",
+        "score": 5
+      }
+    ],
+    "explanation": "Garis Wallace melewati Selat Makassar dan Selat Lombok.",
+    "quickTip": "Asia dan peralihan: Wallace.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: biogeografi",
+    "skbTags": [
+      "Keanekaragaman Hayati",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Bank benih, kebun raya, dan kebun binatang merupakan upaya konservasi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ex-situ",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "in-situ",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "restorasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "swakelola",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "lanskap",
+        "score": 0
+      }
+    ],
+    "explanation": "Ex-situ dilakukan di luar habitat aslinya.",
+    "quickTip": "Di luar habitat: ex-situ.",
+    "reference": "UU 5/1990 jo. UU 32/2024 tentang KSDAHE",
+    "skbTags": [
+      "Keanekaragaman Hayati",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Tumbuhan merambat dari luar negeri menutupi 40% padang rumput banteng. Banteng mulai keluar kawasan mencari makan. Prioritas pengelolaannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberi makan banteng di desa supaya tidak kembali ke kawasannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menanam lebih banyak tumbuhan itu supaya bantengnya memiliki naungan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengendalikan tumbuhan itu dan memulihkan padang rumputnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "memindahkan seluruh banteng ke kebun binatang di kota terdekat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memagari desa tanpa menangani perubahan yang terjadi di habitatnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Spesies asing invasif merusak sumber pakan. Memulihkan habitat mengatasi penyebab satwa keluar.",
+    "quickTip": "Satwa keluar karena habitatnya berubah.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: spesies asing invasif",
+    "skbTags": [
+      "Keanekaragaman Hayati",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Dua cagar kecil masing-masing 500 hektare dihuni kucing hutan dan terpisah kebun selebar 3 km. Pemeriksaan genetik menunjukkan perkawinan sedarah. Upaya jangka panjang yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberi pakan kucing rumah di kedua cagar itu setiap hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "membangun koridor habitat yang menghubungkan kedua cagar",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "memisahkan kedua cagar dengan pagar yang lebih tinggi lagi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memburu individu tua supaya populasinya menjadi lebih muda",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghapus status cagar yang populasinya paling sedikit",
+        "score": 0
+      }
+    ],
+    "explanation": "Koridor memungkinkan perpindahan dan pertukaran gen antarpopulasi.",
+    "quickTip": "Terpisah: hubungkan.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: koridor satwa",
+    "skbTags": [
+      "Keanekaragaman Hayati",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Lapisan tanah yang harus disimpan dan dikembalikan ketika lahan tambang direklamasi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lapisan pasir besi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "batuan dasar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tanah pucuk",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "lapisan batu bara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "batuan induk",
+        "score": 0
+      }
+    ],
+    "explanation": "Tanah pucuk kaya bahan organik dan benih sehingga penting untuk tumbuhnya tanaman.",
+    "quickTip": "Paling atas, paling subur.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: reklamasi",
+    "skbTags": [
+      "Tanah dan Pascatambang",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Batuan yang mengandung sulfida terkena udara dan air sehingga menghasilkan air sangat asam. Masalah ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "erosi parit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "air asam tambang",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "intrusi air laut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "eutrofikasi danau",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "limbah domestik",
+        "score": 0
+      }
+    ],
+    "explanation": "Pencegahannya antara lain memisahkan dan menutup batuan pembentuk asam.",
+    "quickTip": "Sulfida, udara, air: asam.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: dampak pertambangan",
+    "skbTags": [
+      "Tanah dan Pascatambang",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Perusahaan menanam 10.000 pohon di bekas tambang. Tanahnya ber-pH 3,2 dan 85% pohon mati. Sebelum menanam ulang, tindakan yang paling perlu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menambah jumlah bibit menjadi dua puluh ribu pohon",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menanam pada malam hari supaya bibitnya tidak layu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memilih bibit yang lebih tinggi dari jenis yang sama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memperbaiki keasaman dan bahan organik tanahnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "mengganti petugas tanam dengan regu yang lebih besar",
+        "score": 0
+      }
+    ],
+    "explanation": "Keasaman ekstrem membuat aluminium beracun dan akar rusak. Kapur, kompos, dan tanaman perintis memperbaikinya.",
+    "quickTip": "Sembuhkan tanahnya dahulu.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: reklamasi",
+    "skbTags": [
+      "Tanah dan Pascatambang",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Izin tambang akan berakhir enam bulan lagi. Dari 200 hektare bukaan, baru 30 hektare direklamasi. Dana jaminan reklamasi tersedia. Sikap pemerintah yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengembalikan jaminannya karena perusahaan sudah berusaha menanam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus 170 hektare sisanya dari peta supaya kewajibannya selesai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menagih pelaksanaan dan memakai jaminannya bila perusahaan lalai",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "menyerahkan reklamasinya kepada warga tanpa dana dan pendampingan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memperpanjang izin supaya bukaan lahannya dapat diperluas kembali",
+        "score": 0
+      }
+    ],
+    "explanation": "Jaminan reklamasi dibuat supaya pemulihan tetap berjalan ketika pemegang izin tidak memenuhi kewajibannya.",
+    "quickTip": "Jaminan dipakai ketika lalai.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: reklamasi",
+    "skbTags": [
+      "Tanah dan Pascatambang",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Sikap Polisi Kehutanan ketika menghentikan seseorang di kawasan hutan sebaiknya diawali dengan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penyitaan ponsel tanpa penjelasan apa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "permintaan uang sebagai biaya pemeriksaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tembakan peringatan ke arah kaki orang itu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "salam, identitas diri, dan maksudnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "bentakan supaya orang itu segera menyerah",
+        "score": 0
+      }
+    ],
+    "explanation": "Komunikasi yang jelas menurunkan ketegangan dan menunjukkan dasar kewenangan petugas.",
+    "quickTip": "Perkenalkan diri dan tujuan.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: etika polhut",
+    "skbTags": [
+      "Etika dan Wewenang Polhut",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Pelaku tertangkap tangan menebang pohon di hutan lindung. Setelah menangkapnya, Polhut harus...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memutus lamanya pidana penjara baginya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "segera menyerahkannya kepada penyidik",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "membebaskannya setelah ia minta maaf",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menahannya di pos selama satu bulan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menjatuhkan denda di tempat kejadian",
+        "score": 0
+      }
+    ],
+    "explanation": "Dalam hal tertangkap tangan, petugas dapat menangkap dan wajib segera menyerahkan pelaku kepada yang berwenang.",
+    "quickTip": "Tangkap tangan, lalu serahkan.",
+    "reference": "UU 41/1999, Pasal 51",
+    "skbTags": [
+      "Etika dan Wewenang Polhut",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pemilik truk kayu ilegal menawarkan Rp50 juta. Ia berkata komandan Anda sudah setuju. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menerima karena persetujuan komandan membebaskan dari kesalahan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "melepaskan truknya tanpa menerima uang supaya tidak terlibat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menolak, mengamankan truknya, dan melaporkan kedua hal itu",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "menerima uangnya sebagai barang bukti tanpa melaporkan siapa pun",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menelepon komandan untuk membicarakan pembagian uangnya dahulu",
+        "score": 0
+      }
+    ],
+    "explanation": "Klaim persetujuan atasan tidak membenarkan suap. Pelaporan dilakukan lewat jalur yang tidak melibatkan pihak yang dituduh.",
+    "quickTip": "Tolak, amankan, laporkan.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: integritas polhut",
+    "skbTags": [
+      "Etika dan Wewenang Polhut",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Seorang nenek mengambil ranting kering untuk memasak di hutan produksi. Rekan Anda ingin memprosesnya hukum supaya jumlah kasusnya memenuhi target. Tanggapan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membinanya dan mencari jalan pemanfaatan yang sah bagi warga",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menyita rantingnya, lalu memakainya untuk memasak di pos jaga",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghitungnya sebagai dua kasus supaya targetnya cepat terpenuhi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memprosesnya karena semua pelanggaran harus berakhir di penjara",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "melarang semua warga desanya melewati hutan itu selama setahun",
+        "score": 0
+      }
+    ],
+    "explanation": "Penegakan hukum diarahkan kepada kejahatan terorganisasi. Warga kecil di sekitar hutan memerlukan pembinaan dan akses.",
+    "quickTip": "Proporsional: bina yang kecil, kejar yang besar.",
+    "reference": "UU 18/2013",
+    "skbTags": [
+      "Etika dan Wewenang Polhut",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Saat mengejar pemburu, Anda menembak ke udara dan ia berhenti serta mengangkat tangan. Rekan Anda memukulnya. Tindakan Anda selanjutnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ikut memukul supaya pemburunya tidak mengulangi perbuatannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menulis bahwa pemburunya terjatuh ketika sedang melarikan diri",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menghentikan pemukulan dan mencatat kejadiannya dalam laporan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "melepaskan pemburunya supaya tidak menuntut regu patroli",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berpura-pura tidak melihat karena rekan Anda sedang emosi",
+        "score": 0
+      }
+    ],
+    "explanation": "Orang yang sudah menyerah tidak lagi menjadi ancaman. Kekerasan setelahnya melanggar hukum dan merusak perkara.",
+    "quickTip": "Ancaman berhenti, kekuatan berhenti.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: etika polhut",
+    "skbTags": [
+      "Etika dan Wewenang Polhut",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Wisata ke alam yang mendukung konservasi dan kesejahteraan warga setempat disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "wisata massal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "wisata medis",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "darmawisata",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ekowisata",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "wisata belanja",
+        "score": 0
+      }
+    ],
+    "explanation": "Ekowisata mencakup pendidikan, pelestarian, dan manfaat bagi masyarakat.",
+    "quickTip": "Alam lestari, warga sejahtera.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: wisata alam",
+    "skbTags": [
+      "Wisata Alam",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Batas jumlah pengunjung yang masih dapat ditampung tanpa merusak kawasan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "daya beli",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "daya tarik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "daya tahan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "daya dukung",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "daya saing",
+        "score": 0
+      }
+    ],
+    "explanation": "Daya dukung memperhitungkan keadaan fisik, ekologi, dan kenyamanan pengunjung.",
+    "quickTip": "Mampu menampung tanpa rusak.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: wisata alam",
+    "skbTags": [
+      "Wisata Alam",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Jalur wisata sepanjang 150 meter mensyaratkan jarak 25 meter untuk setiap rombongan. Jumlah rombongan terbanyak pada saat yang sama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "4 rombongan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "25 rombongan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "6 rombongan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "5 rombongan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "8 rombongan",
+        "score": 0
+      }
+    ],
+    "explanation": "150 : 25 = 6 rombongan.",
+    "quickTip": "Panjang jalur dibagi ruang tiap rombongan.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: daya dukung wisata",
+    "skbTags": [
+      "Wisata Alam",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Gunung dibatasi 300 pendaki per hari. Pada hari libur datang 900 orang dan pedagang meminta batasnya dihapus. Tahun lalu, sampah 4 ton dan jalurnya longsor. Kebijakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "membiarkan pendaki masuk lewat jalur gelap supaya tidak tercatat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus batasnya selama liburan supaya pendapatan warga meningkat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mempertahankan batasnya dan menyediakan kegiatan lain di kaki gunung",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "menutup gunungnya selamanya dan memindahkan pedagang ke kota lain",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menaikkan batasnya tiga kali lipat tanpa menambah petugas kebersihan",
+        "score": 0
+      }
+    ],
+    "explanation": "Batas didasarkan pada kerusakan nyata. Reservasi dan wisata alternatif menjaga pendapatan warga.",
+    "quickTip": "Jaga batasnya, sebarkan manfaatnya.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: wisata alam",
+    "skbTags": [
+      "Wisata Alam",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Alat yang menunjukkan arah utara magnetis adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "termometer",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kompas",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "klinometer",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "barometer",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "altimeter",
+        "score": 0
+      }
+    ],
+    "explanation": "Altimeter mengukur ketinggian dan klinometer mengukur kemiringan.",
+    "quickTip": "Arah: kompas.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: navigasi darat",
+    "skbTags": [
+      "Navigasi dan Bertahan di Hutan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Azimut dari pos A ke puncak adalah 60°. Azimut balik dari puncak ke pos A adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "330°",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "240°",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "120°",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "180°",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "300°",
+        "score": 0
+      }
+    ],
+    "explanation": "Azimut kurang dari 180° ditambah 180°: 60° + 180° = 240°.",
+    "quickTip": "Tambah atau kurangi 180°.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: navigasi darat",
+    "skbTags": [
+      "Navigasi dan Bertahan di Hutan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Anggota regu digigit ular berbisa pada kaki. Pertolongan pertama yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menenangkan, membatasi geraknya, dan segera merujuk",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "mengikat kakinya sekencang mungkin selama satu hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menyayat lukanya, lalu menyedot bisanya dengan mulut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memintanya berlari supaya cepat sampai ke pos kesehatan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memberinya minuman keras supaya rasa sakitnya berkurang",
+        "score": 0
+      }
+    ],
+    "explanation": "Gerak mempercepat penyebaran bisa. Menyayat, menyedot, dan mengikat kencang memperburuk luka.",
+    "quickTip": "Tenang, diam, rujuk.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pertolongan pertama",
+    "skbTags": [
+      "Navigasi dan Bertahan di Hutan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Regu tersesat pukul 16.30. GPS mati, hujan deras, dan satu orang menggigil. Pilihan yang paling aman adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berhenti, membuat bivak, dan menghangatkan anggota yang menggigil",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "berjalan cepat menembus hutan sepanjang malam supaya segera sampai",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menyusuri dasar sungai yang airnya sedang naik karena hujan deras",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "meninggalkan anggota yang menggigil supaya regunya lebih cepat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berpencar ke empat arah supaya peluang menemukan jalan lebih besar",
+        "score": 0
+      }
+    ],
+    "explanation": "Hipotermia dan berjalan dalam gelap lebih berbahaya daripada terlambat. STOP: berhenti, berpikir, mengamati, dan merencanakan.",
+    "quickTip": "Berhenti sebelum keadaan memburuk.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: bertahan hidup di hutan",
+    "skbTags": [
+      "Navigasi dan Bertahan di Hutan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Patroli berjalan 5 km dengan kecepatan 4 km/jam di jalan datar dan harus kembali ke pos pukul 17.00. Dalam satu jam, regu hanya maju 2,5 km karena medan terjal. Pada pukul 14.00 mereka sudah berjalan 5 km. Keputusan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "berbalik pukul 16.00 karena perjalanan pulangnya hanya satu jam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "melanjutkan sampai pukul 16.30 karena jalan pulang selalu cepat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "melanjutkan dua jam lagi karena kecepatannya empat km per jam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "berkemah tanpa memberi kabar kepada pos yang sedang menunggunya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "berbalik sekarang karena perjalanan pulangnya sekitar dua jam",
+        "score": 5
+      }
+    ],
+    "explanation": "Kecepatan nyatanya 2,5 km/jam sehingga pulang memerlukan 5 : 2,5 = 2 jam. Berangkat pukul 14.00 memberi cadangan satu jam.",
+    "quickTip": "Hitung dengan kecepatan nyata.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: perencanaan patroli",
+    "skbTags": [
+      "Navigasi dan Bertahan di Hutan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Umur pohon jati dapat diperkirakan dari jumlah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lingkaran tahun",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "bunga jantan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "akar tunggang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "cabang utama",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "helai daun",
+        "score": 0
+      }
+    ],
+    "explanation": "Lingkaran tahun terbentuk karena perbedaan pertumbuhan pada musim hujan dan kemarau.",
+    "quickTip": "Setahun satu lingkaran.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: dendrologi",
+    "skbTags": [
+      "Dendrologi dan Pohon",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Diameter pohon berbanir tinggi diukur...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "di pangkal cabang pertama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pada bagian banir terlebar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tepat di permukaan tanah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "20 cm di atas banir",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "di tengah-tengah tajuknya",
+        "score": 0
+      }
+    ],
+    "explanation": "Tanpa banir, diameter diukur setinggi dada (1,3 meter). Banir menyebabkan pengukuran terlalu besar.",
+    "quickTip": "Hindari banirnya.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: pengukuran pohon",
+    "skbTags": [
+      "Dendrologi dan Pohon",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Bagian tumbuhan yang paling membantu memastikan jenis pohon secara ilmiah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tinggi batang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bunga dan buah",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "arah tumbuh",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "warna tanah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jumlah akar",
+        "score": 0
+      }
+    ],
+    "explanation": "Ciri generatif lebih tetap daripada daun atau batang yang dipengaruhi lingkungan.",
+    "quickTip": "Alat perkembangbiakan paling tetap.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: herbarium",
+    "skbTags": [
+      "Dendrologi dan Pohon",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pohon tua di tepi jalan condong 25°, akarnya terangkat, dan ada jamur di pangkalnya. Warga menolak penebangan karena pohonnya bersejarah. Keputusan yang paling bertanggung jawab adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menunggu pohonnya tumbang supaya penebangannya tidak dipersoalkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menilai risikonya dengan ahli dan mengamankan area di bawahnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menebang seluruh pohon di jalan itu supaya tidak ada warga cemburu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mengikatnya dengan tali plastik dan menganggap masalahnya selesai",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "membiarkannya karena pohon bersejarah tidak mungkin dapat tumbang",
+        "score": 0
+      }
+    ],
+    "explanation": "Tanda kegagalan akar menunjukkan bahaya. Pengamanan segera dan penilaian ahli menentukan penopangan, pemangkasan, atau penebangan.",
+    "quickTip": "Amankan dahulu, nilai dengan ahli.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: arborikultur",
+    "skbTags": [
+      "Dendrologi dan Pohon",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Pihak netral yang membantu dua pihak bersengketa mencapai kesepakatan disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "saksi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hakim",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "arbiter",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "penggugat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mediator",
+        "score": 5
+      }
+    ],
+    "explanation": "Mediator tidak memutus. Arbiter memberi putusan yang mengikat.",
+    "quickTip": "Membantu sepakat: mediator.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: penyelesaian konflik",
+    "skbTags": [
+      "Penyuluhan dan Konflik",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Desa A dan desa B sama-sama mengaku berhak atas satu mata air di hutan. Pada musim kemarau, warga mulai saling merusak pipa. Langkah pertama yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menangkap kedua kepala desanya sebelum mendengar keterangan mereka",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mempertemukan keduanya dan menyepakati pembagian air sementara",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "memberikan mata air itu kepada desa yang penduduknya lebih banyak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menutup mata airnya supaya tidak ada desa yang memperoleh airnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menunggu musim hujan karena pertengkarannya akan selesai sendiri",
+        "score": 0
+      }
+    ],
+    "explanation": "Kebutuhan air mendesak dan kekerasan sudah dimulai. Kesepakatan sementara memberi waktu untuk memeriksa hak dan debitnya.",
+    "quickTip": "Redakan, bagi dahulu, tetapkan kemudian.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: penyelesaian konflik",
+    "skbTags": [
+      "Penyuluhan dan Konflik",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Penyuluhan larangan membakar lahan dihadiri banyak petani, tetapi pembakaran tetap terjadi. Petani berkata membuka lahan tanpa api membutuhkan Rp3 juta per hektare. Penyuluhan berikutnya sebaiknya memuat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "permintaan supaya petani berhenti bertani sampai musim hujan tiba",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "foto kebakaran yang lebih besar dan lebih menakutkan bagi petani",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ancaman pidana yang dibacakan lebih keras daripada sebelumnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "cara tanpa bakar yang terjangkau beserta akses alat bersama",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "daftar hadir baru supaya jumlah pesertanya terlihat makin banyak",
+        "score": 0
+      }
+    ],
+    "explanation": "Hambatannya biaya, bukan ketidaktahuan. Alat bersama, mulsa, atau kompos memberi pilihan nyata.",
+    "quickTip": "Larangan perlu pilihan pengganti.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: penyuluhan kehutanan",
+    "skbTags": [
+      "Penyuluhan dan Konflik",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Satuan yang dipakai untuk menyatakan tingkat kebisingan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lumen",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "desibel",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kelvin",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "newton",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pascal",
+        "score": 0
+      }
+    ],
+    "explanation": "Tingkat kebisingan lingkungan biasanya dinyatakan dalam dB(A).",
+    "quickTip": "Bising: desibel.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: kebisingan",
+    "skbTags": [
+      "Kebisingan dan Mutu Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Tingkat bunyi naik 10 dB berarti intensitas bunyinya menjadi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100 kali lipat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "5 kali lipat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "10 kali lipat",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "20 kali lipat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "2 kali lipat",
+        "score": 0
+      }
+    ],
+    "explanation": "Skala desibel logaritmik. Setiap kenaikan 10 dB mewakili sepuluh kali intensitas.",
+    "quickTip": "Tambah 10, kalikan 10.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: kebisingan",
+    "skbTags": [
+      "Kebisingan dan Mutu Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-lh-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "HOTS",
+    "stem": "Pabrik memenuhi baku mutu bising 70 dB(A) di pagarnya. Sekolah berjarak 15 meter menerima 66 dB(A), sedangkan baku mutu untuk sekolah 55 dB(A). Kesimpulan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kebisingan di sekolahnya melampaui batas sehingga perlu dikendalikan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "tidak ada masalah karena 66 lebih kecil daripada baku mutu 70 dB(A)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kedua angkanya harus dirata-ratakan sehingga hasilnya memenuhi syarat",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sekolahnya harus memakai baku mutu industri karena letaknya berdekatan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak ada masalah karena baku mutu di pagar pabriknya sudah dipenuhi",
+        "score": 0
+      }
+    ],
+    "explanation": "Baku mutu bergantung pada peruntukan kawasan penerimanya. Peredam atau pengaturan jam mesin diperlukan.",
+    "quickTip": "Nilai di tempat penerimanya.",
+    "reference": "Kisi-kisi SKB Kehutanan dan Lingkungan: kebisingan",
+    "skbTags": [
+      "Kebisingan dan Mutu Lingkungan",
+      "Pengendali Dampak Lingkungan",
+      "Polisi Kehutanan"
+    ],
+    "status": "PUBLISHED"
+  }
+]

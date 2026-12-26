@@ -480,6 +480,8 @@ export function CatExamRoom({
                 </div>
 
                 <ul
+                  // Opsi gambar dan opsi teks tidak berbagi elemen, supaya lebarnya tidak ikut beranimasi saat pindah soal
+                  key={currentQ.options.some((o) => Boolean(o.imageUrl)) ? "gambar" : "teks"}
                   className={
                     currentQ.options.some((o) => Boolean(o.imageUrl))
                       ? "mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5"

@@ -35,7 +35,7 @@ export function UsersView({
   const [credential, setCredential] = useState<Credential | null>(null);
 
   const params = new URLSearchParams({ search, role, tier, page: String(pageNo), ...(neverTried ? { tryout: "never" } : {}) });
-  const { data, message, reload } = useAdminPage<Awaited<ReturnType<typeof userPage>>>("/api/admin/users?" + params);
+  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof userPage>>>("/api/admin/users?" + params);
   const { data: insights } = useAdminPage<Awaited<ReturnType<typeof userInsights>>>("/api/admin/users/insights");
   if (!data) return message;
   const { users: rows, stats, page, pages, total } = data;
@@ -56,7 +56,7 @@ export function UsersView({
     <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Pengguna"
-        title={`${num(stats.USER)} peserta, ${num(stats.paid)} di antaranya berbayar`}
+        title={`${num(stats.USER)} peserta terdaftar`}
         detail={insights ? `${num(recent)} orang mendaftar dalam 7 hari terakhir.` : "Akun peserta dan tim."}
         art="cpns-auth-group"
         actions={
@@ -67,7 +67,7 @@ export function UsersView({
         }
         stats={[
           { label: "Berbayar", value: num(stats.paid), note: `${share(stats.paid)}% dari peserta`, active: tier === "PAID", onClick: () => (tier === "PAID" ? pick("ALL", "ALL") : pick("USER", "PAID")) },
-          { label: "Belum tryout", value: insights ? num(insights.neverTried) : "…", note: "bisa diajak lewat Notifikasi", active: neverTried, onClick: () => { setNeverTried(!neverTried); setPageNo(1); } },
+          { label: "Belum tryout", value: insights ? num(insights.neverTried) : "…", note: "klik untuk menyaring", active: neverTried, onClick: () => { setNeverTried(!neverTried); setPageNo(1); } },
           { label: "Tim", value: num(staff), note: `${num(stats.ADMIN)} admin · ${num(stats.EDITOR)} editor` },
           { label: "Nonaktif", value: num(stats.suspended), note: stats.suspended ? "tidak bisa masuk" : "semua akun aktif", warn: stats.suspended > 0 },
         ]}
@@ -125,7 +125,7 @@ export function UsersView({
           </div>
         </div>
 
-        {message ?? (rows.length === 0 ? (
+        <div className="admin-rows" data-stale={refreshing}>{rows.length === 0 ? (
           <Empty title="Tidak ada pengguna yang cocok" />
         ) : (
           <ul className="divide-y divide-black/[0.05]">
@@ -155,7 +155,7 @@ export function UsersView({
               </li>
             ))}
           </ul>
-        ))}
+        )}</div>
         <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="pengguna" onPage={setPageNo} />
       </Panel>
 
@@ -292,13 +292,15 @@ function CreateUser({ onClose, onCreated, notify }: { onClose: () => void; onCre
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<ManagedUser["role"]>("USER");
   const [tier, setTier] = useState<ManagedUser["activeTier"]>("FREE");
+  const [proof, setProof] = useState(EMPTY_PROOF);
   const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    const r = await callApi<{ user: ManagedUser; tempPassword: string }>("/api/admin/users", "POST", { name, email, role, activeTier: role === "USER" ? tier : "FREE" });
+    const r = await callApi<{ user: ManagedUser; tempPassword: string }>("/api/admin/users", "POST", { name, email, role, activeTier: role === "USER" ? tier : "FREE", ...proof });
     setBusy(false);
+    setProof((p) => ({ ...p, password: "" }));
     if (!r.ok) return notify(r.error, "error");
     notify(`${r.data.user.name} ditambahkan.`);
     onCreated(r.data.user, r.data.tempPassword);
@@ -313,7 +315,7 @@ function CreateUser({ onClose, onCreated, notify }: { onClose: () => void; onCre
           <Button disabled={busy} onClick={onClose}>
             Batal
           </Button>
-          <Button type="submit" form="form-user" variant="primary" disabled={busy}>
+          <Button type="submit" form="form-user" variant="primary" disabled={busy || !proofReady(proof)}>
             {busy ? "Menyimpan…" : "Tambah pengguna"}
           </Button>
         </>
@@ -338,6 +340,7 @@ function CreateUser({ onClose, onCreated, notify }: { onClose: () => void; onCre
             </Select>
           </Field>
         )}
+        <div className="-mt-4 sm:col-span-2"><ProofFields value={proof} onChange={setProof} /></div>
       </form>
       <p className="mt-4 text-[13px] text-muted">Password sementara dibuat otomatis dan ditampilkan setelah pengguna disimpan.</p>
     </Dialog>
@@ -366,13 +369,17 @@ export function ManageUser({
   const [role, setRole] = useState(user.role);
   const [tier, setTier] = useState(user.activeTier);
   const [busy, setBusy] = useState(false);
-  const [confirm, setConfirm] = useState<"reset" | "status" | "delete" | null>(null);
+  const [confirm, setConfirm] = useState<"save" | "reset" | "status" | "delete" | null>(null);
   const [proof, setProof] = useState(EMPTY_PROOF);
   const roleChanged = role !== user.role;
   // Staf selalu mendapat akses penuh, jadi paketnya tidak diatur dari sini
   const tierChanged = role === "USER" && user.role === "USER" && tier !== user.activeTier;
   const active = user.status === "ACTIVE";
 
+  const closeConfirm = () => {
+    setConfirm(null);
+    setProof(EMPTY_PROOF);
+  };
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
     await fn();
@@ -380,16 +387,18 @@ export function ManageUser({
   };
   const patch = (body: Record<string, unknown>, message: string) =>
     run(async () => {
-      const r = await callApi<{ user: ManagedUser }>("/api/admin/users", "PATCH", { id: user.id, action: "update", ...body });
+      const r = await callApi<{ user: ManagedUser }>("/api/admin/users", "PATCH", { id: user.id, action: "update", ...body, ...proof });
+      setProof((p) => ({ ...p, password: "" }));
       if (!r.ok) return notify(r.error, "error");
       onSaved(r.data.user);
       setTier(r.data.user.activeTier);
-      setConfirm(null);
+      closeConfirm();
       notify(message);
     });
   const reset = () =>
     run(async () => {
-      const r = await callApi<{ tempPassword: string }>("/api/admin/users", "PATCH", { id: user.id, action: "reset_password" });
+      const r = await callApi<{ tempPassword: string }>("/api/admin/users", "PATCH", { id: user.id, action: "reset_password", ...proof });
+      setProof((p) => ({ ...p, password: "" }));
       if (!r.ok) return notify(r.error, "error");
       onPassword(r.data.tempPassword);
     });
@@ -424,9 +433,9 @@ export function ManageUser({
           <Button
             variant="dark"
             disabled={busy || (!roleChanged && !tierChanged)}
-            onClick={() => void patch({ ...(roleChanged ? { role } : {}), ...(tierChanged ? { activeTier: tier } : {}) }, `Data ${user.name} disimpan.`)}
+            onClick={() => setConfirm("save")}
           >
-            {busy ? "Menyimpan…" : "Simpan"}
+            Simpan
           </Button>
         </>
       }
@@ -466,7 +475,7 @@ export function ManageUser({
               </Select>
             </Field>
             {role === "USER" && user.role === "USER" ? (
-              <Field label="Paket" hint={tierChanged ? "Menggantikan paket berjalan, dihitung ulang dari hari ini." : "Diubah manual, tanpa pesanan."}>
+              <Field label="Paket" hint={tierChanged ? "Mengganti akses manual, dihitung dari hari ini. Akses yang dibeli tidak berubah." : "Diubah manual, tanpa pesanan."}>
                 <Select value={tier} disabled={busy} onChange={(e) => setTier(e.target.value as ManagedUser["activeTier"])}>
                   <TierOptions />
                 </Select>
@@ -500,9 +509,19 @@ export function ManageUser({
         </section>
       </div>
 
+      {confirm === "save" && (
+        <ConfirmDialog title="Simpan perubahan akses?" confirmLabel="Simpan" busy={busy} disabled={!proofReady(proof)} onClose={closeConfirm}
+          onConfirm={() => void patch({ ...(roleChanged ? { role } : {}), ...(tierChanged ? { activeTier: tier } : {}) }, `Data ${user.name} disimpan.`)}>
+          {roleChanged && <p>Peran {user.name}: {ROLE_LABEL[user.role]} menjadi <strong className="text-ink">{ROLE_LABEL[role]}</strong>.</p>}
+          {tierChanged && <p>Paket {user.name}: {TIER_LABEL[user.activeTier]} menjadi <strong className="text-ink">{TIER_LABEL[tier]}</strong>.</p>}
+          {tierChanged && Boolean(user.paidOrders) && <p className="mt-2">Akun ini punya {num(user.paidOrders ?? 0)} pesanan lunas. Akses yang dibeli hanya bisa dicabut lewat menu Pesanan.</p>}
+          <ProofFields value={proof} onChange={setProof} />
+        </ConfirmDialog>
+      )}
       {confirm === "reset" && (
-        <ConfirmDialog title="Reset password?" confirmLabel="Reset password" busy={busy} onClose={() => setConfirm(null)} onConfirm={() => void reset()}>
+        <ConfirmDialog title="Reset password?" confirmLabel="Reset password" busy={busy} disabled={!proofReady(proof)} onClose={closeConfirm} onConfirm={() => void reset()}>
           Password lama {user.name} langsung tidak berlaku dan semua perangkatnya keluar.{isSelf && " Kamu juga harus masuk lagi dengan password baru."}
+          <ProofFields value={proof} onChange={setProof} />
         </ConfirmDialog>
       )}
       {confirm === "status" && (
@@ -511,14 +530,16 @@ export function ManageUser({
           confirmLabel={active ? "Nonaktifkan" : "Aktifkan"}
           danger={active}
           busy={busy}
-          onClose={() => setConfirm(null)}
+          disabled={!proofReady(proof)}
+          onClose={closeConfirm}
           onConfirm={() => void patch({ status: active ? "SUSPENDED" : "ACTIVE" }, `Akun ${user.name} ${active ? "dinonaktifkan" : "aktif lagi"}.`)}
         >
           {active ? `${user.name} langsung keluar dan tidak bisa masuk sampai diaktifkan lagi. Datanya tetap tersimpan.` : `${user.name} bisa masuk lagi dengan password yang sama.`}
+          <ProofFields value={proof} onChange={setProof} />
         </ConfirmDialog>
       )}
       {confirm === "delete" && (
-        <ConfirmDialog title="Hapus akun ini?" confirmLabel="Hapus akun" danger busy={busy} disabled={!proofReady(proof)} onClose={() => { setConfirm(null); setProof(EMPTY_PROOF); }} onConfirm={() => void remove()}>
+        <ConfirmDialog title="Hapus akun ini?" confirmLabel="Hapus akun" danger busy={busy} disabled={!proofReady(proof)} onClose={closeConfirm} onConfirm={() => void remove()}>
           Akun <strong className="text-ink">{user.email}</strong> beserta paket aktif dan formasi tersimpannya dihapus permanen. Kalau hanya ingin memblokir, pilih
           Nonaktifkan.
           <ProofFields value={proof} onChange={setProof} />

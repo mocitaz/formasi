@@ -26,6 +26,13 @@ describe("Buku Salah dari hasil ujian", () => {
   it("memunculkan lagi soal yang dibuang bila salah lagi di ujian berikutnya", () => {
     const marks = [{ questionId: "b", hidden: true, updatedAt: "2026-12-02T00:00:00.000Z" }];
     const later = exam("2026-12-03T00:00:00.000Z", { a: 5, b: 0, c: 5 });
-    expect(ids(buildMistakes([first, later], marks))).toEqual(["b", "c"]);
+    expect(ids(buildMistakes([first, later], marks))).toEqual(["b"]);
+  });
+  it("mengeluarkan soal yang terakhir dijawab benar, dan memasukkannya lagi bila kembali salah", () => {
+    const second = exam("2026-12-03T00:00:00.000Z", { a: 5, b: 5, c: 5 });
+    const third = exam("2026-12-04T00:00:00.000Z", { a: 0, b: 5, c: 5 });
+    expect(ids(buildMistakes([first, second], []))).toEqual([]);
+    expect(ids(buildMistakes([first, second, third], []))).toEqual(["a"]);
+    expect(ids(buildMistakes([first, second], [{ questionId: "b", hidden: false, updatedAt: "2026-12-02T00:00:00.000Z" }]))).toEqual(["b"]);
   });
 });

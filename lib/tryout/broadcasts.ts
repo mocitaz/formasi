@@ -10,8 +10,7 @@ export { SEGMENTS, type Broadcast, type Reader, type Segment };
 
 export function broadcastsFor(list: Broadcast[], reader: Reader, now = Date.now()): Broadcast[] {
   return list
-    .filter((b) => Date.parse(b.expiresAt) > now && (
-      b.segment === "ALL" || (b.segment === "PAID" && reader.paid) || (b.segment === "FREE" && !reader.paid) || (b.segment === "NEVER" && !reader.tried)))
+    .filter((b) => Date.parse(b.expiresAt) > now && inSegment(b.segment, reader))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 5);
 }
@@ -52,28 +51,39 @@ export async function deleteBroadcast(id: string): Promise<void> {
   await writeRuntimeStore(runtime);
 }
 
-/** Perkiraan penerima tiap kelompok, dari peserta yang aktif. */
-export async function segmentSizes(): Promise<Record<Segment, number>> {
-  let people: { paid: boolean; tried: boolean }[];
+export type Person = Reader & { email: string; name: string };
+
+const inSegment = (segment: Segment, p: Reader) =>
+  segment === "ALL" || (segment === "PAID" && p.paid) || (segment === "FREE" && !p.paid) || (segment === "NEVER" && !p.tried);
+
+/** Peserta aktif dalam satu kelompok. Dipakai pemberitahuan dan email massal. */
+export async function segmentPeople(segment: Segment = "ALL"): Promise<Person[]> {
+  let people: Person[];
   if (isDbConfigured()) {
     await ensureUserStatusColumn();
     await ensureRuntimeSchema();
     const u = schema.users;
     const e = schema.userEntitlements;
     const [users, rights, taken] = await Promise.all([
-      getDb().select({ id: u.id, email: u.email, status: u.status }).from(u).where(eq(u.role, "USER")),
+      getDb().select({ id: u.id, email: u.email, name: u.name, status: u.status }).from(u).where(eq(u.role, "USER")),
       getDb().select({ userId: e.userId, expiresAt: e.expiresAt }).from(e),
       getDb().selectDistinct({ email: schema.appAttempts.userEmail }).from(schema.appAttempts),
     ]);
     const paid = new Set(rights.filter((r) => r.expiresAt.getTime() > Date.now()).map((r) => r.userId));
     const tried = new Set(taken.map((t) => t.email));
-    people = users.filter((x) => x.status !== "SUSPENDED").map((x) => ({ paid: paid.has(x.id), tried: tried.has(x.email.toLowerCase()) }));
+    people = users.filter((x) => x.status !== "SUSPENDED").map((x) => ({ email: x.email, name: x.name, paid: paid.has(x.id), tried: tried.has(x.email.toLowerCase()) }));
   } else {
     const runtime = await readRuntimeStore();
     const tried = new Set(runtime.attempts.map((a) => a.userEmail.toLowerCase()));
     people = runtime.users.filter((x) => x.role === "USER" && x.status !== "SUSPENDED")
-      .map((x) => ({ paid: x.activeTier !== "FREE", tried: tried.has(x.email.toLowerCase()) }));
+      .map((x) => ({ email: x.email, name: x.name, paid: x.activeTier !== "FREE", tried: tried.has(x.email.toLowerCase()) }));
   }
+  return people.filter((p) => inSegment(segment, p));
+}
+
+/** Perkiraan penerima tiap kelompok, dari peserta yang aktif. */
+export async function segmentSizes(): Promise<Record<Segment, number>> {
+  const people = await segmentPeople();
   return {
     ALL: people.length, FREE: people.filter((p) => !p.paid).length,
     PAID: people.filter((p) => p.paid).length, NEVER: people.filter((p) => !p.tried).length,

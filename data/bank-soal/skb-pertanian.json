@@ -1,0 +1,4602 @@
+[
+  {
+    "id": "q-skb-tani-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Terpenuhinya pangan bagi negara sampai perseorangan, yang cukup jumlah dan mutunya, aman, serta terjangkau, disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cadangan pangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ketahanan pangan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "keamanan pangan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kemandirian pangan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kedaulatan pangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketahanan pangan menekankan terpenuhinya kebutuhan. Kedaulatan menekankan hak menentukan kebijakan, dan kemandirian menekankan kemampuan memproduksi sendiri.",
+    "quickTip": "Terpenuhi sampai perseorangan: ketahanan.",
+    "reference": "UU 18/2012 tentang Pangan",
+    "skbTags": [
+      "Kebijakan Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Negara menentukan sendiri kebijakan pangannya dan memberi masyarakat hak memilih sistem pangan sesuai potensi lokal. Konsep ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "diversifikasi pangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "swasembada pangan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kemandirian pangan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kedaulatan pangan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "ketahanan pangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Kata kuncinya adalah hak menentukan kebijakan dan sistem pangan secara mandiri.",
+    "quickTip": "Daulat berarti berhak menentukan.",
+    "reference": "UU 18/2012 tentang Pangan",
+    "skbTags": [
+      "Kebijakan Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Beras tersedia banyak di gudang, tetapi keluarga miskin di kota itu tidak mampu membelinya. Pilar ketahanan pangan yang bermasalah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keterjangkauan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pemanfaatan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keragaman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ketersediaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "produksi",
+        "score": 0
+      }
+    ],
+    "explanation": "Pangannya ada, tetapi aksesnya secara ekonomi tidak ada. Penanganannya diarahkan pada daya beli dan harga.",
+    "quickTip": "Ada barangnya, tidak terbeli: masalah akses.",
+    "reference": "UU 18/2012 tentang Pangan",
+    "skbTags": [
+      "Kebijakan Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Kabupaten P surplus beras 20.000 ton, tetapi angka tengkes balitanya tertinggi di provinsi. Kepala dinas mengusulkan menambah produksi beras. Tanggapan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyetujuinya karena surplus beras pasti menurunkan angka tengkes",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghentikan penjualan beras ke luar daerah sampai angka itu turun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memeriksa keragaman makanan, kesehatan, dan daya beli keluarga balita",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membagikan beras tambahan kepada seluruh warga tanpa melihat datanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyimpulkan data balita keliru karena daerahnya kelebihan beras",
+        "score": 0
+      }
+    ],
+    "explanation": "Ketersediaan kalori bukan satu-satunya penentu gizi. Protein, zat gizi mikro, penyakit, sanitasi, dan akses keluarga harus diperiksa.",
+    "quickTip": "Surplus beras tidak sama dengan gizi cukup.",
+    "reference": "Kisi-kisi SKB Pertanian: ketahanan pangan",
+    "skbTags": [
+      "Kebijakan Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Panen raya bulan Maret menjatuhkan harga gabah, sedangkan harga beras melonjak pada bulan Desember. Penggunaan cadangan pangan pemerintah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membagikan cadangan sama banyak setiap bulan tanpa melihat harganya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyalurkan beras saat panen dan membeli gabah saat harganya tinggi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengimpor beras saat panen supaya gudang cepat terisi penuh kembali",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyerap gabah saat panen dan menyalurkannya saat pasokan menipis",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menyimpan seluruh cadangan supaya jumlahnya tidak pernah berkurang",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembelian saat panen menahan jatuhnya harga petani. Penyaluran saat paceklik menahan kenaikan harga konsumen.",
+    "quickTip": "Beli ketika banyak, lepas ketika langka.",
+    "reference": "Kisi-kisi SKB Pertanian: cadangan pangan",
+    "skbTags": [
+      "Kebijakan Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Lahan pertanian yang ditetapkan untuk dilindungi dan dikembangkan secara konsisten guna menghasilkan pangan pokok disingkat...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PUAP",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "LP2B",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "SP3K",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "RTRW",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "RDKK",
+        "score": 0
+      }
+    ],
+    "explanation": "LP2B adalah Lahan Pertanian Pangan Berkelanjutan yang diatur dalam UU 41/2009.",
+    "quickTip": "L untuk lahan, B untuk berkelanjutan.",
+    "reference": "UU 41/2009 tentang LP2B",
+    "skbTags": [
+      "Lahan dan Perencanaan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Luas panen padi suatu daerah 12.000 hektare, sedangkan luas sawahnya 8.000 hektare. Indeks pertanamannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "250%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "120%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "180%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "150%",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "67%",
+        "score": 0
+      }
+    ],
+    "explanation": "12.000 : 8.000 × 100% = 150%. Artinya, rata-rata sawah ditanami satu setengah kali setahun.",
+    "quickTip": "Luas panen dibagi luas lahan.",
+    "reference": "Kisi-kisi SKB Pertanian: perencanaan produksi",
+    "skbTags": [
+      "Lahan dan Perencanaan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Seorang pemilik ingin mengubah sawah yang sudah ditetapkan sebagai LP2B menjadi perumahan. Ketentuan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dilarang tanpa pengecualian, termasuk untuk jalan umum dan waduk",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "diperbolehkan asalkan perumahannya dibangun oleh perusahaan pengembang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pada dasarnya dilarang, kecuali untuk kepentingan umum menurut undang-undang",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "diperbolehkan setelah sawahnya tidak ditanami selama satu musim",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "diperbolehkan asalkan pemiliknya memiliki sertifikat hak milik yang sah",
+        "score": 0
+      }
+    ],
+    "explanation": "Alih fungsi LP2B dilarang. Pengecualiannya sempit, yaitu kepentingan umum, dengan syarat antara lain kajian dan lahan pengganti.",
+    "quickTip": "Dilarang, dengan pengecualian sempit.",
+    "reference": "UU 41/2009 tentang LP2B",
+    "skbTags": [
+      "Lahan dan Perencanaan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Produksi padi naik 5% walaupun luas panen turun 10%. Pernyataan yang pasti benar tentang produktivitasnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "naik tepat 15%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "naik sekitar 16,7%",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "turun sekitar 14,3%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "naik tepat 5%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "turun sekitar 5%",
+        "score": 0
+      }
+    ],
+    "explanation": "Produktivitas baru = 1,05 : 0,90 = 1,167 kali semula, jadi naik sekitar 16,7%. Kedua persentase tidak dapat langsung dijumlahkan.",
+    "quickTip": "Bagi indeks produksi dengan indeks luas.",
+    "reference": "Kisi-kisi SKB Pertanian: perencanaan produksi",
+    "skbTags": [
+      "Lahan dan Perencanaan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Dinas ingin mencetak sawah baru di lahan rawa. Survei menunjukkan lapisan pirit pada kedalaman 40 cm. Risiko utama bila saluran digali sedalam 1 meter adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "air rawa membeku sehingga pompa irigasi tidak bekerja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pirit teroksidasi sehingga tanah menjadi sangat masam",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "lapisan pirit mengeras sehingga air tidak dapat mengalir",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tanah menjadi basa sehingga padi kekurangan unsur besi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pirit larut sehingga tanah menjadi terlalu subur bagi padi",
+        "score": 0
+      }
+    ],
+    "explanation": "Pirit yang terkena udara menghasilkan asam sulfat. Tanah sulfat masam meracuni tanaman, sehingga pirit harus tetap terendam.",
+    "quickTip": "Pirit aman selama basah.",
+    "reference": "Kisi-kisi SKB Pertanian: lahan rawa",
+    "skbTags": [
+      "Lahan dan Perencanaan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Undang-undang yang mengatur sistem penyuluhan pertanian, perikanan, dan kehutanan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "UU 19 Tahun 2013",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "UU 41 Tahun 2009",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "UU 18 Tahun 2012",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "UU 29 Tahun 2000",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "UU 16 Tahun 2006",
+        "score": 5
+      }
+    ],
+    "explanation": "UU 16/2006 dikenal sebagai UU SP3K. UU 41/2009 mengatur LP2B, dan UU 19/2013 mengatur perlindungan petani.",
+    "quickTip": "SP3K: 16/2006.",
+    "reference": "UU 16/2006 tentang SP3K",
+    "skbTags": [
+      "Penyuluhan Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Tahapan adopsi inovasi yang benar menurut Rogers adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "persuasi, pengetahuan, penerapan, keputusan, konfirmasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penerapan, pengetahuan, keputusan, persuasi, konfirmasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pengetahuan, persuasi, keputusan, penerapan, konfirmasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "keputusan, pengetahuan, persuasi, konfirmasi, penerapan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pengetahuan, keputusan, konfirmasi, persuasi, penerapan",
+        "score": 0
+      }
+    ],
+    "explanation": "Orang mengenal inovasi, membentuk sikap, memutuskan, menerapkan, lalu mencari penguatan atas keputusannya.",
+    "quickTip": "Tahu, tertarik, putuskan, terapkan, mantapkan.",
+    "reference": "Kisi-kisi SKB Pertanian: penyuluhan",
+    "skbTags": [
+      "Penyuluhan Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Penyuluh ingin menunjukkan langsung bahwa varietas baru lebih unggul daripada yang biasa ditanam. Metode yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ceramah di balai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "siaran radio desa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "demonstrasi plot",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "surat edaran dinas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pembagian brosur",
+        "score": 0
+      }
+    ],
+    "explanation": "Petani dapat melihat dan membandingkan hasil di lahan yang keadaannya sama dengan lahannya.",
+    "quickTip": "Melihat sendiri lebih meyakinkan.",
+    "reference": "Kisi-kisi SKB Pertanian: penyuluhan",
+    "skbTags": [
+      "Penyuluhan Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Setelah pelatihan, 90% petani menjawab benar cara menanam jajar legowo, tetapi hanya 15% yang menerapkannya. Alasan terbanyak adalah upah tanamnya lebih mahal. Tindak lanjut yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengulang pelatihan yang sama sampai semua menjawab benar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membantu menghitung untung ruginya dan melatih regu tanam",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menyimpulkan petani tidak mau maju dan memindahkan program",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mencetak buku panduan yang lebih tebal bagi setiap petani",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mewajibkan jajar legowo dan memberi denda bagi yang menolak",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengetahuan sudah cukup. Hambatannya adalah biaya dan tenaga tanam, sehingga dukungan harus menyentuh keduanya.",
+    "quickTip": "Tahu tetapi tidak melakukan: cari hambatannya.",
+    "reference": "Kisi-kisi SKB Pertanian: penyuluhan",
+    "skbTags": [
+      "Penyuluhan Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Kelompok tani hanya aktif ketika ada bantuan. Setelah bantuan habis, pertemuannya berhenti. Pendekatan penyuluh yang paling mendidik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Membubarkan kelompok dan mendaftarkan kelompok yang lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberi uang hadir supaya jumlah peserta pertemuan bertambah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengusulkan bantuan baru setiap kali pertemuannya berhenti",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengganti seluruh pengurus dengan pegawai kantor kecamatan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memulai kegiatan kecil dari masalah yang dipilih anggota sendiri",
+        "score": 5
+      }
+    ],
+    "explanation": "Kegiatan yang lahir dari kebutuhan anggota menumbuhkan rasa memiliki. Bantuan menjadi pendukung, bukan alasan berkumpul.",
+    "quickTip": "Mulai dari kebutuhan, bukan dari bantuan.",
+    "reference": "UU 16/2006 tentang SP3K",
+    "skbTags": [
+      "Penyuluhan Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Dokumen yang memuat kebutuhan pupuk bersubsidi anggota kelompok tani dalam satu tahun adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SOP",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "RDKK",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "LP2B",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "GKP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "NTP",
+        "score": 0
+      }
+    ],
+    "explanation": "RDKK adalah Rencana Definitif Kebutuhan Kelompok. Dokumen ini disusun lewat musyawarah kelompok dan menjadi dasar alokasi.",
+    "quickTip": "K terakhir berarti kelompok.",
+    "reference": "Kisi-kisi SKB Pertanian: kelembagaan petani",
+    "skbTags": [
+      "Kelembagaan Petani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Beberapa kelompok tani bergabung agar pembelian sarana dan penjualan hasilnya lebih efisien. Gabungan itu disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bumdes",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "posluhdes",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "subak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "gapoktan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "dekranasda",
+        "score": 0
+      }
+    ],
+    "explanation": "Gabungan kelompok tani meningkatkan skala ekonomi dan posisi tawar anggotanya.",
+    "quickTip": "Gapoktan: gabungan kelompok tani.",
+    "reference": "Kisi-kisi SKB Pertanian: kelembagaan petani",
+    "skbTags": [
+      "Kelembagaan Petani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai Tukar Petani (NTP) sebesar 96 berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sebanyak 96 persen petani memiliki lahan yang digarapnya sendiri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "produksi pertanian turun empat persen dibandingkan tahun dasarnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "harga hasil panen naik lebih besar daripada kebutuhan rumah tangga",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "petani memperoleh keuntungan bersih empat persen dari hasil panennya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "harga yang dibayar petani naik lebih besar daripada yang diterimanya",
+        "score": 5
+      }
+    ],
+    "explanation": "NTP adalah perbandingan indeks harga yang diterima dan yang dibayar petani. Di bawah 100, daya tukarnya lebih rendah daripada tahun dasar.",
+    "quickTip": "Bandingkan dengan 100.",
+    "reference": "BPS, Nilai Tukar Petani",
+    "skbTags": [
+      "Kelembagaan Petani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Dalam RDKK tercatat seorang petani menggarap 6 hektare, padahal lahan sebenarnya 0,6 hektare. Ketua kelompok meminta penyuluh tetap menandatangani. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mencoret nama petani itu supaya tidak ada masalah dengan auditornya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menunda tanda tangan dan memperbaiki data setelah pemeriksaan lahan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Menandatangani, lalu membagi kelebihan pupuknya kepada petani lain",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menolak seluruh usulan kelompok tanpa menjelaskan data yang keliru",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menandatangani karena batas waktu pengajuannya tinggal satu hari lagi",
+        "score": 0
+      }
+    ],
+    "explanation": "Kesalahan itu membuat alokasi sepuluh kali lipat. Data harus dibetulkan supaya petani tetap memperoleh haknya dan subsidi tidak bocor.",
+    "quickTip": "Betulkan datanya, jangan hilangkan orangnya.",
+    "reference": "Kisi-kisi SKB Pertanian: kelembagaan petani",
+    "skbTags": [
+      "Kelembagaan Petani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Tengkulak membeli cabai Rp18.000 per kg dan membayar tunai. Koperasi membeli Rp21.000, tetapi pembayarannya setelah 14 hari. Banyak petani memilih tengkulak karena butuh uang harian. Perbaikan koperasi yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memperpanjang pembayaran supaya harga belinya lebih tinggi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menjelaskan sekali lagi bahwa harga koperasi lebih mahal",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyediakan uang muka sebagian ketika cabai diserahkan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menurunkan harga belinya supaya sama dengan tengkulak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Melarang anggotanya menjual cabai kepada pembeli lain",
+        "score": 0
+      }
+    ],
+    "explanation": "Petani sudah tahu harganya lebih tinggi. Yang diperlukan adalah uang tunai cepat, sehingga uang muka menjawab hambatannya.",
+    "quickTip": "Harga bukan satu-satunya pertimbangan.",
+    "reference": "Kisi-kisi SKB Pertanian: kelembagaan petani",
+    "skbTags": [
+      "Kelembagaan Petani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Kisaran pH tanah yang sesuai untuk sebagian besar tanaman pangan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "5,5–7,0",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "3,5–4,5",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "2,0–3,5",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "10–12",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "8,5–9,5",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada pH agak masam sampai netral, sebagian besar unsur hara tersedia bagi tanaman.",
+    "quickTip": "Dekat netral, sedikit masam.",
+    "reference": "Kisi-kisi SKB Pertanian: ilmu tanah",
+    "skbTags": [
+      "Kesuburan Tanah",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Pemberian kapur dolomit pada tanah masam bertujuan menaikkan pH sekaligus menambah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "besi dan aluminium",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kalsium dan magnesium",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "tembaga dan seng",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "belerang dan klor",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "nitrogen dan fosfor",
+        "score": 0
+      }
+    ],
+    "explanation": "Dolomit adalah CaMg(CO₃)₂. Selain menaikkan pH, kapur mengurangi keracunan aluminium.",
+    "quickTip": "Lihat rumus dolomit: Ca dan Mg.",
+    "reference": "Kisi-kisi SKB Pertanian: ilmu tanah",
+    "skbTags": [
+      "Kesuburan Tanah",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Tanah berpasir perlu dipupuk sedikit demi sedikit karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "akar tanaman tidak dapat menembusnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pH-nya selalu lebih dari sembilan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pupuk selalu berubah menjadi racun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kandungan liatnya sangat tinggi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "daya pegang hara dan airnya rendah",
+        "score": 5
+      }
+    ],
+    "explanation": "Pasir memiliki kapasitas tukar kation rendah sehingga pupuk mudah tercuci. Bahan organik membantu memperbaikinya.",
+    "quickTip": "Pasir cepat kehilangan air dan hara.",
+    "reference": "Kisi-kisi SKB Pertanian: ilmu tanah",
+    "skbTags": [
+      "Kesuburan Tanah",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Hasil uji menunjukkan fosfor total tinggi, pH 4,3, dan tanaman kekurangan fosfor. Penjelasan dan tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Fosfor menguap pada tanah masam, jadi pupuk harus diberikan malam hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Fosfor terikat aluminium dan besi, jadi perbaiki pH dan bahan organiknya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Hasil uji pasti keliru, jadi pemupukan dilakukan tanpa melihat datanya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Fosfor belum pernah diberikan, jadi tambahkan dosis pupuk tiga kali lipat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tanaman tidak memerlukan fosfor, jadi gejalanya dapat diabaikan saja",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada tanah sangat masam, fosfor terikat Al dan Fe sehingga tidak tersedia. Menambah pupuk tanpa memperbaiki pH menjadi boros.",
+    "quickTip": "Total tinggi belum tentu tersedia.",
+    "reference": "Kisi-kisi SKB Pertanian: ilmu tanah",
+    "skbTags": [
+      "Kesuburan Tanah",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Petani membakar jerami setiap musim. Setelah lima tahun, tanah mengeras dan kebutuhan pupuknya naik. Saran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghentikan penanaman padi dan membiarkan lahannya selama lima tahun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menggenangi sawah terus-menerus supaya tanahnya tidak perlu diolah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengembalikan jerami sebagai kompos supaya bahan organiknya pulih",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengganti tanah lapisan atas dengan pasir supaya mudah dicangkul",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menambah pembakaran supaya abu yang dihasilkan menjadi lebih banyak",
+        "score": 0
+      }
+    ],
+    "explanation": "Pembakaran menghilangkan karbon organik dan nitrogen. Kompos jerami memperbaiki struktur, daya simpan air, dan pasokan kalium.",
+    "quickTip": "Jerami adalah hara, bukan sampah.",
+    "reference": "Kisi-kisi SKB Pertanian: ilmu tanah",
+    "skbTags": [
+      "Kesuburan Tanah",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Pupuk NPK 15-10-12 mengandung nitrogen (N) sebanyak...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "12%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "5%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "37%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "10%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "15%",
+        "score": 5
+      }
+    ],
+    "explanation": "Tiga angka pada label berturut-turut menunjukkan N, P₂O₅, dan K₂O.",
+    "quickTip": "Urutannya N, P, K.",
+    "reference": "Kisi-kisi SKB Pertanian: pemupukan",
+    "skbTags": [
+      "Pemupukan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Rekomendasi nitrogen untuk 1 hektare padi adalah 92 kg N. Jika memakai urea berkadar 46% N, kebutuhan ureanya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "42 kg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "184 kg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "138 kg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "460 kg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "200 kg",
+        "score": 5
+      }
+    ],
+    "explanation": "92 : 0,46 = 200 kg urea.",
+    "quickTip": "Bagi kebutuhan hara dengan kadarnya.",
+    "reference": "Kisi-kisi SKB Pertanian: pemupukan",
+    "skbTags": [
+      "Pemupukan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Daun tua padi menguning merata mulai dari ujung, sedangkan daun mudanya tetap hijau. Unsur yang paling mungkin kurang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tembaga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "nitrogen",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "besi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kalsium",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "boron",
+        "score": 0
+      }
+    ],
+    "explanation": "Nitrogen mudah berpindah dari daun tua ke daun muda. Kekurangan besi atau kalsium justru tampak lebih dahulu pada daun muda.",
+    "quickTip": "Hara yang mudah berpindah: gejala di daun tua.",
+    "reference": "Kisi-kisi SKB Pertanian: pemupukan",
+    "skbTags": [
+      "Pemupukan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Bagan warna daun menunjukkan padi berumur 40 hari sudah cukup nitrogen. Petani tetap ingin menambah urea supaya daunnya lebih hijau. Penjelasan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kelebihan nitrogen menambah biaya, risiko rebah, dan serangan penyakit",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Urea tidak memengaruhi padi setelah tanaman berumur lebih dari satu minggu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bagan warna daun hanya berlaku untuk tanaman jagung dan kacang tanah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kelebihan nitrogen selalu menaikkan hasil walaupun daunnya sudah hijau",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Urea tambahan akan mengubah varietas padi menjadi lebih pendek umurnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemupukan mengikuti kebutuhan. Nitrogen berlebih membuat tanaman lunak, mudah rebah, dan lebih rentan terhadap blas serta wereng.",
+    "quickTip": "Cukup berarti berhenti menambah.",
+    "reference": "Kisi-kisi SKB Pertanian: pemupukan",
+    "skbTags": [
+      "Pemupukan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Petani memiliki NPK 15-15-15 sebanyak 300 kg. Kebutuhan lahannya 90 kg N, 45 kg P₂O₅, dan 45 kg K₂O. Tambahan pupuk yang diperlukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SP-36 sekitar 125 kg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "KCl sekitar 75 kg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "urea sekitar 45 kg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "urea sekitar 196 kg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "urea sekitar 98 kg",
+        "score": 5
+      }
+    ],
+    "explanation": "300 kg NPK memberi 45 kg tiap unsur. P dan K sudah cukup, sedangkan N kurang 45 kg: 45 : 0,46 = sekitar 98 kg urea.",
+    "quickTip": "Hitung sumbangan NPK, lalu cari kekurangannya.",
+    "reference": "Kisi-kisi SKB Pertanian: pemupukan",
+    "skbTags": [
+      "Pemupukan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Umur bibit yang dianjurkan pada metode SRI (System of Rice Intensification) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "25–30 hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "60–65 hari",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "8–12 hari",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "35–40 hari",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "45–50 hari",
+        "score": 0
+      }
+    ],
+    "explanation": "SRI memakai bibit muda, satu bibit per lubang, jarak lebar, dan pengairan berselang.",
+    "quickTip": "SRI: muda, tunggal, lebar.",
+    "reference": "Kisi-kisi SKB Pertanian: budi daya padi",
+    "skbTags": [
+      "Budi Daya Padi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Pada jarak tanam 25 cm × 25 cm, banyak rumpun padi per hektare adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "100.000",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "250.000",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "400.000",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "160.000",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "40.000",
+        "score": 0
+      }
+    ],
+    "explanation": "Luas satu rumpun 0,0625 m². 10.000 : 0,0625 = 160.000 rumpun.",
+    "quickTip": "Ubah jarak ke meter lebih dahulu.",
+    "reference": "Kisi-kisi SKB Pertanian: budi daya padi",
+    "skbTags": [
+      "Budi Daya Padi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Keunggulan utama sistem jajar legowo adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lebih banyak rumpun memperoleh pengaruh tanaman pinggir",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "semua gulma mati karena barisnya ditutup rapat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "padi tidak lagi memerlukan air selama masa pertumbuhan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bibit dapat ditanam tanpa mengolah tanahnya sama sekali",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "umur padi menjadi setengah dari umur panen yang biasa",
+        "score": 0
+      }
+    ],
+    "explanation": "Barisan kosong memberi cahaya dan udara seperti pada tanaman pinggir. Pemeliharaan pun lebih mudah.",
+    "quickTip": "Legowo memperbanyak tanaman pinggir.",
+    "reference": "Kisi-kisi SKB Pertanian: budi daya padi",
+    "skbTags": [
+      "Budi Daya Padi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Ubinan 2,5 m × 2,5 m menghasilkan 4 kg gabah kering panen. Perkiraan hasil per hektare adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "6,4 ton",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "8,0 ton",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "4,0 ton",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "1,6 ton",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "10,0 ton",
+        "score": 0
+      }
+    ],
+    "explanation": "Luas ubinan 6,25 m². 4 × 10.000 : 6,25 = 6.400 kg = 6,4 ton gabah kering panen.",
+    "quickTip": "Kalikan 1.600 untuk ubinan 2,5 × 2,5 meter.",
+    "reference": "Kisi-kisi SKB Pertanian: budi daya padi",
+    "skbTags": [
+      "Budi Daya Padi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Air irigasi hanya cukup untuk mengairi sawah tiga hari sekali. Cara yang paling mungkin menjaga hasil adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penggenangan setinggi mungkin pada hari air tersedia",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penundaan pengairan sampai seluruh daun menguning",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pengairan berselang dengan menjaga air saat pembungaan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "pengeringan total sejak tanam sampai masa panen tiba",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "penambahan urea sebagai pengganti air yang berkurang",
+        "score": 0
+      }
+    ],
+    "explanation": "Padi tidak harus selalu tergenang. Pengairan berselang menghemat air, tetapi kekeringan pada fase pembungaan sangat menurunkan hasil.",
+    "quickTip": "Hemat air, tetapi jaga fase berbunga.",
+    "reference": "Kisi-kisi SKB Pertanian: budi daya padi",
+    "skbTags": [
+      "Budi Daya Padi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Bakteri yang bersimbiosis pada bintil akar kedelai dan menambat nitrogen adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Salmonella",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lactobacillus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Trichoderma",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Rhizobium",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Saccharomyces",
+        "score": 0
+      }
+    ],
+    "explanation": "Rhizobium (termasuk Bradyrhizobium) mengubah nitrogen udara menjadi bentuk yang dapat dipakai tanaman.",
+    "quickTip": "Bintil akar kacang-kacangan: Rhizobium.",
+    "reference": "Kisi-kisi SKB Pertanian: palawija",
+    "skbTags": [
+      "Palawija dan Hortikultura",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Mencampur benih kedelai dengan inokulan Rhizobium paling bermanfaat pada lahan yang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "tergenang sepanjang musimnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "baru saja dipanen kedelainya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "selalu ditanami kacang tanah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "belum pernah ditanami kedelai",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "diberi urea dalam dosis tinggi",
+        "score": 0
+      }
+    ],
+    "explanation": "Lahan baru umumnya belum memiliki bakteri yang cocok. Nitrogen berlebih dan genangan justru menghambat pembentukan bintil.",
+    "quickTip": "Lahan baru belum punya bakterinya.",
+    "reference": "Kisi-kisi SKB Pertanian: palawija",
+    "skbTags": [
+      "Palawija dan Hortikultura",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Buah klimakterik dapat dipanen sebelum matang penuh karena masih melanjutkan pematangan. Contohnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "nanas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jeruk",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pisang",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "anggur",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "semangka",
+        "score": 0
+      }
+    ],
+    "explanation": "Pisang, mangga, pepaya, dan tomat mengalami lonjakan respirasi dan etilen setelah dipanen.",
+    "quickTip": "Buah yang dapat diperam: klimakterik.",
+    "reference": "Kisi-kisi SKB Pertanian: hortikultura",
+    "skbTags": [
+      "Palawija dan Hortikultura",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Cabai ditanam serentak oleh seluruh desa pada bulan yang sama. Tiap tahun harganya jatuh ketika panen dan tinggi tiga bulan kemudian. Saran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengganti seluruh lahan cabai dengan padi tanpa menghitung pendapatannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta pembeli membayar harga tertinggi sepanjang tahun di semua pasar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meminta semua petani menanam cabai lebih banyak pada bulan yang sama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengatur jadwal tanam bergilir antar kelompok berdasarkan kebutuhan pasar",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menahan seluruh cabai segar di rumah sampai harganya kembali tinggi",
+        "score": 0
+      }
+    ],
+    "explanation": "Panen serentak menumpuk pasokan. Pola tanam bergilir meratakan pasokan, tentu dengan memperhatikan musim dan serangan hama.",
+    "quickTip": "Ratakan pasokan, ratakan harga.",
+    "reference": "Kisi-kisi SKB Pertanian: hortikultura",
+    "skbTags": [
+      "Palawija dan Hortikultura",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Tumpang sari menghasilkan jagung 4 ton dan kacang tanah 1,2 ton per hektare. Bila ditanam sendiri, hasilnya jagung 5 ton dan kacang tanah 2 ton. Nisbah kesetaraan lahannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "1,0",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "1,2",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "1,4",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "0,7",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "2,0",
+        "score": 0
+      }
+    ],
+    "explanation": "NKL = 4/5 + 1,2/2 = 0,8 + 0,6 = 1,4. Tumpang sari 40% lebih efisien dalam pemakaian lahan.",
+    "quickTip": "Jumlahkan perbandingan hasil setiap tanaman.",
+    "reference": "Kisi-kisi SKB Pertanian: palawija",
+    "skbTags": [
+      "Palawija dan Hortikultura",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Label benih berwarna putih menunjukkan kelas benih...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "campuran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pokok",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penjenis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dasar",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "sebar",
+        "score": 0
+      }
+    ],
+    "explanation": "Benih penjenis berlabel kuning, dasar putih, pokok ungu, dan sebar biru.",
+    "quickTip": "Kuning, putih, ungu, biru: dari penjenis ke sebar.",
+    "reference": "Kisi-kisi SKB Pertanian: perbenihan",
+    "skbTags": [
+      "Benih dan Varietas",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Dari 400 benih yang diuji, 372 berkecambah normal. Daya berkecambahnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "93%",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "72%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "88%",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "28%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "97%",
+        "score": 0
+      }
+    ],
+    "explanation": "372 : 400 × 100% = 93%.",
+    "quickTip": "Bagi kecambah normal dengan jumlah benih uji.",
+    "reference": "Kisi-kisi SKB Pertanian: perbenihan",
+    "skbTags": [
+      "Benih dan Varietas",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Petani tidak dianjurkan menyimpan biji hasil panen jagung hibrida untuk ditanam lagi karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bijinya tidak pernah dapat berkecambah lagi di tanah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bijinya berubah menjadi varietas padi gogo atau sorgum",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pemerintah melarang petani menyimpan biji apa pun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "keunggulannya menurun dan tanamannya tidak seragam",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "tanamannya tumbuh lebih seragam daripada induknya",
+        "score": 0
+      }
+    ],
+    "explanation": "Keturunan hibrida (F2) mengalami pemisahan sifat, sehingga keunggulan heterosis berkurang.",
+    "quickTip": "Hibrida unggul pada generasi pertama.",
+    "reference": "Kisi-kisi SKB Pertanian: perbenihan",
+    "skbTags": [
+      "Benih dan Varietas",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Benih bersertifikat memiliki daya berkecambah 80% dan harganya Rp10.000 per kg. Benih lain 50% dan harganya Rp7.000. Dilihat dari biaya per kilogram benih yang berkecambah, simpulan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Benih bersertifikat lebih murah, yaitu Rp12.500 dibandingkan Rp14.000",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Benih lain lebih murah, yaitu Rp7.000 dibandingkan dengan Rp10.000",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Keduanya sama murah karena selisih mutunya sebanding dengan harganya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Benih bersertifikat lebih mahal, yaitu Rp18.000 dibandingkan Rp12.000",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Benih lain lebih murah, yaitu Rp3.500 dibandingkan dengan Rp8.000",
+        "score": 0
+      }
+    ],
+    "explanation": "10.000 : 0,8 = Rp12.500 dan 7.000 : 0,5 = Rp14.000 untuk setiap kilogram benih yang berkecambah.",
+    "quickTip": "Bagi harga dengan daya berkecambah.",
+    "reference": "Kisi-kisi SKB Pertanian: perbenihan",
+    "skbTags": [
+      "Benih dan Varietas",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Dalam satu desa, varietas padi yang sama ditanam terus selama delapan tahun. Dua musim terakhir varietas itu mulai diserang wereng, padahal semula tahan. Penjelasan yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "varietas itu berubah menjadi gulma karena terlalu sering ditanam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "populasi wereng menyesuaikan diri terhadap ketahanan varietas itu",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "wereng selalu menyerang setiap varietas pada tahun kedelapan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "air irigasi menghapus sifat tahan dari biji yang disimpan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pupuk organik membuat ketahanan varietasnya hilang seketika",
+        "score": 0
+      }
+    ],
+    "explanation": "Tekanan seleksi yang sama memunculkan biotipe wereng baru. Pergiliran varietas memperlambat patahnya ketahanan.",
+    "quickTip": "Satu varietas terus-menerus memberi kesempatan hama beradaptasi.",
+    "reference": "Kisi-kisi SKB Pertanian: perbenihan",
+    "skbTags": [
+      "Benih dan Varietas",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Dalam pengendalian hama terpadu, pestisida kimia digunakan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hanya ketika tanaman sudah hampir dipanen",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sebagai pilihan terakhir berdasarkan pengamatan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "setiap minggu tanpa melihat keadaan tanaman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bersamaan dengan pemupukan pada setiap musim",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sejak benih disemai sampai gabah disimpan",
+        "score": 0
+      }
+    ],
+    "explanation": "PHT mendahulukan budi daya sehat, musuh alami, dan pengamatan. Pestisida dipakai bila ambang pengendalian terlampaui.",
+    "quickTip": "Amati dahulu, semprot terakhir.",
+    "reference": "UU 22/2019 tentang Sistem Budi Daya Pertanian Berkelanjutan",
+    "skbTags": [
+      "Pengendalian Hama Terpadu",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Predator alami wereng cokelat yang umum ditemukan di sawah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "belalang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "keong mas",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "walang sangit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ulat grayak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "laba-laba",
+        "score": 5
+      }
+    ],
+    "explanation": "Laba-laba sawah memangsa wereng. Belalang, ulat grayak, keong mas, dan walang sangit justru dapat menjadi hama.",
+    "quickTip": "Cari yang memangsa, bukan yang memakan padi.",
+    "reference": "Kisi-kisi SKB Pertanian: perlindungan tanaman",
+    "skbTags": [
+      "Pengendalian Hama Terpadu",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Pucuk padi mati pada masa vegetatif (sundep), dan malainya putih hampa pada masa generatif (beluk). Kedua gejala itu disebabkan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penggerek batang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "burung pipit",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kutu daun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "tikus sawah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "lalat buah",
+        "score": 0
+      }
+    ],
+    "explanation": "Larva penggerek batang memotong jaringan di dalam batang. Sundep terjadi pada fase vegetatif dan beluk pada fase generatif.",
+    "quickTip": "Sundep dan beluk: penggerek batang.",
+    "reference": "Kisi-kisi SKB Pertanian: perlindungan tanaman",
+    "skbTags": [
+      "Pengendalian Hama Terpadu",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Ambang ekonomi hama 10 ekor per rumpun. Pengamatan menemukan 6 ekor hama dan banyak predatornya. Petani ingin menyemprot sekarang. Saran yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunda penyemprotan dan mengamati lagi beberapa hari kemudian",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Mencabut seluruh tanaman supaya hamanya tidak dapat bertambah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengabaikan sawahnya sampai masa panen karena hamanya sedikit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyemprot supaya predatornya berpindah ke sawah milik tetangga",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyemprot segera dengan dosis dua kali lipat dari anjuran label",
+        "score": 0
+      }
+    ],
+    "explanation": "Hama masih di bawah ambang dan predator bekerja. Penyemprotan membunuh predator dan dapat memicu ledakan hama.",
+    "quickTip": "Di bawah ambang: amati terus.",
+    "reference": "Kisi-kisi SKB Pertanian: perlindungan tanaman",
+    "skbTags": [
+      "Pengendalian Hama Terpadu",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Setelah insektisida yang sama dipakai enam musim, dosisnya harus dinaikkan agar hama mati. Langkah yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengganti merek dagang yang bahan aktifnya sama dengan sebelumnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menaikkan dosis setiap musim sampai seluruh hama benar-benar punah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyemprot lebih sering dengan dosis yang lebih rendah dari anjuran",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menggilir cara kerja bahan aktif dan menambah pengendalian nonkimia",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Mencampur semua insektisida yang tersedia di kios dalam satu tangki",
+        "score": 0
+      }
+    ],
+    "explanation": "Itu tanda resistensi. Yang perlu diganti adalah cara kerja bahan aktif, bukan sekadar mereknya.",
+    "quickTip": "Lihat bahan aktif dan cara kerjanya, bukan merek.",
+    "reference": "Kisi-kisi SKB Pertanian: perlindungan tanaman",
+    "skbTags": [
+      "Pengendalian Hama Terpadu",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Penyakit blas pada padi disebabkan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "cendawan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "virus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "protozoa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bakteri",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "nematoda",
+        "score": 0
+      }
+    ],
+    "explanation": "Blas disebabkan cendawan Pyricularia oryzae, dengan bercak berbentuk belah ketupat pada daun.",
+    "quickTip": "Blas: Pyricularia, cendawan.",
+    "reference": "Kisi-kisi SKB Pertanian: penyakit tanaman",
+    "skbTags": [
+      "Penyakit Tanaman",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Penyakit tungro pada padi ditularkan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "wereng hijau",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "tikus sawah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "belalang kembara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "burung pipit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "keong mas",
+        "score": 0
+      }
+    ],
+    "explanation": "Virus tungro dibawa wereng hijau. Tanam serentak dan pergiliran varietas membantu memutus penularannya.",
+    "quickTip": "Tungro: virus, pembawanya wereng hijau.",
+    "reference": "Kisi-kisi SKB Pertanian: penyakit tanaman",
+    "skbTags": [
+      "Penyakit Tanaman",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Segitiga penyakit tanaman menjelaskan bahwa penyakit terjadi bila terdapat patogen, inang yang rentan, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pupuk yang berimbang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "petani yang berpengalaman",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "lingkungan yang mendukung",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "benih yang bersertifikat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pasar yang menguntungkan",
+        "score": 0
+      }
+    ],
+    "explanation": "Menghilangkan salah satu sisi, misalnya dengan mengatur kelembapan, dapat mencegah penyakit berkembang.",
+    "quickTip": "Patogen, inang, lingkungan.",
+    "reference": "Kisi-kisi SKB Pertanian: penyakit tanaman",
+    "skbTags": [
+      "Penyakit Tanaman",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Batang cabai yang layu dipotong dan dicelupkan ke air bening. Dari batangnya keluar aliran putih seperti asap. Penyebab yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kekurangan air",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kelebihan kalium",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keracunan garam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "serangan burung",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "bakteri layu",
+        "score": 5
+      }
+    ],
+    "explanation": "Aliran putih itu adalah massa bakteri, ciri layu Ralstonia. Tanaman sakit harus dicabut, dan lahannya digilir dengan bukan inang.",
+    "quickTip": "Uji celup: aliran putih berarti bakteri.",
+    "reference": "Kisi-kisi SKB Pertanian: penyakit tanaman",
+    "skbTags": [
+      "Penyakit Tanaman",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Bercak daun tomat meningkat setelah penyiraman dilakukan dari atas pada sore hari. Perubahan yang paling tepat dicoba lebih dahulu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyiram di pangkal tanaman pada pagi hari",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Menambah naungan supaya daunnya tetap basah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghentikan penyiraman sampai masa panen",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Merapatkan jarak supaya tanahnya terlindung",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyiram dari atas dua kali lebih banyak",
+        "score": 0
+      }
+    ],
+    "explanation": "Daun yang basah semalaman mendukung cendawan. Menyiram di pangkal pada pagi hari mengurangi lamanya daun basah tanpa mengurangi pasokan air.",
+    "quickTip": "Kurangi waktu daun basah.",
+    "reference": "Kisi-kisi SKB Pertanian: penyakit tanaman",
+    "skbTags": [
+      "Penyakit Tanaman",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Pestisida yang digunakan untuk mengendalikan gulma adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "rodentisida",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "insektisida",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "fungisida",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bakterisida",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "herbisida",
+        "score": 5
+      }
+    ],
+    "explanation": "Herba berarti tumbuhan. Insektisida untuk serangga, fungisida untuk cendawan, dan rodentisida untuk tikus.",
+    "quickTip": "Herba berarti tumbuhan.",
+    "reference": "Kisi-kisi SKB Pertanian: pestisida",
+    "skbTags": [
+      "Pestisida dan Keselamatan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Selang waktu minimum antara penyemprotan terakhir dan panen ditetapkan terutama untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menurunkan residu pada hasil panen",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menaikkan harga hasil panen di pasar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memberi waktu istirahat bagi petani",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghemat biaya pengangkutan hasil",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mempercepat pertumbuhan gulma",
+        "score": 0
+      }
+    ],
+    "explanation": "Waktu tunggu panen memberi kesempatan bahan aktif terurai sampai di bawah batas maksimum residu.",
+    "quickTip": "Tunggu panen berarti tunggu residu turun.",
+    "reference": "Kisi-kisi SKB Pertanian: pestisida",
+    "skbTags": [
+      "Pestisida dan Keselamatan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Penyemprotan sebaiknya dilakukan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "searah angin pada pagi atau sore yang tenang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "sesaat sebelum hujan deras supaya meresap",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ketika angin kencang supaya cepat selesai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pada siang hari ketika matahari paling terik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "melawan angin supaya dosisnya merata",
+        "score": 0
+      }
+    ],
+    "explanation": "Angin tenang mengurangi hanyutan, dan bergerak searah angin menjauhkan semprotan dari tubuh penyemprot.",
+    "quickTip": "Angin tidak boleh membawa semprotan ke tubuh.",
+    "reference": "Kisi-kisi SKB Pertanian: pestisida",
+    "skbTags": [
+      "Pestisida dan Keselamatan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Seorang buruh semprot pusing, berkeringat, air liurnya banyak, dan pupilnya mengecil. Tindakan pertama yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memintanya tidur di gubuk tanpa mengganti pakaian yang terkena semprotan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menjauhkannya dari paparan, melepas pakaiannya, dan mencari bantuan medis",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Memberinya susu hangat, lalu meminta ia menyelesaikan sisa penyemprotannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengoleskan minyak gosok pada kulit yang terkena cairan pestisida itu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memaksanya muntah walaupun racunnya masuk melalui kulit dan pernapasan",
+        "score": 0
+      }
+    ],
+    "explanation": "Gejala itu mengarah pada keracunan organofosfat atau karbamat. Paparan dihentikan, kulit dibilas air, dan label pestisidanya dibawa ke petugas medis.",
+    "quickTip": "Hentikan paparan, lepas pakaian, bawa labelnya.",
+    "reference": "Kisi-kisi SKB Pertanian: pestisida",
+    "skbTags": [
+      "Pestisida dan Keselamatan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Takaran label 2 ml per liter air. Volume semprot 400 liter per hektare dan lahan petani 0,25 hektare. Banyak pestisida yang diperlukan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "800 ml",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "100 ml",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "50 ml",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "400 ml",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "200 ml",
+        "score": 5
+      }
+    ],
+    "explanation": "Volume untuk 0,25 hektare 100 liter. 100 × 2 = 200 ml.",
+    "quickTip": "Sesuaikan volume dengan luas, lalu kalikan takarannya.",
+    "reference": "Kisi-kisi SKB Pertanian: pestisida",
+    "skbTags": [
+      "Pestisida dan Keselamatan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Sistem irigasi yang memberikan air sedikit demi sedikit langsung di sekitar akar disebut irigasi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "genangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pasang surut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "curah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "alur",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tetes",
+        "score": 5
+      }
+    ],
+    "explanation": "Irigasi tetes mengurangi kehilangan akibat penguapan dan aliran permukaan.",
+    "quickTip": "Langsung ke akar: tetes.",
+    "reference": "Kisi-kisi SKB Pertanian: irigasi",
+    "skbTags": [
+      "Irigasi dan Mekanisasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Sawah 1 hektare memerlukan air setinggi 8 mm per hari. Volumenya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "80 m³",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "8 m³",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "800 m³",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "18 m³",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "125 m³",
+        "score": 0
+      }
+    ],
+    "explanation": "0,008 m × 10.000 m² = 80 m³ per hari.",
+    "quickTip": "1 mm pada 1 hektare sama dengan 10 m³.",
+    "reference": "Kisi-kisi SKB Pertanian: irigasi",
+    "skbTags": [
+      "Irigasi dan Mekanisasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Alat yang memotong, merontokkan, dan membersihkan padi dalam satu kali jalan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "rice milling unit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "rice transplanter",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "power sprayer",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hand tractor",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "combine harvester",
+        "score": 5
+      }
+    ],
+    "explanation": "Rice transplanter menanam bibit, traktor tangan mengolah tanah, dan rice milling unit menggiling gabah.",
+    "quickTip": "Combine berarti menggabungkan pekerjaan.",
+    "reference": "Kisi-kisi SKB Pertanian: mekanisasi",
+    "skbTags": [
+      "Irigasi dan Mekanisasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Air dari bendung 1.000 liter per detik. Kehilangan di saluran primer 10% dan di saluran berikutnya 20% dari sisanya. Kebutuhan sawah 1,2 liter per detik per hektare. Luas yang dapat diairi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "833 hektare",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "583 hektare",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "600 hektare",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "720 hektare",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "864 hektare",
+        "score": 0
+      }
+    ],
+    "explanation": "1.000 × 0,9 × 0,8 = 720 liter per detik. 720 : 1,2 = 600 hektare.",
+    "quickTip": "Kalikan sisa air, jangan menjumlahkan kehilangannya.",
+    "reference": "Kisi-kisi SKB Pertanian: irigasi",
+    "skbTags": [
+      "Irigasi dan Mekanisasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Bantuan traktor tangan rusak setelah setahun karena tidak ada yang bertanggung jawab atas perawatan. Usulan bantuan berikutnya sebaiknya disertai...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "jumlah traktor yang lebih banyak dengan merek sama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "larangan memakai traktor supaya mesinnya awet",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "foto serah terima yang ditempel di balai desa",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengelola tetap, biaya sewa, dan jadwal perawatan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "penyerahan traktor kepada petani yang paling kaya",
+        "score": 0
+      }
+    ],
+    "explanation": "Masalahnya adalah pengelolaan. Iuran sewa membiayai perawatan, dan pengelola memastikan jadwalnya berjalan.",
+    "quickTip": "Alat memerlukan pengelola dan biaya perawatan.",
+    "reference": "Kisi-kisi SKB Pertanian: mekanisasi",
+    "skbTags": [
+      "Irigasi dan Mekanisasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Kadar air gabah yang aman untuk penyimpanan adalah sekitar...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "30%",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20%",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "14%",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "18%",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "25%",
+        "score": 0
+      }
+    ],
+    "explanation": "Kadar air sekitar 14% menghambat cendawan dan hama gudang serta menjaga mutu giling.",
+    "quickTip": "Gabah kering giling: maksimal 14%.",
+    "reference": "Kisi-kisi SKB Pertanian: pascapanen",
+    "skbTags": [
+      "Panen dan Pascapanen",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Gabah 1.000 kg berkadar air 25% dikeringkan sampai 14%. Berat akhirnya mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "860 kg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "872 kg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "940 kg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "750 kg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "890 kg",
+        "score": 0
+      }
+    ],
+    "explanation": "Bahan kering 750 kg tidak berubah. 750 : 0,86 = sekitar 872 kg.",
+    "quickTip": "Bahan keringnya tetap.",
+    "reference": "Kisi-kisi SKB Pertanian: pascapanen",
+    "skbTags": [
+      "Panen dan Pascapanen",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Beras patah meningkat bila gabah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dikeringkan perlahan sambil sering dibalik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "disimpan pada kadar air empat belas persen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dikeringkan terlalu cepat pada suhu tinggi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "dipanen ketika matangnya sudah merata",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "digiling dengan mesin yang sudah disetel",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengeringan yang terlalu cepat membuat butir retak, lalu patah ketika digiling.",
+    "quickTip": "Panas berlebih meretakkan butir.",
+    "reference": "Kisi-kisi SKB Pertanian: pascapanen",
+    "skbTags": [
+      "Panen dan Pascapanen",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Mangga dari kebun dicampur dengan pisang yang sangat matang dalam satu truk selama dua hari. Banyak mangga terlalu lunak saat tiba. Penyebab yang paling mungkin adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "air dari pisang menghentikan pernapasan mangga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "oksigen dari pisang membuat mangga membeku di truk",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "gula pisang berpindah ke mangga melalui udara",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "etilen dari pisang mempercepat pematangan mangga",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "warna pisang menarik lebih banyak panas matahari",
+        "score": 0
+      }
+    ],
+    "explanation": "Pisang matang mengeluarkan etilen yang mempercepat pematangan buah klimakterik lain. Pemisahan dan sirkulasi udara mengurangi kerusakan.",
+    "quickTip": "Etilen adalah gas pematang.",
+    "reference": "Kisi-kisi SKB Pertanian: pascapanen",
+    "skbTags": [
+      "Panen dan Pascapanen",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Kehilangan hasil padi dari panen sampai simpan 10%, dan 6% di antaranya terjadi saat perontokan dengan cara dibanting. Dana hanya cukup untuk satu perbaikan. Pilihan yang paling berdampak adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengganti seluruh sabit dengan ukuran lebih besar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memindahkan tempat penggilingan ke pusat kota",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyediakan mesin perontok yang disetel dengan benar",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membangun gudang yang luasnya dua kali lipat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Membeli karung baru dengan warna yang lebih menarik",
+        "score": 0
+      }
+    ],
+    "explanation": "Perontokan menyumbang lebih dari separuh kehilangan. Perbaikan di titik terbesar memberikan hasil terbesar.",
+    "quickTip": "Tangani penyumbang terbesar lebih dahulu.",
+    "reference": "Kisi-kisi SKB Pertanian: pascapanen",
+    "skbTags": [
+      "Panen dan Pascapanen",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Cemaran mikotoksin aflatoksin pada jagung dan kacang tanah dihasilkan oleh...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Aspergillus flavus",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Rhizopus oligosporus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Saccharomyces cerevisiae",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bacillus subtilis",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Escherichia coli",
+        "score": 0
+      }
+    ],
+    "explanation": "Aspergillus flavus tumbuh pada bahan yang lembap. Pengeringan cepat dan penyimpanan kering mencegahnya.",
+    "quickTip": "Aflatoksin berasal dari A. flavus.",
+    "reference": "Kisi-kisi SKB Pertanian: keamanan pangan",
+    "skbTags": [
+      "Keamanan dan Mutu Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam HACCP, titik kendali kritis (CCP) adalah tahap yang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menentukan harga jual produk di tingkat pengecer besar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "paling mahal biayanya dalam seluruh proses pengolahan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "selalu berada pada bagian pengemasan dan pengiriman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "harus dikendalikan untuk mencegah atau mengurangi bahaya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "paling lama waktunya sehingga memerlukan banyak pekerja",
+        "score": 0
+      }
+    ],
+    "explanation": "CCP ditentukan dari analisis bahaya, lalu diberi batas kritis, pemantauan, dan tindakan koreksi.",
+    "quickTip": "Kritis berarti menentukan keamanan.",
+    "reference": "Kisi-kisi SKB Pertanian: keamanan pangan",
+    "skbTags": [
+      "Keamanan dan Mutu Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Prinsip penyimpanan FEFO berarti...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "barang yang lebih dahulu kedaluwarsa dikeluarkan lebih dahulu",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "barang yang rusak dicampur dengan barang yang masih baik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "barang yang paling berat ditempatkan di rak paling atas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "barang yang terakhir masuk gudang dikeluarkan lebih dahulu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "barang yang paling mahal harganya dikeluarkan paling akhir",
+        "score": 0
+      }
+    ],
+    "explanation": "First Expired, First Out mengutamakan tanggal kedaluwarsa, bukan sekadar urutan masuk.",
+    "quickTip": "E berarti expired.",
+    "reference": "Kisi-kisi SKB Pertanian: keamanan pangan",
+    "skbTags": [
+      "Keamanan dan Mutu Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Sebuah usaha memanaskan susu sampai 72 °C selama 15 detik sebagai batas kritis. Catatan hari ini menunjukkan 68 °C selama 15 detik pada satu tangki. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menurunkan batas kritisnya menjadi 68 °C mulai hari ini juga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengubah catatan menjadi 72 °C supaya sesuai dengan prosedur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mencampurnya dengan susu lain supaya suhunya menjadi rata-rata",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menahan tangki itu, melakukan koreksi, dan mencatat penyebabnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menjualnya karena selisih suhunya hanya empat derajat dari batas",
+        "score": 0
+      }
+    ],
+    "explanation": "Batas kritis tidak tercapai sehingga keamanannya tidak terjamin. Produk ditahan, diproses ulang atau dimusnahkan sesuai prosedur, dan alatnya diperiksa.",
+    "quickTip": "Batas kritis dilanggar: tahan produknya.",
+    "reference": "Kisi-kisi SKB Pertanian: keamanan pangan",
+    "skbTags": [
+      "Keamanan dan Mutu Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-075",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Hasil uji sayur di pasar menemukan residu pestisida di atas batas pada pemasok A dalam tiga kali pemeriksaan. Tindakan yang paling menyelesaikan sebabnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menukar label pemasok supaya sayurnya tetap dapat dijual hari itu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghentikan pemeriksaan supaya pedagang di pasar tidak khawatir",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengumumkan bahwa semua sayur di pasar itu beracun dan berbahaya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menelusuri kebunnya dan membina cara semprot serta waktu panennya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Mencuci seluruh sayur di pasar setiap pagi dengan air mengalir",
+        "score": 0
+      }
+    ],
+    "explanation": "Sumber masalahnya ada di kebun. Ketertelusuran memungkinkan pembinaan tepat sasaran, sementara pasokan yang melanggar ditahan.",
+    "quickTip": "Telusuri sampai ke sumbernya.",
+    "reference": "Kisi-kisi SKB Pertanian: keamanan pangan",
+    "skbTags": [
+      "Keamanan dan Mutu Pangan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-076",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Skor yang menggambarkan keragaman dan keseimbangan konsumsi pangan penduduk adalah skor...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "CPI",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "IPM",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PDB",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "NTP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PPH",
+        "score": 5
+      }
+    ],
+    "explanation": "Pola Pangan Harapan (PPH) menilai sumbangan energi dari sembilan kelompok pangan, dengan skor ideal 100.",
+    "quickTip": "PPH: Pola Pangan Harapan.",
+    "reference": "Kisi-kisi SKB Pertanian: konsumsi pangan",
+    "skbTags": [
+      "Konsumsi dan Diversifikasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-077",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Bahan pangan lokal sumber karbohidrat yang dapat menggantikan sebagian beras adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "bayam, kangkung, dan sawi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ikan, telur, dan daging",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tempe, tahu, dan kecap",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jeruk, pepaya, dan jambu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "sagu, ubi kayu, dan jagung",
+        "score": 5
+      }
+    ],
+    "explanation": "Penganekaragaman pangan pokok memanfaatkan sumber karbohidrat lokal sesuai daerahnya.",
+    "quickTip": "Cari sumber karbohidrat.",
+    "reference": "Kisi-kisi SKB Pertanian: konsumsi pangan",
+    "skbTags": [
+      "Konsumsi dan Diversifikasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-078",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Sebuah keluarga mengonsumsi banyak nasi, tetapi hampir tidak makan ikan, telur, kacang, dan sayur. Risiko utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kekurangan protein dan zat gizi mikro",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "kekurangan energi dari makanan pokok",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kekurangan karbohidrat sebagai energi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kelebihan serat dan asam folat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kelebihan vitamin A dan zat besi",
+        "score": 0
+      }
+    ],
+    "explanation": "Energi mungkin cukup, tetapi mutu gizinya rendah. Keadaan ini sering disebut kelaparan tersembunyi.",
+    "quickTip": "Kenyang belum tentu bergizi.",
+    "reference": "Kisi-kisi SKB Pertanian: konsumsi pangan",
+    "skbTags": [
+      "Konsumsi dan Diversifikasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-079",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Desa memiliki pekarangan kosong, sedangkan warganya membeli hampir semua sayur. Program yang paling berkelanjutan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Penanaman satu jenis bunga supaya halaman warga tampak seragam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lomba memasak sekali setahun dengan hadiah peralatan elektronik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pembagian sayur gratis setiap minggu yang dibeli dari kota besar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penyewaan semua pekarangan kepada perusahaan perkebunan sawit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kebun pekarangan dengan pembibitan desa dan pendampingan rutin",
+        "score": 5
+      }
+    ],
+    "explanation": "Pembibitan desa menjamin pasokan benih, dan pendampingan menjaga kegiatan. Warga memperoleh gizi sekaligus menghemat belanja.",
+    "quickTip": "Pilih yang tetap berjalan setelah program selesai.",
+    "reference": "Kisi-kisi SKB Pertanian: konsumsi pangan",
+    "skbTags": [
+      "Konsumsi dan Diversifikasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-080",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Kampanye makan sagu selama sebulan tidak mengubah kebiasaan warga. Survei menunjukkan sagu lebih mahal dan sulit ditemukan daripada beras. Perbaikan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mengulang kampanye dengan poster yang dua kali lebih besar dan berwarna",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memperkuat pasokan dan menurunkan biaya sagu sebelum berkampanye lagi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Mengganti kata sagu dengan nama asing supaya terdengar lebih menarik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Melarang penjualan beras di seluruh pasar supaya warga beralih ke sagu",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menyimpulkan warga tidak peduli pada pangan lokal dari daerahnya sendiri",
+        "score": 0
+      }
+    ],
+    "explanation": "Hambatannya adalah harga dan ketersediaan, bukan pengetahuan. Kampanye baru efektif bila pilihannya terjangkau.",
+    "quickTip": "Perbaiki akses sebelum mengubah kebiasaan.",
+    "reference": "Kisi-kisi SKB Pertanian: konsumsi pangan",
+    "skbTags": [
+      "Konsumsi dan Diversifikasi",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-081",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Penyakit hewan yang dapat menular ke manusia disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "epifit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "antibodi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "simbiosis",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mutasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "zoonosis",
+        "score": 5
+      }
+    ],
+    "explanation": "Contohnya rabies, antraks, dan flu burung.",
+    "quickTip": "Zoo berarti hewan.",
+    "reference": "Kisi-kisi SKB Pertanian: peternakan",
+    "skbTags": [
+      "Peternakan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-082",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Sebanyak 3.200 kg pakan menaikkan berat ayam 2.000 kg. Rasio konversi pakannya (FCR) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "5,2",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "1,6",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "1,2",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "2,6",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,6",
+        "score": 0
+      }
+    ],
+    "explanation": "3.200 : 2.000 = 1,6. Makin kecil angkanya, makin efisien pakannya.",
+    "quickTip": "Pakan dibagi pertambahan berat.",
+    "reference": "Kisi-kisi SKB Pertanian: peternakan",
+    "skbTags": [
+      "Peternakan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-083",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Rumput dipotong ketika berlimpah, lalu difermentasi tanpa udara untuk pakan musim kemarau. Hasilnya disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "konsentrat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "bungkil",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "hay",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "silase",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kompos",
+        "score": 0
+      }
+    ],
+    "explanation": "Silase adalah hijauan segar yang diawetkan dengan fermentasi asam laktat. Hay diawetkan dengan pengeringan.",
+    "quickTip": "Fermentasi: silase. Kering: hay.",
+    "reference": "Kisi-kisi SKB Pertanian: peternakan",
+    "skbTags": [
+      "Peternakan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-084",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Sapi di sebuah desa mendadak mati dan mengeluarkan darah dari lubang tubuhnya. Warga ingin menyembelih dan membagikan dagingnya. Tindakan petugas yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melarang bangkai dibuka dan segera menghubungi dokter hewan berwenang",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Membuka bangkai sendiri untuk memastikan penyakit yang dialami sapi itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengizinkannya asalkan daging direbus lebih lama dari biasanya di rumah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengizinkannya asalkan dagingnya hanya dibagikan kepada warga dewasa",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meminta warga membuang bangkai ke sungai supaya tidak menimbulkan bau",
+        "score": 0
+      }
+    ],
+    "explanation": "Gejala itu mengarah pada antraks. Bangkai yang dibuka melepaskan bakteri yang membentuk spora dan bertahan lama di tanah.",
+    "quickTip": "Dugaan antraks: jangan dibuka.",
+    "reference": "Kisi-kisi SKB Pertanian: kesehatan hewan",
+    "skbTags": [
+      "Peternakan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-085",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Wabah penyakit mulut dan kuku muncul di dua desa. Pasar hewan di antara keduanya buka besok. Langkah yang paling mendesak adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunggu hasil pendataan seluruh ternak kabupaten sampai selesai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membagikan pupuk kandang dari kedua desa kepada petani sayur",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghentikan lalu lintas ternak dan mengisolasi ternak yang sakit",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Membuka pasar supaya peternak dapat menjual sapinya sebelum sakit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memindahkan ternak yang sakit ke desa yang belum memiliki kasus",
+        "score": 0
+      }
+    ],
+    "explanation": "Penyakit ini sangat menular antar ternak berkuku belah. Pembatasan lalu lintas, isolasi, dan biosekuriti memutus penularan, dilanjutkan vaksinasi.",
+    "quickTip": "Hentikan pergerakannya lebih dahulu.",
+    "reference": "Kisi-kisi SKB Pertanian: kesehatan hewan",
+    "skbTags": [
+      "Peternakan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-086",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Undang-undang yang mengatur karantina hewan, ikan, dan tumbuhan yang berlaku sekarang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "UU 41 Tahun 2014",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "UU 18 Tahun 2009",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "UU 16 Tahun 1992",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "UU 29 Tahun 2000",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "UU 21 Tahun 2019",
+        "score": 5
+      }
+    ],
+    "explanation": "UU 21/2019 menggantikan UU 16/1992. Penyelenggaraannya kini dilakukan oleh Badan Karantina Indonesia.",
+    "quickTip": "Yang berlaku: 21/2019.",
+    "reference": "UU 21/2019",
+    "skbTags": [
+      "Karantina Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-087",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Organisme pengganggu yang belum ada di Indonesia dan harus dicegah masuknya digolongkan sebagai OPTK...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "A2",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "A1",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "D1",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "C2",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "B1",
+        "score": 0
+      }
+    ],
+    "explanation": "OPTK A1 belum terdapat di Indonesia. OPTK A2 sudah terdapat di sebagian wilayah dan sedang dikendalikan.",
+    "quickTip": "A1 belum ada, A2 sudah ada sebagian.",
+    "reference": "UU 21/2019",
+    "skbTags": [
+      "Karantina Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-088",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Dokumen yang menerangkan bahwa kiriman tumbuhan antarnegara telah diperiksa dan bebas dari organisme pengganggu tertentu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "commercial invoice",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "certificate of origin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "letter of credit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "phytosanitary certificate",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "bill of lading",
+        "score": 0
+      }
+    ],
+    "explanation": "Sertifikat fitosanitari diterbitkan otoritas perlindungan tumbuhan negara asal menurut standar IPPC.",
+    "quickTip": "Phyto berarti tumbuhan.",
+    "reference": "UU 21/2019",
+    "skbTags": [
+      "Karantina Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-089",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Penumpang membawa 3 kg bibit buah dari luar negeri tanpa dokumen dan berkata, \"Ini hanya untuk kebun rumah.\" Petugas karantina sebaiknya...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta penumpang menanamnya di dekat bandara dahulu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meloloskannya karena beratnya kurang dari lima kilogram",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menahan bibitnya dan menjelaskan ketentuan serta risikonya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Menyemprot bibitnya sebentar, lalu mengembalikannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meloloskannya setelah penumpang membayar kepada petugas",
+        "score": 0
+      }
+    ],
+    "explanation": "Jumlah kecil tetap dapat membawa penyakit baru. Tanpa dokumen, bibit ditahan dan ditangani sesuai prosedur.",
+    "quickTip": "Risiko tidak bergantung pada beratnya.",
+    "reference": "UU 21/2019",
+    "skbTags": [
+      "Karantina Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-090",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Hasil pemeriksaan kiriman benih menemukan patogen yang belum ada di Indonesia dan tidak dapat dihilangkan dengan perlakuan. Keputusan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menanam sebagian kecil untuk melihat apakah patogennya menyebar",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menolak atau memusnahkan kiriman sesuai ketentuan karantina",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "menyimpannya di gudang terbuka sampai patogennya mati sendiri",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menjual benihnya khusus kepada petani di pulau yang jauh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengembalikan biaya periksa dan menyerahkan seluruh benihnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Perlakuan hanya menjadi pilihan bila dapat membebaskan kiriman. Bila tidak, penolakan atau pemusnahan mencegah masuknya patogen.",
+    "quickTip": "Tidak dapat dibebaskan berarti tidak boleh masuk.",
+    "reference": "UU 21/2019",
+    "skbTags": [
+      "Karantina Pertanian",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-091",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Usaha tani dengan penerimaan Rp30 juta dan biaya Rp20 juta memiliki R/C sebesar...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "10",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "1,5",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "0,5",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "2,5",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,67",
+        "score": 0
+      }
+    ],
+    "explanation": "30 : 20 = 1,5. Nilai di atas 1 berarti usaha menguntungkan.",
+    "quickTip": "R dibagi C.",
+    "reference": "Kisi-kisi SKB Pertanian: agribisnis",
+    "skbTags": [
+      "Agribisnis dan Usaha Tani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-092",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Biaya tetap usaha Rp6 juta. Harga jual Rp5.000 per kg dan biaya variabel Rp3.000 per kg. Titik impasnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "6.000 kg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "2.000 kg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "3.000 kg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "1.200 kg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "750 kg",
+        "score": 0
+      }
+    ],
+    "explanation": "6.000.000 : (5.000 − 3.000) = 3.000 kg.",
+    "quickTip": "Biaya tetap dibagi margin per kilogram.",
+    "reference": "Kisi-kisi SKB Pertanian: agribisnis",
+    "skbTags": [
+      "Agribisnis dan Usaha Tani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-093",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Perjanjian antara petani dan perusahaan yang menetapkan jumlah, mutu, dan harga sebelum tanam disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "resi gudang",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pertanian kontrak",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "lelang terbuka",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "asuransi usaha tani",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "bagi hasil lahan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pertanian kontrak mengurangi ketidakpastian pasar bagi petani dan ketidakpastian pasokan bagi perusahaan.",
+    "quickTip": "Kesepakatan dibuat sebelum tanam.",
+    "reference": "Kisi-kisi SKB Pertanian: agribisnis",
+    "skbTags": [
+      "Agribisnis dan Usaha Tani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-094",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Gabah saat panen Rp6.000 per kg. Tiga bulan kemudian diperkirakan Rp6.900. Biaya simpan Rp150 per kg per bulan dan susut 5%. Untuk setiap kilogram yang disimpan, keputusan menyimpan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberi tambahan sekitar Rp105",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "memberi tambahan sekitar Rp450",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "merugikan sekitar Rp450",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memberi tambahan sekitar Rp900",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "merugikan sekitar Rp105",
+        "score": 0
+      }
+    ],
+    "explanation": "Penerimaan 0,95 × 6.900 = Rp6.555. Dikurangi biaya simpan Rp450 menjadi Rp6.105, jadi hanya Rp105 lebih tinggi daripada menjual sekarang.",
+    "quickTip": "Hitung susut dan biaya simpan sekaligus.",
+    "reference": "Kisi-kisi SKB Pertanian: agribisnis",
+    "skbTags": [
+      "Agribisnis dan Usaha Tani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-095",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Petani memerlukan uang setelah panen, tetapi harga sedang rendah. Pemanfaatan sistem resi gudang yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyerahkan sertifikat tanah kepada pengelola gudang sebagai biaya simpan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menyimpan hasil di rumah dan menulis resinya sendiri untuk diajukan ke bank",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menjual resinya berkali-kali kepada beberapa pembeli pada waktu yang sama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menyimpan hasil di gudang terdaftar dan menjaminkan resinya untuk pinjaman",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menjual hasil saat harga rendah, lalu membeli resi dari petani yang lain",
+        "score": 0
+      }
+    ],
+    "explanation": "Resi gudang adalah bukti kepemilikan barang dan dapat menjadi agunan. Petani memperoleh dana tanpa harus menjual ketika harga jatuh.",
+    "quickTip": "Barang disimpan, resinya dijaminkan.",
+    "reference": "UU 9/2006 jo. UU 9/2011 tentang Sistem Resi Gudang",
+    "skbTags": [
+      "Agribisnis dan Usaha Tani",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-096",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "EASY",
+    "stem": "Dampak El Nino yang paling umum terhadap pertanian Indonesia adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "curah hujan meningkat di semua daerah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "gelombang laut berhenti di pantai utara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "musim kemarau lebih panjang dan kering",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "suhu udara turun di seluruh wilayah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "musim hujan datang lebih awal dan lama",
+        "score": 0
+      }
+    ],
+    "explanation": "El Nino umumnya mengurangi curah hujan di Indonesia sehingga risiko kekeringan dan gagal panen naik.",
+    "quickTip": "El Nino: kering. La Nina: basah.",
+    "reference": "BMKG",
+    "skbTags": [
+      "Iklim dan Pertanian Berkelanjutan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-097",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Kalender tanam digunakan petani terutama untuk...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menghitung pajak lahan yang harus dibayarkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "mencatat hari libur nasional dan cuti bersama",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "menentukan harga jual hasil panen di pasar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menentukan upah harian buruh tani setempat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyesuaikan waktu tanam dengan prakiraan musim",
+        "score": 5
+      }
+    ],
+    "explanation": "Informasi prakiraan musim, varietas, dan pupuk membantu mengurangi risiko kekeringan atau banjir.",
+    "quickTip": "Kalender tanam mengikuti musim.",
+    "reference": "Kisi-kisi SKB Pertanian: iklim pertanian",
+    "skbTags": [
+      "Iklim dan Pertanian Berkelanjutan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-098",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "MEDIUM",
+    "stem": "Pertanian organik bersertifikat pada dasarnya tidak memperbolehkan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "benih dari varietas lokal daerah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pergiliran tanaman setiap musim",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kompos dari kotoran ternak",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "musuh alami sebagai pengendali hama",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "pupuk dan pestisida kimia sintetis",
+        "score": 5
+      }
+    ],
+    "explanation": "Pertanian organik mengandalkan bahan alami, pergiliran tanaman, dan keseimbangan hayati.",
+    "quickTip": "Sintetis dikecualikan.",
+    "reference": "SNI 6729 tentang Sistem Pertanian Organik",
+    "skbTags": [
+      "Iklim dan Pertanian Berkelanjutan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-099",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "BMKG memperkirakan kemarau datang satu bulan lebih awal. Padi berumur 120 hari akan kekurangan air saat pembungaan. Saran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menunda tanam sebulan supaya bertemu dengan puncak kemarau",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menambah urea supaya tanamannya tidak lagi memerlukan air",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memilih varietas umur genjah dan memajukan waktu tanamnya",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengabaikan prakiraan karena musim tahun lalu berjalan normal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memilih varietas berumur lebih panjang supaya panennya mundur",
+        "score": 0
+      }
+    ],
+    "explanation": "Varietas genjah dan tanam lebih awal menghindarkan fase pembungaan dari puncak kekeringan.",
+    "quickTip": "Geser fase peka dari masa kering.",
+    "reference": "Kisi-kisi SKB Pertanian: iklim pertanian",
+    "skbTags": [
+      "Iklim dan Pertanian Berkelanjutan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-tani-100",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pertanian, Pangan & Penyuluhan",
+    "difficulty": "HOTS",
+    "stem": "Sawah menghasilkan gas metana dari tanah yang tergenang. Cara yang menurunkan emisi tanpa mengurangi hasil secara berarti adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pembakaran sisa jerami setelah gabahnya dirontokkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "penggenangan lebih dalam sepanjang masa pertumbuhan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penghentian penanaman padi pada setiap musim hujan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "pengairan basah kering secara bergantian dan terukur",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "penambahan jerami segar tepat sebelum penggenangan",
+        "score": 0
+      }
+    ],
+    "explanation": "Metana terbentuk dalam keadaan tanpa oksigen. Pengeringan berkala memasukkan oksigen, dan hasil terjaga bila air cukup pada fase peka.",
+    "quickTip": "Metana memerlukan genangan terus-menerus.",
+    "reference": "Kisi-kisi SKB Pertanian: iklim pertanian",
+    "skbTags": [
+      "Iklim dan Pertanian Berkelanjutan",
+      "Pertanian",
+      "Pangan",
+      "Kementan"
+    ],
+    "status": "PUBLISHED"
+  }
+]

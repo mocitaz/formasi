@@ -9,7 +9,7 @@ import { JALUR_LABEL, ORDER_LABEL, ORDER_TONE, ROLE_LABEL, TIER_LABEL } from "./
 import { AttemptButtons, ParticipantConfirm, type ParticipantAction } from "./ParticipantActions";
 import { Badge, Button, callApi, Empty, Panel, PanelHeader, Segmented, type Notify } from "./ui";
 import { PageLoading } from "./Loading";
-import { heroPrimary } from "./PageHero";
+import { heroPrimary, statSize } from "./PageHero";
 import { CredentialDialog, LoginMethods, ManageUser, type Credential } from "./Users";
 
 type Tab = "activity" | "attempts" | "orders";
@@ -94,17 +94,17 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
       {back}
 
       <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="relative flex items-center overflow-hidden rounded-[20px] bg-maroon-800 p-5 text-white sm:min-h-[232px] sm:p-7">
+        <div className="relative flex items-center overflow-hidden rounded-[20px] bg-maroon-800 p-5 text-white sm:min-h-[264px] sm:p-7">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[44%] bg-maroon-600 [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]" />
           <div className="relative flex w-full flex-wrap items-center gap-x-5 gap-y-4">
             <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="lg" tone="soft" className="size-20! ring-4 ring-white/25" />
-            <div className="min-w-0 flex-1 basis-64">
+            <div className="min-w-0 flex-1 basis-52">
               <p className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
                 {[ROLE_LABEL[user.role], user.role === "USER" ? TIER_LABEL[user.activeTier] : "Akses penuh", ...(user.status === "SUSPENDED" ? ["Nonaktif"] : [])].map((x) => (
                   <span key={x} className="rounded-full bg-black/25 px-2.5 py-0.5">{x}</span>
                 ))}
               </p>
-              <h1 className="mt-2 text-[clamp(20px,2.4vw,27px)] leading-tight font-bold tracking-[-0.035em]">{user.name}</h1>
+              <h1 title={user.name} className="mt-2 line-clamp-2 pb-0.5 text-[clamp(20px,2.4vw,27px)] leading-[1.15] font-bold tracking-[-0.035em] [overflow-wrap:anywhere]">{user.name}</h1>
               <button type="button" aria-label="Salin email" className="mt-0.5 inline-flex max-w-full items-center gap-1.5 text-[13px] text-maroon-50 hover:text-white"
                 onClick={() => void navigator.clipboard?.writeText(user.email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>
                 <span className="truncate">{user.email}</span> {copied ? <Check className="size-3.5 shrink-0" /> : <Copy className="size-3.5 shrink-0" />}
@@ -125,7 +125,7 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
           ].map(([label, value, note]) => (
             <div key={label} className="flex min-w-0 flex-col justify-center bg-white px-5 py-4">
               <dt className="text-[12px] text-slate-500">{label}</dt>
-              <dd className="mt-1.5 text-[26px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{value}</dd>
+              <dd className={`mt-1.5 leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums ${statSize(value)}`}>{value}</dd>
               <dd className="mt-1.5 text-[11.5px] text-slate-500">{note}</dd>
             </div>
           ))}

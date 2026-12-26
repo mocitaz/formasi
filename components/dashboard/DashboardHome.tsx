@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { AttemptRecord } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
 import type { PlanTopic } from "@/lib/tryout/plan";
 import type { DashboardInstansiOption, DashboardPackageItem, DashboardProductItem, DashboardSeatInfo } from "./types";
 import type { PackageQuota } from "@/lib/tryout/quota";
@@ -19,7 +19,7 @@ import { MomenBanner } from "@/components/MomenBanner";
 type Props = {
   firstName: string;
   progress: ReturnType<typeof useDashboardProgress>;
-  attempts: AttemptRecord[];
+  attempts: AttemptSummary[];
   packages: DashboardPackageItem[];
   titles: Record<string, string>;
   topics: PlanTopic[];
@@ -32,9 +32,9 @@ type Props = {
 
 const catalog = "/dashboard?tab=tryout";
 const notebook = "/dashboard?tab=tryout&section=buku-salah";
-const report = (a: AttemptRecord) => "/dashboard/riwayat/" + a.id;
+const report = (a: AttemptSummary) => "/dashboard/riwayat/" + a.id;
 
-function focusSlide(firstName: string, active: DashboardPackageItem | undefined, progress: Props["progress"], last?: AttemptRecord): HeroSlide {
+function focusSlide(firstName: string, active: DashboardPackageItem | undefined, progress: Props["progress"], last?: AttemptSummary): HeroSlide {
   const { latestSkd, subtestChecks, nextTryoutPkg: next } = progress;
   const base = { id: "fokus", eyebrow: `Halo, ${firstName}!` };
   if (active) return { ...base, title: "Lanjutkan ujianmu", detail: active.title, action: { label: "Lanjutkan ujian", href: "/tryout/" + active.slug } };

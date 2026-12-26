@@ -32,6 +32,7 @@ import type {
   CheckoutPaymentOption,
   PaymentProviderName,
 } from "@/lib/payment/adapter";
+import { copyText } from "@/lib/copy-text";
 import { num } from "@/lib/format";
 import { Logo } from "./Logo";
 import { PaymentBrandLogo } from "./PaymentLogos";
@@ -262,8 +263,8 @@ export function SandboxCheckoutClient({
     setShareQr(ios && Boolean(navigator.canShare?.({ files: [probe] })));
   }, []);
 
-  const copyText = (key: string, value: string) => {
-    void navigator.clipboard?.writeText(value);
+  const copy = async (key: string, value: string) => {
+    if (!(await copyText(value))) return setErr("Belum tersalin. Tekan lama teksnya untuk menyalin.");
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2000);
   };
@@ -880,7 +881,7 @@ export function SandboxCheckoutClient({
                         </span>
                         <button
                           type="button"
-                          onClick={() => copyText("amount", String(bpPayment?.customerPays ?? order.amountIdr))}
+                          onClick={() => void copy("amount", String(bpPayment?.customerPays ?? order.amountIdr))}
                           aria-label="Salin nominal"
                           className="inline-flex size-7 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 transition-colors hover:bg-slate-100 hover:text-ink"
                         >
@@ -940,7 +941,7 @@ export function SandboxCheckoutClient({
                           </span>
                           <button
                             type="button"
-                            onClick={() => copyText("va", bpPayment.vaNumber!)}
+                            onClick={() => void copy("va", bpPayment.vaNumber!)}
                             className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-[11.5px] font-semibold text-ink hover:bg-slate-50"
                           >
                             {copiedKey === "va" ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
@@ -1096,7 +1097,7 @@ export function SandboxCheckoutClient({
                       {order.orderCode}
                       <button
                         type="button"
-                        onClick={() => copyText("receipt", order.orderCode)}
+                        onClick={() => void copy("receipt", order.orderCode)}
                         aria-label="Salin kode transaksi"
                         className="text-slate-400 hover:text-ink"
                       >

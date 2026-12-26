@@ -44,8 +44,8 @@ it("selects an untried open package and skips unavailable packages", () => {
 });
 
 it("keeps short diagnostics and SKB out of the 550-point series", () => {
-  const attempt = { packageSlug: "paket", answers: Array(110).fill({}) };
+  const attempt = { packageSlug: "paket", questionCount: 110 };
   expect(isStandardSkd(attempt)).toBe(true);
   expect(isStandardSkd({ ...attempt, examType: "SKB" })).toBe(false);
-  expect(isStandardSkd({ ...attempt, answers: Array(30).fill({}) })).toBe(false);
+  expect(isStandardSkd({ ...attempt, questionCount: 30 })).toBe(false);
 });

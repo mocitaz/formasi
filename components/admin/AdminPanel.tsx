@@ -37,6 +37,7 @@ import type { TryoutPackage } from "@/lib/tryout/taxonomy";
 import type { panelData } from "@/lib/admin/panel";
 import { EMPTY_FILTER, type QuestionFilter } from "@/lib/admin/question-filter";
 import type { questionPage } from "@/lib/admin/questions";
+import { RefreshBar } from "./Refresh";
 import { useAdminPage } from "./useAdminPage";
 import { CATEGORIES, STATUS_LABEL, ROLE_LABEL } from "./labels";
 import { Overview } from "./Overview";
@@ -46,7 +47,7 @@ import { AdminSidebar } from "./AdminSidebar";
 import { AdminTopbar } from "./AdminTopbar";
 import { FormLoading, PageLoading } from "./Loading";
 import { ADMIN_ONLY, TAB_SLUG, type TabId } from "./tabs";
-import { callApi, ConfirmDialog, Panel, type Notify } from "./ui";
+import { callApi, ConfirmDialog, type Notify } from "./ui";
 
 const Analytics = dynamic(() => import("./Analytics").then(m => m.Analytics), { loading: PageLoading });
 const AuditLog = dynamic(() => import("./AuditLog").then(m => m.AuditLog), { loading: PageLoading });
@@ -250,7 +251,8 @@ export function AdminPanel(props: Props) {
           openMenu={() => drawer.current?.showModal()} onSelect={(id) => navigate(id)} onWrite={() => openQuestion("baru")}
           onFindUser={isAdmin ? (q) => move(`/admin?tab=${TAB_SLUG.users}&q=${encodeURIComponent(q)}`, "users") : undefined} />
         <div className="admin-content mx-auto w-full max-w-[1344px] px-3 pt-1 pb-14 sm:px-6">
-          {moving ? <PageLoading /> : questionId && bank.message ? (bank.pending ? <FormLoading /> : <Panel>{bank.message}</Panel>) : questionId && (editing || questionId === "baru") ? (
+          <RefreshBar />
+          {moving ? <PageLoading /> : questionId && (bank.pending || bank.failed) ? (bank.pending ? <FormLoading /> : bank.failed) : questionId && (editing || questionId === "baru") ? (
             <QuestionEditor
               // Usulan yang baru terkirim menjadi titik awal editor, jadi formulirnya dibuka ulang
               key={`${questionId}:${isAdmin ? "" : (proposal?.id ?? "")}`}
@@ -286,10 +288,10 @@ export function AdminPanel(props: Props) {
                 {tab === "questions" && (bank.data && !questionId && !bank.data.result.siblings ? (
                   <QuestionList
                     isAdmin={isAdmin} result={bank.data.result} packages={bank.data.packages}
-                    message={bank.message} filter={filter} onFilter={setFilter} onOpen={openQuestion}
+                    refreshing={bank.refreshing} filter={filter} onFilter={setFilter} onOpen={openQuestion}
                     onImport={openImport} onDeleted={refreshBank} onRestored={refreshBank} notify={notify}
                   />
-                ) : bank.pending ? <PageLoading /> : bank.message ?? <button onClick={() => navigate("questions")}>Kembali ke daftar soal</button>)}
+                ) : bank.pending ? <PageLoading /> : bank.failed ?? <button onClick={() => navigate("questions")}>Kembali ke daftar soal</button>)}
                 {data.catalog && (
                   <Packages packages={data.catalog.packages} questions={data.catalog.items}
                     lockedIds={data.catalog.lockedQuestionIds ?? []} isAdmin={isAdmin}

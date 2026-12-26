@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, BookOpen, Check, ChevronRight, CreditCard } from "lucide-react";
 import { TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
-import type { AttemptRecord } from "@/lib/tryout/runtime";
+import type { AttemptSummary } from "@/lib/tryout/attempt-summary";
 import { fmtDateCompact } from "../format";
 
 const card = "min-w-0 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5";
@@ -54,7 +54,7 @@ export function HomeSchedule({ now, className = "" }: { now: number | null; clas
   );
 }
 
-export function HomeRail({ attempts, titles }: { attempts: AttemptRecord[]; titles: Record<string, string> }) {
+export function HomeRail({ attempts, titles }: { attempts: AttemptSummary[]; titles: Record<string, string> }) {
   return (
     <aside className="grid h-full min-w-0 grid-cols-1 items-start gap-5 md:grid-cols-2 min-[80rem]:flex min-[80rem]:flex-col min-[80rem]:items-stretch">
       <section className={`${card} min-[80rem]:flex-1`}>

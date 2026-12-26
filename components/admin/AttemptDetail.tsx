@@ -56,17 +56,17 @@ export function AttemptDetail({ detail, onClose, onAction }: {
         <div className="relative overflow-hidden rounded-2xl bg-maroon-800 p-4 text-white sm:p-5">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[40%] bg-maroon-600 [clip-path:polygon(28%_0,100%_0,100%_100%,0_100%)]" />
           <div className="relative flex items-center gap-3.5">
-            <UserAvatar name={attempt.userName} size="md" />
+            <UserAvatar name={attempt.userName} avatarUrl={detail.avatarUrl} size="md" />
             <div className="min-w-0 flex-1">
-              <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(attempt.userEmail)}`} className="inline-flex items-center gap-1 text-[15px] font-bold hover:underline">
-                {attempt.userName} <ArrowUpRight aria-hidden size={14} />
+              <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(attempt.userEmail)}`} title={attempt.userName} className="flex w-fit max-w-full items-center gap-1 text-[15px] font-bold hover:underline">
+                <span className="truncate">{attempt.userName}</span> <ArrowUpRight aria-hidden size={14} className="shrink-0" />
               </Link>
               <p className="truncate text-[12px] text-maroon-50">{attempt.packageTitle}</p>
-              <p className="text-[11.5px] text-maroon-100">{tanggalJam(attempt.submittedAt)}{attempt.instansiNama && ` · ${attempt.instansiNama}`}</p>
+              <p className="truncate text-[11.5px] text-maroon-100">{tanggalJam(attempt.submittedAt)}{attempt.instansiNama && ` · ${attempt.instansiNama}`}</p>
             </div>
-            <div className="text-right">
+            <div className="shrink-0 text-right">
               <p className="text-[34px] leading-none font-bold tracking-[-0.04em] tabular-nums">{num(attempt.scoreTotal)}</p>
-              {attempt.examType !== "SKB" && <p className="mt-1 text-[11.5px] font-semibold text-maroon-50">{attempt.passedPg ? "Lolos passing grade" : "Belum lolos"}</p>}
+              {attempt.examType !== "SKB" && <p className="mt-1 text-[11.5px] font-semibold text-maroon-50">{attempt.passedPg ? "Lolos PG" : "Belum lolos PG"}</p>}
             </div>
           </div>
         </div>

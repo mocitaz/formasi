@@ -21,7 +21,7 @@ export type { QuestionFilter } from "@/lib/admin/question-filter";
 
 export function QuestionList({
   result,
-  message,
+  refreshing,
   packages,
   filter,
   isAdmin,
@@ -32,7 +32,7 @@ export function QuestionList({
   onRestored,
   notify,
 }: {
-  message: React.ReactNode;
+  refreshing: boolean;
   result: ReturnType<typeof questionPage>;
   packages: TryoutPackage[];
   filter: QuestionFilter;
@@ -112,7 +112,7 @@ export function QuestionList({
       <PageHero
         eyebrow="Bank soal"
         title={`${num(counts.all)} soal, ${pubPct}% sudah tayang`}
-        detail={counts.duplicates ? `${num(counts.duplicates)} di antaranya kembar atau hanya berganti nama instansi. Bereskan sebelum menambah paket baru.` : "Tidak ada soal yang tersalin persis."}
+        detail={counts.duplicates ? `${num(counts.duplicates)} soal kembar perlu dibereskan.` : "Tidak ada soal yang tersalin persis."}
         art="korpri-duo-laptop"
         actions={
           <>
@@ -219,7 +219,7 @@ export function QuestionList({
           </div>
         )}
 
-        {message ?? (rows.length === 0 ? (
+        <div className="admin-rows" data-stale={refreshing}>{rows.length === 0 ? (
           <Empty title="Tidak ada soal yang cocok">Ubah kata kunci atau reset filter untuk melihat semua soal.</Empty>
         ) : (
           <ul className="divide-y divide-black/[0.05]">
@@ -287,7 +287,7 @@ export function QuestionList({
               </li>
             ))}
           </ul>
-        ))}
+        )}</div>
         <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="soal" onPage={(p) => onFilter({ ...filter, page: p })} />
       </Panel>
 

@@ -1,0 +1,3406 @@
+[
+  {
+    "id": "q-skb-did-001",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Belajar dengan mengamati dan meniru perilaku orang lain dijelaskan dalam teori belajar sosial dari...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "David Ausubel",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Jean Piaget",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Ivan Pavlov",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Albert Bandura",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Jerome Bruner",
+        "score": 0
+      }
+    ],
+    "explanation": "Bandura menekankan pemodelan: perhatian, ingatan, peniruan, dan motivasi.",
+    "quickTip": "Meniru model: Bandura.",
+    "reference": "Kisi-kisi SKB Pendidikan: teori belajar",
+    "skbTags": [
+      "Teori Belajar",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-002",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Guru menghubungkan materi baru dengan pengetahuan yang sudah dimiliki siswa melalui bagan pengantar. Menurut Ausubel, cara ini mendukung belajar...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "coba-coba",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hafalan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "klasik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "refleks",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "bermakna",
+        "score": 5
+      }
+    ],
+    "explanation": "Advance organizer membantu siswa mengaitkan konsep baru dengan struktur pengetahuannya.",
+    "quickTip": "Ausubel: belajar bermakna.",
+    "reference": "Kisi-kisi SKB Pendidikan: teori belajar",
+    "skbTags": [
+      "Teori Belajar",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-003",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Memecah informasi panjang menjadi kelompok kecil supaya mudah diingat disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "shaping",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "priming",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "chunking",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "fading",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "modeling",
+        "score": 0
+      }
+    ],
+    "explanation": "Memori kerja terbatas. Pengelompokan mengurangi beban dan memudahkan pengingatan.",
+    "quickTip": "Dipotong menjadi bongkahan: chunk.",
+    "reference": "Kisi-kisi SKB Pendidikan: teori belajar",
+    "skbTags": [
+      "Teori Belajar",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-004",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Slide guru memuat teks panjang yang dibacakan kata demi kata, animasi latar, dan musik. Siswa sulit mengikuti. Menurut teori beban kognitif, perbaikan pertama adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menambah animasi supaya perhatian siswa tidak menurun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus unsur yang tidak menunjang tujuan belajarnya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "membaca slide lebih cepat supaya materinya cepat selesai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memperkecil huruf supaya semua teks muat dalam satu slide",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengeraskan musik supaya suara guru tidak terasa monoton",
+        "score": 0
+      }
+    ],
+    "explanation": "Unsur yang tidak perlu menambah beban ekstrinsik. Teks yang sama persis dengan ucapan juga memaksa siswa memproses informasi berganda.",
+    "quickTip": "Kurangi beban yang tidak membantu.",
+    "reference": "Kisi-kisi SKB Pendidikan: teori belajar",
+    "skbTags": [
+      "Teori Belajar",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-005",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa mengulang bacaan berkali-kali malam sebelum ujian, tetapi lupa seminggu kemudian. Strategi yang paling didukung penelitian untuk ingatan jangka panjang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "latihan mengingat kembali yang dibagi dalam beberapa hari",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menandai seluruh isi buku dengan stabilo berwarna cerah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "membaca ulang bab yang sama lebih lama dalam satu malam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "mendengarkan musik kesukaan ketika sedang menghafal materinya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyalin seluruh catatan teman tanpa melihat isi pertanyaannya",
+        "score": 0
+      }
+    ],
+    "explanation": "Latihan mengingat (retrieval practice) dan jeda antarlatihan (spacing) memperkuat ingatan. Membaca ulang memberi rasa paham yang semu.",
+    "quickTip": "Uji diri, beri jeda.",
+    "reference": "Kisi-kisi SKB Pendidikan: strategi belajar",
+    "skbTags": [
+      "Teori Belajar",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-006",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Menurut Erikson, tugas perkembangan utama masa remaja adalah menemukan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "identitas diri",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "inisiatif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keintiman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "integritas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kepercayaan dasar",
+        "score": 0
+      }
+    ],
+    "explanation": "Tahap remaja adalah identitas melawan kebingungan peran.",
+    "quickTip": "Remaja: siapa aku?",
+    "reference": "Kisi-kisi SKB Pendidikan: psikologi perkembangan",
+    "skbTags": [
+      "Perkembangan Peserta Didik",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-007",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Anak mengira air di gelas tinggi lebih banyak daripada air yang sama di gelas pendek. Ia belum memahami konsep...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "objek tetap",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "atensi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "konservasi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "imitasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "asimilasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Konservasi adalah pemahaman bahwa jumlah tetap walaupun bentuknya berubah.",
+    "quickTip": "Bentuk berubah, jumlah tetap.",
+    "reference": "Kisi-kisi SKB Pendidikan: psikologi perkembangan",
+    "skbTags": [
+      "Perkembangan Peserta Didik",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-008",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Menurut Kohlberg, anak yang tidak mencontek hanya karena takut dihukum berada pada tingkat moral...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "prakonvensional",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "pascakonvensional",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "otonom",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "konvensional",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "universal",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada tingkat prakonvensional, benar dan salah dinilai dari hukuman atau hadiahnya.",
+    "quickTip": "Takut hukuman: tahap awal.",
+    "reference": "Kisi-kisi SKB Pendidikan: psikologi perkembangan",
+    "skbTags": [
+      "Perkembangan Peserta Didik",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-009",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa berkata, \"Aku memang tidak berbakat matematika.\" Umpan balik yang paling menumbuhkan pola pikir berkembang adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Caramu di langkah kedua sudah tepat, coba periksa langkah ketiga.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Mulai besok, kerjakan soal yang mudah saja supaya selalu benar.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Kamu sebenarnya sangat pintar, hanya saja kurang percaya diri.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Tidak apa-apa, setiap orang memang memiliki bakat yang berbeda.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Temanmu bisa mengerjakannya, jadi seharusnya kamu juga bisa.",
+        "score": 0
+      }
+    ],
+    "explanation": "Umpan balik menyoroti strategi dan langkah berikutnya, bukan bakat. Memuji kepintaran atau membandingkan justru memperkuat anggapan tetap.",
+    "quickTip": "Puji proses, tunjukkan langkah berikutnya.",
+    "reference": "Kisi-kisi SKB Pendidikan: motivasi belajar",
+    "skbTags": [
+      "Perkembangan Peserta Didik",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-010",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Dorongan belajar karena siswa merasa ingin tahu dan menikmatinya disebut motivasi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "eksternal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "negatif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "instrumental",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "intrinsik",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "ekstrinsik",
+        "score": 0
+      }
+    ],
+    "explanation": "Motivasi intrinsik berasal dari dalam diri. Hadiah dan nilai adalah motivasi ekstrinsik.",
+    "quickTip": "Dari dalam: intrinsik.",
+    "reference": "Kisi-kisi SKB Pendidikan: motivasi belajar",
+    "skbTags": [
+      "Motivasi dan Kelas",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-011",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Tiga kebutuhan dasar dalam teori determinasi diri adalah otonomi, kompetensi, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keterhubungan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "keindahan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kekuasaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ketenaran",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kekayaan",
+        "score": 0
+      }
+    ],
+    "explanation": "Siswa lebih termotivasi ketika memiliki pilihan, merasa mampu, dan merasa diterima.",
+    "quickTip": "Bebas memilih, mampu, terhubung.",
+    "reference": "Kisi-kisi SKB Pendidikan: motivasi belajar",
+    "skbTags": [
+      "Motivasi dan Kelas",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Kesepakatan kelas paling mungkin dipatuhi bila...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "diubah setiap kali ada siswa yang melanggarnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memuat sebanyak mungkin larangan dan hukuman",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "disusun bersama siswa dan alasannya dipahami",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "hanya diterapkan kepada siswa yang sering ribut",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ditulis guru sendiri sebelum bertemu siswanya",
+        "score": 0
+      }
+    ],
+    "explanation": "Keterlibatan menumbuhkan rasa memiliki dan disiplin dari dalam diri.",
+    "quickTip": "Ikut menyusun, ikut menjaga.",
+    "reference": "Kisi-kisi SKB Pendidikan: pengelolaan kelas",
+    "skbTags": [
+      "Motivasi dan Kelas",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-013",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Saat diskusi, empat siswa yang sama selalu menjawab, sedangkan 28 siswa diam. Perubahan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberi nilai nol kepada setiap siswa yang tidak mengangkat tangan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta keempat siswa itu berhenti menjawab sampai akhir semester",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengganti seluruh diskusi dengan ceramah supaya semua siswa sama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bertanya lebih cepat supaya siswa yang lain ikut merasa tertantang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memberi waktu berpikir, berbagi berpasangan, lalu memanggil acak",
+        "score": 5
+      }
+    ],
+    "explanation": "Waktu berpikir dan berbagi berpasangan memberi kesempatan aman bagi semua siswa untuk menyusun jawaban.",
+    "quickTip": "Berpikir, berpasangan, berbagi.",
+    "reference": "Kisi-kisi SKB Pendidikan: pengelolaan kelas",
+    "skbTags": [
+      "Motivasi dan Kelas",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-014",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Sekolah memberi hadiah uang untuk setiap buku yang dibaca. Jumlah buku naik, tetapi siswa memilih buku paling tipis dan berhenti membaca setelah hadiahnya habis. Pelajaran utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hadiah dapat menggeser alasan membaca dari minat menjadi imbalan",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "membaca tidak dapat ditumbuhkan pada siswa yang sudah bersekolah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "buku tipis harus dilarang supaya siswa membaca lebih banyak halaman",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hadiahnya harus dinaikkan setiap bulan supaya siswa tetap membaca",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "programnya berhasil karena jumlah buku yang dibaca sempat meningkat",
+        "score": 0
+      }
+    ],
+    "explanation": "Imbalan untuk kegiatan yang seharusnya menarik dapat melemahkan motivasi intrinsik. Pilihan buku dan diskusi lebih menumbuhkan minat.",
+    "quickTip": "Apa yang tersisa setelah hadiahnya hilang?",
+    "reference": "Kisi-kisi SKB Pendidikan: motivasi belajar",
+    "skbTags": [
+      "Motivasi dan Kelas",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-015",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Tujuan pembelajaran yang paling terukur adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Siswa dapat memahami segitiga dengan sebaik-baiknya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Siswa dapat menyukai semua materi tentang segitiga",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Siswa dapat menyadari manfaat bentuk segitiga",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Siswa dapat menghitung luas segitiga dengan benar",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Siswa dapat mengetahui pentingnya belajar segitiga",
+        "score": 0
+      }
+    ],
+    "explanation": "Kata kerja menghitung dapat diamati dan diukur. Memahami, mengetahui, dan menyadari sulit diukur langsung.",
+    "quickTip": "Cari kata kerja yang dapat diamati.",
+    "reference": "Kisi-kisi SKB Pendidikan: perencanaan pembelajaran",
+    "skbTags": [
+      "Perencanaan Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-016",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Urutan materi yang paling sesuai untuk siswa pemula adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dari akhir bab ke awal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dari rumit ke sederhana",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "dari umum ke tidak dikenal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "dari konkret ke abstrak",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "dari abstrak ke konkret",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengalaman nyata membantu siswa membangun konsep sebelum memakai simbol.",
+    "quickTip": "Benda dahulu, simbol kemudian.",
+    "reference": "Kisi-kisi SKB Pendidikan: perencanaan pembelajaran",
+    "skbTags": [
+      "Perencanaan Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-017",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Tujuan: siswa dapat berpidato dengan intonasi yang tepat. Penilaian yang paling sejajar dengan tujuan itu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "penilaian unjuk kerja saat siswa berpidato",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "penilaian kerapian catatan tentang pidatonya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "tes pilihan ganda tentang pengertian pidato",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "esai tentang sejarah pidato tokoh terkenal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "hafalan definisi intonasi dari buku pelajaran",
+        "score": 0
+      }
+    ],
+    "explanation": "Keterampilan harus dinilai lewat penampilannya, bukan lewat pengetahuan tentangnya.",
+    "quickTip": "Nilai apa yang tertulis dalam tujuan.",
+    "reference": "Kisi-kisi SKB Pendidikan: perencanaan pembelajaran",
+    "skbTags": [
+      "Perencanaan Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-018",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Rencana guru: ceramah 70 menit, latihan 5 menit, penutup 5 menit. Tujuannya siswa mampu memecahkan masalah. Setelah tiga pertemuan, siswa hafal rumus, tetapi gagal menyelesaikan soal. Perubahan utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memperbanyak waktu siswa berlatih dengan bimbingan bertahap",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "memperpanjang ceramah supaya rumusnya makin lengkap dijelaskan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memberi pekerjaan rumah lebih banyak tanpa membahas kesalahannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghapus latihan karena siswa terbukti tidak dapat mengerjakannya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "mengganti tujuannya menjadi menghafal supaya siswa cepat tuntas",
+        "score": 0
+      }
+    ],
+    "explanation": "Kemampuan memecahkan masalah tumbuh dari latihan dengan umpan balik. Pembagian waktu harus mengikuti tujuannya.",
+    "quickTip": "Waktu terbesar untuk kegiatan yang dituju.",
+    "reference": "Kisi-kisi SKB Pendidikan: perencanaan pembelajaran",
+    "skbTags": [
+      "Perencanaan Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-019",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Listrik padam ketika guru akan memutar video percobaan. Bahan percobaan sederhananya tersedia di kelas. Pilihan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memulangkan siswa karena rencana pembelajarannya gagal",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta siswa menunggu sampai listriknya kembali menyala",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mengganti pelajaran dengan mencatat seluruh isi buku paket",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menceritakan isi video sambil siswa menutup matanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengubahnya menjadi percobaan langsung dalam kelompok kecil",
+        "score": 5
+      }
+    ],
+    "explanation": "Tujuan pembelajaran tetap sama walaupun medianya berubah. Percobaan langsung bahkan memberi pengalaman yang lebih kuat.",
+    "quickTip": "Pertahankan tujuan, ganti caranya.",
+    "reference": "Kisi-kisi SKB Pendidikan: perencanaan pembelajaran",
+    "skbTags": [
+      "Perencanaan Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-020",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Metode kooperatif yang membentuk kelompok ahli, lalu setiap ahli mengajari kelompok asalnya, adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "resitasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "jigsaw",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "ceramah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "demonstrasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "drill",
+        "score": 0
+      }
+    ],
+    "explanation": "Setiap siswa memegang satu bagian materi seperti kepingan gambar sehingga saling bergantung.",
+    "quickTip": "Kepingan disatukan: jigsaw.",
+    "reference": "Kisi-kisi SKB Pendidikan: model pembelajaran",
+    "skbTags": [
+      "Model dan Metode",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Siswa menonton materi di rumah, lalu memakai waktu di kelas untuk berlatih dan berdiskusi. Model ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kelas rangkap",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kelas remedial",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kelas terbalik",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "kelas paralel",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kelas akselerasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Flipped classroom memindahkan penyampaian materi ke luar kelas supaya waktu tatap muka dipakai untuk pendalaman.",
+    "quickTip": "Urutannya dibalik.",
+    "reference": "Kisi-kisi SKB Pendidikan: model pembelajaran",
+    "skbTags": [
+      "Model dan Metode",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-022",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Perbedaan utama pembelajaran berbasis proyek dengan tugas membuat kerajinan biasa adalah proyek...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dikerjakan sesuai contoh guru sampai hasilnya sama persis",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "dimulai dari pertanyaan nyata dan menuntut penyelidikan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "selalu selesai dalam satu kali pertemuan di dalam kelas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "hanya dinilai dari keindahan produk akhirnya oleh guru",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "tidak memerlukan tujuan pembelajaran yang ditulis dahulu",
+        "score": 0
+      }
+    ],
+    "explanation": "Produk adalah hasil dari penyelidikan, keputusan, dan perbaikan yang dilakukan siswa.",
+    "quickTip": "Ada pertanyaan, penyelidikan, dan perbaikan.",
+    "reference": "Kisi-kisi SKB Pendidikan: model pembelajaran",
+    "skbTags": [
+      "Model dan Metode",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-023",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Dalam kerja kelompok, satu siswa mengerjakan semuanya dan yang lain hanya menulis nama. Rancangan yang paling mengatasinya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memberi nilai yang sama tanpa melihat sumbangan setiap siswa",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "membiarkan siswa memilih teman yang paling rajin di kelasnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memperbesar kelompok supaya pekerjaannya lebih cepat selesai",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "membagi peran yang saling bergantung dan menilai tiap siswa",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "menghapus seluruh kerja kelompok dari kegiatan belajar setahun",
+        "score": 0
+      }
+    ],
+    "explanation": "Saling ketergantungan positif dan tanggung jawab individu adalah dua unsur inti pembelajaran kooperatif.",
+    "quickTip": "Saling membutuhkan, dinilai sendiri-sendiri.",
+    "reference": "Kisi-kisi SKB Pendidikan: model pembelajaran",
+    "skbTags": [
+      "Model dan Metode",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-024",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa pemula diminta menemukan sendiri rumus tekanan tanpa petunjuk. Setelah 60 menit, hampir semua kelompok menyerah. Penyesuaian yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengurangi nilai semua kelompok karena mereka tidak berusaha",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memberi pertanyaan penuntun dan data yang disusun bertahap",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "membiarkan mereka mencoba lagi selama 60 menit berikutnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memberi rumusnya langsung dan melarang percobaan selanjutnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "memilih satu siswa terpandai untuk menemukan rumus bagi kelas",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemula memerlukan bimbingan. Penemuan terbimbing tetap membuat siswa berpikir tanpa kehilangan arah.",
+    "quickTip": "Beri tangga, bukan jawabannya.",
+    "reference": "Kisi-kisi SKB Pendidikan: model pembelajaran",
+    "skbTags": [
+      "Model dan Metode",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-025",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Asesmen yang dilakukan pada akhir unit untuk mengetahui pencapaian siswa disebut asesmen...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sumatif",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "formatif",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ipsatif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "diagnostik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "nonkognitif",
+        "score": 0
+      }
+    ],
+    "explanation": "Asesmen sumatif menilai hasil akhir. Asesmen formatif memperbaiki proses belajar.",
+    "quickTip": "Di akhir: sumatif.",
+    "reference": "Kisi-kisi SKB Pendidikan: asesmen",
+    "skbTags": [
+      "Asesmen Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-026",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Tes matematika berbahasa sangat rumit sehingga siswa gagal karena tidak memahami kalimatnya. Mutu tes yang terganggu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "objektivitas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kerahasiaan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "kepraktisan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "ekonomi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "validitas",
+        "score": 5
+      }
+    ],
+    "explanation": "Tes itu ikut mengukur kemampuan membaca, bukan hanya matematika.",
+    "quickTip": "Mengukur yang seharusnya? Validitas.",
+    "reference": "Kisi-kisi SKB Pendidikan: asesmen",
+    "skbTags": [
+      "Asesmen Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-027",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai akhir terdiri atas tugas 30%, ulangan 30%, dan proyek 40%. Nilai siswa 80, 70, dan 90. Nilai akhirnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "80",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "79",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "82",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "81",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "84",
+        "score": 0
+      }
+    ],
+    "explanation": "24 + 21 + 36 = 81.",
+    "quickTip": "Kalikan setiap nilai dengan bobotnya.",
+    "reference": "Kisi-kisi SKB Pendidikan: asesmen",
+    "skbTags": [
+      "Asesmen Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-028",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Rata-rata ulangan IPA 75 dengan simpangan baku 5. Rata-rata IPS 70 dengan simpangan baku 10. Dina memperoleh 85 di IPA dan 80 di IPS. Dibandingkan teman sekelasnya, posisi Dina...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lebih tinggi di IPS dengan nilai baku 2",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "lebih tinggi di IPA dengan nilai baku 2",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "lebih tinggi di IPS karena rata-ratanya rendah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "sama tinggi karena selisihnya sama-sama 10",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "lebih tinggi di IPA dengan nilai baku 1",
+        "score": 0
+      }
+    ],
+    "explanation": "IPA (85 − 75) : 5 = 2. IPS (80 − 70) : 10 = 1.",
+    "quickTip": "Bagi selisih dengan simpangan bakunya.",
+    "reference": "Kisi-kisi SKB Pendidikan: asesmen",
+    "skbTags": [
+      "Asesmen Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-029",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Pada soal nomor 7, siswa kelompok bawah lebih banyak menjawab benar daripada kelompok atas. Tindakan yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mempertahankannya karena soal itu membantu siswa yang lemah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menaikkan bobotnya supaya nilai kelompok bawah menjadi tinggi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memeriksa kunci dan kalimatnya karena daya pembedanya negatif",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Memberi kelompok atas tugas tambahan karena mereka kurang teliti",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menghapus nilai semua siswa pada seluruh soal di ulangan tersebut",
+        "score": 0
+      }
+    ],
+    "explanation": "Daya pembeda negatif sering disebabkan kunci yang salah, kalimat menjebak, atau dua jawaban benar.",
+    "quickTip": "Yang pandai salah: periksa soalnya.",
+    "reference": "Kisi-kisi SKB Pendidikan: analisis butir soal",
+    "skbTags": [
+      "Asesmen Pembelajaran",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-030",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Kegiatan bagi siswa yang belum mencapai tujuan pembelajaran disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pengayaan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "wisuda",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "promosi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "remedial",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "akselerasi",
+        "score": 0
+      }
+    ],
+    "explanation": "Remedial memperbaiki kesulitan belajar. Pengayaan memperdalam bagi siswa yang sudah mencapai tujuan.",
+    "quickTip": "Belum tuntas: remedial.",
+    "reference": "Kisi-kisi SKB Pendidikan: tindak lanjut asesmen",
+    "skbTags": [
+      "Umpan Balik dan Remedial",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-031",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Umpan balik tertulis yang paling membantu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tulisanmu masih kurang, belajarlah lebih giat lagi pada masa depan.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Nilaimu 72, sedikit lebih rendah daripada rata-rata teman sekelasmu.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Banyak kesalahan, coba kamu periksa kembali seluruh isi karanganmu.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Bagus sekali, pertahankan terus prestasimu yang membanggakan ini.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Alasanmu kuat, tambahkan data untuk mendukung paragraf kedua.",
+        "score": 5
+      }
+    ],
+    "explanation": "Umpan balik efektif menyebut yang sudah baik dan langkah perbaikan yang spesifik.",
+    "quickTip": "Spesifik dan dapat dilakukan.",
+    "reference": "Kisi-kisi SKB Pendidikan: umpan balik",
+    "skbTags": [
+      "Umpan Balik dan Remedial",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-032",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai awal siswa 60 dan nilai akhirnya 78 dari nilai maksimum 100. Peningkatan ternormalisasinya (N-gain) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "0,78",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "0,30",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "0,23",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "0,18",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "0,45",
+        "score": 5
+      }
+    ],
+    "explanation": "(78 − 60) : (100 − 60) = 18 : 40 = 0,45.",
+    "quickTip": "Kenaikan dibagi ruang untuk naik.",
+    "reference": "Kisi-kisi SKB Pendidikan: analisis hasil belajar",
+    "skbTags": [
+      "Umpan Balik dan Remedial",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-033",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa gagal pada operasi pecahan. Guru memberi remedial berupa ulangan yang sama persis tanpa penjelasan. Nilainya naik, tetapi soal serupa tetap salah. Penjelasannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pecahan hanya dapat dipelajari satu kali pada setiap tahun ajaran",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "siswa menghafal jawabannya, sedangkan salah konsepnya tidak diatasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "remedial selalu gagal sehingga sebaiknya tidak pernah dilakukan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "siswa sudah menguasai pecahan karena nilai ulangannya meningkat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "soal serupa tidak boleh dipakai untuk memeriksa pemahaman siswa",
+        "score": 0
+      }
+    ],
+    "explanation": "Remedial harus mulai dari penyebab kesalahan, lalu memakai cara lain dan memeriksa dengan soal yang berbeda.",
+    "quickTip": "Obati salah konsepnya.",
+    "reference": "Kisi-kisi SKB Pendidikan: tindak lanjut asesmen",
+    "skbTags": [
+      "Umpan Balik dan Remedial",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-034",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Jawaban siswa: 1/2 + 1/3 = 2/5. Tanggapan guru yang paling membantu memperbaiki konsepnya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberi sepuluh soal yang sama untuk dikerjakan di rumah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menulis jawaban 5/6 di papan dan meminta siswa menyalinnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memintanya menghafal hasil penjumlahan pecahan yang umum",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengatakan jawabannya salah, lalu memanggil siswa berikutnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meminta siswa membandingkan 2/5 dengan 1/2 memakai gambar",
+        "score": 5
+      }
+    ],
+    "explanation": "2/5 lebih kecil daripada 1/2, padahal hasil penjumlahannya harus lebih besar. Pertentangan itu membuat siswa mempertanyakan caranya sendiri.",
+    "quickTip": "Buat siswa melihat kejanggalannya sendiri.",
+    "reference": "Kisi-kisi SKB Pendidikan: umpan balik",
+    "skbTags": [
+      "Umpan Balik dan Remedial",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-035",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Komponen kurikulum yang menjawab pertanyaan \"apa yang diajarkan\" adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "sarana",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "tujuan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "isi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "evaluasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "metode",
+        "score": 0
+      }
+    ],
+    "explanation": "Tujuan menjawab untuk apa, isi menjawab apa, metode menjawab bagaimana, dan evaluasi menjawab seberapa tercapai.",
+    "quickTip": "Apa: isi.",
+    "reference": "Kisi-kisi SKB Pendidikan: kurikulum",
+    "skbTags": [
+      "Kurikulum",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-036",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Nilai dan kebiasaan yang dipelajari siswa dari budaya sekolah walaupun tidak tertulis dalam rencana pelajaran disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kurikulum operasional",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kurikulum tersembunyi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kurikulum nasional",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kurikulum darurat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kurikulum inti",
+        "score": 0
+      }
+    ],
+    "explanation": "Cara guru memperlakukan siswa, antrean, dan kebersihan sekolah ikut mengajarkan nilai.",
+    "quickTip": "Diajarkan tanpa ditulis: tersembunyi.",
+    "reference": "Kisi-kisi SKB Pendidikan: kurikulum",
+    "skbTags": [
+      "Kurikulum",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-037",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Menyesuaikan kurikulum satuan pendidikan terutama didasarkan pada...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "karakteristik siswa, sekolah, dan daerahnya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "keinginan penerbit buku pelajaran terbesar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "jumlah ruang kelas yang baru saja dicat ulang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "jadwal libur guru pada setiap akhir semester",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kurikulum sekolah lain yang disalin seluruhnya",
+        "score": 0
+      }
+    ],
+    "explanation": "Kerangka nasional tetap menjadi acuan, sedangkan rinciannya disesuaikan dengan konteks.",
+    "quickTip": "Acuan nasional, konteks lokal.",
+    "reference": "Kisi-kisi SKB Pendidikan: kurikulum",
+    "skbTags": [
+      "Kurikulum",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-038",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Sekolah pesisir memakai contoh soal tentang kereta bawah tanah yang belum pernah dilihat siswanya. Penyesuaian yang tetap menjaga tujuan belajar adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "mengganti pelajaran matematika dengan pelajaran menangkap ikan saja",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "menghapus materi kecepatan karena tidak ada kereta di daerah itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "memakai konteks perahu dan pelabuhan dengan konsep yang sama",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "meminta siswa menghafal contoh keretanya tanpa membahas konsepnya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menurunkan tuntutan materi supaya siswa pesisir mudah memahaminya",
+        "score": 0
+      }
+    ],
+    "explanation": "Konteks dapat diganti tanpa menurunkan konsep. Contoh yang dikenal memudahkan pemahaman, lalu siswa diperkenalkan pada konteks yang lebih luas.",
+    "quickTip": "Ganti contohnya, pertahankan konsepnya.",
+    "reference": "Kisi-kisi SKB Pendidikan: kurikulum",
+    "skbTags": [
+      "Kurikulum",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-039",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Siswa dengan gangguan khusus dalam membaca, padahal kecerdasan dan pengajarannya memadai, kemungkinan mengalami...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "afasia",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "hiperopia",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "amnesia",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "disleksia",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "diskalkulia",
+        "score": 0
+      }
+    ],
+    "explanation": "Disleksia adalah kesulitan belajar spesifik dalam membaca. Diskalkulia berkaitan dengan hitungan. Penetapannya dilakukan tenaga ahli.",
+    "quickTip": "Membaca: disleksia.",
+    "reference": "Kisi-kisi SKB Pendidikan: pendidikan inklusif",
+    "skbTags": [
+      "Pendidikan Inklusif dan Keberagaman",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-040",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Memberi waktu tambahan kepada siswa disleksia tanpa mengubah kompetensi yang diuji disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "modifikasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "promosi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "segregasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "eksklusi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "akomodasi",
+        "score": 5
+      }
+    ],
+    "explanation": "Akomodasi mengubah caranya. Modifikasi mengubah isi atau tuntutannya.",
+    "quickTip": "Cara berubah, tuntutan tetap: akomodasi.",
+    "reference": "Kisi-kisi SKB Pendidikan: pendidikan inklusif",
+    "skbTags": [
+      "Pendidikan Inklusif dan Keberagaman",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-041",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa tunarungu duduk di belakang. Guru sering menjelaskan sambil menulis menghadap papan. Penyesuaian yang paling langsung membantu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta teman sebangkunya mengerjakan semua tugas miliknya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mendudukkannya di depan dan menghadap siswa ketika berbicara",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Membebaskannya dari semua pelajaran yang memakai penjelasan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Berbicara lebih keras sambil tetap menghadap ke papan tulis",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memindahkannya ke ruang lain sampai pelajarannya berakhir",
+        "score": 0
+      }
+    ],
+    "explanation": "Banyak siswa tunarungu memanfaatkan gerak bibir, ekspresi, dan bantuan visual. Wajah guru harus terlihat jelas.",
+    "quickTip": "Pastikan wajah dan tulisan terlihat.",
+    "reference": "Kisi-kisi SKB Pendidikan: pendidikan inklusif",
+    "skbTags": [
+      "Pendidikan Inklusif dan Keberagaman",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-042",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa pindahan masih memakai bahasa daerah dan ditertawakan ketika berbicara. Tindakan guru yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghentikan ejekan dan memakai bahasanya sebagai jembatan belajar",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Melarangnya memakai bahasa daerah di seluruh lingkungan sekolah itu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Membiarkannya karena candaan teman akan membuatnya cepat belajar",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Memintanya diam sampai mampu berbahasa Indonesia dengan lancar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meminta siswa lain menirukan logatnya supaya suasananya menjadi akrab",
+        "score": 0
+      }
+    ],
+    "explanation": "Bahasa ibu adalah bekal belajar. Rasa aman dan pengakuan membantu penguasaan bahasa Indonesia.",
+    "quickTip": "Lindungi dahulu, jembatani kemudian.",
+    "reference": "Kisi-kisi SKB Pendidikan: keberagaman",
+    "skbTags": [
+      "Pendidikan Inklusif dan Keberagaman",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-043",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Kemampuan memahami, menggunakan, mengevaluasi, dan merenungkan berbagai teks disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "keterampilan menyalin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kecepatan membaca",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "keindahan tulisan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "literasi membaca",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "hafalan teks",
+        "score": 0
+      }
+    ],
+    "explanation": "Literasi tidak berhenti pada kemampuan melafalkan huruf.",
+    "quickTip": "Memahami dan memakai teks: literasi.",
+    "reference": "Kisi-kisi SKB Pendidikan: literasi",
+    "skbTags": [
+      "Literasi dan Numerasi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-044",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Pertanyaan yang menuntut siswa menyimpulkan maksud tersirat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Siapa nama tokoh yang disebut pada paragraf pertama?",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengapa tokoh itu akhirnya mengembalikan surat tersebut?",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Berapa kali kata surat muncul dalam cerita tersebut?",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Di kota mana tokoh itu tinggal menurut paragraf kedua?",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pada hari apa tokoh itu berangkat menuju ke stasiun?",
+        "score": 0
+      }
+    ],
+    "explanation": "Pertanyaan lain dijawab dengan mencari informasi yang tertulis. Alasan tokoh harus disimpulkan dari beberapa petunjuk.",
+    "quickTip": "Tidak tertulis langsung: menyimpulkan.",
+    "reference": "Kisi-kisi SKB Pendidikan: literasi",
+    "skbTags": [
+      "Literasi dan Numerasi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-045",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Contoh kegiatan numerasi, bukan sekadar berhitung, adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "memilih paket data termurah dari beberapa penawaran",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "menulis angka satu sampai seribu dengan tulisan rapi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "mengerjakan seratus soal perkalian dalam sepuluh menit",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "menghafal rumus volume dari semua bangun ruang",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menyalin tabel perkalian ke dalam buku tulis masing-masing",
+        "score": 0
+      }
+    ],
+    "explanation": "Numerasi memakai konsep matematika untuk mengambil keputusan dalam keadaan nyata.",
+    "quickTip": "Dipakai untuk memutuskan: numerasi.",
+    "reference": "Kisi-kisi SKB Pendidikan: numerasi",
+    "skbTags": [
+      "Literasi dan Numerasi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-046",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa kelas IV dapat membaca teks dengan lancar, tetapi 65% salah menjawab pertanyaan sebab akibat. Pembelajaran yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memberi teks yang jauh lebih panjang tanpa pertanyaan pemandu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta siswa membaca lebih cepat daripada kecepatan sebelumnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Mencontohkan cara mencari hubungan sebab, lalu berlatih bersama",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Mengulang latihan mengeja huruf dan suku kata dari pelajaran awal",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Meminta siswa menyalin teksnya sampai tidak ada huruf yang salah",
+        "score": 0
+      }
+    ],
+    "explanation": "Kelancaran sudah baik, sedangkan pemahamannya belum. Guru memperagakan cara berpikir dengan suara keras, lalu melepas bantuan bertahap.",
+    "quickTip": "Lancar belum tentu paham.",
+    "reference": "Kisi-kisi SKB Pendidikan: literasi",
+    "skbTags": [
+      "Literasi dan Numerasi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-047",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa membaca dua artikel yang memuat angka berbeda tentang sampah kota. Tugas yang paling melatih literasi kritis adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyalin kedua artikel itu dengan tulisan tangan yang rapi dan jelas",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menghitung rata-rata kedua angka dan menuliskannya sebagai fakta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Membandingkan sumber, waktu, dan cara penghitungan kedua angka",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Memilih angka yang lebih besar karena terdengar lebih meyakinkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memilih artikel yang memiliki gambar dan warna yang lebih menarik",
+        "score": 0
+      }
+    ],
+    "explanation": "Perbedaan angka sering berasal dari definisi atau waktu. Siswa belajar menilai keandalan sumber.",
+    "quickTip": "Siapa menghitung apa, kapan?",
+    "reference": "Kisi-kisi SKB Pendidikan: literasi",
+    "skbTags": [
+      "Literasi dan Numerasi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-048",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Guru yang mampu berkomunikasi efektif dengan orang tua, sesama guru, dan masyarakat menunjukkan kompetensi...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "pedagogik",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "sosial",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "supervisi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "profesional",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "manajerial",
+        "score": 0
+      }
+    ],
+    "explanation": "Kompetensi profesional menyangkut penguasaan materi. Kompetensi pedagogik menyangkut pengelolaan pembelajaran.",
+    "quickTip": "Berhubungan dengan orang lain: sosial.",
+    "reference": "UU 14/2005 tentang Guru dan Dosen",
+    "skbTags": [
+      "Profesi Guru dan Dosen",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-049",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Urutan jenjang jabatan akademik dosen dari yang terendah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "lektor kepala, lektor, asisten ahli, profesor",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "profesor, lektor kepala, lektor, asisten ahli",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "asisten ahli, lektor kepala, lektor, profesor",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "asisten ahli, lektor, lektor kepala, profesor",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "lektor, asisten ahli, lektor kepala, profesor",
+        "score": 0
+      }
+    ],
+    "explanation": "Kenaikan jenjang didasarkan pada pemenuhan kinerja tridarma dan persyaratan lainnya.",
+    "quickTip": "Asisten, lektor, kepala, profesor.",
+    "reference": "UU 14/2005 tentang Guru dan Dosen",
+    "skbTags": [
+      "Profesi Guru dan Dosen",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-050",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Orang tua menawarkan tas mahal kepada guru sehari sebelum pengisian rapor. Tanggapan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menerima setelah rapor dibagikan supaya tidak mencurigakan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menerima, tetapi tidak mengubah nilai anaknya sedikit pun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menolak, lalu menurunkan nilai anak itu sebagai peringatan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meminta tasnya diganti dengan uang untuk keperluan kelas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menolak dengan sopan dan menjelaskan dasar penilaiannya",
+        "score": 5
+      }
+    ],
+    "explanation": "Pemberian yang berkaitan dengan jabatan menimbulkan benturan kepentingan. Anak tidak boleh menanggung tindakan orang tuanya.",
+    "quickTip": "Tolak hadiahnya, jaga anaknya.",
+    "reference": "Kode Etik Guru dan UU 20/2001",
+    "skbTags": [
+      "Profesi Guru dan Dosen",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-051",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Guru senior selalu mengajar dengan cara yang sama. Supervisi menemukan hasil belajar kelasnya menurun tiga tahun. Tindak lanjut kepala sekolah yang paling mendukung adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Memindahkannya ke perpustakaan tanpa membicarakan hasil supervisinya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menempelkan nilai supervisinya di ruang guru sebagai bahan motivasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memintanya menyalin rencana pelajaran guru muda untuk satu semester",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mengamati bersama, membahas data, dan menyepakati satu perubahan",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Menunggu ia pensiun karena kebiasaannya sudah tidak mungkin berubah",
+        "score": 0
+      }
+    ],
+    "explanation": "Supervisi klinis bertumpu pada data dan dialog setara. Perubahan kecil yang disepakati lebih mungkin dijalankan.",
+    "quickTip": "Data, dialog, satu langkah.",
+    "reference": "Kisi-kisi SKB Pendidikan: supervisi akademik",
+    "skbTags": [
+      "Profesi Guru dan Dosen",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-052",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Lulusan program sarjana menurut Kerangka Kualifikasi Nasional Indonesia berada pada jenjang...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "6",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "7",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "8",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "5",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "4",
+        "score": 0
+      }
+    ],
+    "explanation": "Diploma tiga jenjang 5, sarjana jenjang 6, profesi jenjang 7, magister jenjang 8, dan doktor jenjang 9.",
+    "quickTip": "Sarjana: 6.",
+    "reference": "Perpres 8/2012 tentang KKNI",
+    "skbTags": [
+      "Pendidikan Tinggi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-053",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Lembaga yang melakukan akreditasi institusi perguruan tinggi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "BNSP",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "BRIN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "LPDP",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "LLDIKTI",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "BAN-PT",
+        "score": 5
+      }
+    ],
+    "explanation": "BAN-PT mengakreditasi perguruan tinggi. Akreditasi program studi juga dilakukan lembaga akreditasi mandiri.",
+    "quickTip": "PT untuk perguruan tinggi.",
+    "reference": "UU 12/2012 tentang Pendidikan Tinggi",
+    "skbTags": [
+      "Pendidikan Tinggi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-054",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Mahasiswa memperoleh A (4) untuk 3 SKS, B (3) untuk 2 SKS, dan C (2) untuk 1 SKS. IPK-nya mendekati...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "3,50",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "2,83",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "3,33",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "3,00",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "3,17",
+        "score": 0
+      }
+    ],
+    "explanation": "(12 + 6 + 2) : 6 = 20 : 6 = 3,33.",
+    "quickTip": "Kalikan bobot dengan SKS dahulu.",
+    "reference": "Kisi-kisi SKB Pendidikan: pendidikan tinggi",
+    "skbTags": [
+      "Pendidikan Tinggi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-055",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Dosen mencantumkan namanya sebagai penulis pertama artikel yang seluruhnya dikerjakan mahasiswa. Alasannya ia pembimbing. Penilaian yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melanggar etika karena urutan penulis harus sesuai kontribusinya",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Melanggar etika karena dosen dilarang menulis bersama mahasiswanya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Dibenarkan karena pembimbing selalu berhak menjadi penulis pertama",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Dibenarkan asalkan mahasiswa itu sudah lulus ketika artikelnya terbit",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Dibenarkan asalkan nama mahasiswa disebut dalam ucapan terima kasih",
+        "score": 0
+      }
+    ],
+    "explanation": "Kepengarangan mencerminkan sumbangan nyata. Penyalahgunaan kuasa atas karya mahasiswa adalah pelanggaran integritas akademik.",
+    "quickTip": "Urutan mengikuti kontribusi.",
+    "reference": "Kisi-kisi SKB Pendidikan: integritas akademik",
+    "skbTags": [
+      "Pendidikan Tinggi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-056",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Program pengabdian dosen membuat aplikasi pasar daring untuk desa. Setahun kemudian aplikasinya tidak dipakai karena warga menjual lewat grup percakapan. Kesalahan utamanya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "warganya tidak mau maju sehingga desa itu harus diganti dengan lain",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "pengabdian tidak boleh memakai teknologi dalam bentuk apa pun juga",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "aplikasinya terlalu murah sehingga warga tidak menghargai manfaatnya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "solusinya dipilih sebelum memahami kebiasaan dan kebutuhan warga",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "dosennya seharusnya membuat dua aplikasi supaya warga dapat memilih",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengabdian yang berhasil dimulai dari kebutuhan mitra. Pelatihan pemasaran lewat saluran yang sudah dipakai mungkin lebih berguna.",
+    "quickTip": "Mulai dari mitra, bukan dari produk.",
+    "reference": "Kisi-kisi SKB Pendidikan: pengabdian masyarakat",
+    "skbTags": [
+      "Pendidikan Tinggi",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-057",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Variabel yang diduga memengaruhi variabel lain disebut variabel...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "terikat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "konstan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "perancu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "bebas",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "kontrol",
+        "score": 0
+      }
+    ],
+    "explanation": "Variabel terikat adalah yang dipengaruhi.",
+    "quickTip": "Yang memengaruhi: bebas.",
+    "reference": "Kisi-kisi SKB Pendidikan: penelitian pendidikan",
+    "skbTags": [
+      "Penelitian Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-058",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Peneliti membandingkan dua kelas yang sudah terbentuk tanpa pengacakan siswa. Desain ini disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "etnografi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "studi kasus",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "eksperimen murni",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "studi pustaka",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "eksperimen semu",
+        "score": 5
+      }
+    ],
+    "explanation": "Tanpa pengacakan, perbedaan awal antarkelas harus diperiksa lewat pretes.",
+    "quickTip": "Tidak diacak: semu.",
+    "reference": "Kisi-kisi SKB Pendidikan: penelitian pendidikan",
+    "skbTags": [
+      "Penelitian Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Menguji kebenaran data wawancara siswa dengan pengamatan dan dokumen disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kodifikasi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "triangulasi",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "replikasi",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "randomisasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "transkripsi",
+        "score": 0
+      }
+    ],
+    "explanation": "Triangulasi membandingkan beberapa sumber, metode, atau peneliti untuk menguatkan keabsahan data.",
+    "quickTip": "Banyak arah, satu kebenaran.",
+    "reference": "Kisi-kisi SKB Pendidikan: penelitian pendidikan",
+    "skbTags": [
+      "Penelitian Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-060",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Kelas A memakai media baru dan gurunya paling berpengalaman. Kelas B memakai cara lama dengan guru baru. Nilai A lebih tinggi. Simpulan \"medianya efektif\" lemah karena...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "guru yang berpengalaman selalu menurunkan nilai para siswanya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "media baru hanya dapat dinilai oleh perusahaan yang membuatnya",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "pengaruh media bercampur dengan pengaruh pengalaman guru",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "nilai kedua kelas seharusnya tidak boleh dibandingkan sama sekali",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "jumlah siswa di kedua kelas tidak pernah boleh sama banyaknya",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengalaman guru adalah variabel perancu. Guru yang sama mengajar kedua kelas, atau pengacakan, dapat menguranginya.",
+    "quickTip": "Apa lagi yang berbeda?",
+    "reference": "Kisi-kisi SKB Pendidikan: penelitian pendidikan",
+    "skbTags": [
+      "Penelitian Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-061",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Perbedaan nilai dua metode signifikan secara statistik (p = 0,01) dengan 12.000 siswa, tetapi selisihnya hanya 0,4 dari 100. Tafsir yang tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "perbedaannya sangat besar sehingga semua sekolah harus segera berganti",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "metodenya terbukti menaikkan nilai setiap siswa sebanyak satu persen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "penelitiannya gagal karena nilai p seharusnya lebih besar dari 0,05",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "perbedaannya nyata secara statistik, tetapi kecil manfaat praktisnya",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "perbedaannya tidak nyata karena jumlah siswa yang diteliti terlalu banyak",
+        "score": 0
+      }
+    ],
+    "explanation": "Sampel sangat besar dapat membuat selisih kecil menjadi signifikan. Ukuran efek dan biaya harus dipertimbangkan.",
+    "quickTip": "Signifikan belum tentu penting.",
+    "reference": "Kisi-kisi SKB Pendidikan: penelitian pendidikan",
+    "skbTags": [
+      "Penelitian Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-062",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Platform untuk mengelola materi, tugas, dan nilai secara daring disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "GPS",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ERP",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "LMS",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "ATM",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "POS",
+        "score": 0
+      }
+    ],
+    "explanation": "Learning Management System (LMS) dipakai untuk mengelola pembelajaran daring.",
+    "quickTip": "L untuk learning.",
+    "reference": "Kisi-kisi SKB Pendidikan: teknologi pendidikan",
+    "skbTags": [
+      "Teknologi Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-063",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam model SAMR, mengganti buku cetak dengan PDF yang isinya sama termasuk tahap...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "substitution",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "evaluation",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "augmentation",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "modification",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "redefinition",
+        "score": 0
+      }
+    ],
+    "explanation": "Teknologi hanya menggantikan alat lama tanpa perubahan fungsi.",
+    "quickTip": "Sekadar mengganti: substitusi.",
+    "reference": "Kisi-kisi SKB Pendidikan: teknologi pendidikan",
+    "skbTags": [
+      "Teknologi Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-064",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Sebanyak 40% siswa tidak memiliki internet di rumah. Guru ingin memberi tugas video. Rancangan yang paling adil adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta siswa menumpang internet di warung setiap malam hari",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Memberi tugas video hanya kepada siswa yang memiliki internet",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menyediakan materi luring yang setara dan waktu akses di sekolah",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Memberi nilai rendah kepada siswa yang tidak dapat menonton video",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mewajibkan semua orang tua membeli paket data yang mahal",
+        "score": 0
+      }
+    ],
+    "explanation": "Akses tidak boleh menentukan nilai. Tujuan belajar yang sama dapat dicapai lewat media berbeda.",
+    "quickTip": "Tujuan sama, jalurnya boleh berbeda.",
+    "reference": "Kisi-kisi SKB Pendidikan: teknologi pendidikan",
+    "skbTags": [
+      "Teknologi Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-065",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Guru ingin mengunggah video kelas yang menampilkan wajah siswa SD di akun pribadinya. Hal yang paling harus dilakukan lebih dahulu adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "menyebut nama lengkap siswa supaya orang tuanya merasa bangga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "memastikan ada izin orang tua dan kepentingan pendidikannya",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "mengunggahnya pada jam ramai supaya jangkauannya lebih luas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "memilih musik populer supaya videonya lebih banyak ditonton",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "menghapus komentar yang mengingatkan tentang privasi siswanya",
+        "score": 0
+      }
+    ],
+    "explanation": "Gambar anak adalah data pribadi yang memerlukan pelindungan khusus. Persetujuan orang tua atau wali diperlukan, dan identitas sebaiknya dibatasi.",
+    "quickTip": "Data anak dilindungi khusus.",
+    "reference": "UU 27/2022 tentang Pelindungan Data Pribadi",
+    "skbTags": [
+      "Teknologi Pendidikan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-066",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Badan mandiri yang beranggotakan orang tua, komunitas sekolah, dan tokoh masyarakat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "dewan guru",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "osis",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "yayasan sekolah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "komite sekolah",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "dewan pendidikan",
+        "score": 0
+      }
+    ],
+    "explanation": "Komite sekolah memberi pertimbangan, dukungan, dan pengawasan di tingkat satuan pendidikan.",
+    "quickTip": "Orang tua dan masyarakat: komite.",
+    "reference": "UU 20/2003 tentang Sisdiknas",
+    "skbTags": [
+      "Manajemen Sekolah",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-067",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Prinsip penggunaan dana BOS yang mengharuskan belanjanya dapat diperiksa dan dipertanggungjawabkan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "eksklusif",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "akuntabel",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "ekspansif",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "kompetitif",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "fleksibel",
+        "score": 0
+      }
+    ],
+    "explanation": "Pengelolaan dana sekolah harus transparan dan akuntabel, misalnya lewat papan informasi dan bukti belanja.",
+    "quickTip": "Dapat dipertanggungjawabkan: akuntabel.",
+    "reference": "Kisi-kisi SKB Pendidikan: manajemen sekolah",
+    "skbTags": [
+      "Manajemen Sekolah",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-068",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Sekolah memiliki 340 siswa dan 17 guru. Rasio siswa terhadap gurunya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "22 : 1",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "20 : 1",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "17 : 1",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "18 : 1",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "25 : 1",
+        "score": 0
+      }
+    ],
+    "explanation": "340 : 17 = 20 siswa untuk setiap guru.",
+    "quickTip": "Bagi jumlah siswa dengan guru.",
+    "reference": "Kisi-kisi SKB Pendidikan: manajemen sekolah",
+    "skbTags": [
+      "Manajemen Sekolah",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-069",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Ketidakhadiran siswa paling tinggi terjadi pada hari pasar. Rapat menunjukkan siswa membantu orang tua berjualan. Kebijakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meliburkan seluruh sekolah setiap hari pasar sepanjang tahun ajarannya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mencatat mereka hadir supaya tingkat kehadiran sekolah tetap tinggi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Bersepakat dengan orang tua tentang jam belajar dan bantuan yang ada",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Meminta polisi menjemput siswa yang sedang membantu orang tuanya",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengeluarkan siswa yang tidak hadir lebih dari tiga kali pada hari itu",
+        "score": 0
+      }
+    ],
+    "explanation": "Penyebabnya ekonomi keluarga. Kesepakatan dan akses bantuan pendidikan menjaga hak belajar tanpa mengabaikan keadaan keluarga.",
+    "quickTip": "Atasi sebabnya bersama keluarga.",
+    "reference": "Kisi-kisi SKB Pendidikan: manajemen sekolah",
+    "skbTags": [
+      "Manajemen Sekolah",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-070",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Kepala sekolah ingin membeli 30 tablet. Data menunjukkan guru belum terlatih, sinyal lemah, dan 24 dari 30 komputer lama jarang dipakai. Saran terbaik adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyimpan tabletnya sampai sinyal di daerah itu menjadi lebih kuat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Membeli 60 tablet supaya setiap guru dan siswa mendapat bagian",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menjual semua komputer dan memakai uangnya untuk seragam guru",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membeli tablet segera supaya sekolah terlihat maju di media sosial",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Mengoptimalkan komputer dan pelatihan sebelum membeli alat baru",
+        "score": 5
+      }
+    ],
+    "explanation": "Alat yang ada baru terpakai 20%. Masalahnya kemampuan dan sarana pendukung, bukan jumlah alat.",
+    "quickTip": "Pakai yang ada sebelum menambah.",
+    "reference": "Kisi-kisi SKB Pendidikan: manajemen sekolah",
+    "skbTags": [
+      "Manajemen Sekolah",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-071",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "EASY",
+    "stem": "Asas bimbingan dan konseling yang mewajibkan konselor menjaga rahasia siswa adalah asas...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "kedinamisan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "kerahasiaan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "kegiatan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "keahlian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "kemandirian",
+        "score": 0
+      }
+    ],
+    "explanation": "Kerahasiaan menumbuhkan kepercayaan. Pengecualiannya terbatas, misalnya ketika keselamatan siswa terancam.",
+    "quickTip": "Menjaga rahasia: kerahasiaan.",
+    "reference": "Kisi-kisi SKB Pendidikan: bimbingan konseling",
+    "skbTags": [
+      "Pendidikan Karakter dan Bimbingan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-072",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Cara paling efektif menanamkan kejujuran di sekolah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "hafalan pengertian jujur dari buku pelajaran agama",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "lomba menulis kata jujur dengan huruf paling indah",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ceramah tentang kejujuran sekali dalam setahun ajaran",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "poster kejujuran yang dipasang di setiap dinding kelas",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "teladan dan kebiasaan yang dijalankan setiap hari",
+        "score": 5
+      }
+    ],
+    "explanation": "Karakter tumbuh dari contoh, pembiasaan, dan refleksi, bukan dari pengetahuan saja.",
+    "quickTip": "Dilihat dan dilakukan, bukan dihafal.",
+    "reference": "Kisi-kisi SKB Pendidikan: pendidikan karakter",
+    "skbTags": [
+      "Pendidikan Karakter dan Bimbingan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-073",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Siswa bercerita kepada guru BK bahwa ia dipukuli di rumah dan meminta guru tidak memberi tahu siapa pun. Tindakan yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menceritakannya di rapat guru supaya semua orang mengetahui masalahnya",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Menelepon orang tuanya untuk memeriksa apakah cerita itu memang benar",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menjelaskan batas kerahasiaan dan melapor kepada pihak pelindung anak",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Berjanji merahasiakannya dan hanya memberi nasihat agar ia bersabar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memintanya kembali setelah memiliki foto sebagai bukti kekerasan itu",
+        "score": 0
+      }
+    ],
+    "explanation": "Keselamatan anak mengalahkan kerahasiaan. Menghubungi orang yang diduga pelaku dapat memperburuk bahaya.",
+    "quickTip": "Ancaman keselamatan: kerahasiaan memiliki batas.",
+    "reference": "UU 35/2014 tentang Perlindungan Anak",
+    "skbTags": [
+      "Pendidikan Karakter dan Bimbingan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-did-074",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Orang tua memaksa anaknya memilih jurusan kedokteran. Hasil asesmen dan prestasi anak menonjol di bidang desain. Peran guru BK yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menyarankan anak mendaftar diam-diam tanpa memberi tahu keluarga",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta anak mengikuti orang tuanya tanpa membahas hasil asesmen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Memutuskan jurusan desain karena guru lebih memahami siswanya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meminta orang tuanya berhenti mencampuri semua urusan sekolah anak",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memfasilitasi dialog berdasarkan data minat dan kemampuan anak",
+        "score": 5
+      }
+    ],
+    "explanation": "Guru BK membantu keluarga mengambil keputusan dengan informasi yang lengkap, bukan memutuskan untuk mereka.",
+    "quickTip": "Fasilitasi, jangan memutuskan.",
+    "reference": "Kisi-kisi SKB Pendidikan: bimbingan karier",
+    "skbTags": [
+      "Pendidikan Karakter dan Bimbingan",
+      "Guru",
+      "Dosen",
+      "Pedagogik"
+    ],
+    "status": "PUBLISHED"
+  }
+]

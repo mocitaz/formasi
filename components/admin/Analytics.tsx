@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Monitor, Radio, RefreshCw, Smartphone, Tablet } from "lucide-react";
+import { Monitor, Radio, Smartphone, Tablet } from "lucide-react";
 import type { RecentVisitorEvent, VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num } from "@/lib/format";
 import { ConversionPanel } from "./ConversionPanel";
-import { BarList, heroPrimary, heroSecondary, PageHero } from "./PageHero";
+import { BarList, heroSecondary, PageHero } from "./PageHero";
+import { ReloadButton, useRefreshStatus } from "./Refresh";
 import { callApi, Empty, Panel, PanelHeader, SearchInput, Segmented, Select, type Notify } from "./ui";
 
 const RANGES = [
@@ -133,6 +134,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
   const [metric, setMetric] = useState<"both" | "unique" | "views">("both");
   const [pageViewMode, setPageViewMode] = useState<"groups" | "urls">("groups");
   const [loading, setLoading] = useState(false);
+  useRefreshStatus(loading);
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
   const [pathQuery, setPathQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
@@ -206,7 +208,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
     : data.topPages.map((p) => ({ key: p.path, label: <a href={p.path} target="_blank" rel="noopener noreferrer" className="hover:text-maroon-700">{p.path}</a>, size: p.views, value: share(p.views), note: `${num(p.uniqueVisitors)} orang` }));
 
   return (
-    <div aria-busy={loading} className="space-y-4 sm:space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <PageHero
         eyebrow="Pengunjung"
         title={data.activeNow5m ? `${num(data.activeNow5m)} orang sedang membuka situs` : "Situs sedang sepi"}
@@ -214,9 +216,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
         art="cpns-trio-cutout"
         actions={
           <>
-            <button type="button" className={heroPrimary} disabled={loading} onClick={() => void load(data.days, { forceRefresh: true })}>
-              <RefreshCw aria-hidden className={`size-4 ${loading ? "animate-spin" : ""}`} /> Muat ulang
-            </button>
+            <ReloadButton busy={loading} stamp={data} onClick={() => void load(data.days, { forceRefresh: true })} />
             <button type="button" className={heroSecondary} aria-pressed={liveRefresh} onClick={() => setLiveRefresh((v) => !v)}>
               <Radio aria-hidden className="size-4" /> {liveRefresh ? "Otomatis: nyala" : "Otomatis: mati"}
             </button>

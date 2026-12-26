@@ -19,14 +19,18 @@ type Source = { submittedAt: string; answers: Record<string, { selected?: string
 export function buildMistakes(sources: Source[], marks: MistakeMark[]): MistakeEntry[] {
   const byId = new Map(marks.map((m) => [m.questionId, m]));
   const found = new Map<string, MistakeEntry>();
-  // Terbaru dulu, supaya tiap soal memakai jawaban terakhirnya
+  const mastered = new Set<string>();
+  // Terbaru dulu: jawaban terakhir yang menentukan. Soal yang kini dijawab benar keluar, kecuali ditambahkan sendiri
   for (const source of [...sources].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))) {
     for (const question of source.questions) {
-      if (found.has(question.id)) continue;
+      if (found.has(question.id) || mastered.has(question.id)) continue;
       const answer = source.answers[question.id];
       const mark = byId.get(question.id);
       const added = mark?.hidden === false;
-      if (!added && (answer?.score ?? 0) >= 5) continue;
+      if (!added && (answer?.score ?? 0) >= 5) {
+        mastered.add(question.id);
+        continue;
+      }
       // Soal yang dibuang muncul lagi hanya bila salah dijawab di ujian setelahnya
       if (mark?.hidden && source.submittedAt <= mark.updatedAt) continue;
       found.set(question.id, { question, lastSelected: answer?.selected ?? null, savedAt: source.submittedAt });

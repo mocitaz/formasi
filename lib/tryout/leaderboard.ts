@@ -26,9 +26,10 @@ function empty(): Leaderboards {
 }
 
 // Proyeksi eksplisit juga untuk penyimpanan berkas agar jawaban dan email tidak ikut dikirim.
+// Nama peserta lain disensor, jadi fotonya juga tidak pernah dikirim.
 function append(board: Leaderboards, entry: Profile, rank: number, localRank: number | null, self: string, avatarUrl: string | null) {
   const { id, userName, instansiSlug, instansiNama, jalurKebutuhan, scoreTwk, scoreTiu, scoreTkp, scoreTotal, passedPg, durationSec } = entry;
-  const profile = { id, userName: id === self ? userName : maskName(userName), avatarUrl, instansiSlug, instansiNama, jalurKebutuhan, scoreTwk, scoreTiu, scoreTkp, scoreTotal, passedPg, durationSec };
+  const profile = { id, userName: id === self ? userName : maskName(userName), avatarUrl: id === self ? avatarUrl : null, instansiSlug, instansiNama, jalurKebutuhan, scoreTwk, scoreTiu, scoreTkp, scoreTotal, passedPg, durationSec };
   if (rank <= LIMIT || id === self) board.leaderboard.push({ ...profile, rank });
   if (localRank && (localRank <= LIMIT || id === self)) board.instansiLeaderboard.push({ ...profile, rank: localRank });
 }
@@ -74,7 +75,7 @@ export async function getPackageLeaderboard(target: Target, db?: DbOrTx): Promis
       a.id, a.user_name AS "userName", a.instansi_slug AS "instansiSlug", a.instansi_nama AS "instansiNama",
       a.jalur_kebutuhan AS "jalurKebutuhan", a.score_twk AS "scoreTwk", a.score_tiu AS "scoreTiu",
       a.score_tkp AS "scoreTkp", a.score_total AS "scoreTotal", a.passed_pg AS "passedPg", a.duration_sec AS "durationSec",
-      (SELECT u.avatar_url FROM users u WHERE lower(u.email) = lower(a.user_email) LIMIT 1) AS "avatarUrl"
+      CASE WHEN a.id = ${target.id} THEN (SELECT u.avatar_url FROM users u WHERE lower(u.email) = lower(a.user_email) LIMIT 1) END AS "avatarUrl"
     FROM summary
     CROSS JOIN LATERAL jsonb_to_recordset(summary.selected) AS s(id text, pos int, local_pos int)
     JOIN app_attempts a ON a.id = s.id ORDER BY s.pos

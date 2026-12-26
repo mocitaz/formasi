@@ -31,6 +31,7 @@ import { buildCertificateSvg } from "@/lib/tryout/certificate-svg";
 import { exportRaporTryoutPdf, exportSertifikatPdf } from "@/lib/tryout-pdf";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
+import { summarizeAttempt } from "@/lib/tryout/attempt-summary";
 import type { SafeZonePrediction } from "@/lib/tryout/predictor";
 import { fmtRasio, num } from "@/lib/format";
 
@@ -200,8 +201,9 @@ export function AttemptReportClient({
     img.src = url;
   };
 
-  const standard = isStandardSkd(attempt);
-  const gauges = standard ? skdChecks(attempt, attempt.jalurKebutuhan) : [];
+  const summary = summarizeAttempt(attempt);
+  const standard = isStandardSkd(summary);
+  const gauges = standard ? skdChecks(summary, attempt.jalurKebutuhan) : [];
 
   return (
     <>
@@ -438,7 +440,7 @@ export function AttemptReportClient({
                             <div className="flex items-center justify-between gap-1">
                               <span className="font-bold text-ink">{opt.key}</span>
                               <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-bold tabular-nums ring-1 ring-line">
-                                {isBest ? "Kunci" : isUserPick ? "Pilihanmu" : `Poin ${opt.score}`}
+                                {isBest && isUserPick ? "Pilihanmu · Kunci" : isBest ? "Kunci" : isUserPick ? "Pilihanmu" : `Poin ${opt.score}`}
                               </span>
                             </div>
                             <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact />

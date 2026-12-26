@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { BadgeCheck, CreditCard, Eye, FileText, LogIn, Play, ReceiptText, RefreshCw, UserPlus, type LucideIcon } from "lucide-react";
+import { BadgeCheck, CreditCard, Eye, FileText, LogIn, Play, ReceiptText, User, UserPlus, type LucideIcon } from "lucide-react";
 import { num, tanggal } from "@/lib/format";
 import { ACTIVITY, type ActivityEntry, type ActivityKind } from "@/lib/activity-types";
+import { UserAvatar } from "../UserAvatar";
 import { useAdminPage } from "./useAdminPage";
-import { heroPrimary, PageHero } from "./PageHero";
+import { PageHero } from "./PageHero";
+import { ReloadButton } from "./Refresh";
 import { Empty, Input, Pagination, Panel, PanelHeader, SearchInput, Select } from "./ui";
 
 const ICONS: Record<ActivityKind, LucideIcon> = {
@@ -14,7 +16,7 @@ const ICONS: Record<ActivityKind, LucideIcon> = {
 };
 const SIZE = 50;
 const jam = (iso: string) => new Date(Date.parse(iso) + 7 * 3_600_000).toISOString().slice(11, 16).replace(":", ".");
-type Data = { entries: ActivityEntry[]; total: number; today: { users: number; guests: number; started: number; finished: number; hourly: number[]; top: { path: string; n: number; label: string }[] } };
+type Data = { entries: ActivityEntry[]; total: number; avatars: Record<string, string>; today: { users: number; guests: number; started: number; finished: number; hourly: number[]; top: { path: string; n: number; label: string }[] } };
 
 export function Activity({ onUser }: { onUser: (id: string) => void }) {
   const [filter, setFilter] = useState({ kind: "", who: "", q: "", from: "", to: "" });
@@ -23,7 +25,7 @@ export function Activity({ onUser }: { onUser: (id: string) => void }) {
     setFilter((f) => ({ ...f, ...patch }));
     setPage(1);
   };
-  const { data, message, reload } = useAdminPage<Data>(`/api/admin/activity?${new URLSearchParams({ ...filter, page: String(page) })}`);
+  const { data, message, refreshing, reload } = useAdminPage<Data>(`/api/admin/activity?${new URLSearchParams({ ...filter, page: String(page) })}`);
   if (!data) return message;
   const pages = Math.max(1, Math.ceil(data.total / SIZE));
 
@@ -43,14 +45,14 @@ export function Activity({ onUser }: { onUser: (id: string) => void }) {
       <PageHero
         eyebrow="Aktivitas"
         title={people ? `${num(people)} orang aktif hari ini` : "Belum ada yang aktif hari ini"}
-        detail="Apa yang dilakukan peserta dan tamu, disimpan 30 hari tanpa alamat IP."
+        detail="Jejak peserta dan tamu 30 hari terakhir, tanpa alamat IP."
         art="peserta-cpns"
-        actions={<button type="button" className={heroPrimary} onClick={reload}><RefreshCw aria-hidden className="size-4" /> Muat ulang</button>}
+        actions={<ReloadButton busy={refreshing} stamp={data} onClick={reload} />}
         stats={[
           { label: "Peserta hari ini", value: num(today.users), note: "sudah login", active: filter.who === "user", onClick: () => set({ who: filter.who === "user" ? "" : "user" }) },
           { label: "Tamu hari ini", value: num(today.guests), note: "belum login", active: filter.who === "guest", onClick: () => set({ who: filter.who === "guest" ? "" : "guest" }) },
           { label: "Tryout dimulai", value: num(today.started), note: "hari ini", active: filter.kind === "exam_start", onClick: () => set({ kind: filter.kind === "exam_start" ? "" : "exam_start" }) },
-          { label: "Tryout selesai", value: num(today.finished), note: today.started ? `${Math.round((today.finished * 100) / today.started)}% dari yang dimulai` : "hari ini", active: filter.kind === "exam_submit", onClick: () => set({ kind: filter.kind === "exam_submit" ? "" : "exam_submit" }) },
+          { label: "Tryout selesai", value: num(today.finished), note: today.started ? `${Math.round((today.finished * 100) / today.started)}% dari dimulai` : "hari ini", active: filter.kind === "exam_submit", onClick: () => set({ kind: filter.kind === "exam_submit" ? "" : "exam_submit" }) },
         ]}
       />
 
@@ -102,7 +104,7 @@ export function Activity({ onUser }: { onUser: (id: string) => void }) {
           </div>
         </div>
 
-        {message ?? (data.entries.length === 0 ? (
+        <div className="admin-rows" data-stale={refreshing}>{data.entries.length === 0 ? (
           <Empty title="Belum ada aktivitas">Tercatat sejak fitur ini dipasang, dan disimpan 30 hari.</Empty>
         ) : [...days].map(([day, entries]) => (
           <section key={day}>
@@ -113,7 +115,11 @@ export function Activity({ onUser }: { onUser: (id: string) => void }) {
                 const who = e.name || e.email;
                 return (
                   <li key={e.id} className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3.5 px-4 py-3 sm:px-5 lg:grid-cols-[2.25rem_minmax(0,1fr)_9rem_minmax(0,1.4fr)_3.5rem]">
-                    <span className={`grid size-9 place-items-center rounded-xl ${e.kind === "page" ? "bg-slate-50 text-slate-400" : "bg-maroon-50 text-maroon-600"}`}><Icon aria-hidden className="size-4" /></span>
+                    <span className="relative size-9">
+                      {who ? <UserAvatar name={who} avatarUrl={e.email && data.avatars[e.email]} size="md" />
+                        : <span className="grid size-9 place-items-center rounded-full bg-slate-100 text-slate-400"><User aria-hidden className="size-4" /></span>}
+                      <span className={`absolute -right-1 -bottom-1 grid size-[18px] place-items-center rounded-full ring-2 ring-white ${e.kind === "page" ? "bg-slate-200 text-slate-600" : "bg-maroon-600 text-white"}`}><Icon aria-hidden className="size-2.5" /></span>
+                    </span>
                     <span className="min-w-0">
                       {who ? (
                         <button type="button" disabled={!e.userId} onClick={() => onUser(e.userId!)} className="block max-w-full truncate text-left text-[13px] font-semibold text-slate-900 enabled:hover:underline">{who}</button>
@@ -130,7 +136,7 @@ export function Activity({ onUser }: { onUser: (id: string) => void }) {
               })}
             </ul>
           </section>
-        )))}
+        ))}</div>
         <Pagination page={page} pages={pages} total={data.total} size={SIZE} unit="aktivitas" onPage={setPage} />
       </Panel>
     </div>

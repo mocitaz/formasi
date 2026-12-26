@@ -90,6 +90,7 @@ export function useExamSubmit({
 
       // Simpan otomatis soal yang salah / TKP < 5 ke Buku Salah (terisolasi per akun)
       const autoMistakes: MistakeItem[] = [];
+      const mastered: string[] = [];
       for (const q of data.questions as BankQuestion[]) {
         const a = data.attempt.answers[q.id];
         const score = a?.score ?? 0;
@@ -99,9 +100,9 @@ export function useExamSubmit({
             lastSelected: a?.selected ?? null,
             savedAt: new Date().toISOString(),
           });
-        }
+        } else mastered.push(q.id);
       }
-      if (autoMistakes.length) saveMistakesToLocal(autoMistakes, storageScope);
+      saveMistakesToLocal(autoMistakes, storageScope, mastered);
     } catch {
       const delay = Math.min(60, 5 * 2 ** Math.min(retryCount.current++, 4));
       nextAutoSubmitRef.current = Date.now() + delay * 1000;

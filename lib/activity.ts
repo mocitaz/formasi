@@ -5,8 +5,9 @@
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { and, count, desc, eq, gte, ilike, inArray, isNull, lt, lte, ne, or, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, gte, ilike, isNotNull, isNull, lt, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
+import { avatarsFor } from "@/lib/admin/avatars";
 import { searchPattern } from "@/lib/admin/page";
 import { VISITOR_COOKIE } from "@/lib/analytics/browser";
 import { ACTIVITY, type ActivityEntry, type ActivityKind } from "./activity-types";
@@ -14,6 +15,7 @@ import { ACTIVITY, type ActivityEntry, type ActivityKind } from "./activity-type
 export const ACTIVITY_DAYS = 30;
 export const ACTIVITY_PAGE_SIZE = 50;
 const LOCAL_MAX = 5000;
+const TOP = 6;
 const localFile = () => process.env.ACTIVITY_FILE || path.join(process.cwd(), ".data", "activity.json");
 let queue: Promise<unknown> = Promise.resolve();
 let prunedAt = 0;
@@ -108,14 +110,28 @@ export async function queryActivity(f: ActivityFilter, page = 1) {
       f.who === "guest" ? isNull(t.email) : f.who === "user" ? ne(t.email, "") : undefined,
       f.q ? or(ilike(t.name, like), ilike(t.email, like), ilike(t.guest, like), ilike(t.detail, like), ilike(t.path, like)) : undefined,
     );
-    const [rows, [{ total }], day] = await Promise.all([
+    const todayOnly = gte(t.at, today);
+    const hour = sql<number>`extract(hour from ${t.at} at time zone 'Asia/Jakarta')::int`;
+    const n = sql<number>`count(*)::int`;
+    const [rows, [{ total }], hours, top, [people]] = await Promise.all([
       getDb().select().from(t).where(where).orderBy(desc(t.at), desc(t.id)).limit(ACTIVITY_PAGE_SIZE).offset(offset),
       getDb().select({ total: count() }).from(t).where(where),
-      getDb().select({ kind: t.kind, email: t.email, guest: t.guest, at: t.at, path: t.path }).from(t)
-        .where(and(gte(t.at, today), inArray(t.kind, Object.keys(ACTIVITY)))),
+      // Diringkas di database, karena setiap kunjungan halaman tercatat dan jumlahnya bisa besar
+      getDb().select({ hour, n }).from(t).where(todayOnly).groupBy(sql`1`),
+      getDb().select({ path: t.path, n }).from(t).where(and(todayOnly, isNotNull(t.path))).groupBy(t.path).orderBy(desc(n), t.path).limit(TOP),
+      getDb().select({
+        users: sql<number>`count(distinct ${t.email})::int`,
+        guests: sql<number>`(count(distinct ${t.guest}) filter (where ${t.email} is null))::int`,
+        started: sql<number>`(count(*) filter (where ${t.kind} = 'exam_start'))::int`,
+        finished: sql<number>`(count(*) filter (where ${t.kind} = 'exam_submit'))::int`,
+      }).from(t).where(todayOnly),
     ]);
     const entries = rows.map((r) => ({ ...r, kind: r.kind as ActivityKind, at: r.at.toISOString() }));
-    return { entries, total, today: summarize(day.map((r) => ({ ...r, at: r.at.toISOString() }))) };
+    const hourly = Array.from({ length: 24 }, (_, h) => hours.find((r) => r.hour === h)?.n ?? 0);
+    return {
+      entries, total, avatars: await avatarsFor(entries.map((e) => e.email)),
+      today: { hourly, top: top.map((r) => ({ path: r.path!, n: r.n, label: r.path! })), ...people },
+    };
   }
 
   const all = await readLocal();
@@ -127,8 +143,10 @@ export async function queryActivity(f: ActivityFilter, page = 1) {
       (!f.who || (f.who === "guest") === !e.email) &&
       (!s || [e.name, e.email, e.guest, e.detail, e.path].some((v) => v?.toLowerCase().includes(s)));
   });
+  const entries = list.slice(offset, offset + ACTIVITY_PAGE_SIZE);
   return {
-    entries: list.slice(offset, offset + ACTIVITY_PAGE_SIZE), total: list.length,
+    entries, total: list.length,
+    avatars: await avatarsFor(entries.map((e) => e.email)),
     today: summarize(all.filter((e) => Date.parse(e.at) >= today.getTime())),
   };
 }
@@ -142,7 +160,7 @@ function summarize(rows: { kind: string; email: string | null; guest: string | n
   }
   return {
     hourly,
-    top: [...opened].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([path, n]) => ({ path, n, label: path })),
+    top: [...opened].sort((a, b) => b[1] - a[1]).slice(0, TOP).map(([path, n]) => ({ path, n, label: path })),
     users: new Set(rows.filter((r) => r.email).map((r) => r.email)).size,
     guests: new Set(rows.filter((r) => !r.email && r.guest).map((r) => r.guest)).size,
     started: rows.filter((r) => r.kind === "exam_start").length,
