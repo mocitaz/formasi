@@ -27,7 +27,7 @@ function getSender() {
   };
 }
 
-function escapeHtml(s: string): string {
+export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -50,11 +50,13 @@ function formatDurationId(sec: number): string {
   return `${m}m ${String(s).padStart(2, "0")}d`;
 }
 
-function wrapEmailLayout(opts: {
+export function wrapEmailLayout(opts: {
   title: string;
   preheader: string;
   categoryLabel: string;
   bodyHtml: string;
+  /** Pengganti catatan kaki email otomatis. */
+  footerHtml?: string;
   assets?: EmailAssetOverrides;
 }): string {
   const baseUrl = SITE_URL.replace(/\/$/, "");
@@ -147,7 +149,7 @@ function wrapEmailLayout(opts: {
                 &nbsp;·&nbsp; Platform Independen Persiapan Seleksi CPNS 2026
               </p>
               <p style="margin:0;">
-                Email ini dikirim secara otomatis. Jika kamu tidak merasa melakukan permintaan ini, silakan abaikan.
+                ${opts.footerHtml ?? "Email ini dikirim secara otomatis. Jika kamu tidak merasa melakukan permintaan ini, silakan abaikan."}
               </p>
             </td>
           </tr>
@@ -733,13 +735,24 @@ export function renderEmailPreviewById(
   }
 }
 
+export type SendResult = {
+  ok: boolean;
+  error?: string;
+  /** Kode HTTP dari Brevo saat permintaan ditolak. */
+  status?: number;
+  /** Koneksi putus setelah permintaan dikirim: email mungkin sudah diterima Brevo. */
+  uncertain?: boolean;
+};
+
+const BREVO_TIMEOUT_MS = 15_000;
+
 export async function sendBrevoEmail(input: {
   toEmail: string;
   toName?: string;
   subject: string;
   htmlContent: string;
   textContent: string;
-}): Promise<{ ok: boolean; error?: string }> {
+}): Promise<SendResult> {
   const result = await deliver(input);
   await logEmail(input.toEmail, input.subject, result.ok, result.error);
   return result;
@@ -751,7 +764,7 @@ async function deliver(input: {
   subject: string;
   htmlContent: string;
   textContent: string;
-}): Promise<{ ok: boolean; error?: string }> {
+}): Promise<SendResult> {
   const apiKey = process.env.BREVO_API_KEY?.trim();
   if (!apiKey) {
     return { ok: false, error: "BREVO_API_KEY belum dikonfigurasi." };
@@ -760,6 +773,7 @@ async function deliver(input: {
   try {
     const res = await fetch(BREVO_ENDPOINT, {
       method: "POST",
+      signal: AbortSignal.timeout(BREVO_TIMEOUT_MS),
       headers: {
         "api-key": apiKey,
         "content-type": "application/json",
@@ -777,12 +791,12 @@ async function deliver(input: {
     if (!res.ok) {
       const errBody = await res.text().catch(() => "");
       console.error("[Brevo] Failed to send email:", res.status, errBody);
-      return { ok: false, error: `Gagal mengirim email (${res.status}).` };
+      return { ok: false, error: `Gagal mengirim email (${res.status}).`, status: res.status };
     }
     return { ok: true };
   } catch (err) {
     console.error("[Brevo] Network error:", err);
-    return { ok: false, error: "Gagal terhubung ke server email." };
+    return { ok: false, error: "Gagal terhubung ke server email.", uncertain: true };
   }
 }
 
@@ -940,4 +954,19 @@ export async function sendTryoutResultEmail(input: {
     htmlContent: html,
     textContent: text,
   }).catch(() => {});
+}
+
+/** Sisa jatah kirim menurut Brevo. Null bila tidak bisa dibaca. */
+export async function brevoCredits(): Promise<number | null> {
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  if (!apiKey) return null;
+  try {
+    const res = await fetch("https://api.brevo.com/v3/account", { headers: { "api-key": apiKey, accept: "application/json" }, signal: AbortSignal.timeout(5_000) });
+    if (!res.ok) return null;
+    const { plan } = (await res.json()) as { plan?: { type: string; credits: number }[] };
+    const credits = plan?.find((p) => p.type !== "sms")?.credits;
+    return typeof credits === "number" ? Math.max(0, Math.floor(credits)) : null;
+  } catch {
+    return null;
+  }
 }

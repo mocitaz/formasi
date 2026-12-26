@@ -1,28 +1,89 @@
 /**
- * Email "Lolos administrasi?" untuk peserta. Tidak pernah terkirim sendiri: Admin menekannya, per gelombang.
- * Satu peserta hanya menerima sekali, dan bisa berhenti berlangganan.
+ * Email massal untuk peserta. Tidak pernah terkirim sendiri: Admin memilih email dan tujuannya, lalu menekan kirim.
+ * Satu peserta hanya menerima tiap email sekali, dan bisa berhenti berlangganan.
  */
 import crypto from "node:crypto";
 import { and, eq } from "drizzle-orm";
-import { ensureRuntimeSchema, ensureUserStatusColumn, getDb, isDbConfigured, schema } from "@/lib/db";
+import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
+import { PENDAFTARAN_WINDOW } from "@/lib/jadwal";
 import { HASIL_WINDOW } from "@/lib/momen";
 import { SITE_URL } from "@/lib/site";
+import { segmentPeople, type Segment } from "@/lib/tryout/broadcasts";
 import { readRuntimeStore, writeRuntimeStore } from "@/lib/tryout/runtime";
-import { sendBrevoEmail } from "./brevo";
+import { brevoCredits, escapeHtml, sendBrevoEmail, wrapEmailLayout, type EmailAssetOverrides } from "./brevo";
 
-export const CAMPAIGN_SUBJECT = "Lolos administrasi? Mulai latihan SKD";
-export const CAMPAIGN_BATCH = 100;
+export const CAMPAIGN_BATCH = 300;
+/** Disisakan supaya kode OTP dan bukti pembayaran tetap terkirim. */
+export const OTP_RESERVE = 50;
+/** Cloudflare memutus permintaan di 100 detik; satu email bisa menunggu sampai 15 detik. */
+const BATCH_MS = 75_000;
+const DAY = 86_400_000;
+const BASE = SITE_URL.replace(/\/$/, "");
 
 export type OptOut = { email: string; token: string; optedOut: boolean };
+type Copy = { subject: string; preheader: string; category: string; opening: string[]; action: string; href: string; closing: string[] };
+type Campaign = { label: string; start: number; end: number; copy: (now: number) => Copy };
 
-export function campaignMessage(name: string, unsubscribeUrl: string) {
+export const CAMPAIGN_IDS = ["h1-pendaftaran-2026", "lolos-administrasi-2027"] as const;
+export type CampaignId = (typeof CAMPAIGN_IDS)[number];
+
+const CLOSE = PENDAFTARAN_WINDOW.end.getTime();
+const CLOSE_DATE = PENDAFTARAN_WINDOW.end.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Jakarta" });
+
+export const CAMPAIGNS: Record<CampaignId, Campaign> = {
+  "h1-pendaftaran-2026": {
+    label: "H-1 penutupan pendaftaran",
+    // Dari awal H-1 sampai pendaftaran ditutup
+    start: CLOSE + 1000 - 2 * DAY,
+    end: CLOSE,
+    copy: (now) => {
+      const today = now > CLOSE - DAY;
+      return {
+        subject: today ? "Hari ini terakhir daftar CPNS, formasimu sudah pas?" : "Besok terakhir daftar CPNS, formasimu sudah pas?",
+        preheader: "Sebelum submit, cek dulu seberapa ramai instansi tujuanmu.",
+        category: "Info Pendaftaran",
+        opening: [
+          `Pendaftaran CPNS ditutup ${today ? "hari ini" : "besok"}, ${CLOSE_DATE}. Sudah yakin dengan formasi pilihanmu?`,
+          "Kalau belum submit, coba cek sekali lagi. Lihat instansi tujuanmu sudah seramai apa dan berapa pelamar yang bersaing untuk satu kursi. Siapa tahu ada pilihan lain yang lebih longgar dan tetap cocok dengan jurusanmu.",
+        ],
+        action: "Cek rasio instansi",
+        href: "/instansi",
+        closing: ["Kalau sudah mantap, pastikan pendaftaranmu di SSCASN benar-benar sudah submit, ya. Jangan tunggu menit terakhir.", "Semoga lancar!"],
+      };
+    },
+  },
+  "lolos-administrasi-2027": {
+    label: "Lolos administrasi",
+    start: HASIL_WINDOW.start,
+    end: HASIL_WINDOW.end,
+    copy: () => ({
+      subject: "Lolos administrasi? Mulai latihan SKD",
+      preheader: "Ukur skor awalmu dengan simulasi CAT gratis.",
+      category: "Info Seleksi",
+      opening: ["Pengumuman seleksi administrasi CPNS berlangsung 5–8 Januari. Kalau kamu lolos, tahap berikutnya SKD.", "Mulai latihan sekarang dengan simulasi CAT gratis di Portal CPNS."],
+      action: "Mulai latihan",
+      href: "/tryout",
+      closing: [],
+    }),
+  },
+};
+
+export function campaignMessage(id: CampaignId, name: string, unsubscribeUrl: string, now = Date.now(), assets?: EmailAssetOverrides) {
+  const c = CAMPAIGNS[id].copy(now);
   const hello = `Halo ${name.trim().split(/\s+/)[0] || "Peserta"},`;
-  const body = "Pengumuman seleksi administrasi CPNS berlangsung 5–8 Januari. Kalau kamu lolos, tahap berikutnya SKD. Mulai latihan sekarang dengan simulasi CAT gratis di Portal CPNS.";
-  const link = `${SITE_URL.replace(/\/$/, "")}/tryout`;
-  const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const link = `${BASE}${c.href}`;
+  const p = (text: string) => `<p style="margin:0 0 16px;font-size:15px;line-height:1.7;color:#334155;">${escapeHtml(text)}</p>`;
+  const why = "Kamu menerima email ini karena punya akun di Portal CPNS. Kami bukan situs resmi pemerintah.";
   return {
-    html: `<p>${escape(hello)}</p><p>${body}</p><p><a href="${link}" style="display:inline-block;background:#a6333c;color:#fff;padding:11px 20px;border-radius:999px;text-decoration:none">Mulai latihan</a></p><p style="color:#64748b;font-size:12px">Portal CPNS bukan situs resmi pemerintah. <a href="${unsubscribeUrl}">Berhenti menerima email seperti ini</a>.</p>`,
-    text: `${hello}\n\n${body}\n\n${link}\n\nPortal CPNS bukan situs resmi pemerintah.\nBerhenti menerima email seperti ini: ${unsubscribeUrl}`,
+    subject: c.subject,
+    html: wrapEmailLayout({
+      title: c.subject, preheader: c.preheader, categoryLabel: c.category, assets,
+      bodyHtml: `${[hello, ...c.opening].map(p).join("")}
+        <p style="margin:8px 0 24px;"><a href="${link}" style="display:inline-block;padding:12px 22px;border-radius:10px;background-color:#0F172A;font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;">${escapeHtml(c.action)}</a></p>
+        ${c.closing.map(p).join("")}`,
+      footerHtml: `${why} <a href="${escapeHtml(unsubscribeUrl)}" style="color:#64748B;">Berhenti menerima email seperti ini</a>.`,
+    }),
+    text: [hello, ...c.opening, `${c.action}: ${link}`, ...c.closing, "Tim Portal CPNS", why, `Berhenti menerima email seperti ini: ${unsubscribeUrl}`].join("\n\n"),
   };
 }
 
@@ -32,17 +93,51 @@ async function readOptOuts(): Promise<OptOut[]> {
   return getDb().select().from(schema.appEmailOptOuts);
 }
 
-async function tokenFor(email: string, known: Map<string, OptOut>): Promise<string> {
+async function optOutFor(email: string, known: Map<string, OptOut>): Promise<OptOut> {
   const found = known.get(email);
-  if (found) return found.token;
+  if (found) return found;
   const entry = { email, token: crypto.randomBytes(18).toString("base64url"), optedOut: false };
-  if (isDbConfigured()) await getDb().insert(schema.appEmailOptOuts).values(entry).onConflictDoNothing();
-  else {
-    const runtime = await readRuntimeStore();
-    runtime.emailOptOuts = [...(runtime.emailOptOuts ?? []), entry];
-    await writeRuntimeStore(runtime);
+  if (isDbConfigured()) {
+    const t = schema.appEmailOptOuts;
+    await getDb().insert(t).values(entry).onConflictDoNothing();
+    // Proses lain bisa lebih dulu menyimpan token. Yang dikirim harus token yang benar-benar tersimpan.
+    const [saved] = await getDb().select().from(t).where(eq(t.email, email)).limit(1);
+    if (!saved) throw new Error("Tautan berhenti berlangganan tidak tersimpan.");
+    return saved;
   }
-  return entry.token;
+  const runtime = await readRuntimeStore();
+  runtime.emailOptOuts = [...(runtime.emailOptOuts ?? []), entry];
+  await writeRuntimeStore(runtime);
+  return entry;
+}
+
+/** False bila penerima ini sudah diambil pengiriman lain. */
+async function claim(campaign: CampaignId, email: string): Promise<boolean> {
+  if (isDbConfigured()) {
+    const t = schema.appCampaignClaims;
+    const rows = await getDb().insert(t).values({ campaign, email }).onConflictDoNothing().returning({ email: t.email });
+    return rows.length > 0;
+  }
+  const runtime = await readRuntimeStore();
+  if (runtime.campaignClaims?.some((c) => c.campaign === campaign && c.email === email)) return false;
+  runtime.campaignClaims = [...(runtime.campaignClaims ?? []), { campaign, email, sent: false }];
+  await writeRuntimeStore(runtime);
+  return true;
+}
+
+/** `sent` menandai terkirim, `release` melepas klaim supaya bisa dicoba lagi. */
+async function settle(campaign: CampaignId, email: string, result: "sent" | "release"): Promise<void> {
+  if (isDbConfigured()) {
+    const t = schema.appCampaignClaims;
+    const mine = and(eq(t.campaign, campaign), eq(t.email, email));
+    if (result === "sent") await getDb().update(t).set({ sentAt: new Date() }).where(mine);
+    else await getDb().delete(t).where(mine);
+    return;
+  }
+  const runtime = await readRuntimeStore();
+  runtime.campaignClaims = (runtime.campaignClaims ?? []).flatMap((c) =>
+    c.campaign !== campaign || c.email !== email ? [c] : result === "sent" ? [{ ...c, sent: true }] : []);
+  await writeRuntimeStore(runtime);
 }
 
 export async function unsubscribe(token: string): Promise<boolean> {
@@ -59,63 +154,97 @@ export async function unsubscribe(token: string): Promise<boolean> {
   return true;
 }
 
-/** Peserta aktif yang belum menerima dan tidak berhenti berlangganan. */
-async function audience() {
-  let people: { email: string; name: string }[];
-  let sent: Set<string>;
+/** Peserta aktif di kelompok ini yang belum menerima dan tidak berhenti berlangganan. */
+async function audience(campaign: CampaignId, segment: Segment) {
+  const people = (await segmentPeople(segment)).map((p) => ({ email: p.email.toLowerCase(), name: p.name }));
+  let claims: { email: string; sent: boolean }[];
   if (isDbConfigured()) {
-    await ensureUserStatusColumn();
     await ensureRuntimeSchema();
-    const u = schema.users;
-    const l = schema.appEmailLog;
-    const [users, logs] = await Promise.all([
-      getDb().select({ email: u.email, name: u.name, status: u.status }).from(u).where(eq(u.role, "USER")),
-      getDb().select({ email: l.toEmail }).from(l).where(and(eq(l.subject, CAMPAIGN_SUBJECT), eq(l.ok, true))),
-    ]);
-    people = users.filter((x) => x.status !== "SUSPENDED");
-    sent = new Set(logs.map((x) => x.email));
-  } else {
-    const runtime = await readRuntimeStore();
-    people = runtime.users.filter((x) => x.role === "USER" && x.status !== "SUSPENDED");
-    sent = new Set((runtime.emailLog ?? []).filter((x) => x.subject === CAMPAIGN_SUBJECT && x.ok).map((x) => x.toEmail));
-  }
+    const c = schema.appCampaignClaims;
+    claims = (await getDb().select({ email: c.email, sentAt: c.sentAt }).from(c).where(eq(c.campaign, campaign)))
+      .map((x) => ({ email: x.email, sent: Boolean(x.sentAt) }));
+  } else claims = ((await readRuntimeStore()).campaignClaims ?? []).filter((c) => c.campaign === campaign);
+  const claimed = new Map(claims.map((c) => [c.email, c.sent]));
   const optOuts = new Map((await readOptOuts()).map((o) => [o.email, o]));
-  const eligible = people.map((p) => ({ ...p, email: p.email.toLowerCase() }));
   return {
     optOuts,
-    sent: eligible.filter((p) => sent.has(p.email)).length,
-    optedOut: eligible.filter((p) => optOuts.get(p.email)?.optedOut).length,
-    waiting: eligible.filter((p) => !sent.has(p.email) && !optOuts.get(p.email)?.optedOut),
+    sent: people.filter((p) => claimed.get(p.email) === true).length,
+    unsure: people.filter((p) => claimed.get(p.email) === false).length,
+    optedOut: people.filter((p) => optOuts.get(p.email)?.optedOut).length,
+    waiting: people.filter((p) => !claimed.has(p.email) && !optOuts.get(p.email)?.optedOut),
   };
 }
 
-export async function campaignStatus(now = Date.now()) {
-  const { sent, optedOut, waiting } = await audience();
+export const campaignOpen = (id: CampaignId, now = Date.now()) => now >= CAMPAIGNS[id].start && now <= CAMPAIGNS[id].end;
+
+/** Tanpa pilihan, yang tampil adalah email yang sedang bisa dikirim. */
+export const currentCampaign = (now = Date.now()): CampaignId =>
+  CAMPAIGN_IDS.find((id) => campaignOpen(id, now)) ?? CAMPAIGN_IDS.find((id) => CAMPAIGNS[id].start > now) ?? CAMPAIGN_IDS[0];
+
+/** Jumlah yang boleh dikirim sekarang. Bila sisa jatah tidak terbaca, Brevo sendiri yang menolak saat habis. */
+const allowance = (credits: number | null) => Math.min(CAMPAIGN_BATCH, credits === null ? CAMPAIGN_BATCH : Math.max(0, credits - OTP_RESERVE));
+
+export async function campaignStatus(id: CampaignId, segment: Segment = "ALL", now = Date.now()) {
+  const [{ sent, unsure, optedOut, waiting }, credits] = await Promise.all([audience(id, segment), brevoCredits()]);
+  const message = campaignMessage(id, "Nadia", "#", now, { logoSrc: "/brand/portalcpns-email-logo.png", signatureAvatarSrc: "/brand/email-signature-avatar.jpg" });
   return {
-    open: now >= HASIL_WINDOW.start && now <= HASIL_WINDOW.end,
-    opensAt: new Date(HASIL_WINDOW.start).toISOString(),
-    closesAt: new Date(HASIL_WINDOW.end).toISOString(),
-    subject: CAMPAIGN_SUBJECT,
-    batch: CAMPAIGN_BATCH,
-    sent, optedOut, waiting: waiting.length,
-    preview: campaignMessage("Peserta", "#").html,
+    id, segment,
+    options: CAMPAIGN_IDS.map((x) => ({ id: x, label: CAMPAIGNS[x].label })),
+    open: campaignOpen(id, now),
+    opensAt: new Date(CAMPAIGNS[id].start).toISOString(),
+    closesAt: new Date(CAMPAIGNS[id].end).toISOString(),
+    subject: message.subject,
+    preview: message.html,
+    credits, reserve: OTP_RESERVE,
+    next: Math.min(waiting.length, allowance(credits)),
+    sent, unsure, optedOut, waiting: waiting.length,
   };
 }
 
-export async function sendCampaignBatch(): Promise<{ sent: number; failed: number }> {
-  const { waiting, optOuts } = await audience();
-  let sent = 0;
-  let failed = 0;
-  for (const person of waiting.slice(0, CAMPAIGN_BATCH)) {
-    const token = await tokenFor(person.email, optOuts);
-    const message = campaignMessage(person.name, `${SITE_URL.replace(/\/$/, "")}/berhenti-email?t=${token}`);
+/** Contoh ke satu alamat. Tautan berhentinya asli, jadi bisa ikut dicoba. Tidak dihitung sebagai penerima. */
+export async function sendCampaignSample(id: CampaignId, toEmail: string) {
+  const email = toEmail.toLowerCase();
+  const known = new Map((await readOptOuts()).map((o) => [o.email, o]));
+  const { token } = await optOutFor(email, known);
+  const message = campaignMessage(id, "Nadia", `${BASE}/berhenti-email?t=${token}`);
+  return sendBrevoEmail({ toEmail: email, subject: `[TEST] ${message.subject}`, htmlContent: message.html, textContent: message.text });
+}
+
+export type CampaignResult = { sent: number; failed: number; unsure: number; stopped: string | null };
+
+/** Ditolak karena kunci, kuota, atau batas laju. Penerima berikutnya pasti ditolak juga. */
+const STOP: Record<number, string> = {
+  401: "Kunci Brevo ditolak.", 402: "Kuota Brevo habis.", 403: "Akun Brevo menolak pengiriman.", 429: "Batas kirim Brevo tercapai.",
+};
+
+export async function sendCampaignBatch(id: CampaignId, segment: Segment = "ALL"): Promise<CampaignResult> {
+  const started = Date.now();
+  const [{ waiting, optOuts }, credits] = await Promise.all([audience(id, segment), brevoCredits()]);
+  const total: CampaignResult = { sent: 0, failed: 0, unsure: 0, stopped: null };
+  let inARow = 0;
+  for (const person of waiting.slice(0, allowance(credits))) {
+    if (Date.now() - started > BATCH_MS) break;
+    const optOut = await optOutFor(person.email, optOuts);
+    if (optOut.optedOut || !(await claim(id, person.email))) continue;
+    const message = campaignMessage(id, person.name, `${BASE}/berhenti-email?t=${optOut.token}`);
     const result = await sendBrevoEmail({
-      toEmail: person.email, toName: person.name, subject: CAMPAIGN_SUBJECT, htmlContent: message.html, textContent: message.text,
+      toEmail: person.email, toName: person.name, subject: message.subject, htmlContent: message.html, textContent: message.text,
     });
-    if (result.ok) sent += 1;
-    else failed += 1;
-    // Kuota habis atau layanan bermasalah: berhenti, jangan terus mencoba
-    if (failed >= 3 && sent === 0) break;
+    if (result.ok) {
+      total.sent += 1;
+      inARow = 0;
+      await settle(id, person.email, "sent");
+      continue;
+    }
+    inARow += 1;
+    // Bila tidak jelas terkirim atau tidak, klaimnya dibiarkan: lebih baik terlewat daripada menerima dua kali
+    if (result.uncertain) total.unsure += 1;
+    else {
+      total.failed += 1;
+      await settle(id, person.email, "release");
+    }
+    total.stopped = (result.status && STOP[result.status]) || (inARow >= 3 ? "Tiga email berturut-turut gagal." : null);
+    if (total.stopped) break;
   }
-  return { sent, failed };
+  return total;
 }

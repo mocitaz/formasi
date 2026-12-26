@@ -175,6 +175,7 @@ export type RuntimeStore = {
   attemptArchive?: ArchivedAttempt[];
   emailLog?: import("../email/log").EmailLogEntry[];
   emailOptOuts?: import("../email/campaign").OptOut[];
+  campaignClaims?: { campaign: string; email: string; sent: boolean }[];
   settings?: Record<string, string>;
   loginEvents?: import("../auth/login-events").LoginEvent[];
   broadcasts?: import("./broadcast-types").Broadcast[];
@@ -582,6 +583,7 @@ export async function readRuntimeStore(opts: { attempts?: boolean; only?: ("repo
       orderEvents: parsed.orderEvents ?? [],
       emailLog: parsed.emailLog ?? [],
       emailOptOuts: parsed.emailOptOuts ?? [],
+      campaignClaims: parsed.campaignClaims ?? [],
       settings: parsed.settings,
       loginEvents: parsed.loginEvents ?? [],
       broadcasts: parsed.broadcasts ?? [],

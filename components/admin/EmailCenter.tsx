@@ -100,6 +100,8 @@ export function EmailCenter({ notify }: { notify: Notify }) {
         ]}
       />
 
+      <Campaign notify={notify} onSent={reloadLog} />
+
       {loading ? <Panel><RowsLoading rows={6} /></Panel> : !data || !active ? (
         <Panel><Empty title="Gagal memuat template email" /></Panel>
       ) : (
@@ -141,7 +143,6 @@ export function EmailCenter({ notify }: { notify: Notify }) {
         </div>
       )}
 
-      <Campaign notify={notify} />
       <EmailLog entries={entries} onlyFailed={onlyFailed} message={log ? null : logMessage} onReload={reloadLog} onFailed={setOnlyFailed} />
     </div>
   );
