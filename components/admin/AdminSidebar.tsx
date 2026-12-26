@@ -1,77 +1,76 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, LogOut, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, ChevronDown, LogOut, type LucideIcon } from "lucide-react";
 import { LogoSymbol } from "@/components/Logo";
 import { num } from "@/lib/format";
 import type { TabId } from "./tabs";
 
-export type NavGroup = { heading: string | null; items: { id: TabId; label: string; icon: LucideIcon }[] };
+/** `more` untuk menu yang jarang dibuka: terlipat sampai diminta. */
+export type NavGroup = { heading: string | null; more?: boolean; items: { id: TabId; label: string; icon: LucideIcon }[] };
 
-/** Senada dengan sidebar dashboard peserta. */
-export function AdminSidebar({ groups, active, waiting, compact = false, local, onSelect, onLogout }: {
+const row = "flex min-h-10 w-full items-center overflow-hidden rounded-full border border-transparent text-left text-[13px] whitespace-nowrap transition-colors lg:min-h-9";
+const idle = "text-slate-500 hover:bg-slate-100 hover:text-slate-900";
+const Slot = ({ children }: { children: React.ReactNode }) => <span className="grid w-10 shrink-0 place-items-center">{children}</span>;
+
+export function AdminSidebar({ groups, active, waiting, compact = false, onSelect, onLogout }: {
   groups: NavGroup[];
   active: TabId;
   waiting: Partial<Record<TabId, number>>;
   compact?: boolean;
-  local: boolean;
   onSelect: (id: TabId) => void;
   onLogout: () => void;
 }) {
-  const fade = compact ? "opacity-0" : "opacity-100 motion-safe:delay-100";
+  const [more, setMore] = useState(false);
+  const fade = compact ? "opacity-0" : "opacity-100 motion-safe:transition-opacity motion-safe:delay-100";
   return (
-    <div className="flex h-full flex-col bg-white px-3">
-      <button type="button" onClick={() => onSelect("overview")} aria-label="Ringkasan" className="flex h-16 shrink-0 items-center overflow-hidden lg:h-[72px]">
-        <span className="grid w-[52px] shrink-0 place-items-center"><LogoSymbol size={21} /></span>
-        <span className={`whitespace-nowrap text-base font-bold tracking-tight motion-safe:transition-opacity ${fade}`}>Portal <span className="text-maroon-600">CPNS</span></span>
+    <div className="flex h-full flex-col bg-surface px-3">
+      <button type="button" onClick={() => onSelect("overview")} aria-label="Ringkasan" className="flex h-16 shrink-0 items-center overflow-hidden">
+        <Slot><LogoSymbol size={18} /></Slot>
+        <span className={`text-[15px] font-bold tracking-tight whitespace-nowrap ${fade}`}>Portal <span className="text-maroon-600">CPNS</span></span>
       </button>
-      <nav aria-label="Menu admin" className="flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-3 [scrollbar-width:none]">
-        {groups.map((group) => (
-          <section key={group.heading ?? "utama"} className="mb-2 shrink-0 space-y-0.5">
-            {group.heading && (
-              <div className="relative flex h-7 items-center overflow-hidden">
-                <span aria-hidden className={`absolute left-3.5 h-px w-6 bg-slate-200 ${compact ? "opacity-100" : "opacity-0"}`} />
-                <h2 className={`px-3.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 ${fade}`}>{group.heading}</h2>
-              </div>
-            )}
-            {group.items.map(({ id, label, icon: Icon }) => {
-              const on = id === active;
-              const count = waiting[id];
-              return (
-                <button key={id} type="button" onClick={() => onSelect(id)} aria-label={label} title={compact ? label : undefined} aria-current={on ? "page" : undefined}
-                  className={`group relative flex min-h-10 w-full items-center overflow-hidden rounded-xl text-left text-[13px] transition-colors lg:min-h-9
-                    ${on ? "bg-maroon-50 font-semibold text-maroon-700 before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-r-full before:bg-maroon-600" : "font-medium text-slate-600 hover:bg-surface hover:text-ink"}`}>
-                  <span className="grid w-[52px] shrink-0 place-items-center">
-                    <Icon aria-hidden className={`size-[18px] ${on ? "text-maroon-600" : "text-slate-400 group-hover:text-slate-700"}`} strokeWidth={on ? 2.2 : 1.8} />
-                  </span>
-                  <span className={`flex min-w-0 flex-1 items-center gap-1 whitespace-nowrap pr-3 ${fade}`}>
-                    <span className="truncate">{label}</span>
-                    {Boolean(count) && <span className="ml-auto rounded-md bg-maroon-600 px-1.5 text-[11px] leading-[18px] font-semibold text-white tabular-nums">{num(count)}</span>}
-                  </span>
+      <nav aria-label="Menu admin" className="min-h-0 flex-1 space-y-5 overflow-x-hidden overflow-y-auto pt-4 pb-6 [scrollbar-width:none]">
+        {groups.map((group) => {
+          const open = !group.more || more || group.items.some((i) => i.id === active);
+          return (
+            <section key={group.heading ?? "utama"} className="space-y-0.5">
+              {group.more ? (
+                <button type="button" aria-expanded={open} aria-label={group.heading ?? undefined} title={compact ? group.heading ?? undefined : undefined} onClick={(e) => {
+                  const section = e.currentTarget.parentElement;
+                  setMore(!more);
+                  // Isinya ada di bawah tepi layar pada layar pendek
+                  requestAnimationFrame(() => section?.scrollIntoView({ block: "nearest" }));
+                }} className={`${row} ${idle}`}>
+                  <Slot><ChevronDown aria-hidden size={16} className={`text-slate-400 motion-safe:transition-transform ${open ? "" : "-rotate-90"}`} /></Slot>
+                  <span className={fade}>{group.heading}</span>
                 </button>
-              );
-            })}
-          </section>
-        ))}
+              ) : group.heading && <h2 className={`h-6 overflow-hidden px-3 text-[11.5px] whitespace-nowrap text-slate-400 ${fade}`}>{group.heading}</h2>}
+              {open && group.items.map(({ id, label, icon: Icon }) => {
+                const on = id === active;
+                const count = waiting[id];
+                return (
+                  <button key={id} type="button" onClick={() => onSelect(id)} aria-label={count ? `${label}, ${count} menunggu` : label} title={compact ? label : undefined} aria-current={on ? "page" : undefined}
+                    className={`${row} ${on ? "border-slate-200! bg-white font-medium text-slate-900 shadow-[0_4px_12px_-6px_rgba(15,23,42,0.16)]" : idle}`}>
+                    <Slot><Icon aria-hidden size={16} strokeWidth={1.8} className={on ? "text-maroon-600" : "text-slate-400"} /></Slot>
+                    <span className={`flex min-w-0 flex-1 items-center gap-2 pr-3 ${fade}`}>
+                      <span className="truncate">{label}</span>
+                      {Boolean(count) && <span className="ml-auto text-[12px] font-medium text-maroon-600 tabular-nums">{num(count)}</span>}
+                    </span>
+                  </button>
+                );
+              })}
+            </section>
+          );
+        })}
       </nav>
-      <div className="shrink-0 space-y-0.5 border-t border-slate-100 py-3">
-        <Link href="/" target="_blank" aria-label="Lihat situs publik"
-          className={`group relative mb-2 flex items-center overflow-hidden rounded-2xl bg-maroon-800 text-white ${compact ? "h-10" : "h-[68px]"}`}>
-          <span aria-hidden className="absolute inset-y-0 right-0 w-[46%] bg-maroon-600 [clip-path:polygon(38%_0,100%_0,100%_100%,0_100%)]" />
-          <ArrowUpRight aria-hidden size={18} className={`absolute left-[17px] ${compact ? "opacity-100" : "opacity-0"}`} />
-          <span className={`relative flex w-full items-center justify-between gap-2 px-3.5 whitespace-nowrap ${fade}`}>
-            <span>
-              <span className="block text-[13px] font-semibold">Lihat situs</span>
-              <span className="mt-0.5 block text-[11px] text-maroon-100">{local ? "Mode lokal" : "Seperti peserta"}</span>
-            </span>
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-maroon-700 motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              <ArrowUpRight aria-hidden size={15} />
-            </span>
-          </span>
+      <div className="shrink-0 space-y-0.5 border-t border-slate-200/70 py-3">
+        <Link href="/" target="_blank" aria-label="Lihat situs" title={compact ? "Lihat situs" : undefined} className={`${row} ${idle}`}>
+          <Slot><ArrowUpRight aria-hidden size={16} className="text-slate-400" /></Slot>
+          <span className={fade}>Lihat situs</span>
         </Link>
-        <button type="button" aria-label="Keluar" onClick={onLogout}
-          className="flex min-h-10 w-full items-center overflow-hidden rounded-xl text-[13px] font-medium text-slate-600 hover:bg-maroon-50 hover:text-maroon-800 lg:min-h-9">
-          <span className="grid w-[52px] shrink-0 place-items-center"><LogOut size={18} className="text-slate-400" /></span>
+        <button type="button" aria-label="Keluar" title={compact ? "Keluar" : undefined} onClick={onLogout} className={`${row} ${idle}`}>
+          <Slot><LogOut aria-hidden size={16} className="text-slate-400" /></Slot>
           <span className={fade}>Keluar</span>
         </button>
       </div>

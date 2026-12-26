@@ -1,23 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ChevronRight, CircleCheck, TriangleAlert, Upload } from "lucide-react";
+import { Activity, BookOpen, ClipboardCheck, Copy, Flag, HeartPulse, Layers, PenLine, Receipt, RefreshCw, Timer, TriangleAlert, UserRound, Users, Wallet } from "lucide-react";
+import { UserAvatar } from "@/components/UserAvatar";
 import { num, relatif, rupiahRingkas, tanggal } from "@/lib/format";
 import { ACTIVITY, type ActivityKind } from "@/lib/activity-types";
 import type { OverviewData } from "@/lib/admin/overview";
-import { momen } from "@/lib/momen";
 import { nextMilestone } from "@/lib/jadwal";
 import { ORDER_LABEL } from "./labels";
-import { HeroBanner, heroPrimary, heroSecondary, statSize } from "./PageHero";
+import { card, Dot, PageHeader, StatCards, type DotTone, type Stat } from "./page";
+import { Button, Segmented } from "./ui";
 import type { QuestionFilter } from "./QuestionList";
 import type { TabId } from "./tabs";
 
-const panel = "rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]";
 const shortDay = (iso: string) => new Date(`${iso}T00:00:00+07:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" });
 
 type Props = {
   isAdmin: boolean;
-  name: string;
   summary: OverviewData;
   go: (tab: TabId) => void;
   showQuestions: (f: Partial<QuestionFilter>) => void;
@@ -25,206 +24,107 @@ type Props = {
   onNewQuestion: () => void;
 };
 
-export function Overview({ isAdmin, name, summary, go, showQuestions, onImport, onNewQuestion }: Props) {
+export function Overview({ isAdmin, summary, go, showQuestions, onImport, onNewQuestion }: Props) {
   const { business, openReports, reviewCount, returnedCount, brokenPackages, flagCount = 0, draftCount, duplicateCount = 0,
     syncFailed = 0, publishedCount, questionCount, publishedPackages, packageCount, categoryStats } = summary;
   const [now] = useState(() => Date.now());
 
   const todo = [
-    { n: syncFailed, label: "Sinkron data BKN gagal", urgent: true, act: () => go("health") },
-    { n: openReports, label: "Laporan soal belum ditinjau", urgent: true, act: () => go("quality") },
-    { n: isAdmin ? reviewCount : returnedCount, label: isAdmin ? "Kiriman editor menunggu persetujuan" : "Soal dikembalikan untuk revisi", urgent: true, act: () => go("review") },
-    { n: isAdmin ? (business?.totals.count.PENDING ?? 0) : 0, label: "Pesanan menunggu pembayaran", urgent: false, act: () => go("orders") },
-    { n: brokenPackages, label: "Paket tayang bermasalah", urgent: true, act: () => go("packages") },
-    { n: duplicateCount, label: "Soal kembar di bank soal", urgent: true, act: () => go("questions") },
-    { n: flagCount, label: "Soal dengan hasil janggal", urgent: false, act: () => go("analysis") },
-    { n: draftCount, label: "Soal masih draf", urgent: false, act: () => showQuestions({ status: "DRAFT" }) },
+    { n: syncFailed, label: "Sinkron data BKN gagal", icon: RefreshCw, tone: "red" as DotTone, act: () => go("health") },
+    { n: openReports, label: "Laporan soal belum ditinjau", icon: Flag, tone: "red" as DotTone, act: () => go("quality") },
+    { n: isAdmin ? reviewCount : returnedCount, label: isAdmin ? "Kiriman editor menunggu persetujuan" : "Soal dikembalikan untuk revisi", icon: ClipboardCheck, tone: "blue" as DotTone, act: () => go("review") },
+    { n: isAdmin ? (business?.totals.count.PENDING ?? 0) : 0, label: "Pesanan menunggu pembayaran", icon: Receipt, tone: "amber" as DotTone, act: () => go("orders") },
+    { n: brokenPackages, label: "Paket tayang bermasalah", icon: TriangleAlert, tone: "red" as DotTone, act: () => go("packages") },
+    { n: duplicateCount, label: "Soal kembar di bank soal", icon: Copy, tone: "violet" as DotTone, act: () => go("questions") },
+    { n: flagCount, label: "Soal dengan hasil janggal", icon: Activity, tone: "blue" as DotTone, act: () => go("analysis") },
+    { n: draftCount, label: "Soal masih draf", icon: PenLine, tone: "amber" as DotTone, act: () => showQuestions({ status: "DRAFT" }) },
   ].filter((t) => t.n > 0);
-  const urgent = todo.filter((t) => t.urgent);
-  const first = urgent[0] ?? todo[0];
+  // Peringatan sistem ikut di antrean, jadi tidak perlu kartu sendiri
+  const alerts = (business?.problems ?? []).filter((p) => !(syncFailed && p.label === "Sinkron data BKN"));
 
   const milestone = nextMilestone(new Date(now));
-  const phase = momen(now);
   const daily = business?.totals.daily ?? [];
   const sum = (days: number) => daily.slice(-days).reduce((s, d) => s + d.revenueIdr, 0);
+  const stats: Stat[] = business
+    ? [
+        { label: "Pendapatan", value: rupiahRingkas(sum(30)), note: "30 hari terakhir", onClick: () => go("orders"), icon: Wallet, tone: "green" },
+        { label: "Peserta", value: num(business.regularUsers), note: `${num(business.paidUsers)} berbayar`, onClick: () => go("users"), icon: Users, tone: "blue" },
+        { label: "Aktif hari ini", value: num(business.today.users + business.today.guests), note: `${num(business.today.users)} peserta, ${num(business.today.guests)} tamu`, onClick: () => go("activity"), icon: Activity, tone: "amber" },
+        { label: "Tryout hari ini", value: num(business.today.finished), note: `selesai dari ${num(business.today.started)}`, onClick: () => go("sessions"), icon: Timer, tone: "red" },
+      ]
+    : [
+        { label: "Soal tayang", value: num(publishedCount), note: `dari ${num(questionCount)} soal`, onClick: () => go("questions"), icon: BookOpen, tone: "blue" },
+        { label: "Menunggu tinjauan", value: num(reviewCount), note: `${num(returnedCount)} perlu revisi`, onClick: () => go("review"), icon: ClipboardCheck, tone: "amber" },
+        { label: "Paket tayang", value: num(publishedPackages), note: `dari ${num(packageCount)} paket`, onClick: () => go("packages"), icon: Layers, tone: "green" },
+        { label: "Laporan terbuka", value: num(openReports), note: `${num(summary.completedReports)} selesai`, onClick: () => go("quality"), icon: Flag, tone: "red" },
+      ];
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      {/* Sorotan dan jadwal, senada dengan beranda peserta */}
-      <div className="grid gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <HeroBanner
-          eyebrow={`Halo, ${name.split(" ")[0]} · ${tanggal(new Date(now).toISOString())}`}
-          title={urgent.length ? `${num(urgent.length)} hal perlu kamu tangani` : "Semua antrean penting beres"}
-          detail={first ? `${first.label}: ${num(first.n)}.` : "Waktu yang pas untuk menambah soal atau paket."}
-          art="korpri-duo"
-          actions={
-            <>
-              <button type="button" onClick={first ? first.act : onNewQuestion} className={heroPrimary}>
-                {first ? "Tangani sekarang" : "Tulis soal"} <ArrowRight aria-hidden className="size-4" />
-              </button>
-              <button type="button" onClick={onImport} className={heroSecondary}><Upload aria-hidden className="size-4" /> Impor soal</button>
-            </>
-          }
-        />
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Ringkasan" desc={<>
+        {tanggal(new Date(now).toISOString())}
+        {milestone && ` · ${milestone.label} ${milestone.days ? `${num(milestone.days)} hari lagi` : "hari ini"}`}
+      </>}>
+        <Button variant="ghost" onClick={onImport}>Impor soal</Button>
+        <Button variant="primary" onClick={onNewQuestion}>Tulis soal</Button>
+      </PageHeader>
+      <StatCards items={stats} />
 
-        <section className={`${panel} flex flex-col justify-between p-5`}>
-          <div>
-            <h2 className="text-[15px] font-semibold text-slate-900">Jadwal terdekat</h2>
-            {milestone ? (
-              <div className="mt-3 flex items-center gap-4">
-                <p className="text-[52px] leading-none font-bold tracking-[-0.05em] text-maroon-700 tabular-nums" suppressHydrationWarning>{milestone.days}</p>
-                <div className="border-l border-slate-200 pl-4">
-                  <p className="text-[13px] font-semibold text-slate-900">hari lagi</p>
-                  <p className="text-[12px] text-slate-500">{milestone.label}</p>
-                </div>
-              </div>
-            ) : <p className="mt-3 text-[13px] text-slate-500">Tidak ada tahapan yang dipantau.</p>}
-          </div>
-          <p className="mt-4 rounded-xl bg-surface px-3 py-2.5 text-[12px] text-slate-600">
-            {phase ? <>Peserta sekarang melihat: <b className="font-semibold text-slate-900">{phase.title}</b></> : "Tidak ada ajakan musiman yang tampil."}
-          </p>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
+        {business ? <Trend business={business} go={go} /> : (
+          <section className={`${card} p-5`}>
+            <Head title="Bank soal" action="Kelola" onAction={() => go("questions")} />
+            <ul className="mt-2 divide-y divide-slate-100">
+              {categoryStats.map((c) => (
+                <li key={c.category}>
+                  <button type="button" onClick={() => showQuestions({ category: c.category })} className="flex w-full justify-between gap-4 py-3 text-left text-[13px] text-slate-700 hover:text-maroon-700">
+                    {c.category} <span className="text-slate-400 tabular-nums">{num(c.pub)} tayang dari {num(c.total)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className={`${card} p-5`}>
+          <h2 className={`${heading} leading-8`}>Perlu ditangani</h2>
+          {todo.length + alerts.length === 0 ? <p className="mt-2 text-[13px] text-slate-500">Tidak ada antrean.</p> : (
+            <ul className="mt-1 divide-y divide-slate-100">
+              {todo.map((t) => (
+                <li key={t.label}>
+                  <button type="button" onClick={t.act} className="flex w-full items-center gap-3 py-3 text-left text-[13px] text-slate-700 hover:text-slate-950">
+                    <Dot icon={t.icon} tone={t.tone} />
+                    <span className="min-w-0 flex-1">{t.label}</span>
+                    <span className="shrink-0 font-semibold text-slate-900 tabular-nums">{num(t.n)}</span>
+                  </button>
+                </li>
+              ))}
+              {alerts.map((p) => (
+                <li key={p.label}>
+                  <button type="button" onClick={() => go("health")} className="flex w-full items-center gap-3 py-3 text-left text-[13px] text-slate-700 hover:text-slate-950">
+                    <Dot icon={HeartPulse} tone="amber" />
+                    <span className="min-w-0">{p.label}<span className="block text-[12px] text-slate-400">{p.value}</span></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </div>
 
-      {/* Angka utama */}
-      <section className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] bg-slate-100 shadow-[0_3px_18px_#401a2008] lg:grid-cols-4">
-        {(business
-          ? [
-              { label: "Pendapatan 30 hari", value: rupiahRingkas(sum(30)), note: `7 hari ${rupiahRingkas(sum(7))} · total ${rupiahRingkas(business.totals.revenueIdr)}`, to: "orders" as TabId },
-              { label: "Peserta", value: num(business.regularUsers), note: `${num(business.paidUsers)} berbayar`, to: "users" as TabId },
-              { label: "Aktif hari ini", value: num(business.today.users + business.today.guests), note: `${num(business.today.users)} peserta · ${num(business.today.guests)} tamu`, to: "activity" as TabId },
-              { label: "Tryout hari ini", value: num(business.today.finished), note: `selesai dari ${num(business.today.started)} dimulai`, to: "sessions" as TabId },
-            ]
-          : [
-              { label: "Soal tayang", value: num(publishedCount), note: `dari ${num(questionCount)} soal`, to: "questions" as TabId },
-              { label: "Menunggu tinjauan", value: num(reviewCount), note: `${num(returnedCount)} perlu revisi`, to: "review" as TabId },
-              { label: "Paket tayang", value: num(publishedPackages), note: `dari ${num(packageCount)} paket`, to: "packages" as TabId },
-              { label: "Laporan selesai", value: num(summary.completedReports), note: `${num(openReports)} terbuka`, to: "quality" as TabId },
-            ]
-        ).map((k) => (
-          <button key={k.label} type="button" onClick={() => go(k.to)} className="group bg-white px-5 py-4 text-left transition-colors hover:bg-slate-50">
-            <span className="flex items-center justify-between gap-2 text-[12px] text-slate-500">
-              {k.label} <ChevronRight aria-hidden size={14} className="text-slate-300 group-hover:text-maroon-600" />
-            </span>
-            <span className={`mt-1.5 block leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums ${statSize(k.value)}`}>{k.value}</span>
-            <span className="mt-1.5 block truncate text-[11.5px] text-slate-500">{k.note}</span>
-          </button>
-        ))}
-      </section>
-
-      <div className="grid items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="min-w-0 space-y-4 sm:space-y-5">
-          {business && <Trend business={business} go={go} />}
-          {business && <Latest business={business} go={go} />}
-          <section className={`${panel} p-5`}>
-            <Head title="Bank soal" action="Kelola" onAction={() => go("questions")} />
-            <div className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-              {categoryStats.map((c) => (
-                <button key={c.category} type="button" onClick={() => showQuestions({ category: c.category })} className="text-left">
-                  <span className="flex justify-between text-[12.5px]">
-                    <b className="font-semibold text-slate-900">{c.category}</b>
-                    <span className="text-slate-500 tabular-nums">{num(c.pub)} tayang · {num(c.total)} total</span>
-                  </span>
-                  <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-slate-100">
-                    <span className="block h-full rounded-full bg-maroon-600" style={{ width: `${c.pct}%` }} />
-                  </span>
-                </button>
-              ))}
-            </div>
-          </section>
-        </div>
-
-        <div className="space-y-4 sm:space-y-5">
-          <section className={`${panel} p-4`}>
-            <h2 className="px-1 text-[15px] font-semibold text-slate-900">Perlu ditangani</h2>
-            {todo.length === 0 ? (
-              <p className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-3 text-[13px] text-emerald-800">
-                <CircleCheck aria-hidden size={16} /> Tidak ada antrean.
-              </p>
-            ) : (
-              <ul className="mt-2 divide-y divide-slate-100">
-                {todo.map((t) => (
-                  <li key={t.label}>
-                    <button type="button" onClick={t.act} className="group flex w-full items-center gap-3 px-1 py-2.5 text-left">
-                      <span className={`grid h-7 min-w-10 place-items-center rounded-lg px-1.5 text-[12px] font-semibold tabular-nums ${t.urgent ? "bg-maroon-50 text-maroon-700" : "bg-slate-100 text-slate-600"}`}>{num(t.n)}</span>
-                      <span className="flex-1 text-[12.5px] text-slate-700 group-hover:text-slate-900">{t.label}</span>
-                      <ChevronRight aria-hidden size={14} className="text-slate-300 group-hover:text-maroon-600" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          {business && (
-            <section className={`${panel} p-5`}>
-              <h2 className="text-[15px] font-semibold text-slate-900">Perjalanan peserta</h2>
-              <ol className="mt-3 space-y-3">
-                {[
-                  ["Daftar", business.regularUsers],
-                  ["Pernah tryout", business.triedUsers],
-                  ["Berbayar", business.paidUsers],
-                ].map(([label, value]) => {
-                  const pct = business.regularUsers ? Math.round((Number(value) * 100) / business.regularUsers) : 0;
-                  return (
-                    <li key={label}>
-                      <span className="flex justify-between text-[12.5px]">
-                        <span className="text-slate-600">{label}</span>
-                        <span className="tabular-nums"><b className="font-semibold text-slate-900">{num(Number(value))}</b> <span className="text-slate-400">{pct}%</span></span>
-                      </span>
-                      <span className="mt-1 block h-2 overflow-hidden rounded-full bg-slate-100">
-                        <span className="block h-full rounded-full bg-maroon-600" style={{ width: `${pct}%` }} />
-                      </span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </section>
-          )}
-
-          {business && (
-            <section className={`${panel} p-5`}>
-              <Head title="Kesehatan sistem" action="Rincian" onAction={() => go("health")} />
-              {business.problems.length === 0 ? (
-                <p className="mt-3 flex items-center gap-2 text-[13px] text-emerald-700"><CircleCheck aria-hidden size={16} /> Semua berjalan baik.</p>
-              ) : (
-                <ul className="mt-3 space-y-2">
-                  {business.problems.map((p) => (
-                    <li key={p.label} className="flex items-start gap-2 text-[12.5px] text-slate-700">
-                      <TriangleAlert aria-hidden size={15} className="mt-0.5 shrink-0 text-amber-600" />
-                      <span><b className="font-semibold">{p.label}</b> · {p.value}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          )}
-        </div>
-      </div>
+      {business && <Latest business={business} go={go} />}
     </div>
   );
 }
+
+const heading = "text-[15px] font-semibold tracking-[-0.01em] text-slate-900";
+const link = "inline-flex h-8 shrink-0 items-center rounded-full border border-slate-200 px-3.5 text-[12px] text-slate-500 hover:border-slate-300 hover:text-slate-900";
 
 function Head({ title, action, onAction }: { title: string; action: string; onAction: () => void }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <h2 className="text-[15px] font-semibold text-slate-900">{title}</h2>
-      <button type="button" onClick={onAction} className="inline-flex items-center gap-0.5 text-[12.5px] font-medium text-maroon-700 hover:underline">
-        {action} <ChevronRight aria-hidden size={14} />
-      </button>
-    </div>
-  );
-}
-
-function Switcher<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: [T, string][]; label: string }) {
-  return (
-    <div role="group" aria-label={label} className="flex rounded-full bg-surface p-1">
-      {options.map(([v, text]) => (
-        <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
-          className={`rounded-full px-3 py-1 text-[12px] font-medium ${value === v ? "bg-white text-maroon-700 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}>
-          {text}
-        </button>
-      ))}
+      <h2 className={`${heading} leading-8`}>{title}</h2>
+      <button type="button" onClick={onAction} className={link}>{action}</button>
     </div>
   );
 }
@@ -241,64 +141,92 @@ function Trend({ business, go }: { business: Business; go: (t: TabId) => void })
   const active = points[picked ?? points.length - 1];
 
   return (
-    <section className={`${panel} p-5`}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="text-[15px] font-semibold text-slate-900">14 hari terakhir</h2>
-          {active && <p className="mt-0.5 text-[12.5px] text-slate-500">{shortDay(active.date)} · <b className="font-semibold text-slate-900">{active.text}</b></p>}
-        </div>
-        <Switcher label="Ukuran grafik" value={metric} onChange={(v) => { setMetric(v); setPicked(null); }} options={[["visitors", "Pengunjung"], ["revenue", "Pendapatan"]]} />
+    <section className={`${card} p-5`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Segmented label="Ukuran grafik" value={metric} onChange={(v) => { setMetric(v); setPicked(null); }} options={[{ value: "visitors", label: "Pengunjung" }, { value: "revenue", label: "Pendapatan" }]} />
+        <button type="button" onClick={() => go(metric === "revenue" ? "orders" : "analytics")} className={link}>Rincian</button>
       </div>
-      <div className="mt-4 flex h-36 items-end gap-1.5 border-b border-slate-100 sm:gap-2">
+      <p className="mt-3 text-[12.5px] text-slate-500">{active ? `${shortDay(active.date)} · ${active.text}` : "Belum ada data."}</p>
+      <div className="mt-4 flex h-36 items-end gap-2 border-b border-slate-100 sm:gap-3">
         {points.map((p, i) => (
           <button key={p.date} type="button" aria-label={`${shortDay(p.date)}: ${p.text}`} onClick={() => setPicked(i)} onMouseEnter={() => setPicked(i)} className="flex h-full min-w-0 flex-1 items-end justify-center">
-            <span className={`w-full max-w-8 rounded-t-md ${p === active ? "bg-maroon-600" : "bg-maroon-100"}`} style={{ height: `${Math.max(p.value ? 6 : 2, (p.value / max) * 100)}%` }} />
+            <span className={`w-full max-w-6 rounded-t ${p === active ? "bg-maroon-600" : "bg-slate-200"}`} style={{ height: `${Math.max(p.value ? 4 : 1, (p.value / max) * 100)}%` }} />
           </button>
         ))}
       </div>
-      <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+      <div className="mt-2 flex justify-between text-[11.5px] text-slate-400">
         <span>{points[0] && shortDay(points[0].date)}</span>
-        <button type="button" onClick={() => go(metric === "revenue" ? "orders" : "analytics")} className="text-[12px] font-medium text-maroon-700 hover:underline">Lihat rincian</button>
         <span>{points.at(-1) && shortDay(points.at(-1)!.date)}</span>
       </div>
     </section>
   );
 }
 
-/** Tiga daftar terbaru dalam satu panel, supaya halaman tidak panjang. */
+const STATUS = { green: "text-emerald-700", amber: "text-amber-700", slate: "text-slate-500" } as const;
+type Row = { id: string; photo: string | null; member: boolean; name: string; what: string; value?: string; status?: [string, keyof typeof STATUS] };
+
+/** Tiga daftar terbaru dalam satu tabel, supaya halaman tidak panjang. */
 function Latest({ business, go }: { business: Business; go: (t: TabId) => void }) {
   const [view, setView] = useState<"activity" | "attempts" | "orders">("activity");
-  const rows = view === "activity"
-    ? business.latest.map((e) => ({ id: e.id, title: e.who || `Tamu ${e.guest ?? ""}`, note: `${ACTIVITY[e.kind as ActivityKind] ?? e.kind}${e.detail ? ` · ${e.detail}` : ""}`, value: "", meta: relatif(e.at) }))
-    : view === "attempts"
-      ? (business.attempts ?? []).map((a) => ({ id: a.id, title: a.userName, note: a.packageTitle, value: num(a.scoreTotal), meta: a.examType === "SKB" ? "SKB" : a.passedPg ? "Lolos PG" : "Belum PG" }))
-      : (business.orders ?? []).map((o) => ({ id: o.id, title: o.userName, note: o.productName, value: `Rp${num(o.amountIdr)}`, meta: ORDER_LABEL[o.status] }));
-  const to: TabId = view === "activity" ? "activity" : view === "attempts" ? "sessions" : "orders";
+  const { to, columns, rows } = ({
+    activity: () => ({
+      to: "activity" as TabId, columns: ["Peserta", "Aktivitas", "Waktu"],
+      rows: business.latest.map((e): Row => ({
+        id: e.id, photo: e.avatarUrl, member: Boolean(e.who), name: e.who || `Tamu ${e.guest ?? ""}`,
+        what: `${ACTIVITY[e.kind as ActivityKind] ?? e.kind}${e.detail ? ` · ${e.detail}` : ""}`, value: relatif(e.at),
+      })),
+    }),
+    attempts: () => ({
+      to: "sessions" as TabId, columns: ["Peserta", "Paket", "Skor", "Status"],
+      rows: (business.attempts ?? []).map((a): Row => ({
+        id: a.id, photo: a.avatarUrl, member: true, name: a.userName, what: a.packageTitle, value: num(a.scoreTotal),
+        status: a.examType === "SKB" ? ["SKB", "slate"] : a.passedPg ? ["Lolos PG", "green"] : ["Belum PG", "amber"],
+      })),
+    }),
+    orders: () => ({
+      to: "orders" as TabId, columns: ["Peserta", "Paket", "Nominal", "Status"],
+      rows: (business.orders ?? []).map((o): Row => ({
+        id: o.id, photo: o.avatarUrl, member: true, name: o.userName, what: o.productName, value: `Rp${num(o.amountIdr)}`,
+        status: [ORDER_LABEL[o.status], o.status === "PAID" ? "green" : o.status === "PENDING" ? "amber" : "slate"],
+      })),
+    }),
+  })[view]();
 
   return (
-    <section className={`${panel} p-5`}>
+    <section className={`${card} p-5`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Switcher label="Daftar terbaru" value={view} onChange={setView} options={[["activity", "Aktivitas"], ["attempts", "Hasil tryout"], ["orders", "Pesanan"]]} />
-        <button type="button" onClick={() => go(to)} className="inline-flex items-center gap-0.5 text-[12.5px] font-medium text-maroon-700 hover:underline">
-          Semua <ChevronRight aria-hidden size={14} />
-        </button>
+        <Segmented label="Daftar terbaru" value={view} onChange={setView} options={[{ value: "activity", label: "Aktivitas" }, { value: "attempts", label: "Hasil tryout" }, { value: "orders", label: "Pesanan" }]} />
+        <button type="button" onClick={() => go(to)} className={link}>Lihat semua</button>
       </div>
-      {rows.length === 0 ? <p className="py-8 text-center text-[13px] text-slate-500">Belum ada data.</p> : (
-        <ul className="mt-3 divide-y divide-slate-100">
-          {rows.map((r) => (
-            <li key={r.id} className="flex items-center gap-3 py-2.5">
-              <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-maroon-50 text-[13px] font-semibold text-maroon-700">{r.title.slice(0, 1).toUpperCase()}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold text-slate-900">{r.title}</span>
-                <span className="block truncate text-[12px] text-slate-500">{r.note}</span>
-              </span>
-              <span className="shrink-0 text-right" suppressHydrationWarning>
-                {r.value && <span className="block text-[13px] font-semibold text-slate-900 tabular-nums">{r.value}</span>}
-                <span className="block text-[11.5px] text-slate-400">{r.meta}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
+      {rows.length === 0 ? <p className="py-6 text-[13px] text-slate-500">Belum ada data.</p> : (
+        <table className="mt-4 w-full table-fixed text-left text-[13px]">
+          <thead className="bg-surface text-[12px] text-slate-500">
+            <tr>
+              {columns.map((c, i) => (
+                <th key={c} scope="col" className={`px-3 py-2.5 font-normal first:rounded-l-lg last:rounded-r-lg ${i === 1 ? "hidden sm:table-cell sm:w-[42%]" : i === 2 && columns.length > 3 ? "hidden sm:table-cell sm:w-[15%]" : i ? "w-[38%] sm:w-[16%]" : ""}`}>{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {rows.slice(0, 5).map((r) => (
+              <tr key={r.id}>
+                <td className="px-3 py-2.5">
+                  <span className="flex items-center gap-2.5">
+                    {r.member ? <UserAvatar name={r.name} avatarUrl={r.photo} className="size-8!" />
+                      : <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-400"><UserRound size={15} /></span>}
+                    <span className="min-w-0">
+                      <span className="block truncate text-slate-900">{r.name}</span>
+                      <span className="block truncate text-[12px] text-slate-400 sm:hidden">{r.what}</span>
+                    </span>
+                  </span>
+                </td>
+                <td className="hidden truncate px-3 py-2.5 text-slate-600 sm:table-cell">{r.what}</td>
+                <td className={`px-3 py-2.5 text-[12.5px] text-slate-600 tabular-nums ${r.status ? "hidden sm:table-cell" : ""}`} suppressHydrationWarning>{r.value}</td>
+                {r.status && <td className={`px-3 py-2.5 text-[12.5px] whitespace-nowrap ${STATUS[r.status[1]]}`}><span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-current align-middle" />{r.status[0]}<span className="block text-[12px] text-slate-400 tabular-nums sm:hidden">{r.value}</span></td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </section>
   );

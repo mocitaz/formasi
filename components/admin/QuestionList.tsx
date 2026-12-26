@@ -1,16 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Eye, Image as ImageIcon, Plus, Trash2, Upload } from "lucide-react";
+import { BookOpen, Copy, Eye, PenLine, Target, Trash2 } from "lucide-react";
 import { QuestionContent } from "@/components/QuestionContent";
 import { num } from "@/lib/format";
 import { isLive } from "@/lib/tryout/roles";
 import { SUBTOPICS_BY_CATEGORY, type BankQuestion, type ContentStatus, type Difficulty, type TryoutPackage } from "@/lib/tryout/taxonomy";
-import { heroPrimary, heroSecondary, PageHero } from "./PageHero";
+import { PageHeader, StatCards } from "./page";
 import { CATEGORIES, DIFFICULTY_LABEL, STATUS_LABEL } from "./labels";
 import { Trash } from "./History";
 import { QuestionPreview } from "./QuestionPreview";
-import { Button, callApi, ConfirmDialog, Dialog, Empty, IconButton, Pagination, Panel, SearchInput, Select, type Notify } from "./ui";
+import { Button, callApi, ConfirmDialog, Dialog, Empty, IconButton, Pagination, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
 
 import { PAGE_SIZE } from "@/lib/admin/page";
 import { EMPTY_FILTER, type QuestionFilter } from "@/lib/admin/question-filter";
@@ -18,6 +18,8 @@ import type { questionPage } from "@/lib/admin/questions";
 import type { SimilarPair } from "@/lib/admin/similar";
 import { withoutTables } from "@/lib/tryout/table";
 export type { QuestionFilter } from "@/lib/admin/question-filter";
+
+const STATUS_TEXT: Record<ContentStatus, string> = { PUBLISHED: "text-emerald-700", REVIEW: "text-amber-700", DRAFT: "text-slate-500", ARCHIVED: "text-slate-400" };
 
 export function QuestionList({
   result,
@@ -104,190 +106,132 @@ export function QuestionList({
     notify("Soal dihapus.");
   };
 
-  const LEVELS = [["EASY", "bg-maroon-200"], ["MEDIUM", "bg-maroon-400"], ["HOTS", "bg-maroon-700"]] as const;
-  const selectClass = "!w-full";
+  // Jumlah per tingkat mengikuti kategori yang sedang dibuka
+  const levelCount = (d: Difficulty) => (filter.category === "ALL" ? CATEGORIES : [filter.category]).reduce((n, c) => n + (counts.levels[c]?.[d] ?? 0), 0);
+  const allPicked = rows.length > 0 && rows.every((q) => picked.has(q.id));
+  const columns = isAdmin
+    ? "grid-cols-[auto_minmax(0,1fr)_auto] md:grid-cols-[auto_minmax(0,1fr)_170px_70px_96px_76px]"
+    : "grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_170px_70px_96px_76px]";
+  const pageCheck = (
+    <input type="checkbox" aria-label="Pilih semua soal di halaman ini" checked={allPicked}
+      onChange={(e) => setPicked((s) => {
+        const next = new Set(s);
+        for (const q of rows) if (e.target.checked) next.add(q.id); else next.delete(q.id);
+        return next;
+      })} />
+  );
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <PageHero
-        eyebrow="Bank soal"
-        title={`${num(counts.all)} soal, ${pubPct}% sudah tayang`}
-        detail={counts.duplicates ? `${num(counts.duplicates)} soal kembar perlu dibereskan.` : "Tidak ada soal yang tersalin persis."}
-        art="korpri-duo-laptop"
-        actions={
-          <>
-            <button type="button" className={heroPrimary} onClick={() => onOpen("baru")}><Plus aria-hidden className="size-4" /> Tulis soal</button>
-            <button type="button" className={heroSecondary} onClick={onImport}><Upload aria-hidden className="size-4" /> Impor</button>
-            {isAdmin && <button type="button" className={heroSecondary} onClick={() => setTrash(true)}>Terhapus</button>}
-          </>
-        }
-        stats={[
-          { label: "Tayang", value: num(counts.published), note: "dipakai peserta", onClick: () => set({ status: "PUBLISHED" }), active: filter.status === "PUBLISHED" },
-          { label: "Draf & tinjauan", value: num(counts.draft + counts.review), note: `${num(counts.draft)} draf · ${num(counts.review)} tinjauan`, onClick: () => set({ status: counts.review > 0 ? "REVIEW" : "DRAFT" }), active: filter.status === "DRAFT" || filter.status === "REVIEW" },
-          { label: "Latihan publik", value: num(counts.practice), note: "tidak dipakai paket", onClick: () => set({ practice: "YES" }), active: filter.practice === "YES" },
-          { label: "Soal kembar", value: num(counts.duplicates), note: searching ? "mencari…" : "klik untuk melihat", warn: counts.duplicates > 0, onClick: () => void findSimilar() },
-        ]}
-      />
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Bank soal" desc={`${num(counts.all)} soal, ${pubPct}% sudah tayang`}>
+        {isAdmin && <Button variant="ghost" onClick={() => setTrash(true)}>Terhapus</Button>}
+        <Button variant="ghost" onClick={onImport}>Impor soal</Button>
+        <Button variant="primary" onClick={() => onOpen("baru")}>Tulis soal</Button>
+      </PageHeader>
 
-      <div role="group" aria-label="Kategori soal" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {CATEGORIES.map((c) => {
-          const total = counts.byCat[c] ?? 0;
-          const level = counts.levels[c] ?? { EASY: 0, MEDIUM: 0, HOTS: 0 };
-          const on = filter.category === c;
-          return (
-            <button key={c} type="button" aria-pressed={on} onClick={() => set({ category: on ? "ALL" : c, subTopic: "" })}
-              className="rounded-[20px] bg-white p-4 text-left shadow-[0_3px_18px_#401a2008] ring-maroon-600 transition hover:-translate-y-0.5 aria-pressed:ring-2">
-              <span className="flex items-baseline justify-between gap-2">
-                <b className="text-[14px] font-bold text-slate-900">{c}</b>
-                <span className="text-[20px] font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{num(total)}</span>
-              </span>
-              <span className="mt-3 flex h-1.5 gap-0.5 overflow-hidden rounded-full bg-slate-100">
-                {LEVELS.map(([key, color]) => level[key] > 0 && <span key={key} className={color} style={{ width: `${(level[key] / Math.max(1, total)) * 100}%` }} />)}
-              </span>
-              <span className="mt-2 flex flex-col gap-0.5 text-[11px] text-slate-500 tabular-nums sm:flex-row sm:justify-between">
-                {LEVELS.map(([key, color]) => (
-                  <span key={key} className="inline-flex items-center gap-1"><i className={`size-1.5 rounded-full ${color}`} />{DIFFICULTY_LABEL[key]} {num(level[key])}</span>
-                ))}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <StatCards items={[
+        { label: "Tayang", value: num(counts.published), note: "dipakai peserta", icon: BookOpen, tone: "green", active: filter.status === "PUBLISHED", onClick: () => set({ status: filter.status === "PUBLISHED" ? "" : "PUBLISHED" }) },
+        { label: "Belum tayang", value: num(counts.draft + counts.review), note: `${num(counts.draft)} draf, ${num(counts.review)} tinjauan`, icon: PenLine, tone: "amber", active: filter.status === "DRAFT" || filter.status === "REVIEW", onClick: () => set({ status: filter.status === "DRAFT" || filter.status === "REVIEW" ? "" : counts.review > 0 ? "REVIEW" : "DRAFT" }) },
+        { label: "Latihan publik", value: num(counts.practice), note: "tidak dipakai paket", icon: Target, tone: "blue", active: filter.practice === "YES", onClick: () => set({ practice: filter.practice === "YES" ? "" : "YES" }) },
+        { label: "Soal kembar", value: num(counts.duplicates), note: searching ? "mencari…" : counts.duplicates ? "lihat soal yang mirip" : "tidak ada", icon: Copy, tone: "violet", onClick: () => void findSimilar() },
+      ]} />
 
       <Panel>
-        <div className="space-y-2.5 border-b border-black/[0.05] p-4 sm:px-5">
-          <div className="flex items-center gap-2.5">
-            <SearchInput value={filter.search} onChange={(search) => set({ search })} placeholder="Cari teks soal, subtopik, atau ID…" className="min-w-0 flex-1" />
-            {isFiltered && <Button variant="ghost" onClick={() => onFilter(EMPTY_FILTER)}>Reset</Button>}
+        <div className="space-y-3 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Segmented label="Kategori soal" value={filter.category} onChange={(category) => set({ category, subTopic: "" })}
+              options={[{ value: "ALL", label: "Semua" }, ...CATEGORIES.map((c) => ({ value: c, label: <>{c} <span className="opacity-60">{num(counts.byCat[c] ?? 0)}</span></> }))]} />
+            <SearchInput value={filter.search} onChange={(search) => set({ search })} placeholder="Cari soal, subtopik, atau ID" className="w-full sm:w-64" />
           </div>
-          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-            <Select aria-label="Subtopik" value={filter.subTopic} disabled={filter.category === "ALL"} onChange={(e) => set({ subTopic: e.target.value })} className={selectClass}>
-              <option value="">{filter.category === "ALL" ? "Subtopik (pilih kategori)" : "Semua subtopik"}</option>
-              {filter.category !== "ALL" && SUBTOPICS_BY_CATEGORY[filter.category].map((s) => <option key={s}>{s}</option>)}
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+            {filter.category !== "ALL" && (
+              <Select aria-label="Subtopik" value={filter.subTopic} onChange={(e) => set({ subTopic: e.target.value })} className="sm:w-48">
+                <option value="">Subtopik</option>
+                {SUBTOPICS_BY_CATEGORY[filter.category].map((s) => <option key={s}>{s}</option>)}
+              </Select>
+            )}
+            <Select aria-label="Kesulitan" value={filter.difficulty} onChange={(e) => set({ difficulty: e.target.value as Difficulty | "" })} className="sm:w-44">
+              <option value="">Kesulitan</option>
+              {(Object.entries(DIFFICULTY_LABEL) as [Difficulty, string][]).map(([v, l]) => <option key={v} value={v}>{l} ({num(levelCount(v))})</option>)}
             </Select>
-            <Select aria-label="Kesulitan" value={filter.difficulty} onChange={(e) => set({ difficulty: e.target.value as Difficulty | "" })} className={selectClass}>
-              <option value="">Semua kesulitan</option>
-              {Object.entries(DIFFICULTY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </Select>
-            <Select aria-label="Status" value={filter.status} onChange={(e) => set({ status: e.target.value as ContentStatus | "" })} className={selectClass}>
-              <option value="">Semua status</option>
+            <Select aria-label="Status" value={filter.status} onChange={(e) => set({ status: e.target.value as ContentStatus | "" })} className="sm:w-40">
+              <option value="">Status</option>
               {Object.entries(STATUS_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </Select>
-            <Select aria-label="Latihan publik" value={filter.practice} onChange={(e) => set({ practice: e.target.value as QuestionFilter["practice"] })} className={selectClass}>
-              <option value="">Semua penggunaan</option>
+            <Select aria-label="Latihan publik" value={filter.practice} onChange={(e) => set({ practice: e.target.value as QuestionFilter["practice"] })} className="sm:w-44">
+              <option value="">Penggunaan</option>
               <option value="YES">Latihan publik</option>
               <option value="NO">Bukan latihan</option>
             </Select>
+            {isFiltered && <Button variant="ghost" onClick={() => onFilter(EMPTY_FILTER)}>Reset</Button>}
           </div>
         </div>
 
-        {isAdmin && rows.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2.5 border-b border-black/[0.05] bg-slate-50 px-5 py-2.5 text-[12.5px] sm:px-6">
-            <label className="flex items-center gap-2 text-slate-600">
-              <input type="checkbox" checked={rows.every((q) => picked.has(q.id))}
-                onChange={(e) => setPicked((s) => {
-                  const next = new Set(s);
-                  for (const q of rows) if (e.target.checked) next.add(q.id); else next.delete(q.id);
-                  return next;
-                })} />
-              Pilih halaman ini
-            </label>
-            <button type="button" className="font-medium text-maroon-700" onClick={() => void pickMatching()}>Pilih semua hasil saringan</button>
-            {picked.size > 0 && (
-              <>
-                <b className="text-slate-900">{num(picked.size)} dipilih</b>
-                <button type="button" className="text-slate-500 underline" onClick={() => setPicked(new Set())}>Batal</button>
-                <Select aria-label="Ubah status" value={change.status} onChange={(e) => setChange((c) => ({ ...c, status: e.target.value as ContentStatus | "" }))} className="!w-36">
-                  <option value="">Status…</option>
-                  {Object.entries(STATUS_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        <div className="px-4 sm:px-5">
+          {picked.size > 0 ? (
+            <div className="flex flex-wrap items-center gap-2 rounded-lg bg-surface px-3 py-2 text-[12.5px]">
+              {rows.length > 0 && pageCheck}
+              <b className="ml-1 font-semibold text-slate-900">{num(picked.size)} dipilih</b>
+              <Button size="sm" variant="ghost" onClick={() => void pickMatching()}>Pilih semua hasil</Button>
+              <Button size="sm" variant="ghost" onClick={() => setPicked(new Set())}>Batal</Button>
+              <span className="hidden flex-1 lg:block" />
+              <Select aria-label="Ubah status" value={change.status} onChange={(e) => setChange((c) => ({ ...c, status: e.target.value as ContentStatus | "" }))} className="w-32">
+                <option value="">Status…</option>
+                {Object.entries(STATUS_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </Select>
+              <Select aria-label="Ubah kesulitan" value={change.difficulty} onChange={(e) => setChange((c) => ({ ...c, difficulty: e.target.value as Difficulty | "" }))} className="w-32">
+                <option value="">Kesulitan…</option>
+                {Object.entries(DIFFICULTY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </Select>
+              {filter.category !== "ALL" && (
+                <Select aria-label="Ubah subtopik" value={change.subTopic} onChange={(e) => setChange((c) => ({ ...c, subTopic: e.target.value }))} className="w-40">
+                  <option value="">Subtopik…</option>
+                  {SUBTOPICS_BY_CATEGORY[filter.category].map((s) => <option key={s}>{s}</option>)}
                 </Select>
-                <Select aria-label="Ubah kesulitan" value={change.difficulty} onChange={(e) => setChange((c) => ({ ...c, difficulty: e.target.value as Difficulty | "" }))} className="!w-36">
-                  <option value="">Kesulitan…</option>
-                  {Object.entries(DIFFICULTY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                </Select>
-                {filter.category !== "ALL" && (
-                  <Select aria-label="Ubah subtopik" value={change.subTopic} onChange={(e) => setChange((c) => ({ ...c, subTopic: e.target.value }))} className="!w-44">
-                    <option value="">Subtopik…</option>
-                    {SUBTOPICS_BY_CATEGORY[filter.category].map((s) => <option key={s}>{s}</option>)}
-                  </Select>
-                )}
-                <Button size="sm" variant="dark" disabled={!change.status && !change.difficulty && !change.subTopic} onClick={() => setConfirmBulk(true)}>
-                  Terapkan
-                </Button>
-              </>
-            )}
-          </div>
-        )}
+              )}
+              <Button size="sm" variant="primary" disabled={!change.status && !change.difficulty && !change.subTopic} onClick={() => setConfirmBulk(true)}>Terapkan</Button>
+            </div>
+          ) : rows.length > 0 && (
+            <div className={`grid ${columns} min-h-10 items-center gap-x-4 rounded-lg bg-surface px-3 text-[12px] text-slate-500`}>
+              {isAdmin && pageCheck}
+              <span>Soal</span>
+              <span className="hidden md:block">Subtopik</span>
+              <span className="hidden md:block">Tingkat</span>
+              <span className="hidden md:block">Status</span>
+              <span className="hidden md:block" />
+            </div>
+          )}
 
-        <div className="admin-rows" data-stale={refreshing}>{rows.length === 0 ? (
-          <Empty title="Tidak ada soal yang cocok">Ubah kata kunci atau reset filter untuk melihat semua soal.</Empty>
-        ) : (
-          <ul className="divide-y divide-black/[0.05]">
-            {rows.map((q) => (
-              <li
-                key={q.id}
-                className="group relative flex items-start gap-4 px-5 py-4 transition-colors hover:bg-slate-50 sm:px-6"
-              >
-                {isAdmin && (
-                  <input type="checkbox" aria-label={`Pilih soal ${q.id}`} checked={picked.has(q.id)} onChange={() => toggle(q.id)} className="relative z-10 mt-2" />
-                )}
-                <span className="mt-0.5 inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11.5px] font-semibold text-slate-900">
-                  {q.category}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <button type="button" onClick={() => onOpen(q.id)} className="block w-full text-left after:absolute after:inset-0">
-                    <QuestionContent brief text={q.stem} className="line-clamp-2 text-[13.5px] leading-relaxed font-medium text-slate-900" />
-                  </button>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-slate-500">
-                    <span className="font-medium text-slate-600">{q.subTopic}</span>
-                    <span aria-hidden className="text-slate-300">·</span>
-                    <span>{DIFFICULTY_LABEL[q.difficulty]}</span>
-                    {q.practice && (
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                        Latihan publik
-                      </span>
-                    )}
-                    {q.imageUrl && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                        <ImageIcon aria-hidden className="size-3" /> Bergambar
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <div className="relative z-10 flex shrink-0 items-center gap-1.5">
-                  <span
-                    className={`mr-1.5 hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium sm:inline-flex ${
-                      q.status === "PUBLISHED"
-                        ? "bg-emerald-50 text-emerald-700"
-                        : q.status === "REVIEW"
-                          ? "bg-amber-50 text-amber-800"
-                          : "bg-slate-100 text-slate-500"
-                    }`}
-                  >
-                    <span
-                      className={`size-1.5 rounded-full ${
-                        q.status === "PUBLISHED"
-                          ? "bg-emerald-500"
-                          : q.status === "REVIEW"
-                            ? "bg-amber-500"
-                            : "bg-slate-400"
-                      }`}
-                    />
-                    {STATUS_LABEL[q.status]}
-                  </span>
-                  <IconButton label="Lihat soal" onClick={() => setPreview(q)}>
-                    <Eye />
-                  </IconButton>
-                  {canDelete(q) && (
-                    <IconButton label="Hapus soal" onClick={() => setDeleting(q)} className="hover:bg-maroon-50 hover:text-maroon-600">
-                      <Trash2 />
-                    </IconButton>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}</div>
+          <div className="admin-rows" data-stale={refreshing}>{rows.length === 0 ? (
+            <Empty title="Tidak ada soal yang cocok">Ubah kata kunci atau reset filter untuk melihat semua soal.</Empty>
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {rows.map((q) => {
+                const status = <span className={`whitespace-nowrap ${STATUS_TEXT[q.status]}`}><span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-current align-middle" />{STATUS_LABEL[q.status]}</span>;
+                return (
+                  <li key={q.id} className={`relative grid ${columns} items-center gap-x-4 rounded-lg px-3 py-3.5 text-[12.5px] text-slate-500 transition-colors hover:bg-surface`}>
+                    {isAdmin && <input type="checkbox" aria-label={`Pilih soal ${q.id}`} checked={picked.has(q.id)} onChange={() => toggle(q.id)} className="relative z-10" />}
+                    <div className="min-w-0">
+                      <button type="button" onClick={() => onOpen(q.id)} className="block w-full text-left after:absolute after:inset-0">
+                        <QuestionContent brief text={q.stem} className="line-clamp-2 text-[13px] leading-relaxed text-slate-900" />
+                      </button>
+                      <p className="mt-1 text-[12px] text-slate-400 md:hidden">{q.category} · {q.subTopic} · {DIFFICULTY_LABEL[q.difficulty]}</p>
+                      <p className="mt-0.5 text-[12px] md:hidden">{status}</p>
+                      {(q.practice || q.imageUrl) && <p className="mt-0.5 text-[12px] text-slate-400">{[q.practice && "Latihan publik", q.imageUrl && "Bergambar"].filter(Boolean).join(" · ")}</p>}
+                    </div>
+                    <span className="hidden min-w-0 md:block"><span className="block truncate text-slate-700">{q.subTopic}</span><span className="text-[12px] text-slate-400">{q.category}</span></span>
+                    <span className="hidden md:block">{DIFFICULTY_LABEL[q.difficulty]}</span>
+                    <span className="hidden md:block">{status}</span>
+                    <span className="relative z-10 flex flex-col items-end md:flex-row md:justify-end">
+                      <IconButton label="Lihat soal" onClick={() => setPreview(q)}><Eye /></IconButton>
+                      {canDelete(q) && <IconButton label="Hapus soal" onClick={() => setDeleting(q)} className="hover:text-maroon-600"><Trash2 /></IconButton>}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}</div>
+        </div>
         <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="soal" onPage={(p) => onFilter({ ...filter, page: p })} />
       </Panel>
 
@@ -298,7 +242,7 @@ export function QuestionList({
           title={`${preview.category} · ${preview.subTopic}`}
           onClose={() => setPreview(null)}
           footer={
-            <Button variant="dark" onClick={() => onOpen(preview.id)}>
+            <Button variant="primary" onClick={() => onOpen(preview.id)}>
               Buka di editor
             </Button>
           }
@@ -309,7 +253,7 @@ export function QuestionList({
 
       {deleting && (
         <ConfirmDialog title="Hapus soal ini?" confirmLabel="Hapus soal" danger busy={busy} onConfirm={() => void onDelete()} onClose={() => setDeleting(null)}>
-          <p className="line-clamp-3 rounded-2xl bg-slate-50 px-3.5 py-2.5 text-slate-900">{withoutTables(deleting.stem)}</p>
+          <p className="line-clamp-3 rounded-xl bg-surface px-4 py-3 text-slate-900">{withoutTables(deleting.stem)}</p>
           {usedIn.length > 0 && (
             <p className="mt-3 text-slate-900">
               Soal ini juga akan keluar dari {usedIn.length} paket: <strong>{usedIn.map((p) => p.title).join(", ")}</strong>.
@@ -327,16 +271,16 @@ export function QuestionList({
         </ConfirmDialog>
       )}
       {similar && (
-        <Dialog side width="max-w-2xl" title={`Soal mirip (${similar.length})`} onClose={() => setSimilar(null)}>
+        <Dialog side width="max-w-2xl" title={similar.length < 100 ? `${num(similar.length)} pasang soal mirip` : "100 pasang soal paling mirip"} onClose={() => setSimilar(null)}>
           {similar.length === 0 ? <Empty title="Tidak ada soal yang mirip" /> : (
-            <ul className="space-y-3">
+            <ul className="divide-y divide-slate-100">
               {similar.map((p) => (
-                <li key={`${p.a.id}-${p.b.id}`} className="rounded-2xl border border-black/[0.08] p-3 text-[13px]">
-                  <p className="mb-2 text-[11.5px] font-semibold text-slate-500">{p.a.category} · mirip {p.score}%</p>
+                <li key={`${p.a.id}-${p.b.id}`} className="py-4 text-[13px] first:pt-0">
+                  <p className="mb-1 text-[12px] text-slate-500">{p.a.category} · mirip {p.score}%</p>
                   {[p.a, p.b].map((q) => (
-                    <button key={q.id} type="button" onClick={() => onOpen(q.id)} className="block w-full rounded-xl px-2 py-1.5 text-left hover:bg-slate-50">
+                    <button key={q.id} type="button" onClick={() => onOpen(q.id)} className="-mx-3 block w-[calc(100%+1.5rem)] rounded-lg px-3 py-2 text-left hover:bg-surface">
                       <span className="line-clamp-2 text-slate-900">{withoutTables(q.stem)}</span>
-                      <span className="text-[11px] text-slate-400">{q.id} · buka</span>
+                      <span className="text-[12px] text-slate-400">{q.id}</span>
                     </button>
                   ))}
                 </li>

@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, Send } from "lucide-react";
+import { Mail, PlugZap, Send, TriangleAlert } from "lucide-react";
 import type { EmailTemplateId } from "@/lib/email/brevo";
-import { Badge, Button, callApi, Empty, Field, Input, Panel, PanelHeader, SearchInput, Segmented, Select, type Notify } from "./ui";
+import { Button, callApi, Dialog, Empty, Input, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
 import { RowsLoading } from "./Loading";
 import { useAdminPage } from "./useAdminPage";
 import { Campaign } from "./Campaign";
 import { num, tanggalJam } from "@/lib/format";
-import { heroPrimary, PageHero } from "./PageHero";
+import { PageHeader, StatCards, StatusText } from "./page";
 import type { EmailLogEntry } from "@/lib/email/log";
 
 type TemplatePreview = {
@@ -34,15 +34,19 @@ const TEMPLATE_DESC: Record<EmailTemplateId, string> = {
   otp_verify: "Kode 6 angka untuk verifikasi email dan reset password.",
 };
 
+const COLUMNS = "grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_10rem_5.5rem]";
+
 export function EmailCenter({ notify }: { notify: Notify }) {
   const [data, setData] = useState<EmailCenterPayload | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeId, setActiveId] = useState<EmailTemplateId>("tryout_result");
+  const [activeId, setActiveId] = useState<EmailTemplateId | null>(null);
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const [testEmail, setTestEmail] = useState("");
   const [sending, setSending] = useState(false);
+  const [tab, setTab] = useState<"blast" | "templates" | "log">("blast");
+  const [search, setSearch] = useState("");
   const [onlyFailed, setOnlyFailed] = useState(false);
-  const { data: log, message: logMessage, refreshing: logRefreshing, reload: reloadLog } = useAdminPage<{ entries: EmailLogEntry[] }>("/api/admin/email/log");
+  const { data: log, message: logMessage, refreshing: logRefreshing, reload: reloadLog } = useAdminPage<{ entries: EmailLogEntry[] }>("/api/admin/email/log", "rows");
 
   useEffect(() => {
     let alive = true;
@@ -63,7 +67,7 @@ export function EmailCenter({ notify }: { notify: Notify }) {
     };
   }, [notify]);
 
-  const active = data?.templates.find((t) => t.id === activeId) ?? data?.templates[0] ?? null;
+  const active = data?.templates.find((t) => t.id === activeId) ?? null;
 
   async function sendTest(e: React.FormEvent) {
     e.preventDefault();
@@ -84,106 +88,97 @@ export function EmailCenter({ notify }: { notify: Notify }) {
   const entries = log?.entries ?? [];
   const failed = entries.filter((e) => !e.ok).length;
 
+  const query = search.trim().toLowerCase();
+  const rows = entries.filter((e) => (!onlyFailed || !e.ok) && `${e.toEmail} ${e.subject}`.toLowerCase().includes(query));
+
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <PageHero
-        eyebrow="Email Center"
-        title={!data ? "Memuat email…" : data.configured ? "Email siap dikirim" : "Pengiriman email belum aktif"}
-        detail={!data ? "Mengambil template dan log pengiriman." : data.configured ? `Dikirim dari ${data.senderEmail} lewat Brevo.` : "Pratinjau tersedia. Pengiriman belum diaktifkan di server."}
-        art="cpns-auth-group"
-        actions={<button type="button" className={heroPrimary} onClick={() => document.getElementById("email-tes")?.focus()}><Send aria-hidden className="size-4" /> Kirim email tes</button>}
-        stats={[
-          { label: "Terkirim", value: num(entries.length - failed), note: "dari 200 terakhir" },
-          { label: "Gagal", value: num(failed), note: failed ? "klik untuk melihat" : "tidak ada", warn: failed > 0, active: onlyFailed, onClick: () => setOnlyFailed(!onlyFailed) },
-          { label: "Template", value: num(data?.templates.length ?? 0), note: "terkirim otomatis" },
-          { label: "Layanan", value: data ? (data.configured ? "Aktif" : "Mati") : "…", note: "Brevo", warn: Boolean(data && !data.configured) },
-        ]}
-      />
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Email Center" desc={!data ? "Mengambil template dan riwayat pengiriman" : data.configured ? `Dikirim dari ${data.senderEmail} lewat Brevo` : "Pengiriman belum diaktifkan di server ini"} />
 
-      <Campaign notify={notify} onSent={reloadLog} />
+      <StatCards items={[
+        { label: "Terkirim", value: num(entries.length - failed), note: "dari 200 terakhir", icon: Send, tone: "green" },
+        { label: "Gagal", value: num(failed), note: failed ? "lihat penyebabnya" : "tidak ada", icon: TriangleAlert, tone: "red", active: tab === "log" && onlyFailed, onClick: () => { setOnlyFailed(!(tab === "log" && onlyFailed)); setTab("log"); } },
+        { label: "Template", value: num(data?.templates.length ?? 0), note: "terkirim otomatis", icon: Mail, tone: "blue" },
+        { label: "Layanan", value: data ? (data.configured ? "Aktif" : "Mati") : "…", note: "Brevo", icon: PlugZap, tone: data?.configured ? "green" : "amber" },
+      ]} />
 
-      {loading ? <Panel><RowsLoading rows={6} /></Panel> : !data || !active ? (
-        <Panel><Empty title="Gagal memuat template email" /></Panel>
-      ) : (
-        <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
-          <Panel className="flex flex-col">
-            <PanelHeader title="Template" desc="Pilih untuk melihat isinya." />
-            <ul className="flex-1 space-y-1.5 p-3">
-              {data.templates.map((tpl) => (
-                <li key={tpl.id}>
-                  <button type="button" aria-pressed={tpl.id === active.id} onClick={() => setActiveId(tpl.id)}
-                    className="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left hover:bg-surface aria-pressed:bg-maroon-50">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface text-slate-500 group-aria-pressed:bg-maroon-600 group-aria-pressed:text-white"><Mail aria-hidden size={16} /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] font-semibold text-slate-900">{tpl.label}</span>
-                      <span className="line-clamp-2 text-[11.5px] leading-4 text-slate-500">{TEMPLATE_DESC[tpl.id]}</span>
-                    </span>
-                  </button>
+      <Panel>
+        <div className="flex flex-wrap items-center gap-2 p-4 pb-3 sm:p-5 sm:pb-3">
+          <Segmented label="Bagian email" value={tab} onChange={setTab} options={[
+            { value: "blast", label: "Blast" },
+            { value: "templates", label: "Template" },
+            { value: "log", label: "Riwayat" },
+          ]} />
+          {tab === "log" && (
+            <>
+              <SearchInput value={search} onChange={setSearch} placeholder="Cari email atau judul" className="w-full sm:ml-auto sm:w-60" />
+              <Select aria-label="Status pengiriman" value={onlyFailed ? "failed" : "all"} onChange={(e) => setOnlyFailed(e.target.value === "failed")} className="w-40">
+                <option value="all">Semua status</option>
+                <option value="failed">Gagal saja</option>
+              </Select>
+              <Button variant="ghost" disabled={logRefreshing} onClick={reloadLog}>Muat ulang</Button>
+            </>
+          )}
+        </div>
+
+        {tab === "blast" && <Campaign notify={notify} onSent={reloadLog} />}
+
+        {tab === "templates" && (loading ? <RowsLoading rows={6} /> : !data ? <Empty title="Gagal memuat template email" /> : (
+          <ul className="divide-y divide-slate-100 px-5 pb-3 sm:px-6">
+            {data.templates.map((tpl) => (
+              <li key={tpl.id} className="flex items-center gap-6 py-3.5">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[13.5px] text-slate-900">{tpl.label}</p>
+                  <p className="mt-0.5 text-[12.5px] text-slate-500">{TEMPLATE_DESC[tpl.id]}</p>
+                </div>
+                <Button size="sm" onClick={() => setActiveId(tpl.id)}>Lihat</Button>
+              </li>
+            ))}
+          </ul>
+        ))}
+
+        {tab === "log" && (logMessage ?? (rows.length === 0 ? <Empty title={entries.length ? "Tidak ada yang cocok" : "Belum ada email tercatat"} /> : (
+          <div className="admin-rows px-4 pb-4 sm:px-5" data-stale={logRefreshing}>
+            <div className={`grid ${COLUMNS} min-h-10 items-center gap-x-4 rounded-lg bg-surface px-3 text-[12px] text-slate-500`}>
+              <span>Email</span><span className="hidden lg:block">Penerima</span><span className="hidden lg:block">Waktu</span><span className="max-lg:text-right">Status</span>
+            </div>
+            <ul className="max-h-[560px] divide-y divide-slate-100 overflow-y-auto">
+              {rows.map((e) => (
+                <li key={e.id} className={`grid ${COLUMNS} items-center gap-x-4 px-3 py-3 text-[12.5px] text-slate-500`}>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] text-slate-900">{e.subject}</span>
+                    <span className="block truncate text-[12px] text-slate-400 lg:hidden">{e.toEmail}</span>
+                    {e.error && <span className="block truncate text-[12px] text-maroon-600" title={e.error}>{e.error}</span>}
+                  </span>
+                  <span className="hidden truncate lg:block">{e.toEmail}</span>
+                  <time className="hidden text-slate-400 lg:block">{tanggalJam(e.createdAt)}</time>
+                  <StatusText tone={e.ok ? "green" : "red"}>{e.ok ? "Terkirim" : "Gagal"}</StatusText>
                 </li>
               ))}
             </ul>
-            <form onSubmit={sendTest} className="border-t border-black/[0.05] p-5">
-              <Field label="Kirim contoh ke" hint={data.configured ? `Memakai template ${active.label}.` : "Belum bisa mengirim dari server ini."}>
-                <span className="flex gap-2">
-                  <Input id="email-tes" type="email" required value={testEmail} onChange={(e) => setTestEmail(e.target.value)} placeholder="nama@email.com" />
-                  <Button type="submit" variant="dark" disabled={sending || !data.configured}>{sending ? "Mengirim…" : "Kirim"}</Button>
-                </span>
-              </Field>
+          </div>
+        )))}
+      </Panel>
+
+      {active && (
+        <Dialog title={active.label} width="max-w-3xl" onClose={() => setActiveId(null)}
+          footer={
+            <form onSubmit={sendTest} className="flex w-full gap-2">
+              <Input type="email" required aria-label="Kirim contoh ke" disabled={!data?.configured} value={testEmail} onChange={(e) => setTestEmail(e.target.value)}
+                placeholder={data?.configured ? "Kirim contoh ke nama@email.com" : "Belum bisa mengirim dari server ini"} />
+              <Button type="submit" variant="primary" disabled={sending || !data?.configured}>{sending ? "Mengirim…" : "Kirim contoh"}</Button>
             </form>
-          </Panel>
-
-          <Panel className="flex flex-col">
-            <PanelHeader title="Pratinjau" desc={active.subject}
-              action={<Segmented label="Lebar layar" value={viewport} onChange={setViewport} options={[{ value: "desktop", label: "Komputer" }, { value: "mobile", label: "Ponsel" }]} />} />
-            <div className="flex flex-1 justify-center bg-surface p-4">
-              <iframe key={`${active.id}-${viewport}`} title={`Pratinjau ${active.label}`} srcDoc={active.html} sandbox="allow-same-origin"
-                className="min-h-[560px] w-full rounded-xl border border-black/[0.06] bg-white" style={{ maxWidth: viewport === "mobile" ? 390 : 640 }} />
-            </div>
-          </Panel>
-        </div>
+          }>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="min-w-0 flex-1 basis-60 text-[13px] text-slate-500">Judul: <span className="text-slate-900">{active.subject}</span></p>
+            <Segmented label="Lebar layar" value={viewport} onChange={setViewport} options={[{ value: "desktop", label: "Komputer" }, { value: "mobile", label: "Ponsel" }]} />
+          </div>
+          <div className="mt-4 flex justify-center rounded-xl bg-surface p-3">
+            <iframe key={`${active.id}-${viewport}`} title={`Pratinjau ${active.label}`} srcDoc={active.html} sandbox="allow-same-origin"
+              className="h-[52vh] w-full rounded-lg border border-slate-200/70 bg-white" style={{ maxWidth: viewport === "mobile" ? 390 : 640 }} />
+          </div>
+        </Dialog>
       )}
-
-      <EmailLog entries={entries} onlyFailed={onlyFailed} message={logMessage} refreshing={logRefreshing} onReload={reloadLog} onFailed={setOnlyFailed} />
     </div>
-  );
-}
-
-function EmailLog({ entries, onlyFailed, message, refreshing, onReload, onFailed }: {
-  entries: EmailLogEntry[];
-  onlyFailed: boolean;
-  message: React.ReactNode;
-  refreshing: boolean;
-  onReload: () => void;
-  onFailed: (v: boolean) => void;
-}) {
-  const [query, setQuery] = useState("");
-  const rows = entries.filter((e) => (!onlyFailed || !e.ok) && `${e.toEmail} ${e.subject}`.toLowerCase().includes(query.trim().toLowerCase()));
-  return (
-    <Panel>
-      <PanelHeader title="Log pengiriman" desc="200 terakhir. Isi email tidak disimpan." action={<Button size="sm" disabled={refreshing} onClick={onReload}>Muat ulang</Button>} />
-      <div className="grid gap-2.5 border-b border-black/[0.05] p-4 sm:grid-cols-[minmax(0,1fr)_200px] sm:px-5">
-        <SearchInput value={query} onChange={setQuery} placeholder="Cari email atau judul…" />
-        <Select aria-label="Status pengiriman" value={onlyFailed ? "failed" : "all"} onChange={(e) => onFailed(e.target.value === "failed")}>
-          <option value="all">Semua status</option>
-          <option value="failed">Gagal saja</option>
-        </Select>
-      </div>
-      {message ?? (rows.length === 0 ? <Empty title={entries.length ? "Tidak ada yang cocok" : "Belum ada email tercatat"} /> : (
-        <ul data-stale={refreshing} className="admin-rows max-h-[440px] divide-y divide-black/[0.05] overflow-y-auto">
-          {rows.map((e) => (
-            <li key={e.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-3 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_10rem_5.5rem]">
-              <span className="min-w-0">
-                <span className="block truncate text-[13px] font-semibold text-slate-900">{e.subject}</span>
-                <span className="block truncate text-[11.5px] text-slate-500 lg:hidden">{e.toEmail}</span>
-                {e.error && <span className="block truncate text-[11.5px] text-maroon-700">{e.error}</span>}
-              </span>
-              <span className="hidden truncate text-[12.5px] text-slate-600 lg:block">{e.toEmail}</span>
-              <time className="hidden text-[11.5px] text-slate-400 lg:block">{tanggalJam(e.createdAt)}</time>
-              <span className="justify-self-end"><Badge tone={e.ok ? "green" : "red"}>{e.ok ? "Terkirim" : "Gagal"}</Badge></span>
-            </li>
-          ))}
-        </ul>
-      ))}
-    </Panel>
   );
 }

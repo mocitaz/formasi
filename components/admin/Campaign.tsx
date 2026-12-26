@@ -4,8 +4,9 @@ import { useState } from "react";
 import { num, tanggal } from "@/lib/format";
 import type { CampaignId, CampaignResult, campaignStatus } from "@/lib/email/campaign";
 import { SEGMENTS, type Segment } from "@/lib/tryout/broadcast-types";
+import { StatusText } from "./page";
 import { useAdminPage } from "./useAdminPage";
-import { Button, callApi, ConfirmDialog, Dialog, EMPTY_PROOF, Field, Input, Panel, PanelHeader, ProofFields, proofReady, Select, type Notify } from "./ui";
+import { Button, callApi, ConfirmDialog, Dialog, EMPTY_PROOF, Field, Input, ProofFields, proofReady, Select, type Notify } from "./ui";
 
 const API = "/api/admin/email/campaign";
 
@@ -18,7 +19,7 @@ export function Campaign({ notify, onSent }: { notify: Notify; onSent: () => voi
   const [proof, setProof] = useState(EMPTY_PROOF);
   const [sampleTo, setSampleTo] = useState("");
   const [busy, setBusy] = useState(false);
-  if (!data) return <Panel>{message}</Panel>;
+  if (!data) return message;
 
   // Selama pilihan baru dimuat, angka di layar masih milik pilihan lama
   const stale = pending || data.segment !== segment || (chosen !== "" && data.id !== chosen);
@@ -50,18 +51,8 @@ export function Campaign({ notify, onSent }: { notify: Notify; onSent: () => voi
   };
 
   return (
-    <Panel>
-      <PanelHeader
-        title="Blast email"
-        desc={`${status}. Tiap peserta hanya menerima sekali.${data.unsure ? ` ${num(data.unsure)} email tidak pasti terkirim dan tidak dikirim ulang.` : ""}`}
-        action={
-          <div className="flex gap-2">
-            <Button size="sm" disabled={stale} onClick={() => setPreview(true)}>Pratinjau</Button>
-            <Button size="sm" variant="dark" disabled={stale || busy || !data.open || !data.next} onClick={() => setAsking(true)}>Kirim ke {num(data.next)}</Button>
-          </div>
-        }
-      />
-      <div className="grid gap-4 p-5 lg:grid-cols-3">
+    <div className="px-5 pt-3 pb-6 sm:px-6">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Email" hint={data.subject}>
           <Select value={chosen || data.id} onChange={(e) => setChosen(e.target.value as CampaignId)}>
             {data.options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
@@ -72,29 +63,35 @@ export function Campaign({ notify, onSent }: { notify: Notify; onSent: () => voi
             {Object.entries(SEGMENTS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </Select>
         </Field>
-        <form onSubmit={sendSample}>
-          <Field label="Kirim contoh ke">
-            <span className="flex gap-2">
-              <Input type="email" required value={sampleTo} onChange={(e) => setSampleTo(e.target.value)} placeholder="nama@email.com" />
-              <Button type="submit" disabled={stale || busy}>Kirim</Button>
-            </span>
-          </Field>
-        </form>
       </div>
-      <dl aria-busy={stale} className={`grid grid-cols-2 gap-px border-t border-slate-100 bg-slate-100 sm:grid-cols-4 ${stale ? "opacity-60" : ""}`}>
+      <dl aria-busy={stale} className={`mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 ${stale ? "opacity-60" : ""}`}>
         {[
           ["Menunggu", num(data.waiting)], ["Sudah menerima", num(data.sent)], ["Berhenti berlangganan", num(data.optedOut)],
           ["Sisa jatah Brevo", data.credits === null ? "Tidak terbaca" : num(data.credits)],
         ].map(([k, v]) => (
-          <div key={k} className="bg-white px-5 py-3.5">
-            <dt className="text-[11.5px] text-slate-500">{k}</dt>
-            <dd className="mt-0.5 text-[16px] font-semibold text-slate-900 tabular-nums">{v}</dd>
+          <div key={k}>
+            <dt className="text-[12.5px] text-slate-500">{k}</dt>
+            <dd className="mt-1 text-[18px] font-semibold tracking-[-0.02em] text-slate-900 tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>
+      <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-5">
+        <p className="min-w-0 flex-1 text-[12.5px] text-slate-500 max-sm:basis-full">
+          <StatusText tone={data.open ? "green" : "slate"}>{data.open ? "Masa kirim dibuka" : "Masa kirim ditutup"}</StatusText>
+          <span className="mt-0.5 block">{status}. Tiap peserta hanya menerima sekali.{data.unsure ? ` ${num(data.unsure)} email tidak pasti terkirim dan tidak dikirim ulang.` : ""}</span>
+        </p>
+        <Button disabled={stale} onClick={() => setPreview(true)}>Pratinjau</Button>
+        <Button variant="primary" disabled={stale || busy || !data.open || !data.next} onClick={() => setAsking(true)}>Kirim ke {num(data.next)}</Button>
+      </div>
       {preview && (
-        <Dialog title={data.subject} width="max-w-2xl" onClose={() => setPreview(false)}>
-          <iframe title="Pratinjau email" sandbox="allow-same-origin" srcDoc={data.preview} className="h-[65vh] w-full rounded-xl border border-black/[0.08]" />
+        <Dialog title={data.subject} width="max-w-2xl" onClose={() => setPreview(false)}
+          footer={
+            <form onSubmit={sendSample} className="flex w-full gap-2">
+              <Input type="email" required aria-label="Kirim contoh ke" value={sampleTo} onChange={(e) => setSampleTo(e.target.value)} placeholder="Kirim contoh ke nama@email.com" />
+              <Button type="submit" disabled={stale || busy}>Kirim contoh</Button>
+            </form>
+          }>
+          <iframe title="Pratinjau email" sandbox="allow-same-origin" srcDoc={data.preview} className="h-[58vh] w-full rounded-xl border border-slate-200/70" />
         </Dialog>
       )}
       {asking && (
@@ -105,6 +102,6 @@ export function Campaign({ notify, onSent }: { notify: Notify; onSent: () => voi
           <ProofFields value={proof} onChange={setProof} />
         </ConfirmDialog>
       )}
-    </Panel>
+    </div>
   );
 }

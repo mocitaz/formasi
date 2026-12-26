@@ -29,16 +29,16 @@ export async function callApi<T = Record<string, unknown>>(
 }
 
 const BUTTON = {
-  primary: "bg-maroon-600 text-white shadow-[0_6px_16px_-8px_rgba(166,51,60,0.55)] hover:bg-maroon-700",
-  dark: "bg-maroon-600 text-white shadow-[0_6px_16px_-8px_rgba(15,23,42,0.45)] hover:bg-maroon-700",
-  outline: "border border-black/[0.08] bg-white text-slate-900 shadow-[0_2px_6px_-4px_rgba(15,23,42,0.08)] hover:bg-surface",
+  primary: "bg-maroon-600 text-white hover:bg-maroon-700",
+  dark: "bg-maroon-600 text-white hover:bg-maroon-700",
+  outline: "border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900",
   ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
   danger: "bg-maroon-50 text-maroon-600 hover:bg-maroon-100",
 } as const;
 
 export function buttonClass(variant: keyof typeof BUTTON = "outline", size: "sm" | "md" = "md"): string {
-  return `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl font-medium whitespace-nowrap transition-all disabled:cursor-not-allowed disabled:opacity-50 ${
-    size === "sm" ? "h-7.5 px-2.5 text-[11.5px]" : "h-8.5 px-3.5 text-[12px]"
+  return `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+    size === "sm" ? "h-7.5 px-2.5 text-[11.5px]" : "h-9 px-4 text-[12.5px]"
   } ${BUTTON[variant]}`;
 }
 
@@ -58,7 +58,7 @@ export function IconButton({ label, className = "", ...props }: React.ButtonHTML
       aria-label={label}
       title={label}
       {...props}
-      className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 [&>svg]:size-4 ${className}`}
+      className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 [&>svg]:size-4 ${className}`}
     />
   );
 }
@@ -78,7 +78,7 @@ export function Badge({ tone = "neutral", children }: { tone?: Tone; children: R
 export function Panel({ className = "", children }: { className?: string; children: React.ReactNode }) {
   return (
     <section
-      className={`min-w-0 overflow-clip rounded-[20px] border border-black/[0.05] bg-white shadow-[0_6px_20px_-16px_rgba(15,23,42,0.12)] ${className}`}
+      className={`min-w-0 overflow-clip rounded-2xl border border-slate-200/70 bg-white shadow-[0_6px_16px_-12px_rgba(15,23,42,0.14)] ${className}`}
     >
       {children}
     </section>
@@ -107,7 +107,7 @@ export function Empty({ title, children }: { title: string; children?: React.Rea
 }
 
 const CONTROL =
-  "w-full rounded-xl border border-black/[0.07] bg-slate-50 text-[13px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-maroon-600/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/10 disabled:text-slate-500 disabled:opacity-60";
+  "w-full rounded-xl border border-slate-200 bg-white text-[13px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-maroon-600/60 focus:outline-none focus:ring-2 focus:ring-maroon-600/10 disabled:text-slate-500 disabled:opacity-60";
 
 export function Input({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${CONTROL} h-9 px-3 ${className}`} />;
@@ -116,7 +116,7 @@ export function Input({ className = "", ...props }: React.InputHTMLAttributes<HT
 /** Satu-satunya dropdown panel admin. Kelas lebar dipasang di pembungkus, sisanya di kontrolnya. */
 export function Select({ className = "", children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   const classes = className.split(" ").filter(Boolean);
-  const layout = classes.filter((c) => /^(?:[a-z0-9]+:)*!?(?:w-|min-w-|max-w-|flex-|col-span-|shrink|grow)/.test(c));
+  const layout = classes.filter((c) => /^(?:[a-z0-9-]+:)*!?(?:w-|min-w-|max-w-|flex-|col-span-|shrink|grow)/.test(c));
   const look = classes.filter((c) => !layout.includes(c));
   return (
     <span className={`relative block ${layout.length ? layout.join(" ") : "w-full"}`}>
@@ -173,7 +173,7 @@ export function Segmented<T extends string>({
   disabled?: boolean;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-slate-100 p-1">
+    <div role="group" aria-label={label} className="inline-flex max-w-full gap-0.5 overflow-x-auto [scrollbar-width:none] rounded-full bg-slate-100 p-1">
       {options.map((o) => (
         <button
           key={o.value}
@@ -181,9 +181,9 @@ export function Segmented<T extends string>({
           disabled={disabled}
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`h-7.5 shrink-0 rounded-full px-3 text-[11.5px] font-medium whitespace-nowrap tabular-nums transition-all ${
+          className={`h-7 shrink-0 rounded-full px-3 text-[12px] font-medium whitespace-nowrap tabular-nums transition-all ${
             value === o.value
-              ? "bg-maroon-600 text-white shadow-xs"
+              ? "bg-ink text-white"
               : "text-slate-500 hover:text-slate-900"
           }`}
         >
@@ -242,7 +242,7 @@ export function Pagination({ page, pages, total, size, unit, onPage }: { page: n
   );
 }
 
-/** Memakai <dialog> bawaan browser: fokus terkunci di dalam dan Esc menutup. */
+/** Satu-satunya pop-up admin; `side` untuk isi panjang yang dibaca di samping halaman. Memakai <dialog> bawaan browser: fokus terkunci di dalam dan Esc menutup. */
 export function Dialog({
   title,
   onClose,
@@ -277,20 +277,20 @@ export function Dialog({
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className={`fixed w-full flex-col overflow-hidden bg-white p-0 text-ink shadow-2xl backdrop:bg-ink/45 open:flex ${width} ${
-        side ? "inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh" : "m-auto max-h-[min(88dvh,760px)] w-[calc(100%-2rem)] rounded-[24px]"
+      className={`fixed w-full flex-col overflow-hidden bg-white p-0 text-ink shadow-xl backdrop:bg-ink/30 open:flex ${width} ${
+        side ? "inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh sm:inset-y-3 sm:right-3 sm:h-[calc(100dvh-1.5rem)] sm:rounded-2xl" : "m-auto max-h-[min(88dvh,760px)] w-[calc(100%-2rem)] rounded-2xl"
       }`}
     >
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line py-3 pl-5 pr-3">
-        <h2 id={titleId} className="text-base font-semibold">
+      <div className="flex shrink-0 items-center justify-between gap-3 pt-5 pr-4 pb-2 pl-6">
+        <h2 id={titleId} className="text-[16px] font-semibold tracking-[-0.01em]">
           {title}
         </h2>
         <IconButton label="Tutup" onClick={onClose}>
           <X />
         </IconButton>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
-      {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-surface px-5 py-3">{footer}</div>}
+      <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-2 pb-6">{children}</div>
+      {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-100 px-6 py-4">{footer}</div>}
     </dialog>
   );
 }
@@ -331,7 +331,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="text-sm leading-relaxed text-slate-600">{children}</div>
+      <div className="text-[13.5px] leading-relaxed text-slate-600">{children}</div>
     </Dialog>
   );
 }

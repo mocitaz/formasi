@@ -8,6 +8,7 @@ import { UserAvatar } from "@/components/UserAvatar";
 import { num, tanggalJam } from "@/lib/format";
 import type { AdminAttemptDetail } from "@/app/api/admin/sessions/route";
 import { AttemptButtons, type ParticipantAction } from "./ParticipantActions";
+import { card, StatusText } from "./page";
 import { Button, Dialog, Segmented } from "./ui";
 
 export const fmtDuration = (sec: number) => {
@@ -15,7 +16,6 @@ export const fmtDuration = (sec: number) => {
   return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}d`;
 };
 
-const card = "rounded-2xl border border-black/[0.06] bg-white";
 
 /** Panel samping: hasil, ambang, peta nomor, subtopik lemah, lalu soal yang keliru. */
 export function AttemptDetail({ detail, onClose, onAction }: {
@@ -48,37 +48,34 @@ export function AttemptDetail({ detail, onClose, onAction }: {
               onRank={(excluded) => onAction({ action: "rank", attemptId: attempt.id, excluded, ...who })}
             />
           </span>
-          <Button variant="dark" onClick={onClose}>Tutup</Button>
+          <Button onClick={onClose}>Tutup</Button>
         </>
       }
     >
       <div className="space-y-4">
-        <div className="relative overflow-hidden rounded-2xl bg-maroon-800 p-4 text-white sm:p-5">
-          <div aria-hidden className="absolute inset-y-0 right-0 w-[40%] bg-maroon-600 [clip-path:polygon(28%_0,100%_0,100%_100%,0_100%)]" />
-          <div className="relative flex items-center gap-3.5">
-            <UserAvatar name={attempt.userName} avatarUrl={detail.avatarUrl} size="md" />
-            <div className="min-w-0 flex-1">
-              <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(attempt.userEmail)}`} title={attempt.userName} className="flex w-fit max-w-full items-center gap-1 text-[15px] font-bold hover:underline">
-                <span className="truncate">{attempt.userName}</span> <ArrowUpRight aria-hidden size={14} className="shrink-0" />
-              </Link>
-              <p className="truncate text-[12px] text-maroon-50">{attempt.packageTitle}</p>
-              <p className="truncate text-[11.5px] text-maroon-100">{tanggalJam(attempt.submittedAt)}{attempt.instansiNama && ` · ${attempt.instansiNama}`}</p>
-            </div>
-            <div className="shrink-0 text-right">
-              <p className="text-[34px] leading-none font-bold tracking-[-0.04em] tabular-nums">{num(attempt.scoreTotal)}</p>
-              {attempt.examType !== "SKB" && <p className="mt-1 text-[11.5px] font-semibold text-maroon-50">{attempt.passedPg ? "Lolos PG" : "Belum lolos PG"}</p>}
-            </div>
+        <div className="flex items-center gap-3.5">
+          <UserAvatar name={attempt.userName} avatarUrl={detail.avatarUrl} size="lg" />
+          <div className="min-w-0 flex-1">
+            <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(attempt.userEmail)}`} title={attempt.userName} className="flex w-fit max-w-full items-center gap-1 text-[15px] font-semibold text-slate-900 hover:underline">
+              <span className="truncate">{attempt.userName}</span> <ArrowUpRight aria-hidden size={14} className="shrink-0 text-slate-400" />
+            </Link>
+            <p className="truncate text-[12.5px] text-slate-600">{attempt.packageTitle}</p>
+            <p className="truncate text-[12px] text-slate-400">{tanggalJam(attempt.submittedAt)}{attempt.instansiNama && ` · ${attempt.instansiNama}`}</p>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="text-[28px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{num(attempt.scoreTotal)}</p>
+            {attempt.examType !== "SKB" && <p className="mt-1.5 text-[12px]"><StatusText tone={attempt.passedPg ? "green" : "amber"}>{attempt.passedPg ? "Lolos PG" : "Belum lolos PG"}</StatusText></p>}
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate-100 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100 sm:grid-cols-4">
           {[
             ["Waktu", fmtDuration(attempt.durationSec)],
             ["Per soal", `${detail.avgSecPerQuestion} dtk`],
             ["Salah / kosong", `${num(wrongItems.length - empty)} / ${num(empty)}`],
             ["Pindah tab", attempt.tabSwitches === null ? "–" : `${num(attempt.tabSwitches)}×`],
           ].map(([k, v]) => (
-            <div key={k} className="bg-surface px-3.5 py-3">
+            <div key={k} className="bg-white px-4 py-3">
               <dt className="text-[11px] text-slate-500">{k}</dt>
               <dd className="mt-0.5 text-[17px] font-semibold text-slate-900 tabular-nums">{v}</dd>
             </div>
@@ -89,7 +86,7 @@ export function AttemptDetail({ detail, onClose, onAction }: {
           {attempt.ranked ? "Masuk peringkat." : attempt.rankExcluded ? "Dikeluarkan dari peringkat." : "Tidak masuk peringkat."}
         </p>
         {detail.speedFlag === "FAST_SUSPECT" && (
-          <p className="flex items-center gap-2 rounded-2xl bg-amber-50 px-4 py-2.5 text-[12.5px] font-medium text-amber-950">
+          <p className="flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-2.5 text-[12.5px] font-medium text-amber-950">
             <TriangleAlert aria-hidden className="size-4 shrink-0 text-amber-600" /> Rata-rata di bawah 12 detik per soal, kemungkinan asal klik.
           </p>
         )}

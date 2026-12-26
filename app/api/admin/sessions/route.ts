@@ -344,7 +344,7 @@ export const GET = staffRoute("ADMIN", async ({ req }) => {
     },
     packages: bank.packages.map((p) => ({ id: p.id, title: p.title, slug: p.slug })),
     liveSessions,
-    avatars: await avatarsFor(liveSessions.map((s) => s.userEmail)),
+    avatars: await avatarsFor([...liveSessions, ...attempts].map((s) => s.userEmail)),
     attempts,
   });
 });

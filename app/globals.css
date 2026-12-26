@@ -166,10 +166,6 @@
   background: linear-gradient(100deg, var(--shimmer) 35%, var(--shine) 50%, var(--shimmer) 65%) 0 0 / 220% 100%;
   animation: admin-shimmer 1.5s linear infinite;
 }
-.admin-shimmer.on-maroon {
-  --shimmer: rgb(255 255 255 / 0.14);
-  --shine: rgb(255 255 255 / 0.3);
-}
 .admin-loading {
   animation: admin-fade 220ms ease-out 90ms both;
 }
