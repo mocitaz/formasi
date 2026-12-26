@@ -971,7 +971,7 @@
     "category": "SKB",
     "subTopic": "Kelautan, Perikanan & Pengawasan SDKP",
     "difficulty": "MEDIUM",
-    "stem": "Surat yang menyatakan kapal perikanan memenuhi syarat administrasi dan teknis untuk melakukan kegiatan perikanan adalah...",
+    "stem": "Dokumen yang menyatakan kapal perikanan memenuhi syarat administrasi dan teknis untuk melakukan kegiatan perikanan adalah...",
     "imageUrl": null,
     "options": [
       {
@@ -996,13 +996,13 @@
       },
       {
         "key": "E",
-        "text": "Surat Laik Operasi",
+        "text": "Standar Laik Operasi",
         "score": 5
       }
     ],
-    "explanation": "SLO diterbitkan pengawas perikanan sebelum kapal berangkat.",
+    "explanation": "Standar Laik Operasi (SLO) diterbitkan pengawas perikanan sebelum kapal berangkat. Dulu namanya Surat Laik Operasi.",
     "quickTip": "Laik operasi berarti siap dan memenuhi syarat.",
-    "reference": "UU 31/2004 jo. UU 45/2009 tentang Perikanan",
+    "reference": "UU 31/2004 jo. UU 45/2009 jo. UU 6/2023",
     "skbTags": [
       "Pengawasan Kapal Perikanan",
       "Kelautan",

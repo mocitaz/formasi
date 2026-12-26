@@ -1895,38 +1895,38 @@
     "category": "SKB",
     "subTopic": "Statistika & Analisis Data",
     "difficulty": "EASY",
-    "stem": "Sensus Penduduk di Indonesia dilaksanakan setiap...",
+    "stem": "Sensus yang diselenggarakan BPS pada tahun 2003, 2013, dan 2023 adalah sensus...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "1 tahun",
+        "text": "penduduk",
         "score": 0
       },
       {
         "key": "B",
-        "text": "3 tahun",
+        "text": "ekonomi",
         "score": 0
       },
       {
         "key": "C",
-        "text": "10 tahun",
+        "text": "pertanian",
         "score": 5
       },
       {
         "key": "D",
-        "text": "5 tahun",
+        "text": "pendidikan",
         "score": 0
       },
       {
         "key": "E",
-        "text": "20 tahun",
+        "text": "kesehatan",
         "score": 0
       }
     ],
-    "explanation": "Sensus Penduduk dilaksanakan pada tahun berakhiran 0. Sensus Pertanian berakhiran 3 dan Sensus Ekonomi berakhiran 6.",
-    "quickTip": "Tahun berakhiran nol.",
-    "reference": "UU 16/1997 tentang Statistik",
+    "explanation": "Sensus Pertanian diadakan pada 2003, 2013, dan 2023. Sensus Penduduk diadakan pada 2000, 2010, dan 2020, sedangkan Sensus Ekonomi pada 2006, 2016, dan 2026.",
+    "quickTip": "Berakhiran 3: pertanian.",
+    "reference": "Publikasi sensus BPS",
     "skbTags": [
       "Statistik Kependudukan",
       "Statistisi",
@@ -3155,38 +3155,38 @@
     "category": "SKB",
     "subTopic": "Statistika & Analisis Data",
     "difficulty": "EASY",
-    "stem": "Statistik yang diselenggarakan instansi untuk memenuhi tugas pokok instansi itu disebut statistik...",
+    "stem": "Data yang berasal dari catatan pelayanan instansi, misalnya akta kelahiran, disebut data...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "sektoral",
+        "text": "administratif",
         "score": 5
       },
       {
         "key": "B",
-        "text": "deskriptif",
+        "text": "simulasi",
         "score": 0
       },
       {
         "key": "C",
-        "text": "khusus",
+        "text": "eksperimen",
         "score": 0
       },
       {
         "key": "D",
-        "text": "komersial",
+        "text": "geospasial",
         "score": 0
       },
       {
         "key": "E",
-        "text": "inferensial",
+        "text": "sampel",
         "score": 0
       }
     ],
-    "explanation": "Statistik khusus diselenggarakan masyarakat atau swasta untuk kebutuhan spesifik mereka.",
-    "quickTip": "Untuk tugas instansi: sektoral.",
-    "reference": "UU 16/1997 tentang Statistik",
+    "explanation": "Data administratif dicatat ketika layanan diberikan, bukan dikumpulkan lewat survei. Data ini dapat melengkapi sensus dan survei.",
+    "quickTip": "Catatan layanan: administratif.",
+    "reference": "Konsep dan definisi BPS",
     "skbTags": [
       "Etika dan Kelembagaan Statistik",
       "Statistisi",

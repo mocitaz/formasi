@@ -4280,38 +4280,38 @@
     "category": "SKB",
     "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
     "difficulty": "EASY",
-    "stem": "Kebijakan Satu Data Indonesia diatur dalam...",
+    "stem": "Undang-undang yang mengatur Satu Data Indonesia adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Perpres 95 Tahun 2018",
-        "score": 0
-      },
-      {
-        "key": "B",
-        "text": "Perpres 39 Tahun 2019",
-        "score": 5
-      },
-      {
-        "key": "C",
-        "text": "UU 27 Tahun 2022",
-        "score": 0
-      },
-      {
-        "key": "D",
         "text": "UU 14 Tahun 2008",
         "score": 0
       },
       {
+        "key": "B",
+        "text": "UU 28 Tahun 2026",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "UU 43 Tahun 2009",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "UU 25 Tahun 2009",
+        "score": 0
+      },
+      {
         "key": "E",
-        "text": "PP 60 Tahun 2008",
+        "text": "UU 27 Tahun 2022",
         "score": 0
       }
     ],
-    "explanation": "Perpres 39/2019 mengatur Satu Data Indonesia. Perpres 95/2018 mengatur SPBE, dan UU 27/2022 mengatur Pelindungan Data Pribadi.",
-    "quickTip": "Satu Data: 39/2019.",
-    "reference": "Perpres 39/2019",
+    "explanation": "UU 28/2026 menggantikan Perpres 39/2019. UU 14/2008 mengatur keterbukaan informasi publik, dan UU 27/2022 mengatur pelindungan data pribadi.",
+    "quickTip": "Satu Data: 28/2026.",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
     "skbTags": [
       "Pemerintahan Digital dan Satu Data",
       "Penelaah Teknis Kebijakan",
@@ -4325,7 +4325,7 @@
     "category": "SKB",
     "subTopic": "Penelaah Teknis Kebijakan & Administrasi Publik",
     "difficulty": "MEDIUM",
-    "stem": "Prinsip Satu Data Indonesia adalah memenuhi standar data, memiliki metadata, memenuhi interoperabilitas, dan menggunakan...",
+    "stem": "Menurut UU 28/2026, Satu Data Indonesia dilaksanakan melalui penetapan standar data, metadata, serta...",
     "imageUrl": null,
     "options": [
       {
@@ -4355,8 +4355,8 @@
       }
     ],
     "explanation": "Kode referensi dan data induk membuat data dari instansi berbeda dapat dihubungkan dengan tepat.",
-    "quickTip": "Standar, metadata, interoperabilitas, kode referensi.",
-    "reference": "Perpres 39/2019",
+    "quickTip": "Standar data, metadata, kode referensi.",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
     "skbTags": [
       "Pemerintahan Digital dan Satu Data",
       "Penelaah Teknis Kebijakan",
@@ -4401,7 +4401,7 @@
     ],
     "explanation": "Metadata membantu pengguna memahami arti dan batas pemakaian data.",
     "quickTip": "Data tentang data.",
-    "reference": "Perpres 39/2019",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
     "skbTags": [
       "Pemerintahan Digital dan Satu Data",
       "Penelaah Teknis Kebijakan",
@@ -4446,7 +4446,7 @@
     ],
     "explanation": "Perbedaannya berasal dari definisi. Kedua angka dapat sama-sama benar, tetapi harus memakai konsep yang jelas sebelum dibandingkan.",
     "quickTip": "Angka berbeda? Periksa definisinya.",
-    "reference": "Perpres 39/2019",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
     "skbTags": [
       "Pemerintahan Digital dan Satu Data",
       "Penelaah Teknis Kebijakan",

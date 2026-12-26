@@ -680,7 +680,7 @@
     ],
     "explanation": "0,5% × (620 − 500) = 0,5% × Rp120 juta = Rp600 ribu.",
     "quickTip": "Hitung kelebihan dari Rp500 juta.",
-    "reference": "PP 55/2022",
+    "reference": "PP 55/2022 jo. PP 20/2026",
     "skbTags": [
       "Pajak Penghasilan",
       "Keuangan Negara",
@@ -1201,7 +1201,7 @@
     "category": "SKB",
     "subTopic": "Keuangan Negara & APBN",
     "difficulty": "EASY",
-    "stem": "Dividen BUMN yang diterima negara termasuk...",
+    "stem": "Royalti yang dibayar perusahaan tambang batu bara kepada negara termasuk...",
     "imageUrl": null,
     "options": [
       {
@@ -1230,8 +1230,8 @@
         "score": 0
       }
     ],
-    "explanation": "Dividen merupakan PNBP dari pengelolaan kekayaan negara yang dipisahkan.",
-    "quickTip": "Laba BUMN bukan pajak.",
+    "explanation": "Royalti dipungut atas pemanfaatan sumber daya alam dan termasuk PNBP.",
+    "quickTip": "Royalti tambang bukan pajak.",
     "reference": "UU 9/2018 tentang PNBP",
     "skbTags": [
       "PNBP dan Kekayaan yang Dipisahkan",

@@ -3455,7 +3455,7 @@
     "category": "SKB",
     "subTopic": "Statistika & Analisis Data",
     "difficulty": "MEDIUM",
-    "stem": "Dalam konsep Satu Data Indonesia yang diatur melalui Peraturan Presiden Nomor 39 Tahun 2019, empat prinsip utama penyelenggaraan data pemerintah yang wajib dipenuhi agar data dapat dibagi-pakaikan lintas instansi adalah...",
+    "stem": "Agar data pemerintah dapat dibagi-pakaikan lintas instansi, Satu Data Indonesia bertumpu pada empat hal, yaitu...",
     "imageUrl": null,
     "options": [
       {
@@ -3484,9 +3484,9 @@
         "score": 5
       }
     ],
-    "explanation": "Pasal 3 Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia menetapkan empat prinsip Satu Data: (1) memenuhi Standar Data; (2) memiliki Metadata; (3) memenuhi kaidah Interoperabilitas Data; dan (4) menggunakan Kode Referensi dan/atau Data Induk.",
-    "quickTip": "4 Prinsip Satu Data Indonesia (Perpres 39/2019): Standar Data, Metadata, Interoperabilitas, dan Kode Referensi/Data Induk.",
-    "reference": "Peraturan Presiden Nomor 39 Tahun 2019 tentang Satu Data Indonesia, Pasal 3",
+    "explanation": "Standar data menyamakan konsep, metadata menjelaskan isi data, interoperabilitas membuat data dapat dipertukarkan antarsistem, dan kode referensi/data induk menyamakan identitasnya. Satu Data Indonesia kini diatur dalam UU 28/2026, yang menggantikan Perpres 39/2019.",
+    "quickTip": "Satu Data: standar data, metadata, interoperabilitas, kode referensi/data induk.",
+    "reference": "UU 28/2026 tentang Satu Data Indonesia",
     "skbTags": [
       "statistika",
       "data",

@@ -4645,5 +4645,50 @@
     "quickTip": "Hubungkan nilai Harmonis dan Loyal dengan pelayanan inklusif, etika digital, dan keteguhan pada NKRI.",
     "reference": "Kisi-kisi TKP CAT BKN & Core Values ASN BerAKHLAK",
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-075",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Statistika & Analisis Data",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam konsep Satu Data Indonesia yang diatur melalui Peraturan Presiden Nomor 39 Tahun 2019, empat prinsip utama penyelenggaraan data pemerintah yang wajib dipenuhi agar data dapat dibagi-pakaikan lintas instansi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Cepat, murah, rahasia, dan terenkripsi",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Open-source, berbasis cloud, real-time, dan terdesentralisasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Terstruktur, tidak terstruktur, semi-terstruktur, dan spasial",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Akurat, mutakhir, terpadu, dan hanya untuk internal kementerian",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Standar Data, Metadata, Interoperabilitas Data, dan Kode Referensi/Data Induk",
+        "score": 5
+      }
+    ],
+    "explanation": "Pasal 3 Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia menetapkan empat prinsip Satu Data: (1) memenuhi Standar Data; (2) memiliki Metadata; (3) memenuhi kaidah Interoperabilitas Data; dan (4) menggunakan Kode Referensi dan/atau Data Induk.",
+    "quickTip": "4 Prinsip Satu Data Indonesia (Perpres 39/2019): Standar Data, Metadata, Interoperabilitas, dan Kode Referensi/Data Induk.",
+    "reference": "Peraturan Presiden Nomor 39 Tahun 2019 tentang Satu Data Indonesia, Pasal 3",
+    "skbTags": [
+      "statistika",
+      "data",
+      "bps"
+    ],
+    "status": "PUBLISHED"
   }
 ]

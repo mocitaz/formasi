@@ -2949,22 +2949,22 @@
     "category": "SKB",
     "subTopic": "Hukum & Peraturan Perundang-undangan",
     "difficulty": "MEDIUM",
-    "stem": "Jangka waktu paling lama perjanjian kerja waktu tertentu berdasarkan jangka waktu, termasuk perpanjangannya, adalah...",
+    "stem": "Menurut UU 27/2026, jangka waktu paling lama perjanjian kerja waktu tertentu, termasuk semua perpanjangannya, adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "2 tahun",
+        "text": "3 tahun",
         "score": 0
       },
       {
         "key": "B",
-        "text": "5 tahun",
+        "text": "4 tahun",
         "score": 5
       },
       {
         "key": "C",
-        "text": "3 tahun",
+        "text": "5 tahun",
         "score": 0
       },
       {
@@ -2978,9 +2978,9 @@
         "score": 0
       }
     ],
-    "explanation": "PP 35/2021 mengatur PKWT berdasarkan jangka waktu paling lama lima tahun, termasuk perpanjangannya.",
-    "quickTip": "PKWT: total 5 tahun.",
-    "reference": "PP 35/2021",
+    "explanation": "Pasal 82 membatasi PKWT paling lama 2 tahun dan dapat diperpanjang 2 kali, masing-masing paling lama 1 tahun. Jumlahnya 4 tahun. Batas 5 tahun berasal dari aturan sebelumnya.",
+    "quickTip": "PKWT: 2 + 1 + 1 tahun.",
+    "reference": "UU 27/2026 tentang Pelindungan Ketenagakerjaan, Pasal 82",
     "skbTags": [
       "Ketenagakerjaan dan Konsumen",
       "Analis Hukum",
