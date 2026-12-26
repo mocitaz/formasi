@@ -26,13 +26,6 @@ export const ORDER_LABEL: Record<SandboxOrder["status"], string> = {
   EXPIRED: "Kedaluwarsa",
   CANCELLED: "Dibatalkan",
 };
-export const ORDER_TONE: Record<SandboxOrder["status"], Tone> = {
-  PENDING: "amber",
-  PAID: "green",
-  EXPIRED: "neutral",
-  CANCELLED: "neutral",
-};
-
 export const ROLE_LABEL: Record<ManagedUser["role"], string> = { USER: "Peserta", EDITOR: "Editor", ADMIN: "Admin" };
 export const TIER_LABEL: Record<ManagedUser["activeTier"], string> = {
   FREE: "Starter Gratis",

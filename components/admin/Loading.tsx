@@ -39,34 +39,36 @@ export function RowsLoading({ rows = 5 }: { rows?: number }) {
   return <Status><Rows count={rows} /></Status>;
 }
 
-/** Halaman penuh: banner, empat angka, lalu dua panel. */
-export function PageLoading() {
+const StatBars = () => (
+  <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    {[0, 1, 2, 3].map((i) => <div key={i} className="space-y-3.5 rounded-2xl border border-slate-200/70 p-4 sm:p-5"><Bar className="h-3 w-24" /><Bar className="h-6 w-20" /><Bar className="h-2.5 w-28" /></div>)}
+  </div>
+);
+
+/** Ringkasan: judul, empat angka, lalu grafik dan antrean. */
+export function OverviewLoading() {
   return (
-    <Status className="space-y-4 sm:space-y-5">
-      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="relative flex min-h-[190px] items-center overflow-hidden rounded-[20px] bg-maroon-800 p-5 sm:min-h-[264px] sm:p-7">
-          <span aria-hidden className="absolute inset-y-0 right-0 w-[48%] bg-maroon-600 [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]" />
-          <span className="relative w-full space-y-3.5 sm:w-[46%]">
-            <Bar className="on-maroon h-3 w-24" />
-            <Bar className="on-maroon h-7 w-full" />
-            <Bar className="on-maroon h-3 w-3/4" />
-            <Bar className="on-maroon !mt-5 h-10 w-36" />
-          </span>
-        </div>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] bg-slate-100 shadow-[0_3px_18px_#401a2008]">
-          {[0, 1, 2, 3].map((i) => (
-            <span key={i} className="flex flex-col justify-center gap-2.5 bg-white px-5 py-5">
-              <Bar className="h-2.5 w-16" />
-              <Bar className="h-6 w-20" />
-              <Bar className="h-2.5 w-24" />
-            </span>
-          ))}
-        </div>
+    <Status className="mx-auto max-w-[1160px] space-y-5">
+      <div className="space-y-2.5"><Bar className="h-5 w-32" /><Bar className="h-3 w-56" /></div>
+      <StatBars />
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
+        <Bar className="h-64 !rounded-2xl" />
+        <div className="space-y-6 rounded-2xl border border-slate-200/70 p-5">{[0, 1, 2, 3].map((i) => <Bar key={i} className={`h-3 ${WIDTHS[i]}`} />)}</div>
       </div>
-      <div className="grid gap-4 sm:gap-5 xl:grid-cols-2">
-        <Card rows={5} />
-        <Card rows={5} />
-      </div>
+    </Status>
+  );
+}
+
+/** Daftar: judul, empat angka, lalu satu tabel. */
+export function ListLoading() {
+  return (
+    <Status className="mx-auto max-w-[1160px] space-y-5">
+      <div className="space-y-2.5"><Bar className="h-5 w-32" /><Bar className="h-3 w-56" /></div>
+      <StatBars />
+      <Panel>
+        <div className="flex gap-3 p-5"><Bar className="h-9 w-64" /><Bar className="ml-auto h-9 w-56 max-sm:hidden" /></div>
+        <Rows count={6} />
+      </Panel>
     </Status>
   );
 }

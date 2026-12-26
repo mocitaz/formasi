@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronRight, CircleCheck, ClipboardCheck, PenLine, RotateCcw } from "lucide-react";
+import { BookOpen, ClipboardCheck, PenLine, RotateCcw } from "lucide-react";
 import { num, relatif, tanggalJam } from "@/lib/format";
 import type { AdminAuditLog } from "@/lib/tryout/runtime";
 import type { Proposal } from "@/lib/tryout/content";
 import { checkQuestion } from "@/lib/tryout/question-check";
 import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
-import { heroPrimary, PageHero } from "./PageHero";
+import { PageHeader, StatCards } from "./page";
 import { DIFFICULTY_LABEL } from "./labels";
 import { QuestionPreview } from "./QuestionPreview";
-import { Badge, Button, callApi, Dialog, Field, Panel, PanelHeader, Textarea, type Notify } from "./ui";
+import { Button, callApi, Dialog, Empty, Field, Panel, Segmented, Textarea, type Notify } from "./ui";
 import { withoutTables } from "@/lib/tryout/table";
 
 type Entry = { key: string; q: BankQuestion; live?: BankQuestion; proposal?: Proposal };
@@ -77,124 +77,68 @@ export function Review({
   const index = queue.findIndex((e) => e.key === openKey);
   const entry = queue[index];
 
-  const box = "flex min-h-[320px] flex-col";
-  const steps = [
-    { n: totals.draft, label: "Draf", note: "masih disusun penulis" },
-    { n: queue.length, label: "Menunggu tinjauan", note: "belum dilihat peserta" },
-    { n: totals.published, label: "Tayang", note: "sudah dipakai peserta" },
-  ];
+  const decided = isAdmin ? history : [];
+  const [tab, setTab] = useState<"queue" | "returned" | "history">("queue");
+  const count = (n: number) => <span className="opacity-60">{num(n)}</span>;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <PageHero
-        eyebrow="Tinjauan soal"
-        title={queue.length ? `${num(queue.length)} kiriman menunggu ${isAdmin ? "keputusanmu" : "Admin"}` : "Antrean bersih"}
-        detail={isAdmin ? "Peserta belum melihat kiriman sampai kamu setujui." : "Kirimanmu tampil ke peserta setelah disetujui Admin."}
-        art="korpri-ngobrol"
-        actions={
-          <>
-            {isAdmin && queue[0] ? (
-              <button type="button" className={heroPrimary} onClick={() => setOpenKey(queue[0].key)}><ClipboardCheck aria-hidden className="size-4" /> Mulai meninjau</button>
-            ) : (
-              <button type="button" className={heroPrimary} onClick={() => onOpenQuestion("baru")}><PenLine aria-hidden className="size-4" /> Tulis soal</button>
-            )}
-          </>
-        }
-        stats={[
-          { label: "Menunggu", value: num(queue.length), note: "perlu keputusan" },
-          { label: "Soal baru", value: num(newCount), note: "belum pernah tayang" },
-          { label: "Usulan perubahan", value: num(proposalCount), note: "atas soal tayang" },
-          { label: "Dikembalikan", value: num(returned.length), note: "menunggu perbaikan", warn: returned.length > 0 },
-        ]}
-      />
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Tinjauan" desc={isAdmin ? "Kiriman editor tampil ke peserta setelah kamu setujui." : "Kirimanmu tampil ke peserta setelah disetujui admin."}>
+        {isAdmin && queue[0]
+          ? <Button variant="primary" onClick={() => setOpenKey(queue[0].key)}>Mulai meninjau</Button>
+          : <Button variant="primary" onClick={() => onOpenQuestion("baru")}>Tulis soal</Button>}
+      </PageHeader>
 
-      <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-        {steps.map((step, i) => (
-          <li key={step.label} className="flex items-center gap-3.5 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008]">
-            <span className={`grid size-9 shrink-0 place-items-center rounded-full text-[13px] font-bold ${i === 1 ? "bg-maroon-600 text-white" : "bg-maroon-50 text-maroon-700"}`}>{i + 1}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[13px] font-semibold text-slate-900">{step.label}</span>
-              <span className="block truncate text-[11.5px] text-slate-500">{step.note}</span>
-            </span>
-            <b className="text-[22px] font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{num(step.n)}</b>
-          </li>
-        ))}
-      </ol>
+      <StatCards items={[
+        { label: "Menunggu", value: num(queue.length), note: `${num(newCount)} baru, ${num(proposalCount)} perubahan`, icon: ClipboardCheck, tone: "blue" },
+        { label: "Dikembalikan", value: num(returned.length), note: "menunggu perbaikan", icon: RotateCcw, tone: "red" },
+        { label: "Draf", value: num(totals.draft), note: "masih disusun", icon: PenLine, tone: "amber" },
+        { label: "Tayang", value: num(totals.published), note: "dipakai peserta", icon: BookOpen, tone: "green" },
+      ]} />
 
-      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
-        <Panel className={box}>
-          <PanelHeader title={isAdmin ? "Menunggu keputusan" : "Kirimanmu"} desc="Soal baru dan usulan perubahan." />
-          {queue.length === 0 ? (
-            <div className="grid flex-1 place-items-center px-6 py-10 text-center">
-              <div>
-                <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600"><CircleCheck aria-hidden /></span>
-                <p className="mt-3 text-[14px] font-semibold text-slate-900">Tidak ada yang menunggu</p>
-                <p className="mt-1 text-[12.5px] text-slate-500">Kiriman editor muncul di sini.</p>
-              </div>
-            </div>
-          ) : (
-            <ul className="max-h-[460px] divide-y divide-black/[0.05] overflow-y-auto">
-              {queue.map((e) => (
-                <li key={e.key}>
-                  <button type="button" onClick={() => (isAdmin ? setOpenKey(e.key) : onOpenQuestion(e.q.id))} className="group flex w-full items-center gap-3 px-5 py-3.5 text-left hover:bg-slate-50">
-                    <span className="inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[11.5px] font-semibold text-slate-900">{e.q.category}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="line-clamp-1 text-[13px] font-medium text-slate-900">{withoutTables(e.q.stem)}</span>
-                      <span className="mt-0.5 block truncate text-[11.5px] text-slate-500" suppressHydrationWarning>
-                        {e.proposal && e.live ? `Mengubah ${changedFields(e.live, e.q).join(", ") || "tidak ada isi"} · ${relatif(e.proposal.createdAt)}` : `Soal baru · ${e.q.subTopic}`}
-                      </span>
-                    </span>
-                    <ChevronRight aria-hidden className="size-4 shrink-0 text-slate-300 group-hover:text-maroon-600" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-
-        <Panel className={box}>
-          <PanelHeader title="Dikembalikan untuk revisi" desc="Menunggu perbaikan penulis." />
-          {returned.length === 0 ? (
-            <div className="grid flex-1 place-items-center px-6 py-10 text-center">
-              <div>
-                <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-slate-500"><RotateCcw aria-hidden /></span>
-                <p className="mt-3 text-[14px] font-semibold text-slate-900">Tidak ada revisi tertunda</p>
-                <p className="mt-1 text-[12.5px] text-slate-500">Catatan pengembalian tampil di sini.</p>
-              </div>
-            </div>
-          ) : (
-            <ul className="max-h-[460px] divide-y divide-black/[0.05] overflow-y-auto">
-              {returned.map((r) => (
-                <li key={r.id} className="flex items-center justify-between gap-3 px-5 py-3.5">
-                  <div className="min-w-0">
-                    <p className="line-clamp-1 text-[13px] font-medium text-slate-900">{withoutTables(r.stem)}</p>
-                    <p className="mt-1 line-clamp-2 text-[11.5px] text-amber-800">{r.note}</p>
-                  </div>
-                  <Button size="sm" onClick={() => onOpenQuestion(r.id)}>Buka</Button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Panel>
-      </div>
-
-      {isAdmin && history.length > 0 && (
-        <Panel>
-          <PanelHeader title="Keputusan terakhir" />
-          <ul className="divide-y divide-black/[0.05]">
-            {history.map((h) => (
-              <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-[12.5px]">
-                <span className="flex min-w-0 items-center gap-2.5">
-                  <Badge tone={h.action === "APPROVE_QUESTION" ? "green" : "amber"}>{h.action === "APPROVE_QUESTION" ? "Disetujui" : "Dikembalikan"}</Badge>
-                  <button type="button" onClick={() => onOpenQuestion(h.target)} className="truncate font-medium text-slate-900 hover:underline">{h.target}</button>
-                  <span className="truncate text-slate-500">{h.detail}</span>
-                </span>
-                <span className="text-[11.5px] text-slate-400">{tanggalJam(h.createdAt)} · {h.actor}</span>
-              </li>
+      <Panel>
+        <div className="p-4 pb-2 sm:p-5 sm:pb-2">
+          <Segmented label="Daftar tinjauan" value={tab} onChange={setTab} options={[
+            { value: "queue", label: <>Menunggu {count(queue.length)}</> },
+            { value: "returned", label: <>Dikembalikan {count(returned.length)}</> },
+            ...(decided.length ? [{ value: "history" as const, label: "Riwayat" }] : []),
+          ]} />
+        </div>
+        <div className="px-4 pb-3 sm:px-5">
+          {tab === "queue" && (queue.length === 0
+            ? <Empty title="Tidak ada yang menunggu">{isAdmin ? "Kiriman editor akan muncul di sini." : "Kirimanmu akan muncul di sini."}</Empty>
+            : (
+              <ul className="divide-y divide-slate-100">
+                {queue.map((e) => (
+                  <Row key={e.key} text={withoutTables(e.q.stem)} onOpen={() => (isAdmin ? setOpenKey(e.key) : onOpenQuestion(e.q.id))} action={isAdmin ? "Tinjau" : "Buka"}
+                    note={e.proposal && e.live ? `Mengubah ${changedFields(e.live, e.q).join(", ") || "tidak ada isi"} · ${relatif(e.proposal.createdAt)}` : `Soal baru · ${e.q.category} · ${e.q.subTopic}`} />
+                ))}
+              </ul>
             ))}
-          </ul>
-        </Panel>
-      )}
+          {tab === "returned" && (returned.length === 0
+            ? <Empty title="Tidak ada revisi tertunda">Soal yang dikembalikan tampil di sini bersama catatannya.</Empty>
+            : (
+              <ul className="divide-y divide-slate-100">
+                {returned.map((r) => <Row key={r.id} text={withoutTables(r.stem)} note={r.note} onOpen={() => onOpenQuestion(r.id)} action="Buka" />)}
+              </ul>
+            ))}
+          {tab === "history" && (
+            <ul className="divide-y divide-slate-100">
+              {decided.map((h) => {
+                const ok = h.action === "APPROVE_QUESTION";
+                return (
+                  <li key={h.id} className="flex flex-wrap items-center gap-x-5 gap-y-1 px-3 py-3.5 text-[12.5px] text-slate-500">
+                    <span className={`w-28 shrink-0 ${ok ? "text-emerald-700" : "text-amber-700"}`}><span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-current align-middle" />{ok ? "Disetujui" : "Dikembalikan"}</span>
+                    <button type="button" onClick={() => onOpenQuestion(h.target)} className="shrink-0 text-slate-900 hover:underline">{h.target}</button>
+                    <span className="min-w-0 flex-1 truncate max-sm:basis-full">{h.detail}</span>
+                    <span className="text-[12px] text-slate-400">{tanggalJam(h.createdAt)} · {h.actor}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </Panel>
 
       {entry && (
         <Decision
@@ -214,6 +158,18 @@ export function Review({
         />
       )}
     </div>
+  );
+}
+
+function Row({ text, note, action, onOpen }: { text: string; note: string; action: string; onOpen: () => void }) {
+  return (
+    <li className="relative flex items-center gap-4 rounded-lg px-3 py-3.5 transition-colors hover:bg-surface">
+      <span className="min-w-0 flex-1">
+        <span className="line-clamp-1 text-[13px] text-slate-900">{text}</span>
+        <span className="mt-0.5 line-clamp-2 text-[12px] text-slate-500" suppressHydrationWarning>{note}</span>
+      </span>
+      <Button size="sm" onClick={onOpen} className="after:absolute after:inset-0">{action}</Button>
+    </li>
   );
 }
 
@@ -310,7 +266,7 @@ function Decision({
             <Button disabled={busy} onClick={() => setReturning(false)}>
               Batal
             </Button>
-            <Button variant="dark" disabled={busy || note.trim().length < 3} onClick={() => void decide(false)}>
+            <Button variant="primary" disabled={busy || note.trim().length < 3} onClick={() => void decide(false)}>
               {busy ? "Mengirim…" : "Kembalikan ke editor"}
             </Button>
           </>
@@ -325,7 +281,7 @@ function Decision({
               Kembalikan
             </Button>
             <Button variant="primary" disabled={busy || issues.some((i) => i.level === "error")} onClick={() => void decide(true)}>
-              {busy ? "Memproses…" : "Setujui & Tayangkan"}
+              {busy ? "Memproses…" : "Setujui dan tayangkan"}
             </Button>
           </>
         )
@@ -339,12 +295,12 @@ function Decision({
       <p className="mt-1 text-[11.5px] text-slate-400">Pintasan: S setujui, K kembalikan.</p>
       {live && <FieldDiff before={live} after={q} />}
       {moved && (
-        <p className="mt-3 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13px] text-amber-950">
+        <p className="mt-3 rounded-xl bg-amber-50 px-4 py-2.5 text-[13px] text-amber-950">
           Soal aslinya sudah diubah setelah usulan ini dibuat. Menyetujui akan menimpa perubahan itu.
         </p>
       )}
       {issues.length > 0 && (
-        <ul className="mt-3 list-disc rounded-2xl bg-amber-50 py-2.5 pr-4 pl-8 text-[13px] text-amber-950">
+        <ul className="mt-3 list-disc rounded-xl bg-amber-50 py-2.5 pr-4 pl-8 text-[13px] text-amber-950">
           {issues.map((i) => (
             <li key={i.message}>{i.message}</li>
           ))}
@@ -363,13 +319,13 @@ function Decision({
       )}
       <div className={`mt-4 grid gap-4 ${live ? "md:grid-cols-2" : ""}`}>
         {live && (
-          <section className="min-w-0 rounded-2xl border border-black/[0.05] bg-slate-50 p-4">
-            <h3 className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-slate-500">Sekarang Tayang</h3>
+          <section className="min-w-0 rounded-xl border border-slate-200/70 p-4">
+            <h3 className="mb-3 text-[12.5px] text-slate-500">Sekarang tayang</h3>
             <QuestionPreview q={live} answers />
           </section>
         )}
-        <section className={live ? "min-w-0 rounded-2xl border border-black/[0.05] bg-slate-50 p-4" : "min-w-0"}>
-          {live && <h3 className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-maroon-600">Usulan Baru</h3>}
+        <section className={live ? "min-w-0 rounded-xl border border-slate-200/70 p-4" : "min-w-0"}>
+          {live && <h3 className="mb-3 text-[12.5px] font-medium text-maroon-600">Usulan baru</h3>}
           <QuestionPreview q={q} answers />
         </section>
       </div>

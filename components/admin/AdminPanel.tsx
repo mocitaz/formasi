@@ -6,8 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   Activity as Pulse,
   Bell,
-  ChevronLeft,
-  ChevronRight,
   BookOpen,
   CircleAlert,
   CircleCheck,
@@ -43,33 +41,33 @@ import { CATEGORIES, STATUS_LABEL, ROLE_LABEL } from "./labels";
 import { Overview } from "./Overview";
 import { QuestionList } from "./QuestionList";
 import { returnedItems, Review, reviewQueue } from "./Review";
-import { AdminSidebar } from "./AdminSidebar";
+import { AdminSidebar, type NavGroup } from "./AdminSidebar";
 import { AdminTopbar } from "./AdminTopbar";
-import { FormLoading, PageLoading } from "./Loading";
+import { FormLoading, ListLoading, OverviewLoading } from "./Loading";
 import { ADMIN_ONLY, TAB_SLUG, type TabId } from "./tabs";
 import { callApi, ConfirmDialog, type Notify } from "./ui";
 
-const Analytics = dynamic(() => import("./Analytics").then(m => m.Analytics), { loading: PageLoading });
-const AuditLog = dynamic(() => import("./AuditLog").then(m => m.AuditLog), { loading: PageLoading });
+const Analytics = dynamic(() => import("./Analytics").then(m => m.Analytics), { loading: ListLoading });
+const AuditLog = dynamic(() => import("./AuditLog").then(m => m.AuditLog), { loading: ListLoading });
 const BulkImport = dynamic(() => import("./BulkImport").then(m => m.BulkImport));
-const ChatInsights = dynamic(() => import("./ChatInsights").then(m => m.ChatInsights), { loading: PageLoading });
-const EmailCenter = dynamic(() => import("./EmailCenter").then(m => m.EmailCenter), { loading: PageLoading });
-const Activity = dynamic(() => import("./Activity").then(m => m.Activity), { loading: PageLoading });
-const Ranking = dynamic(() => import("./Ranking").then(m => m.Ranking), { loading: PageLoading });
-const Broadcasts = dynamic(() => import("./Broadcasts").then(m => m.Broadcasts), { loading: PageLoading });
-const Health = dynamic(() => import("./Health").then(m => m.Health), { loading: PageLoading });
-const FormasiRadar = dynamic(() => import("./FormasiRadar").then(m => m.FormasiRadar), { loading: PageLoading });
-const ItemAnalysis = dynamic(() => import("./ItemAnalysis").then(m => m.ItemAnalysis), { loading: PageLoading });
-const Orders = dynamic(() => import("./Orders").then(m => m.Orders), { loading: PageLoading });
-const Packages = dynamic(() => import("./Packages").then(m => m.Packages), { loading: PageLoading });
-const Pricing = dynamic(() => import("./Pricing").then(m => m.Pricing), { loading: PageLoading });
-const Promo = dynamic(() => import("./Promo").then(m => m.Promo), { loading: PageLoading });
+const ChatInsights = dynamic(() => import("./ChatInsights").then(m => m.ChatInsights), { loading: ListLoading });
+const EmailCenter = dynamic(() => import("./EmailCenter").then(m => m.EmailCenter), { loading: ListLoading });
+const Activity = dynamic(() => import("./Activity").then(m => m.Activity), { loading: ListLoading });
+const Ranking = dynamic(() => import("./Ranking").then(m => m.Ranking), { loading: ListLoading });
+const Broadcasts = dynamic(() => import("./Broadcasts").then(m => m.Broadcasts), { loading: ListLoading });
+const Health = dynamic(() => import("./Health").then(m => m.Health), { loading: ListLoading });
+const FormasiRadar = dynamic(() => import("./FormasiRadar").then(m => m.FormasiRadar), { loading: ListLoading });
+const ItemAnalysis = dynamic(() => import("./ItemAnalysis").then(m => m.ItemAnalysis), { loading: ListLoading });
+const Orders = dynamic(() => import("./Orders").then(m => m.Orders), { loading: ListLoading });
+const Packages = dynamic(() => import("./Packages").then(m => m.Packages), { loading: ListLoading });
+const Pricing = dynamic(() => import("./Pricing").then(m => m.Pricing), { loading: ListLoading });
+const Promo = dynamic(() => import("./Promo").then(m => m.Promo), { loading: ListLoading });
 const QuestionEditor = dynamic(() => import("./QuestionEditor").then(m => m.QuestionEditor), { loading: FormLoading });
-const Reports = dynamic(() => import("./Reports").then(m => m.Reports), { loading: PageLoading });
-const SeoMonitor = dynamic(() => import("./SeoMonitor").then(m => m.SeoMonitor), { loading: PageLoading });
-const TryoutMonitor = dynamic(() => import("./TryoutMonitor").then(m => m.TryoutMonitor), { loading: PageLoading });
-const UsersView = dynamic(() => import("./Users").then(m => m.UsersView), { loading: PageLoading });
-const UserDetail = dynamic(() => import("./UserDetail").then(m => m.UserDetail), { loading: PageLoading });
+const Reports = dynamic(() => import("./Reports").then(m => m.Reports), { loading: ListLoading });
+const SeoMonitor = dynamic(() => import("./SeoMonitor").then(m => m.SeoMonitor), { loading: ListLoading });
+const TryoutMonitor = dynamic(() => import("./TryoutMonitor").then(m => m.TryoutMonitor), { loading: ListLoading });
+const UsersView = dynamic(() => import("./Users").then(m => m.UsersView), { loading: ListLoading });
+const UserDetail = dynamic(() => import("./UserDetail").then(m => m.UserDetail), { loading: ListLoading });
 
 type Props = {
   mode: "db" | "local_preview";
@@ -78,7 +76,7 @@ type Props = {
   data: Awaited<ReturnType<typeof panelData>>;
 };
 
-const NAV: { heading: string | null; items: { id: TabId; label: string; icon: typeof BookOpen }[] }[] = [
+const NAV: NavGroup[] = [
   { heading: null, items: [{ id: "overview", label: "Ringkasan", icon: LayoutDashboard }] },
   {
     heading: "Konten",
@@ -100,16 +98,22 @@ const NAV: { heading: string | null; items: { id: TabId; label: string; icon: ty
     ],
   },
   {
-    heading: "Situs",
+    heading: "Peserta",
     items: [
       { id: "users", label: "Pengguna", icon: Users },
       { id: "activity", label: "Aktivitas", icon: Footprints },
       { id: "notices", label: "Notifikasi", icon: Bell },
+      { id: "emailCenter", label: "Email Center", icon: Mail },
+    ],
+  },
+  {
+    heading: "Lainnya",
+    more: true,
+    items: [
       { id: "analytics", label: "Pengunjung", icon: TrendingUp },
       { id: "seo", label: "Pantau SEO", icon: Search },
       { id: "formasiRadar", label: "Radar formasi", icon: Database },
       { id: "chatInsights", label: "Insight AI Chat", icon: MessageSquareText },
-      { id: "emailCenter", label: "Email Center", icon: Mail },
       { id: "audit", label: "Riwayat tindakan", icon: History },
       { id: "health", label: "Kesehatan sistem", icon: HeartPulse },
     ],
@@ -118,7 +122,7 @@ const NAV: { heading: string | null; items: { id: TabId; label: string; icon: ty
 const SIDEBAR_KEY = "formasi_admin_sidebar_collapsed";
 
 export function AdminPanel(props: Props) {
-  const { mode, currentUser, tab, data } = props;
+  const { currentUser, tab, data } = props;
   const isAdmin = currentUser.role === "ADMIN";
   const router = useRouter();
   const params = useSearchParams();
@@ -222,18 +226,14 @@ export function AdminPanel(props: Props) {
     try { localStorage.setItem(SIDEBAR_KEY, String(!collapsed)); } catch { /* hanya untuk sesi ini */ }
   };
   const sidebar = {
-    groups, active: (moving ? target : tab) === "analysis" ? ("quality" as TabId) : moving ? target : tab, waiting, local: mode === "local_preview",
+    groups, active: (moving ? target : tab) === "analysis" ? ("quality" as TabId) : moving ? target : tab, waiting,
     onSelect: (id: TabId) => navigate(id), onLogout: () => { drawer.current?.close(); setLoggingOut("ask"); },
   };
 
   return (
-    <div className="flex min-h-dvh bg-surface text-slate-900">
-      <aside className={`sticky top-0 z-[31] hidden h-dvh shrink-0 bg-white shadow-[1px_0_0_var(--color-slate-100)] motion-safe:transition-[width] motion-safe:duration-300 lg:block ${collapsed ? "w-[76px]" : "w-[216px]"}`}>
+    <div className="flex min-h-dvh bg-white text-slate-900">
+      <aside className={`sticky top-0 z-[31] hidden h-dvh shrink-0 border-r border-slate-100 bg-surface motion-safe:transition-[width] motion-safe:duration-300 lg:block ${collapsed ? "w-[65px]" : "w-[232px]"}`}>
         <AdminSidebar {...sidebar} compact={collapsed} />
-        <button type="button" onClick={toggleSidebar} aria-label={collapsed ? "Perluas sidebar" : "Ringkas sidebar"} aria-expanded={!collapsed}
-          className="absolute top-9 right-0 grid size-7 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-xs hover:border-maroon-200 hover:text-maroon-600">
-          {collapsed ? <ChevronRight aria-hidden size={14} /> : <ChevronLeft aria-hidden size={14} />}
-        </button>
       </aside>
 
       <dialog ref={drawer} aria-label="Navigasi admin" className="mobile-drawer"
@@ -248,11 +248,11 @@ export function AdminPanel(props: Props) {
 
       <div className="min-w-0 flex-1">
         <AdminTopbar groups={groups} name={currentUser.name} avatarUrl={currentUser.avatarUrl} role={ROLE_LABEL[currentUser.role]} pending={pending}
-          openMenu={() => drawer.current?.showModal()} onSelect={(id) => navigate(id)} onWrite={() => openQuestion("baru")}
+          openMenu={() => drawer.current?.showModal()} collapsed={collapsed} onToggleSidebar={toggleSidebar} onSelect={(id) => navigate(id)}
           onFindUser={isAdmin ? (q) => move(`/admin?tab=${TAB_SLUG.users}&q=${encodeURIComponent(q)}`, "users") : undefined} />
-        <div className="admin-content mx-auto w-full max-w-[1344px] px-3 pt-1 pb-14 sm:px-6">
+        <div className="admin-content mx-auto w-full max-w-[1344px] px-4 pt-6 pb-20 sm:px-8 sm:pt-8">
           <RefreshBar />
-          {moving ? <PageLoading /> : questionId && (bank.pending || bank.failed) ? (bank.pending ? <FormLoading /> : bank.failed) : questionId && (editing || questionId === "baru") ? (
+          {moving ? (target === "overview" ? <OverviewLoading /> : <ListLoading />) : questionId && (bank.pending || bank.failed) ? (bank.pending ? <FormLoading /> : bank.failed) : questionId && (editing || questionId === "baru") ? (
             <QuestionEditor
               // Usulan yang baru terkirim menjadi titik awal editor, jadi formulirnya dibuka ulang
               key={`${questionId}:${isAdmin ? "" : (proposal?.id ?? "")}`}
@@ -278,7 +278,7 @@ export function AdminPanel(props: Props) {
               <div>
                 {questionId && <p className="mb-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950">Soal {questionId} tidak ada lagi di bank soal.</p>}
                 {data.summary && (
-                  <Overview isAdmin={isAdmin} name={currentUser.name} summary={data.summary}
+                  <Overview isAdmin={isAdmin} summary={data.summary}
                     go={(t) => navigate(t)}
                     showQuestions={showQuestions}
                     onImport={openImport}
@@ -291,7 +291,7 @@ export function AdminPanel(props: Props) {
                     refreshing={bank.refreshing} filter={filter} onFilter={setFilter} onOpen={openQuestion}
                     onImport={openImport} onDeleted={refreshBank} onRestored={refreshBank} notify={notify}
                   />
-                ) : bank.pending ? <PageLoading /> : bank.failed ?? <button onClick={() => navigate("questions")}>Kembali ke daftar soal</button>)}
+                ) : bank.pending ? <ListLoading /> : bank.failed ?? <button onClick={() => navigate("questions")}>Kembali ke daftar soal</button>)}
                 {data.catalog && (
                   <Packages packages={data.catalog.packages} questions={data.catalog.items}
                     lockedIds={data.catalog.lockedQuestionIds ?? []} isAdmin={isAdmin}

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { RefreshCw } from "lucide-react";
-import { heroPrimary } from "./PageHero";
+import { buttonClass } from "./ui";
 
 type Load = { busy: boolean; retry?: () => void };
 
@@ -58,7 +58,7 @@ export function RefreshBar() {
 const jam = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
 
 /** `stamp` adalah data yang tampil: jamnya berganti setiap kali data itu diganti. */
-export function ReloadButton({ busy, stamp, onClick, label = "Muat ulang" }: { busy: boolean; stamp: unknown; onClick: () => void; label?: string }) {
+export function ReloadButton({ busy, stamp, onClick, label = "Muat ulang" }: { busy: boolean; stamp: unknown; onClick: () => void; label?: string; }) {
   // Terkunci sekejap supaya tetap terasa ditekan walau servernya menjawab seketika
   const [held, setHeld] = useState(false);
   const [spinning, setSpinning] = useState(false);
@@ -75,11 +75,11 @@ export function ReloadButton({ busy, stamp, onClick, label = "Muat ulang" }: { b
   }, [active]);
   return (
     <>
-      <button type="button" className={heroPrimary} disabled={active} aria-busy={active} onClick={() => { setHeld(true); onClick(); }}>
+      <button type="button" className={buttonClass("ghost")} disabled={active} aria-busy={active} onClick={() => { setHeld(true); onClick(); }}>
         {/* Berhenti di akhir putaran, bukan di tengah */}
         <RefreshCw aria-hidden className={`size-4 ${spinning ? "animate-spin" : ""}`} onAnimationIteration={() => { if (!active) setSpinning(false); }} /> {label}
       </button>
-      {at && <span className="self-center text-[11.5px] text-maroon-100 tabular-nums">Diperbarui {at}</span>}
+      {at && <span className="self-center text-[12px] text-slate-400 tabular-nums">Diperbarui {at}</span>}
     </>
   );
 }

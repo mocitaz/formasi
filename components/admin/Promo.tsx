@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Megaphone, Plus, Trash2 } from "lucide-react";
-import { num, tanggalJam } from "@/lib/format";
+import { Copy, Megaphone, ReceiptText, Ticket, Trash2, Wallet } from "lucide-react";
+import { num, rupiahRingkas, tanggalJam } from "@/lib/format";
 import type { VoucherUsage } from "@/lib/tryout/growth";
 import type { DashboardAnnouncement, VoucherRecord } from "@/lib/tryout/runtime";
 import { pickAnnouncement } from "@/lib/tryout/announcements";
-import { heroPrimary, heroSecondary, PageHero } from "./PageHero";
-import { Badge, Button, callApi, ConfirmDialog, Dialog, Empty, Field, IconButton, Input, Panel, PanelHeader, Select, Switch, Textarea, type Notify } from "./ui";
+import { PageHeader, StatCards, StatusText, TabLabel, type StatusTone } from "./page";
+import { Button, callApi, ConfirmDialog, Dialog, Empty, Field, IconButton, Input, Panel, Segmented, Select, Switch, Textarea, type Notify } from "./ui";
 
 export function Promo({
   vouchers,
@@ -24,6 +24,7 @@ export function Promo({
   onAnnouncements: (a: DashboardAnnouncement[]) => void;
   notify: Notify;
 }) {
+  const [tab, setTab] = useState<"vouchers" | "news">("vouchers");
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState<VoucherRecord | null>(null);
   const [busy, setBusy] = useState(false);
@@ -43,8 +44,8 @@ export function Promo({
 
   const [now] = useState(() => Date.now());
   const [editing, setEditing] = useState<DashboardAnnouncement | "new" | null>(null);
-  const voucherState = (v: VoucherRecord): { label: string; tone: "green" | "amber" | "neutral" } =>
-    !v.isActive ? { label: "Dimatikan", tone: "neutral" }
+  const voucherState = (v: VoucherRecord): { label: string; tone: StatusTone } =>
+    !v.isActive ? { label: "Dimatikan", tone: "slate" }
     : v.maxUses > 0 && v.usedCount >= v.maxUses ? { label: "Kuota habis", tone: "amber" }
     : v.validUntil && Date.parse(v.validUntil) <= now ? { label: "Kedaluwarsa", tone: "amber" }
     : v.validFrom && Date.parse(v.validFrom) > now ? { label: "Belum mulai", tone: "amber" }
@@ -52,97 +53,71 @@ export function Promo({
   const usable = vouchers.filter((v) => voucherState(v).tone === "green").length;
   const sold = Object.values(usage).reduce((sum, u) => ({ orders: sum.orders + u.orders, revenueIdr: sum.revenueIdr + u.revenueIdr }), { orders: 0, revenueIdr: 0 });
   const seen = [
-    { who: "Peserta gratis", item: pickAnnouncement(announcements, false, now) },
-    { who: "Peserta berbayar", item: pickAnnouncement(announcements, true, now) },
+    { who: "gratis", item: pickAnnouncement(announcements, false, now) },
+    { who: "berbayar", item: pickAnnouncement(announcements, true, now) },
   ];
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <PageHero
-        eyebrow="Promo"
-        title={usable ? `${num(usable)} voucher bisa dipakai sekarang` : "Tidak ada voucher yang aktif"}
-        detail="Kode potongan di checkout dan pengumuman peserta."
-        art="korpri-duo"
-        actions={
-          <>
-            <button type="button" className={heroPrimary} onClick={() => setCreating(true)}><Plus aria-hidden className="size-4" /> Voucher</button>
-            <button type="button" className={heroSecondary} onClick={() => setEditing("new")}><Megaphone aria-hidden className="size-4" /> Pengumuman</button>
-          </>
-        }
-        stats={[
-          { label: "Voucher aktif", value: num(usable), note: `dari ${num(vouchers.length)} kode` },
-          { label: "Pesanan bervoucher", value: num(sold.orders), note: "sudah lunas" },
-          { label: "Pendapatan voucher", value: `Rp${num(sold.revenueIdr)}`, note: "setelah potongan" },
-          { label: "Pengumuman aktif", value: num(announcements.filter((x) => x.isActive).length), note: `dari ${num(announcements.length)} dibuat` },
-        ]}
-      />
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Promo" desc="Kode potongan di checkout dan pengumuman untuk peserta.">
+        <Button onClick={() => setEditing("new")}>Buat pengumuman</Button>
+        <Button variant="primary" onClick={() => setCreating(true)}>Buat voucher</Button>
+      </PageHeader>
 
-      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
-        <Panel className="flex min-h-[320px] flex-col">
-          <PanelHeader title="Voucher" desc="Dimasukkan peserta di checkout." action={<Button size="sm" onClick={() => setCreating(true)}><Plus aria-hidden className="size-3.5" /> Buat</Button>} />
-          {vouchers.length === 0 ? <Empty title="Belum ada voucher">Buat kode pertama untuk promo.</Empty> : (
-            <ul className="space-y-3 p-4 sm:p-5">
+      <StatCards items={[
+        { label: "Voucher aktif", value: num(usable), note: `dari ${num(vouchers.length)} kode`, icon: Ticket, tone: "red" },
+        { label: "Pesanan bervoucher", value: num(sold.orders), note: "sudah lunas", icon: ReceiptText, tone: "blue" },
+        { label: "Pendapatan voucher", value: rupiahRingkas(sold.revenueIdr), note: "setelah potongan", icon: Wallet, tone: "green" },
+        { label: "Pengumuman aktif", value: num(announcements.filter((x) => x.isActive).length), note: `dari ${num(announcements.length)} dibuat`, icon: Megaphone, tone: "amber" },
+      ]} />
+
+      <Panel>
+        <div className="p-4 pb-2 sm:p-5 sm:pb-2">
+          <Segmented label="Daftar promo" value={tab} onChange={setTab} options={[
+            { value: "vouchers", label: <TabLabel n={num(vouchers.length)}>Voucher</TabLabel> },
+            { value: "news", label: <TabLabel n={num(announcements.length)}>Pengumuman</TabLabel> },
+          ]} />
+        </div>
+        <div className="px-4 pb-3 sm:px-5">
+          {tab === "news" ? <Announcements items={announcements} seen={seen} onEdit={setEditing} />
+            : vouchers.length === 0 ? <Empty title="Belum ada voucher">Buat kode pertama untuk promo.</Empty> : (
+            <ul className="divide-y divide-slate-100">
               {vouchers.map((v) => {
                 const state = voucherState(v);
-                const pct = v.maxUses > 0 ? Math.min(100, Math.round((v.usedCount / v.maxUses) * 100)) : 0;
                 return (
-                  <li key={v.id} className="flex overflow-hidden rounded-2xl border border-black/[0.07]">
-                    <div className={`grid w-24 shrink-0 place-items-center border-r border-dashed border-white/50 px-2 text-center text-white sm:w-28 ${state.tone === "green" ? "bg-maroon-700" : "bg-slate-400"}`}>
-                      <span>
-                        <b className="block text-[19px] leading-tight font-bold tracking-[-0.03em] tabular-nums">{v.discountType === "PERCENT" ? `${v.value}%` : `Rp${num(v.value)}`}</b>
-                        <span className="text-[11px] text-white/85">potongan</span>
-                      </span>
-                    </div>
-                    <div className="min-w-0 flex-1 p-3.5">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                  <li key={v.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 px-3 py-4 text-[12.5px] text-slate-500 tabular-nums">
+                    <div className="min-w-0 flex-1 basis-64">
+                      <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <button type="button" title="Salin kode" onClick={() => void navigator.clipboard?.writeText(v.code).then(() => notify(`Kode ${v.code} disalin.`))}
-                          className="inline-flex w-full items-center gap-1.5 font-mono sm:w-auto text-[13.5px] font-bold text-slate-900 hover:text-maroon-700">
+                          className="inline-flex min-w-0 items-center gap-1.5 text-[13.5px] font-semibold text-slate-900 hover:text-maroon-700">
                           <span className="truncate">{v.code}</span> <Copy aria-hidden size={13} className="shrink-0 text-slate-400" />
                         </button>
-                        <Badge tone={state.tone}>{state.label}</Badge>
-                        <span className="ml-auto flex items-center gap-1">
-                          <Switch label={`Aktifkan voucher ${v.code}`} checked={v.isActive} disabled={busy}
-                            onChange={(on) => void send({ type: "toggle_voucher", id: v.id, isActive: on }, `Voucher ${v.code} ${on ? "aktif" : "nonaktif"}.`)} />
-                          <IconButton label={`Hapus voucher ${v.code}`} className="hover:bg-maroon-50 hover:text-maroon-600" onClick={() => setDeleting(v)}><Trash2 /></IconButton>
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-[12px] text-slate-500 tabular-nums">
-                        {v.minOrderIdr > 0 ? `Min. Rp${num(v.minOrderIdr)}` : "Tanpa minimal belanja"} · {v.validUntil ? `sampai ${tanggalJam(v.validUntil)}` : "tanpa batas waktu"}
+                        <StatusText tone={state.tone}>{state.label}</StatusText>
                       </p>
-                      <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-maroon-600" style={{ width: `${pct}%` }} /></div>
-                      <p className="mt-1.5 flex justify-between gap-2 text-[11.5px] text-slate-500 tabular-nums">
-                        <span>{num(v.usedCount)} dari {v.maxUses > 0 ? num(v.maxUses) : "tak terbatas"} dipakai</span>
-                        <span>Rp{num(usage[v.id]?.revenueIdr ?? 0)}</span>
+                      <p className="mt-1">
+                        Potongan {v.discountType === "PERCENT" ? `${v.value}%` : `Rp${num(v.value)}`} · {v.minOrderIdr > 0 ? `minimal Rp${num(v.minOrderIdr)}` : "tanpa minimal belanja"} · {v.validUntil ? `sampai ${tanggalJam(v.validUntil)}` : "tanpa batas waktu"}
                       </p>
                     </div>
+                    <p className="w-44">
+                      <span className="block text-slate-700">{num(v.usedCount)} dari {v.maxUses > 0 ? num(v.maxUses) : "tak terbatas"} dipakai</span>
+                      <span className="text-[12px] text-slate-400">Rp{num(usage[v.id]?.revenueIdr ?? 0)} pendapatan</span>
+                    </p>
+                    <span className="ml-auto flex items-center gap-1.5">
+                      <Switch label={`Aktifkan voucher ${v.code}`} checked={v.isActive} disabled={busy}
+                        onChange={(on) => void send({ type: "toggle_voucher", id: v.id, isActive: on }, `Voucher ${v.code} ${on ? "aktif" : "nonaktif"}.`)} />
+                      <IconButton label={`Hapus voucher ${v.code}`} className="hover:text-maroon-600" onClick={() => setDeleting(v)}><Trash2 /></IconButton>
+                    </span>
                   </li>
                 );
               })}
             </ul>
           )}
-        </Panel>
+        </div>
+      </Panel>
 
-        <Announcements items={announcements} editing={editing} setEditing={setEditing} onSaved={onAnnouncements} notify={notify} />
-      </div>
-
-      <section className="grid gap-4 sm:gap-5 xl:grid-cols-2">
-        {seen.map(({ who, item }) => (
-          <div key={who} className="flex flex-col rounded-[20px] bg-white p-5 shadow-[0_3px_18px_#401a2008]">
-            <p className="text-[12px] text-slate-500">Yang dilihat <b className="font-semibold text-slate-900">{who.toLowerCase()}</b> sekarang</p>
-            {item ? (
-              <div className="mt-3 flex flex-1 items-center gap-3.5 rounded-2xl bg-maroon-50 p-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-maroon-600 text-white"><Megaphone aria-hidden size={18} /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[13.5px] font-semibold text-slate-900">{item.title}</span>
-                  <span className="line-clamp-2 text-[12.5px] leading-5 text-slate-600">{item.message}</span>
-                </span>
-                <span className="shrink-0 rounded-full bg-white px-3 py-1.5 text-[12px] font-semibold text-maroon-700">{item.ctaLabel}</span>
-              </div>
-            ) : <p className="mt-3 flex-1 rounded-2xl bg-surface p-4 text-[12.5px] text-slate-500">Tidak ada pengumuman yang tampil.</p>}
-          </div>
-        ))}
-      </section>
-
+      {editing && (
+        <AnnouncementForm announcement={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={(list) => { onAnnouncements(list); setEditing(null); setTab("news"); }} notify={notify} />
+      )}
       {creating && (
         <VoucherForm
           busy={busy}
@@ -200,7 +175,7 @@ function VoucherForm({ busy, onClose, onSubmit }: { busy: boolean; onClose: () =
         }}
       >
         <Field label="Kode" className="sm:col-span-2">
-          <Input required minLength={3} maxLength={32} value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/\s/g, ""))} placeholder="CPNS2026" className="font-mono" />
+          <Input required minLength={3} maxLength={32} value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/\s/g, ""))} placeholder="CPNS2026" />
         </Field>
         <Field label="Jenis diskon">
           <Select value={discountType} onChange={(e) => setDiscountType(e.target.value as "PERCENT" | "FIXED")}>
@@ -233,46 +208,37 @@ const toWib = (iso?: string | null) => (iso ? new Date(Date.parse(iso) + 7 * 360
 const fromWib = (value: string) => (value ? `${value}:00+07:00` : null);
 const AUDIENCE = { ALL: "Semua peserta", FREE: "Peserta gratis", PAID: "Peserta berbayar" };
 
-function Announcements({ items, editing, setEditing, onSaved, notify }: {
-  items: DashboardAnnouncement[];
-  editing: DashboardAnnouncement | "new" | null;
-  setEditing: (a: DashboardAnnouncement | "new" | null) => void;
-  onSaved: (a: DashboardAnnouncement[]) => void;
-  notify: Notify;
-}) {
-  const [now] = useState(() => Date.now());
-  const state = (a: DashboardAnnouncement) =>
-    !a.isActive ? "Disembunyikan"
-    : a.endsAt && Date.parse(a.endsAt) <= now ? "Sudah berakhir"
-    : a.startsAt && Date.parse(a.startsAt) > now ? `Mulai ${tanggalJam(a.startsAt)}`
-    : "Tampil";
+type Seen = { who: string; item?: DashboardAnnouncement };
 
+/** Yang terbaru dan cocok sasarannya yang tampil, jadi tiap baris menyebut siapa yang sedang melihatnya. */
+function Announcements({ items, seen, onEdit }: { items: DashboardAnnouncement[]; seen: Seen[]; onEdit: (a: DashboardAnnouncement) => void }) {
+  const [now] = useState(() => Date.now());
+  const state = (a: DashboardAnnouncement): [string, StatusTone] => {
+    if (!a.isActive) return ["Disembunyikan", "slate"];
+    if (a.endsAt && Date.parse(a.endsAt) <= now) return ["Sudah berakhir", "slate"];
+    if (a.startsAt && Date.parse(a.startsAt) > now) return [`Mulai ${tanggalJam(a.startsAt)}`, "amber"];
+    const by = seen.filter((s) => s.item?.id === a.id).map((s) => s.who);
+    return by.length ? [`Sedang dilihat peserta ${by.join(" dan ")}`, "green"] : ["Tertutup pengumuman yang lebih baru", "amber"];
+  };
+  if (items.length === 0) return <Empty title="Belum ada pengumuman" />;
   return (
-    <Panel className="flex min-h-[320px] flex-col">
-      <PanelHeader
-        title="Pengumuman"
-        desc="Yang terbaru dan cocok sasarannya yang tampil."
-        action={<Button size="sm" onClick={() => setEditing("new")}><Plus aria-hidden className="size-3.5" /> Buat</Button>}
-      />
-      {items.length === 0 ? <Empty title="Belum ada pengumuman" /> : (
-        <ul className="divide-y divide-black/[0.05]">
-          {[...items].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map((a) => (
-            <li key={a.id} className="flex items-center justify-between gap-3 px-5 py-3.5 sm:px-6">
-              <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-semibold text-slate-900">{a.title}</p>
-                <p className="text-[11.5px] text-slate-500">
-                  {state(a)} · {AUDIENCE[a.audience ?? "ALL"]}{a.endsAt && ` · sampai ${tanggalJam(a.endsAt)}`}
-                </p>
-              </div>
-              <Button size="sm" onClick={() => setEditing(a)}>Ubah</Button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {editing && (
-        <AnnouncementForm announcement={editing === "new" ? null : editing} onClose={() => setEditing(null)} onSaved={(list) => { onSaved(list); setEditing(null); }} notify={notify} />
-      )}
-    </Panel>
+    <ul className="divide-y divide-slate-100">
+      {[...items].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map((a) => {
+        const [label, tone] = state(a);
+        return (
+          <li key={a.id} className="flex items-center gap-6 px-3 py-4">
+            <div className="min-w-0 flex-1 text-[12.5px] text-slate-500">
+              <p className="truncate text-[13.5px] text-slate-900">{a.title}</p>
+              <p className="mt-0.5 line-clamp-1">{a.message}</p>
+              <p className="mt-1.5 text-[12px] text-slate-400">
+                <StatusText tone={tone}>{label}</StatusText> · untuk {AUDIENCE[a.audience ?? "ALL"].toLowerCase()}{a.endsAt && ` · sampai ${tanggalJam(a.endsAt)}`}
+              </p>
+            </div>
+            <Button size="sm" onClick={() => onEdit(a)}>Ubah</Button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

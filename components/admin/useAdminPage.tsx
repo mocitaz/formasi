@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PageLoading, RowsLoading } from "./Loading";
+import { ListLoading, RowsLoading } from "./Loading";
 import { useRefreshStatus } from "./Refresh";
 import { Button, Empty, Panel } from "./ui";
 
@@ -36,7 +36,7 @@ export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "pa
   const refreshing = Boolean(url) && loaded && pending;
   useRefreshStatus(refreshing, url && loaded && !pending && state.error ? reload : undefined);
 
-  const page = shape === "page";
+  const page = shape !== "rows";
   const problem = (
     <div role="alert">
       <Empty title="Data belum bisa dimuat">
@@ -46,7 +46,7 @@ export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "pa
     </div>
   );
   const failed = !pending && state.error ? (page ? <Panel>{problem}</Panel> : problem) : null;
-  const message = loaded ? null : pending ? (page ? <PageLoading /> : <RowsLoading />) : failed;
+  const message = loaded ? null : pending ? (page ? <ListLoading /> : <RowsLoading />) : failed;
   const update = (change: (data: T) => T) => setState(prev =>
     prev.key === key && prev.data ? { ...prev, data: change(prev.data) } : prev);
   return { data: state.data, pending, refreshing, failed, message, reload, update };

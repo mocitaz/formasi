@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Monitor, Radio, Smartphone, Tablet } from "lucide-react";
+import { CalendarDays, CalendarRange, Files, Monitor, Smartphone, Tablet, Users } from "lucide-react";
 import type { RecentVisitorEvent, VisitorAnalyticsSummary } from "@/lib/analytics/store";
 import { num } from "@/lib/format";
 import { ConversionPanel } from "./ConversionPanel";
-import { BarList, heroSecondary, PageHero } from "./PageHero";
+import { CountList, PageHeader, StatCards } from "./page";
 import { ReloadButton, useRefreshStatus } from "./Refresh";
-import { callApi, Empty, Panel, PanelHeader, SearchInput, Segmented, Select, type Notify } from "./ui";
+import { callApi, Empty, Panel, SearchInput, Segmented, Select, Switch, type Notify } from "./ui";
 
 const RANGES = [
   { value: "24h", label: "24 jam" },
@@ -133,6 +133,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
   const [range, setRange] = useState<RangeValue>(String(initial.days) as RangeValue);
   const [metric, setMetric] = useState<"both" | "unique" | "views">("both");
   const [pageViewMode, setPageViewMode] = useState<"groups" | "urls">("groups");
+  const [tab, setTab] = useState<"pages" | "sources" | "habits" | "conversion" | "feed">("pages");
   const [loading, setLoading] = useState(false);
   useRefreshStatus(loading);
   const [feedFilter, setFeedFilter] = useState<FeedFilter>("all");
@@ -204,134 +205,146 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
   const busiest = Math.max(1, ...hourly.map((h) => h.uniqueVisitors));
   const share = (views: number) => `${Math.max(1, Math.round((views / trueRangeViews) * 100))}%`;
   const pageRows = pageViewMode === "groups"
-    ? topGroups.map((g) => ({ key: g.group, label: <a href={g.samplePath} target="_blank" rel="noopener noreferrer" className="hover:text-maroon-700">{g.label}</a>, size: g.views, value: share(g.views), note: `${num(g.uniqueVisitors)} orang` }))
-    : data.topPages.map((p) => ({ key: p.path, label: <a href={p.path} target="_blank" rel="noopener noreferrer" className="hover:text-maroon-700">{p.path}</a>, size: p.views, value: share(p.views), note: `${num(p.uniqueVisitors)} orang` }));
+    ? topGroups.map((g) => ({ key: g.group, label: <a href={g.samplePath} target="_blank" rel="noopener noreferrer" className="hover:text-maroon-700">{g.label}</a>, value: share(g.views), note: `${num(g.uniqueVisitors)} orang` }))
+    : data.topPages.map((p) => ({ key: p.path, label: <a href={p.path} target="_blank" rel="noopener noreferrer" className="hover:text-maroon-700">{p.path}</a>, value: share(p.views), note: `${num(p.uniqueVisitors)} orang` }));
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <PageHero
-        eyebrow="Pengunjung"
-        title={data.activeNow5m ? `${num(data.activeNow5m)} orang sedang membuka situs` : "Situs sedang sepi"}
-        detail="Dihitung dalam 5 menit terakhir. Bot dan halaman admin tidak ikut."
-        art="cpns-trio-cutout"
-        actions={
-          <>
-            <ReloadButton busy={loading} stamp={data} onClick={() => void load(data.days, { forceRefresh: true })} />
-            <button type="button" className={heroSecondary} aria-pressed={liveRefresh} onClick={() => setLiveRefresh((v) => !v)}>
-              <Radio aria-hidden className="size-4" /> {liveRefresh ? "Otomatis: nyala" : "Otomatis: mati"}
-            </button>
-          </>
-        }
-        stats={[
-          { label: "Hari ini", value: num(data.todayUnique), note: today },
-          { label: "7 hari", value: num(data.last7dUnique), note: week },
-          { label: "30 hari", value: num(data.last30dUnique), note: `${num(data.last30dViews)} tayangan` },
-          { label: "Halaman per orang", value: data.last30dUnique ? (data.last30dViews / data.last30dUnique).toFixed(1).replace(".", ",") : "–", note: "rata-rata 30 hari" },
-        ]}
-      />
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Pengunjung" desc={data.activeNow5m ? `${num(data.activeNow5m)} orang sedang membuka situs` : "Tidak ada yang membuka situs dalam 5 menit terakhir"}>
+        <ReloadButton busy={loading} stamp={data} onClick={() => void load(data.days, { forceRefresh: true })} />
+        <label className="flex items-center gap-2 pl-2 text-[12.5px] text-slate-500">
+          <Switch label="Segarkan otomatis tiap menit" checked={liveRefresh} onChange={setLiveRefresh} /> Otomatis
+        </label>
+      </PageHeader>
+
+      <StatCards items={[
+        { label: "Hari ini", value: num(data.todayUnique), note: today, icon: Users, tone: "blue" },
+        { label: "7 hari", value: num(data.last7dUnique), note: week, icon: CalendarDays, tone: "green" },
+        { label: "30 hari", value: num(data.last30dUnique), note: `${num(data.last30dViews)} tayangan`, icon: CalendarRange, tone: "violet" },
+        { label: "Rata-rata", value: data.last30dUnique ? (data.last30dViews / data.last30dUnique).toFixed(1).replace(".", ",") : "–", note: "halaman per orang", icon: Files, tone: "amber" },
+      ]} />
 
       <Panel>
-        <PanelHeader
-          title="Tren kunjungan"
-          desc={range === "24h" ? "24 jam terakhir (WIB)." : "Per hari, mulai 00.00 WIB."}
-          action={
-            <div className="grid grid-cols-2 gap-2 sm:w-[340px]">
-              <Select aria-label="Yang dihitung" value={metric} onChange={(e) => setMetric(e.target.value as typeof metric)}>
-                <option value="both">Keduanya</option>
-                <option value="unique">Orang</option>
-                <option value="views">Tayangan</option>
-              </Select>
-              <Select aria-label="Rentang" value={range} disabled={loading} onChange={(e) => handleRangeChange(e.target.value as RangeValue)}>
-                {RANGES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
-              </Select>
-            </div>
-          }
-        />
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-6">
+          <h2 className="text-[13.5px] font-semibold text-slate-900">Tren kunjungan</h2>
+          <div className="flex gap-2">
+            <Select aria-label="Yang dihitung" value={metric} onChange={(e) => setMetric(e.target.value as typeof metric)} className="w-32">
+              <option value="both">Keduanya</option>
+              <option value="unique">Orang</option>
+              <option value="views">Tayangan</option>
+            </Select>
+            <Select aria-label="Rentang" value={range} disabled={loading} onChange={(e) => handleRangeChange(e.target.value as RangeValue)} className="w-28">
+              {RANGES.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
+            </Select>
+          </div>
+        </div>
         <DailyChart data={data} metric={metric} mode={range === "24h" ? "hourly" : "daily"} />
       </Panel>
 
-      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
-        <Panel className="flex flex-col">
-          <PanelHeader title="Halaman teramai" desc={`${num(trueRangeViews)} tayangan dalam ${data.days} hari.`}
-            action={<Segmented label="Tampilan halaman" value={pageViewMode} onChange={setPageViewMode} options={[{ value: "groups", label: "Fitur" }, { value: "urls", label: "Alamat" }]} />} />
-          {pageRows.length === 0 ? <Empty title="Belum ada kunjungan" /> : <BarList rows={pageRows} className="max-h-[380px] flex-1 overflow-y-auto" />}
-        </Panel>
-        <Panel className="flex flex-col">
-          <PanelHeader title="Sumber kunjungan" desc="Dari mana orang datang pertama kali." />
-          {data.topReferrers.length === 0 ? <Empty title="Belum ada data sumber" /> : (
-            <BarList className="max-h-[380px] flex-1 overflow-y-auto" rows={data.topReferrers.map((r) => ({
-              key: r.source, label: sourceMeta(r.source).label, size: r.uniqueVisitors, note: `${num(r.uniqueVisitors)} orang`,
-              value: `${Math.max(1, Math.round((r.uniqueVisitors / totalRefVisitors) * 100))}%`,
-            }))} />
-          )}
-        </Panel>
-        <Panel className="flex flex-col">
-          <PanelHeader title="Jam ramai" desc="Pengunjung per jam, 24 jam terakhir (WIB)." />
-          {hourly.length === 0 ? <Empty title="Belum ada data per jam" /> : (
-            <div className="flex flex-1 flex-col justify-end px-5 pt-4 pb-4">
-              <div className="flex h-36 items-end gap-1 border-b border-slate-100">
-                {hourly.map((h) => (
-                  <span key={h.hourKey} title={`${h.label} · ${num(h.uniqueVisitors)} orang`} className="flex h-full min-w-0 flex-1 items-end">
-                    <span className={`w-full rounded-t ${h.uniqueVisitors ? "bg-maroon-600" : "bg-slate-100"}`} style={{ height: `${h.uniqueVisitors ? Math.max(6, (h.uniqueVisitors / busiest) * 100) : 3}%` }} />
-                  </span>
-                ))}
-              </div>
-              <div className="mt-2 flex justify-between text-[11px] text-slate-400">
-                {[0, 6, 12, 18, hourly.length - 1].map((i) => <span key={i}>{hourly[i]?.label}</span>)}
-              </div>
+      <Panel>
+        <div className="flex flex-wrap items-center gap-2 p-4 pb-3 sm:p-5 sm:pb-3">
+          <Segmented label="Rincian kunjungan" value={tab} onChange={setTab} options={[
+            { value: "pages", label: "Halaman" },
+            { value: "sources", label: "Sumber" },
+            { value: "habits", label: "Jam dan perangkat" },
+            { value: "conversion", label: "Konversi" },
+            { value: "feed", label: "Terbaru" },
+          ]} />
+          {tab === "pages" && (
+            <div className="sm:ml-auto">
+              <Select aria-label="Tampilan halaman" value={pageViewMode} onChange={(e) => setPageViewMode(e.target.value as typeof pageViewMode)} className="w-40">
+                <option value="groups">Per fitur</option>
+                <option value="urls">Per alamat</option>
+              </Select>
             </div>
           )}
-        </Panel>
-        <Panel className="flex flex-col">
-          <PanelHeader title="Perangkat" desc={`${num(deviceTotal)} kunjungan dalam ${data.days} hari.`} />
-          {deviceTotal === 0 ? <Empty title="Belum ada data perangkat" /> : (
-            <ul className="grid flex-1 grid-cols-3 items-center gap-3 px-5 py-5">
-              {DEVICES.map(({ key, label, icon: Icon }) => (
-                <li key={key} className="flex h-full flex-col items-center justify-center rounded-2xl bg-surface px-2 py-5 text-center">
-                  <span className="grid size-10 place-items-center rounded-xl bg-maroon-50 text-maroon-600"><Icon aria-hidden size={18} /></span>
-                  <b className="mt-3 text-[24px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{Math.round((data.devices[key] / deviceTotal) * 100)}%</b>
-                  <span className="mt-1.5 text-[12px] text-slate-500">{label} · {num(data.devices[key])}</span>
-                </li>
-              ))}
-            </ul>
+          {tab === "feed" && (
+            <>
+              <SearchInput value={pathQuery} onChange={setPathQuery} placeholder="Cari alamat halaman" className="w-full sm:ml-auto sm:w-56" />
+              <Select aria-label="Saring kunjungan" value={feedFilter} onChange={(e) => setFeedFilter(e.target.value as FeedFilter)} className="w-44">
+                {FEED_FILTERS.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
+              </Select>
+            </>
           )}
-        </Panel>
-      </div>
-
-      <ConversionPanel data={data.conversion} days={data.days} local={data.storageMode === "local"} />
-
-      <Panel>
-        <PanelHeader title="Kunjungan terbaru" desc="50 terakhir. Klik kode tamu untuk melihat jejaknya." />
-        <div className="grid gap-2.5 border-b border-black/[0.05] p-4 sm:grid-cols-[minmax(0,1fr)_220px] sm:px-5">
-          <SearchInput value={pathQuery} onChange={setPathQuery} placeholder="Cari alamat halaman…" />
-          <Select aria-label="Saring kunjungan" value={feedFilter} onChange={(e) => setFeedFilter(e.target.value as FeedFilter)}>
-            {FEED_FILTERS.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
-          </Select>
         </div>
-        {selectedTag && (
-          <p className="flex items-center justify-between gap-3 border-b border-black/[0.05] bg-maroon-50 px-5 py-2.5 text-[12.5px] text-maroon-800">
-            <span>Jejak <b>Tamu {selectedTag}</b> · {num(filteredFeed.length)} halaman</span>
-            <button type="button" onClick={() => setSelectedTag(null)} className="font-semibold hover:underline">Tampilkan semua</button>
-          </p>
+
+        {tab === "pages" && (pageRows.length === 0 ? <Empty title="Belum ada kunjungan" /> : (
+          <div className="px-5 pb-5 sm:px-6">
+            <p className="pb-1 text-[12.5px] text-slate-400">{num(trueRangeViews)} tayangan dalam {data.days} hari</p>
+            <CountList rows={pageRows} />
+          </div>
+        ))}
+
+        {tab === "sources" && (data.topReferrers.length === 0 ? <Empty title="Belum ada data sumber" /> : (
+          <div className="px-5 pb-5 sm:px-6">
+            <p className="pb-1 text-[12.5px] text-slate-400">Dari mana orang datang pertama kali</p>
+            <CountList rows={data.topReferrers.map((r) => ({
+              key: r.source, label: sourceMeta(r.source).label, note: `${num(r.uniqueVisitors)} orang`,
+              value: `${Math.max(1, Math.round((r.uniqueVisitors / totalRefVisitors) * 100))}%`,
+            }))} />
+          </div>
+        ))}
+
+        {tab === "habits" && (
+          <div className="grid gap-x-12 gap-y-8 px-5 pt-3 pb-7 sm:px-6 lg:grid-cols-2">
+            <section>
+              <h2 className="text-[13.5px] font-semibold text-slate-900">Jam ramai</h2>
+              <p className="mt-0.5 text-[12.5px] text-slate-500">Orang per jam, 24 jam terakhir (WIB)</p>
+              {hourly.length === 0 ? <Empty title="Belum ada data per jam" /> : (
+                <>
+                  <div className="mt-5 flex h-40 items-end gap-1 border-b border-slate-100">
+                    {hourly.map((h) => (
+                      <span key={h.hourKey} title={`${h.label} · ${num(h.uniqueVisitors)} orang`} className="flex h-full min-w-0 flex-1 items-end">
+                        <span className={`w-full rounded-t ${h.uniqueVisitors ? "bg-maroon-600" : "bg-slate-200"}`} style={{ height: `${h.uniqueVisitors ? Math.max(6, (h.uniqueVisitors / busiest) * 100) : 1}%` }} />
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-2 flex justify-between text-[11.5px] text-slate-400">
+                    {[0, 6, 12, 18, hourly.length - 1].map((i) => <span key={i}>{hourly[i]?.label}</span>)}
+                  </div>
+                </>
+              )}
+            </section>
+            <section>
+              <h2 className="text-[13.5px] font-semibold text-slate-900">Perangkat</h2>
+              <p className="mt-0.5 text-[12.5px] text-slate-500">{num(deviceTotal)} kunjungan dalam {data.days} hari</p>
+              {deviceTotal === 0 ? <Empty title="Belum ada data perangkat" /> : (
+                <CountList className="mt-2" rows={DEVICES.map(({ key, label, icon: Icon }) => ({
+                  key, label: <span className="inline-flex items-center gap-2"><Icon aria-hidden size={15} className="text-slate-400" />{label}</span>,
+                  note: num(data.devices[key]), value: `${Math.round((data.devices[key] / deviceTotal) * 100)}%`,
+                }))} />
+              )}
+            </section>
+          </div>
         )}
-        {filteredFeed.length === 0 ? <Empty title="Tidak ada kunjungan yang cocok" /> : (
-          <ul className="max-h-[480px] divide-y divide-black/[0.05] overflow-y-auto">
-            {filteredFeed.map((ev, i) => {
-              const Device = DEVICES.find((d) => d.key === ev.device)?.icon ?? Monitor;
-              return (
-                <li key={`${ev.visitorTag}-${ev.createdAt}-${i}`} className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3.5 px-4 py-3 sm:px-5 lg:grid-cols-[2.25rem_minmax(0,1.4fr)_minmax(0,.8fr)_8rem_6.5rem]">
-                  <span className={`grid size-9 place-items-center rounded-xl ${ev.isActive5m ? "bg-emerald-50 text-emerald-600" : "bg-slate-50 text-slate-400"}`}><Device aria-hidden size={16} /></span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-semibold text-slate-900">{describePagePath(ev.path).label}</span>
-                    <a href={ev.path} target="_blank" rel="noreferrer" className="block truncate text-[11.5px] text-slate-500 hover:text-maroon-700">{ev.path}</a>
-                  </span>
-                  <span className="hidden truncate text-[12.5px] text-slate-600 lg:block">{sourceMeta(ev.referrer).label}</span>
-                  <button type="button" onClick={() => setSelectedTag((t) => (t === ev.visitorTag ? null : ev.visitorTag))} className="hidden truncate text-left text-[12.5px] font-medium text-slate-700 hover:text-maroon-700 hover:underline lg:block">Tamu {ev.visitorTag}</button>
-                  <time dateTime={ev.createdAt} title={formatWibClock(ev.createdAt)} className="text-right text-[11.5px] text-slate-400">{formatRelativeId(ev.createdAt, refTimeMs)}</time>
-                </li>
-              );
-            })}
-          </ul>
+
+        {tab === "conversion" && <ConversionPanel data={data.conversion} days={data.days} local={data.storageMode === "local"} />}
+
+        {tab === "feed" && (
+          <div className="px-4 pb-4 sm:px-5">
+            {selectedTag && (
+              <p className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2.5 text-[12.5px] text-slate-600">
+                <span>Jejak <b className="font-semibold text-slate-900">Tamu {selectedTag}</b> · {num(filteredFeed.length)} halaman</span>
+                <button type="button" onClick={() => setSelectedTag(null)} className="font-medium text-maroon-600 hover:underline">Tampilkan semua</button>
+              </p>
+            )}
+            {filteredFeed.length === 0 ? <Empty title="Tidak ada kunjungan yang cocok" /> : (
+              <ul className="max-h-[560px] divide-y divide-slate-100 overflow-y-auto">
+                {filteredFeed.map((ev, i) => (
+                  <li key={`${ev.visitorTag}-${ev.createdAt}-${i}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-3 py-3 text-[12.5px] text-slate-500 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.8fr)_8rem_6rem_6.5rem]">
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13px] text-slate-900">{describePagePath(ev.path).label}</span>
+                      <a href={ev.path} target="_blank" rel="noreferrer" className="block truncate text-[12px] text-slate-400 hover:text-maroon-700">{ev.path}</a>
+                    </span>
+                    <span className="hidden truncate lg:block">{sourceMeta(ev.referrer).label}</span>
+                    <button type="button" title="Lihat jejak tamu ini" onClick={() => setSelectedTag((t) => (t === ev.visitorTag ? null : ev.visitorTag))} className="hidden truncate text-left hover:text-maroon-700 hover:underline lg:block">Tamu {ev.visitorTag}</button>
+                    <span className="hidden lg:block">{DEVICES.find((d) => d.key === ev.device)?.label ?? "Komputer"}</span>
+                    <time dateTime={ev.createdAt} title={formatWibClock(ev.createdAt)} className={`text-right text-[12px] ${ev.isActive5m ? "text-emerald-700" : "text-slate-400"}`}>{formatRelativeId(ev.createdAt, refTimeMs)}</time>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
       </Panel>
     </div>
@@ -426,7 +439,7 @@ export function DailyChart({
   const step = Math.max(1, Math.ceil(series.length / Math.max(2, Math.floor(chartW / 64))));
 
   return (
-    <div className="px-5 pt-5 pb-5 sm:px-6">
+    <div className="px-5 pt-4 pb-5 sm:px-6">
       {/* Legend + Live Active Summary */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-[12.5px]">
         <div className="flex flex-wrap items-center gap-4">
@@ -443,7 +456,7 @@ export function DailyChart({
             </span>
           )}
         </div>
-        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-600 tabular-nums">
+        <span className="text-[12px] text-slate-400 tabular-nums">
           {safeActive === null ? `Terbaru · ${shown.label}${mode === "hourly" ? " WIB" : ""}` : `${shown.label}${mode === "hourly" ? " WIB" : ""}`} · {pagesPerVisitor} halaman per orang
         </span>
       </div>
@@ -469,13 +482,6 @@ export function DailyChart({
         )}
 
         <svg viewBox={`0 0 ${W} ${H}`} className="h-[220px] w-full overflow-visible">
-          <defs>
-            <linearGradient id="analyticsAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={showUnique ? "#a6333c" : "#0F172A"} stopOpacity="0.22" />
-              <stop offset="100%" stopColor={showUnique ? "#a6333c" : "#0F172A"} stopOpacity="0.01" />
-            </linearGradient>
-          </defs>
-
           {/* Horizontal Gridlines & Y Labels */}
           {[0, 0.5, 1].map((frac) => {
             const y = PAD_T + chartH * (1 - frac);
@@ -499,7 +505,7 @@ export function DailyChart({
           })}
 
           {/* Area fill */}
-          <path d={primaryArea} fill="url(#analyticsAreaGrad)" />
+          <path d={primaryArea} fill={showUnique ? "#a6333c" : "#0F172A"} fillOpacity="0.07" />
 
           {/* Secondary line (Views when Both is active) */}
           {metric === "both" && (
@@ -511,7 +517,7 @@ export function DailyChart({
             d={primaryLine}
             fill="none"
             stroke={showUnique ? "#a6333c" : "#0F172A"}
-            strokeWidth="2.75"
+            strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -578,35 +584,18 @@ export function DailyChart({
         </svg>
       </div>
 
-      {/* Bottom Insight Summary Strip */}
-      <div className="mt-4 grid grid-cols-1 gap-3 border-t border-black/[0.05] pt-4 text-[12px] sm:grid-cols-3">
-        <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
-          <p className="text-slate-500">{mode === "hourly" ? "Total 24 jam" : `Total ${data.days} hari`}</p>
-          <p className="mt-0.5 text-[14px] font-semibold text-slate-900 tabular-nums">
-            {num(mode === "hourly" ? totalUnique : data.rangeUnique || totalUnique)}{" "}
-            <span className="text-[11.5px] font-normal text-slate-500">orang · {num(totalViews)} tayangan</span>
-          </p>
-        </div>
-        <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
-          <p className="text-slate-500">{mode === "hourly" ? "Rata-rata per jam" : "Rata-rata per hari"}</p>
-          <p className="mt-0.5 text-[14px] font-semibold text-slate-900 tabular-nums">
-            {num(avgUnique)}{" "}
-            <span className="text-[11.5px] font-normal text-slate-500">
-              {mode === "hourly" ? "orang per jam" : "orang per hari"}
-            </span>
-          </p>
-        </div>
-        <div className="rounded-xl bg-slate-50 px-3.5 py-2.5">
-          <p className="text-slate-500">{mode === "hourly" ? "Jam paling ramai" : "Hari paling ramai"}</p>
-          <p className="mt-0.5 text-[14px] font-semibold text-maroon-600 tabular-nums">
-            {num(peakPoint.uniqueVisitors)}{" "}
-            <span className="text-[11.5px] font-normal text-slate-500">
-              ({peakPoint.label}
-              {mode === "hourly" ? " WIB" : ""})
-            </span>
-          </p>
-        </div>
-      </div>
+      <dl className="mt-5 grid gap-x-8 gap-y-3 border-t border-slate-100 pt-4 text-[12.5px] text-slate-500 tabular-nums sm:grid-cols-3">
+        {[
+          [mode === "hourly" ? "Total 24 jam" : `Total ${data.days} hari`, `${num(mode === "hourly" ? totalUnique : data.rangeUnique || totalUnique)} orang`, `${num(totalViews)} tayangan`],
+          [mode === "hourly" ? "Rata-rata per jam" : "Rata-rata per hari", `${num(avgUnique)} orang`, ""],
+          [mode === "hourly" ? "Jam paling ramai" : "Hari paling ramai", `${num(peakPoint.uniqueVisitors)} orang`, `${peakPoint.label}${mode === "hourly" ? " WIB" : ""}`],
+        ].map(([label, value, note]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd className="mt-0.5"><b className="text-[14px] font-semibold text-slate-900">{value}</b>{note && ` · ${note}`}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

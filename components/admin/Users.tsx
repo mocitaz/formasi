@@ -2,17 +2,19 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Ban, Check, CircleCheck, Copy, Download, KeyRound, Mail, Plus, Trash2 } from "lucide-react";
+import { Ban, Check, Copy, Crown, Hourglass, Users } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
 import { num, relatif, tanggal } from "@/lib/format";
 import type { ManagedUser } from "@/lib/tryout/runtime";
 import { JALUR_LABEL, ROLE_LABEL, TIER_LABEL } from "./labels";
-import { Badge, Button, callApi, ConfirmDialog, Dialog, Empty, Field, Input, Pagination, Panel, PanelHeader, SearchInput, Select, type Notify, EMPTY_PROOF, ProofFields, proofReady } from "./ui";
+import { Button, buttonClass, callApi, ConfirmDialog, Dialog, Empty, Field, Input, Pagination, Panel, SearchInput, Segmented, Select, type Notify, EMPTY_PROOF, ProofFields, proofReady } from "./ui";
 
 import type { userInsights, userPage } from "@/lib/auth/admin-users";
-import { heroPrimary, heroSecondary, PageHero } from "./PageHero";
+import { PageHeader, StatCards, StatusText, TabLabel } from "./page";
 import { PAGE_SIZE } from "@/lib/admin/page";
 import { useAdminPage } from "./useAdminPage";
+
+const COLUMNS = "grid-cols-[minmax(0,1fr)_auto] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.8fr)_minmax(0,.8fr)_minmax(0,1fr)_minmax(0,.9fr)_72px]";
 export type Credential = { email: string; password: string };
 
 export function UsersView({
@@ -25,6 +27,7 @@ export function UsersView({
   onDetail: (id: string) => void;
 }) {
   const initial = useSearchParams().get("q") ?? "";
+  const [view, setView] = useState<"list" | "stats">("list");
   const [search, setSearch] = useState(initial);
   const [role, setRole] = useState<"ALL" | ManagedUser["role"]>("ALL");
   const [tier, setTier] = useState<"ALL" | "PAID" | ManagedUser["activeTier"]>("ALL");
@@ -46,6 +49,7 @@ export function UsersView({
     setRole(r);
     setTier(t);
     setPageNo(1);
+    setView("list");
   };
   const signups = insights?.signups ?? [];
   const peak = Math.max(1, ...signups.map((d) => d.n));
@@ -53,110 +57,113 @@ export function UsersView({
   const share = (n: number) => (stats.USER ? Math.round((n * 100) / stats.USER) : 0);
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <PageHero
-        eyebrow="Pengguna"
-        title={`${num(stats.USER)} peserta terdaftar`}
-        detail={insights ? `${num(recent)} orang mendaftar dalam 7 hari terakhir.` : "Akun peserta dan tim."}
-        art="cpns-auth-group"
-        actions={
-          <>
-            <button type="button" className={heroPrimary} onClick={() => setCreating(true)}><Plus aria-hidden className="size-4" /> Tambah pengguna</button>
-            <a href={`/api/admin/users/csv?${params}`} className={heroSecondary}><Download aria-hidden className="size-4" /> Unduh CSV</a>
-          </>
-        }
-        stats={[
-          { label: "Berbayar", value: num(stats.paid), note: `${share(stats.paid)}% dari peserta`, active: tier === "PAID", onClick: () => (tier === "PAID" ? pick("ALL", "ALL") : pick("USER", "PAID")) },
-          { label: "Belum tryout", value: insights ? num(insights.neverTried) : "…", note: "klik untuk menyaring", active: neverTried, onClick: () => { setNeverTried(!neverTried); setPageNo(1); } },
-          { label: "Tim", value: num(staff), note: `${num(stats.ADMIN)} admin · ${num(stats.EDITOR)} editor` },
-          { label: "Nonaktif", value: num(stats.suspended), note: stats.suspended ? "tidak bisa masuk" : "semua akun aktif", warn: stats.suspended > 0 },
-        ]}
-      />
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Pengguna" desc={insights ? `${num(recent)} orang mendaftar dalam 7 hari terakhir` : "Akun peserta dan tim"}>
+        <a href={`/api/admin/users/csv?${params}`} className={buttonClass("outline")}>Unduh CSV</a>
+        <Button variant="primary" onClick={() => setCreating(true)}>Tambah pengguna</Button>
+      </PageHeader>
 
-      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
-        <Panel className="flex flex-col">
-          <PanelHeader title="Pendaftar 14 hari" desc="Peserta baru per hari." />
-          <div className="flex flex-1 flex-col justify-end px-5 pt-4 pb-4">
-            <div className="flex h-36 items-end gap-1.5 border-b border-slate-100">
-              {signups.map((d) => (
-                <span key={d.date} title={`${tanggal(d.date)} · ${num(d.n)} pendaftar`} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
-                  {d.n > 0 && <span className="text-[10.5px] text-slate-500 tabular-nums">{num(d.n)}</span>}
-                  <span className={`w-full rounded-t ${d.n ? "bg-maroon-600" : "bg-slate-100"}`} style={{ height: `${d.n ? Math.max(6, (d.n / peak) * 82) : 3}%` }} />
-                </span>
-              ))}
-            </div>
-            <div className="mt-2 flex justify-between text-[11px] text-slate-400">
-              <span>{signups[0] && tanggal(signups[0].date)}</span>
-              <span>{signups.length > 0 && tanggal(signups[signups.length - 1].date)}</span>
-            </div>
-          </div>
-        </Panel>
-        <Panel className="flex flex-col">
-          <PanelHeader title="Siapa pesertamu" desc="Cara masuk dan paket yang aktif." />
-          <div className="grid flex-1 gap-x-8 gap-y-5 px-5 py-4 sm:grid-cols-2">
-            <Shares title="Cara masuk" total={stats.USER} rows={[
-              ["Google", insights?.methods.google ?? 0], ["Email", insights?.methods.email ?? 0],
-              ["Google dan email", insights?.methods.both ?? 0], ["Belum diatur", insights?.methods.none ?? 0],
-            ]} />
-            <Shares title="Paket" total={stats.USER} rows={Object.entries(TIER_LABEL).map(([k, label]) => [label, insights?.tiers[k as ManagedUser["activeTier"]] ?? 0])} />
-          </div>
-        </Panel>
-      </div>
+      <StatCards items={[
+        { label: "Peserta", value: num(stats.USER), note: `${num(staff)} akun tim`, icon: Users, tone: "blue", active: role === "USER" && tier === "ALL", onClick: () => pick(role === "USER" && tier === "ALL" ? "ALL" : "USER", "ALL") },
+        { label: "Berbayar", value: num(stats.paid), note: `${share(stats.paid)}% dari peserta`, icon: Crown, tone: "green", active: tier === "PAID", onClick: () => (tier === "PAID" ? pick("ALL", "ALL") : pick("USER", "PAID")) },
+        { label: "Belum tryout", value: insights ? num(insights.neverTried) : "…", note: "belum pernah mencoba", icon: Hourglass, tone: "amber", active: neverTried, onClick: () => { setNeverTried(!neverTried); setPageNo(1); setView("list"); } },
+        { label: "Nonaktif", value: num(stats.suspended), note: stats.suspended ? "tidak bisa masuk" : "semua akun aktif", icon: Ban, tone: "red" },
+      ]} />
 
       <Panel>
-        <div className="space-y-2.5 border-b border-black/[0.05] p-4 sm:px-5">
-          <SearchInput value={search} onChange={(v) => { setSearch(v); setPageNo(1); }} placeholder="Cari nama, email, atau target instansi…" />
-          <div className="grid gap-2.5 sm:grid-cols-3">
-            <Select aria-label="Peran" value={role} onChange={(e) => { setRole(e.target.value as typeof role); setPageNo(1); }}>
-              <option value="ALL">Semua peran ({num(all)})</option>
-              <option value="USER">Peserta ({num(stats.USER)})</option>
-              <option value="EDITOR">Editor ({num(stats.EDITOR)})</option>
-              <option value="ADMIN">Admin ({num(stats.ADMIN)})</option>
-            </Select>
-            <Select aria-label="Paket" value={tier} onChange={(e) => { setTier(e.target.value as typeof tier); setPageNo(1); }}>
-              <option value="ALL">Semua paket</option>
-              <option value="PAID">Semua berbayar</option>
-              {Object.entries(TIER_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </Select>
-            <Select aria-label="Aktivitas tryout" value={neverTried ? "never" : "all"} onChange={(e) => { setNeverTried(e.target.value === "never"); setPageNo(1); }}>
-              <option value="all">Semua aktivitas</option>
-              <option value="never">Belum pernah tryout</option>
-            </Select>
-          </div>
+        <div className="flex flex-wrap items-center gap-2 p-4 pb-3 sm:p-5 sm:pb-3">
+          <Segmented label="Tampilan" value={view} onChange={setView} options={[
+            { value: "list", label: <TabLabel n={num(all)}>Daftar</TabLabel> },
+            { value: "stats", label: "Statistik" },
+          ]} />
+          {view === "list" && (
+            <>
+              <SearchInput value={search} onChange={(v) => { setSearch(v); setPageNo(1); }} placeholder="Cari nama, email, atau instansi" className="w-full sm:ml-auto sm:w-64" />
+              <div className="grid w-full grid-cols-2 gap-2 pt-1 sm:flex">
+                <Select aria-label="Peran" value={role} onChange={(e) => { setRole(e.target.value as typeof role); setPageNo(1); }} className="sm:w-44">
+                  <option value="ALL">Semua peran</option>
+                  <option value="USER">Peserta ({num(stats.USER)})</option>
+                  <option value="EDITOR">Editor ({num(stats.EDITOR)})</option>
+                  <option value="ADMIN">Admin ({num(stats.ADMIN)})</option>
+                </Select>
+                <Select aria-label="Paket" value={tier} onChange={(e) => { setTier(e.target.value as typeof tier); setPageNo(1); }} className="sm:w-44">
+                  <option value="ALL">Semua paket</option>
+                  <option value="PAID">Semua berbayar</option>
+                  {Object.entries(TIER_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </Select>
+                <Select aria-label="Aktivitas tryout" value={neverTried ? "never" : "all"} onChange={(e) => { setNeverTried(e.target.value === "never"); setPageNo(1); }} className="max-sm:col-span-2 sm:w-48">
+                  <option value="all">Semua aktivitas</option>
+                  <option value="never">Belum pernah tryout</option>
+                </Select>
+              </div>
+            </>
+          )}
         </div>
 
-        <div className="admin-rows" data-stale={refreshing}>{rows.length === 0 ? (
+        {view === "stats" ? (
+          <div className="grid gap-x-12 gap-y-8 px-5 pt-3 pb-7 sm:px-6 lg:grid-cols-2">
+            <section>
+              <h2 className="text-[13.5px] font-semibold text-slate-900">Pendaftar 14 hari</h2>
+              <p className="mt-0.5 text-[12.5px] text-slate-500">Peserta baru per hari</p>
+              <div className="mt-5 flex h-40 items-end gap-1.5 border-b border-slate-100">
+                {signups.map((d) => (
+                  <span key={d.date} title={`${tanggal(d.date)} · ${num(d.n)} pendaftar`} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
+                    {d.n > 0 && <span className="text-[11.5px] text-slate-700 tabular-nums">{num(d.n)}</span>}
+                    <span className={`w-full rounded-t ${d.n ? "bg-maroon-600" : "bg-slate-200"}`} style={{ height: `${d.n ? Math.max(6, (d.n / peak) * 82) : 1}%` }} />
+                  </span>
+                ))}
+              </div>
+              <div className="mt-2 flex justify-between text-[11.5px] text-slate-400">
+                <span>{signups[0] && tanggal(signups[0].date)}</span>
+                <span>{signups.length > 0 && tanggal(signups[signups.length - 1].date)}</span>
+              </div>
+            </section>
+            <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              <Shares title="Cara masuk" rows={[
+                ["Google", insights?.methods.google ?? 0], ["Email", insights?.methods.email ?? 0],
+                ["Google dan email", insights?.methods.both ?? 0], ["Belum diatur", insights?.methods.none ?? 0],
+              ]} />
+              <Shares title="Paket" rows={Object.entries(TIER_LABEL).map(([k, label]) => [label, insights?.tiers[k as ManagedUser["activeTier"]] ?? 0])} />
+            </div>
+          </div>
+        ) : <>
+        <div className="admin-rows px-4 pb-3 sm:px-5" data-stale={refreshing}>{rows.length === 0 ? (
           <Empty title="Tidak ada pengguna yang cocok" />
         ) : (
-          <ul className="divide-y divide-black/[0.05]">
-            {rows.map((u) => (
-              <li key={u.id} className="relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 px-4 py-3.5 transition-colors hover:bg-slate-50 sm:px-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_repeat(3,minmax(0,.7fr))_auto]">
-                <div className="flex min-w-0 items-center gap-3">
-                  <UserAvatar name={u.name} avatarUrl={u.avatarUrl} size="md" />
-                  <div className="min-w-0">
-                    <p className="flex items-center gap-2">
+          <>
+            <div className={`grid ${COLUMNS} min-h-10 items-center gap-x-4 rounded-lg bg-surface px-3 text-[12px] text-slate-500`}>
+              <span>Pengguna</span>
+              <span className="hidden lg:block">Masuk lewat</span>
+              <span className="hidden lg:block">Paket</span>
+              <span className="hidden lg:block">Tryout</span>
+              <span className="hidden lg:block">Terakhir aktif</span>
+              <span />
+            </div>
+            <ul className="divide-y divide-slate-100">
+              {rows.map((u) => (
+                <li key={u.id} className={`relative grid ${COLUMNS} items-center gap-x-4 rounded-lg px-3 py-3 text-[12.5px] text-slate-500 hover:bg-surface`}>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <UserAvatar name={u.name} avatarUrl={u.avatarUrl} className="size-8!" />
+                    <div className="min-w-0">
                       {/* Seluruh baris membuka detail */}
-                      <button type="button" onClick={() => onDetail(u.id)} className="truncate text-[13.5px] font-semibold text-slate-900 after:absolute after:inset-0">
-                        {u.name}
-                      </button>
-                      {u.role !== "USER" && <Badge tone="maroon">{ROLE_LABEL[u.role]}</Badge>}
-                      {u.status === "SUSPENDED" && <Badge tone="red">Nonaktif</Badge>}
-                    </p>
-                    <p className="truncate text-[12px] text-slate-500">{u.email}</p>
+                      <button type="button" onClick={() => onDetail(u.id)} className="block max-w-full truncate text-left text-[13px] text-slate-900 after:absolute after:inset-0">{u.name}</button>
+                      <p className="truncate text-[12px] text-slate-400">
+                        {u.status === "SUSPENDED" && <span className="text-maroon-600">Nonaktif · </span>}{u.email}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="hidden min-w-0 lg:block">
-                  <LoginMethods hasPassword={u.hasPassword} hasGoogle={u.hasGoogle} />
-                </div>
-                <Cell label="Paket" value={u.role === "USER" ? TIER_LABEL[u.activeTier] : "Staf"} note={u.paidOrders ? `${num(u.paidOrders)} transaksi` : undefined} />
-                <Cell label="Tryout" value={`${num(u.attemptsCount)}×`} note={u.targetInstansiNama ?? undefined} />
-                <Cell label="Terakhir aktif" value={u.lastActiveAt ? relatif(u.lastActiveAt) : "Belum tercatat"} note={`Daftar ${tanggal(u.createdAt)}`} />
-                <Button size="sm" className="relative" aria-label={`Kelola ${u.name}`} onClick={() => setOpenId(u.id)}>Kelola</Button>
-              </li>
-            ))}
-          </ul>
+                  <span className="hidden truncate lg:block"><LoginMethods hasPassword={u.hasPassword} hasGoogle={u.hasGoogle} /></span>
+                  <Cell value={u.role === "USER" ? TIER_LABEL[u.activeTier] : ROLE_LABEL[u.role]} note={u.role !== "USER" ? "Tim" : u.paidOrders ? `${num(u.paidOrders)} transaksi` : undefined} />
+                  <Cell value={u.attemptsCount ? `${num(u.attemptsCount)} kali` : "Belum"} note={u.targetInstansiNama ?? undefined} />
+                  <Cell value={u.lastActiveAt ? relatif(u.lastActiveAt) : "Belum tercatat"} note={`Daftar ${tanggal(u.createdAt)}`} />
+                  <Button size="sm" className="relative justify-self-end" aria-label={`Kelola ${u.name}`} onClick={() => setOpenId(u.id)}>Kelola</Button>
+                </li>
+              ))}
+            </ul>
+          </>
         )}</div>
         <Pagination page={page} pages={pages} total={total} size={PAGE_SIZE} unit="pengguna" onPage={setPageNo} />
+        </>}
       </Panel>
 
       {creating && (
@@ -194,41 +201,32 @@ export function UsersView({
   );
 }
 
-function Shares({ title, total, rows }: { title: string; total: number; rows: [string, number][] }) {
+function Shares({ title, rows }: { title: string; rows: [string, number][] }) {
   return (
-    <div>
-      <h3 className="text-[12px] font-semibold text-slate-900">{title}</h3>
-      <ul className="mt-2.5 space-y-2.5">
+    <section>
+      <h2 className="text-[13.5px] font-semibold text-slate-900">{title}</h2>
+      <ul className="mt-2 divide-y divide-slate-100 text-[12.5px]">
         {rows.map(([label, n]) => (
-          <li key={label}>
-            <span className="flex justify-between gap-2 text-[12px]"><span className="truncate text-slate-600">{label}</span><b className="font-semibold text-slate-900 tabular-nums">{num(n)}</b></span>
-            <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-maroon-600" style={{ width: `${total ? (n * 100) / total : 0}%` }} /></span>
+          <li key={label} className="flex justify-between gap-3 py-2.5">
+            <span className="truncate text-slate-500">{label}</span><b className="font-semibold text-slate-900 tabular-nums">{num(n)}</b>
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }
 
-function Cell({ label, value, note }: { label: string; value: string; note?: string }) {
+function Cell({ value, note }: { value: string; note?: string }) {
   return (
     <div className="hidden min-w-0 lg:block">
-      <p className="sr-only">{label}</p>
-      <p className="truncate text-[13px] font-medium text-slate-900" suppressHydrationWarning>{value}</p>
-      {note && <p className="truncate text-[11.5px] text-slate-500">{note}</p>}
+      <p className="truncate text-slate-700" suppressHydrationWarning>{value}</p>
+      {note && <p className="truncate text-[12px] text-slate-400">{note}</p>}
     </div>
   );
 }
 
 export function LoginMethods({ hasPassword, hasGoogle }: { hasPassword?: boolean; hasGoogle?: boolean }) {
-  const chip = "inline-flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-white px-2.5 py-1 text-[11.5px] font-medium text-slate-700";
-  if (!hasPassword && !hasGoogle) return <span className="text-[11.5px] text-slate-400">Belum ada cara masuk</span>;
-  return (
-    <span className="flex flex-wrap gap-1.5">
-      {hasGoogle && <span className={chip}><b aria-hidden className="font-bold text-[#4285F4]">G</b> Google</span>}
-      {hasPassword && <span className={chip}><Mail aria-hidden className="size-3 text-slate-500" /> Email</span>}
-    </span>
-  );
+  return <>{[hasGoogle && "Google", hasPassword && "Email"].filter(Boolean).join(" dan ") || "Belum diatur"}</>;
 }
 
 export function CredentialDialog({ credential, onClose }: { credential: Credential; onClose: () => void }) {
@@ -239,7 +237,7 @@ export function CredentialDialog({ credential, onClose }: { credential: Credenti
       width="max-w-md"
       onClose={onClose}
       footer={
-        <Button variant="dark" onClick={onClose}>
+        <Button variant="primary" onClick={onClose}>
           Sudah saya simpan
         </Button>
       }
@@ -247,7 +245,7 @@ export function CredentialDialog({ credential, onClose }: { credential: Credenti
       <p className="text-sm text-slate-600">
         Kirim password ini ke <strong className="text-ink">{credential.email}</strong>. Password hanya ditampilkan sekali.
       </p>
-      <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface py-2 pl-4 pr-2">
+      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-surface py-2 pl-4 pr-2">
         <code className="num text-base font-semibold text-ink select-all">{credential.password}</code>
         <Button
           size="sm"
@@ -431,7 +429,7 @@ export function ManageUser({
           {onDetail && <Button className="mr-auto" onClick={onDetail}>Lihat profil lengkap</Button>}
           <Button disabled={busy} onClick={onClose}>Tutup</Button>
           <Button
-            variant="dark"
+            variant="primary"
             disabled={busy || (!roleChanged && !tierChanged)}
             onClick={() => setConfirm("save")}
           >
@@ -440,33 +438,28 @@ export function ManageUser({
         </>
       }
     >
-      <div className="space-y-4">
-        <div className="relative overflow-hidden rounded-2xl bg-maroon-800 p-5 text-white">
-          <div aria-hidden className="absolute inset-y-0 right-0 w-[40%] bg-maroon-600 [clip-path:polygon(28%_0,100%_0,100%_100%,0_100%)]" />
-          <div className="relative flex items-center gap-4">
-            <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="lg" tone="soft" />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[17px] font-bold tracking-[-0.02em]">{user.name}</p>
-              <p className="truncate text-[12.5px] text-maroon-50">{user.email}</p>
-              <p className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                {[ROLE_LABEL[user.role], user.role === "USER" ? TIER_LABEL[user.activeTier] : "Akses penuh", active ? "Aktif" : "Dinonaktifkan"].map((x) => (
-                  <span key={x} className="rounded-full bg-black/25 px-2.5 py-0.5">{x}</span>
-                ))}
-              </p>
-            </div>
+      <div className="space-y-6">
+        <div className="flex items-center gap-3.5">
+          <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="lg" tone="soft" />
+          <div className="min-w-0 flex-1 text-[12.5px] text-slate-500">
+            <p className="truncate text-[15px] font-semibold text-slate-900">{user.name}</p>
+            <p className="truncate">{user.email}</p>
+            <p className="mt-1">
+              <StatusText tone={active ? "green" : "red"}>{active ? "Aktif" : "Nonaktif"}</StatusText> · {ROLE_LABEL[user.role]} · {user.role === "USER" ? TIER_LABEL[user.activeTier] : "Akses penuh"}
+            </p>
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate-100">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100">
           {facts.map(([k, v]) => (
-            <div key={k} className="bg-surface px-4 py-3">
+            <div key={k} className="bg-white px-4 py-3">
               <dt className="text-[11.5px] text-slate-500">{k}</dt>
-              <dd className="mt-0.5 truncate text-[13px] font-semibold text-slate-900" title={v}>{v}</dd>
+              <dd className="mt-0.5 truncate text-[13px] text-slate-900" title={v}>{v}</dd>
             </div>
           ))}
         </dl>
 
-        <section className="rounded-2xl border border-black/[0.06] p-4">
+        <section>
           <h3 className="text-[13px] font-semibold text-slate-900">Akses</h3>
           <div className="mt-3 grid gap-3.5 sm:grid-cols-2">
             <Field label="Peran" hint={isSelf ? "Peran akun sendiri tidak bisa diubah di sini." : ROLE_HINT[role]}>
@@ -488,18 +481,17 @@ export function ManageUser({
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-black/[0.06]">
-          <h3 className="px-4 pt-4 pb-2 text-[13px] font-semibold text-slate-900">Tindakan akun</h3>
-          <ul className="divide-y divide-black/[0.05]">
+        <section>
+          <h3 className="text-[13px] font-semibold text-slate-900">Tindakan akun</h3>
+          <ul className="mt-1 divide-y divide-slate-100">
             {([
-              { id: "reset", icon: KeyRound, title: "Reset password", note: "Buat password sementara, semua perangkat keluar.", label: "Reset", show: true },
-              { id: "status", icon: active ? Ban : CircleCheck, title: active ? "Nonaktifkan akun" : "Aktifkan lagi", note: active ? "Tidak bisa masuk, datanya tetap ada." : "Bisa masuk dengan password yang sama.", label: active ? "Nonaktifkan" : "Aktifkan", show: !isSelf },
-              { id: "delete", icon: Trash2, title: "Hapus akun", note: "Permanen. Ditolak bila ada riwayat ujian atau pembayaran.", label: "Hapus", show: !isSelf },
-            ] as const).filter((x) => x.show).map(({ id, icon: Icon, title, note, label }) => (
-              <li key={id} className="flex items-center gap-3 px-4 py-3">
-                <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${id === "delete" ? "bg-maroon-50 text-maroon-600" : "bg-surface text-slate-600"}`}><Icon aria-hidden size={16} /></span>
+              { id: "reset", title: "Reset password", note: "Buat password sementara, semua perangkat keluar.", label: "Reset", show: true },
+              { id: "status", title: active ? "Nonaktifkan akun" : "Aktifkan lagi", note: active ? "Tidak bisa masuk, datanya tetap ada." : "Bisa masuk dengan password yang sama.", label: active ? "Nonaktifkan" : "Aktifkan", show: !isSelf },
+              { id: "delete", title: "Hapus akun", note: "Permanen. Ditolak bila ada riwayat ujian atau pembayaran.", label: "Hapus", show: !isSelf },
+            ] as const).filter((x) => x.show).map(({ id, title, note, label }) => (
+              <li key={id} className="flex items-center gap-4 py-3">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-medium text-slate-900">{title}</span>
+                  <span className="block text-[13px] text-slate-900">{title}</span>
                   <span className="block text-[11.5px] text-slate-500">{note}</span>
                 </span>
                 <Button size="sm" variant={id === "delete" ? "danger" : "outline"} disabled={busy} onClick={() => setConfirm(id)}>{label}</Button>

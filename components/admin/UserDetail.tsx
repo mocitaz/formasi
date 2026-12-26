@@ -1,18 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Check, Copy, Settings2 } from "lucide-react";
+import { ArrowLeft, Check, ClipboardCheck, Copy, Hourglass, Trophy, Wallet } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
-import { num, relatif, tanggal, tanggalJam } from "@/lib/format";
+import { num, tanggal, tanggalJam } from "@/lib/format";
 import type { ParticipantDetail } from "@/lib/admin/participant";
-import { JALUR_LABEL, ORDER_LABEL, ORDER_TONE, ROLE_LABEL, TIER_LABEL } from "./labels";
+import { JALUR_LABEL, ORDER_LABEL, ROLE_LABEL, TIER_LABEL } from "./labels";
 import { AttemptButtons, ParticipantConfirm, type ParticipantAction } from "./ParticipantActions";
-import { Badge, Button, callApi, Empty, Panel, PanelHeader, Segmented, type Notify } from "./ui";
-import { PageLoading } from "./Loading";
-import { heroPrimary, statSize } from "./PageHero";
+import { Button, callApi, Empty, Panel, Segmented, type Notify } from "./ui";
+import { ListLoading } from "./Loading";
+import { StatCards, StatusText, TabLabel } from "./page";
 import { CredentialDialog, LoginMethods, ManageUser, type Credential } from "./Users";
 
-type Tab = "activity" | "attempts" | "orders";
+type Tab = "activity" | "attempts" | "orders" | "progress";
 const SIGNUP = { google: "Daftar lewat Google", email: "Daftar lewat email", admin: "Dibuatkan Admin" };
 
 /** Satu peserta dalam satu halaman: siapa, masuk lewat apa, dan apa yang sudah dilakukan. */
@@ -33,15 +33,15 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
   useEffect(() => void load(), [load]);
 
   const back = (
-    <Button size="sm" variant="ghost" onClick={onBack}>
+    <Button size="sm" variant="ghost" className="-ml-2.5" onClick={onBack}>
       <ArrowLeft aria-hidden className="size-3.5" /> Semua pengguna
     </Button>
   );
   if (!data) {
     return (
-      <div className="space-y-3">
+      <div className="mx-auto max-w-[1160px] space-y-3">
         {back}
-        {error ? <Panel><Empty title={error} /></Panel> : <PageLoading />}
+        {error ? <Panel><Empty title={error} /></Panel> : <ListLoading />}
       </div>
     );
   }
@@ -78,185 +78,166 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
     ["Paket", user.role === "USER" ? TIER_LABEL[user.activeTier] : "Akses penuh (tim)"],
     ["Kelengkapan profil", `${filled} dari 4 terisi`],
   ];
-  const list = (rows: [string, React.ReactNode][]) => (
-    <dl className="divide-y divide-black/[0.05] px-5 pb-2 text-[12.5px]">
-      {rows.map(([label, value]) => (
-        <div key={label} className="flex items-start justify-between gap-4 py-2.5">
-          <dt className="shrink-0 text-slate-500">{label}</dt>
-          <dd className="text-right font-medium text-slate-900">{value}</dd>
-        </div>
-      ))}
-    </dl>
+  const list = (title: string, rows: [string, React.ReactNode][]) => (
+    <section>
+      <h2 className="text-[13.5px] font-semibold text-slate-900">{title}</h2>
+      <dl className="mt-1.5 divide-y divide-slate-100 text-[12.5px]">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-start justify-between gap-4 py-2.5">
+            <dt className="shrink-0 text-slate-500">{label}</dt>
+            <dd className="min-w-0 text-right text-slate-900 wrap-anywhere">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
+  const meta = "text-[12px] text-slate-400";
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="mx-auto max-w-[1160px] space-y-5">
       {back}
 
-      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="relative flex items-center overflow-hidden rounded-[20px] bg-maroon-800 p-5 text-white sm:min-h-[264px] sm:p-7">
-          <div aria-hidden className="absolute inset-y-0 right-0 w-[44%] bg-maroon-600 [clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]" />
-          <div className="relative flex w-full flex-wrap items-center gap-x-5 gap-y-4">
-            <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="lg" tone="soft" className="size-20! ring-4 ring-white/25" />
-            <div className="min-w-0 flex-1 basis-52">
-              <p className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                {[ROLE_LABEL[user.role], user.role === "USER" ? TIER_LABEL[user.activeTier] : "Akses penuh", ...(user.status === "SUSPENDED" ? ["Nonaktif"] : [])].map((x) => (
-                  <span key={x} className="rounded-full bg-black/25 px-2.5 py-0.5">{x}</span>
-                ))}
-              </p>
-              <h1 title={user.name} className="mt-2 line-clamp-2 pb-0.5 text-[clamp(20px,2.4vw,27px)] leading-[1.15] font-bold tracking-[-0.035em] [overflow-wrap:anywhere]">{user.name}</h1>
-              <button type="button" aria-label="Salin email" className="mt-0.5 inline-flex max-w-full items-center gap-1.5 text-[13px] text-maroon-50 hover:text-white"
-                onClick={() => void navigator.clipboard?.writeText(user.email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>
-                <span className="truncate">{user.email}</span> {copied ? <Check className="size-3.5 shrink-0" /> : <Copy className="size-3.5 shrink-0" />}
-              </button>
-              <p className="mt-1 text-[12px] text-maroon-100" suppressHydrationWarning>
-                Bergabung {relatif(user.createdAt)}{account.lastLoginAt && ` · masuk terakhir ${relatif(account.lastLoginAt)}`}
-              </p>
-              <button type="button" className={`${heroPrimary} mt-4`} onClick={() => setManage(true)}><Settings2 aria-hidden className="size-4" /> Kelola akun</button>
-            </div>
-          </div>
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-4">
+        <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="lg" tone="soft" className="size-14!" />
+        <div className="min-w-0 flex-1 basis-60 text-[13px] text-slate-500">
+          <h1 title={user.name} className="line-clamp-2 text-[20px] leading-tight font-semibold tracking-[-0.02em] text-slate-900 [overflow-wrap:anywhere]">{user.name}</h1>
+          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <button type="button" aria-label="Salin email" className="inline-flex max-w-full items-center gap-1.5 hover:text-slate-900"
+              onClick={() => void navigator.clipboard?.writeText(user.email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>
+              <span className="truncate">{user.email}</span> {copied ? <Check className="size-3.5 shrink-0" /> : <Copy className="size-3.5 shrink-0" />}
+            </button>
+            <StatusText tone={user.status === "SUSPENDED" ? "red" : "green"}>{user.status === "SUSPENDED" ? "Nonaktif" : "Aktif"}</StatusText>
+            <span>{user.role === "USER" ? TIER_LABEL[user.activeTier] : ROLE_LABEL[user.role]}</span>
+          </p>
         </div>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[20px] bg-slate-100 shadow-[0_3px_18px_#401a2008]">
-          {[
-            ["Tryout selesai", num(attempts.length), passed ? `${num(passed)} lolos PG` : "belum ada lolos PG"],
-            ["Skor tertinggi", attempts.length ? num(best) : "–", attempts.length ? `rata-rata ${num(average)}` : "belum ada"],
-            ["Total bayar", `Rp${num(paid)}`, `${num(orders.filter((o) => o.status === "PAID").length)} transaksi lunas`],
-            ["Belum dikumpulkan", num(openSessions.length), openSessions.length ? "ada sesi terbuka" : "tidak ada"],
-          ].map(([label, value, note]) => (
-            <div key={label} className="flex min-w-0 flex-col justify-center bg-white px-5 py-4">
-              <dt className="text-[12px] text-slate-500">{label}</dt>
-              <dd className={`mt-1.5 leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums ${statSize(value)}`}>{value}</dd>
-              <dd className="mt-1.5 text-[11.5px] text-slate-500">{note}</dd>
+        <Button onClick={() => setManage(true)}>Kelola akun</Button>
+      </header>
+
+      <StatCards items={[
+        { label: "Tryout selesai", value: num(attempts.length), note: passed ? `${num(passed)} lolos PG` : "belum ada lolos PG", icon: ClipboardCheck, tone: "blue", active: tab === "attempts", onClick: () => setTab("attempts") },
+        { label: "Skor tertinggi", value: attempts.length ? num(best) : "–", note: attempts.length ? `rata-rata ${num(average)}` : "belum ada", icon: Trophy, tone: "amber", active: tab === "progress", onClick: () => setTab("progress") },
+        { label: "Total bayar", value: `Rp${num(paid)}`, note: `${num(orders.filter((o) => o.status === "PAID").length)} transaksi lunas`, icon: Wallet, tone: "green", active: tab === "orders", onClick: () => setTab("orders") },
+        { label: "Belum dikumpulkan", value: num(openSessions.length), note: openSessions.length ? "ada sesi terbuka" : "tidak ada", icon: Hourglass, tone: "red" },
+      ]} />
+
+      <div className="grid items-start gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <Panel>
+          <div className="overflow-x-auto p-4 pb-2 sm:p-5 sm:pb-2">
+            <Segmented label="Riwayat peserta" value={tab} onChange={setTab} options={[
+              { value: "activity", label: "Aktivitas" },
+              { value: "attempts", label: <TabLabel n={num(attempts.length)}>Tryout</TabLabel> },
+              { value: "orders", label: <TabLabel n={num(orders.length)}>Pesanan</TabLabel> },
+              { value: "progress", label: "Skor" },
+            ]} />
+          </div>
+
+          {tab === "activity" && (
+            <ol className="max-h-[560px] overflow-y-auto px-6 pt-3 pb-6 sm:px-7">
+              {activity.map((item, i) => (
+                <li key={`${item.at}-${i}`} className="relative border-l border-slate-200 pb-5 pl-5 last:pb-0">
+                  <span aria-hidden className="absolute top-1.5 -left-[3.5px] size-1.5 rounded-full bg-maroon-600" />
+                  <p className="text-[13px] text-slate-900">{item.title}</p>
+                  <p className={`mt-0.5 ${meta}`}>{tanggalJam(item.at)}{item.note && ` · ${item.note}`}</p>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {tab === "attempts" && (attempts.length + openSessions.length === 0 ? <Empty title="Belum ada tryout" /> : (
+            <ul className="divide-y divide-slate-100 px-5 pb-3 sm:px-6">
+              {openSessions.map((s) => (
+                <li key={s.packageId} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5">
+                  <div className="min-w-0 flex-1 basis-56">
+                    <p className="text-[13px] text-slate-900">{s.packageTitle}</p>
+                    <p className={`mt-0.5 ${meta}`}><StatusText tone="amber">Belum dikumpulkan</StatusText> · mulai {tanggalJam(s.startedAt)} · batas {tanggalJam(s.expiresAt)}</p>
+                  </div>
+                  <Button size="sm" onClick={() => setAction({ action: "reopen", email: user.email, packageId: s.packageId, name: user.name, packageTitle: s.packageTitle })}>Ulang dari awal</Button>
+                </li>
+              ))}
+              {attempts.map((a) => (
+                <li key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5">
+                  <b className="w-10 shrink-0 text-[15px] font-semibold text-slate-900 tabular-nums">{a.scoreTotal}</b>
+                  <div className="min-w-0 flex-1 basis-56">
+                    <p className="text-[13px] text-slate-900">{a.packageTitle}</p>
+                    <p className={`mt-0.5 ${meta}`}>
+                      {tanggalJam(a.submittedAt)} · {Math.round(a.durationSec / 60)} menit
+                      {a.tabSwitches !== null && ` · pindah tab ${a.tabSwitches}×`}
+                      {a.rankExcluded ? " · dikeluarkan dari peringkat" : a.ranked ? " · masuk peringkat" : ""}
+                    </p>
+                  </div>
+                  <AttemptButtons
+                    ranked={a.ranked}
+                    rankExcluded={a.rankExcluded}
+                    onReopen={() => setAction({ action: "reopen", email: user.email, packageId: a.packageId, name: user.name, packageTitle: a.packageTitle })}
+                    onRank={(excluded) => setAction({ action: "rank", attemptId: a.id, excluded, name: user.name, packageTitle: a.packageTitle })}
+                  />
+                </li>
+              ))}
+            </ul>
+          ))}
+
+          {tab === "orders" && (orders.length === 0 ? <Empty title="Belum ada pesanan" /> : (
+            <ul className="divide-y divide-slate-100 px-5 pb-3 sm:px-6">
+              {orders.map((o) => (
+                <li key={o.orderCode} className="flex items-center justify-between gap-4 py-3.5 text-[13px]">
+                  <div className="min-w-0">
+                    <p className="truncate text-slate-900">{o.productTitle}</p>
+                    <p className={`mt-0.5 ${meta}`}>{o.orderCode} · {tanggal(o.createdAt)}</p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="font-medium text-slate-900 tabular-nums">Rp{num(o.amount)}</p>
+                    <p className="mt-0.5 text-[12px]"><StatusText tone={o.status === "PAID" ? "green" : o.status === "PENDING" ? "amber" : "slate"}>{ORDER_LABEL[o.status as keyof typeof ORDER_LABEL] ?? o.status}</StatusText></p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ))}
+
+          {tab === "progress" && (trend.length === 0 ? <Empty title="Belum ada skor" /> : (
+            <div className="space-y-9 px-5 pt-3 pb-7 sm:px-6">
+              <section>
+                <h2 className="text-[13.5px] font-semibold text-slate-900">Skor dari waktu ke waktu</h2>
+                <p className="mt-0.5 text-[12.5px] text-slate-500">14 tryout terakhir. Hijau berarti lolos ambang batas.</p>
+                <div className="mt-5 flex items-end gap-2 border-b border-slate-100">
+                  {trend.map((a) => (
+                    <div key={a.id} className="flex h-40 min-w-0 flex-1 flex-col items-center justify-end gap-1.5" title={`${a.packageTitle} · ${a.scoreTotal}`}>
+                      <span className="text-[11.5px] text-slate-700 tabular-nums">{a.scoreTotal}</span>
+                      <span className={`w-full max-w-9 rounded-t ${a.passedPg ? "bg-emerald-600" : "bg-maroon-600"}`} style={{ height: `${Math.max(2, (a.scoreTotal / Math.max(1, best)) * 82)}%` }} />
+                    </div>
+                  ))}
+                </div>
+              </section>
+              <section>
+                <h2 className="text-[13.5px] font-semibold text-slate-900">SKD penuh terakhir</h2>
+                <p className="mt-0.5 text-[12.5px] text-slate-500">{lastSkd ? `${lastSkd.packageTitle} · ${tanggal(lastSkd.submittedAt)}` : "Belum pernah mengerjakan paket 110 soal."}</p>
+                {lastSkd && (
+                  <div className="mt-5 space-y-4">
+                    {([["TWK", lastSkd.twk, 150, 65], ["TIU", lastSkd.tiu, 175, 80], ["TKP", lastSkd.tkp, 225, 166]] as const).map(([k, v, max, min]) => {
+                      const threshold = user.jalurKebutuhan === "UMUM" ? min : null;
+                      return (
+                        <div key={k}>
+                          <span className="flex justify-between text-[12.5px]"><span className="text-slate-900">{k}</span>
+                            <span className="text-slate-500 tabular-nums"><b className={`font-semibold ${threshold && v < threshold ? "text-maroon-600" : "text-slate-900"}`}>{v}</b> / {max}{threshold ? ` · ambang ${threshold}` : ""}</span>
+                          </span>
+                          <span className="relative mt-2 block h-1.5 rounded-full bg-slate-100">
+                            <span className="block h-full rounded-full bg-maroon-600" style={{ width: `${Math.min(100, (v / max) * 100)}%` }} />
+                            {threshold && <span aria-hidden className="absolute -top-0.5 h-2.5 w-0.5 rounded bg-slate-900" style={{ left: `${(threshold / max) * 100}%` }} />}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
             </div>
           ))}
-        </dl>
-      </div>
-
-      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
-        <Panel><PanelHeader title="Akun dan login" desc="Cara daftar dan sesi yang masih aktif." />{list(accountRows)}</Panel>
-        <Panel><PanelHeader title="Profil seleksi" desc="Diisi peserta di halaman Profil." />{list(profileRows)}</Panel>
-        <Panel className="flex flex-col">
-          <PanelHeader title="Skor dari waktu ke waktu" desc="14 percobaan terakhir." />
-          {trend.length === 0 ? <Empty title="Belum ada percobaan" /> : (
-            <div className="flex flex-1 items-end gap-2 px-5 pt-4 pb-5">
-              {trend.map((a) => (
-                <div key={a.id} className="flex h-40 min-w-0 flex-1 flex-col items-center justify-end gap-1" title={`${a.packageTitle} · ${a.scoreTotal}`}>
-                  <span className="text-[10.5px] text-slate-500 tabular-nums">{a.scoreTotal}</span>
-                  <span className={`w-full max-w-10 rounded-t-md ${a.passedPg ? "bg-emerald-600" : "bg-maroon-600"}`} style={{ height: `${Math.max(3, (a.scoreTotal / Math.max(1, best)) * 82)}%` }} />
-                </div>
-              ))}
-            </div>
-          )}
         </Panel>
-        <Panel className="flex flex-col">
-          <PanelHeader title="SKD penuh terakhir" desc={lastSkd ? `${lastSkd.packageTitle} · ${tanggal(lastSkd.submittedAt)}` : "Paket 110 soal."} />
-          {!lastSkd ? <Empty title="Belum pernah SKD penuh" /> : (
-            <div className="flex flex-1 flex-col justify-center gap-4 px-5 py-4">
-              {([["TWK", lastSkd.twk, 150, 65], ["TIU", lastSkd.tiu, 175, 80], ["TKP", lastSkd.tkp, 225, 166]] as const).map(([k, v, max, min]) => {
-                const threshold = user.jalurKebutuhan === "UMUM" ? min : null;
-                return (
-                  <div key={k}>
-                    <span className="flex justify-between text-[12.5px]"><b className="text-slate-900">{k}</b>
-                      <span className="text-slate-500 tabular-nums"><b className={threshold && v < threshold ? "text-maroon-700" : "text-slate-900"}>{v}</b> / {max}{threshold ? ` · ambang ${threshold}` : ""}</span>
-                    </span>
-                    <span className="relative mt-1.5 block h-2 rounded-full bg-slate-100">
-                      <span className="block h-full rounded-full bg-maroon-600" style={{ width: `${Math.min(100, (v / max) * 100)}%` }} />
-                      {threshold && <span aria-hidden className="absolute -top-0.5 h-3 w-0.5 rounded bg-slate-900" style={{ left: `${(threshold / max) * 100}%` }} />}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+
+        <Panel className="space-y-7 p-5 sm:p-6">
+          {list("Akun", accountRows)}
+          {list("Profil seleksi", profileRows)}
         </Panel>
       </div>
-
-          {openSessions.length > 0 && (
-            <Panel>
-              <PanelHeader title="Belum dikumpulkan" />
-              <ul className="divide-y divide-black/[0.05]">
-                {openSessions.map((s) => (
-                  <li key={s.packageId} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-[13px]">
-                    <div>
-                      <p className="font-medium text-slate-900">{s.packageTitle}</p>
-                      <p className="text-[11.5px] text-slate-500">Mulai {tanggalJam(s.startedAt)} · batas {tanggalJam(s.expiresAt)}</p>
-                    </div>
-                    <Button size="sm" onClick={() => setAction({ action: "reopen", email: user.email, packageId: s.packageId, name: user.name, packageTitle: s.packageTitle })}>
-                      Ulang dari awal
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-          )}
-
-          <Panel>
-            <div className="border-b border-black/[0.05] p-4">
-              <Segmented
-                label="Riwayat peserta"
-                value={tab}
-                onChange={setTab}
-                options={[
-                  { value: "activity", label: "Aktivitas" },
-                  { value: "attempts", label: `Percobaan ${num(attempts.length)}` },
-                  { value: "orders", label: `Pesanan ${num(orders.length)}` },
-                ]}
-              />
-            </div>
-
-            {tab === "activity" && (
-              <ol className="max-h-[520px] overflow-y-auto px-5 py-4">
-                {activity.map((item, i) => (
-                  <li key={`${item.at}-${i}`} className="relative border-l border-black/[0.08] pb-4 pl-4 last:pb-0">
-                    <span aria-hidden className="absolute top-1.5 -left-[3.5px] size-1.5 rounded-full bg-maroon-600" />
-                    <p className="text-[13px] font-medium text-slate-900">{item.title}</p>
-                    <p className="text-[11.5px] text-slate-500">{tanggalJam(item.at)}{item.note && ` · ${item.note}`}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-
-            {tab === "attempts" && (attempts.length === 0 ? <Empty title="Belum ada tryout yang dikumpulkan" /> : (
-              <ul className="divide-y divide-black/[0.05]">
-                {attempts.map((a) => (
-                  <li key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 text-[13px]">
-                    <b className="grid h-10 w-12 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-900 tabular-nums">{a.scoreTotal}</b>
-                    <div className="min-w-0 flex-1 basis-56">
-                      <p className="font-medium text-slate-900">{a.packageTitle}</p>
-                      <p className="text-[11.5px] text-slate-500">
-                        {tanggalJam(a.submittedAt)} · {Math.round(a.durationSec / 60)} menit
-                        {a.tabSwitches !== null && ` · pindah tab ${a.tabSwitches}×`}
-                        {a.rankExcluded ? " · dikeluarkan dari peringkat" : a.ranked ? " · masuk peringkat" : ""}
-                      </p>
-                    </div>
-                    <AttemptButtons
-                      ranked={a.ranked}
-                      rankExcluded={a.rankExcluded}
-                      onReopen={() => setAction({ action: "reopen", email: user.email, packageId: a.packageId, name: user.name, packageTitle: a.packageTitle })}
-                      onRank={(excluded) => setAction({ action: "rank", attemptId: a.id, excluded, name: user.name, packageTitle: a.packageTitle })}
-                    />
-                  </li>
-                ))}
-              </ul>
-            ))}
-
-            {tab === "orders" && (orders.length === 0 ? <Empty title="Belum ada pesanan" /> : (
-              <ul className="divide-y divide-black/[0.05]">
-                {orders.map((o) => (
-                  <li key={o.orderCode} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-[13px]">
-                    <div>
-                      <p className="font-medium text-slate-900">{o.productTitle}</p>
-                      <p className="text-[11.5px] text-slate-500">{o.orderCode} · {tanggal(o.createdAt)}</p>
-                    </div>
-                    <span className="flex items-center gap-3">
-                      <b className="tabular-nums">Rp{num(o.amount)}</b>
-                      <Badge tone={ORDER_TONE[o.status as keyof typeof ORDER_TONE] ?? "neutral"}>{ORDER_LABEL[o.status as keyof typeof ORDER_LABEL] ?? o.status}</Badge>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </Panel>
 
       {action && (
         <ParticipantConfirm target={action} notify={notify} onClose={() => setAction(null)} onDone={() => { setAction(null); void load(); }} />

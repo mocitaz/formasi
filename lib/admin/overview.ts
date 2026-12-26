@@ -11,30 +11,38 @@ import { proposalIndex } from "@/lib/tryout/revisions";
 import { getOrderTotals } from "@/lib/tryout/orders";
 import { readRuntimeStore } from "@/lib/tryout/runtime";
 import { cachedFlagCount } from "./analysis";
+import { avatarsFor } from "./avatars";
 import { describePackage } from "./package-info";
 import { duplicateCount } from "./similar";
+
+/** Emailnya hanya dipakai mencari foto, tidak ikut dikirim ke browser. */
+async function withAvatars<A extends { userEmail: string }, O extends { userEmail: string }>(attempts: A[], orders: O[]) {
+  const photos = await avatarsFor([...attempts, ...orders].map((r) => r.userEmail));
+  const swap = <R extends { userEmail: string }>({ userEmail, ...row }: R) => ({ ...row, avatarUrl: photos[userEmail.toLowerCase()] ?? null });
+  return { attempts: attempts.map(swap), orders: orders.map(swap) };
+}
 
 async function activity() {
   if (!isDbConfigured()) {
     const runtime = await readRuntimeStore();
-    return {
-      orders: runtime.orders.slice(0, 6).map(({ id, userName, productName, createdAt, amountIdr, status }) =>
-        ({ id, userName, productName, createdAt, amountIdr, status })),
-      attempts: runtime.attempts.slice(0, 6).map(({ id, userName, packageTitle, examType, passedPg, scoreTwk, scoreTiu, scoreTkp, scoreTotal }) =>
-        ({ id, userName, packageTitle, examType, passedPg, scoreTwk, scoreTiu, scoreTkp, scoreTotal })),
-    };
+    return withAvatars(
+      runtime.attempts.slice(0, 6).map(({ id, userEmail, userName, packageTitle, examType, passedPg, scoreTwk, scoreTiu, scoreTkp, scoreTotal }) =>
+        ({ id, userEmail, userName, packageTitle, examType, passedPg, scoreTwk, scoreTiu, scoreTkp, scoreTotal })),
+      runtime.orders.slice(0, 6).map(({ id, userEmail, userName, productName, createdAt, amountIdr, status }) =>
+        ({ id, userEmail, userName, productName, createdAt, amountIdr, status })),
+    );
   }
   const db = getDb();
   const a = schema.appAttempts;
   const o = schema.appOrders;
   const [orders, attempts] = await Promise.all([
-    db.select({ id: o.id, userName: o.userName, productName: o.productName, createdAt: o.createdAt, amountIdr: o.amountIdr, status: o.status })
+    db.select({ id: o.id, userEmail: o.userEmail, userName: o.userName, productName: o.productName, createdAt: o.createdAt, amountIdr: o.amountIdr, status: o.status })
       .from(o).orderBy(desc(o.createdAt)).limit(6),
-    db.select({ id: a.id, userName: a.userName, packageTitle: a.packageTitle, examType: a.examType, passedPg: a.passedPg,
+    db.select({ id: a.id, userEmail: a.userEmail, userName: a.userName, packageTitle: a.packageTitle, examType: a.examType, passedPg: a.passedPg,
       scoreTwk: a.scoreTwk, scoreTiu: a.scoreTiu, scoreTkp: a.scoreTkp, scoreTotal: a.scoreTotal })
       .from(a).orderBy(desc(a.submittedAt)).limit(6),
   ]);
-  return { attempts, orders: orders.map(o => ({ ...o, createdAt: o.createdAt.toISOString() })) };
+  return withAvatars(attempts, orders.map(o => ({ ...o, createdAt: o.createdAt.toISOString() })));
 }
 
 async function reportCounts() {
@@ -74,7 +82,9 @@ async function businessSummary() {
     regularUsers: users.USER, paidUsers: users.paid, totals, ...recent, analytics: { todayUnique, last7dUnique, daily },
     triedUsers: tried,
     today: log?.today ?? { users: 0, guests: 0, started: 0, finished: 0 },
-    latest: (log?.entries ?? []).slice(0, 6).map(({ id, at, kind, name, email, guest, detail, path }) => ({ id, at, kind, who: name || email, guest, detail: detail || path || "" })),
+    latest: (log?.entries ?? []).slice(0, 6).map(({ id, at, kind, name, email, guest, detail, path }) => ({
+      id, at, kind, who: name || email, guest, detail: detail || path || "", avatarUrl: (email && log?.avatars[email.toLowerCase()]) || null,
+    })),
     problems: (health?.checks ?? []).filter((c) => c.status === "warn" || c.status === "error").map((c) => ({ label: c.label, value: c.value })),
   };
 }

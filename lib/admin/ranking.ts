@@ -1,5 +1,6 @@
 /** Papan SKD untuk Admin: nama asli, dan hasil yang sedang dikeluarkan. */
 import { and, eq, inArray, or } from "drizzle-orm";
+import { avatarsFor } from "@/lib/admin/avatars";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
 import { rankingMin } from "@/lib/settings";
 import { readBankStore } from "@/lib/tryout/bank";
@@ -48,11 +49,14 @@ export async function adminRanking() {
     if (!current || compareBknRank(a, current) < 0) best.set(key, a);
   }
   const ranked = [...best.values()].sort(compareBknRank);
+  const shown = ranked.slice(0, BOARD);
+  const out = attempts.filter((a) => a.rankExcluded);
   return {
+    avatars: await avatarsFor([...shown, ...out].map((a) => a.userEmail)),
     min: await rankingMin(),
     total: ranked.length,
     packages: ids.length,
-    rows: ranked.slice(0, BOARD).map((a, i) => row(a, i + 1)),
-    excluded: attempts.filter((a) => a.rankExcluded).map((a) => row(a, null)),
+    rows: shown.map((a, i) => row(a, i + 1)),
+    excluded: out.map((a) => row(a, null)),
   };
 }

@@ -1,16 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, ArrowDown, ArrowUp, ArrowUpDown, CheckCircle2, Eye, ListOrdered, Pencil, Plus, Trash2, X } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUp, CalendarClock, CheckCircle2, Crown, Eye, Gift, ListOrdered, Pencil, Trash2, TriangleAlert, X } from "lucide-react";
 import { num, tanggalJam } from "@/lib/format";
 import { useAdminPage } from "./useAdminPage";
 import { assembleSkd, sortPackageQuestionIds, type PackageSortMode } from "@/lib/tryout/assemble";
 import { isLivePackage, type ContentStatus, type TryoutPackage } from "@/lib/tryout/taxonomy";
-import { heroPrimary, heroSecondary, PageHero } from "./PageHero";
+import { card, PageHeader, StatCards } from "./page";
 import { artOf, PACKAGE_COLOR } from "@/components/dashboard/PackageCard";
 import { describePackage } from "@/lib/admin/package-info";
 import type { PackageQuestion } from "@/lib/tryout/assemble";
-import { STATUS_LABEL } from "./labels";
+import { DIFFICULTY_LABEL, STATUS_LABEL } from "./labels";
+import { withoutTables } from "@/lib/tryout/table";
 import { Trash } from "./History";
 import { Button, buttonClass, callApi, ConfirmDialog, Dialog, Empty, Field, IconButton, Input, Panel, SearchInput, Segmented, Select, TD, Textarea, TH, type Notify } from "./ui";
 import { QuestionContent } from "@/components/QuestionContent";
@@ -98,43 +99,40 @@ export function Packages({
   const scheduled = packages.filter((p) => p.status === "PUBLISHED" && !isLivePackage(p)).length;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <PageHero
-        eyebrow="Paket tryout"
-        title={`${num(stats.published)} dari ${num(packages.length)} paket tayang`}
-        detail={twinPackages ? `${num(twinPackages)} paket memuat soal yang sama lebih dari sekali.` : "Semua paket berisi soal yang berbeda."}
-        art="peserta-cpns"
-        actions={isAdmin && (
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Paket tryout" desc={twinPackages ? `${num(stats.published)} dari ${num(packages.length)} paket tayang, ${num(twinPackages)} memuat soal kembar` : `${num(stats.published)} dari ${num(packages.length)} paket tayang`}>
+        {isAdmin && (
           <>
-            <button type="button" className={heroPrimary} onClick={() => setEditing("new")}><Plus aria-hidden className="size-4" /> Rakit paket</button>
-            <button type="button" className={heroSecondary} disabled={tidyingAll} onClick={() => void onTidyAll()}><ArrowUpDown aria-hidden className="size-4" /> {tidyingAll ? "Merapikan…" : "Rapikan semua"}</button>
-            <button type="button" className={heroSecondary} onClick={() => setTrash(true)}>Terhapus</button>
+            <Button variant="ghost" onClick={() => setTrash(true)}>Terhapus</Button>
+            <Button variant="ghost" disabled={tidyingAll} onClick={() => void onTidyAll()}>{tidyingAll ? "Merapikan…" : "Rapikan semua"}</Button>
+            <Button variant="primary" onClick={() => setEditing("new")}>Rakit paket</Button>
           </>
         )}
-        stats={[
-          { label: "Gratis", value: num(stats.free), note: "terbuka untuk semua", onClick: () => setAccess(access === "FREE" ? "ALL" : "FREE"), active: access === "FREE" },
-          { label: "Premium", value: num(stats.paid), note: "akun berbayar", onClick: () => setAccess(access === "PAID" ? "ALL" : "PAID"), active: access === "PAID" },
-          { label: "Terjadwal", value: num(scheduled), note: "belum waktunya tayang" },
-          { label: "Perlu dibereskan", value: num(packages.filter(needsWork).length), note: "kembar atau janggal", warn: packages.some(needsWork), onClick: () => setOnlyBroken(!onlyBroken), active: onlyBroken },
-        ]}
-      />
+      </PageHeader>
 
-      <div className="flex flex-wrap items-center gap-2.5 rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008]">
+      <StatCards items={[
+        { label: "Gratis", value: num(stats.free), note: "terbuka untuk semua", icon: Gift, tone: "green", active: access === "FREE", onClick: () => setAccess(access === "FREE" ? "ALL" : "FREE") },
+        { label: "Premium", value: num(stats.paid), note: "akun berbayar", icon: Crown, tone: "amber", active: access === "PAID", onClick: () => setAccess(access === "PAID" ? "ALL" : "PAID") },
+        { label: "Terjadwal", value: num(scheduled), note: "belum waktunya tayang", icon: CalendarClock, tone: "blue" },
+        { label: "Perlu dibereskan", value: num(packages.filter(needsWork).length), note: "kembar atau janggal", icon: TriangleAlert, tone: "red", active: onlyBroken, onClick: () => setOnlyBroken(!onlyBroken) },
+      ]} />
+
+      <div className="flex flex-wrap items-center gap-3 pt-2">
         <Segmented label="Jenis ujian" value={kind} onChange={setKind} options={[{ value: "ALL", label: "Semua" }, { value: "SKD", label: "SKD" }, { value: "SKB", label: "SKB" }]} />
-        <SearchInput value={query} onChange={setQuery} placeholder="Cari judul paket…" className="min-w-48 flex-1" />
-        <span className="text-[12.5px] text-slate-500 tabular-nums">{num(shown.length)} paket</span>
+        <span className="text-[12.5px] text-slate-400 tabular-nums">{num(shown.length)} paket</span>
+        <SearchInput value={query} onChange={setQuery} placeholder="Cari judul paket" className="w-full sm:ml-auto sm:w-64" />
       </div>
 
       {shown.length === 0 ? (
         <Panel><Empty title={packages.length ? "Tidak ada paket yang cocok" : "Belum ada paket"}>{packages.length ? undefined : "Rakit paket pertama dari soal yang sudah tayang."}</Empty></Panel>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
+        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((p) => {
             const info = describePackage(p, byId);
             const waiting = p.status === "PUBLISHED" && !isLivePackage(p);
             const state = waiting ? `Tayang ${tanggalJam(p.publishAt)}` : STATUS_LABEL[p.status];
             return (
-              <li key={p.id} className="flex flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]">
+              <li key={p.id} className={`${card} flex flex-col overflow-hidden`}>
                 <div className={`relative h-32 overflow-hidden bg-linear-to-br p-4 text-white ${PACKAGE_COLOR[p.examType === "SKB" ? "SKB" : "SKD"]}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/tryout/art/${artOf(p)}.svg`} alt="" loading="lazy" className="pointer-events-none absolute -right-3 -bottom-3 size-24 opacity-90" />
@@ -144,7 +142,7 @@ export function Packages({
                   </span>
                   <h3 className="relative mt-2.5 line-clamp-2 w-[78%] text-[15px] leading-5 font-bold" title={p.title}>{p.title}</h3>
                 </div>
-                <div className="flex flex-1 flex-col p-4">
+                <div className="flex flex-1 flex-col p-5">
                   <p className="line-clamp-2 min-h-10 text-[12.5px] leading-5 text-slate-500">{p.description}</p>
                   <dl className="mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-slate-100 text-center">
                     {[["Soal", num(info.total)], ["Menit", num(p.durationMinutes)], ["Unik", num(info.total - info.duplicates)]].map(([k, v]) => (
@@ -174,7 +172,7 @@ export function Packages({
                     {isAdmin && <IconButton label={`Rapikan susunan ${p.title}`} onClick={() => setOrdering(p)}><ListOrdered /></IconButton>}
                     <IconButton label={`Edit ${p.title}`} onClick={() => setEditing(p)}><Pencil /></IconButton>
                     {isAdmin && (
-                      <IconButton label={`Hapus ${p.title}`} className="hover:bg-maroon-50 hover:text-maroon-600" onClick={() => setDeleting(p)}><Trash2 /></IconButton>
+                      <IconButton label={`Hapus ${p.title}`} className="hover:text-maroon-600" onClick={() => setDeleting(p)}><Trash2 /></IconButton>
                     )}
                   </div>
                 </div>
@@ -313,9 +311,9 @@ function PackageForm({
           </Field>
         )}
         {!pkg && (
-          <div className="overflow-hidden rounded-2xl border border-black/[0.06]">
+          <div className="overflow-hidden rounded-xl border border-slate-200/70">
             <table className="w-full text-[13px] tabular-nums">
-              <thead className="border-b border-black/[0.06] bg-slate-50">
+              <thead className="bg-surface">
                 <tr>
                   <th className={TH}>Kategori</th>
                   <th className={`${TH} !text-right`}>Dibutuhkan</th>
@@ -323,7 +321,7 @@ function PackageForm({
                   <th className={`${TH} !text-right`}>Bisa dirakit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/[0.05]">
+              <tbody className="divide-y divide-slate-100">
                 {plan.picks.map((p) => (
                   <tr key={p.category}>
                     <td className={`${TD} !py-2 font-medium`}>{p.category}</td>
@@ -334,7 +332,7 @@ function PackageForm({
                 ))}
               </tbody>
             </table>
-            <p className="border-t border-black/[0.06] bg-slate-50 px-4 py-2.5 text-[12.5px] text-slate-500">
+            <p className="border-t border-slate-100 px-4 py-2.5 text-[12.5px] text-slate-500">
               {plan.reused === 0
                 ? `${plan.questionIds.length} soal, semuanya belum dipakai paket lain, dengan subtopik tersebar merata.`
                 : `${plan.questionIds.length} soal dengan subtopik tersebar merata. ${plan.reused} di antaranya terpaksa dipakai ulang karena soal yang belum dipakai tidak cukup.`}{" "}
@@ -359,25 +357,25 @@ function PackagePreview({ pkg, onClose }: { pkg: TryoutPackage; onClose: () => v
   const q = data?.questions[index];
   return (
     <Dialog
-      title={`Pratinjau — ${pkg.title}`}
+      title={pkg.title}
       onClose={onClose}
       footer={data?.questions.length ? (
         <>
           <span className="mr-auto text-[12.5px] text-slate-500 tabular-nums">Soal {index + 1} dari {data.questions.length}</span>
           <Button disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>Sebelumnya</Button>
-          <Button variant="dark" disabled={index >= data.questions.length - 1} onClick={() => setIndex((i) => i + 1)}>Berikutnya</Button>
+          <Button variant="primary" disabled={index >= data.questions.length - 1} onClick={() => setIndex((i) => i + 1)}>Berikutnya</Button>
         </>
       ) : undefined}
     >
       {!data ? message : !q ? <Empty title="Belum ada soal tayang di paket ini" /> : (
         <div className="space-y-3 text-[13.5px]">
-          <p className="text-[11.5px] font-semibold text-slate-500">{q.category} · {q.subTopic}</p>
+          <p className="text-[12.5px] text-slate-500">{q.category} · {q.subTopic}</p>
           <QuestionContent text={q.stem} className="text-slate-900" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {q.imageUrl && <img src={q.imageUrl} alt="Gambar soal" className="max-h-60 rounded-xl" />}
           <ul className="space-y-1.5">
             {q.options.map((o) => (
-              <li key={o.key} className="flex gap-2.5 rounded-xl border border-black/[0.08] px-3 py-2">
+              <li key={o.key} className="flex gap-2.5 rounded-xl border border-slate-200/70 px-3 py-2">
                 <b className="text-slate-500">{o.key}</b> <span>{o.text}</span>
               </li>
             ))}
@@ -389,9 +387,9 @@ function PackagePreview({ pkg, onClose }: { pkg: TryoutPackage; onClose: () => v
 }
 
 const SORT_PRESETS: { value: PackageSortMode; label: string; desc: string }[] = [
-  { value: "bkn_progressive", label: "Standar BKN (Subtopik + Mudah→HOTS)", desc: "TWK → TIU (Verbal, Numerik, Figural) → TKP, progresif" },
-  { value: "bkn_subtopic", label: "Urut Subtopik Resmi", desc: "TWK → TIU → TKP dikelompokkan per subtopik" },
-  { value: "bkn_difficulty", label: "Urut Kesulitan (Mudah→HOTS)", desc: "TWK → TIU → TKP dari Mudah ke HOTS" },
+  { value: "bkn_progressive", label: "Standar BKN", desc: "TWK → TIU (Verbal, Numerik, Figural) → TKP, progresif" },
+  { value: "bkn_subtopic", label: "Per subtopik", desc: "TWK → TIU → TKP dikelompokkan per subtopik" },
+  { value: "bkn_difficulty", label: "Mudah ke HOTS", desc: "TWK → TIU → TKP dari Mudah ke HOTS" },
 ];
 
 function PackageOrderDialog({
@@ -466,7 +464,7 @@ function PackageOrderDialog({
 
   return (
     <Dialog
-      title={`Susunan Soal — ${pkg.title}`}
+      title={`Susunan ${pkg.title}`}
       onClose={() => !busy && onClose()}
       footer={
         <>
@@ -474,14 +472,15 @@ function PackageOrderDialog({
             Batal
           </Button>
           <Button variant="primary" disabled={busy || ids.length === 0} onClick={() => void save()}>
-            {busy ? "Menyimpan…" : `Simpan Susunan (${ids.length} soal)`}
+            {busy ? "Menyimpan…" : `Simpan ${ids.length} soal`}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
-        <div className="rounded-2xl border border-black/[0.06] bg-slate-50 p-3.5">
-          <p className="text-[12px] font-semibold text-slate-900">Rapikan Otomatis (Anti-Duplikat &amp; Tolak Soal Latihan)</p>
+        <div>
+          <p className="text-[13px] font-medium text-slate-900">Rapikan otomatis</p>
+          <p className="mt-0.5 text-[12.5px] text-slate-500">Soal kembar dan soal latihan ikut dibuang.</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {SORT_PRESETS.map((preset) => (
               <button
@@ -489,10 +488,10 @@ function PackageOrderDialog({
                 type="button"
                 onClick={() => applyPreset(preset.value)}
                 title={preset.desc}
-                className={`rounded-xl border px-3 py-1.5 text-[12px] font-medium transition-colors ${
+                className={`h-8 rounded-full border px-3.5 text-[12px] transition-colors ${
                   mode === preset.value
-                    ? "border-maroon-600 bg-maroon-600 text-white"
-                    : "border-black/[0.08] bg-white text-slate-700 hover:bg-slate-100"
+                    ? "border-ink bg-ink text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
                 }`}
               >
                 {preset.label}
@@ -518,41 +517,19 @@ function PackageOrderDialog({
           </label>
         </div>
 
-        <div className="max-h-[380px] overflow-y-auto rounded-2xl border border-black/[0.06]">
-          <ul className="divide-y divide-black/[0.05] text-[12.5px]">
+        <div className="max-h-[380px] overflow-y-auto rounded-xl border border-slate-200/70">
+          <ul className="divide-y divide-slate-100 text-[12.5px]">
             {items.map(({ id, q }, idx) => (
               <li key={id} className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-slate-50">
                 <span className="w-7 shrink-0 text-right font-mono text-[11px] font-semibold text-slate-500 tabular-nums">
                   {idx + 1}.
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                      {q?.category ?? "?"}
-                    </span>
-                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10.5px] font-medium text-slate-600">
-                      {q?.subTopic ?? "Tidak ditemukan"}
-                    </span>
-                    {q?.difficulty && (
-                      <span
-                        className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                          q.difficulty === "HOTS"
-                            ? "bg-maroon-50 text-maroon-600"
-                            : q.difficulty === "MEDIUM"
-                              ? "bg-amber-50 text-amber-800"
-                              : "bg-emerald-50 text-emerald-700"
-                        }`}
-                      >
-                        {q.difficulty}
-                      </span>
-                    )}
-                    {q?.practice && (
-                      <span className="rounded bg-maroon-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                        LATIHAN (HARUS DIBUANG)
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 truncate text-[12px] text-slate-600">{q?.stem ?? id}</p>
+                  <p className="truncate text-[13px] text-slate-900">{q ? withoutTables(q.stem) : id}</p>
+                  <p className="mt-0.5 truncate text-[12px] text-slate-500">
+                    {q ? `${q.category} · ${q.subTopic} · ${DIFFICULTY_LABEL[q.difficulty]}` : "Soal tidak ditemukan"}
+                    {q?.practice && <span className="font-medium text-maroon-600"> · soal latihan, harus dibuang</span>}
+                  </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-0.5">
                   <button

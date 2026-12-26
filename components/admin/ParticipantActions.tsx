@@ -59,7 +59,7 @@ export function AttemptButtons({ ranked, rankExcluded, onReopen, onRank }: {
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button size="sm" onClick={onReopen}>Buka ulang percobaan</Button>
+      <Button size="sm" onClick={onReopen}>Buka ulang</Button>
       {ranked && <Button size="sm" variant="ghost" onClick={() => onRank(true)}>Keluarkan dari peringkat</Button>}
       {rankExcluded && <Button size="sm" onClick={() => onRank(false)}>Kembalikan ke peringkat</Button>}
     </div>

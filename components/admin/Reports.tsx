@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ChartNoAxesColumn, CheckCircle2, Inbox } from "lucide-react";
+import { CircleCheck, Flag, Inbox, Search } from "lucide-react";
 import { num, relatif } from "@/lib/format";
 import type { RuntimeStore } from "@/lib/tryout/runtime";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
-import { heroPrimary, PageHero } from "./PageHero";
-import { Badge, Button, callApi, ConfirmDialog, Panel, PanelHeader, Textarea, type Notify } from "./ui";
+import { PageHeader, StatCards, TabLabel } from "./page";
+import { Button, callApi, ConfirmDialog, Empty, Panel, Segmented, Textarea, type Notify } from "./ui";
 import { withoutTables } from "@/lib/tryout/table";
 
 export type QuestionReport = RuntimeStore["reports"][number];
@@ -57,87 +57,80 @@ export function Reports({
   const reasonOf = (r: QuestionReport) => r.reason.replace(/^\[[^\]]*\]\s*/, "");
   const reporterOf = (r: QuestionReport) => r.reason.match(/^\[([^\]]*)\]/)?.[1];
 
-  const item = (r: QuestionReport) => {
-    const q = byId.get(r.questionId);
-    return (
-      <li key={r.id} className="px-5 py-4">
-        <div className="flex items-center gap-2 text-[11.5px] text-slate-500">
-          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-900">{q?.category ?? "—"}</span>
-          {r.checking && !r.resolved && <Badge tone="amber">Sedang dicek</Badge>}
-          <span className="ml-auto" suppressHydrationWarning>{relatif(r.createdAt)}</span>
-        </div>
-        <p className="mt-2 text-[13.5px] font-semibold text-slate-900 wrap-anywhere">{reasonOf(r)}</p>
-        <p className="mt-0.5 line-clamp-2 text-[12px] text-slate-500">{q ? withoutTables(q.stem) : "Soal ini sudah dihapus dari bank soal."}</p>
-        {reporterOf(r) && <p className="mt-0.5 text-[11.5px] text-slate-400">Dari {reporterOf(r)}</p>}
-        {r.reply && <p className="mt-2 rounded-xl bg-surface px-3 py-1.5 text-[12px] text-slate-600">Balasan: {r.reply}</p>}
-        <div className="mt-3 flex flex-wrap gap-2">
-          {q && <Button size="sm" onClick={() => onOpenQuestion(r.questionId)}>Buka soal</Button>}
-          {!r.resolved && (
-            <>
-              {reporterOf(r)?.includes("@") && <Button size="sm" onClick={() => { setMessage(""); setReplying(r); }}>Balas</Button>}
-              <Button size="sm" variant="ghost" disabled={busyId !== null}
-                onClick={() => void act(r.id, { type: "check_report", checking: !r.checking }, r.checking ? "Status dikembalikan." : "Ditandai sedang dicek.")}>
-                {r.checking ? "Batal cek" : "Sedang dicek"}
-              </Button>
-              <span className="flex-1" />
-              <Button size="sm" variant="dark" disabled={busyId !== null} onClick={() => void resolve(r.id)}>{busyId === r.id ? "Menyimpan…" : "Selesai"}</Button>
-            </>
-          )}
-        </div>
-      </li>
-    );
-  };
-  const column = (title: string, desc: string, list: QuestionReport[], emptyTitle: string, icon: React.ReactNode) => (
-    <Panel className="flex min-h-[320px] flex-col">
-      <PanelHeader title={title} desc={desc} />
-      {list.length === 0 ? (
-        <div className="grid flex-1 place-items-center px-6 py-10 text-center">
-          <div>
-            {icon}
-            <p className="mt-3 text-[14px] font-semibold text-slate-900">{emptyTitle}</p>
-          </div>
-        </div>
-      ) : <ul className="max-h-[560px] divide-y divide-black/[0.05] overflow-y-auto">{list.map(item)}</ul>}
-    </Panel>
-  );
+  const [tab, setTab] = useState<"open" | "done" | "frequent">("open");
+  const shown = tab === "done" ? done : open;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <PageHero
-        eyebrow="Kualitas soal"
-        title={open.length ? `${num(open.length)} laporan menunggu ditangani` : "Tidak ada laporan terbuka"}
-        detail="Salah kunci, salah ketik, atau kendala soal yang dikirim peserta."
-        art="korpri-duo"
-        actions={<button type="button" className={heroPrimary} onClick={onSwitch}><ChartNoAxesColumn aria-hidden className="size-4" /> Analisis butir soal</button>}
-        stats={[
-          { label: "Terbuka", value: num(open.length), note: "perlu ditangani", warn: open.length > 0 },
-          { label: "Sedang dicek", value: num(checking), note: "sudah dipegang" },
-          { label: "Selesai", value: num(done.length), note: `${num(done.filter((r) => r.reply).length)} dibalas email` },
-          { label: "Total", value: num(reports.length), note: "sejak awal" },
-        ]}
-      />
+    <div className="mx-auto max-w-[1160px] space-y-5">
+      <PageHeader title="Kualitas soal" desc="Laporan salah kunci, salah ketik, atau kendala soal dari peserta.">
+        <Button onClick={onSwitch}>Analisis butir soal</Button>
+      </PageHeader>
 
-      <div className="grid items-stretch gap-4 sm:gap-5 xl:grid-cols-2">
-        {column("Terbuka", "Paling baru di atas.", open, "Antrean bersih",
-          <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600"><CheckCircle2 aria-hidden /></span>)}
-        {column("Selesai", "Sudah ditindaklanjuti.", done, "Belum ada yang diselesaikan",
-          <span className="mx-auto grid size-12 place-items-center rounded-2xl bg-slate-100 text-slate-500"><Inbox aria-hidden /></span>)}
-      </div>
+      <StatCards items={[
+        { label: "Terbuka", value: num(open.length), note: "perlu ditangani", icon: Flag, tone: "red" },
+        { label: "Sedang dicek", value: num(checking), note: "sudah dipegang", icon: Search, tone: "amber" },
+        { label: "Selesai", value: num(done.length), note: `${num(done.filter((r) => r.reply).length)} dibalas email`, icon: CircleCheck, tone: "green" },
+        { label: "Total", value: num(reports.length), note: "sejak awal", icon: Inbox, tone: "blue" },
+      ]} />
 
-      {frequent.length > 0 && (
-        <Panel>
-          <PanelHeader title="Paling sering dilaporkan" desc="Soal dengan lebih dari satu laporan." />
-          <ul className="divide-y divide-black/[0.05]">
-            {frequent.map(([id, n]) => (
-              <li key={id} className="flex items-center gap-3 px-5 py-3 text-[13px]">
-                <b className="grid h-8 min-w-10 place-items-center rounded-lg bg-maroon-50 text-maroon-700 tabular-nums">{n}×</b>
-                <span className="min-w-0 flex-1 truncate text-slate-700">{withoutTables(byId.get(id)?.stem ?? id)}</span>
-                <Button size="sm" onClick={() => onOpenQuestion(id)}>Buka</Button>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      )}
+      <Panel>
+        <div className="p-4 pb-2 sm:p-5 sm:pb-2">
+          <Segmented label="Daftar laporan" value={tab} onChange={setTab} options={[
+            { value: "open", label: <TabLabel n={num(open.length)}>Terbuka</TabLabel> },
+            { value: "done", label: <TabLabel n={num(done.length)}>Selesai</TabLabel> },
+            ...(frequent.length ? [{ value: "frequent" as const, label: "Sering dilaporkan" }] : []),
+          ]} />
+        </div>
+        <div className="px-4 pb-3 sm:px-5">
+          {tab === "frequent" ? (
+            <ul className="divide-y divide-slate-100">
+              {frequent.map(([id, n]) => (
+                <li key={id} className="flex items-center gap-4 px-3 py-3.5 text-[13px]">
+                  <span className="min-w-0 flex-1">
+                    <span className="line-clamp-1 text-slate-900">{withoutTables(byId.get(id)?.stem ?? id)}</span>
+                    <span className="text-[12px] text-slate-500">{num(n)} laporan</span>
+                  </span>
+                  <Button size="sm" onClick={() => onOpenQuestion(id)}>Buka soal</Button>
+                </li>
+              ))}
+            </ul>
+          ) : shown.length === 0 ? (
+            <Empty title={tab === "done" ? "Belum ada yang diselesaikan" : "Tidak ada laporan terbuka"}>{tab === "open" && "Laporan peserta akan muncul di sini."}</Empty>
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {shown.map((r) => {
+                const q = byId.get(r.questionId);
+                return (
+                  <li key={r.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 px-3 py-4 text-[12.5px] text-slate-500">
+                    <div className="min-w-0 flex-1 basis-80">
+                      <p className="text-[13.5px] text-slate-900 wrap-anywhere">{reasonOf(r)}</p>
+                      <p className="mt-0.5 line-clamp-1">{q ? withoutTables(q.stem) : "Soal ini sudah dihapus dari bank soal."}</p>
+                      <p className="mt-1 text-[12px] text-slate-400" suppressHydrationWarning>
+                        {[q?.category, reporterOf(r), relatif(r.createdAt)].filter(Boolean).join(" · ")}
+                        {r.checking && !r.resolved && <> · <span className="text-amber-700">sedang dicek</span></>}
+                      </p>
+                      {r.reply && <p className="mt-2 border-l-2 border-slate-200 pl-3">{r.reply}</p>}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {q && <Button size="sm" variant="ghost" onClick={() => onOpenQuestion(r.questionId)}>Buka soal</Button>}
+                      {!r.resolved && (
+                        <>
+                          <Button size="sm" variant="ghost" disabled={busyId !== null}
+                            onClick={() => void act(r.id, { type: "check_report", checking: !r.checking }, r.checking ? "Status dikembalikan." : "Ditandai sedang dicek.")}>
+                            {r.checking ? "Batal cek" : "Tandai dicek"}
+                          </Button>
+                          {reporterOf(r)?.includes("@") && <Button size="sm" variant="ghost" onClick={() => { setMessage(""); setReplying(r); }}>Balas</Button>}
+                          <Button size="sm" disabled={busyId !== null} onClick={() => void resolve(r.id)}>{busyId === r.id ? "Menyimpan…" : "Selesai"}</Button>
+                        </>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </Panel>
 
       {replying && (
         <ConfirmDialog title="Balas pelapor" confirmLabel="Kirim dan selesaikan" busy={busyId === replying.id} disabled={message.trim().length < 5}
