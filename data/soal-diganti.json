@@ -4690,5 +4690,829 @@
       "bps"
     ],
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-021",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "HOTS",
+    "stem": "Seorang Analis Hukum di Pemerintah Provinsi diminta menyusun Naskah Akademik Raperda tentang Retribusi Pengelolaan Sampah. Saat harmonisasi di Kanwil Kemenkum, ditemukan bahwa salah satu pasal Raperda menetapkan sanksi pidana kurungan maksimal 1 tahun dan denda Rp100.000.000,00 bagi pelanggar. Berdasarkan UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022, bagaimana status hukum rumusan sanksi pidana tersebut dan tindakan korektif apa yang tepat?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Melanggar batas maksimal ancaman pidana Perda; sanksi harus diturunkan menjadi pidana kurungan paling lama 6 bulan atau pidana denda paling banyak Rp50.000.000,00 kecuali ditentukan lain oleh UU",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Sah sepanjang disetujui bersama oleh Gubernur dan DPRD Provinsi melalui rapat paripurna",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Batal demi hukum karena Perda sama sekali dilarang memuat ketentuan pidana dalam bentuk apa pun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sah apabila mendapatkan persetujuan tertulis dari Menteri Dalam Negeri sebelum diundangkan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Melanggar asas non-retroaktif sehingga harus diganti dengan sanksi kerja sosial paling lama 2 tahun",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 15 ayat (2) UU No. 12 Tahun 2011 secara tegas membatasi bahwa ketentuan pidana dalam Perda Provinsi atau Perda Kabupaten/Kota hanya dapat memuat ancaman pidana kurungan paling lama 6 bulan atau pidana denda paling banyak Rp50.000.000,00 (kecuali diatur lain dalam UU). Oleh karena itu, dalam harmonisasi pasal tersebut wajib direvisi.",
+    "quickTip": "Batas maksimal pidana Perda menurut Pasal 15 ayat (2) UU P3: kurungan ≤ 6 bulan atau denda ≤ Rp50 juta (kecuali UU menentukan lain).",
+    "reference": "UU Nomor 12 Tahun 2011 jo. UU Nomor 13 Tahun 2022, Pasal 15 ayat (1) dan (2)",
+    "skbTags": [
+      "hukum",
+      "analis-hukum",
+      "mahkamah-agung",
+      "kejaksaan",
+      "kemenkum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-012",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Hukum & Peraturan Perundang-undangan",
+    "difficulty": "MEDIUM",
+    "stem": "Ketika terjadi konflik norma antara Undang-Undang Nomor 31 Tahun 1999 jo. UU Nomor 20 Tahun 2001 tentang Pemberantasan Tindak Pidana Korupsi dengan ketentuan umum dalam KUHP terkait unsur penyalahgunaan wewenang oleh penyelenggara negara, asas preferensi hukum yang digunakan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Lex superior derogat legi inferiori",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Lex specialis derogat legi generali",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Lex posterior derogat legi priori",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Res judicata pro veritate habetur",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Ignorantia juris non excusat",
+        "score": 0
+      }
+    ],
+    "explanation": "Asas lex specialis derogat legi generali menyatakan bahwa peraturan yang bersifat khusus (UU Tipikor) mengesampingkan peraturan yang bersifat umum (KUHP) apabila keduanya berada pada tingkat hierarki yang sama dan mengatur objek yang sama.",
+    "quickTip": "Lex specialis derogat legi generali: aturan khusus mengesampingkan aturan umum yang sehierarki.",
+    "reference": "Asas Preferensi Hukum & Pasal 63 ayat (2) KUHP / Pasal 187 UU Nomor 1 Tahun 2023",
+    "skbTags": [
+      "hukum",
+      "analis-hukum",
+      "mahkamah-agung",
+      "kejaksaan",
+      "kemenkum"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-059",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keuangan Negara & APBN",
+    "difficulty": "HOTS",
+    "stem": "Dalam manajemen risiko sektor publik, sebuah kementerian memiliki program bantuan sosial tunai dengan risiko penyaluran tidak tepat sasaran (inclusion/exclusion error). Setelah mengidentifikasi risiko tersebut, kementerian melakukan pemadanan NIK dengan data Dukcapil dan DTKS sebelum pencairan. Dalam kerangka manajemen risiko (ISO 31000 / SPIP), tindakan pemadanan data tersebut merupakan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Penghindaran risiko (risk avoidance) dengan menghentikan program bantuan sosial",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Pengalihan risiko (risk transfer) kepada pihak asuransi swasta",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Penerimaan risiko (risk acceptance) tanpa tindakan pengendalian",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mitigasi/pengurangan risiko (risk reduction) berupa pengendalian preventif untuk menurunkan kemungkinan (likelihood) terjadinya salah sasaran",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Pemantauan pascakejadian (detective recovery) setelah dana dicairkan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pemadanan data NIK dan DTKS sebelum dana dicairkan adalah bentuk pengendalian preventif dalam strategi mitigasi risiko (risk reduction/treatment) yang bertujuan menurunkan probabilitas (likelihood) terjadinya kesalahan sasaran penyaluran bansos.",
+    "quickTip": "Verifikasi/pemadanan data sebelum pencairan = pengendalian preventif (mitigasi/pengurangan risiko).",
+    "reference": "PP Nomor 60 Tahun 2008 (SPIP) dan KMK tentang Penerapan Manajemen Risiko di Lingkungan Kementerian Keuangan",
+    "skbTags": [
+      "keuangan",
+      "akuntansi",
+      "kemenkeu",
+      "bpk",
+      "bpkp"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-125",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Dalam kebijakan pengendalian perubahan iklim Indonesia menuju target Net Zero Emission 2060, istilah FOLU Net Sink 2030 merujuk pada kondisi di mana sektor kehutanan dan penggunaan lahan lainnya (Forestry and Other Land Use)...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Menghentikan seluruh kegiatan ekspor kayu dan hasil hutan non-kayu",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengonversi seluruh hutan produksi menjadi kawasan industri energi terbarukan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Menghasilkan emisi gas rumah kaca dua kali lebih besar dari kapasitas serapannya",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Membebaskan seluruh perusahaan perkebunan dari kewajiban reboisasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Memiliki tingkat serapan karbon sama dengan atau lebih tinggi daripada tingkat emisi gas rumah kaca yang dihasilkannya pada tahun 2030",
+        "score": 5
+      }
+    ],
+    "explanation": "Indonesia's FOLU Net Sink 2030 (Perpres No. 98 Tahun 2021 & Kepmen LHK) adalah kondisi operasional di mana tingkat serapan gas rumah kaca dari sektor kehutanan dan penggunaan lahan lainnya sama atau lebih besar dari tingkat emisinya (target emisi negatif $-140$ juta ton $\\text{CO}_2\\text{e}$) pada tahun 2030.",
+    "quickTip": "FOLU Net Sink 2030 = serapan karbon sektor kehutanan & lahan ≥ emisinya pada 2030.",
+    "reference": "Perpres Nomor 98 Tahun 2021 tentang Nilai Ekonomi Karbon & Operational Plan Indonesia's FOLU Net Sink 2030",
+    "skbTags": [
+      "kehutanan",
+      "lingkungan",
+      "kemenhut",
+      "klh"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-126",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "EASY",
+    "stem": "Dalam penilaian kinerja pengelolaan lingkungan hidup perusahaan di Indonesia oleh Kementerian Lingkungan Hidup, peringkat warna dalam program PROPER yang menunjukkan ketaatan penuh terhadap regulasi lingkungan sekaligus penerapan inovasi sosial, efisiensi energi, dan pengelolaan lingkungan melampaui kepatuhan (beyond compliance) tertinggi adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PROPER Emas",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "PROPER Hijau",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PROPER Biru",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PROPER Merah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PROPER Hitam",
+        "score": 0
+      }
+    ],
+    "explanation": "Peringkat PROPER dari tertinggi ke terendah: Emas (konsisten beyond compliance, inovasi lingkungan & pemberdayaan masyarakat), Hijau (beyond compliance), Biru (taat sesuai regulasi), Merah (belum taat sebagian), dan Hitam (sengaja melanggar/menimbulkan pencemaran serius).",
+    "quickTip": "Urutan PROPER: Emas > Hijau (beyond compliance) > Biru (taat) > Merah > Hitam.",
+    "reference": "Permen LHK Nomor 1 Tahun 2021 tentang Program Penilaian Peringkat Kinerja Perusahaan dalam Pengelolaan Lingkungan Hidup (PROPER)",
+    "skbTags": [
+      "kehutanan",
+      "lingkungan",
+      "kemenhut",
+      "klh"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-136",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kehutanan & Lingkungan",
+    "difficulty": "MEDIUM",
+    "stem": "Berdasarkan Perpres Nomor 98 Tahun 2021 tentang Penyelenggaraan Nilai Ekonomi Karbon (NEK), instrumen NEK yang mewajibkan pelaku usaha yang emisinya melampaui batas atas emisi (cap) untuk membeli unit karbon dari pelaku usaha yang emisinya di bawah batas atas disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Perdagangan Emisi (Emissions Trading / Cap-and-Trade)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Pembayaran Berbasis Kinerja (Result-Based Payment)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pajak Karbon Tunggal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Hibah Lingkungan Internasional",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Subsidi Energi Fosil",
+        "score": 0
+      }
+    ],
+    "explanation": "Perpres No. 98 Tahun 2021 mengatur 4 mekanisme NEK: (1) Perdagangan Karbon (terdiri dari Perdagangan Emisi / cap-and-trade dan Offset Emisi GRK), (2) Pembayaran Berbasis Kinerja (RBP), (3) Pungutan atas Karbon (termasuk Pajak Karbon), dan (4) mekanisme lainnya.",
+    "quickTip": "Cap-and-Trade (Perdagangan Emisi) = transaksi unit karbon antar pelaku usaha berdasarkan batas atas emisi (cap).",
+    "reference": "Peraturan Presiden Nomor 98 Tahun 2021 tentang Penyelenggaraan Nilai Ekonomi Karbon (NEK)",
+    "skbTags": [
+      "kehutanan",
+      "lingkungan",
+      "kemenhut",
+      "klh"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-157",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Berdasarkan PP Nomor 48 Tahun 2021 jo. Permenkumham Nomor 18 Tahun 2022, masa berlaku Paspor Biasa bagi Warga Negara Indonesia yang telah berusia 17 tahun atau sudah menikah ditetapkan paling lama...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "5 tahun sejak tanggal diterbitkan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "10 tahun sejak tanggal diterbitkan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "15 tahun sejak tanggal diterbitkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Seumur hidup sepanjang halaman belum penuh",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "3 tahun sejak tanggal diterbitkan",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 2A Permenkumham No. 18 Tahun 2022 (pelaksana PP No. 48 Tahun 2021) menetapkan bahwa masa berlaku paspor biasa paling lama 10 tahun sejak tanggal diterbitkan bagi WNI yang telah berusia 17 tahun atau sudah menikah. Bagi anak berkewarganegaraan ganda terbatas atau di bawah 17 tahun berlaku ketentuan khusus maksimal 5 tahun.",
+    "quickTip": "Masa berlaku paspor biasa WNI dewasa (≥ 17 tahun / menikah) = maksimal 10 tahun.",
+    "reference": "Permenkumham Nomor 18 Tahun 2022 tentang Perubahan atas Permenkumham Nomor 8 Tahun 2014",
+    "skbTags": [
+      "imigrasi",
+      "pemasyarakatan",
+      "kemenimipas"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-161",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam kebijakan keimigrasian Indonesia terkini (Permenkumham Nomor 22 Tahun 2023 jo. Permenkumham Nomor 11 Tahun 2024), jenis visa dan izin tinggal jangka panjang (5 atau 10 tahun) yang diberikan kepada Orang Asing berkualitas tinggi — seperti investor korporasi/perorangan bernilai besar, diaspora, talenta global, dan tokoh dunia — guna mendukung perekonomian nasional disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Golden Visa",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Visa Kunjungan Saat Kedatangan (VoA)",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Visa Awak Alat Angkut",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kartu Perjalanan Pebisnis APEC",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Izin Masuk Kembali (Re-Entry Permit)",
+        "score": 0
+      }
+    ],
+    "explanation": "Golden Visa Indonesia (diatur dalam Permenkumham No. 22 Tahun 2023 & perubahannya) merupakan skema pengelompokan visa/izin tinggal terbatas/tetap selama 5 hingga 10 tahun bagi investor besar, talenta global, diaspora, dan tokoh dunia sebagai implementasi fungsi keimigrasian sebagai fasilitator pembangunan kesejahteraan masyarakat.",
+    "quickTip": "Golden Visa RI = izin tinggal 5–10 tahun bagi investor, talenta global, diaspora, dan tokoh dunia untuk dorong ekonomi.",
+    "reference": "Permenkumham Nomor 22 Tahun 2023 tentang Visa dan Izin Tinggal jo. Permenkumham Nomor 11 Tahun 2024",
+    "skbTags": [
+      "imigrasi",
+      "pemasyarakatan",
+      "kemenimipas"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-169",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "MEDIUM",
+    "stem": "Salah satu kewenangan penyidikan dalam hukum keimigrasian adalah Penyidik Pegawai Negeri Sipil (PPNS) Keimigrasian. Berbeda dengan sebagian PPNS sektoral lain, berdasarkan Pasal 106 UU No. 6 Tahun 2011, PPNS Keimigrasian memiliki kewenangan menyerahkan berkas hasil penyidikan tindak pidana keimigrasian...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hanya melalui persetujuan Menteri Luar Negeri",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Wajib melalui penyidik Kepolisian terlebih dahulu tanpa pengecualian",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Langsung kepada Mahkamah Agung untuk disidangkan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Langsung kepada Penuntut Umum (Kejaksaan) dengan tetap berkoordinasi dengan penyidik Kepolisian",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Kepada Ombudsman RI untuk verifikasi administratif",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 107 ayat (2) UU No. 6 Tahun 2011 memberikan kewenangan khusus kepada PPNS Keimigrasian untuk menyampaikan hasil penyidikan langsung kepada Penuntut Umum (Kejaksaan) sebagai bentuk efisiensi penegakan hukum tindak pidana keimigrasian.",
+    "quickTip": "PPNS Keimigrasian (Pasal 107 UU 6/2011) berwenang menyerahkan berkas hasil penyidikan langsung kepada Penuntut Umum.",
+    "reference": "UU Nomor 6 Tahun 2011 tentang Keimigrasian, Pasal 106–107",
+    "skbTags": [
+      "imigrasi",
+      "pemasyarakatan",
+      "kemenimipas"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-173",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Seorang pemohon paspor WNI datang ke Kantor Imigrasi mengajukan paspor baru dengan alasan 'berwisata ke Kamboja'. Namun saat wawancara oleh petugas, pemohon tidak memiliki tiket pulang, tidak tahu rencana perjalanan/hotel, membawa surat panggilan kerja tidak resmi dari agen ilegal, dan seluruh biayanya dibiayai calo. Berdasarkan kebijakan pencegahan Tindak Pidana Perdagangan Orang (TPPO) dan Pekerja Migran Indonesia (PMI) Non-Prosedural, tindakan petugas imigrasi yang paling tepat adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tetap menerbitkan paspor segera karena hak bepergian warga negara tidak boleh dibatasi dalam kondisi apa pun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Meminta biaya tambahan di luar PNBP sebagai jaminan kepulangan pemohon",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Melakukan penundaan penerbitan paspor disertai Berita Acara Pemeriksaan (BAP) pendalaman, memberikan edukasi bahaya PMI non-prosedural/TPPO, serta berkoordinasi dengan BP2MI/Kepolisian jika ditemukan indikasi kuat sindikat perekrut ilegal",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Langsung menjatuhkan pidana penjara kepada pemohon di Kantor Imigrasi",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Menerbitkan paspor dengan masa berlaku 10 tahun namun mencabut KTP pemohon",
+        "score": 0
+      }
+    ],
+    "explanation": "Sesuai Surat Edaran Dirjen Imigrasi tentang Pencegahan PMI Non-Prosedural dan UU No. 21 Tahun 2007 tentang Pemberantasan TPPO serta UU No. 18 Tahun 2017 tentang Pelindungan PMI, petugas imigrasi wajib melakukan profiling ketat saat wawancara. Jika ditemukan indikasi kuat keberangkatan non-prosedural/TPPO, petugas berwenang menunda/menolak penerbitan paspor dengan BAP serta berkoordinasi dengan instansi terkait untuk melindungi WNI.",
+    "quickTip": "Indikasi PMI Non-Prosedural/TPPO saat wawancara paspor -> tunda/tolak penerbitan dengan BAP + edukasi + koordinasi BP2MI/Polri.",
+    "reference": "UU Nomor 18 Tahun 2017 tentang Pelindungan PMI, UU Nomor 21 Tahun 2007 (TPPO), dan Permenkumham tentang Paspor",
+    "skbTags": [
+      "imigrasi",
+      "pemasyarakatan",
+      "kemenimipas"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-178",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Keimigrasian & Pemasyarakatan",
+    "difficulty": "HOTS",
+    "stem": "Kantor Imigrasi menerima laporan bahwa seorang pemegang Kartu Izin Tinggal Tetap (KITAP) yang diperoleh melalui perkawinan campur sah dengan WNI telah bercerai secara resmi melalui putusan pengadilan yang berkekuatan hukum tetap setelah usia perkawinan baru berjalan 4 tahun (kurang dari 10 tahun). Berdasarkan Pasal 63 UU No. 6 Tahun 2011 tentang Keimigrasian, bagaimana status KITAP orang asing tersebut?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "KITAP otomatis tetap berlaku seumur hidup meskipun perkawinan berakhir di bawah 10 tahun",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "KITAP langsung batal pada hari yang sama dan orang asing wajib dideportasi dalam 24 jam tanpa opsi penjamin baru",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KITAP dapat tetap berlaku apabila dalam jangka waktu paling lama 60 hari sejak putusan perceraian, orang asing tersebut memperoleh Penjamin baru berkewarganegaraan Indonesia yang menjamin keberadaannya; jika tidak, KITAP dibatalkan",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "KITAP otomatis berubah menjadi status kewarganegaraan Indonesia (naturalisasi)",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "KITAP dibekukan selama 5 tahun di Rudenim sampai ia menikah lagi",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 63 ayat (3) dan (4) UU No. 6 Tahun 2011 mengatur: jika perkawinan campur berakhir karena perceraian/putusan pengadilan saat usia perkawinan < 10 tahun, ITAP tetap berlaku apabila yang bersangkutan memiliki Penjamin (WNI) dalam waktu paling lama 60 hari terhitung sejak tanggal akta/putusan perceraian. Jika perkawinan sudah ≥ 10 tahun, ITAP tidak terpengaruh oleh perceraian.",
+    "quickTip": "Perceraian perkawinan campur < 10 tahun: KITAP tetap berlaku jika mendapat Penjamin WNI baru maksimal 60 hari sejak putusan cerai.",
+    "reference": "UU Nomor 6 Tahun 2011 tentang Keimigrasian, Pasal 63 ayat (3)–(5)",
+    "skbTags": [
+      "imigrasi",
+      "pemasyarakatan",
+      "kemenimipas"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-193",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam pengelolaan Sanitasi Total Berbasis Masyarakat (STBM) berdasarkan Permenkes Nomor 3 Tahun 2014, lima pilar STBM secara berurutan meliputi Stop Buang Air Besar Sembarangan (SBS/ODF), Cuci Tangan Pakai Sabun (CTPS), Pengelolaan Air Minum dan Makanan Rumah Tangga (PAMMRT), Pengamanan Sampah Rumah Tangga, dan...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pemberantasan Sarang Nyamuk (PSN) 3M Plus",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Penggunaan Masker di Ruang Tertutup",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pengamanan Limbah Cair Rumah Tangga",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Vaksinasi Hewan Peliharaan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pengukuran Kadar Kolesterol Berkala",
+        "score": 0
+      }
+    ],
+    "explanation": "Lima Pilar STBM (Permenkes No. 3 Tahun 2014): (1) Stop Buang Air Besar Sembarangan (SBS), (2) Cuci Tangan Pakai Sabun (CTPS), (3) Pengelolaan Air Minum dan Makanan Rumah Tangga, (4) Pengamanan Sampah Rumah Tangga, dan (5) Pengamanan Limbah Cair Rumah Tangga.",
+    "quickTip": "5 Pilar STBM: Stop BABS, CTPS, Air Minum & Makanan RT, Sampah RT, dan Limbah Cair RT.",
+    "reference": "Permenkes Nomor 3 Tahun 2014 tentang Sanitasi Total Berbasis Masyarakat (STBM)",
+    "skbTags": [
+      "kesehatan",
+      "kemenkes",
+      "epidemiologi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-200",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Kesehatan Masyarakat",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam penanggulangan penyakit tidak menular (PTM) seperti hipertensi dan diabetes melitus di tingkat komunitas, upaya deteksi dini faktor risiko PTM secara rutin (pengukuran tekanan darah, gula darah, IMT, lingkar perut) bagi penduduk usia $\\ge 15$ tahun diselenggarakan oleh masyarakat bersama Puskesmas melalui wadah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Unit Gawat Darurat (UGD)",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Poli Bedah Umum RSUD",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Karantina Kesehatan Pelabuhan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Balai Besar Teknik Kesehatan Lingkungan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pos Pembinaan Terpadu (Posbindu PTM) / Posyandu Siklus Hidup ILP",
+        "score": 5
+      }
+    ],
+    "explanation": "Deteksi dini faktor risiko PTM berbasis masyarakat dilakukan melalui Posbindu PTM yang kini diintegrasikan ke dalam layanan Posyandu seluruh siklus hidup dalam kerangka Integrasi Layanan Primer (ILP) Kemenkes.",
+    "quickTip": "Skrining rutin faktor risiko PTM di masyarakat (≥ 15 tahun) dilakukan di Posbindu PTM / Posyandu ILP.",
+    "reference": "Permenkes Nomor 71 Tahun 2015 tentang Penanggulangan Penyakit Tidak Menular & Juknis ILP Kemenkes",
+    "skbTags": [
+      "kesehatan",
+      "kemenkes",
+      "epidemiologi"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-222",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Berdasarkan Permendikbudristek Nomor 53 Tahun 2023 tentang Penjaminan Mutu Pendidikan Tinggi (SN-Dikti terbaru), salah satu transformasi fleksibilitas syarat kelulusan mahasiswa program Sarjana (S1) dan Sarjana Terapan (D4) adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Skripsi wajib dibuat minimal 200 halaman dan dipublikasikan di jurnal Q1 internasional",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tugas akhir tidak lagi wajib berbentuk skripsi tunggal, melainkan dapat berupa prototipe, proyek, atau bentuk lainnya yang sejenis (baik individu maupun berkelompok), atau bahkan ditiadakan jika program studi telah menerapkan kurikulum berbasis proyek/bentuk lain yang sejenis",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Mahasiswa S1 wajib lulus dalam waktu tepat 2 tahun tanpa tugas akhir apa pun",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penilaian kelulusan seluruhnya diserahkan kepada ujian negara terpusat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Program studi dilarang menyelenggarakan pembelajaran di luar kampus (MBKM)",
+        "score": 0
+      }
+    ],
+    "explanation": "Pasal 18 ayat (9) Permendikbudristek No. 53 Tahun 2023 memberi keleluasaan perguruan tinggi dalam menetapkan bentuk tugas akhir S1/D4 (dapat berupa skripsi, prototipe, proyek, atau bentuk lainnya yang relevan dengan profil lulusan), bahkan dapat tanpa tugas akhir khusus bila capaian kompetensi sudah teruji melalui kurikulum berbasis proyek.",
+    "quickTip": "Permendikbudristek 53/2023 (SN-Dikti): tugas akhir S1/D4 fleksibel (skripsi, prototipe, proyek, atau terintegrasi kurikulum berbasis proyek).",
+    "reference": "Permendikbudristek Nomor 53 Tahun 2023 tentang Penjaminan Mutu Pendidikan Tinggi, Pasal 18",
+    "skbTags": [
+      "pendidikan",
+      "guru",
+      "dosen",
+      "kemendikdasmen"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-226",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Berdasarkan Permendikbudristek Nomor 46 Tahun 2023 tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Satuan Pendidikan (PPKSP), setiap satuan pendidikan wajib membentuk tim khusus untuk mencegah dan menangani kekerasan (perundungan, kekerasan fisik/psikis, kekerasan seksual, intoleransi, dll.) yang disebut...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Tim Pencegahan dan Penanganan Kekerasan (TPPK)",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Dewan Kehormatan Siswa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Komite Ujian Sekolah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Satgas Disiplin Hukuman Fisik",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tim Pengawas Keuangan Sekolah",
+        "score": 0
+      }
+    ],
+    "explanation": "Permendikbudristek No. 46 Tahun 2023 (PPKSP) mewajibkan setiap satuan pendidikan membentuk TPPK (beranggotakan perwakilan pendidik, komite sekolah/orang tua, dan tenaga kependidikan), sementara pemerintah daerah membentuk Satuan Tugas (Satgas) PPKSP untuk menjamin lingkungan belajar yang aman dan inklusif.",
+    "quickTip": "Permendikbudristek 46/2023 mewajibkan pembentukan TPPK di setiap satuan pendidikan dan Satgas di Pemda.",
+    "reference": "Permendikbudristek Nomor 46 Tahun 2023 tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Satuan Pendidikan",
+    "skbTags": [
+      "pendidikan",
+      "guru",
+      "dosen",
+      "kemendikdasmen"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-228",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "MEDIUM",
+    "stem": "Dalam Asesmen Nasional (AN) yang diselenggarakan pemerintah sebagai pengganti Ujian Nasional untuk memetakan mutu sistem pendidikan (Rapor Pendidikan), tiga instrumen utama yang diujikan kepada sampel murid, guru, dan kepala sekolah adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Ujian Matematika, Ujian Bahasa Inggris, dan Ujian IPA",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tes IQ, Tes Kepribadian, dan Wawancara Orang Tua",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Asesmen Kompetensi Minimum (AKM Literasi & Numerasi), Survei Karakter, dan Survei Lingkungan Belajar",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Ujian Praktik, Portofolio Karya, dan Ujian Lisan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Tes Potensi Skolastik, Tes Bahasa Asing, dan Tes Kesehatan Fisik",
+        "score": 0
+      }
+    ],
+    "explanation": "Sesuai Permendikbudristek No. 17 Tahun 2021 tentang Asesmen Nasional, AN tidak menentukan kelulusan individu siswa, melainkan memotret mutu satuan pendidikan melalui tiga instrumen: AKM (Literasi Membaca & Numerasi), Survei Karakter, dan Survei Lingkungan Belajar (Sulingjar).",
+    "quickTip": "3 Instrumen Asesmen Nasional: AKM (Literasi & Numerasi) + Survei Karakter + Survei Lingkungan Belajar.",
+    "reference": "Permendikbudristek Nomor 17 Tahun 2021 tentang Asesmen Nasional",
+    "skbTags": [
+      "pendidikan",
+      "guru",
+      "dosen",
+      "kemendikdasmen"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-234",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Seorang dosen mengampu mata kuliah Metode Penelitian pada semester V dan mendapati sebagian besar mahasiswa mampu mendefinisikan istilah 'validitas' dan 'reliabilitas' saat ujian tulis, tetapi gagal merancang instrumen kuesioner yang valid saat menyusun proposal penelitian. Mengacu pada prinsip *Constructive Alignment* (John Biggs), akar masalah pembelajaran tersebut dan solusi perbaikannya adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Mahasiswa kurang cerdas sehingga batas kelulusan harus diturunkan menjadi nilai D",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Jumlah jam kuliah teori harus ditambah menjadi 6 SKS tanpa praktik",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Ujian tulis harus diganti menjadi tes hafalan definisi lisan setiap minggu",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Terjadi ketidaksejajaran (*misalignment*) antara Capaian Pembelajaran Lulusan (CPL/CPMK — merancang instrumen/C6) dengan aktivitas belajar dan asesmen yang masih berfokus pada hafalan definisi (C1–C2); solusinya adalah menyelaraskan perkuliahan berbasis proyek/kasus (*Case Method* / *Team-Based Project*) dengan asesmen autentik berupa rubrik perancangan dan uji validitas instrumen nyata",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Dosen harus membagikan kuesioner jadi kepada seluruh mahasiswa agar tidak ada yang gagal",
+        "score": 0
+      }
+    ],
+    "explanation": "*Constructive Alignment* (Biggs & Tang) menuntut keselarasan erat antara (1) Capaian Pembelajaran (Intended Learning Outcomes), (2) Aktivitas Pembelajaran (Teaching/Learning Activities), dan (3) Tugas Asesmen (Assessment Tasks). Jika targetnya adalah mampu merancang instrumen (C6), aktivitas kelas dan asesmennya harus berupa praktik perancangan & evaluasi instrumen nyata (Case Method / Project-Based Learning).",
+    "quickTip": "Constructive Alignment (Biggs): selaraskan CPL/CPMK + aktivitas belajar + asesmen autentik (jika target merancang, asesmennya harus praktik merancang).",
+    "reference": "Biggs & Tang (2011), Teaching for Quality Learning at University & Permendikbudristek Nomor 53 Tahun 2023",
+    "skbTags": [
+      "pendidikan",
+      "guru",
+      "dosen",
+      "kemendikdasmen"
+    ],
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skb-240",
+    "examType": "SKB",
+    "category": "SKB",
+    "subTopic": "Pendidikan & Pedagogik",
+    "difficulty": "HOTS",
+    "stem": "Di sebuah sekolah menengah, guru BK dan wali kelas menemukan seorang siswa kelas VIII yang sebelumnya aktif mendadak sering absen, nilainya merosot drastis, dan tampak cemas saat jam istirahat. Setelah penelusuran empatik, terungkap ia mengalami perundungan siber (*cyberbullying*) di grup pesan singkat oleh beberapa teman sekelasnya. Merujuk pada Permendikbudristek Nomor 46 Tahun 2023 (PPKSP), langkah penanganan komprehensif yang paling tepat dilakukan satuan pendidikan adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Meminta korban untuk bersabar dan keluar dari grup pesan tanpa menindak pelaku agar tidak merusak nama baik sekolah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mengumumkan nama korban dan pelaku melalui pengeras suara saat upacara bendera",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Langsung mengeluarkan para pelaku dari sekolah tanpa asesmen, pendampingan, maupun komunikasi dengan orang tua",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Menganggap hal tersebut bukan urusan sekolah karena terjadi di luar jam pelajaran melalui media sosial",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Melaporkan dan menindaklanjuti melalui TPPK sekolah secara rahasia dan berpihak pada korban: memberikan layanan pemulihan psikososial dan perlindungan bagi korban, memverifikasi bukti secara objektif, memberikan sanksi edukatif sekaligus pembinaan/konseling kepada pelaku dengan melibatkan orang tua, serta melakukan edukasi pencegahan perundungan di seluruh sekolah",
+        "score": 5
+      }
+    ],
+    "explanation": "Sesuai Permendikbudristek No. 46 Tahun 2023 (PPKSP), kekerasan termasuk *cyberbullying* antar peserta didik tetap menjadi tanggung jawab penanganan satuan pendidikan melalui TPPK. Prinsip utamanya: kerahasiaan identitas anak, perlindungan dan pemulihan psikososial korban, pemeriksaan berkeadilan, sanksi administratif/edukatif dan pembinaan bagi pelaku anak (mengedepankan kepentingan terbaik bagi anak), keterlibatan orang tua, dan pencegahan sistemik.",
+    "quickTip": "Penanganan cyberbullying oleh TPPK (Permendikbudristek 46/2023): jaga kerahasiaan, lindungi & pulihkan korban, bina/sanksi edukatif pelaku + libatkan orang tua.",
+    "reference": "Permendikbudristek Nomor 46 Tahun 2023 tentang PPKSP, Pasal 38–54",
+    "skbTags": [
+      "pendidikan",
+      "guru",
+      "dosen",
+      "kemendikdasmen"
+    ],
+    "status": "PUBLISHED"
   }
 ]
