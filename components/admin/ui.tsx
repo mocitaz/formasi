@@ -38,7 +38,7 @@ const BUTTON = {
 
 export function buttonClass(variant: keyof typeof BUTTON = "outline", size: "sm" | "md" = "md"): string {
   return `inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-    size === "sm" ? "h-7.5 px-2.5 text-[11.5px]" : "h-9 px-4 text-[12.5px]"
+    size === "sm" ? "h-7 px-2.5 text-[11px] max-sm:h-8" : "h-8 px-3 text-[12px] max-sm:h-9"
   } ${BUTTON[variant]}`;
 }
 
@@ -58,7 +58,7 @@ export function IconButton({ label, className = "", ...props }: React.ButtonHTML
       aria-label={label}
       title={label}
       {...props}
-      className={`inline-flex size-8.5 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 [&>svg]:size-4 ${className}`}
+      className={`inline-flex size-7.5 max-sm:size-9 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40 [&>svg]:size-3.5 ${className}`}
     />
   );
 }
@@ -78,7 +78,7 @@ export function Badge({ tone = "neutral", children }: { tone?: Tone; children: R
 export function Panel({ className = "", children }: { className?: string; children: React.ReactNode }) {
   return (
     <section
-      className={`min-w-0 overflow-clip rounded-2xl border border-slate-200/70 bg-white shadow-[0_6px_16px_-12px_rgba(15,23,42,0.14)] ${className}`}
+      className={`min-w-0 overflow-clip rounded-xl border border-slate-200/70 bg-white shadow-[0_6px_16px_-12px_rgba(15,23,42,0.14)] ${className}`}
     >
       {children}
     </section>
@@ -87,10 +87,10 @@ export function Panel({ className = "", children }: { className?: string; childr
 
 export function PanelHeader({ title, desc, action }: { title: React.ReactNode; desc?: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black/[0.05] px-5 py-3">
+    <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-black/[0.05] px-4 py-2.5">
       <div className="min-w-0">
-        <h2 className="text-[14.5px] font-semibold tracking-[-0.015em] text-slate-900">{title}</h2>
-        {desc && <p className="mt-0.5 text-[12px] text-slate-500">{desc}</p>}
+        <h2 className="text-[13px] font-semibold tracking-[-0.015em] text-slate-900">{title}</h2>
+        {desc && <p className="mt-0.5 text-[11.5px] text-slate-500">{desc}</p>}
       </div>
       {action}
     </div>
@@ -99,18 +99,18 @@ export function PanelHeader({ title, desc, action }: { title: React.ReactNode; d
 
 export function Empty({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <div className="px-5 py-12 text-center">
-      <p className="text-sm font-medium text-ink">{title}</p>
-      {children && <div className="mx-auto mt-1 max-w-md text-[13px] text-muted">{children}</div>}
+    <div className="px-4 py-10 text-center">
+      <p className="text-[12.5px] font-medium text-ink">{title}</p>
+      {children && <div className="mx-auto mt-1 max-w-md text-[12.5px] text-muted">{children}</div>}
     </div>
   );
 }
 
 const CONTROL =
-  "w-full rounded-xl border border-slate-200 bg-white text-[13px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-maroon-600/60 focus:outline-none focus:ring-2 focus:ring-maroon-600/10 disabled:text-slate-500 disabled:opacity-60";
+  "w-full rounded-lg border border-slate-200 bg-white text-[12.5px] text-slate-900 placeholder:text-slate-400 transition-colors focus:border-maroon-600/60 focus:outline-none focus:ring-2 focus:ring-maroon-600/10 disabled:text-slate-500 disabled:opacity-60";
 
 export function Input({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`${CONTROL} h-9 px-3 ${className}`} />;
+  return <input {...props} className={`${CONTROL} h-8 px-2.5 max-sm:h-9 ${className}`} />;
 }
 
 /** Satu-satunya dropdown panel admin. Kelas lebar dipasang di pembungkus, sisanya di kontrolnya. */
@@ -120,25 +120,25 @@ export function Select({ className = "", children, ...props }: React.SelectHTMLA
   const look = classes.filter((c) => !layout.includes(c));
   return (
     <span className={`relative block ${layout.length ? layout.join(" ") : "w-full"}`}>
-      <select {...props} className={`${CONTROL} h-9 cursor-pointer appearance-none truncate pr-9 pl-3 disabled:cursor-default ${look.join(" ")}`}>
+      <select {...props} className={`${CONTROL} h-8 cursor-pointer appearance-none truncate pr-7 pl-2.5 max-sm:h-9 disabled:cursor-default ${look.join(" ")}`}>
         {children}
       </select>
-      <ChevronDown aria-hidden size={15} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-slate-400" />
+      <ChevronDown aria-hidden size={13} className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400" />
     </span>
   );
 }
 
 export function Textarea({ className = "", ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea {...props} className={`${CONTROL} block field-sizing-content min-h-20 px-3.5 py-2.5 leading-relaxed ${className}`} />;
+  return <textarea {...props} className={`${CONTROL} block field-sizing-content min-h-20 px-3.5 py-2 leading-relaxed ${className}`} />;
 }
 
 /** Label membungkus kontrolnya, jadi klik pada label selalu memfokuskan isian yang benar. */
 export function Field({ label, hint, className = "", children }: { label: string; hint?: React.ReactNode; className?: string; children: React.ReactNode }) {
   return (
     <label className={`block ${className}`}>
-      <span className="mb-1.5 block text-[13px] font-medium text-ink">{label}</span>
+      <span className="mb-1.5 block text-[12.5px] font-medium text-ink">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-xs text-muted">{hint}</span>}
+      {hint && <span className="mt-1 block text-[11.5px] text-muted">{hint}</span>}
     </label>
   );
 }
@@ -146,14 +146,14 @@ export function Field({ label, hint, className = "", children }: { label: string
 export function SearchInput({ value, onChange, placeholder, className = "" }: { value: string; onChange: (v: string) => void; placeholder: string; className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+      <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-400" />
       <input
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className={`${CONTROL} h-9 !rounded-full pl-9 pr-3.5`}
+        className={`${CONTROL} h-8 !rounded-full pl-8 pr-3 max-sm:h-9`}
       />
     </div>
   );
@@ -173,7 +173,7 @@ export function Segmented<T extends string>({
   disabled?: boolean;
 }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex max-w-full gap-0.5 overflow-x-auto [scrollbar-width:none] rounded-full bg-slate-100 p-1">
+    <div role="group" aria-label={label} className="inline-flex max-w-full gap-0.5 overflow-x-auto [scrollbar-width:none] rounded-full bg-slate-100 p-0.5">
       {options.map((o) => (
         <button
           key={o.value}
@@ -181,7 +181,7 @@ export function Segmented<T extends string>({
           disabled={disabled}
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`h-7 shrink-0 rounded-full px-3 text-[12px] font-medium whitespace-nowrap tabular-nums transition-all ${
+          className={`h-7 shrink-0 rounded-full px-2.5 text-[11.5px] max-sm:h-8 font-medium whitespace-nowrap tabular-nums transition-all ${
             value === o.value
               ? "bg-ink text-white"
               : "text-slate-500 hover:text-slate-900"
@@ -203,11 +203,11 @@ export function Switch({ checked, onChange, label, disabled }: { checked: boolea
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+      className={`relative inline-flex h-5 w-8.5 shrink-0 items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
         checked ? "bg-emerald-600" : "bg-slate-300"
       }`}
     >
-      <span className={`size-4.5 rounded-full bg-white shadow-xs transition-transform ${checked ? "translate-x-[19px]" : "translate-x-[3px]"}`} />
+      <span className={`size-3.5 rounded-full bg-white shadow-xs transition-transform ${checked ? "translate-x-[17px]" : "translate-x-[3px]"}`} />
     </button>
   );
 }
@@ -221,7 +221,7 @@ export function paginate<T>(items: T[], page: number, size: number): { rows: T[]
 export function Pagination({ page, pages, total, size, unit, onPage }: { page: number; pages: number; total: number; size: number; unit: string; onPage: (p: number) => void }) {
   if (total === 0) return null;
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-2.5 text-[13px] text-muted tabular-nums">
+    <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-2 text-[12.5px] text-muted tabular-nums">
       <span>
         {num((page - 1) * size + 1)}–{num(Math.min(page * size, total))} dari {num(total)} {unit}
       </span>
@@ -278,19 +278,19 @@ export function Dialog({
         if (e.target === e.currentTarget) onClose();
       }}
       className={`fixed w-full flex-col overflow-hidden bg-white p-0 text-ink shadow-xl backdrop:bg-ink/30 open:flex ${width} ${
-        side ? "inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh sm:inset-y-3 sm:right-3 sm:h-[calc(100dvh-1.5rem)] sm:rounded-2xl" : "m-auto max-h-[min(88dvh,760px)] w-[calc(100%-2rem)] rounded-2xl"
+        side ? "inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh sm:inset-y-3 sm:right-3 sm:h-[calc(100dvh-1.5rem)] sm:rounded-xl" : "m-auto max-h-[min(88dvh,760px)] w-[calc(100%-2rem)] rounded-xl"
       }`}
     >
-      <div className="flex shrink-0 items-center justify-between gap-3 pt-5 pr-4 pb-2 pl-6">
-        <h2 id={titleId} className="text-[16px] font-semibold tracking-[-0.01em]">
+      <div className="flex shrink-0 items-center justify-between gap-3 pt-4 pr-3 pb-1.5 pl-5">
+        <h2 id={titleId} className="text-[14px] font-semibold tracking-[-0.01em]">
           {title}
         </h2>
         <IconButton label="Tutup" onClick={onClose}>
           <X />
         </IconButton>
       </div>
-      <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-2 pb-6">{children}</div>
-      {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-100 px-6 py-4">{footer}</div>}
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-2 pb-5">{children}</div>
+      {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-100 px-5 py-3">{footer}</div>}
     </dialog>
   );
 }
@@ -331,7 +331,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="text-[13.5px] leading-relaxed text-slate-600">{children}</div>
+      <div className="text-[12.5px] leading-relaxed text-slate-600">{children}</div>
     </Dialog>
   );
 }
@@ -354,5 +354,5 @@ export function ProofFields({ value, onChange }: { value: ActionProof; onChange:
   );
 }
 
-export const TH = "px-3 py-2.5 text-left text-[11.5px] font-medium text-slate-500 whitespace-nowrap first:pl-5 last:pr-5";
-export const TD = "px-3 py-3 align-middle first:pl-5 last:pr-5";
+export const TH = "px-3 py-2 text-left text-[11px] font-medium text-slate-500 whitespace-nowrap first:pl-5 last:pr-5";
+export const TD = "px-3 py-2.5 align-middle first:pl-5 last:pr-5";

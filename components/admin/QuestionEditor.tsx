@@ -240,15 +240,15 @@ export function QuestionEditor({
   };
 
   return (
-    <div ref={formRef}>
-      <div className="sticky top-[60px] z-20 sm:top-[72px] flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[20px] border border-black/[0.06] bg-white/95 px-4 py-2.5 shadow-[0_14px_32px_-18px_rgba(15,23,42,0.2)] backdrop-blur-md">
+    <div ref={formRef} className="mx-auto max-w-[1080px]">
+      <div className="sticky top-[60px] z-20 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-black/[0.06] bg-white/95 px-3 py-2 shadow-[0_2px_10px_rgba(15,23,42,0.04)] backdrop-blur-md">
         <Button variant="ghost" size="sm" onClick={onBack} className="-ml-1">
           <ArrowLeft aria-hidden className="size-4" /> <span className="max-sm:sr-only">Bank soal</span>
         </Button>
         <div className="h-5 w-px bg-black/[0.08] max-sm:hidden" />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <h1 className="truncate text-[14.5px] font-semibold tracking-[-0.015em] text-slate-900">
+            <h1 className="truncate text-[13px] font-semibold tracking-[-0.015em] text-slate-900">
               {question ? "Edit Soal" : "Tulis Soal Baru"}
             </h1>
             <span
@@ -271,10 +271,10 @@ export function QuestionEditor({
               {saving ? "Menyimpan…" : dirty ? "Belum disimpan" : question ? "Tersimpan" : "Draf baru"}
             </span>
           </div>
-          {question && <p className="mt-0.5 truncate font-mono text-[11px] text-slate-400 max-sm:hidden">{question.id}</p>}
+          {question && <p className="mt-0.5 truncate font-mono text-[11px] text-slate-500 max-sm:hidden">{question.id}</p>}
         </div>
         {question && position && (
-          <div className="flex items-center gap-1 rounded-xl bg-slate-100 px-1.5 py-0.5 text-[12px] font-medium text-slate-600 tabular-nums max-md:hidden">
+          <div className="flex items-center gap-1 rounded-lg bg-slate-100 px-1.5 py-0.5 text-[11.5px] font-medium text-slate-600 tabular-nums max-md:hidden">
             <IconButton label="Soal sebelumnya" disabled={!prevId} onClick={() => prevId && onOpen(prevId)} className="!size-7">
               <ChevronLeft />
             </IconButton>
@@ -295,7 +295,7 @@ export function QuestionEditor({
               <Badge tone={STATUS_TONE[question.status]}>{STATUS_LABEL[question.status]}</Badge>
             </span>
           ) : (
-            <Select aria-label="Status soal" value={draft.status} onChange={(e) => set({ status: e.target.value as ContentStatus })} className="!h-8.5 !w-auto !rounded-xl">
+            <Select aria-label="Status soal" value={draft.status} onChange={(e) => set({ status: e.target.value as ContentStatus })} className="!h-8.5 !w-auto !rounded-lg">
               {(Object.keys(STATUS_LABEL) as ContentStatus[])
                 .filter((v) => isAdmin || EDITOR_STATUSES.includes(v))
                 .map((v) => (
@@ -312,7 +312,7 @@ export function QuestionEditor({
       </div>
 
       {restored && (
-        <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950">
+        <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-[12.5px] text-amber-950">
           <span>
             {restored === "same"
               ? "Isian terakhir yang belum disimpan sudah dipulihkan."
@@ -325,7 +325,7 @@ export function QuestionEditor({
       )}
 
       {proposal && !restored && (
-        <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950">
+        <div role="status" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50 px-3.5 py-2 text-[12.5px] text-amber-950">
           <span>
             {proposal.action === "REJECTED"
               ? `${isAdmin ? "Usulan perubahan soal ini sudah dikembalikan" : "Admin mengembalikan usulan ini"}: ${proposal.note}`
@@ -341,22 +341,22 @@ export function QuestionEditor({
         </div>
       )}
       {question?.reviewNote && question.status === "DRAFT" && (
-        <p role="status" className="mt-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950 wrap-anywhere">
+        <p role="status" className="mt-4 rounded-xl bg-amber-50 px-3.5 py-2 text-[12.5px] text-amber-950 wrap-anywhere">
           Dikembalikan admin: {question.reviewNote}
         </p>
       )}
       {proposing && !proposal && (
-        <p className="mt-4 rounded-2xl bg-white px-4 py-2.5 text-[13.5px] text-slate-600 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
+        <p className="mt-4 rounded-xl bg-white px-3.5 py-2 text-[12.5px] text-slate-600 shadow-[0_2px_10px_rgba(15,23,42,0.03)]">
           Soal ini sudah tayang. Perubahanmu menjadi usulan dan baru berlaku setelah disetujui admin.
         </p>
       )}
 
       <div className="mt-4 grid items-start gap-4 sm:mt-5 sm:gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-4 sm:space-y-5">
-          <Panel className="p-5">
+        <div className="min-w-0 space-y-4 sm:space-y-4">
+          <Panel className="p-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <p className="mb-1.5 text-[13px] font-medium text-ink">Kategori</p>
+                <p className="mb-1.5 text-[12.5px] font-medium text-ink">Kategori</p>
                 <Segmented label="Kategori" value={draft.category} onChange={onCategory} options={CATEGORIES.map((c) => ({ value: c, label: c }))} />
               </div>
               <Field label="Subtopik">
@@ -378,7 +378,7 @@ export function QuestionEditor({
               </Field>
             </div>
             {usedIn.length > 0 && (
-              <p className="mt-4 text-[13px] text-muted">
+              <p className="mt-4 text-[12.5px] text-muted">
                 Dipakai di {usedIn.map((p) => p.title).join(", ")}.
                 {draft.status !== "PUBLISHED" && (
                   <span className="text-amber-800"> Selama tidak tayang, soal ini tidak diberikan ke peserta yang baru mulai.</span>
@@ -388,8 +388,8 @@ export function QuestionEditor({
             {isAdmin && draft.category !== "SKB" && usedIn.length === 0 && (
               <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-4">
                 <div>
-                  <p className="text-[13px] font-medium text-ink">Tampilkan di latihan publik</p>
-                  <p className="text-xs text-muted">Siapa pun bisa melihat kunci dan pembahasannya. Soal ini tidak ikut dirakit ke paket.</p>
+                  <p className="text-[12.5px] font-medium text-ink">Tampilkan di latihan publik</p>
+                  <p className="text-[11.5px] text-muted">Siapa pun bisa melihat kunci dan pembahasannya. Soal ini tidak ikut dirakit ke paket.</p>
                 </div>
                 <Switch label="Soal latihan (tidak masuk paket)" checked={Boolean(draft.practice)} onChange={(practice) => set({ practice })} />
               </div>
@@ -400,7 +400,7 @@ export function QuestionEditor({
             <div
               role="toolbar"
               aria-label="Format teks"
-              className="z-10 flex items-center gap-1 overflow-x-auto rounded-t-[20px] sm:sticky sm:top-[140px] border-b border-black/[0.05] bg-slate-50 px-4 py-2"
+              className="z-10 flex items-center gap-1 overflow-x-auto rounded-t-xl sm:sticky sm:top-[118px] border-b border-black/[0.05] bg-slate-50 px-3.5 py-2"
             >
               {SNIPPETS.map((s) => (
                 <button
@@ -414,17 +414,17 @@ export function QuestionEditor({
                     const el = lastField.current ?? formRef.current?.querySelector<HTMLTextAreaElement>('[data-field="stem"]');
                     if (el) insertAtCursor(el, s);
                   }}
-                  className={`h-8 min-w-8 shrink-0 rounded-lg px-2 text-sm text-slate-700 transition-colors hover:bg-white hover:text-slate-900 hover:shadow-xs ${s.label === "B" ? "font-bold" : ""}`}
+                  className={`h-8 min-w-8 shrink-0 rounded-lg px-2 text-[12.5px] text-slate-700 transition-colors hover:bg-white hover:text-slate-900 hover:shadow-xs ${s.label === "B" ? "font-bold" : ""}`}
                 >
                   {s.label}
                 </button>
               ))}
-              <span className="ml-2 text-xs whitespace-nowrap text-slate-400 max-sm:hidden">
+              <span className="ml-2 text-[11.5px] whitespace-nowrap text-slate-500 max-sm:hidden">
                 Rumus ditulis di antara <code className="font-mono text-slate-600">$…$</code>
               </span>
             </div>
 
-            <div className="space-y-5 p-5">
+            <div className="space-y-4 p-4">
               <Field label="Teks soal">
                 <Textarea {...track} data-field="stem" value={draft.stem} onChange={(e) => set({ stem: e.target.value })} className="min-h-28" />
               </Field>
@@ -432,8 +432,8 @@ export function QuestionEditor({
                 <Field label="Gambar (opsional)" className="min-w-0 flex-1">
                   <Input value={draft.imageUrl ?? ""} placeholder="Unggah, atau tempel alamat gambar" onChange={(e) => set({ imageUrl: e.target.value || null })} />
                 </Field>
-                <label className={`${buttonClass("outline")} !h-10 cursor-pointer focus-within:ring-2 focus-within:ring-maroon-600/40 ${uploading ? "pointer-events-none opacity-50" : ""}`}>
-                  <Upload aria-hidden className="size-4" /> {uploading ? "Mengunggah…" : "Unggah"}
+                <label className={`${buttonClass("outline")} cursor-pointer focus-within:ring-2 focus-within:ring-maroon-600/40 ${uploading ? "pointer-events-none opacity-50" : ""}`}>
+                  <Upload aria-hidden className="size-3.5" /> {uploading ? "Mengunggah…" : "Unggah"}
                   <input
                     type="file"
                     aria-label="Unggah gambar soal"
@@ -448,11 +448,11 @@ export function QuestionEditor({
                   />
                 </label>
               </div>
-              <p className="!mt-1.5 text-xs text-muted">PNG, JPG, atau WebP, maksimal {MAX_IMAGE_MB} MB.</p>
+              <p className="!mt-1.5 text-[11.5px] text-muted">PNG, JPG, atau WebP, maksimal {MAX_IMAGE_MB} MB.</p>
 
               <fieldset>
-                <legend className="text-[13px] font-medium text-ink">Jawaban</legend>
-                <p className="mt-0.5 mb-2.5 text-xs text-muted">
+                <legend className="text-[12.5px] font-medium text-ink">Jawaban</legend>
+                <p className="mt-0.5 mb-2.5 text-[11.5px] text-muted">
                   {draft.category === "TKP" ? "Tiap opsi punya poin berbeda, 1 sampai 5. Poin yang sudah terpakai akan bertukar." : "Pilih satu opsi sebagai kunci jawaban."}
                 </p>
                 <ul className="space-y-2.5">
@@ -460,11 +460,11 @@ export function QuestionEditor({
                     const tkp = draft.category === "TKP";
                     const key = !tkp && o.score === 5;
                     return (
-                      <li key={o.key} className={`flex gap-3 rounded-2xl border p-2.5 ${key ? "border-emerald-400 bg-emerald-50/60" : "border-line"}`}>
+                      <li key={o.key} className={`flex gap-3 rounded-xl border p-2.5 ${key ? "border-emerald-400 bg-emerald-50/60" : "border-line"}`}>
                         {tkp ? (
-                          <span className="mt-1.5 w-5 shrink-0 text-center text-sm font-semibold text-slate-600">{o.key}</span>
+                          <span className="mt-1.5 w-5 shrink-0 text-center text-[12.5px] font-semibold text-slate-600">{o.key}</span>
                         ) : (
-                          <label className="flex h-9 shrink-0 cursor-pointer items-center gap-2 text-sm font-semibold text-slate-600">
+                          <label className="flex h-9 shrink-0 cursor-pointer items-center gap-2 text-[12.5px] font-semibold text-slate-600">
                             <input
                               type="radio"
                               name="kunci"
@@ -485,7 +485,7 @@ export function QuestionEditor({
                             placeholder={`Teks opsi ${o.key} (boleh kosong jika pakai gambar)`}
                             value={o.text}
                             onChange={(e) => setOption(i, { text: e.target.value })}
-                            className="!min-h-9 !py-1.5"
+                            className="!min-h-8 !py-1.5"
                           />
                           <div className="flex items-center gap-2">
                             <Input
@@ -493,7 +493,7 @@ export function QuestionEditor({
                               placeholder={`URL gambar opsi ${o.key} (opsional, mis. /images/soal/...)`}
                               value={o.imageUrl ?? ""}
                               onChange={(e) => setOption(i, { imageUrl: e.target.value.trim() || null })}
-                              className="!h-8 text-[12px]"
+                              className="!h-8 text-[11.5px]"
                             />
                             {o.imageUrl && (
                               <button
@@ -513,7 +513,7 @@ export function QuestionEditor({
                               placeholder="Alasan poin ini"
                               value={o.rationale ?? ""}
                               onChange={(e) => setOption(i, { rationale: e.target.value })}
-                              className="!min-h-9 !py-1.5 text-[13px]"
+                              className="!min-h-8 !py-1.5 text-[12.5px]"
                             />
                           )}
                         </div>
@@ -542,7 +542,7 @@ export function QuestionEditor({
                 <Textarea {...track} data-field="explanation" value={draft.explanation} onChange={(e) => set({ explanation: e.target.value })} className="min-h-28" />
               </Field>
               <Field label="Trik cepat (opsional)">
-                <Textarea {...track} rows={1} value={draft.quickTip ?? ""} onChange={(e) => set({ quickTip: e.target.value || null })} className="!min-h-9 !py-1.5" />
+                <Textarea {...track} rows={1} value={draft.quickTip ?? ""} onChange={(e) => set({ quickTip: e.target.value || null })} className="!min-h-8 !py-1.5" />
               </Field>
               <Field label="Referensi (opsional)" hint="Misalnya UU No. 20 Tahun 2023 Pasal 24">
                 <Input value={draft.reference ?? ""} onChange={(e) => set({ reference: e.target.value || null })} />
@@ -551,18 +551,18 @@ export function QuestionEditor({
           </Panel>
         </div>
 
-        <div className="min-w-0 space-y-4 sm:space-y-5 xl:sticky xl:top-[140px] xl:max-h-[calc(100dvh-156px)] xl:overflow-y-auto">
+        <div className="min-w-0 space-y-4 sm:space-y-4 xl:sticky xl:top-[118px] xl:max-h-[calc(100dvh-134px)] xl:overflow-y-auto">
           {showIssues && (
-            <Panel className="px-5 py-4">
+            <Panel className="px-4 py-3">
               {issues.length === 0 ? (
-                <p className="flex items-center gap-2 text-[13px] font-medium text-emerald-700">
+                <p className="flex items-center gap-2 text-[12.5px] font-medium text-emerald-700">
                   <CheckCircle2 aria-hidden className="size-4 text-emerald-600" /> Isian lengkap, soal siap tayang.
                 </p>
               ) : (
                 <ul className="space-y-2">
                   {issues.map((i) => (
                     <li key={i.message}>
-                      <button type="button" onClick={() => focusField(i.field)} className="flex items-start gap-2 text-left text-[13px] text-slate-900 hover:underline">
+                      <button type="button" onClick={() => focusField(i.field)} className="flex items-start gap-2 text-left text-[12.5px] text-slate-900 hover:underline">
                         {i.level === "error" ? (
                           <CircleAlert aria-label="Wajib diperbaiki" className="mt-0.5 size-4 shrink-0 text-maroon-600" />
                         ) : (
@@ -577,10 +577,10 @@ export function QuestionEditor({
             </Panel>
           )}
           <Panel>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.05] px-5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.05] px-4 py-2.5">
               <div>
-                <h2 className="text-[14px] font-semibold text-slate-900">Pratinjau Layar CAT</h2>
-                <p className="text-[11.5px] text-slate-500">
+                <h2 className="text-[13px] font-semibold text-slate-900">Pratinjau Layar CAT</h2>
+                <p className="text-[11px] text-slate-500">
                   {draft.category} · {draft.subTopic}
                 </p>
               </div>
@@ -594,7 +594,7 @@ export function QuestionEditor({
                 ]}
               />
             </div>
-            <div className="p-5">
+            <div className="p-4">
               <QuestionPreview q={draft} answers={view === "pembahasan"} />
             </div>
           </Panel>

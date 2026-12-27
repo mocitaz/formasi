@@ -1,10 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Briefcase, Building2, FileWarning, Users } from "lucide-react";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { num, relatif } from "@/lib/format";
-import { PageHeader, StatCards, StatusText, TabLabel } from "./page";
+import { PageHeader, StatusText, TabLabel } from "./page";
 import { Button, callApi, Empty, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
 import { ListLoading } from "./Loading";
 
@@ -114,25 +113,18 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
   const missing = data.instansiList.length - data.summary.edaranMatchedCount;
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
-      <PageHeader title="Radar formasi" desc={`${checked ? `Terakhir disinkronkan ${relatif(checked)}` : "Belum pernah berhasil sinkron"}${stale && checked ? ", sudah lebih dari sehari" : ""}`}>
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <PageHeader title="Radar formasi" desc={`${num(data.summary.totalKuota)} kuota di ${num(data.summary.totalInstansi)} instansi. ${checked ? `Terakhir disinkronkan ${relatif(checked)}` : "Belum pernah berhasil sinkron"}${stale && checked ? ", sudah lebih dari sehari" : ""}`}>
         <Button disabled={revalidating} onClick={() => void revalidate()}>{revalidating ? "Menyegarkan…" : "Segarkan halaman publik"}</Button>
         <Button variant="primary" disabled={syncing} onClick={() => void runNow()}>{syncing ? "Menyinkronkan…" : "Jalankan sinkron"}</Button>
       </PageHeader>
 
       {failing > 0 && (
-        <p role="alert" className="rounded-xl bg-amber-50 px-4 py-3 text-[13px] text-amber-950 [overflow-wrap:anywhere]">Sinkron gagal {num(failing)} kali berturut-turut.{data.sync?.lastError && ` Pesan terakhir: ${data.sync.lastError}`}</p>
+        <p role="alert" className="rounded-lg bg-amber-50 px-3.5 py-2.5 text-[12.5px] text-amber-950 [overflow-wrap:anywhere]">Sinkron gagal {num(failing)} kali berturut-turut.{data.sync?.lastError && ` Pesan terakhir: ${data.sync.lastError}`}</p>
       )}
 
-      <StatCards items={[
-        { label: "Kuota", value: num(data.summary.totalKuota), note: `dari ${num(data.summary.totalFormasi)} formasi`, icon: Users, tone: "blue" },
-        { label: "Instansi", value: num(data.summary.totalInstansi), note: `${num(data.summary.totalLokasi)} lokasi`, icon: Building2, tone: "violet" },
-        { label: "Jabatan", value: num(data.summary.totalJabatan), note: `${num(data.summary.totalProdi)} jurusan`, icon: Briefcase, tone: "green" },
-        { label: "Tanpa edaran", value: num(missing), note: missing ? "instansi" : "semua sudah ada", icon: FileWarning, tone: "red", active: edaranFilter === "MISSING", onClick: () => { setEdaranFilter(edaranFilter === "MISSING" ? "ALL" : "MISSING"); setTab("instansi"); } },
-      ]} />
-
       <Panel>
-        <div className="flex flex-wrap items-center gap-2 p-4 pb-3 sm:p-5 sm:pb-3">
+        <div className="flex flex-wrap items-center gap-2 p-3.5 pb-3 sm:p-4 sm:pb-3">
           <Segmented label="Data formasi" value={tab} onChange={setTab} options={[
             { value: "instansi", label: <TabLabel n={num(data.instansiList.length)}>Instansi</TabLabel> },
             { value: "changes", label: <TabLabel n={num(data.recentChanges.length)}>Baru berubah</TabLabel> },
@@ -149,15 +141,15 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
           )}
         </div>
 
-        <div className="px-4 pb-4 sm:px-5">
+        <div className="px-3.5 pb-4 sm:px-4">
           {tab === "instansi" ? (filteredInstansi.length === 0 ? <Empty title="Instansi tidak ditemukan" /> : (
             <ul className="max-h-[640px] divide-y divide-slate-100 overflow-y-auto">
               {filteredInstansi.map((inst) => (
-                <li key={inst.slug} className="flex items-center gap-3 px-3 py-3 text-[12.5px]">
+                <li key={inst.slug} className="flex items-center gap-3 px-3 py-2.5 text-[12px]">
                   <InstansiLogo logo={inst.logo} singkatan={inst.singkatan || inst.nama.slice(0, 3).toUpperCase()} nama={inst.nama} size={32} />
                   <div className="min-w-0 flex-1">
-                    <a href={`/instansi/${inst.slug}`} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] text-slate-900 hover:text-maroon-700">{inst.nama}</a>
-                    <p className="text-[12px] text-slate-400 tabular-nums">{num(inst.formasiCount)} formasi · {num(inst.kuotaTotal)} kuota</p>
+                    <a href={`/instansi/${inst.slug}`} target="_blank" rel="noopener noreferrer" className="block truncate text-[12.5px] text-slate-900 hover:text-maroon-700">{inst.nama}</a>
+                    <p className="text-[11.5px] text-slate-500 tabular-nums">{num(inst.formasiCount)} formasi · {num(inst.kuotaTotal)} kuota</p>
                   </div>
                   <StatusText tone={inst.hasEdaran ? "green" : "slate"}>{inst.hasEdaran ? "Ada edaran" : "Belum ada"}</StatusText>
                 </li>
@@ -166,14 +158,14 @@ export function FormasiRadar({ notify }: { notify: Notify }) {
           )) : data.recentChanges.length === 0 ? <Empty title="Belum ada catatan perubahan" /> : (
             <ul className="divide-y divide-slate-100">
               {data.recentChanges.map((f) => (
-                <li key={f.id} className="flex items-center gap-4 px-3 py-3 text-[12.5px]">
+                <li key={f.id} className="flex items-center gap-4 px-3 py-2.5 text-[12px]">
                   <div className="min-w-0 flex-1">
-                    <a href={`/formasi/${f.id}`} target="_blank" rel="noopener noreferrer" className="block truncate text-[13px] text-slate-900 hover:text-maroon-700">{f.jabatan}</a>
-                    <p className="truncate text-[12px] text-slate-400">{f.instansiNama}</p>
+                    <a href={`/formasi/${f.id}`} target="_blank" rel="noopener noreferrer" className="block truncate text-[12.5px] text-slate-900 hover:text-maroon-700">{f.jabatan}</a>
+                    <p className="truncate text-[11.5px] text-slate-500">{f.instansiNama}</p>
                   </div>
                   <div className="shrink-0 text-right">
                     <p className="text-slate-700 tabular-nums">{num(f.kuota)} kuota</p>
-                    <time className="text-[12px] text-slate-400" suppressHydrationWarning>{relatif(f.lastChanged)}</time>
+                    <time className="text-[11.5px] text-slate-500" suppressHydrationWarning>{relatif(f.lastChanged)}</time>
                   </div>
                 </li>
               ))}

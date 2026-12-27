@@ -60,7 +60,7 @@ export function Overview({ isAdmin, summary, go, showQuestions, onImport, onNewQ
       ];
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
+    <div className="mx-auto max-w-[1080px] space-y-6">
       <PageHeader title="Ringkasan" desc={<>
         {tanggal(new Date(now).toISOString())}
         {milestone && ` · ${milestone.label} ${milestone.days ? `${num(milestone.days)} hari lagi` : "hari ini"}`}
@@ -70,14 +70,14 @@ export function Overview({ isAdmin, summary, go, showQuestions, onImport, onNewQ
       </PageHeader>
       <StatCards items={stats} />
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
         {business ? <Trend business={business} go={go} /> : (
-          <section className={`${card} p-5`}>
+          <section className={`${card} p-4`}>
             <Head title="Bank soal" action="Kelola" onAction={() => go("questions")} />
             <ul className="mt-2 divide-y divide-slate-100">
               {categoryStats.map((c) => (
                 <li key={c.category}>
-                  <button type="button" onClick={() => showQuestions({ category: c.category })} className="flex w-full justify-between gap-4 py-3 text-left text-[13px] text-slate-700 hover:text-maroon-700">
+                  <button type="button" onClick={() => showQuestions({ category: c.category })} className="flex w-full justify-between gap-4 py-2.5 text-left text-[12.5px] text-slate-700 hover:text-maroon-700">
                     {c.category} <span className="text-slate-400 tabular-nums">{num(c.pub)} tayang dari {num(c.total)}</span>
                   </button>
                 </li>
@@ -86,13 +86,13 @@ export function Overview({ isAdmin, summary, go, showQuestions, onImport, onNewQ
           </section>
         )}
 
-        <section className={`${card} p-5`}>
+        <section className={`${card} p-4`}>
           <h2 className={`${heading} leading-8`}>Perlu ditangani</h2>
-          {todo.length + alerts.length === 0 ? <p className="mt-2 text-[13px] text-slate-500">Tidak ada antrean.</p> : (
+          {todo.length + alerts.length === 0 ? <p className="mt-2 text-[12.5px] text-slate-500">Tidak ada antrean.</p> : (
             <ul className="mt-1 divide-y divide-slate-100">
               {todo.map((t) => (
                 <li key={t.label}>
-                  <button type="button" onClick={t.act} className="flex w-full items-center gap-3 py-3 text-left text-[13px] text-slate-700 hover:text-slate-950">
+                  <button type="button" onClick={t.act} className="flex w-full items-center gap-3 py-2.5 text-left text-[12.5px] text-slate-700 hover:text-slate-950">
                     <Dot icon={t.icon} tone={t.tone} />
                     <span className="min-w-0 flex-1">{t.label}</span>
                     <span className="shrink-0 font-semibold text-slate-900 tabular-nums">{num(t.n)}</span>
@@ -101,9 +101,9 @@ export function Overview({ isAdmin, summary, go, showQuestions, onImport, onNewQ
               ))}
               {alerts.map((p) => (
                 <li key={p.label}>
-                  <button type="button" onClick={() => go("health")} className="flex w-full items-center gap-3 py-3 text-left text-[13px] text-slate-700 hover:text-slate-950">
+                  <button type="button" onClick={() => go("health")} className="flex w-full items-center gap-3 py-2.5 text-left text-[12.5px] text-slate-700 hover:text-slate-950">
                     <Dot icon={HeartPulse} tone="amber" />
-                    <span className="min-w-0">{p.label}<span className="block text-[12px] text-slate-400">{p.value}</span></span>
+                    <span className="min-w-0">{p.label}<span className="block text-[11.5px] text-slate-500">{p.value}</span></span>
                   </button>
                 </li>
               ))}
@@ -117,8 +117,8 @@ export function Overview({ isAdmin, summary, go, showQuestions, onImport, onNewQ
   );
 }
 
-const heading = "text-[15px] font-semibold tracking-[-0.01em] text-slate-900";
-const link = "inline-flex h-8 shrink-0 items-center rounded-full border border-slate-200 px-3.5 text-[12px] text-slate-500 hover:border-slate-300 hover:text-slate-900";
+const heading = "text-[13px] font-semibold tracking-[-0.01em] text-slate-900";
+const link = "inline-flex h-8 shrink-0 items-center rounded-full border border-slate-200 px-3.5 text-[11.5px] text-slate-500 hover:border-slate-300 hover:text-slate-900";
 
 function Head({ title, action, onAction }: { title: string; action: string; onAction: () => void }) {
   return (
@@ -141,12 +141,12 @@ function Trend({ business, go }: { business: Business; go: (t: TabId) => void })
   const active = points[picked ?? points.length - 1];
 
   return (
-    <section className={`${card} p-5`}>
+    <section className={`${card} p-4`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Segmented label="Ukuran grafik" value={metric} onChange={(v) => { setMetric(v); setPicked(null); }} options={[{ value: "visitors", label: "Pengunjung" }, { value: "revenue", label: "Pendapatan" }]} />
         <button type="button" onClick={() => go(metric === "revenue" ? "orders" : "analytics")} className={link}>Rincian</button>
       </div>
-      <p className="mt-3 text-[12.5px] text-slate-500">{active ? `${shortDay(active.date)} · ${active.text}` : "Belum ada data."}</p>
+      <p className="mt-3 text-[12px] text-slate-500">{active ? `${shortDay(active.date)} · ${active.text}` : "Belum ada data."}</p>
       <div className="mt-4 flex h-36 items-end gap-2 border-b border-slate-100 sm:gap-3">
         {points.map((p, i) => (
           <button key={p.date} type="button" aria-label={`${shortDay(p.date)}: ${p.text}`} onClick={() => setPicked(i)} onMouseEnter={() => setPicked(i)} className="flex h-full min-w-0 flex-1 items-end justify-center">
@@ -154,7 +154,7 @@ function Trend({ business, go }: { business: Business; go: (t: TabId) => void })
           </button>
         ))}
       </div>
-      <div className="mt-2 flex justify-between text-[11.5px] text-slate-400">
+      <div className="mt-2 flex justify-between text-[11px] text-slate-500">
         <span>{points[0] && shortDay(points[0].date)}</span>
         <span>{points.at(-1) && shortDay(points.at(-1)!.date)}</span>
       </div>
@@ -193,36 +193,36 @@ function Latest({ business, go }: { business: Business; go: (t: TabId) => void }
   })[view]();
 
   return (
-    <section className={`${card} p-5`}>
+    <section className={`${card} p-4`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Segmented label="Daftar terbaru" value={view} onChange={setView} options={[{ value: "activity", label: "Aktivitas" }, { value: "attempts", label: "Hasil tryout" }, { value: "orders", label: "Pesanan" }]} />
         <button type="button" onClick={() => go(to)} className={link}>Lihat semua</button>
       </div>
-      {rows.length === 0 ? <p className="py-6 text-[13px] text-slate-500">Belum ada data.</p> : (
-        <table className="mt-4 w-full table-fixed text-left text-[13px]">
-          <thead className="bg-surface text-[12px] text-slate-500">
+      {rows.length === 0 ? <p className="py-6 text-[12.5px] text-slate-500">Belum ada data.</p> : (
+        <table className="mt-4 w-full table-fixed text-left text-[12.5px]">
+          <thead className="bg-surface text-[11.5px] text-slate-500">
             <tr>
               {columns.map((c, i) => (
-                <th key={c} scope="col" className={`px-3 py-2.5 font-normal first:rounded-l-lg last:rounded-r-lg ${i === 1 ? "hidden sm:table-cell sm:w-[42%]" : i === 2 && columns.length > 3 ? "hidden sm:table-cell sm:w-[15%]" : i ? "w-[38%] sm:w-[16%]" : ""}`}>{c}</th>
+                <th key={c} scope="col" className={`px-3 py-2 font-normal first:rounded-l-lg last:rounded-r-lg ${i === 1 ? "hidden sm:table-cell sm:w-[42%]" : i === 2 && columns.length > 3 ? "hidden sm:table-cell sm:w-[15%]" : i ? "w-[38%] sm:w-[16%]" : ""}`}>{c}</th>
               ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {rows.slice(0, 5).map((r) => (
               <tr key={r.id}>
-                <td className="px-3 py-2.5">
+                <td className="px-3 py-2">
                   <span className="flex items-center gap-2.5">
-                    {r.member ? <UserAvatar name={r.name} avatarUrl={r.photo} className="size-8!" />
+                    {r.member ? <UserAvatar name={r.name} avatarUrl={r.photo} className="size-7!" />
                       : <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-400"><UserRound size={15} /></span>}
                     <span className="min-w-0">
                       <span className="block truncate text-slate-900">{r.name}</span>
-                      <span className="block truncate text-[12px] text-slate-400 sm:hidden">{r.what}</span>
+                      <span className="block truncate text-[11.5px] text-slate-500 sm:hidden">{r.what}</span>
                     </span>
                   </span>
                 </td>
-                <td className="hidden truncate px-3 py-2.5 text-slate-600 sm:table-cell">{r.what}</td>
-                <td className={`px-3 py-2.5 text-[12.5px] text-slate-600 tabular-nums ${r.status ? "hidden sm:table-cell" : ""}`} suppressHydrationWarning>{r.value}</td>
-                {r.status && <td className={`px-3 py-2.5 text-[12.5px] whitespace-nowrap ${STATUS[r.status[1]]}`}><span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-current align-middle" />{r.status[0]}<span className="block text-[12px] text-slate-400 tabular-nums sm:hidden">{r.value}</span></td>}
+                <td className="hidden truncate px-3 py-2 text-slate-600 sm:table-cell">{r.what}</td>
+                <td className={`px-3 py-2 text-[12px] text-slate-600 tabular-nums ${r.status ? "hidden sm:table-cell" : ""}`} suppressHydrationWarning>{r.value}</td>
+                {r.status && <td className={`px-3 py-2 text-[12px] whitespace-nowrap ${STATUS[r.status[1]]}`}><span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-current align-middle" />{r.status[0]}<span className="block text-[11.5px] text-slate-500 tabular-nums sm:hidden">{r.value}</span></td>}
               </tr>
             ))}
           </tbody>

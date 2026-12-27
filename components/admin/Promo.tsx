@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Megaphone, ReceiptText, Ticket, Trash2, Wallet } from "lucide-react";
+import { Copy, Trash2 } from "lucide-react";
 import { num, rupiahRingkas, tanggalJam } from "@/lib/format";
 import type { VoucherUsage } from "@/lib/tryout/growth";
 import type { DashboardAnnouncement, VoucherRecord } from "@/lib/tryout/runtime";
 import { pickAnnouncement } from "@/lib/tryout/announcements";
-import { PageHeader, StatCards, StatusText, TabLabel, type StatusTone } from "./page";
+import { PageHeader, StatusText, TabLabel, type StatusTone } from "./page";
 import { Button, callApi, ConfirmDialog, Dialog, Empty, Field, IconButton, Input, Panel, Segmented, Select, Switch, Textarea, type Notify } from "./ui";
 
 export function Promo({
@@ -58,38 +58,31 @@ export function Promo({
   ];
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
-      <PageHeader title="Promo" desc="Kode potongan di checkout dan pengumuman untuk peserta.">
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <PageHeader title="Promo" desc={`${num(usable)} voucher bisa dipakai, ${num(sold.orders)} pesanan lunas senilai ${rupiahRingkas(sold.revenueIdr)}`}>
         <Button onClick={() => setEditing("new")}>Buat pengumuman</Button>
         <Button variant="primary" onClick={() => setCreating(true)}>Buat voucher</Button>
       </PageHeader>
 
-      <StatCards items={[
-        { label: "Voucher aktif", value: num(usable), note: `dari ${num(vouchers.length)} kode`, icon: Ticket, tone: "red" },
-        { label: "Pesanan bervoucher", value: num(sold.orders), note: "sudah lunas", icon: ReceiptText, tone: "blue" },
-        { label: "Pendapatan voucher", value: rupiahRingkas(sold.revenueIdr), note: "setelah potongan", icon: Wallet, tone: "green" },
-        { label: "Pengumuman aktif", value: num(announcements.filter((x) => x.isActive).length), note: `dari ${num(announcements.length)} dibuat`, icon: Megaphone, tone: "amber" },
-      ]} />
-
       <Panel>
-        <div className="p-4 pb-2 sm:p-5 sm:pb-2">
+        <div className="p-3.5 pb-2 sm:p-4 sm:pb-2">
           <Segmented label="Daftar promo" value={tab} onChange={setTab} options={[
             { value: "vouchers", label: <TabLabel n={num(vouchers.length)}>Voucher</TabLabel> },
             { value: "news", label: <TabLabel n={num(announcements.length)}>Pengumuman</TabLabel> },
           ]} />
         </div>
-        <div className="px-4 pb-3 sm:px-5">
+        <div className="px-3.5 pb-3 sm:px-4">
           {tab === "news" ? <Announcements items={announcements} seen={seen} onEdit={setEditing} />
             : vouchers.length === 0 ? <Empty title="Belum ada voucher">Buat kode pertama untuk promo.</Empty> : (
             <ul className="divide-y divide-slate-100">
               {vouchers.map((v) => {
                 const state = voucherState(v);
                 return (
-                  <li key={v.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 px-3 py-4 text-[12.5px] text-slate-500 tabular-nums">
+                  <li key={v.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 px-3 py-3 text-[12px] text-slate-500 tabular-nums">
                     <div className="min-w-0 flex-1 basis-64">
                       <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <button type="button" title="Salin kode" onClick={() => void navigator.clipboard?.writeText(v.code).then(() => notify(`Kode ${v.code} disalin.`))}
-                          className="inline-flex min-w-0 items-center gap-1.5 text-[13.5px] font-semibold text-slate-900 hover:text-maroon-700">
+                          className="inline-flex min-w-0 items-center gap-1.5 text-[12.5px] font-semibold text-slate-900 hover:text-maroon-700">
                           <span className="truncate">{v.code}</span> <Copy aria-hidden size={13} className="shrink-0 text-slate-400" />
                         </button>
                         <StatusText tone={state.tone}>{state.label}</StatusText>
@@ -100,7 +93,7 @@ export function Promo({
                     </div>
                     <p className="w-44">
                       <span className="block text-slate-700">{num(v.usedCount)} dari {v.maxUses > 0 ? num(v.maxUses) : "tak terbatas"} dipakai</span>
-                      <span className="text-[12px] text-slate-400">Rp{num(usage[v.id]?.revenueIdr ?? 0)} pendapatan</span>
+                      <span className="text-[11.5px] text-slate-500">Rp{num(usage[v.id]?.revenueIdr ?? 0)} pendapatan</span>
                     </p>
                     <span className="ml-auto flex items-center gap-1.5">
                       <Switch label={`Aktifkan voucher ${v.code}`} checked={v.isActive} disabled={busy}
@@ -226,11 +219,11 @@ function Announcements({ items, seen, onEdit }: { items: DashboardAnnouncement[]
       {[...items].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).map((a) => {
         const [label, tone] = state(a);
         return (
-          <li key={a.id} className="flex items-center gap-6 px-3 py-4">
-            <div className="min-w-0 flex-1 text-[12.5px] text-slate-500">
-              <p className="truncate text-[13.5px] text-slate-900">{a.title}</p>
+          <li key={a.id} className="flex items-center gap-6 px-3 py-3">
+            <div className="min-w-0 flex-1 text-[12px] text-slate-500">
+              <p className="truncate text-[12.5px] text-slate-900">{a.title}</p>
               <p className="mt-0.5 line-clamp-1">{a.message}</p>
-              <p className="mt-1.5 text-[12px] text-slate-400">
+              <p className="mt-1.5 text-[11.5px] text-slate-500">
                 <StatusText tone={tone}>{label}</StatusText> · untuk {AUDIENCE[a.audience ?? "ALL"].toLowerCase()}{a.endsAt && ` · sampai ${tanggalJam(a.endsAt)}`}
               </p>
             </div>
@@ -314,7 +307,7 @@ function AnnouncementForm({ announcement, onClose, onSaved, notify }: {
             {Object.entries(AUDIENCE).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </Select>
         </Field>
-        <label className="flex items-center gap-2.5 self-end pb-2 text-[13px] text-slate-600">
+        <label className="flex items-center gap-2.5 self-end pb-2 text-[12.5px] text-slate-600">
           <Switch label="Tampilkan pengumuman" checked={form.isActive} onChange={(isActive) => set({ isActive })} />
           {form.isActive ? "Ditampilkan" : "Disembunyikan"}
         </label>

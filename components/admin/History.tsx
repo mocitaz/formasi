@@ -43,11 +43,11 @@ export function QuestionHistory({ id, onUse, onClose }: { id: string; onUse: (q:
       ) : (
         <ul className="divide-y divide-line">
           {rows.map((r) => (
-            <li key={r.id} className="py-3.5 first:pt-0">
+            <li key={r.id} className="py-2.5 first:pt-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-[13px] font-semibold text-ink">Berlaku sampai {tanggalJam(r.createdAt)}</p>
-                  <p className="text-[12px] text-muted">
+                  <p className="text-[12.5px] font-semibold text-ink">Berlaku sampai {tanggalJam(r.createdAt)}</p>
+                  <p className="text-[11.5px] text-muted">
                     Diganti oleh {r.actor}. Status {STATUS_LABEL[r.snapshot.status].toLowerCase()}.
                   </p>
                 </div>
@@ -61,7 +61,7 @@ export function QuestionHistory({ id, onUse, onClose }: { id: string; onUse: (q:
                 </div>
               </div>
               {open === r.id && (
-                <div className="mt-3 rounded-2xl bg-slate-50 p-4">
+                <div className="mt-3 rounded-xl bg-slate-50 p-3.5">
                   <QuestionPreview q={r.snapshot} answers />
                 </div>
               )}
@@ -84,12 +84,12 @@ export function ProductHistory({ product, onUse, onClose }: { product: AdminProd
       ) : (
         <ul className="divide-y divide-line">
           {rows.map((r) => (
-            <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0">
+            <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 first:pt-0">
               <div>
-                <p className="text-[13.5px] font-semibold text-ink tabular-nums">
+                <p className="text-[12.5px] font-semibold text-ink tabular-nums">
                   Rp{num(r.snapshot.priceIdr)} · {num(r.snapshot.durationDays)} hari{r.snapshot.isActive ? "" : " · tidak dijual"}
                 </p>
-                <p className="text-[12px] text-muted">
+                <p className="text-[11.5px] text-muted">
                   Berlaku sampai {tanggalJam(r.createdAt)}, diganti {r.actor}
                 </p>
               </div>
@@ -127,10 +127,10 @@ export function Trash({ kind, onClose, onRestored, notify }: { kind: "QUESTION" 
       ) : (
         <ul className="divide-y divide-line">
           {rows.map((r) => (
-            <li key={r.id} className="flex items-center justify-between gap-4 py-3 first:pt-0">
+            <li key={r.id} className="flex items-center justify-between gap-4 py-2.5 first:pt-0">
               <div className="min-w-0">
-                <p className="line-clamp-2 text-[13.5px] text-ink">{"title" in r.snapshot ? r.snapshot.title : withoutTables(r.snapshot.stem)}</p>
-                <p className="mt-0.5 text-[12px] text-muted">
+                <p className="line-clamp-2 text-[12.5px] text-ink">{"title" in r.snapshot ? r.snapshot.title : withoutTables(r.snapshot.stem)}</p>
+                <p className="mt-0.5 text-[11.5px] text-muted">
                   Dihapus {r.actor}, {tanggalJam(r.createdAt)}
                   {r.packageIds.length > 0 && `. Kembali ke ${r.packageIds.length} paket asalnya`}
                 </p>

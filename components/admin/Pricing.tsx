@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { CreditCard, Package, PlugZap, Tag } from "lucide-react";
 import { PaymentBrandLogo } from "@/components/PaymentLogos";
 import { num, tanggalJam } from "@/lib/format";
 import type { PaymentProviderName } from "@/lib/payment/adapter";
 import type { AdminProduct } from "@/lib/tryout/bank";
 import { effectiveProduct, promoActive } from "@/lib/tryout/promo";
-import { card, PageHeader, StatCards, StatusText } from "./page";
+import { card, PageHeader, StatusText } from "./page";
 import { ProductHistory } from "./History";
 import { Button, buttonClass, callApi, Dialog, Empty, Field, Input, Panel, Segmented, Switch, type Notify, ConfirmDialog, EMPTY_PROOF, ProofFields, proofReady } from "./ui";
 
@@ -54,22 +53,14 @@ export function Pricing({
   const [editing, setEditing] = useState<AdminProduct | null>(null);
   const [group, setGroup] = useState<GatewayMethod["group"]>("va");
   const shownMethods = methods.filter((m) => m.group === group);
-  const running = products.filter((p) => promoActive(p, now)).length;
   const gateway = provider === "borderpay" ? (live ? "Live" : "Uji coba") : provider === "sandbox" ? "Simulasi" : provider;
   const cheapest = products.filter((p) => p.isActive).map((p) => effectiveProduct(p, now).priceIdr).sort((x, y) => x - y)[0];
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
-      <PageHeader title="Harga dan pembayaran" desc={cheapest === undefined ? "Belum ada paket yang dijual." : `${num(activeProducts)} paket dijual, mulai Rp${num(cheapest)}`}>
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <PageHeader title="Harga dan pembayaran" desc={<>{cheapest === undefined ? "Belum ada paket yang dijual" : `${num(activeProducts)} paket dijual, mulai Rp${num(cheapest)}`} · {num(enabledMethods)} metode bayar · <StatusText tone={isLive ? "green" : "amber"}>Gateway {gateway}</StatusText></>}>
         <a href="/paket" target="_blank" className={buttonClass("outline")}>Lihat halaman paket</a>
       </PageHeader>
-
-      <StatCards items={[
-        { label: "Paket dijual", value: num(activeProducts), note: `dari ${num(products.length)} paket`, icon: Package, tone: "blue" },
-        { label: "Promo berjalan", value: num(running), note: running ? "berakhir sendiri" : "tidak ada", icon: Tag, tone: "amber" },
-        { label: "Metode bayar", value: num(enabledMethods), note: `dari ${num(methods.length)} kanal`, icon: CreditCard, tone: "violet" },
-        { label: "Gateway", value: gateway, note: provider === "borderpay" ? "BorderPay" : "tanpa uang sungguhan", icon: PlugZap, tone: isLive ? "green" : "red" },
-      ]} />
 
       <ul className="grid items-stretch gap-3 sm:gap-4 lg:grid-cols-3">
         {products.map((p) => {
@@ -79,18 +70,18 @@ export function Pricing({
           const off = strike > shown.priceIdr ? Math.round((1 - shown.priceIdr / strike) * 100) : 0;
           const upcoming = !promo && p.promoPriceIdr && p.promoEndsAt && Date.parse(p.promoEndsAt) > now;
           return (
-            <li key={p.id} className={`${card} flex flex-col p-5`}>
-              <div className="flex items-center justify-between gap-3 text-[12.5px]">
-                <h2 className="truncate text-[14px] font-semibold text-slate-900">{p.name}</h2>
+            <li key={p.id} className={`${card} flex flex-col p-4`}>
+              <div className="flex items-center justify-between gap-3 text-[12px]">
+                <h2 className="truncate text-[13px] font-semibold text-slate-900">{p.name}</h2>
                 <StatusText tone={p.isActive ? "green" : "slate"}>{p.isActive ? "Dijual" : "Nonaktif"}</StatusText>
               </div>
               <p className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums">
-                <b className="text-[26px] leading-none font-semibold tracking-[-0.03em] text-slate-900">Rp{num(shown.priceIdr)}</b>
-                {off > 0 && <span className="text-[12.5px] text-slate-400"><del>Rp{num(strike)}</del> · hemat {off}%</span>}
+                <b className="text-[20px] leading-none font-semibold tracking-[-0.03em] text-slate-900">Rp{num(shown.priceIdr)}</b>
+                {off > 0 && <span className="text-[12px] text-slate-400"><del>Rp{num(strike)}</del> · hemat {off}%</span>}
               </p>
-              <p className="mt-2.5 text-[12.5px] text-slate-500 tabular-nums">{num(p.durationDays)} hari akses · Rp{num(Math.round(shown.priceIdr / Math.max(1, p.durationDays)))} per hari</p>
-              {(promo || upcoming) && <p className={`mt-1 text-[12.5px] ${promo ? "text-emerald-700" : "text-amber-700"}`}>{promo ? `Promo sampai ${tanggalJam(p.promoEndsAt)}` : `Promo Rp${num(p.promoPriceIdr!)} mulai ${tanggalJam(p.promoStartsAt)}`}</p>}
-              <p className="mt-3 mb-5 line-clamp-3 text-[12.5px] leading-5 text-slate-400">{p.description}</p>
+              <p className="mt-2.5 text-[12px] text-slate-500 tabular-nums">{num(p.durationDays)} hari akses · Rp{num(Math.round(shown.priceIdr / Math.max(1, p.durationDays)))} per hari</p>
+              {(promo || upcoming) && <p className={`mt-1 text-[12px] ${promo ? "text-emerald-700" : "text-amber-700"}`}>{promo ? `Promo sampai ${tanggalJam(p.promoEndsAt)}` : `Promo Rp${num(p.promoPriceIdr!)} mulai ${tanggalJam(p.promoStartsAt)}`}</p>}
+              <p className="mt-3 mb-5 line-clamp-3 text-[12px] leading-5 text-slate-400">{p.description}</p>
               <Button className="mt-auto w-full" onClick={() => setEditing(p)}>Ubah harga</Button>
             </li>
           );
@@ -98,18 +89,18 @@ export function Pricing({
       </ul>
 
       <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 pb-2 sm:p-5 sm:pb-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 pb-2 sm:p-4 sm:pb-2">
           <Segmented label="Metode bayar" value={group} onChange={setGroup} options={GROUPS.map((g) => ({ value: g.id, label: g.title }))} />
-          <span className="text-[12.5px] text-slate-400 tabular-nums">{num(shownMethods.filter((m) => m.gatewayEnabled && m.adminEnabled).length)} dari {num(shownMethods.length)} tampil di checkout</span>
+          <span className="text-[12px] text-slate-400 tabular-nums">{num(shownMethods.filter((m) => m.gatewayEnabled && m.adminEnabled).length)} dari {num(shownMethods.length)} tampil di checkout</span>
         </div>
         {shownMethods.length === 0 ? <Empty title="Tidak tersedia" /> : (
-          <ul className="grid gap-x-12 px-5 pb-4 sm:px-6 md:grid-cols-2">
+          <ul className="grid gap-x-12 px-4 pb-4 sm:px-5 md:grid-cols-2">
             {shownMethods.map((m) => (
-              <li key={m.code} className="flex items-center gap-3 border-b border-slate-100 py-3">
+              <li key={m.code} className="flex items-center gap-3 border-b border-slate-100 py-2.5">
                 <PaymentBrandLogo code={m.code} className="h-6 w-[52px] shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] text-slate-900" title={m.label}>{m.label}</p>
-                  {!m.gatewayEnabled && <p className="text-[12px] text-slate-400">Nonaktif di BorderPay</p>}
+                  <p className="truncate text-[12.5px] text-slate-900" title={m.label}>{m.label}</p>
+                  {!m.gatewayEnabled && <p className="text-[11.5px] text-slate-500">Nonaktif di BorderPay</p>}
                 </div>
                 <Switch label={`Tampilkan ${m.label} di checkout`} checked={m.gatewayEnabled && m.adminEnabled} disabled={!m.gatewayEnabled || busyCode === m.code} onChange={(v) => void toggle(m, v)} />
               </li>
@@ -191,7 +182,7 @@ function ProductForm({ product, onClose, onSaved, notify }: { product: AdminProd
       }
     >
     <form id="form-harga" onSubmit={submit}>
-      <div className="flex items-center justify-between gap-6 text-[13px]">
+      <div className="flex items-center justify-between gap-6 text-[12.5px]">
         <p className="text-slate-500">{product.description}</p>
         <span className="flex shrink-0 items-center gap-2.5 text-slate-600">
           {active ? "Dijual" : "Nonaktif"}
@@ -220,7 +211,7 @@ function ProductForm({ product, onClose, onSaved, notify }: { product: AdminProd
           <Input type="datetime-local" required={next.promoPriceIdr > 0} value={promoUntil} min={promoFrom} onChange={(e) => setPromoUntil(e.target.value)} />
         </Field>
       </div>
-      <p className="mt-5 rounded-xl bg-surface px-4 py-3 text-[13px] text-slate-600 tabular-nums">
+      <p className="mt-5 rounded-lg bg-surface px-3.5 py-2.5 text-[12.5px] text-slate-600 tabular-nums">
         Peserta melihat <b className="font-semibold text-slate-900">Rp{num(shown.priceIdr)}</b>
         {(shown.strikePriceIdr ?? 0) > shown.priceIdr && <> dari <del>Rp{num(shown.strikePriceIdr!)}</del>, hemat {Math.round((1 - shown.priceIdr / shown.strikePriceIdr!) * 100)}%</>}
         , akses {next.durationDays} hari.

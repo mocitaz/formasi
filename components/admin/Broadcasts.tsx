@@ -3,14 +3,10 @@
 import { useState } from "react";
 import { num, tanggalJam } from "@/lib/format";
 import { SEGMENTS, type Broadcast, type Segment } from "@/lib/tryout/broadcast-types";
-import { Bell, Crown, Gift, Hourglass, Users } from "lucide-react";
-import { Dot, PageHeader, StatCards, StatusText, TabLabel, type Stat } from "./page";
+import { Bell } from "lucide-react";
+import { Dot, PageHeader, StatusText, TabLabel } from "./page";
 import { useAdminPage } from "./useAdminPage";
 import { Button, callApi, ConfirmDialog, Dialog, Empty, Field, Input, Panel, Segmented, Select, Textarea, type Notify } from "./ui";
-
-const SEGMENT_LOOK: Record<Segment, Pick<Stat, "icon" | "tone">> = {
-  ALL: { icon: Users, tone: "blue" }, FREE: { icon: Gift, tone: "violet" }, PAID: { icon: Crown, tone: "green" }, NEVER: { icon: Hourglass, tone: "amber" },
-};
 
 const EMPTY = { title: "", detail: "", href: "/tryout", segment: "ALL" as Segment, days: "7" };
 
@@ -54,32 +50,28 @@ export function Broadcasts({ notify }: { notify: Notify }) {
   const rows = tab === "live" ? data.items.filter((b) => Date.parse(b.expiresAt) > now) : data.items;
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
+    <div className="mx-auto max-w-[1080px] space-y-6">
       <PageHeader title="Notifikasi" desc={`${live ? `${num(live)} pemberitahuan sedang tampil` : "Belum ada yang tampil"} di lonceng dashboard peserta`}>
         <Button variant="primary" onClick={() => setWriting(true)}>Tulis pemberitahuan</Button>
       </PageHeader>
 
-      <StatCards items={(Object.keys(SEGMENTS) as Segment[]).map((k) => ({
-        label: SEGMENTS[k], value: num(data.sizes[k]), note: "penerima", ...SEGMENT_LOOK[k],
-      }))} />
-
       <Panel>
-        <div className="p-4 pb-2 sm:p-5 sm:pb-2">
+        <div className="p-3.5 pb-2 sm:p-4 sm:pb-2">
           <Segmented label="Daftar pemberitahuan" value={tab} onChange={setTab} options={[
             { value: "all", label: <TabLabel n={num(data.items.length)}>Semua</TabLabel> },
             { value: "live", label: <TabLabel n={num(live)}>Sedang tampil</TabLabel> },
           ]} />
         </div>
         {rows.length === 0 ? <Empty title={tab === "live" ? "Tidak ada yang sedang tampil" : "Belum ada pemberitahuan"} /> : (
-          <ul className="divide-y divide-slate-100 px-5 pb-3 sm:px-6">
+          <ul className="divide-y divide-slate-100 px-4 pb-3 sm:px-5">
             {rows.map((b) => {
               const on = Date.parse(b.expiresAt) > now;
               return (
-                <li key={b.id} className="flex flex-wrap items-center gap-x-6 gap-y-2.5 py-4">
-                  <div className="min-w-0 flex-1 basis-60 text-[12.5px] text-slate-500">
-                    <p className="truncate text-[13.5px] text-slate-900">{b.title}</p>
+                <li key={b.id} className="flex flex-wrap items-center gap-x-6 gap-y-2.5 py-3">
+                  <div className="min-w-0 flex-1 basis-60 text-[12px] text-slate-500">
+                    <p className="truncate text-[12.5px] text-slate-900">{b.title}</p>
                     <p className="mt-0.5 truncate">{b.detail}</p>
-                    <p className="mt-1.5 text-[12px] text-slate-400">
+                    <p className="mt-1.5 text-[11.5px] text-slate-500">
                       <StatusText tone={on ? "green" : "slate"}>{on ? "Tampil" : "Berakhir"}</StatusText> · {SEGMENTS[b.segment]} · {on ? "sampai" : "sejak"} {tanggalJam(b.expiresAt)}
                     </p>
                   </div>
@@ -106,7 +98,7 @@ export function Broadcasts({ notify }: { notify: Notify }) {
             </>
           }
         >
-          <p className="text-[12.5px] text-slate-500">Mulai dari contoh, atau tulis sendiri.</p>
+          <p className="text-[12px] text-slate-500">Mulai dari contoh, atau tulis sendiri.</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {IDEAS.map(({ name, ...idea }) => <Button key={name} size="sm" onClick={() => set(idea)}>{name}</Button>)}
           </div>
@@ -129,11 +121,11 @@ export function Broadcasts({ notify }: { notify: Notify }) {
               <Input maxLength={120} value={form.href} onChange={(e) => set({ href: e.target.value })} placeholder="/tryout" />
             </Field>
           </form>
-          <p className="mt-6 text-[13px] font-medium text-ink">Yang dilihat peserta</p>
-          <div className="mt-1.5 flex gap-3 rounded-xl bg-surface p-4">
+          <p className="mt-6 text-[12.5px] font-medium text-ink">Yang dilihat peserta</p>
+          <div className="mt-1.5 flex gap-3 rounded-lg bg-surface p-3.5">
             <Dot icon={Bell} tone="red" />
-            <div className="min-w-0 text-[12.5px]">
-              <p className="text-[13px] font-medium text-slate-900 wrap-anywhere">{form.title || "Judul pemberitahuan"}</p>
+            <div className="min-w-0 text-[12px]">
+              <p className="text-[12.5px] font-medium text-slate-900 wrap-anywhere">{form.title || "Judul pemberitahuan"}</p>
               <p className="mt-0.5 leading-5 text-slate-500 wrap-anywhere">{form.detail || "Isi pesan tampil di sini."}</p>
               {form.href.trim() && <p className="mt-1.5 font-medium text-maroon-600">Buka</p>}
             </div>

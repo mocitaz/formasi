@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Check, ClipboardCheck, Copy, Hourglass, Trophy, Wallet } from "lucide-react";
+import { ArrowLeft, Check, Copy } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
 import { num, tanggal, tanggalJam } from "@/lib/format";
 import type { ParticipantDetail } from "@/lib/admin/participant";
@@ -9,7 +9,7 @@ import { JALUR_LABEL, ORDER_LABEL, ROLE_LABEL, TIER_LABEL } from "./labels";
 import { AttemptButtons, ParticipantConfirm, type ParticipantAction } from "./ParticipantActions";
 import { Button, callApi, Empty, Panel, Segmented, type Notify } from "./ui";
 import { ListLoading } from "./Loading";
-import { StatCards, StatusText, TabLabel } from "./page";
+import { StatusText, TabLabel } from "./page";
 import { CredentialDialog, LoginMethods, ManageUser, type Credential } from "./Users";
 
 type Tab = "activity" | "attempts" | "orders" | "progress";
@@ -39,7 +39,7 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
   );
   if (!data) {
     return (
-      <div className="mx-auto max-w-[1160px] space-y-3">
+      <div className="mx-auto max-w-[1080px] space-y-3">
         {back}
         {error ? <Panel><Empty title={error} /></Panel> : <ListLoading />}
       </div>
@@ -80,10 +80,10 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
   ];
   const list = (title: string, rows: [string, React.ReactNode][]) => (
     <section>
-      <h2 className="text-[13.5px] font-semibold text-slate-900">{title}</h2>
-      <dl className="mt-1.5 divide-y divide-slate-100 text-[12.5px]">
+      <h2 className="text-[12.5px] font-semibold text-slate-900">{title}</h2>
+      <dl className="mt-1.5 divide-y divide-slate-100 text-[12px]">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex items-start justify-between gap-4 py-2.5">
+          <div key={label} className="flex items-start justify-between gap-4 py-2">
             <dt className="shrink-0 text-slate-500">{label}</dt>
             <dd className="min-w-0 text-right text-slate-900 wrap-anywhere">{value}</dd>
           </div>
@@ -91,16 +91,16 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
       </dl>
     </section>
   );
-  const meta = "text-[12px] text-slate-400";
+  const meta = "text-[11.5px] text-slate-500";
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
+    <div className="mx-auto max-w-[1080px] space-y-6">
       {back}
 
       <header className="flex flex-wrap items-center gap-x-4 gap-y-4">
-        <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="lg" tone="soft" className="size-14!" />
-        <div className="min-w-0 flex-1 basis-60 text-[13px] text-slate-500">
-          <h1 title={user.name} className="line-clamp-2 text-[20px] leading-tight font-semibold tracking-[-0.02em] text-slate-900 [overflow-wrap:anywhere]">{user.name}</h1>
+        <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="lg" tone="soft" className="size-11!" />
+        <div className="min-w-0 flex-1 basis-60 text-[12.5px] text-slate-500">
+          <h1 title={user.name} className="line-clamp-2 text-[17px] leading-tight font-semibold tracking-[-0.02em] text-slate-900 [overflow-wrap:anywhere]">{user.name}</h1>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             <button type="button" aria-label="Salin email" className="inline-flex max-w-full items-center gap-1.5 hover:text-slate-900"
               onClick={() => void navigator.clipboard?.writeText(user.email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>
@@ -113,16 +113,23 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
         <Button onClick={() => setManage(true)}>Kelola akun</Button>
       </header>
 
-      <StatCards items={[
-        { label: "Tryout selesai", value: num(attempts.length), note: passed ? `${num(passed)} lolos PG` : "belum ada lolos PG", icon: ClipboardCheck, tone: "blue", active: tab === "attempts", onClick: () => setTab("attempts") },
-        { label: "Skor tertinggi", value: attempts.length ? num(best) : "–", note: attempts.length ? `rata-rata ${num(average)}` : "belum ada", icon: Trophy, tone: "amber", active: tab === "progress", onClick: () => setTab("progress") },
-        { label: "Total bayar", value: `Rp${num(paid)}`, note: `${num(orders.filter((o) => o.status === "PAID").length)} transaksi lunas`, icon: Wallet, tone: "green", active: tab === "orders", onClick: () => setTab("orders") },
-        { label: "Belum dikumpulkan", value: num(openSessions.length), note: openSessions.length ? "ada sesi terbuka" : "tidak ada", icon: Hourglass, tone: "red" },
-      ]} />
+      <dl className="flex flex-wrap gap-x-10 gap-y-3 text-[11.5px] text-slate-500 tabular-nums">
+        {[
+          ["Tryout selesai", num(attempts.length), passed ? `${num(passed)} lolos PG` : ""],
+          ["Skor tertinggi", attempts.length ? num(best) : "–", attempts.length ? `rata-rata ${num(average)}` : ""],
+          ["Total bayar", `Rp${num(paid)}`, ""],
+          ["Belum dikumpulkan", num(openSessions.length), ""],
+        ].map(([label, value, note]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd className="mt-0.5"><b className="text-[13px] font-semibold text-slate-900">{value}</b>{note && ` · ${note}`}</dd>
+          </div>
+        ))}
+      </dl>
 
-      <div className="grid items-start gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid items-start gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_290px]">
         <Panel>
-          <div className="overflow-x-auto p-4 pb-2 sm:p-5 sm:pb-2">
+          <div className="overflow-x-auto p-3.5 pb-2 sm:p-4 sm:pb-2">
             <Segmented label="Riwayat peserta" value={tab} onChange={setTab} options={[
               { value: "activity", label: "Aktivitas" },
               { value: "attempts", label: <TabLabel n={num(attempts.length)}>Tryout</TabLabel> },
@@ -132,11 +139,11 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
           </div>
 
           {tab === "activity" && (
-            <ol className="max-h-[560px] overflow-y-auto px-6 pt-3 pb-6 sm:px-7">
+            <ol className="max-h-[560px] overflow-y-auto px-5 pt-3 pb-6 sm:px-6">
               {activity.map((item, i) => (
                 <li key={`${item.at}-${i}`} className="relative border-l border-slate-200 pb-5 pl-5 last:pb-0">
                   <span aria-hidden className="absolute top-1.5 -left-[3.5px] size-1.5 rounded-full bg-maroon-600" />
-                  <p className="text-[13px] text-slate-900">{item.title}</p>
+                  <p className="text-[12.5px] text-slate-900">{item.title}</p>
                   <p className={`mt-0.5 ${meta}`}>{tanggalJam(item.at)}{item.note && ` · ${item.note}`}</p>
                 </li>
               ))}
@@ -144,21 +151,21 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
           )}
 
           {tab === "attempts" && (attempts.length + openSessions.length === 0 ? <Empty title="Belum ada tryout" /> : (
-            <ul className="divide-y divide-slate-100 px-5 pb-3 sm:px-6">
+            <ul className="divide-y divide-slate-100 px-4 pb-3 sm:px-5">
               {openSessions.map((s) => (
-                <li key={s.packageId} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5">
+                <li key={s.packageId} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
                   <div className="min-w-0 flex-1 basis-56">
-                    <p className="text-[13px] text-slate-900">{s.packageTitle}</p>
+                    <p className="text-[12.5px] text-slate-900">{s.packageTitle}</p>
                     <p className={`mt-0.5 ${meta}`}><StatusText tone="amber">Belum dikumpulkan</StatusText> · mulai {tanggalJam(s.startedAt)} · batas {tanggalJam(s.expiresAt)}</p>
                   </div>
                   <Button size="sm" onClick={() => setAction({ action: "reopen", email: user.email, packageId: s.packageId, name: user.name, packageTitle: s.packageTitle })}>Ulang dari awal</Button>
                 </li>
               ))}
               {attempts.map((a) => (
-                <li key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5">
-                  <b className="w-10 shrink-0 text-[15px] font-semibold text-slate-900 tabular-nums">{a.scoreTotal}</b>
+                <li key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
+                  <b className="w-10 shrink-0 text-[13px] font-semibold text-slate-900 tabular-nums">{a.scoreTotal}</b>
                   <div className="min-w-0 flex-1 basis-56">
-                    <p className="text-[13px] text-slate-900">{a.packageTitle}</p>
+                    <p className="text-[12.5px] text-slate-900">{a.packageTitle}</p>
                     <p className={`mt-0.5 ${meta}`}>
                       {tanggalJam(a.submittedAt)} · {Math.round(a.durationSec / 60)} menit
                       {a.tabSwitches !== null && ` · pindah tab ${a.tabSwitches}×`}
@@ -177,16 +184,16 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
           ))}
 
           {tab === "orders" && (orders.length === 0 ? <Empty title="Belum ada pesanan" /> : (
-            <ul className="divide-y divide-slate-100 px-5 pb-3 sm:px-6">
+            <ul className="divide-y divide-slate-100 px-4 pb-3 sm:px-5">
               {orders.map((o) => (
-                <li key={o.orderCode} className="flex items-center justify-between gap-4 py-3.5 text-[13px]">
+                <li key={o.orderCode} className="flex items-center justify-between gap-4 py-2.5 text-[12.5px]">
                   <div className="min-w-0">
                     <p className="truncate text-slate-900">{o.productTitle}</p>
                     <p className={`mt-0.5 ${meta}`}>{o.orderCode} · {tanggal(o.createdAt)}</p>
                   </div>
                   <div className="shrink-0 text-right">
                     <p className="font-medium text-slate-900 tabular-nums">Rp{num(o.amount)}</p>
-                    <p className="mt-0.5 text-[12px]"><StatusText tone={o.status === "PAID" ? "green" : o.status === "PENDING" ? "amber" : "slate"}>{ORDER_LABEL[o.status as keyof typeof ORDER_LABEL] ?? o.status}</StatusText></p>
+                    <p className="mt-0.5 text-[11.5px]"><StatusText tone={o.status === "PAID" ? "green" : o.status === "PENDING" ? "amber" : "slate"}>{ORDER_LABEL[o.status as keyof typeof ORDER_LABEL] ?? o.status}</StatusText></p>
                   </div>
                 </li>
               ))}
@@ -194,29 +201,29 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
           ))}
 
           {tab === "progress" && (trend.length === 0 ? <Empty title="Belum ada skor" /> : (
-            <div className="space-y-9 px-5 pt-3 pb-7 sm:px-6">
+            <div className="space-y-7 px-4 pt-3 pb-6 sm:px-5">
               <section>
-                <h2 className="text-[13.5px] font-semibold text-slate-900">Skor dari waktu ke waktu</h2>
-                <p className="mt-0.5 text-[12.5px] text-slate-500">14 tryout terakhir. Hijau berarti lolos ambang batas.</p>
+                <h2 className="text-[12.5px] font-semibold text-slate-900">Skor dari waktu ke waktu</h2>
+                <p className="mt-0.5 text-[12px] text-slate-500">14 tryout terakhir. Hijau berarti lolos ambang batas.</p>
                 <div className="mt-5 flex items-end gap-2 border-b border-slate-100">
                   {trend.map((a) => (
-                    <div key={a.id} className="flex h-40 min-w-0 flex-1 flex-col items-center justify-end gap-1.5" title={`${a.packageTitle} · ${a.scoreTotal}`}>
-                      <span className="text-[11.5px] text-slate-700 tabular-nums">{a.scoreTotal}</span>
+                    <div key={a.id} className="flex h-32 min-w-0 flex-1 flex-col items-center justify-end gap-1.5" title={`${a.packageTitle} · ${a.scoreTotal}`}>
+                      <span className="text-[11px] text-slate-700 tabular-nums">{a.scoreTotal}</span>
                       <span className={`w-full max-w-9 rounded-t ${a.passedPg ? "bg-emerald-600" : "bg-maroon-600"}`} style={{ height: `${Math.max(2, (a.scoreTotal / Math.max(1, best)) * 82)}%` }} />
                     </div>
                   ))}
                 </div>
               </section>
               <section>
-                <h2 className="text-[13.5px] font-semibold text-slate-900">SKD penuh terakhir</h2>
-                <p className="mt-0.5 text-[12.5px] text-slate-500">{lastSkd ? `${lastSkd.packageTitle} · ${tanggal(lastSkd.submittedAt)}` : "Belum pernah mengerjakan paket 110 soal."}</p>
+                <h2 className="text-[12.5px] font-semibold text-slate-900">SKD penuh terakhir</h2>
+                <p className="mt-0.5 text-[12px] text-slate-500">{lastSkd ? `${lastSkd.packageTitle} · ${tanggal(lastSkd.submittedAt)}` : "Belum pernah mengerjakan paket 110 soal."}</p>
                 {lastSkd && (
                   <div className="mt-5 space-y-4">
                     {([["TWK", lastSkd.twk, 150, 65], ["TIU", lastSkd.tiu, 175, 80], ["TKP", lastSkd.tkp, 225, 166]] as const).map(([k, v, max, min]) => {
                       const threshold = user.jalurKebutuhan === "UMUM" ? min : null;
                       return (
                         <div key={k}>
-                          <span className="flex justify-between text-[12.5px]"><span className="text-slate-900">{k}</span>
+                          <span className="flex justify-between text-[12px]"><span className="text-slate-900">{k}</span>
                             <span className="text-slate-500 tabular-nums"><b className={`font-semibold ${threshold && v < threshold ? "text-maroon-600" : "text-slate-900"}`}>{v}</b> / {max}{threshold ? ` · ambang ${threshold}` : ""}</span>
                           </span>
                           <span className="relative mt-2 block h-1.5 rounded-full bg-slate-100">
@@ -233,7 +240,7 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
           ))}
         </Panel>
 
-        <Panel className="space-y-7 p-5 sm:p-6">
+        <Panel className="space-y-7 p-4 sm:p-5">
           {list("Akun", accountRows)}
           {list("Profil seleksi", profileRows)}
         </Panel>

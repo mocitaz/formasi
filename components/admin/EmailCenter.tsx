@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Mail, PlugZap, Send, TriangleAlert } from "lucide-react";
 import type { EmailTemplateId } from "@/lib/email/brevo";
 import { Button, callApi, Dialog, Empty, Input, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
 import { RowsLoading } from "./Loading";
 import { useAdminPage } from "./useAdminPage";
 import { Campaign } from "./Campaign";
 import { num, tanggalJam } from "@/lib/format";
-import { PageHeader, StatCards, StatusText } from "./page";
+import { PageHeader, StatusText } from "./page";
 import type { EmailLogEntry } from "@/lib/email/log";
 
 type TemplatePreview = {
@@ -92,18 +91,11 @@ export function EmailCenter({ notify }: { notify: Notify }) {
   const rows = entries.filter((e) => (!onlyFailed || !e.ok) && `${e.toEmail} ${e.subject}`.toLowerCase().includes(query));
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
+    <div className="mx-auto max-w-[1080px] space-y-6">
       <PageHeader title="Email Center" desc={!data ? "Mengambil template dan riwayat pengiriman" : data.configured ? `Dikirim dari ${data.senderEmail} lewat Brevo` : "Pengiriman belum diaktifkan di server ini"} />
 
-      <StatCards items={[
-        { label: "Terkirim", value: num(entries.length - failed), note: "dari 200 terakhir", icon: Send, tone: "green" },
-        { label: "Gagal", value: num(failed), note: failed ? "lihat penyebabnya" : "tidak ada", icon: TriangleAlert, tone: "red", active: tab === "log" && onlyFailed, onClick: () => { setOnlyFailed(!(tab === "log" && onlyFailed)); setTab("log"); } },
-        { label: "Template", value: num(data?.templates.length ?? 0), note: "terkirim otomatis", icon: Mail, tone: "blue" },
-        { label: "Layanan", value: data ? (data.configured ? "Aktif" : "Mati") : "…", note: "Brevo", icon: PlugZap, tone: data?.configured ? "green" : "amber" },
-      ]} />
-
       <Panel>
-        <div className="flex flex-wrap items-center gap-2 p-4 pb-3 sm:p-5 sm:pb-3">
+        <div className="flex flex-wrap items-center gap-2 p-3.5 pb-3 sm:p-4 sm:pb-3">
           <Segmented label="Bagian email" value={tab} onChange={setTab} options={[
             { value: "blast", label: "Blast" },
             { value: "templates", label: "Template" },
@@ -114,7 +106,7 @@ export function EmailCenter({ notify }: { notify: Notify }) {
               <SearchInput value={search} onChange={setSearch} placeholder="Cari email atau judul" className="w-full sm:ml-auto sm:w-60" />
               <Select aria-label="Status pengiriman" value={onlyFailed ? "failed" : "all"} onChange={(e) => setOnlyFailed(e.target.value === "failed")} className="w-40">
                 <option value="all">Semua status</option>
-                <option value="failed">Gagal saja</option>
+                <option value="failed">Gagal saja ({num(failed)})</option>
               </Select>
               <Button variant="ghost" disabled={logRefreshing} onClick={reloadLog}>Muat ulang</Button>
             </>
@@ -124,12 +116,12 @@ export function EmailCenter({ notify }: { notify: Notify }) {
         {tab === "blast" && <Campaign notify={notify} onSent={reloadLog} />}
 
         {tab === "templates" && (loading ? <RowsLoading rows={6} /> : !data ? <Empty title="Gagal memuat template email" /> : (
-          <ul className="divide-y divide-slate-100 px-5 pb-3 sm:px-6">
+          <ul className="divide-y divide-slate-100 px-4 pb-3 sm:px-5">
             {data.templates.map((tpl) => (
-              <li key={tpl.id} className="flex items-center gap-6 py-3.5">
+              <li key={tpl.id} className="flex items-center gap-6 py-2.5">
                 <div className="min-w-0 flex-1">
-                  <p className="text-[13.5px] text-slate-900">{tpl.label}</p>
-                  <p className="mt-0.5 text-[12.5px] text-slate-500">{TEMPLATE_DESC[tpl.id]}</p>
+                  <p className="text-[12.5px] text-slate-900">{tpl.label}</p>
+                  <p className="mt-0.5 text-[12px] text-slate-500">{TEMPLATE_DESC[tpl.id]}</p>
                 </div>
                 <Button size="sm" onClick={() => setActiveId(tpl.id)}>Lihat</Button>
               </li>
@@ -138,17 +130,17 @@ export function EmailCenter({ notify }: { notify: Notify }) {
         ))}
 
         {tab === "log" && (logMessage ?? (rows.length === 0 ? <Empty title={entries.length ? "Tidak ada yang cocok" : "Belum ada email tercatat"} /> : (
-          <div className="admin-rows px-4 pb-4 sm:px-5" data-stale={logRefreshing}>
-            <div className={`grid ${COLUMNS} min-h-10 items-center gap-x-4 rounded-lg bg-surface px-3 text-[12px] text-slate-500`}>
+          <div className="admin-rows px-3.5 pb-4 sm:px-4" data-stale={logRefreshing}>
+            <div className={`grid ${COLUMNS} min-h-8 items-center gap-x-4 rounded-lg bg-surface px-3 text-[11.5px] text-slate-500`}>
               <span>Email</span><span className="hidden lg:block">Penerima</span><span className="hidden lg:block">Waktu</span><span className="max-lg:text-right">Status</span>
             </div>
             <ul className="max-h-[560px] divide-y divide-slate-100 overflow-y-auto">
               {rows.map((e) => (
-                <li key={e.id} className={`grid ${COLUMNS} items-center gap-x-4 px-3 py-3 text-[12.5px] text-slate-500`}>
+                <li key={e.id} className={`grid ${COLUMNS} items-center gap-x-4 px-3 py-2.5 text-[12px] text-slate-500`}>
                   <span className="min-w-0">
-                    <span className="block truncate text-[13px] text-slate-900">{e.subject}</span>
-                    <span className="block truncate text-[12px] text-slate-400 lg:hidden">{e.toEmail}</span>
-                    {e.error && <span className="block truncate text-[12px] text-maroon-600" title={e.error}>{e.error}</span>}
+                    <span className="block truncate text-[12.5px] text-slate-900">{e.subject}</span>
+                    <span className="block truncate text-[11.5px] text-slate-500 lg:hidden">{e.toEmail}</span>
+                    {e.error && <span className="block truncate text-[11.5px] text-maroon-600" title={e.error}>{e.error}</span>}
                   </span>
                   <span className="hidden truncate lg:block">{e.toEmail}</span>
                   <time className="hidden text-slate-400 lg:block">{tanggalJam(e.createdAt)}</time>
@@ -170,10 +162,10 @@ export function EmailCenter({ notify }: { notify: Notify }) {
             </form>
           }>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="min-w-0 flex-1 basis-60 text-[13px] text-slate-500">Judul: <span className="text-slate-900">{active.subject}</span></p>
+            <p className="min-w-0 flex-1 basis-60 text-[12.5px] text-slate-500">Judul: <span className="text-slate-900">{active.subject}</span></p>
             <Segmented label="Lebar layar" value={viewport} onChange={setViewport} options={[{ value: "desktop", label: "Komputer" }, { value: "mobile", label: "Ponsel" }]} />
           </div>
-          <div className="mt-4 flex justify-center rounded-xl bg-surface p-3">
+          <div className="mt-4 flex justify-center rounded-lg bg-surface p-3">
             <iframe key={`${active.id}-${viewport}`} title={`Pratinjau ${active.label}`} srcDoc={active.html} sandbox="allow-same-origin"
               className="h-[52vh] w-full rounded-lg border border-slate-200/70 bg-white" style={{ maxWidth: viewport === "mobile" ? 390 : 640 }} />
           </div>
