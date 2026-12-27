@@ -34,7 +34,7 @@ const JALUR_INFO: Record<
   DISABILITAS: {
     label: "Penyandang Disabilitas",
     pg: "Kumulatif ≥ 286 · TIU ≥ 60",
-    detail: "Durasi 130 menit tersedia untuk penyandang disabilitas sensorik netra.",
+    detail: "Durasi 130 menit untuk penyandang disabilitas sensorik netra di jalur ini.",
   },
   PAPUA: {
     label: "Putra/Putri Papua",

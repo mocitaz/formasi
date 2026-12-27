@@ -1203,39 +1203,39 @@
     "id": "q-skd10-tiu-01",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "GERGAJI : KAYU = GUNTING : ...",
+    "stem": "Seorang petugas mencatat kedatangan bus di sebuah halte.\nBus pertama: pukul 06.01\nBus kedua: pukul 06.21\nBus ketiga: pukul 06.40\nBus keempat: pukul 07.00\n\nPerkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "JARUM",
+        "text": "Bus kelima datang sekitar pukul 07.40.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "LIPATAN",
+        "text": "Bus kelima datang sekitar pukul 08.00.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "PENJAHIT",
+        "text": "Bus kelima datang sekitar pukul 07.10.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "BENANG",
+        "text": "Bus kelima datang sekitar pukul 07.05.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "KAIN",
+        "text": "Bus kelima datang sekitar pukul 07.20.",
         "score": 5
       }
     ],
-    "explanation": "Gergaji dipakai untuk memotong kayu, sedangkan gunting dipakai untuk memotong kain. Penjahit adalah pemakai gunting, bukan bahan yang dipotong.",
-    "quickTip": "Buat kalimatnya: \"... dipakai untuk memotong ...\".",
+    "explanation": "Jarak antarbus adalah 20, 19, dan 20 menit, atau sekitar 20 menit. Setelah pukul 07.00, bus berikutnya paling mungkin datang sekitar pukul 07.20.",
+    "quickTip": "Hitung jarak waktunya, lalu tambahkan sekali lagi.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1243,39 +1243,39 @@
     "id": "q-skd10-tiu-02",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "JANGKAR : KAPAL = PASAK : ...",
+    "stem": "Catatan dari sebuah pantai selama setahun:\n(1) Penjualan es krim dan jumlah perenang yang perlu ditolong naik pada bulan yang sama.\n(2) Kenaikan keduanya terjadi pada musim liburan, saat pengunjung sangat banyak.\n(3) Pada bulan sepi pengunjung, keduanya sama-sama rendah.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "PALU",
+        "text": "Penjual es krim kurang mengawasi perenang di sekitarnya.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "KEMAH",
+        "text": "Es krim membuat perenang lebih mudah mengalami masalah.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "TENDA",
+        "text": "Keduanya naik karena jumlah pengunjung pantai bertambah.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "TANAH",
+        "text": "Pertolongan bagi perenang membuat orang membeli es krim.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "PENDAKI",
+        "text": "Harga es krim turun setiap kali ada perenang yang ditolong.",
         "score": 0
       }
     ],
-    "explanation": "Jangkar menahan kapal agar tidak bergeser, sedangkan pasak menahan tenda agar tidak bergeser. Tanah adalah tempat pasak ditancapkan, setara dengan dasar laut, bukan kapal. Kemah berarti kegiatan atau tempat bermalamnya.",
-    "quickTip": "Ucapkan: \"... menahan ... agar tidak bergeser\".",
+    "explanation": "Pengunjung yang banyak membuat pembeli es krim dan jumlah perenang sama-sama bertambah. Itu sebabnya keduanya naik dan turun bersama tanpa saling menyebabkan.",
+    "quickTip": "Dua hal yang naik bersama belum tentu saling menyebabkan. Cari penyebab bersamanya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1283,39 +1283,39 @@
     "id": "q-skd10-tiu-03",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "SUMUR : AIR : MINUM = ... : ... : ...",
+    "stem": "Setelah sebuah gempa utama, tercatat empat gempa susulan.\nSusulan 1: magnitudo 5,6\nSusulan 2: magnitudo 5,0\nSusulan 3: magnitudo 4,5\nSusulan 4: magnitudo 4,1\n\nBerdasarkan catatan itu, perkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "TAMBANG : BATU BARA : MEMBAKAR",
+        "text": "Susulan berikutnya cenderung lebih lemah dari 4,1.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "SEKOLAH : GURU : MENGAJAR",
+        "text": "Susulan berikutnya pasti bermagnitudo tepat 3,8.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "KUE : TEPUNG : MENGADUK",
+        "text": "Gempa susulan sudah pasti berhenti sepenuhnya.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "JENDELA : KACA : MEMBUKA",
+        "text": "Susulan berikutnya cenderung jauh lebih kuat dari 5,6.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "PASAR : PEDAGANG : MEMBELI",
+        "text": "Susulan berikutnya cenderung kembali sekuat 5,0.",
         "score": 0
       }
     ],
-    "explanation": "Sumur adalah tempat mengambil air, dan air dipakai untuk minum. Tambang adalah tempat mengambil batu bara, dan batu bara dipakai untuk membakar. Guru dan pedagang adalah pelaku kegiatan, bukan bahan yang diambil.",
-    "quickTip": "Unsur kedua harus diambil dari unsur pertama, lalu dipakai untuk unsur ketiga.",
+    "explanation": "Kekuatan susulan terus menurun, dari 5,6 sampai 4,1, sehingga yang berikutnya cenderung lebih lemah. Pola ini mendukung arah perubahan, tetapi tidak cukup untuk memastikan angka yang tepat atau memastikan gempa sudah berhenti.",
+    "quickTip": "Pola menunjukkan kecenderungan. Hindari pilihan yang memastikan angka tepatnya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1323,39 +1323,39 @@
     "id": "q-skd10-tiu-04",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "FANATIK : ANTUSIAS = ... : ...",
+    "stem": "Sebuah kota menguji potongan pajak di lima wilayah. Kenaikan jumlah warga yang melunasi pajak:\nPotongan 5 persen: naik 1 persen\nPotongan 10 persen: naik 1 persen\nPotongan 15 persen: naik 20 persen\nPotongan 20 persen: naik 21 persen\nPotongan 25 persen: naik 21 persen\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "RAJIN : TEKUN",
+        "text": "Tiap tambahan potongan memberi kenaikan sama besar.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "KIKIR : HEMAT",
+        "text": "Dampak potongan mulai besar di sekitar 15 persen.",
         "score": 5
       },
       {
         "key": "C",
-        "text": "BERANI : NEKAT",
+        "text": "Potongan pajak tidak ada kaitannya dengan pelunasan.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "HEMAT : BOROS",
+        "text": "Potongan 10 persen sudah cukup menaikkan pelunasan.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "SEDIH : GEMBIRA",
+        "text": "Potongan 30 persen akan melipatgandakan pelunasan.",
         "score": 0
       }
     ],
-    "explanation": "Fanatik adalah bentuk berlebihan dari antusias, sehingga unsur pertama bernilai negatif dan unsur kedua wajar. Kikir adalah bentuk berlebihan dari hemat. Berani : nekat memiliki hubungan yang sama, tetapi urutannya terbalik.",
-    "quickTip": "Periksa arahnya: yang berlebihan harus disebut lebih dahulu.",
+    "explanation": "Potongan sampai 10 persen hampir tidak berdampak, lalu pelunasan melonjak pada potongan 15 persen. Setelah itu tambahan potongan hampir tidak menambah hasil, sehingga tidak ada dasar untuk memperkirakan lonjakan baru pada 30 persen.",
+    "quickTip": "Cari letak lompatan angkanya, lalu lihat apa yang terjadi sesudahnya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2418,44 +2418,44 @@
     "id": "q-skd10-tiu-31",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd10-tiu-31-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, bangun dalam memiliki sisi satu lebih sedikit daripada bangun luar. Pada satu gambar, segi enam berisi segi empat sehingga selisihnya dua.",
-    "quickTip": "Hitung sisi luar dikurangi sisi dalam.",
+    "explanation": "Ke bawah, isi keempat petak berpindah satu petak searah jarum jam. Ke kanan, isinya berpindah dua petak atau ke petak seberangnya. Karena itu, gambar ketiga di setiap baris sama dengan gambar pertama.",
+    "quickTip": "Ikuti lingkaran hitam saja, lalu periksa bentuk di sebelahnya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2463,44 +2463,44 @@
     "id": "q-skd10-tiu-32",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd10-tiu-32-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-matriks-opt-B.svg",
         "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, panah merah berada 90° searah jarum jam dari panah hitam. Pada satu gambar, panah merah berada 90° berlawanan arah jarum jam.",
-    "quickTip": "Dari panah hitam, putar ke panah merah lewat jalan terpendek dan lihat arahnya.",
+    "explanation": "Titik di bagian atas dijumlahkan, sedangkan titik di bagian bawah dikurangkan. Pada baris ketiga: atas 3 + 3 = 6 dan bawah 3 − 1 = 2.",
+    "quickTip": "Uji bagian atas dan bawah secara terpisah, karena aturannya bisa berbeda.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },

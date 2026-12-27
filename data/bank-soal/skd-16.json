@@ -1203,39 +1203,39 @@
     "id": "q-skd16-tiu-01",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "KAKI : SEPATU = KEPALA : ...",
+    "stem": "Nelayan mencatat lima kejadian saat langit gelap disertai angin kencang. Pada empat kejadian, hujan turun dalam waktu satu jam. Sore ini langit gelap dan angin bertiup kencang.\n\nPerkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "RAMBUT",
+        "text": "Hujan kemungkinan kecil turun dalam satu jam.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "LEHER",
+        "text": "Hujan baru turun bila angin berhenti bertiup.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "TOPI",
+        "text": "Hujan kemungkinan besar turun dalam satu jam.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "SISIR",
+        "text": "Hujan sudah pasti turun dalam satu jam ini.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "KALUNG",
+        "text": "Hujan tidak akan turun sampai esok hari.",
         "score": 0
       }
     ],
-    "explanation": "Sepatu dipakai di kaki. Topi dipakai di kepala. Sisir dipakai untuk rambut, tetapi tidak dikenakan di kepala.",
-    "quickTip": "Buat kalimat: Y dikenakan di X.",
+    "explanation": "Dalam empat dari lima kejadian serupa, hujan turun dalam satu jam, jadi peluangnya besar. Karena pernah sekali tidak terjadi, hujan tidak bisa dianggap pasti.",
+    "quickTip": "Empat dari lima berarti \"kemungkinan besar\", bukan \"pasti\".",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1243,39 +1243,39 @@
     "id": "q-skd16-tiu-02",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "MIKROSKOP : KECIL = TELESKOP : ...",
+    "stem": "Jumlah pengguna layanan sebuah kantor (orang per bulan):\nTahun 2022: tatap muka 800, daring 200\nTahun 2023: tatap muka 700, daring 300\nTahun 2024: tatap muka 600, daring 400\nTahun 2025: tatap muka 500, daring 500\n\nPerkiraan yang paling mungkin untuk tahun 2026 adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "LENSA",
+        "text": "Pengguna tatap muka kembali melampaui daring.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "BINTANG",
+        "text": "Layanan tatap muka tidak dipakai siapa pun lagi.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "TERANG",
+        "text": "Pengguna kedua layanan tetap sama banyaknya.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "BESAR",
+        "text": "Jumlah seluruh pengguna layanan turun tajam.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "JAUH",
+        "text": "Pengguna layanan daring melampaui tatap muka.",
         "score": 5
       }
     ],
-    "explanation": "Mikroskop dipakai untuk melihat benda yang kecil. Teleskop dipakai untuk melihat benda yang jauh. Bintang adalah contoh bendanya, bukan sifatnya.",
-    "quickTip": "Hubungannya: alat dan sifat benda yang dilihat.",
+    "explanation": "Tatap muka turun 100 orang per tahun dan daring naik 100 orang per tahun, sehingga pada 2026 diperkirakan 400 berbanding 600. Jumlah seluruhnya tetap 1.000 orang, dan tatap muka masih dipakai.",
+    "quickTip": "Lanjutkan kedua deret satu langkah, lalu bandingkan.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1283,39 +1283,39 @@
     "id": "q-skd16-tiu-03",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "MENDUNG : HUJAN : BANJIR = ... : ... : ...",
+    "stem": "Seorang peneliti memeriksa sepucuk surat lama.\n(1) Pada surat itu tertulis tahun 1945.\n(2) Jenis kertasnya baru diproduksi mulai tahun 1960.\n(3) Ejaan yang dipakai baru berlaku mulai tahun 1972.\n(4) Tintanya jenis yang dijual sejak 1930 sampai sekarang.\n\nSimpulan yang paling mungkin tentang waktu pembuatan surat itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "BEGADANG : MENGANTUK : KECELAKAAN",
+        "text": "Dibuat pada tahun 1972 atau sesudahnya.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "KECELAKAAN : MENGANTUK : BEGADANG",
+        "text": "Dibuat tepat pada tahun 1945 saat perang.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "API : AIR : TANAH",
+        "text": "Dibuat antara tahun 1960 dan tahun 1972.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "GURU : MURID : SEKOLAH",
+        "text": "Dibuat antara tahun 1945 dan tahun 1960.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "PAGI : SIANG : MALAM",
+        "text": "Dibuat antara tahun 1930 dan tahun 1945.",
         "score": 0
       }
     ],
-    "explanation": "Mendung mendahului hujan, dan hujan dapat menyebabkan banjir. Begadang menyebabkan mengantuk, dan mengantuk dapat menyebabkan kecelakaan. Pagi, siang, dan malam berurutan, tetapi tidak saling menyebabkan.",
-    "quickTip": "Bedakan urutan waktu dengan hubungan sebab-akibat.",
+    "explanation": "Surat tidak mungkin dibuat sebelum kertas dan ejaannya ada. Kertas menunjuk ke tahun 1960 atau sesudahnya, dan ejaan menunjuk ke tahun 1972 atau sesudahnya, sehingga batas paling awal adalah 1972. Tahun yang tertulis bisa saja tidak sesuai.",
+    "quickTip": "Batas paling awal ditentukan oleh bahan yang paling baru.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1323,39 +1323,39 @@
     "id": "q-skd16-tiu-04",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "LATEN : TAMPAK = SEMENTARA : ...",
+    "stem": "Data jumlah jenis burung di empat pulau:\nPulau A: luas 10 km², 5 km dari daratan, 40 jenis\nPulau B: luas 10 km², 20 km dari daratan, 28 jenis\nPulau C: luas 10 km², 60 km dari daratan, 15 jenis\nPulau D: luas 40 km², 20 km dari daratan, 36 jenis\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "SEBENTAR",
+        "text": "Makin jauh sebuah pulau, makin banyak jenis burung yang menghuninya.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "SEKARANG",
+        "text": "Jarak pulau berkaitan dengan jumlah jenis burung, tetapi luasnya tidak.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "TERTUNDA",
+        "text": "Pulau yang paling luas selalu memiliki jenis burung yang paling banyak.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "BERGANTI",
+        "text": "Luas pulau berkaitan dengan jumlah jenis burung, tetapi jaraknya tidak.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "TETAP",
+        "text": "Jarak dan luas pulau sama-sama berkaitan dengan jumlah jenis burung.",
         "score": 5
       }
     ],
-    "explanation": "Laten berarti tersembunyi, lawannya tampak. Sementara berarti tidak untuk selamanya, lawannya tetap. Sebentar justru sejalan dengan sementara.",
-    "quickTip": "Tentukan arti kata yang jarang dipakai lebih dahulu.",
+    "explanation": "Pulau A, B, dan C sama luasnya, dan jenis burungnya berkurang ketika jaraknya bertambah. Pulau B dan D sama jaraknya, dan D yang lebih luas punya lebih banyak jenis. Pulau A lebih kecil daripada D tetapi jenisnya terbanyak, sehingga luas bukan satu-satunya penentu.",
+    "quickTip": "Bandingkan dua pulau yang hanya berbeda pada satu hal.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2418,44 +2418,44 @@
     "id": "q-skd16-tiu-31",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd16-tiu-31-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, ruas hitam berada tepat di tengah. Pada satu gambar, ruas hitam adalah ruas kedua dari lima ruas. Arah gagang tidak membentuk pola.",
-    "quickTip": "Bandingkan banyak ruas di kiri dan di kanan ruas hitam.",
+    "explanation": "Jumlah sisi bertambah satu ke kanan: 3, 4, lalu 5. Lingkaran tengah hitam di baris pertama dan ketiga. Titik merah berpindah satu sudut searah jarum jam, dan setelah kiri bawah kembali ke kiri atas.",
+    "quickTip": "Pisahkan tiga hal: jumlah sisi, warna tengah, dan letak titik.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2463,44 +2463,44 @@
     "id": "q-skd16-tiu-32",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd16-tiu-32-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-matriks-opt-B.svg",
         "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Roda bergigi genap berlubang bulat, sedangkan roda bergigi ganjil berlubang persegi. Satu roda bergigi enam, tetapi berlubang persegi.",
-    "quickTip": "Hubungkan banyak gigi dengan bentuk lubangnya.",
+    "explanation": "Setiap bentuk dan setiap warna muncul sekali di tiap baris dan kolom, sehingga yang kurang adalah persegi putih. Titik merah berpindah satu sudut searah jarum jam ke kanan maupun ke bawah, jadi setelah kiri bawah kembali ke kiri atas.",
+    "quickTip": "Selesaikan bentuk dan warna dulu, lalu ikuti perjalanan titik merah.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },

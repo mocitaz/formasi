@@ -3,280 +3,280 @@
     "id": "q-tiu-v-001",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "TERMOMETER : SUHU = BAROMETER : ...",
+    "stem": "Perhatikan catatan penjualan payung di sebuah koperasi.\n(1) Senin hujan, payung habis terjual.\n(2) Selasa cerah, payung hampir tidak terjual.\n(3) Rabu hujan, payung kembali habis terjual.\n(4) Kamis cerah, hanya satu payung terjual.\n\nJika hari Jumat hujan, perkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Kelembapan udara",
+        "text": "Koperasi akan tutup lebih awal.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Kecepatan angin",
+        "text": "Payung tidak akan terjual.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Tekanan udara",
+        "text": "Penjualan payung akan tinggi.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "Curah hujan",
+        "text": "Penjualan payung akan rendah.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Ketinggian tempat",
+        "text": "Harga payung akan diturunkan.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Identifikasi hubungan pasangan pertama. Termometer adalah alat yang digunakan untuk mengukur suhu. Langkah 2: Terapkan pola hubungan 'alat ukur : besaran yang diukur' pada pasangan kedua. Barometer adalah alat yang digunakan untuk mengukur tekanan udara. Oleh karena itu, jawaban yang tepat adalah C.",
-    "quickTip": "Ubah pasangan kata menjadi kalimat baku: '[Kata 1] adalah alat untuk mengukur [Kata 2]'.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Pada dua hari hujan payung habis terjual, sedangkan pada dua hari cerah hampir tidak terjual. Pola itu membuat penjualan tinggi paling mungkin terjadi pada hari hujan berikutnya. Jam tutup dan harga tidak disebut dalam catatan.",
+    "quickTip": "Cocokkan keadaan yang ditanya dengan keadaan serupa di catatan.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-002",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "NAHKODA : KAPAL = MASINIS : ...",
+    "stem": "Setiap rapat mengundang 30 orang. Catatan kehadirannya:\nRapat 1, dengan pesan pengingat: 28 orang hadir.\nRapat 2, tanpa pesan pengingat: 17 orang hadir.\nRapat 3, dengan pesan pengingat: 27 orang hadir.\nRapat 4, tanpa pesan pengingat: 18 orang hadir.\n\nSimpulan yang paling mungkin benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Pesawat",
+        "text": "Jumlah undangan berkurang dari rapat ke rapat.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Kereta api",
+        "text": "Pengingat cenderung meningkatkan kehadiran rapat.",
         "score": 5
       },
       {
         "key": "C",
-        "text": "Bus kota",
+        "text": "Pengingat menjamin semua undangan datang ke rapat.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Helikopter",
+        "text": "Rapat tanpa pengingat tidak dihadiri siapa pun.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Perahu layar",
+        "text": "Peserta lebih suka rapat yang tanpa pengingat.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Tentukan hubungan kata pertama. Nahkoda adalah profesi yang mengemudikan atau memimpin operasional kapal. Langkah 2: Cari kendaraan yang dikemudikan oleh masinis. Masinis adalah profesi yang mengemudikan kereta api. Jadi, jawaban yang benar adalah B.",
-    "quickTip": "Gunakan pola 'profesi pengemudi : moda transportasi yang dikemudikan'.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Kehadiran 27–28 orang terjadi pada rapat yang memakai pengingat, sedangkan tanpa pengingat hanya 17–18 orang. Pengingat tidak menjamin semua datang, karena masih ada 2–3 orang yang tidak hadir.",
+    "quickTip": "Kelompokkan rapat menurut ada tidaknya pengingat, lalu bandingkan angkanya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-003",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "GANDUM : TEPUNG = TEBU : ...",
+    "stem": "Perhatikan hasil percobaan berikut.\n(1) Batang besi memuai ketika dipanaskan.\n(2) Batang tembaga memuai ketika dipanaskan.\n(3) Batang aluminium memuai ketika dipanaskan.\n(4) Batang kuningan memuai ketika dipanaskan.\n\nPerak juga termasuk logam. Simpulan yang paling mungkin benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Gula",
+        "text": "Perak kemungkinan memuai ketika dipanaskan.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "Madu",
+        "text": "Perak kemungkinan menyusut ketika dipanaskan.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Garam",
+        "text": "Semua benda padat memuai sama panjangnya.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Sirup",
+        "text": "Hanya empat logam itu yang dapat memuai.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Kopi",
+        "text": "Perak pasti langsung meleleh ketika dipanaskan.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Analisis hubungan pasangan pertama. Gandum merupakan bahan baku nabati utama yang diolah menjadi tepung. Langkah 2: Terapkan hubungan 'bahan baku utama : produk olahan dasar' pada tebu. Tebu adalah bahan baku utama untuk membuat gula. Maka jawaban yang tepat adalah A.",
-    "quickTip": "Pastikan tingkat pengolahan setara: bahan mentah langsung ke produk olahan primer.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Empat logam yang diuji semuanya memuai ketika dipanaskan. Perak termasuk logam, jadi paling mungkin bersifat sama. Percobaan itu tidak menunjukkan logam meleleh, dan tidak menguji benda padat selain logam.",
+    "quickTip": "Cari kelompok yang sama dari semua contoh, lalu terapkan pada anggota baru.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-004",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "BAIT : PUISI = BAB : ...",
+    "stem": "Sebuah loket memakai dua warna map untuk berkas permohonan.\n(1) Berkas Andi bermap merah, selesai pada hari yang sama.\n(2) Berkas Budi bermap biru, selesai tiga hari kemudian.\n(3) Berkas Citra bermap merah, selesai pada hari yang sama.\n(4) Berkas Dodi bermap biru, selesai tiga hari kemudian.\n\nJika berkas Rini dimasukkan ke map merah, perkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Paragraf",
+        "text": "Berkas Rini selesai tiga hari kemudian.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Kalimat",
+        "text": "Berkas Rini ditolak karena tidak lengkap.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Kamus",
+        "text": "Berkas Rini dipindahkan ke map biru.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Buku",
+        "text": "Berkas Rini selesai pada hari yang sama.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "Halaman",
+        "text": "Berkas Rini selesai setelah berkas Dodi.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Identifikasi hubungan bagian terhadap keseluruhan. Bait merupakan satuan bagian struktural utama yang menyusun sebuah puisi. Langkah 2: Terapkan pola 'bagian struktural : karya utuh' pada kata bab. Bab merupakan bagian struktural utama yang menyusun sebuah buku. Jawaban yang benar adalah D.",
-    "quickTip": "Jaga arah hubungan: bagian kecil di sebelah kiri, keseluruhan utuh di sebelah kanan.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Dua berkas bermap merah selesai pada hari yang sama, sedangkan dua berkas bermap biru selesai tiga hari kemudian. Berkas Rini bermap merah, sehingga paling mungkin mengikuti pola map merah.",
+    "quickTip": "Cari contoh dengan warna map yang sama.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-005",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "APOTEKER : OBAT = ARSITEK : ...",
+    "stem": "Catatan penjualan tiket kereta di sebuah stasiun:\n(1) Menjelang libur Idulfitri, tiket cepat habis.\n(2) Menjelang libur Natal, tiket cepat habis.\n(3) Menjelang libur sekolah, tiket cepat habis.\n(4) Pada hari biasa, banyak tiket tersisa.\n\nPekan depan ada libur panjang. Perkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Batu bata",
+        "text": "Penumpang akan beralih ke pesawat.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Jembatan",
+        "text": "Harga tiket kereta akan diturunkan.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Peralatan tukang",
+        "text": "Kereta tambahan pasti akan dijalankan.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Sertifikat tanah",
+        "text": "Tiket kereta kemungkinan banyak tersisa.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Rancangan bangunan",
+        "text": "Tiket kereta kemungkinan cepat habis.",
         "score": 5
       }
     ],
-    "explanation": "Langkah 1: Tentukan hubungan profesi dan hasil kerja utamanya. Apoteker bertugas meracik dan menyiapkan obat sesuai keahliannya. Langkah 2: Arsitek bertugas menghasilkan rancangan bangunan (bukan membangun fisik secara langsung atau menyediakan material). Jawaban yang paling tepat adalah E.",
-    "quickTip": "Fokus pada keluaran spesifik dari profesi, bukan bahan mentahnya.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Menjelang tiga masa libur, tiket selalu cepat habis, sedangkan pada hari biasa banyak tersisa. Libur panjang pekan depan paling mungkin mengikuti pola masa libur. Kereta tambahan, harga, dan pesawat tidak ada dalam catatan.",
+    "quickTip": "Tentukan dulu: keadaan yang ditanya mirip dengan catatan yang mana?",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-006",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "INSOMNIA : TIDUR = ANOREKSIA : ...",
+    "stem": "Seorang petugas taman mencatat pertumbuhan satu jenis tanaman.\n(1) Pot di dekat jendela tumbuh cepat.\n(2) Pot di sudut gelap tumbuh lambat.\n(3) Pot dari sudut gelap yang dipindahkan ke dekat jendela mulai tumbuh cepat.\n(4) Semua pot disiram sama banyak.\n\nSimpulan yang paling mungkin benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Berjalan",
+        "text": "Tanaman itu tidak dapat hidup di tempat yang gelap.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Makan",
+        "text": "Cahaya cenderung mempercepat pertumbuhan tanaman itu.",
         "score": 5
       },
       {
         "key": "C",
-        "text": "Bernapas",
+        "text": "Air cenderung mempercepat pertumbuhan tanaman itu.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Mendengar",
+        "text": "Semua jenis tanaman akan tumbuh cepat di dekat jendela.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Berbicara",
+        "text": "Ukuran pot menentukan kecepatan tumbuh tanaman itu.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Identifikasi makna istilah pertama. Insomnia adalah gangguan kesehatan berupa kesulitan untuk tidur. Langkah 2: Terapkan pola 'nama gangguan : aktivitas biologis yang terganggu' pada anoreksia. Anoreksia adalah gangguan yang ditandai dengan hilangnya nafsu makan atau penolakan makan. Jawaban yang tepat adalah B.",
-    "quickTip": "Kenali pola 'gangguan medis : fungsi tubuh normal yang terganggu'.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Yang berbeda antar-pot adalah cahaya, dan pertumbuhan membaik setelah pot dipindah ke tempat terang. Air tidak bisa menjadi pembeda karena jumlahnya sama. Catatan hanya membahas satu jenis tanaman, jadi tidak berlaku untuk semua tanaman.",
+    "quickTip": "Cari hal yang berubah bersamaan dengan hasilnya. Hal yang sama di semua pot bisa dicoret.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-007",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "SEISMOLOGI : GEMPA BUMI = VULKANOLOGI : ...",
+    "stem": "Bagian pengiriman mencatat lama perjalanan paket ke satu kota.\nLima paket lewat laut: 7, 8, 9, 8, dan 8 hari.\nEmpat paket lewat udara: 1, 2, 2, dan 1 hari.\n\nHari ini sebuah paket dikirim ke kota yang sama lewat laut. Perkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Cuaca",
+        "text": "Paket itu kemungkinan hilang dalam perjalanan.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Batuan sedimen",
+        "text": "Paket itu tiba dalam sekitar dua hari saja.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Gunung berapi",
+        "text": "Paket itu tiba dalam sekitar delapan hari.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "Lapisan atmosfer",
+        "text": "Paket itu pasti tiba tepat pada hari kesembilan.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Arus laut",
+        "text": "Paket itu tiba lebih cepat daripada paket udara.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Seismologi adalah cabang ilmu yang mempelajari gempa bumi. Langkah 2: Dengan pola 'cabang ilmu : objek kajian', vulkanologi adalah cabang ilmu yang mempelajari gunung berapi. Maka jawaban yang benar adalah C.",
-    "quickTip": "Pecah akar kata serapan ilmiah: 'vulkano' merujuk pada gunung berapi.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Lima paket lewat laut tiba dalam 7 sampai 9 hari dan paling sering 8 hari. Paket baru yang memakai jalur sama paling mungkin tiba di sekitar angka itu, tetapi tidak bisa dipastikan tepat harinya.",
+    "quickTip": "Pakai data yang jalurnya sama, lalu ambil nilai yang paling sering muncul.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -323,800 +323,800 @@
     "id": "q-tiu-v-009",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "HENING : SUNYI = ... : ...",
+    "stem": "Sebuah aplikasi hanya dapat dipakai oleh 10.000 warga yang terdaftar. Jumlah penggunanya:\nJanuari: 1.000 orang\nFebruari: 2.000 orang\nMaret: 4.000 orang\nApril: 8.000 orang\n\nPerkiraan yang paling mungkin untuk bulan Mei adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Panas : Dingin",
+        "text": "Tetap 8.000 orang, karena jumlahnya sudah berhenti naik.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Cepat : Lambat",
+        "text": "Mencapai 16.000 orang, karena jumlahnya selalu berlipat dua.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Tinggi : Pendek",
+        "text": "Mencapai 12.000 orang, karena naik 4.000 orang tiap bulan.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Gersang : Kering",
+        "text": "Mendekati 10.000 orang, karena warga sasarannya terbatas.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "Terang : Gelap",
+        "text": "Kembali ke 1.000 orang, karena polanya berulang dari awal.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Identifikasi hubungan pasangan kata pada soal. 'Hening' dan 'sunyi' memiliki hubungan sinonim (persamaan makna yang merujuk pada keadaan tidak ada suara). Langkah 2: Periksa opsi. Opsi A, B, C, dan E merupakan pasangan antonim (lawan kata). Hanya opsi D ('gersang' dan 'kering') yang merupakan pasangan sinonim. Jawaban yang tepat adalah D.",
-    "quickTip": "Bedakan segera apakah pasangan soal berelasi sinonim atau antonim untuk mengeliminasi pengecoh.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Jumlah pengguna selama ini berlipat dua, tetapi tidak mungkin melewati 10.000 orang yang terdaftar. Karena itu, angka Mei paling mungkin mendekati batas tersebut. Angka 16.000 dan 12.000 melampaui jumlah warga sasaran.",
+    "quickTip": "Setelah menemukan pola, periksa apakah ada batas yang tidak bisa dilewati.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-010",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "VAKSIN : PENYAKIT = BENDUNGAN : ...",
+    "stem": "Lima usulan kegiatan telah diputuskan.\nUsulan 1: rincian biaya lengkap, 4 halaman, disetujui.\nUsulan 2: rincian biaya lengkap, 12 halaman, disetujui.\nUsulan 3: rincian biaya kurang, 5 halaman, ditolak.\nUsulan 4: rincian biaya kurang, 15 halaman, ditolak.\nUsulan 5: rincian biaya lengkap, 7 halaman, disetujui.\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Sungai",
+        "text": "Tebal tipisnya usulan cenderung menentukan persetujuan.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Irigasi",
+        "text": "Usulan yang kurang dari delapan halaman pasti disetujui.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Listrik",
+        "text": "Semua usulan akan disetujui asalkan diajukan lebih awal.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Waduk",
+        "text": "Usulan yang tebalnya lebih dari sepuluh halaman cenderung ditolak.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Banjir",
+        "text": "Kelengkapan rincian biaya cenderung menentukan persetujuan.",
         "score": 5
       }
     ],
-    "explanation": "Langkah 1: Tentukan hubungan fungsional pasangan pertama. Vaksin diberikan untuk mencegah timbulnya penyakit. Langkah 2: Terapkan hubungan 'sarana pencegah : bencana/gangguan yang dicegah' pada kata bendungan. Bendungan dibangun salah satunya untuk mencegah banjir. Opsi A adalah lokasi, sedangkan B, C, D adalah manfaat/bagian, bukan hal yang dicegah. Jawaban yang benar adalah E.",
-    "quickTip": "Gunakan kalimat hubung 'X berfungsi untuk mencegah terjadinya Y'.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Semua usulan dengan rincian lengkap disetujui dan semua yang kurang ditolak, berapa pun tebalnya. Usulan 2 yang 12 halaman disetujui, sedangkan Usulan 3 yang 5 halaman ditolak, sehingga jumlah halaman bukan penentunya.",
+    "quickTip": "Uji tiap ciri: apakah selalu sejalan dengan hasilnya?",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-011",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "BENIH : TUNAS : POHON = ... : ... : ...",
+    "stem": "Warga mengamati air sungai selama sebulan.\n(1) Air di hulu selalu jernih.\n(2) Air di hilir keruh pada siang hari kerja.\n(3) Air di hilir kembali jernih pada malam hari dan hari libur.\n(4) Di antara hulu dan hilir ada tambang pasir yang bekerja pada siang hari kerja.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Telur : Larva : Kupu-kupu",
+        "text": "Kegiatan tambang pasir mengeruhkan air di hilir.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "Air : Sungai : Laut",
+        "text": "Sumber air di hulu sudah tercemar sejak awal.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Kertas : Buku : Perpustakaan",
+        "text": "Warga hilir membuang sampah pada malam hari.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Pasir : Semen : Rumah",
+        "text": "Air di hilir selalu keruh sepanjang minggu.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Siswa : Guru : Sekolah",
+        "text": "Hujan lebat di hulu membawa lumpur sampai ke hilir.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Analisis hubungan triadik pada soal. Benih berkembang menjadi tunas, lalu tumbuh menjadi pohon (urutan fase perkembangan makhluk hidup dari awal hingga dewasa). Langkah 2: Cari opsi dengan pola urutan metamorfosis/perkembangan biologis yang sama. Telur menetas menjadi larva, lalu berkembang menjadi kupu-kupu. Opsi B, C, D, E bukan urutan fase perkembangan biologis. Jawaban yang tepat adalah A.",
-    "quickTip": "Untuk analogi 3 kata, cek konsistensi relasi dari Kata 1 -> Kata 2 -> Kata 3 sebagai satu proses berurutan.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Waktu air keruh sama persis dengan waktu tambang bekerja, dan letak tambang berada di antara bagian yang jernih dan yang keruh. Air di hulu selalu jernih, sehingga penyebabnya bukan berasal dari hulu.",
+    "quickTip": "Cocokkan waktu dan letaknya. Penyebab yang tepat harus cocok dengan keduanya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-012",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "HAKIM : PALU : PENGADILAN = ... : ... : ...",
+    "stem": "Sebuah kantor pelayanan meluncurkan aplikasi aduan. Setelah itu tercatat:\n(1) Jumlah seluruh aduan naik dua kali lipat.\n(2) Aduan lewat loket tetap seperti biasa, tambahannya masuk lewat aplikasi.\n(3) Jenis layanan dan jumlah petugas tidak berubah.\n(4) Hasil survei kepuasan warga sedikit naik.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Dokter : Pasien : Rumah sakit",
+        "text": "Jenis layanan bertambah sehingga aduan naik.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Koki : Pisau : Dapur",
+        "text": "Warga kini lebih mudah menyampaikan aduan.",
         "score": 5
       },
       {
         "key": "C",
-        "text": "Guru : Murid : Sekolah",
+        "text": "Petugas berkurang sehingga layanan melambat.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Nelayan : Ikan : Laut",
+        "text": "Mutu layanan turun sejak aplikasi diluncurkan.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Petani : Padi : Sawah",
+        "text": "Warga berhenti memakai loket aduan di kantor.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Petakan pola 3 unsur pada soal: Profesi (Hakim) : Alat kerja (Palu) : Tempat kerja (Pengadilan). Langkah 2: Periksa opsi. Pada opsi A, C, D, dan E, unsur kedua adalah objek/sasaran kerja (pasien, murid, ikan, padi), bukan alat kerja. Hanya opsi B yang tepat mengikuti pola Profesi (Koki) : Alat kerja (Pisau) : Tempat kerja (Dapur). Jawaban yang benar adalah B.",
-    "quickTip": "Waspadai jebakan antara 'alat kerja' dan 'objek kerja' pada posisi kata kedua.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Tambahan aduan masuk lewat jalur baru yang lebih mudah dipakai, sementara kepuasan tidak turun. Jadi, aduan yang naik tidak berarti layanan memburuk. Catatan (2) dan (3) membantah pilihan lainnya.",
+    "quickTip": "Aduan naik belum tentu mutu turun. Cek dulu apakah cara mencatatnya berubah.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-013",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "GERIMIS : HUJAN : BADAI = ... : ... : ...",
+    "stem": "Petugas perikanan memeriksa kematian ikan di sebuah desa.\n(1) Ikan mati hanya di kolam yang airnya mengalir dari sawah.\n(2) Kematian mulai terjadi sehari setelah sawah disemprot obat hama.\n(3) Ikan di kolam yang memakai air sumur tetap sehat.\n(4) Umur dan pakan ikan di semua kolam sama.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Pagi : Siang : Malam",
+        "text": "Suhu air di seluruh kolam naik terlalu tinggi.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Biji : Batang : Daun",
+        "text": "Pakan ikan yang baru tidak cocok bagi ikan itu.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Hangat : Panas : Mendidih",
+        "text": "Air dari sawah membawa sisa obat hama ke kolam.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "Kecil : Panjang : Berat",
+        "text": "Ikan di kolam dekat sawah sudah terlalu tua.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Jalan : Lari : Lompat",
+        "text": "Semua kolam terserang penyakit ikan yang sama.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Identifikasi pola hubungan gradasi intensitas. Gerimis (intensitas rendah) meningkat menjadi hujan (intensitas sedang), lalu menjadi badai (intensitas tinggi/ekstrem). Langkah 2: Opsi C menunjukkan gradasi intensitas suhu yang sejalan: hangat (rendah) -> panas (sedang) -> mendidih (tinggi/ekstrem). Opsi A adalah siklus waktu, B bagian tumbuhan, D dimensi berbeda, E jenis gerak yang bukan gradasi tunggal. Jawaban yang benar adalah C.",
-    "quickTip": "Kenali pola gradasi (tingkatan intensitas dari lemah ke kuat pada satu sifat yang sama).",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Yang membedakan kolam bermasalah adalah sumber airnya, dan kematian muncul tepat setelah penyemprotan. Umur dan pakan ikan sama, sedangkan penyakit atau suhu di semua kolam tidak cocok dengan ikan di kolam air sumur yang tetap sehat.",
+    "quickTip": "Tanyakan apa yang hanya dimiliki kelompok yang bermasalah.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-014",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "DEHIDRASI : AIR = HIPOKSIA : ...",
+    "stem": "Sebuah laboratorium menguji daya tahan satu bahan pada beberapa suhu.\nSuhu 4°C: tahan 30 hari\nSuhu 8°C: tahan 30 hari\nSuhu 12°C: tahan 10 hari\nSuhu 20°C: tahan 4 hari\nSuhu 30°C: tahan 1 hari\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Darah",
+        "text": "Bahan itu hanya dapat bertahan jika disimpan pada suhu tepat 4°C.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Glukosa",
+        "text": "Makin rendah suhunya, makin lama bahan itu dapat bertahan.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Vitamin",
+        "text": "Bahan itu rusak dalam sepuluh hari pada suhu berapa pun.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Oksigen",
+        "text": "Di atas 8°C, makin tinggi suhunya, makin cepat bahan itu rusak.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "Kalsium",
+        "text": "Suhu penyimpanan tidak memengaruhi daya tahan bahan itu.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Dehidrasi adalah kondisi tubuh yang mengalami kekurangan air/cairan. Langkah 2: Terapkan pola 'kondisi defisiensi : zat yang kurang' pada hipoksia. Hipoksia adalah kondisi jaringan tubuh yang mengalami kekurangan oksigen. Oleh karena itu, jawaban yang tepat adalah D.",
-    "quickTip": "Pola soal ini adalah 'kondisi medis akibat kekurangan : unsur yang kurang'.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Pada 4°C dan 8°C daya tahannya sama, yaitu 30 hari, jadi suhu lebih rendah tidak selalu berarti lebih awet. Penurunan baru terlihat di atas 8°C: 10 hari, 4 hari, lalu 1 hari.",
+    "quickTip": "Cari titik tempat polanya mulai berubah.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-015",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "Kalimat yang memiliki pola hubungan analogi setara dengan kalimat 'Petani menggunakan cangkul untuk menggemburkan tanah di sawah' adalah ...",
+    "stem": "Catatan demam berdarah di sebuah kecamatan:\n(1) Kasus naik dua pekan setelah hujan lebat pada November.\n(2) Kasus naik dua pekan setelah hujan lebat pada Januari.\n(3) Februari tanpa hujan lebat, dan kasus tidak naik.\n(4) Di wilayah yang genangannya rutin dikeringkan, kasus tidak naik.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Nelayan menjual ikan hasil tangkapannya di tempat pelelangan ikan.",
+        "text": "Udara dingin saat hujan langsung menyebabkan penyakit itu.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Dokter memberikan resep obat kepada pasien yang mengalami demam tinggi.",
+        "text": "Kasus demam berdarah naik setiap bulan tanpa berhenti.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Guru menjelaskan materi sejarah kepada seluruh siswa di dalam kelas.",
+        "text": "Hujan lebat membuat warga enggan berobat ke puskesmas.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Montir memeriksa kerusakan mesin kendaraan milik pelanggan di bengkel.",
+        "text": "Puskesmas hanya mencatat kasus pada bulan yang berhujan.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Penjahit menggunakan gunting untuk memotong kain di rumah jahit.",
+        "text": "Genangan sesudah hujan menjadi tempat nyamuk berkembang.",
         "score": 5
       }
     ],
-    "explanation": "Langkah 1: Urai struktur hubungan kalimat soal: [Profesi: Petani] + menggunakan [Alat: cangkul] + untuk [Aksi pada objek: menggemburkan tanah] + di [Lokasi kerja: sawah]. Langkah 2: Bandingkan tiap opsi. Opsi A, B, C, dan D tidak mencantumkan alat kerja yang digunakan untuk melakukan aksi pada objek. Hanya opsi E yang memuat struktur identik: [Penjahit] + menggunakan [gunting] + untuk [memotong kain] + di [rumah jahit]. Jawaban yang benar adalah E.",
-    "quickTip": "Pada analogi kalimat CAT BKN, petakan peran tiap unsur (Pelaku–Alat–Tujuan–Lokasi) lalu cari kesamaan struktur.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Jeda dua pekan dan tidak adanya kenaikan di wilayah tanpa genangan sama-sama menunjuk pada nyamuk yang berkembang di genangan. Jika udara dingin menjadi penyebabnya, wilayah yang genangannya dikeringkan pun akan mengalami kenaikan.",
+    "quickTip": "Penjelasan yang tepat harus mencakup jeda waktu dan pengecualiannya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-016",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "Kalimat yang memiliki hubungan setara dengan 'Hujan deras yang turun semalaman menyebabkan jalan raya tergenang banjir' adalah ...",
+    "stem": "Suhu udara di beberapa pos pendakian pada waktu yang sama:\nPos 1, ketinggian 500 meter: 27°C\nPos 2, ketinggian 1.000 meter: 24°C\nPos 3, ketinggian 1.500 meter: 21°C\nPos 4, ketinggian 2.000 meter: 18°C\n\nPuncak gunung itu berada di ketinggian 3.000 meter. Perkiraan suhu yang paling mungkin di puncak adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Kemarau panjang selama enam bulan mengakibatkan lahan pertanian mengalami kekeringan.",
+        "text": "Sekitar 12°C",
         "score": 5
       },
       {
         "key": "B",
-        "text": "Warga desa bergotong royong membersihkan selokan sebelum musim penghujan tiba.",
+        "text": "Sekitar 6°C",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Petugas pemadam kebakaran datang segera setelah menerima laporan dari warga.",
+        "text": "Sekitar 18°C",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Angin kencang bertiup dari arah selatan menuju pesisir pantai sepanjang sore.",
+        "text": "Sekitar 9°C",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Pemerintah daerah membangun tanggul beton di sepanjang tepian sungai utama.",
+        "text": "Sekitar 15°C",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Identifikasi pola hubungan kalimat soal: [Fenomena alam ekstrem: hujan deras semalaman] -> menyebabkan -> [Dampak negatif langsung: jalan raya tergenang banjir]. Langkah 2: Cari kalimat dengan relasi sebab-akibat fenomena alam dan dampak negatif yang setara. Opsi A memenuhi pola tersebut: [Kemarau panjang selama enam bulan] -> mengakibatkan -> [lahan pertanian mengalami kekeringan]. Opsi B, C, D, dan E bukan pola sebab-akibat fenomena alam terhadap bencana/dampak. Jawaban yang benar adalah A.",
-    "quickTip": "Identifikasi konjungsi kausalitas ('menyebabkan', 'mengakibatkan') dan kesetaraan sifat sebab-akibatnya.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Suhu turun 3°C setiap naik 500 meter. Dari Pos 4 ke puncak ada selisih 1.000 meter atau dua kali 500 meter, sehingga suhunya turun 6°C menjadi sekitar 12°C. Angka 15°C adalah perkiraan untuk 2.500 meter.",
+    "quickTip": "Periksa jarak yang ditanya: bisa lebih dari satu langkah.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-017",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Tanpa bahan bakar, sepeda motor tidak dapat melaju di jalan' adalah ...",
+    "stem": "Jumlah kunjungan pasien di sebuah puskesmas:\nPekan 1: Senin 120, Rabu 80, Jumat 60\nPekan 2: Senin 130, Rabu 90, Jumat 70\nPekan 3: Senin 140, Rabu 100, Jumat 80\n\nJika kunjungan pada Senin pekan 4 tercatat 150 orang, perkiraan yang paling mungkin untuk hari Jumat pekan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Dengan berolahraga secara rutin, kebugaran tubuh dapat terjaga dengan baik.",
+        "text": "Sekitar 110 orang",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Tanpa aliran listrik, komputer meja tidak dapat menyala untuk beroperasi.",
+        "text": "Sekitar 90 orang",
         "score": 5
       },
       {
         "key": "C",
-        "text": "Meskipun cuaca sangat dingin, para pendaki tetap melanjutkan perjalanan mereka.",
+        "text": "Sekitar 150 orang",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Karena lupa membawa kunci, Raka tidak dapat membuka pintu ruang arsip.",
+        "text": "Sekitar 80 orang",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Setelah baterai terisi penuh, telepon genggam tersebut segera dicabut dari stopkontak.",
+        "text": "Sekitar 60 orang",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Analisis pola kalimat soal: [Ketiadaan sumber energi utama: Tanpa bahan bakar] -> [Mesin/perangkat tidak dapat menjalankan fungsi utamanya: sepeda motor tidak dapat melaju]. Langkah 2: Opsi B memiliki pola hubungan yang identik: [Tanpa aliran listrik (sumber energi)] -> [komputer meja tidak dapat menyala (fungsi utama terhenti)]. Opsi A dan E bersifat positif, C konsesif, dan D menyangkut alat akses (kunci), bukan sumber energi penggerak perangkat. Jawaban yang benar adalah B.",
-    "quickTip": "Cermati jenis syarat mutlaknya: ketiadaan sumber energi membuat perangkat gagal berfungsi.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Setiap pekan kunjungan hari Jumat 60 orang lebih sedikit daripada hari Senin, dan angka tiap hari naik 10 per pekan. Kedua pola memberi hasil yang sama: 150 − 60 = 90 dan 80 + 10 = 90. Angka 110 adalah perkiraan untuk hari Rabu.",
+    "quickTip": "Bandingkan hari Jumat dengan Jumat, atau cari selisih tetapnya dengan Senin.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-018",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Meskipun harganya mahal, jam tangan antik tersebut tetap diburu para kolektor' adalah ...",
+    "stem": "Rata-rata kesalahan input data per pegawai setelah pelatihan:\nPelatihan 1 hari: 12 kesalahan\nPelatihan 2 hari: 8 kesalahan\nPelatihan 3 hari: 6 kesalahan\nPelatihan 4 hari: 5 kesalahan\nPelatihan 5 hari: 5 kesalahan\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Karena lokasinya sangat strategis, rumah di pusat kota itu terjual dalam sehari.",
+        "text": "Lama pelatihan tidak ada kaitannya dengan jumlah kesalahan pegawai.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Agar hasil panen meningkat, petani menambahkan pupuk organik pada lahan jagung.",
+        "text": "Pelatihan mengurangi kesalahan, dan tambahan manfaatnya makin besar.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Walaupun jalurnya curam, puncak gunung tersebut tetap didaki banyak wisatawan.",
+        "text": "Pelatihan mengurangi kesalahan, tetapi tambahan manfaatnya makin kecil.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "Sejak jembatan baru diresmikan, waktu tempuh antarkota berkurang secara signifikan.",
+        "text": "Pelatihan enam hari akan menghapus seluruh kesalahan input data para pegawai.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Jika kualitas layanan diperbaiki, tingkat kepuasan masyarakat akan semakin tinggi.",
+        "text": "Pelatihan satu hari memberi hasil lebih baik daripada lima hari.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Identifikasi hubungan logis kalimat soal: hubungan konsesif/pertentangan ('Meskipun [hambatan/kekurangan: harganya mahal], [objek] tetap diminati/dituju oleh [subjek]'). Langkah 2: Periksa opsi. Opsi A (sebab-akibat), B (tujuan), D (urutan waktu-dampak), E (syarat). Hanya opsi C yang memiliki pola konsesif setara: 'Walaupun [hambatan: jalurnya curam], [objek: puncak gunung] tetap didaki [subjek: banyak wisatawan]'. Jawaban yang benar adalah C.",
-    "quickTip": "Cocokkan jenis hubungan antarklausa (konsesif, kausal, syarat, tujuan) sebelum membandingkan topik.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Kesalahan turun 4, lalu 2, lalu 1, lalu tidak turun lagi. Pelatihan memang membantu, tetapi setiap tambahan hari memberi perbaikan yang makin kecil. Karena sudah berhenti di angka 5, tidak ada dasar untuk memperkirakan nol kesalahan.",
+    "quickTip": "Lihat besar penurunannya dari baris ke baris, bukan hanya arahnya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-019",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Setiap pengunjung perpustakaan wajib menunjukkan kartu anggota sebelum meminjam buku' adalah ...",
+    "stem": "Sebuah lembaga mencatat iklan dan jumlah pendaftar pelatihan.\nJanuari: tanpa iklan, 50 pendaftar\nFebruari: ada iklan, 52 pendaftar\nMaret: tanpa iklan, 90 pendaftar\nApril: tanpa iklan, 51 pendaftar\nMei: ada iklan, 50 pendaftar\nJuni: tanpa iklan, 88 pendaftar\n\nJika iklan berikutnya hanya tayang pada bulan Agustus, perkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Beberapa karyawan perusahaan memilih bekerja dari rumah pada hari Jumat.",
+        "text": "Pendaftar melonjak pada bulan Agustus.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Para penonton bertepuk tangan dengan meriah setelah pertunjukan teater berakhir.",
+        "text": "Pendaftar melonjak pada bulan Oktober.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Pengelola gedung memasang kamera pengawas di setiap sudut area parkir.",
+        "text": "Pendaftar terus naik hingga akhir tahun.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Setiap penumpang pesawat wajib menunjukkan pas naik sebelum memasuki kabin.",
+        "text": "Pendaftar melonjak pada bulan September.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "Petugas loket melayani pembelian tiket masuk museum mulai pukul delapan pagi.",
+        "text": "Pendaftar tetap sekitar 50 orang saja.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Urai pola kalimat soal: [Setiap pelaku layanan: pengunjung perpustakaan] + wajib menunjukkan [dokumen akses: kartu anggota] + sebelum [aktivitas utama: meminjam buku]. Langkah 2: Opsi D mengikuti pola syarat prosedural yang sama persis: [Setiap penumpang pesawat] + wajib menunjukkan [pas naik] + sebelum [memasuki kabin]. Opsi lain tidak memuat pola kewajiban prasyarat dokumen sebelum mengakses layanan. Jawaban yang benar adalah D.",
-    "quickTip": "Cocokkan struktur prasyarat prosedural: 'wajib [syarat] sebelum [tindakan]'.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Lonjakan terjadi pada Maret dan Juni, yaitu sebulan setelah iklan tayang pada Februari dan Mei. Setelah itu jumlahnya kembali sekitar 50 orang. Iklan pada Agustus paling mungkin diikuti lonjakan pada September.",
+    "quickTip": "Perhatikan jeda waktunya: dampak bisa muncul sebulan kemudian.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-020",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Semakin tinggi ketinggian suatu tempat, semakin rendah tekanan udaranya' adalah ...",
+    "stem": "Petugas teknologi informasi mencatat keadaan jaringan kantor.\n(1) Senin sampai Kamis, jaringan lambat pada pukul 10.00–11.00.\n(2) Pada jam itu berlangsung pencadangan data otomatis.\n(3) Hari Jumat pencadangan dimatikan, dan jaringan lancar seharian.\n(4) Jumlah pengguna hampir sama sepanjang hari kerja.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Semakin lama adonan roti dipanggang, semakin harum aroma yang tercium.",
+        "text": "Gangguan listrik terjadi setiap hari pada pukul 10.00.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Semakin banyak buku yang dibaca, semakin luas wawasan yang dimiliki seseorang.",
+        "text": "Pegawai membuka situs hiburan pada jam istirahat.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Semakin sering atlet berlatih, semakin cepat catatan waktu larinya.",
+        "text": "Perangkat jaringan kantor sudah rusak sejak lama.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Semakin besar kapasitas tangki air, semakin banyak volume air yang tertampung.",
+        "text": "Jumlah pengguna jaringan melonjak pada pukul 10.00.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Semakin jauh jarak sumber cahaya, semakin redup intensitas cahaya yang diterima.",
+        "text": "Pencadangan data otomatis membebani jaringan kantor.",
         "score": 5
       }
     ],
-    "explanation": "Langkah 1: Identifikasi arah korelasi pada kalimat soal: korelasi negatif (berbanding terbalik) — 'Semakin tinggi X, semakin rendah Y'. Langkah 2: Cek arah korelasi tiap opsi. Opsi A (lama -> harum: searah), B (banyak -> luas: searah), C (sering -> cepat/tinggi kecepatan: searah), D (besar -> banyak: searah). Hanya opsi E yang menunjukkan korelasi berbanding terbalik: 'Semakin jauh jarak (meningkat), semakin redup intensitas cahaya (menurun)'. Jawaban yang benar adalah E.",
-    "quickTip": "Perhatikan arah perbandingan: apakah berbanding lurus (naik-naik) atau berbanding terbalik (naik-turun).",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Jaringan melambat tepat saat pencadangan berjalan dan lancar ketika pencadangan dimatikan. Perangkat yang rusak akan mengganggu sepanjang hari, termasuk Jumat. Lonjakan pengguna dibantah catatan (4).",
+    "quickTip": "Hari Jumat adalah kuncinya: apa yang berbeda pada hari itu?",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-021",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "Kalimat yang memiliki hubungan analogi paling setara dengan 'Auditor memeriksa laporan keuangan perusahaan untuk mendeteksi adanya penyimpangan anggaran' adalah ...",
+    "stem": "Sebuah gedung tiga lantai mengalami gangguan listrik.\n(1) Lampu dan komputer di lantai 2 dan 3 mati bersamaan.\n(2) Lantai 1 tetap menyala.\n(3) Gedung di sebelahnya tetap menyala.\n(4) Lantai 2 dan 3 memakai jalur listrik yang sama, terpisah dari lantai 1.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Dokter patologi memeriksa sampel jaringan pasien untuk mendeteksi adanya sel kanker.",
+        "text": "Jalur listrik untuk lantai 2 dan 3 terputus.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "Polisi mengatur arus lalu lintas di persimpangan jalan untuk mengurai kemacetan pagi.",
+        "text": "Pasokan listrik dari gardu kota terhenti sementara.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Pustakawan menata koleksi buku berdasarkan katalog untuk memudahkan pencarian pengunjung.",
+        "text": "Lampu di lantai 2 dan 3 putus serentak.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Arsitek merevisi denah bangunan bertingkat untuk menyesuaikan anggaran pemilik proyek.",
+        "text": "Sakelar utama gedung dimatikan petugas.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Jurnalis mewawancarai narasumber di lokasi kejadian untuk melengkapi berita utama.",
+        "text": "Tagihan listrik gedung itu belum dibayar.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Analisis relasi spesifik kalimat soal: [Profesi pemeriksa: Auditor] + memeriksa [objek data/spesimen: laporan keuangan] + untuk mendeteksi [anomali/kelainan: penyimpangan anggaran]. Langkah 2: Evaluasi opsi secara teliti. Opsi B (mengurai masalah, bukan mendeteksi anomali), C (menata/mengorganisasi), D (merevisi/mengubah), E (mengumpulkan informasi). Hanya opsi A yang memiliki relasi identik: [Dokter patologi] + memeriksa [sampel jaringan] + untuk mendeteksi [anomali: sel kanker]. Jawaban yang benar adalah A.",
-    "quickTip": "Pada soal HOTS, semua opsi tampak profesional; kunci pembedanya adalah fungsi spesifik kata kerja ('memeriksa untuk mendeteksi anomali').",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Gangguan hanya mengenai dua lantai yang memakai jalur sama. Masalah gardu, tagihan, atau sakelar utama akan memadamkan lantai 1 juga. Lampu yang putus tidak menjelaskan mengapa komputer ikut mati.",
+    "quickTip": "Pilih penyebab yang jangkauannya persis sama dengan gangguannya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-022",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Kebijakan subsidi pupuk dimaksudkan untuk menekan biaya produksi petani, bukan untuk menggantikan upaya peningkatan kualitas benih' adalah ...",
+    "stem": "Tiga kota membahas jalur khusus bus.\n(1) Kota X padat dan banyak kendaraan. Setelah jalur khusus dibuat, waktu tempuh turun 25 persen.\n(2) Kota Y sama padatnya dengan Kota X, dan jumlah kendaraannya hampir sama.\n(3) Kota Z jarang penduduknya dan jalannya lengang.\n\nSimpulan yang paling mungkin benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Pembangunan jalan tol bertujuan mempercepat distribusi logistik sekaligus mendorong pertumbuhan ekonomi daerah.",
+        "text": "Jalur khusus bus tidak akan berhasil di kota mana pun selain X.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Program beasiswa pendidikan ditujukan untuk meringankan beban biaya kuliah mahasiswa, bukan untuk menghapus kewajiban menjaga prestasi akademik.",
+        "text": "Jalur khusus bus kemungkinan mempercepat perjalanan di Kota Y.",
         "score": 5
       },
       {
         "key": "C",
-        "text": "Pelatihan kerja bagi lulusan baru diselenggarakan pemerintah agar angka pengangguran terbuka dapat menurun secara bertahap.",
+        "text": "Kota Y kemungkinan akan menambah jumlah kendaraan pribadinya.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Penerapan sistem kerja hibrida membuat karyawan lebih fleksibel, meskipun koordinasi tim tatap muka menjadi lebih jarang.",
+        "text": "Jalur khusus bus pasti menurunkan waktu tempuh Kota Y 25 persen.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Penggunaan energi surya memerlukan biaya pemasangan awal yang tinggi, tetapi mampu menghemat pengeluaran listrik jangka panjang.",
+        "text": "Jalur khusus bus kemungkinan lebih berguna di Kota Z daripada Y.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Urai struktur retoris kalimat soal: [Kebijakan/Program] + bertujuan [meringankan beban/tujuan utama], bukan untuk [menghilangkan kewajiban/upaya lain yang tetap perlu dilakukan]. Langkah 2: Periksa pola antarklausa. Opsi A (tujuan ganda dengan 'sekaligus'), C (tujuan tunggal), D (dampak + konsesif), E (biaya vs manfaat). Hanya opsi B yang tepat mengikuti pola 'tujuan utama X, bukan untuk meniadakan keharusan Y'. Jawaban yang benar adalah B.",
-    "quickTip": "Identifikasi penanda kontras batasan tujuan ('dimaksudkan untuk ..., bukan untuk ...').",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Kota Y mirip dengan Kota X pada hal yang penting, yaitu kepadatan dan jumlah kendaraan, sehingga hasil serupa mungkin terjadi. Besar penurunannya tidak bisa dipastikan sama. Kota Z berbeda keadaannya, jadi pengalaman Kota X kurang cocok baginya.",
+    "quickTip": "Makin mirip keadaannya, makin layak hasilnya diperkirakan serupa, tetapi bukan pasti.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-023",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "Kalimat yang memiliki hubungan setara dengan 'Penundaan perawatan rutin jembatan memang menghemat anggaran tahun ini, tetapi berisiko menimbulkan biaya perbaikan jauh lebih besar di masa depan' adalah ...",
+    "stem": "Sebuah perpustakaan mulai memutar musik pelan. Sejak itu, rata-rata lama membaca pengunjung bertambah. Petugas menduga musik pelan membuat pengunjung membaca lebih lama.\n\nFakta yang paling **memperkuat** dugaan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Penerapan sistem antrean daring mempermudah masyarakat mendaftar, serta mengurangi penumpukan warga di ruang tunggu.",
+        "text": "Perpustakaan lain juga memutar musik bagi pengunjungnya.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Penggunaan bahan baku lokal menurunkan ketergantungan impor dan membuka lapangan pekerjaan baru bagi penduduk sekitar.",
+        "text": "Sebagian pengunjung mengaku menyukai musik yang pelan.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Pengabaian pemeriksaan kesehatan berkala memang menghemat pengeluaran saat ini, tetapi berpotensi memicu biaya pengobatan jauh lebih mahal di kemudian hari.",
+        "text": "Saat musik dimatikan, lama membaca kembali seperti semula.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "Peningkatan tarif parkir di pusat kota diterapkan pemerintah agar warga beralih menggunakan transportasi umum massal.",
+        "text": "Koleksi buku baru datang pada pekan yang sama saat musik diputar.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Pengurangan jam lembur karyawan sempat menurunkan target produksi bulanan, namun berhasil meningkatkan kepuasan kerja secara menyeluruh.",
+        "text": "Pengunjung paling ramai pada akhir pekan dan hari libur.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Petakan relasi sebab-dampak jangka pendek vs jangka panjang: [Pengabaian tindakan preventif] -> keuntungan finansial sesaat ('menghemat saat ini') -> tetapi -> kerugian finansial lebih besar di masa depan ('biaya perbaikan lebih besar'). Langkah 2: Opsi A dan B hanya berisi dampak positif; D berisi tujuan kebijakan; E berisi kerugian jangka pendek yang berbuah keuntungan (arah terbalik). Opsi C persis sejajar: pengabaian pemeriksaan preventif -> hemat saat ini -> risiko biaya pengobatan jauh lebih mahal kelak. Jawaban yang benar adalah C.",
-    "quickTip": "Perhatikan arah pertukaran (trade-off): untung kecil jangka pendek versus rugi besar jangka panjang akibat abai pencegahan.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Lama membaca naik saat musik diputar dan turun lagi saat musik dimatikan. Hasil yang mengikuti penyebabnya seperti ini adalah bukti kuat. Kedatangan buku baru justru melemahkan dugaan karena memberi penyebab lain.",
+    "quickTip": "Bukti terkuat: penyebab dihilangkan, akibatnya ikut hilang.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-024",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "KATALIS : REAKSI KIMIA = MEDIATOR : ...",
+    "stem": "Data kebakaran di 40 kota menunjukkan hal berikut.\n(1) Makin banyak petugas yang dikirim, makin besar kerugian yang tercatat.\n(2) Pada kebakaran yang ukurannya sama, kerugian lebih kecil jika petugasnya lebih banyak.\n\nPenjelasan yang paling mungkin untuk kedua temuan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Hukuman pidana",
+        "text": "Kota yang petugasnya lebih banyak pasti lebih sering mengalami kebakaran.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Perjanjian dagang",
+        "text": "Kerugian akan berkurang jika jumlah petugas dikurangi setengahnya.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Sidang pengadilan",
+        "text": "Petugas yang dikirim belum terlatih sehingga api lama dipadamkan.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Penyelesaian sengketa",
+        "text": "Kebakaran besar membutuhkan lebih banyak petugas dan lebih merugikan.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "Gugatan hukum",
+        "text": "Petugas yang terlalu banyak saling menghalangi saat memadamkan api.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Pahami peran khas katalis secara presisi. Katalis adalah zat yang mempercepat atau memfasilitasi berlangsungnya suatu reaksi kimia tanpa ikut habis/berubah secara permanen sebagai pihak utama hasil reaksi. Langkah 2: Terapkan peran 'pihak/unsur netral pemercepat proses' pada mediator. Mediator adalah pihak netral yang memfasilitasi atau mempercepat proses penyelesaian sengketa tanpa menjadi pihak yang bersengketa. Opsi A, B, C, dan E bukan proses yang secara spesifik dipercepat oleh mediator. Jawaban yang benar adalah D.",
-    "quickTip": "Tentukan definisi fungsional paling tajam dari kata pertama: katalis dan mediator sama-sama 'memfasilitasi/mempercepat proses'.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Ukuran kebakaran memengaruhi dua hal sekaligus: jumlah petugas dan besar kerugian. Ketika ukurannya disamakan, tambahan petugas justru mengurangi kerugian. Temuan (2) membantah dugaan bahwa petugas menjadi penyebab kerugian.",
+    "quickTip": "Dua hal yang naik bersama bisa punya satu penyebab yang sama. Cari penyebab itu.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-025",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Alih-alih memperbaiki akar penyebab kebocoran pipa, pengelola gedung hanya menampung tetesan air dengan ember' adalah ...",
+    "stem": "Sebuah pelatihan diikuti 400 orang. Panitia mewawancarai sepuluh peserta dengan nilai tertinggi, dan semuanya merasa puas. Panitia menyimpulkan bahwa hampir semua peserta puas dengan pelatihan itu.\n\nKelemahan utama simpulan tersebut adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Setelah menemukan sumber korsleting listrik, teknisi segera mengganti kabel yang sudah usang dengan komponen baru.",
+        "text": "Wawancara baru dilakukan setelah seluruh kegiatan pelatihan berakhir.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Selain memperketat pengawasan lalu lintas, dinas perhubungan juga memperbaiki rambu jalan yang rusak di beberapa titik.",
+        "text": "Pelatihan itu diikuti oleh peserta dari berbagai instansi.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Karena persediaan air bersih menipis, warga mulai membangun sumur resapan di pekarangan rumah masing-masing.",
+        "text": "Hasil wawancara dicatat oleh petugas yang sudah terlatih.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Meskipun jadwal keberangkatan kereta tertunda, pihak stasiun memberikan kompensasi makanan kepada seluruh penumpang.",
+        "text": "Pertanyaan yang diajukan kepada setiap peserta sama persis.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Bukannya membenahi sistem keamanan server yang rentan, pengelola situs hanya mengganti kata sandi secara berkala.",
+        "text": "Peserta yang ditanya tidak mewakili seluruh peserta pelatihan.",
         "score": 5
       }
     ],
-    "explanation": "Langkah 1: Identifikasi pola kritis kalimat soal: 'Alih-alih mengatasi [akar masalah], [pelaku] hanya melakukan [tindakan dangkal/sementara pada gejala]'. Langkah 2: Opsi A menyelesaikan akar masalah; B tindakan komplementer ('selain... juga'); C tindakan adaptif; D kompensasi. Hanya opsi E yang memiliki struktur kontras identik: 'Bukannya membenahi [akar masalah: sistem keamanan rentan], [pelaku] hanya [tindakan permukaan: mengganti kata sandi]'. Jawaban yang benar adalah E.",
-    "quickTip": "Cari pola kontras 'mengabaikan akar masalah, hanya menangani gejala permukaan' ('alih-alih' = 'bukannya').",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Sepuluh orang yang ditanya semuanya bernilai tertinggi, sehingga cenderung lebih puas daripada peserta lain. Pendapat mereka tidak cukup untuk menggambarkan 400 peserta. Pilihan lain menggambarkan cara kerja yang wajar, bukan kelemahan.",
+    "quickTip": "Untuk simpulan tentang semua orang, tanyakan dulu: siapa yang ditanya?",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-026",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "ARSIPARIS : DOKUMEN : KRONOLOGIS = ... : ... : ...",
+    "stem": "Lama perjalanan ke kantor lewat dua rute:\nSenin pukul 07.00: rute A 30 menit, rute B 45 menit\nSelasa pukul 07.00: rute A 28 menit, rute B 44 menit\nRabu pukul 13.00: rute A 35 menit, rute B 25 menit\nKamis pukul 13.00: rute A 36 menit, rute B 24 menit\nJumat pukul 07.00: rute A 31 menit, rute B 46 menit\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Kurator : Karya seni : Tematis",
+        "text": "Rute A cenderung lebih cepat pada pagi hari, rute B pada siang hari.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "Pustakawan : Pengunjung : Harian",
+        "text": "Rute A cenderung lebih cepat daripada rute B pada jam berapa pun.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Editor : Penulis : Gramatikal",
+        "text": "Rute A cenderung lebih cepat pada siang hari, rute B pada pagi hari.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Akuntan : Pajak : Tahunan",
+        "text": "Rute B cenderung lebih cepat daripada rute A pada jam berapa pun.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Apoteker : Resep : Medis",
+        "text": "Rute A dan rute B hampir sama cepatnya, baik pagi maupun siang hari.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Urai pola triadik: [Profesi pengelola koleksi: Arsiparis] menata/mengelompokkan [objek koleksi: Dokumen] berdasarkan [prinsip pengklasifikasian: Kronologis]. Langkah 2: Periksa opsi. Opsi B (pengunjung bukan objek koleksi yang diklasifikasikan), C (penulis adalah orang, bukan objek koleksi), D (tahunan adalah periode pelaporan, bukan prinsip kurasi koleksi), E (medis adalah sifat umum, bukan sistem pengelompokan koleksi). Opsi A paling tepat: [Kurator] menata/mengelompokkan [Karya seni] berdasarkan [prinsip pengklasifikasian: Tematis]. Jawaban yang benar adalah A.",
-    "quickTip": "Pastikan kata kedua adalah objek koleksi yang ditata oleh profesi pertama, dan kata ketiga adalah asas penataannya.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Pada tiga perjalanan pukul 07.00, rute A lebih cepat sekitar 15 menit. Pada dua perjalanan pukul 13.00, rute B lebih cepat sekitar 10 menit. Simpulannya harus menyertakan waktu, karena rute tercepat berganti menurut jamnya.",
+    "quickTip": "Pisahkan data pagi dan siang sebelum membandingkan rutenya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-027",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Kualitas baja tidak ditentukan oleh seberapa mengilap permukaannya, melainkan oleh kekuatan struktur logam di dalamnya' adalah ...",
+    "stem": "Kantor A memakai aplikasi perizinan baru. Lama prosesnya turun dari 8 hari menjadi 5 hari dalam enam bulan. Kantor B sejenis dengan Kantor A, tetapi tidak memakai aplikasi itu. Kepala dinas menduga aplikasi baru mempercepat perizinan.\n\nData yang paling diperlukan untuk menguji dugaan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Keberhasilan sebuah proyek sangat dipengaruhi oleh ketepatan jadwal kerja serta ketersediaan dana operasional.",
+        "text": "Jumlah pegawai Kantor A yang menyukai aplikasi baru.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Mutu sebuah buku tidak diukur dari seberapa menarik desain sampulnya, melainkan dari kedalaman gagasan di dalamnya.",
+        "text": "Perubahan lama proses di Kantor B pada enam bulan itu.",
         "score": 5
       },
       {
         "key": "C",
-        "text": "Harga jual buah lokal meningkat tajam apabila pasokan dari daerah sentra produksi berkurang akibat cuaca buruk.",
+        "text": "Biaya pembuatan dan perawatan aplikasi baru di Kantor A.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Keindahan taman kota akan tetap terjaga selama masyarakat tidak membuang sampah sembarangan di area hijau.",
+        "text": "Nama perusahaan yang membuat aplikasi bagi Kantor A.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Daya tahan baterai ponsel pintar cenderung menurun setelah perangkat tersebut digunakan selama lebih dari dua tahun.",
+        "text": "Jumlah warga yang tinggal di dekat gedung Kantor B.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Petakan pola retoris kalimat soal: [Nilai/kualitas sejati objek] tidak ditentukan oleh [tampilan luar/superfisial], melainkan oleh [substansi internal/esensi]. Langkah 2: Opsi A (faktor pendukung gabungan), C (hukum pasokan-harga), D (syarat keberlanjutan), E (penurunan fungsi seiring waktu). Opsi B memiliki analogi konseptual yang identik: mutu buku bukan dari tampilan luar (desain sampul), melainkan dari substansi internal (kedalaman gagasan). Jawaban yang benar adalah B.",
-    "quickTip": "Cari pasangan kontras 'bukan tampilan luar (superfisial), melainkan esensi dalam (substansi)'.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Kantor B berfungsi sebagai pembanding. Jika prosesnya juga menjadi 5 hari tanpa aplikasi, penurunan di Kantor A mungkin disebabkan hal lain. Jika tetap 8 hari, dugaan itu makin kuat.",
+    "quickTip": "Untuk menguji sebab, bandingkan dengan kelompok serupa yang tidak mendapat perlakuan.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-028",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "Kalimat yang memiliki hubungan setara dengan 'Jika ketersediaan bahan baku terganggu sementara permintaan pasar tetap tinggi, harga produk di tingkat konsumen akan melonjak' adalah ...",
+    "stem": "Dari penggalian di sebuah situs kuno, peneliti menemukan:\n(1) keramik dari beberapa negeri yang jauh;\n(2) banyak timbangan kecil dan mata uang asing;\n(3) sisa tiang dermaga di tepi sungai;\n(4) tidak ada tungku pembakaran keramik maupun senjata.\n\nPenjelasan yang paling mungkin tentang tempat itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Apabila pasokan listrik stabil dan kapasitas mesin pabrik ditambah, jumlah produksi harian akan meningkat pesat.",
+        "text": "Tempat itu dahulu kemungkinan makam keluarga raja.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Karena biaya pengiriman turun secara drastis, harga bahan pokok di wilayah terpencil menjadi lebih terjangkau.",
+        "text": "Tempat itu dahulu kemungkinan pabrik keramik.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Apabila jumlah armada bus berkurang sementara jumlah penumpang tetap padat, waktu tunggu di halte akan semakin lama.",
+        "text": "Tempat itu dahulu kemungkinan pelabuhan dagang.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "Meskipun minat pembeli menurun pada akhir tahun, produsen tetap mempertahankan harga jual produk unggulannya.",
+        "text": "Tempat itu dahulu kemungkinan benteng tentara.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Jika seluruh pegawai hadir tepat waktu, pelayanan administrasi di kantor kelurahan dapat selesai sebelum siang hari.",
+        "text": "Tempat itu dahulu kemungkinan lahan pertanian.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Identifikasi struktur logis dua variabel pada kalimat soal: Jika [Pasokan/kapasitas menurun] SEMENTARA [Kebutuhan/permintaan tetap tinggi], maka [Tekanan/dampak negatif meningkat]. Langkah 2: Periksa opsi. Opsi A (dua kondisi positif -> hasil positif), B (satu sebab -> dampak positif), D (konsesif), E (satu syarat positif -> hasil positif). Opsi C memiliki struktur kondisi ganda dan dampak yang persis setara: [Kapasitas turun: jumlah armada bus berkurang] sementara [Kebutuhan tetap tinggi: jumlah penumpang tetap padat] -> [Dampak negatif meningkat: waktu tunggu semakin lama]. Jawaban yang benar adalah C.",
-    "quickTip": "Petakan dua kondisi simultan ('pasokan turun + permintaan tetap tinggi') yang memicu kemacetan atau lonjakan dampak negatif.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Barang dari negeri jauh, timbangan, mata uang asing, dan dermaga semuanya cocok dengan kegiatan dagang di pelabuhan. Tidak adanya tungku membantah pabrik keramik, dan tidak adanya senjata membantah benteng.",
+    "quickTip": "Cari satu penjelasan yang mencakup semua temuan, termasuk yang tidak ditemukan.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -3523,40 +3523,40 @@
     "id": "q-tiu-v-089",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "AUDIT : PENYIMPANGAN = KARANTINA : ... Hubungan kalimat yang paling tepat untuk melengkapi analogi tersebut adalah...",
+    "stem": "Sebuah dinas mengganti seragam petugas loket pada bulan Mei. Pada bulan Juni nilai kepuasan warga naik. Dinas itu menyimpulkan bahwa seragam baru menaikkan kepuasan warga.\n\nFakta yang paling **melemahkan** simpulan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "PENULARAN",
+        "text": "Pada bulan Mei jumlah loket pelayanan juga ditambah dua kali lipat.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "DOKTER",
+        "text": "Biaya pembuatan seragam baru jauh lebih mahal daripada seragam lama.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "RUMAH SAKIT",
+        "text": "Dinas lain juga berencana mengganti seragam petugas loketnya.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "OBAT",
+        "text": "Seragam baru dinilai nyaman oleh sebagian besar petugas di loket.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "PASIEN",
+        "text": "Kepuasan warga diukur dengan daftar pertanyaan yang sama persis.",
         "score": 0
       }
     ],
-    "explanation": "AUDIT dilakukan untuk mendeteksi dan mencegah PENYIMPANGAN; selaras dengan KARANTINA yang dilakukan untuk mencegah PENULARAN (hubungan tindakan pencegahan/pengendalian terhadap risiko utamanya).",
-    "quickTip": "Buat kalimat penghubung yang ketat: '[A] dilakukan untuk mencegah/mengendalikan [B]'.",
-    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "explanation": "Penambahan loket pada waktu yang sama memberi penyebab lain yang masuk akal, yaitu antrean lebih pendek. Akibatnya, kenaikan kepuasan tidak bisa langsung dikaitkan dengan seragam. Alat ukur yang sama justru membuat perbandingannya lebih adil.",
+    "quickTip": "Untuk melemahkan simpulan sebab-akibat, cari penyebab lain pada waktu yang sama.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -3643,200 +3643,200 @@
     "id": "q-tiu-v-092",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "PENYAIR : PUISI : ANTOLOGI = ... : ... : ...",
+    "stem": "Sebuah kantor mencatat hal berikut.\n(1) Tagihan listrik naik 30 persen sejak Maret.\n(2) Jumlah pegawai dan jam kerja tidak berubah.\n(3) Tarif listrik tidak berubah.\n(4) Akhir Februari kantor memasang sepuluh pendingin ruangan baru.\n(5) Tagihan kantor cabang yang tidak memasang alat baru tetap sama.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "KARTOGRAFER : PETA : ATLAS",
+        "text": "Pendingin ruangan baru menambah pemakaian listrik.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "PENULIS : KERTAS : PERPUSTAKAAN",
+        "text": "Tagihan listrik memang selalu naik setiap tahun.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "KOMPONIS : PIANO : KONSER",
+        "text": "Kenaikan tarif membuat tagihan listrik membesar.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "FOTOGRAFER : KAMERA : STUDIO",
+        "text": "Pegawai bekerja lebih lama sejak bulan Maret.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "WARTAWAN : MIKROFON : REDAKSI",
+        "text": "Jumlah pegawai kantor bertambah banyak pada bulan Maret.",
         "score": 0
       }
     ],
-    "explanation": "PENYAIR membuat PUISI, dan kumpulan puisi yang dibukukan disebut ANTOLOGI. Hubungan tiga unsur yang tepat adalah KARTOGRAFER membuat PETA, dan kumpulan peta yang dibukukan disebut ATLAS.",
-    "quickTip": "Untuk analogi 3 kata, cek peran tiap posisi secara ketat: [profesi pembuat] : [karya] : [kumpulan karya].",
-    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "explanation": "Kenaikan terjadi tepat setelah alat baru dipasang, dan kantor cabang tanpa alat baru tagihannya tetap. Catatan (2) dan (3) membantah dugaan tentang pegawai, jam kerja, dan tarif.",
+    "quickTip": "Coret dulu penjelasan yang dibantah catatan, lalu lihat apa yang berubah tepat sebelum kejadian.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-093",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "AMNESIA : INGATAN = AFASIA : ...",
+    "stem": "Jumlah peserta lima angkatan pelatihan tercatat sebagai berikut.\nAngkatan 1: 100 orang\nAngkatan 2: 140 orang\nAngkatan 3: 170 orang\nAngkatan 4: 190 orang\nAngkatan 5: 200 orang\n\nPerkiraan yang paling mungkin untuk angkatan 6 adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "PENDENGARAN",
+        "text": "Sekitar 240 orang, karena kenaikannya kembali besar.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "PENGLIHATAN",
+        "text": "Sekitar 400 orang, karena jumlahnya berlipat ganda.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "BERBAHASA",
+        "text": "Sekitar 200 orang, karena kenaikannya terus mengecil.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "PENCIUMAN",
+        "text": "Sekitar 210 orang, karena kenaikannya selalu sepuluh.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "KESEIMBANGAN",
+        "text": "Sekitar 190 orang, karena jumlahnya selalu menurun.",
         "score": 0
       }
     ],
-    "explanation": "AMNESIA adalah gangguan berupa hilangnya kemampuan INGATAN; selaras dengan AFASIA yang merupakan gangguan neurologis berupa hilangnya kemampuan BERBAHASA/berkomunikasi.",
-    "quickTip": "Hafalkan istilah medis umum yang sering muncul di TIU: amnesia (ingatan), afasia (bahasa), anosmia (penciuman), insomnia (tidur).",
-    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "explanation": "Kenaikannya 40, 30, 20, lalu 10 orang. Kenaikan itu berkurang 10 setiap kali, sehingga kenaikan berikutnya diperkirakan mendekati nol dan jumlahnya bertahan di sekitar 200 orang.",
+    "quickTip": "Hitung selisih antarangka dulu, lalu lihat pola selisihnya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-094",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "Kalimat yang memiliki pola hubungan analogi paling setara dengan 'Petugas kebersihan menyapu halaman menggunakan sapu lidi agar lingkungan tampak asri' adalah...",
+    "stem": "Data sampah yang dikirim ke tempat pembuangan akhir (TPA) dalam setahun:\n(1) Kelurahan Melati, bank sampah aktif: turun 20 persen.\n(2) Kelurahan Kenanga, bank sampah aktif: turun 18 persen.\n(3) Kelurahan Mawar, bank sampah jarang buka: turun 2 persen.\n(4) Kelurahan Dahlia, tanpa bank sampah: naik 3 persen.\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Koki memasak rendang di dapur sejak pagi hari.",
+        "text": "Asal ada bank sampah, sampah ke TPA akan banyak berkurang.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Nelayan berlayar ke tengah laut saat cuaca cerah.",
+        "text": "Bank sampah pasti menurunkan sampah sebesar 20 persen.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Petani memanen padi bersama warga desa ketika musim kemarau.",
+        "text": "Tanpa bank sampah, sampah ke TPA akan berlipat ganda.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Dokter memeriksa pasien yang datang dengan keluhan demam tinggi.",
+        "text": "Warga Dahlia lebih boros daripada warga kelurahan lainnya.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Penjahit memotong kain menggunakan gunting agar pola baju rapi.",
+        "text": "Bank sampah yang aktif cenderung mengurangi sampah ke TPA.",
         "score": 5
       }
     ],
-    "explanation": "Kalimat soal berpola: [Pelaku/profesi] + [tindakan] + [objek] + menggunakan [alat] + agar [tujuan]. Pilihan E memiliki struktur yang persis sama: Penjahit (pelaku) memotong (tindakan) kain (objek) menggunakan gunting (alat) agar pola baju rapi (tujuan).",
-    "quickTip": "Pada analogi kalimat SKD terbaru, petakan unsur fungsionalnya (pelaku–tindakan–alat–tujuan) lalu cari opsi dengan fungsi identik.",
-    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "explanation": "Penurunan besar hanya terjadi di dua kelurahan yang bank sampahnya aktif. Mawar juga punya bank sampah, tetapi jarang buka dan penurunannya kecil. Jadi, keaktifannya yang penting, bukan sekadar keberadaannya.",
+    "quickTip": "Perhatikan kasus yang berbeda sendiri. Mawar menunjukkan syarat yang sering terlewat.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-095",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "Kalimat yang memiliki pola hubungan logis paling setara dengan 'Semakin tinggi tingkat literasi digital masyarakat, semakin rendah kerentanan terhadap penipuan daring' adalah...",
+    "stem": "Lima lahan diuji dengan pupuk dan pengairan yang berbeda.\nLahan 1: pupuk baru, irigasi lancar, panen naik.\nLahan 2: pupuk baru, irigasi macet, panen tetap.\nLahan 3: pupuk lama, irigasi lancar, panen tetap.\nLahan 4: pupuk baru, irigasi lancar, panen naik.\nLahan 5: pupuk lama, irigasi macet, panen tetap.\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Semakin banyak buku yang dibaca, semakin luas wawasan seseorang.",
+        "text": "Pupuk baru tidak berpengaruh sama sekali terhadap hasil panen.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Semakin rutin kendaraan diservis, semakin kecil risiko kerusakan mesin di jalan.",
+        "text": "Panen cenderung naik bila pupuk baru disertai irigasi lancar.",
         "score": 5
       },
       {
         "key": "C",
-        "text": "Semakin cepat kereta melaju, semakin tinggi konsumsi energi listriknya.",
+        "text": "Irigasi yang macet cenderung membuat hasil panen menurun.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Semakin besar anggaran promosi, semakin meningkat volume penjualan produk.",
+        "text": "Panen cenderung naik bila irigasi lancar, apa pun pupuknya.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Semakin padat arus lalu lintas, semakin lama waktu tempuh menuju kantor.",
+        "text": "Panen cenderung naik bila pupuk baru dipakai di lahan mana pun.",
         "score": 0
       }
     ],
-    "explanation": "Kalimat soal menyatakan hubungan korelasi berbanding terbalik (negatif): peningkatan faktor preventif menurunkan risiko. Pilihan B adalah satu-satunya kalimat dengan korelasi berbanding terbalik (semakin rutin servis → semakin kecil risiko kerusakan), sedangkan pilihan lain semuanya korelasi searah (positif).",
-    "quickTip": "Perhatikan arah hubungan: 'semakin tinggi → semakin rendah' adalah korelasi berbanding terbalik, bedakan dari korelasi searah.",
-    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "explanation": "Panen hanya naik di Lahan 1 dan 4, yang memiliki keduanya. Lahan 2 menunjukkan pupuk baru saja tidak cukup, dan Lahan 3 menunjukkan irigasi lancar saja juga tidak cukup. Tidak ada lahan yang panennya turun.",
+    "quickTip": "Uji tiap pilihan pada lahan yang hanya punya satu dari dua syarat.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-096",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "Kalimat yang memiliki pola hubungan logis paling setara dengan 'Jika cadangan devisa menipis dan suku bunga global naik, maka nilai tukar mata uang domestik cenderung melemah' adalah...",
+    "stem": "Panitia ingin menyimpulkan pendapat 2.000 pegawai pemerintah daerah tentang jam kerja baru.\n\nSimpulan yang paling dapat dipercaya diperoleh dengan menanyai...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Apabila hujan turun deras, pertandingan sepak bola akan ditunda.",
+        "text": "400 pegawai yang ikut mengusulkan perubahan jam kerja itu.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "Karena lupa membawa kartu identitas, peserta tidak diizinkan masuk ruang ujian.",
+        "text": "300 pegawai yang mengisi angket atas kemauan mereka sendiri.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Meskipun biaya produksi meningkat, perusahaan tetap mempertahankan harga jual.",
+        "text": "250 pegawai yang datang paling pagi pada hari Senin pekan ini.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Jika curah hujan ekstrem terjadi dan saluran drainase tersumbat, maka kawasan permukiman rentan tergenang banjir.",
+        "text": "200 pegawai yang dipilih secara acak dari semua unit kerja.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "Baik pegawai negeri maupun pegawai swasta wajib melaporkan pajak penghasilan tahunan.",
+        "text": "500 pegawai yang semuanya bekerja di gedung kantor pusat.",
         "score": 0
       }
     ],
-    "explanation": "Kalimat soal memiliki pola implikasi dengan syarat majemuk konjungsi: 'Jika [P] dan [Q], maka [R]'. Pilihan D tepat mengikuti pola yang sama: dua penyebab yang terjadi bersamaan menimbulkan satu akibat.",
-    "quickTip": "Identifikasi kata hubung logika: 'Jika A dan B, maka C' harus dipasangkan dengan kalimat bersyarat ganda yang identik.",
-    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "explanation": "Simpulan tentang semua pegawai membutuhkan contoh yang mewakili semuanya. Pemilihan acak dari seluruh unit memberi peluang yang adil, walaupun jumlahnya lebih kecil. Kelompok lain lebih banyak, tetapi pendapatnya cenderung searah.",
+    "quickTip": "Contoh yang mewakili lebih penting daripada contoh yang besar.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {

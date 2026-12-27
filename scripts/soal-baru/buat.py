@@ -1,6 +1,7 @@
 """Rakit satu paket SKD baru: python3 scripts/soal-baru/buat.py 10
 Hasil: data/bank-soal/skd-10.json dan gambar di public/images/soal/v3/. Modul baru didaftarkan di lib/tryout/bank-modules.ts,
-lalu dipasang ke paketnya di scripts/package-plan.json. Tanpa pendaftaran itu soalnya tidak tayang."""
+lalu dipasang ke paketnya di scripts/package-plan.json. Tanpa pendaftaran itu soalnya tidak tayang.
+Setelah merakit ulang #10-#16, jalankan ganti_kepmen.py supaya soal induktif dan matriksnya terpasang lagi."""
 import collections as C, glob, importlib, json, os, random, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 NO = sys.argv[1].zfill(2)
@@ -34,8 +35,9 @@ for i, (sub, d, stem, opts, e, t) in enumerate(TIU, 1):
     img = tulis(f"q-skd{NO}-tiu-{i:02d}-stem.svg", g.grafik()) if re.match("Perhatikan (grafik|diagram)", stem) else None
     soal(i, "TIU", sub, d, stem, susun({"text": opts[0], "score": 5}, [{"text": x, "score": 0} for x in opts[1:]], pos[i-1]), e, t, "Kisi-kisi TIU SKD", img)
 for i, (_, sub, d, draw, stem, key, wrong, e, t) in enumerate(g.FIG, len(TIU) + 1):
-    id = f"q-skd{NO}-tiu-{i:02d}"
-    img = tulis(f"{id}-stem.svg", g.strip([draw(x) for x in stem], "Analogi" in sub)) if stem else None
+    matriks, ubin = "Matriks" in sub, [draw(x) for x in stem or []]
+    id = f"q-skd{NO}-tiu-{i:02d}" + ("-matriks" if matriks else "")  # nama berkas sendiri: gambar lama masih tampil di riwayat peserta
+    img = tulis(f"{id}-stem.svg", bahan("figural_skd09").matriks(ubin) if matriks else g.strip(ubin, "Analogi" in sub)) if stem else None
     opts = susun((key, 5), [(x, 0) for x in wrong], pos[i-1])
     soal(i, "TIU", sub, d, g.STEM[sub], [{"text": "", "imageUrl": tulis(f"{id}-opt-{k}.svg", g.tile(draw(x))), "score": s} for k, (x, s) in zip("ABCDE", opts)], e, t, "Kisi-kisi TIU SKD", img)
 for i, (at, (sub, d, stem, opts, e, t)) in enumerate(zip(posisi(45), TKP), 1):

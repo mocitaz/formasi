@@ -40,11 +40,14 @@ Anda bisa membuat soal lewat salah satu dari 3 cara berikut:
 | `Pilar Negara` | Implementasi Pancasila (butir-butir sila), UUD 1945 (hubungan antarlembaga, HAM, otonomi), NKRI, Bhinneka Tunggal Ika | 6 soal |
 | `Bahasa Negara` | Ide pokok/kalimat utama, kalimat efektif, EYD V (ejaan, tanda baca, kata baku), kohesi–koherensi paragraf, simpulan bacaan | 6 soal |
 
-#### 2) TIU — Tes Intelegensia Umum (10 Sub-Topik)
+#### 2) TIU — Tes Intelegensia Umum (12 Sub-Topik)
+
+> Kisi-kisi KepmenPANRB 674/2026 memuat penalaran induktif dan penalaran matriks. `Verbal — Analogi` dan `Figural — Ketidaksamaan` hanya dipertahankan untuk soal lama, jangan dipakai untuk soal baru.
 
 | Kelompok | `subTopic` (Wajib Persis) | Kisi-Kisi & Fokus Materi | Proporsi Ideal / 35 Soal |
 | --- | --- | --- | :---: |
-| **Verbal** | `Verbal — Analogi` | Hubungan setara antar kata/kalimat (sebab-akibat, fungsi, bagian-keseluruhan, analogi kalimat) | 4 soal |
+| **Verbal** | `Verbal — Analogi` | Hubungan setara antar kata/kalimat (sebab-akibat, fungsi, bagian-keseluruhan, analogi kalimat) | Soal lama |
+| **Verbal** | `Verbal — Penalaran Induktif` | Menarik generalisasi, penjelasan, atau perkiraan yang paling mungkin dari beberapa informasi terpisah | 4 soal |
 | **Verbal** | `Verbal — Silogisme` | Penarikan kesimpulan logis dari 2–3 premis (kuantor semua/sebagian, implikasi, modus ponens/tollens, ekuivalensi) | 4 soal |
 | **Verbal** | `Verbal — Analitis` | Penalaran posisi duduk, urutan jadwal/peringkat, syarat bersyarat/kombinasi kasus | 4 soal |
 | **Numerik** | `Numerik — Berhitung & Pecahan` | Operasi hitung cepat, pecahan, desimal, persen, pangkat, akar, aljabar sederhana | 4 soal |
@@ -52,7 +55,8 @@ Anda bisa membuat soal lewat salah satu dari 3 cara berikut:
 | **Numerik** | `Numerik — Perbandingan Kuantitatif` | Membandingkan nilai $X$ dan $Y$ (atau $P$ dan $Q$) beserta opsi "hubungan tidak dapat ditentukan" | 3 soal |
 | **Numerik** | `Numerik — Soal Cerita` | Perbandingan senilai/berbalik nilai, kecepatan–jarak–waktu, untung–rugi, pekerjaan bersama, peluang/statistika dasar, grafik/tabel | 4 soal |
 | **Figural** | `Figural — Analogi` | Perubahan pola gambar A → B diterapkan ke C → ? (rotasi, pencerminan, penambahan/pengurangan elemen, perubahan warna/isi) | 3 soal |
-| **Figural** | `Figural — Ketidaksamaan` | Menemukan 1 gambar yang berbeda pola dari 5 gambar (arah rotasi, jumlah sisi, simetri, pencerminan) | 2 soal |
+| **Figural** | `Figural — Ketidaksamaan` | Menemukan 1 gambar yang berbeda pola dari 5 gambar (arah rotasi, jumlah sisi, simetri, pencerminan) | Soal lama |
+| **Figural** | `Figural — Penalaran Matriks` | Kisi 3×3 dengan satu petak kosong, aturannya berlaku mendatar dan menurun | 2 soal |
 | **Figural** | `Figural — Serial` | Melanjutkan deret 3–4 gambar ke pola berikutnya secara konsisten | 3 soal |
 
 #### 3) TKP — Tes Karakteristik Pribadi (6 Sub-Topik)

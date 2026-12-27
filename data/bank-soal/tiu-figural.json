@@ -1263,179 +1263,179 @@
     "id": "q-tiu-f-029",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "EASY",
-    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-029-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-029-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-029-matriks-opt-B.svg",
         "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-029-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-029-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-029-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
-    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Jumlah anak tangga bertambah satu setiap bergeser ke kanan dan setiap turun satu baris. Baris ketiga berisi 3 lalu 4 anak tangga, jadi berikutnya 5. Arah naiknya tetap ke kanan.",
+    "quickTip": "Hitung anak tangganya, lalu pastikan arahnya tidak berubah.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-030",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "EASY",
-    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-030-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-030-matriks-opt-A.svg",
         "score": 5
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-030-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-030-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-030-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-030-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
-    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Isi gelas bertambah satu bagian ke kanan dan ke bawah, sehingga kotak terakhir berisi empat bagian. Bola merah berada di kiri, tengah, lalu kanan sesuai kolomnya, jadi pada kolom ketiga bola berada di kanan.",
+    "quickTip": "Letak bola ditentukan oleh kolom. Setelah itu hitung isinya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-031",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "EASY",
-    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-031-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-031-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-031-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-031-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-031-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-031-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
-    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Besar sudut bertambah ke kanan: 45°, 90°, lalu 135°. Setiap turun satu baris, gambarnya berputar 90° searah jarum jam. Kotak terakhir bersudut 135° dengan arah yang sama seperti baris ketiga.",
+    "quickTip": "Kolom menentukan besar sudut, baris menentukan arahnya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-032",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "EASY",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-032-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-032-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-032-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-032-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-032-matriks-opt-B.svg",
+        "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-032-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-032-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-032-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-032-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-032-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-032-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Empat gambar memiliki jumlah garis genap: 4, 6, 8, dan 10. Satu gambar memiliki 7 garis, yaitu ganjil.",
-    "quickTip": "Pada jumlah genap, setiap garis punya pasangan tepat di seberangnya.",
+    "explanation": "Bentuk sama di setiap baris, sedangkan ukurannya membesar dari kolom pertama ke kolom ketiga. Baris ketiga berisi segi enam, jadi jawabannya segi enam berukuran paling besar.",
+    "quickTip": "Bentuk ikut baris, ukuran ikut kolom.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1443,45 +1443,45 @@
     "id": "q-tiu-f-033",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "EASY",
-    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-033-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-033-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-033-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-033-matriks-opt-C.svg",
         "score": 5
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-033-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-033-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
-    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Bentuk sama di setiap baris, dan warna sama di setiap kolom. Baris ketiga berisi segitiga dan kolom ketiga berwarna hitam, jadi jawabannya segitiga hitam.",
+    "quickTip": "Ambil bentuk dari barisnya dan warna dari kolomnya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -1623,89 +1623,89 @@
     "id": "q-tiu-f-037",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-037-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-037-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-037-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-037-matriks-opt-C.svg",
         "score": 5
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-037-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-037-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
-    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Susunan bentuk dari luar ke dalam sama di setiap baris. Lapisan yang hitam berpindah dari luar, ke tengah, lalu ke dalam. Baris ketiga tersusun dari segitiga, lingkaran, dan persegi, jadi kotak terakhir berpersegi hitam di bagian paling dalam.",
+    "quickTip": "Pertahankan susunan bentuk di baris itu, lalu pindahkan warna hitamnya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-038",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-038-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-038-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-038-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-038-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-038-matriks-opt-B.svg",
+        "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-038-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-038-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-038-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-038-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-038-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-038-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, tepat setengah lingkaran berwarna hitam: 1 dari 2, 2 dari 4, 3 dari 6, dan 4 dari 8. Pada satu gambar hanya 2 dari 6 bagian, atau sepertiga.",
-    "quickTip": "Bandingkan bagian hitam dengan seluruh bagian, bukan jumlah bagian hitamnya.",
+    "explanation": "Satu bulatan hitam berpindah satu tempat searah jarum jam setiap bergeser ke kanan. Bulatan hitam lainnya berpindah satu tempat searah jarum jam setiap turun satu baris. Di kotak terakhir, keduanya berada di kanan dan kiri.",
+    "quickTip": "Ikuti satu bulatan mendatar dan satu bulatan menurun.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1713,44 +1713,44 @@
     "id": "q-tiu-f-039",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris, dari kiri ke kanan. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-039-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-039-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-039-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-039-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-039-matriks-opt-B.svg",
+        "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-039-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-039-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-039-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-039-matriks-opt-D.svg",
+        "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-039-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-039-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, jumlah bulatan atas dan bawah sama dengan jumlah sisi bangun di tengah. Pada satu gambar, segi lima hanya memiliki 2 + 2 = 4 bulatan.",
-    "quickTip": "Hitung sisi bangun, lalu semua bulatannya.",
+    "explanation": "Setiap bergeser ke kanan, batang paling kanan berpindah ke paling kiri. Pada baris ketiga, gambar kedua adalah 3, 2, 4, 1, sehingga batang setinggi 1 pindah ke depan menjadi 1, 3, 2, 4. Letak warna hitamnya tetap di urutan pertama dan ketiga.",
+    "quickTip": "Tulis tinggi batangnya sebagai angka, lalu pindahkan angka terakhir ke depan.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1758,89 +1758,89 @@
     "id": "q-tiu-f-040",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-040-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-040-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-040-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-040-matriks-opt-C.svg",
         "score": 5
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-040-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-040-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
-    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Gambar ketiga menggabungkan semua petak hitam dari gambar pertama dan kedua. Pada baris ketiga, dua petak dari gambar pertama ditambah empat petak dari gambar kedua menjadi enam petak hitam.",
+    "quickTip": "Hitung jumlah petak hitamnya dulu, lalu cocokkan letaknya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-041",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-041-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-041-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-041-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-041-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-041-matriks-opt-B.svg",
+        "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-041-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-041-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-041-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-041-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-041-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-041-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, dua bentuk yang sama terletak berseberangan secara diagonal. Pada satu gambar, dua lingkaran terletak bersebelahan di sisi kiri.",
-    "quickTip": "Cari dua bentuk yang sama, lalu lihat letaknya: diagonal atau bersebelahan.",
+    "explanation": "Di setiap baris dan kolom, ketiga bentuk luar muncul sekali, begitu juga ketiga bentuk dalam. Baris ketiga sudah memakai segitiga dan lingkaran di luar serta segitiga dan persegi di dalam. Yang kurang adalah persegi berisi lingkaran.",
+    "quickTip": "Kerjakan bentuk luar dan bentuk dalam secara terpisah.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1848,44 +1848,44 @@
     "id": "q-tiu-f-042",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-042-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-042-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-042-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-042-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-042-matriks-opt-B.svg",
+        "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-042-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-042-matriks-opt-C.svg",
+        "score": 5
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-042-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-042-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-042-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-042-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Jumlah seluruh manik pada empat gambar adalah 6. Satu gambar memiliki 3 + 2 + 2 = 7 manik.",
-    "quickTip": "Jumlahkan ketiga tiang, jangan membandingkan tiang satu per satu.",
+    "explanation": "Jarum hitam berputar 90° searah jarum jam setiap bergeser ke kanan, sehingga di kolom ketiga menunjuk ke bawah. Jarum merah berputar 45° searah jarum jam setiap turun satu baris, sehingga di baris ketiga menunjuk ke kiri atas.",
+    "quickTip": "Jarum hitam ikut kolom, jarum merah ikut baris.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1893,44 +1893,44 @@
     "id": "q-tiu-f-043",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-043-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-043-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-043-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-043-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-043-matriks-opt-B.svg",
+        "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-043-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-043-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-043-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-043-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-043-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-043-matriks-opt-E.svg",
+        "score": 5
       }
     ],
-    "explanation": "Pada empat gambar, titik merah selalu berada di sisi yang rata, ke arah mana pun bangunnya diputar. Pada satu gambar, titik merah berada di sisi lengkung.",
-    "quickTip": "Abaikan arah putarnya. Lihat titik berada di sisi rata atau sisi lengkung.",
+    "explanation": "Jumlah titik pada gambar ketiga adalah gambar pertama dikurangi gambar kedua, dihitung terpisah untuk bagian atas dan bawah. Pada baris ketiga: atas 2 − 1 = 1 dan bawah 4 − 1 = 3.",
+    "quickTip": "Hitung bagian atas dulu, coret pilihan yang tidak cocok, lalu bagian bawah.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1938,44 +1938,44 @@
     "id": "q-tiu-f-044",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-044-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-044-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-044-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-044-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-044-matriks-opt-B.svg",
+        "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-044-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-044-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-044-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-044-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-044-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-044-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, ketiga bangunnya berbeda. Pada satu gambar, bangun terluar dan terdalam sama-sama persegi.",
-    "quickTip": "Sebut nama ketiga bangun dari luar ke dalam.",
+    "explanation": "Jumlah juring hitam bertambah satu ke kanan dan ke bawah, sehingga kotak terakhir berisi 5. Titik merah muncul bergantian, dan pada kotak terakhir muncul lagi. Juring di baris ketiga selalu dimulai dari bawah.",
+    "quickTip": "Periksa tiga hal: jumlah juring, titik tengah, dan letak awal.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1983,44 +1983,44 @@
     "id": "q-tiu-f-045",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-045-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-045-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-045-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-045-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-045-matriks-opt-B.svg",
+        "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-045-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-045-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-045-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-045-matriks-opt-D.svg",
+        "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-045-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-045-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Empat gambar menunjukkan sudut siku-siku (90°) yang hanya diputar. Satu gambar menunjukkan sudut tumpul 120°.",
-    "quickTip": "Bandingkan bukaan sudutnya, bukan arahnya.",
+    "explanation": "Gambar ketiga hanya memuat garis yang ada di gambar pertama dan kedua sekaligus. Pada baris ketiga, garis yang sama adalah garis atas dan garis datar di tengah. Garis tegak dan garis kanan hilang karena masing-masing hanya muncul sekali.",
+    "quickTip": "Cari garis yang sama di kedua gambar. Hanya itu yang bertahan.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2028,89 +2028,89 @@
     "id": "q-tiu-f-046",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-046-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-046-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-046-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-046-matriks-opt-C.svg",
         "score": 5
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-046-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-046-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
-    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Jumlah manik di tiap tiang pada gambar ketiga adalah hasil penjumlahan gambar pertama dan kedua. Pada baris ketiga: 1 + 2 = 3, 1 + 2 = 3, dan 3 + 1 = 4 manik.",
+    "quickTip": "Jumlahkan tiang demi tiang. Tiang pertama saja sudah bisa mencoret beberapa pilihan.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-047",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-047-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-047-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-047-matriks-opt-A.svg",
+        "score": 5
       },
       {
         "key": "B",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-047-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-047-matriks-opt-B.svg",
+        "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-047-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-047-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-047-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-047-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-047-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-047-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, jumlah titik atas dan bawah selalu 7. Pada satu gambar, 2 titik dan 6 titik berjumlah 8.",
-    "quickTip": "Jumlahkan titik atas dan bawah.",
+    "explanation": "Jumlah garis bertambah satu ke kanan dan ke bawah, sedangkan pusatnya bergantian hitam dan putih. Setelah 6 garis berpusat putih, berikutnya 7 garis berpusat hitam.",
+    "quickTip": "Tentukan warna pusatnya dulu, baru hitung garisnya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2118,134 +2118,134 @@
     "id": "q-tiu-f-048",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-048-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-048-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-048-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-048-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-048-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-048-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
-    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Ke kanan, gambar berputar 180° setiap langkah. Ke bawah, gambar berputar 90° searah jarum jam. Warna hitam hanya ada di kolom tengah, jadi kotak terakhir putih dan arahnya sama dengan gambar pertama di baris itu.",
+    "quickTip": "Gambar pertama dan ketiga di tiap baris selalu sama.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-049",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-049-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-049-matriks-opt-A.svg",
         "score": 5
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-049-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-049-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-049-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-049-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
-    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Bulatan pada gambar ketiga hitam jika bulatan itu hitam di tepat satu dari dua gambar sebelumnya. Bulatan yang hitam di keduanya menjadi putih. Pada baris ketiga, bulatan paling kanan dan paling kiri hitam di keduanya sehingga menjadi putih.",
+    "quickTip": "Cari dulu bulatan yang hitam di kedua gambar, lalu hapus.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-050",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-050-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-050-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-050-matriks-opt-A.svg",
+        "score": 5
       },
       {
         "key": "B",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-050-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-050-matriks-opt-B.svg",
+        "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-050-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-050-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-050-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-050-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-050-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-050-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, dua bulatan hitam yang berdampingan diikuti satu bulatan hitam setelah jeda satu, searah jarum jam. Pada satu gambar urutannya terbalik: satu bulatan, jeda, lalu dua bulatan berdampingan.",
-    "quickTip": "Baca searah jarum jam mulai dari dua bulatan yang berdampingan.",
+    "explanation": "Jumlah juring hitam pada gambar ketiga adalah jumlah dari dua gambar sebelumnya: 3 + 4 = 7. Titik merah hanya muncul di kolom ketiga. Juring hitam di setiap baris dimulai dari tempat yang sama, dan pada baris ketiga dimulai dari bawah.",
+    "quickTip": "Jumlahkan juringnya, periksa titik tengah, lalu periksa letak awalnya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2253,89 +2253,89 @@
     "id": "q-tiu-f-051",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-051-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-051-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-051-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-051-matriks-opt-C.svg",
         "score": 5
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-051-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-051-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
-    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Tinggi tiap batang pada gambar ketiga mengikuti batang yang lebih tinggi dari dua gambar sebelumnya. Pada baris ketiga: 3 dan 2 menjadi 3, 3 dan 2 menjadi 3, 2 dan 4 menjadi 4, 2 dan 4 menjadi 4.",
+    "quickTip": "Bandingkan batang di letak yang sama dan ambil yang lebih tinggi.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-052",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris, dari kiri ke kanan. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-052-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-052-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-052-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-052-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-052-matriks-opt-B.svg",
+        "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-052-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-052-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-052-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-052-matriks-opt-D.svg",
+        "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-052-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-052-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Empat gambar adalah susunan petak yang sama setelah diputar. Satu gambar adalah bayangan cerminnya: susunannya mirip, tetapi petak merah berada di ujung yang tidak dapat dicapai dengan putaran.",
-    "quickTip": "Berjalanlah dari petak merah ke ujung lain dan catat belokan pertamanya: kiri atau kanan.",
+    "explanation": "Setiap bergeser ke kanan, pola petak berputar 90° searah jarum jam dan warna petak tengah berubah. Setelah dua langkah, pola gambar pertama terputar 180° dan warna petak tengahnya kembali seperti semula, yaitu putih.",
+    "quickTip": "Dua langkah berarti putar 180°, sedangkan petak tengah berubah dua kali sehingga kembali semula.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2343,44 +2343,44 @@
     "id": "q-tiu-f-053",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-053-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-053-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-053-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-053-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-053-matriks-opt-B.svg",
+        "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-053-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-053-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-053-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-053-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-053-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-053-matriks-opt-E.svg",
+        "score": 5
       }
     ],
-    "explanation": "Pada empat gambar, panah atas dan bawah searah, sedangkan panah merah berlawanan arah dengan keduanya. Pada satu gambar, panah bawah tidak searah dengan panah atas.",
-    "quickTip": "Bandingkan panah atas dan bawah lebih dahulu, baru panah tengah.",
+    "explanation": "Ke kanan, keempat bentuk berpindah satu petak searah jarum jam. Warna di baris kedua adalah kebalikan dari baris pertama, dan di baris ketiga kembali seperti semula. Kotak terakhir memuat susunan yang sudah berpindah dua petak dengan warna asli.",
+    "quickTip": "Ikuti satu bentuk saja, misalnya segi enam, lalu periksa warnanya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2388,44 +2388,44 @@
     "id": "q-tiu-f-054",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-054-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-054-opt-A.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-054-matriks-opt-A.svg",
+        "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "score": 5,
-        "imageUrl": "/images/soal/v3/q-tiu-f-054-opt-B.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-054-matriks-opt-B.svg",
+        "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-054-opt-C.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-054-matriks-opt-C.svg",
+        "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-054-opt-D.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-054-matriks-opt-D.svg",
+        "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "score": 0,
-        "imageUrl": "/images/soal/v3/q-tiu-f-054-opt-E.svg"
+        "imageUrl": "/images/soal/v3/q-tiu-f-054-matriks-opt-E.svg",
+        "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, urutan bentuk searah jarum jam selalu lingkaran, persegi, segitiga, segi lima; hanya titik mulainya yang berbeda. Pada satu gambar, setelah lingkaran langsung segitiga, baru persegi.",
-    "quickTip": "Mulai dari lingkaran hitam, lalu baca searah jarum jam.",
+    "explanation": "Ke kanan, panah hitam berputar 90° searah jarum jam dan panah merah berputar 45° berlawanan arah jarum jam. Ke bawah, keduanya berputar 45° searah jarum jam. Di kotak terakhir, panah hitam menunjuk ke kiri dan panah merah ke bawah.",
+    "quickTip": "Kerjakan panah hitam dulu, lalu gunakan panah merah untuk memilih sisanya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2433,90 +2433,90 @@
     "id": "q-tiu-f-055",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-055-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-055-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-055-matriks-opt-B.svg",
         "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-055-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-055-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-055-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
-    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Petak pada gambar ketiga berwarna hitam jika petak itu hitam di tepat satu dari dua gambar sebelumnya. Petak yang hitam di keduanya menjadi putih. Aturan ini berlaku mendatar dan menurun.",
+    "quickTip": "Tumpuk dua gambar, lalu hapus petak yang hitam dua kali.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-f-056",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-056-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-056-matriks-opt-A.svg",
         "score": 5
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-056-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-056-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-056-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-056-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
-    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Ke kanan, gambar berputar 90° searah jarum jam. Baris kedua adalah bayangan cermin, sedangkan baris pertama dan ketiga tidak dicerminkan. Bulatannya bergantian hitam dan putih, jadi kotak terakhir terputar 180° dengan bulatan hitam.",
+    "quickTip": "Tentukan putarannya, lalu bandingkan dengan gambar pertama di baris yang sama.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {

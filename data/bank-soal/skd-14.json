@@ -1203,39 +1203,39 @@
     "id": "q-skd14-tiu-01",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "HELM : BENTURAN = PAYUNG : ...",
+    "stem": "Petugas mencatat kedatangan pertama burung bangau di sebuah danau.\nTahun 2022: 3 September\nTahun 2023: 6 September\nTahun 2024: 2 September\nTahun 2025: 5 September\n\nPerkiraan yang paling mungkin untuk tahun 2026 adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "HUJAN",
+        "text": "Burung itu datang pada pekan pertama September.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "KAIN",
+        "text": "Burung itu tidak datang lagi ke danau tersebut.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "TANGAN",
+        "text": "Burung itu datang pada pekan pertama bulan Maret.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "MUSIM",
+        "text": "Burung itu pasti datang tepat pada 5 September.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "AWAN",
+        "text": "Burung itu menetap di danau sepanjang tahun 2026.",
         "score": 0
       }
     ],
-    "explanation": "Helm melindungi pemakainya dari benturan. Payung melindungi pemakainya dari hujan.",
-    "quickTip": "Buat kalimat: X melindungi dari Y.",
+    "explanation": "Empat tahun berturut-turut burung itu datang antara 2 dan 6 September. Kedatangan berikutnya paling mungkin pada pekan yang sama. Tanggalnya berubah-ubah, sehingga satu tanggal tertentu tidak bisa dipastikan.",
+    "quickTip": "Ambil rentang yang mencakup semua data, bukan satu tanggalnya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1243,39 +1243,39 @@
     "id": "q-skd14-tiu-02",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "KATA : KALIMAT = NADA : ...",
+    "stem": "Sebuah keluarga heran karena tagihan airnya naik.\n(1) Rumah itu kosong selama dua pekan, tetapi tagihannya tetap naik.\n(2) Meteran air berputar walaupun semua keran tertutup.\n(3) Tagihan rumah tetangga tidak berubah.\n(4) Tarif air tidak berubah.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "GITAR",
+        "text": "Tarif air di kompleks itu baru dinaikkan.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "SUARA",
+        "text": "Pasokan air untuk seluruh kompleks bertambah.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "TELINGA",
+        "text": "Petugas salah mencatat semua meteran rumah.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "PENYANYI",
+        "text": "Keluarga itu lebih boros memakai air mandi.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "MELODI",
+        "text": "Ada pipa yang bocor di rumah keluarga itu.",
         "score": 5
       }
     ],
-    "explanation": "Kata disusun menjadi kalimat. Nada disusun menjadi melodi. Suara adalah bahan nada, bukan hasil susunannya.",
-    "quickTip": "Hubungannya: unsur dan susunan yang dibentuknya.",
+    "explanation": "Meteran yang tetap berputar saat keran tertutup menunjukkan air keluar tanpa dipakai, yaitu bocor. Pemakaian yang boros tidak mungkin terjadi saat rumah kosong. Tagihan tetangga yang tetap membantah masalah di seluruh kompleks.",
+    "quickTip": "Fakta terkuat adalah meteran yang berputar tanpa pemakaian.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2383,44 +2383,44 @@
     "id": "q-skd14-tiu-30",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd14-tiu-30-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, kotak hitam dan bulatan merah tepat berseberangan, yaitu berjarak empat perhentian. Pada satu gambar jaraknya hanya tiga.",
-    "quickTip": "Hitung jarak kedua benda di sepanjang garis.",
+    "explanation": "Bentuk sama di setiap baris. Bagian yang hitam ditentukan oleh kolom: atas, kanan, lalu bawah. Garis merah berjumlah 1, 2, dan 3, masing-masing sekali di setiap baris. Baris ketiga sudah memuat 3 dan 1 garis, jadi kurang 2.",
+    "quickTip": "Periksa bentuk, letak warna, lalu jumlah garis yang belum muncul.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2428,44 +2428,44 @@
     "id": "q-skd14-tiu-31",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd14-tiu-31-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Banyak titik potong pada empat gambar adalah 6, yaitu 1 × 6, 6 × 1, 2 × 3, dan 3 × 2. Pada satu gambar banyaknya 2 × 4 = 8.",
-    "quickTip": "Kalikan banyak garis tegak dengan banyak garis datar.",
+    "explanation": "Jika suatu petak berwarna sama di gambar pertama dan kedua, petak itu hitam pada gambar ketiga. Jika warnanya berbeda, petak itu putih. Aturan ini berlaku untuk hitam-hitam maupun putih-putih, mendatar dan menurun.",
+    "quickTip": "Sama menjadi hitam, beda menjadi putih. Uji satu petak yang putih di kedua gambar.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2473,44 +2473,44 @@
     "id": "q-skd14-tiu-32",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd14-tiu-32-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-matriks-opt-B.svg",
         "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Ikan dengan belang ganjil bermata hitam, sedangkan ikan dengan belang genap bermata putih. Satu ikan berbelang tiga, tetapi bermata putih. Arah hadapnya tidak membentuk pola.",
-    "quickTip": "Hubungkan banyak belang dengan warna mata.",
+    "explanation": "Setiap bergeser ke kanan atau ke bawah, bentuk terluar pindah ke paling dalam. Lapisan yang hitam juga berpindah, dan tiap letaknya muncul sekali di setiap baris dan kolom. Pada baris ketiga, lapisan dalam dan tengah sudah hitam, jadi berikutnya lapisan luar.",
+    "quickTip": "Tentukan bentuk terluar dulu, lalu cari lapisan hitam yang belum muncul.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
