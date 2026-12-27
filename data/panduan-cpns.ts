@@ -26,7 +26,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       "Daftar lengkap nilai ambang batas (Passing Grade) SKD CPNS 2026 untuk semua jalur kebutuhan mengacu KepmenPANRB 674/2026, lengkap dengan aturan peringkat Top 3× formasi.",
     category: "SKD & Passing Grade",
     readMinutes: 4,
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-27",
     keywords: ["passing grade SKD CPNS 2026", "nilai ambang batas CPNS 2026", "passing grade TWK TIU TKP 2026"],
     summary:
       "Lolos Passing Grade saja belum otomatis meloloskan ke tahap SKB — peserta juga wajib masuk peringkat terbaik maksimal 3× jumlah kuota formasi yang dilamar.",
@@ -34,7 +34,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "1. Nilai Ambang Batas Jalur Umum",
         paragraphs: [
-          "Pada SKD CAT CPNS 2026, total terdapat 110 butir soal yang dikerjakan dalam waktu 100 menit (130 menit khusus penyandang disabilitas netra) dengan skor maksimal 550.",
+          "Pada SKD CAT CPNS 2026, total terdapat 110 butir soal yang dikerjakan dalam waktu 100 menit (130 menit untuk penyandang disabilitas sensorik netra yang melamar di kebutuhan khusus disabilitas) dengan skor maksimal 550.",
         ],
         bullets: [
           "TWK (Tes Wawasan Kebangsaan): 30 soal · Benar +5, Salah/Kosong 0 · Ambang batas 65 (maks 150)",
@@ -50,12 +50,24 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
         bullets: [
           "Lulusan Terbaik (Cumlaude) & Diaspora: Nilai kumulatif SKD minimal 311 dengan nilai TIU minimal 85.",
           "Penyandang Disabilitas & Putra/Putri Papua: Nilai kumulatif SKD minimal 286 dengan nilai TIU minimal 60.",
+          "Olahragawan Berprestasi (hanya di Kementerian Pemuda dan Olahraga): mengikuti nilai terendah dari pelamar di jalur ini.",
         ],
       },
       {
         heading: "3. Mengapa Wajib Mengejar Zona Aman Top 3×?",
         paragraphs: [
           "Peserta yang lolos Passing Grade akan diperingkat berdasarkan formasi yang sama. Hanya peringkat terbaik sebanyak maksimal 3 kali jumlah kebutuhan formasi yang berhak melaju ke tahap SKB. Artinya, untuk formasi berkuota 2 orang, maksimal 6 peserta terbaik yang lanjut ke SKB.",
+        ],
+      },
+      {
+        heading: "4. Memakai Nilai SKD 2024",
+        paragraphs: [
+          "Kamu boleh memakai nilai SKD tahun 2024 tanpa ikut SKD lagi. Kalau memilih nilai 2024, kamu tidak bisa ikut SKD 2026. Kalau ikut SKD 2026, yang dipakai adalah nilai 2026. Syaratnya:",
+        ],
+        bullets: [
+          "Melamar dengan NIK yang sama seperti tahun 2024 dan di jenjang pendidikan yang sama. Jabatan dan instansinya boleh berbeda.",
+          "Nilainya memenuhi ambang batas 2026 untuk jalur yang kamu lamar.",
+          "Lulus seleksi administrasi tahun 2026.",
         ],
       },
     ],
@@ -69,7 +81,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       "Rumus resmi perhitungan nilai akhir kelulusan CPNS 2026 dari bobot SKD 40% dan SKB 60%, contoh perhitungan nyata, serta urutan tie-breaker saat skor sama.",
     category: "SKB & Nilai Akhir",
     readMinutes: 4,
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-27",
     keywords: ["cara hitung nilai SKD SKB 40 60", "rumus integrasi nilai CPNS", "aturan tie breaker BKN"],
     summary:
       "Bobot SKB sebesar 60% membuat selisih nilai SKD yang tipis masih sangat mungkin dikejar di tahap SKB — pahami rumus konversi skala 100-nya.",
@@ -77,7 +89,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "1. Rumus Integrasi Nilai Akhir CPNS",
         paragraphs: [
-          "Sebelum digabungkan, skor mentah SKD (skala 0–550) dan skor SKB (skala 0–500 untuk 100 soal CAT, atau bobot gabungan jika instansi mengadakan SKB tambahan) dikonversi terlebih dahulu ke skala 100.",
+          "Sebelum digabungkan, skor mentah SKD (skala 0–550) dan skor SKB (skala 0–500 untuk 100 soal CAT, 0–400 untuk 80 soal, atau bobot gabungan jika instansi mengadakan SKB tambahan) dikonversi terlebih dahulu ke skala 100.",
         ],
         bullets: [
           "Nilai SKD (40%) = (Skor SKD ÷ 550) × 100 × 40%",
@@ -95,7 +107,8 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "3. Urutan Tie-Breaker Resmi Jika Nilai Sama",
         paragraphs: [
-          "Apabila dua peserta memiliki skor akhir SKD yang persis sama, penentuan peringkat mengikuti urutan prioritas: (1) Nilai TKP tertinggi, (2) Nilai TIU tertinggi, (3) Nilai TWK tertinggi, dan pada simulasi CAT juga mempertimbangkan kecepatan waktu pengerjaan.",
+          "Saat nilai SKD sama di batas 3× kuota, peringkat ditentukan berurutan dari nilai TKP, TIU, lalu TWK. Kalau ketiganya tetap sama, semua peserta itu ikut SKB.",
+          "Saat nilai akhir (gabungan SKD dan SKB) sama, kelulusan ditentukan berurutan dari nilai kumulatif SKD, nilai TKP, TIU, TWK, IPK, lalu usia yang lebih tua. Di peringkat tryout Portal CPNS, nilai yang tetap sama dibedakan dengan waktu pengerjaan tercepat.",
         ],
       },
     ],
@@ -161,7 +174,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
         bullets: [
           "TKP (45 soal): target 30–35 menit (~45 detik/soal) — pastikan 100% terjawab karena tidak ada nilai 0 untuk jawaban terisi.",
           "TWK (30 soal): target 20–25 menit (~45 detik/soal) — baca pertanyaan di kalimat terakhir dulu sebelum membaca narasi panjang.",
-          "TIU (35 soal): target 35–40 menit — dahulukan Verbal Analogi, Deret Angka, dan Figural cepat; sisakan 5–10 menit terakhir untuk soal Analitis & Cerita yang ditandai Ragu.",
+          "TIU (35 soal): target 35–40 menit — dahulukan Silogisme, Deret Angka, dan Figural cepat; sisakan 5–10 menit terakhir untuk soal Analitis & Cerita yang ditandai Ragu.",
         ],
       },
       {
@@ -211,10 +224,10 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
     slug: "kisi-kisi-twk-tiu-tkp-cpns-2026",
     title: "Kisi-Kisi Lengkap TWK, TIU, dan TKP SKD CPNS 2026 + Bobot Nilai",
     description:
-      "Rincian submateri resmi SKD CPNS 2026 berdasarkan PermenPANRB: 5 pilar TWK, 10 subtopik TIU (Verbal, Numerik, Figural), dan 6 aspek TKP.",
+      "Rincian submateri resmi SKD CPNS 2026 berdasarkan KepmenPANRB 674/2026: 5 materi TWK, 10 subtopik TIU (Verbal, Numerik, Figural), dan 6 aspek TKP.",
     category: "SKD & Passing Grade",
     readMinutes: 5,
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-27",
     keywords: ["kisi-kisi SKD CPNS 2026", "materi TWK TIU TKP 2026", "subtopik CAT BKN"],
     summary:
       "Tren soal SKD terbaru menggeser hafalan murni ke arah penalaran kontekstual (HOTS) — kenali seluruh 21 subtopik resminya sebelum mulai berlatih.",
@@ -233,12 +246,12 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "2. Kisi-Kisi TIU (35 Soal)",
         paragraphs: [
-          "Terbagi menjadi tiga kemampuan utama yang seluruhnya tersedia di bank soal Portal CPNS:",
+          "Terbagi menjadi tiga kemampuan utama. Menurut KepmenPANRB 674/2026, materinya adalah:",
         ],
         bullets: [
-          "Kemampuan Verbal: Analogi, Silogisme, dan Penalaran Analitis",
-          "Kemampuan Numerik: Berhitung & Pecahan, Deret Angka, Perbandingan Kuantitatif, dan Soal Cerita",
-          "Kemampuan Figural: Analogi Gambar, Ketidaksamaan Gambar, dan Serial Pola",
+          "Kemampuan Verbal: Silogisme, Penalaran Induktif, dan Analitis",
+          "Kemampuan Numerik: Berhitung, Deret Angka, Perbandingan Kuantitatif, dan Soal Cerita",
+          "Kemampuan Figural: Serial, Analogi, dan Penalaran Matriks",
         ],
       },
       {
@@ -303,7 +316,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       "Pahami perbedaan SKB CAT BKN dan SKB Tambahan (wawancara, psikotes, praktik kerja, kesamaptaan) serta cara memaksimalkan bobot 60% SKB.",
     category: "SKB & Nilai Akhir",
     readMinutes: 4,
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-27",
     keywords: ["persiapan SKB CPNS 2026", "SKB CAT dan SKB tambahan", "bobot nilai SKB CPNS"],
     summary:
       "Di instansi pusat, SKB CAT BKN minimal berbobot 50% dari total nilai SKB, sedangkan sisanya dapat diisi wawancara, psikotes, atau praktik kerja sesuai edaran instansi.",
@@ -311,12 +324,13 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "1. Struktur SKB di Instansi Pusat vs Daerah",
         paragraphs: [
-          "Pada instansi daerah, SKB umumnya menggunakan 100% CAT BKN (100 soal dalam 90 menit). Pada kementerian/lembaga pusat, selain SKB CAT BKN (bobot minimal 50%), instansi dapat menambahkan paling banyak 3 jenis tes tambahan.",
+          "Pada instansi daerah, SKB umumnya menggunakan 100% CAT BKN selama 90 menit: 100 soal, atau 80 soal untuk jabatan yang materinya dominan hitungan. Pada kementerian/lembaga pusat, selain SKB CAT BKN (bobot minimal 50%), instansi dapat menambahkan paling banyak 3 jenis tes tambahan.",
         ],
         bullets: [
           "Psikotes / Tes Potensi Akademik lanjutan",
           "Wawancara substansi jabatan & komitmen kebangsaan",
           "Tes Praktik Kerja / Microteaching (guru/dosen) / Kesamaptaan (Kemenimipas/Kemenhut/Kejaksaan)",
+          "Tambahan nilai 10% dari nilai maksimal SKB untuk peserta seleksi SDM Koperasi Desa/Kelurahan Merah Putih atau Kampung Nelayan Merah Putih dengan nilai Tes Potensi Kognitif minimal 120. Nilai akhirnya tetap dibatasi nilai maksimal SKB.",
         ],
       },
       {
