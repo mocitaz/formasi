@@ -283,40 +283,40 @@
     "id": "q-tiu-v-008",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "AMPLOP : SURAT = KOPER : ...",
+    "stem": "Sebuah toko mencatat penjualan kue yang sama selama empat hari.\nSenin, dipajang di dekat kasir: 40 kue terjual\nSelasa, dipajang di rak belakang: 12 kue terjual\nRabu, dipajang di dekat kasir: 38 kue terjual\nKamis, dipajang di rak belakang: 14 kue terjual\n\nSimpulan yang paling mungkin benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "Pakaian",
+        "text": "Kue itu cenderung lebih laku di dekat kasir.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "Bandara",
+        "text": "Pembeli lebih banyak datang pada hari Kamis.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "Roda",
+        "text": "Semua barang lebih laku jika ada di dekat kasir.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "Kunci",
+        "text": "Kue itu tidak akan laku jika jauh dari kasir.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "Wisatawan",
+        "text": "Kue itu cenderung lebih laku di rak belakang.",
         "score": 0
       }
     ],
-    "explanation": "Langkah 1: Amplop adalah wadah yang digunakan untuk menyimpan atau membawa surat. Langkah 2: Dengan pola hubungan 'wadah : benda yang umum disimpan di dalamnya', koper adalah wadah untuk menyimpan pakaian saat bepergian. Opsi lain merupakan lokasi (B), bagian benda (C, D), atau pengguna (E). Jawaban yang benar adalah A.",
-    "quickTip": "Uji arah relasi 'wadah : isi' agar tidak tertukar dengan bagian benda atau pengguna.",
-    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "explanation": "Di dekat kasir terjual 40 dan 38 kue, sedangkan di rak belakang hanya 12 dan 14 kue. Di rak belakang kue itu tetap laku, jadi tidak benar bahwa kue tidak akan laku. Catatan ini juga hanya tentang satu jenis kue, bukan semua barang.",
+    "quickTip": "Kelompokkan data yang keadaannya sama, lalu bandingkan angkanya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
@@ -3563,80 +3563,80 @@
     "id": "q-tiu-v-090",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "KOMPAS : ARAH = HIGROMETER : ...",
+    "stem": "Rina memperhatikan baterai ponselnya.\n(1) Baterai selalu diisi penuh setiap malam.\n(2) Pada hari biasa, baterai tahan sampai malam.\n(3) Kemarin Rina memakai peta digital sepanjang jalan, dan baterai habis pada siang hari.\n(4) Hari ini peta tidak dipakai, dan baterai kembali tahan sampai malam.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "TEKANAN UDARA",
+        "text": "Ponsel Rina terlalu lama dipakai hari ini.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "KELEMBAPAN",
+        "text": "Pemakaian peta digital menguras baterai.",
         "score": 5
       },
       {
         "key": "C",
-        "text": "KEDALAMAN",
+        "text": "Baterai selalu habis pada siang hari.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "KECEPATAN ANGIN",
+        "text": "Baterai ponsel Rina sudah rusak sejak lama.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "CURAH HUJAN",
+        "text": "Rina lupa mengisi baterai pada malam hari.",
         "score": 0
       }
     ],
-    "explanation": "KOMPAS adalah alat yang digunakan untuk menentukan ARAH; selaras dengan HIGROMETER yang merupakan alat untuk mengukur KELEMBAPAN udara.",
-    "quickTip": "Kenali pola 'alat : besaran/objek yang diukur'. Barometer untuk tekanan udara, anemometer untuk kecepatan angin, higrometer untuk kelembapan.",
-    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "explanation": "Baterai cepat habis hanya pada hari peta digital dipakai, lalu kembali normal saat peta tidak dipakai. Baterai yang rusak akan cepat habis setiap hari. Lupa mengisi baterai dibantah catatan (1).",
+    "quickTip": "Cari hal yang hanya terjadi pada hari yang berbeda.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {
     "id": "q-tiu-v-091",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "KEDELAI : TEMPE = SUSU : ...",
+    "stem": "Jumlah buku yang dipinjam dari sebuah taman bacaan:\nPekan 1: 20 buku\nPekan 2: 25 buku\nPekan 3: 30 buku\nPekan 4: 35 buku\n\nPerkiraan yang paling mungkin untuk pekan 5 adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "SAPI",
+        "text": "Sekitar 50 buku",
         "score": 0
       },
       {
         "key": "B",
-        "text": "GELAS",
+        "text": "Sekitar 35 buku",
         "score": 0
       },
       {
         "key": "C",
-        "text": "PETERNAK",
+        "text": "Sekitar 30 buku",
         "score": 0
       },
       {
         "key": "D",
-        "text": "KEJU",
+        "text": "Sekitar 40 buku",
         "score": 5
       },
       {
         "key": "E",
-        "text": "KALENG",
+        "text": "Sekitar 45 buku",
         "score": 0
       }
     ],
-    "explanation": "KEDELAI adalah bahan baku utama yang diolah (melalui fermentasi) menjadi TEMPE; selaras dengan SUSU yang merupakan bahan baku utama yang diolah menjadi KEJU.",
-    "quickTip": "Buat kalimat penghubung singkat: '[A] diolah menjadi [B]'.",
-    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "explanation": "Jumlah pinjaman naik 5 buku setiap pekan. Jika pola itu berlanjut, pekan 5 diperkirakan 35 + 5 = 40 buku. Angka 45 adalah perkiraan untuk pekan 6.",
+    "quickTip": "Cari selisih tetapnya, lalu tambahkan satu kali.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {

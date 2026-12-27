@@ -1,4 +1,4 @@
-"""Mengganti analogi kata dan ketidaksamaan gambar di paket SKD dengan penalaran induktif dan matriks (KepmenPANRB 674/2026):
+"""Mengganti analogi kata dan ketidaksamaan gambar di paket SKD dan latihan gratis dengan penalaran induktif dan matriks (KepmenPANRB 674/2026):
 python3 scripts/soal-baru/ganti_kepmen.py
 ID soal dan letak kunci tetap. Versi lama ditambahkan ke data/soal-diganti.json. Aman dijalankan ulang; jalankan lagi setelah buat.py 10-16.
 Soal #09 tidak di sini, tetapi langsung di skd09_tiu.py dan figural_skd09.py."""
