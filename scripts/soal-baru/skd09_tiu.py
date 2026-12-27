@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from itertools import combinations, permutations
 
-A, S, T = "Verbal — Analogi", "Verbal — Silogisme", "Verbal — Analitis"
+I, S, T = "Verbal — Penalaran Induktif", "Verbal — Silogisme", "Verbal — Analitis"
 H, D, K, C = "Numerik — Berhitung & Pecahan", "Numerik — Deret Angka", "Numerik — Perbandingan Kuantitatif", "Numerik — Soal Cerita"
 
 # ---------- pemeriksaan analitis ----------
@@ -24,6 +24,13 @@ t4 = [p for p in permutations(["Hukum", "Keuangan", "Umum", "Data"])
       if p.index("Hukum") > p.index("Keuangan") and abs(p.index("Umum") - p.index("Data")) > 1 and p.index("Data") != 0]
 assert [p for p in t4 if p[3] == "Hukum"] == [("Umum", "Keuangan", "Data", "Hukum")]
 
+# ---------- pemeriksaan induktif ----------
+paspor = {2023: (400, 600, 410), 2024: (500, 750, 505), 2025: (600, 900, 610)}
+assert all(F(jun, mei) == F(3, 2) and mei < jul < jun for mei, jun, jul in paspor.values()) and F(3, 2) * 700 == 1050
+unit = [(1, 1, 1), (1, 0, 1), (0, 1, 0), (0, 0, -1), (1, 1, 1)]                      # (target, rapat, kinerja)
+assert all((k > 0) == bool(t) for t, _, k in unit)                                   # naik persis saat ada target
+assert not all((k > 0) == bool(r) for _, r, k in unit) and unit[2][2] != unit[3][2]  # rapat bukan penentu, tetapi ada kaitannya
+
 # ---------- pemeriksaan numerik ----------
 assert F(3, 4) + F(35, 100) - F(20, 100) == F(9, 10)
 assert F(2**7 * 4**2, 8**3) == 4
@@ -42,19 +49,22 @@ assert F(sum(n * m for _, n, m in layanan), sum(n for _, n, _ in layanan)) == 21
 isi = F(1, 6) + F(1, 4) - F(1, 12); assert isi == F(1, 3) and (1 - isi) / (F(1, 4) - F(1, 12)) + 1 == 5
 
 TIU = [
-(A, "EASY", "KARTOGRAFER : PETA = LEKSIKOGRAFER : ...", ["KAMUS", "ARSIP", "SILSILAH", "MUSEUM", "PIDATO"],
- "Kartografer adalah ahli yang menyusun peta, sedangkan leksikografer adalah ahli yang menyusun kamus. Arsip dikelola arsiparis, dan museum dikelola kurator.",
- "Buat kalimatnya: \"... adalah ahli yang menyusun ...\"."),
-(A, "MEDIUM", "RAGI : ADONAN : MENGEMBANG = ... : ... : ...", ["PANAS : MENTEGA : MELELEH", "BUKU : RAK : TERSUSUN", "PISAU : DAPUR : TAJAM", "BENSIN : MESIN : MOTOR", "PETANI : SAWAH : MENANAM"],
- "Ragi membuat adonan mengembang: unsur pertama menyebabkan perubahan pada unsur kedua. Panas juga membuat mentega meleleh. Petani menanam di sawah, tetapi yang menanam adalah petaninya, bukan sawahnya.",
- "Ucapkan: \"A membuat B menjadi C\", lalu coba pada tiap opsi."),
-(A, "MEDIUM", "Rem menahan laju kendaraan supaya tidak terjadi tabrakan.\n\nKalimat yang hubungan maknanya paling setara adalah...",
- ["Anggaran membatasi belanja supaya tidak terjadi pemborosan.", "Pupuk menambah unsur hara supaya tanaman tumbuh lebih subur.", "Lampu menerangi jalan supaya pengendara melihat rambu.", "Pelatihan meningkatkan keahlian supaya pegawai naik jabatan.", "Dokter memeriksa pasien supaya penyakitnya dapat diketahui."],
- "Pola kalimat acuan: pengendali membatasi sesuatu agar akibat buruk tidak terjadi. Anggaran berfungsi sama terhadap belanja. Opsi lain menambah atau menghasilkan sesuatu, bukan membatasi.",
- "Perhatikan dua kunci: \"menahan\" dan \"supaya tidak\"."),
-(A, "HOTS", "EUFEMISME : PENGHALUSAN = IRONI : ...", ["PENYINDIRAN", "PELEBIHAN", "PENGULANGAN", "PENGORANGAN", "PERBANDINGAN"],
- "Eufemisme adalah gaya bahasa untuk menghaluskan ungkapan. Ironi adalah gaya bahasa untuk menyindir dengan mengatakan kebalikan dari maksudnya. Pelebihan adalah hiperbola dan pengorangan adalah personifikasi.",
- "Cari fungsi gaya bahasanya, bukan contoh kalimatnya."),
+(I, "EASY", "Perhatikan catatan empat kantor layanan berikut.\n(1) Kantor A memakai antrean daring, lalu waktu tunggu warga turun.\n(2) Kantor B memakai antrean daring, lalu waktu tunggu warga turun.\n(3) Kantor C tetap memakai antrean manual, dan waktu tunggunya tidak berubah.\n(4) Kantor D memakai antrean daring, lalu waktu tunggu warga turun.\n\nSimpulan yang paling mungkin benar adalah...",
+ ["Antrean daring cenderung mempersingkat waktu tunggu.", "Semua kantor layanan akan beralih ke antrean daring.", "Antrean manual selalu membuat waktu tunggu bertambah.", "Waktu tunggu hanya dipengaruhi oleh jenis antrean.", "Warga lebih menyukai kantor yang antreannya daring."],
+ "Tiga kantor yang memakai antrean daring mengalami penurunan waktu tunggu, sedangkan kantor yang tetap manual tidak berubah. Pola itu mendukung simpulan bahwa antrean daring cenderung mempersingkat waktu tunggu. Pilihan lain memakai kata \"semua\", \"selalu\", atau \"hanya\" tanpa bukti, atau membahas kesukaan warga yang tidak dicatat.",
+ "Pilih simpulan yang sebatas pola datanya. Curigai kata \"selalu\", \"semua\", dan \"hanya\"."),
+(I, "MEDIUM", "Sebuah perpustakaan daerah mencatat hal berikut selama tiga bulan.\n(1) Jumlah pengunjung turun sejak awal bulan kedua.\n(2) Peminjaman buku digital naik pada waktu yang sama.\n(3) Jumlah anggota aktif tidak berubah.\n(4) Jam buka dan koleksi buku cetak tetap sama.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
+ ["Sebagian anggota beralih meminjam buku secara digital.", "Banyak anggota berhenti memakai layanan perpustakaan.", "Koleksi buku cetak berkurang sehingga pengunjung turun.", "Minat baca anggota menurun sejak awal bulan kedua.", "Jam layanan dipersingkat sehingga warga sulit datang."],
+ "Peralihan ke buku digital menjelaskan semua catatan sekaligus: pengunjung turun, peminjaman digital naik, dan anggota aktif tetap. Anggota yang berhenti bertentangan dengan catatan (3), minat baca yang menurun tidak menjelaskan catatan (2), sedangkan dugaan tentang koleksi dan jam layanan dibantah catatan (4).",
+ "Uji tiap penjelasan pada semua catatan. Coret begitu ada satu yang bertentangan."),
+(I, "MEDIUM", "Jumlah permohonan paspor di sebuah kantor tercatat sebagai berikut.\n2023: Mei 400, Juni 600, Juli 410\n2024: Mei 500, Juni 750, Juli 505\n2025: Mei 600, Juni 900, Juli 610\n\nPada Mei 2026 tercatat 700 permohonan. Perkiraan yang paling mungkin untuk Juni dan Juli 2026 adalah...",
+ ["Juni sekitar 1.050, lalu turun lagi pada Juli.", "Juni sekitar 1.050, lalu terus naik pada Juli.", "Juni sekitar 900, lalu turun lagi pada Juli.", "Juni sekitar 700, lalu mulai naik pada Juli.", "Juni sekitar 600, lalu naik lagi pada Juli."],
+ "Setiap tahun angka Juni adalah 1,5 kali angka Mei, lalu Juli turun kembali mendekati angka Mei. Dengan Mei 2026 sebanyak 700, Juni diperkirakan 1,5 × 700 = 1.050 dan Juli turun lagi ke sekitar 700. Angka 900 hanya mengulang Juni 2025 tanpa memperhitungkan kenaikan tahunan.",
+ "Cari pola yang berulang tiap tahun dulu, lalu terapkan pada angka terbaru."),
+(I, "HOTS", "Lima unit kerja mencoba sistem kerja fleksibel dengan hasil berikut.\nUnit 1: ada target mingguan, ada rapat rutin, kinerja naik.\nUnit 2: ada target mingguan, tanpa rapat rutin, kinerja naik.\nUnit 3: tanpa target mingguan, ada rapat rutin, kinerja tetap.\nUnit 4: tanpa target mingguan, tanpa rapat rutin, kinerja turun.\nUnit 5: ada target mingguan, ada rapat rutin, kinerja naik.\n\nGeneralisasi yang paling didukung oleh hasil itu adalah...",
+ ["Kenaikan kinerja lebih terkait dengan target mingguan daripada rapat rutin.", "Kenaikan kinerja lebih terkait dengan rapat rutin daripada target mingguan.", "Kinerja hanya naik jika target mingguan dan rapat rutin berjalan bersama.", "Rapat rutin sama sekali tidak ada kaitannya dengan kinerja unit kerja.", "Sistem kerja fleksibel menaikkan kinerja di semua unit yang mencobanya."],
+ "Semua unit yang punya target mingguan kinerjanya naik, termasuk Unit 2 yang tanpa rapat rutin. Unit 3 punya rapat rutin, tetapi kinerjanya hanya tetap. Rapat rutin tidak bisa disebut tanpa kaitan: di antara unit tanpa target, kinerja unit yang punya rapat bertahan, sedangkan yang tanpa rapat turun.",
+ "Bandingkan unit yang hanya berbeda pada satu hal, misalnya Unit 1 dengan Unit 2 dan Unit 3 dengan Unit 4."),
 
 (S, "EASY", "Semua pegawai yang lulus uji kompetensi menerima sertifikat.\nRani tidak menerima sertifikat.\n\nSimpulan yang tepat adalah...",
  ["Rani tidak lulus uji kompetensi.", "Rani tidak mengikuti uji kompetensi.", "Rani bukan seorang pegawai.", "Semua pegawai menerima sertifikat.", "Rani akan mengulang uji kompetensi."],

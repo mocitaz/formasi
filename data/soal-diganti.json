@@ -5514,5 +5514,3830 @@
       "kemendikdasmen"
     ],
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd09-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "KARTOGRAFER : PETA = LEKSIKOGRAFER : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "ARSIP",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "KAMUS",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "MUSEUM",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SILSILAH",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PIDATO",
+        "score": 0
+      }
+    ],
+    "explanation": "Kartografer adalah ahli yang menyusun peta, sedangkan leksikografer adalah ahli yang menyusun kamus. Arsip dikelola arsiparis, dan museum dikelola kurator.",
+    "quickTip": "Buat kalimatnya: \"... adalah ahli yang menyusun ...\".",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd09-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "RAGI : ADONAN : MENGEMBANG = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PANAS : MENTEGA : MELELEH",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "BUKU : RAK : TERSUSUN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "BENSIN : MESIN : MOTOR",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PISAU : DAPUR : TAJAM",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PETANI : SAWAH : MENANAM",
+        "score": 0
+      }
+    ],
+    "explanation": "Ragi membuat adonan mengembang: unsur pertama menyebabkan perubahan pada unsur kedua. Panas juga membuat mentega meleleh. Petani menanam di sawah, tetapi yang menanam adalah petaninya, bukan sawahnya.",
+    "quickTip": "Ucapkan: \"A membuat B menjadi C\", lalu coba pada tiap opsi.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd09-tiu-03",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Rem menahan laju kendaraan supaya tidak terjadi tabrakan.\n\nKalimat yang hubungan maknanya paling setara adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Lampu menerangi jalan supaya pengendara melihat rambu.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Dokter memeriksa pasien supaya penyakitnya dapat diketahui.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pupuk menambah unsur hara supaya tanaman tumbuh lebih subur.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Anggaran membatasi belanja supaya tidak terjadi pemborosan.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Pelatihan meningkatkan keahlian supaya pegawai naik jabatan.",
+        "score": 0
+      }
+    ],
+    "explanation": "Pola kalimat acuan: pengendali membatasi sesuatu agar akibat buruk tidak terjadi. Anggaran berfungsi sama terhadap belanja. Opsi lain menambah atau menghasilkan sesuatu, bukan membatasi.",
+    "quickTip": "Perhatikan dua kunci: \"menahan\" dan \"supaya tidak\".",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd09-tiu-04",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "EUFEMISME : PENGHALUSAN = IRONI : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PENYINDIRAN",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "PELEBIHAN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PENGULANGAN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PENGORANGAN",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PERBANDINGAN",
+        "score": 0
+      }
+    ],
+    "explanation": "Eufemisme adalah gaya bahasa untuk menghaluskan ungkapan. Ironi adalah gaya bahasa untuk menyindir dengan mengatakan kebalikan dari maksudnya. Pelebihan adalah hiperbola dan pengorangan adalah personifikasi.",
+    "quickTip": "Cari fungsi gaya bahasanya, bukan contoh kalimatnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd09-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-31-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-31-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-31-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-31-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, jumlah titik sama dengan jumlah sisi bangunnya. Pada satu gambar, segi lima hanya berisi 4 titik.",
+    "quickTip": "Hitung sisi, lalu hitung titiknya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd09-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-32-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-32-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-32-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-32-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd09-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar adalah bentuk yang sama yang hanya diputar 90°, 180°, atau 270°. Satu gambar merupakan bayangan cerminnya, sehingga tidak dapat dihasilkan dengan putaran.",
+    "quickTip": "Telusuri dari bulatan ke persegi: arah beloknya harus sama.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-001",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "TERMOMETER : SUHU = BAROMETER : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kelembapan udara",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kecepatan angin",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tekanan udara",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Curah hujan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Ketinggian tempat",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi hubungan pasangan pertama. Termometer adalah alat yang digunakan untuk mengukur suhu. Langkah 2: Terapkan pola hubungan 'alat ukur : besaran yang diukur' pada pasangan kedua. Barometer adalah alat yang digunakan untuk mengukur tekanan udara. Oleh karena itu, jawaban yang tepat adalah C.",
+    "quickTip": "Ubah pasangan kata menjadi kalimat baku: '[Kata 1] adalah alat untuk mengukur [Kata 2]'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-006",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "INSOMNIA : TIDUR = ANOREKSIA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Berjalan",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Makan",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Bernapas",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Mendengar",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Berbicara",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi makna istilah pertama. Insomnia adalah gangguan kesehatan berupa kesulitan untuk tidur. Langkah 2: Terapkan pola 'nama gangguan : aktivitas biologis yang terganggu' pada anoreksia. Anoreksia adalah gangguan yang ditandai dengan hilangnya nafsu makan atau penolakan makan. Jawaban yang tepat adalah B.",
+    "quickTip": "Kenali pola 'gangguan medis : fungsi tubuh normal yang terganggu'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-092",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "PENYAIR : PUISI : ANTOLOGI = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "KARTOGRAFER : PETA : ATLAS",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "PENULIS : KERTAS : PERPUSTAKAAN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KOMPONIS : PIANO : KONSER",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "FOTOGRAFER : KAMERA : STUDIO",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "WARTAWAN : MIKROFON : REDAKSI",
+        "score": 0
+      }
+    ],
+    "explanation": "PENYAIR membuat PUISI, dan kumpulan puisi yang dibukukan disebut ANTOLOGI. Hubungan tiga unsur yang tepat adalah KARTOGRAFER membuat PETA, dan kumpulan peta yang dibukukan disebut ATLAS.",
+    "quickTip": "Untuk analogi 3 kata, cek peran tiap posisi secara ketat: [profesi pembuat] : [karya] : [kumpulan karya].",
+    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-093",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "AMNESIA : INGATAN = AFASIA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PENDENGARAN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "PENGLIHATAN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "BERBAHASA",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "PENCIUMAN",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "KESEIMBANGAN",
+        "score": 0
+      }
+    ],
+    "explanation": "AMNESIA adalah gangguan berupa hilangnya kemampuan INGATAN; selaras dengan AFASIA yang merupakan gangguan neurologis berupa hilangnya kemampuan BERBAHASA/berkomunikasi.",
+    "quickTip": "Hafalkan istilah medis umum yang sering muncul di TIU: amnesia (ingatan), afasia (bahasa), anosmia (penciuman), insomnia (tidur).",
+    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-094",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan analogi paling setara dengan 'Petugas kebersihan menyapu halaman menggunakan sapu lidi agar lingkungan tampak asri' adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Koki memasak rendang di dapur sejak pagi hari.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Nelayan berlayar ke tengah laut saat cuaca cerah.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Petani memanen padi bersama warga desa ketika musim kemarau.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Dokter memeriksa pasien yang datang dengan keluhan demam tinggi.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Penjahit memotong kain menggunakan gunting agar pola baju rapi.",
+        "score": 5
+      }
+    ],
+    "explanation": "Kalimat soal berpola: [Pelaku/profesi] + [tindakan] + [objek] + menggunakan [alat] + agar [tujuan]. Pilihan E memiliki struktur yang persis sama: Penjahit (pelaku) memotong (tindakan) kain (objek) menggunakan gunting (alat) agar pola baju rapi (tujuan).",
+    "quickTip": "Pada analogi kalimat SKD terbaru, petakan unsur fungsionalnya (pelaku–tindakan–alat–tujuan) lalu cari opsi dengan fungsi identik.",
+    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-007",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "SEISMOLOGI : GEMPA BUMI = VULKANOLOGI : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Cuaca",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Batuan sedimen",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Gunung berapi",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Lapisan atmosfer",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Arus laut",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Seismologi adalah cabang ilmu yang mempelajari gempa bumi. Langkah 2: Dengan pola 'cabang ilmu : objek kajian', vulkanologi adalah cabang ilmu yang mempelajari gunung berapi. Maka jawaban yang benar adalah C.",
+    "quickTip": "Pecah akar kata serapan ilmiah: 'vulkano' merujuk pada gunung berapi.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-089",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "AUDIT : PENYIMPANGAN = KARANTINA : ... Hubungan kalimat yang paling tepat untuk melengkapi analogi tersebut adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PENULARAN",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "DOKTER",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "RUMAH SAKIT",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "OBAT",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PASIEN",
+        "score": 0
+      }
+    ],
+    "explanation": "AUDIT dilakukan untuk mendeteksi dan mencegah PENYIMPANGAN; selaras dengan KARANTINA yang dilakukan untuk mencegah PENULARAN (hubungan tindakan pencegahan/pengendalian terhadap risiko utamanya).",
+    "quickTip": "Buat kalimat penghubung yang ketat: '[A] dilakukan untuk mencegah/mengendalikan [B]'.",
+    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-095",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki pola hubungan logis paling setara dengan 'Semakin tinggi tingkat literasi digital masyarakat, semakin rendah kerentanan terhadap penipuan daring' adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semakin banyak buku yang dibaca, semakin luas wawasan seseorang.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semakin rutin kendaraan diservis, semakin kecil risiko kerusakan mesin di jalan.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Semakin cepat kereta melaju, semakin tinggi konsumsi energi listriknya.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semakin besar anggaran promosi, semakin meningkat volume penjualan produk.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Semakin padat arus lalu lintas, semakin lama waktu tempuh menuju kantor.",
+        "score": 0
+      }
+    ],
+    "explanation": "Kalimat soal menyatakan hubungan korelasi berbanding terbalik (negatif): peningkatan faktor preventif menurunkan risiko. Pilihan B adalah satu-satunya kalimat dengan korelasi berbanding terbalik (semakin rutin servis → semakin kecil risiko kerusakan), sedangkan pilihan lain semuanya korelasi searah (positif).",
+    "quickTip": "Perhatikan arah hubungan: 'semakin tinggi → semakin rendah' adalah korelasi berbanding terbalik, bedakan dari korelasi searah.",
+    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-096",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki pola hubungan logis paling setara dengan 'Jika cadangan devisa menipis dan suku bunga global naik, maka nilai tukar mata uang domestik cenderung melemah' adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Apabila hujan turun deras, pertandingan sepak bola akan ditunda.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Karena lupa membawa kartu identitas, peserta tidak diizinkan masuk ruang ujian.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Meskipun biaya produksi meningkat, perusahaan tetap mempertahankan harga jual.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Jika curah hujan ekstrem terjadi dan saluran drainase tersumbat, maka kawasan permukiman rentan tergenang banjir.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Baik pegawai negeri maupun pegawai swasta wajib melaporkan pajak penghasilan tahunan.",
+        "score": 0
+      }
+    ],
+    "explanation": "Kalimat soal memiliki pola implikasi dengan syarat majemuk konjungsi: 'Jika [P] dan [Q], maka [R]'. Pilihan D tepat mengikuti pola yang sama: dua penyebab yang terjadi bersamaan menimbulkan satu akibat.",
+    "quickTip": "Identifikasi kata hubung logika: 'Jika A dan B, maka C' harus dipasangkan dengan kalimat bersyarat ganda yang identik.",
+    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-002",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "NAHKODA : KAPAL = MASINIS : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pesawat",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kereta api",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Bus kota",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Helikopter",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Perahu layar",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Tentukan hubungan kata pertama. Nahkoda adalah profesi yang mengemudikan atau memimpin operasional kapal. Langkah 2: Cari kendaraan yang dikemudikan oleh masinis. Masinis adalah profesi yang mengemudikan kereta api. Jadi, jawaban yang benar adalah B.",
+    "quickTip": "Gunakan pola 'profesi pengemudi : moda transportasi yang dikemudikan'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-011",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "BENIH : TUNAS : POHON = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Telur : Larva : Kupu-kupu",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Air : Sungai : Laut",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Kertas : Buku : Perpustakaan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Pasir : Semen : Rumah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Siswa : Guru : Sekolah",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Analisis hubungan triadik pada soal. Benih berkembang menjadi tunas, lalu tumbuh menjadi pohon (urutan fase perkembangan makhluk hidup dari awal hingga dewasa). Langkah 2: Cari opsi dengan pola urutan metamorfosis/perkembangan biologis yang sama. Telur menetas menjadi larva, lalu berkembang menjadi kupu-kupu. Opsi B, C, D, E bukan urutan fase perkembangan biologis. Jawaban yang tepat adalah A.",
+    "quickTip": "Untuk analogi 3 kata, cek konsistensi relasi dari Kata 1 -> Kata 2 -> Kata 3 sebagai satu proses berurutan.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-017",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Tanpa bahan bakar, sepeda motor tidak dapat melaju di jalan' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Dengan berolahraga secara rutin, kebugaran tubuh dapat terjaga dengan baik.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Tanpa aliran listrik, komputer meja tidak dapat menyala untuk beroperasi.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Meskipun cuaca sangat dingin, para pendaki tetap melanjutkan perjalanan mereka.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Karena lupa membawa kunci, Raka tidak dapat membuka pintu ruang arsip.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Setelah baterai terisi penuh, telepon genggam tersebut segera dicabut dari stopkontak.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Analisis pola kalimat soal: [Ketiadaan sumber energi utama: Tanpa bahan bakar] -> [Mesin/perangkat tidak dapat menjalankan fungsi utamanya: sepeda motor tidak dapat melaju]. Langkah 2: Opsi B memiliki pola hubungan yang identik: [Tanpa aliran listrik (sumber energi)] -> [komputer meja tidak dapat menyala (fungsi utama terhenti)]. Opsi A dan E bersifat positif, C konsesif, dan D menyangkut alat akses (kunci), bukan sumber energi penggerak perangkat. Jawaban yang benar adalah B.",
+    "quickTip": "Cermati jenis syarat mutlaknya: ketiadaan sumber energi membuat perangkat gagal berfungsi.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-023",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki hubungan setara dengan 'Penundaan perawatan rutin jembatan memang menghemat anggaran tahun ini, tetapi berisiko menimbulkan biaya perbaikan jauh lebih besar di masa depan' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Penerapan sistem antrean daring mempermudah masyarakat mendaftar, serta mengurangi penumpukan warga di ruang tunggu.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Penggunaan bahan baku lokal menurunkan ketergantungan impor dan membuka lapangan pekerjaan baru bagi penduduk sekitar.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pengabaian pemeriksaan kesehatan berkala memang menghemat pengeluaran saat ini, tetapi berpotensi memicu biaya pengobatan jauh lebih mahal di kemudian hari.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Peningkatan tarif parkir di pusat kota diterapkan pemerintah agar warga beralih menggunakan transportasi umum massal.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pengurangan jam lembur karyawan sempat menurunkan target produksi bulanan, namun berhasil meningkatkan kepuasan kerja secara menyeluruh.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Petakan relasi sebab-dampak jangka pendek vs jangka panjang: [Pengabaian tindakan preventif] -> keuntungan finansial sesaat ('menghemat saat ini') -> tetapi -> kerugian finansial lebih besar di masa depan ('biaya perbaikan lebih besar'). Langkah 2: Opsi A dan B hanya berisi dampak positif; D berisi tujuan kebijakan; E berisi kerugian jangka pendek yang berbuah keuntungan (arah terbalik). Opsi C persis sejajar: pengabaian pemeriksaan preventif -> hemat saat ini -> risiko biaya pengobatan jauh lebih mahal kelak. Jawaban yang benar adalah C.",
+    "quickTip": "Perhatikan arah pertukaran (trade-off): untung kecil jangka pendek versus rugi besar jangka panjang akibat abai pencegahan.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-003",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "GANDUM : TEPUNG = TEBU : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Gula",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Madu",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Garam",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sirup",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Kopi",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Analisis hubungan pasangan pertama. Gandum merupakan bahan baku nabati utama yang diolah menjadi tepung. Langkah 2: Terapkan hubungan 'bahan baku utama : produk olahan dasar' pada tebu. Tebu adalah bahan baku utama untuk membuat gula. Maka jawaban yang tepat adalah A.",
+    "quickTip": "Pastikan tingkat pengolahan setara: bahan mentah langsung ke produk olahan primer.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-012",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "HAKIM : PALU : PENGADILAN = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Dokter : Pasien : Rumah sakit",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Koki : Pisau : Dapur",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Guru : Murid : Sekolah",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Nelayan : Ikan : Laut",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Petani : Padi : Sawah",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Petakan pola 3 unsur pada soal: Profesi (Hakim) : Alat kerja (Palu) : Tempat kerja (Pengadilan). Langkah 2: Periksa opsi. Pada opsi A, C, D, dan E, unsur kedua adalah objek/sasaran kerja (pasien, murid, ikan, padi), bukan alat kerja. Hanya opsi B yang tepat mengikuti pola Profesi (Koki) : Alat kerja (Pisau) : Tempat kerja (Dapur). Jawaban yang benar adalah B.",
+    "quickTip": "Waspadai jebakan antara 'alat kerja' dan 'objek kerja' pada posisi kata kedua.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-018",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Meskipun harganya mahal, jam tangan antik tersebut tetap diburu para kolektor' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Karena lokasinya sangat strategis, rumah di pusat kota itu terjual dalam sehari.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Agar hasil panen meningkat, petani menambahkan pupuk organik pada lahan jagung.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Walaupun jalurnya curam, puncak gunung tersebut tetap didaki banyak wisatawan.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Sejak jembatan baru diresmikan, waktu tempuh antarkota berkurang secara signifikan.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jika kualitas layanan diperbaiki, tingkat kepuasan masyarakat akan semakin tinggi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi hubungan logis kalimat soal: hubungan konsesif/pertentangan ('Meskipun [hambatan/kekurangan: harganya mahal], [objek] tetap diminati/dituju oleh [subjek]'). Langkah 2: Periksa opsi. Opsi A (sebab-akibat), B (tujuan), D (urutan waktu-dampak), E (syarat). Hanya opsi C yang memiliki pola konsesif setara: 'Walaupun [hambatan: jalurnya curam], [objek: puncak gunung] tetap didaki [subjek: banyak wisatawan]'. Jawaban yang benar adalah C.",
+    "quickTip": "Cocokkan jenis hubungan antarklausa (konsesif, kausal, syarat, tujuan) sebelum membandingkan topik.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-024",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "KATALIS : REAKSI KIMIA = MEDIATOR : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Hukuman pidana",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Perjanjian dagang",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Sidang pengadilan",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penyelesaian sengketa",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Gugatan hukum",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Pahami peran khas katalis secara presisi. Katalis adalah zat yang mempercepat atau memfasilitasi berlangsungnya suatu reaksi kimia tanpa ikut habis/berubah secara permanen sebagai pihak utama hasil reaksi. Langkah 2: Terapkan peran 'pihak/unsur netral pemercepat proses' pada mediator. Mediator adalah pihak netral yang memfasilitasi atau mempercepat proses penyelesaian sengketa tanpa menjadi pihak yang bersengketa. Opsi A, B, C, dan E bukan proses yang secara spesifik dipercepat oleh mediator. Jawaban yang benar adalah D.",
+    "quickTip": "Tentukan definisi fungsional paling tajam dari kata pertama: katalis dan mediator sama-sama 'memfasilitasi/mempercepat proses'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-004",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "BAIT : PUISI = BAB : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Paragraf",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Kalimat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Kamus",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Buku",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Halaman",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi hubungan bagian terhadap keseluruhan. Bait merupakan satuan bagian struktural utama yang menyusun sebuah puisi. Langkah 2: Terapkan pola 'bagian struktural : karya utuh' pada kata bab. Bab merupakan bagian struktural utama yang menyusun sebuah buku. Jawaban yang benar adalah D.",
+    "quickTip": "Jaga arah hubungan: bagian kecil di sebelah kiri, keseluruhan utuh di sebelah kanan.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-013",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "GERIMIS : HUJAN : BADAI = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pagi : Siang : Malam",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Biji : Batang : Daun",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Hangat : Panas : Mendidih",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Kecil : Panjang : Berat",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jalan : Lari : Lompat",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi pola hubungan gradasi intensitas. Gerimis (intensitas rendah) meningkat menjadi hujan (intensitas sedang), lalu menjadi badai (intensitas tinggi/ekstrem). Langkah 2: Opsi C menunjukkan gradasi intensitas suhu yang sejalan: hangat (rendah) -> panas (sedang) -> mendidih (tinggi/ekstrem). Opsi A adalah siklus waktu, B bagian tumbuhan, D dimensi berbeda, E jenis gerak yang bukan gradasi tunggal. Jawaban yang benar adalah C.",
+    "quickTip": "Kenali pola gradasi (tingkatan intensitas dari lemah ke kuat pada satu sifat yang sama).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-019",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Setiap pengunjung perpustakaan wajib menunjukkan kartu anggota sebelum meminjam buku' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Beberapa karyawan perusahaan memilih bekerja dari rumah pada hari Jumat.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Para penonton bertepuk tangan dengan meriah setelah pertunjukan teater berakhir.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pengelola gedung memasang kamera pengawas di setiap sudut area parkir.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Setiap penumpang pesawat wajib menunjukkan pas naik sebelum memasuki kabin.",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Petugas loket melayani pembelian tiket masuk museum mulai pukul delapan pagi.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Urai pola kalimat soal: [Setiap pelaku layanan: pengunjung perpustakaan] + wajib menunjukkan [dokumen akses: kartu anggota] + sebelum [aktivitas utama: meminjam buku]. Langkah 2: Opsi D mengikuti pola syarat prosedural yang sama persis: [Setiap penumpang pesawat] + wajib menunjukkan [pas naik] + sebelum [memasuki kabin]. Opsi lain tidak memuat pola kewajiban prasyarat dokumen sebelum mengakses layanan. Jawaban yang benar adalah D.",
+    "quickTip": "Cocokkan struktur prasyarat prosedural: 'wajib [syarat] sebelum [tindakan]'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-025",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Alih-alih memperbaiki akar penyebab kebocoran pipa, pengelola gedung hanya menampung tetesan air dengan ember' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Setelah menemukan sumber korsleting listrik, teknisi segera mengganti kabel yang sudah usang dengan komponen baru.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Selain memperketat pengawasan lalu lintas, dinas perhubungan juga memperbaiki rambu jalan yang rusak di beberapa titik.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Karena persediaan air bersih menipis, warga mulai membangun sumur resapan di pekarangan rumah masing-masing.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Meskipun jadwal keberangkatan kereta tertunda, pihak stasiun memberikan kompensasi makanan kepada seluruh penumpang.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Bukannya membenahi sistem keamanan server yang rentan, pengelola situs hanya mengganti kata sandi secara berkala.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi pola kritis kalimat soal: 'Alih-alih mengatasi [akar masalah], [pelaku] hanya melakukan [tindakan dangkal/sementara pada gejala]'. Langkah 2: Opsi A menyelesaikan akar masalah; B tindakan komplementer ('selain... juga'); C tindakan adaptif; D kompensasi. Hanya opsi E yang memiliki struktur kontras identik: 'Bukannya membenahi [akar masalah: sistem keamanan rentan], [pelaku] hanya [tindakan permukaan: mengganti kata sandi]'. Jawaban yang benar adalah E.",
+    "quickTip": "Cari pola kontras 'mengabaikan akar masalah, hanya menangani gejala permukaan' ('alih-alih' = 'bukannya').",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-005",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "APOTEKER : OBAT = ARSITEK : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Batu bata",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Jembatan",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Peralatan tukang",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Sertifikat tanah",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Rancangan bangunan",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Tentukan hubungan profesi dan hasil kerja utamanya. Apoteker bertugas meracik dan menyiapkan obat sesuai keahliannya. Langkah 2: Arsitek bertugas menghasilkan rancangan bangunan (bukan membangun fisik secara langsung atau menyediakan material). Jawaban yang paling tepat adalah E.",
+    "quickTip": "Fokus pada keluaran spesifik dari profesi, bukan bahan mentahnya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-014",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "DEHIDRASI : AIR = HIPOKSIA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Darah",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Glukosa",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Vitamin",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Oksigen",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Kalsium",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Dehidrasi adalah kondisi tubuh yang mengalami kekurangan air/cairan. Langkah 2: Terapkan pola 'kondisi defisiensi : zat yang kurang' pada hipoksia. Hipoksia adalah kondisi jaringan tubuh yang mengalami kekurangan oksigen. Oleh karena itu, jawaban yang tepat adalah D.",
+    "quickTip": "Pola soal ini adalah 'kondisi medis akibat kekurangan : unsur yang kurang'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-020",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Semakin tinggi ketinggian suatu tempat, semakin rendah tekanan udaranya' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Semakin lama adonan roti dipanggang, semakin harum aroma yang tercium.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Semakin banyak buku yang dibaca, semakin luas wawasan yang dimiliki seseorang.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Semakin sering atlet berlatih, semakin cepat catatan waktu larinya.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Semakin besar kapasitas tangki air, semakin banyak volume air yang tertampung.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Semakin jauh jarak sumber cahaya, semakin redup intensitas cahaya yang diterima.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi arah korelasi pada kalimat soal: korelasi negatif (berbanding terbalik) — 'Semakin tinggi X, semakin rendah Y'. Langkah 2: Cek arah korelasi tiap opsi. Opsi A (lama -> harum: searah), B (banyak -> luas: searah), C (sering -> cepat/tinggi kecepatan: searah), D (besar -> banyak: searah). Hanya opsi E yang menunjukkan korelasi berbanding terbalik: 'Semakin jauh jarak (meningkat), semakin redup intensitas cahaya (menurun)'. Jawaban yang benar adalah E.",
+    "quickTip": "Perhatikan arah perbandingan: apakah berbanding lurus (naik-naik) atau berbanding terbalik (naik-turun).",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-026",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "ARSIPARIS : DOKUMEN : KRONOLOGIS = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kurator : Karya seni : Tematis",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Pustakawan : Pengunjung : Harian",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Editor : Penulis : Gramatikal",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Akuntan : Pajak : Tahunan",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Apoteker : Resep : Medis",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Urai pola triadik: [Profesi pengelola koleksi: Arsiparis] menata/mengelompokkan [objek koleksi: Dokumen] berdasarkan [prinsip pengklasifikasian: Kronologis]. Langkah 2: Periksa opsi. Opsi B (pengunjung bukan objek koleksi yang diklasifikasikan), C (penulis adalah orang, bukan objek koleksi), D (tahunan adalah periode pelaporan, bukan prinsip kurasi koleksi), E (medis adalah sifat umum, bukan sistem pengelompokan koleksi). Opsi A paling tepat: [Kurator] menata/mengelompokkan [Karya seni] berdasarkan [prinsip pengklasifikasian: Tematis]. Jawaban yang benar adalah A.",
+    "quickTip": "Pastikan kata kedua adalah objek koleksi yang ditata oleh profesi pertama, dan kata ketiga adalah asas penataannya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-009",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "HENING : SUNYI = ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Panas : Dingin",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Cepat : Lambat",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Tinggi : Pendek",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Gersang : Kering",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "Terang : Gelap",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi hubungan pasangan kata pada soal. 'Hening' dan 'sunyi' memiliki hubungan sinonim (persamaan makna yang merujuk pada keadaan tidak ada suara). Langkah 2: Periksa opsi. Opsi A, B, C, dan E merupakan pasangan antonim (lawan kata). Hanya opsi D ('gersang' dan 'kering') yang merupakan pasangan sinonim. Jawaban yang tepat adalah D.",
+    "quickTip": "Bedakan segera apakah pasangan soal berelasi sinonim atau antonim untuk mengeliminasi pengecoh.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-015",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki pola hubungan analogi setara dengan kalimat 'Petani menggunakan cangkul untuk menggemburkan tanah di sawah' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Nelayan menjual ikan hasil tangkapannya di tempat pelelangan ikan.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Dokter memberikan resep obat kepada pasien yang mengalami demam tinggi.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Guru menjelaskan materi sejarah kepada seluruh siswa di dalam kelas.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Montir memeriksa kerusakan mesin kendaraan milik pelanggan di bengkel.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Penjahit menggunakan gunting untuk memotong kain di rumah jahit.",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Urai struktur hubungan kalimat soal: [Profesi: Petani] + menggunakan [Alat: cangkul] + untuk [Aksi pada objek: menggemburkan tanah] + di [Lokasi kerja: sawah]. Langkah 2: Bandingkan tiap opsi. Opsi A, B, C, dan D tidak mencantumkan alat kerja yang digunakan untuk melakukan aksi pada objek. Hanya opsi E yang memuat struktur identik: [Penjahit] + menggunakan [gunting] + untuk [memotong kain] + di [rumah jahit]. Jawaban yang benar adalah E.",
+    "quickTip": "Pada analogi kalimat CAT BKN, petakan peran tiap unsur (Pelaku–Alat–Tujuan–Lokasi) lalu cari kesamaan struktur.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-021",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki hubungan analogi paling setara dengan 'Auditor memeriksa laporan keuangan perusahaan untuk mendeteksi adanya penyimpangan anggaran' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Dokter patologi memeriksa sampel jaringan pasien untuk mendeteksi adanya sel kanker.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Polisi mengatur arus lalu lintas di persimpangan jalan untuk mengurai kemacetan pagi.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Pustakawan menata koleksi buku berdasarkan katalog untuk memudahkan pencarian pengunjung.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Arsitek merevisi denah bangunan bertingkat untuk menyesuaikan anggaran pemilik proyek.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jurnalis mewawancarai narasumber di lokasi kejadian untuk melengkapi berita utama.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Analisis relasi spesifik kalimat soal: [Profesi pemeriksa: Auditor] + memeriksa [objek data/spesimen: laporan keuangan] + untuk mendeteksi [anomali/kelainan: penyimpangan anggaran]. Langkah 2: Evaluasi opsi secara teliti. Opsi B (mengurai masalah, bukan mendeteksi anomali), C (menata/mengorganisasi), D (merevisi/mengubah), E (mengumpulkan informasi). Hanya opsi A yang memiliki relasi identik: [Dokter patologi] + memeriksa [sampel jaringan] + untuk mendeteksi [anomali: sel kanker]. Jawaban yang benar adalah A.",
+    "quickTip": "Pada soal HOTS, semua opsi tampak profesional; kunci pembedanya adalah fungsi spesifik kata kerja ('memeriksa untuk mendeteksi anomali').",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-027",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Kualitas baja tidak ditentukan oleh seberapa mengilap permukaannya, melainkan oleh kekuatan struktur logam di dalamnya' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Keberhasilan sebuah proyek sangat dipengaruhi oleh ketepatan jadwal kerja serta ketersediaan dana operasional.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Mutu sebuah buku tidak diukur dari seberapa menarik desain sampulnya, melainkan dari kedalaman gagasan di dalamnya.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Harga jual buah lokal meningkat tajam apabila pasokan dari daerah sentra produksi berkurang akibat cuaca buruk.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Keindahan taman kota akan tetap terjaga selama masyarakat tidak membuang sampah sembarangan di area hijau.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Daya tahan baterai ponsel pintar cenderung menurun setelah perangkat tersebut digunakan selama lebih dari dua tahun.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Petakan pola retoris kalimat soal: [Nilai/kualitas sejati objek] tidak ditentukan oleh [tampilan luar/superfisial], melainkan oleh [substansi internal/esensi]. Langkah 2: Opsi A (faktor pendukung gabungan), C (hukum pasokan-harga), D (syarat keberlanjutan), E (penurunan fungsi seiring waktu). Opsi B memiliki analogi konseptual yang identik: mutu buku bukan dari tampilan luar (desain sampul), melainkan dari substansi internal (kedalaman gagasan). Jawaban yang benar adalah B.",
+    "quickTip": "Cari pasangan kontras 'bukan tampilan luar (superfisial), melainkan esensi dalam (substansi)'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-010",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "VAKSIN : PENYAKIT = BENDUNGAN : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Sungai",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Irigasi",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Listrik",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Waduk",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Banjir",
+        "score": 5
+      }
+    ],
+    "explanation": "Langkah 1: Tentukan hubungan fungsional pasangan pertama. Vaksin diberikan untuk mencegah timbulnya penyakit. Langkah 2: Terapkan hubungan 'sarana pencegah : bencana/gangguan yang dicegah' pada kata bendungan. Bendungan dibangun salah satunya untuk mencegah banjir. Opsi A adalah lokasi, sedangkan B, C, D adalah manfaat/bagian, bukan hal yang dicegah. Jawaban yang benar adalah E.",
+    "quickTip": "Gunakan kalimat hubung 'X berfungsi untuk mencegah terjadinya Y'.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-016",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "Kalimat yang memiliki hubungan setara dengan 'Hujan deras yang turun semalaman menyebabkan jalan raya tergenang banjir' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Kemarau panjang selama enam bulan mengakibatkan lahan pertanian mengalami kekeringan.",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Warga desa bergotong royong membersihkan selokan sebelum musim penghujan tiba.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Petugas pemadam kebakaran datang segera setelah menerima laporan dari warga.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Angin kencang bertiup dari arah selatan menuju pesisir pantai sepanjang sore.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Pemerintah daerah membangun tanggul beton di sepanjang tepian sungai utama.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi pola hubungan kalimat soal: [Fenomena alam ekstrem: hujan deras semalaman] -> menyebabkan -> [Dampak negatif langsung: jalan raya tergenang banjir]. Langkah 2: Cari kalimat dengan relasi sebab-akibat fenomena alam dan dampak negatif yang setara. Opsi A memenuhi pola tersebut: [Kemarau panjang selama enam bulan] -> mengakibatkan -> [lahan pertanian mengalami kekeringan]. Opsi B, C, D, dan E bukan pola sebab-akibat fenomena alam terhadap bencana/dampak. Jawaban yang benar adalah A.",
+    "quickTip": "Identifikasi konjungsi kausalitas ('menyebabkan', 'mengakibatkan') dan kesetaraan sifat sebab-akibatnya.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-022",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki pola hubungan setara dengan 'Kebijakan subsidi pupuk dimaksudkan untuk menekan biaya produksi petani, bukan untuk menggantikan upaya peningkatan kualitas benih' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pembangunan jalan tol bertujuan mempercepat distribusi logistik sekaligus mendorong pertumbuhan ekonomi daerah.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Program beasiswa pendidikan ditujukan untuk meringankan beban biaya kuliah mahasiswa, bukan untuk menghapus kewajiban menjaga prestasi akademik.",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "Pelatihan kerja bagi lulusan baru diselenggarakan pemerintah agar angka pengangguran terbuka dapat menurun secara bertahap.",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Penerapan sistem kerja hibrida membuat karyawan lebih fleksibel, meskipun koordinasi tim tatap muka menjadi lebih jarang.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Penggunaan energi surya memerlukan biaya pemasangan awal yang tinggi, tetapi mampu menghemat pengeluaran listrik jangka panjang.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Urai struktur retoris kalimat soal: [Kebijakan/Program] + bertujuan [meringankan beban/tujuan utama], bukan untuk [menghilangkan kewajiban/upaya lain yang tetap perlu dilakukan]. Langkah 2: Periksa pola antarklausa. Opsi A (tujuan ganda dengan 'sekaligus'), C (tujuan tunggal), D (dampak + konsesif), E (biaya vs manfaat). Hanya opsi B yang tepat mengikuti pola 'tujuan utama X, bukan untuk meniadakan keharusan Y'. Jawaban yang benar adalah B.",
+    "quickTip": "Identifikasi penanda kontras batasan tujuan ('dimaksudkan untuk ..., bukan untuk ...').",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-028",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "Kalimat yang memiliki hubungan setara dengan 'Jika ketersediaan bahan baku terganggu sementara permintaan pasar tetap tinggi, harga produk di tingkat konsumen akan melonjak' adalah ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Apabila pasokan listrik stabil dan kapasitas mesin pabrik ditambah, jumlah produksi harian akan meningkat pesat.",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "Karena biaya pengiriman turun secara drastis, harga bahan pokok di wilayah terpencil menjadi lebih terjangkau.",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Apabila jumlah armada bus berkurang sementara jumlah penumpang tetap padat, waktu tunggu di halte akan semakin lama.",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "Meskipun minat pembeli menurun pada akhir tahun, produsen tetap mempertahankan harga jual produk unggulannya.",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Jika seluruh pegawai hadir tepat waktu, pelayanan administrasi di kantor kelurahan dapat selesai sebelum siang hari.",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Identifikasi struktur logis dua variabel pada kalimat soal: Jika [Pasokan/kapasitas menurun] SEMENTARA [Kebutuhan/permintaan tetap tinggi], maka [Tekanan/dampak negatif meningkat]. Langkah 2: Periksa opsi. Opsi A (dua kondisi positif -> hasil positif), B (satu sebab -> dampak positif), D (konsesif), E (satu syarat positif -> hasil positif). Opsi C memiliki struktur kondisi ganda dan dampak yang persis setara: [Kapasitas turun: jumlah armada bus berkurang] sementara [Kebutuhan tetap tinggi: jumlah penumpang tetap padat] -> [Dampak negatif meningkat: waktu tunggu semakin lama]. Jawaban yang benar adalah C.",
+    "quickTip": "Petakan dua kondisi simultan ('pasokan turun + permintaan tetap tinggi') yang memicu kemacetan atau lonjakan dampak negatif.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd10-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "GERGAJI : KAYU = GUNTING : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "JARUM",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "LIPATAN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PENJAHIT",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "BENANG",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "KAIN",
+        "score": 5
+      }
+    ],
+    "explanation": "Gergaji dipakai untuk memotong kayu, sedangkan gunting dipakai untuk memotong kain. Penjahit adalah pemakai gunting, bukan bahan yang dipotong.",
+    "quickTip": "Buat kalimatnya: \"... dipakai untuk memotong ...\".",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd10-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "JANGKAR : KAPAL = PASAK : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PALU",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "KEMAH",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TENDA",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "TANAH",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PENDAKI",
+        "score": 0
+      }
+    ],
+    "explanation": "Jangkar menahan kapal agar tidak bergeser, sedangkan pasak menahan tenda agar tidak bergeser. Tanah adalah tempat pasak ditancapkan, setara dengan dasar laut, bukan kapal. Kemah berarti kegiatan atau tempat bermalamnya.",
+    "quickTip": "Ucapkan: \"... menahan ... agar tidak bergeser\".",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd10-tiu-03",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "SUMUR : AIR : MINUM = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "TAMBANG : BATU BARA : MEMBAKAR",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "SEKOLAH : GURU : MENGAJAR",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KUE : TEPUNG : MENGADUK",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "JENDELA : KACA : MEMBUKA",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PASAR : PEDAGANG : MEMBELI",
+        "score": 0
+      }
+    ],
+    "explanation": "Sumur adalah tempat mengambil air, dan air dipakai untuk minum. Tambang adalah tempat mengambil batu bara, dan batu bara dipakai untuk membakar. Guru dan pedagang adalah pelaku kegiatan, bukan bahan yang diambil.",
+    "quickTip": "Unsur kedua harus diambil dari unsur pertama, lalu dipakai untuk unsur ketiga.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd10-tiu-04",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "FANATIK : ANTUSIAS = ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "RAJIN : TEKUN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "KIKIR : HEMAT",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "BERANI : NEKAT",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "HEMAT : BOROS",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "SEDIH : GEMBIRA",
+        "score": 0
+      }
+    ],
+    "explanation": "Fanatik adalah bentuk berlebihan dari antusias, sehingga unsur pertama bernilai negatif dan unsur kedua wajar. Kikir adalah bentuk berlebihan dari hemat. Berani : nekat memiliki hubungan yang sama, tetapi urutannya terbalik.",
+    "quickTip": "Periksa arahnya: yang berlebihan harus disebut lebih dahulu.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd11-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "TIMBANGAN : BERAT = ODOMETER : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "JARAK",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "JALAN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "MOBIL",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PENGEMUDI",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "BENSIN",
+        "score": 0
+      }
+    ],
+    "explanation": "Timbangan adalah alat untuk mengukur berat, sedangkan odometer adalah alat untuk mengukur jarak tempuh. Mobil adalah tempat odometer dipasang, bukan yang diukur.",
+    "quickTip": "Buat kalimatnya: \"... dipakai untuk mengukur ...\".",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd11-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "KUNCI : GEMBOK : TERBUKA = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "GURU : MURID : SEKOLAH",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "PENA : TINTA : HABIS",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "ROTI : MENTEGA : MANIS",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "HUJAN : PAYUNG : BASAH",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "SAKELAR : LAMPU : MENYALA",
+        "score": 5
+      }
+    ],
+    "explanation": "Kunci dipakai untuk membuat gembok terbuka, dan sakelar dipakai untuk membuat lampu menyala. Pada pilihan lain, unsur pertama tidak membuat unsur kedua berada dalam keadaan pada unsur ketiga.",
+    "quickTip": "Ucapkan: \"... dipakai agar ... menjadi ...\".",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd11-tiu-03",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "KOKI : RESEP = PEMAIN MUSIK : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "GITAR",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "KONSER",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PENONTON",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PANGGUNG",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PARTITUR",
+        "score": 5
+      }
+    ],
+    "explanation": "Koki mengikuti petunjuk tertulis berupa resep, sedangkan pemain musik mengikuti petunjuk tertulis berupa partitur. Gitar adalah alat, setara dengan wajan bagi koki.",
+    "quickTip": "Cari petunjuk tertulisnya, bukan alat atau tempatnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd11-tiu-04",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "HIPOTESIS : PENELITIAN = DAKWAAN : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PERSIDANGAN",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "PENJARA",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "HUKUMAN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "JAKSA",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "TERDAKWA",
+        "score": 0
+      }
+    ],
+    "explanation": "Hipotesis adalah dugaan yang diuji kebenarannya melalui penelitian. Dakwaan adalah tuduhan yang diuji kebenarannya melalui persidangan. Hukuman baru muncul setelah pengujian selesai, dan jaksa adalah penyusun dakwaannya.",
+    "quickTip": "Ucapkan: \"kebenaran ... diuji melalui ...\".",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd12-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "HAKIM : MEMUTUS = JAKSA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "MEMBELA",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "MENENGAHI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "MENUNTUT",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "MENAHAN",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "MENCATAT",
+        "score": 0
+      }
+    ],
+    "explanation": "Tugas utama hakim dalam sidang adalah memutus perkara, sedangkan tugas utama jaksa adalah menuntut.",
+    "quickTip": "Buat kalimat: tugas X dalam sidang adalah Y.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd12-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "PROLOG : EPILOG = FAJAR : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SIANG",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "PAGI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "MATAHARI",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SENJA",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "MALAM",
+        "score": 0
+      }
+    ],
+    "explanation": "Prolog membuka dan epilog menutup sebuah pertunjukan. Fajar membuka hari terang, dan senja menutupnya.",
+    "quickTip": "Pasangannya adalah pembuka dan penutup, bukan urutan berikutnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd12-tiu-03",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "HAUS : MINUM : SEGAR = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "LAPAR : NASI : MAKAN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "DINGIN : HUJAN : BASAH",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "LELAH : ISTIRAHAT : BUGAR",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "KOTOR : SABUN : MANDI",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "SAKIT : DEMAM : OBAT",
+        "score": 0
+      }
+    ],
+    "explanation": "Haus adalah keadaan yang diatasi dengan minum dan menghasilkan keadaan segar. Lelah diatasi dengan istirahat dan menghasilkan keadaan bugar. Pada pilihan lain, urutan keadaan, tindakan, dan hasil tidak terpenuhi.",
+    "quickTip": "Urutannya: keadaan, tindakan, hasil.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd12-tiu-04",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "AKSIOMA : TEOREMA = PREMIS : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "DEFINISI",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "ANGGAPAN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PERTANYAAN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "HIPOTESIS",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "SIMPULAN",
+        "score": 5
+      }
+    ],
+    "explanation": "Aksioma adalah pernyataan yang diterima sebagai dasar, lalu teorema diturunkan darinya. Premis menjadi dasar penalaran, dan simpulan diturunkan darinya. Anggapan setara dengan premis, bukan hasilnya.",
+    "quickTip": "Cari yang diturunkan dari kata pertama.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "RAWAN : AMAN = LANGKA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "MELIMPAH",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "BERHARGA",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TERBATAS",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PUNAH",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "JARANG",
+        "score": 0
+      }
+    ],
+    "explanation": "Rawan berlawanan makna dengan aman. Lawan kata langka adalah melimpah, sedangkan jarang dan terbatas justru sejalan dengannya.",
+    "quickTip": "Tentukan dahulu apakah pasangannya bersinonim atau berlawanan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "KARAT : BESI = JAMUR : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SPORA",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "RAGI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TANAH",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "LEMBAP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "ROTI",
+        "score": 5
+      }
+    ],
+    "explanation": "Karat adalah kerusakan yang tumbuh pada besi yang dibiarkan. Jamur adalah kerusakan yang tumbuh pada roti yang dibiarkan. Lembap adalah penyebabnya, bukan benda yang rusak.",
+    "quickTip": "Buat kalimat: X merusak Y yang dibiarkan.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-03",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "GERSANG : TUMBUHAN = GEGABAH : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "KEBERANIAN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "TINDAKAN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KESALAHAN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "KECEPATAN",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PERTIMBANGAN",
+        "score": 5
+      }
+    ],
+    "explanation": "Gersang adalah keadaan tanpa tumbuhan. Gegabah adalah bertindak tanpa pertimbangan. Kesalahan adalah akibat yang mungkin muncul, bukan sesuatu yang tidak ada.",
+    "quickTip": "Hubungannya: kata pertama berarti ketiadaan kata kedua.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-04",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "KELUHAN : DIAGNOSIS : TERAPI = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "GEJALA : PENYAKIT : DOKTER",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "LAPORAN : ARSIP : LEMARI",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "SOLUSI : MASALAH : ANALISIS",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "MASALAH : ANALISIS : SOLUSI",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "RENCANA : ANGGARAN : RAPAT",
+        "score": 0
+      }
+    ],
+    "explanation": "Urutannya adalah keadaan awal, penelusuran penyebab, lalu penanganan. Masalah, analisis, dan solusi memiliki urutan yang sama.",
+    "quickTip": "Periksa urutan ketiganya, bukan hanya kedekatan bidangnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd14-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "HELM : BENTURAN = PAYUNG : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "HUJAN",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "KAIN",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TANGAN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "MUSIM",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "AWAN",
+        "score": 0
+      }
+    ],
+    "explanation": "Helm melindungi pemakainya dari benturan. Payung melindungi pemakainya dari hujan.",
+    "quickTip": "Buat kalimat: X melindungi dari Y.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd14-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "KATA : KALIMAT = NADA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "GITAR",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "SUARA",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TELINGA",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "PENYANYI",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "MELODI",
+        "score": 5
+      }
+    ],
+    "explanation": "Kata disusun menjadi kalimat. Nada disusun menjadi melodi. Suara adalah bahan nada, bukan hasil susunannya.",
+    "quickTip": "Hubungannya: unsur dan susunan yang dibentuknya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd15-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "NELAYAN : JALA = PETANI : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "PADI",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "SAWAH",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PUPUK",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "CANGKUL",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "PANEN",
+        "score": 0
+      }
+    ],
+    "explanation": "Jala adalah alat kerja nelayan. Cangkul adalah alat kerja petani. Pupuk adalah bahan, bukan alat.",
+    "quickTip": "Buat kalimat: X bekerja memakai alat Y.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd15-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "DERMAGA : KAPAL = LANDASAN : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "HANGAR",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "PENUMPANG",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PILOT",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "SAYAP",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PESAWAT",
+        "score": 5
+      }
+    ],
+    "explanation": "Dermaga adalah tempat kapal datang dan berangkat. Landasan adalah tempat pesawat datang dan berangkat.",
+    "quickTip": "Buat kalimat: X adalah tempat Y datang dan berangkat.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd15-tiu-03",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "OPTIMISTIS : PESIMISTIS = PROGRESIF : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "MODERN",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "AKTIF",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KONSERVATIF",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "RADIKAL",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "AGRESIF",
+        "score": 0
+      }
+    ],
+    "explanation": "Optimistis berlawanan dengan pesimistis. Progresif berarti menghendaki kemajuan dan perubahan, lawannya konservatif, yaitu mempertahankan keadaan lama.",
+    "quickTip": "Cari lawan kata, bukan kata yang bunyinya mirip.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd15-tiu-04",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "BENIH : BIBIT : POHON = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "DRAF : NASKAH : BUKU",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "BUKU : BAB : PARAGRAF",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "KERTAS : PENA : TINTA",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "BUKU : NASKAH : DRAF",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PENULIS : PENERBIT : PEMBACA",
+        "score": 0
+      }
+    ],
+    "explanation": "Benih, bibit, dan pohon adalah tahap perkembangan satu hal dari awal sampai jadi. Draf, naskah, dan buku memiliki urutan yang sama. Pilihan dengan urutan terbalik tidak tepat.",
+    "quickTip": "Periksa apakah ketiganya satu hal yang berkembang, lalu cek arahnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd16-tiu-01",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "KAKI : SEPATU = KEPALA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "RAMBUT",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "LEHER",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TOPI",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "SISIR",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "KALUNG",
+        "score": 0
+      }
+    ],
+    "explanation": "Sepatu dipakai di kaki. Topi dipakai di kepala. Sisir dipakai untuk rambut, tetapi tidak dikenakan di kepala.",
+    "quickTip": "Buat kalimat: Y dikenakan di X.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd16-tiu-02",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "MEDIUM",
+    "stem": "MIKROSKOP : KECIL = TELESKOP : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "LENSA",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "BINTANG",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TERANG",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "BESAR",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "JAUH",
+        "score": 5
+      }
+    ],
+    "explanation": "Mikroskop dipakai untuk melihat benda yang kecil. Teleskop dipakai untuk melihat benda yang jauh. Bintang adalah contoh bendanya, bukan sifatnya.",
+    "quickTip": "Hubungannya: alat dan sifat benda yang dilihat.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd16-tiu-03",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "MENDUNG : HUJAN : BANJIR = ... : ... : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "BEGADANG : MENGANTUK : KECELAKAAN",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "KECELAKAAN : MENGANTUK : BEGADANG",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "API : AIR : TANAH",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "GURU : MURID : SEKOLAH",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "PAGI : SIANG : MALAM",
+        "score": 0
+      }
+    ],
+    "explanation": "Mendung mendahului hujan, dan hujan dapat menyebabkan banjir. Begadang menyebabkan mengantuk, dan mengantuk dapat menyebabkan kecelakaan. Pagi, siang, dan malam berurutan, tetapi tidak saling menyebabkan.",
+    "quickTip": "Bedakan urutan waktu dengan hubungan sebab-akibat.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd16-tiu-04",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "HOTS",
+    "stem": "LATEN : TAMPAK = SEMENTARA : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SEBENTAR",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "SEKARANG",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "TERTUNDA",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "BERGANTI",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "TETAP",
+        "score": 5
+      }
+    ],
+    "explanation": "Laten berarti tersembunyi, lawannya tampak. Sementara berarti tidak untuk selamanya, lawannya tetap. Sebentar justru sejalan dengan sementara.",
+    "quickTip": "Tentukan arti kata yang jarang dipakai lebih dahulu.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-029",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-029-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-046",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-046-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-048",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-048-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
+    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-033",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-033-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
+    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-055",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-055-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-056",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Amati hubungan antara bangun luar dan bangun dalam pada kelima gambar berikut. Manakah satu gambar yang TIDAK mengikuti pola yang sama?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-056-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, jumlah sisi bangun luar selalu lebih banyak 1 sisi daripada bangun di dalamnya (4→3, 5→4, 6→5). Hanya satu gambar yang melanggar aturan karena bangun luarnya segitiga (3 sisi) sedangkan dalamnya persegi (4 sisi).",
+    "quickTip": "Bandingkan jumlah sisi bangun luar vs bangun dalam pada setiap opsi.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-030",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-030-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
+    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-040",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-040-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-049",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-049-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-031",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-031-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-051",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Perhatikan posisi juring berwarna dan titik hitam pada kelima pilihan gambar berikut. Manakah satu gambar yang berbeda dari keempat lainnya?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-051-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar lainnya, titik hitam di luar lingkaran selalu terletak di sudut yang SEARAH / berdekatan dengan kuadran juring berwarna. Hanya satu gambar yang menempatkan titik hitam di sudut yang berseberangan.",
+    "quickTip": "Cek posisi relatif titik hitam terhadap juring berwarna: sama kuadran atau berseberangan.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-037",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-037-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd10-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, bangun dalam memiliki sisi satu lebih sedikit daripada bangun luar. Pada satu gambar, segi enam berisi segi empat sehingga selisihnya dua.",
+    "quickTip": "Hitung sisi luar dikurangi sisi dalam.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd10-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd10-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, panah merah berada 90° searah jarum jam dari panah hitam. Pada satu gambar, panah merah berada 90° berlawanan arah jarum jam.",
+    "quickTip": "Dari panah hitam, putar ke panah merah lewat jalan terpendek dan lihat arahnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd11-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, susunan lajur sama bila dibaca dari kiri maupun dari kanan. Pada satu gambar, susunannya hitam-hitam-putih-hitam-putih sehingga tidak simetris.",
+    "quickTip": "Lipat gambar di lajur tengah: kedua sisinya harus sama.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd11-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, jalur berbelok dua kali. Pada satu gambar, jalur berbelok di setiap titik sehingga beloknya tiga kali. Panjang semua jalur sama.",
+    "quickTip": "Hitung belokannya, bukan panjang atau arah jalurnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd12-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, jumlah balok kedua menara adalah enam. Pada satu gambar jumlahnya tujuh, yaitu empat dan tiga.",
+    "quickTip": "Jumlahkan kedua menara, jangan hanya membandingkan tingginya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd12-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar adalah bentuk yang sama setelah diputar: dilihat dari pangkal ke ujung tiang, benderanya selalu di sebelah kanan. Pada satu gambar benderanya di sebelah kiri, jadi bentuk itu dicerminkan.",
+    "quickTip": "Bayangkan berjalan dari titik merah ke ujung tiang, lalu lihat letak benderanya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-C.svg",
+        "score": 5
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, daun kiri tepat satu lebih banyak daripada daun kanan. Pada satu gambar selisihnya dua, yaitu 4 dan 2.",
+    "quickTip": "Hitung selisih daun kiri dan kanan, abaikan warna bulatannya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd13-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, banyak titik selalu satu lebih sedikit daripada banyak sisi. Pada satu gambar, segi enam hanya berisi empat titik. Letak sisi merah tidak membentuk pola.",
+    "quickTip": "Cari hubungan antara banyak sisi dan banyak titik.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd14-tiu-30",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-30-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, kotak hitam dan bulatan merah tepat berseberangan, yaitu berjarak empat perhentian. Pada satu gambar jaraknya hanya tiga.",
+    "quickTip": "Hitung jarak kedua benda di sepanjang garis.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd14-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Banyak titik potong pada empat gambar adalah 6, yaitu 1 × 6, 6 × 1, 2 × 3, dan 3 × 2. Pada satu gambar banyaknya 2 × 4 = 8.",
+    "quickTip": "Kalikan banyak garis tegak dengan banyak garis datar.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd14-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd14-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Ikan dengan belang ganjil bermata hitam, sedangkan ikan dengan belang genap bermata putih. Satu ikan berbelang tiga, tetapi bermata putih. Arah hadapnya tidak membentuk pola.",
+    "quickTip": "Hubungkan banyak belang dengan warna mata.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd15-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-A.svg",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Rumah dengan jendela genap bercerobong, sedangkan rumah dengan jendela ganjil tidak. Satu rumah berjendela tiga, tetapi bercerobong. Letak pintunya tidak membentuk pola.",
+    "quickTip": "Hubungkan banyak jendela dengan cerobong.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd15-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Bulatan berada di ujung kanan bila puncaknya genap dan di ujung kiri bila ganjil. Satu gambar memiliki empat puncak, tetapi bulatannya di kiri. Warna bulatan tidak membentuk pola.",
+    "quickTip": "Hitung puncaknya, lalu bandingkan dengan letak bulatannya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd16-tiu-31",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "MEDIUM",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-31-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Pada empat gambar, ruas hitam berada tepat di tengah. Pada satu gambar, ruas hitam adalah ruas kedua dari lima ruas. Arah gagang tidak membentuk pola.",
+    "quickTip": "Bandingkan banyak ruas di kiri dan di kanan ruas hitam.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-skd16-tiu-32",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "HOTS",
+    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-B.svg",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-D.svg",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v3/q-skd16-tiu-32-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Roda bergigi genap berlubang bulat, sedangkan roda bergigi ganjil berlubang persegi. Satu roda bergigi enam, tetapi berlubang persegi.",
+    "quickTip": "Hubungkan banyak gigi dengan bentuk lubangnya.",
+    "reference": "Kisi-kisi TIU SKD",
+    "status": "PUBLISHED"
   }
 ]

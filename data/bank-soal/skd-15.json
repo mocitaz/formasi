@@ -1203,39 +1203,39 @@
     "id": "q-skd15-tiu-01",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "NELAYAN : JALA = PETANI : ...",
+    "stem": "Tiga usaha makanan menunjukkan perkembangan berikut.\n(1) Rumah Makan Sari pindah ke dekat stasiun, pembelinya bertambah.\n(2) Kedai Rasa pindah ke dekat stasiun, pembelinya bertambah.\n(3) Warung Ibu tetap di tempat lama, pembelinya tidak berubah.\n\nBulan depan Depot Murni pindah ke dekat stasiun. Perkiraan yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "PADI",
+        "text": "Pembeli Warung Ibu habis seluruhnya.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "SAWAH",
+        "text": "Pembeli Depot Murni berkurang.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "PUPUK",
+        "text": "Pembeli Depot Murni berlipat dua.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "CANGKUL",
+        "text": "Pembeli Depot Murni bertambah.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "PANEN",
+        "text": "Harga makanan Depot Murni turun.",
         "score": 0
       }
     ],
-    "explanation": "Jala adalah alat kerja nelayan. Cangkul adalah alat kerja petani. Pupuk adalah bahan, bukan alat.",
-    "quickTip": "Buat kalimat: X bekerja memakai alat Y.",
+    "explanation": "Dua usaha yang pindah ke dekat stasiun mendapat lebih banyak pembeli, sedangkan yang tidak pindah tetap. Depot Murni paling mungkin mengikuti pola yang sama. Besar kenaikannya dan perubahan harga tidak disebutkan.",
+    "quickTip": "Samakan keadaannya dengan contoh yang ada, dan jangan menambah angka sendiri.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1243,39 +1243,39 @@
     "id": "q-skd15-tiu-02",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "DERMAGA : KAPAL = LANDASAN : ...",
+    "stem": "Rata-rata lama tindak lanjut surat di empat kantor:\n10 persen suratnya digital: 9 hari\n40 persen suratnya digital: 7 hari\n70 persen suratnya digital: 5 hari\n100 persen suratnya digital: 3 hari\n\nKantor lain yang sejenis memakai surat digital sebanyak 55 persen. Perkiraan lama tindak lanjut yang paling mungkin adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "HANGAR",
+        "text": "Sekitar 5 hari",
         "score": 0
       },
       {
         "key": "B",
-        "text": "PENUMPANG",
+        "text": "Sekitar 7 hari",
         "score": 0
       },
       {
         "key": "C",
-        "text": "PILOT",
+        "text": "Sekitar 8 hari",
         "score": 0
       },
       {
         "key": "D",
-        "text": "SAYAP",
+        "text": "Sekitar 4 hari",
         "score": 0
       },
       {
         "key": "E",
-        "text": "PESAWAT",
+        "text": "Sekitar 6 hari",
         "score": 5
       }
     ],
-    "explanation": "Dermaga adalah tempat kapal datang dan berangkat. Landasan adalah tempat pesawat datang dan berangkat.",
-    "quickTip": "Buat kalimat: X adalah tempat Y datang dan berangkat.",
+    "explanation": "Setiap tambahan 30 persen surat digital mempersingkat waktu 2 hari. Angka 55 persen tepat berada di tengah antara 40 persen (7 hari) dan 70 persen (5 hari), sehingga perkiraannya sekitar 6 hari.",
+    "quickTip": "Cari dua baris yang mengapit angka yang ditanya, lalu ambil tengahnya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1283,39 +1283,39 @@
     "id": "q-skd15-tiu-03",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "OPTIMISTIS : PESIMISTIS = PROGRESIF : ...",
+    "stem": "Data dari sebuah kota pada bulan yang sama:\n(1) Harga bahan bakar minyak (BBM) naik.\n(2) Jumlah mobil di jalan tol pada jam kerja berkurang.\n(3) Jumlah penumpang kereta pada jam kerja bertambah.\n(4) Jumlah orang yang bekerja tidak berubah.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "MODERN",
+        "text": "Jalan tol ditutup sehingga para pekerja tidak masuk kantor.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "AKTIF",
+        "text": "Banyak pekerja berhenti bekerja karena harga BBM naik.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "KONSERVATIF",
+        "text": "Sebagian pekerja beralih ke kereta karena harga BBM naik.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "RADIKAL",
+        "text": "Sebagian pekerja membeli mobil baru karena jalan tol lebih sepi.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "AGRESIF",
+        "text": "Tarif kereta dinaikkan sehingga penumpangnya bertambah.",
         "score": 0
       }
     ],
-    "explanation": "Optimistis berlawanan dengan pesimistis. Progresif berarti menghendaki kemajuan dan perubahan, lawannya konservatif, yaitu mempertahankan keadaan lama.",
-    "quickTip": "Cari lawan kata, bukan kata yang bunyinya mirip.",
+    "explanation": "Mobil berkurang dan penumpang kereta bertambah, sementara jumlah pekerja tetap. Artinya, orang yang sama berganti kendaraan, dan kenaikan harga BBM memberi alasannya. Berhenti bekerja dibantah catatan (4).",
+    "quickTip": "Satu turun dan satu naik dengan jumlah orang tetap berarti ada perpindahan.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1323,39 +1323,39 @@
     "id": "q-skd15-tiu-04",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "BENIH : BIBIT : POHON = ... : ... : ...",
+    "stem": "Sepuluh pegawai dengan nilai kinerja terendah pada bulan Mei mengikuti pelatihan. Pada bulan Juni nilai mereka naik. Bagian kepegawaian menyimpulkan bahwa pelatihan itu berhasil.\n\nFakta yang paling **melemahkan** simpulan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "DRAF : NASKAH : BUKU",
+        "text": "Pegawai bernilai rendah yang tidak dilatih juga naik sama besar.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "BUKU : BAB : PARAGRAF",
+        "text": "Nilai bulan Mei dan Juni dihitung dengan rumus yang sama persis.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "KERTAS : PENA : TINTA",
+        "text": "Pengajarnya sama dengan pengajar pelatihan pada tahun sebelumnya.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "BUKU : NASKAH : DRAF",
+        "text": "Dua pegawai yang dilatih berasal dari bagian yang baru dibentuk.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "PENULIS : PENERBIT : PEMBACA",
+        "text": "Pegawai yang dilatih menganggap materinya mudah untuk diikuti.",
         "score": 0
       }
     ],
-    "explanation": "Benih, bibit, dan pohon adalah tahap perkembangan satu hal dari awal sampai jadi. Draf, naskah, dan buku memiliki urutan yang sama. Pilihan dengan urutan terbalik tidak tepat.",
-    "quickTip": "Periksa apakah ketiganya satu hal yang berkembang, lalu cek arahnya.",
+    "explanation": "Jika pegawai yang tidak dilatih mengalami kenaikan yang sama, kenaikan itu tidak bisa dianggap hasil pelatihan. Rumus penilaian yang sama justru membuat perbandingan Mei dan Juni sah.",
+    "quickTip": "Tanyakan: apakah hasilnya tetap terjadi tanpa perlakuan itu?",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2418,44 +2418,44 @@
     "id": "q-skd15-tiu-31",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd15-tiu-31-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-matriks-opt-A.svg",
         "score": 5
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-31-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Rumah dengan jendela genap bercerobong, sedangkan rumah dengan jendela ganjil tidak. Satu rumah berjendela tiga, tetapi bercerobong. Letak pintunya tidak membentuk pola.",
-    "quickTip": "Hubungkan banyak jendela dengan cerobong.",
+    "explanation": "Ke kanan, lengan mendatar bertambah satu petak. Ke bawah, lengan tegak bertambah satu petak. Petak merah selalu berada di ujung kanan lengan mendatar, jadi kotak terakhir memiliki dua lengan sepanjang tiga petak dengan petak merah di kanan atas.",
+    "quickTip": "Hitung panjang tiap lengan, lalu periksa letak petak merah.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2463,44 +2463,44 @@
     "id": "q-skd15-tiu-32",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd15-tiu-32-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-matriks-opt-B.svg",
         "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd15-tiu-32-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Bulatan berada di ujung kanan bila puncaknya genap dan di ujung kiri bila ganjil. Satu gambar memiliki empat puncak, tetapi bulatannya di kiri. Warna bulatan tidak membentuk pola.",
-    "quickTip": "Hitung puncaknya, lalu bandingkan dengan letak bulatannya.",
+    "explanation": "Jumlah manik di tiap tiang pada gambar ketiga adalah gambar pertama dikurangi gambar kedua. Pada baris ketiga: 2 − 1 = 1, 2 − 0 = 2, dan 3 − 1 = 2.",
+    "quickTip": "Kurangkan tiang demi tiang, termasuk tiang yang kosong.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },

@@ -112,6 +112,7 @@ export const SUBTOPICS_BY_CATEGORY: Record<QuestionCategory, string[]> = {
   TWK: ["Nasionalisme", "Integritas", "Bela Negara", "Pilar Negara", "Bahasa Negara"],
   TIU: [
     "Verbal — Analogi",
+    "Verbal — Penalaran Induktif",
     "Verbal — Silogisme",
     "Verbal — Analitis",
     "Numerik — Berhitung & Pecahan",
@@ -119,6 +120,7 @@ export const SUBTOPICS_BY_CATEGORY: Record<QuestionCategory, string[]> = {
     "Numerik — Perbandingan Kuantitatif",
     "Numerik — Soal Cerita",
     "Figural — Analogi",
+    "Figural — Penalaran Matriks",
     "Figural — Ketidaksamaan",
     "Figural — Serial",
   ],

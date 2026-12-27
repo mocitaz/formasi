@@ -1203,39 +1203,39 @@
     "id": "q-skd13-tiu-01",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "RAWAN : AMAN = LANGKA : ...",
+    "stem": "Sebuah kota mencatat keterisian hotel pada bulan Agustus.\nFestival diadakan pada 2014, 2017, 2020, dan 2023: hotel hampir penuh.\nTahun lain tanpa festival: hotel terisi sekitar 60 persen.\n\nPerkiraan yang paling mungkin untuk bulan Agustus berikutnya adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "MELIMPAH",
+        "text": "Hampir penuh pada 2026, lalu sekitar 60 persen pada 2027.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "BERHARGA",
+        "text": "Sekitar 60 persen pada 2026, lalu tetap 60 persen pada 2027.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "TERBATAS",
+        "text": "Sekitar 60 persen pada 2026, lalu hampir penuh pada 2027.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "PUNAH",
+        "text": "Sekitar 60 persen pada 2026, lalu hampir kosong pada 2027.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "JARANG",
+        "text": "Hampir penuh pada 2026, lalu tetap hampir penuh pada 2027.",
         "score": 0
       }
     ],
-    "explanation": "Rawan berlawanan makna dengan aman. Lawan kata langka adalah melimpah, sedangkan jarang dan terbatas justru sejalan dengannya.",
-    "quickTip": "Tentukan dahulu apakah pasangannya bersinonim atau berlawanan.",
+    "explanation": "Festival berulang setiap tiga tahun, sehingga berikutnya diperkirakan pada 2026. Hotel hampir penuh hanya pada tahun festival, jadi pada 2027 keterisiannya kembali sekitar 60 persen.",
+    "quickTip": "Hitung jarak tahunnya dulu, lalu periksa kedua tahun yang ditanya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1243,39 +1243,39 @@
     "id": "q-skd13-tiu-02",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "KARAT : BESI = JAMUR : ...",
+    "stem": "Peneliti memeriksa lingkaran tahun pada batang sebuah pohon.\n(1) Lingkaran tahun 2010 dan 2013 tebal. Curah hujan kedua tahun itu tinggi.\n(2) Lingkaran tahun 2011 dan 2015 tipis. Curah hujan kedua tahun itu rendah.\n(3) Lingkaran tahun 2018 tipis.\n\nSimpulan yang paling mungkin benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "SPORA",
+        "text": "Pohon itu ditebang tepat pada akhir tahun 2018.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "RAGI",
+        "text": "Curah hujan pada tahun 2018 kemungkinan tinggi.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "TANAH",
+        "text": "Pohon itu tidak tumbuh sama sekali pada 2018.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "LEMBAP",
+        "text": "Pohon itu lebih tua daripada pohon di sekitarnya.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "ROTI",
+        "text": "Curah hujan pada tahun 2018 kemungkinan rendah.",
         "score": 5
       }
     ],
-    "explanation": "Karat adalah kerusakan yang tumbuh pada besi yang dibiarkan. Jamur adalah kerusakan yang tumbuh pada roti yang dibiarkan. Lembap adalah penyebabnya, bukan benda yang rusak.",
-    "quickTip": "Buat kalimat: X merusak Y yang dibiarkan.",
+    "explanation": "Lingkaran tebal muncul pada tahun berhujan tinggi, sedangkan lingkaran tipis pada tahun berhujan rendah. Lingkaran 2018 tipis, jadi curah hujannya kemungkinan rendah. Lingkaran yang tipis tetap menunjukkan pohon itu tumbuh.",
+    "quickTip": "Baca polanya ke arah sebaliknya: dari tebal lingkaran ke curah hujan.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1283,39 +1283,39 @@
     "id": "q-skd13-tiu-03",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "GERSANG : TUMBUHAN = GEGABAH : ...",
+    "stem": "Setelah lampu dipasang di sebuah jalan, jumlah pencurian di sana turun. Pemerintah kota menduga lampu jalan mengurangi pencurian.\n\nFakta yang paling **memperkuat** dugaan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "KEBERANIAN",
+        "text": "Pencurian di seluruh kota memang sudah terus menurun sejak tahun lalu.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "TINDAKAN",
+        "text": "Warga merasa jalan itu menjadi lebih indah setelah diberi lampu.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "KESALAHAN",
+        "text": "Lampu yang dipasang lebih hemat listrik daripada lampu yang lama.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "KECEPATAN",
+        "text": "Patroli polisi di jalan itu ditambah pada bulan pemasangan lampu.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "PERTIMBANGAN",
+        "text": "Di jalan serupa yang tidak diberi lampu, pencurian tidak berkurang.",
         "score": 5
       }
     ],
-    "explanation": "Gersang adalah keadaan tanpa tumbuhan. Gegabah adalah bertindak tanpa pertimbangan. Kesalahan adalah akibat yang mungkin muncul, bukan sesuatu yang tidak ada.",
-    "quickTip": "Hubungannya: kata pertama berarti ketiadaan kata kedua.",
+    "explanation": "Jalan serupa tanpa lampu menjadi pembanding. Karena di sana pencurian tidak berkurang, lampu makin masuk akal sebagai penyebabnya. Tambahan patroli dan penurunan di seluruh kota justru melemahkan dugaan karena memberi penyebab lain.",
+    "quickTip": "Pembanding yang serupa tanpa perlakuan adalah penguat terbaik.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1323,39 +1323,39 @@
     "id": "q-skd13-tiu-04",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "KELUHAN : DIAGNOSIS : TERAPI = ... : ... : ...",
+    "stem": "Setelah makan siang bersama, tiga dari lima pegawai sakit perut.\nAni: nasi, ayam, sambal, lalu sakit\nBeni: nasi, ikan, sambal, lalu sakit\nCici: nasi, ayam, sayur, tetap sehat\nDeni: nasi, sambal, sayur, lalu sakit\nEuis: nasi, ikan, sayur, tetap sehat\n\nMakanan yang paling mungkin menjadi penyebabnya adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "GEJALA : PENYAKIT : DOKTER",
+        "text": "Nasi, karena dimakan oleh semua pegawai yang sakit.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "LAPORAN : ARSIP : LEMARI",
+        "text": "Sayur, karena dimakan oleh seorang pegawai yang sakit.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "SOLUSI : MASALAH : ANALISIS",
+        "text": "Ayam, karena dimakan oleh seorang pegawai yang sakit.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "MASALAH : ANALISIS : SOLUSI",
+        "text": "Sambal, karena hanya dimakan oleh pegawai yang sakit.",
         "score": 5
       },
       {
         "key": "E",
-        "text": "RENCANA : ANGGARAN : RAPAT",
+        "text": "Ikan, karena dimakan oleh seorang pegawai yang sakit.",
         "score": 0
       }
     ],
-    "explanation": "Urutannya adalah keadaan awal, penelusuran penyebab, lalu penanganan. Masalah, analisis, dan solusi memiliki urutan yang sama.",
-    "quickTip": "Periksa urutan ketiganya, bukan hanya kedekatan bidangnya.",
+    "explanation": "Sambal dimakan oleh ketiga pegawai yang sakit dan tidak dimakan oleh yang sehat. Nasi memang dimakan semua yang sakit, tetapi juga dimakan Cici dan Euis yang tetap sehat. Ayam, ikan, dan sayur juga dimakan pegawai yang sehat.",
+    "quickTip": "Cari yang ada di semua yang sakit dan tidak ada di semua yang sehat.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2418,44 +2418,44 @@
     "id": "q-skd13-tiu-31",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-31-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-matriks-opt-C.svg",
         "score": 5
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-31-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, daun kiri tepat satu lebih banyak daripada daun kanan. Pada satu gambar selisihnya dua, yaitu 4 dan 2.",
-    "quickTip": "Hitung selisih daun kiri dan kanan, abaikan warna bulatannya.",
+    "explanation": "Jumlah sisi bentuk luar bertambah satu ke kanan: 4, 5, lalu 6. Jumlah sisi bentuk dalam bertambah satu ke bawah: 3, 4, lalu 5. Kotak terakhir adalah segi enam berisi segi lima.",
+    "quickTip": "Hitung sisi luar dari kolom dan sisi dalam dari baris.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2463,44 +2463,44 @@
     "id": "q-skd13-tiu-32",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris, dari kiri ke kanan. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd13-tiu-32-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-matriks-opt-A.svg",
         "score": 5
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd13-tiu-32-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, banyak titik selalu satu lebih sedikit daripada banyak sisi. Pada satu gambar, segi enam hanya berisi empat titik. Letak sisi merah tidak membentuk pola.",
-    "quickTip": "Cari hubungan antara banyak sisi dan banyak titik.",
+    "explanation": "Gambar kedua adalah bayangan cermin kiri-kanan dari gambar pertama. Gambar ketiga adalah gambar kedua yang diputar 90° searah jarum jam. Petak merah ikut berpindah bersama bentuknya.",
+    "quickTip": "Mulai dari gambar kedua, lalu putar sekali. Pakai petak merah sebagai penanda.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },

@@ -1203,39 +1203,39 @@
     "id": "q-skd11-tiu-01",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "TIMBANGAN : BERAT = ODOMETER : ...",
+    "stem": "Petugas mengambil 20 jeruk secara acak dari sebuah peti berisi 300 jeruk. Setelah dicicipi, 19 jeruk terasa manis dan satu terasa asam.\n\nSimpulan yang paling mungkin benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "JARAK",
+        "text": "Sebagian besar jeruk di peti itu kemungkinan manis.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "JALAN",
+        "text": "Semua jeruk di peti itu sudah pasti terasa manis.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "MOBIL",
+        "text": "Jeruk di peti lain pasti kurang manis daripada itu.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "PENGEMUDI",
+        "text": "Sebagian besar jeruk di peti itu kemungkinan asam.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "BENSIN",
+        "text": "Hanya ada satu jeruk asam di dalam seluruh peti itu.",
         "score": 0
       }
     ],
-    "explanation": "Timbangan adalah alat untuk mengukur berat, sedangkan odometer adalah alat untuk mengukur jarak tempuh. Mobil adalah tempat odometer dipasang, bukan yang diukur.",
-    "quickTip": "Buat kalimatnya: \"... dipakai untuk mengukur ...\".",
+    "explanation": "Contoh diambil secara acak dan 19 dari 20 jeruk terasa manis, jadi sebagian besar isi peti kemungkinan manis. Karena sudah ditemukan satu jeruk asam, tidak benar bahwa semuanya manis. Jeruk asam lain juga mungkin masih ada.",
+    "quickTip": "Pilih simpulan yang sekuat datanya: \"sebagian besar\", bukan \"semua\".",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1243,39 +1243,39 @@
     "id": "q-skd11-tiu-02",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "KUNCI : GEMBOK : TERBUKA = ... : ... : ...",
+    "stem": "Bagian kepegawaian mencatat keterlambatan pegawai.\n(1) Keterlambatan melonjak setiap Selasa dan Kamis.\n(2) Pada dua hari itu, jalan utama ditutup pagi hari untuk pasar.\n(3) Pegawai yang tidak melewati jalan utama datang tepat waktu.\n(4) Jam masuk kantor sama setiap hari.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "GURU : MURID : SEKOLAH",
+        "text": "Jam masuk kantor dimajukan pada hari Selasa dan Kamis.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "PENA : TINTA : HABIS",
+        "text": "Mesin presensi kantor rusak pada semua hari kerja.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "ROTI : MENTEGA : MANIS",
+        "text": "Kendaraan umum berhenti beroperasi sepanjang pekan.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "HUJAN : PAYUNG : BASAH",
+        "text": "Pegawai kurang disiplin pada setiap hari kerja mereka.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "SAKELAR : LAMPU : MENYALA",
+        "text": "Penutupan jalan utama memperlambat perjalanan pegawai.",
         "score": 5
       }
     ],
-    "explanation": "Kunci dipakai untuk membuat gembok terbuka, dan sakelar dipakai untuk membuat lampu menyala. Pada pilihan lain, unsur pertama tidak membuat unsur kedua berada dalam keadaan pada unsur ketiga.",
-    "quickTip": "Ucapkan: \"... dipakai agar ... menjadi ...\".",
+    "explanation": "Lonjakan hanya terjadi pada hari jalan utama ditutup, dan hanya mengenai pegawai yang melewatinya. Kurang disiplin, kendaraan umum, atau mesin rusak akan berdampak pada hari lain juga. Perubahan jam masuk dibantah catatan (4).",
+    "quickTip": "Gabungkan dua petunjuk: kapan terjadi dan siapa yang terkena.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1283,39 +1283,39 @@
     "id": "q-skd11-tiu-03",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "KOKI : RESEP = PEMAIN MUSIK : ...",
+    "stem": "Hasil latihan empat kelompok pelari selama dua bulan:\nLatihan 2 kali sepekan: waktu tempuh membaik 1 menit\nLatihan 3 kali sepekan: waktu tempuh membaik 2 menit\nLatihan 4 kali sepekan: waktu tempuh membaik 3 menit\nLatihan 7 kali sepekan: waktu tempuh memburuk, banyak yang cedera\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "GITAR",
+        "text": "Latihan dua kali sepekan membuat pelari cedera.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "KONSER",
+        "text": "Jumlah latihan tidak memengaruhi waktu tempuh.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "PENONTON",
+        "text": "Latihan lebih sering selalu memberi hasil lebih baik.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "PANGGUNG",
+        "text": "Latihan setiap hari paling baik bagi semua pelari.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "PARTITUR",
+        "text": "Latihan lebih sering membantu sampai batas tertentu.",
         "score": 5
       }
     ],
-    "explanation": "Koki mengikuti petunjuk tertulis berupa resep, sedangkan pemain musik mengikuti petunjuk tertulis berupa partitur. Gitar adalah alat, setara dengan wajan bagi koki.",
-    "quickTip": "Cari petunjuk tertulisnya, bukan alat atau tempatnya.",
+    "explanation": "Dari 2 sampai 4 kali sepekan hasilnya makin baik, tetapi pada 7 kali sepekan hasilnya memburuk. Jadi, manfaat latihan ada batasnya. Kelompok terakhir membantah pilihan yang memakai kata \"selalu\" dan \"setiap hari paling baik\".",
+    "quickTip": "Jangan berhenti di pola awal. Periksa data terakhir yang berbalik arah.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1323,39 +1323,39 @@
     "id": "q-skd11-tiu-04",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "HIPOTESIS : PENELITIAN = DAKWAAN : ...",
+    "stem": "Sebuah kantor menemukan bahwa tim yang rutin minum kopi di kantor lebih produktif daripada tim lain. Pimpinan menyimpulkan bahwa kopi meningkatkan produktivitas.\n\nFakta yang paling **melemahkan** simpulan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "PERSIDANGAN",
+        "text": "Kopi hanya disediakan bagi tim yang sejak awal paling produktif.",
         "score": 5
       },
       {
         "key": "B",
-        "text": "PENJARA",
+        "text": "Kopi yang disediakan kantor berasal dari petani dalam negeri.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "HUKUMAN",
+        "text": "Harga kopi sedikit naik menjelang akhir tahun anggaran berjalan.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "JAKSA",
+        "text": "Sebagian pegawai juga minum teh pada waktu istirahat siang hari.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "TERDAKWA",
+        "text": "Produktivitas semua tim diukur dengan cara yang sama tiap bulan.",
         "score": 0
       }
     ],
-    "explanation": "Hipotesis adalah dugaan yang diuji kebenarannya melalui penelitian. Dakwaan adalah tuduhan yang diuji kebenarannya melalui persidangan. Hukuman baru muncul setelah pengujian selesai, dan jaksa adalah penyusun dakwaannya.",
-    "quickTip": "Ucapkan: \"kebenaran ... diuji melalui ...\".",
+    "explanation": "Jika tim itu sudah paling produktif sebelum mendapat kopi, arah sebabnya terbalik: mereka mendapat kopi karena produktif, bukan produktif karena kopi. Cara mengukur yang sama justru membuat perbandingan lebih adil.",
+    "quickTip": "Periksa urutannya: mana yang lebih dulu, penyebab atau akibatnya?",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2418,44 +2418,44 @@
     "id": "q-skd11-tiu-31",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd11-tiu-31-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-matriks-opt-B.svg",
         "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-31-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, susunan lajur sama bila dibaca dari kiri maupun dari kanan. Pada satu gambar, susunannya hitam-hitam-putih-hitam-putih sehingga tidak simetris.",
-    "quickTip": "Lipat gambar di lajur tengah: kedua sisinya harus sama.",
+    "explanation": "Panah hitam berputar 90° searah jarum jam setiap bergeser ke kanan. Panah merah berputar 45° searah jarum jam setiap turun satu baris. Kotak terakhir memuat panah hitam ke bawah dan panah merah ke kiri atas.",
+    "quickTip": "Panah hitam ikut kolom, panah merah ikut baris.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2463,44 +2463,44 @@
     "id": "q-skd11-tiu-32",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd11-tiu-32-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd11-tiu-32-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, jalur berbelok dua kali. Pada satu gambar, jalur berbelok di setiap titik sehingga beloknya tiga kali. Panjang semua jalur sama.",
-    "quickTip": "Hitung belokannya, bukan panjang atau arah jalurnya.",
+    "explanation": "Ketiga bulatan hitam bergerak bersama sebagai satu pola. Ke kanan, pola itu berputar satu tempat searah jarum jam, dan ke bawah berputar dua tempat. Jarak antarbulatannya tidak berubah.",
+    "quickTip": "Ikuti bulatan yang terpisah dari pasangannya, lalu cocokkan pasangannya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },

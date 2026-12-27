@@ -1203,39 +1203,39 @@
     "id": "q-skd12-tiu-01",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "EASY",
-    "stem": "HAKIM : MEMUTUS = JAKSA : ...",
+    "stem": "Pak Budi mengamati kucingnya selama empat hari.\n(1) Senin, kaleng makanan dibunyikan, kucing datang.\n(2) Selasa, kaleng dibunyikan, kucing datang.\n(3) Rabu, kaleng tidak dibunyikan, kucing tidak datang.\n(4) Kamis, kaleng dibunyikan, kucing datang.\n\nSimpulan yang paling mungkin benar adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "MEMBELA",
+        "text": "Kucing itu tidak mau makan selain makanan dari kaleng.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "MENENGAHI",
+        "text": "Kucing itu cenderung pergi bila mendengar bunyi kaleng.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "MENUNTUT",
+        "text": "Kucing itu cenderung datang bila mendengar bunyi kaleng.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "MENAHAN",
+        "text": "Kucing itu selalu berada di dekat kaleng sepanjang hari.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "MENCATAT",
+        "text": "Semua kucing pasti datang bila mendengar bunyi kaleng.",
         "score": 0
       }
     ],
-    "explanation": "Tugas utama hakim dalam sidang adalah memutus perkara, sedangkan tugas utama jaksa adalah menuntut.",
-    "quickTip": "Buat kalimat: tugas X dalam sidang adalah Y.",
+    "explanation": "Kucing datang pada tiga hari saat kaleng dibunyikan dan tidak datang pada hari tanpa bunyi. Pengamatan ini hanya tentang satu kucing, sehingga tidak bisa berlaku untuk semua kucing.",
+    "quickTip": "Simpulan cukup tentang kucing yang diamati, bukan semua kucing.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1243,39 +1243,39 @@
     "id": "q-skd12-tiu-02",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "PROLOG : EPILOG = FAJAR : ...",
+    "stem": "Uji daya tahan satu jenis lampu menghasilkan data berikut.\nMenyala 4 jam per hari: padam setelah 500 hari\nMenyala 5 jam per hari: padam setelah 400 hari\nMenyala 8 jam per hari: padam setelah 250 hari\n\nJika lampu sejenis menyala 10 jam per hari, perkiraan yang paling mungkin adalah lampu itu padam setelah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "SIANG",
+        "text": "Sekitar 150 hari",
         "score": 0
       },
       {
         "key": "B",
-        "text": "PAGI",
+        "text": "Sekitar 125 hari",
         "score": 0
       },
       {
         "key": "C",
-        "text": "MATAHARI",
+        "text": "Sekitar 100 hari",
         "score": 0
       },
       {
         "key": "D",
-        "text": "SENJA",
+        "text": "Sekitar 200 hari",
         "score": 5
       },
       {
         "key": "E",
-        "text": "MALAM",
+        "text": "Sekitar 225 hari",
         "score": 0
       }
     ],
-    "explanation": "Prolog membuka dan epilog menutup sebuah pertunjukan. Fajar membuka hari terang, dan senja menutupnya.",
-    "quickTip": "Pasangannya adalah pembuka dan penutup, bukan urutan berikutnya.",
+    "explanation": "Pada ketiga uji, jumlah jam menyala selalu sama: 4 × 500 = 5 × 400 = 8 × 250 = 2.000 jam. Untuk 10 jam per hari, perkiraannya 2.000 ÷ 10 = 200 hari.",
+    "quickTip": "Kalikan dua angka di tiap baris. Hasil yang tetap adalah polanya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1283,39 +1283,39 @@
     "id": "q-skd12-tiu-03",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "MEDIUM",
-    "stem": "HAUS : MINUM : SEGAR = ... : ... : ...",
+    "stem": "Sebuah museum mencatat perubahan sejak bulan April.\n(1) Jumlah pengunjung naik 40 persen.\n(2) Pendapatan dari tiket tidak berubah.\n(3) Harga tiket tidak berubah.\n(4) Mulai April, rombongan sekolah boleh masuk gratis.\n(5) Kenaikan pengunjung terjadi pada jam sekolah.\n\nPenjelasan yang paling mungkin untuk seluruh catatan itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "LAPAR : NASI : MAKAN",
+        "text": "Pengunjung umum berhenti datang sejak bulan April.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "DINGIN : HUJAN : BASAH",
+        "text": "Banyak wisatawan asing datang pada setiap akhir pekan.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "LELAH : ISTIRAHAT : BUGAR",
+        "text": "Tambahan pengunjungnya terutama rombongan sekolah.",
         "score": 5
       },
       {
         "key": "D",
-        "text": "KOTOR : SABUN : MANDI",
+        "text": "Museum itu menaikkan harga tiket bagi rombongan.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "SAKIT : DEMAM : OBAT",
+        "text": "Harga tiket museum itu diturunkan sejak bulan April.",
         "score": 0
       }
     ],
-    "explanation": "Haus adalah keadaan yang diatasi dengan minum dan menghasilkan keadaan segar. Lelah diatasi dengan istirahat dan menghasilkan keadaan bugar. Pada pilihan lain, urutan keadaan, tindakan, dan hasil tidak terpenuhi.",
-    "quickTip": "Urutannya: keadaan, tindakan, hasil.",
+    "explanation": "Rombongan sekolah menjelaskan semuanya: pengunjung bertambah, pendapatan tetap karena mereka gratis, dan kenaikan terjadi pada jam sekolah. Jika pengunjung umum berhenti datang, pendapatan tiket pasti turun.",
+    "quickTip": "Dua angka yang tampak bertentangan sering dijelaskan oleh satu aturan baru.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -1323,39 +1323,39 @@
     "id": "q-skd12-tiu-04",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Verbal — Analogi",
+    "subTopic": "Verbal — Penalaran Induktif",
     "difficulty": "HOTS",
-    "stem": "AKSIOMA : TEOREMA = PREMIS : ...",
+    "stem": "Persentase peserta magang yang langsung diterima bekerja:\nKota besar: sarjana 80 persen, lulusan SMK 75 persen\nKota kecil: sarjana 40 persen, lulusan SMK 70 persen\n\nGeneralisasi yang paling didukung oleh data itu adalah...",
     "imageUrl": null,
     "options": [
       {
         "key": "A",
-        "text": "DEFINISI",
+        "text": "Ukuran kota lebih memengaruhi peluang lulusan SMK daripada sarjana.",
         "score": 0
       },
       {
         "key": "B",
-        "text": "ANGGAPAN",
+        "text": "Ukuran kota tidak memengaruhi peluang sarjana maupun lulusan SMK.",
         "score": 0
       },
       {
         "key": "C",
-        "text": "PERTANYAAN",
+        "text": "Lulusan SMK lebih mudah diterima di kota kecil daripada kota besar.",
         "score": 0
       },
       {
         "key": "D",
-        "text": "HIPOTESIS",
+        "text": "Sarjana lebih mudah diterima daripada lulusan SMK di kota mana pun.",
         "score": 0
       },
       {
         "key": "E",
-        "text": "SIMPULAN",
+        "text": "Ukuran kota lebih memengaruhi peluang sarjana daripada lulusan SMK.",
         "score": 5
       }
     ],
-    "explanation": "Aksioma adalah pernyataan yang diterima sebagai dasar, lalu teorema diturunkan darinya. Premis menjadi dasar penalaran, dan simpulan diturunkan darinya. Anggapan setara dengan premis, bukan hasilnya.",
-    "quickTip": "Cari yang diturunkan dari kata pertama.",
+    "explanation": "Dari kota besar ke kota kecil, angka sarjana turun 40 poin, sedangkan lulusan SMK hanya turun 5 poin. Di kota kecil lulusan SMK justru lebih banyak diterima, sehingga sarjana tidak selalu unggul.",
+    "quickTip": "Bandingkan besar perubahannya, bukan hanya angka tertingginya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2418,44 +2418,44 @@
     "id": "q-skd12-tiu-31",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "MEDIUM",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd12-tiu-31-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-matriks-opt-B.svg",
         "score": 5
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-matriks-opt-D.svg",
         "score": 0
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-31-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Pada empat gambar, jumlah balok kedua menara adalah enam. Pada satu gambar jumlahnya tujuh, yaitu empat dan tiga.",
-    "quickTip": "Jumlahkan kedua menara, jangan hanya membandingkan tingginya.",
+    "explanation": "Urutan bentuk sama di setiap kolom, dan setiap bergeser ke kanan bentuk teratas pindah ke bawah. Letak bentuk yang hitam ditentukan oleh baris: atas, tengah, lalu bawah. Kotak terakhir berurutan segitiga, lingkaran, dan persegi hitam.",
+    "quickTip": "Lihat kolomnya untuk urutan bentuk, lalu barisnya untuk letak warna hitam.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
@@ -2463,44 +2463,44 @@
     "id": "q-skd12-tiu-32",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "HOTS",
-    "stem": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah...",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-skd12-tiu-32-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-skd12-tiu-32-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Empat gambar adalah bentuk yang sama setelah diputar: dilihat dari pangkal ke ujung tiang, benderanya selalu di sebelah kanan. Pada satu gambar benderanya di sebelah kiri, jadi bentuk itu dicerminkan.",
-    "quickTip": "Bayangkan berjalan dari titik merah ke ujung tiang, lalu lihat letak benderanya.",
+    "explanation": "Jumlah manik di tiap tiang mengikuti jumlah yang lebih sedikit dari dua gambar sebelumnya. Pada baris ketiga: 3 dan 2 menjadi 2, 2 dan 1 menjadi 1, 1 dan 4 menjadi 1.",
+    "quickTip": "Bandingkan tiang di letak yang sama dan ambil yang lebih sedikit.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },

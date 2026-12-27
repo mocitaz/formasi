@@ -54,11 +54,11 @@ cw = lambda s: frozenset((c, 2 - r) for r, c in s)
 mirror = lambda s: frozenset((r, 2 - c) for r, c in s)
 tengah = lambda s: frozenset(s ^ {(1, 1)})
 
-def titiksisi(s):                   # (sisi, jumlah titik)
-    n, k = s
-    pos = {3: [(48, 66), (72, 66), (60, 48)], 4: [(49, 49), (71, 49), (49, 71), (71, 71)], 5: [(48, 50), (72, 50), (60, 62), (49, 75), (71, 75)],
-           6: [(47, 47), (60, 47), (73, 47), (47, 72), (60, 72), (73, 72)], 7: [(47, 45), (60, 45), (73, 45), (60, 60), (47, 75), (60, 75), (73, 75)]}[k]
-    return shape(n, 42, "#FFFFFF") + "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="{INK}"/>' for x, y in pos)
+def warna(s):                       # (bentuk, warna) untuk matriks
+    return shape(s[0], 34, {"putih": "#FFFFFF", "abu": "#94A3B8", "hitam": INK}[s[1]])
+RUAS = {"atas": (22, 22, 98, 22), "kiri": (22, 22, 22, 98), "kanan": (98, 22, 98, 98), "tegak": (60, 22, 60, 98), "datar": (22, 60, 98, 60), "miring": (22, 22, 98, 98)}
+def ruas(s):                        # himpunan garis
+    return "".join('<line x1="%d" y1="%d" x2="%d" y2="%d" ' % RUAS[k] + f'stroke="{INK}" stroke-width="6" stroke-linecap="round"/>' for k in sorted(s))
 
 R3 = lambda *f: f
 S1 = [(1, True), (2, False), (3, True), (4, False)]
@@ -66,6 +66,18 @@ S2 = [(3 + i, i % 2 == 0, i) for i in range(4)]
 S3 = [((2 * i) % 8, (3 - i) % 8, i % 2 == 0) for i in range(4)]
 g1, g2 = frozenset({(0, 0), (0, 1), (1, 2)}), frozenset({(0, 1), (0, 2), (1, 1), (2, 2)})
 putar = lambda s: tengah(cw(s))
+
+# matriks: petak dibaca per baris. Aturan diperiksa mendatar dan menurun.
+JALUR = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8)]
+# matriks-1: tiap bentuk dan tiap warna muncul sekali di setiap baris dan kolom
+BENTUK, WARNA = ("lingkaran", "persegi", "segitiga"), ("putih", "abu", "hitam")
+M1 = [(BENTUK[(r + c) % 3], WARNA[(r + 2 * c) % 3]) for r in range(3) for c in range(3)]
+assert len(set(M1)) == 9 and all(len({M1[i][k] for i in j}) == 3 for k in (0, 1) for j in JALUR)
+# matriks-2: gambar ketiga berisi garis yang hanya ada di salah satu dari dua gambar sebelumnya
+G = lambda *k: frozenset(k)
+ma, mb, mc, md = G("atas", "kiri", "tegak"), G("kiri", "miring"), G("atas", "kanan"), G("miring", "kanan", "datar")
+M2 = [ma, mb, ma ^ mb, mc, md, mc ^ md, ma ^ mc, mb ^ md, ma ^ mb ^ mc ^ md]
+assert all(M2) and len(set(M2)) == 9 and all(M2[z] == M2[x] ^ M2[y] != M2[x] | M2[y] for x, y, z in JALUR)
 
 # nama, subtopik, tingkat, gambar, tile soal, kunci, pengecoh, teks, pembahasan, trik
 FIG = [
@@ -78,10 +90,10 @@ FIG = [
  ("analogi-3", "Figural — Analogi", "HOTS", petak, [g1, putar(g1), g2],
   putar(g2), [cw(g2), tengah(cw(cw(cw(g2)))), tengah(cw(cw(g2))), tengah(mirror(g2))],
   "Pola petak diputar 90° searah jarum jam, lalu warna petak tengah dibalik. Pengecohnya masing-masing diputar ke arah lain, dicerminkan, atau tidak membalik petak tengah.", "Ikuti satu petak sudut untuk arah putaran, baru periksa petak tengah."),
- ("beda-1", "Figural — Ketidaksamaan", "MEDIUM", titiksisi, None, (5, 4), [(3, 3), (4, 4), (6, 6), (7, 7)],
-  "Pada empat gambar, jumlah titik sama dengan jumlah sisi bangunnya. Pada satu gambar, segi lima hanya berisi 4 titik.", "Hitung sisi, lalu hitung titiknya."),
- ("beda-2", "Figural — Ketidaksamaan", "HOTS", glif, None, ("Z", 90, True, True), [("Z", 0, False, True), ("Z", 90, False, True), ("Z", 180, False, True), ("Z", 270, False, True)],
-  "Empat gambar adalah bentuk yang sama yang hanya diputar 90°, 180°, atau 270°. Satu gambar merupakan bayangan cerminnya, sehingga tidak dapat dihasilkan dengan putaran.", "Telusuri dari bulatan ke persegi: arah beloknya harus sama."),
+ ("matriks-1", "Figural — Penalaran Matriks", "MEDIUM", warna, M1[:8], M1[8], [("persegi", "hitam"), ("persegi", "abu"), ("segitiga", "putih"), ("lingkaran", "hitam")],
+  "Di setiap baris dan kolom, lingkaran, persegi, dan segitiga masing-masing muncul sekali. Warna putih, abu-abu, dan hitam juga muncul sekali. Baris ketiga sudah berisi segitiga hitam dan lingkaran abu-abu, sehingga yang kurang adalah persegi putih.", "Periksa bentuk dan warna secara terpisah, lalu cari yang belum muncul di baris terakhir."),
+ ("matriks-2", "Figural — Penalaran Matriks", "HOTS", ruas, M2[:8], M2[8], [M2[6] | M2[7], M2[6] & M2[7], M2[8] | {"kiri"}, M2[8] | {"miring"}],
+  "Gambar pertama dan kedua digabung, lalu garis yang ada di keduanya dihapus. Pada baris ketiga, garis tepi kiri dan kanan ada di kedua gambar sehingga hilang. Yang tersisa adalah garis tegak dan garis datar di tengah. Aturan yang sama berlaku dari atas ke bawah.", "Tandai garis yang muncul dua kali, lalu buang. Sisanya adalah jawabannya."),
  ("serial-1", "Figural — Serial", "EASY", garis, S1[:3], S1[3], [(4, True), (3, False), (5, False), (3, True)],
   "Jumlah garis bertambah satu di setiap langkah, sedangkan segitiga bergantian menghadap atas dan bawah. Langkah keempat berisi 4 garis dengan segitiga menghadap bawah.", "Pisahkan dua pola: jumlah garis dan arah segitiga."),
  ("serial-2", "Figural — Serial", "MEDIUM", segi, S2[:3], S2[3], [(6, True, 3), (6, False, 0), (5, False, 3), (7, False, 3)],
@@ -91,6 +103,7 @@ FIG = [
 ]
 STEM = {"Figural — Analogi": "Hubungan gambar (1) dengan (2) setara dengan hubungan gambar (3) dengan (4). Gambar yang tepat untuk (4) adalah...",
         "Figural — Serial": "Perhatikan urutan gambar (1), (2), dan (3). Gambar yang tepat untuk melengkapi (4) adalah...",
+        "Figural — Penalaran Matriks": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
         "Figural — Ketidaksamaan": "Empat dari lima gambar berikut memiliki pola yang sama. Gambar yang berbeda adalah..."}
 for n, *_ , draw, stem, key, wrong, _e, _t in FIG:
     if draw is not glif: assert len({draw(x) for x in [key, *wrong]}) == 5, n
@@ -107,6 +120,14 @@ def strip(tiles, analogi):
         b += f'<text x="{x+60}" y="153" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#475569">({i+1})</text>'
     if analogi: b += f'<text x="310" y="80" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#475569">=</text>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 166" width="{w}" height="166">{b}</svg>'
+
+def matriks(tiles):                 # kisi 3x3, petak terakhir ditanyakan
+    b = '<rect width="372" height="372" fill="#FFFFFF"/>'
+    for i in range(9):
+        x, y, q = 6 + i % 3 * 122, 6 + i // 3 * 122, i == 8
+        b += f'<rect x="{x}" y="{y}" width="116" height="116" rx="10" fill="#FFFFFF" stroke="{RED if q else "#CBD5E1"}" stroke-width="2"{" stroke-dasharray=\'6 5\'" if q else ""}/>'
+        b += f'<text x="{x+58}" y="{y+72}" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="700" fill="{RED}">?</text>' if q else f'<g transform="translate({x+7},{y+7}) scale(.85)">{tiles[i]}</g>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 372" width="372" height="372">{b}</svg>'
 
 bar = [("Jan", 400), ("Feb", 500), ("Mar", 450), ("Apr", 600), ("Mei", 750)]
 def grafik():
