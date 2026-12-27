@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { InstansiEdaranTabs, type PadananInfo } from "@/components/InstansiEdaranTabs";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { PageBanner } from "@/components/PageBanner";
+import { Rows } from "@/components/Rows";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { PELUANG, Peluang, peluangOf } from "@/components/Peluang";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
@@ -55,22 +56,6 @@ function Bar({ pct, strong = false }: { pct: number; strong?: boolean }) {
     <span aria-hidden className="mt-2 block h-1.5 overflow-hidden rounded-full bg-slate-100">
       <span className={`block h-full rounded-full ${strong ? "bg-maroon-600" : "bg-slate-400"}`} style={{ width: `${Math.min(100, Math.max(1, pct))}%` }} />
     </span>
-  );
-}
-
-function Rows({ items }: { items: { key: string; href: string; label: string; value: number; sub?: string }[] }) {
-  return (
-    <ul className="mt-2 divide-y divide-slate-100">
-      {items.map((x) => (
-        <li key={x.key}>
-          <Link href={x.href} prefetch={false} className="group flex min-h-11 items-center gap-4 py-2 text-[13.5px]">
-            <span className="min-w-0 flex-1 truncate group-hover:text-maroon-700">{x.label}</span>
-            {x.sub && <span className="shrink-0 text-[12.5px] text-slate-500 tabular-nums">{x.sub}</span>}
-            <span className="min-w-14 shrink-0 text-right font-semibold tabular-nums">{num(x.value)}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
 

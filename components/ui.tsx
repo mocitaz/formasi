@@ -41,30 +41,6 @@ export function JsonLd({ data }: { data: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
-/** Satu angka dalam kartu statistik modern. Bungkus dengan <StatStrip>. */
-export function Stat({ label, value, sub }: { label: string; value: React.ReactNode; sub?: string }) {
-  return (
-    <div className="flex min-w-0 flex-col-reverse rounded-2xl border border-line/80 bg-surface/60 p-3 sm:p-5">
-      {sub && <dd className="mt-1 break-words text-xs text-muted">{sub}</dd>}
-      <dd className="num text-[clamp(20px,6.5vw,26px)] font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-[28px]">{value}</dd>
-      <dt className="mb-1.5 text-xs font-medium text-muted">{label}</dt>
-    </div>
-  );
-}
-
-export function StatStrip({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <dl className={`grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 ${className}`}>{children}</dl>;
-}
-
-export function SectionTitle({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
-  return (
-    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-      <h2 className="text-lg font-semibold tracking-[-0.015em] text-ink">{children}</h2>
-      {aside && <div className="text-xs text-muted">{aside}</div>}
-    </div>
-  );
-}
-
 export function PageHeader({ title, desc, children }: { title: React.ReactNode; desc?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="mt-5">

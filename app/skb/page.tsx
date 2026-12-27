@@ -1,17 +1,39 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Calculator, FileCheck2, Play, ShieldCheck } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
-import { SkbHubClient } from "@/components/SkbHubClient";
+import { PageFaq } from "@/components/PageFaq";
+import { KalkulatorSkb, KomponenSkb, type SkbInstansi } from "@/components/SkbHubClient";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
+import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Panduan SKB CPNS 2026, Checklist Non-CAT & Kalkulator Nilai 40/60`,
-  description: `Persiapan SKB CAT & Non-CAT CPNS 2026 per instansi, daftar rumpun jabatan, serta kalkulator integrasi nilai akhir 40% SKD + 60% SKB.`,
+  title: `Kalkulator Nilai SKB CPNS 2026 & Komponen SKB per Instansi`,
+  description: `Hitung nilai akhir CPNS 2026 (40% SKD + 60% SKB) dan lihat komponen SKB CAT serta Non-CAT tiap instansi menurut surat edaran.`,
   keywords: ["SKB CPNS 2026", "kalkulator nilai SKD SKB", "bobot SKD SKB 40 60", "SKB Non-CAT CPNS 2026"],
   alternates: { canonical: "/skb" },
 };
+
+/** Hanya baris tentang SKB; baris administrasi dan SKD sama di semua instansi. */
+const KOMPONEN: SkbInstansi[] = INSTANSI_EDARAN_LIST.map((i) => ({
+  slug: i.slug,
+  nama: i.namaResmi,
+  komponen: i.tahapanDanBobot.filter((t) => !/^(Seleksi Administrasi|SKD|Mengacu)/.test(t)),
+}));
+
+const FAQ = [
+  {
+    q: "Bagaimana nilai akhir CPNS dihitung?",
+    a: "Nilai SKD dibagi 550 dan nilai SKB CAT dibagi 500, lalu keduanya dikalikan 100. Nilai akhir adalah 40% nilai SKD ditambah 60% nilai SKB.",
+  },
+  {
+    q: "Apa itu SKB Non-CAT?",
+    a: "Tes tambahan di luar komputer, seperti wawancara, psikotes, praktik kerja, atau kesamaptaan. Jenis dan bobotnya ditentukan instansi, dan sebagian bersifat menggugurkan.",
+  },
+  {
+    q: "Bobot mana yang harus saya pilih?",
+    a: "Lihat komponen SKB instansi tujuanmu di halaman ini. Bobot bisa berbeda antar jabatan di instansi yang sama, jadi cocokkan juga dengan surat edarannya.",
+  },
+];
 
 export default function SkbPage() {
   const skbJsonLd = {
@@ -26,54 +48,19 @@ export default function SkbPage() {
   };
 
   return (
-    <div className="container-page pb-20 pt-5 sm:pt-6">
+    <div className="bg-white">
       <JsonLd data={skbJsonLd} />
       <PageBanner
-        eyebrow={<Breadcrumbs items={[{ label: "Tryout", href: "/tryout" }, { label: "SKB & Kalkulator 40/60" }]} />}
-        title={
-          <>
-            Persiapan SKB CAT &amp; Non-CAT,
-            <br className="hidden sm:block" /> kunci 60% nilai akhir.
-          </>
-        }
-        desc="Latih soal SKB lintas rumpun instansi pelamar tertinggi, centang checklist SKB Non-CAT per instansi, dan hitung estimasi nilai integrasi 40% SKD + 60% SKB."
-        card={{
-          icon: <FileCheck2 aria-hidden className="size-5" />,
-          iconClass: "bg-maroon-600",
-          title: "Bobot SKB 60%",
-          tag: "80–100 Soal · 90 Menit",
-          tagClass: "text-maroon-600",
-          foot: [
-            <>SKD <strong className="text-ink">40%</strong></>,
-            <>SKB <strong className="text-ink">60%</strong></>,
-          ],
-        }}
-        card2={{
-          icon: <Calculator aria-hidden className="size-4" />,
-          iconClass: "bg-emerald-500",
-          title: "Kalkulator 40/60",
-          tag: "Integrasi Nilai Akhir",
-          tagClass: "text-emerald-700",
-        }}
-      >
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <Link
-            href="/tryout/skb-2026-rumpun-populer"
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-maroon-600 px-5 text-[14px] font-semibold text-white hover:bg-maroon-700"
-          >
-            <Play aria-hidden className="size-4 fill-current" /> Mulai Tryout SKB CAT
-          </Link>
-          <Link
-            href="/tryout"
-            className="inline-flex h-11 items-center gap-2 rounded-2xl bg-white px-5 text-[14px] font-medium text-ink shadow-xs ring-1 ring-ink/10 hover:bg-[#F5F5F7]"
-          >
-            <ShieldCheck aria-hidden className="size-4 text-emerald-600" /> Kembali ke Tryout SKD
-          </Link>
-        </div>
-      </PageBanner>
-
-      <div className="mt-6">
-        <SkbHubClient />
+        compact
+        fullBleed
+        eyebrow={<Breadcrumbs items={[{ label: "Tryout", href: "/tryout" }, { label: "SKB" }]} />}
+        title="Persiapan SKB"
+        desc="Hitung nilai akhir dan lihat komponen SKB instansi tujuanmu."
+      />
+      <div className="container-page space-y-14 pt-8 pb-16">
+        <KalkulatorSkb />
+        <KomponenSkb list={KOMPONEN} />
+        <div className="border-t border-slate-200 pt-8"><PageFaq plain title="Pertanyaan umum" items={FAQ} /></div>
       </div>
     </div>
   );
