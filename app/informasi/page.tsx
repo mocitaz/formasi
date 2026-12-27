@@ -6,7 +6,7 @@ import { TimelineHubClient, type TimelineInstansiEnriched } from "@/components/T
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { INSTANSI_EDARAN_LIST, TIMELINE_META, TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
 import { getDataset } from "@/lib/data";
-import { SITE_URL } from "@/lib/site";
+import { OG_HOME, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description:
       "Jadwal resmi 27 tahapan CPNS 2026, syarat khusus, bobot SKB, dan unduh PDF surat edaran 23 instansi.",
     url: "/informasi",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Jadwal & Surat Edaran CPNS 2026" }],
+    images: [{ url: OG_HOME, width: 1200, height: 630, alt: "Jadwal & Surat Edaran CPNS 2026" }],
   },
 };
 

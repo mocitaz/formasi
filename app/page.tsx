@@ -1,3 +1,4 @@
+import { OG_HOME } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     url: "/",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Portal CPNS 2026" }],
+    images: [{ url: OG_HOME, width: 1200, height: 630, alt: "Portal CPNS 2026" }],
   },
 };
 

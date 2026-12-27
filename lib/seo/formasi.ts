@@ -5,6 +5,8 @@ export const focusPairs = [
 ];
 
 export const kementan = "kementerian-pertanian";
+/** Instansi yang banyak dicari dengan kata "CASN" (GSC), jadi judul halamannya memakai kata itu. */
+export const casnSearched = [kementan, "badan-gizi-nasional"];
 
 // Hanya aktifkan setelah meninjau permintaan GSC. Batasi jumlah halaman per rilis.
 export function selectedMajors() {

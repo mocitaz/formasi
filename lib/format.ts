@@ -82,3 +82,10 @@ export function jenjangLabel(j: string): string {
   // "PROFESI" dan "SPESIALIS" adalah kata biasa, bukan singkatan
   return /^[A-Z]{5,}$/.test(j) ? j[0] + j.slice(1).toLowerCase() : j;
 }
+
+/** "A (1.329 kuota), B (185 kuota), dan C (80 kuota)" */
+export function daftarKuota(items: { label: string; value: number }[]): string {
+  const teks = items.map((x) => `${x.label} (${num(x.value)} kuota)`);
+  if (teks.length < 3) return teks.join(" dan ");
+  return `${teks.slice(0, -1).join(", ")}, dan ${teks.at(-1)}`;
+}

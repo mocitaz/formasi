@@ -14,13 +14,15 @@ import { getDataset, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { getUpcomingInstansi, TOTAL_INSTANSI_TARGET } from "@/lib/instansi-catalog";
 import { instansiInfo } from "@/lib/normalize";
-import { SEO_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { OG_HOME, SEO_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 
+const DESC = `Daftar 23 instansi pembuka ${SEO_LABEL}: kuota, rasio pelamar BKN, jumlah jabatan, kisaran gaji, dan tautan portal resmi tiap instansi.`;
+
 export const metadata: Metadata = {
   title: `Daftar Instansi & Kuota Rekrutmen ${SEO_LABEL}`,
-  description: `Daftar lengkap 23 instansi pusat pembuka penerimaan & rekrutmen ${SEO_LABEL}: rincian kuota CPNS 2026, rasio pelamar BKN, jumlah jabatan, kisaran gaji, dan tautan portal resmi.`,
+  description: DESC,
   keywords: [
     "daftar instansi CPNS 2026",
     "kuota CPNS 2026",
@@ -31,9 +33,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/instansi" },
   openGraph: {
     title: `Daftar Instansi & Kuota Rekrutmen ${SEO_LABEL}`,
-    description: `Rincian kuota CPNS 2026 di 23 instansi pusat, rasio pelamar BKN, jumlah jabatan, kisaran gaji, dan tautan portal resmi.`,
+    description: DESC,
     url: "/instansi",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Daftar Instansi & Kuota ${SEO_LABEL}` }],
+    images: [{ url: OG_HOME, width: 1200, height: 630, alt: `Daftar Instansi & Kuota ${SEO_LABEL}` }],
   },
 };
 

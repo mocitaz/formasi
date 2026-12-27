@@ -7,7 +7,7 @@ import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `Kalkulator Nilai SKB CPNS 2026 & Komponen SKB per Instansi`,
+  title: `Kalkulator Nilai & Komponen SKB CPNS 2026`,
   description: `Hitung nilai akhir CPNS 2026 (40% SKD + 60% SKB) dan lihat komponen SKB CAT serta Non-CAT tiap instansi menurut surat edaran.`,
   keywords: ["SKB CPNS 2026", "kalkulator nilai SKD SKB", "bobot SKD SKB 40 60", "SKB Non-CAT CPNS 2026"],
   alternates: { canonical: "/skb" },

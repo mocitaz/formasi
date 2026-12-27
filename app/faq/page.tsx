@@ -5,7 +5,7 @@ import { PageBanner } from "@/components/PageBanner";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "FAQ — Pertanyaan Umum Portal CPNS",
+  title: "FAQ Tryout, Paket & Formasi CPNS 2026",
   description:
     "Jawaban lengkap seputar simulasi CAT CPNS 2026, ambang batas PermenPANRB 18/2026, pembayaran QRIS/VA, aktivasi paket, dan katalog formasi CPNS.",
   alternates: { canonical: "/faq" },

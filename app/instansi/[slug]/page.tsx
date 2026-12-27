@@ -1,4 +1,4 @@
-import { majorHref, selectedMajors, focusPairs, kementan } from "@/lib/seo/formasi";
+import { majorHref, selectedMajors, focusPairs, kementan, casnSearched } from "@/lib/seo/formasi";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,7 +15,7 @@ import pelamarJson from "@/data/pelamar.json";
 import { INSTANSI_EDARAN_LIST } from "@/data/timeline-cpns-2026";
 import { provinsiSlug } from "@/lib/aggregate";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
-import { fmtRasio, jenjangLabel, num } from "@/lib/format";
+import { daftarKuota, fmtRasio, jenjangLabel, num } from "@/lib/format";
 import { getInstansiLink } from "@/lib/instansi-links";
 import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
 import { SEO_LABEL, SITE_URL } from "@/lib/site";
@@ -66,9 +66,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const edaran = INSTANSI_EDARAN_LIST.find((e) => e.slug === i.slug);
   const instName = i.singkatan || i.nama;
   const title = slug === kementan
-    ? `CASN Kementerian Pertanian (Kementan) – Formasi ${SEO_LABEL}`
-    : `Formasi ${SEO_LABEL} ${instName} (${num(i.totalKuota)} Kuota)`;
-  const description = `Cek ${num(i.totalKuota)} kuota untuk ${num(i.jabatanCount)} jabatan di ${i.nama}. Lihat jurusan, lokasi penempatan${edaran ? ", surat edaran resmi," : ""} dan rincian formasi SSCASN BKN.`;
+    ? `CASN Kementerian Pertanian 2026: ${num(i.totalKuota)} Kuota CPNS`
+    : casnSearched.includes(slug)
+      ? `Formasi CASN ${instName} 2026: ${num(i.totalKuota)} Kuota CPNS`
+      : `Formasi ${SEO_LABEL} ${instName} (${num(i.totalKuota)} Kuota)`;
+  const pelamar = PELAMAR_BY_SLUG.get(i.slug);
+  const nama = i.singkatan && i.nama.length <= 45 ? `${i.nama} (${i.singkatan})` : instName;
+  const description = `Formasi CASN ${nama}: ${num(i.totalKuota)} kuota, ${num(i.jabatanCount)} jabatan${pelamar && i.totalKuota ? `, rasio pelamar ${fmtRasio(pelamar.pelamar / i.totalKuota)}` : ""}. Cek jurusan, lokasi${edaran ? ", dan surat edaran" : ", dan syaratnya"}.`;
   return {
     title,
     description,
@@ -240,7 +244,7 @@ export default async function InstansiPage({ params }: Props) {
         photo="korpriNgobrol"
         eyebrow={<Breadcrumbs items={[{ href: "/instansi", label: "Instansi" }, { label: shortName }]} />}
         logo={<InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={40} />}
-        title={<>{slug === kementan && "Formasi CASN "}{inst.nama}</>}
+        title={<>{casnSearched.includes(slug) && "Formasi CASN "}{inst.nama}</>}
         desc={`${num(list.length)} formasi untuk ${num(jabatan.length)} jabatan`}
       >
         {(featured || (slug === kementan && ds.prodiBySlug.has("s1-pertanian"))) && (
@@ -394,6 +398,10 @@ export default async function InstansiPage({ params }: Props) {
                     : ""
                 }`,
               },
+              ...(jabItems.length > 1 ? [{
+                q: `Jabatan apa yang paling banyak dibuka di ${shortName}?`,
+                a: `Kuota terbanyak di ${inst.nama} adalah ${daftarKuota(jabItems.slice(0, 3))}.`,
+              }] : []),
               {
                 q: `Di mana saya bisa mengunduh surat edaran resmi dan cek padanan ${shortName}?`,
                 a: edaran?.hasPdf
