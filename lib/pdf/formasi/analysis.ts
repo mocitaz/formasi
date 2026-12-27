@@ -19,12 +19,9 @@ export type RationalVerdict = {
   scoreById: Map<string, number>;
 };
 
-export function rasioTier(rasio: number | null): { label: string; badgeBg: string; badgeText: string } {
-  if (rasio === null) return { label: "Belum rilis", badgeBg: "#F1F5F9", badgeText: "#64748B" };
-  if (rasio <= 15) return { label: "Longgar", badgeBg: "#ECFDF5", badgeText: "#047857" };
-  if (rasio <= 35) return { label: "Sedang", badgeBg: "#EFF6FF", badgeText: "#1D4ED8" };
-  if (rasio <= 65) return { label: "Ketat", badgeBg: "#FFFBEB", badgeText: "#B45309" };
-  return { label: "Sangat Ketat", badgeBg: "#FEF2F2", badgeText: "#DC2626" };
+export function rasioTier(rasio: number | null): string {
+  if (rasio === null) return "Belum rilis";
+  return rasio <= 15 ? "Longgar" : rasio <= 35 ? "Sedang" : rasio <= 65 ? "Ketat" : "Sangat ketat";
 }
 
 export function extractToeflSummary(f: Formasi): string {
@@ -32,7 +29,7 @@ export function extractToeflSummary(f: Formasi): string {
   const m550 = joined.match(/toefl[^.]{0,30}?(550|525|500|475|450|425|400)/i);
   if (m550) return `Wajib (min. ${m550[1]})`;
   if (/\b(toefl|ielts|toeic|sertifikat bahasa)\b/i.test(joined)) return "Wajib sertifikat bahasa";
-  return "Tidak disyaratkan";
+  return "Tidak tercantum";
 }
 
 export function computeRationalVerdict(

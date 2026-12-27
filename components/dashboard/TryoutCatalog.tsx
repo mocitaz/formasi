@@ -103,7 +103,7 @@ export function TryoutCatalog({ quota, packages, pkgFilter, setPkgFilter, pkgQue
         <section className="relative flex min-h-[176px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:px-6 sm:py-5">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[52%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[44%] object-contain object-bottom sm:right-4 sm:w-[42%] min-[80rem]:h-[96%]" />
+          <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[90%] w-[47%] object-contain object-bottom sm:right-[5%] sm:h-[calc(100%-6px)] sm:w-[264px] sm:object-cover sm:object-top" />
           <div className="relative w-[60%] sm:w-[62%]">
             <p className="text-xs font-medium text-maroon-100">{resume ? "Sesi aktif" : featured ? "Rekomendasi tryout" : "Tryout CAT"}</p>
             <h1 className="mt-1.5 line-clamp-3 text-[clamp(18px,5.2vw,22px)] sm:line-clamp-2 leading-[1.14] font-bold tracking-[-0.035em] text-balance">

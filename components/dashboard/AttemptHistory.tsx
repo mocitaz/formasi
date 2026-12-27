@@ -64,7 +64,7 @@ export function AttemptHistory({
         <header className="relative flex min-h-[148px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:px-6 sm:py-4">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[52%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hero/korpri-duo.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[40%] object-contain object-bottom sm:right-4 min-[80rem]:h-[96%]" />
+          <img src="/hero/korpri-duo.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[90%] w-[44%] object-contain object-bottom sm:right-[6%] sm:h-[calc(100%-6px)] sm:w-[248px] sm:object-cover sm:object-top" />
           <div className="relative w-[62%]">
             <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[22px]">Riwayat &amp; Rapor</h1>
             {latest ? <>

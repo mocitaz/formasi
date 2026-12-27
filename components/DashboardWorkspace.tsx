@@ -26,7 +26,7 @@ import { useDashboardProgress } from "@/components/dashboard/useDashboardProgres
 import { DashboardHome } from "./dashboard/DashboardHome";
 import { DashboardTarget } from "./dashboard/DashboardTarget";
 import { DashboardFrame } from "./dashboard/DashboardFrame";
-import { FormasiBanner } from "./dashboard/FormasiBanner";
+import { FormasiBanner, FormasiTabs } from "./dashboard/FormasiHeader";
 import type { PackageQuota } from "@/lib/tryout/quota";
 import { TryoutCatalog } from "@/components/dashboard/TryoutCatalog";
 import { AttemptHistory } from "@/components/dashboard/AttemptHistory";
@@ -132,11 +132,11 @@ export function DashboardWorkspace({
     return `/checkout/${encodeURIComponent(slug)}?order=${encodeURIComponent(o.orderCode)}`;
   };
 
+  const formasiTabs = <FormasiTabs active={activeTab === "bandingkan" ? "bandingkan" : "tersimpan"} counts={{ tersimpan: savedIds.length, bandingkan: compareIds.length }} />;
   const [confirmLogout, setConfirmLogout] = useState(false);
   const sidebar = {
     activeTab,
     savedCount: savedIds.length,
-    compareCount: compareIds.length,
     staff: user.role === "ADMIN" || user.role === "EDITOR",
     logout: () => setConfirmLogout(true),
   };
@@ -187,8 +187,10 @@ export function DashboardWorkspace({
 
           {(activeTab === "tersimpan" || activeTab === "bandingkan") && (
             <div className="space-y-4 sm:space-y-6">
-              <FormasiBanner active={activeTab} savedCount={savedIds.length} compareCount={compareIds.length} />
-              {activeTab === "tersimpan" ? <TersimpanPage embedded userEmail={emailLower} /> : <BandingkanPage embedded userEmail={emailLower} />}
+              <FormasiBanner />
+              {activeTab === "tersimpan"
+                ? <TersimpanPage userEmail={emailLower} tabs={formasiTabs} />
+                : <BandingkanPage userEmail={emailLower} tabs={formasiTabs} />}
             </div>
           )}
 

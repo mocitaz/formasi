@@ -133,11 +133,9 @@ export default async function FormasiPage({ params }: Props) {
         </div>
         <FormasiAuthModal
           formasiId={f.id}
-          jabatan={jab}
           instansi={f.instansi.nama}
           instansiLogo={f.instansi.logo}
           instansiSingkatan={f.instansi.singkatan}
-          kuota={f.jumlah}
         />
       </div>
     );
