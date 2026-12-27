@@ -37,7 +37,7 @@
   --color-accent: var(--color-maroon-600);
   --color-success: #15803d;
 
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-ext), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* Skala 12/14/16/20/28/40 */
