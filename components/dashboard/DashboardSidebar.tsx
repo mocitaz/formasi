@@ -1,19 +1,18 @@
 import { useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Bookmark, ChartNoAxesColumn, CreditCard, FileText,
-  History, LayoutDashboard, LogOut, Newspaper, Scale, Search, ShieldCheck, Target, UserRound,
+  History, LayoutDashboard, LogOut, Newspaper, Search, ShieldCheck, Target, UserRound,
   type LucideIcon } from "lucide-react";
 import { LogoSymbol } from "@/components/Logo";
 import type { TabId } from "./types";
 
 type Item = { confirmPublic?: boolean; label: string; icon: LucideIcon; tab?: TabId; href?: string; count?: number };
 
-export function DashboardSidebar({ compact = false, activeTab, savedCount, compareCount,
+export function DashboardSidebar({ compact = false, activeTab, savedCount,
   staff, close, logout }: {
   compact?: boolean;
   activeTab: TabId;
   savedCount: number;
-  compareCount: number;
   staff: boolean;
   close?: () => void;
   logout: () => void;
@@ -46,8 +45,7 @@ export function DashboardSidebar({ compact = false, activeTab, savedCount, compa
     ]],
     ["Formasi", [
       { label: "Target Saya", icon: Target, tab: "target" },
-      { label: "Tersimpan", icon: Bookmark, tab: "tersimpan", count: savedCount },
-      { label: "Bandingkan", icon: Scale, tab: "bandingkan", count: compareCount },
+      { label: "Formasi Saya", icon: Bookmark, tab: "tersimpan", count: savedCount },
       { label: "Cari Formasi", icon: Search, href: "/cari", confirmPublic: true },
     ]],
     ["Eksplorasi", [
@@ -56,7 +54,7 @@ export function DashboardSidebar({ compact = false, activeTab, savedCount, compa
     ]],
   ];
   function item({ label, icon: Icon, tab, href, count, confirmPublic }: Item) {
-    const active = tab === activeTab;
+    const active = tab === activeTab || (tab === "tersimpan" && activeTab === "bandingkan");
     return (
       <Link key={label} href={href ?? (tab === "ringkasan" ? "/dashboard" : "/dashboard?tab=" + tab)}
         aria-label={label} {...hint(label)} aria-current={active ? "page" : undefined}

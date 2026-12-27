@@ -50,7 +50,7 @@ export function AttemptReportClient({
   const [confirmLogout, setConfirmLogout] = useState(false);
   const isSkb = attempt.examType === "SKB" || (attempt.scoreSkb ?? 0) > 0;
   const [tab, setTab] = useState<"diagnosis" | "review">("diagnosis");
-  const { saved, compare } = useShortlist(user.email.toLowerCase());
+  const { saved } = useShortlist(user.email.toLowerCase());
   const [downloading, setDownloading] = useState(false);
 
   const questionCount = Object.keys(attempt.answers).length || questions.length;
@@ -59,7 +59,7 @@ export function AttemptReportClient({
   return (
     <>
       <DashboardFrame name={user.name} avatarUrl={user.avatarUrl} tier={TIER_META[user.activeTier].label}
-        sidebar={{ activeTab: "riwayat", savedCount: saved.length, compareCount: compare.length,
+        sidebar={{ activeTab: "riwayat", savedCount: saved.length,
           staff: user.role === "ADMIN" || user.role === "EDITOR", logout: () => setConfirmLogout(true) }}
         switchTab={tab => router.push(`/dashboard?tab=${tab}`)}
         search={query => router.push(`/dashboard?tab=tryout&q=${encodeURIComponent(query)}`)}

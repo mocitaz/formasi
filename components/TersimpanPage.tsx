@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
   ArrowRight,
-  ArrowUpDown,
   Bookmark,
   Check,
-  ChevronRight,
-  FileDown,
   Link2,
   MapPin,
   Pencil,
@@ -22,11 +19,12 @@ import {
   Trash2,
   CloudOff,
 } from "lucide-react";
-import { FormasiActions } from "./dashboard/FormasiActions";
+import { FormasiActions, PRIMARY, SECONDARY } from "./dashboard/FormasiActions";
+import { PdfButton } from "./dashboard/PdfButton";
+import { Dropdown, DropdownOption, SortDropdown } from "./Dropdown";
 import { InstansiLogo } from "./InstansiLogo";
 import { RadarFormasi } from "./RadarFormasi";
-import { Breadcrumbs } from "./ui";
-import { exportTersimpanPdf, rasioTier, type InstansiCompareStat } from "@/lib/bandingkan-pdf";
+import { rasioTier, type InstansiCompareStat } from "@/lib/pdf/formasi/analysis";
 import { lokasiLabel } from "@/lib/card";
 import { fmtRasio, gajiRange, num } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
@@ -34,6 +32,13 @@ import { MAX_COMPARE, useShortlist } from "@/lib/shortlist";
 import type { Formasi } from "@/lib/types";
 
 type SavedSort = "saved" | "kuota" | "gaji" | "rasio" | "prodi";
+const SORTS: { value: SavedSort; label: string }[] = [
+  { value: "saved", label: "Terbaru disimpan" },
+  { value: "kuota", label: "Kuota terbanyak" },
+  { value: "rasio", label: "Rasio paling longgar" },
+  { value: "prodi", label: "Jurusan paling sedikit" },
+  { value: "gaji", label: "Gaji tertinggi" },
+];
 type SavedMetaMap = Record<string, { pinned?: boolean; note?: string }>;
 
 const META_PREFIX = "formasi:saved-meta:v1";
@@ -60,12 +65,12 @@ function writeSavedMeta(email: string | undefined, map: SavedMetaMap) {
 }
 
 export function TersimpanPage({
-  embedded = false,
   userEmail,
+  tabs,
 }: {
-  embedded?: boolean;
   userEmail?: string;
-} = {}) {
+  tabs: ReactNode;
+}) {
   const sp = useSearchParams();
   const sharedParam = sp.get("ids")?.trim() ?? "";
 
@@ -237,123 +242,49 @@ export function TersimpanPage({
   }, [items, activeAgency, sortBy, metaMap, instansiStats, ids]);
 
   const compareSet = useMemo(() => new Set(compare), [compare]);
-  const selectedInSaved = useMemo(
-    () => items.filter((f) => compareSet.has(f.id)).map((f) => f.id),
-    [items, compareSet],
-  );
-
-  const compareHref =
-    !hasSharedIds && selectedInSaved.length >= 2
-      ? "/dashboard?tab=bandingkan"
-      : displayedItems.length >= 2
-        ? `/dashboard?tab=bandingkan&ids=${encodeURIComponent(displayedItems.slice(0, MAX_COMPARE).map((f) => f.id).join(","))}`
-        : "/dashboard?tab=bandingkan";
-
   const totalKuota = items.reduce((a, f) => a + f.jumlah, 0);
   const instansiCount = instansiOptions.length;
-  const gajiTop = items.reduce((a, f) => Math.max(a, f.gaji.max ?? f.gaji.min ?? 0), 0);
   const returnedIds = new Set(items.map((f) => f.id));
   const missingIds = !loading && fetchedKey === idsKey && idsKey ? ids.filter((id) => !returnedIds.has(id)) : [];
   const changedKuotaItems = items.filter((f) => f.riwayatKuota.length > 0);
 
   return (
-    <div className={embedded ? "space-y-4" : "container-page space-y-6 pb-24 pt-6 sm:pt-8"}>
-      {!embedded || items.length > 0 ? (
-        <header
-          className={`flex flex-wrap items-center justify-between gap-3 ${
-            embedded ? "rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008] sm:px-4" : "border-b border-slate-100 pb-5"
-          }`}
-        >
-          <div>
-            {!embedded ? (
-              <>
-                <Breadcrumbs items={[{ label: "Tersimpan" }]} />
-                <h1 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-ink sm:text-[24px]">
-                  {hasSharedIds ? "Shortlist Dibagikan" : "Formasi Tersimpan"}
-                </h1>
-              </>
-            ) : null}
-            {items.length > 0 ? (
-              <p className={`${embedded ? "" : "mt-1 "}text-[13px] leading-6 text-slate-600`}>
-                <span className="font-semibold text-ink tabular-nums">{num(items.length)}</span> formasi ·{" "}
-                <span className="font-semibold text-maroon-600 tabular-nums">{num(totalKuota)}</span> kuota ·{" "}
-                <span className="font-semibold text-ink tabular-nums">{num(instansiCount)}</span> instansi
-                {gajiTop > 0 && (
-                  <>
-                    {" "}· Gaji tertinggi <span className="font-semibold text-ink tabular-nums">{gajiRange(null, gajiTop)}</span>
-                  </>
-                )}
-              </p>
-            ) : null}
+    <div className="space-y-4">
+      <div className="rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]">
+        {tabs}
+        {items.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+            <p className="text-[13px] text-slate-600 tabular-nums">
+              {hasSharedIds && "Daftar yang dibagikan: "}
+              {num(items.length)} formasi, {num(instansiCount)} instansi, {num(totalKuota)} kuota
+            </p>
+            <FormasiActions more={<>
+              <PdfButton download={() => import("@/lib/pdf/formasi/download").then((m) => m.downloadFormasiPdf({
+                kind: "tersimpan", input: { items: displayedItems, stats: instansiStats, metaMap, pelamarUpdatedLabel },
+              }))} />
+              <button type="button" onClick={shareLink} className={SECONDARY}>
+                {copied ? <Check aria-hidden className="size-3.5 text-emerald-600" /> : <Link2 aria-hidden className="size-3.5" />}
+                {copied ? "Tersalin" : "Bagikan"}
+              </button>
+              {!hasSharedIds && (
+                <button type="button" onClick={handleClear} className={SECONDARY}
+                  aria-label={confirmClear ? "Konfirmasi hapus semua formasi tersimpan" : "Hapus semua formasi tersimpan"}>
+                  <Trash2 aria-hidden className="size-3.5" />
+                  {confirmClear ? "Yakin hapus semua?" : "Hapus semua"}
+                </button>
+              )}
+            </>}>
+              {hasSharedIds ? (
+                <button type="button" onClick={() => addManySaved(items.map((f) => f.id))} className={PRIMARY}>
+                  <Bookmark aria-hidden className="size-3.5" /> Simpan semua
+                </button>
+              ) : (
+                <Link href="/cari" className={PRIMARY}>Cari formasi</Link>
+              )}
+            </FormasiActions>
           </div>
-
-          <FormasiActions more={<>
-            {items.length > 0 && <>
-                <button
-                  type="button"
-                  onClick={() =>
-                    exportTersimpanPdf({
-                      items: displayedItems,
-                      stats: instansiStats,
-                      metaMap,
-                      pelamarUpdatedLabel,
-                    })
-                  }
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-slate-900 shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-maroon-50/60 hover:text-maroon-600 hover:ring-maroon-600/30"
-                >
-                  <FileDown aria-hidden className="size-3.5 text-maroon-600" />
-                  Unduh PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={shareLink}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-slate-100"
-                >
-                  {copied ? <Check aria-hidden className="size-3.5 text-emerald-600" /> : <Link2 aria-hidden className="size-3.5" />}
-                  {copied ? "Tersalin" : "Bagikan"}
-                </button>
-                {!hasSharedIds && (
-                  <button
-                    type="button"
-                    onClick={handleClear}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-50 px-3.5 text-[12.5px] font-medium text-maroon-600 transition-colors hover:bg-maroon-100"
-                    aria-label={confirmClear ? "Konfirmasi hapus semua formasi tersimpan" : "Hapus semua formasi tersimpan"}
-                  >
-                    <Trash2 aria-hidden className="size-3.5" />
-                    <span>{confirmClear ? "Yakin hapus semua?" : "Hapus semua"}</span>
-                  </button>
-                )}
-            </>}
-          </>}>
-            {items.length > 0 ? (
-              <>
-                {hasSharedIds && (
-                  <button
-                    type="button"
-                    onClick={() => addManySaved(items.map((f) => f.id))}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
-                  >
-                    <Bookmark aria-hidden className="size-3.5" />
-                    Simpan Semua
-                  </button>
-                )}
-                {(displayedItems.length >= 2 || selectedInSaved.length >= 2) && (
-                  <Link
-                    href={compareHref}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white shadow-[0_8px_20px_-10px_rgba(166,51,60,0.6)] transition-colors hover:bg-maroon-700"
-                  >
-                    <Scale aria-hidden className="size-3.5" />
-                    {!hasSharedIds && selectedInSaved.length >= 2
-                      ? `Bandingkan (${selectedInSaved.length})`
-                      : `Bandingkan (${Math.min(MAX_COMPARE, displayedItems.length)})`}
-                  </Link>
-                )}
-                {!hasSharedIds && <Link href="/cari" className="inline-flex h-9 items-center gap-1 bg-maroon-50 px-3 text-[13px] font-semibold text-maroon-600">Cari formasi</Link>}
-              </>
-            ) : <Link href="/cari" className="inline-flex h-11 items-center bg-maroon-600 px-4 text-sm text-white">Cari formasi</Link>}
-          </FormasiActions>
-        </header>
-      ) : null}
+        )}
+      </div>
 
       <div className="space-y-4">
         {undoIds && undoIds.length > 0 && !hasSharedIds && (
@@ -495,59 +426,22 @@ export function TersimpanPage({
         {!loading && items.length > 0 && (
           <section className="space-y-4">
             <div className="space-y-3">
-              {/* Toolbar: Judul + Sortir + Filter Instansi */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <h2 className="text-lg font-semibold tracking-tight text-slate-900">
-                    Kandidat <span className="text-sm font-medium text-slate-400 tabular-nums">({num(displayedItems.length)})</span>
-                  </h2>
-                  {compare.length > 0 && !hasSharedIds && (
-                    <Link
-                      href="/dashboard?tab=bandingkan"
-                      className="group inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-900 transition-colors hover:bg-maroon-50 hover:text-maroon-600"
-                    >
-                      <span className="font-bold tabular-nums">{compare.length}</span> di Bandingkan
-                      <ChevronRight aria-hidden className="size-3 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                  )}
+              {items.length >= 2 && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {instansiOptions.length >= 2 ? (
+                    <Dropdown title="Instansi" value={instansiOptions.find((o) => o.slug === activeAgency)?.nama ?? null} onClear={() => setFilterInstansi("all")}>
+                      {(close) => (
+                        <ul role="listbox" aria-label="Instansi">
+                          {instansiOptions.map((o) => (
+                            <DropdownOption key={o.slug} selected={o.slug === activeAgency} count={num(o.count)} onSelect={() => { setFilterInstansi(o.slug); close(); }}>{o.nama}</DropdownOption>
+                          ))}
+                        </ul>
+                      )}
+                    </Dropdown>
+                  ) : <span />}
+                  <SortDropdown value={sortBy} options={SORTS} onChange={setSortBy} />
                 </div>
-
-                {items.length >= 2 && (
-                  <div className="grid w-full gap-2 min-[420px]:grid-cols-2 sm:flex sm:w-auto sm:flex-wrap">
-                    {instansiOptions.length >= 2 && (
-                      <select
-                        aria-label="Filter instansi"
-                        value={activeAgency}
-                        onChange={(e) => setFilterInstansi(e.target.value)}
-                        className="h-11 min-w-0 w-full sm:w-auto sm:max-w-[230px] rounded-xl border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-ink focus:border-slate-900 focus:outline-none"
-                      >
-                        <option value="all">Semua Instansi ({instansiOptions.length})</option>
-                        {instansiOptions.map((opt) => (
-                          <option key={opt.slug} value={opt.slug}>
-                            {opt.nama} ({opt.count})
-                          </option>
-                        ))}
-                      </select>
-                    )}
-
-                    <label className="inline-flex h-11 min-w-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-ink">
-                      <ArrowUpDown aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
-                      <select
-                        aria-label="Urutkan formasi tersimpan"
-                        value={sortBy}
-                        onChange={(e) => setSortBy(e.target.value as SavedSort)}
-                        className="min-w-0 flex-1 self-stretch bg-transparent text-[12px] font-medium text-ink focus:outline-none"
-                      >
-                        <option value="saved">Terbaru disimpan</option>
-                        <option value="kuota">Kuota terbanyak</option>
-                        <option value="rasio">Rasio BKN terlonggar</option>
-                        <option value="prodi">Jurusan tersempit</option>
-                        <option value="gaji">Gaji tertinggi</option>
-                      </select>
-                    </label>
-                  </div>
-                )}
-              </div>
+              )}
 
               {/* Kartu kandidat tersimpan */}
               <div className="grid gap-3 lg:grid-cols-2">
@@ -595,7 +489,7 @@ export function TersimpanPage({
                         <div className="px-1">
                           <dt className="text-[11px] text-slate-500">Rasio instansi</dt>
                           <dd className="text-lg leading-tight font-bold text-slate-900">{st && st.rasio !== null ? fmtRasio(st.rasio) : "—"}</dd>
-                          <dd className="text-[10.5px] text-slate-400">{st && st.rasio !== null ? tier.label : "belum rilis"}</dd>
+                          <dd className="text-[10.5px] text-slate-400">{st && st.rasio !== null ? tier : "belum rilis"}</dd>
                         </div>
                         <div className="px-1">
                           <dt className="text-[11px] text-slate-500">Gaji</dt>

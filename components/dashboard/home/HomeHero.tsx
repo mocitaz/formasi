@@ -60,8 +60,9 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
                   </Link>}
                 </div>
               </div>
+              {/* Mulai layar sedang foto dipotong di pinggang supaya wajahnya lebih besar */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ART[s.id]} alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[44%] object-contain object-bottom sm:right-4 sm:h-[calc(100%+14px)] sm:w-[42%] min-[80rem]:h-full" />
+              <img src={ART[s.id]} alt="" className="pointer-events-none absolute right-0 bottom-0 h-[90%] w-[47%] object-contain object-bottom sm:right-[5%] sm:h-[calc(100%+14px)] sm:w-[264px] sm:object-cover sm:object-top min-[80rem]:h-[calc(100%-6px)]" />
             </div>
           );
         })}

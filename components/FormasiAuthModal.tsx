@@ -1,47 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, GraduationCap, Lock, Mail } from "lucide-react";
-import { AuthDivider, AuthField, GoogleIcon, googleButton } from "@/components/AuthShell";
+import { Lock, Mail, X } from "lucide-react";
+import { AuthField, GoogleIcon } from "@/components/AuthShell";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { goBack } from "@/lib/nav-back";
 import { withNext } from "@/lib/next-path";
 import { invalidateShortlistAuth } from "@/lib/shortlist";
 
 type Props = {
-  formasiId?: string;
-  nextPath?: string;
-  heading?: string;
-  showLogo?: boolean;
-  jabatan: string;
+  formasiId: string;
   instansi: string;
-  instansiLogo?: string | null;
-  instansiSingkatan?: string;
-  kuota: number;
+  instansiLogo: string | null;
+  instansiSingkatan: string;
 };
 
-export function FormasiAuthModal({
-  formasiId,
-  nextPath,
-  heading = "Buka Detail Formasi",
-  showLogo = true,
-  jabatan,
-  instansi,
-  instansiLogo,
-  instansiSingkatan,
-  kuota,
-}: Props) {
+export function FormasiAuthModal({ formasiId, instansi, instansiLogo, instansiSingkatan }: Props) {
   const router = useRouter();
-  const [tab, setTab] = useState<"daftar" | "masuk">("daftar");
+  const panel = useRef<HTMLDivElement>(null);
+  const [withEmail, setWithEmail] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const nextUrl = nextPath ?? (formasiId ? `/formasi/${formasiId}` : "/cari");
-  const encodedNext = encodeURIComponent(nextUrl);
+  const nextUrl = `/formasi/${formasiId}`;
+
+  useEffect(() => {
+    panel.current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") goBack(router); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,164 +60,55 @@ export function FormasiAuthModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="formasi-auth-title"
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-[#090D16]/65 p-4 backdrop-blur-[6px]"
-    >
-      <div className="relative w-full max-w-[410px] overflow-hidden rounded-[28px] border border-white/70 bg-white shadow-[0_32px_90px_-20px_rgba(9,13,22,0.55)]">
-        {/* Top bar: subtle back button */}
-        <div className="flex items-center justify-between px-6 pt-5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.06em] text-slate-400 uppercase">
-            Portal CPNS
-          </span>
-          <Link
-            href="/cari"
-            onClick={(e) => {
-              e.preventDefault();
-              goBack(router);
-            }}
-            className="inline-flex items-center gap-1 rounded-full bg-slate-100/90 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 transition-colors hover:bg-slate-200/80 hover:text-slate-900"
-          >
-            <ArrowLeft aria-hidden className="size-3" />
-            Kembali
-          </Link>
-        </div>
+    <div className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-slate-900/20 p-5 backdrop-blur-[3px]">
+      <div ref={panel} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="formasi-auth-title"
+        className="relative w-full max-w-[348px] rounded-3xl bg-white px-7 pt-9 pb-7 text-center shadow-[0_20px_60px_-24px_rgba(15,23,42,0.35)] outline-none">
+        <button type="button" onClick={() => goBack(router)} aria-label="Kembali"
+          className="absolute top-3 right-3 grid size-10 place-items-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-ink">
+          <X aria-hidden className="size-4.5" />
+        </button>
 
-        {/* Centered Hero Header */}
-        <div className="px-6 pt-4 pb-2 text-center">
-          <h2
-            id="formasi-auth-title"
-            className="text-[22px] leading-tight font-bold tracking-[-0.025em] text-slate-900"
-          >
-            {heading}
-          </h2>
-          <p className="mt-1.5 text-[13px] text-slate-500">
-            Masuk atau buat akun gratis untuk melihat data lengkapnya.
-          </p>
+        <span className="inline-flex">
+          <InstansiLogo nama={instansi} logo={instansiLogo} singkatan={instansiSingkatan} size={44} />
+        </span>
+        <h2 id="formasi-auth-title" className="mt-4 text-[19px] font-semibold tracking-tight text-ink">Masuk dulu, yuk</h2>
+        <p className="mt-2 text-[13.5px] leading-relaxed text-balance text-slate-500">
+          Gratis, dan detail formasinya langsung terbuka.
+        </p>
 
-          {/* Compact Context Card */}
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50 px-3.5 py-2.5 text-left">
-            {showLogo ? (
-              <InstansiLogo
-                nama={instansi}
-                logo={instansiLogo ?? null}
-                singkatan={instansiSingkatan || instansi.slice(0, 3).toUpperCase()}
-                size={36}
-              />
-            ) : (
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-maroon-50 text-maroon-600">
-                <GraduationCap aria-hidden className="size-4.5" />
-              </span>
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-slate-900">{jabatan}</p>
-              <p className="truncate text-[11.5px] text-slate-500">{instansi}</p>
-            </div>
-            <span className="shrink-0 rounded-lg bg-maroon-50 px-2 py-1 text-[11px] font-bold text-maroon-600 tabular-nums">
-              {kuota.toLocaleString("id-ID")} kuota
-            </span>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="px-6 pt-3 pb-6">
-          {/* Segmented Tabs */}
-          <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-slate-100/90 p-1 text-[12.5px] font-semibold">
-            <button
-              type="button"
-              onClick={() => {
-                setTab("daftar");
-                setError(null);
-              }}
-              className={`rounded-lg py-2 transition-all ${
-                tab === "daftar"
-                  ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.08)]"
-                  : "text-slate-500 hover:text-slate-900"
-              }`}
-            >
-              Daftar Gratis
+        {withEmail ? (
+          <form onSubmit={(e) => void handleLogin(e)} className="mt-6 space-y-2.5 text-left">
+            <AuthField id="modal-login-email" label="Email" icon={Mail} type="email" required autoFocus autoComplete="email"
+              value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+            <AuthField id="modal-login-password" label="Kata sandi" icon={Lock} type="password" required autoComplete="current-password"
+              value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Kata sandi" />
+            {error && <p role="alert" className="text-[12.5px] leading-relaxed text-maroon-700">{error}</p>}
+            <button type="submit" disabled={busy} className={`mt-2 bg-maroon-600 text-white hover:bg-maroon-700 disabled:opacity-60 ${BUTTON}`}>
+              {busy ? "Sebentar…" : "Masuk"}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab("masuk");
-                setError(null);
-              }}
-              className={`rounded-lg py-2 transition-all ${
-                tab === "masuk"
-                  ? "bg-white text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.08)]"
-                  : "text-slate-500 hover:text-slate-900"
-              }`}
-            >
-              Masuk Akun
+            <div className="flex justify-between text-[12.5px] text-slate-500">
+              <button type="button" onClick={() => { setWithEmail(false); setError(null); }} className="min-h-9 hover:text-ink">Cara lain</button>
+              <Link href={withNext("/lupa-password", nextUrl)} className="inline-flex min-h-9 items-center hover:text-ink">Lupa kata sandi?</Link>
+            </div>
+          </form>
+        ) : (
+          <div className="mt-6 space-y-2.5">
+            <a href={`/api/auth/google?next=${encodeURIComponent(nextUrl)}`} className={`border border-slate-200 text-ink hover:bg-slate-50 ${BUTTON}`}>
+              <GoogleIcon /> Lanjut dengan Google
+            </a>
+            <button type="button" onClick={() => setWithEmail(true)} className={`bg-maroon-600 text-white hover:bg-maroon-700 ${BUTTON}`}>
+              Masuk dengan email
             </button>
           </div>
+        )}
 
-          {/* Google 1-Click */}
-          <a
-            href={`/api/auth/google?next=${encodedNext}`}
-            className={googleButton}
-          >
-            <GoogleIcon />
-            <span>Lanjut dengan Google</span>
-          </a>
-
-          <div className="my-2.5"><AuthDivider>atau</AuthDivider></div>
-
-          {tab === "daftar" ? (
-            <div className="space-y-3">
-              <Link
-                href={`/daftar?next=${encodedNext}`}
-                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-sm font-semibold text-white hover:bg-maroon-700"
-              >
-                <span>Daftar dengan Email</span>
-                <ArrowRight aria-hidden className="size-4" />
-              </Link>
-
-              <p className="pt-1 text-center text-[12px] text-slate-500">
-                Sudah punya akun?{" "}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTab("masuk");
-                    setError(null);
-                  }}
-                  className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-2 transition-colors hover:text-maroon-600"
-                >
-                  Masuk sekarang
-                </button>
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={(e) => void handleLogin(e)} className="space-y-2.5">
-              <AuthField id="modal-login-email" label="Email" icon={Mail} type="email" required autoComplete="email"
-                value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
-              <AuthField id="modal-login-password" label="Kata sandi" icon={Lock} type="password" required autoComplete="current-password"
-                value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Kata sandi" />
-              <div className="text-right">
-                <Link href={withNext("/lupa-password", nextUrl)} className="text-xs font-medium text-maroon-600 hover:underline">Lupa kata sandi?</Link>
-              </div>
-
-              {error && (
-                <p className="rounded-xl bg-maroon-50 px-3 py-2 text-[12px] font-medium text-maroon-600">
-                  {error}
-                </p>
-              )}
-
-              <button
-                type="submit"
-                disabled={busy}
-                className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-sm font-semibold text-white hover:bg-maroon-700 disabled:opacity-60"
-              >
-                <span>{busy ? "Memproses…" : "Masuk & Buka Formasi"}</span>
-                {!busy && <ArrowRight aria-hidden className="size-4" />}
-              </button>
-            </form>
-          )}
-        </div>
+        <p className={`text-[13px] text-slate-500 ${withEmail ? "mt-3" : "mt-5"}`}>
+          Belum punya akun?{" "}
+          <Link href={withNext("/daftar", nextUrl)} className="font-semibold text-maroon-700 hover:underline">Daftar</Link>
+        </p>
       </div>
     </div>
   );
 }
+
+const BUTTON = "inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-full text-[14px] font-medium transition-colors";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -10,12 +10,9 @@ import {
   Award,
   BadgeCheck,
   BarChart3,
-  Bookmark,
   Cake,
   Check,
-  FileDown,
   FileText,
-  Filter,
   GitCompareArrows,
   GraduationCap,
   Languages,
@@ -33,16 +30,16 @@ import {
   CloudOff,
   RotateCcw,
 } from "lucide-react";
-import { FormasiActions } from "./dashboard/FormasiActions";
+import { FormasiActions, PRIMARY, SECONDARY } from "./dashboard/FormasiActions";
+import { PdfButton } from "./dashboard/PdfButton";
 import { InstansiLogo } from "./InstansiLogo";
-import { Breadcrumbs, SscasnButton } from "./ui";
+import { SscasnButton } from "./ui";
 import {
   computeRationalVerdict,
-  exportBandingkanPdf,
   extractToeflSummary,
   rasioTier,
   type InstansiCompareStat,
-} from "@/lib/bandingkan-pdf";
+} from "@/lib/pdf/formasi/analysis";
 import { lokasiLabel } from "@/lib/card";
 import { fmtRasio, gajiRange, num, usiaRange } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
@@ -57,12 +54,12 @@ type CompareApiResponse = {
 };
 
 export function BandingkanPage({
-  embedded = false,
   userEmail,
+  tabs,
 }: {
-  embedded?: boolean;
   userEmail?: string;
-} = {}) {
+  tabs: ReactNode;
+}) {
   const sp = useSearchParams();
   const sharedParam = sp.get("ids")?.trim() ?? "";
 
@@ -263,12 +260,7 @@ export function BandingkanPage({
               <span className={`text-[16px] font-bold tabular-nums ${best ? "text-emerald-700" : "text-ink"}`}>
                 {fmtRasio(st.rasio)}
               </span>
-              <span
-                className="rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
-                style={{ backgroundColor: tier.badgeBg, color: tier.badgeText }}
-              >
-                {tier.label}
-              </span>
+              <span className="text-[12px] text-muted">{tier}</span>
             </div>
             <span className="mt-1 block text-[11.5px] text-muted tabular-nums">
               {num(st.pelamar)} pelamar · {st.submitPct?.toFixed(1).replace(".", ",") ?? "0"}% submit
@@ -368,7 +360,7 @@ export function BandingkanPage({
         return detail ? (
           <span className="font-medium text-amber-700 tabular-nums">{detail}</span>
         ) : (
-          <span className="text-muted">Tidak disyaratkan</span>
+          <span className="text-muted">Tidak tercantum</span>
         );
       },
     },
@@ -411,7 +403,7 @@ export function BandingkanPage({
             </div>
           );
         }
-        return <span className="text-muted">Wajib sama persis ijazah</span>;
+        return <span className="text-muted">Belum ada info resmi</span>;
       },
     },
     {
@@ -505,121 +497,53 @@ export function BandingkanPage({
   const [confirmClear, setConfirmClear] = useState(false);
 
   return (
-    <div className={embedded ? "space-y-4" : "container-page space-y-6 pb-24 pt-6 sm:pt-8"}>
-      {!embedded || items.length > 0 ? (
-        <header
-          className={`flex flex-wrap items-center justify-between gap-3 ${
-            embedded ? "rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008] sm:px-4" : "border-b border-slate-100 pb-5"
-          }`}
-        >
-          {!embedded ? (
-            <div>
-              <Breadcrumbs items={[{ label: "Bandingkan" }]} />
-              <h1 className="mt-2 text-xl font-semibold tracking-[-0.03em] text-ink sm:text-[24px]">
-                Bandingkan Formasi
-              </h1>
-            </div>
-          ) : (
-            <span className="text-[13px] font-medium text-slate-500">
-              <strong className="tabular-nums text-slate-900">{items.length}</strong> / {MAX_COMPARE} formasi dipilih
-              {pelamarUpdatedLabel ? (
-                <span className="ml-2 hidden text-[11.5px] text-slate-400 sm:inline">
-                  · Data BKN {pelamarUpdatedLabel}
-                </span>
-              ) : null}
-            </span>
-          )}
-
-          <FormasiActions more={<>
-            {items.length > 0 && (
-              <button
-                type="button"
-                onClick={() =>
-                  exportBandingkanPdf({
-                    items,
-                    stats: instansiStats,
-                    verdict,
-                    pelamarUpdatedLabel,
-                  })
-                }
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-semibold text-slate-900 shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/90 transition-colors hover:bg-maroon-50/60 hover:text-maroon-600 hover:ring-maroon-600/30"
-              >
-                <FileDown aria-hidden className="size-3.5 text-maroon-600" />
-                Unduh PDF
+    <div className="space-y-4">
+      <div className="rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]">
+        {tabs}
+        {items.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+            <p className="text-[13px] text-slate-600 tabular-nums">{items.length} dari {MAX_COMPARE} formasi</p>
+            <FormasiActions more={<>
+              <PdfButton download={() => import("@/lib/pdf/formasi/download").then((m) => m.downloadFormasiPdf({
+                kind: "bandingkan", input: { items, stats: instansiStats, verdict, pelamarUpdatedLabel },
+              }))} />
+              <button type="button" onClick={copyLink} className={SECONDARY}>
+                {copied ? <Check aria-hidden className="size-3.5 text-emerald-600" /> : <Link2 aria-hidden className="size-3.5" />}
+                {copied ? "Tersalin" : "Bagikan"}
               </button>
-            )}
-
-            {items.length > 0 && (
-              <>
-                <button
-                  type="button"
-                  onClick={copyLink}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-slate-100"
-                >
-                  {copied ? <Check aria-hidden className="size-3.5 text-emerald-600" /> : <Link2 aria-hidden className="size-3.5" />}
-                  {copied ? "Tersalin" : "Salin link"}
+              {!hasSharedIds && (
+                <button type="button" onClick={() => { if (confirmClear) clearCompare(); setConfirmClear(!confirmClear); }} className={SECONDARY}>
+                  <Trash2 aria-hidden className="size-3.5" />
+                  {confirmClear ? "Ya, kosongkan" : "Kosongkan"}
                 </button>
-                {!hasSharedIds && (
-                  <button
-                    type="button"
-                    onClick={() => { if (confirmClear) clearCompare(); setConfirmClear(!confirmClear); }}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-50 px-3.5 text-[12.5px] font-medium text-maroon-600 transition-colors hover:bg-maroon-100"
-                  >
-                    <Trash2 aria-hidden className="size-3.5" />
-                    {confirmClear ? "Ya, kosongkan" : "Kosongkan"}
-                  </button>
-                )}
-              </>
-            )}
-            {confirmClear && <button className="h-11 px-3 text-sm font-medium" type="button" onClick={() => setConfirmClear(false)}>Batal</button>}
-          </>}>
-            {items.length >= 2 && (
-              <button
-                type="button"
-                aria-pressed={onlyDiff}
-                onClick={() => setOnlyDiff((v) => !v)}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium transition-colors ${
-                  onlyDiff
-                    ? "bg-maroon-50 text-maroon-600 ring-1 ring-maroon-100"
-                    : "bg-white text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 hover:bg-slate-100"
-                }`}
-              >
-                <Filter aria-hidden className="hidden size-3.5 sm:block" />
-                Beda saja{onlyDiff && <span className="hidden sm:inline">({hiddenSameCount} sama)</span>}
-              </button>
-            )}
-
-            <Link
-              href="/cari"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
-            >
-              <Plus aria-hidden className="size-3.5" />
-              <span className="sm:hidden">Cari</span><span className="hidden sm:inline">Pilih formasi</span>
-            </Link>
-
-            {!hasSharedIds && emptySlots > 0 && savedCandidateKey && (
-              <button
-                type="button"
-                aria-expanded={pickerOpen}
-                onClick={() => setPickerOpen((v) => !v)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-[0_1px_4px_rgba(15,23,42,0.04)] ring-1 ring-slate-200/80 transition-colors hover:bg-slate-100"
-              >
-                <Bookmark aria-hidden className="size-3.5 text-maroon-600" />
-                Tersimpan
-              </button>
-            )}
-
-          </FormasiActions>
-        </header>
-      ) : null}
+              )}
+              {confirmClear && <button type="button" onClick={() => setConfirmClear(false)} className="h-9 px-3 text-[12.5px] font-medium">Batal</button>}
+            </>}>
+              {items.length >= 2 && (
+                <button type="button" aria-pressed={onlyDiff} onClick={() => setOnlyDiff((v) => !v)}
+                  className={onlyDiff ? `${SECONDARY} border-maroon-600! text-maroon-700!` : SECONDARY}>
+                  Beda saja{onlyDiff && <span className="hidden sm:inline">({hiddenSameCount} sama)</span>}
+                </button>
+              )}
+              {!hasSharedIds && emptySlots > 0 && (savedCandidateKey ? (
+                <button type="button" aria-expanded={pickerOpen} onClick={() => setPickerOpen((v) => !v)} className={PRIMARY}>
+                  <Plus aria-hidden className="size-3.5" /> Tambah formasi
+                </button>
+              ) : (
+                <Link href="/cari" className={PRIMARY}><Plus aria-hidden className="size-3.5" /> Tambah formasi</Link>
+              ))}
+            </FormasiActions>
+          </div>
+        )}
+      </div>
 
       {/* Quick-Picker dari Formasi Tersimpan */}
       {pickerOpen && !hasSharedIds && emptySlots > 0 && (
         <section className="rounded-[20px] border border-slate-200/90 bg-white p-4 shadow-[0_12px_30px_-20px_rgba(15,23,42,0.12)]">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
-              <p className="text-[13px] font-semibold text-slate-900">Tambah cepat dari Formasi Tersimpan</p>
-              <p className="text-[11.5px] text-slate-500">Pilih hingga {emptySlots} formasi lagi untuk disandingkan.</p>
+              <p className="text-[13px] font-semibold text-slate-900">Tambah dari Tersimpan</p>
+              <p className="text-[12px] text-slate-500">Pilih sampai {emptySlots} lagi, atau <Link href="/cari" className="font-semibold text-maroon-700 hover:underline">cari formasi lain</Link>.</p>
             </div>
             <button
               type="button"
@@ -691,7 +615,7 @@ export function BandingkanPage({
 
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-maroon-600">
-                    Pilihan berdasarkan data
+                    Unggul menurut data
                   </p>
                   <div className="mt-1 flex flex-col gap-1">
                     <h2 className="text-[17px] font-bold leading-snug tracking-[-0.02em] text-slate-900 sm:text-[18.5px]">
@@ -700,25 +624,14 @@ export function BandingkanPage({
                     <span className="text-[13px] font-medium text-slate-500">{win.instansi.nama}</span>
                   </div>
 
-                  {/* Ringkasan metrik singkat */}
-                  <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11.5px] font-medium">
-                    <span className="rounded-full bg-maroon-50 px-2.5 py-0.5 font-semibold text-maroon-600 tabular-nums">
-                      {num(win.jumlah)} kuota (SKB {num(win.jumlah * 3)} besar)
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700 tabular-nums">
-                      {num(win.prodi.length)} prodi
-                    </span>
-                    {winStat?.rasio !== null && winStat?.rasio !== undefined && (
-                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700 tabular-nums">
-                        Rasio BKN {fmtRasio(winStat.rasio)}
-                      </span>
-                    )}
-                    {gajiRange(win.gaji.min, win.gaji.max) && (
-                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700 tabular-nums">
-                        {gajiRange(win.gaji.min, win.gaji.max)}
-                      </span>
-                    )}
-                  </div>
+                  <p className="mt-1.5 text-[13px] text-slate-600 tabular-nums">
+                    {[
+                      `${num(win.jumlah)} kuota`,
+                      `${num(win.prodi.length)} prodi`,
+                      winStat?.rasio != null && `rasio ${fmtRasio(winStat.rasio)}`,
+                      gajiRange(win.gaji.min, win.gaji.max),
+                    ].filter(Boolean).join(", ")}
+                  </p>
                 </div>
               </div>
 
