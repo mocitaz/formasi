@@ -1,13 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Font disimpan di repo supaya build tidak bergantung pada Google Fonts
+const plusJakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
+  weight: "400 800",
   variable: "--font-plus-jakarta",
   display: "swap",
+});
+/** Huruf beraksen seperti Ŷ, hanya diunduh bila muncul di halaman. */
+const plusJakartaExt = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-ext.woff2",
+  weight: "400 800",
+  variable: "--font-plus-jakarta-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF" }],
 });
 import { PageViewTracker } from "@/components/PageViewTracker";
 import { SiteChrome } from "@/components/SiteChrome";
@@ -106,7 +117,7 @@ const GLOBAL_JSON_LD = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
   return (
-    <html lang="id" data-scroll-behavior="smooth" className={`${plusJakarta.variable} ${GeistMono.variable}`}>
+    <html lang="id" data-scroll-behavior="smooth" className={`${plusJakarta.variable} ${plusJakartaExt.variable} ${GeistMono.variable}`}>
       <body className="min-h-dvh flex flex-col antialiased">
         <JsonLd data={GLOBAL_JSON_LD} />
         {gaId && (
