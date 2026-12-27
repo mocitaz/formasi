@@ -103,7 +103,7 @@ export function Ranking({ notify }: { notify: Notify }) {
                     </span>
                     <span className="tabular-nums max-lg:col-start-2 max-lg:mt-1">
                       {Math.round(r.durationSec / 60)} mnt{r.passedPg && <> · <span className="text-emerald-700">lolos PG</span></>}
-                      {Boolean(r.tabSwitches) && <span className="block text-[11.5px] text-maroon-600">pindah tab {r.tabSwitches}×</span>}
+                      {Boolean(r.tabSwitches) && <span className="block text-[11.5px] text-maroon-600">pelanggaran {r.tabSwitches}×</span>}
                     </span>
                     <span className="text-right"><Button size="sm" variant="ghost" onClick={() => act(r, !excluded)}>{excluded ? "Kembalikan" : "Keluarkan"}</Button></span>
                   </li>

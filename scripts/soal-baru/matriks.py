@@ -1,4 +1,4 @@
-"""40 soal penalaran matriks pengganti ketidaksamaan gambar (kisi-kisi KepmenPANRB 674/2026). Dipasang oleh ganti_kepmen.py.
+"""41 soal penalaran matriks pengganti ketidaksamaan gambar (kisi-kisi KepmenPANRB 674/2026). Dipasang oleh ganti_kepmen.py.
 Tiap kisi 3x3 dihitung dari aturan f(baris, kolom), jadi kuncinya selalu f(2, 2) dan pengecohnya bisa diperiksa."""
 from figural_skd09 import BENTUK, INK, RED, WARNA, cw, glif, jarum, petak, ruas, sarang, segi, shape
 from figural_skd10 import batang, belah, dalam, dua, juring, tangga, tumpuk
@@ -126,6 +126,9 @@ MATRIKS = {
  "Jumlah sisi bertambah satu ke kanan: 3, 4, lalu 5. Lingkaran tengah hitam di baris pertama dan ketiga. Titik merah berpindah satu sudut searah jarum jam, dan setelah kiri bawah kembali ke kiri atas.", "Pisahkan tiga hal: jumlah sisi, warna tengah, dan letak titik."),
 "q-skd16-tiu-32": ("HOTS", pojok, lambda r, c: (BENTUK[(r + c) % 3], WARNA[(r + 2 * c) % 3], (r + c) % 4), [(K, PUTIH, 3), (K, ABU, 0), (S, PUTIH, 0), (K, PUTIH, 1)], DUA,
  "Setiap bentuk dan setiap warna muncul sekali di tiap baris dan kolom, sehingga yang kurang adalah persegi putih. Titik merah berpindah satu sudut searah jarum jam ke kanan maupun ke bawah, jadi setelah kiri bawah kembali ke kiri atas.", "Selesaikan bentuk dan warna dulu, lalu ikuti perjalanan titik merah."),
+# ---------- latihan gratis (di luar paket) ----------
+"q-tiu-f-034": ("EASY", pojok, lambda r, c: (BENTUK[r], PUTIH, c), [(S, PUTIH, 1), (S, PUTIH, 3), (K, PUTIH, 2), (L, PUTIH, 2)], DUA,
+ "Bentuk sama di setiap baris, sehingga baris ketiga berisi segitiga. Titik merah berpindah satu sudut searah jarum jam setiap bergeser ke kanan: kiri atas, kanan atas, lalu kanan bawah.", "Ambil bentuk dari barisnya dan letak titik dari kolomnya."),
 }
 def susun(id):                                                  # -> tingkat, 8 ubin, kunci, 4 pengecoh (sudah berupa SVG), soal, pembahasan, trik
     d, draw, f, salah, arah, e, t = MATRIKS[id]
@@ -137,12 +140,12 @@ def susun(id):                                                  # -> tingkat, 8 
     assert k not in salah and len(salah) == 4 and len({draw(x) for x in (k, *salah)}) == 5, (id, k, salah)
     if draw in (dua, jarum): assert all(len({*f(r, c)[:2]}) == 2 for r in range(3) for c in range(3)), id
     return d, ubin[:8], ubin[8], [draw(x) for x in salah], arah + TANYA, e, t
-assert len(MATRIKS) == 40
+assert len(MATRIKS) == 41
 if __name__ == "__main__":
     import sys
     from figural_skd09 import matriks, tile
     ids = list(MATRIKS); per = 10
-    for h in range(0, 40, per):                                 # lembar contoh untuk diperiksa mata; pilihan paling kiri adalah kunci
+    for h in range(0, len(ids), per):                                 # lembar contoh untuk diperiksa mata; pilihan paling kiri adalah kunci
         o = ""
         for n, id in enumerate(ids[h:h + per]):
             _, u, k, w, *_ = susun(id); x, y = n % 5 * 400, n // 5 * 520

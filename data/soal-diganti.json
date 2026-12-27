@@ -9339,5 +9339,170 @@
     "quickTip": "Hubungkan banyak gigi dengan bentuk lubangnya.",
     "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-008",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "AMPLOP : SURAT = KOPER : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "Pakaian",
+        "score": 5
+      },
+      {
+        "key": "B",
+        "text": "Bandara",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "Roda",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "Kunci",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "Wisatawan",
+        "score": 0
+      }
+    ],
+    "explanation": "Langkah 1: Amplop adalah wadah yang digunakan untuk menyimpan atau membawa surat. Langkah 2: Dengan pola hubungan 'wadah : benda yang umum disimpan di dalamnya', koper adalah wadah untuk menyimpan pakaian saat bepergian. Opsi lain merupakan lokasi (B), bagian benda (C, D), atau pengguna (E). Jawaban yang benar adalah A.",
+    "quickTip": "Uji arah relasi 'wadah : isi' agar tidak tertukar dengan bagian benda atau pengguna.",
+    "reference": "Kisi-kisi TIU Verbal CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-090",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "KOMPAS : ARAH = HIGROMETER : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "TEKANAN UDARA",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "KELEMBAPAN",
+        "score": 5
+      },
+      {
+        "key": "C",
+        "text": "KEDALAMAN",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "KECEPATAN ANGIN",
+        "score": 0
+      },
+      {
+        "key": "E",
+        "text": "CURAH HUJAN",
+        "score": 0
+      }
+    ],
+    "explanation": "KOMPAS adalah alat yang digunakan untuk menentukan ARAH; selaras dengan HIGROMETER yang merupakan alat untuk mengukur KELEMBAPAN udara.",
+    "quickTip": "Kenali pola 'alat : besaran/objek yang diukur'. Barometer untuk tekanan udara, anemometer untuk kecepatan angin, higrometer untuk kelembapan.",
+    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-v-091",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Verbal — Analogi",
+    "difficulty": "EASY",
+    "stem": "KEDELAI : TEMPE = SUSU : ...",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "SAPI",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "GELAS",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "PETERNAK",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "KEJU",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "KALENG",
+        "score": 0
+      }
+    ],
+    "explanation": "KEDELAI adalah bahan baku utama yang diolah (melalui fermentasi) menjadi TEMPE; selaras dengan SUSU yang merupakan bahan baku utama yang diolah menjadi KEJU.",
+    "quickTip": "Buat kalimat penghubung singkat: '[A] diolah menjadi [B]'.",
+    "reference": "Kisi-kisi TIU Verbal Analogi CAT BKN",
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "q-tiu-f-034",
+    "examType": "SKD",
+    "category": "TIU",
+    "subTopic": "Figural — Ketidaksamaan",
+    "difficulty": "EASY",
+    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
+    "imageUrl": null,
+    "options": [
+      {
+        "key": "A",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-A.svg",
+        "score": 0
+      },
+      {
+        "key": "B",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-B.svg",
+        "score": 0
+      },
+      {
+        "key": "C",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-C.svg",
+        "score": 0
+      },
+      {
+        "key": "D",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-D.svg",
+        "score": 5
+      },
+      {
+        "key": "E",
+        "text": "",
+        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-E.svg",
+        "score": 0
+      }
+    ],
+    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
+    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
+    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "status": "PUBLISHED"
   }
 ]

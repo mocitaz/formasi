@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, FileCheck2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { CatExamRoom } from "@/components/CatExamRoom";
 import { TryoutLanding } from "@/components/TryoutLanding";
-import { PACKAGE_COLOR } from "@/components/dashboard/PackageCard";
-import { Composition, PackageHero, briefingPanel } from "@/components/exam/briefing";
+import { Logo } from "@/components/Logo";
+import { ResultSummary } from "@/components/exam/ResultSummary";
+import { Composition, PackageHero, briefingHeading, briefingPanel } from "@/components/exam/briefing";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { nf } from "@/lib/format";
@@ -71,172 +72,86 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
       .filter((p) => p.isActive && unlocksPackage(p.tier))
       .sort((a, b) => a.priceIdr - b.priceIdr);
     const totalSoal = pkg.questionIds.length || (pkg.examType === "SKD" ? 110 : 100);
-    const benefits = [
-      "Simulasi CAT berwaktu sesuai standar BKN 2026",
-      "Kunci jawaban & pembahasan lengkap seluruh soal",
-      "Analisis kelemahan per subtes & Buku Salah otomatis",
-      "Sertifikat hasil simulasi & Kartu Skor siap unduh",
-    ];
 
     return (
-      <div className="flex min-h-dvh flex-col bg-[#F7F9FC]">
+      <div className="flex min-h-dvh flex-col bg-white">
         <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
           <div className="mx-auto flex h-14 max-w-[1040px] items-center justify-between px-4 sm:px-6">
             <Link
               href="/tryout"
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink"
+              className="-ml-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink"
             >
               <ArrowLeft aria-hidden className="size-3.5" />
               <span>Daftar Tryout</span>
             </Link>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-slate-400">
-              Simulasi CAT 2026
-            </span>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1040px] flex-1 px-3 py-4 sm:px-6 sm:py-6">
-          <div className="grid items-start gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <div className="min-w-0 space-y-4 sm:space-y-5">
+        <div className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-7 pb-14 sm:px-6 sm:pt-12">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-16">
+            <div className="min-w-0 space-y-8">
               <PackageHero slug={pkg.slug} title={pkg.title} description={pkg.description} isSkb={pkg.examType === "SKB"}
                 access={pkg.isScheduled ? "Nasional · Terkunci" : "Premium · Terkunci"} questionCount={totalSoal} minutes={pkg.durationMinutes} />
               <Composition questions={pkgQuestions} isSkb={pkg.examType === "SKB"} />
-              <section className={briefingPanel}>
-                <h2 className="text-base font-semibold tracking-tight">Termasuk dalam paket</h2>
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {benefits.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 rounded-2xl bg-slate-50 p-3 text-[12.5px] leading-relaxed text-slate-600">
-                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-maroon-600" /> {item}
+            </div>
+            <aside className={`min-w-0 lg:sticky lg:top-20 ${briefingPanel}`}>
+              <h2 className={briefingHeading}>Buka akses paket ini</h2>
+              <p className="mt-1 text-[12px] text-slate-500">Paketmu sekarang: {TIER_LABEL[user.activeTier]}</p>
+              {activeProducts.length > 0 && (
+                <ul className="mt-3 divide-y divide-slate-100 border-y border-slate-100">
+                  {activeProducts.map((prod) => (
+                    <li key={prod.id}>
+                      <Link href={`/checkout/${prod.slug}`} className="group flex min-h-14 items-center gap-3 py-2">
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[13.5px] font-medium group-hover:text-maroon-700">{prod.name}</span>
+                          <span className="block text-[12px] text-slate-500">Aktif {prod.durationDays} hari</span>
+                        </span>
+                        <span className="shrink-0 text-[13.5px] font-semibold tabular-nums">Rp{nf.format(prod.priceIdr)}</span>
+                        <ArrowRight aria-hidden className="size-3.5 shrink-0 text-slate-400 group-hover:text-maroon-700" />
+                      </Link>
                     </li>
                   ))}
                 </ul>
-              </section>
-            </div>
-            <aside className={`min-w-0 space-y-3 lg:sticky lg:top-20 ${briefingPanel}`}>
-              <p className="text-xs text-slate-500">
-                Masuk sebagai <strong className="font-semibold text-ink [overflow-wrap:anywhere]">{user.email}</strong> · {TIER_LABEL[user.activeTier]}
-              </p>
-                  {activeProducts.length > 0 ? (
-                    <div>
-                      <p className="text-base font-semibold tracking-tight">
-                        Pilih paket akses
-                      </p>
-                      <div className="mt-2.5 space-y-2">
-                        {activeProducts.map((prod) => (
-                          <Link
-                            key={prod.id}
-                            href={`/checkout/${prod.slug}`}
-                            className="group flex items-center justify-between gap-3 rounded-2xl bg-slate-50 px-4 py-3 hover:bg-maroon-50"
-                          >
-                            <div className="min-w-0">
-                              <p className="truncate text-[13.5px] font-semibold text-ink transition-colors group-hover:text-maroon-600">
-                                {prod.name}
-                              </p>
-                              <p className="text-[11.5px] text-muted">Aktif {prod.durationDays} hari</p>
-                            </div>
-                            <div className="flex shrink-0 items-center gap-1.5">
-                              <span className="text-[14px] font-bold tabular-nums text-ink">
-                                Rp{nf.format(prod.priceIdr)}
-                              </span>
-                              <ArrowRight
-                                aria-hidden
-                                className="size-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-maroon-600"
-                              />
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
-              <Link href="/paket" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-[13.5px] font-semibold text-white hover:bg-maroon-700">
-                Bandingkan &amp; buka akses <ArrowRight aria-hidden className="size-4" />
+              )}
+              <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-slate-600">
+                {["Pembahasan di setiap soal", "Analisis per subtes dan Buku Salah", "Sertifikat dan kartu skor"].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <Check aria-hidden className="size-4 shrink-0 text-maroon-600" /> {item}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/paket" className="mt-5 flex h-11 items-center justify-center rounded-full bg-maroon-600 text-[14px] font-semibold text-white hover:bg-maroon-700">
+                Bandingkan paket
               </Link>
-              <p className="text-center text-[11.5px] text-muted">Akses otomatis aktif setelah pembayaran terverifikasi.</p>
+              <p className="mt-2.5 text-center text-[12px] text-slate-500">Akses aktif otomatis setelah pembayaran terverifikasi.</p>
             </aside>
           </div>
-        </main>
+        </div>
       </div>
     );
   }
 
   // Aturan ketat: setiap paket tryout hanya dapat dikerjakan 1 kali untuk semua tipe akun
   if (existingAttempt) {
-    const isSkbPkg = (existingAttempt.examType ?? pkg.examType) === "SKB" || (existingAttempt.scoreSkb ?? 0) > 0;
-    const completedDate = new Date(existingAttempt.submittedAt).toLocaleDateString("id-ID", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "Asia/Jakarta",
-    });
-    const maxTotal = Object.keys(existingAttempt.answers).length * 5 || (isSkbPkg ? 500 : 550);
-    const displayTotal = isSkbPkg ? (existingAttempt.scoreSkb ?? existingAttempt.scoreTotal) : existingAttempt.scoreTotal;
-    const totalPct = Math.min(100, Math.round((displayTotal / maxTotal) * 100));
-
-    const subtestRows = [
-      { code: "TWK", label: "Wawasan Kebangsaan", score: existingAttempt.scoreTwk, pg: 65, max: 150 },
-      { code: "TIU", label: "Intelegensia Umum", score: existingAttempt.scoreTiu, pg: 80, max: 175 },
-      { code: "TKP", label: "Karakteristik Pribadi", score: existingAttempt.scoreTkp, pg: 166, max: 225 },
-    ];
-
     return (
-      <div className="flex min-h-dvh flex-col bg-[#F7F9FC]">
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-          <div className="mx-auto flex h-14 max-w-[1040px] items-center justify-between px-4 sm:px-6">
-            <Link
-              href="/tryout"
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink"
-            >
-              <ArrowLeft aria-hidden className="size-3.5" />
-              <span>Kembali ke Tryout</span>
+      <div className="flex min-h-dvh flex-col bg-white">
+        <header className="border-b border-slate-200/80">
+          <div className="mx-auto flex h-14 max-w-[1040px] items-center justify-between gap-3 px-4 sm:px-6">
+            <Link href="/tryout" className="-ml-2.5 inline-flex min-h-10 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink">
+              <ArrowLeft aria-hidden className="size-3.5" /> Daftar tryout
             </Link>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-slate-400">
-              Hasil Simulasi CAT 2026
-            </span>
+            <Logo size="sm" />
           </div>
         </header>
-
-        <main className="mx-auto w-full max-w-[720px] flex-1 space-y-4 px-3 py-5 sm:px-6 sm:py-8">
-          <section className={`rounded-[24px] bg-linear-to-br p-6 text-center text-white sm:p-8 ${PACKAGE_COLOR[isSkbPkg ? "SKB" : "SKD"]}`}>
-            <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-900">
-              {isSkbPkg ? "Sudah dikerjakan" : existingAttempt.passedPg ? "Lolos passing grade" : "Belum lolos passing grade"}
-            </span>
-            <h1 className="mt-3 text-lg leading-snug font-semibold tracking-tight sm:text-2xl">{pkg.title.replace(/\s*\(Gratis\)$/, "")}</h1>
-            <p className="mt-1 text-xs text-white/70">Dikerjakan {completedDate}</p>
-            <p className="mt-4 text-[64px] leading-none font-bold tracking-tight tabular-nums sm:text-[80px]">
-              {displayTotal}<span className="ml-2 text-lg font-medium tracking-normal text-white/60">/ {maxTotal}</span>
-            </p>
-            <div aria-hidden className="mx-auto mt-4 h-2 max-w-xs overflow-hidden rounded-full bg-white/20">
-              <div className="h-full rounded-full bg-white" style={{ width: `${totalPct}%` }} />
-            </div>
-          </section>
-
-          {!isSkbPkg && (
-            <dl className="grid grid-cols-3 gap-2 sm:gap-4">
-              {subtestRows.map((st) => {
-                const passed = st.score >= st.pg;
-                return (
-                  <div key={st.code} className="rounded-[20px] bg-white p-3 text-center shadow-[0_3px_18px_#401a2008] sm:p-4">
-                    <dt className="text-xs font-semibold text-slate-500">{st.code}</dt>
-                    <dd className="mt-1 text-2xl leading-tight font-bold tabular-nums sm:text-3xl">{st.score}</dd>
-                    <dd className={`text-[11.5px] font-semibold ${passed ? "text-emerald-700" : "text-maroon-700"}`}>
-                      {passed ? "Lolos PG" : `PG ${st.pg}`}
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
-          )}
-
-          <div className="space-y-2">
-            <Link href={`/dashboard/riwayat/${existingAttempt.id}`} className="flex h-13 items-center justify-center gap-2 rounded-full bg-maroon-600 text-sm font-semibold text-white hover:bg-maroon-700">
-              <FileCheck2 aria-hidden className="size-4" /> Lihat rapor &amp; pembahasan
+        <div className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-7 pb-14 sm:px-6 sm:pt-12">
+          <ResultSummary attempt={existingAttempt} title={pkg.title}>
+            <Link href={`/dashboard/riwayat/${existingAttempt.id}`} className="flex h-11 items-center justify-center rounded-full bg-maroon-600 text-[14px] font-semibold text-white hover:bg-maroon-700">
+              Rapor dan pembahasan
             </Link>
-            <Link href="/tryout" className="flex h-11 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-semibold text-ink hover:bg-slate-50">
-              Pilih tryout lain
-            </Link>
-          </div>
-          <p className="text-center text-xs text-muted">Setiap paket hanya dapat dikerjakan 1 kali supaya skornya valid.</p>
-        </main>
+            <Link href="/tryout" className="mt-2 flex min-h-10 items-center justify-center text-[13px] font-medium text-slate-600 hover:text-maroon-700">Pilih tryout lain</Link>
+          </ResultSummary>
+          <p className="mt-6 text-[12.5px] text-slate-500">Paket ini sudah kamu kerjakan. Setiap paket hanya bisa dikerjakan 1 kali supaya skornya valid.</p>
+        </div>
       </div>
     );
   }

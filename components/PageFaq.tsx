@@ -11,6 +11,8 @@ type Props = {
   items: FaqItem[];
   /** Nonaktifkan JSON-LD jika halaman sudah mengeluarkan FAQPage schema sendiri. */
   withJsonLd?: boolean;
+  /** Rata kiri tanpa kotak, untuk halaman bergaris tipis. */
+  plain?: boolean;
 };
 
 /**
@@ -22,6 +24,7 @@ export function PageFaq({
   subtitle,
   items,
   withJsonLd = true,
+  plain = false,
 }: Props) {
   const faqLd = {
     "@context": "https://schema.org",
@@ -39,15 +42,15 @@ export function PageFaq({
   return (
     <section aria-label={title}>
       {withJsonLd && <JsonLd data={faqLd} />}
-      <div className="mx-auto max-w-3xl">
-        <div className="text-center">
-          <h2 className="text-[22px] font-semibold tracking-[-0.025em] text-ink sm:text-[26px]">
+      <div className={plain ? "max-w-3xl" : "mx-auto max-w-3xl"}>
+        <div className={plain ? "" : "text-center"}>
+          <h2 className={plain ? "text-[16px] font-semibold tracking-tight text-ink" : "text-[22px] font-semibold tracking-[-0.025em] text-ink sm:text-[26px]"}>
             {title}
           </h2>
           {subtitle && <p className="mt-1.5 text-[13.5px] text-muted">{subtitle}</p>}
         </div>
 
-        <div className="mt-6 divide-y divide-line rounded-2xl border border-line/80 bg-white px-5 sm:px-7">
+        <div className={plain ? "mt-2 divide-y divide-slate-100" : "mt-6 divide-y divide-line rounded-2xl border border-line/80 bg-white px-5 sm:px-7"}>
           {items.map((f) => (
             <details key={f.q} className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] font-medium text-ink">

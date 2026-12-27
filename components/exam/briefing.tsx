@@ -3,12 +3,27 @@
  * peserta (ExamLobby), dan halaman paket terkunci, supaya ketiganya satu kerangka.
  */
 import type { ReactNode } from "react";
-import { AlertTriangle, CheckCircle2, Clock, Keyboard } from "lucide-react";
-import { PACKAGE_COLOR, artOf } from "@/components/dashboard/PackageCard";
+import { artOf } from "@/components/dashboard/PackageCard";
 
-export const briefingPanel = "rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5";
+/** Satu-satunya kotak di halaman: panel tindakan di kanan. */
+export const briefingPanel = "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6";
+/** Bagian isi di kiri, dipisah garis tipis saja. */
+export const briefingSection = "border-t border-slate-200 pt-6";
+export const briefingHeading = "text-[14px] font-semibold tracking-tight";
 
-export function PackageHero({ slug, title, description, isSkb, access, questionCount, minutes, children }: {
+const ART_TILE = { SKD: "bg-[#2f4f8f]", SKB: "bg-[#1f7a6b]" };
+
+export function PackageIcon({ slug, isSkb }: { slug: string; isSkb: boolean }) {
+  const type = isSkb ? "SKB" : "SKD";
+  return (
+    <span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${ART_TILE[type]}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/tryout/art/${artOf({ slug, examType: type })}.svg`} alt="" className="size-11" />
+    </span>
+  );
+}
+
+export function PackageHero({ slug, title, description, isSkb, access, questionCount, minutes }: {
   slug: string;
   title: string;
   description?: string;
@@ -17,39 +32,26 @@ export function PackageHero({ slug, title, description, isSkb, access, questionC
   access: string;
   questionCount: number;
   minutes: number;
-  children?: ReactNode;
 }) {
-  const type = isSkb ? "SKB" : "SKD";
   return (
-    <section className={`relative overflow-hidden rounded-[22px] bg-linear-to-br p-4 text-white sm:p-6 ${PACKAGE_COLOR[type]}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/tryout/art/${artOf({ slug, examType: type })}.svg`} alt="" className="pointer-events-none absolute top-2 right-2 size-20 sm:top-4 sm:right-4 sm:size-36" />
-      <div className="relative">
-        <p className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-white px-2.5 py-0.5 text-slate-900">CAT {type} 2026</span>
-          <span className="rounded-full bg-black/25 px-2.5 py-0.5">{access}</span>
-        </p>
-        <h1 className="mt-3 max-w-[78%] text-[21px] leading-tight font-bold tracking-tight sm:text-[28px]">{title.replace(/\s*\(Gratis\)$/, "")}</h1>
-        {description && <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-white/80">{description}</p>}
-        <dl className="mt-4 grid max-w-md grid-cols-3 divide-x divide-white/20 rounded-2xl bg-white/10 py-2.5 text-center tabular-nums">
-          {([["Soal", questionCount], ["Menit", minutes], ["Skor maks", questionCount * 5]] as const).map(([label, value]) => (
-            <div key={label}>
-              <dd className="text-xl leading-tight font-bold sm:text-2xl">{value}</dd>
-              <dt className="text-[11px] text-white/70">{label}</dt>
-            </div>
-          ))}
-        </dl>
-        {children}
+    <header>
+      <div className="flex items-center gap-4">
+        <PackageIcon slug={slug} isSkb={isSkb} />
+        <div className="min-w-0">
+          <h1 className="text-[19px] leading-snug font-semibold tracking-tight sm:text-[22px]">{title.replace(/\s*\(Gratis\)$/, "")}</h1>
+          <p className="mt-1 text-[13px] text-slate-500 tabular-nums">{access} · {questionCount} soal · {minutes} menit</p>
+        </div>
       </div>
-    </section>
+      {description && <p className="mt-5 max-w-[60ch] text-[13.5px] leading-relaxed text-slate-600">{description}</p>}
+    </header>
   );
 }
 
 type Question = { category: string; subTopic?: string };
 const SUBTESTS = [
-  { code: "TWK", name: "Wawasan Kebangsaan", rule: "Benar +5 · salah 0" },
-  { code: "TIU", name: "Intelegensia Umum", rule: "Benar +5 · salah 0" },
-  { code: "TKP", name: "Karakteristik Pribadi", rule: "Skala 1–5 · kosong 0" },
+  { code: "TWK", name: "Wawasan Kebangsaan" },
+  { code: "TIU", name: "Intelegensia Umum" },
+  { code: "TKP", name: "Karakteristik Pribadi" },
 ] as const;
 
 function topicsOf(questions: Question[]) {
@@ -72,100 +74,106 @@ function grouped(topics: [string, number][]) {
   return [...groups.entries()];
 }
 
-function TopicChips({ topics }: { topics: [string, number][] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {topics.map(([topic, count]) => (
-        <li key={topic} className="inline-flex items-center gap-1.5 rounded-full bg-white py-1 pr-1 pl-2.5 text-[11.5px] font-medium text-slate-700 ring-1 ring-slate-200/80">
-          {topic}
-          <span className="grid min-w-5 place-items-center rounded-full bg-maroon-50 px-1 text-[10.5px] font-bold text-maroon-700 tabular-nums">{count}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const th = "pb-2 text-[12px] font-normal text-slate-500";
+const td = "py-3 text-right align-middle text-[13.5px]";
 
-const SUBTEST_TILE = { TWK: "bg-maroon-800", TIU: "bg-maroon-700", TKP: "bg-maroon-600" };
-
-/** Komposisi soal: satu baris per subtes untuk SKD, daftar topik untuk SKB. */
+/** Komposisi soal: tabel per subtes untuk SKD, daftar topik untuk SKB. */
 export function Composition({ questions, isSkb, passing, note, withTopics = false }: {
   questions: Question[];
   isSkb: boolean;
-  /** Ambang batas per subtes; kosongkan untuk paket yang tidak punya ambang. */
+  /** Ambang batas per subtes ("PG 65" atau "Bebas PG"); kosongkan untuk paket yang tidak punya ambang. */
   passing?: Partial<Record<"TWK" | "TIU" | "TKP", string>>;
   note?: ReactNode;
   withTopics?: boolean;
 }) {
+  if (isSkb) {
+    const topics = topicsOf(questions);
+    // Paket SKB dengan satu topik: isinya sama dengan judul paket
+    if (topics.length < 2) return null;
+    return (
+      <section className={briefingSection}>
+        <h2 className={briefingHeading}>Topik yang diujikan</h2>
+        <ul className="mt-3 gap-x-10 sm:columns-2">
+          {topics.map(([topic, count]) => (
+            <li key={topic} className="flex break-inside-avoid items-baseline justify-between gap-4 py-1.5 text-[13.5px] text-slate-700">
+              {topic}
+              <span className="shrink-0 text-slate-500 tabular-nums">{count}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
+
   const rows = SUBTESTS.map((st) => ({ ...st, items: questions.filter((q) => q.category === st.code) })).filter((st) => st.items.length);
   return (
-    <section className={briefingPanel}>
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 className="text-base font-semibold tracking-tight">{isSkb ? "Topik yang diujikan" : "Komposisi soal"}</h2>
-        <span className="text-xs text-slate-500 tabular-nums">{questions.length} soal</span>
-      </div>
-      {isSkb ? (
-        <div className="mt-3 rounded-2xl bg-slate-50 p-3">
-          <TopicChips topics={topicsOf(questions)} />
-        </div>
-      ) : (
-        <>
-          {/* Porsi tiap subtes */}
-          <div aria-hidden className="mt-3 flex h-2 gap-0.5 overflow-hidden rounded-full">
-            {rows.map((st) => <span key={st.code} className={SUBTEST_TILE[st.code]} style={{ flexGrow: st.items.length }} />)}
-          </div>
-          <ul className="mt-3 space-y-2">
+    <>
+      <section className={briefingSection}>
+        <h2 className={briefingHeading}>Komposisi soal</h2>
+        <table className="mt-4 w-full tabular-nums">
+          <thead>
+            <tr>
+              <th scope="col" className={`${th} text-left`}>Subtes</th>
+              <th scope="col" className={`${th} w-14 text-right sm:w-24`}>Soal</th>
+              <th scope="col" className={`${th} w-18 text-right sm:w-28`}>Skor maks</th>
+              {passing && <th scope="col" className={`${th} w-20 text-right sm:w-32`}>Ambang<span className="max-sm:hidden"> batas</span></th>}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100 border-y border-slate-100">
             {rows.map((st) => (
-              <li key={st.code} className="rounded-2xl bg-slate-50 p-2.5">
-                <div className="flex items-center gap-3">
-                  <span className={`grid size-14 shrink-0 place-content-center rounded-xl text-center text-white ${SUBTEST_TILE[st.code]}`}>
-                    <span className="text-xl leading-none font-bold tabular-nums">{st.items.length}</span>
-                    <span className="mt-1 text-[10px] text-white/80">soal</span>
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-[13.5px] leading-snug font-semibold"><span className="text-maroon-700">{st.code}</span> · {st.name}</h3>
-                    <p className="mt-0.5 text-[11.5px] text-slate-500">{st.rule}</p>
-                  </div>
-                  {passing?.[st.code] && (
-                    <span className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11.5px] font-bold text-maroon-700 ring-1 ring-maroon-100 tabular-nums">{passing[st.code]}</span>
-                  )}
-                </div>
-                {withTopics && (
-                  <div className="mt-2.5 space-y-1.5 border-t border-slate-200/70 pt-2.5">
-                    {grouped(topicsOf(st.items)).map(([group, topics]) => (
-                      <div key={group} className="sm:flex sm:items-baseline sm:gap-2">
-                        {group && <p className="mb-1 w-16 shrink-0 text-[11.5px] font-semibold text-slate-500 sm:mb-0">{group}</p>}
-                        <TopicChips topics={topics} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </li>
+              <tr key={st.code}>
+                <th scope="row" className="py-3 text-left font-normal">
+                  <span className="block text-[13.5px] leading-snug font-semibold">{st.code}</span>
+                  <span className="block text-[12.5px] leading-snug text-slate-500">{st.name}</span>
+                </th>
+                <td className={td}>{st.items.length}</td>
+                <td className={td}>{st.items.length * 5}</td>
+                {passing && <td className={`${td} font-semibold text-maroon-700`}>{passing[st.code]?.replace(/^PG /, "").replace("Bebas PG", "Bebas")}</td>}
+              </tr>
             ))}
-          </ul>
-        </>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" className="pt-3 text-left text-[13.5px] font-semibold">Total</th>
+              <td className="pt-3 text-right text-[13.5px] font-semibold">{questions.length}</td>
+              <td className="pt-3 text-right text-[13.5px] font-semibold">{questions.length * 5}</td>
+              {passing && <td />}
+            </tr>
+          </tfoot>
+        </table>
+        {note && <p className="mt-4 text-[12.5px] leading-relaxed text-slate-500">{note}</p>}
+      </section>
+
+      {withTopics && (
+        <section className={briefingSection}>
+          <h2 className={briefingHeading}>Materi</h2>
+          <dl className="mt-3 space-y-3 text-[13.5px] leading-relaxed">
+            {rows.map((st) => (
+              <div key={st.code} className="flex gap-4">
+                <dt className="w-10 shrink-0 font-semibold">{st.code}</dt>
+                <dd className="min-w-0 text-slate-600">
+                  {grouped(topicsOf(st.items)).map(([group, topics]) => (
+                    <span key={group} className="block">{group && `${group}: `}{topics.map(([topic]) => topic).join(", ")}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       )}
-      {note && <p className="mt-3 text-xs text-slate-500">{note}</p>}
-    </section>
+    </>
   );
 }
 
-export function ExamRules() {
-  const rules = [
-    [Clock, "Timer berjalan otomatis dan mengumpulkan jawaban saat waktu habis."],
-    [CheckCircle2, "Jawaban disimpan di perangkat dan disinkronkan ke server saat terhubung."],
-    [AlertTriangle, "Pindah tab pada Simulasi Ketat dicatat sebagai peringatan."],
-    [Keyboard, "Pintasan: A–E pilih jawaban, ←/→ pindah soal, R tandai ragu."],
-  ] as const;
+export function ExamRules({ isSkb }: { isSkb: boolean }) {
   return (
-    <section className={briefingPanel}>
-      <h2 className="text-base font-semibold tracking-tight">Tata tertib</h2>
-      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-        {rules.map(([Icon, text]) => (
-          <li key={text} className="flex items-start gap-2.5 rounded-2xl bg-slate-50 p-3 text-[12.5px] leading-relaxed text-slate-600">
-            <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-maroon-600" />
-            {text}
-          </li>
-        ))}
+    <section className={briefingSection}>
+      <h2 className={briefingHeading}>Tata tertib</h2>
+      <ul className="mt-3 list-disc space-y-2 pl-4 text-[13.5px] leading-relaxed text-slate-600 marker:text-slate-300">
+        <li>{isSkb ? "Jawaban benar bernilai 5, salah atau kosong 0." : "TWK dan TIU: benar 5, salah 0. TKP: 1 sampai 5."}</li>
+        <li>Jawaban tersimpan otomatis dan terkumpul saat waktu habis.</li>
+        <li>Di Simulasi Ketat, pindah tab atau aplikasi, menyalin, dan tangkapan layar dicatat sebagai pelanggaran.</li>
+        <li className="max-lg:hidden">Pintasan: A–E pilih jawaban, ←/→ pindah soal, R tandai ragu.</li>
       </ul>
     </section>
   );

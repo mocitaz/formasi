@@ -1,0 +1,3 @@
+Potongan huruf Latin untuk rapor dan sertifikat (dipakai di pratinjau dan ditanam di PDF).
+sans-*   : Plus Jakarta Sans, SIL Open Font License 1.1 (lihat app/fonts/OFL.txt)
+serif-*  : KaTeX_Main dari paket KaTeX, MIT License, Copyright (c) 2013-2020 Khan Academy and other contributors

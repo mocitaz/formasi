@@ -60,10 +60,10 @@ export function ExamSelect({ label, value, options, onChange, searchPlaceholder 
   return (
     <div ref={box} className="relative" onKeyDown={onKeyDown}
       onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) close(); }}>
-      <span id={`${id}-label`} className="mb-1.5 block text-[13px] font-medium text-slate-700">{label}</span>
+      <span id={`${id}-label`} className="mb-1.5 block text-[12.5px] font-medium text-slate-600">{label}</span>
       <button ref={trigger} type="button" aria-haspopup="listbox" aria-expanded={open} aria-labelledby={`${id}-label ${id}-value`}
         onClick={() => (open ? close() : setOpen(true))}
-        className={`flex min-h-13 w-full items-center gap-3 rounded-2xl border bg-white px-2.5 py-2 text-left transition-colors ${open ? "border-maroon-600 ring-2 ring-maroon-600/10" : "border-slate-200 hover:border-slate-300"}`}>
+        className={`flex min-h-12 w-full items-center gap-2.5 rounded-xl border bg-white px-3 py-1.5 text-left transition-colors ${open ? "border-maroon-600 ring-2 ring-maroon-600/10" : "border-slate-200 hover:border-slate-300"}`}>
         {selected?.icon}
         <span id={`${id}-value`} className="min-w-0 flex-1">
           <span className="block truncate text-[13.5px] font-semibold text-ink">{selected?.label}</span>

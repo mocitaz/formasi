@@ -1,11 +1,15 @@
-import { mkdtempSync, symlinkSync } from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { campaignMessage, campaignOpen, currentCampaign, sendCampaignBatch, sendCampaignSample, campaignStatus, unsubscribe } from "@/lib/email/campaign";
 import { readRuntimeStore, writeRuntimeStore } from "@/lib/tryout/runtime";
 
-const root = process.cwd();
+// Harus sebelum impor di atas: lokasi file data dihitung saat modulnya dimuat, jadi kalau terlambat data lokal ikut tertimpa
+await vi.hoisted(async () => {
+  const [{ mkdtempSync, symlinkSync }, os, path] = await Promise.all([import("node:fs"), import("node:os"), import("node:path")]);
+  const root = process.cwd();
+  const tmp = mkdtempSync(path.join(os.tmpdir(), "formasi-"));
+  for (const dir of ["data", "scripts", "public"]) symlinkSync(path.join(root, dir), path.join(tmp, dir));
+  vi.spyOn(process, "cwd").mockReturnValue(tmp);
+});
 const me = vi.hoisted(() => ({ user: { id: "usr-admin", email: "admin-uji@contoh.id", name: "Admin", role: "ADMIN" } }));
 vi.mock("@/lib/auth/session", async (original) => ({ ...(await original<object>()), getCurrentUser: async () => me.user, getSessionAgeMs: async () => null }));
 
@@ -21,11 +25,6 @@ const mails = () => fetchMock.mock.calls.filter(([url]) => url.endsWith("/smtp/e
 let credits: number | null = null;
 let reply: (n: number) => Response = () => new Response("{}");
 
-beforeAll(() => {
-  const tmp = mkdtempSync(path.join(os.tmpdir(), "formasi-"));
-  for (const dir of ["data", "scripts", "public"]) symlinkSync(path.join(root, dir), path.join(tmp, dir));
-  vi.spyOn(process, "cwd").mockReturnValue(tmp);
-});
 afterEach(() => vi.unstubAllGlobals());
 
 function brevo() {

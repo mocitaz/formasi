@@ -4,10 +4,13 @@ import { sendInteraction } from "@/lib/analytics/browser";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpDown, Check, CheckCircle2, ChevronDown, LayoutGrid, Link2, List, Lock, RotateCcw, Plus, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronDown, LayoutGrid, List, Lock, RotateCcw, Search, SearchX, X } from "lucide-react";
 import { SearchBox } from "./SearchBox";
 import { PageBanner } from "./PageBanner";
+import { ProdiMirip } from "./ProdiMirip";
+import { SortDropdown } from "./Dropdown";
 import { FormasiCard } from "./FormasiCard";
+import { Breadcrumbs } from "./ui";
 import { InstansiLogo } from "./InstansiLogo";
 import { CariQuickFilters, type InstansiMeta, type ProdiMeta } from "./CariQuickFilters";
 import { FormasiHubTabs } from "./FormasiHubTabs";
@@ -70,7 +73,6 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     }
   }, []);
   const [sheet, setSheet] = useState(false);
-  const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!sheet) return;
     const onKey = (e: KeyboardEvent) => {
@@ -254,6 +256,10 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     return chips;
   }, [eng, filters, instansiMap, result?.lockedJenjang]);
 
+  // Yang sudah terlihat di baris filter tidak diulang sebagai chip
+  const extraChips = activeChips.filter(
+    (c) => !["instansi", "unit", "peluang", "jenjang", "lokasi"].includes(c.key) && !(c.key.startsWith("jurusan:") && filters.jurusan?.length === 1),
+  );
   const hasFilters = FILTER_KEYS.some((k) => {
     const v = filters[k];
     return Array.isArray(v) ? v.length > 0 : v !== undefined;
@@ -306,16 +312,6 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     }
     return out.sort((a, b) => b.count - a.count).slice(0, 3);
   }, [eng, result, activeChips]);
-
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      /* abaikan */
-    }
-  };
 
   const toggleBebas = useCallback(
     (k: ExcludeSyaratKey) => {
@@ -388,48 +384,22 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
     <div className="bg-white">
       <PageBanner
         fullBleed
+        compact
         photo="korpriNgobrol"
         titleId="hasil"
-        eyebrow="Cari Formasi · CASN 2026"
+        eyebrow={<Breadcrumbs items={[{ label: "Formasi" }]} />}
         title={
           q ? (
             <>
               Hasil <span className="text-maroon-600">&ldquo;{q}&rdquo;</span>
             </>
           ) : (
-            "Cari Formasi 2026."
+            "Cari formasi CPNS 2026"
           )
         }
-        desc="Cocokkan jurusan, instansi, lokasi, dan syarat langsung dari data SSCASN BKN."
-        card={{
-          icon: <CheckCircle2 aria-hidden className="size-5" />,
-          iconClass: "bg-emerald-500",
-          title: (
-            <>
-              <span className="tabular-nums">{num(summary?.total ?? totalRows)}</span> formasi cocok
-            </>
-          ),
-          tag: "Data SSCASN BKN",
-          tagClass: "text-emerald-700",
-          foot: [
-            <>
-              <span className="font-semibold text-ink tabular-nums">{summary ? num(summary.kuota) : "–"}</span> kuota
-            </>,
-            <>
-              <span className="font-semibold text-ink tabular-nums">{summary ? num(summary.instansi) : "–"}</span> instansi
-            </>,
-          ],
-        }}
-        card2={{ icon: <SlidersHorizontal aria-hidden className="size-4" />, iconClass: "bg-ink", title: "Prodi 1-to-1", tag: "Anti-TMS", tagClass: "text-maroon-600" }}
-        mobileStats={
-          <>
-            <span className="font-semibold text-ink tabular-nums">{num(summary?.total ?? totalRows)}</span> formasi ·{" "}
-            <span className="font-semibold text-ink tabular-nums">{summary ? num(summary.kuota) : "–"}</span> kuota ·{" "}
-            <span className="font-semibold text-ink tabular-nums">{summary ? num(summary.instansi) : "–"}</span> instansi
-          </>
-        }
+        desc="Cocokkan jurusan, lokasi, dan syarat dari data SSCASN BKN."
       >
-        <div className="relative z-30 mt-4 rounded-[20px] bg-white/75 p-1.5 shadow-[0_16px_36px_-20px_rgba(15,23,42,0.28)] ring-1 ring-white backdrop-blur-md">
+        <div className="relative z-30 mt-4 max-w-[600px]">
           <SearchBox
             size="lg"
             defaultValue={q}
@@ -451,7 +421,7 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
         </div>
       </PageBanner>
 
-      <div className="container-page space-y-6 pb-24 pt-6">
+      <div className="container-page space-y-5 pt-4 pb-16">
         <FormasiHubTabs active="cari" />
       {result && eng ? (
         <CariQuickFilters
@@ -459,92 +429,52 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           filters={filters}
           instansiMap={instansiMap}
           prodiOptions={prodiOptions}
-          gajiOpts={GAJI_OPTS}
-          hasFilters={hasFilters}
           lockedJenjang={result.lockedJenjang}
           onPick={handlePick}
           onToggleJurusan={toggleJurusan}
           onClear={handleClear}
-          onToggleBebas={toggleBebas}
-          onUsia={(v) => setParams({ usia: v })}
-          onIpk={(v) => setParams({ ipk: v })}
-          onReset={resetAllFilters}
+          lokasiLabel={activeChips.find((c) => c.key === "lokasi")?.label.replace(/^\w+: /, "") ?? null}
+          onOpenAll={() => setSheet(true)}
         />
       ) : (
-        <div className="flex flex-wrap gap-2 rounded-[22px] bg-[#F5F5F7] p-2.5">
-          <div className="skeleton h-9 w-40 rounded-xl" />
-          <div className="skeleton h-9 w-28 rounded-xl" />
-          <div className="skeleton h-9 w-24 rounded-xl" />
-          <div className="skeleton h-9 w-28 rounded-xl" />
-          <div className="skeleton h-9 w-32 rounded-xl" />
-        </div>
+        <FilterSkeleton />
       )}
 
       <section aria-labelledby="hasil" className="min-w-0">
-          {/* Mobile: jumlah hasil satu baris di atas toolbar, tidak ikut menempel saat digulir */}
-          <p className="truncate pb-1 text-[13px] text-muted tabular-nums sm:hidden">
-            {summary ? (
-              <>
-                <strong className="font-semibold text-ink">{num(listCount)}</strong> formasi ·{" "}
-                <strong className="font-semibold text-ink">{num(summary.kuota)}</strong> kuota
-              </>
-            ) : (
-              <>Memuat {totalRows ? `${num(totalRows)} formasi` : "data"}…</>
-            )}
-          </p>
-          {/* Toolbar sticky (tepat di bawah Header h-[72px], tanpa celah) */}
-          <div className="sticky top-[72px] z-10 -mx-4 flex items-center justify-between gap-3 border-b border-[#F0F0F3] bg-white/95 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
+          <div className="sticky top-[72px] z-20 -mx-4 flex items-center justify-between gap-3 bg-white/95 px-4 py-2.5 backdrop-blur-md md:mx-0 md:px-0">
             <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setSheet(true)}
-              disabled={!result}
-              aria-haspopup="dialog"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl bg-maroon-600 px-3 text-[13px] font-medium text-white transition-colors hover:bg-maroon-700 disabled:opacity-50"
-            >
-              <SlidersHorizontal aria-hidden className="size-3.5" />
-              <span>
-                <span className="hidden sm:inline">Semua </span>
-                <span className="sm:hidden">Filter</span>
-                <span className="hidden sm:inline">filter</span>
-              </span>
-            </button>
-            <p className="hidden min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] text-muted tabular-nums sm:flex">
+            <p className="min-w-0 truncate text-[13px] text-slate-500 tabular-nums">
               {summary ? (
                 <>
-                  <span>
-                    <strong className="font-semibold text-ink">{num(listCount)}</strong> formasi
-                  </span>
-                  <span aria-hidden className="text-slate-300">·</span>
-                  <span>
-                    <strong className="font-semibold text-ink">{num(summary.kuota)}</strong> kuota
-                  </span>
-                  <span aria-hidden className="hidden text-slate-300 sm:inline">·</span>
-                  <span className="hidden sm:inline">
-                    <strong className="font-semibold text-ink">{num(summary.instansi)}</strong> instansi
-                  </span>
+                  <strong className="font-semibold text-ink">{num(listCount)}</strong> formasi<span className="max-sm:hidden">, {num(summary.kuota)} kuota</span>
+                  <span className="max-sm:hidden"> di {num(summary.instansi)} instansi</span>
                 </>
               ) : (
                 <>Memuat {totalRows ? `${num(totalRows)} formasi` : "data"}…</>
               )}
             </p>
+              {activeChips.length > 0 && (
+                <button type="button" onClick={resetAllFilters} className="min-h-9 shrink-0 text-[13px] font-semibold text-maroon-700 hover:underline">
+                  Reset
+                </button>
+              )}
             </div>
             <div className="flex shrink-0 items-center gap-1.5 text-[13px]">
               {/* View Switcher: Grid Kartu ↔ Daftar Ringkas */}
               <div
                 role="group"
                 aria-label="Mode tampilan"
-                className="inline-flex h-9 items-center rounded-xl bg-[#F5F5F7] p-1"
+                className="inline-flex h-9 items-center gap-0.5 max-sm:hidden"
               >
                 <button
                   type="button"
                   onClick={() => setViewMode("card")}
                   aria-pressed={viewMode === "card"}
                   title="Tampilan Grid Kartu"
-                  className={`inline-flex size-7 items-center justify-center rounded-lg transition-all ${
+                  className={`inline-flex size-9 items-center justify-center rounded-full transition-colors ${
                     viewMode === "card"
-                      ? "bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.1)]"
-                      : "text-muted hover:text-ink"
+                      ? "bg-slate-100 text-ink"
+                      : "text-slate-400 hover:text-ink"
                   }`}
                 >
                   <LayoutGrid aria-hidden className="size-3.5" />
@@ -554,48 +484,22 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                   onClick={() => setViewMode("row")}
                   aria-pressed={viewMode === "row"}
                   title="Tampilan Daftar Ringkas"
-                  className={`inline-flex size-7 items-center justify-center rounded-lg transition-all ${
+                  className={`inline-flex size-9 items-center justify-center rounded-full transition-colors ${
                     viewMode === "row"
-                      ? "bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.1)]"
+                      ? "bg-slate-100 text-ink"
                       : "text-muted hover:text-ink"
                   }`}
                 >
                   <List aria-hidden className="size-3.5" />
                 </button>
               </div>
-              <label className="sr-only" htmlFor="sort">
-                Urutkan
-              </label>
-              <div className="relative">
-                <ArrowUpDown aria-hidden className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
-                <select
-                  id="sort"
-                  value={sort}
-                  onChange={(e) => setParams({ sort: e.target.value })}
-                  className="h-9 max-w-[124px] cursor-pointer appearance-none truncate rounded-xl bg-[#F5F5F7] pl-8 pr-8 font-medium sm:max-w-none text-ink transition-colors hover:bg-[#EDEDF0] focus:outline-none"
-                >
-                  {SORTS.filter((s) => q || s.v !== "relevan").map((s) => (
-                    <option key={s.v} value={s.v}>
-                      {s.label}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
-              </div>
-              <button
-                type="button"
-                onClick={copyLink}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#F5F5F7] px-3 font-medium text-ink transition-colors hover:bg-[#EDEDF0]"
-              >
-                {copied ? <Check aria-hidden className="size-3.5 text-success" /> : <Link2 aria-hidden className="size-3.5" />}
-                <span className="sr-only lg:not-sr-only">{copied ? "Tersalin" : "Salin link"}</span>
-              </button>
+              <SortDropdown value={sort} options={SORTS.filter((x) => q || x.v !== "relevan").map((x) => ({ value: x.v, label: x.label }))} onChange={(v) => setParams({ sort: v })} />
             </div>
           </div>
 
-          {activeChips.length > 0 && (
-            <ul className="mt-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0">
-              {activeChips.map((c) => (
+          {extraChips.length > 0 && (
+            <ul className="mb-3 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0">
+              {extraChips.map((c) => (
                 <li key={c.key} className="shrink-0">
                   <button
                     type="button"
@@ -606,60 +510,20 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                           ? toggleBebas(c.key.slice(6) as ExcludeSyaratKey)
                           : handleClear(c.key)
                     }
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-maroon-50 px-2.5 text-[12px] font-medium text-maroon-700 transition-colors hover:bg-maroon-100"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full bg-maroon-50 px-3 text-[12px] font-medium text-maroon-700 transition-colors hover:bg-maroon-100"
                     aria-label={`Hapus filter ${c.label}`}
                   >
-                    {c.instansi && (
-                      <InstansiLogo
-                        nama={c.instansi.nama}
-                        logo={c.instansi.logo}
-                        singkatan={c.instansi.singkatan}
-                        size={16}
-                      />
-                    )}
                     <span className="max-w-[200px] truncate">{c.label}</span>
                     <X aria-hidden className="size-3 shrink-0" />
                   </button>
                 </li>
               ))}
-              {activeChips.length >= 2 && (
-                <li>
-                  <button
-                    type="button"
-                    onClick={resetAllFilters}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[12px] font-medium text-muted transition-colors hover:bg-[#F5F5F7] hover:text-ink"
-                  >
-                    <RotateCcw aria-hidden className="size-3" /> Reset semua
-                  </button>
-                </li>
-              )}
             </ul>
           )}
 
           {similar && similar.items.length > 0 && (
-            <div className="mt-3 rounded-2xl border border-amber-200 bg-amber-50/60 px-3.5 py-3">
-              <p className="text-[13px] font-semibold text-ink">Prodi mirip, cocokkan dengan ijazahmu</p>
-              <p className="mt-0.5 text-[12px] text-muted">
-                Nama di ijazah harus sama persis. Tambahkan hanya jika sesuai.
-              </p>
-              <ul className="mt-2 flex flex-wrap gap-1.5">
-                {similar.items.map((p) => (
-                  <li key={p.slug}>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setParams({ jurusan: [...similar.targets, p.slug].join(","), jenjang: null, q: null, sort: null })
-                      }
-                      className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-left text-[12px] font-medium text-ink transition-colors hover:border-maroon-300 hover:text-maroon-700"
-                    >
-                      <Plus aria-hidden className="size-3 shrink-0" />
-                      {p.label}
-                      <span className="whitespace-nowrap text-muted tabular-nums">· {num(p.formasi)} formasi</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ProdiMirip items={similar.items}
+              onAdd={(slug) => setParams({ jurusan: [...similar.targets, slug].join(","), jenjang: null, q: null, sort: null })} />
           )}
 
           {ignored.length > 0 && (
@@ -690,9 +554,9 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
           )}
 
           {!summary && !err && (
-            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="isolate mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 9 }).map((_, i) => (
-                <div key={i} className="flex h-[212px] flex-col justify-between rounded-[20px] border border-slate-200/80 bg-white p-4.5">
+                <div key={i} className="flex h-[212px] flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="skeleton h-8 w-28 rounded-xl" />
@@ -754,8 +618,8 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
             <div
               className={
                 viewMode === "card"
-                  ? "mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
-                  : "mt-4 overflow-hidden rounded-[22px] border border-[#E8E8ED] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)]"
+                  ? "isolate mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                  : "mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white"
               }
             >
               {cards.map((c) => (
@@ -787,11 +651,10 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
                 <button
                   type="button"
                   onClick={() => setLimit((l) => l + PAGE)}
-                  className="group mt-4 flex h-12 w-full items-center justify-center gap-1.5 rounded-2xl bg-[#F5F5F7] text-[14px] font-medium text-ink transition-colors hover:bg-[#EDEDF0]"
+                  className="group mx-auto mt-8 flex h-11 items-center justify-center gap-1.5 rounded-full border border-slate-300 px-6 text-[13.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
                 >
                   Tampilkan {Math.min(PAGE, activeList.length - limit)} lagi
-                  <span className="text-muted">· sisa {num(activeList.length - limit)}</span>
-                  <ChevronDown aria-hidden className="size-4 transition-transform group-hover:translate-y-0.5" />
+                                    <ChevronDown aria-hidden className="size-4 transition-transform group-hover:translate-y-0.5" />
                 </button>
               )}
               {result.total === 0 && (
@@ -858,17 +721,17 @@ export function SearchPage({ version, totalRows }: { version: string | null; tot
       {sheet && (
         <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Filter Lanjutan">
           <button type="button" aria-label="Tutup filter" className="absolute inset-0 bg-ink/40 backdrop-blur-[2px] animate-fade" onClick={() => setSheet(false)} />
-          <div className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-[28px] bg-[#F5F5F7] shadow-2xl animate-fade md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[390px] md:rounded-none md:rounded-l-[24px]">
+          <div className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-[24px] bg-white shadow-2xl animate-fade md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-[390px] md:rounded-none md:rounded-l-[24px]">
             <div className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-[#D1D1D6] md:hidden" />
-            <div className="flex items-center justify-between px-5 pb-2 pt-3 md:border-b md:border-[#E5E5EA] md:bg-white md:py-4">
-              <span className="text-[17px] font-semibold tracking-[-0.02em]">Semua Filter</span>
-              <button type="button" onClick={() => setSheet(false)} className="inline-flex size-8 items-center justify-center rounded-full bg-white hover:bg-slate-100 md:bg-[#F5F5F7]" aria-label="Tutup">
+            <div className="flex items-center justify-between px-5 pb-2 pt-3 md:py-4">
+              <span className="text-[17px] font-semibold tracking-[-0.02em]">Semua filter</span>
+              <button type="button" onClick={() => setSheet(false)} className="inline-flex size-8 items-center justify-center rounded-full hover:bg-slate-100" aria-label="Tutup">
                 <X className="size-4" />
               </button>
             </div>
-            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3 md:pt-3">{facetPanel}</div>
+            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6">{facetPanel}</div>
             <div className="border-t border-[#E5E5EA] bg-white/95 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
-              <button type="button" onClick={() => setSheet(false)} className="h-11 w-full rounded-2xl bg-maroon-600 text-[14px] font-semibold text-white transition-colors hover:bg-maroon-700">
+              <button type="button" onClick={() => setSheet(false)} className="h-11 w-full rounded-full bg-maroon-600 text-[14px] font-semibold text-white transition-colors hover:bg-maroon-700">
                 Lihat {result ? num(result.total) : ""} formasi
               </button>
             </div>
@@ -908,21 +771,18 @@ function FacetPanel({
   useEffect(() => setUsia(filters.usia ? String(filters.usia) : ""), [filters.usia]);
   useEffect(() => setIpk(filters.ipk ? formatIpk(filters.ipk) : ""), [filters.ipk]);
   return (
-    <div className="space-y-2 text-sm">
-      <div className={`items-center justify-end px-2 pb-1 pt-1 md:justify-between ${hasFilters ? "flex" : "hidden md:flex"}`}>
-        <span className="hidden text-[15px] font-semibold tracking-[-0.02em] text-ink md:inline">Filter</span>
-        {hasFilters && (
-          <button type="button" onClick={onReset} className="text-[12px] font-medium text-maroon-600 hover:underline">
-            Reset semua
-          </button>
-        )}
-      </div>
+    <div className="divide-y divide-slate-100 text-sm">
+      {hasFilters && (
+        <button type="button" onClick={onReset} className="block min-h-10 w-full text-left text-[13px] font-semibold text-maroon-700 hover:underline">
+          Reset semua
+        </button>
+      )}
       {FACET_TITLES.map(({ key, title, fmt, searchable }) => {
         if (key === "jenjang" && lockedJenjang) {
           return (
-            <div key={key} className="rounded-2xl bg-white p-3">
-              <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</p>
-              <div className="mt-2 flex items-center gap-2 rounded-lg bg-[#F5F5F7] px-2.5 py-2 text-[12.5px] font-medium text-muted">
+            <div key={key} className="py-4">
+              <p className="text-[13px] font-semibold text-ink">{title}</p>
+              <div className="mt-2 flex items-center gap-2 rounded-lg bg-slate-50 px-2.5 py-2 text-[12.5px] font-medium text-muted">
                 <Lock aria-hidden className="size-3.5 shrink-0 text-muted/80" />
                 <span className="truncate">{jenjangLabel(lockedJenjang)} · dari jurusan</span>
               </div>
@@ -931,9 +791,9 @@ function FacetPanel({
         }
         if (key === "unit" && !filters.instansi) {
           return (
-            <div key={key} className="rounded-2xl bg-white/75 p-3">
-              <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</p>
-              <p className="mt-1.5 px-1 text-[12px] text-muted/80">Pilih instansi terlebih dahulu</p>
+            <div key={key} className="py-4">
+              <p className="text-[13px] font-semibold text-ink">{title}</p>
+              <p className="mt-1.5 text-[12px] text-muted/80">Pilih instansi terlebih dahulu</p>
             </div>
           );
         }
@@ -959,8 +819,8 @@ function FacetPanel({
           keepSingle
         />
       )}
-      <div role="group" aria-label="Bebas syarat khusus" className="rounded-2xl bg-white p-3">
-        <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Bebas syarat khusus</p>
+      <div role="group" aria-label="Bebas syarat khusus" className="py-4">
+        <p className="mb-2.5 text-[13px] font-semibold text-ink">Bebas syarat khusus</p>
         <div className="space-y-1">
           {EXCLUDE_SYARAT_OPTS.map((opt) => {
             const on = Boolean(filters.bebas?.includes(opt.key));
@@ -971,7 +831,7 @@ function FacetPanel({
                 aria-pressed={on}
                 onClick={() => onToggleBebas(opt.key)}
                 className={`flex h-8 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-[12.5px] transition-colors ${
-                  on ? "bg-maroon-600 font-semibold text-white" : "bg-[#F5F5F7] text-ink hover:bg-[#EDEDF0]"
+                  on ? "bg-maroon-600 font-semibold text-white" : "bg-slate-50 text-ink hover:bg-slate-100"
                 }`}
               >
                 <span className="flex items-center gap-2 truncate">
@@ -983,8 +843,8 @@ function FacetPanel({
           })}
         </div>
       </div>
-      <div role="group" aria-label="Gaji minimal" className="rounded-2xl bg-white p-3">
-        <p className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Penghasilan minimal</p>
+      <div role="group" aria-label="Gaji minimal" className="py-4">
+        <p className="mb-2.5 text-[13px] font-semibold text-ink">Penghasilan minimal</p>
         <div className="grid grid-cols-2 gap-1.5">
           {GAJI_OPTS.map((g) => {
             const on = String(filters.gaji ?? "") === g.value;
@@ -995,7 +855,7 @@ function FacetPanel({
                 aria-pressed={on}
                 onClick={() => onPick("gaji", g.value)}
                 className={`h-8 rounded-lg text-[12px] font-medium transition-all duration-200 ${
-                  on ? "bg-maroon-600 text-white shadow-[0_6px_14px_-6px_rgba(15,23,42,0.5)]" : "bg-[#F5F5F7] text-ink hover:bg-[#EDEDF0]"
+                  on ? "bg-maroon-600 text-white" : "bg-slate-50 text-ink hover:bg-slate-100"
                 }`}
               >
                 {g.label}
@@ -1005,13 +865,13 @@ function FacetPanel({
         </div>
       </div>
       <form
-        className="rounded-2xl bg-white p-3"
+        className="py-4"
         onSubmit={(e) => {
           e.preventDefault();
           onUsia(usia || null);
         }}
       >
-        <label htmlFor="usia" className="mb-2 block px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+        <label htmlFor="usia" className="mb-2.5 block text-[13px] font-semibold text-ink">
           Umur saya
         </label>
         <div className="flex gap-1.5">
@@ -1022,7 +882,7 @@ function FacetPanel({
             value={usia}
             onChange={(e) => setUsia(e.target.value.replace(/\D/g, "").slice(0, 2))}
             placeholder="mis. 30"
-            className="h-9 min-w-0 flex-1 rounded-lg bg-[#F5F5F7] px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/30"
+            className="h-9 min-w-0 flex-1 rounded-lg bg-slate-50 px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/30"
           />
           <button type="submit" className="h-9 rounded-lg bg-maroon-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700">
             Terapkan
@@ -1038,7 +898,7 @@ function FacetPanel({
                 aria-pressed={on}
                 onClick={() => onUsia(on ? null : u)}
                 className={`h-7 rounded-md px-2 text-[11.5px] font-medium tabular-nums transition-colors ${
-                  on ? "bg-maroon-600 text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
+                  on ? "bg-maroon-600 text-white" : "bg-slate-50 text-muted hover:bg-slate-100 hover:text-ink"
                 }`}
               >
                 {u} th
@@ -1057,14 +917,14 @@ function FacetPanel({
         </div>
       </form>
       <form
-        className="rounded-2xl bg-white p-3"
+        className="py-4"
         onSubmit={(e) => {
           e.preventDefault();
           const n = Number(ipk.replace(",", "."));
           onIpk(Number.isFinite(n) && n >= 2 && n <= 4 ? n.toFixed(2) : null);
         }}
       >
-        <label htmlFor="ipk" className="mb-2 block px-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+        <label htmlFor="ipk" className="mb-2.5 block text-[13px] font-semibold text-ink">
           IPK saya
         </label>
         <div className="flex gap-1.5">
@@ -1074,7 +934,7 @@ function FacetPanel({
             value={ipk}
             onChange={(e) => setIpk(e.target.value.replace(/[^0-9.,]/g, "").slice(0, 4))}
             placeholder="mis. 3,15"
-            className="h-9 min-w-0 flex-1 rounded-lg bg-[#F5F5F7] px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/30"
+            className="h-9 min-w-0 flex-1 rounded-lg bg-slate-50 px-3 text-[13px] tabular-nums text-ink placeholder:text-muted focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-600/30"
           />
           <button type="submit" className="h-9 rounded-lg bg-maroon-600 px-3.5 text-[12px] font-semibold text-white transition-colors hover:bg-maroon-700">
             Terapkan
@@ -1090,7 +950,7 @@ function FacetPanel({
                 aria-pressed={on}
                 onClick={() => onIpk(on ? null : v)}
                 className={`h-7 rounded-md px-2 text-[11.5px] font-medium tabular-nums transition-colors ${
-                  on ? "bg-maroon-600 text-white" : "bg-[#F5F5F7] text-muted hover:bg-[#EDEDF0] hover:text-ink"
+                  on ? "bg-maroon-600 text-white" : "bg-slate-50 text-muted hover:bg-slate-100 hover:text-ink"
                 }`}
               >
                 {formatIpk(Number(v))}
@@ -1144,13 +1004,12 @@ function FacetGroup({
       })
     : options;
   const shown = all || q ? filtered : filtered.slice(0, 6);
-  const max = Math.max(1, ...options.map((o) => o.count));
   return (
-    <div role="group" aria-label={title} className="rounded-2xl bg-white p-2">
-      <p className="px-2 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</p>
+    <div role="group" aria-label={title} className="py-4">
+      <p className="mb-1.5 text-[13px] font-semibold text-ink">{title}</p>
       {searchable && options.length > 6 && (
-        <div className="mb-1.5 px-1">
-          <div className="flex items-center gap-1.5 rounded-lg bg-[#F5F5F7] px-2.5 py-1.5">
+        <div className="mb-1.5">
+          <div className="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5">
             <Search aria-hidden className="size-3.5 shrink-0 text-muted" />
             <input
               type="text"
@@ -1182,16 +1041,9 @@ function FacetGroup({
                   onClick={() => onPick(o.value)}
                   title={fmt ? fmt(o.label) : o.label}
                   className={`group relative flex h-8 w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-lg px-2 text-left text-[13px] transition-colors duration-150 ${
-                    on ? "bg-maroon-600 font-semibold text-white" : "text-ink hover:bg-[#F5F5F7]"
+                    on ? "bg-maroon-600 font-semibold text-white" : "text-ink hover:bg-slate-50"
                   }`}
                 >
-                  {!on && (
-                    <span
-                      aria-hidden
-                      className="absolute inset-y-1 left-0 rounded-r-md bg-[#F2F2F5] transition-colors group-hover:bg-transparent"
-                      style={{ width: `${(o.count / max) * 100}%` }}
-                    />
-                  )}
                   <span className="relative flex min-w-0 items-center gap-2">
                     {meta ? (
                       <span className={`inline-flex shrink-0 items-center justify-center rounded-md ${on ? "bg-white p-0.5" : ""}`}>
@@ -1219,6 +1071,15 @@ function FacetGroup({
           {all ? "Lebih sedikit" : `Semua ${options.length} pilihan`}
         </button>
       )}
+    </div>
+  );
+}
+
+/** Kerangka baris filter selagi indeks dimuat; dipakai juga di HTML awal. */
+export function FilterSkeleton() {
+  return (
+    <div aria-hidden className="flex gap-2 overflow-hidden">
+      {[96, 100, 104, 104, 120, 132].map((w, i) => <div key={i} className="skeleton h-10 shrink-0 rounded-full" style={{ width: w }} />)}
     </div>
   );
 }

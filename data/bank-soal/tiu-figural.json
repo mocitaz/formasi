@@ -1488,45 +1488,45 @@
     "id": "q-tiu-f-034",
     "examType": "SKD",
     "category": "TIU",
-    "subTopic": "Figural — Ketidaksamaan",
+    "subTopic": "Figural — Penalaran Matriks",
     "difficulty": "EASY",
-    "stem": "Dari kelima gambar di bawah ini, empat gambar merupakan hasil rotasi dari objek yang sama. Manakah SATU gambar yang berbeda (hasil pencerminan)?",
-    "imageUrl": null,
+    "stem": "Perhatikan pola pada setiap baris dan kolom. Gambar yang tepat untuk mengisi kotak bertanda tanya adalah...",
+    "imageUrl": "/images/soal/v3/q-tiu-f-034-matriks-stem.svg",
     "options": [
       {
         "key": "A",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-A.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-034-matriks-opt-A.svg",
         "score": 0
       },
       {
         "key": "B",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-B.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-034-matriks-opt-B.svg",
         "score": 0
       },
       {
         "key": "C",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-C.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-034-matriks-opt-C.svg",
         "score": 0
       },
       {
         "key": "D",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-D.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-034-matriks-opt-D.svg",
         "score": 5
       },
       {
         "key": "E",
         "text": "",
-        "imageUrl": "/images/soal/v2/q-tiu-f-034-opt-E.svg",
+        "imageUrl": "/images/soal/v3/q-tiu-f-034-matriks-opt-E.svg",
         "score": 0
       }
     ],
-    "explanation": "Empat gambar lainnya dapat diperoleh hanya dengan memutar (rotasi) bidang datar tanpa membalik benda—posisi bendera selalu berada di sisi kanan arah panah dan titik di sisi kiri. Hanya satu gambar yang dicerminkan sehingga posisi bendera dan titiknya tertukar sisi.",
-    "quickTip": "Bayangkan diri Anda berdiri menghadap ujung panah: cek apakah bendera ada di tangan kanan atau kiri.",
-    "reference": "Kisi-kisi TIU Figural Ketidaksamaan PermenPAN-RB CPNS 2026",
+    "explanation": "Bentuk sama di setiap baris, sehingga baris ketiga berisi segitiga. Titik merah berpindah satu sudut searah jarum jam setiap bergeser ke kanan: kiri atas, kanan atas, lalu kanan bawah.",
+    "quickTip": "Ambil bentuk dari barisnya dan letak titik dari kolomnya.",
+    "reference": "Kisi-kisi TIU SKD",
     "status": "PUBLISHED"
   },
   {

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BarChart3, CheckCircle2, Wallet } from "lucide-react";
 import pelamarJson from "@/data/pelamar.json";
 import pelamarHistoryJson from "@/data/pelamar-history.json";
+import { Facts } from "@/components/Facts";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
@@ -14,8 +14,8 @@ import {
   type TrenPoint,
   type TrenSnapshotMeta,
 } from "@/components/PelamarTrenPanel";
-import { Reveal } from "@/components/Reveal";
-import { StatistikTabs } from "@/components/StatistikTabs";
+import { Peluang, peluangOf } from "@/components/Peluang";
+import { StatistikTabs, StatistikTabsView } from "@/components/StatistikTabs";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { provinsiSlug } from "@/lib/aggregate";
 import { getDataset, groupCount, sumKuota } from "@/lib/data";
@@ -141,11 +141,9 @@ export default async function StatistikPage() {
     const live = byName.get(key) ?? byName.get(baseKey) ?? bySlug.get(info.slug) ?? null;
 
     const kuota = live?.totalKuota ?? 0;
-    const formasi = live?.totalFormasi ?? 0;
     const peluangSubmitPct = kuota > 0 && item.submit > 0 ? Math.min(100, (kuota / item.submit) * 100) : null;
     const peluangPelamarPct = kuota > 0 && item.pelamar > 0 ? Math.min(100, (kuota / item.pelamar) * 100) : null;
     const rasioPelamarKuota = kuota > 0 ? item.pelamar / kuota : null;
-    const rasioSubmitKuota = kuota > 0 ? item.submit / kuota : null;
     const submitRatePct = item.pelamar > 0 ? (item.submit / item.pelamar) * 100 : 0;
 
     const ext = info.logoSource?.match(/\.(webp|png|jpe?g|svg)(\?|$)/i)?.[1]?.toLowerCase() ?? "webp";
@@ -158,13 +156,11 @@ export default async function StatistikPage() {
       logo: live?.logo ?? fallbackLogo,
       hasLiveFormasi: Boolean(live),
       kuota,
-      formasi,
       pelamar: item.pelamar,
       submit: item.submit,
       peluangSubmitPct,
       peluangPelamarPct,
       rasioPelamarKuota,
-      rasioSubmitKuota,
       submitRatePct,
       prevRanks: prevRanksByName.get(key),
     };
@@ -210,9 +206,9 @@ export default async function StatistikPage() {
     const byPeluang = [...snap.instansi].sort((a, b) => {
       const qa = kuotaByName.get(a.nama.trim().toLowerCase()) ?? 0;
       const qb = kuotaByName.get(b.nama.trim().toLowerCase()) ?? 0;
-      const pa = qa > 0 && a.pelamar > 0 ? Math.min(100, (qa / a.pelamar) * 100) : -1;
-      const pb = qb > 0 && b.pelamar > 0 ? Math.min(100, (qb / b.pelamar) * 100) : -1;
-      return pb - pa || qb - qa;
+      // Rumus dan urutan yang sama dengan PelamarTable
+      const peluang = (q: number, n: number) => (q > 0 && n > 0 ? Math.min(100, (q / n) * 100) : -1);
+      return peluang(qb, b.submit) - peluang(qa, a.submit) || peluang(qb, b.pelamar) - peluang(qa, a.pelamar) || qb - qa;
     });
 
     const pRank = new Map(byPelamar.map((x, i) => [x.nama.trim().toLowerCase(), i + 1]));
@@ -271,8 +267,8 @@ export default async function StatistikPage() {
           peluangRank: hit.peluangRank,
           rasio: row.kuota > 0 ? Number((hit.pelamar / row.kuota).toFixed(1)) : null,
           peluangPct:
-            row.kuota > 0 && hit.pelamar > 0
-              ? Number(Math.min(100, (row.kuota / hit.pelamar) * 100).toFixed(2))
+            row.kuota > 0 && hit.submit > 0
+              ? Number(Math.min(100, (row.kuota / hit.submit) * 100).toFixed(2))
               : null,
           submitPct: hit.pelamar > 0 ? Number(((hit.submit / hit.pelamar) * 100).toFixed(1)) : 0,
         };
@@ -335,7 +331,6 @@ export default async function StatistikPage() {
     })
     .filter((x) => x.max !== null)
     .sort((a, b) => (b.max ?? 0) - (a.max ?? 0) || b.avg - a.avg);
-  const topInstMax = instansiGaji[0]?.max ?? 1;
 
   const jabMap = new Map<string, { slug: string; nama: string; instansi: string; min: number | null; max: number; kuota: number }>();
   for (const f of ds.list) {
@@ -360,7 +355,7 @@ export default async function StatistikPage() {
       }
     }
   }
-  const topJabatanGaji = [...jabMap.values()].sort((a, b) => b.max - a.max || b.kuota - a.kuota).slice(0, 12);
+  const topJabatanGaji = [...jabMap.values()].sort((a, b) => b.max - a.max || b.kuota - a.kuota).slice(0, 10);
 
   const jenjangStats = JENJANG_ORDER.map((j) => {
     const list = ds.list.filter((f) => f.terbukaSemuaJurusan.includes(j) || f.prodi.some((p) => p.jenjang === j));
@@ -371,14 +366,9 @@ export default async function StatistikPage() {
   const jenisFormasi = groupCount(ds.list, (f) => f.jenisFormasi);
   const butuhStr = ds.list.filter((f) => f.butuhStr);
   const ramahDis = ds.list.filter((f) => f.disabilitas === true || f.jenisFormasi === "PENYANDANG DISABILITAS");
-  const ROW1 = Math.min(12, instansiGaji.length, topJabatanGaji.length);
-  const instansiRows = instansiGaji.slice(0, ROW1);
-  const jabatanRows = topJabatanGaji.slice(0, ROW1);
   const topProdi = [...ds.prodi].sort((a, b) => b.totalKuota - a.totalKuota).slice(0, jenjangStats.length);
-  const gajiScale = Math.max(1, topInstMax);
-  const JENIS_COLORS = ["#0F172A", "#a6333c", "#64748B", "#94A3B8", "#CBD5E1", "#475569"];
 
-  // Analisis Tambahan 1: Sebaran Kuota per Provinsi (Top 10)
+  // Sebaran kuota per provinsi
   const provMap = new Map<string, { nama: string; kuota: number; formasi: number }>();
   for (const f of ds.list) {
     for (const pv of f.lokasi.provinsiList) {
@@ -392,312 +382,69 @@ export default async function StatistikPage() {
   const topProvinsi = [...provMap.entries()].sort((a, b) => b[1].kuota - a[1].kuota).slice(0, 10);
   const maxProvKuota = Math.max(1, topProvinsi[0]?.[1].kuota ?? 1);
 
-  // Analisis Tambahan 2: Sweet Spot Gaji vs Rasio Persaingan
-  const pelamarBySlug = new Map(pelamarRows.map((r) => [r.slug, r]));
-  const sweetSpotInstansi = instansiGaji
-    .map((g) => {
-      const p = pelamarBySlug.get(g.inst.slug);
-      return {
-        inst: g.inst,
-        gajiMin: g.min,
-        gajiMax: g.max,
-        rasio: p?.rasioPelamarKuota ?? null,
-        pelamar: p?.pelamar ?? null,
-      };
-    })
-    .filter((x) => x.gajiMax !== null && x.rasio !== null && x.rasio > 0)
-    .sort((a, b) => (a.rasio ?? 999) - (b.rasio ?? 999))
-    .slice(0, 10);
+  const rasioBySlug = new Map(pelamarRows.map((r) => [r.slug, r.rasioPelamarKuota]));
 
   const pelamarPanel = (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/85 bg-[#FAFBFD] px-4 py-2.5 text-[12.5px] text-slate-600">
-        <span className="inline-flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/bkn-logo.svg" alt="BKN" className="size-6 rounded-lg border border-slate-200/80 bg-white p-0.5" />
-          <span>
-            Update BKN: <strong className="font-semibold text-ink">{PELAMAR_DATA.updatedLabel}</strong>
-          </span>
-        </span>
-        <span className="tabular-nums text-ink">
-          Rasio rata-rata <strong className="font-bold text-ink">{avgRasio}</strong> · Submit{" "}
-          <strong className="font-bold text-ink">{submitRate}%</strong>
-        </span>
-      </div>
-      <PelamarTable rows={pelamarRows} prevLabel={prevSnap?.shortLabel} />
+    <div className="space-y-8">
+      <Facts items={[
+        { label: "Pelamar", value: num(totalPelamar) },
+        { label: "Submit", value: num(totalSubmit), note: `${submitRate}% dari pelamar` },
+        { label: "Kuota", value: num(totalKuota) },
+        { label: "Persaingan rata-rata", value: avgRasio },
+      ]} />
+      <PelamarTable rows={pelamarRows} prevLabel={prevSnap?.shortLabel} updatedLabel={PELAMAR_DATA.updatedLabel} />
     </div>
   );
 
   const nasionalPanel = (
-    <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-[18px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]">
-          <div className="flex items-center justify-between text-[11.5px] font-medium text-slate-500">
-            <span>Gaji tertinggi / bulan</span>
-            <Wallet aria-hidden className="size-3.5 text-slate-400" />
-          </div>
-          <p className="mt-2 text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums">
-            {gajiRange(null, highestGaji) ?? "–"}
-          </p>
-          <p className="mt-1.5 text-[11.5px] text-slate-500">Median {gajiRange(null, medianGaji) ?? "–"}</p>
-        </div>
-        <div className="rounded-[18px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]">
-          <div className="flex items-center justify-between text-[11.5px] font-medium text-slate-500">
-            <span>Formasi butuh STR</span>
-            <BarChart3 aria-hidden className="size-3.5 text-slate-400" />
-          </div>
-          <p className="mt-2 text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums">
-            {num(butuhStr.length)}
-          </p>
-          <p className="mt-1.5 text-[11.5px] text-slate-500">Tenaga kesehatan tersertifikasi</p>
-        </div>
-        <div className="rounded-[18px] border border-slate-200/85 bg-white p-4 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]">
-          <div className="flex items-center justify-between text-[11.5px] font-medium text-slate-500">
-            <span>Ramah disabilitas</span>
-            <CheckCircle2 aria-hidden className="size-3.5 text-emerald-600" />
-          </div>
-          <p className="mt-2 text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ink tabular-nums">
-            {num(ramahDis.length)}
-          </p>
-          <p className="mt-1.5 text-[11.5px] text-slate-500">Dari {num(ds.list.length)} total formasi</p>
-        </div>
-      </div>
+    <div className="space-y-10">
+      <Facts items={[
+        { label: "Gaji tertinggi", value: gajiRange(null, highestGaji) ?? "–", note: "Per bulan" },
+        { label: "Median gaji", value: gajiRange(null, medianGaji) ?? "–", note: "Batas atas tiap formasi" },
+        { label: "Butuh STR", value: num(butuhStr.length), note: "Formasi" },
+        { label: "Ramah disabilitas", value: num(ramahDis.length), note: "Formasi" },
+      ]} />
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <Reveal className="h-full">
-          <Panel title="Kisaran gaji per instansi" aside="Batas atas tertinggi">
-            <ol>
-              {instansiRows.map(({ inst, min, max }, i) => (
-                <li key={inst.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/instansi/${inst.slug}`} prefetch={false} className="group grid h-14 grid-cols-[36px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
-                    <span className="inline-flex size-9 items-center justify-center rounded-xl bg-[#F5F5F7]">
-                      <InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={24} />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">{inst.nama}</span>
-                      <span aria-hidden className="relative mt-1.5 block h-1.5 w-full rounded-full bg-[#F0F0F3]">
-                        <span
-                          className={`absolute inset-y-0 origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-maroon-600" : "bg-ink/80"}`}
-                          style={{
-                            left: `${((min ?? 0) / gajiScale) * 100}%`,
-                            width: `${Math.max(2, (((max ?? 0) - (min ?? 0)) / gajiScale) * 100)}%`,
-                            transitionDelay: `${150 + i * 50}ms`,
-                          }}
-                        />
-                      </span>
-                    </span>
-                    <span className="text-right text-[13px] font-semibold tracking-[-0.01em] text-ink tabular-nums">{gajiRange(min, max)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </Panel>
-        </Reveal>
-
-        <Reveal delay={80} className="h-full">
-          <Panel title="Jabatan dengan gaji tertinggi" aside={`Top ${jabatanRows.length}`}>
-            <ol>
-              {jabatanRows.map((j, idx) => (
-                <li key={j.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/jabatan/${j.slug}`} prefetch={false} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
-                    <span
-                      className={`font-mono text-[12px] font-bold tabular-nums ${idx < 3 ? "text-maroon-600" : "text-muted"}`}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">{prettyJabatan(j.nama)}</span>
-                      <span className="block truncate text-[11.5px] text-muted">
-                        {j.instansi} · {num(j.kuota)} kuota
-                      </span>
-                    </span>
-                    <span className="text-right text-[13px] font-semibold tracking-[-0.01em] text-ink tabular-nums">{gajiRange(j.min, j.max)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </Panel>
-        </Reveal>
-
-        <Reveal className="h-full">
-          <Panel title="Distribusi per jenjang" aside="Formasi yang menerima jenjang">
-            <ul>
-              {jenjangStats.map((x, i) => (
-                <li key={x.jenjang} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link
-                    href={`/cari?jenjang=${encodeURIComponent(x.jenjang)}`}
-                    prefetch={false}
-                    className="group flex h-14 items-center gap-3 px-4 transition-colors hover:bg-[#FAFAFB]"
-                  >
-                    <span className="w-[72px] shrink-0 truncate text-[13px] font-semibold text-ink transition-colors group-hover:text-maroon-600">{jenjangLabel(x.jenjang)}</span>
-                    <span aria-hidden className="h-2.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#F0F0F3]">
-                      <span
-                        className={`block h-full origin-left scale-x-0 rounded-full transition-[transform,background-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-maroon-600 group-data-[shown=true]/reveal:scale-x-100 ${x.kuota === maxJenKuota ? "bg-maroon-600" : "bg-ink/85"}`}
-                        style={{ width: `${Math.max(1.5, (x.kuota / maxJenKuota) * 100)}%`, transitionDelay: `${150 + i * 60}ms` }}
-                      />
-                    </span>
-                    <span className="w-[88px] shrink-0 text-right leading-tight">
-                      <span className="block text-[13px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{num(x.kuota)}</span>
-                      <span className="block text-[11px] text-muted tabular-nums">{num(x.formasi)} formasi</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <p className="border-t border-[#F0F0F3] px-4 py-2.5 text-[11.5px] leading-relaxed text-muted">
-              Satu formasi dapat menerima lebih dari satu jenjang, sehingga angka antar-jenjang tidak dapat dijumlahkan (total unik: {num(totalKuota)} kuota / {num(ds.list.length)} formasi).
-            </p>
-          </Panel>
-        </Reveal>
-
-        <Reveal delay={80} className="h-full">
-          <Panel title="Prodi dengan kuota terbanyak" aside="Teks persis SSCASN">
-            <ol>
-              {topProdi.map((p, i) => (
-                <li key={p.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                  <Link href={`/cari?jurusan=${p.slug}`} prefetch={false} className="group grid h-14 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]">
-                    <span
-                      className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-maroon-600" : "text-muted"}`}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">{titleCase(p.label)}</span>
-                      <span aria-hidden className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[#F0F0F3]">
-                        <span
-                          className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-maroon-600" : "bg-ink/80"}`}
-                          style={{ width: `${(p.totalKuota / Math.max(1, topProdi[0]?.totalKuota ?? 1)) * 100}%`, transitionDelay: `${150 + i * 50}ms` }}
-                        />
-                      </span>
-                    </span>
-                    <span className="text-right text-[13px] font-semibold tracking-[-0.02em] text-ink tabular-nums">{num(p.totalKuota)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <p className="border-t border-[#F0F0F3] px-4 py-2.5 text-[11.5px] leading-relaxed text-muted">
-              Kuota dihitung penuh untuk setiap prodi yang diterima; satu formasi dapat menerima lebih dari satu prodi.
-            </p>
-          </Panel>
-        </Reveal>
-      </div>
-
-      {/* Analisis Tambahan: Sebaran Provinsi + Sweet Spot Gaji vs Persaingan */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-16 gap-y-10 md:grid-cols-2 lg:gap-x-20">
+        <Daftar title="Gaji per instansi">
+          {instansiGaji.slice(0, 10).map(({ inst, min, max }) => {
+            const rasio = rasioBySlug.get(inst.slug) ?? null;
+            const tier = peluangOf(rasio);
+            return (
+              <Baris key={inst.slug} href={`/instansi/${inst.slug}`} label={inst.nama} value={gajiRange(min, max)}
+                logo={<InstansiLogo nama={inst.nama} logo={inst.logo} singkatan={inst.singkatan} size={28} />}
+                note={rasio !== null && tier ? <>Persaingan <Peluang tier={tier} className="ml-1">{fmtRasio(rasio)}</Peluang></> : null} />
+            );
+          })}
+        </Daftar>
+        <Daftar title="Jabatan bergaji tertinggi">
+          {topJabatanGaji.map((j) => (
+            <Baris key={j.slug} href={`/jabatan/${j.slug}`} label={prettyJabatan(j.nama)} value={gajiRange(j.min, j.max)} note={`${j.instansi}, ${num(j.kuota)} kuota`} />
+          ))}
+        </Daftar>
+        <Daftar title="Kuota per jenjang" note={`Satu formasi bisa menerima beberapa jenjang, jadi angkanya tidak bisa dijumlahkan. Total unik ${num(totalKuota)} kuota.`}>
+          {jenjangStats.map((x) => (
+            <Baris key={x.jenjang} href={`/cari?jenjang=${encodeURIComponent(x.jenjang)}`} label={jenjangLabel(x.jenjang)} value={num(x.kuota)} pct={(x.kuota / maxJenKuota) * 100} />
+          ))}
+        </Daftar>
+        <Daftar title="Prodi dengan kuota terbanyak" note="Kuota dihitung penuh untuk setiap prodi yang diterima formasi.">
+          {topProdi.map((p) => (
+            <Baris key={p.slug} href={`/cari?jurusan=${p.slug}`} label={titleCase(p.label)} value={num(p.totalKuota)} pct={(p.totalKuota / Math.max(1, topProdi[0]?.totalKuota ?? 1)) * 100} />
+          ))}
+        </Daftar>
         {topProvinsi.length > 0 && (
-          <Reveal className="h-full">
-            <Panel title="Sebaran kuota per provinsi" aside={`Top ${topProvinsi.length}`}>
-              <ol>
-                {topProvinsi.map(([slug, v], i) => (
-                  <li key={slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                    <Link
-                      href={`/lokasi/${slug}`}
-                      prefetch={false}
-                      className="group grid h-13 grid-cols-[24px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]"
-                    >
-                      <span className={`font-mono text-[12px] font-bold tabular-nums ${i < 3 ? "text-maroon-600" : "text-muted"}`}>
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">
-                          {v.nama}
-                        </span>
-                        <span aria-hidden className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[#F0F0F3]">
-                          <span
-                            className={`block h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100 ${i < 3 ? "bg-maroon-600" : "bg-ink/80"}`}
-                            style={{ width: `${Math.max(4, (v.kuota / maxProvKuota) * 100)}%`, transitionDelay: `${120 + i * 45}ms` }}
-                          />
-                        </span>
-                      </span>
-                      <span className="text-right">
-                        <span className="block font-mono text-[13px] font-semibold text-ink tabular-nums">{num(v.kuota)}</span>
-                        <span className="block text-[10.5px] text-muted tabular-nums">{num(v.formasi)} formasi</span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </Panel>
-          </Reveal>
+          <Daftar title="Provinsi dengan kuota terbanyak">
+            {topProvinsi.map(([slug, v]) => (
+              <Baris key={slug} href={`/lokasi/${slug}`} label={v.nama} value={num(v.kuota)} pct={(v.kuota / maxProvKuota) * 100} />
+            ))}
+          </Daftar>
         )}
-
-        {sweetSpotInstansi.length > 0 && (
-          <Reveal delay={80} className="h-full">
-            <Panel title="Gaji vs rasio persaingan" aside="Peluang paling longgar">
-              <ol>
-                {sweetSpotInstansi.map((row) => {
-                  const rasio = row.rasio ?? 0;
-                  return (
-                    <li key={row.inst.slug} className="border-b border-[#F5F5F7] last:border-b-0">
-                      <Link
-                        href={`/instansi/${row.inst.slug}`}
-                        prefetch={false}
-                        className="group grid h-13 grid-cols-[34px_1fr_auto] items-center gap-x-3 px-4 transition-colors hover:bg-[#FAFAFB]"
-                      >
-                        <span className="inline-flex size-8.5 items-center justify-center rounded-xl bg-[#F5F5F7]">
-                          <InstansiLogo nama={row.inst.nama} logo={row.inst.logo} singkatan={row.inst.singkatan} size={22} />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-maroon-600">
-                            {row.inst.nama}
-                          </span>
-                          <span className="block truncate text-[11px] text-muted tabular-nums">
-                            Gaji {gajiRange(row.gajiMin, row.gajiMax)}
-                          </span>
-                        </span>
-                        <span className="text-right">
-                          <span
-                            className={`block text-[13px] font-extrabold tabular-nums ${
-                              rasio < 15 ? "text-[#0F766E]" : rasio < 40 ? "text-maroon-700" : rasio < 80 ? "text-[#B45309]" : "text-maroon-600"
-                            }`}
-                          >
-                            {fmtRasio(rasio)}
-                          </span>
-                          <span className="block text-[10.5px] text-slate-500 tabular-nums">
-                            {num(row.pelamar ?? 0)} pelamar
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </Panel>
-          </Reveal>
-        )}
+        <Daftar title="Jenis formasi">
+          {jenisFormasi.map(([k, v]) => (
+            <Baris key={k} href={`/cari?jenis=${encodeURIComponent(k)}`} label={titleCase(k)} value={num(v.kuota)} pct={(v.kuota / Math.max(1, totalKuota)) * 100} />
+          ))}
+        </Daftar>
       </div>
-
-      <Reveal className="mt-4">
-        <Panel title="Komposisi jenis formasi" aside={`${num(totalKuota)} kuota`}>
-          <div className="p-4 sm:p-5">
-            <div aria-hidden className="flex h-4 w-full gap-[3px]">
-              {jenisFormasi.map(([k, v], i) => (
-                <span
-                  key={k}
-                  className="h-full origin-left scale-x-0 rounded-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[shown=true]/reveal:scale-x-100"
-                  style={{ width: `${(v.kuota / Math.max(1, totalKuota)) * 100}%`, background: JENIS_COLORS[i % JENIS_COLORS.length], transitionDelay: `${150 + i * 80}ms` }}
-                />
-              ))}
-            </div>
-            <ul className="mt-4 grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
-              {jenisFormasi.map(([k, v], i) => (
-                <li key={k}>
-                  <Link href={`/cari?jenis=${encodeURIComponent(k)}`} prefetch={false} className="group flex items-center justify-between gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-[#FAFAFB]">
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: JENIS_COLORS[i % JENIS_COLORS.length] }} />
-                      <span className="truncate text-[13px] font-medium text-ink group-hover:text-maroon-600">{titleCase(k)}</span>
-                    </span>
-                    <span className="shrink-0 text-right">
-                      <span className="text-[13px] font-semibold text-ink tabular-nums">{num(v.kuota)}</span>
-                      <span className="ml-1.5 text-[11px] text-muted tabular-nums">{((v.kuota / Math.max(1, totalKuota)) * 100).toFixed(1).replace(".", ",")}%</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Panel>
-      </Reveal>
     </div>
   );
 
@@ -737,40 +484,22 @@ export default async function StatistikPage() {
     <div className="bg-white">
       <JsonLd data={statistikJsonLd} />
       <PageBanner
+        compact
         fullBleed
         photo="peserta"
         eyebrow={<Breadcrumbs items={[{ label: "Statistik" }]} />}
-        title="Statistik CASN 2026."
-        desc="Pelamar, rasio persaingan, tren peringkat, dan sebaran gaji dari data resmi BKN."
-      >
-        <dl className="mt-5 grid max-w-lg gap-1.5 min-[420px]:grid-cols-3 min-[420px]:divide-x min-[420px]:divide-slate-300/60">
-          {[
-            { k: "Total pelamar", v: num(totalPelamar), accent: true },
-            { k: "Sudah submit", v: num(totalSubmit) },
-            { k: "Total kuota", v: num(totalKuota) },
-          ].map((m, i) => (
-            <div key={m.k} className={`flex items-center justify-between min-[420px]:block ${i === 0 ? "sm:pr-5" : "min-[420px]:pl-2 sm:px-5"}`}>
-              <dt className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-slate-500">{m.k}</dt>
-              <dd className={`text-[16px] font-extrabold leading-none tracking-[-0.03em] tabular-nums min-[420px]:mt-1 sm:text-[22px] ${m.accent ? "text-maroon-600" : "text-ink"}`}>{m.v}</dd>
-            </div>
-          ))}
-        </dl>
-      </PageBanner>
+        title="Statistik CPNS 2026"
+        desc="Pelamar, persaingan, dan gaji dari data resmi BKN."
+      />
 
-      <div className="container-page space-y-12 pb-20 pt-8 lg:pb-24">
-        <Suspense fallback={<div className="skeleton h-96 w-full rounded-2xl" />}>
-          <StatistikTabs
-            pelamarPanel={pelamarPanel}
-            trenPanel={trenPanel}
-            nasionalPanel={nasionalPanel}
-            pelamarCount={pelamarRows.length}
-            trenCount={trenSnapshots.length}
-          />
+      <div className="container-page space-y-14 pt-4 pb-16">
+        <Suspense fallback={<StatistikTabsView active="pelamar" panels={{ pelamar: pelamarPanel }} />}>
+          <StatistikTabs panels={{ pelamar: pelamarPanel, tren: trenPanel, nasional: nasionalPanel }} />
         </Suspense>
 
         <PageFaq
-          title="Pertanyaan seputar Statistik Pelamar & Kuota BKN"
-          subtitle="Cara membaca rasio persaingan, kurva tren peringkat, dan data gaji nasional."
+          plain
+          title="Pertanyaan umum"
           items={[
             {
               q: "Dari mana sumber data jumlah pelamar dan submit di halaman Statistik?",
@@ -781,8 +510,8 @@ export default async function StatistikPage() {
               a: "Rasio dihitung dari total pelamar dibagi total kuota formasi instansi. 1:3,3 berarti satu kursi diperebutkan sekitar 3,3 pelamar. Semakin kecil angkanya (misalnya 1:2,9 sampai 1:5), semakin longgar persaingannya secara agregat. Namun tetap periksa persaingan spesifik di jabatan & prodi tujuanmu.",
             },
             {
-              q: "Apa fungsi tab Tren & Peringkat?",
-              a: "Tab Tren & Peringkat melacak pergerakan posisi 23 instansi dari rilis BKN pertama hingga terbaru dalam 5 sudut pandang (Peluang Tertinggi, Paling Ketat, Pelamar Terbanyak, Submit Terbanyak, dan % Submit Tertinggi) agar kamu bisa melihat instansi mana yang mendadak ramai atau tetap stabil.",
+              q: "Apa fungsi tab Tren?",
+              a: "Tab Tren melacak pergerakan posisi 23 instansi dari rilis BKN pertama hingga terbaru dalam 5 sudut pandang (peluang tertinggi, paling ketat, pelamar terbanyak, submit terbanyak, dan persentase submit) agar kamu bisa melihat instansi mana yang mendadak ramai atau tetap stabil.",
             },
             {
               q: "Kenapa jumlah submit masih lebih kecil dari jumlah pelamar?",
@@ -795,14 +524,42 @@ export default async function StatistikPage() {
   );
 }
 
-function Panel({ title, aside, children }: { title: string; aside?: string; children: React.ReactNode }) {
+function Daftar({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
-    <section className="flex h-full flex-col overflow-hidden rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.05)]">
-      <div className="flex items-baseline justify-between gap-3 border-b border-slate-100 bg-[#FAFBFD] px-4 py-3 sm:px-5">
-        <h2 className="text-[14.5px] font-bold tracking-[-0.02em] text-ink">{title}</h2>
-        {aside && <span className="truncate text-[11.5px] font-medium text-slate-500">{aside}</span>}
-      </div>
-      <div className="flex-1">{children}</div>
+    <section className="min-w-0">
+      <h2 className="border-b border-slate-200 pb-3 text-[16px] font-semibold tracking-tight text-ink">{title}</h2>
+      <ul className="divide-y divide-slate-100">{children}</ul>
+      {note && <p className="mt-3 text-[12.5px] leading-relaxed text-slate-500">{note}</p>}
     </section>
+  );
+}
+
+function Baris({ href, label, value, note, logo, pct }: {
+  href: string;
+  label: string;
+  value: React.ReactNode;
+  note?: React.ReactNode;
+  logo?: React.ReactNode;
+  /** Panjang batang 0 sampai 100; kosong berarti tanpa batang. */
+  pct?: number;
+}) {
+  return (
+    <li>
+      <Link href={href} prefetch={false} className="group flex items-center gap-3 py-3 text-[13.5px]">
+        {logo}
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline justify-between gap-4">
+            <span className="min-w-0 truncate font-medium text-ink group-hover:text-maroon-700">{label}</span>
+            <span className="shrink-0 font-semibold text-ink tabular-nums">{value}</span>
+          </span>
+          {note && <span className="mt-0.5 block truncate text-[12px] text-slate-500 tabular-nums">{note}</span>}
+          {pct !== undefined && (
+            <span aria-hidden className="mt-2 block h-1 overflow-hidden rounded-full bg-slate-100">
+              <span className={`block h-full rounded-full ${pct >= 100 ? "bg-maroon-600" : "bg-slate-400"}`} style={{ width: `${Math.max(1, pct)}%` }} />
+            </span>
+          )}
+        </span>
+      </Link>
+    </li>
   );
 }

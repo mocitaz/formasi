@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { TrendingUp, Users } from "lucide-react";
 import type { CardFormasi } from "@/lib/card";
 import { angkaRasio, fmtRasio, gajiRange, jenjangLabel, num } from "@/lib/format";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
@@ -7,6 +7,7 @@ import { formatIpk } from "@/lib/syarat";
 import { FormasiActions } from "./FormasiActions";
 import { InfoTip } from "./InfoTip";
 import { InstansiLogo } from "./InstansiLogo";
+import { PELUANG, Peluang, peluangOf } from "./Peluang";
 
 type Props = {
   f: CardFormasi;
@@ -20,23 +21,6 @@ type Props = {
 };
 
 const jenisLabel = (s: string) => (s === "UMUM" ? null : titleCase(s));
-
-function rasioBadge(
-  rasio?: number | null,
-): { label: string; cls: string; accentText: string; tip: string } | null {
-  if (rasio == null || !Number.isFinite(rasio)) return null;
-  const tip = `Estimasi rasio BKN instansi ${fmtRasio(rasio)}`;
-  if (rasio < 15) {
-    return { label: "Longgar", cls: "bg-[#0D9488] text-white", accentText: "text-[#0F766E]", tip };
-  }
-  if (rasio < 40) {
-    return { label: "Sedang", cls: "bg-[#936023] text-white", accentText: "text-amber-800", tip };
-  }
-  if (rasio < 80) {
-    return { label: "Ketat", cls: "bg-[#D97706] text-white", accentText: "text-[#B45309]", tip };
-  }
-  return { label: "Sangat ketat", cls: "bg-maroon-600 text-white", accentText: "text-maroon-600", tip };
-}
 
 function compactLokasi(raw: string): string {
   const s = raw.trim();
@@ -149,28 +133,18 @@ function fmtPeluangPct(rasio: number): string {
   return "<1%";
 }
 
-/** Baris atau kartu formasi dengan badge rasio BKN, gaji, syarat ringkas, dan kuota. */
+/** Baris atau kartu formasi: kuota, persaingan, gaji, dan syarat ringkas. */
 export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, variant = "row" }: Props) {
   const prodi = f.terbuka.includes("SLTA") ? f.prodi.filter((p) => !/sederajat/.test(p.slug)) : f.prodi;
   const gaji = gajiRange(...f.gaji);
   const jenis = jenisLabel(f.jenis);
-  const rasio = rasioBadge(f.rasio);
+  const tier = peluangOf(f.rasio);
 
   const hlSet = highlight instanceof Set ? highlight : highlight?.length ? new Set(highlight) : null;
   const matchedProdi = hlSet && !wildcardHit ? f.prodi.find((p) => hlSet.has(p.slug)) : null;
 
   const prodiInfo =
-    f.terbuka.length > 0
-      ? { label: `Semua ${f.terbuka.map(jenjangLabel).join("/")}`, cls: "bg-maroon-50 text-maroon-700" }
-      : prodi.length === 1
-        ? { label: "Khusus 1 prodi", cls: "bg-slate-100 text-slate-700" }
-        : prodi.length > 1 && prodi.length <= 3
-          ? { label: `Eksklusif · ${prodi.length} prodi`, cls: "bg-maroon-50 text-maroon-700" }
-          : prodi.length >= 15
-            ? { label: `${prodi.length} prodi`, cls: "bg-amber-50 text-amber-800" }
-            : prodi.length > 0
-              ? { label: `${prodi.length} prodi`, cls: "bg-[#F5F5F7] text-slate-600" }
-              : null;
+    f.terbuka.length > 0 ? `Semua ${f.terbuka.map(jenjangLabel).join("/")}` : prodi.length > 0 ? `${prodi.length} prodi` : null;
 
   const instansiLabel = /kependudukan\s+dan\s+pembangunan\s+keluarga/i.test(f.instansi.nama)
     ? "Kemendukbangga / BKKBN"
@@ -189,130 +163,44 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
     const slotSkb = f.jumlah * 3;
     const lokasiShort = compactLokasi(f.lokasi);
 
-    const ratioText =
-      f.rasio != null && Number.isFinite(f.rasio)
-        ? fmtRasio(f.rasio)
-        : null;
+    const rasio = f.rasio != null && Number.isFinite(f.rasio) ? f.rasio : null;
+    const syarat = [
+      matchedProdi?.label ?? prodiInfo, gaji, usiaText, f.ipkMin != null && `IPK ≥${formatIpk(f.ipkMin)}`,
+      f.butuhStr && "STR", jenis, f.disabilitas && "Ramah disabilitas", viaJobdesc && "Cocok uraian tugas",
+    ].filter(Boolean);
 
     const estReasons = estPelamar ? buildEstPelamarReasons(f, prodi.length, instansiLabel, gaji) : [];
-    const rasioReason = f.rasio != null && Number.isFinite(f.rasio) ? buildRasioReason(f.rasio, instansiLabel) : null;
-    const rasioNumLabel =
-      f.rasio != null && Number.isFinite(f.rasio)
-        ? angkaRasio(f.rasio)
-        : null;
 
     return (
-      <article className="group relative flex h-full flex-col rounded-[20px] border border-slate-200/85 bg-white shadow-[0_2px_10px_-6px_rgba(15,23,42,0.06)] transition-all duration-200 hover:z-30 has-[[aria-expanded=true]]:z-30 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-[#FAFAFB] hover:shadow-[0_18px_36px_-22px_rgba(15,23,42,0.16)]">
-        {/* Body Fit & Proporsional */}
-        <div className="flex flex-1 flex-col px-3.5 pb-3 pt-3 sm:px-4 sm:pb-3.5 sm:pt-3.5">
-          {/* Header: Logo + Instansi di kiri; Badge Peluang + Kuota Besar di kanan atas */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-slate-200/75">
-                  <InstansiLogo
-                    nama={f.instansi.nama}
-                    logo={f.instansi.logo}
-                    singkatan={f.instansi.singkatan}
-                    size={22}
-                  />
-                </span>
-                <span className="truncate text-[12px] font-semibold text-slate-600" title={f.instansi.nama}>
-                  {instansiLabel}
-                </span>
-              </div>
-
-              {/* Judul Jabatan */}
-              <h3 className="mt-2.5 truncate text-[15.5px] font-bold leading-snug tracking-[-0.02em] text-ink transition-colors group-hover:text-maroon-600">
-                <Link href={`/formasi/${f.id}`} prefetch={false} className="after:absolute after:inset-0">
-                  {prettyJabatan(f.jabatan)}
-                </Link>
-              </h3>
-            </div>
-
-            {/* Kanan Atas: Badge Peluang + Kuota Besar */}
-            <div className="flex shrink-0 flex-col items-end">
-              {rasio && (
-                <span
-                  title={rasio.tip}
-                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold leading-tight tracking-[0.02em] ${rasio.cls}`}
-                >
-                  {rasio.label}
-                </span>
-              )}
-              <div className="mt-1.5 text-right leading-none">
-                <span className="text-[20px] font-extrabold tracking-[-0.03em] text-ink tabular-nums">
-                  {num(f.jumlah)}
-                </span>
-                <span className="mt-0.5 block text-[10px] font-medium text-slate-400">kuota</span>
-              </div>
-            </div>
+      <article className="group relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:z-30 hover:border-slate-300 has-[[aria-expanded=true]]:z-30">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <InstansiLogo nama={f.instansi.nama} logo={f.instansi.logo} singkatan={f.instansi.singkatan} size={24} />
+            <span className="truncate text-[12.5px] text-slate-500" title={f.instansi.nama}>{instansiLabel}</span>
           </div>
-
-          {/* Lokasi Penempatan (1 baris sejajar, nama daerah jelas & tegas) */}
-          <div className="mt-1.5 flex items-center justify-between gap-2">
-            <p className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-slate-600" title={f.lokasi}>
-              <MapPin aria-hidden className="size-3.5 shrink-0 text-slate-400" />
-              <span className="truncate">{lokasiShort}</span>
-            </p>
-            <FormasiActions id={f.id} />
-          </div>
-
-          {/* Chip Informasi Penting */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            {prodiInfo && (
-              <span className={`rounded-lg px-2 py-0.5 text-[11px] font-semibold ${prodiInfo.cls}`}>
-                {matchedProdi ? matchedProdi.label : prodiInfo.label}
-              </span>
-            )}
-            {jenis && (
-              <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                {jenis}
-              </span>
-            )}
-            {f.ipkMin != null && (
-              <span className="rounded-lg bg-[#F5F5F7] px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
-                IPK ≥{formatIpk(f.ipkMin)}
-              </span>
-            )}
-            {usiaText && (
-              <span className="rounded-lg bg-[#F5F5F7] px-2 py-0.5 text-[11px] font-medium text-slate-600 tabular-nums">
-                {usiaText}
-              </span>
-            )}
-            {f.butuhStr && (
-              <span className="rounded-lg bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-                STR
-              </span>
-            )}
-            {f.disabilitas && (
-              <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
-                Disabilitas
-              </span>
-            )}
-            {viaJobdesc && (
-              <span className="rounded-lg bg-maroon-50 px-2 py-0.5 text-[11px] font-semibold text-maroon-700">
-                Cocok tugas
-              </span>
-            )}
-          </div>
+          <FormasiActions id={f.id} />
         </div>
 
-        {/* Footer Band 3 Kolom Simetris: Gaji · Est. Pelamar · Rasio / Slot SKB */}
-        <div className="grid grid-cols-3 items-center divide-x divide-slate-200/75 rounded-b-[20px] border-t border-slate-100 bg-[#FAFBFD] py-2.5">
-          <div className="min-w-0 px-2.5 sm:px-3.5">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.04em] text-slate-400 sm:text-[9.5px]">Gaji</p>
-            <p className="mt-0.5 truncate text-[11.5px] font-bold text-ink tabular-nums sm:text-[12.5px]">
-              {gaji ?? "Sesuai instansi"}
-            </p>
-          </div>
+        <h3 className="mt-3 truncate text-[15.5px] leading-snug font-semibold tracking-tight text-ink group-hover:text-maroon-700">
+          <Link href={`/formasi/${f.id}`} prefetch={false} className="after:absolute after:inset-0">
+            {prettyJabatan(f.jabatan)}
+          </Link>
+        </h3>
+        <p className="mt-1 truncate text-[13px] text-slate-600" title={f.lokasi}>{lokasiShort}</p>
+        <p className="mt-3 line-clamp-2 text-[12.5px] leading-relaxed text-slate-500 tabular-nums">{syarat.join("  ·  ")}</p>
 
-          {estPelamar && ratioText ? (
-            <InfoTip label="Est. Pelamar" value={`~${num(estPelamar)}`} align="center">
+        <div className="mt-auto pt-4">
+          <div className="grid grid-cols-3 gap-3 border-t border-slate-100 pt-4">
+            <div className="min-w-0">
+              <p className="text-[11.5px] text-slate-500">Kuota</p>
+              <p className="mt-1 text-[14px] font-semibold text-ink tabular-nums">{num(f.jumlah)}</p>
+            </div>
+          {estPelamar && rasio !== null ? (
+            <InfoTip icon={Users} label="Est. pelamar" value={`~${num(estPelamar)}`} align="center">
               <p className="text-[11px] font-bold text-ink">Kenapa estimasi ~{num(estPelamar)} pelamar?</p>
               <p className="mt-1 text-[11px] leading-snug text-slate-600 tabular-nums">
                 Dihitung dari <strong className="font-semibold text-ink">{num(f.jumlah)} kuota</strong> × rasio BKN{" "}
-                {instansiLabel} (<strong className="font-semibold text-ink">{ratioText}</strong>).
+                {instansiLabel} (<strong className="font-semibold text-ink">{fmtRasio(rasio)}</strong>).
               </p>
               {estReasons.length > 0 && (
                 <ul className="mt-2 space-y-1 border-t border-slate-100 pt-2 text-[11px] leading-snug text-slate-600">
@@ -326,28 +214,23 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
               )}
             </InfoTip>
           ) : (
-            <div className="min-w-0 px-2.5 sm:px-3.5">
-              <p className="truncate text-[9px] font-semibold uppercase tracking-[0.04em] text-slate-400 sm:text-[9.5px]">Slot SKB</p>
-              <p className="mt-0.5 truncate text-[11.5px] font-bold text-ink tabular-nums sm:text-[12.5px]">{num(slotSkb)} org</p>
+            <div className="min-w-0">
+              <p className="truncate text-[11.5px] text-slate-500">Lolos ke SKB</p>
+              <p className="mt-1 truncate text-[14px] font-semibold text-ink tabular-nums">Top {num(slotSkb)}</p>
             </div>
           )}
-
-          {ratioText && rasioReason && rasioNumLabel && f.rasio != null ? (
-            <InfoTip label="Rasio BKN" value={ratioText} valueClass={rasio?.accentText} align="right">
-              <p className="text-[11px] font-bold text-ink">Arti Rasio BKN {ratioText}</p>
+          {rasio !== null && tier && (
+            <InfoTip icon={TrendingUp} label="Persaingan" value={fmtRasio(rasio)} valueClass={PELUANG[tier].text} dot={PELUANG[tier].dot} align="right">
+              <p className="text-[11px] font-bold text-ink">{PELUANG[tier].label}, rasio BKN {fmtRasio(rasio)}</p>
               <p className="mt-1 text-[11px] leading-snug text-slate-600 tabular-nums">
-                Rata-rata <strong className="font-semibold text-ink">{rasioNumLabel} pelamar</strong> memperebutkan 1 kursi di {instansiLabel} (peluang kasar ~<strong className="font-semibold text-ink">{fmtPeluangPct(f.rasio)}</strong>).
+                Rata-rata <strong className="font-semibold text-ink">{angkaRasio(rasio)} pelamar</strong> memperebutkan 1 kursi di {instansiLabel} (peluang kasar ~<strong className="font-semibold text-ink">{fmtPeluangPct(rasio)}</strong>).
               </p>
               <p className="mt-1.5 border-t border-slate-100 pt-1.5 text-[11px] leading-snug text-slate-600">
-                {rasioReason} Masuk SKB butuh tembus <strong className="font-semibold text-ink">Top {num(slotSkb)}</strong> nilai SKD.
+                {buildRasioReason(rasio, instansiLabel)} Masuk SKB butuh tembus <strong className="font-semibold text-ink">Top {num(slotSkb)}</strong> nilai SKD.
               </p>
             </InfoTip>
-          ) : (
-            <div className="min-w-0 px-2.5 sm:px-3.5">
-              <p className="truncate text-[9px] font-semibold uppercase tracking-[0.04em] text-slate-400 sm:text-[9.5px]">Tahap SKB</p>
-              <p className="mt-0.5 truncate text-[11.5px] font-bold text-ink tabular-nums sm:text-[12.5px]">Top {num(slotSkb)}</p>
-            </div>
           )}
+          </div>
         </div>
       </article>
     );
@@ -362,7 +245,7 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
       }
     >
       {/* Logo Instansi (seimbang 36px di mobile, 40px di desktop) */}
-      <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F7] ring-1 ring-inset ring-black/[0.04] transition-transform duration-200 group-hover:scale-[1.04] sm:mt-0 sm:size-10">
+      <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-slate-50 sm:mt-0 sm:size-10">
         <InstansiLogo nama={f.instansi.nama} logo={f.instansi.logo} singkatan={f.instansi.singkatan} size={24} />
       </span>
 
@@ -405,46 +288,24 @@ export function FormasiCard({ f, highlight, wildcardHit, viaJobdesc, inset, vari
           <span className="min-w-0 truncate">{f.lokasi}</span>
         </div>
 
-        {/* Baris 3 (Khusus Mobile): Rasio + Prodi + Gaji rapi tanpa berdesakan */}
-        {(rasio || prodiInfo || gaji) && (
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 sm:hidden">
-            {rasio && (
-              <span title={rasio.tip} className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold leading-tight ${rasio.cls}`}>
-                {rasio.label}
-              </span>
-            )}
-            {prodiInfo && (
-              <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold leading-tight ${prodiInfo.cls}`}>
-                {prodiInfo.label}
-              </span>
-            )}
-            {gaji && (
-              <span className="text-[11px] font-medium text-muted tabular-nums">
-                {gaji}
-              </span>
-            )}
+        {/* Khusus HP: persaingan, prodi, dan gaji */}
+        {(tier || prodiInfo || gaji) && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-slate-500 tabular-nums sm:hidden">
+            {tier && <Peluang tier={tier} />}
+            {prodiInfo && <span>{prodiInfo}</span>}
+            {gaji && <span>{gaji}</span>}
           </div>
         )}
       </div>
 
       {/* Kolom Kanan-Tengah (Desktop): Rasio/Prodi & Gaji sejajar 2 baris */}
-      {(rasio || prodiInfo || gaji) && (
-        <div className="hidden shrink-0 flex-col items-end justify-center gap-1 text-right sm:flex">
-          <div className="flex items-center gap-1.5">
-            {rasio && (
-              <span title={rasio.tip} className={`rounded-md px-2 py-0.5 text-[10.5px] font-semibold leading-tight ${rasio.cls}`}>
-                {rasio.label}
-              </span>
-            )}
-            {prodiInfo && (
-              <span className={`rounded-md px-2 py-0.5 text-[10.5px] font-semibold leading-tight ${prodiInfo.cls}`}>
-                {prodiInfo.label}
-              </span>
-            )}
+      {(tier || prodiInfo || gaji) && (
+        <div className="hidden shrink-0 flex-col items-end gap-1 text-right text-[12px] text-slate-500 tabular-nums sm:flex">
+          <div className="flex items-center gap-3">
+            {tier && <Peluang tier={tier} />}
+            {prodiInfo && <span>{prodiInfo}</span>}
           </div>
-          <span className="text-[12px] font-medium leading-tight text-muted tabular-nums">
-            {gaji ?? f.pengadaan}
-          </span>
+          <span>{gaji ?? f.pengadaan}</span>
         </div>
       )}
 

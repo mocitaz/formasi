@@ -48,23 +48,21 @@ export function TargetFormasiButton({ formasiId, instansiSlug, instansiNama }: P
 
   const Icon = busy ? Loader2 : isTarget ? Check : Armchair;
   return (
-    <span className="inline-flex flex-col items-end">
+    <span className="flex flex-col">
       <button
         type="button"
         onClick={onClick}
         disabled={busy}
         title={isTarget ? "Lihat posisi kursi di Target Saya" : "Jadikan formasi ini target latihan"}
-        className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] font-medium transition-all duration-200 ease-out active:scale-[0.97] disabled:opacity-60 ${
-          isTarget
-            ? "border-emerald-200 bg-emerald-50/95 text-emerald-800 shadow-[0_2px_8px_-4px_rgba(5,150,105,0.2)] hover:border-emerald-600 hover:bg-emerald-600 hover:text-white"
-            : "border-ink/12 bg-white/90 text-ink shadow-[0_2px_8px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_12px_24px_-10px_rgba(15,23,42,0.55)]"
+        className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors disabled:opacity-60 ${
+          isTarget ? "border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100" : "border-slate-300 bg-white text-ink hover:bg-slate-50"
         }`}
       >
-        <Icon aria-hidden className={`size-3.5 shrink-0 ${busy ? "animate-spin" : ""}`} />
-        <span>{isTarget ? "Target Saya" : "Jadikan Target"}</span>
+        <Icon aria-hidden className={`size-4 shrink-0 ${busy ? "animate-spin" : ""}`} />
+        <span>{isTarget ? "Lihat target saya" : "Jadikan target"}</span>
       </button>
       {error && (
-        <span role="alert" className="mt-1 text-[11px] font-medium text-maroon-700">
+        <span role="alert" className="mt-1.5 text-center text-[12px] font-medium text-maroon-700">
           {error}
         </span>
       )}

@@ -1,4 +1,4 @@
-"""59 soal penalaran induktif pengganti analogi kata (kisi-kisi KepmenPANRB 674/2026). Dipasang oleh ganti_kepmen.py.
+"""62 soal penalaran induktif pengganti analogi kata (kisi-kisi KepmenPANRB 674/2026). Dipasang oleh ganti_kepmen.py.
 Isi: id -> (tingkat, soal, [kunci, empat pengecoh], pembahasan, trik). Letak kunci mengikuti soal lama."""
 def s(buka, fakta, tanya):          # fakta bernomor; tanda "-" di depan berarti tanpa nomor
     baris = [f[1:] if f[0] == "-" else f"({i}) {f}" for i, f in enumerate(fakta, 1)]
@@ -259,6 +259,19 @@ INDUKTIF = {
  ["Jarak dan luas pulau sama-sama berkaitan dengan jumlah jenis burung.", "Jarak pulau berkaitan dengan jumlah jenis burung, tetapi luasnya tidak.", "Luas pulau berkaitan dengan jumlah jenis burung, tetapi jaraknya tidak.", "Makin jauh sebuah pulau, makin banyak jenis burung yang menghuninya.", "Pulau yang paling luas selalu memiliki jenis burung yang paling banyak."],
  "Pulau A, B, dan C sama luasnya, dan jenis burungnya berkurang ketika jaraknya bertambah. Pulau B dan D sama jaraknya, dan D yang lebih luas punya lebih banyak jenis. Pulau A lebih kecil daripada D tetapi jenisnya terbanyak, sehingga luas bukan satu-satunya penentu.",
  "Bandingkan dua pulau yang hanya berbeda pada satu hal."),
+# ---------- latihan gratis (di luar paket) ----------
+"q-tiu-v-008": ("EASY", s("Sebuah toko mencatat penjualan kue yang sama selama empat hari.", ["-Senin, dipajang di dekat kasir: 40 kue terjual", "-Selasa, dipajang di rak belakang: 12 kue terjual", "-Rabu, dipajang di dekat kasir: 38 kue terjual", "-Kamis, dipajang di rak belakang: 14 kue terjual"], SIMPUL),
+ ["Kue itu cenderung lebih laku di dekat kasir.", "Kue itu cenderung lebih laku di rak belakang.", "Kue itu tidak akan laku jika jauh dari kasir.", "Semua barang lebih laku jika ada di dekat kasir.", "Pembeli lebih banyak datang pada hari Kamis."],
+ "Di dekat kasir terjual 40 dan 38 kue, sedangkan di rak belakang hanya 12 dan 14 kue. Di rak belakang kue itu tetap laku, jadi tidak benar bahwa kue tidak akan laku. Catatan ini juga hanya tentang satu jenis kue, bukan semua barang.",
+ "Kelompokkan data yang keadaannya sama, lalu bandingkan angkanya."),
+"q-tiu-v-090": ("EASY", s("Rina memperhatikan baterai ponselnya.", ["Baterai selalu diisi penuh setiap malam.", "Pada hari biasa, baterai tahan sampai malam.", "Kemarin Rina memakai peta digital sepanjang jalan, dan baterai habis pada siang hari.", "Hari ini peta tidak dipakai, dan baterai kembali tahan sampai malam."], SEBAB),
+ ["Pemakaian peta digital menguras baterai.", "Baterai ponsel Rina sudah rusak sejak lama.", "Rina lupa mengisi baterai pada malam hari.", "Ponsel Rina terlalu lama dipakai hari ini.", "Baterai selalu habis pada siang hari."],
+ "Baterai cepat habis hanya pada hari peta digital dipakai, lalu kembali normal saat peta tidak dipakai. Baterai yang rusak akan cepat habis setiap hari. Lupa mengisi baterai dibantah catatan (1).",
+ "Cari hal yang hanya terjadi pada hari yang berbeda."),
+"q-tiu-v-091": ("EASY", s("Jumlah buku yang dipinjam dari sebuah taman bacaan:", ["-Pekan 1: 20 buku", "-Pekan 2: 25 buku", "-Pekan 3: 30 buku", "-Pekan 4: 35 buku"], "Perkiraan yang paling mungkin untuk pekan 5 adalah..."),
+ ["Sekitar 40 buku", "Sekitar 35 buku", "Sekitar 45 buku", "Sekitar 50 buku", "Sekitar 30 buku"],
+ "Jumlah pinjaman naik 5 buku setiap pekan. Jika pola itu berlanjut, pekan 5 diperkirakan 35 + 5 = 40 buku. Angka 45 adalah perkiraan untuk pekan 6.",
+ "Cari selisih tetapnya, lalu tambahkan satu kali."),
 }
 
 # ---------- pemeriksaan angka dan pola ----------
@@ -269,7 +282,7 @@ assert {4 * 500, 5 * 400, 8 * 250, 10 * 200} == {2000} and (7 + 5) / 2 == 6 and 
 assert beda([2014, 2017, 2020, 2023, 2026]) == [3] * 4 and all(a + b == 1000 for a, b in [(800, 200), (700, 300), (600, 400), (500, 500)])
 sakit, sehat = [{"nasi", "ayam", "sambal"}, {"nasi", "ikan", "sambal"}, {"nasi", "sambal", "sayur"}], [{"nasi", "ayam", "sayur"}, {"nasi", "ikan", "sayur"}]
 assert set.intersection(*sakit) - set.union(*sehat) == {"sambal"}
-assert len(INDUKTIF) == 59 and all(len(set(v[2])) == 5 for v in INDUKTIF.values()) and len({v[1] for v in INDUKTIF.values()}) == 59
+assert len(INDUKTIF) == 62 and all(len(set(v[2])) == 5 for v in INDUKTIF.values()) and len({v[1] for v in INDUKTIF.values()}) == 62
 if __name__ == "__main__":
     import collections as C
     for i, (d, t, o, e, q) in INDUKTIF.items():

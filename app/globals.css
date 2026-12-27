@@ -460,3 +460,17 @@ html:has(.mobile-drawer[open]) {
   content: attr(data-t);
   white-space: pre-wrap;
 }
+
+/* Transisi masuk ruang ujian dan saat mengumpulkan jawaban (components/exam/ExamLoading.tsx) */
+@keyframes exam-rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes exam-breathe {
+  50% { transform: scale(1.06); }
+}
+@keyframes exam-load {
+  from { transform: scaleX(0); }
+}
+@keyframes exam-pop {
+  from { opacity: 0; transform: scale(.4); }
+}

@@ -1,105 +1,66 @@
 "use client";
 
 import { useMemo } from "react";
-import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
 import { computeSubTopicRadar, computeTimeAccuracyMatrix } from "@/lib/tryout/analytics";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
-import { downloadScoreCardPng, type CardRank } from "./exam/score-card";
+import { briefingHeading } from "@/components/exam/briefing";
 
+const barTone = (pct: number) => (pct < 60 ? "bg-maroon-600" : pct < 80 ? "bg-amber-400" : "bg-emerald-600");
 
-export function ExamDiagnosisPanel({
-  attempt,
-  questions,
-  pkgTitle,
-  rank = null,
-}: {
-  attempt: AttemptRecord;
-  questions: BankQuestion[];
-  pkgTitle: string;
-  rank?: CardRank;
-}) {
-  const radar = useMemo(() => computeSubTopicRadar(attempt, questions), [attempt, questions]);
-  const matrix = useMemo(() => computeTimeAccuracyMatrix(attempt, questions), [attempt, questions]);
-  const weakest = radar[0];
-  const totalQ = Math.max(1, questions.length);
-  const avgSec = Math.round(attempt.durationSec / totalQ);
-  const quadrants = [
-    { label: "Cepat & Benar", count: matrix.counts.fast_correct, note: "Ideal", dot: "bg-emerald-500" },
-    { label: "Lambat & Benar", count: matrix.counts.slow_correct, note: "Perlu tempo", dot: "bg-slate-500" },
-    { label: "Cepat & Salah", count: matrix.counts.fast_wrong, note: "Kurang teliti", dot: "bg-amber-400" },
-    { label: "Lambat & Salah", count: matrix.counts.slow_wrong, note: "Prioritas ulang", dot: "bg-maroon-600" },
-  ];
-
-  const tone = (pct: number) => pct < 60 ? ["bg-maroon-600", "text-maroon-700"] : pct < 80 ? ["bg-amber-400", "text-amber-700"] : ["bg-success", "text-success"];
-  const panel = "min-w-0 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5";
-
-  const blank = questions.filter((q) => !attempt.answers[q.id]?.selected).length;
+export function ExamDiagnosisPanel({ attempt, questions }: { attempt: AttemptRecord; questions: BankQuestion[] }) {
+  const topics = useMemo(() => computeSubTopicRadar(attempt, questions), [attempt, questions]);
+  const { counts, slowest } = useMemo(() => computeTimeAccuracyMatrix(attempt, questions), [attempt, questions]);
+  const avgSec = Math.round(attempt.durationSec / Math.max(1, questions.length));
+  const categories = [...new Set(questions.map((q) => q.category))];
+  const pace = [
+    ["Cepat dan tepat", counts.fast_correct],
+    ["Lambat tapi tepat", counts.slow_correct],
+    ["Cepat tapi belum tepat", counts.fast_wrong],
+    ["Lambat dan belum tepat", counts.slow_wrong],
+  ] as const;
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <section className={panel}>
-        <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-base font-semibold tracking-tight">Kecepatan &amp; ketepatan</h2>
-          <span className="text-[11px] text-slate-500">Target ≤ 60 dtk per soal</span>
+    <div className="@container space-y-10">
+      <section>
+        <h2 className={briefingHeading}>Ketepatan per topik</h2>
+        <p className="mt-1 text-[13px] text-slate-500">Mulai belajar dari yang paling atas.</p>
+        <div className={`mt-6 grid gap-x-14 gap-y-8 ${categories.length > 1 ? "@2xl:grid-cols-2 @4xl:grid-cols-3" : ""}`}>
+          {categories.map((category) => (
+            <div key={category} className="min-w-0">
+              {categories.length > 1 && <h3 className="text-[13px] font-semibold text-maroon-700">{category}</h3>}
+              <ul className={categories.length > 1 ? "mt-3 space-y-4" : "grid gap-x-14 gap-y-4 @2xl:grid-cols-2"}>
+                {topics.filter((t) => t.category === category).map((t) => (
+                  <li key={t.subTopic}>
+                    <div className="flex items-baseline justify-between gap-3 text-[13.5px] leading-snug">
+                      <span className="min-w-0 text-slate-700">{t.subTopic}</span>
+                      <span className="shrink-0 font-semibold tabular-nums">{t.accuracyPct}%</span>
+                    </div>
+                    <div aria-hidden className="mt-2 h-1 overflow-hidden rounded-full bg-slate-100">
+                      <div className={`h-full rounded-full ${barTone(t.accuracyPct)}`} style={{ width: `${t.accuracyPct}%` }} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <dl className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {quadrants.map((q) => (
-            <div key={q.label} className="rounded-2xl bg-surface p-3">
-              <dt className="flex items-center gap-1.5 text-[11.5px] text-slate-500"><span aria-hidden className={`size-2 shrink-0 rounded-full ${q.dot}`} />{q.label}</dt>
-              <dd className="mt-1.5 text-2xl leading-none font-bold tabular-nums">{q.count}</dd>
-              <dd className="mt-1 text-[11px] text-slate-500">{q.note}</dd>
+      </section>
+
+      <section className="border-t border-slate-200 pt-8">
+        <h2 className={briefingHeading}>Kecepatan</h2>
+        <p className="mt-1 text-[13px] leading-relaxed text-slate-500">
+          Rata-rata {avgSec} detik per soal, target paling lama 60 detik.
+          {slowest[0]?.timeSpentSec > 0 && ` Terlama di soal ${slowest[0].index}, ${slowest[0].timeSpentSec} detik.`}
+        </p>
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 @2xl:grid-cols-4">
+          {pace.map(([label, count]) => (
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-[12.5px] leading-snug text-slate-500">{label}</dt>
+              <dd className="text-[24px] leading-none font-semibold tracking-tight tabular-nums">{count}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-xs text-slate-500">
-          Rata-rata {avgSec} dtk per soal.
-          {blank > 0 && ` ${blank} soal kosong ikut terhitung sebagai salah.`}
-          {matrix.slowest.length > 0 && ` Terlama: ${matrix.slowest.slice(0, 3).map((m) => `#${m.index} (${m.timeSpentSec} dtk)`).join(", ")}.`}
-        </p>
-      </section>
-
-      <section className={panel}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-semibold tracking-tight">Akurasi per sub-topik</h2>
-            <p className="text-xs text-slate-500">Diurutkan dari yang paling lemah.</p>
-          </div>
-          {weakest && (
-            <Link href="/dashboard?tab=tryout" className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-maroon-50 px-4 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-100">
-              Latih di Tryout <ArrowRight aria-hidden size={14} />
-            </Link>
-          )}
-        </div>
-        <ul className={`mt-4 grid gap-2 ${radar.length > 1 ? "md:grid-cols-2" : ""}`}>
-          {radar.map((s) => {
-            const [bar, text] = tone(s.accuracyPct);
-            return (
-              <li key={`${s.category}-${s.subTopic}`} className="min-w-0 rounded-2xl bg-surface p-3">
-                <div className="flex items-baseline justify-between gap-3 text-[13px]">
-                  <span className="min-w-0 font-medium"><strong className="mr-1.5 text-[11px] font-semibold text-slate-500">{s.category}</strong>{s.subTopic}</span>
-                  <strong className={`shrink-0 text-base tabular-nums ${text}`}>{s.accuracyPct}%</strong>
-                </div>
-                <div aria-hidden className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200/70">
-                  <div className={`h-full rounded-full ${bar}`} style={{ width: `${s.accuracyPct}%` }} />
-                </div>
-                <p className="mt-1.5 text-[11px] text-slate-500 tabular-nums">Rata-rata {s.avgTimeSec} dtk per soal</p>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section className={`${panel} flex flex-wrap items-center justify-between gap-3`}>
-        <div>
-          <h2 className="text-base font-semibold tracking-tight">Bagikan hasilmu</h2>
-          <p className="text-xs text-slate-500">Kartu skor ukuran postingan Instagram.</p>
-        </div>
-        <button type="button" onClick={() => downloadScoreCardPng(attempt, pkgTitle, questions.length, rank)}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white hover:bg-maroon-700 max-sm:w-full">
-          <Download aria-hidden size={15} /> Unduh kartu skor (PNG)
-        </button>
       </section>
     </div>
   );

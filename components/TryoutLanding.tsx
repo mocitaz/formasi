@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PackageCard } from "@/components/dashboard/PackageCard";
-import { Composition, ExamRules, PackageHero, briefingPanel } from "@/components/exam/briefing";
+import { Composition, PackageHero, briefingHeading, briefingPanel, briefingSection } from "@/components/exam/briefing";
 import { JsonLd } from "@/components/ui";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
@@ -54,7 +54,7 @@ export function TryoutLanding({
 
   // SiteChrome tidak memasang Header/Footer di /tryout/* (ruang ujian), jadi landing memasangnya sendiri
   return (
-    <div className="bg-[#F7F9FC]">
+    <div className="bg-white">
       <Header />
       <JsonLd
         data={{
@@ -90,68 +90,58 @@ export function TryoutLanding({
         }}
       />
 
-      <div className="container-page pt-3 pb-24">
-        <Link href="/tryout" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-white pr-4 pl-1.5 text-[13px] font-semibold text-ink shadow-[0_3px_18px_#401a2010] hover:text-maroon-700">
-          <span className="grid size-7 place-items-center rounded-full bg-maroon-50 text-maroon-600"><ArrowLeft aria-hidden className="size-3.5" /></span>
-          Semua tryout
+      <div className="mx-auto w-full max-w-[1040px] px-4 pt-4 pb-24 sm:px-6 sm:pt-6">
+        <Link href="/tryout" className="-ml-1 inline-flex min-h-10 items-center gap-1.5 px-1 text-[13px] font-medium text-slate-500 hover:text-ink">
+          <ArrowLeft aria-hidden className="size-3.5" /> Semua tryout
         </Link>
-        <div className="mt-3 grid items-start gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div className="min-w-0 space-y-4 sm:space-y-5">
+        <div className="mt-5 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+          <div className="min-w-0 space-y-8">
             <PackageHero slug={pkg.slug} title={pkg.title} description={pkg.description} isSkb={isSkb} access={access}
               questionCount={questions.length} minutes={pkg.durationMinutes} />
             <Composition questions={questions} isSkb={isSkb} withTopics
               passing={isFullSkd ? { TWK: "PG 65", TIU: "PG 80", TKP: "PG 166" } : undefined}
               note={isFullSkd ? "Ambang batas jalur umum. Jalur lain bisa dipilih setelah masuk." : undefined} />
-            <ExamRules />
           </div>
 
-          <aside className="space-y-4 lg:sticky lg:top-20">
-            <section className={briefingPanel}>
-              <h2 className="text-base font-semibold tracking-tight">Masuk untuk mengerjakan</h2>
-              <p className="mt-1 text-[12.5px] text-slate-500">Skor, peringkat, dan rapor tersimpan di akunmu.</p>
-              <div className="mt-3 space-y-2">
-                <Link href={`/daftar?next=${next}`} className="flex h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 text-[13.5px] font-semibold text-white hover:bg-maroon-700">
-                  <Play aria-hidden className="size-3.5 fill-current" /> {register}
-                </Link>
-                <Link href={`/masuk?next=${next}`} className="flex h-11 items-center justify-center rounded-full bg-maroon-50 text-[13.5px] font-semibold text-maroon-700 hover:bg-maroon-100">
-                  Sudah punya akun
-                </Link>
-              </div>
-              <h3 className="mt-4 border-t border-slate-100 pt-3 text-[13px] font-semibold">Setelah selesai kamu dapat</h3>
-              <ul className="mt-2 space-y-2 text-[12.5px] leading-relaxed text-slate-600">
-                {[
-                  "Pembahasan tiap nomor, termasuk bobot 1–5 soal TKP",
-                  "Peringkat dengan urutan tie-breaker BKN",
-                  "Analisis subtopik terlemah dan waktu per soal",
-                  "Rapor yang bisa dibuka kembali dari dashboard",
-                ].map((t) => (
-                  <li key={t} className="flex gap-2">
-                    <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-maroon-600" /> {t}
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section className={briefingPanel}>
-              <h2 className="text-base font-semibold tracking-tight">Pertanyaan umum</h2>
-              <div className="mt-1 divide-y divide-slate-100">
-                {faq.map((f) => (
-                  <details key={f.q} className="group">
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 py-2 text-[13px] font-medium [&::-webkit-details-marker]:hidden">
-                      {f.q}
-                      <ChevronDown aria-hidden className="size-4 shrink-0 text-slate-400 group-open:rotate-180" />
-                    </summary>
-                    <p className="pb-3 text-[12.5px] leading-relaxed text-slate-500">{f.a}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
+          <aside className={`min-w-0 lg:sticky lg:top-20 lg:row-span-2 ${briefingPanel}`}>
+            <h2 className={briefingHeading}>{pkg.isFree ? "Kerjakan gratis" : "Masuk untuk mengerjakan"}</h2>
+            <ul className="mt-3 space-y-2 text-[13px] leading-relaxed text-slate-600">
+              {["Pembahasan di setiap soal", "Peringkat dengan aturan BKN", "Rapor dan subtopik terlemahmu"].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <Check aria-hidden className="size-4 shrink-0 text-maroon-600" /> {t}
+                </li>
+              ))}
+            </ul>
+            {/* Di HP dan tablet kedua tombol menempel di bawah layar */}
+            <div className="mt-5 max-lg:hidden">
+              <Link href={`/daftar?next=${next}`} className="flex h-11 items-center justify-center rounded-full bg-maroon-600 text-[14px] font-semibold text-white hover:bg-maroon-700">
+                {register}
+              </Link>
+              <p className="mt-3 text-center text-[13px] text-slate-500">
+                Sudah punya akun? <Link href={`/masuk?next=${next}`} className="font-semibold text-maroon-700 hover:underline">Masuk</Link>
+              </p>
+            </div>
           </aside>
+
+          <section className={briefingSection}>
+            <h2 className={briefingHeading}>Pertanyaan umum</h2>
+            <div className="mt-1.5 divide-y divide-slate-100">
+              {faq.map((f) => (
+                <details key={f.q} className="group">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 text-[13.5px] font-medium [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <ChevronDown aria-hidden className="size-4 shrink-0 text-slate-400 group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-3 text-[13px] leading-relaxed text-slate-500">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
         </div>
 
-        <section className="mt-8">
+        <section className="mt-14">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-semibold tracking-tight">Tryout lainnya</h2>
+            <h2 className="text-[15px] font-semibold tracking-tight">Tryout lainnya</h2>
             <Link href="/tryout" className="inline-flex min-h-10 items-center gap-1 text-[13px] font-semibold text-maroon-700">Semua <ArrowRight aria-hidden className="size-4" /></Link>
           </div>
           <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

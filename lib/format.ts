@@ -78,5 +78,7 @@ export function relatif(iso: string | null | undefined, now = Date.now()): strin
 }
 
 export function jenjangLabel(j: string): string {
-  return j === "SLTA" ? "SMA/SLTA" : j;
+  if (j === "SLTA") return "SMA/SLTA";
+  // "PROFESI" dan "SPESIALIS" adalah kata biasa, bukan singkatan
+  return /^[A-Z]{5,}$/.test(j) ? j[0] + j.slice(1).toLowerCase() : j;
 }

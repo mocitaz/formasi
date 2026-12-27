@@ -93,7 +93,7 @@ function SoalTable({ table, locked }: { table: QuestionTable; locked: boolean })
           <thead>
             <tr>
               {head.map((h, c) => (
-                <th key={c} scope="col" className={`${cell(c)} border-b border-slate-200 bg-slate-100 align-bottom font-semibold`}>
+                <th key={c} scope="col" className={`${cell(c)} border-b border-slate-200 bg-slate-50 align-bottom font-semibold`}>
                   {renderInline(h, locked)}
                 </th>
               ))}
@@ -179,7 +179,7 @@ export function QuestionContent({
           <button
             type="button"
             onClick={() => setZoomed(true)}
-            className="group relative block w-full max-w-[660px] overflow-hidden rounded-2xl border border-slate-200/85 bg-[#FAFAFB] p-3 text-left transition-all hover:border-slate-300 hover:bg-white hover:shadow-sm sm:p-4"
+            className="group relative block w-full max-w-[660px] overflow-hidden rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-400 sm:p-6"
             aria-label="Perbesar gambar soal"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -187,11 +187,10 @@ export function QuestionContent({
               draggable={!locked}
               src={imageUrl}
               alt="Ilustrasi soal"
-              className="mx-auto max-h-[320px] w-full rounded-xl object-contain"
+              className="mx-auto max-h-[264px] w-full object-contain"
             />
-            <span className="mt-2.5 flex items-center justify-end gap-1.5 text-[11.5px] font-medium text-slate-500 transition-colors group-hover:text-ink">
+            <span className="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-white/90 text-slate-400 transition-colors group-hover:text-ink">
               <Maximize2 aria-hidden className="size-3.5" />
-              <span>Klik untuk perbesar gambar</span>
             </span>
           </button>
         </div>

@@ -1,185 +1,185 @@
-import { Bookmark, BookmarkCheck, HelpCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Flag } from "lucide-react";
 import { QuestionContent } from "@/components/QuestionContent";
+import { ReportQuestionDialog } from "@/components/exam/ReportQuestionDialog";
+import { NUMBER_TONE } from "@/components/exam/ExamNavigation";
+import type { BankQuestion } from "@/lib/tryout/taxonomy";
+import type { AttemptRecord } from "@/lib/tryout/runtime";
 import { markMistake, saveMistakesToLocal } from "./mistakes";
-import type { ExamResult } from "./types";
 
-export type ReviewFilter = "ALL" | "WRONG" | "TWK" | "TIU" | "TKP";
+type Filter = "ALL" | "WRONG" | BankQuestion["category"];
 
-type Props = {
-  result: ExamResult;
-  isSkb: boolean;
-  wrongCount: number;
-  storageScope: string;
-  reviewFilter: ReviewFilter;
-  setReviewFilter: (filter: ReviewFilter) => void;
-  bookmarked: Set<string>;
-  setBookmarked: React.Dispatch<React.SetStateAction<Set<string>>>;
-  onReport: (questionId: string) => void;
-};
+const TONE = { right: NUMBER_TONE.done, wrong: "bg-maroon-50 text-maroon-700", empty: NUMBER_TONE.empty };
 
-export function ExamReview({
-  result, isSkb, wrongCount, storageScope, reviewFilter, setReviewFilter,
-  bookmarked, setBookmarked, onReport,
-}: Props) {
-  const { attempt, questions: fullQuestions } = result;
-  const filteredReview = fullQuestions.filter((q) => {
-    const a = attempt.answers[q.id];
-    if (reviewFilter === "WRONG") return (a?.score ?? 0) < 5;
-    if (reviewFilter === "TWK" || reviewFilter === "TIU" || reviewFilter === "TKP") return q.category === reviewFilter;
-    return true;
-  });
+/** Pembahasan satu soal per layar, dengan kotak nomor seperti di ruang ujian. */
+export function ExamReview({ attempt, questions, storageScope }: { attempt: AttemptRecord; questions: BankQuestion[]; storageScope: string }) {
+  const [filter, setFilter] = useState<Filter>("ALL");
+  const [openId, setOpenId] = useState(questions[0]?.id);
+  const [saved, setSaved] = useState<Set<string>>(new Set());
+  const [reporting, setReporting] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  const numbers = useRef<HTMLDivElement>(null);
+
+  const answerOf = (q: BankQuestion) => attempt.answers[q.id];
+  const stateOf = (q: BankQuestion) => (answerOf(q)?.score === 5 ? "right" : answerOf(q)?.selected ? "wrong" : "empty");
+  const matches = (q: BankQuestion, f: Filter) => f === "ALL" || (f === "WRONG" ? stateOf(q) !== "right" : q.category === f);
+  const numbered = questions.map((q, i) => ({ q, number: i + 1 }));
+  const shown = numbered.filter(({ q }) => matches(q, filter));
+  const position = Math.max(0, shown.findIndex(({ q }) => q.id === openId));
+  const current = shown[position];
+  const categories = [...new Set(questions.map((q) => q.category))];
+  const filters: [Filter, string][] = [
+    ["ALL", "Semua"], ["WRONG", "Belum tepat"], ...(categories.length > 1 ? categories.map((c): [Filter, string] => [c, c]) : []),
+  ];
+
+  // Nomor yang dibuka selalu terlihat di deretnya, tanpa ikut menggeser halaman
+  useEffect(() => {
+    const box = numbers.current;
+    const el = box?.querySelector<HTMLElement>("[aria-current]");
+    if (!box || !el) return;
+    const a = box.getBoundingClientRect();
+    const b = el.getBoundingClientRect();
+    if (b.left < a.left || b.right > a.right) box.scrollLeft += b.left - a.left - (a.width - b.width) / 2;
+    if (b.top < a.top || b.bottom > a.bottom) box.scrollTop += b.top - a.top - (a.height - b.height) / 2;
+  }, [openId, filter]);
+
+  function open(id: string) {
+    setOpenId(id);
+    if ((top.current?.getBoundingClientRect().top ?? 0) < 0) top.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1.5">
-          {(isSkb
-            ? (["ALL", "WRONG"] as const)
-            : (["ALL", "WRONG", "TWK", "TIU", "TKP"] as const)
-          ).map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setReviewFilter(f)}
-              className={`h-8 rounded-full border px-3.5 text-[12px] font-semibold transition-colors ${
-                reviewFilter === f
-                  ? "border-slate-900 bg-slate-900 text-white"
-                  : "border-slate-200/85 bg-white text-muted hover:border-slate-300 hover:text-ink"
-              }`}
-            >
-              {f === "ALL" ? `Semua (${fullQuestions.length})` : f === "WRONG" ? `Perlu Evaluasi (${wrongCount})` : f}
-            </button>
-          ))}
-        </div>
-        <span className="font-mono text-[11.5px] text-muted tabular-nums">
-          {filteredReview.length} soal ditampilkan
-        </span>
+    <div ref={top} className="@container scroll-mt-20">
+      <div role="group" aria-label="Saring soal" className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
+        {filters.map(([key, label]) => (
+          <button key={key} type="button" aria-pressed={filter === key}
+            onClick={() => { setFilter(key); const first = questions.find((q) => matches(q, key)); if (first) setOpenId(first.id); }}
+            className={`min-h-10 shrink-0 rounded-full border px-4 text-[13px] font-medium transition-colors ${filter === key ? "border-maroon-600 bg-maroon-600 text-white" : "border-slate-200 text-slate-600 hover:border-slate-400"}`}>
+            {label} <span className="tabular-nums opacity-70">{questions.filter((q) => matches(q, key)).length}</span>
+          </button>
+        ))}
       </div>
 
-      {filteredReview.map((q, i) => {
-        const userAns = attempt.answers[q.id];
-        const isSaved = bookmarked.has(q.id);
-        const gotFull = (userAns?.score ?? 0) === 5;
-        return (
-          <article
-            key={q.id}
-            className="overflow-hidden rounded-[22px] border border-slate-200/85 bg-white shadow-[0_6px_22px_-18px_rgba(15,23,42,0.1)]"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-[#FAFAFB]/80 px-5 py-3.5 sm:px-6">
-              <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
-                <span className="font-mono font-bold text-ink tabular-nums">Soal #{i + 1}</span>
-                <span aria-hidden className="text-slate-300">·</span>
-                <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.08em] text-maroon-600">
-                  {q.category}
-                </span>
-                <span aria-hidden className="text-slate-300">·</span>
-                <span className="font-medium text-muted">{q.subTopic}</span>
-                <span aria-hidden className="text-slate-300">·</span>
-                <span
-                  className={`font-mono text-[11.5px] font-bold tabular-nums ${
-                    gotFull ? "text-emerald-600" : "text-amber-700"
-                  }`}
-                >
-                  +{userAns?.score ?? 0} poin
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    saveMistakesToLocal(
-                      [{ question: q, lastSelected: userAns?.selected ?? null, savedAt: new Date().toISOString() }],
-                      storageScope,
-                    );
-                    markMistake(q.id, false);
-                    setBookmarked((s) => new Set(s).add(q.id));
-                  }}
-                  className={`inline-flex h-8 items-center gap-1 rounded-full border px-3 text-[11.5px] font-semibold transition-colors ${
-                    isSaved
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                      : "border-slate-200 bg-white text-muted hover:border-slate-300 hover:text-ink"
-                  }`}
-                >
-                  {isSaved ? <BookmarkCheck className="size-3.5" /> : <Bookmark className="size-3.5" />}
-                  <span>{isSaved ? "Tersimpan" : "Buku Salah"}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onReport(q.id)}
-                  title="Laporkan kendala soal"
-                  className="inline-flex h-8 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 text-[11.5px] font-medium text-muted transition-colors hover:border-maroon-200 hover:text-maroon-600"
-                >
-                  <HelpCircle className="size-3.5" />
-                  <span className="hidden sm:inline">Laporkan</span>
-                </button>
-              </div>
+      {!current ? (
+        <p role="status" className="py-14 text-center text-[13.5px] text-slate-500">{filter === "WRONG" ? "Semua jawabanmu tepat." : "Tidak ada soal di saringan ini."}</p>
+      ) : (
+        <div className="mt-6 grid grid-cols-1 items-start gap-x-16 gap-y-7 @4xl:grid-cols-[minmax(0,1fr)_300px]">
+          <aside className="min-w-0 @4xl:sticky @4xl:top-20 @4xl:col-start-2 @4xl:rounded-2xl @4xl:border @4xl:border-slate-200 @4xl:p-5">
+            <div ref={numbers} className="-m-1.5 flex gap-2 overflow-x-auto p-1.5 [scrollbar-width:none] @4xl:grid @4xl:max-h-[calc(100dvh-13rem)] @4xl:grid-cols-6 @4xl:gap-1.5 @4xl:overflow-y-auto">
+              {shown.map(({ q, number }) => {
+                const on = q.id === current.q.id;
+                return (
+                  <button key={q.id} type="button" onClick={() => open(q.id)} aria-current={on ? "step" : undefined}
+                    aria-label={`Soal ${number}, ${{ right: "tepat", wrong: "belum tepat", empty: "kosong" }[stateOf(q)]}`}
+                    className={`h-11 w-11 shrink-0 rounded-lg text-[12.5px] font-medium tabular-nums hover:brightness-95 @4xl:h-9 @4xl:w-auto ${TONE[stateOf(q)]} ${on ? "outline-2 outline-offset-1 outline-maroon-600" : ""}`}>
+                    {number}
+                  </button>
+                );
+              })}
             </div>
+            <p className="mt-5 flex gap-4 text-[12px] text-slate-500 @max-4xl:hidden">
+              {([["Tepat", TONE.right], ["Belum tepat", TONE.wrong], ["Kosong", TONE.empty]] as const).map(([label, tone]) => (
+                <span key={label} className="flex items-center gap-1.5"><span aria-hidden className={`size-2.5 rounded-[3px] ${tone}`} />{label}</span>
+              ))}
+            </p>
+          </aside>
 
-            <div className="p-5 sm:p-6">
-              <div className="text-[14.5px] leading-relaxed text-ink">
-                <QuestionContent text={q.stem} imageUrl={q.imageUrl} />
-              </div>
-
-              <ul className="mt-4 space-y-2">
-                {q.options.map((opt) => {
-                  const isUserPick = userAns?.selected === opt.key;
-                  const isBest = opt.score === 5;
-                  return (
-                    <li
-                      key={opt.key}
-                      className={`rounded-xl border px-3.5 py-2.5 text-[13px] ${
-                        isBest
-                          ? "border-emerald-300/90 bg-emerald-50/50"
-                          : isUserPick
-                            ? "border-maroon-200 bg-maroon-50/50"
-                            : "border-slate-100 bg-slate-50"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-start gap-2.5">
-                          <span
-                            className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded font-mono text-[11px] font-bold ${
-                              isBest
-                                ? "bg-emerald-600 text-white"
-                                : isUserPick
-                                  ? "bg-maroon-600 text-white"
-                                  : "bg-white text-slate-600 ring-1 ring-slate-200"
-                            }`}
-                          >
-                            {opt.key}
-                          </span>
-                          <QuestionContent text={opt.text} />
-                        </div>
-                        <span
-                          className={`shrink-0 font-mono text-[11.5px] font-bold tabular-nums ${
-                            isBest ? "text-emerald-700" : isUserPick ? "text-maroon-600" : "text-muted"
-                          }`}
-                        >
-                          +{opt.score}{isUserPick ? " · Pilihanmu" : ""}
-                        </span>
-                      </div>
-                      {opt.rationale && <p className="mt-1 pl-7 text-[12px] text-muted">{opt.rationale}</p>}
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="mt-4 rounded-2xl border border-slate-200/75 bg-slate-50 p-4 text-[13px]">
-                <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
-                  Pembahasan
-                </p>
-                <QuestionContent text={q.explanation} className="mt-1.5 text-ink/90" />
-                {q.quickTip && (
-                  <div className="mt-2.5 rounded-xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-2 text-[12.5px] text-amber-950">
-                    <strong>Trik Cepat:</strong> <QuestionContent text={q.quickTip} className="inline" />
-                  </div>
-                )}
-                {q.reference && <p className="mt-2 text-[11.5px] text-muted">Ref: {q.reference}</p>}
-              </div>
+          <article className="min-w-0 @4xl:col-start-1 @4xl:row-start-1">
+            <Question key={current.q.id} question={current.q} number={current.number} selected={answerOf(current.q)?.selected ?? null} score={answerOf(current.q)?.score ?? 0}
+              seconds={answerOf(current.q)?.timeSpentSec ?? 0} saved={saved.has(current.q.id)} onReport={() => setReporting(true)}
+              onSave={() => {
+                const { q } = current;
+                saveMistakesToLocal([{ question: q, lastSelected: answerOf(q)?.selected ?? null, savedAt: new Date().toISOString() }], storageScope);
+                markMistake(q.id, false);
+                setSaved((s) => new Set(s).add(q.id));
+              }} />
+            <div className="mt-10 flex items-center justify-between gap-3 border-t border-slate-200 pt-5">
+              <button type="button" disabled={position === 0} onClick={() => open(shown[position - 1].q.id)}
+                className="-ml-3 inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-[13.5px] font-medium text-slate-600 hover:text-ink disabled:opacity-40">
+                <ChevronLeft aria-hidden className="size-4" /> Sebelumnya
+              </button>
+              <button type="button" disabled={position === shown.length - 1} onClick={() => open(shown[position + 1].q.id)}
+                className="inline-flex h-11 items-center gap-1.5 rounded-full bg-maroon-600 px-5 text-[13.5px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-40">
+                Selanjutnya <ChevronRight aria-hidden className="size-4" />
+              </button>
             </div>
           </article>
-        );
-      })}
+        </div>
+      )}
+      {reporting && current && <ReportQuestionDialog questionId={current.q.id} number={current.number} onClose={() => setReporting(false)} />}
     </div>
+  );
+}
+
+function Question({ question: q, number, selected, score, seconds, saved, onSave, onReport }: {
+  question: BankQuestion;
+  number: number;
+  selected: string | null;
+  score: number;
+  seconds: number;
+  saved: boolean;
+  onSave: () => void;
+  onReport: () => void;
+}) {
+  // TKP tidak punya satu kunci: setiap pilihan bernilai 1 sampai 5
+  const graded = q.category === "TKP";
+  const image = q.options.some((o) => Boolean(o.imageUrl));
+  const action = "inline-flex min-h-10 items-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-medium text-slate-500 hover:bg-slate-100 hover:text-ink";
+  return (
+    <>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[12.5px] text-slate-500"><span className="font-semibold text-maroon-700">{q.category}</span> · {q.subTopic}</p>
+          <h2 className="mt-1 text-[18px] leading-snug font-semibold tracking-tight">
+            Soal {number}
+            <span className={`ml-2.5 text-[13px] font-medium tracking-normal tabular-nums ${score === 5 ? "text-emerald-700" : "text-slate-500"}`}>{score} poin · {seconds} detik</span>
+          </h2>
+        </div>
+        <div className="-mr-2.5 flex shrink-0">
+          <button type="button" onClick={onSave} disabled={saved} aria-label={saved ? "Tersimpan di Buku Salah" : "Simpan ke Buku Salah"} className={`${action} ${saved ? "text-emerald-700" : ""}`}>
+            {saved ? <BookmarkCheck aria-hidden className="size-4" /> : <Bookmark aria-hidden className="size-4" />}
+            <span className="max-sm:hidden">{saved ? "Tersimpan" : "Simpan"}</span>
+          </button>
+          <button type="button" onClick={onReport} aria-label="Laporkan soal ini" className={action}>
+            <Flag aria-hidden className="size-4" /><span className="max-sm:hidden">Laporkan</span>
+          </button>
+        </div>
+      </header>
+
+      <QuestionContent text={q.stem} imageUrl={q.imageUrl} className="mt-5 text-[14.5px] text-ink" />
+
+      <ul className={image ? "mt-7 grid grid-cols-2 gap-3 sm:grid-cols-5" : "mt-7 space-y-2.5"}>
+        {q.options.map((opt) => {
+          const best = opt.score === 5;
+          const picked = selected === opt.key;
+          const label = [best && !graded && "Kunci", picked && "Jawabanmu", graded && `${opt.score} poin`].filter(Boolean).join(" · ");
+          return (
+            <li key={opt.key} className={`rounded-xl border text-[14px] ${image ? "flex flex-col p-3" : "flex items-start gap-3.5 px-3.5 py-3"} ${
+              best ? "border-emerald-600 bg-emerald-50/50" : picked ? "border-maroon-600 bg-maroon-50/50" : "border-slate-200"}`}>
+              <span className={`grid size-7 shrink-0 place-items-center rounded-full text-[12.5px] font-semibold ${best ? "bg-emerald-600 text-white" : picked ? "bg-maroon-600 text-white" : "border border-slate-300 text-slate-600"}`}>
+                {opt.key}
+              </span>
+              <div className={`min-w-0 flex-1 ${image ? "mt-1" : "self-center"}`}>
+                <QuestionContent text={opt.text} imageUrl={opt.imageUrl} compact />
+                {label && <p className={`mt-1 text-[12px] font-medium ${best ? "text-emerald-700" : picked ? "text-maroon-700" : "text-slate-500"}`}>{label}</p>}
+                {opt.rationale && !image && <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">{opt.rationale}</p>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <section className="mt-8 border-t border-slate-200 pt-6 text-[14px] leading-relaxed text-slate-700">
+        <h3 className="font-semibold text-ink">Pembahasan</h3>
+        <QuestionContent text={q.explanation} className="mt-2" />
+        {q.quickTip && (
+          <>
+            <h3 className="mt-6 font-semibold text-ink">Trik cepat</h3>
+            <QuestionContent text={q.quickTip} className="mt-2" />
+          </>
+        )}
+        {q.reference && <p className="mt-6 text-[12.5px] text-slate-500">Referensi: {q.reference}</p>}
+      </section>
+    </>
   );
 }

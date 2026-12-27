@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Check, ExternalLink, FileText, Lock, ShieldCheck } from "lucide-react";
-import { Breadcrumbs } from "@/components/ui";
-import { SSCASN_URL } from "@/lib/site";
+import { LegalDoc, type LegalSection } from "@/components/LegalDoc";
 
 export const metadata: Metadata = {
   title: "Syarat & Ketentuan Penggunaan — Portal CPNS",
@@ -11,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/syarat-ketentuan" },
 };
 
-const SECTIONS = [
+const SECTIONS: LegalSection[] = [
   {
     id: "ruang-lingkup",
     title: "Ruang Lingkup & Status Independen",
@@ -89,126 +86,17 @@ const SECTIONS = [
 
 export default function SyaratKetentuanPage() {
   return (
-    <div className="bg-white pb-24">
-      <div className="container-page pt-8 sm:pt-12">
-        {/* Formal Document Header (No Banner) */}
-        <header className="border-b border-[#E5E9F0] pb-8">
-          <Breadcrumbs items={[{ label: "Beranda", href: "/" }, { label: "Syarat & Ketentuan" }]} />
-
-          <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                Dokumen Legal · Efektif Desember 2026
-              </p>
-              <h1 className="mt-2 text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[36px]">
-                Syarat &amp; Ketentuan Penggunaan
-              </h1>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">
-                Ketentuan resmi penggunaan layanan katalog formasi, statistik pelamar, simulasi CAT CPNS 2026, serta
-                aktivasi paket belajar di Portal CPNS (portalcpns.com).
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/privasi"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
-              >
-                <Lock aria-hidden className="size-3.5 text-slate-500" />
-                Kebijakan Privasi
-              </Link>
-              <Link
-                href="/tentang"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
-              >
-                <FileText aria-hidden className="size-3.5 text-slate-500" />
-                Tentang Kami
-              </Link>
-            </div>
-          </div>
-        </header>
-
-        {/* Body 2-Kolom Formal */}
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <article className="divide-y divide-[#EDF1F7] rounded-[22px] border border-[#E5E9F0] bg-white px-6 py-2 sm:px-8">
-            {SECTIONS.map((sec, idx) => (
-              <section key={sec.id} id={sec.id} className="scroll-mt-24 py-6 first:pt-5 last:pb-6">
-                <div className="flex items-start gap-4">
-                  <span className="mt-0.5 shrink-0 font-mono text-[12px] font-bold tracking-wider text-slate-400">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0 flex-1 space-y-3">
-                    <h2 className="text-[17px] font-bold tracking-[-0.02em] text-ink">{sec.title}</h2>
-                    {sec.paragraphs.map((p, i) => (
-                      <p key={i} className="text-[14px] leading-[1.75] text-slate-600">
-                        {p}
-                      </p>
-                    ))}
-                    {sec.bullets && (
-                      <ul className="space-y-2.5 rounded-2xl border border-[#EDF1F7] bg-slate-50 p-4">
-                        {sec.bullets.map((b, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700">
-                            <Check aria-hidden className="mt-1 size-3.5 shrink-0 text-ink" />
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </div>
-              </section>
-            ))}
-          </article>
-
-          <aside className="space-y-4 lg:sticky lg:top-24">
-            <div className="rounded-[20px] border border-[#E5E9F0] bg-slate-50 p-5">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-slate-500">Daftar Pasal</p>
-              <ol className="mt-3.5 space-y-1">
-                {SECTIONS.map((s, idx) => (
-                  <li key={s.id}>
-                    <a
-                      href={`#${s.id}`}
-                      className="flex items-start gap-2.5 rounded-xl px-2.5 py-2 text-[12.5px] font-medium leading-snug text-slate-700 transition-colors hover:bg-white hover:text-ink"
-                    >
-                      <span className="font-mono text-[11px] font-bold text-slate-400">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span>{s.title}</span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="rounded-[20px] border border-[#E5E9F0] bg-white p-5">
-              <div className="flex items-center gap-2 text-[13px] font-semibold text-ink">
-                <ShieldCheck aria-hidden className="size-4 text-emerald-600" />
-                Pendaftaran Resmi CPNS
-              </div>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-500">
-                Portal CPNS adalah platform belajar independen. Pendaftaran seleksi CPNS hanya dilakukan melalui portal
-                resmi pemerintah.
-              </p>
-              <a
-                href={SSCASN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-ink"
-              >
-                Buka sscasn.bkn.go.id <ExternalLink aria-hidden className="size-3.5" />
-              </a>
-            </div>
-
-            <Link
-              href="/paket"
-              className="flex items-center justify-between rounded-[20px] border border-[#E5E9F0] bg-white px-5 py-4 text-[13px] font-semibold text-ink transition-colors hover:bg-slate-50"
-            >
-              <span>Lihat Paket Belajar</span>
-              <ArrowRight aria-hidden className="size-4 text-slate-400" />
-            </Link>
-          </aside>
-        </div>
-      </div>
-    </div>
+    <LegalDoc
+      crumb="Syarat dan ketentuan"
+      title="Syarat dan ketentuan"
+      desc="Ketentuan penggunaan katalog formasi, statistik pelamar, simulasi CAT, dan paket belajar di Portal CPNS."
+      note="Efektif Desember 2026"
+      sections={SECTIONS}
+      links={[
+        { href: "/privasi", label: "Kebijakan privasi" },
+        { href: "/tentang", label: "Tentang Portal CPNS" },
+        { href: "/faq", label: "Pertanyaan umum" },
+      ]}
+    />
   );
 }
