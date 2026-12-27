@@ -168,7 +168,7 @@ export function UserDetail({ id, currentUserId, onBack, notify }: { id: string; 
                     <p className="text-[12.5px] text-slate-900">{a.packageTitle}</p>
                     <p className={`mt-0.5 ${meta}`}>
                       {tanggalJam(a.submittedAt)} · {Math.round(a.durationSec / 60)} menit
-                      {a.tabSwitches !== null && ` · pindah tab ${a.tabSwitches}×`}
+                      {a.tabSwitches !== null && ` · pelanggaran ${a.tabSwitches}×`}
                       {a.rankExcluded ? " · dikeluarkan dari peringkat" : a.ranked ? " · masuk peringkat" : ""}
                     </p>
                   </div>

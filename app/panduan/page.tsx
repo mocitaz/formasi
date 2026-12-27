@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { FileText, Play } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { PanduanCatalogClient } from "@/components/PanduanCatalogClient";
@@ -54,38 +52,18 @@ export default function PanduanIndexPage() {
       <JsonLd data={jsonLd} />
 
       <PageBanner
+        compact
         fullBleed
-        eyebrow={<Breadcrumbs items={[{ label: "Beranda", href: "/" }, { label: "Panduan CPNS 2026" }]} />}
-        title="Panduan & Strategi CPNS 2026."
-        desc="Ringkasan regulasi passing grade, rumus SKD–SKB 40:60, syarat TOEFL, dan strategi manajemen waktu CAT 110 soal."
-      >
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <Link
-            href="/tryout"
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-maroon-600 px-4.5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
-          >
-            <Play aria-hidden className="size-3.5 fill-current" />
-            Mulai Tryout Gratis
-          </Link>
-          <Link
-            href="/informasi"
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-[13px] font-semibold text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
-          >
-            <FileText aria-hidden className="size-3.5 text-slate-500" />
-            23 Edaran Instansi
-          </Link>
-        </div>
-      </PageBanner>
+        eyebrow={<Breadcrumbs items={[{ label: "Panduan" }]} />}
+        title="Panduan CPNS 2026"
+        desc="Ambang batas, syarat, strategi CAT, dan cara menghitung nilai akhir."
+      />
 
-      <div className="container-page space-y-16 pb-24 pt-10">
-        <PanduanCatalogClient articles={PANDUAN_ARTICLES} />
-
-        <PageFaq
-          title="Pertanyaan seputar panduan CPNS 2026"
-          subtitle="Acuan regulasi, urutan belajar yang disarankan, dan akses materi persiapan."
-          items={PANDUAN_FAQS}
-          withJsonLd
+      <div className="container-page space-y-14 pt-5 pb-16">
+        <PanduanCatalogClient
+          articles={PANDUAN_ARTICLES.map(({ slug, title, description, category, readMinutes }) => ({ slug, title, description, category, readMinutes }))}
         />
+        <PageFaq plain title="Pertanyaan umum" items={PANDUAN_FAQS} />
       </div>
     </div>
   );

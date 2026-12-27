@@ -3,10 +3,14 @@ import Image from "next/image";
 import duoImg from "@/public/hero/cpns-duo-banner.webp";
 import korpriDuoImg from "@/public/hero/korpri-duo.webp";
 import korpriNgobrolImg from "@/public/hero/korpri-ngobrol.webp";
+import korpriTrioImg from "@/public/hero/korpri-trio.webp";
 import pesertaImg from "@/public/hero/peserta-cpns.webp";
 
 /** Foto banner; selain "duo", dipakai juga di dashboard peserta. */
-const PHOTOS = { duo: duoImg, korpriDuo: korpriDuoImg, korpriNgobrol: korpriNgobrolImg, peserta: pesertaImg };
+const PHOTOS = { duo: duoImg, korpriDuo: korpriDuoImg, korpriNgobrol: korpriNgobrolImg, korpriTrio: korpriTrioImg, peserta: pesertaImg };
+
+/** Lebar foto di versi pendek, supaya gestur dan bahu tidak terpotong. */
+const COMPACT_WIDTH: Partial<Record<keyof typeof PHOTOS, string>> = { peserta: "w-[82%]" };
 
 export type BannerCard = {
   icon: React.ReactNode;
@@ -37,6 +41,10 @@ type Props = {
   fullBleed?: boolean;
   titleId?: string;
   photo?: keyof typeof PHOTOS;
+  /** Versi pendek untuk halaman formasi dan instansi. */
+  compact?: boolean;
+  /** Logo instansi di kiri judul (hanya di versi pendek). */
+  logo?: React.ReactNode;
 };
 
 /**
@@ -53,6 +61,8 @@ export function PageBanner({
   fullBleed = false,
   titleId,
   photo = "duo",
+  compact = false,
+  logo,
 }: Props) {
   const inner = (
     <section className="relative z-30 rounded-[24px] border border-slate-200/80 bg-[#EFF5FD] text-ink sm:rounded-[28px]">
@@ -71,23 +81,28 @@ export function PageBanner({
         />
       </div>
 
-      <div className="relative z-20 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+      <div className={`relative z-20 grid grid-cols-1 lg:items-center ${compact ? "md:min-h-[180px] md:grid-cols-[1fr_auto]" : "lg:grid-cols-[1.2fr_0.8fr]"}`}>
         {/* Kiri: Breadcrumb, Judul, Deskripsi ringkas, Aksi / Search */}
-        <div className="max-w-2xl px-6 py-7 sm:px-9 sm:py-9 lg:pr-4">
+        <div className={compact ? "min-w-0 px-5 py-5 sm:px-8 sm:py-6" : "max-w-2xl px-6 py-7 sm:px-9 sm:py-9 lg:pr-4"}>
           <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-muted">
             {eyebrow}
           </div>
+          <div className={compact ? "mt-3.5 flex items-center gap-4" : "contents"}>
+          {logo && <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white">{logo}</span>}
+          <div className={compact ? "min-w-0" : "contents"}>
           <h1
             id={titleId}
-            className="mt-2.5 text-[25px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[34px] lg:text-[38px]"
+            className={compact ? "text-[20px] leading-snug font-semibold tracking-tight text-ink sm:text-[25px]" : "mt-2.5 text-[25px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-[34px] lg:text-[38px]"}
           >
             {title}
           </h1>
           {desc && (
-            <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-slate-600 sm:text-[14.5px]">
+            <p className={compact ? "mt-1 text-[13px] leading-relaxed text-slate-600" : "mt-2 max-w-lg text-[13.5px] leading-relaxed text-slate-600 sm:text-[14.5px]"}>
               {desc}
             </p>
           )}
+          </div>
+          </div>
           {children}
           {mobileStats && (
             <p className="mt-3.5 text-[12.5px] text-muted lg:hidden">{mobileStats}</p>
@@ -95,8 +110,15 @@ export function PageBanner({
         </div>
 
         {/* Kanan: Aset Orang + Lengkungan Halus Bersih (Tanpa Garis Putus-Putus Berantakan) */}
-        {!hidePortrait && (
-          <div className="hidden items-end justify-end self-end overflow-hidden rounded-br-[28px] pr-8 pt-5 lg:flex lg:pr-12 xl:pr-16">
+        {/* Versi pendek: foto diperbesar dan dipotong setinggi dada supaya wajahnya jelas */}
+        {!hidePortrait && compact && (
+          <div className="relative hidden w-[290px] self-stretch overflow-hidden rounded-r-[28px] md:block lg:mr-8 lg:w-[370px]">
+            <Image src={PHOTOS[photo]} alt="Peserta CPNS 2026 siap menghadapi seleksi" priority unoptimized draggable={false}
+              className={`pointer-events-none absolute top-3 right-0 h-auto max-w-none select-none ${COMPACT_WIDTH[photo] ?? "w-full"}`} />
+          </div>
+        )}
+        {!hidePortrait && !compact && (
+          <div className="hidden items-end justify-end self-end overflow-hidden rounded-br-[28px] pr-8 lg:flex lg:pr-12 xl:pr-16">
             <div className="relative flex items-end justify-center">
               <div
                 aria-hidden
@@ -108,7 +130,7 @@ export function PageBanner({
                 priority
                 unoptimized
                 draggable={false}
-                className="pointer-events-none relative z-10 h-[212px] w-auto select-none object-contain object-bottom drop-shadow-[0_10px_22px_rgba(30,58,138,0.14)] xl:h-[228px]"
+                className="pointer-events-none relative z-10 mt-5 h-[212px] w-auto select-none object-contain object-bottom drop-shadow-[0_10px_22px_rgba(30,58,138,0.14)] xl:h-[228px]"
               />
             </div>
           </div>

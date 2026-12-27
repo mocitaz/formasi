@@ -73,7 +73,7 @@ export function AttemptDetail({ detail, onClose, onAction }: {
             ["Waktu", fmtDuration(attempt.durationSec)],
             ["Per soal", `${detail.avgSecPerQuestion} dtk`],
             ["Salah / kosong", `${num(wrongItems.length - empty)} / ${num(empty)}`],
-            ["Pindah tab", attempt.tabSwitches === null ? "–" : `${num(attempt.tabSwitches)}×`],
+            ["Pelanggaran", attempt.tabSwitches === null ? "–" : `${num(attempt.tabSwitches)}×`],
           ].map(([k, v]) => (
             <div key={k} className="bg-white px-3.5 py-2.5">
               <dt className="text-[11px] text-slate-500">{k}</dt>

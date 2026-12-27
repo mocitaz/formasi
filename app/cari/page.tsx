@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { SEO_LABEL } from "@/lib/site";
 import { Suspense } from "react";
-import { SearchPage } from "@/components/SearchPage";
+import { FilterSkeleton, SearchPage } from "@/components/SearchPage";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
+import { PageBanner } from "@/components/PageBanner";
+import { Breadcrumbs } from "@/components/ui";
 import { FormasiCard } from "@/components/FormasiCard";
 import { FormasiHubTabs } from "@/components/FormasiHubTabs";
 import { toCard } from "@/lib/card";
@@ -58,11 +60,13 @@ export default async function CariPage() {
         <SearchPage version={dataVersion(meta)} totalRows={meta?.rows ?? 0} />
       </Suspense>
       <div className="container-page pb-20">
+        <div className="border-t border-slate-200 pt-8">
         <PageFaq
-          title="Pertanyaan seputar Pencarian Formasi"
-          subtitle="Panduan cepat memfilter jurusan, kuota, dan syarat formasi CPNS 2026."
+          plain
+          title="Pertanyaan umum"
           items={CARI_FAQ}
         />
+        </div>
       </div>
     </div>
   );
@@ -77,34 +81,23 @@ async function SearchFallback() {
   const preview = ds.list.slice(0, 12);
 
   return (
-    <div className="container-page space-y-5 pb-24 pt-6 sm:pt-8">
-      <div className="space-y-3">
-        <h1 className="text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[32px]">
-          Cari Formasi {SEO_LABEL}
-        </h1>
-        <p className="max-w-2xl text-[13.5px] leading-relaxed text-muted">
-          {num(ds.list.length)} formasi dari {num(ds.instansi.length)} instansi. Cocokkan jurusan, instansi, lokasi, dan syarat langsung dari data
-          SSCASN BKN.
+    <>
+      <PageBanner fullBleed compact photo="korpriNgobrol" eyebrow={<Breadcrumbs items={[{ label: "Formasi" }]} />}
+        title="Cari formasi CPNS 2026" desc="Cocokkan jurusan, lokasi, dan syarat dari data SSCASN BKN.">
+        <div aria-hidden className="mt-4 h-14 max-w-[600px] rounded-2xl bg-white" />
+      </PageBanner>
+      <div className="container-page space-y-5 pt-4 pb-16">
+        <FormasiHubTabs active="cari" />
+        <FilterSkeleton />
+        <p className="text-[13px] text-slate-500 tabular-nums">
+          <strong className="font-semibold text-ink">{num(ds.list.length)}</strong> formasi di {num(ds.instansi.length)} instansi
         </p>
-      </div>
-
-      <FormasiHubTabs active="cari" />
-
-      {/* Placeholder baris filter 2x5 agar tidak melompat saat hidrasi */}
-      <div className="rounded-[18px] bg-[#F5F5F7] p-2 md:rounded-[22px] md:p-2.5">
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
-          {Array.from({ length: 10 }, (_, idx) => (
-            <div key={idx} className={`h-9 rounded-xl bg-white/80 ${idx >= 4 ? "hidden md:block" : ""}`} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {preview.map((f) => (
+            <FormasiCard key={f.id} variant="card" f={toCard(f)} />
           ))}
         </div>
       </div>
-
-      {/* Grid Kartu 3 Kolom — selaras 100% dengan tampilan aktif /cari */}
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {preview.map((f) => (
-          <FormasiCard key={f.id} variant="card" f={toCard(f)} />
-        ))}
-      </div>
-    </div>
+    </>
   );
 }

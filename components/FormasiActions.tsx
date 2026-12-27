@@ -65,7 +65,7 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
           className={`inline-flex size-9 items-center justify-center rounded-full border transition-colors ${
             saved
               ? "border-maroon-600/30 bg-maroon-600/10 text-maroon-600"
-              : "border-white/90 bg-white/85 text-ink shadow-[0_2px_8px_-4px_rgba(15,23,42,0.16)] hover:border-ink/20 hover:bg-white"
+              : "border-slate-200 bg-white text-ink hover:bg-slate-50"
           }`}
         >
           <Bookmark aria-hidden className={`size-4 ${saved ? "fill-current" : ""}`} />
@@ -79,7 +79,7 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
           className={`inline-flex size-9 items-center justify-center rounded-full border transition-colors ${
             compared
               ? "border-ink bg-ink text-white"
-              : "border-white/90 bg-white/85 text-ink shadow-[0_2px_8px_-4px_rgba(15,23,42,0.16)] hover:border-ink/20 hover:bg-white"
+              : "border-slate-200 bg-white text-ink hover:bg-slate-50"
           }`}
         >
           <Scale aria-hidden className="size-4" />
@@ -97,15 +97,15 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
   }
 
   return (
-    <div className="relative z-10 flex shrink-0 items-center justify-end gap-1.5">
+    <div className="relative z-10 flex shrink-0 items-center justify-end gap-0.5 -mr-2">
       <button
         type="button"
         onClick={onSave}
         aria-pressed={saved}
         aria-label={!isLoggedIn ? "Masuk untuk menyimpan formasi" : saved ? "Hapus dari tersimpan" : "Simpan formasi"}
         title={!isLoggedIn ? "Masuk untuk menyimpan formasi" : saved ? "Hapus dari tersimpan" : "Simpan formasi"}
-        className={`inline-flex size-8 items-center justify-center rounded-lg border transition-colors ${
-          saved ? "border-maroon-700/40 bg-maroon-700/5 text-maroon-700" : "border-line text-muted hover:border-ink/30 hover:text-ink"
+        className={`inline-flex size-8 items-center justify-center rounded-full border transition-colors ${
+          saved ? "border-maroon-700/40 bg-maroon-700/5 text-maroon-700" : "border-transparent text-slate-400 hover:bg-slate-100 hover:text-ink"
         }`}
       >
         <Bookmark aria-hidden className={`size-3.5 ${saved ? "fill-current" : ""}`} />
@@ -124,8 +124,8 @@ export function FormasiActions({ id, variant = "card" }: { id: string; variant?:
                 ? "Hapus dari perbandingan"
                 : "Bandingkan formasi"
         }
-        className={`size-8 items-center justify-center rounded-lg border transition-colors ${variant === "row" ? "hidden sm:inline-flex" : "inline-flex"} ${
-          compared ? "border-ink bg-ink text-white" : "border-line text-muted hover:border-ink/30 hover:text-ink"
+        className={`size-8 items-center justify-center rounded-full border transition-colors ${variant === "row" ? "hidden sm:inline-flex" : "inline-flex"} ${
+          compared ? "border-ink bg-ink text-white" : "border-transparent text-slate-400 hover:bg-slate-100 hover:text-ink"
         }`}
       >
         <Scale aria-hidden className="size-3.5" />

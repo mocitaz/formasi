@@ -1,15 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Brain,
-  ArrowRight,
-  HeartHandshake,
-  Landmark,
-  LockKeyhole,
-  Play,
-  Target,
-  Trophy,
-} from "lucide-react";
+import { ArrowRight, LockKeyhole, Play, Trophy } from "lucide-react";
 import { PackageCard } from "@/components/dashboard/PackageCard";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
@@ -22,6 +13,7 @@ import { getSkdRanking } from "@/lib/tryout/skd-ranking";
 import { rankingMin } from "@/lib/settings";
 import { SkdRankingSection } from "@/components/SkdRankingSection";
 import { QuotaStrip } from "@/components/QuotaStrip";
+import { TryoutKatalog } from "@/components/TryoutKatalog";
 import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { listAttemptsForUser } from "@/lib/tryout/attempts";
 import { quotaForPackage } from "@/lib/tryout/quota";
@@ -43,42 +35,9 @@ export const metadata: Metadata = {
 };
 
 const SKD_RULES = [
-  {
-    code: "TWK",
-    full: "Tes Wawasan Kebangsaan",
-    focus: "Nasionalisme, Integritas, Bela Negara, Pilar Negara, dan Bahasa Negara.",
-    soal: 30,
-    sharePct: 27,
-    pg: 65,
-    maxScore: 150,
-    bobot: "Benar +5 · Salah 0",
-    icon: Landmark,
-    barClass: "bg-slate-900",
-  },
-  {
-    code: "TIU",
-    full: "Tes Intelegensia Umum",
-    focus: "Verbal (silogisme & analitis), numerik (berhitung & deret), serta figural.",
-    soal: 35,
-    sharePct: 32,
-    pg: 80,
-    maxScore: 175,
-    bobot: "Benar +5 · Salah 0",
-    icon: Brain,
-    barClass: "bg-slate-600",
-  },
-  {
-    code: "TKP",
-    full: "Tes Karakteristik Pribadi",
-    focus: "Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, dan anti-radikalisme.",
-    soal: 45,
-    sharePct: 41,
-    pg: 166,
-    maxScore: 225,
-    bobot: "Skala 1–5 · Kosong 0",
-    icon: HeartHandshake,
-    barClass: "bg-maroon-600",
-  },
+  { code: "TWK", full: "Tes Wawasan Kebangsaan", soal: 30, pg: 65, max: 150, nilai: "Benar 5, salah 0" },
+  { code: "TIU", full: "Tes Intelegensia Umum", soal: 35, pg: 80, max: 175, nilai: "Benar 5, salah 0" },
+  { code: "TKP", full: "Tes Karakteristik Pribadi", soal: 45, pg: 166, max: 225, nilai: "Skala 1 sampai 5" },
 ];
 
 const TRYOUT_FAQ: FaqItem[] = [
@@ -117,7 +76,7 @@ export default async function TryoutPage() {
   const activePackages = [...publicPackages(store)].sort(
     (a, b) => (a.isFree ? 0 : 1) - (b.isFree ? 0 : 1),
   );
-  const starterPkg = activePackages.find((p) => p.isFree) ?? activePackages[0];
+  const paketGratis = activePackages.find((p) => p.isFree && !userAttempts.some((a) => a.packageSlug === p.slug));
 
   const fullSkd = rankedPackages(activePackages);
   const ranking = await getSkdRanking(fullSkd.map((p) => p.id), user?.email, undefined, await rankingMin());
@@ -168,59 +127,26 @@ export default async function TryoutPage() {
     <div className="bg-white">
       <JsonLd data={tryoutJsonLd} />
 
-      {/* 1. BANNER TERANG BERSIH + ASET ORANG PRESISI */}
       <PageBanner
+        compact
         fullBleed
         photo="peserta"
-        eyebrow={<Breadcrumbs items={[{ label: "Tryout CAT" }]} />}
-        title="Simulasi CAT CPNS 2026."
-        desc="Simulasi SKD & SKB standar BKN 2026 lengkap dengan pembahasan."
+        eyebrow={<Breadcrumbs items={[{ label: "Tryout" }]} />}
+        title="Tryout CAT CPNS 2026"
+        desc="Simulasi SKD dan SKB dengan waktu, skor, dan pembahasan lengkap."
       >
-        <div className="mt-4 grid w-full grid-cols-2 gap-2 sm:mt-5 sm:flex sm:w-auto sm:flex-wrap">
-          {starterPkg && (
-            <Link
-              href={`/tryout/${starterPkg.slug}`}
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-1 text-xs font-semibold text-white transition-colors hover:bg-maroon-700 sm:gap-2 sm:px-5 sm:text-[13px]"
-            >
-              <Play aria-hidden className="size-3.5 shrink-0 fill-current" />
-              <span>Tryout Gratis</span>
-            </Link>
-          )}
-          <Link
-            href="#peringkat"
-            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-1 text-xs font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 max-sm:col-span-2 sm:px-4 sm:text-[13px]"
-          >
-            <Trophy aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
-            <span>Peringkat</span>
+        {paketGratis && (
+          <Link href={`/tryout/${paketGratis.slug}`}
+            className="mt-4 inline-flex h-10 items-center rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700">
+            Mulai tryout gratis
           </Link>
-          <Link
-            href="/skb"
-            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-1 text-xs font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 sm:px-4 sm:text-[13px]"
-          >
-            <Target aria-hidden className="size-3.5 shrink-0 text-maroon-600" />
-            <span>SKB 40/60</span>
-          </Link>
-        </div>
+        )}
       </PageBanner>
 
-      <div className="container-page space-y-10 pb-16 pt-6 sm:space-y-16 sm:pb-20 sm:pt-12 lg:pb-24">
-        {/* 2. PILIH PAKET TRYOUT CAT (Grid 3 Kolom — Selaras dengan /cari & /instansi) */}
-        <section id="paket" className="scroll-mt-24">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-5 sm:gap-3">
-            <h2 className="text-[19px] font-bold tracking-[-0.025em] text-ink sm:text-[24px]">
-              Pilih Paket Tryout CAT
-            </h2>
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11.5px] font-semibold text-slate-600 tabular-nums">
-              {activePackages.length} paket aktif
-            </span>
-          </div>
-
-          <div className="mb-4 empty:hidden">
-            <QuotaStrip quota={quota} />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {activePackages.map((pkg) => {
+      <div className="container-page space-y-14 pt-5 pb-16">
+        <TryoutKatalog
+          atas={<div className="mt-5 empty:hidden"><QuotaStrip quota={quota} /></div>}
+          items={activePackages.map((pkg) => {
               const stat = userPkgStats.get(pkg.slug);
               const locked = !!user && !stat && !canAccess(pkg);
               const slot = !user || stat || pkg.isFree ? null : quotaForPackage(quota, pkg);
@@ -229,9 +155,11 @@ export default async function TryoutPage() {
               const badge = stat ? <><Trophy aria-hidden size={11} />{stat.bestScore} poin</>
                 : locked ? <><LockKeyhole aria-hidden size={11} />{slot?.left === 0 ? "Jatah habis" : "Terkunci"}</>
                 : pkg.isScheduled ? "Terjadwal" : pkg.isFree ? "Gratis" : "Premium";
-              return (
-                <PackageCard
-                  key={pkg.id}
+              return {
+                id: pkg.id,
+                jenis: pkg.examType === "SKB" ? "skb" : "skd",
+                gratis: pkg.isFree,
+                kartu: <PackageCard
                   pkg={{ slug: pkg.slug, title: pkg.title, examType: pkg.examType, durationMinutes: pkg.durationMinutes, questionCount: pkg.questionIds.length }}
                   label={action}
                   badge={badge}
@@ -242,91 +170,47 @@ export default async function TryoutPage() {
                   action={action === "Mulai"
                     ? <><Play aria-hidden size={12} className="fill-current" />{action}</>
                     : <>{action}<ArrowRight aria-hidden size={13} /></>}
-                />
-              );
+                />,
+              };
             })}
-          </div>
-        </section>
-
-        <SkdRankingSection ranking={ranking} avatarUrl={user?.avatarUrl ?? null} signedIn={!!user} startHref={rankingHref} />
-
-        {/* 3. STRUKTUR UJIAN SKD CAT 2026 */}
-        <section>
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/brand/bkn-logo.svg"
-                alt="Logo BKN"
-                className="size-10 shrink-0 object-contain sm:size-11"
-              />
-              <div>
-                <h2 className="text-[18px] font-bold tracking-[-0.025em] text-ink sm:text-[21px]">
-                  Struktur Ujian SKD CAT 2026
-                </h2>
-                <p className="text-[12px] text-slate-500">
-                  PermenPANRB 18/2026 &amp; KepmenPANRB 674/2026 · 110 Soal · 100 Menit · Skor Maks 550
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
-            {SKD_RULES.map((r) => {
-              const Icon = r.icon;
-              const pgPct = Math.round((r.pg / r.maxScore) * 100);
-              return (
-                <div
-                  key={r.code}
-                  className="flex flex-col justify-between rounded-[20px] border border-slate-200/85 bg-white p-5 shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex size-9 items-center justify-center rounded-xl bg-slate-100 text-ink">
-                        <Icon aria-hidden className="size-4" />
-                      </span>
-                      <span className="rounded-full bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80 tabular-nums">
-                        {r.soal} soal · {r.sharePct}%
-                      </span>
-                    </div>
-
-                    <p
-                      className={`mt-4 text-[11px] font-bold uppercase tracking-[0.08em] ${
-                        r.code === "TKP" ? "text-maroon-600" : "text-slate-500"
-                      }`}
-                    >
-                      {r.code}
-                    </p>
-                    <h3 className="mt-0.5 text-[16.5px] font-bold leading-snug tracking-[-0.02em] text-ink">
-                      {r.full}
-                    </h3>
-                    <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-500">{r.focus}</p>
-                  </div>
-
-                  <div className="mt-5 border-t border-slate-100 pt-3.5">
-                    <div className="flex items-center justify-between text-[12px]">
-                      <span className="text-slate-500">Passing grade umum</span>
-                      <span className="font-bold text-ink tabular-nums">
-                        {r.pg} <span className="font-normal text-slate-400">/ {r.maxScore}</span>
-                      </span>
-                    </div>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                      <div className={`h-full rounded-full ${r.barClass}`} style={{ width: `${pgPct}%` }} />
-                    </div>
-                    <p className="mt-2 text-[11.5px] text-slate-500">{r.bobot}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* 4. FAQ KHUSUS HALAMAN TRYOUT CAT */}
-        <PageFaq
-          title="Pertanyaan seputar Tryout CAT"
-          subtitle="Hal yang paling sering ditanyakan sebelum mulai simulasi SKD & SKB."
-          items={TRYOUT_FAQ}
         />
+
+        <div className="grid gap-x-16 gap-y-12 border-t border-slate-200 pt-10 lg:grid-cols-2">
+          <section>
+            <h2 className="text-[16px] font-semibold tracking-tight text-ink">Struktur ujian SKD</h2>
+            <p className="mt-1 text-[13px] text-slate-500">110 soal, 100 menit, skor maksimal 550. Ambang batas jalur umum.</p>
+            <table className="mt-4 w-full border-t border-slate-100 text-left text-[13px]">
+              <thead className="text-[12px] text-slate-500">
+                <tr>
+                  <th className="py-2.5 font-normal">Subtes</th>
+                  <th className="py-2.5 text-right font-normal">Soal</th>
+                  <th className="py-2.5 text-right font-normal">Ambang batas</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 border-t border-slate-100">
+                {SKD_RULES.map((r) => (
+                  <tr key={r.code}>
+                    <td className="py-3">
+                      <p className="font-medium text-ink">{r.full} ({r.code})</p>
+                      <p className="mt-0.5 text-[12px] text-slate-500">{r.nilai}</p>
+                    </td>
+                    <td className="py-3 text-right align-top text-ink tabular-nums">{r.soal}</td>
+                    <td className="py-3 text-right align-top whitespace-nowrap tabular-nums">
+                      <span className="font-semibold text-ink">{r.pg}</span> <span className="text-slate-400">/ {r.max}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-[12px] leading-relaxed text-slate-500">
+              PermenPANRB 18/2026 dan KepmenPANRB 674/2026.{" "}
+              <Link href="/skb" className="font-medium text-maroon-700 hover:underline">Hitung nilai akhir SKD dan SKB</Link>
+            </p>
+          </section>
+          <SkdRankingSection ranking={ranking} avatarUrl={user?.avatarUrl ?? null} signedIn={!!user} startHref={rankingHref} />
+        </div>
+
+        <PageFaq plain title="Pertanyaan umum" items={TRYOUT_FAQ} />
       </div>
     </div>
   );

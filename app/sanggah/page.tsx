@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertCircle, CheckCircle2, ExternalLink, FileText, XCircle } from "lucide-react";
+import { PlainHeader } from "@/components/PlainHeader";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { SanggahAssistant } from "@/components/SanggahAssistant";
-import { Breadcrumbs } from "@/components/ui";
 import { TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
 import { SSCASN_URL } from "@/lib/site";
 
@@ -38,135 +37,73 @@ const FAQ: FaqItem[] = [
   },
 ];
 
+const JADWAL = [
+  { label: "Pengumuman administrasi", date: PENGUMUMAN },
+  { label: "Masa sanggah", date: SANGGAH, utama: true },
+  { label: "Jawaban panitia", date: JAWAB },
+  { label: "Pengumuman pasca-sanggah", date: PASCA },
+];
+
+const KELAYAKAN = [
+  {
+    title: "Layak disanggah",
+    items: [
+      "Berkas yang diunggah sudah lengkap, terbaca jelas, dan sesuai format sejak awal.",
+      "Pendidikan, akreditasi, atau IPK di ijazah memenuhi syarat edaran instansi.",
+      "Status TMS muncul karena verifikator keliru membaca atau menilai.",
+    ],
+  },
+  {
+    title: "Tidak akan mengubah hasil",
+    items: [
+      "Berkas wajib lupa diunggah, salah file, buram, atau terpotong.",
+      "Nama salah tulis, meterai tidak sesuai, atau format surat lamaran keliru.",
+      "Ingin mengganti berkas, karena SSCASN tidak membuka unggah ulang.",
+    ],
+  },
+];
+
 export default function SanggahPage() {
   return (
-    <div className="bg-white pb-24">
-      <div className="container-page pt-8 sm:pt-12">
-        {/* Formal Header (No Banner) */}
-        <header className="border-b border-[#E5E9F0] pb-8">
-          <Breadcrumbs items={[{ label: "Beranda", href: "/" }, { label: "Bantuan Sanggah" }]} />
+    <div className="bg-white">
+      <div className="container-page pt-6 pb-16 sm:pt-10">
+        <PlainHeader
+          crumb="Bantuan sanggah"
+          title="Bantuan sanggah administrasi"
+          desc="Dinyatakan Tidak Memenuhi Syarat (TMS)? Cek dulu apakah sanggahmu punya dasar yang kuat, lalu susun kalimatnya di sini."
+        />
 
-          <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                Panduan Administrasi CPNS 2026
-              </p>
-              <h1 className="mt-2 text-[28px] font-bold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[36px]">
-                Bantuan Sanggah Administrasi
-              </h1>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">
-                Dinyatakan Tidak Memenuhi Syarat (TMS)? Evaluasi dulu apakah sanggahmu memiliki dasar verifikasi yang
-                kuat, lalu susun draf kalimat sanggah formal sesuai berkas yang sudah diunggah di SSCASN.
-              </p>
+        <dl className="mt-8 border-y border-slate-200 max-md:divide-y max-md:divide-slate-100 sm:mt-10 md:grid md:grid-cols-4 md:gap-x-8 md:py-6">
+          {JADWAL.map((j) => (
+            <div key={j.label} className="max-md:flex max-md:items-baseline max-md:justify-between max-md:gap-6 max-md:py-3.5">
+              <dt className={`text-[12.5px] ${j.utama ? "font-semibold text-maroon-700" : "text-slate-500"}`}>{j.label}</dt>
+              <dd className="text-[13.5px] font-semibold text-ink max-md:text-right md:mt-1 md:text-[14px]">{j.date || "Menunggu jadwal"}</dd>
             </div>
+          ))}
+        </dl>
 
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/informasi"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-ink transition-colors hover:bg-slate-50"
-              >
-                <FileText aria-hidden className="size-3.5 text-slate-500" />
-                Cek 23 Edaran Instansi
-              </Link>
-              <a
-                href={SSCASN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-3.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-maroon-700"
-              >
-                Portal SSCASN <ExternalLink aria-hidden className="size-3.5" />
-              </a>
-            </div>
-          </div>
-
-          {/* 4-Step Official Timeline Strip */}
-          <div className="mt-8 grid grid-cols-1 divide-y divide-[#EDF1F7] overflow-hidden rounded-2xl border border-[#E5E9F0] bg-slate-50 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-            {[
-              { step: "01", label: "Pengumuman Administrasi", date: PENGUMUMAN },
-              { step: "02", label: "Masa Sanggah", date: SANGGAH, highlight: true },
-              { step: "03", label: "Jawaban Panitia", date: JAWAB },
-              { step: "04", label: "Pengumuman Pasca-Sanggah", date: PASCA },
-            ].map((item) => (
-              <div key={item.step} className="px-5 py-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-bold text-slate-400">TAHAP {item.step}</span>
-                  {item.highlight && (
-                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-maroon-600">
-                      Waktu Sanggah
-                    </span>
-                  )}
-                </div>
-                <p className="mt-1.5 text-[13px] font-semibold text-ink">{item.label}</p>
-                <p className="mt-0.5 text-[12.5px] text-slate-600">{item.date || "Menunggu jadwal resmi"}</p>
-              </div>
-            ))}
-          </div>
-        </header>
-
-        <div className="mt-8 space-y-8">
-          {/* Panduan Kelayakan Sanggah (Layak vs Tidak Layak) */}
-          <section className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-[22px] border border-[#E5E9F0] bg-white p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-[14px] font-bold text-ink">
-                <CheckCircle2 aria-hidden className="size-4.5 text-emerald-600" />
-                Kapan Sanggah Layak Diajukan
-              </div>
-              <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-slate-600">
-                <li>• Dokumen yang diunggah sudah sesuai format, terbaca jelas, dan lengkap sejak awal.</li>
-                <li>• Kualifikasi pendidikan, akreditasi, atau IPK pada ijazah memenuhi syarat di edaran instansi.</li>
-                <li>• Status TMS murni disebabkan kekeliruan pembacaan atau penilaian verifikator.</li>
+        <div className="mt-10 grid gap-x-16 gap-y-8 md:grid-cols-2">
+          {KELAYAKAN.map((k) => (
+            <section key={k.title}>
+              <h2 className="text-[16px] font-semibold tracking-tight text-ink">{k.title}</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-slate-600 marker:text-slate-300">
+                {k.items.map((t) => <li key={t} className="pl-1">{t}</li>)}
               </ul>
-            </div>
+            </section>
+          ))}
+        </div>
 
-            <div className="rounded-[22px] border border-[#E5E9F0] bg-slate-50 p-5 sm:p-6">
-              <div className="flex items-center gap-2 text-[14px] font-bold text-ink">
-                <XCircle aria-hidden className="size-4.5 text-slate-500" />
-                Kapan Sanggah Tidak Mengubah Hasil
-              </div>
-              <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-slate-600">
-                <li>• Pelamar lupa mengunggah berkas wajib, salah unggah file, atau dokumen buram/terpotong.</li>
-                <li>• Kesalahan penulisan nama, meterai tidak sesuai ketentuan, atau format surat lamaran keliru.</li>
-                <li>• Ingin mengganti/memperbaiki berkas baru (sistem SSCASN tidak membuka unggah ulang).</li>
-              </ul>
-            </div>
-          </section>
-
-          {/* Asisten Penyusun Draf Sanggah */}
+        <div className="mt-12">
           <SanggahAssistant />
+          <p className="mt-4 text-[13px] leading-relaxed text-slate-500">
+            Sanggah resmi hanya diajukan lewat akunmu di{" "}
+            <a href={SSCASN_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-maroon-700 hover:underline">sscasn.bkn.go.id</a>.
+            Cocokkan juga dengan <Link href="/informasi?tab=edaran" className="font-medium text-maroon-700 hover:underline">surat edaran instansimu</Link>.
+          </p>
+        </div>
 
-          {/* Catatan Resmi */}
-          <div className="flex items-start gap-3 rounded-2xl border border-[#E5E9F0] bg-slate-50 px-5 py-4 text-[13px] leading-relaxed text-slate-600">
-            <AlertCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-slate-500" />
-            <p>
-              Pengajuan sanggah resmi hanya dilakukan melalui akun masing-masing di{" "}
-              <a
-                href={SSCASN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-ink"
-              >
-                sscasn.bkn.go.id
-              </a>
-              . Portal CPNS bukan situs resmi BKN; pastikan selalu merujuk pada dokumen pengumuman resmi instansi di{" "}
-              <Link
-                href="/informasi"
-                className="font-semibold text-ink underline decoration-slate-300 underline-offset-4 hover:decoration-ink"
-              >
-                halaman Informasi
-              </Link>
-              .
-            </p>
-          </div>
-
-          {/* FAQ Masa Sanggah */}
-          <div className="pt-4">
-            <PageFaq
-              title="Pertanyaan seputar masa sanggah"
-              subtitle="Ketentuan umum pengajuan sanggah seleksi administrasi CPNS 2026."
-              items={FAQ}
-              withJsonLd
-            />
-          </div>
+        <div className="mt-14">
+          <PageFaq plain title="Pertanyaan umum" items={FAQ} />
         </div>
       </div>
     </div>

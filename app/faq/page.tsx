@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, HelpCircle, Play } from "lucide-react";
-import { FaqAccordionClient, type FaqItem } from "@/components/FaqAccordionClient";
+import { Plus } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 
@@ -11,6 +10,14 @@ export const metadata: Metadata = {
     "Jawaban lengkap seputar simulasi CAT CPNS 2026, ambang batas PermenPANRB 18/2026, pembayaran QRIS/VA, aktivasi paket, dan katalog formasi CPNS.",
   alternates: { canonical: "/faq" },
 };
+
+type FaqItem = { id: string; category: "Simulasi CAT" | "Formasi & Data" | "Akun & Paket"; q: string; a: string };
+
+const KATEGORI: { id: FaqItem["category"]; label: string }[] = [
+  { id: "Simulasi CAT", label: "Simulasi CAT" },
+  { id: "Formasi & Data", label: "Formasi dan data" },
+  { id: "Akun & Paket", label: "Akun dan paket" },
+];
 
 const FAQ_ITEMS: FaqItem[] = [
   {
@@ -23,24 +30,24 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "batas-percobaan",
     category: "Simulasi CAT",
     q: "Mengapa setiap paket tryout hanya dapat dikerjakan 1 kali?",
-    a: "Aturan 1 kali percobaan per paket berlaku untuk semua tipe akun guna menjaga validitas skor, keadilan papan peringkat nasional & instansi target, serta mencegah hafalan soal yang sama. Untuk latihan berulang setiap hari, gunakan menu Latihan Harian dengan 1.150+ bank soal tervalidasi.",
+    a: "Aturan 1 kali percobaan per paket berlaku untuk semua tipe akun guna menjaga validitas skor, keadilan papan peringkat nasional & instansi target, serta mencegah hafalan soal yang sama. Untuk latihan berulang, ulangi soal yang keliru di Buku Salah.",
   },
   {
     id: "tryout-gratis",
     category: "Akun & Paket",
-    q: "Apakah saya bisa mencoba Tryout gratis tanpa syarat share WA?",
-    a: "Bisa. Setelah daftar akun gratis (langsung dengan Google atau verifikasi OTP email), kamu langsung bisa mengerjakan Tryout SKD & SKB Diagnostik, Buku Salah, mengakses jadwal & edaran 23 instansi, serta pencarian formasi lengkap.",
+    q: "Apakah tryout gratis punya syarat share ke WhatsApp?",
+    a: "Tidak ada. Setelah daftar akun gratis (langsung dengan Google atau verifikasi OTP email), kamu langsung bisa mengerjakan Tryout SKD & SKB Diagnostik, Buku Salah, mengakses jadwal & edaran 23 instansi, serta pencarian formasi lengkap.",
   },
   {
     id: "riwayat-sertifikat",
     category: "Simulasi CAT",
-    q: "Apakah riwayat skor, pembahasan, dan sertifikat bisa dibuka & dicetak lagi nanti?",
-    a: "Ya. Seluruh riwayat tryout tersimpan permanen di Dashboard. Klik tombol Rapor untuk membuka pembahasan 5→1, Radar Kelemahan, Prediktor Zona Aman, mengunduh Sertifikat klasik PNG, maupun mencetak Sertifikat A4 Landscape dan Rapor Evaluasi A4 Portrait.",
+    q: "Apakah riwayat skor, pembahasan, dan sertifikat bisa dibuka lagi nanti?",
+    a: "Ya. Semua hasil tryout tersimpan di Dashboard. Buka rapornya untuk melihat pembahasan, analisis per topik, dan prediksi zona aman, lalu unduh rapor, sertifikat, atau kartu skor kapan saja.",
   },
   {
     id: "prediktor-top3x",
     category: "Formasi & Data",
-    q: "Bagaimana cara kerja Prediktor Zona Aman Top 3× Kuota?",
+    q: "Bagaimana prediksi zona aman dihitung?",
     a: "Portal CPNS menggabungkan skor simulasi SKD kamu dengan data kuota formasi dan publikasi jumlah pelamar per instansi untuk memperkirakan rentang skor kompetitif menuju tahap SKB (maksimal 3× jumlah kebutuhan formasi).",
   },
   {
@@ -81,41 +88,38 @@ export default function FaqPage() {
   };
 
   return (
-    <div>
+    <div className="bg-white">
       <JsonLd data={faqJsonLd} />
       <PageBanner
+        compact
         fullBleed
-        eyebrow={<Breadcrumbs items={[{ label: "Beranda", href: "/" }, { label: "FAQ" }]} />}
-        title="Pertanyaan Umum"
-        desc="Jawaban ringkas seputar simulasi CAT CPNS 2026, aturan 1× tryout, akurasi data formasi, dan aktivasi paket belajar."
-        card={{
-          icon: <HelpCircle aria-hidden className="size-4" />,
-          iconClass: "bg-ink",
-          title: `${FAQ_ITEMS.length} Topik Utama`,
-          tag: "Transparan & Jelas",
-          tagClass: "text-emerald-700",
-        }}
-      >
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link
-            href="/tryout"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-maroon-600 px-4 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700"
-          >
-            <Play aria-hidden className="size-3.5 fill-current" />
-            Mulai Tryout Gratis
-          </Link>
-          <Link
-            href="/panduan"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-white px-3.5 text-[12.5px] font-medium text-ink shadow-xs ring-1 ring-ink/10 transition-colors hover:bg-[#F5F5F7]"
-          >
-            <BookOpen aria-hidden className="size-3.5 text-muted" />
-            Panduan CPNS
-          </Link>
-        </div>
-      </PageBanner>
+        eyebrow={<Breadcrumbs items={[{ label: "FAQ" }]} />}
+        title="Pertanyaan umum"
+        desc="Jawaban singkat seputar simulasi CAT, data formasi, akun, dan paket."
+      />
 
-      <div className="container-page pb-24 pt-8">
-        <FaqAccordionClient items={FAQ_ITEMS} />
+      <div className="container-page pt-6 pb-16">
+        {KATEGORI.map((k) => (
+          <section key={k.id} aria-label={k.label}
+            className="grid gap-x-16 gap-y-1 border-b border-slate-200 py-8 md:grid-cols-[220px_minmax(0,1fr)]">
+            <h2 className="text-[16px] font-semibold tracking-tight text-ink md:pt-4">{k.label}</h2>
+            <div className="max-w-3xl divide-y divide-slate-100">
+              {FAQ_ITEMS.filter((f) => f.category === k.id).map((f) => (
+                <details key={f.id} className="group">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-3 text-[14.5px] leading-snug font-medium text-ink transition-colors hover:text-maroon-700 [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <Plus aria-hidden className="size-4 shrink-0 text-slate-400 transition-transform group-open:rotate-45" />
+                  </summary>
+                  <p className="pr-9 pb-5 text-[14px] leading-relaxed text-slate-600">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p className="pt-8 text-[13.5px] text-slate-500">
+          Belum terjawab? Baca <Link href="/panduan" className="font-medium text-maroon-700 hover:underline">panduan CPNS</Link> atau
+          tulis ke <a href="mailto:halo@portalcpns.com" className="font-medium text-maroon-700 hover:underline">halo@portalcpns.com</a>.
+        </p>
       </div>
     </div>
   );

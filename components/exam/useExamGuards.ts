@@ -1,7 +1,9 @@
 import type { ExamPhase, ExamMode } from "@/components/exam/types";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { isCopyCombo, watchViolations, type ViolationKind } from "@/components/exam/violations";
 
-export function readTabSwitches(storageKey: string): number {
+/** Jumlah pelanggaran. Kunci dan kolomnya masih bernama "pindah tab" supaya data lama tetap terbaca. */
+export function readViolations(storageKey: string): number {
   try {
     return Number(localStorage.getItem(storageKey)) || 0;
   } catch {
@@ -9,10 +11,12 @@ export function readTabSwitches(storageKey: string): number {
   }
 }
 
-export function useExamGuards(phase: ExamPhase, mode: ExamMode, storageKey: string) {
+export function useExamGuards(phase: ExamPhase, mode: ExamMode, storageKey: string, submitting: boolean) {
   const [copyBlockedNotice, setCopyBlockedNotice] = useState(false);
   const copyNoticeTimerRef = useRef<number | null>(null);
-  const [tabSwitchCount, setTabSwitchCount] = useState(0);
+  const [violationCount, setViolationCount] = useState(0);
+  const [violation, setViolation] = useState<ViolationKind | null>(null);
+  const [shielded, setShielded] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   // Sinkronisasi status Mode Layar Penuh (Fullscreen)
   useEffect(() => {
@@ -33,24 +37,28 @@ export function useExamGuards(phase: ExamPhase, mode: ExamMode, storageKey: stri
     }
   };
 
-  // Peringatan pindah tab pada Mode Ujian BKN Asli
-  useEffect(() => {
-    if (phase !== "exam" || mode !== "EXAM") return;
+  const report = useCallback((kind: ViolationKind) => {
     // Bertahan walau halaman dimuat ulang; dikirim bersama jawaban
-    setTabSwitchCount(readTabSwitches(storageKey));
-    const onVis = () => {
-      if (!document.hidden) return;
-      const next = readTabSwitches(storageKey) + 1;
-      try {
-        localStorage.setItem(storageKey, String(next));
-      } catch {
-        /* penyimpanan penuh: hitungan hanya di memori */
-      }
-      setTabSwitchCount((c) => Math.max(c + 1, next));
+    const next = readViolations(storageKey) + 1;
+    try {
+      localStorage.setItem(storageKey, String(next));
+    } catch {
+      /* penyimpanan penuh: hitungan hanya di memori */
+    }
+    setViolationCount((c) => Math.max(c + 1, next));
+    setViolation(kind);
+  }, [storageKey]);
+
+  // Pindah tab atau aplikasi dan tangkapan layar hanya dicatat di Simulasi Ketat, sampai jawaban dikirim
+  useEffect(() => {
+    if (phase !== "exam" || mode !== "EXAM" || submitting) return;
+    setViolationCount(readViolations(storageKey));
+    const stop = watchViolations(window, document, { report, shield: setShielded });
+    return () => {
+      stop();
+      setViolation(null);
     };
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, [phase, mode, storageKey]);
+  }, [phase, mode, storageKey, submitting, report]);
 
   // Proteksi anti-copy, klik kanan, drag, print & shortcut salin soal selama ujian aktif
   useEffect(() => {
@@ -59,6 +67,10 @@ export function useExamGuards(phase: ExamPhase, mode: ExamMode, storageKey: stri
       target instanceof HTMLElement &&
       (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
 
+    const refuseCopy = () => {
+      if (mode === "EXAM") report("copy");
+      else flashCopyNotice();
+    };
     const flashCopyNotice = () => {
       setCopyBlockedNotice(true);
       if (copyNoticeTimerRef.current) window.clearTimeout(copyNoticeTimerRef.current);
@@ -70,6 +82,13 @@ export function useExamGuards(phase: ExamPhase, mode: ExamMode, storageKey: stri
       e.preventDefault();
       // Papan klip ikut dikosongkan, kalau-kalau ada extension yang membatalkan preventDefault
       (e as ClipboardEvent).clipboardData?.setData("text/plain", "");
+      refuseCopy();
+    };
+
+    // Tekan lama di HP juga memicu ini, jadi cukup diblokir tanpa dihitung. Klik kanan di opsi dipakai untuk mencoret.
+    const blockMenu = (e: Event) => {
+      if (isEditable(e.target) || e.defaultPrevented) return;
+      e.preventDefault();
       flashCopyNotice();
     };
 
@@ -80,23 +99,20 @@ export function useExamGuards(phase: ExamPhase, mode: ExamMode, storageKey: stri
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (isEditable(e.target)) return;
-      const key = e.key.toLowerCase();
-      const mod = e.ctrlKey || e.metaKey;
-      const blockedCombo =
-        (mod && (key === "c" || key === "x" || key === "a" || key === "p" || key === "u" || key === "s")) ||
-        (mod && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
-        e.key === "F12";
-      if (blockedCombo) {
+      // Ctrl/Cmd+Shift+S adalah tangkapan layar, dicatat oleh watchViolations
+      const screenshot = mode === "EXAM" && e.shiftKey && e.code === "KeyS";
+      if (screenshot) e.preventDefault();
+      else if (isCopyCombo(e)) {
         e.preventDefault();
         e.stopPropagation();
-        flashCopyNotice();
+        if (!e.repeat) refuseCopy();
       }
     };
 
     // Fase capture di window supaya berjalan sebelum penangan lain di halaman
     window.addEventListener("copy", blockCopy, true);
     window.addEventListener("cut", blockCopy, true);
-    document.addEventListener("contextmenu", blockCopy);
+    document.addEventListener("contextmenu", blockMenu);
     document.addEventListener("dragstart", blockDragSelect);
     document.addEventListener("selectstart", blockDragSelect);
     document.addEventListener("keydown", onKeyDown, true);
@@ -104,13 +120,13 @@ export function useExamGuards(phase: ExamPhase, mode: ExamMode, storageKey: stri
     return () => {
       window.removeEventListener("copy", blockCopy, true);
       window.removeEventListener("cut", blockCopy, true);
-      document.removeEventListener("contextmenu", blockCopy);
+      document.removeEventListener("contextmenu", blockMenu);
       document.removeEventListener("dragstart", blockDragSelect);
       document.removeEventListener("selectstart", blockDragSelect);
       document.removeEventListener("keydown", onKeyDown, true);
       if (copyNoticeTimerRef.current) window.clearTimeout(copyNoticeTimerRef.current);
     };
-  }, [phase]);
+  }, [phase, mode, report]);
 
-  return { copyBlockedNotice, tabSwitchCount, isFullscreen, toggleFullscreen };
+  return { copyBlockedNotice, violation, violationCount, shielded, dismissViolation: () => setViolation(null), isFullscreen, toggleFullscreen };
 }

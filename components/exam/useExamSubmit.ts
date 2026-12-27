@@ -2,7 +2,8 @@ import type { useExamBackup } from "@/components/useExamBackup";
 import type { ExamPhase, ExamPackage, InstansiChoice, ExamResult } from "@/components/exam/types";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { type MistakeItem, saveMistakesToLocal } from "@/components/exam/mistakes";
-import { readTabSwitches } from "@/components/exam/useExamGuards";
+import { LOADING_MS } from "@/components/exam/ExamLoading";
+import { readViolations } from "@/components/exam/useExamGuards";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 
 export function useExamSubmit({
@@ -18,6 +19,8 @@ export function useExamSubmit({
   setPhase: (phase: ExamPhase) => void;
 }) {
   const [submitting, setSubmitting] = useState(false);
+  /** Layar "Mengumpulkan jawabanmu". Kirim ulang otomatis berjalan di balik ruang ujian tanpa layar ini. */
+  const [collecting, setCollecting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmSubmit, setConfirmSubmit] = useState(false);
   /** Kapan auto-submit (waktu habis) boleh mencoba lagi. Infinity = tunggu aksi peserta. */
@@ -37,6 +40,9 @@ export function useExamSubmit({
     submitPending.current = true;
     persistDraft();
     setSubmitting(true);
+    const startedAt = Date.now();
+    const animated = retryCount.current === 0;
+    setCollecting(animated);
     setSubmitError(null);
     setConfirmSubmit(false);
     nextAutoSubmitRef.current = Infinity;
@@ -62,7 +68,7 @@ export function useExamSubmit({
           instansiNama: inst?.nama ?? null,
           jalurKebutuhan: current.jalur,
           answers: current.answers,
-          tabSwitches: readTabSwitches(tabKey),
+          tabSwitches: readViolations(tabKey),
         }),
       });
       if (res.status >= 500 || res.status === 429 || res.status === 408) throw new Error("retry");
@@ -80,13 +86,6 @@ export function useExamSubmit({
       }
       if (!data.attempt || !Array.isArray(data.questions)) throw new Error("retry");
       finish();
-      try {
-        localStorage.removeItem(tabKey);
-      } catch {
-        /* abaikan */
-      }
-      setResult(data);
-      setPhase("result");
 
       // Simpan otomatis soal yang salah / TKP < 5 ke Buku Salah (terisolasi per akun)
       const autoMistakes: MistakeItem[] = [];
@@ -103,6 +102,17 @@ export function useExamSubmit({
         } else mastered.push(q.id);
       }
       saveMistakesToLocal(autoMistakes, storageScope, mastered);
+      try {
+        localStorage.removeItem(tabKey);
+      } catch {
+        /* abaikan */
+      }
+
+      // Nilai sudah aman di server; hasil hanya menunggu animasinya selesai
+      const rest = LOADING_MS - (Date.now() - startedAt);
+      if (animated && rest > 0) await new Promise((done) => setTimeout(done, rest));
+      setResult(data);
+      setPhase("result");
     } catch {
       const delay = Math.min(60, 5 * 2 ** Math.min(retryCount.current++, 4));
       nextAutoSubmitRef.current = Date.now() + delay * 1000;
@@ -110,6 +120,7 @@ export function useExamSubmit({
     } finally {
       state.submitting = false;
       setSubmitting(false);
+      setCollecting(false);
     }
   }, [sync, latest, persistDraft, finish, reconcile, instansiOptions, pkg.slug, storageScope, tabKey, setResult, setPhase]);
 
@@ -123,7 +134,7 @@ export function useExamSubmit({
   }, [phase]);
 
   return {
-    submitting, submitError, confirmSubmit, setConfirmSubmit, handleSubmit,
+    submitting, collecting, submitError, confirmSubmit, setConfirmSubmit, handleSubmit,
     handleSubmitRef, submitPending, nextAutoSubmitRef,
   };
 }

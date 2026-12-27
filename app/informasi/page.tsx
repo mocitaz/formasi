@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Download, FileText } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { TimelineHubClient, type TimelineInstansiEnriched } from "@/components/TimelineHubClient";
@@ -47,9 +46,8 @@ export default async function InformasiPage() {
       ...item,
       logo: match?.logo ?? null,
       liveKuota: match?.totalKuota ?? null,
-      liveFormasi: match?.totalFormasi ?? null,
     };
-  });
+  }).sort((a, b) => (b.totalKuota ?? b.liveKuota ?? 0) - (a.totalKuota ?? a.liveKuota ?? 0));
 
   const informasiJsonLd = {
     "@context": "https://schema.org",
@@ -101,40 +99,23 @@ export default async function InformasiPage() {
     <div className="bg-white">
       <JsonLd data={informasiJsonLd} />
       <PageBanner
+        compact
         fullBleed
-        photo="korpriDuo"
+        photo="korpriTrio"
         eyebrow={<Breadcrumbs items={[{ label: "Informasi" }]} />}
-        title="Informasi & Jadwal CPNS 2026."
-        desc="Pantau 27 tahapan resmi BKN dan baca rangkuman surat edaran tiap instansi."
-      >
-        <div className="mt-4 grid w-full grid-cols-2 gap-2 sm:mt-5 sm:flex sm:w-auto sm:flex-wrap">
-          <a
-            href={TIMELINE_META.pdfPath}
-            download
-            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-1 text-xs font-semibold text-white transition-colors hover:bg-maroon-700 sm:gap-2 sm:px-5 sm:text-[13px]"
-          >
-            <Download aria-hidden className="size-3.5 shrink-0" />
-            <span>Jadwal BKN</span>
-          </a>
-          <a
-            href="#rangkuman-instansi"
-            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full bg-white px-1 text-xs font-medium text-ink shadow-2xs ring-1 ring-slate-200 transition-colors hover:bg-slate-50 sm:px-4 sm:text-[13px]"
-          >
-            <FileText aria-hidden className="size-3.5 shrink-0 text-muted" />
-            <span>{instansiList.length} Instansi</span>
-          </a>
-        </div>
-      </PageBanner>
+        title="Jadwal dan surat edaran CPNS 2026"
+        desc={`${TIMELINE_STAGES.length} tahapan resmi BKN dan rangkuman pengumuman ${instansiList.length} instansi.`}
+      />
 
-      <div className="container-page space-y-10 pb-16 pt-6 sm:space-y-16 sm:pb-20 sm:pt-10 lg:pb-24">
+      <div className="container-page space-y-14 pt-4 pb-16">
         <Suspense fallback={<div className="skeleton h-96 w-full rounded-2xl" />}>
-          <TimelineHubClient meta={TIMELINE_META} stages={TIMELINE_STAGES} instansiList={instansiList} />
+          <TimelineHubClient meta={TIMELINE_META} stages={TIMELINE_STAGES} instansiList={instansiList} serverNow={Date.now()} />
         </Suspense>
 
         <PageFaq
+          plain
           withJsonLd={false}
-          title="Pertanyaan seputar Jadwal & Surat Edaran CPNS 2026"
-          subtitle="Hal penting mengenai jadwal induk BKN dan dokumen pengumuman instansi."
+          title="Pertanyaan umum"
           items={[
             {
               q: "Kapan jadwal pendaftaran seleksi CPNS 2026 ditutup?",
@@ -146,7 +127,7 @@ export default async function InformasiPage() {
             },
             {
               q: "Apakah syarat khusus antar kementerian/lembaga bisa berbeda?",
-              a: "Ya. Meski mengikuti jadwal induk BKN, tiap instansi menetapkan syarat khusus masing-masing seperti batas IPK, skor TOEFL/IELTS, tinggi badan, bobot SKB tambahan, dan format surat lamaran. Pilih instansi pada menu di atas untuk membaca rangkuman dan mengunduh PDF resminya.",
+              a: "Ya. Meski mengikuti jadwal induk BKN, tiap instansi menetapkan syarat khusus masing-masing seperti batas IPK, skor TOEFL/IELTS, tinggi badan, bobot SKB tambahan, dan format surat lamaran. Pilih instansi di tab Surat edaran untuk membaca rangkuman dan mengunduh PDF resminya.",
             },
             {
               q: "Apakah PDF pengumuman di halaman ini berasal dari instansi resmi?",

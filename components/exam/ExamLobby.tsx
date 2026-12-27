@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ExamConfirm } from "@/components/exam/ExamConfirm";
+import { ExamLoading, LOADING_MS } from "@/components/exam/ExamLoading";
 import type { ExamPackage, ExamQuota, ExamUser, QuestionOutline, ActiveExamSession, InstansiChoice, ExamMode } from "@/components/exam/types";
 import { type JalurKebutuhan, extendedDurationMinutes } from "@/lib/tryout/taxonomy";
 import { JALUR_META } from "@/components/exam/rules";
-import { ArrowLeft, RotateCcw, Play, CheckCircle2, Building2 } from "lucide-react";
+import { ArrowLeft, Building2 } from "lucide-react";
 import { ExamSelect } from "@/components/exam/ExamSelect";
 import { InstansiLogo } from "@/components/InstansiLogo";
-import { Composition, ExamRules, PackageHero, briefingPanel } from "@/components/exam/briefing";
+import { Composition, ExamRules, PackageHero, briefingHeading, briefingPanel } from "@/components/exam/briefing";
 import { UserAvatar } from "@/components/UserAvatar";
 import { fmtClock } from "@/components/exam/clock";
 import { ExamFooter } from "@/components/exam/ExamFooter";
@@ -43,8 +44,20 @@ export function ExamLobby({
 }: Props) {
   const effectiveDuration = !isSkb && netraExtra ? extendedDurationMinutes(pkg.durationMinutes) : pkg.durationMinutes;
   const timeIsUp = activeSession !== null && activeSession.remainingSec <= 0;
-  const startLabel = timeIsUp ? "Kumpulkan Jawaban" : activeSession ? "Lanjutkan Ujian" : "Mulai Simulasi CAT Sekarang";
+  const startLabel = timeIsUp ? "Kumpulkan jawaban" : activeSession ? "Lanjutkan ujian" : "Mulai simulasi";
+  const startNote = activeSession
+    ? "Waktu mengikuti jam mulai di server."
+    : `1 kali kesempatan${quota ? ` · Sisa jatah ${quota.left} dari ${quota.total} ${quota.type}` : ""}`;
   const [confirming, setConfirming] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+  const prepareTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // Jeda transisi ada sebelum soal diminta, karena server menghitung waktu sejak permintaan itu.
+  const prepareExam = () => {
+    if (preparing || starting) return;
+    setPreparing(true);
+    prepareTimer.current = setTimeout(() => void beginExam().finally(() => setPreparing(false)), LOADING_MS);
+  };
+  useEffect(() => () => clearTimeout(prepareTimer.current), []);
   // Sesi yang sudah berjalan langsung dilanjutkan; ujian baru dikonfirmasi dulu karena kesempatannya hanya satu
   const requestStart = () => {
     if (activeSession) void beginExam();
@@ -56,12 +69,26 @@ export function ExamLobby({
   };
   useEffect(() => {
     if (!confirming) return;
-    const back = () => setConfirming(false);
+    const back = () => {
+      // Kembali selama transisi membatalkan ujian yang belum diminta ke server
+      clearTimeout(prepareTimer.current);
+      setPreparing(false);
+      setConfirming(false);
+    };
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, [confirming]);
   const jalurMeta = JALUR_META[jalur];
   const targetInstansi = instansiOptions.find((i) => i.slug === instansiSlug);
+
+  const composition = (
+    <Composition questions={outline} isSkb={isSkb}
+      passing={outline.length >= 100 ? { TWK: String(jalurMeta.twk), TIU: String(jalurMeta.tiu), TKP: String(jalurMeta.tkp) } : undefined}
+      note={!isSkb && <>{jalurMeta.label} · {jalurMeta.note}</>} />
+  );
+
+  if (preparing) return <ExamLoading slug={pkg.slug} isSkb={isSkb} title={pkg.title} heading="Menyiapkan ujianmu"
+    steps={["Memeriksa pilihanmu", `Menyiapkan ${outline.length} soal`, "Membuka ruang ujian"]} note="Waktu mulai berjalan saat soal terbuka." />;
 
   if (confirming) {
     return (
@@ -70,7 +97,7 @@ export function ExamLobby({
           isSkb={isSkb}
           strict={mode === "EXAM"}
           title={pkg.title}
-          questionCount={outline.length}
+          composition={composition}
           minutes={effectiveDuration}
           quota={quota}
           choices={[
@@ -79,21 +106,21 @@ export function ExamLobby({
             ...(isSkb ? [] : [{ label: "Jalur", value: jalurMeta.label, note: jalurMeta.shortPg }]),
             targetInstansi
               ? { label: "Instansi", value: targetInstansi.singkatan, note: targetInstansi.nama,
-                  icon: <InstansiLogo nama={targetInstansi.nama} logo={targetInstansi.logo ?? null} singkatan={targetInstansi.singkatan} size={32} /> }
+                  icon: <InstansiLogo nama={targetInstansi.nama} logo={targetInstansi.logo ?? null} singkatan={targetInstansi.singkatan} size={28} /> }
               : { label: "Instansi", value: "Umum / Nasional" },
             ...(!isSkb && netraExtra ? [{ label: "Akses", value: "Waktu tambahan netra" }] : []),
           ]}
           starting={starting}
           error={startError}
           onBack={() => window.history.back()}
-          onConfirm={() => void beginExam()}
+          onConfirm={prepareExam}
       />
     );
   }
 
   return (
     <div
-      className="flex min-h-dvh select-none flex-col bg-[#F7F9FC] text-slate-900 print:hidden"
+      className="flex min-h-dvh select-none flex-col bg-white text-slate-900 print:hidden"
       style={{ WebkitTouchCallout: "none" }}
     >
       {copyBlockedNotice && (
@@ -106,40 +133,15 @@ export function ExamLobby({
         </div>
       )}
 
-      {/* 1. TOPBAR RESMI + STEPPER 3 TAHAP UJIAN */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1040px] items-center justify-between gap-4 px-4 sm:px-6">
           <Link
             href="/tryout"
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12.5px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink"
+            className="inline-flex -ml-2.5 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-ink"
           >
             <ArrowLeft aria-hidden className="size-3.5" />
             <span>Daftar Tryout</span>
           </Link>
-
-          {/* Stepper Tahap Ujian — Memberi Suasana Ruang Ujian Resmi */}
-          <ol aria-label="Tahapan ujian" className="hidden items-center gap-3 text-[12px] md:flex">
-            <li className="flex items-center gap-2 font-semibold text-ink">
-              <span className="inline-flex size-5 items-center justify-center rounded-full bg-maroon-600 font-mono text-[10px] font-bold text-white">
-                1
-              </span>
-              <span>Konfirmasi Ujian</span>
-            </li>
-            <span aria-hidden className="h-px w-6 bg-slate-200" />
-            <li className="flex items-center gap-2 text-slate-400">
-              <span className="inline-flex size-5 items-center justify-center rounded-full border border-slate-200 font-mono text-[10px] font-semibold">
-                2
-              </span>
-              <span>Ruang CAT</span>
-            </li>
-            <span aria-hidden className="h-px w-6 bg-slate-200" />
-            <li className="flex items-center gap-2 text-slate-400">
-              <span className="inline-flex size-5 items-center justify-center rounded-full border border-slate-200 font-mono text-[10px] font-semibold">
-                3
-              </span>
-              <span>Rapor &amp; Pembahasan</span>
-            </li>
-          </ol>
 
           <div className="flex shrink-0 items-center gap-2.5">
             <Link
@@ -158,171 +160,85 @@ export function ExamLobby({
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-[1200px] flex-1 space-y-4 px-3 pt-4 pb-8 sm:px-6">
-          {activeSession && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/90 px-5 py-3.5 text-[13.5px] text-amber-950">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
-                  <RotateCcw aria-hidden className="size-4" />
-                </span>
-                <div>
-                  <p className="font-semibold text-amber-950">{timeIsUp ? "Waktu ujian sudah habis" : "Sesi ujian masih berlangsung"}</p>
-                  <p className="text-[12.5px] text-amber-800">
-                    {activeSession.answeredCount} dari {outline.length} jawaban tersimpan di server. Draf perangkat diperiksa saat melanjutkan.{" "}
-                    {timeIsUp
-                      ? "Kumpulkan sekarang agar skor dan pembahasan tersimpan."
-                      : `Sisa waktu server: ${fmtClock(activeSession.remainingSec)}.`}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => void beginExam()}
-                disabled={starting}
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-amber-900 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-amber-800 disabled:opacity-60"
-              >
-                <Play aria-hidden className="size-3.5 fill-current" />
-                {startLabel}
-              </button>
-            </div>
-          )}
+      <div className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-7 pb-14 sm:px-6 sm:pt-12">
+        {activeSession && (
+          <div role="status" className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] leading-relaxed text-amber-900">
+            <p className="font-semibold">{timeIsUp ? "Waktu ujian sudah habis" : `Ujian masih berjalan, sisa ${fmtClock(activeSession.remainingSec)}`}</p>
+            <p>
+              {activeSession.answeredCount} dari {outline.length} jawaban tersimpan.{" "}
+              {timeIsUp ? "Kumpulkan sekarang agar skor dan pembahasan tersimpan." : "Jawaban di perangkat ini diperiksa saat kamu melanjutkan."}
+            </p>
+          </div>
+        )}
 
-        <div className="grid grid-cols-1 items-start gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div className="min-w-0 space-y-4 sm:space-y-5">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+          <div className="min-w-0 space-y-8">
             <PackageHero slug={pkg.slug} title={pkg.title} description={pkg.description} isSkb={isSkb}
               access={pkg.isFree ? "Gratis" : pkg.isScheduled ? "Nasional" : "Premium"}
               questionCount={outline.length} minutes={effectiveDuration} />
 
-            <Composition questions={outline} isSkb={isSkb}
-              passing={outline.length >= 100 ? { TWK: String(jalurMeta.twk), TIU: String(jalurMeta.tiu), TKP: String(jalurMeta.tkp) } : undefined}
-              note={!isSkb && <>Jalur aktif: <strong className="font-semibold text-ink">{jalurMeta.label}</strong> · {jalurMeta.note}</>} />
-
-            <section className={briefingPanel}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-base font-semibold tracking-tight">Mode pelaksanaan</h2>
-                <span className="text-xs text-slate-500">1× kesempatan pengerjaan</span>
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {([
-                  ["EXAM", "Simulasi Ketat", "Seperti hari-H tanpa kunci. Pembahasan terbuka setelah selesai."],
-                  ["STUDY", "Belajar Santai", "Ada tombol Cek Jawaban dan pembahasan langsung per soal."],
-                ] as const).map(([value, label, text]) => (
-                  <button key={value} type="button" aria-pressed={mode === value} disabled={activeSession !== null} onClick={() => setMode(value)}
-                    className={`rounded-2xl p-3.5 text-left transition-colors ${mode === value ? "bg-maroon-600 text-white" : "bg-slate-50 hover:bg-maroon-50"}`}>
-                    <span className="flex items-center justify-between gap-1 text-[13.5px] font-semibold">
-                      {label}{mode === value && <CheckCircle2 aria-hidden className="size-4 shrink-0" />}
-                    </span>
-                    <span className={`mt-1 block text-[11.5px] leading-relaxed ${mode === value ? "text-maroon-100" : "text-slate-500"}`}>{text}</span>
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            <ExamRules />
+            {composition}
           </div>
 
-          {/* KOLOM KANAN: KARTU PESERTA UJIAN (BERSIH & MINIMALIS) */}
-          <aside className="min-w-0 lg:sticky lg:top-20">
-            <div className="rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]">
-              {/* Identitas Peserta */}
-              <div className="border-b border-slate-100 px-5 py-4">
-                <h2 className="text-base font-semibold tracking-tight">Identitas peserta</h2>
-                <div className="mt-3 flex items-center gap-3.5">
-                  <UserAvatar
-                    name={defaultUser?.name || userName || "Peserta"}
-                    avatarUrl={defaultUser?.avatarUrl}
-                    size="md"
-                    tone="dark"
-                    className="size-11"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14.5px] font-semibold text-ink">
-                      {defaultUser?.name || userName || "Peserta"}
-                    </p>
-                    <p className="truncate text-[12px] text-muted">{defaultUser?.email ?? ""}</p>
-                  </div>
+          {/* Semua pilihan dan tombol mulai dalam satu panel */}
+          <aside className={`min-w-0 lg:sticky lg:top-20 lg:row-span-2 ${briefingPanel}`}>
+            <h2 className={briefingHeading}>Pengaturan ujian</h2>
+            <div className="mt-4 space-y-4">
+              <div>
+                <span id="exam-mode" className="mb-1.5 block text-[12.5px] font-medium text-slate-600">Mode</span>
+                <div role="group" aria-labelledby="exam-mode" className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+                  {([["EXAM", "Simulasi Ketat"], ["STUDY", "Belajar Santai"]] as const).map(([value, label]) => (
+                    <button key={value} type="button" aria-pressed={mode === value} disabled={activeSession !== null} onClick={() => setMode(value)}
+                      className={`min-h-10 rounded-lg px-2 text-[13px] font-medium transition-colors lg:min-h-9 ${mode === value ? "bg-white text-maroon-700 shadow-sm" : "text-slate-500 enabled:hover:text-ink"}`}>
+                      {label}
+                    </button>
+                  ))}
                 </div>
-              </div>
-
-              {/* Pengaturan Ujian + Tombol Mulai */}
-              <div className="px-5 py-4">
-                <div className="space-y-3.5">
-                  {isSkb ? (
-                    <div className="flex items-center justify-between rounded-2xl bg-slate-50 px-3.5 py-3 text-[12.5px]">
-                      <span className="text-muted">Skema</span>
-                      <span className="font-semibold text-ink">SKB CAT · Bobot 60%</span>
-                    </div>
-                  ) : (
-                    <ExamSelect label="Jalur kebutuhan" value={jalur} onChange={(v) => setJalur(v as JalurKebutuhan)}
-                      options={(Object.keys(JALUR_META) as JalurKebutuhan[]).map((key) => ({
-                        value: key,
-                        label: JALUR_META[key].label,
-                        note: key === "UMUM" ? `PG ${JALUR_META[key].shortPg}` : JALUR_META[key].shortPg,
-                      }))} />
-                  )}
-
-                  <ExamSelect label="Instansi target" value={instansiSlug} onChange={setInstansiSlug} searchPlaceholder="Cari instansi…"
-                    options={[
-                      { value: "", label: "Umum / Nasional", note: "Tanpa instansi target", icon: <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-500"><Building2 aria-hidden className="size-4" /></span> },
-                      ...instansiOptions.map((i) => ({
-                        value: i.slug,
-                        label: i.singkatan,
-                        note: i.nama,
-                        icon: <span className="grid size-9 shrink-0 place-items-center"><InstansiLogo nama={i.nama} logo={i.logo ?? null} singkatan={i.singkatan} size={32} /></span>,
-                      })),
-                    ]} />
-
-                  {!isSkb && !activeSession && (
-                    <label className="flex cursor-pointer items-start gap-2.5 pt-1 text-[12px] leading-snug text-muted">
-                      <input
-                        type="checkbox"
-                        checked={netraExtra}
-                        onChange={(e) => setNetraExtra(e.target.checked)}
-                        className="mt-0.5 size-4 shrink-0 accent-maroon-600"
-                      />
-                      <span>
-                        Aksesibilitas disabilitas netra (<strong className="font-semibold text-ink">{extendedDurationMinutes(pkg.durationMinutes)} mnt</strong>)
-                      </span>
-                    </label>
-                  )}
-                </div>
-
-                {/* Ringkasan 1 Baris */}
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-[12px]">
-                  <span className="text-muted">Mode aktif</span>
-                  <span className={`font-semibold ${mode === "EXAM" ? "text-maroon-600" : "text-emerald-600"}`}>
-                    {mode === "EXAM" ? "Simulasi Ketat" : "Belajar Santai"}
-                  </span>
-                </div>
-
-                {quota && !activeSession && (
-                  <div className="mt-2 flex items-center justify-between text-[12px]">
-                    <span className="text-muted">Jatah premium</span>
-                    <span className="font-semibold text-ink tabular-nums">Sisa {quota.left} dari {quota.total} {quota.type}</span>
-                  </div>
-                )}
-
-                {/* Tombol Mulai Utama (desktop); di HP dan tablet tombolnya menempel di bawah layar */}
-                <button
-                  type="button"
-                  onClick={requestStart}
-                  disabled={starting}
-                  className="mt-4 hidden h-12 w-full items-center justify-center gap-2 rounded-full bg-maroon-600 px-6 text-[14px] lg:inline-flex font-semibold text-white shadow-[0_14px_28px_-12px_rgba(166,51,60,0.65)] transition-all hover:bg-maroon-700 active:scale-[0.99] disabled:opacity-60"
-                >
-                  <Play aria-hidden className="size-4 fill-current" />
-                  <span>{starting ? "Menyiapkan soal…" : startLabel}</span>
-                </button>
-                <p className="mt-2.5 text-center text-[11.5px] text-muted">
-                  {activeSession ? "Waktu mengikuti jam mulai di server." : "Kamu cek pilihanmu dulu sebelum waktu berjalan."}
+                <p aria-live="polite" className="mt-2 text-[12px] leading-relaxed text-slate-500">
+                  {mode === "EXAM" ? "Seperti hari-H, pembahasan setelah selesai." : "Pembahasan bisa dibuka di tiap soal."}
                 </p>
-                {startError && (
-                  <p role="alert" className="mt-2.5 rounded-xl border border-maroon-200 bg-maroon-50 px-3 py-2 text-center text-[12.5px] text-maroon-700">
-                    {startError}
-                  </p>
-                )}
               </div>
+
+              {!isSkb && (
+                <ExamSelect label="Jalur kebutuhan" value={jalur} onChange={(v) => setJalur(v as JalurKebutuhan)}
+                  options={(Object.keys(JALUR_META) as JalurKebutuhan[]).map((key) => ({
+                    value: key,
+                    label: JALUR_META[key].label,
+                    note: key === "UMUM" ? `PG ${JALUR_META[key].shortPg}` : JALUR_META[key].shortPg,
+                  }))} />
+              )}
+
+              <ExamSelect label="Instansi target" value={instansiSlug} onChange={setInstansiSlug} searchPlaceholder="Cari instansi…"
+                options={[
+                  { value: "", label: "Umum / Nasional", note: "Tanpa instansi target", icon: <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500"><Building2 aria-hidden className="size-4" /></span> },
+                  ...instansiOptions.map((i) => ({
+                    value: i.slug,
+                    label: i.singkatan,
+                    note: i.nama,
+                    icon: <span className="grid size-8 shrink-0 place-items-center"><InstansiLogo nama={i.nama} logo={i.logo ?? null} singkatan={i.singkatan} size={28} /></span>,
+                  })),
+                ]} />
+
+              {!isSkb && !activeSession && (
+                <label className="flex min-h-8 cursor-pointer items-center gap-2.5 text-[12.5px] text-slate-600">
+                  <input type="checkbox" checked={netraExtra} onChange={(e) => setNetraExtra(e.target.checked)} className="size-4 shrink-0 accent-maroon-600" />
+                  <span>Disabilitas netra, waktu {extendedDurationMinutes(pkg.durationMinutes)} menit</span>
+                </label>
+              )}
+            </div>
+
+            {/* Di HP dan tablet tombol mulai menempel di bawah layar */}
+            <div className="mt-5 max-lg:hidden">
+              <button type="button" onClick={requestStart} disabled={starting}
+                className="inline-flex h-11 w-full items-center justify-center rounded-full bg-maroon-600 px-6 text-[14px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:opacity-60">
+                {starting ? "Menyiapkan soal…" : startLabel}
+              </button>
+              <p className="mt-2.5 text-center text-[12px] text-slate-500 tabular-nums">{startNote}</p>
+              {startError && <p role="alert" className="mt-2 text-center text-[12.5px] text-maroon-700">{startError}</p>}
             </div>
           </aside>
+
+          <ExamRules isSkb={isSkb} />
         </div>
       </div>
       <ExamFooter compactPadding />
@@ -332,19 +248,14 @@ export function ExamLobby({
           {startError && (
             <p role="alert" className="mb-2 text-center text-[12.5px] text-maroon-700">{startError}</p>
           )}
-          <p className="mb-2 text-center text-[11.5px] text-muted tabular-nums">
-            {activeSession
-              ? `${activeSession.answeredCount} dari ${outline.length} soal terjawab`
-              : `1 kesempatan · ${effectiveDuration} menit${quota ? ` · Sisa ${quota.left} dari ${quota.total} ${quota.type}` : ""}`}
-          </p>
+          <p className="mb-2 text-center text-[12px] text-slate-500 tabular-nums">{startNote}</p>
           <button
             type="button"
             onClick={requestStart}
             disabled={starting}
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-maroon-600 px-6 text-[14px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:opacity-60"
           >
-            <Play aria-hidden className="size-4 fill-current" />
-            <span>{starting ? "Menyiapkan soal…" : startLabel}</span>
+            {starting ? "Menyiapkan soal…" : startLabel}
           </button>
         </div>
       </div>

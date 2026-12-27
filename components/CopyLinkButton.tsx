@@ -39,13 +39,13 @@ export function CopyLinkButton({ title, shortPath, compact = false, className = 
         className={`relative inline-flex size-9 items-center justify-center rounded-full border transition-all duration-200 ease-out active:scale-[0.97] ${
           done
             ? "border-emerald-600 bg-emerald-600 text-white shadow-[0_8px_18px_-8px_rgba(5,150,105,0.65)]"
-            : "border-ink/12 bg-white/90 text-ink shadow-[0_2px_8px_-4px_rgba(15,23,42,0.18)] backdrop-blur-sm hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-[0_10px_20px_-8px_rgba(15,23,42,0.5)]"
+            : "border-slate-200 bg-white text-ink hover:bg-slate-50"
         }`}
       >
         {done ? (
           <Check aria-hidden className="size-3.5 shrink-0" />
         ) : (
-          <Share2 aria-hidden className="size-3.5 shrink-0 transition-transform duration-200 group-hover:-rotate-12 group-hover:scale-110" />
+          <Share2 aria-hidden className="size-3.5 shrink-0" />
         )}
       </button>
 

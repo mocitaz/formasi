@@ -12,7 +12,7 @@ export type ProdiItem = {
 
 type SearchHint = { slugs: string[]; q: string };
 
-const INITIAL_LIMIT = 5;
+const INITIAL_LIMIT = 8;
 const STORAGE_KEY = "pcpns_last_search_prodi";
 
 function norm(s: string) {
@@ -115,9 +115,9 @@ export function ProdiFilterList({ prodi }: { prodi: ProdiItem[] }) {
   const remaining = !trimmed && !expanded ? Math.max(0, filtered.length - limit) : 0;
 
   return (
-    <div className="mt-2.5 space-y-2">
+    <div className="mt-3 space-y-3">
       {showSearch && (
-        <div className="flex h-8 items-center gap-2 rounded-lg border border-slate-200/90 bg-[#FAFBFD] px-2.5 focus-within:border-slate-400 focus-within:bg-white">
+        <div className="flex h-10 max-w-sm items-center gap-2 rounded-full border border-slate-200 px-3.5 focus-within:border-slate-400 focus-within:bg-white">
           <Search aria-hidden className="size-3.5 shrink-0 text-slate-400" />
           <input
             type="text"
@@ -125,7 +125,7 @@ export function ProdiFilterList({ prodi }: { prodi: ProdiItem[] }) {
             onChange={(e) => setQ(e.target.value)}
             placeholder={`Cari dari ${prodi.length} prodi…`}
             aria-label="Cari program studi di formasi ini"
-            className="min-w-0 flex-1 bg-transparent text-[12px] text-ink placeholder:text-slate-400 focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-[13px] text-ink placeholder:text-slate-400 focus:outline-none"
           />
           {q && (
             <button
@@ -147,10 +147,10 @@ export function ProdiFilterList({ prodi }: { prodi: ProdiItem[] }) {
               key={p.slug}
               href={`/cari?jurusan=${p.slug}`}
               title={`Teks SSCASN: ${p.rawTitle}`}
-              className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11.5px] transition-colors ${
+              className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-[12.5px] transition-colors ${
                 p.matched
-                  ? "border-teal-300 bg-teal-50/80 font-semibold text-[#0F766E] hover:bg-teal-100/70"
-                  : "border-slate-200/85 bg-[#FAFBFD] font-medium text-ink hover:border-slate-300 hover:bg-slate-100/70"
+                  ? "border-emerald-200 bg-emerald-50 font-medium text-emerald-800"
+                  : "border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50"
               }`}
             >
               {p.matched && <Check aria-hidden className="size-3 shrink-0" />}
@@ -162,7 +162,7 @@ export function ProdiFilterList({ prodi }: { prodi: ProdiItem[] }) {
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="inline-flex items-center rounded-lg bg-slate-100 px-2.5 py-1 text-[11.5px] font-semibold text-slate-700 transition-colors hover:bg-slate-200/80 hover:text-ink tabular-nums"
+              className="inline-flex min-h-8 items-center px-2 text-[12.5px] font-semibold text-maroon-700 hover:underline tabular-nums"
             >
               +{remaining} prodi lainnya
             </button>
@@ -175,7 +175,7 @@ export function ProdiFilterList({ prodi }: { prodi: ProdiItem[] }) {
                 setExpanded(false);
                 setQ("");
               }}
-              className="inline-flex items-center rounded-lg px-2 py-1 text-[11.5px] font-medium text-slate-500 transition-colors hover:text-ink"
+              className="inline-flex min-h-8 items-center px-2 text-[12.5px] font-medium text-slate-500 transition-colors hover:text-ink"
             >
               Ringkas
             </button>

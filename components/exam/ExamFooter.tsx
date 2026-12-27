@@ -3,7 +3,7 @@ import Link from "next/link";
 export function ExamFooter({ compact = false, compactPadding = compact }: { compact?: boolean; /** Ruang kosong untuk bar tombol yang menempel di bawah layar HP. */ compactPadding?: boolean }) {
   return (
     <footer className={`mt-auto border-t border-slate-200/80 bg-white/90 ${compactPadding ? (compact ? "pb-20 lg:pb-0" : "pb-28 lg:pb-0") : ""}`}>
-      <div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5 text-[12px] text-slate-500 sm:px-6">
+      <div className={`mx-auto flex ${compactPadding && !compact ? "max-w-[1040px]" : "max-w-[1300px]"} flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3.5 text-[12px] text-slate-500 sm:px-6`}>
         <div className="flex flex-wrap items-center gap-2">
           <svg aria-hidden viewBox="0 0 18 18" className="size-3.5 shrink-0">
             <circle cx="3" cy="3" r="1.7" fill="#0F172A" />
