@@ -170,7 +170,7 @@ export function DashboardWorkspace({
 
           {/* ================= TAB 3: RIWAYAT & RAPOR ================= */}
           {activeTab === "riwayat" ? (
-            <div className="space-y-4 sm:space-y-5">
+            <div className="space-y-4 sm:space-y-6">
               <AttemptHistory
                 userAttempts={userAttempts}
                 bestScore={bestScore}
@@ -186,7 +186,7 @@ export function DashboardWorkspace({
           ) : null}
 
           {(activeTab === "tersimpan" || activeTab === "bandingkan") && (
-            <div className="space-y-4 sm:space-y-5">
+            <div className="space-y-4 sm:space-y-6">
               <FormasiBanner active={activeTab} savedCount={savedIds.length} compareCount={compareIds.length} />
               {activeTab === "tersimpan" ? <TersimpanPage embedded userEmail={emailLower} /> : <BandingkanPage embedded userEmail={emailLower} />}
             </div>
@@ -215,7 +215,7 @@ export function DashboardWorkspace({
 
           {/* Profil peserta */}
           {activeTab === "profil" ? (
-            <div className="space-y-4 sm:space-y-5">
+            <div className="space-y-4 sm:space-y-6">
               <DashboardProfileHub
                 user={user}
                 tierShort={tierMeta.short}

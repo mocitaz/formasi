@@ -85,7 +85,7 @@ export function DashboardSidebar({ compact = false, activeTab, savedCount, compa
   return (
     <div className="flex h-full flex-col bg-white px-3" onKeyDown={e => { if (e.key === "Escape") setTip(null); }}>
       <Link href="/" aria-label="Portal CPNS, beranda publik" {...hint("Beranda publik")}
-        className="flex h-16 shrink-0 items-center overflow-hidden lg:h-[72px]">
+        className="flex h-16 shrink-0 items-center overflow-hidden lg:h-[60px]">
         <span className="grid w-[52px] shrink-0 place-items-center">
           <LogoSymbol size={21} />
         </span>
@@ -105,7 +105,7 @@ export function DashboardSidebar({ compact = false, activeTab, savedCount, compa
         <div className="mt-auto shrink-0 space-y-0.5 border-t border-slate-100 pt-3">
           <Link href="/dashboard?tab=transaksi" onClick={close} aria-current={activeTab === "transaksi" ? "page" : undefined}
             aria-label="Paket & Tagihan" {...hint("Paket & Tagihan")}
-            className={`group relative mb-2 flex items-center overflow-hidden rounded-2xl bg-maroon-800 text-white aria-[current=page]:ring-2 aria-[current=page]:ring-maroon-300 motion-safe:transition-[height] motion-safe:duration-300 ${compact ? "h-10" : "h-[76px]"}`}>
+            className={`group relative mb-2 flex items-center overflow-hidden rounded-2xl bg-maroon-800 text-white aria-[current=page]:ring-2 aria-[current=page]:ring-maroon-300 motion-safe:transition-[height] motion-safe:duration-300 ${compact ? "h-10" : "h-[64px]"}`}>
             <span aria-hidden className="absolute inset-y-0 right-0 w-[46%] bg-maroon-600 [clip-path:polygon(38%_0,100%_0,100%_100%,0_100%)]" />
             <CreditCard size={18} className={`absolute left-[17px] motion-safe:transition-opacity ${compact ? "opacity-100" : "opacity-0"}`} />
             <span className={`relative flex w-full items-center justify-between gap-2 px-3.5 whitespace-nowrap motion-safe:transition-opacity ${fade}`}>

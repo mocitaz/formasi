@@ -98,44 +98,44 @@ export function TryoutCatalog({ quota, packages, pkgFilter, setPkgFilter, pkgQue
   const visible = found.filter(p => matches(p, pkgFilter)).sort((a,b) => order(a)-order(b));
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      <div className="grid gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
-        <section className="relative flex min-h-[208px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:min-h-[240px] sm:p-8">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid gap-4 sm:gap-6 min-[80rem]:grid-cols-[minmax(0,1fr)_290px]">
+        <section className="relative flex min-h-[176px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:px-6 sm:py-5">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[52%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[44%] object-contain object-bottom sm:right-4 sm:w-[42%] min-[80rem]:h-[96%]" />
           <div className="relative w-[60%] sm:w-[62%]">
-            <p className="text-xs font-medium text-maroon-100 sm:text-sm">{resume ? "Sesi aktif" : featured ? "Rekomendasi tryout" : "Tryout CAT"}</p>
-            <h1 className="mt-1.5 line-clamp-3 text-[clamp(18px,5.2vw,28px)] leading-[1.14] font-bold tracking-[-0.035em] text-balance">
+            <p className="text-xs font-medium text-maroon-100">{resume ? "Sesi aktif" : featured ? "Rekomendasi tryout" : "Tryout CAT"}</p>
+            <h1 className="mt-1.5 line-clamp-3 text-[clamp(18px,5.2vw,22px)] sm:line-clamp-2 leading-[1.14] font-bold tracking-[-0.035em] text-balance">
               {featured?.title.replace(/\s*\(Gratis\)$/, "") ?? (finished ? "Tinjau hasil tryout" : "Pilih paket belajar")}
             </h1>
-            <p className="mt-1.5 text-xs text-maroon-50 sm:mt-2 sm:text-sm">
+            <p className="mt-1.5 text-xs text-maroon-50 sm:text-[13px]">
               {featured ? `${featured.questionCount} soal · ${featured.durationMinutes} menit` : `${finished} dari ${packages.length} paket selesai`}
             </p>
             <Link href={featured ? "/tryout/"+featured.slug : finished ? "/dashboard?tab=riwayat" : "/dashboard?tab=transaksi"}
-              className="group mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5 sm:mt-4 sm:px-5">
+              className="group mt-3 inline-flex min-h-11 lg:min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5 sm:px-5">
               {resume ? "Lanjutkan ujian" : featured ? "Buka tryout" : finished ? "Lihat rapor" : "Lihat akses"}
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </section>
 
-        <aside className={`${panel} flex flex-col justify-between gap-3 p-4 sm:gap-4 sm:p-5`}>
+        <aside className={`${panel} flex flex-col justify-between gap-3 p-4`}>
           <div>
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold tracking-tight">Progresmu</h2>
               <span className="text-xs text-slate-500">{percent}%</span>
             </div>
-            <p className="mt-2 text-[30px] sm:mt-3 sm:text-[40px] leading-none font-bold tracking-[-0.04em] text-maroon-700 tabular-nums">
+            <p className="mt-2 text-[30px] leading-none font-bold tracking-[-0.04em] text-maroon-700 tabular-nums">
               {finished}<span className="ml-1.5 text-sm font-medium tracking-normal text-slate-500">dari {packages.length} paket selesai</span>
             </p>
-            <div role="progressbar" aria-label="Paket selesai" aria-valuenow={finished} aria-valuemin={0} aria-valuemax={packages.length} className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+            <div role="progressbar" aria-label="Paket selesai" aria-valuenow={finished} aria-valuemin={0} aria-valuemax={packages.length} className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100">
               <div className="h-full rounded-full bg-maroon-600 motion-safe:transition-[width] motion-safe:duration-700" style={{ width: `${percent}%` }} />
             </div>
           </div>
           <button type="button" onClick={toggleNotebook} aria-expanded={notebookOpen} aria-controls="buku-salah"
-            className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-maroon-50 p-3 text-left transition-colors hover:bg-maroon-100">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-maroon-700"><BookOpen aria-hidden size={18} /></span>
+            className="flex min-h-14 lg:min-h-12 w-full items-center gap-3 rounded-2xl bg-maroon-50 p-3 lg:py-2 text-left transition-colors hover:bg-maroon-100">
+            <span className="grid size-10 lg:size-8 shrink-0 place-items-center rounded-xl bg-white text-maroon-700"><BookOpen aria-hidden size={18} /></span>
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] font-semibold">Buku Salah</span>
               <span className="block text-xs text-slate-600">{mistakes === null ? "Memuat soal…" : mistakes ? `${mistakes} soal untuk ditinjau` : "Belum ada soal tersimpan"}</span>
@@ -147,7 +147,7 @@ export function TryoutCatalog({ quota, packages, pkgFilter, setPkgFilter, pkgQue
 
       <section id="buku-salah" hidden={!notebookOpen} className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="text-lg font-semibold tracking-tight">Buku Salah</h2>
+          <h2 className="text-base font-semibold tracking-tight">Buku Salah</h2>
           <span className="text-xs text-slate-500">Tersimpan di akunmu</span>
         </div>
         <MistakeNotebook key={storageScope} storageScope={storageScope} onCount={setMistakes} onCatalog={toggleNotebook} />
@@ -156,8 +156,8 @@ export function TryoutCatalog({ quota, packages, pkgFilter, setPkgFilter, pkgQue
 
       <section aria-labelledby="katalog" className="@container min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="katalog" className="text-lg font-semibold tracking-tight">Katalog tryout</h2>
-          <label className={`${panel} flex h-11 w-full items-center gap-2 px-4 text-slate-500 focus-within:ring-2 focus-within:ring-maroon-300 sm:w-72`}>
+          <h2 id="katalog" className="text-base font-semibold tracking-tight">Katalog tryout</h2>
+          <label className={`${panel} flex h-11 lg:h-9 w-full items-center gap-2 px-4 text-slate-500 focus-within:ring-2 focus-within:ring-maroon-300 sm:w-72`}>
             <Search aria-hidden size={16} />
             <input type="search" aria-label="Cari di katalog tryout" placeholder="Cari paket atau materi" value={pkgQuery}
               onChange={e => setPkgQuery(e.target.value)} className="min-w-0 flex-1 bg-transparent text-base text-slate-800 outline-none placeholder:text-slate-500 sm:text-sm" />
@@ -166,7 +166,7 @@ export function TryoutCatalog({ quota, packages, pkgFilter, setPkgFilter, pkgQue
         <div role="group" aria-label="Filter paket" className="-mx-4 mt-3 flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0">
           {filters.map(([value,label]) => (
             <button type="button" key={value} aria-pressed={pkgFilter === value} onClick={() => setPkgFilter(value)}
-              className="min-h-10 shrink-0 rounded-full px-3.5 text-[13px] font-semibold text-slate-500 transition-colors hover:bg-white hover:text-ink aria-pressed:bg-maroon-100 aria-pressed:text-maroon-700">
+              className="min-h-10 lg:min-h-8 shrink-0 rounded-full px-3.5 text-[13px] font-semibold text-slate-500 transition-colors hover:bg-white hover:text-ink aria-pressed:bg-maroon-100 aria-pressed:text-maroon-700">
               {label} <span className="font-medium tabular-nums opacity-70">{found.filter(p => matches(p, value)).length}</span>
             </button>
           ))}
@@ -198,7 +198,7 @@ export function TryoutCatalog({ quota, packages, pkgFilter, setPkgFilter, pkgQue
         })}
         {!visible.length && <div className={`${panel} mt-3 py-10 text-center text-sm`}>
           <p>{packages.length ? "Tidak ada paket yang cocok." : "Belum ada paket tryout."}</p>
-          {!!packages.length && <button type="button" className="min-h-11 font-medium text-maroon-600" onClick={() => { setPkgFilter("ALL"); setPkgQuery(""); }}>Hapus filter dan pencarian</button>}
+          {!!packages.length && <button type="button" className="min-h-11 lg:min-h-9 font-medium text-maroon-600" onClick={() => { setPkgFilter("ALL"); setPkgQuery(""); }}>Hapus filter dan pencarian</button>}
         </div>}
       </section>
     </div>

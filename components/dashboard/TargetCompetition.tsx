@@ -41,7 +41,7 @@ export function TargetCompetition({ target }: { target: DashboardSeatInfo }) {
 
   return (
     <>
-      <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
         <section className={`flex min-w-0 flex-col gap-4 ${panel}`}>
           <h2 className="text-base font-semibold tracking-tight">Pelamar per kursi</h2>
           {ratio != null && average != null ? (
@@ -62,7 +62,7 @@ export function TargetCompetition({ target }: { target: DashboardSeatInfo }) {
         <section className={`flex min-w-0 flex-col gap-3 ${panel}`}>
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-base font-semibold tracking-tight">Instansi</h2>
-            <Link className="-my-2 inline-flex min-h-11 items-center gap-1 text-[13px] font-semibold text-maroon-700 hover:underline"
+            <Link className="-my-2 inline-flex min-h-11 lg:min-h-9 items-center gap-1 text-[13px] font-semibold text-maroon-700 hover:underline"
               href={`/formasi/${target.formasiId}#prediksi-persaingan-heading`}>Analisis lengkap <ArrowRight size={15} aria-hidden /></Link>
           </div>
           <dl className="grid grid-cols-3 gap-2 text-center tabular-nums">
@@ -84,7 +84,7 @@ export function TargetCompetition({ target }: { target: DashboardSeatInfo }) {
       </div>
       {alternatives.length > 0 && (
         <section className="min-w-0">
-          <h2 className="text-lg font-semibold tracking-tight">Alternatif lebih longgar</h2>
+          <h2 className="text-base font-semibold tracking-tight">Alternatif lebih longgar</h2>
           <p className="mt-0.5 text-xs text-slate-500">Cek syarat pendidikan dan penempatan sebelum mengganti target.</p>
           <ul className="mt-3 grid gap-2.5 lg:grid-cols-2">
             {alternatives.map(item => (

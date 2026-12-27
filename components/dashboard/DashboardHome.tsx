@@ -97,9 +97,9 @@ export function DashboardHome({ firstName, progress, attempts, packages, titles,
 
   return (
     // Di layar lebar banner dan jadwal berbagi satu baris grid, jadi tepi atas dan bawahnya selalu sejajar
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-4 sm:space-y-6">
     {moment && <MomenBanner momen={moment} />}
-    <div className="grid grid-cols-1 items-start gap-4 sm:gap-5 md:grid-cols-2 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 md:grid-cols-2 min-[80rem]:grid-cols-[minmax(0,1fr)_290px]">
       <div className="min-w-0 md:col-span-2 min-[80rem]:col-span-1 min-[80rem]:col-start-1 min-[80rem]:row-start-1 min-[80rem]:self-stretch">
         <HomeHero slides={slides} />
       </div>

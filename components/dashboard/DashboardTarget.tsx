@@ -151,27 +151,27 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
   const salary = seatInfo && fmtGaji(seatInfo.gajiMin, seatInfo.gajiMax);
   const agency = instansiOptions.find(inst => inst.slug === seatInfo?.instansiSlug);
   return (
-    <div className="min-w-0 space-y-4 sm:space-y-5 [overflow-wrap:anywhere] max-sm:[&_input]:text-base">
+    <div className="min-w-0 space-y-4 sm:space-y-6 [overflow-wrap:anywhere] max-sm:[&_input]:text-base">
       {seatInfo ? (
         <>
-          <div className="grid gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
-            <header className="relative flex min-h-[208px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:p-6">
+          <div className="grid gap-4 sm:gap-6 min-[80rem]:grid-cols-[minmax(0,1fr)_290px]">
+            <header className="relative flex min-h-[148px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:p-6">
               <div aria-hidden className="absolute inset-y-0 right-0 w-[46%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[62%] w-[34%] object-contain object-bottom sm:right-4 sm:h-[92%]" />
-              <div className="relative w-full min-w-0">
-                <div className="flex items-center gap-2.5 sm:w-[64%]">
+              <div className="relative flex w-full min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                <div className="min-w-0">
+                <div className="flex items-center gap-2.5">
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-maroon-800">
                     <InstansiLogo logo={agency?.logo ?? null} nama={seatInfo.instansiNama} singkatan={agency?.singkatan ?? seatInfo.instansiNama} size={26} />
                   </span>
                   <p className="text-xs font-medium text-maroon-50 sm:text-[13px]">{seatInfo.instansiNama}</p>
                 </div>
-                <div className="w-[66%] sm:w-[64%]">
-                  <h1 className="mt-2.5 text-lg leading-tight font-bold tracking-tight sm:text-[24px]">{seatInfo.jabatan}</h1>
+                <div className="max-w-2xl">
+                  <h1 className="mt-2.5 text-lg leading-tight font-bold tracking-tight sm:text-[20px]">{seatInfo.jabatan}</h1>
                   <p className="mt-1.5 flex items-start gap-1.5 text-xs text-maroon-100"><MapPin aria-hidden className="mt-px size-3.5 shrink-0" />{seatInfo.lokasi}</p>
                   {salary && <p className="mt-1 flex items-center gap-1.5 text-xs text-maroon-100"><Briefcase aria-hidden className="size-3.5 shrink-0" />Gaji {salary}</p>}
                 </div>
-                <div className="mt-3 flex items-center gap-1.5 text-[13px] font-semibold">
+                </div>
+                <div className="mt-3 flex shrink-0 items-center gap-1.5 sm:mt-0 text-[13px] font-semibold">
                   <button type="button" aria-expanded={editingTarget} onClick={() => {
                     if (editingTarget) {
                       setTargetInstansiSlug(user.targetInstansiSlug ?? "");
@@ -179,15 +179,15 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
                       setFormasiSearch("");
                     }
                     setEditingTarget(!editingTarget);
-                  }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-maroon-700 hover:bg-maroon-50">
+                  }} className="inline-flex min-h-11 lg:min-h-9 items-center justify-center gap-2 rounded-full bg-white px-4 text-maroon-700 hover:bg-maroon-50">
                     <Pencil size={15} aria-hidden />{editingTarget ? "Tutup" : "Ganti target"}
                   </button>
-                  <Link href={`/formasi/${seatInfo.formasiId}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 hover:bg-white/10">Detail <ArrowRight size={15} aria-hidden /></Link>
+                  <Link href={`/formasi/${seatInfo.formasiId}`} className="inline-flex min-h-11 lg:min-h-9 items-center gap-1.5 rounded-full px-3 hover:bg-white/10">Detail <ArrowRight size={15} aria-hidden /></Link>
                 </div>
               </div>
             </header>
 
-            <section className="flex flex-col justify-center gap-3 rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008] sm:p-5">
+            <section className="flex flex-col justify-center gap-3 rounded-[20px] bg-white p-3 shadow-[0_3px_18px_#401a2008] sm:px-5 sm:py-4">
               <h2 className="text-sm font-semibold tracking-tight max-sm:px-1 sm:text-base">Peta persaingan</h2>
               <dl className="grid grid-cols-3 divide-x divide-slate-100 text-center tabular-nums min-[80rem]:grid-cols-1 min-[80rem]:divide-x-0 min-[80rem]:divide-y min-[80rem]:text-left">
                 {[
@@ -195,9 +195,9 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
                   { label: "Est. pelamar", value: num(seatInfo.competition?.estimasi.pelamarMid) },
                   { label: "Rasio", value: seatInfo.competition?.estimasi.rasioMid == null ? "—" : fmtRasio(seatInfo.competition.estimasi.rasioMid) },
                 ].map((item) => (
-                  <div key={item.label} className="px-1 min-[80rem]:flex min-[80rem]:items-baseline min-[80rem]:justify-between min-[80rem]:py-2.5">
+                  <div key={item.label} className="px-1 min-[80rem]:flex min-[80rem]:items-baseline min-[80rem]:justify-between min-[80rem]:py-1.5">
                     <dt className="text-[11px] text-slate-500 min-[80rem]:text-[13px]">{item.label}</dt>
-                    <dd className="mt-1 text-xl leading-none font-bold tracking-tight text-maroon-700 sm:text-2xl min-[80rem]:mt-0">{item.value}</dd>
+                    <dd className="mt-1 text-xl leading-none font-bold tracking-tight text-maroon-700 min-[80rem]:mt-0">{item.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -206,13 +206,11 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
           {!editingTarget && <TargetCompetition target={seatInfo} />}
         </>
       ) : (
-        <header className="relative flex min-h-[168px] items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:min-h-[200px] sm:p-6">
+        <header className="relative flex min-h-[104px] items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:px-6">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[52%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[40%] object-contain object-bottom sm:right-4 sm:h-[94%]" />
-          <div className="relative w-[62%]">
-            <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[28px]">Pilih target formasi</h1>
-            <p className="mt-1.5 max-w-md text-xs leading-relaxed text-maroon-50 sm:text-sm">Lihat kuota dan prediksi pelamar per kursi.</p>
+          <div className="relative">
+            <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[22px]">Pilih target formasi</h1>
+            <p className="mt-1 max-w-md text-xs leading-relaxed text-maroon-50 sm:text-sm">Lihat kuota dan prediksi pelamar per kursi.</p>
           </div>
         </header>
       )}
@@ -231,7 +229,7 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
           {/* B. Langkah 1: Cari & Pilih Instansi */}
           <div className="grid min-w-0 grid-cols-1 content-start gap-4 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5">
             <div>
-              <h3 className="text-[17px] tracking-tight font-semibold text-slate-900"><span className="mr-2 inline-grid size-7 place-items-center rounded-lg bg-maroon-50 text-sm text-maroon-600">1</span>Pilih instansi</h3>
+              <h3 className="text-[15px] tracking-tight font-semibold text-slate-900"><span className="mr-2 inline-grid size-7 place-items-center rounded-lg bg-maroon-50 text-sm text-maroon-600">1</span>Pilih instansi</h3>
               <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                 Cari nama atau singkatan instansi tujuan.
               </p>
@@ -247,7 +245,7 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
                   value={instansiSearch}
                   onChange={(e) => setInstansiSearch(e.target.value)}
                   aria-label="Cari instansi" placeholder="Cari instansi…"
-                  className="h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white pl-9 pr-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
+                  className="h-11 lg:h-9 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white pl-9 pr-4 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
                 />
               </div>
               <div className="mt-3 grid max-h-72 grid-cols-1 gap-2 overflow-y-auto p-1 min-[480px]:grid-cols-2 sm:max-h-96 lg:grid-cols-1 xl:grid-cols-2">
@@ -296,7 +294,7 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
           {/* C. Langkah 2: Pilih Lowongan / Formasi di Instansi Terpilih */}
           <div className="grid min-w-0 grid-cols-1 content-start gap-4 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5">
             <div>
-              <h3 className="text-[17px] tracking-tight font-semibold text-slate-900"><span className="mr-2 inline-grid size-7 place-items-center rounded-lg bg-maroon-50 text-sm text-maroon-600">2</span>Pilih lowongan</h3>
+              <h3 className="text-[15px] tracking-tight font-semibold text-slate-900"><span className="mr-2 inline-grid size-7 place-items-center rounded-lg bg-maroon-50 text-sm text-maroon-600">2</span>Pilih lowongan</h3>
               <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">
                 {selectedInstansi
                   ? `Menampilkan daftar lowongan aktif di ${selectedInstansi.singkatan || selectedInstansi.nama}.`
@@ -322,7 +320,7 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
                         value={formasiSearch}
                         onChange={(e) => setFormasiSearch(e.target.value)}
                         aria-label="Cari jabatan atau lokasi" placeholder="Cari jabatan atau lokasi…"
-                        className="h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white pl-9 pr-4 text-[12.5px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
+                        className="h-11 lg:h-9 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white pl-9 pr-4 text-[12.5px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
                       />
                     </div>
                     {prodiLabel ? (
@@ -385,7 +383,7 @@ export function DashboardTarget({ user, seatInfo, instansiOptions }: {
                               type="button"
                               disabled={savingTargetId !== null || isCurrent}
                               onClick={() => void handleSelectTargetFormasi(f)}
-                              className={`inline-flex h-11 min-w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
+                              className={`inline-flex h-11 lg:h-9 min-w-[118px] shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-[12px] font-semibold transition-colors ${
                                 isCurrent
                                   ? "bg-maroon-600 text-white"
                                   : "bg-maroon-50 text-maroon-700 hover:bg-maroon-100"

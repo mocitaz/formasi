@@ -60,25 +60,25 @@ export function AttemptHistory({
 
   return (
     <>
-      <div className="grid gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
-        <header className="relative flex min-h-[168px] min-w-0 sm:min-h-[200px] items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:p-6">
+      <div className="grid gap-4 sm:gap-6 min-[80rem]:grid-cols-[minmax(0,1fr)_290px]">
+        <header className="relative flex min-h-[148px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:px-6 sm:py-4">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[52%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/hero/korpri-duo.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[40%] object-contain object-bottom sm:right-4 min-[80rem]:h-[96%]" />
           <div className="relative w-[62%]">
-            <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[28px]">Riwayat &amp; Rapor</h1>
+            <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[22px]">Riwayat &amp; Rapor</h1>
             {latest ? <>
-              <p className="mt-1.5 line-clamp-1 text-xs text-maroon-50 sm:mt-2 sm:line-clamp-2 [overflow-wrap:anywhere] sm:text-sm">{titleOf(latest)}</p>
+              <p className="mt-1.5 line-clamp-1 text-xs text-maroon-50 [overflow-wrap:anywhere] sm:text-[13px]">{titleOf(latest)}</p>
               <p className="mt-0.5 text-xs text-maroon-100">Skor {latest.scoreTotal} · {fmtDateShort(latest.submittedAt)}</p>
             </> : <p className="mt-2 text-xs text-maroon-50 sm:text-sm">Selesaikan tryout untuk melihat hasil pertamamu.</p>}
             <Link href={latest ? `/dashboard/riwayat/${latest.id}` : "/dashboard?tab=tryout"}
-              className="group mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 sm:px-5">
+              className="group mt-3 inline-flex min-h-11 lg:min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 sm:px-5">
               {latest ? "Buka rapor terakhir" : "Pilih tryout"} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </header>
 
-        <section className={`${panel} flex flex-col justify-between gap-3 p-3 sm:p-5`}>
+        <section className={`${panel} flex flex-col justify-between gap-3 p-3 sm:px-5 sm:py-4`}>
           <div className="flex items-center justify-between max-sm:px-1">
             <h2 className="text-sm font-semibold tracking-tight sm:text-base">Performa SKD</h2>
             <span className="text-xs text-slate-500">110 soal</span>
@@ -87,11 +87,11 @@ export function AttemptHistory({
             {stats.map(x => (
               <div key={x.label} className="px-1">
                 <dt className="text-[11px] text-slate-500">{x.label}</dt>
-                <dd className="mt-1 text-2xl leading-none font-bold tracking-tight text-maroon-700 sm:text-[28px]">{x.value}<span className="block text-[11px] font-medium tracking-normal text-slate-400">{x.suffix || "\u00a0"}</span></dd>
+                <dd className="mt-1 text-2xl leading-none font-bold tracking-tight text-maroon-700">{x.value}<span className="block text-[11px] font-medium tracking-normal text-slate-400">{x.suffix || "\u00a0"}</span></dd>
               </div>
             ))}
           </dl>
-          <p className="rounded-2xl bg-maroon-50 px-3 py-2 text-xs max-sm:hidden leading-relaxed text-maroon-900">
+          <p className="text-xs leading-relaxed text-slate-500 max-sm:hidden">
             {count ? <>{count} dari {userAttempts.length} simulasi adalah SKD 110 soal.{count > 8 && " Rata-rata dari 8 hasil terbaru."}</>
               : userAttempts.length ? `Belum ada SKD 110 soal dari ${userAttempts.length} simulasi.` : "Belum ada simulasi."}
           </p>
@@ -100,8 +100,8 @@ export function AttemptHistory({
 
       <section aria-labelledby="daftar-rapor" className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="daftar-rapor" className="text-lg font-semibold tracking-tight">Daftar rapor <span className="ml-1 text-sm font-normal text-slate-500" aria-live="polite">({filteredAttempts.length})</span></h2>
-          <label className={`${panel} flex h-11 w-full items-center gap-2 px-4 text-slate-500 focus-within:ring-2 focus-within:ring-maroon-300 sm:w-72`}>
+          <h2 id="daftar-rapor" className="text-base font-semibold tracking-tight">Daftar rapor <span className="ml-1 text-sm font-normal text-slate-500" aria-live="polite">({filteredAttempts.length})</span></h2>
+          <label className={`${panel} flex h-11 lg:h-9 w-full items-center gap-2 px-4 text-slate-500 focus-within:ring-2 focus-within:ring-maroon-300 sm:w-72`}>
             <Search aria-hidden size={16} />
             <input type="search" value={histQuery} onChange={(e) => setHistQuery(e.target.value)} placeholder="Cari nama paket…" aria-label="Cari nama paket"
               className="min-w-0 flex-1 bg-transparent text-base text-slate-800 outline-none placeholder:text-slate-500 sm:text-sm" />
@@ -110,7 +110,7 @@ export function AttemptHistory({
         <div role="group" aria-label="Filter rapor" className="mt-3 flex gap-1">
           {([["ALL","Semua"],["SKD","SKD"],["SKB","SKB"],["LOLOS","Lolos PG"]] as const).map(([key,label]) => (
             <button key={key} type="button" aria-pressed={histFilter === key} onClick={() => setHistFilter(key)}
-              className="min-h-10 rounded-full px-3 text-[13px] font-semibold whitespace-nowrap text-slate-500 transition-colors hover:bg-white hover:text-ink aria-pressed:bg-maroon-100 aria-pressed:text-maroon-700 sm:px-3.5">
+              className="min-h-10 lg:min-h-8 rounded-full px-3 text-[13px] font-semibold whitespace-nowrap text-slate-500 transition-colors hover:bg-white hover:text-ink aria-pressed:bg-maroon-100 aria-pressed:text-maroon-700 sm:px-3.5">
               {label} <span className="font-medium tabular-nums opacity-70">{counts[key]}</span>
             </button>
           ))}
@@ -124,11 +124,11 @@ export function AttemptHistory({
               {userAttempts.length === 0 ? "Selesaikan simulasi pertama untuk membuka rapor dan analisis sub-tes." : "Ubah filter atau kata kunci pencarian."}
             </p>
             {userAttempts.length === 0 ? (
-              <Link href={nextTryoutPkg ? `/tryout/${nextTryoutPkg.slug}` : "/tryout"} className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white">
+              <Link href={nextTryoutPkg ? `/tryout/${nextTryoutPkg.slug}` : "/tryout"} className="mt-4 inline-flex min-h-11 lg:min-h-9 items-center gap-1.5 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white">
                 {nextTryoutPkg ? "Buka tryout" : "Lihat katalog"} <ArrowRight aria-hidden size={14} />
               </Link>
             ) : (
-              <button type="button" className="mt-2 h-11 px-3 text-sm font-semibold text-maroon-700" onClick={() => { setHistQuery(""); setHistFilter("ALL"); }}>Hapus filter</button>
+              <button type="button" className="mt-2 h-11 lg:h-9 px-3 text-sm font-semibold text-maroon-700" onClick={() => { setHistQuery(""); setHistFilter("ALL"); }}>Hapus filter</button>
             )}
           </div>
         ) : (
@@ -137,8 +137,8 @@ export function AttemptHistory({
               const skb = isSkbAttempt(a);
               return (
                 <li key={a.id} className="min-w-0">
-                  <Link href={`/dashboard/riwayat/${a.id}`} className={`${panel} group flex h-full items-center gap-3 p-3 motion-safe:transition-transform hover:-translate-y-0.5 sm:gap-4 sm:p-4`}>
-                    <span className={`grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14 bg-linear-to-br text-center text-white tabular-nums ${PACKAGE_COLOR[skb ? "SKB" : "SKD"]}`}>
+                  <Link href={`/dashboard/riwayat/${a.id}`} className={`${panel} group flex h-full items-center gap-3 p-3 motion-safe:transition-transform hover:-translate-y-0.5 sm:p-3`}>
+                    <span className={`grid size-12 shrink-0 place-items-center rounded-2xl sm:size-12 bg-linear-to-br text-center text-white tabular-nums ${PACKAGE_COLOR[skb ? "SKB" : "SKD"]}`}>
                       <span><strong className="block text-lg leading-none">{a.scoreTotal}</strong><span className="text-[10px] font-medium text-white/80">{skb ? "SKB" : "SKD"}</span></span>
                     </span>
                     <span className="min-w-0 flex-1">

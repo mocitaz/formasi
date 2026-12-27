@@ -490,7 +490,7 @@ export function DashboardProfileHub({
   };
 
   return (
-    <div className="min-w-0 space-y-4 sm:space-y-5 [overflow-wrap:anywhere] max-sm:[&_input]:text-base">
+    <div className="min-w-0 space-y-4 sm:space-y-6 [overflow-wrap:anywhere] max-sm:[&_input]:text-base">
               <input
                 ref={avatarInputRef}
                 type="file"
@@ -503,15 +503,15 @@ export function DashboardProfileHub({
                 className="hidden"
               />
 
-        <div className="grid gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
-          <header className="relative flex min-h-[152px] min-w-0 items-center gap-4 overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:gap-5 sm:p-6">
+        <div className="grid gap-4 sm:gap-6 min-[80rem]:grid-cols-[minmax(0,1fr)_290px]">
+          <header className="relative flex min-h-[120px] min-w-0 items-center gap-4 overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:gap-6 sm:px-6">
             <div aria-hidden className="absolute inset-y-0 right-0 w-[38%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
             <div className="relative shrink-0">
               <UserAvatar
                 name={name.trim() || user.name}
                 avatarUrl={avatarUrl}
                 size="xl"
-                className="size-[72px] rounded-full ring-[3px] ring-white/80 sm:size-24"
+                className="size-[72px] rounded-full ring-[3px] ring-white/80 sm:size-20"
               />
               <button
                 type="button"
@@ -519,14 +519,14 @@ export function DashboardProfileHub({
                 onClick={() => { setAvatarMsg(null); setAvatarModalOpen(true); }}
                 title="Ganti foto profil"
                 aria-label="Ganti foto profil"
-                className="absolute -right-1 -bottom-1 inline-flex size-9 items-center justify-center rounded-full border-2 border-maroon-800 bg-white text-maroon-600 hover:bg-maroon-50 disabled:opacity-50"
+                className="absolute -right-1 -bottom-1 inline-flex size-9 lg:size-8 items-center justify-center rounded-full border-2 border-maroon-800 bg-white text-maroon-600 hover:bg-maroon-50 disabled:opacity-50"
               >
                 <Camera aria-hidden className="size-3.5" />
               </button>
             </div>
             <div className="relative min-w-0">
-              <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[28px]">{name.trim() || user.name}</h1>
-              <p className="mt-1 text-xs text-maroon-100 sm:text-sm">{user.email}</p>
+              <h1 className="text-xl leading-tight font-bold tracking-tight sm:text-[22px]">{name.trim() || user.name}</h1>
+              <p className="mt-1 text-xs text-maroon-100 sm:text-[13px]">{user.email}</p>
               <Link href="/dashboard?tab=transaksi" className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-maroon-700 hover:bg-maroon-50">
                 Paket {tierShort} <ArrowRight aria-hidden size={14} />
               </Link>
@@ -547,7 +547,7 @@ export function DashboardProfileHub({
                 ["Jurusan", prodiLabel.trim().length >= 2],
                 ["Domisili", Boolean(extra.domisili.trim())],
               ] as const).map(([label, done]) => (
-                <li key={label} className={`flex items-center justify-center gap-1 rounded-xl py-2 font-semibold ${done ? "bg-maroon-50 text-maroon-700" : "bg-slate-50 text-slate-500"}`}>
+                <li key={label} className={`flex items-center justify-center gap-1 rounded-xl py-1.5 font-semibold ${done ? "bg-maroon-50 text-maroon-700" : "bg-slate-50 text-slate-500"}`}>
                   {done ? <Check aria-hidden className="size-3.5" /> : <span aria-hidden className="size-3 rounded-full border-2 border-slate-300" />}
                   {label}<span className="sr-only">{done ? " lengkap" : " belum diisi"}</span>
                 </li>
@@ -564,37 +564,37 @@ export function DashboardProfileHub({
         ] as const).map(([key, label, Icon]) => (
           <button key={key} type="button" aria-current={section === key ? "page" : undefined}
             onClick={() => router.push(`/dashboard?tab=profil&section=${key}`, { scroll: false })}
-            className={`flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors ${section === key ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-slate-50"}`}>
+            className={`flex min-h-11 lg:min-h-9 items-center justify-center gap-1.5 rounded-full px-3 text-[13px] font-semibold transition-colors ${section === key ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-slate-50"}`}>
             <Icon size={16} aria-hidden className="max-sm:hidden" /> <span className="whitespace-nowrap">{label}</span>
           </button>
         ))}
       </nav>
-      <div className="space-y-4 sm:space-y-5">
+      <div className="space-y-4 sm:space-y-6">
         {err ? (
           <p role="alert" className="mt-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[12.5px] font-medium text-amber-900">{err}</p>
         ) : null}
 
         {/* ================= SUB-TAB 1: BIODATA & PRODI ================= */}
         {section === "biodata" ? (
-          <form id="participant-profile" onSubmit={handleSaveProfile} className="grid min-w-0 items-start gap-4 sm:gap-5 lg:grid-cols-2">
+          <form id="participant-profile" onSubmit={handleSaveProfile} className="grid min-w-0 items-start gap-4 sm:gap-6 lg:grid-cols-2">
             {/* Data diri */}
             <section className={`${panel} grid min-w-0 gap-3.5 sm:grid-cols-2`}>
-              <h3 className="text-base font-semibold tracking-tight sm:col-span-2">Data diri</h3>
+              <h3 className="text-[15px] font-semibold tracking-tight sm:col-span-2">Data diri</h3>
               <div className="sm:col-span-2">
                 <label htmlFor="prof-name" className="block text-[13px] font-medium text-slate-700">Nama lengkap</label>
                 <input id="prof-name" type="text" required minLength={2} value={name}
-                  onChange={(e) => { setName(e.target.value); setSaved(false); }} className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10" />
+                  onChange={(e) => { setName(e.target.value); setSaved(false); }} className="mt-1.5 h-11 lg:h-9 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10" />
                 <p className="mt-1 text-[11.5px] text-slate-500">Tampil di kartu ujian dan papan peringkat.</p>
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="prof-email" className="block text-[13px] font-medium text-slate-700">Email akun</label>
                 <input id="prof-email" type="email" disabled value={user.email}
-                  className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 text-[13px] text-slate-500" />
+                  className="mt-1.5 h-11 lg:h-9 min-w-0 w-full rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 text-[13px] text-slate-500" />
               </div>
               <div>
                 <label htmlFor="prof-domisili" className="block text-[13px] font-medium text-slate-700">Domisili</label>
                 <input id="prof-domisili" type="text" value={extra.domisili} placeholder="Bandung, Jawa Barat"
-                  onChange={(e) => updateExtra({ domisili: e.target.value })} className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10" />
+                  onChange={(e) => updateExtra({ domisili: e.target.value })} className="mt-1.5 h-11 lg:h-9 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10" />
               </div>
               <div>
                 <div className="flex items-baseline justify-between gap-2">
@@ -606,13 +606,13 @@ export function DashboardProfileHub({
                   )}
                 </div>
                 <input id="prof-birthyear" type="number" min={1960} max={2010} value={extra.birthYear} placeholder="1999"
-                  onChange={(e) => updateExtra({ birthYear: e.target.value })} className="mt-1.5 h-11 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10 tabular-nums" />
+                  onChange={(e) => updateExtra({ birthYear: e.target.value })} className="mt-1.5 h-11 lg:h-9 min-w-0 w-full rounded-xl border border-slate-200/90 bg-white px-3.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10 tabular-nums" />
               </div>
             </section>
 
             {/* Pendidikan dan jalur */}
             <section className={`${panel} grid min-w-0 gap-3.5`}>
-              <h3 className="text-base font-semibold tracking-tight">Pendidikan &amp; jalur</h3>
+              <h3 className="text-[15px] font-semibold tracking-tight">Pendidikan &amp; jalur</h3>
                 <div ref={eduRef} className="relative">
                   <span className="block text-[13px] font-medium text-slate-700">Jenjang Terakhir</span>
                   <button
@@ -621,7 +621,7 @@ export function DashboardProfileHub({
                       setEduOpen((v) => !v);
                       setProdiOpen(false);
                     }}
-                    className="mt-1.5 flex h-11 min-w-0 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-left text-[13px] text-slate-900 hover:border-slate-300"
+                    className="mt-1.5 flex h-11 lg:h-9 min-w-0 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-left text-[13px] text-slate-900 hover:border-slate-300"
                   >
                     <span className={`truncate ${activeEduMeta ? "text-slate-900" : "text-slate-400"}`}>
                       {activeEduMeta ? activeEduMeta.label : "Pilih jenjang…"}
@@ -670,7 +670,7 @@ export function DashboardProfileHub({
 
                 {activeEduMeta && !activeEduMeta.isCollege ? (
                   <div className="flex items-end">
-                    <div className="flex h-11 min-w-0 w-full items-center justify-between rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 text-[12.5px] text-slate-500">
+                    <div className="flex h-11 lg:h-9 min-w-0 w-full items-center justify-between rounded-xl border border-slate-200/70 bg-slate-50 px-3.5 text-[12.5px] text-slate-500">
                       <span>SLTA / Sederajat</span>
                       <span className="text-[11px] text-slate-400">Semua jurusan</span>
                     </div>
@@ -687,7 +687,7 @@ export function DashboardProfileHub({
                         setProdiOpen((v) => !v);
                         setEduOpen(false);
                       }}
-                      className="mt-1.5 flex h-11 min-w-0 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-left text-[13px] text-slate-900 hover:border-slate-300"
+                      className="mt-1.5 flex h-11 lg:h-9 min-w-0 w-full items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-white px-3.5 text-left text-[13px] text-slate-900 hover:border-slate-300"
                     >
                       <span className={`truncate ${prodiLabel ? "text-slate-900" : "text-slate-400"}`}>
                         {prodiLabel || `Pilih prodi ${activeEduMeta.label}…`}
@@ -778,10 +778,10 @@ export function DashboardProfileHub({
 
         {/* ================= SUB-TAB 3: PREFERENSI & BERKAS CPNS ================= */}
         {section === "preferensi" ? (
-          <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
+          <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
             <section className={`${panel} flex min-w-0 flex-col gap-4`}>
-              <h3 className="text-base font-semibold tracking-tight">Target skor SKD</h3>
-              <p className="text-[44px] leading-none font-bold tracking-tight text-maroon-700 tabular-nums">
+              <h3 className="text-[15px] font-semibold tracking-tight">Target skor SKD</h3>
+              <p className="text-[36px] leading-none font-bold tracking-tight text-maroon-700 tabular-nums">
                 {extra.targetScore}<span className="ml-1.5 text-sm font-medium tracking-normal text-slate-400">/ 550</span>
               </p>
               <div>
@@ -796,7 +796,7 @@ export function DashboardProfileHub({
               <div role="group" aria-label="Pilih target skor" className="mt-auto grid grid-cols-5 gap-1 rounded-full bg-slate-100 p-1">
                 {[350, 400, 420, 450, 480].map((val) => (
                   <button key={val} type="button" aria-pressed={extra.targetScore === val} onClick={() => updateExtra({ targetScore: val })}
-                    className={`min-h-10 rounded-full text-[13px] font-semibold tabular-nums transition-colors ${extra.targetScore === val ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-white"}`}>
+                    className={`min-h-10 lg:min-h-8 rounded-full text-[13px] font-semibold tabular-nums transition-colors ${extra.targetScore === val ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-white"}`}>
                     {val}
                   </button>
                 ))}
@@ -804,7 +804,7 @@ export function DashboardProfileHub({
             </section>
 
             <section className={`${panel} flex min-w-0 flex-col gap-4`}>
-              <h3 className="text-base font-semibold tracking-tight">Ritme belajar</h3>
+              <h3 className="text-[15px] font-semibold tracking-tight">Ritme belajar</h3>
               <div>
                 <span className="block text-[13px] font-medium text-slate-700">Soal per hari</span>
                 <div role="group" aria-label="Soal per hari" className="mt-1.5 grid grid-cols-3 gap-2">
@@ -838,7 +838,7 @@ export function DashboardProfileHub({
 
             <section className={`${panel} min-w-0 space-y-3 lg:col-span-2`}>
               <div className="flex items-baseline justify-between gap-2">
-                <h3 className="text-base font-semibold tracking-tight">Berkas SSCASN</h3>
+                <h3 className="text-[15px] font-semibold tracking-tight">Berkas SSCASN</h3>
                 <span className="text-xs font-semibold text-maroon-700 tabular-nums">{docsDoneCount} / {DOC_CHECKLIST.length} siap</span>
               </div>
               <div aria-hidden className="h-2 overflow-hidden rounded-full bg-slate-100">
@@ -868,13 +868,13 @@ export function DashboardProfileHub({
 
         {/* ================= SUB-TAB 4: KEAMANAN (LIVE PASSWORD CHECK + RULES) ================= */}
         {section === "keamanan" ? (
-          <div className="grid items-start gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+          <div className="grid items-start gap-4 sm:gap-6 min-[80rem]:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <form
               onSubmit={handleChangePassword}
               className="grid grid-cols-1 gap-4 rounded-[20px] bg-white p-4 shadow-[0_3px_18px_#401a2008] sm:p-5"
             >
               <div>
-                <h3 className="text-[17px] tracking-tight font-semibold text-slate-900">Ubah Kata Sandi</h3>
+                <h3 className="text-[15px] tracking-tight font-semibold text-slate-900">Ubah Kata Sandi</h3>
                 <p className="mt-0.5 text-[12px] leading-relaxed text-slate-500">Buat kombinasi huruf besar, huruf kecil, dan angka.</p>
               </div>
 
@@ -912,7 +912,7 @@ export function DashboardProfileHub({
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="Password saat ini"
-                      className={`h-11 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                      className={`h-11 lg:h-9 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         currentPwdCheck === "match"
                           ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15"
                           : currentPwdCheck === "mismatch"
@@ -956,7 +956,7 @@ export function DashboardProfileHub({
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Password baru"
-                      className="h-11 w-full rounded-xl border border-slate-200/90 bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
+                      className="h-11 lg:h-9 w-full rounded-xl border border-slate-200/90 bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-maroon-600 focus:outline-none focus:ring-2 focus:ring-maroon-600/10"
                     />
                     <button
                       type="button"
@@ -1046,7 +1046,7 @@ export function DashboardProfileHub({
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Ulangi password"
-                      className={`h-11 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                      className={`h-11 lg:h-9 w-full rounded-xl border bg-white pl-3.5 pr-10 text-[13px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
                         confirmPassword
                           ? confirmMatches
                             ? "border-emerald-400 focus:border-emerald-500 focus:ring-emerald-500/15"
@@ -1078,7 +1078,7 @@ export function DashboardProfileHub({
                 <button
                   type="submit"
                   disabled={!canSubmitPassword}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:cursor-not-allowed disabled:opacity-45 md:col-span-2 md:justify-self-start"
+                  className="inline-flex h-11 lg:h-9 items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-maroon-700 disabled:cursor-not-allowed disabled:opacity-45 md:col-span-2 md:justify-self-start"
                 >
                   {pwdBusy ? <Loader2 aria-hidden className="size-3.5 animate-spin" /> : <KeyRound aria-hidden className="size-3.5" />}
                   <span>{pwdBusy ? "Memperbarui…" : "Perbarui Kata Sandi"}</span>
@@ -1090,14 +1090,14 @@ export function DashboardProfileHub({
             <section className={`${panel} flex min-w-0 flex-col items-center gap-3 text-center`}>
               <UserAvatar name={name.trim() || user.name} avatarUrl={avatarUrl} size="xl" className="size-20 rounded-full" />
               <div className="min-w-0 max-w-full">
-                <p className="text-base font-semibold tracking-tight">{tierLabel}</p>
+                <p className="text-[15px] font-semibold tracking-tight">{tierLabel}</p>
                 <p className="mt-0.5 text-xs text-slate-500">{user.email}</p>
               </div>
-              <Link href="/dashboard?tab=transaksi" className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-maroon-50 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-100">
+              <Link href="/dashboard?tab=transaksi" className="inline-flex min-h-11 lg:min-h-9 w-full items-center justify-center gap-1.5 rounded-full bg-maroon-50 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-100">
                 Paket &amp; tagihan <ArrowRight aria-hidden size={15} />
               </Link>
               <button type="button" onClick={onRequestLogout}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-900 hover:text-white">
+                className="inline-flex min-h-11 lg:min-h-9 w-full items-center justify-center gap-1.5 rounded-full border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-900 hover:text-white">
                 <LogOut aria-hidden className="size-4" /> Keluar akun
               </button>
               <p className="text-[11.5px] text-slate-500">Mengakhiri sesi di perangkat ini.</p>
@@ -1110,8 +1110,8 @@ export function DashboardProfileHub({
         <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center justify-end gap-2 rounded-2xl border border-maroon-100 bg-white p-2 shadow-lg lg:bottom-4">
           <p role="status" className="mr-auto px-2 text-sm text-slate-600">{saving ? "Menyimpan…" : hasChanges ? "Perubahan belum disimpan" : "Profil tersimpan"}</p>
           {hasChanges && <>
-            <button type="button" disabled={saving} onClick={handleResetChanges} className="h-11 rounded-xl px-4 text-sm text-slate-600 hover:bg-slate-100">Batal</button>
-            <button type="button" disabled={saving} onClick={() => void handleSaveProfile()} className="inline-flex h-11 items-center gap-2 rounded-xl bg-maroon-600 px-4 text-sm font-semibold text-white disabled:opacity-50">
+            <button type="button" disabled={saving} onClick={handleResetChanges} className="h-11 lg:h-9 rounded-xl px-4 text-sm text-slate-600 hover:bg-slate-100">Batal</button>
+            <button type="button" disabled={saving} onClick={() => void handleSaveProfile()} className="inline-flex h-11 lg:h-9 items-center gap-2 rounded-xl bg-maroon-600 px-4 text-sm font-semibold text-white disabled:opacity-50">
               {saving ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />} Simpan
             </button>
           </>}
@@ -1161,12 +1161,12 @@ export function DashboardProfileHub({
 
             <div className="mt-4 grid grid-cols-2 gap-2 sm:flex">
               <button type="button" disabled={avatarBusy} onClick={() => avatarInputRef.current?.click()}
-                className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-50">
+                className="inline-flex min-h-11 lg:min-h-9 items-center justify-center gap-1.5 rounded-full bg-maroon-600 px-4 text-[12.5px] font-semibold text-white hover:bg-maroon-700 disabled:opacity-50">
                 <Upload aria-hidden className="size-3.5" /> {avatarBusy ? "Menyimpan…" : "Unggah foto"}
               </button>
               {user.googleAvatarUrl && (
                 <button type="button" disabled={avatarBusy} onClick={() => void updateAvatar(user.googleAvatarUrl!, "Foto profil Google dipasang.")}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-maroon-50 px-4 text-[12.5px] font-semibold text-maroon-700 hover:bg-maroon-100 disabled:opacity-50">
+                  className="inline-flex min-h-11 lg:min-h-9 items-center justify-center rounded-full bg-maroon-50 px-4 text-[12.5px] font-semibold text-maroon-700 hover:bg-maroon-100 disabled:opacity-50">
                   Pakai foto Google
                 </button>
               )}
