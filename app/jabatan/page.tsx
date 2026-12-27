@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JabatanDirectory, type JabatanDirItem } from "@/components/JabatanDirectory";
-import { Breadcrumbs, Stat, StatStrip } from "@/components/ui";
+import { PlainHeader } from "@/components/PlainHeader";
 import { getDataset, sumKuota } from "@/lib/data";
 import { num } from "@/lib/format";
 import { SEO_LABEL } from "@/lib/site";
@@ -39,24 +39,16 @@ export default async function JabatanDirectoryPage() {
     };
   });
 
-  const instansiList = ds.instansi.map((i) => i.nama);
-
   return (
-    <div className="container-page pb-16 pt-6">
-      <Breadcrumbs items={[{ label: "Jabatan" }]} />
-      <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-[32px]">Direktori jabatan</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted">
-        Semua {num(items.length)} jabatan yang dibuka pada {SEO_LABEL}. Klik jabatan untuk melihat daftar prodi diterima dan lokasi penempatan.
-      </p>
-
-      <StatStrip className="mt-6">
-        <Stat label="Jabatan" value={num(items.length)} />
-        <Stat label="Total kuota" value={<span className="text-maroon-700">{num(sumKuota(ds.list))}</span>} />
-        <Stat label="Total formasi" value={num(ds.list.length)} />
-        <Stat label="Instansi" value={num(ds.instansi.length)} />
-      </StatStrip>
-
-      <JabatanDirectory items={items} instansiList={instansiList} />
+    <div className="bg-white">
+      <div className="container-page pt-6 pb-16 sm:pt-10">
+        <PlainHeader
+          crumb="Jabatan"
+          title="Jabatan CPNS 2026"
+          desc={`${num(items.length)} jabatan dengan total ${num(sumKuota(ds.list))} kuota di ${num(ds.instansi.length)} instansi.`}
+        />
+        <JabatanDirectory items={items} instansiList={ds.instansi.map((i) => i.nama)} />
+      </div>
     </div>
   );
 }

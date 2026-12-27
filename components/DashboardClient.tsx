@@ -330,7 +330,7 @@ export function DashboardClient({
               <BookOpenCheck aria-hidden className="size-5 text-maroon-600" />
               <div className="mt-3">
                 <p className="text-[14px] font-semibold text-ink">SKB 40/60</p>
-                <p className="text-[12px] text-muted">Checklist &amp; kalkulator</p>
+                <p className="text-[12px] text-muted">Komponen &amp; kalkulator</p>
               </div>
             </Link>
           </div>
