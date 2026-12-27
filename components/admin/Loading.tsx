@@ -12,8 +12,8 @@ const WIDTHS = ["w-3/5", "w-2/5", "w-1/2", "w-2/3", "w-1/3", "w-[45%]"];
 const Rows = ({ count }: { count: number }) => (
   <div className="divide-y divide-black/[0.04]">
     {Array.from({ length: count }, (_, i) => (
-      <div key={i} className="flex items-center gap-3 px-5 py-3.5">
-        <Bar className="size-9 shrink-0 !rounded-xl" />
+      <div key={i} className="flex items-center gap-3 px-4 py-2.5">
+        <Bar className="size-9 shrink-0 !rounded-lg" />
         <span className="min-w-0 flex-1 space-y-2">
           <Bar className={`h-3 ${WIDTHS[i % WIDTHS.length]}`} />
           <Bar className={`h-2.5 ${WIDTHS[(i + 4) % WIDTHS.length]}`} />
@@ -26,7 +26,7 @@ const Rows = ({ count }: { count: number }) => (
 
 const Card = ({ rows }: { rows: number }) => (
   <Panel>
-    <div className="space-y-2 border-b border-black/[0.05] px-5 py-3.5">
+    <div className="space-y-2 border-b border-black/[0.05] px-4 py-2.5">
       <Bar className="h-3.5 w-36" />
       <Bar className="h-2.5 w-52 max-w-full" />
     </div>
@@ -41,32 +41,31 @@ export function RowsLoading({ rows = 5 }: { rows?: number }) {
 
 const StatBars = () => (
   <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-    {[0, 1, 2, 3].map((i) => <div key={i} className="space-y-3.5 rounded-2xl border border-slate-200/70 p-4 sm:p-5"><Bar className="h-3 w-24" /><Bar className="h-6 w-20" /><Bar className="h-2.5 w-28" /></div>)}
+    {[0, 1, 2, 3].map((i) => <div key={i} className="space-y-3.5 rounded-xl border border-slate-200/70 p-3.5 sm:p-4"><Bar className="h-3 w-24" /><Bar className="h-6 w-20" /><Bar className="h-2.5 w-28" /></div>)}
   </div>
 );
 
 /** Ringkasan: judul, empat angka, lalu grafik dan antrean. */
 export function OverviewLoading() {
   return (
-    <Status className="mx-auto max-w-[1160px] space-y-5">
+    <Status className="mx-auto max-w-[1080px] space-y-6">
       <div className="space-y-2.5"><Bar className="h-5 w-32" /><Bar className="h-3 w-56" /></div>
       <StatBars />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_330px]">
-        <Bar className="h-64 !rounded-2xl" />
-        <div className="space-y-6 rounded-2xl border border-slate-200/70 p-5">{[0, 1, 2, 3].map((i) => <Bar key={i} className={`h-3 ${WIDTHS[i]}`} />)}</div>
+        <Bar className="h-64 !rounded-xl" />
+        <div className="space-y-6 rounded-xl border border-slate-200/70 p-4">{[0, 1, 2, 3].map((i) => <Bar key={i} className={`h-3 ${WIDTHS[i]}`} />)}</div>
       </div>
     </Status>
   );
 }
 
-/** Daftar: judul, empat angka, lalu satu tabel. */
-export function ListLoading() {
+function PageShape({ stats = false }: { stats?: boolean }) {
   return (
-    <Status className="mx-auto max-w-[1160px] space-y-5">
+    <Status className="mx-auto max-w-[1080px] space-y-6">
       <div className="space-y-2.5"><Bar className="h-5 w-32" /><Bar className="h-3 w-56" /></div>
-      <StatBars />
+      {stats && <StatBars />}
       <Panel>
-        <div className="flex gap-3 p-5"><Bar className="h-9 w-64" /><Bar className="ml-auto h-9 w-56 max-sm:hidden" /></div>
+        <div className="flex gap-3 p-4"><Bar className="h-8 w-64" /><Bar className="ml-auto h-8 w-56 max-sm:hidden" /></div>
         <Rows count={6} />
       </Panel>
     </Status>
@@ -76,17 +75,17 @@ export function ListLoading() {
 /** Editor soal: bilah aksi, formulir, dan pratinjau. */
 export function FormLoading() {
   return (
-    <Status className="space-y-5">
-      <Panel className="flex items-center justify-between gap-4 px-5 py-3.5">
+    <Status className="space-y-4">
+      <Panel className="flex items-center justify-between gap-4 px-4 py-2.5">
         <Bar className="h-4 w-40" />
         <Bar className="h-8 w-28" />
       </Panel>
       <div className="grid items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <Panel className="space-y-5 p-5">
-          {["h-9", "h-28", "h-9", "h-9", "h-9", "h-28"].map((height, i) => (
+        <Panel className="space-y-4 p-4">
+          {["h-8", "h-28", "h-8", "h-8", "h-8", "h-28"].map((height, i) => (
             <span key={i} className="block space-y-2">
               <Bar className="h-2.5 w-24" />
-              <Bar className={`${height} w-full !rounded-xl`} />
+              <Bar className={`${height} w-full !rounded-lg`} />
             </span>
           ))}
         </Panel>
@@ -95,3 +94,9 @@ export function FormLoading() {
     </Status>
   );
 }
+
+/** Daftar: judul lalu satu tabel. */
+export const ListLoading = () => <PageShape />;
+
+/** Seperti `ListLoading`, untuk halaman yang punya kartu angka. */
+export const StatsLoading = () => <PageShape stats />;

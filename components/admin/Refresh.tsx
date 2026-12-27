@@ -45,7 +45,7 @@ export function RefreshBar() {
       <div aria-hidden className="admin-progress" data-busy={busy} />
       <div role="status" aria-live="polite">
         {!busy && failed.length > 0 && (
-          <p className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13px] text-amber-950">
+          <p className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-amber-50 px-3.5 py-2 text-[12.5px] text-amber-950">
             Data baru gagal dimuat. Yang tampil masih data sebelumnya.
             <button type="button" className="min-h-8 font-semibold underline underline-offset-2" onClick={() => failed.forEach((l) => l.retry?.())}>Coba lagi</button>
           </p>
@@ -77,9 +77,9 @@ export function ReloadButton({ busy, stamp, onClick, label = "Muat ulang" }: { b
     <>
       <button type="button" className={buttonClass("ghost")} disabled={active} aria-busy={active} onClick={() => { setHeld(true); onClick(); }}>
         {/* Berhenti di akhir putaran, bukan di tengah */}
-        <RefreshCw aria-hidden className={`size-4 ${spinning ? "animate-spin" : ""}`} onAnimationIteration={() => { if (!active) setSpinning(false); }} /> {label}
+        <RefreshCw aria-hidden className={`size-3.5 ${spinning ? "animate-spin" : ""}`} onAnimationIteration={() => { if (!active) setSpinning(false); }} /> {label}
       </button>
-      {at && <span className="self-center text-[12px] text-slate-400 tabular-nums">Diperbarui {at}</span>}
+      {at && <span className="self-center text-[11.5px] text-slate-500 tabular-nums">Diperbarui {at}</span>}
     </>
   );
 }

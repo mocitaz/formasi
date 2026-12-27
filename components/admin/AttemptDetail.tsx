@@ -56,51 +56,51 @@ export function AttemptDetail({ detail, onClose, onAction }: {
         <div className="flex items-center gap-3.5">
           <UserAvatar name={attempt.userName} avatarUrl={detail.avatarUrl} size="lg" />
           <div className="min-w-0 flex-1">
-            <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(attempt.userEmail)}`} title={attempt.userName} className="flex w-fit max-w-full items-center gap-1 text-[15px] font-semibold text-slate-900 hover:underline">
+            <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(attempt.userEmail)}`} title={attempt.userName} className="flex w-fit max-w-full items-center gap-1 text-[13px] font-semibold text-slate-900 hover:underline">
               <span className="truncate">{attempt.userName}</span> <ArrowUpRight aria-hidden size={14} className="shrink-0 text-slate-400" />
             </Link>
-            <p className="truncate text-[12.5px] text-slate-600">{attempt.packageTitle}</p>
-            <p className="truncate text-[12px] text-slate-400">{tanggalJam(attempt.submittedAt)}{attempt.instansiNama && ` · ${attempt.instansiNama}`}</p>
+            <p className="truncate text-[12px] text-slate-600">{attempt.packageTitle}</p>
+            <p className="truncate text-[11.5px] text-slate-500">{tanggalJam(attempt.submittedAt)}{attempt.instansiNama && ` · ${attempt.instansiNama}`}</p>
           </div>
           <div className="shrink-0 text-right">
-            <p className="text-[28px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{num(attempt.scoreTotal)}</p>
-            {attempt.examType !== "SKB" && <p className="mt-1.5 text-[12px]"><StatusText tone={attempt.passedPg ? "green" : "amber"}>{attempt.passedPg ? "Lolos PG" : "Belum lolos PG"}</StatusText></p>}
+            <p className="text-[21px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">{num(attempt.scoreTotal)}</p>
+            {attempt.examType !== "SKB" && <p className="mt-1.5 text-[11.5px]"><StatusText tone={attempt.passedPg ? "green" : "amber"}>{attempt.passedPg ? "Lolos PG" : "Belum lolos PG"}</StatusText></p>}
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200/70 bg-slate-100 sm:grid-cols-4">
           {[
             ["Waktu", fmtDuration(attempt.durationSec)],
             ["Per soal", `${detail.avgSecPerQuestion} dtk`],
             ["Salah / kosong", `${num(wrongItems.length - empty)} / ${num(empty)}`],
             ["Pindah tab", attempt.tabSwitches === null ? "–" : `${num(attempt.tabSwitches)}×`],
           ].map(([k, v]) => (
-            <div key={k} className="bg-white px-4 py-3">
+            <div key={k} className="bg-white px-3.5 py-2.5">
               <dt className="text-[11px] text-slate-500">{k}</dt>
-              <dd className="mt-0.5 text-[17px] font-semibold text-slate-900 tabular-nums">{v}</dd>
+              <dd className="mt-0.5 text-[15px] font-semibold text-slate-900 tabular-nums">{v}</dd>
             </div>
           ))}
         </dl>
 
-        <p className="text-[12px] text-slate-500">
+        <p className="text-[11.5px] text-slate-500">
           {attempt.ranked ? "Masuk peringkat." : attempt.rankExcluded ? "Dikeluarkan dari peringkat." : "Tidak masuk peringkat."}
         </p>
         {detail.speedFlag === "FAST_SUSPECT" && (
-          <p className="flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-2.5 text-[12.5px] font-medium text-amber-950">
+          <p className="flex items-center gap-2 rounded-lg bg-amber-50 px-3.5 py-2 text-[12px] font-medium text-amber-950">
             <TriangleAlert aria-hidden className="size-4 shrink-0 text-amber-600" /> Rata-rata di bawah 12 detik per soal, kemungkinan asal klik.
           </p>
         )}
 
-        <section className={`${card} p-4`}>
-          <h3 className="text-[13px] font-semibold text-slate-900">Skor per subtes</h3>
-          {passing && <p className="text-[11.5px] text-slate-500">{passing.rule}</p>}
+        <section className={`${card} p-3.5`}>
+          <h3 className="text-[12.5px] font-semibold text-slate-900">Skor per subtes</h3>
+          {passing && <p className="text-[11px] text-slate-500">{passing.rule}</p>}
           <div className="mt-3 space-y-3">
             {categoryBreakdown.map((c) => {
               const max = Math.max(1, c.total * 5);
               const min = passing?.min[c.category as "TWK" | "TIU" | "TKP"];
               return (
                 <div key={c.category}>
-                  <div className="flex justify-between text-[12px]">
+                  <div className="flex justify-between text-[11.5px]">
                     <b className="text-slate-900">{c.category}</b>
                     <span className="text-slate-500 tabular-nums">
                       <b className={min && c.score < min ? "text-maroon-700" : "text-slate-900"}>{c.score}</b> / {max}{min ? ` · ambang ${min}` : ""}
@@ -110,7 +110,7 @@ export function AttemptDetail({ detail, onClose, onAction }: {
                     <div className="h-full rounded-full bg-maroon-600" style={{ width: `${(c.score / max) * 100}%` }} />
                     {min && <span aria-hidden className="absolute -top-0.5 h-3 w-0.5 rounded bg-slate-900" style={{ left: `${(min / max) * 100}%` }} />}
                   </div>
-                  <p className="mt-1 text-[11px] text-slate-400">Benar {c.correct} · salah {c.wrong} · kosong {c.unanswered}</p>
+                  <p className="mt-1 text-[11px] text-slate-500">Benar {c.correct} · salah {c.wrong} · kosong {c.unanswered}</p>
                 </div>
               );
             })}
@@ -118,8 +118,8 @@ export function AttemptDetail({ detail, onClose, onAction }: {
         </section>
 
         <div className="grid items-stretch gap-4 sm:grid-cols-2">
-          <section className={`${card} p-4`}>
-            <h3 className="text-[13px] font-semibold text-slate-900">Peta jawaban</h3>
+          <section className={`${card} p-3.5`}>
+            <h3 className="text-[12.5px] font-semibold text-slate-900">Peta jawaban</h3>
             <div className="mt-3 grid max-h-44 grid-cols-10 gap-1 overflow-y-auto">
               {Array.from({ length: attempt.totalQuestions }, (_, i) => {
                 const w = byNumber.get(i + 1);
@@ -135,14 +135,14 @@ export function AttemptDetail({ detail, onClose, onAction }: {
             </div>
             <p className="mt-2 text-[11px] text-slate-500">Hijau benar · marun salah · abu kosong</p>
           </section>
-          <section className={`${card} p-4`}>
-            <h3 className="text-[13px] font-semibold text-slate-900">Subtopik terlemah</h3>
-            {weak.length === 0 ? <p className="mt-3 text-[12.5px] text-slate-500">Semua dijawab optimal.</p> : (
+          <section className={`${card} p-3.5`}>
+            <h3 className="text-[12.5px] font-semibold text-slate-900">Subtopik terlemah</h3>
+            {weak.length === 0 ? <p className="mt-3 text-[12px] text-slate-500">Semua dijawab optimal.</p> : (
               <ul className="mt-3 space-y-2">
                 {weak.map(([topic, n]) => (
-                  <li key={topic} className="flex items-center justify-between gap-3 text-[12.5px]">
+                  <li key={topic} className="flex items-center justify-between gap-3 text-[12px]">
                     <span className="truncate text-slate-700">{topic}</span>
-                    <b className="shrink-0 rounded-md bg-maroon-50 px-2 py-0.5 text-[11.5px] text-maroon-700 tabular-nums">{num(n)}</b>
+                    <b className="shrink-0 rounded-md bg-maroon-50 px-2 py-0.5 text-[11px] text-maroon-700 tabular-nums">{num(n)}</b>
                   </li>
                 ))}
               </ul>
@@ -152,26 +152,26 @@ export function AttemptDetail({ detail, onClose, onAction }: {
 
         <section>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-[13px] font-semibold text-slate-900">Salah dan kosong</h3>
+            <h3 className="text-[12.5px] font-semibold text-slate-900">Salah dan kosong</h3>
             <Segmented label="Saring soal" value={filter} onChange={setFilter}
               options={[{ value: "ALL", label: `Semua ${wrongItems.length}` }, { value: "WRONG", label: `Salah ${wrongItems.length - empty}` }, { value: "UNANSWERED", label: `Kosong ${empty}` }]} />
           </div>
           <ul className="mt-3 space-y-3">
             {shown.map((w) => (
-              <li key={w.questionId} id={`soal-${w.number}`} className={`${card} p-4`}>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+              <li key={w.questionId} id={`soal-${w.number}`} className={`${card} p-3.5`}>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <span className="text-slate-500"><b className="text-slate-900">No. {w.number}</b> · {w.category} · {w.subTopic}</span>
                   <span className="inline-flex items-center gap-1 font-semibold text-maroon-700">
                     {w.status === "UNANSWERED" ? <><Clock3 className="size-3" /> Kosong</> : w.status === "SUBOPTIMAL_TKP" ? `Poin ${w.userScore}/5` : <><XCircle className="size-3" /> Salah</>}
                   </span>
                 </div>
-                <QuestionContent text={w.stem} className="mt-2 text-[13px] leading-relaxed text-slate-900" />
+                <QuestionContent text={w.stem} className="mt-2 text-[12.5px] leading-relaxed text-slate-900" />
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  <div className="rounded-xl bg-maroon-50/70 px-3 py-2 text-[12px]">
+                  <div className="rounded-lg bg-maroon-50/70 px-3 py-2 text-[11.5px]">
                     <p className="font-semibold text-maroon-700">Dijawab: {w.userKey ? `${w.userKey} (${w.userScore} poin)` : "kosong"}</p>
                     {w.userText && <p className="mt-0.5 line-clamp-2 text-slate-600">{w.userText}</p>}
                   </div>
-                  <div className="rounded-xl bg-emerald-50/70 px-3 py-2 text-[12px]">
+                  <div className="rounded-lg bg-emerald-50/70 px-3 py-2 text-[11.5px]">
                     <p className="font-semibold text-emerald-700">Kunci: {w.bestKey} ({w.bestScore} poin)</p>
                     <p className="mt-0.5 line-clamp-2 text-slate-600">{w.bestText}</p>
                   </div>

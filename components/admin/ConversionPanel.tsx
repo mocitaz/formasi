@@ -19,32 +19,32 @@ export function ConversionPanel({ data, days, local }: { data: ConversionSummary
   ];
   const revenue = data.channels.reduce((sum, row) => sum + row.revenue, 0);
   return (
-    <div className="space-y-8 px-5 pt-3 pb-7 sm:px-6">
-      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+    <div className="space-y-6 px-4 pt-3 pb-6 sm:px-5">
+      <div className="grid gap-x-12 gap-y-7 lg:grid-cols-2">
         <section>
-          <h2 className="text-[13.5px] font-semibold text-slate-900">Perjalanan pengunjung</h2>
-          <p className="mt-0.5 text-[12.5px] text-slate-500">{days} hari terakhir, persentase dari tahap sebelumnya</p>
+          <h2 className="text-[12.5px] font-semibold text-slate-900">Perjalanan pengunjung</h2>
+          <p className="mt-0.5 text-[12px] text-slate-500">{days} hari terakhir, persentase dari tahap sebelumnya</p>
           <CountList className="mt-2" rows={STEPS.map(([key, label], i) => ({
             key, label, note: i ? rate(data.steps[i], data.steps[i - 1]) : undefined, value: num(data.steps[i]),
           }))} />
         </section>
         <section>
-          <h2 className="text-[13.5px] font-semibold text-slate-900">Rasio per aktivitas</h2>
-          <p className="mt-0.5 text-[12.5px] text-slate-500">Tanda — berarti belum ada sampel</p>
+          <h2 className="text-[12.5px] font-semibold text-slate-900">Rasio per aktivitas</h2>
+          <p className="mt-0.5 text-[12px] text-slate-500">Tanda — berarti belum ada sampel</p>
           <CountList className="mt-2" rows={ratios.map(([label, { converted, eligible }]) => ({
             key: label, label, note: `${num(converted)} / ${num(eligible)}`, value: rate(converted, eligible),
           }))} />
         </section>
       </div>
       <section>
-        <div className="flex justify-between gap-2 text-[13.5px] font-semibold text-slate-900 tabular-nums">
+        <div className="flex justify-between gap-2 text-[12.5px] font-semibold text-slate-900 tabular-nums">
           <h2>Pendapatan per kanal</h2><span>Rp{num(revenue)}</span>
         </div>
-        {data.channels.length === 0 ? <p className="mt-2 text-[12.5px] text-slate-500">Belum ada pembayaran pada periode ini.</p> : (
+        {data.channels.length === 0 ? <p className="mt-2 text-[12px] text-slate-500">Belum ada pembayaran pada periode ini.</p> : (
           <CountList className="mt-2 max-h-64 overflow-auto" rows={data.channels.map((row) => ({ key: row.channel, label: row.channel, note: `${num(row.orders)} pesanan`, value: `Rp${num(row.revenue)}` }))} />
         )}
       </section>
-      <details className="text-[12.5px] leading-5 text-slate-500">
+      <details className="text-[12px] leading-5 text-slate-500">
         <summary className="cursor-pointer font-medium text-slate-700">Cara menghitung</summary>
         <ul className="mt-2 list-disc space-y-1.5 pl-4">
           <li>Tiap tahap menghitung browser unik yang melewati semua tahap sebelumnya secara berurutan. Setelah daftar, aktivitas mengikuti akun yang sama.</li>

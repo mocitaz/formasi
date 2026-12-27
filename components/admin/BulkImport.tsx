@@ -115,7 +115,7 @@ export function BulkImport({ isAdmin, questions, onClose, onImported, notify }: 
         <Button variant="ghost" onClick={() => setText(SAMPLE)}>
           Isi dengan contoh
         </Button>
-        <span className="text-[13px] text-muted">Maksimal {MAX} soal sekali impor.{!isAdmin && " Soal selain draf masuk antrean tinjauan admin."}</span>
+        <span className="text-[12.5px] text-muted">Maksimal {MAX} soal sekali impor.{!isAdmin && " Soal selain draf masuk antrean tinjauan admin."}</span>
       </div>
       <Textarea
         aria-label="Isi JSON"
@@ -123,9 +123,9 @@ export function BulkImport({ isAdmin, questions, onClose, onImported, notify }: 
         value={text}
         spellCheck={false}
         onChange={(e) => setText(e.target.value)}
-        className="num mt-3 h-72 !text-[12.5px] [field-sizing:fixed]"
+        className="num mt-3 h-72 !text-[12px] [field-sizing:fixed]"
       />
-      <div aria-live="polite" className="mt-3 text-[13.5px]">
+      <div aria-live="polite" className="mt-3 text-[12.5px]">
         {ready && (
           <p className="text-emerald-800">
             {parsed.items.length} soal siap diimpor.

@@ -23,7 +23,7 @@ export function TryoutShelf({ open, locked, quota, priceFrom }: {
   return (
     <section className="@container min-w-0">
       <div className="mb-3 flex min-h-9 flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold tracking-tight">{exhausted ? "Lanjut latihan" : "Tryout untukmu"}</h2>
+        <h2 className="text-[15px] font-semibold tracking-tight">{exhausted ? "Lanjut latihan" : "Tryout untukmu"}</h2>
         <Link href="/dashboard?tab=tryout" className="inline-flex min-h-9 items-center text-[13px] font-medium text-slate-500 hover:text-maroon-600 sm:hidden">Lihat semua</Link>
         <div className="flex w-full items-center gap-1 sm:w-auto">
           {FILTERS.map(f => (
@@ -56,7 +56,7 @@ export function TryoutShelf({ open, locked, quota, priceFrom }: {
           <p className="text-sm text-slate-600">
             {open.length || locked.length ? `Tidak ada tryout ${filter} yang belum dikerjakan.` : "Semua tryout sudah kamu kerjakan."}
           </p>
-          <Link href="/dashboard?tab=tryout&section=buku-salah" className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-maroon-50 px-4 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-100">
+          <Link href="/dashboard?tab=tryout&section=buku-salah" className="inline-flex min-h-10 lg:min-h-8 items-center gap-1.5 rounded-full bg-maroon-50 px-4 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-100">
             Tinjau Buku Salah <ArrowRight aria-hidden size={14} />
           </Link>
         </div>

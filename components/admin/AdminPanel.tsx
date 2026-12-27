@@ -43,11 +43,11 @@ import { QuestionList } from "./QuestionList";
 import { returnedItems, Review, reviewQueue } from "./Review";
 import { AdminSidebar, type NavGroup } from "./AdminSidebar";
 import { AdminTopbar } from "./AdminTopbar";
-import { FormLoading, ListLoading, OverviewLoading } from "./Loading";
+import { FormLoading, ListLoading, OverviewLoading, StatsLoading } from "./Loading";
 import { ADMIN_ONLY, TAB_SLUG, type TabId } from "./tabs";
 import { callApi, ConfirmDialog, type Notify } from "./ui";
 
-const Analytics = dynamic(() => import("./Analytics").then(m => m.Analytics), { loading: ListLoading });
+const Analytics = dynamic(() => import("./Analytics").then(m => m.Analytics), { loading: StatsLoading });
 const AuditLog = dynamic(() => import("./AuditLog").then(m => m.AuditLog), { loading: ListLoading });
 const BulkImport = dynamic(() => import("./BulkImport").then(m => m.BulkImport));
 const ChatInsights = dynamic(() => import("./ChatInsights").then(m => m.ChatInsights), { loading: ListLoading });
@@ -58,7 +58,7 @@ const Broadcasts = dynamic(() => import("./Broadcasts").then(m => m.Broadcasts),
 const Health = dynamic(() => import("./Health").then(m => m.Health), { loading: ListLoading });
 const FormasiRadar = dynamic(() => import("./FormasiRadar").then(m => m.FormasiRadar), { loading: ListLoading });
 const ItemAnalysis = dynamic(() => import("./ItemAnalysis").then(m => m.ItemAnalysis), { loading: ListLoading });
-const Orders = dynamic(() => import("./Orders").then(m => m.Orders), { loading: ListLoading });
+const Orders = dynamic(() => import("./Orders").then(m => m.Orders), { loading: StatsLoading });
 const Packages = dynamic(() => import("./Packages").then(m => m.Packages), { loading: ListLoading });
 const Pricing = dynamic(() => import("./Pricing").then(m => m.Pricing), { loading: ListLoading });
 const Promo = dynamic(() => import("./Promo").then(m => m.Promo), { loading: ListLoading });
@@ -66,7 +66,7 @@ const QuestionEditor = dynamic(() => import("./QuestionEditor").then(m => m.Ques
 const Reports = dynamic(() => import("./Reports").then(m => m.Reports), { loading: ListLoading });
 const SeoMonitor = dynamic(() => import("./SeoMonitor").then(m => m.SeoMonitor), { loading: ListLoading });
 const TryoutMonitor = dynamic(() => import("./TryoutMonitor").then(m => m.TryoutMonitor), { loading: ListLoading });
-const UsersView = dynamic(() => import("./Users").then(m => m.UsersView), { loading: ListLoading });
+const UsersView = dynamic(() => import("./Users").then(m => m.UsersView), { loading: StatsLoading });
 const UserDetail = dynamic(() => import("./UserDetail").then(m => m.UserDetail), { loading: ListLoading });
 
 type Props = {
@@ -232,14 +232,14 @@ export function AdminPanel(props: Props) {
 
   return (
     <div className="flex min-h-dvh bg-white text-slate-900">
-      <aside className={`sticky top-0 z-[31] hidden h-dvh shrink-0 border-r border-slate-100 bg-surface motion-safe:transition-[width] motion-safe:duration-300 lg:block ${collapsed ? "w-[65px]" : "w-[232px]"}`}>
+      <aside className={`sticky top-0 z-[31] hidden h-dvh shrink-0 border-r border-slate-100 bg-surface motion-safe:transition-[width] motion-safe:duration-300 lg:block ${collapsed ? "w-[55px]" : "w-[204px]"}`}>
         <AdminSidebar {...sidebar} compact={collapsed} />
       </aside>
 
       <dialog ref={drawer} aria-label="Navigasi admin" className="mobile-drawer"
         onClick={event => { if (event.target === event.currentTarget) drawer.current?.close(); }}>
         <div className="relative h-full w-[280px] max-w-[88vw] shadow-xl">
-          <button type="button" aria-label="Tutup menu" className="absolute right-2 top-[calc(.75rem+env(safe-area-inset-top))] grid size-11 place-items-center rounded-xl hover:bg-maroon-50" onClick={() => drawer.current?.close()}>
+          <button type="button" aria-label="Tutup menu" className="absolute right-2 top-[calc(.75rem+env(safe-area-inset-top))] grid size-11 place-items-center rounded-lg hover:bg-maroon-50" onClick={() => drawer.current?.close()}>
             <X size={18} />
           </button>
           <AdminSidebar {...sidebar} />
@@ -250,9 +250,9 @@ export function AdminPanel(props: Props) {
         <AdminTopbar groups={groups} name={currentUser.name} avatarUrl={currentUser.avatarUrl} role={ROLE_LABEL[currentUser.role]} pending={pending}
           openMenu={() => drawer.current?.showModal()} collapsed={collapsed} onToggleSidebar={toggleSidebar} onSelect={(id) => navigate(id)}
           onFindUser={isAdmin ? (q) => move(`/admin?tab=${TAB_SLUG.users}&q=${encodeURIComponent(q)}`, "users") : undefined} />
-        <div className="admin-content mx-auto w-full max-w-[1344px] px-4 pt-6 pb-20 sm:px-8 sm:pt-8">
+        <div className="admin-content mx-auto w-full max-w-[1344px] px-3.5 pt-6 pb-20 sm:px-8 sm:pt-8">
           <RefreshBar />
-          {moving ? (target === "overview" ? <OverviewLoading /> : <ListLoading />) : questionId && (bank.pending || bank.failed) ? (bank.pending ? <FormLoading /> : bank.failed) : questionId && (editing || questionId === "baru") ? (
+          {moving ? (target === "overview" ? <OverviewLoading /> : target && ["orders", "analytics", "users", "questions"].includes(target) ? <StatsLoading /> : <ListLoading />) : questionId && (bank.pending || bank.failed) ? (bank.pending ? <FormLoading /> : bank.failed) : questionId && (editing || questionId === "baru") ? (
             <QuestionEditor
               // Usulan yang baru terkirim menjadi titik awal editor, jadi formulirnya dibuka ulang
               key={`${questionId}:${isAdmin ? "" : (proposal?.id ?? "")}`}
@@ -276,7 +276,7 @@ export function AdminPanel(props: Props) {
           ) : (
             <>
               <div>
-                {questionId && <p className="mb-4 rounded-2xl bg-amber-50 px-4 py-2.5 text-[13.5px] text-amber-950">Soal {questionId} tidak ada lagi di bank soal.</p>}
+                {questionId && <p className="mb-4 rounded-xl bg-amber-50 px-3.5 py-2 text-[12.5px] text-amber-950">Soal {questionId} tidak ada lagi di bank soal.</p>}
                 {data.summary && (
                   <Overview isAdmin={isAdmin} summary={data.summary}
                     go={(t) => navigate(t)}
@@ -291,7 +291,7 @@ export function AdminPanel(props: Props) {
                     refreshing={bank.refreshing} filter={filter} onFilter={setFilter} onOpen={openQuestion}
                     onImport={openImport} onDeleted={refreshBank} onRestored={refreshBank} notify={notify}
                   />
-                ) : bank.pending ? <ListLoading /> : bank.failed ?? <button onClick={() => navigate("questions")}>Kembali ke daftar soal</button>)}
+                ) : bank.pending ? <StatsLoading /> : bank.failed ?? <button onClick={() => navigate("questions")}>Kembali ke daftar soal</button>)}
                 {data.catalog && (
                   <Packages packages={data.catalog.packages} questions={data.catalog.items}
                     lockedIds={data.catalog.lockedQuestionIds ?? []} isAdmin={isAdmin}
@@ -362,7 +362,7 @@ function Toast({ toast, onClose }: { toast: { message: string; tone: "ok" | "err
           ref={(el) => {
             el?.showPopover?.();
           }}
-          className={`fixed inset-auto right-4 bottom-4 m-0 flex max-w-[min(420px,calc(100vw-2rem))] items-start gap-2.5 rounded-2xl py-3 pr-2 pl-4 text-sm text-white shadow-xl ${
+          className={`fixed inset-auto right-4 bottom-4 m-0 flex max-w-[min(420px,calc(100vw-2rem))] items-start gap-2.5 rounded-xl py-2.5 pr-2 pl-4 text-[12.5px] text-white shadow-xl ${
             toast.tone === "error" ? "bg-maroon-800" : "bg-ink"
           }`}
         >

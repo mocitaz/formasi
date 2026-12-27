@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Ban, Check, Copy, Crown, Hourglass, Users } from "lucide-react";
+import { Check, Copy, Crown, Hourglass, UserPlus, Users } from "lucide-react";
 import { UserAvatar } from "@/components/UserAvatar";
 import { num, relatif, tanggal } from "@/lib/format";
 import type { ManagedUser } from "@/lib/tryout/runtime";
@@ -38,7 +38,7 @@ export function UsersView({
   const [credential, setCredential] = useState<Credential | null>(null);
 
   const params = new URLSearchParams({ search, role, tier, page: String(pageNo), ...(neverTried ? { tryout: "never" } : {}) });
-  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof userPage>>>("/api/admin/users?" + params);
+  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof userPage>>>("/api/admin/users?" + params, "stats");
   const { data: insights } = useAdminPage<Awaited<ReturnType<typeof userInsights>>>("/api/admin/users/insights");
   if (!data) return message;
   const { users: rows, stats, page, pages, total } = data;
@@ -48,30 +48,37 @@ export function UsersView({
   const pick = (r: typeof role, t: typeof tier) => {
     setRole(r);
     setTier(t);
+    setNeverTried(false);
     setPageNo(1);
     setView("list");
   };
+  // Angkanya hanya menghitung peserta, jadi daftarnya juga
+  const filterNever = (on: boolean) => {
+    setNeverTried(on);
+    setRole(on ? "USER" : "ALL");
+    setPageNo(1);
+  };
+  const allUsers = role === "USER" && tier === "ALL" && !neverTried;
   const signups = insights?.signups ?? [];
   const peak = Math.max(1, ...signups.map((d) => d.n));
   const recent = signups.slice(-7).reduce((sum, d) => sum + d.n, 0);
-  const share = (n: number) => (stats.USER ? Math.round((n * 100) / stats.USER) : 0);
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
-      <PageHeader title="Pengguna" desc={insights ? `${num(recent)} orang mendaftar dalam 7 hari terakhir` : "Akun peserta dan tim"}>
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <PageHeader title="Pengguna" desc={stats.suspended ? `Akun peserta dan tim, ${num(stats.suspended)} nonaktif` : "Akun peserta dan tim"}>
         <a href={`/api/admin/users/csv?${params}`} className={buttonClass("outline")}>Unduh CSV</a>
         <Button variant="primary" onClick={() => setCreating(true)}>Tambah pengguna</Button>
       </PageHeader>
 
       <StatCards items={[
-        { label: "Peserta", value: num(stats.USER), note: `${num(staff)} akun tim`, icon: Users, tone: "blue", active: role === "USER" && tier === "ALL", onClick: () => pick(role === "USER" && tier === "ALL" ? "ALL" : "USER", "ALL") },
-        { label: "Berbayar", value: num(stats.paid), note: `${share(stats.paid)}% dari peserta`, icon: Crown, tone: "green", active: tier === "PAID", onClick: () => (tier === "PAID" ? pick("ALL", "ALL") : pick("USER", "PAID")) },
-        { label: "Belum tryout", value: insights ? num(insights.neverTried) : "…", note: "belum pernah mencoba", icon: Hourglass, tone: "amber", active: neverTried, onClick: () => { setNeverTried(!neverTried); setPageNo(1); setView("list"); } },
-        { label: "Nonaktif", value: num(stats.suspended), note: stats.suspended ? "tidak bisa masuk" : "semua akun aktif", icon: Ban, tone: "red" },
+        { label: "Peserta", value: num(stats.USER), note: `${num(staff)} akun tim`, icon: Users, tone: "blue", active: allUsers, onClick: () => pick(allUsers ? "ALL" : "USER", "ALL") },
+        { label: "Berbayar", value: num(stats.paid), note: `${stats.USER ? Math.round((stats.paid * 100) / stats.USER) : 0}% dari peserta`, icon: Crown, tone: "green", active: tier === "PAID", onClick: () => (tier === "PAID" ? pick("ALL", "ALL") : pick("USER", "PAID")) },
+        { label: "Pendaftar baru", value: insights ? num(recent) : "…", note: "7 hari terakhir", icon: UserPlus, tone: "violet" },
+        { label: "Belum tryout", value: insights ? num(insights.neverTried) : "…", note: "belum pernah mencoba", icon: Hourglass, tone: "amber", active: neverTried, onClick: () => { filterNever(!neverTried); setView("list"); } },
       ]} />
 
       <Panel>
-        <div className="flex flex-wrap items-center gap-2 p-4 pb-3 sm:p-5 sm:pb-3">
+        <div className="flex flex-wrap items-center gap-2 p-3.5 pb-3 sm:p-4 sm:pb-3">
           <Segmented label="Tampilan" value={view} onChange={setView} options={[
             { value: "list", label: <TabLabel n={num(all)}>Daftar</TabLabel> },
             { value: "stats", label: "Statistik" },
@@ -91,9 +98,9 @@ export function UsersView({
                   <option value="PAID">Semua berbayar</option>
                   {Object.entries(TIER_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                 </Select>
-                <Select aria-label="Aktivitas tryout" value={neverTried ? "never" : "all"} onChange={(e) => { setNeverTried(e.target.value === "never"); setPageNo(1); }} className="max-sm:col-span-2 sm:w-48">
+                <Select aria-label="Aktivitas tryout" value={neverTried ? "never" : "all"} onChange={(e) => filterNever(e.target.value === "never")} className="max-sm:col-span-2 sm:w-48">
                   <option value="all">Semua aktivitas</option>
-                  <option value="never">Belum pernah tryout</option>
+                  <option value="never">Belum pernah tryout{insights && ` (${num(insights.neverTried)})`}</option>
                 </Select>
               </div>
             </>
@@ -101,19 +108,19 @@ export function UsersView({
         </div>
 
         {view === "stats" ? (
-          <div className="grid gap-x-12 gap-y-8 px-5 pt-3 pb-7 sm:px-6 lg:grid-cols-2">
+          <div className="grid gap-x-12 gap-y-7 px-4 pt-3 pb-6 sm:px-5 lg:grid-cols-2">
             <section>
-              <h2 className="text-[13.5px] font-semibold text-slate-900">Pendaftar 14 hari</h2>
-              <p className="mt-0.5 text-[12.5px] text-slate-500">Peserta baru per hari</p>
-              <div className="mt-5 flex h-40 items-end gap-1.5 border-b border-slate-100">
+              <h2 className="text-[12.5px] font-semibold text-slate-900">Pendaftar 14 hari</h2>
+              <p className="mt-0.5 text-[12px] text-slate-500">Peserta baru per hari</p>
+              <div className="mt-5 flex h-32 items-end gap-1.5 border-b border-slate-100">
                 {signups.map((d) => (
                   <span key={d.date} title={`${tanggal(d.date)} · ${num(d.n)} pendaftar`} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
-                    {d.n > 0 && <span className="text-[11.5px] text-slate-700 tabular-nums">{num(d.n)}</span>}
+                    {d.n > 0 && <span className="text-[11px] text-slate-700 tabular-nums">{num(d.n)}</span>}
                     <span className={`w-full rounded-t ${d.n ? "bg-maroon-600" : "bg-slate-200"}`} style={{ height: `${d.n ? Math.max(6, (d.n / peak) * 82) : 1}%` }} />
                   </span>
                 ))}
               </div>
-              <div className="mt-2 flex justify-between text-[11.5px] text-slate-400">
+              <div className="mt-2 flex justify-between text-[11px] text-slate-500">
                 <span>{signups[0] && tanggal(signups[0].date)}</span>
                 <span>{signups.length > 0 && tanggal(signups[signups.length - 1].date)}</span>
               </div>
@@ -127,11 +134,11 @@ export function UsersView({
             </div>
           </div>
         ) : <>
-        <div className="admin-rows px-4 pb-3 sm:px-5" data-stale={refreshing}>{rows.length === 0 ? (
+        <div className="admin-rows px-3.5 pb-3 sm:px-4" data-stale={refreshing}>{rows.length === 0 ? (
           <Empty title="Tidak ada pengguna yang cocok" />
         ) : (
           <>
-            <div className={`grid ${COLUMNS} min-h-10 items-center gap-x-4 rounded-lg bg-surface px-3 text-[12px] text-slate-500`}>
+            <div className={`grid ${COLUMNS} min-h-8 items-center gap-x-4 rounded-lg bg-surface px-3 text-[11.5px] text-slate-500`}>
               <span>Pengguna</span>
               <span className="hidden lg:block">Masuk lewat</span>
               <span className="hidden lg:block">Paket</span>
@@ -141,13 +148,13 @@ export function UsersView({
             </div>
             <ul className="divide-y divide-slate-100">
               {rows.map((u) => (
-                <li key={u.id} className={`relative grid ${COLUMNS} items-center gap-x-4 rounded-lg px-3 py-3 text-[12.5px] text-slate-500 hover:bg-surface`}>
+                <li key={u.id} className={`relative grid ${COLUMNS} items-center gap-x-4 rounded-lg px-3 py-2.5 text-[12px] text-slate-500 hover:bg-surface`}>
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <UserAvatar name={u.name} avatarUrl={u.avatarUrl} className="size-8!" />
+                    <UserAvatar name={u.name} avatarUrl={u.avatarUrl} className="size-7!" />
                     <div className="min-w-0">
                       {/* Seluruh baris membuka detail */}
-                      <button type="button" onClick={() => onDetail(u.id)} className="block max-w-full truncate text-left text-[13px] text-slate-900 after:absolute after:inset-0">{u.name}</button>
-                      <p className="truncate text-[12px] text-slate-400">
+                      <button type="button" onClick={() => onDetail(u.id)} className="block max-w-full truncate text-left text-[12.5px] text-slate-900 after:absolute after:inset-0">{u.name}</button>
+                      <p className="truncate text-[11.5px] text-slate-500">
                         {u.status === "SUSPENDED" && <span className="text-maroon-600">Nonaktif · </span>}{u.email}
                       </p>
                     </div>
@@ -204,10 +211,10 @@ export function UsersView({
 function Shares({ title, rows }: { title: string; rows: [string, number][] }) {
   return (
     <section>
-      <h2 className="text-[13.5px] font-semibold text-slate-900">{title}</h2>
-      <ul className="mt-2 divide-y divide-slate-100 text-[12.5px]">
+      <h2 className="text-[12.5px] font-semibold text-slate-900">{title}</h2>
+      <ul className="mt-2 divide-y divide-slate-100 text-[12px]">
         {rows.map(([label, n]) => (
-          <li key={label} className="flex justify-between gap-3 py-2.5">
+          <li key={label} className="flex justify-between gap-3 py-2">
             <span className="truncate text-slate-500">{label}</span><b className="font-semibold text-slate-900 tabular-nums">{num(n)}</b>
           </li>
         ))}
@@ -220,7 +227,7 @@ function Cell({ value, note }: { value: string; note?: string }) {
   return (
     <div className="hidden min-w-0 lg:block">
       <p className="truncate text-slate-700" suppressHydrationWarning>{value}</p>
-      {note && <p className="truncate text-[12px] text-slate-400">{note}</p>}
+      {note && <p className="truncate text-[11.5px] text-slate-500">{note}</p>}
     </div>
   );
 }
@@ -242,10 +249,10 @@ export function CredentialDialog({ credential, onClose }: { credential: Credenti
         </Button>
       }
     >
-      <p className="text-sm text-slate-600">
+      <p className="text-[12.5px] text-slate-600">
         Kirim password ini ke <strong className="text-ink">{credential.email}</strong>. Password hanya ditampilkan sekali.
       </p>
-      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-surface py-2 pl-4 pr-2">
+      <div className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-surface py-2 pl-4 pr-2">
         <code className="num text-base font-semibold text-ink select-all">{credential.password}</code>
         <Button
           size="sm"
@@ -340,7 +347,7 @@ function CreateUser({ onClose, onCreated, notify }: { onClose: () => void; onCre
         )}
         <div className="-mt-4 sm:col-span-2"><ProofFields value={proof} onChange={setProof} /></div>
       </form>
-      <p className="mt-4 text-[13px] text-muted">Password sementara dibuat otomatis dan ditampilkan setelah pengguna disimpan.</p>
+      <p className="mt-4 text-[12.5px] text-muted">Password sementara dibuat otomatis dan ditampilkan setelah pengguna disimpan.</p>
     </Dialog>
   );
 }
@@ -441,8 +448,8 @@ export function ManageUser({
       <div className="space-y-6">
         <div className="flex items-center gap-3.5">
           <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size="lg" tone="soft" />
-          <div className="min-w-0 flex-1 text-[12.5px] text-slate-500">
-            <p className="truncate text-[15px] font-semibold text-slate-900">{user.name}</p>
+          <div className="min-w-0 flex-1 text-[12px] text-slate-500">
+            <p className="truncate text-[13px] font-semibold text-slate-900">{user.name}</p>
             <p className="truncate">{user.email}</p>
             <p className="mt-1">
               <StatusText tone={active ? "green" : "red"}>{active ? "Aktif" : "Nonaktif"}</StatusText> · {ROLE_LABEL[user.role]} · {user.role === "USER" ? TIER_LABEL[user.activeTier] : "Akses penuh"}
@@ -450,17 +457,17 @@ export function ManageUser({
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200/70 bg-slate-100">
           {facts.map(([k, v]) => (
-            <div key={k} className="bg-white px-4 py-3">
-              <dt className="text-[11.5px] text-slate-500">{k}</dt>
-              <dd className="mt-0.5 truncate text-[13px] text-slate-900" title={v}>{v}</dd>
+            <div key={k} className="bg-white px-3.5 py-2.5">
+              <dt className="text-[11px] text-slate-500">{k}</dt>
+              <dd className="mt-0.5 truncate text-[12.5px] text-slate-900" title={v}>{v}</dd>
             </div>
           ))}
         </dl>
 
         <section>
-          <h3 className="text-[13px] font-semibold text-slate-900">Akses</h3>
+          <h3 className="text-[12.5px] font-semibold text-slate-900">Akses</h3>
           <div className="mt-3 grid gap-3.5 sm:grid-cols-2">
             <Field label="Peran" hint={isSelf ? "Peran akun sendiri tidak bisa diubah di sini." : ROLE_HINT[role]}>
               <Select value={role} disabled={isSelf || busy} onChange={(e) => setRole(e.target.value as ManagedUser["role"])}>
@@ -482,17 +489,17 @@ export function ManageUser({
         </section>
 
         <section>
-          <h3 className="text-[13px] font-semibold text-slate-900">Tindakan akun</h3>
+          <h3 className="text-[12.5px] font-semibold text-slate-900">Tindakan akun</h3>
           <ul className="mt-1 divide-y divide-slate-100">
             {([
               { id: "reset", title: "Reset password", note: "Buat password sementara, semua perangkat keluar.", label: "Reset", show: true },
               { id: "status", title: active ? "Nonaktifkan akun" : "Aktifkan lagi", note: active ? "Tidak bisa masuk, datanya tetap ada." : "Bisa masuk dengan password yang sama.", label: active ? "Nonaktifkan" : "Aktifkan", show: !isSelf },
               { id: "delete", title: "Hapus akun", note: "Permanen. Ditolak bila ada riwayat ujian atau pembayaran.", label: "Hapus", show: !isSelf },
             ] as const).filter((x) => x.show).map(({ id, title, note, label }) => (
-              <li key={id} className="flex items-center gap-4 py-3">
+              <li key={id} className="flex items-center gap-4 py-2.5">
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] text-slate-900">{title}</span>
-                  <span className="block text-[11.5px] text-slate-500">{note}</span>
+                  <span className="block text-[12.5px] text-slate-900">{title}</span>
+                  <span className="block text-[11px] text-slate-500">{note}</span>
                 </span>
                 <Button size="sm" variant={id === "delete" ? "danger" : "outline"} disabled={busy} onClick={() => setConfirm(id)}>{label}</Button>
               </li>

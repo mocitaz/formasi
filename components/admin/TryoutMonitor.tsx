@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ClipboardCheck, Timer, Trophy, Zap } from "lucide-react";
 import type {
   AdminAttemptDetail,
   AdminAttemptRow,
@@ -13,7 +12,7 @@ import { ParticipantConfirm, type ParticipantAction } from "./ParticipantActions
 import { Button, callApi, Empty, Input, paginate, Pagination, Panel, SearchInput, Segmented, Select, type Notify } from "./ui";
 import { ListLoading } from "./Loading";
 import { AttemptDetail, fmtDuration } from "./AttemptDetail";
-import { PageHeader, StatCards, StatusText, TabLabel } from "./page";
+import { PageHeader, StatusText, TabLabel } from "./page";
 import { ReloadButton, useRefreshStatus } from "./Refresh";
 
 type SessionsResponse = {
@@ -171,21 +170,14 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
   const live = filteredLive;
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
-      <PageHeader title="Pantau tryout" desc={data.summary.liveCount ? `${num(data.summary.liveCount)} peserta sedang ujian` : "Tidak ada yang sedang ujian"}>
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <PageHeader title="Pantau tryout" desc={data.summary.totalAttempts ? `${num(data.summary.totalAttempts)} pengerjaan selesai, ${data.summary.passRatePct}% lolos PG, rata-rata skor ${num(data.summary.avgScore)} dalam ${fmtDuration(data.summary.avgDurationSec)}` : "Belum ada pengerjaan yang selesai"}>
         <ReloadButton busy={loading} stamp={data} onClick={() => void load(false)} />
         <Button disabled={!filteredAttempts.length} onClick={exportCsv}>Unduh CSV</Button>
       </PageHeader>
 
-      <StatCards items={[
-        { label: "Selesai", value: num(data.summary.totalAttempts), note: `rata-rata skor ${num(data.summary.avgScore)}`, icon: ClipboardCheck, tone: "blue" },
-        { label: "Lolos PG", value: `${data.summary.passRatePct}%`, note: `${num(data.summary.passedCount)} pengerjaan SKD`, icon: Trophy, tone: "green" },
-        { label: "Rata-rata waktu", value: fmtDuration(data.summary.avgDurationSec), note: "per pengerjaan", icon: Timer, tone: "amber" },
-        { label: "Terlalu cepat", value: num(fast), note: onlyFast ? "sedang disaring" : "kemungkinan asal klik", icon: Zap, tone: "red", active: onlyFast, onClick: () => { setOnlyFast(!onlyFast); setView("finished"); setPageNo(1); } },
-      ]} />
-
       <Panel>
-        <div className="space-y-3 p-4 sm:p-5">
+        <div className="space-y-3 p-3.5 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Segmented label="Tampilan" value={view} onChange={(v) => { setView(v); setPageNo(1); }}
               options={[
@@ -200,47 +192,48 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
               <option value="ALL">Paket</option>
               {data.packages.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
             </Select>
-            <Select aria-label="Status passing grade" value={pgFilter} onChange={(e) => { setPgFilter(e.target.value as typeof pgFilter); setPageNo(1); }} className="sm:w-40">
-              <option value="ALL">Hasil PG</option>
+            <Select aria-label="Status passing grade" value={onlyFast ? "FAST" : pgFilter} onChange={(e) => { const v = e.target.value; setOnlyFast(v === "FAST"); setPgFilter(v === "FAST" ? "ALL" : (v as typeof pgFilter)); setPageNo(1); }} className="sm:w-40">
+              <option value="ALL">Semua hasil</option>
               <option value="PASSED">Lolos PG</option>
               <option value="FAILED">Belum PG</option>
+              <option value="FAST">Terlalu cepat ({num(fast)})</option>
             </Select>
             <Input type="date" aria-label="Dari tanggal" value={range.from} max={range.to || undefined} onChange={(e) => { setRange((r) => ({ ...r, from: e.target.value })); setPageNo(1); }} className="sm:w-40" />
             <Input type="date" aria-label="Sampai tanggal" value={range.to} min={range.from || undefined} onChange={(e) => { setRange((r) => ({ ...r, to: e.target.value })); setPageNo(1); }} className="sm:w-40" />
             {view === "live" && (
-              <label className="flex items-center gap-2 text-[12.5px] text-slate-500 max-sm:col-span-2">
+              <label className="flex items-center gap-2 text-[12px] text-slate-500 max-sm:col-span-2">
                 <input type="checkbox" checked={autoRefresh} onChange={(e) => setAutoRefresh(e.target.checked)} /> Segarkan tiap 30 detik
               </label>
             )}
           </div>
         </div>
 
-        <div className="px-4 pb-3 sm:px-5">
+        <div className="px-3.5 pb-3 sm:px-4">
           {view === "stats" ? (
-            <div className="grid gap-x-12 gap-y-8 px-1 pt-3 pb-4 lg:grid-cols-2">
+            <div className="grid gap-x-12 gap-y-7 px-1 pt-3 pb-4 lg:grid-cols-2">
               <section>
-                <h2 className="text-[13.5px] font-semibold text-slate-900">Sebaran skor SKD</h2>
+                <h2 className="text-[12.5px] font-semibold text-slate-900">Sebaran skor SKD</h2>
                 {skd.length === 0 ? <Empty title="Belum ada hasil SKD" /> : (
                   <div className="mt-4 flex items-end gap-3">
                     {bins.map((b) => (
-                      <div key={b.label} className="flex h-44 min-w-0 flex-1 flex-col items-center justify-end gap-2">
-                        <span className="text-[12px] text-slate-700 tabular-nums">{num(b.n)}</span>
+                      <div key={b.label} className="flex h-36 min-w-0 flex-1 flex-col items-center justify-end gap-2">
+                        <span className="text-[11.5px] text-slate-700 tabular-nums">{num(b.n)}</span>
                         <span className={`w-full max-w-10 rounded-t ${b.n === binMax ? "bg-maroon-600" : "bg-slate-200"}`} style={{ height: `${Math.max(2, (b.n / binMax) * 100)}%` }} />
-                        <span className="text-[11.5px] text-slate-400">{b.label}</span>
+                        <span className="text-[11px] text-slate-500">{b.label}</span>
                       </div>
                     ))}
                   </div>
                 )}
               </section>
               <section>
-                <h2 className="text-[13.5px] font-semibold text-slate-900">Rata-rata per paket</h2>
+                <h2 className="text-[12.5px] font-semibold text-slate-900">Rata-rata per paket</h2>
                 {perPackage.length === 0 ? <Empty title="Belum ada pengerjaan" /> : (
                   <ul className="mt-2 max-h-72 divide-y divide-slate-100 overflow-y-auto">
                     {perPackage.map((g) => (
-                      <li key={g.title} className="flex items-center gap-4 py-2.5 text-[12.5px]">
+                      <li key={g.title} className="flex items-center gap-4 py-2 text-[12px]">
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-slate-900">{g.title}</span>
-                          <span className="text-[12px] text-slate-400 tabular-nums">{num(g.n)} pengerjaan{g.skb ? "" : ` · ${Math.round((g.passed * 100) / g.n)}% lolos PG`}</span>
+                          <span className="text-[11.5px] text-slate-500 tabular-nums">{num(g.n)} pengerjaan{g.skb ? "" : ` · ${Math.round((g.passed * 100) / g.n)}% lolos PG`}</span>
                         </span>
                         <b className="shrink-0 font-semibold text-slate-900 tabular-nums">{num(Math.round(g.score / g.n))}</b>
                       </li>
@@ -255,15 +248,15 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
                 {live.map((s) => {
                   const pct = Math.min(100, Math.round((s.elapsedSec / Math.max(1, s.durationSec)) * 100));
                   return (
-                    <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-3 text-[13px]">
-                      <UserAvatar name={s.userName} avatarUrl={data.avatars[s.userEmail.toLowerCase()]} className="size-8!" />
+                    <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 text-[12.5px]">
+                      <UserAvatar name={s.userName} avatarUrl={data.avatars[s.userEmail.toLowerCase()]} className="size-7!" />
                       <div className="min-w-0 flex-1 basis-48">
                         <p className="truncate text-slate-900">{s.userName}</p>
-                        <p className="truncate text-[12px] text-slate-500">{s.packageTitle} · mulai {relatif(s.startedAt)}</p>
+                        <p className="truncate text-[11.5px] text-slate-500">{s.packageTitle} · mulai {relatif(s.startedAt)}</p>
                       </div>
                       <div className="w-44">
                         <div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><div className={`h-full rounded-full ${s.overdue ? "bg-amber-500" : "bg-maroon-600"}`} style={{ width: `${pct}%` }} /></div>
-                        <p className="mt-1 text-[12px] text-slate-500">{s.overdue ? "Waktu habis" : `Sisa ${fmtDuration(s.remainingSec)}`}</p>
+                        <p className="mt-1 text-[11.5px] text-slate-500">{s.overdue ? "Waktu habis" : `Sisa ${fmtDuration(s.remainingSec)}`}</p>
                       </div>
                     </li>
                   );
@@ -274,7 +267,7 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
             <Empty title="Belum ada hasil tryout yang cocok" />
           ) : (
             <>
-              <div className={`grid ${COLUMNS} min-h-10 items-center gap-x-4 rounded-lg bg-surface px-3 text-[12px] text-slate-500`}>
+              <div className={`grid ${COLUMNS} min-h-8 items-center gap-x-4 rounded-lg bg-surface px-3 text-[11.5px] text-slate-500`}>
                 <span>Peserta</span>
                 <span className="hidden lg:block">Paket</span>
                 <span className="max-lg:text-right">Skor</span>
@@ -284,28 +277,28 @@ export function TryoutMonitor({ notify }: { notify: Notify }) {
               <ul className="divide-y divide-slate-100">
                 {rows.map((a) => (
                   <li key={a.id}>
-                    <button type="button" disabled={detailLoading} onClick={() => void openDetail(a.id)} className={`grid w-full ${COLUMNS} items-center gap-x-4 rounded-lg px-3 py-3 text-left text-[12.5px] text-slate-500 hover:bg-surface`}>
+                    <button type="button" disabled={detailLoading} onClick={() => void openDetail(a.id)} className={`grid w-full ${COLUMNS} items-center gap-x-4 rounded-lg px-3 py-2.5 text-left text-[12px] text-slate-500 hover:bg-surface`}>
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <UserAvatar name={a.userName} avatarUrl={data.avatars[a.userEmail.toLowerCase()]} className="size-8!" />
+                        <UserAvatar name={a.userName} avatarUrl={data.avatars[a.userEmail.toLowerCase()]} className="size-7!" />
                         <span className="min-w-0">
-                          <span className="block truncate text-[13px] text-slate-900">{a.userName}</span>
-                          <span className="block truncate text-[12px] text-slate-400 max-lg:hidden">{a.userEmail}</span>
-                          <span className="block truncate text-[12px] text-slate-400 lg:hidden">{a.packageTitle}</span>
+                          <span className="block truncate text-[12.5px] text-slate-900">{a.userName}</span>
+                          <span className="block truncate text-[11.5px] text-slate-500 max-lg:hidden">{a.userEmail}</span>
+                          <span className="block truncate text-[11.5px] text-slate-500 lg:hidden">{a.packageTitle}</span>
                         </span>
                       </span>
                       <span className="hidden min-w-0 lg:block">
                         <span className="block truncate text-slate-700">{a.packageTitle}</span>
-                        <span className="block truncate text-[12px] text-slate-400 tabular-nums">{a.examType === "SKB" ? "SKB" : `TWK ${a.scoreTwk} · TIU ${a.scoreTiu} · TKP ${a.scoreTkp}`}</span>
+                        <span className="block truncate text-[11.5px] text-slate-500 tabular-nums">{a.examType === "SKB" ? "SKB" : `TWK ${a.scoreTwk} · TIU ${a.scoreTiu} · TKP ${a.scoreTkp}`}</span>
                       </span>
                       <span className="tabular-nums max-lg:text-right">
-                        <b className="block text-[14px] font-semibold text-slate-900">{a.scoreTotal}</b>
-                        {a.examType !== "SKB" && <span className="text-[12px]"><StatusText tone={a.passedPg ? "green" : "amber"}>{a.passedPg ? "Lolos PG" : "Belum PG"}</StatusText></span>}
+                        <b className="block text-[13px] font-semibold text-slate-900">{a.scoreTotal}</b>
+                        {a.examType !== "SKB" && <span className="text-[11.5px]"><StatusText tone={a.passedPg ? "green" : "amber"}>{a.passedPg ? "Lolos PG" : "Belum PG"}</StatusText></span>}
                       </span>
                       <span className="hidden tabular-nums lg:block">
                         <span className="block text-slate-700">{fmtDuration(a.durationSec)}</span>
-                        <span className={`block text-[12px] ${a.tooFast ? "text-maroon-600" : "text-slate-400"}`}>{a.tooFast ? "Terlalu cepat" : `${a.wrongCount} salah, ${a.unansweredCount} kosong`}</span>
+                        <span className={`block text-[11.5px] ${a.tooFast ? "text-maroon-600" : "text-slate-500"}`}>{a.tooFast ? "Terlalu cepat" : `${a.wrongCount} salah, ${a.unansweredCount} kosong`}</span>
                       </span>
-                      <span className="hidden text-right text-[12px] text-slate-400 lg:block" suppressHydrationWarning>{relatif(a.submittedAt)}</span>
+                      <span className="hidden text-right text-[11.5px] text-slate-500 lg:block" suppressHydrationWarning>{relatif(a.submittedAt)}</span>
                     </button>
                   </li>
                 ))}

@@ -43,7 +43,7 @@ export function DashboardFrame({ sidebar, name, avatarUrl, tier, notices, search
         </div>
         <button type="button" onClick={toggleLock}
           aria-label={toggleLabel} title={toggleLabel} aria-expanded={locked} aria-controls="dashboard-sidebar"
-          className="group absolute top-9 right-0 grid size-10 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-maroon-600">
+          className="group absolute top-[30px] right-0 grid size-10 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-maroon-600">
           <span className="grid size-7 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-xs transition-colors group-hover:border-maroon-200 group-hover:bg-maroon-50 group-hover:text-maroon-600">
             <LockIcon aria-hidden size={14} strokeWidth={2} className={locked ? "text-maroon-600" : ""} />
           </span>
@@ -62,7 +62,7 @@ export function DashboardFrame({ sidebar, name, avatarUrl, tier, notices, search
         <DashboardTopbar name={name} avatarUrl={avatarUrl} tier={tier}
           openMenu={() => drawer.current?.showModal()}
           notices={notices} search={search} />
-        <div className="mx-auto w-full max-w-[1344px] space-y-5 px-4 pt-4 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-5 lg:px-6 lg:pb-12">
+        <div className="mx-auto w-full max-w-[1208px] space-y-5 px-4 pt-4 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-5 lg:px-6 lg:pt-6 lg:pb-12">
           {children}
         </div>
       </div>

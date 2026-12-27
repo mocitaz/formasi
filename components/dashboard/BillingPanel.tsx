@@ -57,11 +57,11 @@ function PlanCard({ product }: { product: DashboardProductItem }) {
           ))}
         </ul>
         {isCurrentOrLower ? (
-          <p className="mt-4 grid min-h-11 place-items-center rounded-full bg-slate-100 text-[13px] font-semibold text-slate-500">
+          <p className="mt-4 grid min-h-11 lg:min-h-9 place-items-center rounded-full bg-slate-100 text-[13px] font-semibold text-slate-500">
             {isCurrentTier ? "Paket aktif" : "Sudah termasuk"}
           </p>
         ) : (
-          <Link href={`/checkout/${slug}`} className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-maroon-600 px-3 text-[13px] font-semibold text-white hover:bg-maroon-700">
+          <Link href={`/checkout/${slug}`} className="mt-4 flex min-h-11 lg:min-h-9 items-center justify-center rounded-full bg-maroon-600 px-3 text-[13px] font-semibold text-white hover:bg-maroon-700">
             {isUpgrade ? "Upgrade paket" : "Pilih paket"}
           </Link>
         )}
@@ -78,11 +78,11 @@ function OrderHistory({ userOrders, orderFilter, setOrderFilter, getOrderCheckou
   return (
     <section id="riwayat-transaksi" className={`scroll-mt-20 p-4 sm:p-5 ${panel}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold tracking-tight">Riwayat transaksi <span className="text-sm font-normal text-slate-500">({visible.length})</span></h2>
+        <h2 className="text-base font-semibold tracking-tight">Riwayat transaksi <span className="text-sm font-normal text-slate-500">({visible.length})</span></h2>
         <div className="grid w-full grid-cols-3 gap-1 rounded-full bg-slate-100 p-1 sm:flex sm:w-auto">
           {([["ALL","Semua"], ["PAID","Lunas"], ["PENDING","Menunggu"]] as const).map(([key,label]) => (
             <button type="button" key={key} onClick={() => setOrderFilter(key)} aria-pressed={orderFilter === key}
-              className={`min-h-11 rounded-full text-xs font-semibold sm:min-h-9 sm:px-4 sm:text-[13px] ${orderFilter === key ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-maroon-50"}`}>
+              className={`min-h-11 lg:min-h-9 rounded-full text-xs font-semibold sm:min-h-9 sm:px-4 sm:text-[13px] ${orderFilter === key ? "bg-maroon-600 text-white" : "text-slate-600 hover:bg-maroon-50"}`}>
               {label}
             </button>
           ))}
@@ -93,7 +93,7 @@ function OrderHistory({ userOrders, orderFilter, setOrderFilter, getOrderCheckou
           <ReceiptText className="mx-auto text-maroon-600" size={24} aria-hidden />
           <h3 className="mt-3 text-sm font-semibold">{userOrders.length ? "Tidak ada transaksi dengan status ini" : "Belum ada transaksi"}</h3>
           {userOrders.length ? (
-            <button type="button" onClick={() => setOrderFilter("ALL")} className="mt-1 min-h-11 text-sm font-medium text-maroon-600">Lihat semua</button>
+            <button type="button" onClick={() => setOrderFilter("ALL")} className="mt-1 min-h-11 lg:min-h-9 text-sm font-medium text-maroon-600">Lihat semua</button>
           ) : <p className="mt-1 text-[13px] text-slate-500">Pesanan dan status pembayaran akan muncul di sini.</p>}
         </div>
       ) : (
@@ -115,7 +115,7 @@ function OrderHistory({ userOrders, orderFilter, setOrderFilter, getOrderCheckou
                   {statusLabels[order.status]}
                 </span>
                 {order.status === "PENDING" && (
-                  <Link href={getOrderCheckoutHref(order)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 px-4 text-[13px] font-semibold text-white hover:bg-maroon-700 max-sm:w-full">
+                  <Link href={getOrderCheckoutHref(order)} className="inline-flex min-h-11 lg:min-h-9 items-center justify-center gap-2 rounded-full bg-maroon-600 px-4 text-[13px] font-semibold text-white hover:bg-maroon-700 max-sm:w-full">
                     {order.paymentIssue ? "Detail pesanan" : "Lanjut bayar"} <ArrowRight size={15} aria-hidden />
                   </Link>
                 )}
@@ -125,7 +125,7 @@ function OrderHistory({ userOrders, orderFilter, setOrderFilter, getOrderCheckou
         </ul>
       )}
       {visible.length > 5 && (
-        <button type="button" aria-expanded={showAll} onClick={() => setShowAll(v => !v)} className="mt-2 min-h-11 w-full rounded-full text-[13px] font-semibold text-maroon-700 hover:bg-maroon-50">
+        <button type="button" aria-expanded={showAll} onClick={() => setShowAll(v => !v)} className="mt-2 min-h-11 lg:min-h-9 w-full rounded-full text-[13px] font-semibold text-maroon-700 hover:bg-maroon-50">
           {showAll ? "Ringkas" : `Lihat ${visible.length - 5} transaksi lainnya`}
         </button>
       )}
@@ -141,14 +141,14 @@ export function BillingPanel(props: Props) {
   const access = totalPackages ? Math.round(unlockedCount / totalPackages * 100) : 0;
   return (
     <div className="space-y-5 [overflow-wrap:anywhere] sm:space-y-6">
-      <div className="grid gap-4 sm:gap-5 min-[80rem]:grid-cols-[minmax(0,1fr)_320px]">
-        <header className="relative flex min-h-[188px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:p-6">
+      <div className="grid gap-4 sm:gap-6 min-[80rem]:grid-cols-[minmax(0,1fr)_290px]">
+        <header className="relative flex min-h-[168px] min-w-0 items-center overflow-hidden rounded-[20px] bg-maroon-800 p-4 text-white sm:p-6">
           <div aria-hidden className="absolute inset-y-0 right-0 w-[44%] bg-maroon-600 [clip-path:polygon(26%_0,100%_0,100%_100%,0_100%)]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/hero/peserta-cpns.webp" alt="" className="pointer-events-none absolute right-0 bottom-0 h-[58%] w-[32%] object-contain object-bottom sm:right-4 sm:h-[92%]" />
           <div className="relative w-full min-w-0">
             <p className="text-xs font-medium text-maroon-100">Paket aktif</p>
-            <h1 className="mt-1 w-[66%] text-xl leading-tight font-bold tracking-tight sm:text-[28px]">{tierMeta.label}</h1>
+            <h1 className="mt-1 w-[66%] text-xl leading-tight font-bold tracking-tight sm:text-[22px]">{tierMeta.label}</h1>
             <div className="mt-3 w-[62%] max-w-sm">
               <p className="text-xs text-maroon-50 tabular-nums">{unlockedCount} dari {totalPackages} simulasi terbuka</p>
               <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/20" aria-hidden><div className="h-full rounded-full bg-white" style={{ width: `${access}%` }} /></div>
@@ -161,7 +161,7 @@ export function BillingPanel(props: Props) {
                 </p>
               )}
             </div>
-            <Link href="/dashboard?tab=tryout" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-50">
+            <Link href="/dashboard?tab=tryout" className="mt-3 inline-flex min-h-11 lg:min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 hover:bg-maroon-50">
               Buka tryout <ArrowRight size={15} aria-hidden />
             </Link>
           </div>
@@ -179,7 +179,7 @@ export function BillingPanel(props: Props) {
             ))}
           </dl>
           <a href="#riwayat-transaksi" onClick={() => setOrderFilter(pending.length ? "PENDING" : "ALL")}
-            className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-[13px] font-semibold ${pending.length ? "bg-amber-50 text-amber-900 hover:bg-amber-100" : "bg-maroon-50 text-maroon-700 hover:bg-maroon-100"}`}>
+            className={`flex min-h-11 lg:min-h-9 items-center justify-center gap-2 rounded-full px-3 text-[13px] font-semibold ${pending.length ? "bg-amber-50 text-amber-900 hover:bg-amber-100" : "bg-maroon-50 text-maroon-700 hover:bg-maroon-100"}`}>
             {pending.length > 0 && <Clock3 size={16} aria-hidden />}
             {pending.length ? `${pending.length} menunggu pembayaran` : "Riwayat transaksi"}
             <ArrowRight className="shrink-0" size={16} aria-hidden />
@@ -189,7 +189,7 @@ export function BillingPanel(props: Props) {
       {pending.length > 0 && <OrderHistory {...props} />}
       {!!products.length && (
         <section>
-          <h2 className="text-lg font-semibold tracking-tight sm:text-xl">Paket belajar</h2>
+          <h2 className="text-base font-semibold tracking-tight sm:text-xl">Paket belajar</h2>
           <p className="mt-1 text-[13px] text-slate-500">Sekali bayar, tanpa perpanjangan otomatis.</p>
           <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {products.map(product => <PlanCard key={product.id} product={product} />)}

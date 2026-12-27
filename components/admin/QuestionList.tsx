@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BookOpen, Copy, Eye, PenLine, Target, Trash2 } from "lucide-react";
+import { BookOpen, ClipboardCheck, Copy, Eye, PenLine, Trash2 } from "lucide-react";
 import { QuestionContent } from "@/components/QuestionContent";
 import { num } from "@/lib/format";
 import { isLive } from "@/lib/tryout/roles";
@@ -91,6 +91,7 @@ export function QuestionList({
 
   const { rows, page, pages, counts, total } = result;
   const set = (patch: Partial<QuestionFilter>) => onFilter({ ...filter, page: 1, ...patch });
+  const byStatus = (status: ContentStatus) => ({ active: filter.status === status, onClick: () => set({ status: filter.status === status ? "" : status }) });
   const isFiltered = filter.category !== "ALL" || filter.subTopic || filter.difficulty || filter.status || filter.practice || filter.search;
   const usedIn = deleting ? packages.filter((p) => p.questionIds.includes(deleting.id)) : [];
   const pubPct = counts.all > 0 ? Math.floor((counts.published / counts.all) * 100) : 0;
@@ -122,22 +123,22 @@ export function QuestionList({
   );
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
-      <PageHeader title="Bank soal" desc={`${num(counts.all)} soal, ${pubPct}% sudah tayang`}>
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <PageHeader title="Bank soal" desc={`${num(counts.all)} soal untuk paket dan latihan`}>
         {isAdmin && <Button variant="ghost" onClick={() => setTrash(true)}>Terhapus</Button>}
         <Button variant="ghost" onClick={onImport}>Impor soal</Button>
         <Button variant="primary" onClick={() => onOpen("baru")}>Tulis soal</Button>
       </PageHeader>
 
       <StatCards items={[
-        { label: "Tayang", value: num(counts.published), note: "dipakai peserta", icon: BookOpen, tone: "green", active: filter.status === "PUBLISHED", onClick: () => set({ status: filter.status === "PUBLISHED" ? "" : "PUBLISHED" }) },
-        { label: "Belum tayang", value: num(counts.draft + counts.review), note: `${num(counts.draft)} draf, ${num(counts.review)} tinjauan`, icon: PenLine, tone: "amber", active: filter.status === "DRAFT" || filter.status === "REVIEW", onClick: () => set({ status: filter.status === "DRAFT" || filter.status === "REVIEW" ? "" : counts.review > 0 ? "REVIEW" : "DRAFT" }) },
-        { label: "Latihan publik", value: num(counts.practice), note: "tidak dipakai paket", icon: Target, tone: "blue", active: filter.practice === "YES", onClick: () => set({ practice: filter.practice === "YES" ? "" : "YES" }) },
-        { label: "Soal kembar", value: num(counts.duplicates), note: searching ? "mencari…" : counts.duplicates ? "lihat soal yang mirip" : "tidak ada", icon: Copy, tone: "violet", onClick: () => void findSimilar() },
+        { label: "Tayang", value: num(counts.published), note: `${pubPct}% dari semua soal`, icon: BookOpen, tone: "green", ...byStatus("PUBLISHED") },
+        { label: "Draf", value: num(counts.draft), note: "belum selesai", icon: PenLine, tone: "amber", ...byStatus("DRAFT") },
+        { label: "Ditinjau", value: num(counts.review), note: "menunggu keputusan", icon: ClipboardCheck, tone: "blue", ...byStatus("REVIEW") },
+        { label: "Soal kembar", value: num(counts.duplicates), note: searching ? "mencari…" : counts.duplicates ? "lihat pasangannya" : "tidak ada", icon: Copy, tone: "violet", onClick: () => { if (!searching) void findSimilar(); } },
       ]} />
 
       <Panel>
-        <div className="space-y-3 p-4 sm:p-5">
+        <div className="space-y-3 p-3.5 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Segmented label="Kategori soal" value={filter.category} onChange={(category) => set({ category, subTopic: "" })}
               options={[{ value: "ALL", label: "Semua" }, ...CATEGORIES.map((c) => ({ value: c, label: <>{c} <span className="opacity-60">{num(counts.byCat[c] ?? 0)}</span></> }))]} />
@@ -167,9 +168,9 @@ export function QuestionList({
           </div>
         </div>
 
-        <div className="px-4 sm:px-5">
+        <div className="px-3.5 sm:px-4">
           {picked.size > 0 ? (
-            <div className="flex flex-wrap items-center gap-2 rounded-lg bg-surface px-3 py-2 text-[12.5px]">
+            <div className="flex flex-wrap items-center gap-2 rounded-lg bg-surface px-3 py-2 text-[12px]">
               {rows.length > 0 && pageCheck}
               <b className="ml-1 font-semibold text-slate-900">{num(picked.size)} dipilih</b>
               <Button size="sm" variant="ghost" onClick={() => void pickMatching()}>Pilih semua hasil</Button>
@@ -192,7 +193,7 @@ export function QuestionList({
               <Button size="sm" variant="primary" disabled={!change.status && !change.difficulty && !change.subTopic} onClick={() => setConfirmBulk(true)}>Terapkan</Button>
             </div>
           ) : rows.length > 0 && (
-            <div className={`grid ${columns} min-h-10 items-center gap-x-4 rounded-lg bg-surface px-3 text-[12px] text-slate-500`}>
+            <div className={`grid ${columns} min-h-8 items-center gap-x-4 rounded-lg bg-surface px-3 text-[11.5px] text-slate-500`}>
               {isAdmin && pageCheck}
               <span>Soal</span>
               <span className="hidden md:block">Subtopik</span>
@@ -209,17 +210,17 @@ export function QuestionList({
               {rows.map((q) => {
                 const status = <span className={`whitespace-nowrap ${STATUS_TEXT[q.status]}`}><span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-current align-middle" />{STATUS_LABEL[q.status]}</span>;
                 return (
-                  <li key={q.id} className={`relative grid ${columns} items-center gap-x-4 rounded-lg px-3 py-3.5 text-[12.5px] text-slate-500 transition-colors hover:bg-surface`}>
+                  <li key={q.id} className={`relative grid ${columns} items-center gap-x-4 rounded-lg px-3 py-2.5 text-[12px] text-slate-500 transition-colors hover:bg-surface`}>
                     {isAdmin && <input type="checkbox" aria-label={`Pilih soal ${q.id}`} checked={picked.has(q.id)} onChange={() => toggle(q.id)} className="relative z-10" />}
                     <div className="min-w-0">
                       <button type="button" onClick={() => onOpen(q.id)} className="block w-full text-left after:absolute after:inset-0">
-                        <QuestionContent brief text={q.stem} className="line-clamp-2 text-[13px] leading-relaxed text-slate-900" />
+                        <QuestionContent brief text={q.stem} className="line-clamp-2 text-[12.5px] leading-relaxed text-slate-900" />
                       </button>
-                      <p className="mt-1 text-[12px] text-slate-400 md:hidden">{q.category} · {q.subTopic} · {DIFFICULTY_LABEL[q.difficulty]}</p>
-                      <p className="mt-0.5 text-[12px] md:hidden">{status}</p>
-                      {(q.practice || q.imageUrl) && <p className="mt-0.5 text-[12px] text-slate-400">{[q.practice && "Latihan publik", q.imageUrl && "Bergambar"].filter(Boolean).join(" · ")}</p>}
+                      <p className="mt-1 text-[11.5px] text-slate-500 md:hidden">{q.category} · {q.subTopic} · {DIFFICULTY_LABEL[q.difficulty]}</p>
+                      <p className="mt-0.5 text-[11.5px] md:hidden">{status}</p>
+                      {(q.practice || q.imageUrl) && <p className="mt-0.5 text-[11.5px] text-slate-500">{[q.practice && "Latihan publik", q.imageUrl && "Bergambar"].filter(Boolean).join(" · ")}</p>}
                     </div>
-                    <span className="hidden min-w-0 md:block"><span className="block truncate text-slate-700">{q.subTopic}</span><span className="text-[12px] text-slate-400">{q.category}</span></span>
+                    <span className="hidden min-w-0 md:block"><span className="block truncate text-slate-700">{q.subTopic}</span><span className="text-[11.5px] text-slate-500">{q.category}</span></span>
                     <span className="hidden md:block">{DIFFICULTY_LABEL[q.difficulty]}</span>
                     <span className="hidden md:block">{status}</span>
                     <span className="relative z-10 flex flex-col items-end md:flex-row md:justify-end">
@@ -253,7 +254,7 @@ export function QuestionList({
 
       {deleting && (
         <ConfirmDialog title="Hapus soal ini?" confirmLabel="Hapus soal" danger busy={busy} onConfirm={() => void onDelete()} onClose={() => setDeleting(null)}>
-          <p className="line-clamp-3 rounded-xl bg-surface px-4 py-3 text-slate-900">{withoutTables(deleting.stem)}</p>
+          <p className="line-clamp-3 rounded-lg bg-surface px-3.5 py-2.5 text-slate-900">{withoutTables(deleting.stem)}</p>
           {usedIn.length > 0 && (
             <p className="mt-3 text-slate-900">
               Soal ini juga akan keluar dari {usedIn.length} paket: <strong>{usedIn.map((p) => p.title).join(", ")}</strong>.
@@ -275,12 +276,12 @@ export function QuestionList({
           {similar.length === 0 ? <Empty title="Tidak ada soal yang mirip" /> : (
             <ul className="divide-y divide-slate-100">
               {similar.map((p) => (
-                <li key={`${p.a.id}-${p.b.id}`} className="py-4 text-[13px] first:pt-0">
-                  <p className="mb-1 text-[12px] text-slate-500">{p.a.category} · mirip {p.score}%</p>
+                <li key={`${p.a.id}-${p.b.id}`} className="py-3 text-[12.5px] first:pt-0">
+                  <p className="mb-1 text-[11.5px] text-slate-500">{p.a.category} · mirip {p.score}%</p>
                   {[p.a, p.b].map((q) => (
                     <button key={q.id} type="button" onClick={() => onOpen(q.id)} className="-mx-3 block w-[calc(100%+1.5rem)] rounded-lg px-3 py-2 text-left hover:bg-surface">
                       <span className="line-clamp-2 text-slate-900">{withoutTables(q.stem)}</span>
-                      <span className="text-[12px] text-slate-400">{q.id}</span>
+                      <span className="text-[11.5px] text-slate-500">{q.id}</span>
                     </button>
                   ))}
                 </li>

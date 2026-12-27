@@ -209,10 +209,10 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
     : data.topPages.map((p) => ({ key: p.path, label: <a href={p.path} target="_blank" rel="noopener noreferrer" className="hover:text-maroon-700">{p.path}</a>, value: share(p.views), note: `${num(p.uniqueVisitors)} orang` }));
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
+    <div className="mx-auto max-w-[1080px] space-y-6">
       <PageHeader title="Pengunjung" desc={data.activeNow5m ? `${num(data.activeNow5m)} orang sedang membuka situs` : "Tidak ada yang membuka situs dalam 5 menit terakhir"}>
         <ReloadButton busy={loading} stamp={data} onClick={() => void load(data.days, { forceRefresh: true })} />
-        <label className="flex items-center gap-2 pl-2 text-[12.5px] text-slate-500">
+        <label className="flex items-center gap-2 pl-2 text-[12px] text-slate-500">
           <Switch label="Segarkan otomatis tiap menit" checked={liveRefresh} onChange={setLiveRefresh} /> Otomatis
         </label>
       </PageHeader>
@@ -225,8 +225,8 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
       ]} />
 
       <Panel>
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 sm:px-6">
-          <h2 className="text-[13.5px] font-semibold text-slate-900">Tren kunjungan</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-5 sm:px-5">
+          <h2 className="text-[12.5px] font-semibold text-slate-900">Tren kunjungan</h2>
           <div className="flex gap-2">
             <Select aria-label="Yang dihitung" value={metric} onChange={(e) => setMetric(e.target.value as typeof metric)} className="w-32">
               <option value="both">Keduanya</option>
@@ -242,7 +242,7 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
       </Panel>
 
       <Panel>
-        <div className="flex flex-wrap items-center gap-2 p-4 pb-3 sm:p-5 sm:pb-3">
+        <div className="flex flex-wrap items-center gap-2 p-3.5 pb-3 sm:p-4 sm:pb-3">
           <Segmented label="Rincian kunjungan" value={tab} onChange={setTab} options={[
             { value: "pages", label: "Halaman" },
             { value: "sources", label: "Sumber" },
@@ -269,15 +269,15 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
         </div>
 
         {tab === "pages" && (pageRows.length === 0 ? <Empty title="Belum ada kunjungan" /> : (
-          <div className="px-5 pb-5 sm:px-6">
-            <p className="pb-1 text-[12.5px] text-slate-400">{num(trueRangeViews)} tayangan dalam {data.days} hari</p>
+          <div className="px-4 pb-5 sm:px-5">
+            <p className="pb-1 text-[12px] text-slate-400">{num(trueRangeViews)} tayangan dalam {data.days} hari</p>
             <CountList rows={pageRows} />
           </div>
         ))}
 
         {tab === "sources" && (data.topReferrers.length === 0 ? <Empty title="Belum ada data sumber" /> : (
-          <div className="px-5 pb-5 sm:px-6">
-            <p className="pb-1 text-[12.5px] text-slate-400">Dari mana orang datang pertama kali</p>
+          <div className="px-4 pb-5 sm:px-5">
+            <p className="pb-1 text-[12px] text-slate-400">Dari mana orang datang pertama kali</p>
             <CountList rows={data.topReferrers.map((r) => ({
               key: r.source, label: sourceMeta(r.source).label, note: `${num(r.uniqueVisitors)} orang`,
               value: `${Math.max(1, Math.round((r.uniqueVisitors / totalRefVisitors) * 100))}%`,
@@ -286,28 +286,28 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
         ))}
 
         {tab === "habits" && (
-          <div className="grid gap-x-12 gap-y-8 px-5 pt-3 pb-7 sm:px-6 lg:grid-cols-2">
+          <div className="grid gap-x-12 gap-y-7 px-4 pt-3 pb-6 sm:px-5 lg:grid-cols-2">
             <section>
-              <h2 className="text-[13.5px] font-semibold text-slate-900">Jam ramai</h2>
-              <p className="mt-0.5 text-[12.5px] text-slate-500">Orang per jam, 24 jam terakhir (WIB)</p>
+              <h2 className="text-[12.5px] font-semibold text-slate-900">Jam ramai</h2>
+              <p className="mt-0.5 text-[12px] text-slate-500">Orang per jam, 24 jam terakhir (WIB)</p>
               {hourly.length === 0 ? <Empty title="Belum ada data per jam" /> : (
                 <>
-                  <div className="mt-5 flex h-40 items-end gap-1 border-b border-slate-100">
+                  <div className="mt-5 flex h-32 items-end gap-1 border-b border-slate-100">
                     {hourly.map((h) => (
                       <span key={h.hourKey} title={`${h.label} · ${num(h.uniqueVisitors)} orang`} className="flex h-full min-w-0 flex-1 items-end">
                         <span className={`w-full rounded-t ${h.uniqueVisitors ? "bg-maroon-600" : "bg-slate-200"}`} style={{ height: `${h.uniqueVisitors ? Math.max(6, (h.uniqueVisitors / busiest) * 100) : 1}%` }} />
                       </span>
                     ))}
                   </div>
-                  <div className="mt-2 flex justify-between text-[11.5px] text-slate-400">
+                  <div className="mt-2 flex justify-between text-[11px] text-slate-500">
                     {[0, 6, 12, 18, hourly.length - 1].map((i) => <span key={i}>{hourly[i]?.label}</span>)}
                   </div>
                 </>
               )}
             </section>
             <section>
-              <h2 className="text-[13.5px] font-semibold text-slate-900">Perangkat</h2>
-              <p className="mt-0.5 text-[12.5px] text-slate-500">{num(deviceTotal)} kunjungan dalam {data.days} hari</p>
+              <h2 className="text-[12.5px] font-semibold text-slate-900">Perangkat</h2>
+              <p className="mt-0.5 text-[12px] text-slate-500">{num(deviceTotal)} kunjungan dalam {data.days} hari</p>
               {deviceTotal === 0 ? <Empty title="Belum ada data perangkat" /> : (
                 <CountList className="mt-2" rows={DEVICES.map(({ key, label, icon: Icon }) => ({
                   key, label: <span className="inline-flex items-center gap-2"><Icon aria-hidden size={15} className="text-slate-400" />{label}</span>,
@@ -321,9 +321,9 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
         {tab === "conversion" && <ConversionPanel data={data.conversion} days={data.days} local={data.storageMode === "local"} />}
 
         {tab === "feed" && (
-          <div className="px-4 pb-4 sm:px-5">
+          <div className="px-3.5 pb-4 sm:px-4">
             {selectedTag && (
-              <p className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2.5 text-[12.5px] text-slate-600">
+              <p className="mb-2 flex items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2 text-[12px] text-slate-600">
                 <span>Jejak <b className="font-semibold text-slate-900">Tamu {selectedTag}</b> · {num(filteredFeed.length)} halaman</span>
                 <button type="button" onClick={() => setSelectedTag(null)} className="font-medium text-maroon-600 hover:underline">Tampilkan semua</button>
               </p>
@@ -331,15 +331,15 @@ export function Analytics({ initial, notify }: { initial: VisitorAnalyticsSummar
             {filteredFeed.length === 0 ? <Empty title="Tidak ada kunjungan yang cocok" /> : (
               <ul className="max-h-[560px] divide-y divide-slate-100 overflow-y-auto">
                 {filteredFeed.map((ev, i) => (
-                  <li key={`${ev.visitorTag}-${ev.createdAt}-${i}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-3 py-3 text-[12.5px] text-slate-500 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.8fr)_8rem_6rem_6.5rem]">
+                  <li key={`${ev.visitorTag}-${ev.createdAt}-${i}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-3 py-2.5 text-[12px] text-slate-500 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.8fr)_8rem_6rem_6.5rem]">
                     <span className="min-w-0">
-                      <span className="block truncate text-[13px] text-slate-900">{describePagePath(ev.path).label}</span>
-                      <a href={ev.path} target="_blank" rel="noreferrer" className="block truncate text-[12px] text-slate-400 hover:text-maroon-700">{ev.path}</a>
+                      <span className="block truncate text-[12.5px] text-slate-900">{describePagePath(ev.path).label}</span>
+                      <a href={ev.path} target="_blank" rel="noreferrer" className="block truncate text-[11.5px] text-slate-500 hover:text-maroon-700">{ev.path}</a>
                     </span>
                     <span className="hidden truncate lg:block">{sourceMeta(ev.referrer).label}</span>
                     <button type="button" title="Lihat jejak tamu ini" onClick={() => setSelectedTag((t) => (t === ev.visitorTag ? null : ev.visitorTag))} className="hidden truncate text-left hover:text-maroon-700 hover:underline lg:block">Tamu {ev.visitorTag}</button>
                     <span className="hidden lg:block">{DEVICES.find((d) => d.key === ev.device)?.label ?? "Komputer"}</span>
-                    <time dateTime={ev.createdAt} title={formatWibClock(ev.createdAt)} className={`text-right text-[12px] ${ev.isActive5m ? "text-emerald-700" : "text-slate-400"}`}>{formatRelativeId(ev.createdAt, refTimeMs)}</time>
+                    <time dateTime={ev.createdAt} title={formatWibClock(ev.createdAt)} className={`text-right text-[11.5px] ${ev.isActive5m ? "text-emerald-700" : "text-slate-500"}`}>{formatRelativeId(ev.createdAt, refTimeMs)}</time>
                   </li>
                 ))}
               </ul>
@@ -439,9 +439,9 @@ export function DailyChart({
   const step = Math.max(1, Math.ceil(series.length / Math.max(2, Math.floor(chartW / 64))));
 
   return (
-    <div className="px-5 pt-4 pb-5 sm:px-6">
+    <div className="px-4 pt-4 pb-5 sm:px-5">
       {/* Legend + Live Active Summary */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-[12.5px]">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-[12px]">
         <div className="flex flex-wrap items-center gap-4">
           {showUnique && (
             <span className="inline-flex items-center gap-2 font-medium text-slate-900">
@@ -456,7 +456,7 @@ export function DailyChart({
             </span>
           )}
         </div>
-        <span className="text-[12px] text-slate-400 tabular-nums">
+        <span className="text-[11.5px] text-slate-500 tabular-nums">
           {safeActive === null ? `Terbaru · ${shown.label}${mode === "hourly" ? " WIB" : ""}` : `${shown.label}${mode === "hourly" ? " WIB" : ""}`} · {pagesPerVisitor} halaman per orang
         </span>
       </div>
@@ -469,7 +469,7 @@ export function DailyChart({
             style={{
               left: `${Math.min(82, Math.max(18, activeYPct))}%`,
             }}
-            className="pointer-events-none absolute -top-2 z-20 -translate-x-1/2 rounded-xl bg-slate-900 px-3 py-2 text-[11.5px] text-white shadow-[0_12px_28px_-8px_rgba(15,23,42,0.5)] tabular-nums"
+            className="pointer-events-none absolute -top-2 z-20 -translate-x-1/2 rounded-lg bg-slate-900 px-3 py-2 text-[11px] text-white shadow-[0_12px_28px_-8px_rgba(15,23,42,0.5)] tabular-nums"
           >
             <p className="font-semibold text-white">
               {shown.label}
@@ -584,7 +584,7 @@ export function DailyChart({
         </svg>
       </div>
 
-      <dl className="mt-5 grid gap-x-8 gap-y-3 border-t border-slate-100 pt-4 text-[12.5px] text-slate-500 tabular-nums sm:grid-cols-3">
+      <dl className="mt-5 grid gap-x-8 gap-y-3 border-t border-slate-100 pt-4 text-[12px] text-slate-500 tabular-nums sm:grid-cols-3">
         {[
           [mode === "hourly" ? "Total 24 jam" : `Total ${data.days} hari`, `${num(mode === "hourly" ? totalUnique : data.rangeUnique || totalUnique)} orang`, `${num(totalViews)} tayangan`],
           [mode === "hourly" ? "Rata-rata per jam" : "Rata-rata per hari", `${num(avgUnique)} orang`, ""],
@@ -592,7 +592,7 @@ export function DailyChart({
         ].map(([label, value, note]) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd className="mt-0.5"><b className="text-[14px] font-semibold text-slate-900">{value}</b>{note && ` · ${note}`}</dd>
+            <dd className="mt-0.5"><b className="text-[13px] font-semibold text-slate-900">{value}</b>{note && ` · ${note}`}</dd>
           </div>
         ))}
       </dl>

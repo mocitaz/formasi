@@ -43,30 +43,30 @@ export function HomeHero({ slides }: { slides: HeroSlide[] }) {
           const on = i === current;
           return (
             <div key={s.id} inert={!on} aria-hidden={!on}
-              className={`col-start-1 row-start-1 flex min-h-[208px] items-center p-4 pb-11 text-white sm:p-8 motion-safe:transition-[opacity,transform] motion-safe:duration-500 sm:min-h-[240px] sm:pb-14 ${on ? "opacity-100" : "pointer-events-none translate-x-4 opacity-0"}`}>
+              className={`col-start-1 row-start-1 flex min-h-[184px] items-center p-4 pb-11 text-white sm:px-6 sm:pt-5 motion-safe:transition-[opacity,transform] motion-safe:duration-500 sm:min-h-[176px] sm:pb-11 ${on ? "opacity-100" : "pointer-events-none translate-x-4 opacity-0"}`}>
               <div className="relative z-10 w-[60%] sm:w-[62%]">
-                <p className="truncate text-xs font-medium text-maroon-100 sm:text-sm">{s.eyebrow}</p>
-                <h1 className="mt-1.5 line-clamp-3 text-[clamp(18px,5.2vw,28px)] leading-[1.14] font-bold tracking-[-0.035em] text-balance">{s.title}</h1>
-                <div className="mt-1.5 flex items-center gap-2 sm:mt-2">
+                <p className="truncate text-xs font-medium text-maroon-100">{s.eyebrow}</p>
+                <h1 className="mt-1 line-clamp-3 text-[clamp(18px,5.2vw,22px)] sm:line-clamp-2 min-[80rem]:line-clamp-1 leading-[1.14] font-bold tracking-[-0.035em] text-balance">{s.title}</h1>
+                <div className="mt-1.5 flex items-center gap-2">
                   {s.mark}
-                  <p className="line-clamp-2 text-xs leading-[18px] text-maroon-50 sm:text-sm sm:leading-5">{s.detail}</p>
+                  <p className="line-clamp-2 text-xs leading-[18px] text-maroon-50 sm:text-[13px]">{s.detail}</p>
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4">
-                  <Link href={s.action.href} className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 sm:px-5 shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5">
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <Link href={s.action.href} className="group inline-flex min-h-11 lg:min-h-9 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-maroon-700 sm:px-5 shadow-lg shadow-black/10 transition-transform hover:-translate-y-0.5">
                     {s.action.label}<ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                   </Link>
-                  {s.secondary && <Link href={s.secondary.href} className="hidden min-h-11 items-center rounded-full border border-white/50 sm:inline-flex px-4 text-[13px] font-semibold text-white transition-colors hover:bg-white/10">
+                  {s.secondary && <Link href={s.secondary.href} className="hidden min-h-11 lg:min-h-9 items-center rounded-full border border-white/50 sm:inline-flex px-4 text-[13px] font-semibold text-white transition-colors hover:bg-white/10">
                     {s.secondary.label}
                   </Link>}
                 </div>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ART[s.id]} alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[44%] object-contain object-bottom sm:right-4 sm:h-[calc(100%+22px)] sm:w-[42%] min-[80rem]:h-full" />
+              <img src={ART[s.id]} alt="" className="pointer-events-none absolute right-0 bottom-0 h-[86%] w-[44%] object-contain object-bottom sm:right-4 sm:h-[calc(100%+14px)] sm:w-[42%] min-[80rem]:h-full" />
             </div>
           );
         })}
       </div>
-      <div className="absolute bottom-1.5 left-3 z-10 flex items-center sm:bottom-2.5 sm:left-7">
+      <div className="absolute bottom-1.5 left-3 z-10 flex items-center sm:left-5">
         {slides.map((s, i) => (
           <button key={s.id} type="button" onClick={() => setIndex(i)} aria-label={`Sorotan ${i + 1}: ${s.eyebrow}`} aria-current={i === current} className="grid h-8 min-w-6 place-items-center px-1">
             <span className={`h-1.5 rounded-full transition-all ${i === current ? "w-6 bg-white" : "w-1.5 bg-white/45"}`} />

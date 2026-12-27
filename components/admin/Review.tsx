@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, ClipboardCheck, PenLine, RotateCcw } from "lucide-react";
 import { num, relatif, tanggalJam } from "@/lib/format";
 import type { AdminAuditLog } from "@/lib/tryout/runtime";
 import type { Proposal } from "@/lib/tryout/content";
 import { checkQuestion } from "@/lib/tryout/question-check";
 import type { BankQuestion, TryoutPackage } from "@/lib/tryout/taxonomy";
-import { PageHeader, StatCards } from "./page";
+import { PageHeader } from "./page";
 import { DIFFICULTY_LABEL } from "./labels";
 import { QuestionPreview } from "./QuestionPreview";
 import { Button, callApi, Dialog, Empty, Field, Panel, Segmented, Textarea, type Notify } from "./ui";
@@ -72,8 +71,6 @@ export function Review({
   const [openKey, setOpenKey] = useState<string | null>(null);
   const queue = reviewQueue(questions, proposals);
   const returned = returnedItems(questions, proposals);
-  const proposalCount = queue.filter((e) => Boolean(e.proposal)).length;
-  const newCount = queue.length - proposalCount;
   const index = queue.findIndex((e) => e.key === openKey);
   const entry = queue[index];
 
@@ -82,29 +79,22 @@ export function Review({
   const count = (n: number) => <span className="opacity-60">{num(n)}</span>;
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
-      <PageHeader title="Tinjauan" desc={isAdmin ? "Kiriman editor tampil ke peserta setelah kamu setujui." : "Kirimanmu tampil ke peserta setelah disetujui admin."}>
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <PageHeader title="Tinjauan" desc={`${isAdmin ? "Kiriman editor tampil ke peserta setelah kamu setujui." : "Kirimanmu tampil ke peserta setelah disetujui admin."}${totals.draft ? ` ${num(totals.draft)} soal masih draf.` : ""}`}>
         {isAdmin && queue[0]
           ? <Button variant="primary" onClick={() => setOpenKey(queue[0].key)}>Mulai meninjau</Button>
           : <Button variant="primary" onClick={() => onOpenQuestion("baru")}>Tulis soal</Button>}
       </PageHeader>
 
-      <StatCards items={[
-        { label: "Menunggu", value: num(queue.length), note: `${num(newCount)} baru, ${num(proposalCount)} perubahan`, icon: ClipboardCheck, tone: "blue" },
-        { label: "Dikembalikan", value: num(returned.length), note: "menunggu perbaikan", icon: RotateCcw, tone: "red" },
-        { label: "Draf", value: num(totals.draft), note: "masih disusun", icon: PenLine, tone: "amber" },
-        { label: "Tayang", value: num(totals.published), note: "dipakai peserta", icon: BookOpen, tone: "green" },
-      ]} />
-
       <Panel>
-        <div className="p-4 pb-2 sm:p-5 sm:pb-2">
+        <div className="p-3.5 pb-2 sm:p-4 sm:pb-2">
           <Segmented label="Daftar tinjauan" value={tab} onChange={setTab} options={[
             { value: "queue", label: <>Menunggu {count(queue.length)}</> },
             { value: "returned", label: <>Dikembalikan {count(returned.length)}</> },
             ...(decided.length ? [{ value: "history" as const, label: "Riwayat" }] : []),
           ]} />
         </div>
-        <div className="px-4 pb-3 sm:px-5">
+        <div className="px-3.5 pb-3 sm:px-4">
           {tab === "queue" && (queue.length === 0
             ? <Empty title="Tidak ada yang menunggu">{isAdmin ? "Kiriman editor akan muncul di sini." : "Kirimanmu akan muncul di sini."}</Empty>
             : (
@@ -127,11 +117,11 @@ export function Review({
               {decided.map((h) => {
                 const ok = h.action === "APPROVE_QUESTION";
                 return (
-                  <li key={h.id} className="flex flex-wrap items-center gap-x-5 gap-y-1 px-3 py-3.5 text-[12.5px] text-slate-500">
+                  <li key={h.id} className="flex flex-wrap items-center gap-x-5 gap-y-1 px-3 py-2.5 text-[12px] text-slate-500">
                     <span className={`w-28 shrink-0 ${ok ? "text-emerald-700" : "text-amber-700"}`}><span aria-hidden className="mr-1.5 inline-block size-1.5 rounded-full bg-current align-middle" />{ok ? "Disetujui" : "Dikembalikan"}</span>
                     <button type="button" onClick={() => onOpenQuestion(h.target)} className="shrink-0 text-slate-900 hover:underline">{h.target}</button>
                     <span className="min-w-0 flex-1 truncate max-sm:basis-full">{h.detail}</span>
-                    <span className="text-[12px] text-slate-400">{tanggalJam(h.createdAt)} · {h.actor}</span>
+                    <span className="text-[11.5px] text-slate-500">{tanggalJam(h.createdAt)} · {h.actor}</span>
                   </li>
                 );
               })}
@@ -163,10 +153,10 @@ export function Review({
 
 function Row({ text, note, action, onOpen }: { text: string; note: string; action: string; onOpen: () => void }) {
   return (
-    <li className="relative flex items-center gap-4 rounded-lg px-3 py-3.5 transition-colors hover:bg-surface">
+    <li className="relative flex items-center gap-4 rounded-lg px-3 py-2.5 transition-colors hover:bg-surface">
       <span className="min-w-0 flex-1">
-        <span className="line-clamp-1 text-[13px] text-slate-900">{text}</span>
-        <span className="mt-0.5 line-clamp-2 text-[12px] text-slate-500" suppressHydrationWarning>{note}</span>
+        <span className="line-clamp-1 text-[12.5px] text-slate-900">{text}</span>
+        <span className="mt-0.5 line-clamp-2 text-[11.5px] text-slate-500" suppressHydrationWarning>{note}</span>
       </span>
       <Button size="sm" onClick={onOpen} className="after:absolute after:inset-0">{action}</Button>
     </li>
@@ -188,10 +178,10 @@ function FieldDiff({ before, after }: { before: BankQuestion; after: BankQuestio
   return (
     <dl className="mt-3 space-y-2.5">
       {changes.map(([label, value]) => (
-        <div key={label} className="text-[13px]">
-          <dt className="mb-1 text-[11.5px] font-semibold text-slate-500">{label}</dt>
-          <dd className="whitespace-pre-line rounded-xl bg-maroon-50 px-3 py-1.5 text-maroon-800 line-through decoration-maroon-300">{value || "(kosong)"}</dd>
-          <dd className="mt-1 whitespace-pre-line rounded-xl bg-emerald-50 px-3 py-1.5 text-emerald-900">{next.get(label) || "(kosong)"}</dd>
+        <div key={label} className="text-[12.5px]">
+          <dt className="mb-1 text-[11px] font-semibold text-slate-500">{label}</dt>
+          <dd className="whitespace-pre-line rounded-lg bg-maroon-50 px-3 py-1.5 text-maroon-800 line-through decoration-maroon-300">{value || "(kosong)"}</dd>
+          <dd className="mt-1 whitespace-pre-line rounded-lg bg-emerald-50 px-3 py-1.5 text-emerald-900">{next.get(label) || "(kosong)"}</dd>
         </div>
       ))}
     </dl>
@@ -287,20 +277,20 @@ function Decision({
         )
       }
     >
-      <p className="text-[13px] text-slate-500">
+      <p className="text-[12.5px] text-slate-500">
         {q.category} · {q.subTopic} · {DIFFICULTY_LABEL[q.difficulty]}
         {usedIn > 0 && ` · dipakai di ${usedIn} paket`}
       </p>
-      {live && <p className="mt-1 text-[13px] font-medium text-slate-900">Yang berubah: {changedFields(live, q).join(", ") || "tidak ada"}.</p>}
-      <p className="mt-1 text-[11.5px] text-slate-400">Pintasan: S setujui, K kembalikan.</p>
+      {live && <p className="mt-1 text-[12.5px] font-medium text-slate-900">Yang berubah: {changedFields(live, q).join(", ") || "tidak ada"}.</p>}
+      <p className="mt-1 text-[11px] text-slate-500">Pintasan: S setujui, K kembalikan.</p>
       {live && <FieldDiff before={live} after={q} />}
       {moved && (
-        <p className="mt-3 rounded-xl bg-amber-50 px-4 py-2.5 text-[13px] text-amber-950">
+        <p className="mt-3 rounded-lg bg-amber-50 px-3.5 py-2 text-[12.5px] text-amber-950">
           Soal aslinya sudah diubah setelah usulan ini dibuat. Menyetujui akan menimpa perubahan itu.
         </p>
       )}
       {issues.length > 0 && (
-        <ul className="mt-3 list-disc rounded-xl bg-amber-50 py-2.5 pr-4 pl-8 text-[13px] text-amber-950">
+        <ul className="mt-3 list-disc rounded-lg bg-amber-50 py-2 pr-4 pl-8 text-[12.5px] text-amber-950">
           {issues.map((i) => (
             <li key={i.message}>{i.message}</li>
           ))}
@@ -319,13 +309,13 @@ function Decision({
       )}
       <div className={`mt-4 grid gap-4 ${live ? "md:grid-cols-2" : ""}`}>
         {live && (
-          <section className="min-w-0 rounded-xl border border-slate-200/70 p-4">
-            <h3 className="mb-3 text-[12.5px] text-slate-500">Sekarang tayang</h3>
+          <section className="min-w-0 rounded-lg border border-slate-200/70 p-3.5">
+            <h3 className="mb-3 text-[12px] text-slate-500">Sekarang tayang</h3>
             <QuestionPreview q={live} answers />
           </section>
         )}
-        <section className={live ? "min-w-0 rounded-xl border border-slate-200/70 p-4" : "min-w-0"}>
-          {live && <h3 className="mb-3 text-[12.5px] font-medium text-maroon-600">Usulan baru</h3>}
+        <section className={live ? "min-w-0 rounded-lg border border-slate-200/70 p-3.5" : "min-w-0"}>
+          {live && <h3 className="mb-3 text-[12px] font-medium text-maroon-600">Usulan baru</h3>}
           <QuestionPreview q={q} answers />
         </section>
       </div>

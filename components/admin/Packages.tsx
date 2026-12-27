@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertTriangle, ArrowDown, ArrowUp, CalendarClock, CheckCircle2, Crown, Eye, Gift, ListOrdered, Pencil, Trash2, TriangleAlert, X } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUp, CheckCircle2, Eye, ListOrdered, Pencil, Trash2, X } from "lucide-react";
 import { num, tanggalJam } from "@/lib/format";
 import { useAdminPage } from "./useAdminPage";
 import { assembleSkd, sortPackageQuestionIds, type PackageSortMode } from "@/lib/tryout/assemble";
 import { isLivePackage, type ContentStatus, type TryoutPackage } from "@/lib/tryout/taxonomy";
-import { card, PageHeader, StatCards } from "./page";
+import { card, PageHeader } from "./page";
 import { artOf, PACKAGE_COLOR } from "@/components/dashboard/PackageCard";
 import { describePackage } from "@/lib/admin/package-info";
 import type { PackageQuestion } from "@/lib/tryout/assemble";
@@ -99,8 +99,8 @@ export function Packages({
   const scheduled = packages.filter((p) => p.status === "PUBLISHED" && !isLivePackage(p)).length;
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
-      <PageHeader title="Paket tryout" desc={twinPackages ? `${num(stats.published)} dari ${num(packages.length)} paket tayang, ${num(twinPackages)} memuat soal kembar` : `${num(stats.published)} dari ${num(packages.length)} paket tayang`}>
+    <div className="mx-auto max-w-[1080px] space-y-6">
+      <PageHeader title="Paket tryout" desc={[`${num(stats.published)} dari ${num(packages.length)} paket tayang`, scheduled && `${num(scheduled)} terjadwal`, twinPackages && `${num(twinPackages)} memuat soal kembar`].filter(Boolean).join(", ")}>
         {isAdmin && (
           <>
             <Button variant="ghost" onClick={() => setTrash(true)}>Terhapus</Button>
@@ -110,60 +110,59 @@ export function Packages({
         )}
       </PageHeader>
 
-      <StatCards items={[
-        { label: "Gratis", value: num(stats.free), note: "terbuka untuk semua", icon: Gift, tone: "green", active: access === "FREE", onClick: () => setAccess(access === "FREE" ? "ALL" : "FREE") },
-        { label: "Premium", value: num(stats.paid), note: "akun berbayar", icon: Crown, tone: "amber", active: access === "PAID", onClick: () => setAccess(access === "PAID" ? "ALL" : "PAID") },
-        { label: "Terjadwal", value: num(scheduled), note: "belum waktunya tayang", icon: CalendarClock, tone: "blue" },
-        { label: "Perlu dibereskan", value: num(packages.filter(needsWork).length), note: "kembar atau janggal", icon: TriangleAlert, tone: "red", active: onlyBroken, onClick: () => setOnlyBroken(!onlyBroken) },
-      ]} />
-
       <div className="flex flex-wrap items-center gap-3 pt-2">
         <Segmented label="Jenis ujian" value={kind} onChange={setKind} options={[{ value: "ALL", label: "Semua" }, { value: "SKD", label: "SKD" }, { value: "SKB", label: "SKB" }]} />
-        <span className="text-[12.5px] text-slate-400 tabular-nums">{num(shown.length)} paket</span>
-        <SearchInput value={query} onChange={setQuery} placeholder="Cari judul paket" className="w-full sm:ml-auto sm:w-64" />
+        <span className="text-[12px] text-slate-400 tabular-nums">{num(shown.length)} paket</span>
+        <SearchInput value={query} onChange={setQuery} placeholder="Cari judul paket" className="w-full sm:ml-auto sm:w-56" />
+        <Select aria-label="Saring paket" value={onlyBroken ? "BROKEN" : access} onChange={(e) => { const v = e.target.value; setOnlyBroken(v === "BROKEN"); setAccess(v === "BROKEN" ? "ALL" : (v as typeof access)); }} className="w-full sm:w-44">
+          <option value="ALL">Semua akses</option>
+          <option value="FREE">Gratis ({num(stats.free)})</option>
+          <option value="PAID">Premium ({num(stats.paid)})</option>
+          <option value="BROKEN">Perlu dibereskan ({num(packages.filter(needsWork).length)})</option>
+        </Select>
       </div>
 
       {shown.length === 0 ? (
         <Panel><Empty title={packages.length ? "Tidak ada paket yang cocok" : "Belum ada paket"}>{packages.length ? undefined : "Rakit paket pertama dari soal yang sudah tayang."}</Empty></Panel>
       ) : (
-        <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {shown.map((p) => {
             const info = describePackage(p, byId);
             const waiting = p.status === "PUBLISHED" && !isLivePackage(p);
             const state = waiting ? `Tayang ${tanggalJam(p.publishAt)}` : STATUS_LABEL[p.status];
             return (
               <li key={p.id} className={`${card} flex flex-col overflow-hidden`}>
-                <div className={`relative h-32 overflow-hidden bg-linear-to-br p-4 text-white ${PACKAGE_COLOR[p.examType === "SKB" ? "SKB" : "SKD"]}`}>
+                <div className={`relative h-24 overflow-hidden bg-linear-to-br p-3.5 text-white ${PACKAGE_COLOR[p.examType === "SKB" ? "SKB" : "SKD"]}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/tryout/art/${artOf(p)}.svg`} alt="" loading="lazy" className="pointer-events-none absolute -right-3 -bottom-3 size-24 opacity-90" />
+                  <img src={`/tryout/art/${artOf(p)}.svg`} alt="" loading="lazy" className="pointer-events-none absolute -right-2 -bottom-2 size-17 opacity-90" />
                   <span className="relative flex gap-1.5 text-[11px] font-semibold">
                     <span className="rounded-full bg-black/25 px-2.5 py-0.5">{p.isFree ? "Gratis" : "Premium"}</span>
                     <span className="rounded-full bg-black/25 px-2.5 py-0.5">{state}</span>
                   </span>
-                  <h3 className="relative mt-2.5 line-clamp-2 w-[78%] text-[15px] leading-5 font-bold" title={p.title}>{p.title}</h3>
+                  <h3 className="relative mt-2.5 line-clamp-2 w-[78%] text-[13px] leading-5 font-bold" title={p.title}>{p.title}</h3>
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="line-clamp-2 min-h-10 text-[12.5px] leading-5 text-slate-500">{p.description}</p>
-                  <dl className="mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-slate-100 text-center">
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="line-clamp-2 min-h-8 text-[12px] leading-5 text-slate-500">{p.description}</p>
+                  <dl className="mt-3 grid grid-cols-3 gap-px overflow-hidden rounded-lg bg-slate-100 text-center">
                     {[["Soal", num(info.total)], ["Menit", num(p.durationMinutes)], ["Unik", num(info.total - info.duplicates)]].map(([k, v]) => (
                       <div key={k} className="bg-surface py-2">
-                        <dd className="text-[15px] font-semibold text-slate-900 tabular-nums">{v}</dd>
+                        <dd className="text-[13px] font-semibold text-slate-900 tabular-nums">{v}</dd>
                         <dt className="text-[10.5px] text-slate-500">{k}</dt>
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-2.5 truncate text-[11.5px] text-slate-500">{info.composition || "Belum ada soal"}</p>
+                  <p className="mt-2.5 truncate text-[11px] text-slate-500">{info.composition || "Belum ada soal"}</p>
                   <div className="mt-2 min-h-[44px] space-y-1">
                     {info.duplicates > 0 && (
-                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-amber-800">
+                      <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-amber-800">
                         <AlertTriangle aria-hidden className="size-3.5 shrink-0" /> {num(info.duplicates)} soal kembar
                       </p>
                     )}
                     {info.problems.map((t) => (
-                      <p key={t} className="flex items-start gap-1.5 text-[12px] text-amber-800"><AlertTriangle aria-hidden className="mt-0.5 size-3.5 shrink-0" /> {t}</p>
+                      <p key={t} className="flex items-start gap-1.5 text-[11.5px] text-amber-800"><AlertTriangle aria-hidden className="mt-0.5 size-3.5 shrink-0" /> {t}</p>
                     ))}
                     {!info.duplicates && !info.problems.length && (
-                      <p className="flex items-center gap-1.5 text-[12px] text-emerald-700"><CheckCircle2 aria-hidden className="size-3.5" /> Siap dipakai</p>
+                      <p className="flex items-center gap-1.5 text-[11.5px] text-emerald-700"><CheckCircle2 aria-hidden className="size-3.5" /> Siap dipakai</p>
                     )}
                   </div>
                   <div className="mt-auto flex items-center gap-1 border-t border-slate-100 pt-3">
@@ -311,8 +310,8 @@ function PackageForm({
           </Field>
         )}
         {!pkg && (
-          <div className="overflow-hidden rounded-xl border border-slate-200/70">
-            <table className="w-full text-[13px] tabular-nums">
+          <div className="overflow-hidden rounded-lg border border-slate-200/70">
+            <table className="w-full text-[12.5px] tabular-nums">
               <thead className="bg-surface">
                 <tr>
                   <th className={TH}>Kategori</th>
@@ -332,7 +331,7 @@ function PackageForm({
                 ))}
               </tbody>
             </table>
-            <p className="border-t border-slate-100 px-4 py-2.5 text-[12.5px] text-slate-500">
+            <p className="border-t border-slate-100 px-3.5 py-2 text-[12px] text-slate-500">
               {plan.reused === 0
                 ? `${plan.questionIds.length} soal, semuanya belum dipakai paket lain, dengan subtopik tersebar merata.`
                 : `${plan.questionIds.length} soal dengan subtopik tersebar merata. ${plan.reused} di antaranya terpaksa dipakai ulang karena soal yang belum dipakai tidak cukup.`}{" "}
@@ -361,21 +360,21 @@ function PackagePreview({ pkg, onClose }: { pkg: TryoutPackage; onClose: () => v
       onClose={onClose}
       footer={data?.questions.length ? (
         <>
-          <span className="mr-auto text-[12.5px] text-slate-500 tabular-nums">Soal {index + 1} dari {data.questions.length}</span>
+          <span className="mr-auto text-[12px] text-slate-500 tabular-nums">Soal {index + 1} dari {data.questions.length}</span>
           <Button disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>Sebelumnya</Button>
           <Button variant="primary" disabled={index >= data.questions.length - 1} onClick={() => setIndex((i) => i + 1)}>Berikutnya</Button>
         </>
       ) : undefined}
     >
       {!data ? message : !q ? <Empty title="Belum ada soal tayang di paket ini" /> : (
-        <div className="space-y-3 text-[13.5px]">
-          <p className="text-[12.5px] text-slate-500">{q.category} · {q.subTopic}</p>
+        <div className="space-y-3 text-[12.5px]">
+          <p className="text-[12px] text-slate-500">{q.category} · {q.subTopic}</p>
           <QuestionContent text={q.stem} className="text-slate-900" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {q.imageUrl && <img src={q.imageUrl} alt="Gambar soal" className="max-h-60 rounded-xl" />}
+          {q.imageUrl && <img src={q.imageUrl} alt="Gambar soal" className="max-h-60 rounded-lg" />}
           <ul className="space-y-1.5">
             {q.options.map((o) => (
-              <li key={o.key} className="flex gap-2.5 rounded-xl border border-slate-200/70 px-3 py-2">
+              <li key={o.key} className="flex gap-2.5 rounded-lg border border-slate-200/70 px-3 py-2">
                 <b className="text-slate-500">{o.key}</b> <span>{o.text}</span>
               </li>
             ))}
@@ -479,8 +478,8 @@ function PackageOrderDialog({
     >
       <div className="space-y-4">
         <div>
-          <p className="text-[13px] font-medium text-slate-900">Rapikan otomatis</p>
-          <p className="mt-0.5 text-[12.5px] text-slate-500">Soal kembar dan soal latihan ikut dibuang.</p>
+          <p className="text-[12.5px] font-medium text-slate-900">Rapikan otomatis</p>
+          <p className="mt-0.5 text-[12px] text-slate-500">Soal kembar dan soal latihan ikut dibuang.</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {SORT_PRESETS.map((preset) => (
               <button
@@ -488,7 +487,7 @@ function PackageOrderDialog({
                 type="button"
                 onClick={() => applyPreset(preset.value)}
                 title={preset.desc}
-                className={`h-8 rounded-full border px-3.5 text-[12px] transition-colors ${
+                className={`h-8 rounded-full border px-3.5 text-[11.5px] transition-colors ${
                   mode === preset.value
                     ? "border-ink bg-ink text-white"
                     : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
@@ -501,7 +500,7 @@ function PackageOrderDialog({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[12.5px] text-slate-500">Hasil ujian yang sudah ada tidak berubah.</p>
+          <p className="text-[12px] text-slate-500">Hasil ujian yang sudah ada tidak berubah.</p>
           <label className={`${buttonClass("outline")} cursor-pointer focus-within:outline-2 focus-within:outline-primary`}>
             Ganti isi dari berkas
             <input
@@ -517,16 +516,16 @@ function PackageOrderDialog({
           </label>
         </div>
 
-        <div className="max-h-[380px] overflow-y-auto rounded-xl border border-slate-200/70">
-          <ul className="divide-y divide-slate-100 text-[12.5px]">
+        <div className="max-h-[380px] overflow-y-auto rounded-lg border border-slate-200/70">
+          <ul className="divide-y divide-slate-100 text-[12px]">
             {items.map(({ id, q }, idx) => (
               <li key={id} className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-slate-50">
                 <span className="w-7 shrink-0 text-right font-mono text-[11px] font-semibold text-slate-500 tabular-nums">
                   {idx + 1}.
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] text-slate-900">{q ? withoutTables(q.stem) : id}</p>
-                  <p className="mt-0.5 truncate text-[12px] text-slate-500">
+                  <p className="truncate text-[12.5px] text-slate-900">{q ? withoutTables(q.stem) : id}</p>
+                  <p className="mt-0.5 truncate text-[11.5px] text-slate-500">
                     {q ? `${q.category} · ${q.subTopic} · ${DIFFICULTY_LABEL[q.difficulty]}` : "Soal tidak ditemukan"}
                     {q?.practice && <span className="font-medium text-maroon-600"> · soal latihan, harus dibuang</span>}
                   </p>

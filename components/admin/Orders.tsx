@@ -37,7 +37,7 @@ export function Orders({ notify }: { notify: Notify }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const params = new URLSearchParams({ status, search, from, to, page: String(pageNo) });
-  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof adminOrderPage>> & { totals: OrderTotals; sales: ProductSales[]; avatars: Record<string, string> }>("/api/admin/orders?" + params);
+  const { data, message, refreshing, reload } = useAdminPage<Awaited<ReturnType<typeof adminOrderPage>> & { totals: OrderTotals; sales: ProductSales[]; avatars: Record<string, string> }>("/api/admin/orders?" + params, "stats");
   if (!data) return message;
   const { orders: rows, review, total, page, pages, totals, sales } = data;
   const all = Object.values(totals.count).reduce((a, n) => a + n, 0);
@@ -93,7 +93,7 @@ export function Orders({ notify }: { notify: Notify }) {
   };
 
   return (
-    <div className="mx-auto max-w-[1160px] space-y-5">
+    <div className="mx-auto max-w-[1080px] space-y-6">
       <PageHeader title="Pesanan" desc={review ? `${num(review)} pembayaran perlu ditinjau.` : totals.count.PENDING ? `${num(totals.count.PENDING)} pesanan masih menunggu pembayaran.` : "Tidak ada pembayaran yang tertahan."}>
         <a href="/api/admin/orders/csv" download className={buttonClass("outline")}>Unduh CSV</a>
       </PageHeader>
@@ -106,7 +106,7 @@ export function Orders({ notify }: { notify: Notify }) {
       ]} />
 
       <Panel>
-        <div className="flex flex-wrap items-center gap-2 p-4 pb-3 sm:p-5 sm:pb-3">
+        <div className="flex flex-wrap items-center gap-2 p-3.5 pb-3 sm:p-4 sm:pb-3">
           <Segmented label="Tampilan" value={view} onChange={setView} options={[
             { value: "list", label: <TabLabel n={num(all)}>Pesanan</TabLabel> },
             { value: "stats", label: "Statistik" },
@@ -132,31 +132,31 @@ export function Orders({ notify }: { notify: Notify }) {
         </div>
 
         {view === "stats" ? (
-          <div className="grid gap-x-12 gap-y-8 px-5 pt-3 pb-7 sm:px-6 lg:grid-cols-2">
+          <div className="grid gap-x-12 gap-y-7 px-4 pt-3 pb-6 sm:px-5 lg:grid-cols-2">
             <section>
-              <h2 className="text-[13.5px] font-semibold text-slate-900">Pendapatan 30 hari</h2>
-              <p className="mt-0.5 text-[12.5px] text-slate-500">Rp{num(last30)} menurut tanggal lunas</p>
-              <div className="mt-5 flex h-40 items-end gap-1 border-b border-slate-100">
+              <h2 className="text-[12.5px] font-semibold text-slate-900">Pendapatan 30 hari</h2>
+              <p className="mt-0.5 text-[12px] text-slate-500">Rp{num(last30)} menurut tanggal lunas</p>
+              <div className="mt-5 flex h-32 items-end gap-1 border-b border-slate-100">
                 {totals.daily.map((d) => (
                   <span key={d.date} title={`${tanggal(d.date)} · Rp${num(d.revenueIdr)}`} className="flex h-full min-w-0 flex-1 items-end">
                     <span className={`w-full rounded-t ${d.revenueIdr ? "bg-maroon-600" : "bg-slate-200"}`} style={{ height: `${d.revenueIdr ? Math.max(6, (d.revenueIdr / peak) * 100) : 1}%` }} />
                   </span>
                 ))}
               </div>
-              <div className="mt-2 flex justify-between text-[11.5px] text-slate-400">
+              <div className="mt-2 flex justify-between text-[11px] text-slate-500">
                 <span>{totals.daily[0] && tanggal(totals.daily[0].date)}</span>
                 <span>{totals.daily.length > 0 && tanggal(totals.daily[totals.daily.length - 1].date)}</span>
               </div>
             </section>
             <section>
-              <h2 className="text-[13.5px] font-semibold text-slate-900">Penjualan per paket</h2>
+              <h2 className="text-[12.5px] font-semibold text-slate-900">Penjualan per paket</h2>
               {sales.length === 0 ? <Empty title="Belum ada penjualan" /> : (
                 <ul className="mt-2 max-h-64 divide-y divide-slate-100 overflow-y-auto">
                   {sales.map((x) => (
-                    <li key={x.name} className="flex items-center gap-4 py-2.5 text-[12.5px]">
+                    <li key={x.name} className="flex items-center gap-4 py-2 text-[12px]">
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-slate-900">{x.name}</span>
-                        <span className="text-[12px] text-slate-400 tabular-nums">{num(x.orders)} pesanan lunas</span>
+                        <span className="text-[11.5px] text-slate-500 tabular-nums">{num(x.orders)} pesanan lunas</span>
                       </span>
                       <b className="shrink-0 font-semibold text-slate-900 tabular-nums">Rp{num(x.revenueIdr)}</b>
                     </li>
@@ -166,11 +166,11 @@ export function Orders({ notify }: { notify: Notify }) {
             </section>
           </div>
         ) : <>
-        <div className="admin-rows px-4 pb-3 sm:px-5" data-stale={refreshing}>{rows.length === 0 ? (
+        <div className="admin-rows px-3.5 pb-3 sm:px-4" data-stale={refreshing}>{rows.length === 0 ? (
           <Empty title={!all ? "Belum ada pesanan" : "Tidak ada pesanan yang cocok"} />
         ) : (
           <>
-            <div className={`grid ${COLUMNS} min-h-10 items-center gap-x-4 rounded-lg bg-surface px-3 text-[12px] text-slate-500`}>
+            <div className={`grid ${COLUMNS} min-h-8 items-center gap-x-4 rounded-lg bg-surface px-3 text-[11.5px] text-slate-500`}>
               <span>Peserta</span>
               <span className="hidden lg:block">Paket</span>
               <span className="hidden lg:block">Kode</span>
@@ -182,26 +182,26 @@ export function Orders({ notify }: { notify: Notify }) {
                 const state = <StatusText tone={TONE[o.status]}>{ORDER_LABEL[o.status]}</StatusText>;
                 return (
                   <li key={o.id}>
-                    <button type="button" aria-label={`Detail ${o.orderCode}`} onClick={() => setOpened(o.id)} className={`grid w-full ${COLUMNS} items-center gap-x-4 rounded-lg px-3 py-3 text-left text-[12.5px] text-slate-500 hover:bg-surface`}>
+                    <button type="button" aria-label={`Detail ${o.orderCode}`} onClick={() => setOpened(o.id)} className={`grid w-full ${COLUMNS} items-center gap-x-4 rounded-lg px-3 py-2.5 text-left text-[12px] text-slate-500 hover:bg-surface`}>
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <UserAvatar name={o.userName} avatarUrl={data.avatars[o.userEmail.toLowerCase()]} className="size-8!" />
+                        <UserAvatar name={o.userName} avatarUrl={data.avatars[o.userEmail.toLowerCase()]} className="size-7!" />
                         <span className="min-w-0">
-                          <span className="block truncate text-[13px] text-slate-900">{o.userName}</span>
-                          <span className="block truncate text-[12px] text-slate-400 max-lg:hidden">{o.userEmail}</span>
-                          <span className="block truncate text-[12px] text-slate-400 lg:hidden">{o.productName}</span>
+                          <span className="block truncate text-[12.5px] text-slate-900">{o.userName}</span>
+                          <span className="block truncate text-[11.5px] text-slate-500 max-lg:hidden">{o.userEmail}</span>
+                          <span className="block truncate text-[11.5px] text-slate-500 lg:hidden">{o.productName}</span>
                         </span>
                       </span>
                       <span className="hidden min-w-0 lg:block">
                         <span className="block truncate text-slate-700">{o.productName}</span>
-                        <span className="block truncate text-[12px] text-slate-400">{o.paymentMethod}{o.snapshot && ` · ${o.snapshot.product.durationDays} hari`}</span>
+                        <span className="block truncate text-[11.5px] text-slate-500">{o.paymentMethod}{o.snapshot && ` · ${o.snapshot.product.durationDays} hari`}</span>
                       </span>
                       <span className="hidden min-w-0 lg:block">
                         <span className="block truncate text-slate-700">{o.orderCode}</span>
-                        <span className={`block truncate text-[12px] ${o.paymentIssue ? "text-amber-700" : "text-slate-400"}`}>{o.paymentIssue ? issues[o.paymentIssue] : tanggalJam(o.createdAt)}</span>
+                        <span className={`block truncate text-[11.5px] ${o.paymentIssue ? "text-amber-700" : "text-slate-500"}`}>{o.paymentIssue ? issues[o.paymentIssue] : tanggalJam(o.createdAt)}</span>
                       </span>
                       <span className="max-lg:text-right">
-                        <span className="block text-[13px] font-medium text-slate-900 tabular-nums">Rp{num(o.amountIdr)}</span>
-                        <span className="text-[12px] lg:hidden">{state}</span>
+                        <span className="block text-[12.5px] font-medium text-slate-900 tabular-nums">Rp{num(o.amountIdr)}</span>
+                        <span className="text-[11.5px] lg:hidden">{state}</span>
                       </span>
                       <span className="hidden lg:block">{state}</span>
                     </button>
@@ -326,13 +326,13 @@ function OrderDetail({ order: o, avatarUrl, busy, notify, onClose, onCheck, onSt
     >
       <div className="space-y-6">
         <div>
-          <div className="flex items-center justify-between gap-3 text-[12.5px]">
+          <div className="flex items-center justify-between gap-3 text-[12px]">
             <span className="min-w-0 truncate text-slate-500">{o.productName}</span>
             <StatusText tone={TONE[o.status]}>{ORDER_LABEL[o.status]}</StatusText>
           </div>
-          <p className="mt-1.5 text-[28px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">Rp{num(o.amountIdr)}</p>
+          <p className="mt-1.5 text-[21px] leading-none font-semibold tracking-[-0.03em] text-slate-900 tabular-nums">Rp{num(o.amountIdr)}</p>
           <button type="button" onClick={() => void navigator.clipboard?.writeText(o.orderCode).then(() => notify("Kode pesanan disalin."))}
-            className="mt-2.5 inline-flex items-center gap-1.5 text-[12.5px] text-slate-500 hover:text-slate-900">
+            className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] text-slate-500 hover:text-slate-900">
             {o.orderCode} <Copy aria-hidden size={13} />
           </button>
         </div>
@@ -341,43 +341,43 @@ function OrderDetail({ order: o, avatarUrl, busy, notify, onClose, onCheck, onSt
           {steps.map((step) => (
             <li key={step.label}>
               <span className={`block h-1 rounded-full ${step.failed ? "bg-slate-400" : step.done ? "bg-maroon-600" : "bg-slate-200"}`} />
-              <span className={`mt-1.5 block text-[12px] ${step.done || step.failed ? "text-slate-900" : "text-slate-400"}`}>{step.label}</span>
+              <span className={`mt-1.5 block text-[11.5px] ${step.done || step.failed ? "text-slate-900" : "text-slate-500"}`}>{step.label}</span>
             </li>
           ))}
         </ol>
 
         {o.paymentIssue && (
-          <p className="flex items-center gap-2 rounded-xl bg-amber-50 px-4 py-2.5 text-[12.5px] font-medium text-amber-950">
+          <p className="flex items-center gap-2 rounded-lg bg-amber-50 px-3.5 py-2 text-[12px] font-medium text-amber-950">
             <TriangleAlert aria-hidden className="size-4 shrink-0 text-amber-600" /> {issues[o.paymentIssue]}
           </p>
         )}
 
-        <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(o.userEmail)}`} className="group flex items-center gap-3 rounded-xl border border-slate-200/70 p-3.5 hover:bg-surface">
+        <Link href={`/admin?tab=pengguna&q=${encodeURIComponent(o.userEmail)}`} className="group flex items-center gap-3 rounded-lg border border-slate-200/70 p-3.5 hover:bg-surface">
           <UserAvatar name={o.userName} avatarUrl={avatarUrl} size="md" />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[13.5px] font-semibold text-slate-900">{o.userName}</span>
-            <span className="block truncate text-[12px] text-slate-500">{o.userEmail}</span>
+            <span className="block truncate text-[12.5px] font-semibold text-slate-900">{o.userName}</span>
+            <span className="block truncate text-[11.5px] text-slate-500">{o.userEmail}</span>
           </span>
           <ChevronRight aria-hidden className="size-4 text-slate-300 group-hover:text-maroon-600" />
         </Link>
 
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200/70 bg-slate-100">
           {facts.map(([k, v]) => (
-            <div key={k} className="bg-white px-4 py-3">
-              <dt className="text-[11.5px] text-slate-500">{k}</dt>
-              <dd className="mt-0.5 text-[13px] text-slate-900 wrap-anywhere">{v}</dd>
+            <div key={k} className="bg-white px-3.5 py-2.5">
+              <dt className="text-[11px] text-slate-500">{k}</dt>
+              <dd className="mt-0.5 text-[12.5px] text-slate-900 wrap-anywhere">{v}</dd>
             </div>
           ))}
         </dl>
 
         <section>
-          <h3 className="text-[13px] font-semibold text-slate-900">Linimasa</h3>
+          <h3 className="text-[12.5px] font-semibold text-slate-900">Linimasa</h3>
           <ol className="mt-3">
             {timeline.map((t) => (
               <li key={t.id} className="relative border-l border-slate-200 pb-4 pl-4 last:pb-0">
                 <span aria-hidden className="absolute top-1.5 -left-[3.5px] size-1.5 rounded-full bg-maroon-600" />
-                <p className="text-[13px] text-slate-900">{t.title}</p>
-                <p className="text-[11.5px] text-slate-500">{tanggalJam(t.createdAt)}{t.actor && ` · ${t.actor}`}</p>
+                <p className="text-[12.5px] text-slate-900">{t.title}</p>
+                <p className="text-[11px] text-slate-500">{tanggalJam(t.createdAt)}{t.actor && ` · ${t.actor}`}</p>
               </li>
             ))}
           </ol>

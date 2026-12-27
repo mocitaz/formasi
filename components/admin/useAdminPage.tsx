@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ListLoading, RowsLoading } from "./Loading";
+import { ListLoading, RowsLoading, StatsLoading } from "./Loading";
 import { useRefreshStatus } from "./Refresh";
 import { Button, Empty, Panel } from "./ui";
 
 /**
  * Mengambil data satu halaman admin. Kerangka (`message`) hanya untuk pemuatan pertama. Setelah itu data lama
  * tetap tampil sampai penggantinya datang, dan prosesnya terlihat di `RefreshBar`.
- * `shape` "rows" untuk data yang mengisi satu panel saja, bukan seluruh halaman.
+ * `shape` "rows" untuk data yang mengisi satu panel saja, bukan seluruh halaman; "stats" untuk halaman dengan kartu angka.
  */
-export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "page") {
+export function useAdminPage<T>(url: string | null, shape: "page" | "stats" | "rows" = "page") {
   const [revision, setRevision] = useState(0);
   const [state, setState] = useState<{ key: string; data?: T; error?: string }>({ key: "" });
   const key = url + "#" + revision;
@@ -46,7 +46,7 @@ export function useAdminPage<T>(url: string | null, shape: "page" | "rows" = "pa
     </div>
   );
   const failed = !pending && state.error ? (page ? <Panel>{problem}</Panel> : problem) : null;
-  const message = loaded ? null : pending ? (page ? <ListLoading /> : <RowsLoading />) : failed;
+  const message = loaded ? null : pending ? (shape === "stats" ? <StatsLoading /> : page ? <ListLoading /> : <RowsLoading />) : failed;
   const update = (change: (data: T) => T) => setState(prev =>
     prev.key === key && prev.data ? { ...prev, data: change(prev.data) } : prev);
   return { data: state.data, pending, refreshing, failed, message, reload, update };

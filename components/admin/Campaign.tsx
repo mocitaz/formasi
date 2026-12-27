@@ -51,7 +51,7 @@ export function Campaign({ notify, onSent }: { notify: Notify; onSent: () => voi
   };
 
   return (
-    <div className="px-5 pt-3 pb-6 sm:px-6">
+    <div className="px-4 pt-3 pb-6 sm:px-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Email" hint={data.subject}>
           <Select value={chosen || data.id} onChange={(e) => setChosen(e.target.value as CampaignId)}>
@@ -70,13 +70,13 @@ export function Campaign({ notify, onSent }: { notify: Notify; onSent: () => voi
           ["Sisa jatah Brevo", data.credits === null ? "Tidak terbaca" : num(data.credits)],
         ].map(([k, v]) => (
           <div key={k}>
-            <dt className="text-[12.5px] text-slate-500">{k}</dt>
-            <dd className="mt-1 text-[18px] font-semibold tracking-[-0.02em] text-slate-900 tabular-nums">{v}</dd>
+            <dt className="text-[12px] text-slate-500">{k}</dt>
+            <dd className="mt-1 text-[15px] font-semibold tracking-[-0.02em] text-slate-900 tabular-nums">{v}</dd>
           </div>
         ))}
       </dl>
       <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-5">
-        <p className="min-w-0 flex-1 text-[12.5px] text-slate-500 max-sm:basis-full">
+        <p className="min-w-0 flex-1 text-[12px] text-slate-500 max-sm:basis-full">
           <StatusText tone={data.open ? "green" : "slate"}>{data.open ? "Masa kirim dibuka" : "Masa kirim ditutup"}</StatusText>
           <span className="mt-0.5 block">{status}. Tiap peserta hanya menerima sekali.{data.unsure ? ` ${num(data.unsure)} email tidak pasti terkirim dan tidak dikirim ulang.` : ""}</span>
         </p>
@@ -91,7 +91,7 @@ export function Campaign({ notify, onSent }: { notify: Notify; onSent: () => voi
               <Button type="submit" disabled={stale || busy}>Kirim contoh</Button>
             </form>
           }>
-          <iframe title="Pratinjau email" sandbox="allow-same-origin" srcDoc={data.preview} className="h-[58vh] w-full rounded-xl border border-slate-200/70" />
+          <iframe title="Pratinjau email" sandbox="allow-same-origin" srcDoc={data.preview} className="h-[58vh] w-full rounded-lg border border-slate-200/70" />
         </Dialog>
       )}
       {asking && (
