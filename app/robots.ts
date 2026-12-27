@@ -7,15 +7,11 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // /dashboard, /masuk, /daftar, dan /lupa-password sengaja tidak diblokir: Google harus bisa membukanya untuk membaca noindex
         disallow: [
           "/api/",
           "/admin",
           "/admin/",
-          "/dashboard",
-          "/dashboard/",
-          "/masuk",
-          "/daftar",
-          "/lupa-password",
           "/checkout/",
           "/tersimpan",
           "/bandingkan",

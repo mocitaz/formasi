@@ -8,6 +8,8 @@ import { normalizeFormasi } from "@/lib/normalize";
 import { readSearchAnalytics, reportPeriod } from "@/lib/seo/gsc";
 import { selectedMajors } from "@/lib/seo/formasi";
 import { SITE_URL } from "@/lib/site";
+import robots from "@/app/robots";
+import { normalizeReferrer } from "@/lib/analytics/store";
 import { FIXTURE_RAW } from "./fixtures";
 
 afterEach(() => {
@@ -89,4 +91,16 @@ it("only exposes approved, existing majors in the sitemap and uses their canonic
   expect(xml).not.toContain("/jurusan/missing");
   expect((await majorMetadata(props(slug))).alternates?.canonical).toBe(`/jurusan/${slug}`);
   await expect(JurusanPage(props("missing"))).rejects.toMatchObject({ digest: expect.stringContaining("/cari?jurusan=missing;308") });
+});
+
+it("does not count returning from Google login as a search visit", () => {
+  expect(normalizeReferrer("https://accounts.google.com/", "portalcpns.com")).toBe("Internal");
+  expect(normalizeReferrer("https://www.google.com/", "portalcpns.com")).toBe("Google");
+  expect(normalizeReferrer("https://www.google.co.id/", "portalcpns.com")).toBe("Google");
+});
+
+it("lets crawlers open noindex pages so the tag can be read", () => {
+  const rules = robots().rules as { disallow: string[] }[];
+  for (const path of ["/dashboard", "/masuk", "/daftar", "/lupa-password"]) expect(rules[0].disallow).not.toContain(path);
+  expect(rules[0].disallow).toContain("/admin");
 });

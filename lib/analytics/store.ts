@@ -287,6 +287,8 @@ export function normalizeReferrer(
       if (host) {
         if (ownHost && host === ownHost.replace(/^www\./i, "").toLowerCase()) return "Internal";
         if (host === "portalcpns.com" || host === "localhost" || host === "127.0.0.1") return "Internal";
+        // Kembali dari login Google, bukan dari hasil pencarian
+        if (host === "accounts.google.com") return "Internal";
         const mapped = mapKnownSource(host);
         if (mapped) return mapped;
         return host.slice(0, 60);

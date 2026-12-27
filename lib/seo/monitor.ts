@@ -9,7 +9,10 @@ import { getDb, isDbConfigured } from "@/lib/db";
 import { SITE_URL } from "@/lib/site";
 import { buildSitemap, SITEMAP_NAMES, type SitemapName } from "@/lib/sitemap";
 import { readBankStore } from "@/lib/tryout/bank";
+import { PANDUAN_ARTICLES } from "@/data/panduan-cpns";
+import { prettyJabatan } from "@/lib/normalize";
 import { buildSeoAdvisor, type SeoAdvisorReport } from "./advisor";
+import { buildOpportunities, type CatalogEntry, type PageMeta, type PageTrend } from "./opportunities";
 
 export type SeoSitemapItem = {
   name: SitemapName;
@@ -65,6 +68,9 @@ export type GscSummary =
       topQueries: GscQueryRow[];
       quickWins: GscQueryRow[];
       majorQueries: GscQueryRow[];
+      /** Data mentah untuk menyusun saran; tidak dikirim ke browser. */
+      pairs?: GscQueryRow[];
+      pageTrends?: PageTrend[];
       startDate?: string;
       endDate?: string;
       error?: string;
@@ -95,6 +101,9 @@ export type SeoMonitorSummary = {
 const SEARCH_SOURCES = new Set(["Google", "Bing", "Yahoo", "DuckDuckGo"]);
 const AI_SOURCES = new Set(["ChatGPT", "Perplexity"]);
 const ALL_ORGANIC_SOURCES = [...SEARCH_SOURCES, ...AI_SOURCES];
+/** Data lama mencatat login Google sebagai kunjungan pencarian; halaman akun tidak dihitung organik. */
+const PRIVATE_PATTERN = "^/(dashboard|masuk|daftar|lupa-password|checkout)(/|$)";
+const PRIVATE_PATH = new RegExp(PRIVATE_PATTERN);
 
 const SITEMAP_LABELS: Record<SitemapName, string> = {
   halaman: "Halaman Utama & Panduan",
@@ -110,6 +119,7 @@ const MONTH_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep",
 const LOCAL_PV_FILE = path.join(process.cwd(), ".data", "page-views.json");
 
 let auditCache: { at: number; origin: string; robotsOk: boolean; sitemapOk: boolean; audits: SeoPageAudit[] } | null = null;
+const metaCache = new Map<string, { at: number; audit: SeoPageAudit }>();
 let gscCache: { at: number; days: number; data: GscSummary } | null = null;
 
 function toWibDateKey(ms: number): string {
@@ -271,6 +281,7 @@ async function getOrganicTraffic(days: number) {
 
   if (isDbConfigured()) {
     const db = getDb();
+    const publicPath = sql`path !~ ${PRIVATE_PATTERN}`;
     try {
       const [dailyRes, srcRes, pageRes] = await Promise.all([
         db.execute<{ day_key: string; referrer: string; uniq: string }>(sql`
@@ -281,6 +292,7 @@ async function getOrganicTraffic(days: number) {
           FROM app_page_views
           WHERE created_at >= ${rangeStartIso}::timestamptz
             AND referrer IN ('Google', 'Bing', 'Yahoo', 'DuckDuckGo', 'ChatGPT', 'Perplexity')
+            AND ${publicPath}
           GROUP BY 1, 2
           ORDER BY 1 ASC
         `),
@@ -292,6 +304,7 @@ async function getOrganicTraffic(days: number) {
           FROM app_page_views
           WHERE created_at >= ${rangeStartIso}::timestamptz
             AND referrer IN ('Google', 'Bing', 'Yahoo', 'DuckDuckGo', 'ChatGPT', 'Perplexity')
+            AND ${publicPath}
           GROUP BY referrer
           ORDER BY COUNT(DISTINCT visitor_hash) DESC
         `),
@@ -303,6 +316,7 @@ async function getOrganicTraffic(days: number) {
           FROM app_page_views
           WHERE created_at >= ${rangeStartIso}::timestamptz
             AND referrer IN ('Google', 'Bing', 'Yahoo', 'DuckDuckGo', 'ChatGPT', 'Perplexity')
+            AND ${publicPath}
           GROUP BY path
           ORDER BY COUNT(DISTINCT visitor_hash) DESC, COUNT(*) DESC
           LIMIT 10
@@ -362,7 +376,7 @@ async function getOrganicTraffic(days: number) {
   const pageBuckets = new Map<string, { views: number; uniq: Set<string> }>();
 
   for (const r of records) {
-    if (!ALL_ORGANIC_SOURCES.includes(r.referrer)) continue;
+    if (!ALL_ORGANIC_SOURCES.includes(r.referrer) || PRIVATE_PATH.test(r.path)) continue;
     const ts = new Date(r.createdAt).getTime();
     if (!Number.isFinite(ts) || ts < rangeStartMs) continue;
     const dk = toWibDateKey(ts);
@@ -480,6 +494,38 @@ async function fetchGscSummary(days: number, forceRefresh: boolean): Promise<Gsc
   }
 }
 
+export async function buildCatalog(): Promise<CatalogEntry[]> {
+  const ds = await getDataset();
+  return [
+    ...ds.instansi.map((i) => ({ path: `/instansi/${i.slug}`, label: i.nama, names: [i.nama, i.singkatan].filter(Boolean), kind: "instansi" as const })),
+    ...ds.jabatan.map((j) => ({ path: `/jabatan/${j.slug}`, label: prettyJabatan(j.nama), names: [j.nama], kind: "jabatan" as const })),
+    ...PANDUAN_ARTICLES.map((a) => ({ path: `/panduan/${a.slug}`, label: a.title, names: a.keywords, kind: "panduan" as const })),
+  ];
+}
+
+/** Judul dan deskripsi halaman yang disarankan, supaya sarannya menunjuk kata yang benar-benar belum ada. */
+async function readPageMetas(origin: string, paths: string[], known: SeoPageAudit[], refresh: boolean): Promise<SeoPageAudit[]> {
+  const out: SeoPageAudit[] = [];
+  const todo: string[] = [];
+  for (const p of new Set(paths)) {
+    const hit = known.find((a) => a.path === p) ?? (refresh ? undefined : metaCache.get(p));
+    if (hit && "audit" in hit) {
+      if (Date.now() - hit.at < 10 * 60_000) { out.push(hit.audit); continue; }
+    } else if (hit) { out.push(hit); continue; }
+    todo.push(p);
+  }
+  // Empat sekaligus agar tidak membebani server
+  for (let i = 0; i < todo.length; i += 4) {
+    const batch = await Promise.all(todo.slice(i, i + 4).map((p) => auditSinglePath(origin, p)));
+    for (const audit of batch) {
+      if (audit.status !== 200) continue;
+      metaCache.set(audit.path, { at: Date.now(), audit });
+      out.push(audit);
+    }
+  }
+  return out;
+}
+
 export async function getSeoMonitorSummary({
   days = 14,
   origin,
@@ -519,6 +565,16 @@ export async function getSeoMonitorSummary({
   const infraBonus = (tech.robotsOk ? 5 : 0) + (tech.sitemapOk ? 5 : 0);
   const healthScore = Math.min(100, Math.round(avgAudit * 0.9 + infraBonus));
 
+  // Halaman yang ramai di Google ikut diaudit, bukan hanya halaman utama
+  const catalog = await buildCatalog();
+  const pairs = gsc.configured ? gsc.pairs ?? [] : [];
+  const trends = gsc.configured ? gsc.pageTrends ?? [] : [];
+  let metas: PageMeta[] = tech.audits;
+  if (audited && pairs.length) {
+    const wanted = buildOpportunities({ pairs, catalog }).items.flatMap((o) => (o.path ? [o.path] : []));
+    metas = [...tech.audits, ...await readPageMetas(origin, wanted, tech.audits, forceRefresh)];
+  }
+
   const baseSummary: Omit<SeoMonitorSummary, "advisor"> = {
     siteUrl: SITE_URL,
     days: safeDays,
@@ -529,13 +585,13 @@ export async function getSeoMonitorSummary({
     sitemaps,
     audits: tech.audits,
     organic,
-    gsc,
+    gsc: gsc.configured ? { ...gsc, pairs: undefined, pageTrends: undefined } : gsc,
     generatedAt: new Date().toISOString(),
     auditsPending: !audited,
   };
 
   return {
     ...baseSummary,
-    advisor: buildSeoAdvisor(baseSummary),
+    advisor: buildSeoAdvisor(baseSummary, { pairs, trends, catalog, metas }),
   };
 }

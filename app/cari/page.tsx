@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SEO_LABEL } from "@/lib/site";
+import { OG_HOME, SEO_LABEL } from "@/lib/site";
 import { Suspense } from "react";
 import { FilterSkeleton, SearchPage } from "@/components/SearchPage";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
@@ -14,7 +14,7 @@ import { num } from "@/lib/format";
 export const revalidate = 3600;
 
 const CARI_TITLE = `Cari Formasi ${SEO_LABEL} per Jurusan & Instansi`;
-const CARI_DESC = `Cari 28.000+ formasi ${SEO_LABEL} dari jurusan, jabatan, instansi, unit biro, atau provinsi. Filter jenjang, bebas TOEFL/tinggi badan, dan cek analisis persaingan.`;
+const CARI_DESC = `Cari 28.000+ formasi ${SEO_LABEL} dari jurusan, jabatan, instansi, atau provinsi. Saring jenjang dan syarat TOEFL, lalu cek analisis persaingannya.`;
 
 export const metadata: Metadata = {
   title: CARI_TITLE,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: CARI_TITLE,
     description: CARI_DESC,
     url: "/cari",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: CARI_TITLE }],
+    images: [{ url: OG_HOME, width: 1200, height: 630, alt: CARI_TITLE }],
   },
   twitter: {
     card: "summary_large_image",

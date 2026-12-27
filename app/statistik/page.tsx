@@ -21,7 +21,7 @@ import { provinsiSlug } from "@/lib/aggregate";
 import { getDataset, groupCount, sumKuota } from "@/lib/data";
 import { fmtRasio, gajiRange, jenjangLabel, num } from "@/lib/format";
 import { instansiInfo, prettyJabatan, titleCase } from "@/lib/normalize";
-import { SEO_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { OG_HOME, SEO_LABEL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { JENJANG_ORDER, type Jenjang } from "@/lib/types";
 
 export const revalidate = 3600;
@@ -40,7 +40,7 @@ type PelamarHistoryFile = {
 const PELAMAR_DATA = pelamarJson as PelamarFile;
 const PELAMAR_HISTORY = pelamarHistoryJson as PelamarHistoryFile;
 
-const STAT_TITLE = `Statistik Pelamar, Kuota & Rasio Persaingan ${SEO_LABEL}`;
+const STAT_TITLE = `Statistik Pelamar & Rasio Persaingan ${SEO_LABEL}`;
 const STAT_DESC = `Data resmi jumlah pelamar, submit, kuota ${SEO_LABEL}, dan rasio persaingan 23 instansi pusat (${PELAMAR_DATA.updatedLabel}) — update BKN.`;
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     title: STAT_TITLE,
     description: STAT_DESC,
     url: "/statistik",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: STAT_TITLE }],
+    images: [{ url: OG_HOME, width: 1200, height: 630, alt: STAT_TITLE }],
   },
   twitter: {
     card: "summary_large_image",

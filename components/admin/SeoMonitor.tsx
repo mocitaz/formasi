@@ -8,6 +8,7 @@ import { CountList, PageHeader, StatusText, TabLabel } from "./page";
 import { ReloadButton, useRefreshStatus } from "./Refresh";
 import { Button, callApi, Empty, Input, Panel, Segmented, Select, type Notify } from "./ui";
 import { ListLoading } from "./Loading";
+import { SeoOpportunities } from "./SeoOpportunities";
 
 const RANGES = [
   { value: "7", label: "7 hari" },
@@ -150,7 +151,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
       <Panel>
         <div className="p-3.5 pb-2 sm:p-4 sm:pb-2">
           <Segmented label="Bagian SEO" value={section} onChange={setSection} options={[
-            { value: "advisor", label: <TabLabel n={num(data.advisor.gaps.length)}>Rekomendasi</TabLabel> },
+            { value: "advisor", label: <TabLabel n={num(data.advisor.opportunities.length + data.advisor.gaps.length)}>Rekomendasi</TabLabel> },
             { value: "audit", label: <TabLabel n={data.auditsPending ? "…" : `${healthyAudits}/${data.audits.length}`}>Audit halaman</TabLabel> },
             { value: "sitemap", label: <TabLabel n={num(data.totalIndexableUrls)}>Sitemap</TabLabel> },
             { value: "organic", label: <TabLabel n={num(data.organic.totalSearchUnique + data.organic.totalAiUnique)}>Organik dan AI</TabLabel> },
@@ -174,8 +175,12 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
               ))}
             </ul>
 
+            <SeoOpportunities advisor={data.advisor} days={data.days} pending={Boolean(data.auditsPending)}
+              ready={data.gsc.configured && !data.gsc.error}
+              onCheck={(path) => { setSection("audit"); void runUrlAudit(path); }} />
+
             <section>
-              <h2 className="text-[12.5px] font-semibold text-slate-900">Yang perlu diperbaiki</h2>
+              <h2 className="text-[12.5px] font-semibold text-slate-900">Catatan situs</h2>
               {data.advisor.gaps.length === 0 ? <p className="mt-1.5 text-[12px] text-slate-500">Tidak ada masalah penting saat ini.</p> : (
                 <ul className="mt-1 divide-y divide-slate-100">
                   {data.advisor.gaps.map((g) => (
@@ -185,7 +190,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                         <p className="mt-0.5 text-[11.5px] text-slate-500"><StatusText tone={g.severity === "kritis" ? "red" : g.severity === "penting" ? "amber" : "slate"}><span className="capitalize">{g.severity}</span></StatusText> · {g.category}</p>
                         <p className="mt-2">{g.finding}</p>
                         <p className="mt-1 text-slate-700">{g.action}</p>
-                        <p className="mt-1 text-emerald-700">{g.impact}</p>
+                        {g.impact && <p className="mt-1">{g.impact}</p>}
                       </div>
                       {g.actionKind === "audit_serp" && g.targetPath && (
                         <Button size="sm" onClick={() => { setSection("audit"); void runUrlAudit(g.targetPath!); }}>Cek halaman</Button>
@@ -194,7 +199,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                         <Button size="sm" disabled={pingingIndexNow} onClick={() => void triggerIndexNow()}>{pingingIndexNow ? "Mengirim…" : "Ping IndexNow"}</Button>
                       )}
                       {g.actionKind === "open_gsc" && (
-                        <Button size="sm" onClick={() => { setGscTab("quickWins"); setSection("gsc"); }}>Lihat kueri</Button>
+                        <Button size="sm" onClick={() => { setGscTab("topQueries"); setSection("gsc"); }}>Lihat kueri</Button>
                       )}
                     </li>
                   ))}
@@ -206,7 +211,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-[12.5px] font-semibold text-slate-900">Saran strategi dari AI</h2>
-                  <p className="mt-0.5 text-[12px] text-slate-500">Rencana 7 hari, usulan judul, dan ide konten dari data terbaru.</p>
+                  <p className="mt-0.5 text-[12px] text-slate-500">Rencana 7 hari dan usulan judul siap salin. Periksa lagi angkanya sebelum dipakai.</p>
                 </div>
                 <Button disabled={loadingAi} onClick={() => void requestAiStrategy()}>{loadingAi ? "Menganalisis…" : aiStrategy ? "Buat ulang" : "Minta saran"}</Button>
               </div>
@@ -236,6 +241,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                           <li key={idx} className="flex items-start justify-between gap-4 py-2.5">
                             <div className="min-w-0">
                               <p className="text-[11.5px] text-slate-500 wrap-anywhere">{rw.target}</p>
+                              {rw.currentTitle && <p>Sekarang: {rw.currentTitle}</p>}
                               <p className="text-[12.5px] text-slate-900">{rw.suggestedTitle}</p>
                               <p className="mt-0.5">{rw.suggestedDescription}</p>
                               <p className="mt-1 text-[11.5px] text-slate-500">{rw.reason}</p>
@@ -262,30 +268,6 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                     </div>
                   )}
                 </div>
-              )}
-            </section>
-
-            <section>
-              <h2 className="text-[12.5px] font-semibold text-slate-900">Ide halaman baru</h2>
-              <p className="mt-0.5 text-[12px] text-slate-500">Dari pencarian nyata di Search Console dengan impresi tertinggi.</p>
-              {data.advisor.contentIdeas.length === 0 ? (
-                <p className="mt-3 text-[12px] text-slate-400">Belum ada kueri dengan impresi cukup dalam {days} hari. Coba rentang 30 hari.</p>
-              ) : (
-                <ul className="mt-1 divide-y divide-slate-100">
-                  {data.advisor.contentIdeas.map((idea) => (
-                    <li key={idea.id} className="flex items-start justify-between gap-4 py-3">
-                      <div className="min-w-0 text-[12px] leading-5 text-slate-500">
-                        <p className="text-[12.5px] text-slate-900">{idea.suggestedTitle}</p>
-                        <p className="text-[11.5px] text-slate-500 wrap-anywhere">{idea.format} · {idea.suggestedSlug}</p>
-                        <p className="mt-1.5">{idea.reason}</p>
-                        <p className="mt-1 text-[11.5px] text-slate-500 tabular-nums">
-                          <span className="text-emerald-700">+{num(idea.potentialClicks)} klik per {days} hari</span> · “{idea.keyword}” · {num(idea.impressions)} impresi · posisi {idea.position}
-                        </p>
-                      </div>
-                      <Button size="sm" onClick={() => copyText(idea.id, `${idea.suggestedTitle}\nSlug: ${idea.suggestedSlug}\nKeyword: ${idea.keyword}`)}>{copiedId === idea.id ? "Tersalin" : "Salin"}</Button>
-                    </li>
-                  ))}
-                </ul>
               )}
             </section>
           </div>
@@ -425,7 +407,7 @@ export function SeoMonitor({ notify }: { notify: Notify }) {
                 <option value="majorQueries">Tentang jurusan ({num(data.gsc.majorQueries.length)})</option>
               </Select>
               <p className="mt-2 text-[11.5px] leading-[18px] text-slate-500">
-                {data.gsc.siteUrl}, {data.gsc.startDate} – {data.gsc.endDate} (waktu Pasifik). Total mencakup seluruh properti; daftar diambil dari hingga 500 kueri dan 1.000 pasangan kueri dan halaman teratas menurut klik.
+                {data.gsc.siteUrl}, {data.gsc.startDate} – {data.gsc.endDate} (waktu Pasifik). Total mencakup seluruh properti; daftar diambil dari hingga 500 kueri dan 5.000 pasangan kueri dan halaman teratas menurut klik.
                 {gscTab === "quickWins" && " Minimal 20 impresi, posisi 1–15, dan CTR di bawah 3%."}
                 {gscTab === "majorQueries" && " Tinjau kueri pendidikan dengan minimal 20 impresi sebelum membuat halaman jurusan."}
               </p>

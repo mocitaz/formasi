@@ -7,8 +7,9 @@ import { InstansiLogo } from "@/components/InstansiLogo";
 import { PlainHeader } from "@/components/PlainHeader";
 import { RowsLipat } from "@/components/Rows";
 import { getDataset, groupCount, prodiCount, sumKuota } from "@/lib/data";
-import { gajiRange, num } from "@/lib/format";
-import { titleCase } from "@/lib/normalize";
+import { daftarKuota, gajiRange, num } from "@/lib/format";
+import { prettyJabatan, titleCase } from "@/lib/normalize";
+import { PageFaq } from "@/components/PageFaq";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -36,10 +37,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const focus = focusPairs.find((pair) => pair.job === slug);
   const agency = focus && ds.instansiBySlug.get(focus.agency);
   const featured = agency && j.instansi.includes(agency.nama) ? agency : null;
-  const title = `Formasi ${j.nama} ${SEO_LABEL}`;
+  const nama = prettyJabatan(j.nama);
+  const title = `Formasi ${nama} ${SEO_LABEL}`;
   const scope = featured
-    ? `Cek formasi ${j.nama} di ${featured.nama}${featured.singkatan ? ` (${featured.singkatan})` : ""}.`
-    : `Cek jurusan dan penempatan ${j.nama}.`;
+    ? `Cek formasi ${nama} di ${featured.nama}${featured.singkatan ? ` (${featured.singkatan})` : ""}.`
+    : `Cek jurusan, gaji, dan lokasi ${nama}.`;
   const description = `${scope} Bandingkan ${num(j.totalKuota)} kuota nasional di ${num(j.lokasiCount)} lokasi berdasarkan data SSCASN BKN.`;
   return {
     title,
@@ -72,6 +74,26 @@ export default async function JabatanPage({ params }: Props) {
   const cari = `/cari?jabatan=${slug}`;
   const pisah = (k: string) => { const [s, n] = k.split("|"); return { slug: s, nama: n }; };
 
+  const nama = prettyJabatan(j.nama);
+  const kuota = sumKuota(list);
+  const perInstansi = instansi.map(([k, v]) => ({ label: pisah(k).nama, value: v.kuota }));
+  const faq = [
+    {
+      q: `Berapa kuota ${nama} di ${SEO_LABEL}?`,
+      a: `Ada ${num(kuota)} kuota ${nama} pada ${num(list.length)} formasi. ${perInstansi.length === 1 ? `Semuanya di ${perInstansi[0].label}.` : `Kuota terbanyak ada di ${daftarKuota(perInstansi.slice(0, 3))}.`}`,
+    },
+    ...(lokasi.length > 1 ? [{
+      q: `Di unit mana formasi ${nama} paling banyak?`,
+      a: `Unit dengan kuota terbanyak: ${daftarKuota(lokasi.slice(0, 3).map(([k, v]) => ({ label: pisah(k).nama, value: v.kuota })))}.`,
+    }] : []),
+    {
+      q: `Jurusan apa yang bisa melamar ${nama}?`,
+      a: prodi.length
+        ? `Ada ${num(prodi.length)} prodi yang diterima, terbanyak ${prodi.slice(0, 4).map((p) => titleCase(p.label)).join(", ")}${terbuka.length ? `, ditambah semua jurusan ${terbuka.join(", ")}` : ""}. Syaratnya berbeda di tiap formasi, jadi cocokkan nama prodi dengan ijazahmu.`
+        : `Terbuka untuk semua jurusan ${terbuka.join(", ")}.`,
+    },
+  ];
+
   const facts: [string, string][] = [
     ["Formasi", num(list.length)],
     ["Instansi", num(instansi.length)],
@@ -87,8 +109,8 @@ export default async function JabatanPage({ params }: Props) {
       <div className="container-page pt-6 pb-16 sm:pt-10">
         <PlainHeader
           parent={{ href: "/jabatan", label: "Jabatan" }}
-          crumb={j.nama}
-          title={`Formasi ${j.nama} ${SEO_LABEL}`}
+          crumb={nama}
+          title={`Formasi ${nama} ${SEO_LABEL}`}
           desc={`${num(sumKuota(list))} kuota di ${num(j.lokasiCount)} lokasi, dari ${instansi.length === 1 ? pisah(instansi[0][0]).nama : `${num(instansi.length)} instansi`}.`}
         />
 
@@ -174,6 +196,8 @@ export default async function JabatanPage({ params }: Props) {
                 ))}
               </ul>
             </section>
+
+            <div className={SECTION}><PageFaq plain items={faq} /></div>
           </div>
         </div>
       </div>

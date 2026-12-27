@@ -3,7 +3,7 @@ import { z } from "zod";
 import { staffRoute } from "@/lib/auth/admin-api";
 import { pingIndexNow } from "@/lib/seo/indexnow";
 import { generateAiSeoStrategy } from "@/lib/seo/advisor";
-import { auditSinglePath, getSeoMonitorSummary } from "@/lib/seo/monitor";
+import { auditSinglePath, buildCatalog, getSeoMonitorSummary } from "@/lib/seo/monitor";
 
 export const dynamic = "force-dynamic";
 
@@ -64,7 +64,7 @@ export const POST = staffRoute("ADMIN", async ({ req }) => {
         origin: resolveOrigin(req),
         forceRefresh: false,
       });
-      const strategy = await generateAiSeoStrategy(summary);
+      const strategy = await generateAiSeoStrategy(summary, await buildCatalog());
       return NextResponse.json({ strategy });
     } catch (err) {
       return NextResponse.json(
