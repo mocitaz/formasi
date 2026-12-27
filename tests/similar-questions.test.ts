@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { duplicateCount, similarQuestions } from "@/lib/admin/similar";
+import { activeQuestions, duplicateCount, similarQuestions } from "@/lib/admin/similar";
 
 const q = (id: string, stem: string, category = "TWK") => ({ id, category, stem });
 
@@ -13,6 +13,11 @@ describe("soal mirip", () => {
     ]);
     expect(pairs.map((p) => [p.a.id, p.b.id, p.score])).toEqual([["a", "b", 100]]);
   });
+  it("soal gambar dengan kalimat sama hanya mirip bila gambarnya sama", () => {
+    const gambar = (id: string, file: string) => ({ ...q(id, "Tentukan gambar berikutnya dari pola ini.", "TIU"), imageUrl: `/images/soal/${file}.svg` });
+    const pairs = similarQuestions([gambar("a", "fig-ana-15"), gambar("b", "fig-ana-25"), gambar("c", "fig-odd-01")]);
+    expect(pairs.map((p) => [p.a.id, p.b.id])).toEqual([["a", "b"]]);
+  });
 });
 
 describe("soal kembar", () => {
@@ -22,6 +27,16 @@ describe("soal kembar", () => {
 
   it("mengenali cerita yang hanya berganti nama instansi dan urutan opsi", () => {
     expect(duplicateCount([soal("Di Dinas A, sikapmu...", opsi), soal("Di Kementerian B, sikapmu...", [...opsi].reverse())])).toBe(1);
+  });
+  it("pilihan sama dengan jawaban berbeda bukan kembar", () => {
+    const berskor = (stem: string, benar: number) => ({ category: "TWK", stem, options: opsi.map((text, i) => ({ text, score: i === benar ? 5 : 0 })) });
+    expect(duplicateCount([berskor("Siapa yang mengusulkan?", 0), berskor("Siapa yang menguji?", 1)])).toBe(0);
+    expect(duplicateCount([berskor("Di Dinas A...", 0), berskor("Di Dinas B...", 0)])).toBe(1);
+  });
+  it("melewati arsip dan soal lama yang tidak dipakai paket", () => {
+    const questions = ["paket", "lama", "baru", "arsip"].map((id) => ({ id, status: id === "arsip" ? "ARCHIVED" : "PUBLISHED" }));
+    const active = activeQuestions({ questions, packages: [{ questionIds: ["paket"] }], lockedQuestionIds: ["paket", "lama"] });
+    expect(active.map((x) => x.id)).toEqual(["paket", "baru"]);
   });
   it("tidak menyamakan hitungan dan gambar yang memang berbeda", () => {
     expect(duplicateCount([soal("2 + 3 = ...", ["5", "6", "7", "8", "9"], "TIU"), soal("1 + 4 = ...", ["5", "6", "7", "8", "9"], "TIU")])).toBe(0);

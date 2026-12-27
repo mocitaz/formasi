@@ -13,7 +13,7 @@ import { readRuntimeStore } from "@/lib/tryout/runtime";
 import { cachedFlagCount } from "./analysis";
 import { avatarsFor } from "./avatars";
 import { describePackage } from "./package-info";
-import { duplicateCount } from "./similar";
+import { activeQuestions, duplicateCount } from "./similar";
 
 /** Emailnya hanya dipakai mencari foto, tidak ikut dikirim ke browser. */
 async function withAvatars<A extends { userEmail: string }, O extends { userEmail: string }>(attempts: A[], orders: O[]) {
@@ -91,7 +91,7 @@ async function businessSummary() {
 
 export async function overview(isAdmin: boolean) {
   await ensureRuntimeSchema();
-  const [{ questions, packages }, proposals, reports, business, meta] = await Promise.all([
+  const [{ questions, packages, lockedQuestionIds }, proposals, reports, business, meta] = await Promise.all([
     readBankStore(), proposalIndex(), reportCounts(), isAdmin ? businessSummary() : null, isAdmin ? getMeta().catch(() => null) : null,
   ]);
   const byId = new Map(questions.map(q => [q.id, q]));
@@ -109,7 +109,7 @@ export async function overview(isAdmin: boolean) {
     reviewCount: questions.filter(q => q.status === "REVIEW").length + proposals.filter(p => p.action === "PENDING" && byId.has(p.targetId)).length,
     returnedCount: questions.filter(q => q.status === "DRAFT" && q.reviewNote).length + proposals.filter(p => p.action === "REJECTED").length,
     flagCount: cachedFlagCount(),
-    duplicateCount: duplicateCount(questions.filter(q => q.status !== "ARCHIVED")),
+    duplicateCount: duplicateCount(activeQuestions({ questions, packages, lockedQuestionIds })),
     syncFailed: meta && meta.failStreak > 0 ? meta.failStreak : 0,
   };
 }

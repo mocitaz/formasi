@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import retiredJson from "@/data/soal-pensiun.json";
+import { activeQuestions, duplicateCount } from "@/lib/admin/similar";
 import { mergeWithModularDefault, readBankStore } from "@/lib/tryout/bank";
 
-const retired = retiredJson as Record<string, string[]>;
+// "latihan-kembar" bukan paket: isinya soal latihan yang sama dengan soal paket
+const { "latihan-kembar": practiceTwins, ...retired } = retiredJson as Record<string, string[]>;
 
 describe("paket bawaan yang isinya diganti", () => {
   it("memakai soal baru, sedangkan soal lama tetap ada, terkunci, dan bukan latihan publik", async () => {
@@ -20,6 +22,16 @@ describe("paket bawaan yang isinya diganti", () => {
       }
       for (const q of pkg.questionIds) expect(byId.get(q)?.practice).toBeFalsy();
     }
+  });
+
+  it("soal latihan yang kembar dengan soal paket ditarik, sehingga soal aktif bebas kembar", async () => {
+    const def = mergeWithModularDefault(await readBankStore(), {});
+    const byId = new Map(def.questions.map((q) => [q.id, q]));
+    for (const id of practiceTwins) {
+      expect(byId.get(id)?.practice).toBeFalsy();
+      expect(def.lockedQuestionIds).toContain(id);
+    }
+    expect(duplicateCount(activeQuestions(def))).toBe(0);
   });
 
   it("susunan lama yang tersimpan di database tidak menimpa isi baru, tetapi pengaturan admin tetap", async () => {

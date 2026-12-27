@@ -16,7 +16,7 @@ export function filterQuestions(questions: BankQuestion[], f: QuestionFilter): B
   );
 }
 
-export function questionPage(questions: BankQuestion[], params: URLSearchParams) {
+export function questionPage(questions: BankQuestion[], params: URLSearchParams, active = questions) {
   const filter = { ...EMPTY_FILTER };
   for (const key of ["category", "difficulty", "practice", "status", "subTopic", "search"] as const) {
     if (params.has(key)) Object.assign(filter, { [key]: params.get(key) });
@@ -28,7 +28,7 @@ export function questionPage(questions: BankQuestion[], params: URLSearchParams)
   const levels: Record<string, Record<Difficulty, number>> = {};
   for (const q of questions) (levels[q.category] ??= { EASY: 0, MEDIUM: 0, HOTS: 0 })[q.difficulty] += 1;
   const counts = {
-    levels, duplicates: duplicateCount(questions.filter(q => q.status !== "ARCHIVED")),
+    levels, duplicates: duplicateCount(active),
     byCat, all: questions.length, published: questions.filter(q => q.status === "PUBLISHED").length,
     draft: questions.filter(q => q.status === "DRAFT").length, review: questions.filter(q => q.status === "REVIEW").length,
     practice: questions.filter(q => q.practice).length,
