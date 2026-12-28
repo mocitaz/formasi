@@ -10,6 +10,8 @@ import { Composition, PackageHero, briefingHeading, briefingPanel } from "@/comp
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDataset } from "@/lib/data";
 import { nf } from "@/lib/format";
+import { firstBuyDiscount } from "@/lib/tryout/orders";
+import { loadProOffer } from "@/lib/tryout/offer-server";
 import { quotaForPackage } from "@/lib/tryout/quota";
 import { getPackageAccessWithQuota } from "@/lib/tryout/access";
 import { findExamSession, findUserAttemptForPackage } from "@/lib/tryout/attempts";
@@ -71,6 +73,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
     const activeProducts = [...store.products]
       .filter((p) => p.isActive && unlocksPackage(p.tier))
       .sort((a, b) => a.priceIdr - b.priceIdr);
+    const discount = activeProducts.length > 0 ? await firstBuyDiscount(user, activeProducts[0].priceIdr) : null;
     const totalSoal = pkg.questionIds.length || (pkg.examType === "SKD" ? 110 : 100);
 
     return (
@@ -113,6 +116,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
                   ))}
                 </ul>
               )}
+              {discount && <p className="mt-3 text-[13px] font-semibold text-maroon-700">{discount.label} terpasang otomatis di checkout.</p>}
               <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-slate-600">
                 {["Pembahasan di setiap soal", "Analisis per subtes dan Buku Salah", "Sertifikat dan kartu skor"].map((item) => (
                   <li key={item} className="flex items-center gap-2">
@@ -157,9 +161,10 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
   }
 
   // ZERO-LEAK: halaman ini hanya mengirim komposisi soal. Isi soal dikirim /api/tryout/start setelah peserta menekan Mulai.
-  const [ds, outlineQuestions] = await Promise.all([
+  const [ds, outlineQuestions, proOffer] = await Promise.all([
     getDataset(),
     session?.questionSetId && !session.submittedAt ? sessionQuestions(session) : pkgQuestions,
+    loadProOffer(user, store),
   ]);
   const { questionIds: _questionIds, ...pkgInfo } = pkg;
   void _questionIds;
@@ -172,6 +177,7 @@ export default async function TryoutRoomPage({ params }: { params: Promise<{ slu
 
   return (
     <CatExamRoom
+      proOffer={proOffer}
       pkg={pkgInfo}
       quota={quotaForPackage(quota, pkg)}
       outline={outlineQuestions.map((q) => ({ category: q.category, subTopic: q.subTopic }))}

@@ -432,7 +432,7 @@ export async function runTool(
       },
       paket: {
         title: "Paket Belajar SKD Intensif & All-Access",
-        subtitle: "Akses 20+ paket tryout HOTS, analitik & pembahasan lengkap",
+        subtitle: "Tambah tryout SKD dan SKB premium, sekali bayar",
         href: "/paket",
         badge: "Mulai Rp9,9rb",
         singkatan: "PRO",

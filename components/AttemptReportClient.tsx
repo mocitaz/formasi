@@ -11,6 +11,7 @@ import { DashboardFrame } from "./dashboard/DashboardFrame";
 import { TIER_META } from "./dashboard/format";
 import type { SessionUser } from "@/lib/auth/session";
 import { ResultDownloads } from "./exam/ResultDownloads";
+import { ProAjakan } from "./exam/ProAjakan";
 import { ExamReview } from "./exam/ExamReview";
 import { ResultSummary, ResultTabs } from "./exam/ResultSummary";
 import { LogoutDialog } from "./dashboard/LogoutDialog";
@@ -18,6 +19,7 @@ import { useShortlist } from "@/lib/shortlist";
 import { computeSubTopicRadar } from "@/lib/tryout/analytics";
 import type { BankQuestion } from "@/lib/tryout/taxonomy";
 import type { AttemptRecord } from "@/lib/tryout/runtime";
+import type { ProOffer } from "@/lib/tryout/offer";
 import type { SafeZonePrediction } from "@/lib/tryout/predictor";
 import { fmtRasio, num } from "@/lib/format";
 
@@ -44,7 +46,7 @@ export function AttemptReportClient({
   instansiSingkatan?: string | null;
   notices: NoticeFeed;
   rank?: { position: number; total: number } | null;
-  proOffer?: { slug: string; name: string; priceIdr: number; durationDays: number } | null;
+  proOffer?: ProOffer | null;
 }) {
   const router = useRouter();
   const [confirmLogout, setConfirmLogout] = useState(false);
@@ -71,9 +73,9 @@ export function AttemptReportClient({
         </div>
 
         <section className={`${panel} p-5 sm:p-8`}>
-          <ResultSummary attempt={attempt} title={pkgTitle} rank={rank}>
+          <ResultSummary attempt={attempt} title={pkgTitle} rank={rank} ajakan={proOffer && <ProAjakan attempt={attempt} offer={proOffer} />}>
             <button type="button" onClick={() => setDownloading(true)}
-              className="flex h-11 w-full items-center justify-center rounded-full bg-maroon-600 text-[14px] font-semibold text-white hover:bg-maroon-700">
+              className="flex h-11 w-full items-center justify-center rounded-full text-[14px] font-semibold bg-maroon-600 text-white hover:bg-maroon-700">
               Unduh hasil
             </button>
           </ResultSummary>
@@ -104,14 +106,6 @@ export function AttemptReportClient({
               <p>Data pelamar {prediction.updatedLabel}{prediction.ratio ? ` · Rasio ${fmtRasio(prediction.ratio)}` : prediction.pelamar ? ` · ${num(prediction.pelamar)} pelamar` : ""}</p>
             </details>
           </section>
-        )}
-        {user.activeTier === "FREE" && user.role === "USER" && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] bg-maroon-50 px-4 text-[13px] print:hidden">
-            <Link className="inline-flex min-h-11 items-center font-semibold text-maroon-700" href={proOffer ? `/checkout/${proOffer.slug}` : "/paket"}>
-              {proOffer ? `${proOffer.name} · Rp${num(proOffer.priceIdr)} untuk ${proOffer.durationDays} hari` : "Buka paket premium"}
-            </Link>
-            <Link href="/paket" className="inline-flex min-h-11 items-center text-slate-600 hover:underline">Semua paket →</Link>
-          </div>
         )}
 
       {(incomplete || !attempt.examSessionId) && (

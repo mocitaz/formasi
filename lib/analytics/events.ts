@@ -51,7 +51,8 @@ export async function recordInteraction(path: string, visitorHash: string | null
   const accountId = user.id;
   const day = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
   const rows: (typeof t.$inferInsert)[] = [{ id: "activity:" + accountId + ":" + day, kind: "activity", accountId }];
-  if (path === "/paket" || (path === "/dashboard" && event === "pricing_viewed")) rows.push({ id: randomUUID(), kind: "pricing_viewed", accountId });
+  // Checkout juga menampilkan harga; ajakan di hasil tryout langsung menuju ke sana
+  if (path === "/paket" || path.startsWith("/checkout/") || (path === "/dashboard" && event === "pricing_viewed")) rows.push({ id: randomUUID(), kind: "pricing_viewed", accountId });
   const report = path.match(/^\/dashboard\/riwayat\/([^/]+)$/)?.[1] ??
     (event === "score_report_viewed" && path.startsWith("/tryout/") ? attemptId : null);
   if (typeof report === "string" && report.length > 0 && report.length <= 100) {

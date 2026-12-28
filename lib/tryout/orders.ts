@@ -8,6 +8,7 @@ import { sendOrderPaidEmail } from "@/lib/email/brevo";
 import { TIER_RANK, tierDurationDays, type PaidTier } from "./access";
 import { calculateVoucherDiscount } from "./analytics";
 import { readBankStore } from "./bank";
+import type { FirstBuyDiscount } from "./offer";
 import { computeUpgradePricing } from "./upgrade";
 import type { Tier } from "./access";
 import { findVoucherByCode } from "./growth";
@@ -225,6 +226,30 @@ function assertVoucherFree(orders: SandboxOrder[], voucherId: string, email: str
   // Order gratis sudah dijaga saat diaktifkan (markOrderPaidPg)
   const open = mine.find((o) => o.status === "PENDING" && o.amountIdr > 0 && stillPayable(o));
   if (open) throw new Error(`Kode ini masih dipakai di tagihan ${open.orderCode}. Bayar atau batalkan dulu lewat Riwayat transaksi di Dashboard.`);
+}
+
+/**
+ * Diskon pembelian pertama untuk harga ini, atau null bila akun tidak berhak. Syaratnya sama dengan createOrder,
+ * termasuk tagihan terbuka yang masih memegang kodenya, supaya diskon yang ditampilkan pasti diterima.
+ */
+export async function firstBuyDiscount(
+  user: { id: string; email: string; activeTier: Tier },
+  amountIdr: number,
+): Promise<FirstBuyDiscount | null> {
+  if (user.activeTier !== "FREE") return null;
+  const voucher = await findVoucherByCode(WELCOME_VOUCHER_CODE);
+  if (!voucher) return null;
+  const calc = calculateVoucherDiscount(voucher, amountIdr);
+  if (!calc.ok || calc.discountIdr <= 0) return null;
+  const orders = await listOrdersForUser(user.email, user.id);
+  if (orders.some((o) => o.status === "PAID" ||
+    (o.voucherId === voucher.id && o.status === "PENDING" && o.amountIdr > 0 && stillPayable(o)))) return null;
+  return {
+    code: voucher.code,
+    label: voucher.discountType === "PERCENT" ? `Diskon ${voucher.value}% pembelian pertama` : "Diskon pembelian pertama",
+    discountIdr: calc.discountIdr,
+    finalIdr: calc.finalIdr,
+  };
 }
 
 export function generateOrderCode(now = new Date()): string {

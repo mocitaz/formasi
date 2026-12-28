@@ -60,7 +60,6 @@ export function WelcomeVoucherPopup({ eligible }: { eligible: boolean }) {
   };
 
   const handleClaim = () => {
-    void copyCode();
     setOpen(false);
     router.push("/paket");
   };
@@ -123,7 +122,7 @@ export function WelcomeVoucherPopup({ eligible }: { eligible: boolean }) {
               </h2>
 
               <p className="mt-2.5 hidden text-[13.5px] font-medium leading-[1.52] text-slate-600 sm:block">
-                Gunakan kode voucher saat checkout untuk hemat di{" "}
+                Diskon terpasang otomatis di checkout untuk{" "}
                 <strong className="font-bold text-slate-900">seluruh paket</strong>.
               </p>
             </div>
@@ -152,7 +151,7 @@ export function WelcomeVoucherPopup({ eligible }: { eligible: boolean }) {
 
           {/* Subjudul Mobile: lebar penuh, rapi 2 baris */}
           <p className="relative z-20 mt-3 text-[13px] font-medium leading-[1.5] text-slate-600 sm:hidden">
-            Gunakan kode voucher saat checkout untuk hemat di{" "}
+            Diskon terpasang otomatis di checkout untuk{" "}
             <strong className="font-bold text-slate-900">seluruh paket</strong>.
           </p>
 
@@ -200,7 +199,7 @@ export function WelcomeVoucherPopup({ eligible }: { eligible: boolean }) {
               onClick={handleClaim}
               className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#B91C1C] px-4 text-[13.5px] font-bold text-white shadow-[0_12px_24px_-12px_rgba(185,28,28,0.55)] transition-all hover:bg-[#991B1B] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C] focus-visible:ring-offset-2 sm:h-12 sm:text-[14px]"
             >
-              <span>Salin Kode &amp; Pilih Paket</span>
+              <span>Pilih paket</span>
               <ArrowRight className="size-4" />
             </button>
 

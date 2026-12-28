@@ -43,6 +43,7 @@ export function SandboxCheckoutClient({
   initialOrderCode = null,
   defaultUser,
   upgradePricing: catalogPricing = null,
+  initialVoucher = null,
 }: {
   product: AdminProduct;
   canReorder?: boolean;
@@ -52,6 +53,8 @@ export function SandboxCheckoutClient({
   initialOrderCode?: string | null;
   defaultUser: { name: string; email: string; avatarUrl?: string | null } | null;
   upgradePricing?: UpgradePricing | null;
+  /** Diskon pembelian pertama, sudah diperiksa server, jadi langsung terpasang. */
+  initialVoucher?: { code: string; discountIdr: number; finalIdr: number } | null;
 }) {
   const router = useRouter();
 
@@ -68,7 +71,7 @@ export function SandboxCheckoutClient({
   const [customerPhone, setCustomerPhone] = useState("");
   const [voucherOpen, setVoucherOpen] = useState(false);
   const [voucherInput, setVoucherInput] = useState("");
-  const [appliedVoucher, setAppliedVoucher] = useState<{ code: string; discountIdr: number; finalIdr: number } | null>(null);
+  const [appliedVoucher, setAppliedVoucher] = useState<{ code: string; discountIdr: number; finalIdr: number } | null>(initialVoucher);
   const [voucherErr, setVoucherErr] = useState<string | null>(null);
 
   const [order, setOrder] = useState<SandboxOrder | null>(initialOrder);

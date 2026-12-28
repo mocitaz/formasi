@@ -8,6 +8,8 @@ import { num } from "@/lib/format";
 import { SEO_LABEL } from "@/lib/site";
 import { readBankStore } from "@/lib/tryout/bank";
 import { publicPackages } from "@/lib/tryout/taxonomy";
+import { FITUR_SEMUA_PAKET, premiumCounts, tierFeatures, type PremiumCounts } from "@/lib/tryout/offer";
+import { firstBuyDiscount } from "@/lib/tryout/orders";
 import { computeUpgradePricing } from "@/lib/tryout/upgrade";
 
 export const dynamic = "force-dynamic";
@@ -18,17 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/paket" },
 };
 
-type Counts = { skdFull: number; skdDiag: number; skdFree: number; skbFull: number; skbDiag: number; skbFree: number };
-
-function buildTierFeatures(c: Counts): Record<string, string[]> {
-  const skd = c.skdFull + c.skdDiag;
-  const skb = c.skbFull + c.skbDiag;
-  return {
-    ECERAN: ["2 paket SKD premium pilihanmu", "2 paket SKB premium pilihanmu", "Pembahasan lengkap tiap soal", "Ranking nasional dan rapor"],
-    SKD_INTENSIF: [`Semua ${skd} paket SKD`, "4 paket SKB premium pilihanmu", "Buku Salah tanpa batas", "Prediksi zona aman dan analitik waktu"],
-    ALL_ACCESS: [`Semua ${skd} paket SKD`, `Semua ${skb} paket SKB dari 13 rumpun`, "Semua fitur CASN Pro", "Checklist SKB Non-CAT dan kalkulator nilai akhir"],
-  };
-}
+type Counts = { skdFree: number; skbFree: number; premium: PremiumCounts };
 
 const SHOWCASE_CHANNELS = [
   "QRIS",
@@ -56,11 +48,11 @@ function buildPaketFaqs(counts: Counts): FaqItem[] {
     },
     {
       q: "Apa perbedaan CASN Basic, CASN Pro, dan All-Access CASN?",
-      a: `CASN Basic (30 hari) membuka +2 paket SKD Premium dan +2 paket SKB Premium pilihanmu di luar paket gratis. CASN Pro (180 hari) membuka seluruh ${counts.skdFull} Tryout SKD Full CAT ditambah +4 paket SKB Premium pilihanmu. Sedangkan All-Access CASN (365 hari) membuka seluruh paket SKD dan seluruh ${counts.skbFull} Tryout SKB Full CAT (100 soal · 90 menit) lintas 13 rumpun jabatan tanpa batas.`,
+      a: `CASN Basic (30 hari) membuka 2 tryout SKD premium dan 2 tryout SKB premium pilihanmu di luar yang gratis. CASN Pro (180 hari) membuka semua ${counts.premium.skd} tryout SKD premium ditambah 4 tryout SKB premium pilihanmu. Sedangkan All-Access CASN (365 hari) membuka semua ${counts.premium.skd} tryout SKD premium dan semua ${counts.premium.skb} tryout SKB premium. ${FITUR_SEMUA_PAKET}`,
     },
     {
       q: "Bagaimana cara menggunakan kode promo atau voucher diskon?",
-      a: "Klik paket yang diinginkan untuk masuk ke halaman checkout, lalu buka kolom Kode Promo / Voucher untuk memasukkan kode dan melihat potongan harga secara langsung.",
+      a: "Pilih paket untuk masuk ke halaman checkout, lalu ketuk Punya kode promo dan masukkan kodenya. Kalau ada diskon pembelian pertama, potongannya langsung terpasang.",
     },
     {
       q: "Apakah saya harus bayar dulu sebelum bisa mencoba fitur Portal CPNS?",
@@ -72,20 +64,16 @@ function buildPaketFaqs(counts: Counts): FaqItem[] {
 export default async function PaketPage() {
   const [store, user] = await Promise.all([readBankStore(), getCurrentUser()]);
   const livePackages = publicPackages(store);
-  const skdPkgs = livePackages.filter((p) => p.examType === "SKD");
-  const skbPkgs = livePackages.filter((p) => p.examType === "SKB");
-  const counts = {
-    skdFull: skdPkgs.filter((p) => p.questionIds.length >= 90).length,
-    skdDiag: skdPkgs.filter((p) => p.questionIds.length < 90).length,
-    skdFree: skdPkgs.filter((p) => p.isFree).length,
-    skbFull: skbPkgs.filter((p) => p.questionIds.length >= 90).length,
-    skbDiag: skbPkgs.filter((p) => p.questionIds.length < 90).length,
-    skbFree: skbPkgs.filter((p) => p.isFree).length,
+  const free = livePackages.filter((p) => p.isFree);
+  const counts: Counts = {
+    skdFree: free.filter((p) => p.examType === "SKD").length,
+    skbFree: free.filter((p) => p.examType === "SKB").length,
+    premium: premiumCounts(livePackages),
   };
-  const tierFeatures = buildTierFeatures(counts);
   const paketFaqs = buildPaketFaqs(counts);
   const activeProducts = store.products.filter((p) => p.isActive);
   const enabledCodes = new Set(store.paymentMethods.filter((m) => m.enabled).map((m) => m.code));
+  const discount = user && activeProducts.length > 0 ? await firstBuyDiscount(user, Math.min(...activeProducts.map((p) => p.priceIdr))) : null;
   const visibleChannels = SHOWCASE_CHANNELS.filter((c) => enabledCodes.size === 0 || enabledCodes.has(c));
 
   return (
@@ -95,6 +83,7 @@ export default async function PaketPage() {
           <h1 className="text-[24px] leading-tight font-semibold tracking-tight text-ink sm:text-[32px]">Pilih paket sesuai targetmu</h1>
           <p className="mt-2.5 text-[13.5px] leading-relaxed text-slate-500 sm:text-[14.5px]">
             Sekali bayar, tanpa langganan. Paket terbuka otomatis setelah pembayaran lunas.
+            {discount && <strong className="mt-1 block font-semibold text-maroon-700">{discount.label} terpasang otomatis di checkout.</strong>}
           </p>
         </header>
 
@@ -106,8 +95,6 @@ export default async function PaketPage() {
             fitur={[
               `${counts.skdFree} paket SKD gratis`,
               `${counts.skbFree} paket SKB gratis`,
-              "Buku Salah dan evaluasi subtopik",
-              "Cari formasi dan simpan target",
             ]}
             href="/tryout"
             aksi="Mulai gratis"
@@ -131,13 +118,15 @@ export default async function PaketPage() {
                 masa={`${p.durationDays} hari`}
                 coret={hemat > 0 && coret ? `Rp${num(coret)}` : undefined}
                 potongan={upgrade.isUpgrade ? `Potongan Rp${num(upgrade.creditIdr)}` : hemat > 0 ? `Hemat ${hemat}%` : undefined}
-                fitur={tierFeatures[p.tier] ?? [p.description]}
+                fitur={tierFeatures(p.tier, counts.premium)}
                 href={bisaDibeli ? `/checkout/${p.slug}` : "/dashboard"}
                 aksi={upgrade.isCurrentTier ? "Buka dashboard" : bisaDibeli ? (upgrade.isUpgrade ? "Upgrade" : "Pilih paket") : "Sudah termasuk"}
               />
             );
           })}
         </section>
+
+        <p className="text-center text-[13px] leading-relaxed text-slate-500">{FITUR_SEMUA_PAKET}</p>
 
         <section className="flex flex-col gap-5 border-y border-slate-200 py-7 md:flex-row md:items-center md:justify-between md:gap-10">
           <div>
