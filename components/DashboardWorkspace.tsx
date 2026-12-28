@@ -19,6 +19,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useMemo } from "react";
 import { sendInteraction } from "@/lib/analytics/browser";
 import { LogoutDialog } from "./dashboard/LogoutDialog";
+import { premiumCounts } from "@/lib/tryout/offer";
 import { useShortlist } from "@/lib/shortlist";
 import type { PlanTopic } from "@/lib/tryout/plan";
 import { TIER_META } from "@/components/dashboard/format";
@@ -204,6 +205,8 @@ export function DashboardWorkspace({
                 tierMeta={tierMeta}
                 userOrders={userOrders}
                 products={products}
+                premium={premiumCounts(packages)}
+                firstBuyPromo={welcomePromo}
                 orderFilter={orderFilter}
                 setOrderFilter={setOrderFilter}
                 getOrderCheckoutHref={getOrderCheckoutHref}

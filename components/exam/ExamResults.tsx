@@ -5,22 +5,25 @@ import { Logo } from "@/components/Logo";
 import { ExamDiagnosisPanel } from "@/components/ExamDiagnosisPanel";
 import { ExamFooter } from "@/components/exam/ExamFooter";
 import { ExamRanking } from "@/components/exam/ExamRanking";
+import { ProAjakan } from "@/components/exam/ProAjakan";
 import { ExamReview } from "@/components/exam/ExamReview";
 import { ResultDownloads } from "@/components/exam/ResultDownloads";
 import { ResultSummary, ResultTabs } from "@/components/exam/ResultSummary";
 import type { ExamPackage, ExamResult, ExamUser } from "@/components/exam/types";
+import type { ProOffer } from "@/lib/tryout/offer";
 
 type Tab = "diagnosis" | "review" | "ranking";
 
 const quiet = "inline-flex min-h-10 items-center justify-center text-[13px] font-medium text-slate-600 hover:text-maroon-700";
 
 /** Layar hasil tepat setelah ujian: skor, lalu analisis, pembahasan, dan peringkat. */
-export function ExamResults({ pkg, defaultUser, isSkb, result, storageScope }: {
+export function ExamResults({ pkg, defaultUser, isSkb, result, storageScope, proOffer = null }: {
   pkg: ExamPackage;
   defaultUser: ExamUser;
   isSkb: boolean;
   result: ExamResult;
   storageScope: string;
+  proOffer?: ProOffer | null;
 }) {
   const [tab, setTab] = useState<Tab>("diagnosis");
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, []);
@@ -41,8 +44,8 @@ export function ExamResults({ pkg, defaultUser, isSkb, result, storageScope }: {
       </header>
 
       <div className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-7 pb-16 sm:px-6 sm:pt-12">
-        <ResultSummary attempt={attempt} title={pkg.title} rank={rank}>
-          <Link href={`/dashboard/riwayat/${attempt.id}`} className="flex h-11 items-center justify-center rounded-full bg-maroon-600 text-[14px] font-semibold text-white hover:bg-maroon-700">
+        <ResultSummary attempt={attempt} title={pkg.title} rank={rank} ajakan={proOffer && <ProAjakan attempt={attempt} offer={proOffer} />}>
+          <Link href={`/dashboard/riwayat/${attempt.id}`} className={`flex h-11 items-center justify-center rounded-full text-[14px] font-semibold ${proOffer ? "border border-slate-300 text-ink hover:bg-slate-50" : "bg-maroon-600 text-white hover:bg-maroon-700"}`}>
             Rapor dan sertifikat
           </Link>
           <div className="mt-2 grid grid-cols-2">

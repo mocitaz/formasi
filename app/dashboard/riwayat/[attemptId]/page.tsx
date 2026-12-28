@@ -8,6 +8,7 @@ import { getDataset } from "@/lib/data";
 import { attemptQuestions, ExamFlowError } from "@/lib/tryout/question-versions";
 import { readBankStore } from "@/lib/tryout/bank";
 import { predictBknSafeZone } from "@/lib/tryout/predictor";
+import { loadProOffer } from "@/lib/tryout/offer-server";
 import { findAttemptById } from "@/lib/tryout/attempts";
 import { getPackageLeaderboard } from "@/lib/tryout/leaderboard";
 
@@ -79,10 +80,8 @@ export default async function AttemptReportPage({
   const board = attempt.isFirstAttempt ? await getPackageLeaderboard(attempt) : null;
   const position = board?.leaderboard.find((r) => r.id === attempt.id)?.rank;
   const rank = board && position ? { position, total: board.leaderboardTotal } : null;
-  const proProduct =
-    bank.products.find((p) => p.isActive && p.tier === "SKD_INTENSIF") ??
-    bank.products.find((p) => p.isActive) ??
-    null;
+  // Rapor yang dibuka admin tidak menampilkan tawaran
+  const proOffer = await loadProOffer(user, bank);
 
   return (
     <AttemptReportClient
@@ -101,16 +100,7 @@ export default async function AttemptReportPage({
       prediction={prediction}
       instansiLogo={instMatch?.logo ?? null}
       instansiSingkatan={instMatch?.singkatan ?? null}
-      proOffer={
-        proProduct
-          ? {
-              slug: proProduct.slug,
-              name: proProduct.name,
-              priceIdr: proProduct.priceIdr,
-              durationDays: proProduct.durationDays,
-            }
-          : null
-      }
+      proOffer={proOffer}
     />
   );
 }

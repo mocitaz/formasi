@@ -3,6 +3,7 @@
 import type { ExamPackage, ExamQuota, QuestionOutline, ActiveExamSession, InstansiChoice, ExamUser, StudyCheckPayload, ExamResult } from "@/components/exam/types";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import type { SafeQuestion, JalurKebutuhan } from "@/lib/tryout/taxonomy";
+import type { ProOffer } from "@/lib/tryout/offer";
 import type { ExamAnswers, ExamDraft, DraftState } from "@/lib/tryout/exam-draft";
 import { sendInteraction } from "@/lib/analytics/browser";
 import { useExamBackup } from "@/components/useExamBackup";
@@ -40,6 +41,7 @@ export function CatExamRoom({
   activeSession,
   instansiOptions,
   defaultUser,
+  proOffer = null,
 }: {
   pkg: ExamPackage;
   quota: ExamQuota;
@@ -47,6 +49,8 @@ export function CatExamRoom({
   activeSession: ActiveExamSession | null;
   instansiOptions: InstansiChoice[];
   defaultUser: ExamUser;
+  /** Tawaran untuk akun gratis di layar hasil. */
+  proOffer?: ProOffer | null;
 }) {
   const storageScope = (defaultUser?.email ?? "guest").toLowerCase();
   const draftKey = `formasi_cat_draft_${pkg.slug}:${storageScope}`;
@@ -614,6 +618,7 @@ export function CatExamRoom({
         isSkb={isSkb}
         result={result}
         storageScope={storageScope}
+        proOffer={proOffer}
       />
     );
   }

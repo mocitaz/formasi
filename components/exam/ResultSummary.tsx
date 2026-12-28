@@ -15,10 +15,12 @@ function durationLabel(sec: number) {
 }
 
 /** Skor, status ambang batas, dan rincian subtes. Dipakai layar hasil, rapor di dashboard, dan paket yang sudah dikerjakan. */
-export function ResultSummary({ attempt, title, rank = null, children }: {
+export function ResultSummary({ attempt, title, rank = null, ajakan, children }: {
   attempt: AttemptRecord;
   title: string;
   rank?: { position: number; total: number } | null;
+  /** Ajakan setelah skor: tepat di bawah kartu skor di HP, selebar halaman di desktop. */
+  ajakan?: ReactNode;
   /** Tombol di bawah skor. */
   children: ReactNode;
 }) {
@@ -83,6 +85,8 @@ export function ResultSummary({ attempt, title, rank = null, children }: {
           {rank && <p className="mt-4 text-[13px] text-slate-500">Peringkat <strong className="font-semibold text-ink tabular-nums">{rank.position}</strong> dari {rank.total} peserta</p>}
           <div className="mt-5">{children}</div>
         </section>
+
+        {ajakan && <div className="min-w-0 @4xl:order-last @4xl:col-span-2">{ajakan}</div>}
 
         <ul className="min-w-0 divide-y divide-slate-100 border-y border-slate-200 @4xl:col-start-1">
           {rows.map((r) => (

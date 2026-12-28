@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock3, ReceiptText } from "lucide-react";
 import { num } from "@/lib/format";
+import { FITUR_SEMUA_PAKET, tierFeatures, type PremiumCounts } from "@/lib/tryout/offer";
 import type { PackageQuota } from "@/lib/tryout/quota";
 import type { SandboxOrder } from "@/lib/tryout/runtime";
 import { TIER_META, fmtDateShort } from "./format";
@@ -16,6 +17,9 @@ type Props = {
   tierMeta: (typeof TIER_META)[keyof typeof TIER_META];
   userOrders: SandboxOrder[];
   products: DashboardProductItem[];
+  premium: PremiumCounts;
+  /** Diskon 30% pembelian pertama masih bisa dipakai. */
+  firstBuyPromo: boolean;
   orderFilter: OrderFilter;
   setOrderFilter: (filter: OrderFilter) => void;
   getOrderCheckoutHref: (order: SandboxOrder) => string;
@@ -30,8 +34,8 @@ const statusLabels = {
 
 const panel = "rounded-[20px] bg-white shadow-[0_3px_18px_#401a2008]";
 
-function PlanCard({ product }: { product: DashboardProductItem }) {
-  const { pricing, tier, name, durationDays, strikePriceIdr, priceIdr, slug, description } = product;
+function PlanCard({ product, premium }: { product: DashboardProductItem; premium: PremiumCounts }) {
+  const { pricing, tier, name, durationDays, strikePriceIdr, priceIdr, slug } = product;
   const { finalPriceIdr, creditIdr, isUpgrade, isCurrentTier, isCurrentOrLower } = pricing;
   const original = isUpgrade ? priceIdr : strikePriceIdr;
   const off = original && original > finalPriceIdr ? Math.round((1 - finalPriceIdr / original) * 100) : 0;
@@ -50,10 +54,9 @@ function PlanCard({ product }: { product: DashboardProductItem }) {
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         {isUpgrade && <p className="mb-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700">Potongan paket aktif Rp{num(creditIdr)}</p>}
-        <p className="text-[12.5px] leading-5 text-slate-500">{description}</p>
-        <ul className="mt-3 flex-1 space-y-2 text-[13px] leading-5">
-          {TIER_META[tier].perks.map(perk => (
-            <li key={perk} className="border-t border-slate-100 pt-2">{perk}</li>
+        <ul className="flex-1 space-y-2 text-[13px] leading-5">
+          {tierFeatures(tier, premium).map(perk => (
+            <li key={perk} className="border-t border-slate-100 pt-2 first:border-t-0 first:pt-0">{perk}</li>
           ))}
         </ul>
         {isCurrentOrLower ? (
@@ -134,7 +137,7 @@ function OrderHistory({ userOrders, orderFilter, setOrderFilter, getOrderCheckou
 }
 
 export function BillingPanel(props: Props) {
-  const { unlockedCount, totalPackages, quota, tierMeta, products, userOrders, setOrderFilter } = props;
+  const { unlockedCount, totalPackages, quota, tierMeta, products, premium, firstBuyPromo, userOrders, setOrderFilter } = props;
   const paid = userOrders.filter(o => o.status === "PAID");
   const pending = userOrders.filter(o => o.status === "PENDING");
   const spent = paid.reduce((sum, order) => sum + order.amountIdr, 0);
@@ -190,9 +193,10 @@ export function BillingPanel(props: Props) {
       {!!products.length && (
         <section>
           <h2 className="text-base font-semibold tracking-tight sm:text-xl">Paket belajar</h2>
-          <p className="mt-1 text-[13px] text-slate-500">Sekali bayar, tanpa perpanjangan otomatis.</p>
+          <p className="mt-1 text-[13px] text-slate-500">{FITUR_SEMUA_PAKET}</p>
+          {firstBuyPromo && !pending.length && <p className="mt-1 text-[13px] font-semibold text-maroon-700">Diskon 30% pembelian pertama terpasang otomatis di checkout.</p>}
           <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {products.map(product => <PlanCard key={product.id} product={product} />)}
+            {products.map(product => <PlanCard key={product.id} product={product} premium={premium} />)}
           </div>
         </section>
       )}

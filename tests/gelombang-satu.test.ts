@@ -63,6 +63,25 @@ describe("voucher sekali pakai", () => {
   });
 });
 
+it("diskon pembelian pertama yang ditampilkan selalu diterima saat memesan", async () => {
+  const { createOrder, firstBuyDiscount, updateOrderStatus } = await import("@/lib/tryout/orders");
+  const user = { id: "c", email: "pertama@contoh.id", activeTier: "FREE" as const };
+  const buy = (voucherCode?: string) => createOrder({
+    productId: "prod-skd-intensif", paymentMethod: "QRIS", userName: "Uji", userEmail: user.email, buyerId: user.id, voucherCode, provider: "sandbox",
+  });
+  const discount = await firstBuyDiscount(user, 29900);
+  expect(discount).toMatchObject({ code: "WELCOME30", discountIdr: 8970, finalIdr: 20930 });
+  const open = await buy(discount!.code);
+  expect(open.amountIdr).toBe(discount!.finalIdr);
+  // Tagihan terbuka masih memegang kodenya
+  expect(await firstBuyDiscount(user, 29900)).toBeNull();
+  await updateOrderStatus(open.id, "CANCELLED");
+  expect(await firstBuyDiscount(user, 29900)).not.toBeNull();
+  expect(await firstBuyDiscount({ ...user, activeTier: "ECERAN" }, 29900)).toBeNull();
+  await updateOrderStatus((await buy()).id, "PAID");
+  expect(await firstBuyDiscount(user, 29900)).toBeNull();
+});
+
 it("popup hanya tampil bila voucher benar-benar memberi 30% untuk semua paket", async () => {
   const { welcomeVoucherLive } = await import("@/lib/tryout/orders");
   const live = (patch: Partial<VoucherRecord> = {}, prices = [19000, 99000]) => welcomeVoucherLive({ ...voucher, ...patch }, prices);

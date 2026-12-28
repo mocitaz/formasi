@@ -4,7 +4,7 @@ import { SandboxCheckoutClient } from "@/components/SandboxCheckoutClient";
 import { getCurrentUser } from "@/lib/auth/session";
 import { activePaymentProvider, checkoutPaymentOptions } from "@/lib/payment/adapter";
 import { readBankStore } from "@/lib/tryout/bank";
-import { findOrderByCode, listOrdersForUser } from "@/lib/tryout/orders";
+import { findOrderByCode, firstBuyDiscount, listOrdersForUser } from "@/lib/tryout/orders";
 import { computeUpgradePricing } from "@/lib/tryout/upgrade";
 import type { SandboxOrder } from "@/lib/tryout/runtime";
 
@@ -60,6 +60,8 @@ export default async function CheckoutPage({
   const paymentOptions = await checkoutPaymentOptions(store.paymentMethods);
   const upgradePricing = computeUpgradePricing(user.activeTier, product, store.products);
 
+  const discount = initialOrder ? null : await firstBuyDiscount(user, upgradePricing.finalPriceIdr);
+
   return (
     <SandboxCheckoutClient
       product={product}
@@ -70,6 +72,7 @@ export default async function CheckoutPage({
       initialOrderCode={initialOrder?.orderCode ?? null}
       defaultUser={{ name: user.name, email: user.email, avatarUrl: user.avatarUrl }}
       upgradePricing={upgradePricing}
+      initialVoucher={discount && { code: discount.code, discountIdr: discount.discountIdr, finalIdr: discount.finalIdr }}
     />
   );
 }
