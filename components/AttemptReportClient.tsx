@@ -75,7 +75,7 @@ export function AttemptReportClient({
         <section className={`${panel} p-5 sm:p-8`}>
           <ResultSummary attempt={attempt} title={pkgTitle} rank={rank} ajakan={proOffer && <ProAjakan attempt={attempt} offer={proOffer} />}>
             <button type="button" onClick={() => setDownloading(true)}
-              className={`flex h-11 w-full items-center justify-center rounded-full text-[14px] font-semibold ${proOffer ? "border border-slate-300 text-ink hover:bg-slate-50" : "bg-maroon-600 text-white hover:bg-maroon-700"}`}>
+              className="flex h-11 w-full items-center justify-center rounded-full text-[14px] font-semibold bg-maroon-600 text-white hover:bg-maroon-700">
               Unduh hasil
             </button>
           </ResultSummary>

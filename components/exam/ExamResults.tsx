@@ -45,7 +45,7 @@ export function ExamResults({ pkg, defaultUser, isSkb, result, storageScope, pro
 
       <div className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-7 pb-16 sm:px-6 sm:pt-12">
         <ResultSummary attempt={attempt} title={pkg.title} rank={rank} ajakan={proOffer && <ProAjakan attempt={attempt} offer={proOffer} />}>
-          <Link href={`/dashboard/riwayat/${attempt.id}`} className={`flex h-11 items-center justify-center rounded-full text-[14px] font-semibold ${proOffer ? "border border-slate-300 text-ink hover:bg-slate-50" : "bg-maroon-600 text-white hover:bg-maroon-700"}`}>
+          <Link href={`/dashboard/riwayat/${attempt.id}`} className="flex h-11 items-center justify-center rounded-full text-[14px] font-semibold bg-maroon-600 text-white hover:bg-maroon-700">
             Rapor dan sertifikat
           </Link>
           <div className="mt-2 grid grid-cols-2">

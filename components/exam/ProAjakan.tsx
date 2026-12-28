@@ -23,25 +23,19 @@ export function offerCopy(attempt: AttemptRecord, offer: Pick<ProOffer, "name" |
   };
 }
 
-/** Ajakan membuka CASN Pro di hasil dan rapor. Hanya untuk akun gratis. */
+/** Ajakan membuka CASN Pro di hasil dan rapor. Hanya untuk akun gratis, dan sengaja tipis supaya hasil tetap jadi fokus. */
 export function ProAjakan({ attempt, offer }: { attempt: AttemptRecord; offer: ProOffer }) {
   const { title, detail } = offerCopy(attempt, offer);
   return (
-    <section aria-label={`Buka ${offer.name}`} className="flex flex-col gap-4 rounded-2xl bg-maroon-50 p-5 print:hidden sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-6">
-      <div className="min-w-0">
-        <h2 className="text-[15px] leading-snug font-semibold tracking-tight">{title}</h2>
-        <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{detail}</p>
-        <p className="mt-2 text-[13px] text-slate-600 tabular-nums">
-          <strong className="text-[15px] font-semibold text-ink">Rp{num(offer.discount?.finalIdr ?? offer.priceIdr)}</strong>
-          {offer.discount && <><s className="ml-2 text-slate-500">Rp{num(offer.priceIdr)}</s><span className="mt-0.5 block text-[12.5px]">{offer.discount.label}</span></>}
-        </p>
-      </div>
-      <div className="shrink-0 text-center">
-        <Link href={`/checkout/${offer.slug}`} className="flex h-11 items-center justify-center rounded-full bg-maroon-600 px-6 text-[14px] font-semibold text-white hover:bg-maroon-700">
-          Buka {offer.name}
-        </Link>
-        <Link href="/paket" className="mt-1 inline-flex min-h-10 items-center text-[13px] font-medium text-slate-600 hover:text-maroon-700">Lihat semua paket</Link>
-      </div>
+    <section aria-label={`Buka ${offer.name}`} className="flex flex-col gap-x-8 text-[13px] leading-relaxed print:hidden sm:flex-row sm:items-center sm:justify-between">
+      <p className="min-w-0 text-slate-500"><span className="font-medium text-ink">{title}.</span> {detail}</p>
+      <Link href={`/checkout/${offer.slug}`} className="group inline-flex min-h-10 shrink-0 items-center gap-2 tabular-nums">
+        <span className="font-semibold text-maroon-700 group-hover:underline">Buka {offer.name}</span>
+        <span className="text-slate-500">
+          Rp{num(offer.discount?.finalIdr ?? offer.priceIdr)}
+          {offer.discount && <s className="ml-1.5 text-slate-400">Rp{num(offer.priceIdr)}</s>}
+        </span>
+      </Link>
     </section>
   );
 }
