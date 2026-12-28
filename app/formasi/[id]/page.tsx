@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { FormasiAuthModal } from "@/components/FormasiAuthModal";
 import { InstansiLogo } from "@/components/InstansiLogo";
 import { ChevronDown } from "lucide-react";
-import { Breadcrumbs, JsonLd, SscasnButton } from "@/components/ui";
+import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { PageBanner } from "@/components/PageBanner";
 import { PageFaq, type FaqItem } from "@/components/PageFaq";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
@@ -18,7 +18,7 @@ import { TargetFormasiButton } from "@/components/TargetFormasiButton";
 import { lokasiLabel } from "@/lib/card";
 import { getDataset } from "@/lib/data";
 import { gajiRange, jenjangLabel, num, usiaRange } from "@/lib/format";
-import { PENDAFTARAN_WINDOW } from "@/lib/jadwal";
+import { jadwalTahap, PENDAFTARAN_WINDOW } from "@/lib/jadwal";
 import { prettyJabatan, titleCase } from "@/lib/normalize";
 import { cleanDocText, extractAngkaSyarat, extractSyaratKritis, formatIpk, formatTinggiDetail } from "@/lib/syarat";
 import type { Formasi } from "@/lib/types";
@@ -103,6 +103,7 @@ function jobPosting(f: Formasi) {
 
 const LAYOUT = "container-page mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-16";
 const PANEL = "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6";
+const LATIHAN = "inline-flex h-11 items-center justify-center rounded-full bg-maroon-600 px-5 text-sm font-medium text-white hover:bg-maroon-700";
 const SECTION = "border-t border-slate-200 pt-8";
 const HEADING = "text-[16px] font-semibold tracking-tight text-ink";
 
@@ -221,7 +222,7 @@ export default async function FormasiPage({ params }: Props) {
             ))}
           </dl>
           <div className="no-print mt-4 space-y-2">
-            <span className="block max-sm:hidden"><SscasnButton copyText={f.jabatan.nama} className="w-full" /></span>
+            <Link href="/tryout" className={`${LATIHAN} w-full max-sm:hidden`}>Latihan SKD untuk formasi ini</Link>
             <TargetFormasiButton formasiId={f.id} instansiSlug={f.instansi.slug} instansiNama={f.instansi.nama} />
           </div>
         </aside>
@@ -318,8 +319,8 @@ export default async function FormasiPage({ params }: Props) {
             title="Pertanyaan umum"
             items={[
               {
-                q: `Bagaimana cara mendaftar formasi ${prettyJabatan(f.jabatan.nama)} di ${f.instansi.nama}?`,
-                a: `Pendaftaran dilakukan secara daring melalui portal resmi sscasn.bkn.go.id. Gunakan nama jabatan dan kode ${f.jabatan.kode} sebagai referensi saat memilih formasi dan mengunggah dokumen persyaratan.`,
+                q: `Apa tahap berikutnya setelah melamar ${prettyJabatan(f.jabatan.nama)} di ${f.instansi.nama}?`,
+                a: `Pendaftaran sudah ditutup pada 27 Desember 2026. Hasil seleksi administrasi diumumkan ${jadwalTahap(4)}, masa sanggah ${jadwalTahap(5)}, lalu SKD ${jadwalTahap(11)}. Hasil resminya bisa kamu lihat di akun SSCASN.`,
               },
               {
                 q: "Apakah nama prodi di ijazah harus sama persis dengan daftar kualifikasi pendidikan?",
@@ -342,14 +343,14 @@ export default async function FormasiPage({ params }: Props) {
             <a href="https://sscasn.bkn.go.id/daftar-formasi/" className="text-slate-700 underline underline-offset-2 hover:text-ink" rel="noopener">
               SSCASN BKN
             </a>
-            . Periksa lagi di portal resmi sebelum mendaftar.
+            . Pengumuman resmi tetap mengacu ke portal SSCASN dan situs instansi.
           </p>
         </div>
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-line/80 bg-white/95 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:hidden">
         <FormasiActions id={f.id} variant="detail" />
-        <SscasnButton copyText={f.jabatan.nama} className="flex-1" />
+        <Link href="/tryout" className={`${LATIHAN} flex-1`}>Latihan SKD untuk formasi ini</Link>
       </div>
     </div>
   );

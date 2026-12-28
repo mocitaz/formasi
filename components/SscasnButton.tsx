@@ -32,7 +32,7 @@ export function SscasnButton({ copyText: jabatan, className = "" }: Props) {
         onClick={onClick}
         className={`inline-flex h-11 items-center justify-center gap-2 rounded-full bg-maroon-600 px-5 text-sm font-medium text-white transition-colors hover:bg-maroon-700 ${className}`}
       >
-        Daftar di SSCASN
+        Buka di SSCASN
         <span aria-hidden>↗</span>
         <span className="sr-only">(situs resmi BKN, tab baru)</span>
       </a>

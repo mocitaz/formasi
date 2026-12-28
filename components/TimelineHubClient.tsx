@@ -298,7 +298,7 @@ function Edaran({ info, go }: { info: TimelineInstansiEnriched; go: Go }) {
             </section>
           )}
           <p className="border-t border-slate-200 pt-4 text-[12.5px] leading-relaxed text-slate-500">
-            Dirangkum dari pengumuman resmi {info.singkatan}. Cek lampiran jabatan di PDF asli sebelum mendaftar di SSCASN.
+            Dirangkum dari pengumuman resmi {info.singkatan}. Rincian per jabatan ada di lampiran PDF aslinya.
           </p>
         </article>
       </div>

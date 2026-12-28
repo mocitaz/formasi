@@ -5,14 +5,15 @@
 import crypto from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { ensureRuntimeSchema, getDb, isDbConfigured, schema } from "@/lib/db";
-import { PENDAFTARAN_WINDOW } from "@/lib/jadwal";
+import { PENDAFTARAN_WINDOW, SKD_WINDOW } from "@/lib/jadwal";
 import { HASIL_WINDOW } from "@/lib/momen";
 import { SITE_URL } from "@/lib/site";
 import { segmentPeople, type Segment } from "@/lib/tryout/broadcasts";
 import { readRuntimeStore, writeRuntimeStore } from "@/lib/tryout/runtime";
 import { brevoCredits, escapeHtml, sendBrevoEmail, wrapEmailLayout, type EmailAssetOverrides } from "./brevo";
 
-export const CAMPAIGN_BATCH = 300;
+/** Paling banyak per pengiriman, termasuk saat sisa jatah Brevo (300 per hari) tidak terbaca. */
+export const CAMPAIGN_BATCH = 250;
 /** Disisakan supaya kode OTP dan bukti pembayaran tetap terkirim. */
 export const OTP_RESERVE = 50;
 /** Cloudflare memutus permintaan di 100 detik; satu email bisa menunggu sampai 15 detik. */
@@ -24,11 +25,13 @@ export type OptOut = { email: string; token: string; optedOut: boolean };
 type Copy = { subject: string; preheader: string; category: string; opening: string[]; action: string; href: string; closing: string[] };
 type Campaign = { label: string; start: number; end: number; copy: (now: number) => Copy };
 
-export const CAMPAIGN_IDS = ["h1-pendaftaran-2026", "lolos-administrasi-2027"] as const;
+export const CAMPAIGN_IDS = ["h1-pendaftaran-2026", "pasca-pendaftaran-2026", "lolos-administrasi-2027"] as const;
 export type CampaignId = (typeof CAMPAIGN_IDS)[number];
 
 const CLOSE = PENDAFTARAN_WINDOW.end.getTime();
 const CLOSE_DATE = PENDAFTARAN_WINDOW.end.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Jakarta" });
+
+const SKD_DATE = SKD_WINDOW.start.toLocaleDateString("id-ID", { day: "numeric", month: "long", timeZone: "Asia/Jakarta" });
 
 export const CAMPAIGNS: Record<CampaignId, Campaign> = {
   "h1-pendaftaran-2026": {
@@ -51,6 +54,25 @@ export const CAMPAIGNS: Record<CampaignId, Campaign> = {
         closing: ["Kalau sudah mantap, pastikan pendaftaranmu di SSCASN benar-benar sudah submit, ya. Jangan tunggu menit terakhir.", "Semoga lancar!"],
       };
     },
+  },
+  "pasca-pendaftaran-2026": {
+    label: "Pendaftaran sudah ditutup",
+    // Dari pendaftaran ditutup sampai sebelum hasil administrasi diumumkan
+    start: CLOSE + 1000,
+    end: HASIL_WINDOW.start - 1000,
+    copy: () => ({
+      subject: "Pendaftaran CPNS sudah ditutup, sekarang siapkan SKD",
+      preheader: `SKD mulai ${SKD_DATE}. Cari tahu skor awalmu dari sekarang.`,
+      category: "Info Seleksi",
+      opening: [
+        "Pendaftaran CPNS sudah ditutup. Kalau berkasmu sudah terkirim, langkah pertama sudah kamu lewati.",
+        `Hasil administrasi diumumkan 5–8 Januari, lalu SKD mulai ${SKD_DATE}. Kelihatannya masih lama, tapi latihannya lebih ringan kalau dicicil dari sekarang.`,
+        "Coba satu tryout dulu untuk tahu posisi awalmu. Dari situ kelihatan mana yang perlu dikejar: TWK, TIU, atau TKP.",
+      ],
+      action: "Coba tryout gratis",
+      href: "/tryout",
+      closing: ["Kalau nanti hasil administrasimu TMS, masa sanggahnya 9–11 Januari. Halaman Bantuan Sanggah di Portal CPNS bisa membantumu mengecek kelayakannya.", "Semangat, ya!"],
+    }),
   },
   "lolos-administrasi-2027": {
     label: "Lolos administrasi",

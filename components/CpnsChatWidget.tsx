@@ -56,16 +56,16 @@ function getQuickPrompts(pathname: string): string[] {
   if (pathname.startsWith("/statistik")) {
     return [
       "Instansi mana dengan rasio pelamar paling longgar?",
-      "Bagaimana strategi memilih formasi berdasarkan rasio?",
+      "Berapa skor SKD yang aman untuk instansi tujuanku?",
       "Bandingkan passing grade SKD Umum vs Cumlaude",
       "Rekomendasikan tryout SKD gratis untuk pemula",
     ];
   }
   if (pathname.startsWith("/informasi")) {
     return [
-      "Kapan batas akhir pendaftaran SSCASN 2026?",
+      "Kapan hasil administrasi CPNS 2026 diumumkan?",
       "Instansi mana saja yang mewajibkan TOEFL?",
-      "Syarat swafoto & pasfoto resmi SSCASN 2026",
+      "Bagaimana cara mengajukan sanggah administrasi?",
       "Rangkum jadwal SKD dan SKB CPNS 2026",
     ];
   }

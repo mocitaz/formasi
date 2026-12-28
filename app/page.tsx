@@ -380,7 +380,7 @@ export default async function Home() {
                 Alur Persiapan
               </p>
               <h2 className="mt-1 text-[22px] font-medium tracking-[-0.025em] text-ink sm:text-[26px]">
-                Tiga langkah ringkas sebelum daftar dan ujian
+                Tiga langkah ringkas sebelum ujian
               </h2>
             </div>
           </div>
@@ -389,14 +389,14 @@ export default async function Home() {
             {[
               {
                 step: "01",
-                title: "Cek Formasi & Syarat",
-                desc: "Cocokkan jurusan 1-to-1 sesuai ijazah dan cek rangkuman 23 surat edaran resmi.",
-                href: "/cari",
-                cta: "Cari formasi",
+                title: "Pantau Hasil Administrasi",
+                desc: "Lihat tanggal pengumuman, masa sanggah, dan jadwal SKD dari BKN.",
+                href: "/informasi",
+                cta: "Lihat jadwal",
               },
               {
                 step: "02",
-                title: "Pantau Rasio BKN",
+                title: "Kenali Persaingan",
                 desc: "Lihat perbandingan pelamar, kuota, dan kurva pergerakan peringkat tiap instansi.",
                 href: "/statistik",
                 cta: "Buka statistik",

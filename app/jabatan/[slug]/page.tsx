@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 const SECTION = "border-t border-slate-200 pt-8";
 const HEADING = "text-[16px] font-semibold tracking-tight text-ink";
 const PERSIAPAN = [
-  { href: "/panduan/tips-lulus-seleksi-administrasi-sscasn", label: "Seleksi administrasi" },
+  { href: "/panduan/tips-lulus-seleksi-administrasi-sscasn", label: "Hasil administrasi" },
   { href: "/tryout", label: "Latihan SKD" },
   { href: "/panduan/persiapan-skb-cpns-dan-bobot-tambahan", label: "Persiapan SKB" },
   { href: "/informasi", label: "Jadwal dan pengumuman" },
@@ -126,9 +126,10 @@ export default async function JabatanPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-            <Link href={cari} className="mt-4 flex h-11 items-center justify-center rounded-full bg-maroon-600 text-sm font-medium text-white hover:bg-maroon-700">
-              Lihat formasi
-            </Link>
+            <div className="mt-4 space-y-2 text-sm font-medium">
+              <Link href="/tryout" className="flex h-11 items-center justify-center rounded-full bg-maroon-600 text-white hover:bg-maroon-700">Latihan SKD</Link>
+              <Link href={cari} className="flex h-11 items-center justify-center rounded-full border border-slate-300 hover:bg-slate-50">Lihat formasi</Link>
+            </div>
           </aside>
 
           <div className="min-w-0 space-y-8">

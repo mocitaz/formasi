@@ -77,7 +77,7 @@ function cekProdi(s: SyaratFormasi, j: JawabanPelamar): HasilCek {
 
   const mirip = sejenjang.flatMap((p) => p.nama).find((n) => n.includes(nama) || nama.includes(n));
   return mirip
-    ? { ...base, status: "CEK", detail: `Yang tercantum “${mirip}”, tidak persis sama dengan ijazahmu. Tanyakan ke helpdesk instansi sebelum mendaftar.` }
+    ? { ...base, status: "CEK", detail: `Yang tercantum “${mirip}”, tidak persis sama dengan ijazahmu. Tanyakan ke helpdesk instansi.` }
     : { ...base, status: "TIDAK", detail: "Nama prodimu tidak ada di daftar formasi ini." };
 }
 
