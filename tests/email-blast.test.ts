@@ -56,7 +56,14 @@ describe("isi email H-1", () => {
     const at = (s: string) => campaignOpen(H1, wib(s));
     expect([at("2026-12-25T23:59:59"), at("2026-12-26T00:00:00"), at("2026-12-27T23:59:59"), at("2026-12-28T00:00:01")]).toEqual([false, true, true, false]);
     expect(currentCampaign(wib("2026-12-26T20:00:00"))).toBe(H1);
-    expect(currentCampaign(wib("2026-12-28T08:00:00"))).toBe("lolos-administrasi-2027");
+    expect(currentCampaign(wib("2026-12-28T08:00:00"))).toBe("pasca-pendaftaran-2026");
+    expect(currentCampaign(wib("2027-01-05T00:00:00"))).toBe("lolos-administrasi-2027");
+  });
+  it("email pasca-pendaftaran berhenti sebelum hasil administrasi diumumkan", () => {
+    const id = "pasca-pendaftaran-2026";
+    const at = (s: string) => campaignOpen(id, wib(s));
+    expect([at("2026-12-27T23:59:59"), at("2026-12-28T00:00:00"), at("2027-01-04T23:59:00"), at("2027-01-05T00:00:00")]).toEqual([false, true, true, false]);
+    expect(campaignMessage(id, "Nadia", "#").text).toContain("SKD mulai 2 Februari");
   });
 });
 
@@ -94,6 +101,13 @@ describe("pengiriman", () => {
     expect(await sendCampaignBatch(H1)).toMatchObject({ sent: 2 });
     credits = 50;
     expect(await sendCampaignBatch(H1)).toMatchObject({ sent: 0 });
+  });
+
+  it("paling banyak 250 per pengiriman, juga saat sisa jatah tidak terbaca", async () => {
+    await writeRuntimeStore({ ...(await readRuntimeStore()), users: people(260) });
+    expect((await campaignStatus(H1)).next).toBe(250);
+    credits = 300;
+    expect((await campaignStatus(H1)).next).toBe(250);
   });
 
   it("berhenti saat kuota habis, dan sisanya bisa dikirim lagi", async () => {

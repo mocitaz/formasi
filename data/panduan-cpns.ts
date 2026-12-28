@@ -270,44 +270,56 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
   },
   {
     slug: "tips-lulus-seleksi-administrasi-sscasn",
-    title: "Checklist Dokumen & Tips Lolos Seleksi Administrasi SSCASN 2026",
+    title: "Hasil Administrasi CPNS 2026: Arti MS, TMS & Cara Sanggah",
     description:
-      "Hindari status TMS (Tidak Memenuhi Syarat)! Cek daftar dokumen wajib, aturan e-Meterai, kesesuaian akreditasi, dan format unggahan SSCASN 2026.",
+      "Hasil administrasi CPNS 2026 diumumkan 5–8 Januari 2027. Pahami arti MS dan TMS, cara membaca alasannya, dan kapan sanggah layak diajukan.",
     category: "Formasi & Syarat",
     readMinutes: 4,
-    updatedAt: "2026-12-13",
-    keywords: ["tips lolos seleksi administrasi CPNS 2026", "penyebab TMS SSCASN", "syarat dokumen CPNS 2026"],
+    updatedAt: "2026-12-28",
+    keywords: ["hasil seleksi administrasi CPNS 2026", "arti TMS SSCASN", "sanggah administrasi CPNS 2026"],
     summary:
-      "Sebagian besar kegagalan di tahap administrasi bukan karena kurang syarat, melainkan kesalahan teknis: salah format surat lamaran, materai tidak sesuai, atau ijazah/transkrip terpotong.",
+      "Hasilnya hanya dua: Memenuhi Syarat (MS) atau Tidak Memenuhi Syarat (TMS). Kalau MS, lanjut siapkan SKD. Kalau TMS, baca alasannya dulu sebelum memutuskan menyanggah, karena waktunya cuma tiga hari.",
     sections: [
       {
-        heading: "1. Dokumen Dasar yang Wajib Disiapkan Sejak Awal",
+        heading: "1. Tempat Melihat Hasil dan Artinya",
         paragraphs: [
-          "Pastikan seluruh hasil pindai (scan) berwarna asli (bukan fotokopi), jelas terbaca, tidak miring, dan sesuai batas ukuran file di portal SSCASN:",
+          "Hasil seleksi administrasi dijadwalkan terbit 5–8 Januari 2027. Tanggal tiap instansi bisa berbeda di rentang itu. Cek akun SSCASN-mu dan pengumuman di situs resmi instansi yang kamu lamar.",
         ],
         bullets: [
-          "KTP elektronik asli atau Surat Keterangan perekaman Dukcapil",
-          "Pas foto formal berlatar belakang merah terbaru",
-          "Ijazah asli & Transkrip Nilai asli (bukan Surat Keterangan Lulus kecuali diizinkan surat edaran)",
-          "Sertifikat Akreditasi Kampus & Prodi sesuai tahun kelulusan (BAN-PT / LAM)",
-          "Surat Lamaran & Surat Pernyataan sesuai format resmi instansi (bermeterai)",
+          "MS (Memenuhi Syarat): berkasmu diterima dan kamu lanjut ke SKD.",
+          "TMS (Tidak Memenuhi Syarat): ada syarat yang dinilai tidak terpenuhi. Catat alasannya persis seperti yang tertulis.",
+          "Abaikan pesan yang meminta uang atau kata sandi untuk mengubah hasil.",
         ],
       },
       {
-        heading: "2. 4 Penyebab TMS Paling Sering Terjadi",
+        heading: "2. Kalau TMS, Cocokkan Alasannya dengan Berkasmu",
         paragraphs: [
-          "Lakukan pengecekan ulang sebelum klik Akhiri Pendaftaran (Resume):",
+          "Buka lagi berkas yang kamu unggah, lalu bandingkan dengan alasan panitia dan surat edaran instansi. Alasan yang sering muncul:",
         ],
         bullets: [
-          "Kualifikasi jurusan tidak persis cocok dengan syarat formasi yang dilamar",
-          "Surat lamaran ditujukan ke instansi/jabatan yang salah atau format tidak sesuai lampiran pengumuman",
-          "Penggunaan satu e-Meterai/meterai yang sama untuk lebih dari satu dokumen",
-          "File PDF corrupt, terproteksi password, atau bagian tanda tangan/stempel terpotong",
+          "Nama prodi atau jenjang di ijazah tidak tercantum di formasi yang dilamar.",
+          "Surat lamaran atau pernyataan tidak mengikuti format instansi.",
+          "Meterai tidak sah atau dipakai untuk lebih dari satu dokumen.",
+          "Berkas buram, terpotong, tertukar, atau tidak bisa dibuka.",
+          "Bukti akreditasi tidak sesuai dengan tahun kelulusan.",
+        ],
+      },
+      {
+        heading: "3. Kapan Sanggah Layak Diajukan",
+        paragraphs: [
+          "Masa sanggah berlangsung 9–11 Januari 2027 lewat akun SSCASN. Sanggah layak diajukan kalau berkasmu sudah benar sejak awal dan panitia keliru menilainya. Berkas tidak bisa diganti atau ditambah, jadi sanggah tidak menolong kalau dokumennya memang kurang.",
+          "Jawaban sanggah dijadwalkan sampai 13 Januari, lalu pengumuman pascasanggah 14–16 Januari 2027. Halaman Bantuan Sanggah bisa membantumu mengecek kelayakan dan menyusun kalimatnya.",
+        ],
+      },
+      {
+        heading: "4. Kalau Lolos, Mulai Siapkan SKD",
+        paragraphs: [
+          "Daftar peserta, waktu, dan tempat SKD diumumkan 27 Januari–1 Februari 2027. Tesnya sendiri berlangsung 2–21 Februari. Kerjakan satu tryout penuh dulu, lalu fokus ke subtes yang nilainya paling jauh dari ambang batas.",
         ],
       },
     ],
-    ctaLabel: "Lihat Jadwal & Dokumen 23 Instansi",
-    ctaHref: "/informasi",
+    ctaLabel: "Cek Kelayakan Sanggah",
+    ctaHref: "/sanggah",
   },
   {
     slug: "persiapan-skb-cpns-dan-bobot-tambahan",
@@ -365,7 +377,7 @@ export const PANDUAN_ARTICLES: PanduanArticle[] = [
       {
         heading: "1. Gambaran Umum Penerimaan CPNS 2026",
         paragraphs: [
-          "Seleksi penerimaan CPNS 2026 mengacu pada PermenPANRB No. 18/2026 dan KepmenPANRB No. 674/2026. Pendaftaran resmi dilakukan terpusat melalui portal SSCASN BKN (sscasn.bkn.go.id) untuk 23 kementerian/lembaga pusat dengan total 142.954 kebutuhan kursi.",
+          "Seleksi penerimaan CPNS 2026 mengacu pada PermenPANRB No. 18/2026 dan KepmenPANRB No. 674/2026. Pendaftaran di portal SSCASN BKN sudah ditutup pada 27 Desember 2026 untuk 23 kementerian/lembaga pusat dengan total 142.954 kebutuhan kursi.",
         ],
         bullets: [
           "Total formasi aktif tercatat: 28.683 baris formasi lintas jenjang SLTA/SMA, D-III, D-IV, S-1, Profesi, hingga S-2/S-3.",

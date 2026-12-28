@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!major) return {};
   return {
     title: `Formasi ${SEO_LABEL} untuk Lulusan ${titleCase(major.label)}`,
-    description: `Lihat ${num(major.totalFormasi)} formasi yang mencantumkan ${titleCase(major.label)}. Bandingkan kuota, jabatan, dan instansi sebelum mendaftar.`,
+    description: `Lihat ${num(major.totalFormasi)} formasi yang mencantumkan ${titleCase(major.label)}. Bandingkan kuota, jabatan, dan instansinya.`,
     alternates: { canonical: `/jurusan/${slug}` },
   };
 }
@@ -54,6 +54,7 @@ export default async function JurusanPage({ params }: Props) {
           </ul>
         </section>
       ))}
+      <Link className="inline-flex h-11 items-center justify-center rounded-full bg-maroon-600 px-5 text-sm font-medium text-white hover:bg-maroon-700" href="/tryout">Latihan SKD</Link>
       <Link className="block text-primary underline" href={search}>Filter berdasarkan lokasi dan instansi</Link>
       <FormasiList list={direct} limit={20} moreHref={search} />
     </main>

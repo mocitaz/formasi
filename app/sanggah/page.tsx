@@ -72,6 +72,10 @@ export default function SanggahPage() {
           title="Bantuan sanggah administrasi"
           desc="Dinyatakan Tidak Memenuhi Syarat (TMS)? Cek dulu apakah sanggahmu punya dasar yang kuat, lalu susun kalimatnya di sini."
         />
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
+          <a href="#susun" className="inline-flex h-11 items-center rounded-full bg-maroon-600 px-5 text-white hover:bg-maroon-700">TMS, cek kelayakan sanggah</a>
+          <Link href="/tryout" className="inline-flex min-h-11 items-center text-maroon-700 hover:underline">Lolos, lanjut latihan SKD</Link>
+        </div>
 
         <dl className="mt-8 border-y border-slate-200 max-md:divide-y max-md:divide-slate-100 sm:mt-10 md:grid md:grid-cols-4 md:gap-x-8 md:py-6">
           {JADWAL.map((j) => (
@@ -93,7 +97,7 @@ export default function SanggahPage() {
           ))}
         </div>
 
-        <div className="mt-12">
+        <div id="susun" className="mt-12 scroll-mt-24">
           <SanggahAssistant />
           <p className="mt-4 text-[13px] leading-relaxed text-slate-500">
             Sanggah resmi hanya diajukan lewat akunmu di{" "}

@@ -83,6 +83,9 @@ export function buildNoticeFeed(input: Input, now = Date.now()): NoticeFeed {
   if (moment?.phase === "lolos") {
     items.push({ id: "momen:lolos", kind: "tryout", title: moment.title, detail: moment.detail, action: moment.action, href: "/dashboard?tab=tryout" });
   }
+  if (moment?.phase === "sanggah") {
+    items.push({ id: "momen:sanggah", kind: "announcement", title: moment.title, detail: moment.detail, action: moment.action, href: moment.href });
+  }
 
   if (announcement.isActive && announcement.message.trim()) {
     const href = announcementLink(announcement.ctaHref);

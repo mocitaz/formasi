@@ -10,6 +10,9 @@ function stageWindow(no: number): { start: Date; end: Date } {
   };
 }
 
+/** Tanggal resmi satu tahapan dalam bentuk teks, mis. "09 s.d. 11 Januari 2027". */
+export const jadwalTahap = (no: number) => TIMELINE_STAGES.find((s) => s.no === no)?.jadwalText ?? "";
+
 export const PENDAFTARAN_WINDOW = stageWindow(2);
 export const SKD_WINDOW = stageWindow(11);
 export const SKB_WINDOW = stageWindow(18);

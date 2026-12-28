@@ -6,21 +6,22 @@ import { TimelineHubClient, type TimelineInstansiEnriched } from "@/components/T
 import { Breadcrumbs, JsonLd } from "@/components/ui";
 import { INSTANSI_EDARAN_LIST, TIMELINE_META, TIMELINE_STAGES } from "@/data/timeline-cpns-2026";
 import { getDataset } from "@/lib/data";
-import { OG_HOME, SITE_URL } from "@/lib/site";
+import { jadwalTahap } from "@/lib/jadwal";
+import { OG_HOME } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Jadwal & Surat Edaran CPNS 2026 (23 Instansi)",
   description:
-    "Jadwal resmi 27 tahapan CPNS 2026 (pendaftaran, SKD, SKB hingga NIP), kuota 23 instansi, syarat khusus, dan unduh PDF surat edaran.",
+    "Jadwal CPNS 2026 setelah pendaftaran ditutup: hasil administrasi, masa sanggah, SKD, SKB, hingga NIP. Lengkap dengan surat edaran 23 instansi.",
   keywords: [
     "penerimaan CPNS 2026",
     "rekrutmen CPNS 2026",
     "jadwal CPNS 2026",
     "kuota CPNS 2026",
     "timeline CPNS 2026",
-    "pendaftaran CPNS 2026",
+    "pengumuman hasil administrasi CPNS 2026",
     "jadwal SKD CPNS 2026",
     "jadwal SKB CPNS 2026",
     "surat edaran CPNS 2026",
@@ -63,37 +64,41 @@ export default async function InformasiPage() {
           name: `${s.kegiatan} (${s.jadwalText})`,
         })),
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Kapan jadwal pendaftaran seleksi CPNS 2026?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Berdasarkan Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026, pendaftaran seleksi CPNS 2026 berlangsung pada 27 November s.d. 27 Desember 2026 melalui portal sscasn.bkn.go.id.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Kapan pelaksanaan SKD dan SKB CPNS 2026?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Pelaksanaan SKD CPNS (CAT) dijadwalkan pada 02 s.d. 21 Februari 2027, sedangkan SKB CAT pada 30 Maret s.d. 06 April 2027 dan SKB Non-CAT pada 03 s.d. 12 April 2027.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Instansi apa saja yang surat edaran CPNS 2026-nya tersedia di Portal CPNS?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Tersedia rangkuman syarat khusus, bobot SKB, dokumen wajib, dan tautan unduh PDF pengumuman untuk seluruh ${INSTANSI_EDARAN_LIST.length} instansi aktif CPNS 2026, termasuk Kemenhut, Kemenkes, Kemenimipas, Kemdiktisaintek, BPS, Kemenag, Mahkamah Agung, Kemenkeu, Kejaksaan, Kemenkum, Kemenham, dan lainnya di ${SITE_URL}/informasi.`,
-            },
-          },
-        ],
-      },
     ],
   };
+
+  // Halaman ini dirender tiap kunjungan, jadi jawabannya selalu mengikuti tahap yang sedang berjalan
+  const now = Date.now();
+  const at = (date: string, time: string) => new Date(`${date}T${time}+07:00`).getTime();
+  const berjalan = TIMELINE_STAGES.filter((s) => at(s.startDate, "00:00:00") <= now && now <= at(s.endDate, "23:59:59"));
+  const berikutnya = TIMELINE_STAGES.find((s) => at(s.startDate, "00:00:00") > now);
+  const tahapan = (s: (typeof TIMELINE_STAGES)[number]) => `${s.kegiatan} (${s.jadwalText})`;
+  const faq: FaqItem[] = [
+    {
+      q: "Apakah pendaftaran CPNS 2026 masih dibuka?",
+      a: [
+        `Tidak. Pendaftaran berlangsung ${jadwalTahap(2)} dan sudah ditutup.`,
+        berjalan.length > 0 && `Tahap yang sedang berjalan: ${berjalan.map(tahapan).join(" dan ")}.`,
+        berikutnya && `Berikutnya: ${tahapan(berikutnya)}.`,
+      ].filter(Boolean).join(" "),
+    },
+    {
+      q: "Kapan hasil seleksi administrasi CPNS 2026 diumumkan?",
+      a: `Hasilnya diumumkan ${jadwalTahap(4)}. Kalau dinyatakan TMS, masa sanggahnya ${jadwalTahap(5)}, dan pengumuman setelah sanggah ${jadwalTahap(7)}.`,
+    },
+    {
+      q: "Kapan pelaksanaan SKD CAT dan SKB CPNS 2026?",
+      a: "Pelaksanaan SKD CPNS (CAT) dijadwalkan pada 02 s.d. 21 Februari 2027, sedangkan SKB CAT pada 30 Maret s.d. 06 April 2027 dan SKB Non-CAT pada 03 s.d. 12 April 2027.",
+    },
+    {
+      q: "Apakah tahapan dan bobot SKB tiap instansi bisa berbeda?",
+      a: "Ya. Meski mengikuti jadwal induk BKN, tiap instansi menetapkan syarat khusus dan SKB tambahannya sendiri, misalnya wawancara, psikotes, atau kesamaptaan. Pilih instansimu di tab Surat edaran untuk membaca rangkuman dan mengunduh PDF resminya.",
+    },
+    {
+      q: "Apakah PDF pengumuman di halaman ini berasal dari instansi resmi?",
+      a: "Ya. Seluruh file PDF dan rangkuman diambil langsung dari pengumuman resmi masing-masing kementerian/lembaga. Selalu cek juga situs resmi instansi apabila ada adendum/perubahan terbaru.",
+    },
+  ];
 
   return (
     <div className="bg-white">
@@ -114,26 +119,8 @@ export default async function InformasiPage() {
 
         <PageFaq
           plain
-          withJsonLd={false}
           title="Pertanyaan umum"
-          items={[
-            {
-              q: "Kapan jadwal pendaftaran seleksi CPNS 2026 ditutup?",
-              a: "Berdasarkan Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026, pendaftaran seleksi CPNS 2026 berlangsung pada 27 November s.d. 27 Desember 2026 melalui portal resmi sscasn.bkn.go.id.",
-            },
-            {
-              q: "Kapan pelaksanaan SKD CAT dan SKB CPNS 2026?",
-              a: "Pelaksanaan SKD CPNS (CAT) dijadwalkan pada 02 s.d. 21 Februari 2027, sedangkan SKB CAT pada 30 Maret s.d. 06 April 2027 dan SKB Non-CAT pada 03 s.d. 12 April 2027.",
-            },
-            {
-              q: "Apakah syarat khusus antar kementerian/lembaga bisa berbeda?",
-              a: "Ya. Meski mengikuti jadwal induk BKN, tiap instansi menetapkan syarat khusus masing-masing seperti batas IPK, skor TOEFL/IELTS, tinggi badan, bobot SKB tambahan, dan format surat lamaran. Pilih instansi di tab Surat edaran untuk membaca rangkuman dan mengunduh PDF resminya.",
-            },
-            {
-              q: "Apakah PDF pengumuman di halaman ini berasal dari instansi resmi?",
-              a: "Ya. Seluruh file PDF dan rangkuman diambil langsung dari pengumuman resmi masing-masing kementerian/lembaga. Selalu cek juga situs resmi instansi apabila ada adendum/perubahan terbaru.",
-            },
-          ] satisfies FaqItem[]}
+          items={faq}
         />
       </div>
     </div>

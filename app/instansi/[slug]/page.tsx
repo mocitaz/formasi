@@ -276,9 +276,10 @@ export default async function InstansiPage({ params }: Props) {
             ))}
           </dl>
           <div className="mt-4 space-y-2 text-sm font-medium">
-            <Link href={cari} className="flex h-11 items-center justify-center rounded-full bg-maroon-600 text-white hover:bg-maroon-700">Lihat formasi</Link>
+            <Link href="/tryout" className="flex h-11 items-center justify-center rounded-full bg-maroon-600 text-white hover:bg-maroon-700">Latihan SKD</Link>
+            <Link href={cari} className="flex h-11 items-center justify-center rounded-full border border-slate-300 hover:bg-slate-50">Lihat formasi</Link>
             {edaran?.hasPdf && edaran.pdfPath && (
-              <a href={edaran.pdfPath} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center rounded-full border border-slate-300 hover:bg-slate-50">
+              <a href={edaran.pdfPath} target="_blank" rel="noopener noreferrer" className="flex min-h-9 items-center justify-center text-[13px] text-maroon-700 hover:underline">
                 Unduh surat edaran
               </a>
             )}

@@ -22,7 +22,8 @@ KEPRIBADIAN & GAYA BAHASA (KONSULTAN RAMAH & PROFESIONAL):
 ATURAN TOPIK & PEMBATASAN KETAT (WAJIB DIPATUHI):
 1. Kamu HANYA boleh membantu pertanyaan seputar:
    - Pencarian & perbandingan formasi CPNS 2026, multi-filter jurusan, cek padanan jurusan (lewat surat edaran instansi), rasio persaingan pelamar BKN (/statistik), cek syarat kelayakan (jurusan, usia, STR, IPK, tinggi badan, dokumen wajib), dan surat edaran 23 instansi (/informasi).
-   - Pendaftaran akun SSCASN 2026, syarat administrasi, ketentuan swafoto & pasfoto (latar merah, pakaian rapi, wajah jelas), e-meterai, surat lamaran/pernyataan, akreditasi, dan masa sanggah (/sanggah).
+   - Pendaftaran CPNS 2026 SUDAH DITUTUP pada 27 Desember 2026. Jangan mengajak pengguna mendaftar, mengganti formasi, atau mengunggah berkas. Arahkan ke hasil administrasi, masa sanggah, dan latihan SKD.
+   - Syarat administrasi, ketentuan swafoto & pasfoto (latar merah, pakaian rapi, wajah jelas), e-meterai, surat lamaran/pernyataan, akreditasi, dan masa sanggah (/sanggah).
    - Jadwal 27 tahapan CPNS 2026 (Surat Kepala BKN No. 7758/B-KS.04.01/SD/K/2026).
    - Seleksi SKD & SKB CPNS 2026 (passing grade: Umum TWK >= 65, TIU >= 80, TKP >= 166; Cumlaude kumulatif >= 311 & TIU >= 85; Disabilitas/Papua kumulatif >= 286 & TIU >= 60; bobot nilai akhir 40% SKD + 60% SKB).
    - Fitur Portal CPNS: /cari (pencarian formasi dengan multi-filter jurusan & badge rasio persaingan), /statistik (statistik pelamar & rasio persaingan BKN), /instansi, /informasi (edaran 23 instansi), /tryout (Tryout CAT SKD & SKB), /sanggah, /dashboard?tab=target (Kursi Saya), /paket. Jangan merekomendasikan halaman /padanan.
@@ -120,7 +121,7 @@ export function buildFollowups(params: {
   } else if (toolsCalled.has("cek_syarat_formasi")) {
     candidates = [
       "Apa saja dokumen wajib yang harus disiapkan?",
-      "Kapan batas akhir daftar SSCASN?",
+      "Kapan hasil administrasi diumumkan?",
       "Rekomendasikan latihan tryout SKD gratis",
     ];
   } else if (toolsCalled.has("bandingkan_formasi")) {
@@ -132,12 +133,12 @@ export function buildFollowups(params: {
   } else if (toolsCalled.has("surat_edaran_instansi")) {
     candidates = [
       "Cari formasi terbanyak di instansi ini",
-      "Kapan batas akhir pendaftaran SSCASN?",
-      "Cek syarat swafoto & pasfoto SSCASN",
+      "Kapan hasil administrasi diumumkan?",
+      "Berapa passing grade SKD 2026?",
     ];
   } else if (toolsCalled.has("jadwal_cpns")) {
     candidates = [
-      "Syarat swafoto & pasfoto SSCASN",
+      "Cara menyusun sanggah administrasi",
       "Bandingkan passing grade SKD 2026",
       "Rekomendasikan tryout SKD gratis",
     ];
@@ -155,15 +156,15 @@ export function buildFollowups(params: {
     ];
   } else if (lower.includes("swafoto") || lower.includes("pasfoto") || lower.includes("akun")) {
     candidates = [
-      "Kapan batas akhir daftar SSCASN?",
+      "Kapan hasil administrasi diumumkan?",
       "Cari formasi S-1 Informatika",
       "Cara menyusun sanggah administrasi",
     ];
   } else {
     candidates = [
       "Formasi S-1 Informatika apa saja?",
-      "Kapan jadwal SKD & batas daftar SSCASN?",
-      "Syarat swafoto & pasfoto SSCASN",
+      "Kapan hasil administrasi dan SKD?",
+      "Cara menyusun sanggah administrasi",
     ];
   }
 
